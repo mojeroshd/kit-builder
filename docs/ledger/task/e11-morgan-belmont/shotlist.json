@@ -1,0 +1,6075 @@
+{
+ "episode": "e11-morgan-belmont",
+ "fps": 30,
+ "master_sha256": "64eabef442dc0f80b05d27b3f18bc3adda73462aa645c956f24b6d0eddfc47e7",
+ "shots": [
+  {
+   "shot_id": "E11_01",
+   "start": 0.0,
+   "end": 9.533333333333333,
+   "duration_s": 9.533,
+   "narration": {
+    "cue_id": "E11_001"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.9157,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-088",
+   "asset": {
+    "file": "doc-book-088.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_02",
+   "start": 9.533333333333333,
+   "end": 12.2,
+   "duration_s": 2.667,
+   "narration": {
+    "cue_id": "E11_001"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "Closed",
+     "reveal": [
+      0.8,
+      1.3
+     ],
+     "out": 2.667
+    },
+    "attribution": {
+     "text": "THE SYNDICATE'S OWN BOOK",
+     "reveal": [
+      0.25,
+      0.85
+     ],
+     "out": 2.667
+    },
+    "fidelity_adjudications": [
+     {
+      "index": 0,
+      "shown": "Closed",
+      "locked": "closed"
+     }
+    ]
+   }
+  },
+  {
+   "shot_id": "E11_03",
+   "start": 12.2,
+   "end": 20.366666666666667,
+   "duration_s": 8.167,
+   "narration": {
+    "cue_id": "E11_002"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That autumn, the financial press put the syndicate's profit at more than four million dollars \u2014 a newspaper's estimate, not a booked figure.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "autumn,",
+       "at": 0.16
+      },
+      {
+       "text": "the",
+       "at": 0.62
+      },
+      {
+       "text": "financial",
+       "at": 0.72
+      },
+      {
+       "text": "press",
+       "at": 1.1
+      },
+      {
+       "text": "put",
+       "at": 1.42
+      },
+      {
+       "text": "the",
+       "at": 1.62
+      },
+      {
+       "text": "syndicate's",
+       "at": 1.82
+      },
+      {
+       "text": "profit",
+       "at": 2.18
+      },
+      {
+       "text": "at",
+       "at": 2.62
+      },
+      {
+       "text": "more",
+       "at": 2.8
+      },
+      {
+       "text": "than",
+       "at": 2.96
+      },
+      {
+       "text": "four",
+       "at": 3.24
+      },
+      {
+       "text": "million",
+       "at": 3.52
+      },
+      {
+       "text": "dollars",
+       "at": 4.42
+      },
+      {
+       "text": "\u2014",
+       "at": 4.42
+      },
+      {
+       "text": "a",
+       "at": 5.08
+      },
+      {
+       "text": "newspaper's",
+       "at": 5.22
+      },
+      {
+       "text": "estimate,",
+       "at": 5.7
+      },
+      {
+       "text": "not",
+       "at": 6.36
+      },
+      {
+       "text": "a",
+       "at": 6.54
+      },
+      {
+       "text": "booked",
+       "at": 6.7
+      },
+      {
+       "text": "figure.",
+       "at": 6.82
+      }
+     ],
+     "zone": "center",
+     "out": 8.167
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-1",
+   "asset": {
+    "file": "doc-tribune-1.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_04",
+   "start": 20.366666666666667,
+   "end": 28.133333333333333,
+   "duration_s": 7.767,
+   "narration": {
+    "cue_ids": [
+     "E11_003",
+     "E11_004"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What the book itself records is another story. This is the story of that rescue, and of the book that settles it.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.113
+      },
+      {
+       "text": "book",
+       "at": 0.233
+      },
+      {
+       "text": "itself",
+       "at": 0.333
+      },
+      {
+       "text": "records",
+       "at": 0.633
+      },
+      {
+       "text": "is",
+       "at": 1.013
+      },
+      {
+       "text": "another",
+       "at": 1.233
+      },
+      {
+       "text": "story.",
+       "at": 1.673
+      },
+      {
+       "text": "This",
+       "at": 2.853
+      },
+      {
+       "text": "is",
+       "at": 3.073
+      },
+      {
+       "text": "the",
+       "at": 3.313
+      },
+      {
+       "text": "story",
+       "at": 3.453
+      },
+      {
+       "text": "of",
+       "at": 3.793
+      },
+      {
+       "text": "that",
+       "at": 4.013
+      },
+      {
+       "text": "rescue,",
+       "at": 4.213
+      },
+      {
+       "text": "and",
+       "at": 4.613
+      },
+      {
+       "text": "of",
+       "at": 5.333
+      },
+      {
+       "text": "the",
+       "at": 5.453
+      },
+      {
+       "text": "book",
+       "at": 5.573
+      },
+      {
+       "text": "that",
+       "at": 5.793
+      },
+      {
+       "text": "settles",
+       "at": 6.093
+      },
+      {
+       "text": "it.",
+       "at": 6.393
+      }
+     ],
+     "zone": "center",
+     "out": 7.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-index",
+   "asset": {
+    "file": "doc-book-index.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_05",
+   "start": 28.133333333333333,
+   "end": 38.333333333333336,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_ids": [
+     "E11_005",
+     "E11_006"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "TREASURY REPORT \u00b7 THE GOLD STATEMENT",
+     "reveal": [
+      6.85,
+      7.65
+     ],
+     "out": 10.2
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.6238,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-gold",
+   "asset": {
+    "file": "doc-ar1895-gold.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_06",
+   "start": 38.333333333333336,
+   "end": 42.666666666666664,
+   "duration_s": 4.333,
+   "narration": {
+    "cue_id": "E11_007"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So the government turned to two private banking houses to bring the gold back.",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.007
+      },
+      {
+       "text": "the",
+       "at": 0.127
+      },
+      {
+       "text": "government",
+       "at": 0.267
+      },
+      {
+       "text": "turned",
+       "at": 0.507
+      },
+      {
+       "text": "to",
+       "at": 0.807
+      },
+      {
+       "text": "two",
+       "at": 0.927
+      },
+      {
+       "text": "private",
+       "at": 1.067
+      },
+      {
+       "text": "banking",
+       "at": 1.487
+      },
+      {
+       "text": "houses",
+       "at": 1.847
+      },
+      {
+       "text": "to",
+       "at": 2.107
+      },
+      {
+       "text": "bring",
+       "at": 2.627
+      },
+      {
+       "text": "the",
+       "at": 2.807
+      },
+      {
+       "text": "gold",
+       "at": 2.947
+      },
+      {
+       "text": "back.",
+       "at": 3.107
+      }
+     ],
+     "zone": "center",
+     "out": 4.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-wall-street",
+   "asset": {
+    "file": "photo-wall-street.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E11_07",
+   "start": 42.666666666666664,
+   "end": 48.766666666666666,
+   "duration_s": 6.1,
+   "narration": {
+    "cue_ids": [
+     "E11_008",
+     "E11_009",
+     "E11_010"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Whose money rescued the Treasury? What did the rescuers actually take? And who was left paying for it?",
+     "groups": [
+      {
+       "text": "Whose money rescued the Treasury?",
+       "at": 0.013
+      },
+      {
+       "text": "What did the rescuers actually take?",
+       "at": 1.653
+      },
+      {
+       "text": "And who was left paying for it?",
+       "at": 3.873
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-open",
+   "asset": {
+    "file": "doc-book-open.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_08",
+   "start": 48.766666666666666,
+   "end": 54.13333333333333,
+   "duration_s": 5.367,
+   "narration": {
+    "cue_id": "E11_011"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By the end, we will settle the account from the syndicate's own book \u2014 not from the newspapers.",
+     "words": [
+      {
+       "text": "By",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.113
+      },
+      {
+       "text": "end,",
+       "at": 0.253
+      },
+      {
+       "text": "we",
+       "at": 0.553
+      },
+      {
+       "text": "will",
+       "at": 0.673
+      },
+      {
+       "text": "settle",
+       "at": 0.813
+      },
+      {
+       "text": "the",
+       "at": 1.033
+      },
+      {
+       "text": "account",
+       "at": 1.193
+      },
+      {
+       "text": "from",
+       "at": 1.453
+      },
+      {
+       "text": "the",
+       "at": 1.653
+      },
+      {
+       "text": "syndicate's",
+       "at": 1.873
+      },
+      {
+       "text": "own",
+       "at": 2.213
+      },
+      {
+       "text": "book",
+       "at": 2.513
+      },
+      {
+       "text": "\u2014",
+       "at": 2.513
+      },
+      {
+       "text": "not",
+       "at": 2.773
+      },
+      {
+       "text": "from",
+       "at": 3.333
+      },
+      {
+       "text": "the",
+       "at": 3.493
+      },
+      {
+       "text": "newspapers.",
+       "at": 3.633
+      }
+     ],
+     "zone": "center",
+     "out": 5.367
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "asset_override": "the audited line is this shot's own sentence; the binding audit splits the line on the sentence's own em-dash, leaving one content word after it",
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-082",
+   "asset": {
+    "file": "doc-book-082.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_09",
+   "start": 54.13333333333333,
+   "end": 60.733333333333334,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_ids": [
+     "E11_012",
+     "E11_013"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Start with the promise printed on the money itself. America's paper dollars were not the money; they were claims on it.",
+     "words": [
+      {
+       "text": "Start",
+       "at": 0.0
+      },
+      {
+       "text": "with",
+       "at": 0.127
+      },
+      {
+       "text": "the",
+       "at": 0.287
+      },
+      {
+       "text": "promise",
+       "at": 0.387
+      },
+      {
+       "text": "printed",
+       "at": 0.767
+      },
+      {
+       "text": "on",
+       "at": 1.187
+      },
+      {
+       "text": "the",
+       "at": 1.407
+      },
+      {
+       "text": "money",
+       "at": 1.527
+      },
+      {
+       "text": "itself.",
+       "at": 1.707
+      },
+      {
+       "text": "America's",
+       "at": 2.887
+      },
+      {
+       "text": "paper",
+       "at": 3.407
+      },
+      {
+       "text": "dollars",
+       "at": 3.567
+      },
+      {
+       "text": "were",
+       "at": 3.847
+      },
+      {
+       "text": "not",
+       "at": 4.107
+      },
+      {
+       "text": "the",
+       "at": 4.287
+      },
+      {
+       "text": "money;",
+       "at": 4.467
+      },
+      {
+       "text": "they",
+       "at": 5.087
+      },
+      {
+       "text": "were",
+       "at": 5.187
+      },
+      {
+       "text": "claims",
+       "at": 5.307
+      },
+      {
+       "text": "on",
+       "at": 5.627
+      },
+      {
+       "text": "it.",
+       "at": 5.807
+      }
+     ],
+     "zone": "center",
+     "out": 6.6
+    },
+    "focal": {
+     "x": 0.77,
+     "y": 0.22
+    }
+   },
+   "asset_id": "photo-note1890",
+   "asset": {
+    "file": "photo-note1890.jpg"
+   },
+   "credit": "National Numismatic Collection \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_10",
+   "start": 60.733333333333334,
+   "end": 68.43333333333334,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "E11_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Present a note at the Treasury, and it paid out coin \u2014 by policy, gold \u2014 to keep paper and gold worth exactly the same.",
+     "words": [
+      {
+       "text": "Present",
+       "at": 0.007
+      },
+      {
+       "text": "a",
+       "at": 0.247
+      },
+      {
+       "text": "note",
+       "at": 0.427
+      },
+      {
+       "text": "at",
+       "at": 0.547
+      },
+      {
+       "text": "the",
+       "at": 0.707
+      },
+      {
+       "text": "Treasury,",
+       "at": 0.807
+      },
+      {
+       "text": "and",
+       "at": 1.107
+      },
+      {
+       "text": "it",
+       "at": 1.487
+      },
+      {
+       "text": "paid",
+       "at": 1.587
+      },
+      {
+       "text": "out",
+       "at": 1.807
+      },
+      {
+       "text": "coin",
+       "at": 1.967
+      },
+      {
+       "text": "\u2014",
+       "at": 1.967
+      },
+      {
+       "text": "by",
+       "at": 2.287
+      },
+      {
+       "text": "policy,",
+       "at": 2.907
+      },
+      {
+       "text": "gold",
+       "at": 3.387
+      },
+      {
+       "text": "\u2014",
+       "at": 3.387
+      },
+      {
+       "text": "to",
+       "at": 3.807
+      },
+      {
+       "text": "keep",
+       "at": 4.507
+      },
+      {
+       "text": "paper",
+       "at": 4.647
+      },
+      {
+       "text": "and",
+       "at": 5.087
+      },
+      {
+       "text": "gold",
+       "at": 5.267
+      },
+      {
+       "text": "worth",
+       "at": 5.547
+      },
+      {
+       "text": "exactly",
+       "at": 5.827
+      },
+      {
+       "text": "the",
+       "at": 6.307
+      },
+      {
+       "text": "same.",
+       "at": 6.547
+      }
+     ],
+     "zone": "center",
+     "out": 7.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-treasury-bldg",
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_11",
+   "start": 68.43333333333334,
+   "end": 75.26666666666667,
+   "duration_s": 6.833,
+   "narration": {
+    "cue_id": "E11_015"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$100,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.037,
+       "value": 0
+      },
+      {
+       "at": 3.427,
+       "value": 100000000
+      }
+     ],
+     "out": 6.833
+    },
+    "label": {
+     "text": "IN GOLD \u2014 THE RESERVE",
+     "reveal": [
+      2.037,
+      2.737
+     ],
+     "out": 6.833
+    },
+    "kicker": "BEHIND EVERY PAPER DOLLAR",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-gold-crop",
+   "asset": {
+    "file": "doc-ar1895-gold-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_12",
+   "start": 75.26666666666667,
+   "end": 83.73333333333333,
+   "duration_s": 8.467,
+   "narration": {
+    "cue_id": "E11_016"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GROVER CLEVELAND",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 8.467,
+     "subline": "PRESIDENT OF THE UNITED STATES"
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-cleveland",
+   "asset": {
+    "file": "photo-cleveland.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_13",
+   "start": 83.73333333333333,
+   "end": 93.76666666666667,
+   "duration_s": 10.033,
+   "narration": {
+    "cue_ids": [
+     "E11_017",
+     "E11_018"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then, in 1890, Congress added new claims on the same pile. Under the Sherman Silver Purchase Act, the Treasury bought silver and paid for it with a new issue of notes.",
+     "words": [
+      {
+       "text": "Then,",
+       "at": 0.0
+      },
+      {
+       "text": "in",
+       "at": 0.239
+      },
+      {
+       "text": "1890,",
+       "at": 0.459
+      },
+      {
+       "text": "Congress",
+       "at": 1.379
+      },
+      {
+       "text": "added",
+       "at": 1.679
+      },
+      {
+       "text": "new",
+       "at": 1.919
+      },
+      {
+       "text": "claims",
+       "at": 2.159
+      },
+      {
+       "text": "on",
+       "at": 2.479
+      },
+      {
+       "text": "the",
+       "at": 2.659
+      },
+      {
+       "text": "same",
+       "at": 2.779
+      },
+      {
+       "text": "pile.",
+       "at": 2.959
+      },
+      {
+       "text": "Under",
+       "at": 4.06
+      },
+      {
+       "text": "the",
+       "at": 4.199
+      },
+      {
+       "text": "Sherman",
+       "at": 4.339
+      },
+      {
+       "text": "Silver",
+       "at": 4.659
+      },
+      {
+       "text": "Purchase",
+       "at": 4.979
+      },
+      {
+       "text": "Act,",
+       "at": 5.339
+      },
+      {
+       "text": "the",
+       "at": 5.899
+      },
+      {
+       "text": "Treasury",
+       "at": 5.979
+      },
+      {
+       "text": "bought",
+       "at": 6.259
+      },
+      {
+       "text": "silver",
+       "at": 6.639
+      },
+      {
+       "text": "and",
+       "at": 6.939
+      },
+      {
+       "text": "paid",
+       "at": 7.279
+      },
+      {
+       "text": "for",
+       "at": 7.499
+      },
+      {
+       "text": "it",
+       "at": 7.679
+      },
+      {
+       "text": "with",
+       "at": 7.779
+      },
+      {
+       "text": "a",
+       "at": 7.939
+      },
+      {
+       "text": "new",
+       "at": 8.019
+      },
+      {
+       "text": "issue",
+       "at": 8.299
+      },
+      {
+       "text": "of",
+       "at": 8.599
+      },
+      {
+       "text": "notes.",
+       "at": 8.759
+      }
+     ],
+     "zone": "center",
+     "out": 10.033
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-sherman",
+   "asset": {
+    "file": "photo-sherman.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_14",
+   "start": 93.76666666666667,
+   "end": 104.73333333333333,
+   "duration_s": 10.967,
+   "narration": {
+    "cue_id": "E11_019"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "TREASURY REPORT \u00b7 NOTES REDEEMED IN GOLD",
+     "reveal": [
+      7.217,
+      8.017
+     ],
+     "out": 10.967
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.6165,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-redemption",
+   "asset": {
+    "file": "doc-ar1895-redemption.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_15",
+   "start": 104.73333333333333,
+   "end": 112.83333333333333,
+   "duration_s": 8.1,
+   "narration": {
+    "cue_ids": [
+     "E11_020",
+     "E11_021"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the rule that made the pile mortal: a redeemed note was not destroyed. It went back into circulation, to be presented again.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.139
+      },
+      {
+       "text": "rule",
+       "at": 0.259
+      },
+      {
+       "text": "that",
+       "at": 0.419
+      },
+      {
+       "text": "made",
+       "at": 0.599
+      },
+      {
+       "text": "the",
+       "at": 0.759
+      },
+      {
+       "text": "pile",
+       "at": 0.879
+      },
+      {
+       "text": "mortal:",
+       "at": 1.059
+      },
+      {
+       "text": "a",
+       "at": 2.079
+      },
+      {
+       "text": "redeemed",
+       "at": 2.119
+      },
+      {
+       "text": "note",
+       "at": 2.519
+      },
+      {
+       "text": "was",
+       "at": 2.859
+      },
+      {
+       "text": "not",
+       "at": 3.099
+      },
+      {
+       "text": "destroyed.",
+       "at": 3.339
+      },
+      {
+       "text": "It",
+       "at": 4.43
+      },
+      {
+       "text": "went",
+       "at": 4.459
+      },
+      {
+       "text": "back",
+       "at": 4.579
+      },
+      {
+       "text": "into",
+       "at": 4.819
+      },
+      {
+       "text": "circulation,",
+       "at": 4.959
+      },
+      {
+       "text": "to",
+       "at": 5.479
+      },
+      {
+       "text": "be",
+       "at": 5.879
+      },
+      {
+       "text": "presented",
+       "at": 5.979
+      },
+      {
+       "text": "again.",
+       "at": 6.379
+      }
+     ],
+     "zone": "center",
+     "out": 8.1
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-note1890-crop",
+   "asset": {
+    "file": "photo-note1890-crop.jpg"
+   },
+   "credit": "National Numismatic Collection \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_16",
+   "start": 112.83333333333333,
+   "end": 117.26666666666667,
+   "duration_s": 4.433,
+   "narration": {
+    "cue_ids": [
+     "E11_022",
+     "E11_023"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Follow one note. A holder presents it at the Treasury and walks out with gold.",
+     "words": [
+      {
+       "text": "Follow",
+       "at": 0.0
+      },
+      {
+       "text": "one",
+       "at": 0.259
+      },
+      {
+       "text": "note.",
+       "at": 0.479
+      },
+      {
+       "text": "A",
+       "at": 1.36
+      },
+      {
+       "text": "holder",
+       "at": 1.459
+      },
+      {
+       "text": "presents",
+       "at": 1.639
+      },
+      {
+       "text": "it",
+       "at": 1.999
+      },
+      {
+       "text": "at",
+       "at": 2.139
+      },
+      {
+       "text": "the",
+       "at": 2.199
+      },
+      {
+       "text": "Treasury",
+       "at": 2.319
+      },
+      {
+       "text": "and",
+       "at": 2.559
+      },
+      {
+       "text": "walks",
+       "at": 2.859
+      },
+      {
+       "text": "out",
+       "at": 3.119
+      },
+      {
+       "text": "with",
+       "at": 3.259
+      },
+      {
+       "text": "gold.",
+       "at": 3.399
+      }
+     ],
+     "zone": "center",
+     "out": 4.433
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-double-eagle-crop",
+   "asset": {
+    "file": "photo-double-eagle-crop.jpg"
+   },
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_17",
+   "start": 117.26666666666667,
+   "end": 127.1,
+   "duration_s": 9.833,
+   "narration": {
+    "cue_ids": [
+     "E11_024",
+     "E11_025"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The gold is hoarded, or shipped abroad. The note itself is not canceled; it returns to circulation, and in time is presented again.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.006
+      },
+      {
+       "text": "gold",
+       "at": 0.106
+      },
+      {
+       "text": "is",
+       "at": 0.266
+      },
+      {
+       "text": "hoarded,",
+       "at": 0.386
+      },
+      {
+       "text": "or",
+       "at": 0.726
+      },
+      {
+       "text": "shipped",
+       "at": 1.146
+      },
+      {
+       "text": "abroad.",
+       "at": 1.406
+      },
+      {
+       "text": "The",
+       "at": 2.506
+      },
+      {
+       "text": "note",
+       "at": 2.626
+      },
+      {
+       "text": "itself",
+       "at": 2.846
+      },
+      {
+       "text": "is",
+       "at": 3.386
+      },
+      {
+       "text": "not",
+       "at": 3.706
+      },
+      {
+       "text": "canceled;",
+       "at": 3.946
+      },
+      {
+       "text": "it",
+       "at": 4.986
+      },
+      {
+       "text": "returns",
+       "at": 5.106
+      },
+      {
+       "text": "to",
+       "at": 5.526
+      },
+      {
+       "text": "circulation,",
+       "at": 5.706
+      },
+      {
+       "text": "and",
+       "at": 6.126
+      },
+      {
+       "text": "in",
+       "at": 6.906
+      },
+      {
+       "text": "time",
+       "at": 7.106
+      },
+      {
+       "text": "is",
+       "at": 7.766
+      },
+      {
+       "text": "presented",
+       "at": 7.926
+      },
+      {
+       "text": "again.",
+       "at": 8.286
+      }
+     ],
+     "zone": "center",
+     "out": 9.833
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-double-eagle",
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "Biblioth\u00e8que nationale de France \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_18",
+   "start": 127.1,
+   "end": 130.76666666666668,
+   "duration_s": 3.667,
+   "narration": {
+    "cue_id": "E11_026"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The cycle had a name: the endless chain.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.063
+      },
+      {
+       "text": "cycle",
+       "at": 0.063
+      },
+      {
+       "text": "had",
+       "at": 0.393
+      },
+      {
+       "text": "a",
+       "at": 0.753
+      },
+      {
+       "text": "name:",
+       "at": 0.933
+      },
+      {
+       "text": "the",
+       "at": 1.793
+      },
+      {
+       "text": "endless",
+       "at": 1.913
+      },
+      {
+       "text": "chain.",
+       "at": 2.273
+      }
+     ],
+     "zone": "center",
+     "out": 3.667
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-redemption-crop",
+   "asset": {
+    "file": "doc-ar1895-redemption-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_19",
+   "start": 130.76666666666668,
+   "end": 135.9,
+   "duration_s": 5.133,
+   "narration": {
+    "cue_id": "E11_027"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A bond sale could refill the pile, but it retired none of the claims on it.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "bond",
+       "at": 0.226
+      },
+      {
+       "text": "sale",
+       "at": 0.506
+      },
+      {
+       "text": "could",
+       "at": 0.706
+      },
+      {
+       "text": "refill",
+       "at": 0.926
+      },
+      {
+       "text": "the",
+       "at": 1.226
+      },
+      {
+       "text": "pile,",
+       "at": 1.406
+      },
+      {
+       "text": "but",
+       "at": 1.666
+      },
+      {
+       "text": "it",
+       "at": 2.306
+      },
+      {
+       "text": "retired",
+       "at": 2.406
+      },
+      {
+       "text": "none",
+       "at": 2.806
+      },
+      {
+       "text": "of",
+       "at": 3.126
+      },
+      {
+       "text": "the",
+       "at": 3.266
+      },
+      {
+       "text": "claims",
+       "at": 3.366
+      },
+      {
+       "text": "on",
+       "at": 3.686
+      },
+      {
+       "text": "it.",
+       "at": 3.886
+      }
+     ],
+     "zone": "center",
+     "out": 5.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text3",
+   "asset": {
+    "file": "doc-ar1895-text3.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_20",
+   "start": 135.9,
+   "end": 145.73333333333332,
+   "duration_s": 9.833,
+   "narration": {
+    "cue_id": "E11_028"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "MAINTAINED",
+       "value": 100,
+       "valueText": "$100M"
+      },
+      {
+       "label": "JUL 1 1894",
+       "value": 64.9,
+       "valueText": "$64.9M"
+      }
+     ],
+     "reveal": [
+      0.4,
+      7.375
+     ],
+     "out": 9.833
+    },
+    "source": "U.S. TREASURY ANNUAL REPORTS",
+    "title": {
+     "text": "THE GOLD RESERVE",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.833
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-gold-crop3",
+   "asset": {
+    "file": "doc-ar1895-gold-crop3.png"
+   }
+  },
+  {
+   "shot_id": "E11_21",
+   "start": 145.73333333333332,
+   "end": 159.3,
+   "duration_s": 13.567,
+   "narration": {
+    "cue_ids": [
+     "E11_029",
+     "E11_030"
+    ]
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "FIRST \u00b7 1894",
+       "value": 58.6,
+       "valueText": "$58.6M"
+      },
+      {
+       "label": "SECOND \u00b7 1894",
+       "value": 58.5,
+       "valueText": "$58.5M"
+      }
+     ],
+     "reveal": [
+      0.4,
+      9.497
+     ],
+     "out": 13.567
+    },
+    "source": "U.S. TREASURY ANNUAL REPORTS",
+    "title": {
+     "text": "THE PUBLIC ROUTE \u2014 TWICE IN 1894",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 13.567
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text-crop2",
+   "asset": {
+    "file": "doc-ar1895-text-crop2.png"
+   }
+  },
+  {
+   "shot_id": "E11_22",
+   "start": 159.3,
+   "end": 164.63333333333333,
+   "duration_s": 5.333,
+   "narration": {
+    "cue_id": "E11_031"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$31,900,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.126,
+       "value": 0
+      },
+      {
+       "at": 3.666,
+       "value": 31900000
+      }
+     ],
+     "out": 5.333
+    },
+    "label": {
+     "text": "WITHDRAWN IN DECEMBER 1894",
+     "reveal": [
+      1.126,
+      1.8259999999999998
+     ],
+     "out": 5.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text",
+   "asset": {
+    "file": "doc-ar1895-text.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_23",
+   "start": 164.63333333333333,
+   "end": 170.06666666666666,
+   "duration_s": 5.433,
+   "narration": {
+    "cue_id": "E11_032"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$45,100,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.337,
+       "value": 0
+      },
+      {
+       "at": 3.572,
+       "value": 45100000
+      }
+     ],
+     "out": 5.433
+    },
+    "label": {
+     "text": "WITHDRAWN IN JANUARY 1895",
+     "reveal": [
+      1.337,
+      2.037
+     ],
+     "out": 5.433
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-bldg-crop",
+   "asset": {
+    "file": "photo-treasury-bldg-crop.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_24",
+   "start": 170.06666666666666,
+   "end": 178.5,
+   "duration_s": 8.433,
+   "narration": {
+    "cue_id": "E11_033"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On January 28, Cleveland told Congress that more than one hundred seventy-two million dollars in gold had been drawn out over the preceding year.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.049
+      },
+      {
+       "text": "January",
+       "at": 0.079
+      },
+      {
+       "text": "28,",
+       "at": 0.419
+      },
+      {
+       "text": "Cleveland",
+       "at": 1.319
+      },
+      {
+       "text": "told",
+       "at": 1.659
+      },
+      {
+       "text": "Congress",
+       "at": 1.979
+      },
+      {
+       "text": "that",
+       "at": 2.319
+      },
+      {
+       "text": "more",
+       "at": 2.559
+      },
+      {
+       "text": "than",
+       "at": 2.739
+      },
+      {
+       "text": "one",
+       "at": 3.429
+      },
+      {
+       "text": "hundred",
+       "at": 3.429
+      },
+      {
+       "text": "seventy-two",
+       "at": 4.029
+      },
+      {
+       "text": "million",
+       "at": 4.119
+      },
+      {
+       "text": "dollars",
+       "at": 4.409
+      },
+      {
+       "text": "in",
+       "at": 4.499
+      },
+      {
+       "text": "gold",
+       "at": 4.939
+      },
+      {
+       "text": "had",
+       "at": 5.219
+      },
+      {
+       "text": "been",
+       "at": 5.419
+      },
+      {
+       "text": "drawn",
+       "at": 5.539
+      },
+      {
+       "text": "out",
+       "at": 5.759
+      },
+      {
+       "text": "over",
+       "at": 5.999
+      },
+      {
+       "text": "the",
+       "at": 6.259
+      },
+      {
+       "text": "preceding",
+       "at": 6.359
+      },
+      {
+       "text": "year.",
+       "at": 6.699
+      }
+     ],
+     "zone": "center",
+     "out": 8.433
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-cleveland-alt",
+   "asset": {
+    "file": "photo-cleveland-alt.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_25",
+   "start": 178.5,
+   "end": 184.8,
+   "duration_s": 6.3,
+   "narration": {
+    "cue_id": "E11_034"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That day he asked Congress for authority to sell bonds payable in gold, and to retire the notes that kept coming back.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.006
+      },
+      {
+       "text": "day",
+       "at": 0.106
+      },
+      {
+       "text": "he",
+       "at": 0.386
+      },
+      {
+       "text": "asked",
+       "at": 0.466
+      },
+      {
+       "text": "Congress",
+       "at": 0.746
+      },
+      {
+       "text": "for",
+       "at": 1.086
+      },
+      {
+       "text": "authority",
+       "at": 1.266
+      },
+      {
+       "text": "to",
+       "at": 1.586
+      },
+      {
+       "text": "sell",
+       "at": 1.766
+      },
+      {
+       "text": "bonds",
+       "at": 1.966
+      },
+      {
+       "text": "payable",
+       "at": 2.426
+      },
+      {
+       "text": "in",
+       "at": 2.806
+      },
+      {
+       "text": "gold,",
+       "at": 2.906
+      },
+      {
+       "text": "and",
+       "at": 3.186
+      },
+      {
+       "text": "to",
+       "at": 3.706
+      },
+      {
+       "text": "retire",
+       "at": 3.906
+      },
+      {
+       "text": "the",
+       "at": 4.226
+      },
+      {
+       "text": "notes",
+       "at": 4.366
+      },
+      {
+       "text": "that",
+       "at": 4.546
+      },
+      {
+       "text": "kept",
+       "at": 4.706
+      },
+      {
+       "text": "coming",
+       "at": 4.946
+      },
+      {
+       "text": "back.",
+       "at": 5.166
+      }
+     ],
+     "zone": "center",
+     "out": 6.3
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-cleveland-crop",
+   "asset": {
+    "file": "photo-cleveland-crop.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_26",
+   "start": 184.8,
+   "end": 196.8,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_ids": [
+     "E11_035",
+     "E11_036"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Congress would not give it. Note what the chain did to every rescue: gold a bond sale brought in on Monday could be claimed again by Friday, the same notes back at the window.",
+     "words": [
+      {
+       "text": "Congress",
+       "at": 0.0
+      },
+      {
+       "text": "would",
+       "at": 0.306
+      },
+      {
+       "text": "not",
+       "at": 0.546
+      },
+      {
+       "text": "give",
+       "at": 0.726
+      },
+      {
+       "text": "it.",
+       "at": 0.906
+      },
+      {
+       "text": "Note",
+       "at": 2.106
+      },
+      {
+       "text": "what",
+       "at": 2.286
+      },
+      {
+       "text": "the",
+       "at": 2.586
+      },
+      {
+       "text": "chain",
+       "at": 2.766
+      },
+      {
+       "text": "did",
+       "at": 3.066
+      },
+      {
+       "text": "to",
+       "at": 3.366
+      },
+      {
+       "text": "every",
+       "at": 3.526
+      },
+      {
+       "text": "rescue:",
+       "at": 3.806
+      },
+      {
+       "text": "gold",
+       "at": 5.326
+      },
+      {
+       "text": "a",
+       "at": 5.606
+      },
+      {
+       "text": "bond",
+       "at": 5.846
+      },
+      {
+       "text": "sale",
+       "at": 6.146
+      },
+      {
+       "text": "brought",
+       "at": 6.346
+      },
+      {
+       "text": "in",
+       "at": 6.586
+      },
+      {
+       "text": "on",
+       "at": 6.786
+      },
+      {
+       "text": "Monday",
+       "at": 6.906
+      },
+      {
+       "text": "could",
+       "at": 7.206
+      },
+      {
+       "text": "be",
+       "at": 7.666
+      },
+      {
+       "text": "claimed",
+       "at": 7.806
+      },
+      {
+       "text": "again",
+       "at": 8.086
+      },
+      {
+       "text": "by",
+       "at": 8.566
+      },
+      {
+       "text": "Friday,",
+       "at": 8.686
+      },
+      {
+       "text": "the",
+       "at": 9.646
+      },
+      {
+       "text": "same",
+       "at": 9.826
+      },
+      {
+       "text": "notes",
+       "at": 10.026
+      },
+      {
+       "text": "back",
+       "at": 10.326
+      },
+      {
+       "text": "at",
+       "at": 10.706
+      },
+      {
+       "text": "the",
+       "at": 10.806
+      },
+      {
+       "text": "window.",
+       "at": 10.886
+      }
+     ],
+     "zone": "center",
+     "out": 12.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-contract-3",
+   "asset": {
+    "file": "doc-contract-3.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_27",
+   "start": 196.8,
+   "end": 203.8,
+   "duration_s": 7.0,
+   "narration": {
+    "cue_id": "E11_037"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Fear did the rest: any holder who doubted the government could keep paying gold had every reason to take his gold now.",
+     "words": [
+      {
+       "text": "Fear",
+       "at": 0.006
+      },
+      {
+       "text": "did",
+       "at": 0.266
+      },
+      {
+       "text": "the",
+       "at": 0.486
+      },
+      {
+       "text": "rest:",
+       "at": 0.626
+      },
+      {
+       "text": "any",
+       "at": 1.546
+      },
+      {
+       "text": "holder",
+       "at": 1.746
+      },
+      {
+       "text": "who",
+       "at": 2.006
+      },
+      {
+       "text": "doubted",
+       "at": 2.146
+      },
+      {
+       "text": "the",
+       "at": 2.566
+      },
+      {
+       "text": "government",
+       "at": 2.586
+      },
+      {
+       "text": "could",
+       "at": 2.886
+      },
+      {
+       "text": "keep",
+       "at": 3.146
+      },
+      {
+       "text": "paying",
+       "at": 3.386
+      },
+      {
+       "text": "gold",
+       "at": 3.686
+      },
+      {
+       "text": "had",
+       "at": 4.026
+      },
+      {
+       "text": "every",
+       "at": 4.386
+      },
+      {
+       "text": "reason",
+       "at": 4.726
+      },
+      {
+       "text": "to",
+       "at": 5.026
+      },
+      {
+       "text": "take",
+       "at": 5.186
+      },
+      {
+       "text": "his",
+       "at": 5.386
+      },
+      {
+       "text": "gold",
+       "at": 5.486
+      },
+      {
+       "text": "now.",
+       "at": 5.686
+      }
+     ],
+     "zone": "center",
+     "out": 7.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-1-crop",
+   "asset": {
+    "file": "doc-tribune-1-crop.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_28",
+   "start": 203.8,
+   "end": 216.13333333333333,
+   "duration_s": 12.333,
+   "narration": {
+    "cue_ids": [
+     "E11_038",
+     "E11_039"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Only the Treasury needed the chain to stop \u2014 and it was the one party that could not stop it alone. Three years earlier, a senator had already explained, on the record, why this machine would run the pile dry.",
+     "words": [
+      {
+       "text": "Only",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.206
+      },
+      {
+       "text": "Treasury",
+       "at": 0.446
+      },
+      {
+       "text": "needed",
+       "at": 0.746
+      },
+      {
+       "text": "the",
+       "at": 1.046
+      },
+      {
+       "text": "chain",
+       "at": 1.206
+      },
+      {
+       "text": "to",
+       "at": 1.366
+      },
+      {
+       "text": "stop",
+       "at": 1.526
+      },
+      {
+       "text": "\u2014",
+       "at": 1.526
+      },
+      {
+       "text": "and",
+       "at": 1.826
+      },
+      {
+       "text": "it",
+       "at": 2.386
+      },
+      {
+       "text": "was",
+       "at": 2.486
+      },
+      {
+       "text": "the",
+       "at": 2.566
+      },
+      {
+       "text": "one",
+       "at": 2.726
+      },
+      {
+       "text": "party",
+       "at": 2.866
+      },
+      {
+       "text": "that",
+       "at": 3.206
+      },
+      {
+       "text": "could",
+       "at": 3.406
+      },
+      {
+       "text": "not",
+       "at": 3.586
+      },
+      {
+       "text": "stop",
+       "at": 3.746
+      },
+      {
+       "text": "it",
+       "at": 4.026
+      },
+      {
+       "text": "alone.",
+       "at": 4.186
+      },
+      {
+       "text": "Three",
+       "at": 5.426
+      },
+      {
+       "text": "years",
+       "at": 5.586
+      },
+      {
+       "text": "earlier,",
+       "at": 5.806
+      },
+      {
+       "text": "a",
+       "at": 6.166
+      },
+      {
+       "text": "senator",
+       "at": 6.646
+      },
+      {
+       "text": "had",
+       "at": 6.786
+      },
+      {
+       "text": "already",
+       "at": 6.986
+      },
+      {
+       "text": "explained,",
+       "at": 7.346
+      },
+      {
+       "text": "on",
+       "at": 7.946
+      },
+      {
+       "text": "the",
+       "at": 8.506
+      },
+      {
+       "text": "record,",
+       "at": 8.646
+      },
+      {
+       "text": "why",
+       "at": 8.966
+      },
+      {
+       "text": "this",
+       "at": 9.026
+      },
+      {
+       "text": "machine",
+       "at": 9.726
+      },
+      {
+       "text": "would",
+       "at": 10.166
+      },
+      {
+       "text": "run",
+       "at": 10.446
+      },
+      {
+       "text": "the",
+       "at": 10.686
+      },
+      {
+       "text": "pile",
+       "at": 10.826
+      },
+      {
+       "text": "dry.",
+       "at": 11.066
+      }
+     ],
+     "zone": "center",
+     "out": 12.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-stone",
+   "asset": {
+    "file": "doc-stone.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_29",
+   "start": 216.13333333333333,
+   "end": 222.83333333333334,
+   "duration_s": 6.7,
+   "narration": {
+    "cue_id": "E11_040"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WILLIAM M. STEWART",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 6.7,
+     "subline": "SENATOR FROM NEVADA"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-stewart",
+   "asset": {
+    "file": "photo-stewart.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_30",
+   "start": 222.83333333333334,
+   "end": 229.4,
+   "duration_s": 6.567,
+   "narration": {
+    "cue_id": "E11_040"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 2.6705,
+    "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
+   },
+   "asset_id": "doc-stone-passage",
+   "asset": {
+    "file": "doc-stone-passage.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_31",
+   "start": 229.4,
+   "end": 231.36666666666667,
+   "duration_s": 1.967,
+   "narration": {
+    "cue_id": "E11_041"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-085",
+   "asset": {
+    "file": "doc-book-085.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_32",
+   "start": 231.36666666666667,
+   "end": 243.76666666666668,
+   "duration_s": 12.4,
+   "narration": {
+    "cue_id": "E11_042"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In August 1893, after the panic had begun, Representative Charles W. Stone of Pennsylvania read Stewart's words into a House speech: the warning, reprinted, while the reserve it described was already bleeding.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "August",
+       "at": 0.532
+      },
+      {
+       "text": "1893,",
+       "at": 0.892
+      },
+      {
+       "text": "after",
+       "at": 1.912
+      },
+      {
+       "text": "the",
+       "at": 2.232
+      },
+      {
+       "text": "panic",
+       "at": 2.332
+      },
+      {
+       "text": "had",
+       "at": 2.612
+      },
+      {
+       "text": "begun,",
+       "at": 2.772
+      },
+      {
+       "text": "Representative",
+       "at": 4.112
+      },
+      {
+       "text": "Charles",
+       "at": 4.172
+      },
+      {
+       "text": "W.",
+       "at": 4.572
+      },
+      {
+       "text": "Stone",
+       "at": 4.812
+      },
+      {
+       "text": "of",
+       "at": 5.132
+      },
+      {
+       "text": "Pennsylvania",
+       "at": 5.252
+      },
+      {
+       "text": "read",
+       "at": 5.812
+      },
+      {
+       "text": "Stewart's",
+       "at": 6.192
+      },
+      {
+       "text": "words",
+       "at": 6.532
+      },
+      {
+       "text": "into",
+       "at": 6.832
+      },
+      {
+       "text": "a",
+       "at": 7.052
+      },
+      {
+       "text": "House",
+       "at": 7.192
+      },
+      {
+       "text": "speech:",
+       "at": 7.352
+      },
+      {
+       "text": "the",
+       "at": 7.912
+      },
+      {
+       "text": "warning,",
+       "at": 8.492
+      },
+      {
+       "text": "reprinted,",
+       "at": 8.832
+      },
+      {
+       "text": "while",
+       "at": 9.752
+      },
+      {
+       "text": "the",
+       "at": 10.092
+      },
+      {
+       "text": "reserve",
+       "at": 10.212
+      },
+      {
+       "text": "it",
+       "at": 10.452
+      },
+      {
+       "text": "described",
+       "at": 10.532
+      },
+      {
+       "text": "was",
+       "at": 11.012
+      },
+      {
+       "text": "already",
+       "at": 11.272
+      },
+      {
+       "text": "bleeding.",
+       "at": 11.632
+      }
+     ],
+     "zone": "center",
+     "out": 12.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-stone-text",
+   "asset": {
+    "file": "doc-stone-text.png"
+   },
+   "credit": "Congressional Record, August 23, 1893 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_33",
+   "start": 243.76666666666668,
+   "end": 254.53333333333333,
+   "duration_s": 10.767,
+   "narration": {
+    "cue_ids": [
+     "E11_043",
+     "E11_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Let the record be precise: the warning was spoken, in time, and in print. No record proves that anyone in power heard it and shrugged.",
+     "words": [
+      {
+       "text": "Let",
+       "at": 0.012
+      },
+      {
+       "text": "the",
+       "at": 0.512
+      },
+      {
+       "text": "record",
+       "at": 0.732
+      },
+      {
+       "text": "be",
+       "at": 1.072
+      },
+      {
+       "text": "precise:",
+       "at": 1.572
+      },
+      {
+       "text": "the",
+       "at": 3.332
+      },
+      {
+       "text": "warning",
+       "at": 3.372
+      },
+      {
+       "text": "was",
+       "at": 3.612
+      },
+      {
+       "text": "spoken,",
+       "at": 3.852
+      },
+      {
+       "text": "in",
+       "at": 4.232
+      },
+      {
+       "text": "time,",
+       "at": 4.672
+      },
+      {
+       "text": "and",
+       "at": 5.072
+      },
+      {
+       "text": "in",
+       "at": 5.392
+      },
+      {
+       "text": "print.",
+       "at": 5.592
+      },
+      {
+       "text": "No",
+       "at": 6.712
+      },
+      {
+       "text": "record",
+       "at": 6.852
+      },
+      {
+       "text": "proves",
+       "at": 7.172
+      },
+      {
+       "text": "that",
+       "at": 7.472
+      },
+      {
+       "text": "anyone",
+       "at": 7.672
+      },
+      {
+       "text": "in",
+       "at": 8.032
+      },
+      {
+       "text": "power",
+       "at": 8.272
+      },
+      {
+       "text": "heard",
+       "at": 8.552
+      },
+      {
+       "text": "it",
+       "at": 8.892
+      },
+      {
+       "text": "and",
+       "at": 9.092
+      },
+      {
+       "text": "shrugged.",
+       "at": 9.312
+      }
+     ],
+     "zone": "center",
+     "out": 10.767
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-063",
+   "asset": {
+    "file": "doc-book-063.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_34",
+   "start": 254.53333333333333,
+   "end": 265.6666666666667,
+   "duration_s": 11.133,
+   "narration": {
+    "cue_ids": [
+     "E11_045",
+     "E11_046",
+     "E11_047"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold. The silver purchases were stopped in 1893. The notes already issued were not.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "Stewart's",
+       "at": 0.185
+      },
+      {
+       "text": "remedy",
+       "at": 0.525
+      },
+      {
+       "text": "was",
+       "at": 0.765
+      },
+      {
+       "text": "the",
+       "at": 1.005
+      },
+      {
+       "text": "opposite",
+       "at": 1.145
+      },
+      {
+       "text": "of",
+       "at": 1.605
+      },
+      {
+       "text": "Cleveland's:",
+       "at": 1.845
+      },
+      {
+       "text": "more",
+       "at": 2.825
+      },
+      {
+       "text": "silver,",
+       "at": 3.025
+      },
+      {
+       "text": "not",
+       "at": 3.845
+      },
+      {
+       "text": "defended",
+       "at": 4.025
+      },
+      {
+       "text": "gold.",
+       "at": 4.385
+      },
+      {
+       "text": "The",
+       "at": 5.645
+      },
+      {
+       "text": "silver",
+       "at": 5.805
+      },
+      {
+       "text": "purchases",
+       "at": 6.025
+      },
+      {
+       "text": "were",
+       "at": 6.385
+      },
+      {
+       "text": "stopped",
+       "at": 6.625
+      },
+      {
+       "text": "in",
+       "at": 6.965
+      },
+      {
+       "text": "1893.",
+       "at": 7.105
+      },
+      {
+       "text": "The",
+       "at": 8.485
+      },
+      {
+       "text": "notes",
+       "at": 8.585
+      },
+      {
+       "text": "already",
+       "at": 8.785
+      },
+      {
+       "text": "issued",
+       "at": 9.085
+      },
+      {
+       "text": "were",
+       "at": 9.525
+      },
+      {
+       "text": "not.",
+       "at": 9.825
+      }
+     ],
+     "zone": "center",
+     "out": 11.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-stewart-crop",
+   "asset": {
+    "file": "photo-stewart-crop.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_35",
+   "start": 265.6666666666667,
+   "end": 270.6,
+   "duration_s": 4.933,
+   "narration": {
+    "cue_id": "E11_048"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every one of them remained a claim on the same shrinking pile of gold.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.012
+      },
+      {
+       "text": "one",
+       "at": 0.272
+      },
+      {
+       "text": "of",
+       "at": 0.352
+      },
+      {
+       "text": "them",
+       "at": 0.492
+      },
+      {
+       "text": "remained",
+       "at": 0.632
+      },
+      {
+       "text": "a",
+       "at": 0.972
+      },
+      {
+       "text": "claim",
+       "at": 1.212
+      },
+      {
+       "text": "on",
+       "at": 1.412
+      },
+      {
+       "text": "the",
+       "at": 1.712
+      },
+      {
+       "text": "same",
+       "at": 1.832
+      },
+      {
+       "text": "shrinking",
+       "at": 2.172
+      },
+      {
+       "text": "pile",
+       "at": 2.612
+      },
+      {
+       "text": "of",
+       "at": 3.012
+      },
+      {
+       "text": "gold.",
+       "at": 3.232
+      }
+     ],
+     "zone": "center",
+     "out": 4.933
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text-crop",
+   "asset": {
+    "file": "doc-ar1895-text-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_36",
+   "start": 270.6,
+   "end": 280.6666666666667,
+   "duration_s": 10.067,
+   "narration": {
+    "cue_ids": [
+     "E11_049",
+     "E11_050"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$41,340,181",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 3.858,
+       "value": 41340181
+      }
+     ],
+     "out": 10.067
+    },
+    "label": {
+     "text": "THE GOLD RESERVE \u00b7 FEBRUARY 8, 1895",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 10.067
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-gold-crop2",
+   "asset": {
+    "file": "doc-ar1895-gold-crop2.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_37",
+   "start": 280.6666666666667,
+   "end": 287.93333333333334,
+   "duration_s": 7.267,
+   "narration": {
+    "cue_id": "E11_051"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE CONTRACT \u00b7 FEBRUARY 8, 1895",
+     "reveal": [
+      3.917,
+      4.717
+     ],
+     "out": 7.267
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.6179,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-contract-1",
+   "asset": {
+    "file": "doc-contract-1.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_38",
+   "start": 287.93333333333334,
+   "end": 293.3666666666667,
+   "duration_s": 5.433,
+   "narration": {
+    "cue_id": "E11_051"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "AUGUST BELMONT & CO.",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 5.433,
+     "subline": "FOR N. M. ROTHSCHILD & SONS \u00b7 LONDON"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    }
+   },
+   "asset_id": "photo-belmont",
+   "asset": {
+    "file": "photo-belmont.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_39",
+   "start": 293.3666666666667,
+   "end": 297.7,
+   "duration_s": 4.333,
+   "narration": {
+    "cue_id": "E11_051"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "J. P. MORGAN & CO.",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 4.333,
+     "subline": "FOR J. S. MORGAN & CO. \u00b7 LONDON"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-morgan",
+   "asset": {
+    "file": "photo-morgan.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_40",
+   "start": 297.7,
+   "end": 304.2,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_id": "E11_052"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "3.5 M OZ",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.871,
+       "value": 0
+      },
+      {
+       "at": 3.271,
+       "value": 3.5
+      }
+     ],
+     "out": 6.5
+    },
+    "label": {
+     "text": "STANDARD GOLD COIN",
+     "reveal": [
+      0.871,
+      1.571
+     ],
+     "out": 6.5
+    },
+    "kicker": "THE TERMS",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-prosp1",
+   "asset": {
+    "file": "doc-book-prosp1.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_41",
+   "start": 304.2,
+   "end": 311.6333333333333,
+   "duration_s": 7.433,
+   "narration": {
+    "cue_id": "E11_053"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.3687,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-contract-1-crop",
+   "asset": {
+    "file": "doc-contract-1-crop.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_42",
+   "start": 311.6333333333333,
+   "end": 319.1333333333333,
+   "duration_s": 7.5,
+   "narration": {
+    "cue_id": "E11_054"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "THE FIFTH CLAUSE \u00b7 THE INFLUENCE PROMISE",
+     "reveal": [
+      3.75,
+      4.55
+     ],
+     "out": 7.5
+    },
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 2.9223,
+    "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
+   },
+   "asset_id": "doc-contract-2-fifth",
+   "asset": {
+    "file": "doc-contract-2-fifth.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_43",
+   "start": 319.1333333333333,
+   "end": 328.46666666666664,
+   "duration_s": 9.333,
+   "narration": {
+    "cue_ids": [
+     "E11_055",
+     "E11_056"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Congress was given ten days to substitute bonds payable specifically in gold, at three percent, which the syndicate would take at par. Congress let the ten days pass.",
+     "words": [
+      {
+       "text": "Congress",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.278
+      },
+      {
+       "text": "given",
+       "at": 0.458
+      },
+      {
+       "text": "ten",
+       "at": 0.698
+      },
+      {
+       "text": "days",
+       "at": 0.938
+      },
+      {
+       "text": "to",
+       "at": 1.158
+      },
+      {
+       "text": "substitute",
+       "at": 1.378
+      },
+      {
+       "text": "bonds",
+       "at": 1.898
+      },
+      {
+       "text": "payable",
+       "at": 2.198
+      },
+      {
+       "text": "specifically",
+       "at": 2.518
+      },
+      {
+       "text": "in",
+       "at": 3.138
+      },
+      {
+       "text": "gold,",
+       "at": 3.378
+      },
+      {
+       "text": "at",
+       "at": 3.658
+      },
+      {
+       "text": "three",
+       "at": 3.958
+      },
+      {
+       "text": "percent,",
+       "at": 3.958
+      },
+      {
+       "text": "which",
+       "at": 4.538
+      },
+      {
+       "text": "the",
+       "at": 5.258
+      },
+      {
+       "text": "syndicate",
+       "at": 5.438
+      },
+      {
+       "text": "would",
+       "at": 5.778
+      },
+      {
+       "text": "take",
+       "at": 6.098
+      },
+      {
+       "text": "at",
+       "at": 6.298
+      },
+      {
+       "text": "par.",
+       "at": 6.458
+      },
+      {
+       "text": "Congress",
+       "at": 7.338
+      },
+      {
+       "text": "let",
+       "at": 7.618
+      },
+      {
+       "text": "the",
+       "at": 7.818
+      },
+      {
+       "text": "ten",
+       "at": 7.958
+      },
+      {
+       "text": "days",
+       "at": 8.098
+      },
+      {
+       "text": "pass.",
+       "at": 8.258
+      }
+     ],
+     "zone": "center",
+     "out": 9.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-contract-2-crop",
+   "asset": {
+    "file": "doc-contract-2-crop.png"
+   },
+   "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_44",
+   "start": 328.46666666666664,
+   "end": 336.8,
+   "duration_s": 8.333,
+   "narration": {
+    "cue_id": "E11_057"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$62,315,400",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.545,
+       "value": 0
+      },
+      {
+       "at": 4.365,
+       "value": 62315400
+      }
+     ],
+     "out": 8.333
+    },
+    "label": {
+     "text": "PAID IN FOUR PERCENT BONDS",
+     "reveal": [
+      1.545,
+      2.245
+     ],
+     "out": 8.333
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-prosp2",
+   "asset": {
+    "file": "doc-book-prosp2.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_45",
+   "start": 336.8,
+   "end": 345.5,
+   "duration_s": 8.7,
+   "narration": {
+    "cue_id": "E11_058"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$65,116,244",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.991,
+       "value": 0
+      },
+      {
+       "at": 5.841,
+       "value": 65116244
+      }
+     ],
+     "out": 8.7
+    },
+    "label": {
+     "text": "OF GOLD CAME IN \u00b7 AND 62 CENTS",
+     "reveal": [
+      0.991,
+      1.6909999999999998
+     ],
+     "out": 8.7
+    },
+    "kicker": "COIN AND BULLION",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-055",
+   "asset": {
+    "file": "doc-book-055.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_46",
+   "start": 345.5,
+   "end": 355.73333333333335,
+   "duration_s": 10.233,
+   "narration": {
+    "cue_ids": [
+     "E11_059",
+     "E11_060"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The gold ran two million, eight hundred thousand dollars past the bonds' face \u2014 a premium the syndicate paid the Treasury for them. The last contract deposit landed on June 24.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "gold",
+       "at": 0.131
+      },
+      {
+       "text": "ran",
+       "at": 0.311
+      },
+      {
+       "text": "two",
+       "at": 1.161
+      },
+      {
+       "text": "million,",
+       "at": 1.161
+      },
+      {
+       "text": "eight",
+       "at": 1.161
+      },
+      {
+       "text": "hundred",
+       "at": 1.161
+      },
+      {
+       "text": "thousand",
+       "at": 1.161
+      },
+      {
+       "text": "dollars",
+       "at": 1.921
+      },
+      {
+       "text": "past",
+       "at": 2.011
+      },
+      {
+       "text": "the",
+       "at": 2.711
+      },
+      {
+       "text": "bonds'",
+       "at": 2.891
+      },
+      {
+       "text": "face",
+       "at": 3.211
+      },
+      {
+       "text": "\u2014",
+       "at": 3.211
+      },
+      {
+       "text": "a",
+       "at": 3.991
+      },
+      {
+       "text": "premium",
+       "at": 4.091
+      },
+      {
+       "text": "the",
+       "at": 4.451
+      },
+      {
+       "text": "syndicate",
+       "at": 4.791
+      },
+      {
+       "text": "paid",
+       "at": 4.991
+      },
+      {
+       "text": "the",
+       "at": 5.291
+      },
+      {
+       "text": "Treasury",
+       "at": 5.451
+      },
+      {
+       "text": "for",
+       "at": 5.711
+      },
+      {
+       "text": "them.",
+       "at": 5.991
+      },
+      {
+       "text": "The",
+       "at": 7.231
+      },
+      {
+       "text": "last",
+       "at": 7.271
+      },
+      {
+       "text": "contract",
+       "at": 7.651
+      },
+      {
+       "text": "deposit",
+       "at": 8.251
+      },
+      {
+       "text": "landed",
+       "at": 8.711
+      },
+      {
+       "text": "on",
+       "at": 9.071
+      },
+      {
+       "text": "June",
+       "at": 9.251
+      },
+      {
+       "text": "24.",
+       "at": 9.611
+      }
+     ],
+     "zone": "center",
+     "out": 10.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-057",
+   "asset": {
+    "file": "doc-book-057.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_47",
+   "start": 355.73333333333335,
+   "end": 371.26666666666665,
+   "duration_s": 15.533,
+   "narration": {
+    "cue_ids": [
+     "E11_061",
+     "E11_062",
+     "E11_063"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$107,571,230",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.928,
+       "value": 0
+      },
+      {
+       "at": 7.638,
+       "value": 107571230
+      }
+     ],
+     "out": 15.533
+    },
+    "label": {
+     "text": "THE RESERVE RESTORED",
+     "reveal": [
+      3.928,
+      4.628
+     ],
+     "out": 15.533
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-087",
+   "asset": {
+    "file": "doc-book-087.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_48",
+   "start": 371.26666666666665,
+   "end": 375.1,
+   "duration_s": 3.833,
+   "narration": {
+    "cue_id": "E11_064"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1,
+     "y0": 0.1,
+     "x1": 0.9,
+     "y1": 0.9
+    },
+    "docAspect": 0.9157,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-058",
+   "asset": {
+    "file": "doc-book-058.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_49",
+   "start": 375.1,
+   "end": 384.3,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_ids": [
+     "E11_065",
+     "E11_066"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$31,157,700",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.788,
+       "value": 31157700
+      }
+     ],
+     "out": 9.2
+    },
+    "label": {
+     "text": "SUBSCRIBED BY THE MEMBERS",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 9.2
+    },
+    "kicker": "THE AMERICAN ACCOUNT",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-members",
+   "asset": {
+    "file": "doc-book-members.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_50",
+   "start": 384.3,
+   "end": 390.93333333333334,
+   "duration_s": 6.633,
+   "narration": {
+    "cue_id": "E11_067"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It was the members' own money, subscribed firm by firm \u2014 and paid back as the bonds sold.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.608
+      },
+      {
+       "text": "the",
+       "at": 0.828
+      },
+      {
+       "text": "members'",
+       "at": 1.028
+      },
+      {
+       "text": "own",
+       "at": 1.528
+      },
+      {
+       "text": "money,",
+       "at": 1.668
+      },
+      {
+       "text": "subscribed",
+       "at": 2.268
+      },
+      {
+       "text": "firm",
+       "at": 2.668
+      },
+      {
+       "text": "by",
+       "at": 3.028
+      },
+      {
+       "text": "firm",
+       "at": 3.188
+      },
+      {
+       "text": "\u2014",
+       "at": 3.188
+      },
+      {
+       "text": "and",
+       "at": 4.048
+      },
+      {
+       "text": "paid",
+       "at": 4.228
+      },
+      {
+       "text": "back",
+       "at": 4.548
+      },
+      {
+       "text": "as",
+       "at": 4.888
+      },
+      {
+       "text": "the",
+       "at": 5.108
+      },
+      {
+       "text": "bonds",
+       "at": 5.228
+      },
+      {
+       "text": "sold.",
+       "at": 5.488
+      }
+     ],
+     "zone": "center",
+     "out": 6.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-f23",
+   "asset": {
+    "file": "doc-book-f23.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_51",
+   "start": 390.93333333333334,
+   "end": 402.93333333333334,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_id": "E11_068"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$1,534,516",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.015,
+       "value": 0
+      },
+      {
+       "at": 4.075,
+       "value": 1534516
+      }
+     ],
+     "out": 12.0
+    },
+    "label": {
+     "text": "THE BOOKED PROFIT \u00b7 AND 72 CENTS",
+     "reveal": [
+      0.015,
+      0.715
+     ],
+     "out": 12.0
+    },
+    "kicker": "4.925 PERCENT \u00b7 SEPTEMBER 20, 1895",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-088-crop",
+   "asset": {
+    "file": "doc-book-088-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_52",
+   "start": 402.93333333333334,
+   "end": 409.43333333333334,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_id": "E11_069"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$545,259.75",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 3.895,
+       "value": 545259.75
+      }
+     ],
+     "out": 6.5
+    },
+    "label": {
+     "text": "IN INTEREST",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 6.5
+    },
+    "kicker": "ONE AND THREE-QUARTER PERCENT",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-f21",
+   "asset": {
+    "file": "doc-book-f21.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_53",
+   "start": 409.43333333333334,
+   "end": 418.6333333333333,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "E11_070"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The book's managers \u2014 Morgan and Belmont: Morgan's firm took about one hundred thirty-two thousand dollars of the profit; Belmont's, about one hundred thirty-six thousand.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.015
+      },
+      {
+       "text": "book's",
+       "at": 0.595
+      },
+      {
+       "text": "managers",
+       "at": 0.795
+      },
+      {
+       "text": "\u2014",
+       "at": 0.795
+      },
+      {
+       "text": "Morgan",
+       "at": 1.555
+      },
+      {
+       "text": "and",
+       "at": 1.895
+      },
+      {
+       "text": "Belmont:",
+       "at": 2.135
+      },
+      {
+       "text": "Morgan's",
+       "at": 3.095
+      },
+      {
+       "text": "firm",
+       "at": 3.555
+      },
+      {
+       "text": "took",
+       "at": 3.935
+      },
+      {
+       "text": "about",
+       "at": 4.155
+      },
+      {
+       "text": "one",
+       "at": 4.995
+      },
+      {
+       "text": "hundred",
+       "at": 4.995
+      },
+      {
+       "text": "thirty-two",
+       "at": 5.045
+      },
+      {
+       "text": "thousand",
+       "at": 5.045
+      },
+      {
+       "text": "dollars",
+       "at": 5.745
+      },
+      {
+       "text": "of",
+       "at": 5.835
+      },
+      {
+       "text": "the",
+       "at": 6.215
+      },
+      {
+       "text": "profit;",
+       "at": 6.315
+      },
+      {
+       "text": "Belmont's,",
+       "at": 7.095
+      },
+      {
+       "text": "about",
+       "at": 7.575
+      },
+      {
+       "text": "one",
+       "at": 8.395
+      },
+      {
+       "text": "hundred",
+       "at": 8.395
+      },
+      {
+       "text": "thirty-six",
+       "at": 8.445
+      },
+      {
+       "text": "thousand.",
+       "at": 8.445
+      }
+     ],
+     "zone": "center",
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-088-crop2",
+   "asset": {
+    "file": "doc-book-088-crop2.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_54",
+   "start": 418.6333333333333,
+   "end": 426.3333333333333,
+   "duration_s": 7.7,
+   "narration": {
+    "cue_id": "E11_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The managers drew a three-quarter-percent commission on the bonds sold; the account strikes no total for it: unknown.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.015
+      },
+      {
+       "text": "managers",
+       "at": 0.715
+      },
+      {
+       "text": "drew",
+       "at": 1.135
+      },
+      {
+       "text": "a",
+       "at": 1.375
+      },
+      {
+       "text": "three-quarter-percent",
+       "at": 1.635
+      },
+      {
+       "text": "commission",
+       "at": 2.515
+      },
+      {
+       "text": "on",
+       "at": 2.915
+      },
+      {
+       "text": "the",
+       "at": 3.195
+      },
+      {
+       "text": "bonds",
+       "at": 3.315
+      },
+      {
+       "text": "sold;",
+       "at": 3.575
+      },
+      {
+       "text": "the",
+       "at": 4.435
+      },
+      {
+       "text": "account",
+       "at": 4.535
+      },
+      {
+       "text": "strikes",
+       "at": 4.815
+      },
+      {
+       "text": "no",
+       "at": 5.255
+      },
+      {
+       "text": "total",
+       "at": 5.495
+      },
+      {
+       "text": "for",
+       "at": 5.775
+      },
+      {
+       "text": "it:",
+       "at": 5.995
+      },
+      {
+       "text": "unknown.",
+       "at": 6.775
+      }
+     ],
+     "zone": "center",
+     "out": 7.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-059",
+   "asset": {
+    "file": "doc-book-059.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_55",
+   "start": 426.3333333333333,
+   "end": 438.5,
+   "duration_s": 12.167,
+   "narration": {
+    "cue_id": "E11_072"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$4,830,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 4.375,
+       "value": 0
+      },
+      {
+       "at": 5.635,
+       "value": 4830000
+      }
+     ],
+     "out": 12.167
+    },
+    "label": {
+     "text": "THE CHRONICLE'S RECKONING \u2014 GROSS",
+     "reveal": [
+      4.375,
+      5.075
+     ],
+     "out": 12.167
+    },
+    "kicker": "A NEWSPAPER'S HYPOTHETICAL ARITHMETIC",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-2",
+   "asset": {
+    "file": "doc-tribune-2.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_56",
+   "start": 438.5,
+   "end": 448.7,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_id": "E11_073"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "PAID IN",
+       "value": 104.49,
+       "valueText": "104.49"
+      },
+      {
+       "label": "FIRST WEEK",
+       "value": 112.25,
+       "valueText": "112.25"
+      }
+     ],
+     "reveal": [
+      0.4,
+      7.14
+     ],
+     "out": 10.2
+    },
+    "source": "THE SYNDICATE'S BOOK \u00b7 MARKET REPORTS",
+    "title": {
+     "text": "WHAT THE BONDS DID",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 10.2
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-063-crop",
+   "asset": {
+    "file": "doc-book-063-crop.png"
+   }
+  },
+  {
+   "shot_id": "E11_57",
+   "start": 448.7,
+   "end": 459.8,
+   "duration_s": 11.1,
+   "narration": {
+    "cue_ids": [
+     "E11_074",
+     "E11_075"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$2,492,616",
+     "count": true,
+     "anchors": [
+      {
+       "at": 7.706,
+       "value": 0
+      },
+      {
+       "at": 9.436,
+       "value": 2492616
+      }
+     ],
+     "out": 11.1
+    },
+    "label": {
+     "text": "OF INTEREST A YEAR",
+     "reveal": [
+      7.706,
+      8.406
+     ],
+     "out": 11.1
+    },
+    "kicker": "WHO PAID \u2014 THE UNITED STATES",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-prosp1-crop",
+   "asset": {
+    "file": "doc-book-prosp1-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_58",
+   "start": 459.8,
+   "end": 471.53333333333336,
+   "duration_s": 11.733,
+   "narration": {
+    "cue_id": "E11_076"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Cleveland reckoned the gold bonds Congress refused would have saved about five hundred thirty-nine thousand dollars a year \u2014 about sixteen million, one hundred seventy-five thousand dollars over the bonds' life.",
+     "words": [
+      {
+       "text": "Cleveland",
+       "at": 0.006
+      },
+      {
+       "text": "reckoned",
+       "at": 1.006
+      },
+      {
+       "text": "the",
+       "at": 1.406
+      },
+      {
+       "text": "gold",
+       "at": 1.566
+      },
+      {
+       "text": "bonds",
+       "at": 1.866
+      },
+      {
+       "text": "Congress",
+       "at": 2.186
+      },
+      {
+       "text": "refused",
+       "at": 2.626
+      },
+      {
+       "text": "would",
+       "at": 3.186
+      },
+      {
+       "text": "have",
+       "at": 3.606
+      },
+      {
+       "text": "saved",
+       "at": 3.706
+      },
+      {
+       "text": "about",
+       "at": 3.946
+      },
+      {
+       "text": "five",
+       "at": 4.246
+      },
+      {
+       "text": "hundred",
+       "at": 4.246
+      },
+      {
+       "text": "thirty-nine",
+       "at": 4.296
+      },
+      {
+       "text": "thousand",
+       "at": 4.296
+      },
+      {
+       "text": "dollars",
+       "at": 5.616
+      },
+      {
+       "text": "a",
+       "at": 5.706
+      },
+      {
+       "text": "year",
+       "at": 6.226
+      },
+      {
+       "text": "\u2014",
+       "at": 6.226
+      },
+      {
+       "text": "about",
+       "at": 7.146
+      },
+      {
+       "text": "sixteen",
+       "at": 8.376
+      },
+      {
+       "text": "million,",
+       "at": 8.376
+      },
+      {
+       "text": "one",
+       "at": 8.376
+      },
+      {
+       "text": "hundred",
+       "at": 8.376
+      },
+      {
+       "text": "seventy-five",
+       "at": 8.426
+      },
+      {
+       "text": "thousand",
+       "at": 8.426
+      },
+      {
+       "text": "dollars",
+       "at": 9.516
+      },
+      {
+       "text": "over",
+       "at": 9.606
+      },
+      {
+       "text": "the",
+       "at": 10.466
+      },
+      {
+       "text": "bonds'",
+       "at": 10.666
+      },
+      {
+       "text": "life.",
+       "at": 10.966
+      }
+     ],
+     "zone": "center",
+     "out": 11.733
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text2",
+   "asset": {
+    "file": "doc-ar1895-text2.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_59",
+   "start": 471.53333333333336,
+   "end": 481.1333333333333,
+   "duration_s": 9.6,
+   "narration": {
+    "cue_ids": [
+     "E11_077",
+     "E11_078"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who bore the cost? The public \u2014 in thirty years of interest, and in what the money did not buy: no claim on the reserve was retired.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.013
+      },
+      {
+       "text": "bore",
+       "at": 0.732
+      },
+      {
+       "text": "the",
+       "at": 0.932
+      },
+      {
+       "text": "cost?",
+       "at": 1.092
+      },
+      {
+       "text": "The",
+       "at": 1.963
+      },
+      {
+       "text": "public",
+       "at": 1.963
+      },
+      {
+       "text": "\u2014",
+       "at": 1.963
+      },
+      {
+       "text": "in",
+       "at": 2.832
+      },
+      {
+       "text": "thirty",
+       "at": 2.972
+      },
+      {
+       "text": "years",
+       "at": 3.312
+      },
+      {
+       "text": "of",
+       "at": 3.632
+      },
+      {
+       "text": "interest,",
+       "at": 3.772
+      },
+      {
+       "text": "and",
+       "at": 4.292
+      },
+      {
+       "text": "in",
+       "at": 4.672
+      },
+      {
+       "text": "what",
+       "at": 4.832
+      },
+      {
+       "text": "the",
+       "at": 4.932
+      },
+      {
+       "text": "money",
+       "at": 5.092
+      },
+      {
+       "text": "did",
+       "at": 5.332
+      },
+      {
+       "text": "not",
+       "at": 5.572
+      },
+      {
+       "text": "buy:",
+       "at": 5.812
+      },
+      {
+       "text": "no",
+       "at": 6.692
+      },
+      {
+       "text": "claim",
+       "at": 6.912
+      },
+      {
+       "text": "on",
+       "at": 7.312
+      },
+      {
+       "text": "the",
+       "at": 7.552
+      },
+      {
+       "text": "reserve",
+       "at": 7.712
+      },
+      {
+       "text": "was",
+       "at": 7.892
+      },
+      {
+       "text": "retired.",
+       "at": 8.132
+      }
+     ],
+     "zone": "center",
+     "out": 9.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-wall-street-crop",
+   "asset": {
+    "file": "photo-wall-street-crop.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E11_60",
+   "start": 481.1333333333333,
+   "end": 490.1666666666667,
+   "duration_s": 9.033,
+   "narration": {
+    "cue_id": "E11_079"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$16,127,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 4.712,
+       "value": 0
+      },
+      {
+       "at": 6.172,
+       "value": 16127000
+      }
+     ],
+     "out": 9.033
+    },
+    "label": {
+     "text": "MORE GOLD DEPOSITED",
+     "reveal": [
+      4.712,
+      5.412
+     ],
+     "out": 9.033
+    },
+    "kicker": "THROUGH SEPTEMBER 11",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-056",
+   "asset": {
+    "file": "doc-book-056.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_61",
+   "start": 490.1666666666667,
+   "end": 496.06666666666666,
+   "duration_s": 5.9,
+   "narration": {
+    "cue_id": "E11_080"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By December, the reserve had slid to about seventy-nine million dollars \u2014 the chain still turning.",
+     "words": [
+      {
+       "text": "By",
+       "at": 0.049
+      },
+      {
+       "text": "December,",
+       "at": 0.059
+      },
+      {
+       "text": "the",
+       "at": 0.919
+      },
+      {
+       "text": "reserve",
+       "at": 0.999
+      },
+      {
+       "text": "had",
+       "at": 1.199
+      },
+      {
+       "text": "slid",
+       "at": 1.479
+      },
+      {
+       "text": "to",
+       "at": 1.759
+      },
+      {
+       "text": "about",
+       "at": 1.959
+      },
+      {
+       "text": "seventy-nine",
+       "at": 2.369
+      },
+      {
+       "text": "million",
+       "at": 2.779
+      },
+      {
+       "text": "dollars",
+       "at": 3.849
+      },
+      {
+       "text": "\u2014",
+       "at": 3.849
+      },
+      {
+       "text": "the",
+       "at": 3.939
+      },
+      {
+       "text": "chain",
+       "at": 4.279
+      },
+      {
+       "text": "still",
+       "at": 4.679
+      },
+      {
+       "text": "turning.",
+       "at": 4.839
+      }
+     ],
+     "zone": "center",
+     "out": 5.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1896-issue",
+   "asset": {
+    "file": "doc-ar1896-issue.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_62",
+   "start": 496.06666666666666,
+   "end": 501.6,
+   "duration_s": 5.533,
+   "narration": {
+    "cue_id": "E11_081"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The account that survives is the American syndicate's alone: London's profit is not in it \u2014",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "account",
+       "at": 0.159
+      },
+      {
+       "text": "that",
+       "at": 0.459
+      },
+      {
+       "text": "survives",
+       "at": 0.659
+      },
+      {
+       "text": "is",
+       "at": 1.119
+      },
+      {
+       "text": "the",
+       "at": 1.359
+      },
+      {
+       "text": "American",
+       "at": 1.499
+      },
+      {
+       "text": "syndicate's",
+       "at": 1.899
+      },
+      {
+       "text": "alone:",
+       "at": 2.539
+      },
+      {
+       "text": "London's",
+       "at": 3.419
+      },
+      {
+       "text": "profit",
+       "at": 3.839
+      },
+      {
+       "text": "is",
+       "at": 4.099
+      },
+      {
+       "text": "not",
+       "at": 4.339
+      },
+      {
+       "text": "in",
+       "at": 4.559
+      },
+      {
+       "text": "it",
+       "at": 4.739
+      },
+      {
+       "text": "\u2014",
+       "at": 4.739
+      }
+     ],
+     "zone": "center",
+     "out": 5.533
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-prosp2-crop",
+   "asset": {
+    "file": "doc-book-prosp2-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_63",
+   "start": 501.6,
+   "end": 510.23333333333335,
+   "duration_s": 8.633,
+   "narration": {
+    "cue_id": "E11_081"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "unknown \u2014 and the press's four million was newspaper arithmetic on the whole issue at the early resale price, a hypothetical, never a booked profit.",
+     "words": [
+      {
+       "text": "unknown",
+       "at": 0.0
+      },
+      {
+       "text": "\u2014",
+       "at": 0.0
+      },
+      {
+       "text": "and",
+       "at": 0.526
+      },
+      {
+       "text": "the",
+       "at": 0.886
+      },
+      {
+       "text": "press's",
+       "at": 1.046
+      },
+      {
+       "text": "four",
+       "at": 1.316
+      },
+      {
+       "text": "million",
+       "at": 1.586
+      },
+      {
+       "text": "was",
+       "at": 1.926
+      },
+      {
+       "text": "newspaper",
+       "at": 2.286
+      },
+      {
+       "text": "arithmetic",
+       "at": 2.886
+      },
+      {
+       "text": "on",
+       "at": 3.326
+      },
+      {
+       "text": "the",
+       "at": 3.646
+      },
+      {
+       "text": "whole",
+       "at": 3.806
+      },
+      {
+       "text": "issue",
+       "at": 3.966
+      },
+      {
+       "text": "at",
+       "at": 4.286
+      },
+      {
+       "text": "the",
+       "at": 4.426
+      },
+      {
+       "text": "early",
+       "at": 4.546
+      },
+      {
+       "text": "resale",
+       "at": 4.906
+      },
+      {
+       "text": "price,",
+       "at": 5.026
+      },
+      {
+       "text": "a",
+       "at": 6.086
+      },
+      {
+       "text": "hypothetical,",
+       "at": 6.306
+      },
+      {
+       "text": "never",
+       "at": 7.306
+      },
+      {
+       "text": "a",
+       "at": 7.532
+      },
+      {
+       "text": "booked",
+       "at": 7.759
+      },
+      {
+       "text": "profit.",
+       "at": 7.986
+      }
+     ],
+     "zone": "center",
+     "out": 8.633
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-prosp2-crop2",
+   "asset": {
+    "file": "doc-book-prosp2-crop2.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_64",
+   "start": 510.23333333333335,
+   "end": 521.2333333333333,
+   "duration_s": 11.0,
+   "narration": {
+    "cue_ids": [
+     "E11_082",
+     "E11_083"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And who walked away clean? On this record, the rescuers: what the American book records as their profit sits there to the cent \u2014 smaller than the country believed, and entirely kept.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.013
+      },
+      {
+       "text": "who",
+       "at": 0.472
+      },
+      {
+       "text": "walked",
+       "at": 0.632
+      },
+      {
+       "text": "away",
+       "at": 0.912
+      },
+      {
+       "text": "clean?",
+       "at": 1.092
+      },
+      {
+       "text": "On",
+       "at": 1.953
+      },
+      {
+       "text": "this",
+       "at": 2.152
+      },
+      {
+       "text": "record,",
+       "at": 2.312
+      },
+      {
+       "text": "the",
+       "at": 3.072
+      },
+      {
+       "text": "rescuers:",
+       "at": 3.172
+      },
+      {
+       "text": "what",
+       "at": 4.112
+      },
+      {
+       "text": "the",
+       "at": 4.252
+      },
+      {
+       "text": "American",
+       "at": 4.392
+      },
+      {
+       "text": "book",
+       "at": 4.832
+      },
+      {
+       "text": "records",
+       "at": 5.012
+      },
+      {
+       "text": "as",
+       "at": 5.492
+      },
+      {
+       "text": "their",
+       "at": 5.712
+      },
+      {
+       "text": "profit",
+       "at": 5.852
+      },
+      {
+       "text": "sits",
+       "at": 6.212
+      },
+      {
+       "text": "there",
+       "at": 6.532
+      },
+      {
+       "text": "to",
+       "at": 6.752
+      },
+      {
+       "text": "the",
+       "at": 6.952
+      },
+      {
+       "text": "cent",
+       "at": 7.112
+      },
+      {
+       "text": "\u2014",
+       "at": 7.112
+      },
+      {
+       "text": "smaller",
+       "at": 7.932
+      },
+      {
+       "text": "than",
+       "at": 8.132
+      },
+      {
+       "text": "the",
+       "at": 8.349
+      },
+      {
+       "text": "country",
+       "at": 8.469
+      },
+      {
+       "text": "believed,",
+       "at": 8.629
+      },
+      {
+       "text": "and",
+       "at": 9.149
+      },
+      {
+       "text": "entirely",
+       "at": 9.589
+      },
+      {
+       "text": "kept.",
+       "at": 10.029
+      }
+     ],
+     "zone": "center",
+     "out": 11.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-morgan-scene",
+   "asset": {
+    "file": "photo-morgan-scene.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_65",
+   "start": 521.2333333333333,
+   "end": 523.1333333333333,
+   "duration_s": 1.9,
+   "narration": {
+    "cue_id": "E11_084"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-059-crop",
+   "asset": {
+    "file": "doc-book-059-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_66",
+   "start": 523.1333333333333,
+   "end": 537.7,
+   "duration_s": 14.567,
+   "narration": {
+    "cue_ids": [
+     "E11_085",
+     "E11_086"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The verdict the evidence supports: the contract worked, and it did not cure. The gold came; the reserve recovered; the endless chain was left exactly as it was, and by December the pile was leaking again.",
+     "words": [
+      {
+       "text": "The",
+       "at": 1.469
+      },
+      {
+       "text": "verdict",
+       "at": 1.649
+      },
+      {
+       "text": "the",
+       "at": 1.769
+      },
+      {
+       "text": "evidence",
+       "at": 1.889
+      },
+      {
+       "text": "supports:",
+       "at": 2.009
+      },
+      {
+       "text": "the",
+       "at": 3.049
+      },
+      {
+       "text": "contract",
+       "at": 3.149
+      },
+      {
+       "text": "worked,",
+       "at": 3.549
+      },
+      {
+       "text": "and",
+       "at": 4.089
+      },
+      {
+       "text": "it",
+       "at": 4.529
+      },
+      {
+       "text": "did",
+       "at": 4.649
+      },
+      {
+       "text": "not",
+       "at": 4.789
+      },
+      {
+       "text": "cure.",
+       "at": 4.969
+      },
+      {
+       "text": "The",
+       "at": 5.85
+      },
+      {
+       "text": "gold",
+       "at": 6.309
+      },
+      {
+       "text": "came;",
+       "at": 6.509
+      },
+      {
+       "text": "the",
+       "at": 7.329
+      },
+      {
+       "text": "reserve",
+       "at": 7.529
+      },
+      {
+       "text": "recovered;",
+       "at": 7.829
+      },
+      {
+       "text": "the",
+       "at": 8.909
+      },
+      {
+       "text": "endless",
+       "at": 9.029
+      },
+      {
+       "text": "chain",
+       "at": 9.329
+      },
+      {
+       "text": "was",
+       "at": 9.629
+      },
+      {
+       "text": "left",
+       "at": 9.829
+      },
+      {
+       "text": "exactly",
+       "at": 10.049
+      },
+      {
+       "text": "as",
+       "at": 10.609
+      },
+      {
+       "text": "it",
+       "at": 10.889
+      },
+      {
+       "text": "was,",
+       "at": 11.009
+      },
+      {
+       "text": "and",
+       "at": 11.349
+      },
+      {
+       "text": "by",
+       "at": 11.949
+      },
+      {
+       "text": "December",
+       "at": 12.049
+      },
+      {
+       "text": "the",
+       "at": 12.469
+      },
+      {
+       "text": "pile",
+       "at": 12.669
+      },
+      {
+       "text": "was",
+       "at": 12.949
+      },
+      {
+       "text": "leaking",
+       "at": 13.189
+      },
+      {
+       "text": "again.",
+       "at": 13.409
+      }
+     ],
+     "zone": "center",
+     "out": 14.567
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-carlisle",
+   "asset": {
+    "file": "photo-carlisle.jpg"
+   },
+   "credit": "Bureau of Engraving and Printing \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_67",
+   "start": 537.7,
+   "end": 547.6666666666666,
+   "duration_s": 9.967,
+   "narration": {
+    "cue_id": "E11_087"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$100,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.603,
+       "value": 0
+      },
+      {
+       "at": 5.723,
+       "value": 100000000
+      }
+     ],
+     "out": 9.967
+    },
+    "label": {
+     "text": "OFFERED TO THE PUBLIC",
+     "reveal": [
+      3.603,
+      4.303
+     ],
+     "out": 9.967
+    },
+    "kicker": "JANUARY 1896 \u00b7 NO SYNDICATE",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1896-issue-crop",
+   "asset": {
+    "file": "doc-ar1896-issue-crop.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_68",
+   "start": 547.6666666666666,
+   "end": 557.9,
+   "duration_s": 10.233,
+   "narration": {
+    "cue_id": "E11_088"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The argument ran on: that summer's Democratic platform condemned bond dealings with banking syndicates, and William Jennings Bryan demanded free coinage of silver at sixteen to one.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.016
+      },
+      {
+       "text": "argument",
+       "at": 0.116
+      },
+      {
+       "text": "ran",
+       "at": 0.456
+      },
+      {
+       "text": "on:",
+       "at": 0.716
+      },
+      {
+       "text": "that",
+       "at": 1.616
+      },
+      {
+       "text": "summer's",
+       "at": 1.756
+      },
+      {
+       "text": "Democratic",
+       "at": 2.096
+      },
+      {
+       "text": "platform",
+       "at": 2.596
+      },
+      {
+       "text": "condemned",
+       "at": 3.056
+      },
+      {
+       "text": "bond",
+       "at": 3.556
+      },
+      {
+       "text": "dealings",
+       "at": 3.876
+      },
+      {
+       "text": "with",
+       "at": 4.236
+      },
+      {
+       "text": "banking",
+       "at": 4.456
+      },
+      {
+       "text": "syndicates,",
+       "at": 4.756
+      },
+      {
+       "text": "and",
+       "at": 5.756
+      },
+      {
+       "text": "William",
+       "at": 5.876
+      },
+      {
+       "text": "Jennings",
+       "at": 6.216
+      },
+      {
+       "text": "Bryan",
+       "at": 6.536
+      },
+      {
+       "text": "demanded",
+       "at": 6.876
+      },
+      {
+       "text": "free",
+       "at": 7.336
+      },
+      {
+       "text": "coinage",
+       "at": 7.676
+      },
+      {
+       "text": "of",
+       "at": 8.056
+      },
+      {
+       "text": "silver",
+       "at": 8.196
+      },
+      {
+       "text": "at",
+       "at": 8.456
+      },
+      {
+       "text": "sixteen",
+       "at": 8.716
+      },
+      {
+       "text": "to",
+       "at": 9.096
+      },
+      {
+       "text": "one.",
+       "at": 9.276
+      }
+     ],
+     "zone": "center",
+     "out": 10.233
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-poster",
+   "asset": {
+    "file": "photo-poster.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_69",
+   "start": 557.9,
+   "end": 562.0666666666667,
+   "duration_s": 4.167,
+   "narration": {
+    "cue_id": "E11_089"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WILLIAM JENNINGS BRYAN",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 4.167,
+     "subline": "THE CROSS OF GOLD \u00b7 JULY 9, 1896"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.22
+    }
+   },
+   "asset_id": "photo-bryan",
+   "asset": {
+    "file": "photo-bryan.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E11_70",
+   "start": 562.0666666666667,
+   "end": 564.6666666666666,
+   "duration_s": 2.6,
+   "narration": {
+    "cue_id": "E11_090"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In November, he lost to William McKinley.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.016
+      },
+      {
+       "text": "November,",
+       "at": 0.116
+      },
+      {
+       "text": "he",
+       "at": 0.716
+      },
+      {
+       "text": "lost",
+       "at": 0.836
+      },
+      {
+       "text": "to",
+       "at": 1.096
+      },
+      {
+       "text": "William",
+       "at": 1.216
+      },
+      {
+       "text": "McKinley.",
+       "at": 1.516
+      }
+     ],
+     "zone": "center",
+     "out": 2.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-mckinley",
+   "asset": {
+    "file": "photo-mckinley.jpg"
+   },
+   "credit": "Library of Congress \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_71",
+   "start": 564.6666666666666,
+   "end": 572.8,
+   "duration_s": 8.133,
+   "narration": {
+    "cue_id": "E11_091"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The legend of 1895 \u2014 the press's four-million-dollar profit figure, a newspaper's hypothetical \u2014 did its political work.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.016
+      },
+      {
+       "text": "legend",
+       "at": 0.136
+      },
+      {
+       "text": "of",
+       "at": 0.436
+      },
+      {
+       "text": "1895",
+       "at": 0.636
+      },
+      {
+       "text": "\u2014",
+       "at": 0.636
+      },
+      {
+       "text": "the",
+       "at": 2.136
+      },
+      {
+       "text": "press's",
+       "at": 2.236
+      },
+      {
+       "text": "four-million-dollar",
+       "at": 2.566
+      },
+      {
+       "text": "profit",
+       "at": 3.256
+      },
+      {
+       "text": "figure,",
+       "at": 3.756
+      },
+      {
+       "text": "a",
+       "at": 4.616
+      },
+      {
+       "text": "newspaper's",
+       "at": 4.696
+      },
+      {
+       "text": "hypothetical",
+       "at": 5.276
+      },
+      {
+       "text": "\u2014",
+       "at": 5.276
+      },
+      {
+       "text": "did",
+       "at": 6.396
+      },
+      {
+       "text": "its",
+       "at": 6.476
+      },
+      {
+       "text": "political",
+       "at": 6.676
+      },
+      {
+       "text": "work.",
+       "at": 7.096
+      }
+     ],
+     "zone": "center",
+     "out": 8.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-2-crop",
+   "asset": {
+    "file": "doc-tribune-2-crop.jpg"
+   },
+   "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_72",
+   "start": 572.8,
+   "end": 578.9333333333333,
+   "duration_s": 6.133,
+   "narration": {
+    "cue_id": "E11_092"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The book tells a smaller, colder story: a government that could not defend its own money,",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.003
+      },
+      {
+       "text": "book",
+       "at": 0.143
+      },
+      {
+       "text": "tells",
+       "at": 0.323
+      },
+      {
+       "text": "a",
+       "at": 0.743
+      },
+      {
+       "text": "smaller,",
+       "at": 0.943
+      },
+      {
+       "text": "colder",
+       "at": 2.183
+      },
+      {
+       "text": "story:",
+       "at": 2.203
+      },
+      {
+       "text": "a",
+       "at": 3.343
+      },
+      {
+       "text": "government",
+       "at": 3.423
+      },
+      {
+       "text": "that",
+       "at": 3.783
+      },
+      {
+       "text": "could",
+       "at": 4.083
+      },
+      {
+       "text": "not",
+       "at": 4.263
+      },
+      {
+       "text": "defend",
+       "at": 4.463
+      },
+      {
+       "text": "its",
+       "at": 4.823
+      },
+      {
+       "text": "own",
+       "at": 5.043
+      },
+      {
+       "text": "money,",
+       "at": 5.183
+      }
+     ],
+     "zone": "center",
+     "out": 6.133
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-index-crop",
+   "asset": {
+    "file": "doc-book-index-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_73",
+   "start": 578.9333333333333,
+   "end": 588.6666666666666,
+   "duration_s": 9.733,
+   "narration": {
+    "cue_id": "E11_092"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "two firms whose book records four point nine two five percent on the money subscribed, and a bill the public paid for thirty years.",
+     "words": [
+      {
+       "text": "two",
+       "at": 0.009
+      },
+      {
+       "text": "firms",
+       "at": 0.149
+      },
+      {
+       "text": "whose",
+       "at": 0.609
+      },
+      {
+       "text": "book",
+       "at": 1.029
+      },
+      {
+       "text": "records",
+       "at": 1.369
+      },
+      {
+       "text": "four",
+       "at": 1.789
+      },
+      {
+       "text": "point",
+       "at": 1.789
+      },
+      {
+       "text": "nine",
+       "at": 1.789
+      },
+      {
+       "text": "two",
+       "at": 1.789
+      },
+      {
+       "text": "five",
+       "at": 1.789
+      },
+      {
+       "text": "percent",
+       "at": 1.789
+      },
+      {
+       "text": "on",
+       "at": 3.809
+      },
+      {
+       "text": "the",
+       "at": 4.289
+      },
+      {
+       "text": "money",
+       "at": 4.429
+      },
+      {
+       "text": "subscribed,",
+       "at": 4.729
+      },
+      {
+       "text": "and",
+       "at": 6.069
+      },
+      {
+       "text": "a",
+       "at": 6.269
+      },
+      {
+       "text": "bill",
+       "at": 6.649
+      },
+      {
+       "text": "the",
+       "at": 6.669
+      },
+      {
+       "text": "public",
+       "at": 6.849
+      },
+      {
+       "text": "paid",
+       "at": 7.229
+      },
+      {
+       "text": "for",
+       "at": 7.509
+      },
+      {
+       "text": "thirty",
+       "at": 7.769
+      },
+      {
+       "text": "years.",
+       "at": 8.169
+      }
+     ],
+     "zone": "center",
+     "out": 9.733
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-087-crop",
+   "asset": {
+    "file": "doc-book-087-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_74",
+   "start": 588.6666666666666,
+   "end": 592.3666666666667,
+   "duration_s": 3.7,
+   "narration": {
+    "cue_ids": [
+     "E11_093",
+     "E11_094"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The account is closed. The chain was not.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "account",
+       "at": 0.176
+      },
+      {
+       "text": "is",
+       "at": 0.436
+      },
+      {
+       "text": "closed.",
+       "at": 0.536
+      },
+      {
+       "text": "The",
+       "at": 1.696
+      },
+      {
+       "text": "chain",
+       "at": 1.856
+      },
+      {
+       "text": "was",
+       "at": 2.276
+      },
+      {
+       "text": "not.",
+       "at": 2.876
+      }
+     ],
+     "zone": "center",
+     "out": 3.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-f21-crop",
+   "asset": {
+    "file": "doc-book-f21-crop.png"
+   },
+   "credit": "The Morgan Library & Museum \u00b7 ARC 108 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_75",
+   "start": 592.3666666666667,
+   "end": 598.8666666666667,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PANIC OF 1907",
+     "subline": "The banks fall again \u2014 one man is asked to save them.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

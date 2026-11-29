@@ -1,0 +1,95 @@
+sentence_id,paragraph_id,beat_id,sentence
+E11_001,The Exhibit,The Exhibit,"On September 20, 1895, in a bound ledger kept by J. P. Morgan's firm, the account of the United States Coin Purchase Syndicate was closed with a single word: ""Closed."""
+E11_002,The Exhibit,The Exhibit,"That autumn, the financial press put the syndicate's profit at more than four million dollars — a newspaper's estimate, not a booked figure."
+E11_003,The Exhibit,The Exhibit,What the book itself records is another story.
+E11_004,The Exhibit,The Exhibit,"This is the story of that rescue, and of the book that settles it."
+E11_005,The Question,The Question,"Seven months earlier, the United States Treasury had been running out of gold."
+E11_006,The Question,The Question,"The paper dollars in every pocket could be swapped at the Treasury for gold, and the gold was leaving."
+E11_007,The Question,The Question,So the government turned to two private banking houses to bring the gold back.
+E11_008,The Question,The Question,Whose money rescued the Treasury?
+E11_009,The Question,The Question,What did the rescuers actually take?
+E11_010,The Question,The Question,And who was left paying for it?
+E11_011,The Question,The Question,"By the end, we will settle the account from the syndicate's own book — not from the newspapers."
+E11_012,The Rules,The Rules,Start with the promise printed on the money itself.
+E11_013,The Rules,The Rules,America's paper dollars were not the money; they were claims on it.
+E11_014,The Rules,The Rules,"Present a note at the Treasury, and it paid out coin — by policy, gold — to keep paper and gold worth exactly the same."
+E11_015,The Rules,The Rules,Behind those claims stood the reserve: one hundred million dollars in gold that the Treasury had long maintained.
+E11_016,The Rules,The Rules,President Cleveland argued that the reserve existed for one purpose only — to meet the notes on demand — and could not legally be touched for anything else.
+E11_017,The Rules,The Rules,"Then, in 1890, Congress added new claims on the same pile."
+E11_018,The Rules,The Rules,"Under the Sherman Silver Purchase Act, the Treasury bought silver and paid for it with a new issue of notes."
+E11_019,The Rules,The Rules,"From May 1892 to July 1893, a little over fifty-four million dollars of those notes went out, and about forty-nine million in gold went back out to redeem notes of that kind."
+E11_020,The Rules,The Rules,And the rule that made the pile mortal: a redeemed note was not destroyed.
+E11_021,The Rules,The Rules,"It went back into circulation, to be presented again."
+E11_022,The Machine,The Machine,Follow one note.
+E11_023,The Machine,The Machine,A holder presents it at the Treasury and walks out with gold.
+E11_024,The Machine,The Machine,"The gold is hoarded, or shipped abroad."
+E11_025,The Machine,The Machine,"The note itself is not canceled; it returns to circulation, and in time is presented again."
+E11_026,The Machine,The Machine,The cycle had a name: the endless chain.
+E11_027,The Machine,The Machine,"A bond sale could refill the pile, but it retired none of the claims on it."
+E11_028,The Machine,The Machine,"The snapshot tells the slope: on July 1, 1894, the reserve stood at sixty-four million, nine hundred thousand dollars — and it was still falling."
+E11_029,The Machine,The Machine,"Twice in 1894 the Treasury tried the public route, and raised fifty-eight million, six hundred thousand dollars, then fifty-eight million, five hundred thousand dollars, in gold."
+E11_030,The Machine,The Machine,"Both times, the gold drained straight back out."
+E11_031,The Machine,The Machine,"In December 1894, thirty-one million, nine hundred thousand dollars was withdrawn."
+E11_032,The Machine,The Machine,"In January 1895, forty-five million, one hundred thousand dollars followed."
+E11_033,The Machine,The Machine,"On January 28, Cleveland told Congress that more than one hundred seventy-two million dollars in gold had been drawn out over the preceding year."
+E11_034,The Machine,The Machine,"That day he asked Congress for authority to sell bonds payable in gold, and to retire the notes that kept coming back."
+E11_035,The Machine,The Machine,Congress would not give it.
+E11_036,The Machine,The Machine,"Note what the chain did to every rescue: gold a bond sale brought in on Monday could be claimed again by Friday, the same notes back at the window."
+E11_037,The Machine,The Machine,Fear did the rest: any holder who doubted the government could keep paying gold had every reason to take his gold now.
+E11_038,The Machine,The Machine,Only the Treasury needed the chain to stop — and it was the one party that could not stop it alone.
+E11_039,The Machine,The Machine,"Three years earlier, a senator had already explained, on the record, why this machine would run the pile dry."
+E11_040,The Warning,The Warning,"On April 12, 1892, Senator William M. Stewart of Nevada — a silver man, and no friend of the gold policy — warned the Senate that under the existing law, gold could not be obtained to redeem the notes the 1890 act was issuing."
+E11_041,The Warning,The Warning,The warning sat in the record.
+E11_042,The Warning,The Warning,"In August 1893, after the panic had begun, Representative Charles W. Stone of Pennsylvania read Stewart's words into a House speech: the warning, reprinted, while the reserve it described was already bleeding."
+E11_043,The Warning,The Warning,"Let the record be precise: the warning was spoken, in time, and in print."
+E11_044,The Warning,The Warning,No record proves that anyone in power heard it and shrugged.
+E11_045,The Warning,The Warning,"And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold."
+E11_046,The Warning,The Warning,The silver purchases were stopped in 1893.
+E11_047,The Warning,The Warning,The notes already issued were not.
+E11_048,The Warning,The Warning,Every one of them remained a claim on the same shrinking pile of gold.
+E11_049,The Break,The Break,"By February 1895, the pile was nearly gone."
+E11_050,The Break,The Break,"On February 8, the reserve stood at forty-one million, three hundred forty thousand, one hundred eighty-one dollars."
+E11_051,The Break,The Break,"That day, Secretary of the Treasury John G. Carlisle signed a contract — not with a government, but with two banking houses: August Belmont and Company, acting for the Rothschilds of London — the younger Belmont, not his father — and J. P. Morgan and Company, acting for J. S. Morgan and Company of London."
+E11_052,The Break,The Break,"The terms: three and a half million ounces of standard gold coin, at about seventeen dollars and eighty cents the ounce."
+E11_053,The Break,The Break,At least half was to be obtained in Europe — as written; Carlisle's own report concedes the Treasury later let the letter of that term slide.
+E11_054,The Break,The Break,"The firms also promised to exert all the financial influence they properly could against further withdrawals: best efforts, not a guarantee."
+E11_055,The Break,The Break,"Congress was given ten days to substitute bonds payable specifically in gold, at three percent, which the syndicate would take at par."
+E11_056,The Break,The Break,Congress let the ten days pass.
+E11_057,The Break,The Break,"The Treasury paid in bonds: sixty-two million, three hundred fifteen thousand, four hundred dollars face of four percent, thirty-year coin bonds."
+E11_058,The Break,The Break,"And the gold came in: sixty-five million, one hundred sixteen thousand, two hundred forty-four dollars and sixty-two cents of it, in coin and bullion."
+E11_059,The Break,The Break,"The gold ran two million, eight hundred thousand dollars past the bonds' face — a premium the syndicate paid the Treasury for them."
+E11_060,The Break,The Break,The last contract deposit landed on June 24.
+E11_061,The Break,The Break,"By July 8, the reserve stood at one hundred seven million, five hundred seventy-one thousand, two hundred thirty dollars."
+E11_062,The Break,The Break,The vault was full again.
+E11_063,The Break,The Break,But nothing yet said what the rescue had cost — or what the men who ran it had kept.
+E11_064,The Break,The Break,"For that there is the syndicate's own book, not yet opened."
+E11_065,The Ledger,The Ledger,Now settle it from the book.
+E11_066,The Ledger,The Ledger,"The syndicate's American account opened with participations of thirty-one million, one hundred fifty-seven thousand, seven hundred dollars."
+E11_067,The Ledger,The Ledger,"It was the members' own money, subscribed firm by firm — and paid back as the bonds sold."
+E11_068,The Ledger,The Ledger,"On September 20, 1895, the account was closed: a profit of four point nine two five percent — one million, five hundred thirty-four thousand, five hundred sixteen dollars and seventy-two cents."
+E11_069,The Ledger,The Ledger,Plus interest of one and three-quarter percent on the same money: about five hundred forty-five thousand dollars.
+E11_070,The Ledger,The Ledger,"The book's managers — Morgan and Belmont: Morgan's firm took about one hundred thirty-two thousand dollars of the profit; Belmont's, about one hundred thirty-six thousand."
+E11_071,The Ledger,The Ledger,The managers drew a three-quarter-percent commission on the bonds sold; the account strikes no total for it: unknown.
+E11_072,The Ledger,The Ledger,"The Commercial and Financial Chronicle reckoned the syndicate's profit at four million, eight hundred thirty thousand dollars gross — four million, three hundred forty thousand, net: a newspaper's hypothetical arithmetic."
+E11_073,The Ledger,The Ledger,"In the offering's first week, the bonds touched a hundred and twelve cents on the dollar — early resale prices, not the blended result; members had paid in at just under a hundred and four and a half."
+E11_074,The Ledger,The Ledger,Who paid?
+E11_075,The Ledger,The Ledger,"The United States: four percent on the bonds for thirty years — two million, four hundred ninety-two thousand, six hundred sixteen dollars of interest a year."
+E11_076,The Ledger,The Ledger,"Cleveland reckoned the gold bonds Congress refused would have saved about five hundred thirty-nine thousand dollars a year — about sixteen million, one hundred seventy-five thousand dollars over the bonds' life."
+E11_077,The Ledger,The Ledger,Who bore the cost?
+E11_078,The Ledger,The Ledger,"The public — in thirty years of interest, and in what the money did not buy: no claim on the reserve was retired."
+E11_079,The Ledger,The Ledger,"The syndicate's work had run on: through September 11 it deposited another sixteen million, one hundred twenty-seven thousand dollars in gold for the Treasury's notes."
+E11_080,The Ledger,The Ledger,"By December, the reserve had slid to about seventy-nine million dollars — the chain still turning."
+E11_081,The Ledger,The Ledger,"The account that survives is the American syndicate's alone: London's profit is not in it — unknown — and the press's four million was newspaper arithmetic on the whole issue at the early resale price, a hypothetical, never a booked profit."
+E11_082,The Ledger,The Ledger,And who walked away clean?
+E11_083,The Ledger,The Ledger,"On this record, the rescuers: what the American book records as their profit sits there to the cent — smaller than the country believed, and entirely kept."
+E11_084,The Ledger,The Ledger,The commission on top of it was never totaled.
+E11_085,The Echo,The Echo,"The verdict the evidence supports: the contract worked, and it did not cure."
+E11_086,The Echo,The Echo,"The gold came; the reserve recovered; the endless chain was left exactly as it was, and by December the pile was leaking again."
+E11_087,The Echo,The Echo,"In January 1896 the Treasury went back to the public: a hundred million dollars, offered openly, with no syndicate, at just over a hundred and eleven cents on the dollar."
+E11_088,The Echo,The Echo,"The argument ran on: that summer's Democratic platform condemned bond dealings with banking syndicates, and William Jennings Bryan demanded free coinage of silver at sixteen to one."
+E11_089,The Echo,The Echo,"His Cross of Gold speech, on July 9, made him the nominee the next day."
+E11_090,The Echo,The Echo,"In November, he lost to William McKinley."
+E11_091,The Echo,The Echo,"The legend of 1895 — the press's four-million-dollar profit figure, a newspaper's hypothetical — did its political work."
+E11_092,The Echo,The Echo,"The book tells a smaller, colder story: a government that could not defend its own money, two firms whose book records four point nine two five percent on the money subscribed, and a bill the public paid for thirty years."
+E11_093,The Echo,The Echo,The account is closed.
+E11_094,The Echo,The Echo,The chain was not.
