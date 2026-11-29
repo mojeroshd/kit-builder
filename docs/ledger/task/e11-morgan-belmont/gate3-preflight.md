@@ -38,7 +38,7 @@ voice-record format and the E1/E7/E8 route precedent); LESSONS L358
   added (emphasis by wording alone).
 - [ ] **Single take (owner single-take rule, from Episode 11).**
   The whole narration is generated in **ONE main synthesis
-  request** carrying the full delivery copy (§2: 9,587 characters).
+  request** carrying the full delivery copy (§2: 9,737 characters).
   `checks.synthesis_requests` = **1** — inside V1's cap of at most
   five planned main requests, so the stage-rule cap is satisfied,
   not waived. **No automatic retries, ever.**
@@ -74,8 +74,8 @@ voice-record format and the E1/E7/E8 route precedent); LESSONS L358
   the single take there are no piece joins; the listen-through
   covers the seven section transitions inside the take instead.
 - [ ] **Drift and integrity checks.** Decoded duration of the
-  accepted take against the X4 duration plan (midpoint 615.8 s,
-  budget window 579.5–656.8 s — `x4-duration-plan.md`); pace sanity
+  accepted take against the X4 duration plan (midpoint 623.3 s,
+  budget window 586.6–664.8 s — `x4-duration-plan.md`); pace sanity
   against the sealed-master band (E8 167.8 wpm implied; E1 164;
   E7 165.1). SHA-256 of the accepted master recorded in the voice
   record and bound into the episode-state voice entry. K26 [V7]
@@ -103,7 +103,7 @@ voice-record format and the E1/E7/E8 route precedent); LESSONS L358
 ## 2. The text that will be synthesized — counts
 
 Source file (draft, pre-lock): `narration.md` in this packet,
-SHA-256 `0957637fc473273833ea96f830e35349985de42766a2bc3da2bba2f29d84ee44`
+SHA-256 `8727f3dccfeff6097700d5f405445eeef2aeabe75fa8066e7640161f89d2fe00`
 at staging time. Counting method: the eight section bodies were
 extracted from the file (headings, the status header, the word-count
 table and the Ledger card table excluded — the card is screen text,
@@ -114,21 +114,21 @@ sections.
 
 | Section | Words | Chars |
 | --- | ---: | ---: |
-| The Exhibit | 67 | 376 |
-| The Question | 87 | 485 |
+| The Exhibit | 75 | 422 |
+| The Question | 82 | 459 |
 | The Rules | 178 | 982 |
-| The Machine | 296 | 1,711 |
-| The Warning | 147 | 831 |
-| The Break | 280 | 1,658 |
-| The Ledger | 409 | 2,515 |
-| The Echo | 178 | 1,015 |
-| **Spoken body** | **1,642** | **9,573** |
+| The Machine | 284 | 1,630 |
+| The Warning | 147 | 837 |
+| The Break | 306 | 1,805 |
+| The Ledger | 409 | 2,532 |
+| The Echo | 181 | 1,056 |
+| **Spoken body** | **1,662** | **9,723** |
 
-- **Delivery copy: 9,587 characters** — the spoken body with the
+- **Delivery copy: 9,737 characters** — the spoken body with the
   eight section paragraphs joined by `\n\n` (7 joins × 2 chars),
-  the E1/E7/E8 delivery form. Sentences: 101.
-- The whole draft file (apparatus included) is 12,247 characters /
-  2,090 words; that is **not** what is synthesized.
+  the E1/E7/E8 delivery form. Sentences: 102.
+- The whole draft file (apparatus included) is 12,821 characters /
+  2,174 words; that is **not** what is synthesized.
 - **Transformation at text lock.** The packet `narration.md` is a
   draft-format file. At the lock, the locked script is the spoken
   body above; the delivery copy is that body **verbatim**,
@@ -201,7 +201,8 @@ the export route requires them).
 20. **The payoff figure** — "one million, five hundred
     thirty-four thousand, five hundred sixteen dollars and
     seventy-two cents": read exactly as written, cents included —
-    in The Ledger it is the one spoken figure that carries cents.
+    in The Ledger it is the payoff figure; read exactly as
+    written, cents included.
 21. **seventeen dollars and eighty cents the ounce** — the
     declared reading of the contract price ($17.80441/oz); keep
     "eighty cents", do not expand the precise rate.
@@ -210,7 +211,7 @@ the export route requires them).
 23. **three-quarter-percent commission** — as written.
 24. **Bond prices** — "a hundred and twelve cents on the dollar";
     "just under a hundred and four and a half"; "just over a
-    hundred and eleven": read exactly as written (declared
+    hundred and eleven cents on the dollar": read exactly as written (declared
     approximations of 112 / 104.4946 / 111.166); never converted
     into dollars.
 25. **sixteen to one** — Bryan's silver ratio, read as written.
@@ -227,7 +228,7 @@ the export route requires them).
 
 ## 4. The single-request limit question (must be closed before generation)
 
-The single take sends **one request carrying 9,587 characters**
+The single take sends **one request carrying 9,737 characters**
 (the delivery copy of §2; the style travels as request metadata,
 not inside the text payload). Two distinct limits must both hold,
 and they are not the same thing:
@@ -236,7 +237,7 @@ and they are not the same thing:
    episode's audio plan. This is a configured guard, set
    explicitly in the plan: the channel policy default is 16,000
    (`AUDIO_POLICY.json`); E8's five-piece plan chose 6,000. For
-   E11 the plan must set it **≥ 9,587**. The guard alone proves
+   E11 the plan must set it **≥ 9,737**. The guard alone proves
    nothing about the provider.
 2. **The provider's real per-request input limit** for
    `gemini-3.8-flash-tts` — the limit that actually decides whether
@@ -249,13 +250,13 @@ and they are not the same thing:
 **How it is verified (generation session, before dispatch):** read
 the model's current official provider documentation, record the
 documented per-request input limit **and its source** in the voice
-record, and confirm it accommodates 9,587 characters with the
+record, and confirm it accommodates 9,737 characters with the
 style metadata carried separately. **No synthesis probe is run at
 pre-flight**: a probe would burn scarce per-project daily quota
 and prove nothing the documentation does not state (L358: no probe
 requests were burned in E6).
 
-**Fail-closed outcome:** if the documented limit is below 9,587
+**Fail-closed outcome:** if the documented limit is below 9,737
 characters, or cannot be established from the documentation, the
 single take does **not** start and no silent split is made. The
 conflict — the owner's single-take rule against the model's real
@@ -267,9 +268,9 @@ this episode is a decision, not an improvisation).
 
 | # | Requirement | Status |
 | --- | --- | --- |
-| 1 | Text lock recorded in `episode-state.json` (topic + comparison already sealed 2026-11-29; text_lock pending the final Gemini check) | **Waits for text lock** |
+| 1 | Text lock recorded in `episode-state.json` (topic + comparison already sealed 2026-11-29; text_lock pending the X1 re-check of the red-team fix pass) | **Waits for text lock** |
 | 2 | Audio plan bound to the Text Lock receipt, request caps in code [V4] | **Waits for text lock** (built in the generation session) |
-| 3 | X4 duration plan bound to the script | **Ready** — `x4-duration-plan.md` (615.8 s midpoint; window 579.5–656.8 s) |
+| 3 | X4 duration plan bound to the script | **Ready** — `x4-duration-plan.md` (623.3 s midpoint; window 586.6–664.8 s) |
 | 4 | X7 quotes plan | **Ready** — `x7-quotes-plan.md` + `quotes-plan.json`; the single quote `Closed` sits inside The Exhibit's first paragraph and is spoken within the take like any other word (the QuoteCard itself is a scene-stage artefact) |
 | 5 | Delivery-copy counts (words/chars/sentences) | **Staged here** (§2); recompute from the locked file at plan build |
 | 6 | Pronunciation dictionary | **Staged here** (§3) — 26 entries |
@@ -283,7 +284,7 @@ this episode is a decision, not an improvisation).
 **Blockers beyond the pending text lock:** only item 8 is
 genuinely open — the documented per-request limit for
 `gemini-3.8-flash-tts` must be established at plan build; if it
-cannot accommodate the full 9,587-character take, Gate 3 stops for
+cannot accommodate the full 9,737-character take, Gate 3 stops for
 a coordinator/owner decision instead of splitting silently.
 Nothing else blocks: route, voice, style, keys, alignment,
 duration plan and quotes plan are all settled or staged.
@@ -297,12 +298,12 @@ per request.** Token-based, not character-based — the character caps quoted
 by third-party resellers are their own wrappers, not the Gemini API.
 
 Applied to this episode:
-- Input: the delivery copy is 9,587 chars ≈ ~2,400 tokens — far under the
+- Input: the delivery copy is 9,737 chars ≈ ~2,430 tokens — far under the
   8,192-token input cap. No input-side risk.
 - Output: at the model's 25 audio tokens/second, the 16,384-token output
   cap is ≈ 655 seconds of audio per request. The X4 window is
-  579.5–656.8 s, but the channel voice's proven pace on sealed masters
-  (E1 164 wpm, E7 165.1, E8 167.8) predicts ≈ 590–605 s ≈ 14,750–15,125
+  586.6–664.8 s, but the channel voice's proven pace on sealed masters
+  (E1 164 wpm, E7 165.1, E8 167.8) predicts ≈ 594–608 s ≈ 14,850–15,200
   output tokens — inside the cap with roughly 8–10% headroom.
 - Edge condition, recorded in advance: a take slower than ~150 wpm would
   reach the output cap and return truncated. A truncated take is a
