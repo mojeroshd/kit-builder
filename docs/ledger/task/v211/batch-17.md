@@ -1378,6 +1378,41 @@ migrations, each landed in the suite named:
   suite (scripts/test_v211_batch17_c.py) lands with
   this commit.
 
+### Segment C acceptance (coordinator, 2026-11-28)
+
+ACCEPTED. Two-stage review. Stage 1, spec compliance: every
+B17-7/8/3/4 checklist item built as briefed; the pre-declared
+migrations (1)-(12) executed as declared; deviations recorded
+in place (the A-4 symlinked-directory boundary; B17-3 (i)/(ii)
+stricter than the design line; interpretations (a)/(b)/(c)).
+Stage 2, quality: the coordinator re-ran batch17_c (ALL PASS)
+and batch16 (ALL PASS) independently on the acceptance tree;
+the builder's remaining counts stand from logs
+runtime/b17c/regF*.log (batch17_a 63/63, batch17_b 75/75,
+batch9 35/35, batch11 11/11, render_pipeline_negative_tests
+28/28; batch12/13/14/15_h FAIL sets identical to the a3f4aa0
+baseline name by name). Adjudications: (15) ACCEPTED — the
+default dispatch id is constructed in-charset; explicit
+out-of-charset ids still refuse at registration. (22)
+ACCEPTED — the Q5 source-scan hit was closed by rewording,
+not by allowlist growth. (20) STOP ACCEPTED, fix assigned to
+Segment D as FIX-20: the coordinator re-ran the repro
+first-hand — the shared recipes' own product starts video
+0.066667 s against audio 0.000000 and the media leg refuses
+it by name; the gates are right (OQ-11 parity bound 50 ms),
+the recipes are the defect; Segment D makes the recipes
+present from zero and re-verifies every consumer. (21) STOP
+ACCEPTED as a Segment B defect, fix assigned to Segment D as
+FIX-21: the baseline log shows B15-E2 PASS and the current
+tree FAILs 'landmark-eye' — B17-6's per-detection eye
+measurement judges the derived disk's OFF-VIEW portion while
+the ratified H16 rule (and E2's own coverage leg, still
+passing) measures the VISIBLE part; Segment D clips the eye
+measurement to the visible part, E2 is its acceptance check,
+no fixture change. The Segment D brief
+(runtime/b17d/segment-d-brief.md) carries both fixes and the
+per-group commit rule.
+
 ## Segment D — suite, docs, acceptance
 
 ### B17-10 Suite + docs
