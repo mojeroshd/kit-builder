@@ -1452,6 +1452,23 @@ per-group commit rule.
   batch15's encode_noise_video takes caller-built WAVs (no
   internal constant); its consumers are re-verified as-is.
   The GATES do not change.
+- FIX-20 CORRECTION (same day, measured on the real
+  fixtures): the -bf 1 shape above is DEAD — on the
+  batch13 master the media legs pass but the flash leg's
+  frame binding refuses it (91 decoded frames against 90
+  packet timestamps: a stream starting 0.0333 s in has
+  its first frame duplicated by the decode). The recipes
+  therefore land as TWO-PASS encodes (video-only at
+  -bf 0, audio-only, -c copy remux), which measure clean
+  on EVERY leg in scratch (starts 0/0, durations exact,
+  grid deviation ~0, 90 packets = 90 decoded frames;
+  runtime/b17d/scratch/fix20-twopass.py) and carry the
+  editlist plant through the copy (elst box present when
+  the audio pass keeps its edit list). The PM-B13-1
+  constant under the two-pass shape is +0.0213 s (the
+  audio-only pass's priming inflation): batch13/14
+  generate their audio short by 0.0213, and batch15's
+  A2 WAV is planted at 2.9787 s for the same reason.
 - FIX-21 (built): face_overlap._evaluate_face judges each
   member's eyes on the VISIBLE part only (H16): the dilated
   occluder is clipped to the member's visible rect before
@@ -1470,6 +1487,214 @@ per-group commit rule.
   runtime/b17b/rejudge.log); its slot in the Segment B
   acceptance note stays PENDING and is flagged in the
   Segment D report for the coordinator to append.
+
+### FIX-20 results (Segment D, 2026-11-28)
+
+The two-pass recipe family is in: batch13
+`encode_master`, batch14 `encode_master_1080`,
+batch15 `encode_noise_video` (audio path), each
+minting video-only + audio-only passes (audio
+generated short by the measured +0.0213 s priming
+constant) and a `-c copy` remux; the gates did not
+change. Before/after, per consumer suite (baseline =
+Segment C tree, runtime/b17c/regF logs; after =
+runtime/b17d/fix20-*.log):
+
+- batch13: 10 FAIL -> 5 FAIL (63 PASS). Moved:
+  B13-2 conforming master + 30 ms parity plant,
+  B13-5 two-flashes / 400 ms-separated / 20%-area.
+  Unmoved (pre-declared non-movers): B13-6 pin,
+  B13-7 x4.
+- batch14: 3 FAIL -> 1 FAIL (37 PASS). Moved: D0
+  conforming master; A11 now refuses on flash ONLY
+  (its designed verdict — the media leg no longer
+  fires first). Unmoved: B2 (pre-existing rc=3).
+- batch15: 4 FAIL -> 1 FAIL (84 PASS). Moved: A2
+  control, G2 audio-bitrate plant, E2 (via FIX-21).
+  Unmoved: A3 control (pre-existing).
+- batch15_h: 1 FAIL -> 1 FAIL (51 PASS). H8
+  faststart unchanged (pre-existing, not in the
+  family).
+
+Two follow-ons the measurement forced, both
+fixture-side: (1) B13-5's slowflash/areastrobe
+plants had NEVER been content-judged — the old
+files' flash refusal was frame binding (92 decoded
+vs 90 packets); bound exactly, their per-frame
+white-noise base is itself flash-shaped under the
+B17-5 whole-frame model (the checker is right
+about it), so both plants now sit on batch14
+section 3.3's settled scene-texture + sigma-6
+grain base (Segment C's own adjudication for the
+same collision); subjects unchanged, both PASS,
+bitrate still above the floor (8.75/8.73 Mbps
+measured). (2) B15-G2's audio-bitrate plant has
+its own inline m4a encode that lacked
+`-use_editlist 0`: its first audio packet sat at
+-0.0213 and the remux stretched the second video
+packet by the priming amount, tripping the
+frame-grid leg instead of the plant's own leg;
+the flag is added and the plant now fails shipped
+/ passes loosened on the audio-bitrate leg alone.
+Surveyed and deliberately left: the G2 black
+plant's inline combined encode (leg-specific
+assertions, passing before and after; not a
+shared recipe) and _make_big_moov_elst's unflagged
+encode (it is an elst plant — the negative-start
+m4a is its subject).
+
+### B17-10 build record (Segment D, 2026-11-28)
+
+Standing suite: `scripts/test_v211_batch17_d.py`
+(sections selectable via B17D_ONLY; every check minted
+by real tools per INV-3 — no gate is monkeypatched
+anywhere in it).
+
+- (a) Attack corpus: a 58-row table binds every
+  CONFIRMED (44) and PARTIAL (12) construction of the
+  final red-team verification — records pass (28/5),
+  media pass (16/7), plus the folded Hark items — to
+  the suite file and the standing check that pins it;
+  a row whose citation disappears FAILS the suite.
+  Two rows carry their own behavioural assertions:
+  SU-1 (below) and SU-2 (pinned by (b) itself).
+- (b) Verdict-field exemptions: the boundary is
+  asserted, not grepped — an AST pass over every gate
+  source (all of TOOLCHAIN/FROZEN_FORMAT_V1/tools/*.py
+  + episode_state.py) finds the overrides channel
+  referenced in exactly one home (episode_state.py),
+  no exemption-shaped definition
+  (exempt/grandfather/whitelist/skip_if/…) and no
+  exemption-shaped import anywhere; planted violations
+  in COPIES are caught, exemption words in comments do
+  not flag, and a media-FAIL file's final_gates verdict
+  is byte-identical with an exemptions.json sidecar and
+  TAL_EXEMPT_ALL=1 present (the channel has no reader
+  outside its home). Design Q5 migration DONE in the
+  same change: batch16's section_q Q5 keyword grep +
+  hand-pinned line allowlist is replaced by a call to
+  this boundary (check name kept); Q5c unchanged.
+- (c) seal:quotes: CONSUMER CHECK FIRST — the adapter
+  returned [] unconditionally since Batch 15 (X5's
+  mechanical half lives in stage_rule_errors); the live
+  quote checks are seal:proof (C2) and seal:quote_plan
+  (C1), and M2 is also owned by seal:rules, so no
+  CONTROL-PLAN row is orphaned. DELETED: the adapter,
+  its STAGE_CHECKS entry (four remain: rules, evidence,
+  proof, quote_plan) and the "seal:quotes" row in
+  docs/CONTROL-PLAN.md. B17D-10c re-runs batch13's own
+  gate↔mapping enumeration over the real files: no
+  unmapped gate, no dead row. (One subtlety found by
+  the fixture: the enumeration scans raw text, so the
+  deletion note in episode_state must not spell the
+  removed adapter's function name — it doesn't.)
+- (d) Doc-test registry: the unclassified files are
+  docs/CONTROL-PLAN.md, docs/DELIVERABLE-SPEC.md and
+  docs/STYLE-AND-NICHE-CHANGE.md — NOT DECISIONS.md
+  (already classified at line 45 of the test; the
+  Segment C acceptance note named the wrong file and
+  the test output is authoritative). Registered as
+  contract / contract / rules respectively ('active'
+  is role-locked to the ACTIVE_ROLE_PATHS and cannot
+  be used for these); review_markdown over the real
+  tree returns [] and B17D-10d asserts the
+  classification through the doc test's own functions.
+- (e) B17-8 BLOCKED: B17C-8.16 already asserted the
+  runner-level outcome; B17D-10e adds the roll-up
+  level Xingchi asked for — the real runner mints the
+  artifact-deletion record (BLOCKED, rc 2) and the
+  real roll-up over that population counts the task
+  with first_pass_tasks = 0 / yield 0.000: the BLOCKED
+  is asserted as blocked, never folded into a pass.
+- SU-1 disposition (the seam): the v2.10 blindness was
+  that the only caption-binding fixture seamed
+  verify_state_record AND used the wrong record shape.
+  The resolver is now pinned UNSEAMED against E10's
+  real sealed record (B17C-3.1/3.2). batch16's B16-U1
+  keeps exactly one documented assignment seam (its
+  subject is caption mechanics; the seal layer it
+  stands in for is episode_state's own tested surface
+  — the same documented seam shape Segment C's publish
+  fixtures use); B17D-10a asserts the confinement
+  (count == 1) so the seam can never silently spread.
+
+### PARTIAL dispositions (B17-10; all 12 blocks, 2026-11-28)
+
+- Sol-1 (typed run.json binding; PARTIAL because the full
+  construction needs TWO typed files, not one) — CLOSED by
+  B17-1 + B17-2 + B17-3 + B17-7 together: the binding now
+  demands machine provenance (run-record validator:
+  record_sha256 / run_id / attempt bound and roll-up
+  validated), the deliverable hash is recomputed from the
+  actual file by the one resolver (B17C-3.1 verifies E10's
+  real sealed record), final_gates judges one immutable
+  snapshot, and the seal is HMAC-keyed — two typed files
+  without the key refuse. The PARTIAL residue (both files
+  are typable) is precisely what keying answers.
+- Gemini S-5 (backfill scoping, wrong mechanism) — NO
+  SEPARATE WORK: the described mechanism does not exist;
+  the real hole is Opus F1 (CONFIRMED), fixed by B17-2's
+  register scoping (rule/path/stage + expiry at lookup),
+  pinned by the Segment A fixtures.
+- Gemini S-6 + DuckA-F6 (backdated clock -> legacy era) —
+  CLOSED by B17-11(b): era/regime selection never derives
+  from wall-clock or git dates; legacy treatment is a
+  CLOSED allowlist of episode ids (E1..E10) in code and a
+  freshly minted record is always under the current
+  regime, so a whole-episode backdate no longer sheds D6
+  machine enforcement.
+- Gemini R-3 (dropped ADJUDICATED predecessors) — CLOSED
+  by B17-8: the escape walk runs over declared groups; a
+  defect with no chargeable pass but an adjudicated
+  predecessor is an UNATTRIBUTED escape naming it (the
+  metric is reachable and kept). Variant A (a lone
+  attempt-2 defect exits 3 INCOMPLETE, no metrics) stands
+  as the designed refusal — it refuses rather than
+  miscounting, per the verification's own correction.
+- Sol-2 (striped strobe) — the literal geometry is
+  REFUTED by execution (the complement direction
+  qualifies); the real hole is Gemini F-2 (CONFIRMED),
+  closed by B17-5's whole-frame changing-area model
+  (شورا Q2: tiles dropped as a qualification path). The
+  dispersed-stimulus vocabulary gap (Sol-3, CONFIRMED)
+  is pinned by the B17-5 fixture family.
+- Gemini F-5 (VFR merge window) — CLOSED BY REFUSAL:
+  B17-5's CFR precondition refuses every non-CFR input
+  before the merge arithmetic can run, so the inflated
+  span is unmeasurable-by-construction; the merge
+  arithmetic itself is kept verbatim because the pinned
+  exhibit counts are produced by it (recorded deviation,
+  coordinator-accepted at Segment B). The fixture-gap
+  limb is closed by the batch17_b boundary fixtures.
+- DuckA-F8 (bake tolerance / head placement) — CLOSED by
+  B17-9: placement at the bake head is exact and
+  tolerance-free on the PRESENTED timeline (the 150 ms
+  governs tail-length residue only), the bake refuses a
+  two-timeline master, and the sync windows tile the
+  REFERENCE so a head-delayed candidate's first window
+  is measured, not skipped (B9-11/B9-13 pin the shapes).
+- DuckA-F12 (final_gates hash-then-probe TOCTOU, Low) —
+  CLOSED by B17-7: final_gates computes its hash and
+  runs every leg on ONE immutable snapshot of the file
+  (final_gates.py, the A-F2 landing), so the record can
+  no longer bind hash A while the legs judged file B.
+- Gemini G-2 (distinct-face absorption, variant C) —
+  CLOSED by B17-6: _extend claims a detection only when
+  it extends the seed (centre inside the expanded box);
+  a distinct face outside seeds its own face, and one
+  absorbed as a member has its eyes judged on its OWN
+  box and landmarks (B6-01..B6-04), refined to the
+  visible part by FIX-21. Variants A/B were refuted by
+  execution at verification.
+- Gemini G-3 (redetection magnification) — CLOSED by
+  B17-6 (its G-4 item): redetection runs the SAME pass
+  set as enumeration at the carrier chain's DERIVED
+  max_magnification (B6-08: not_found at 1.0, found at
+  5.0 on the floor-width construction).
+- Gemini G-6 (Section A first band only) — CLOSED by
+  B17-6: Section A judges EVERY band element with the
+  landing and draw-window tests (B6-09: a second band
+  drawing in 0.3 s FAILs while the first is clean).
 
 ### Acceptance (coordinator)
 - [ ] Baseline diff explained line by line (only pre-declared verdict

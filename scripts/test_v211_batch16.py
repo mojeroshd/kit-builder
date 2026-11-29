@@ -3080,94 +3080,24 @@ def section_g(td):
 def section_q(td):
     import test_v211_batch15 as t15
     # ---- Q5: no exemption-shaped branch exists in
-    # the gate sources beyond the pinned allowlist.
-    import re
-    gate_files = [
-        TOOLS / "check_render.py",
-        TOOLS / "final_gates.py",
-        TOOLS / "flash_check.py",
-        SYSTEM_PY / "episode_state.py",
-    ]
-    pattern = re.compile(
-        r"grandfather|exempt|whitelist|allowlist_"
-        r"exempt|skip_if_shipped|legacy_exempt",
-        re.IGNORECASE)
-    # The pinned allowlist: grandfathering in
-    # episode_state is ERA APPLICABILITY (which rules
-    # a stage is judged under — Batch 15's sealed-era
-    # machinery), never a deliverable-value exemption;
-    # each allowed line names its context.
-    allowed = {
-        # flash_check's "exempt" is the WCAG
-        # guideline's own term for an isolated flash
-        # (separation rule), not a deliverable
-        # exemption — each line pinned verbatim.
-        "flash_check.py": (
-            "a flash is EXEMPT only when it stands",
-            "The separation exemption",
-            "a flash is exempt only when it stands",
-            "non-exempt flashes within",
-            # Batch 17 (B17-5 rewrite): the same
-            # WCAG separation-exemption term in the
-            # rewritten docstring's timing paragraph
-            # — a guideline rule, not an exemption
-            # of any deliverable.
-            "TIMING IS EXACT: the separation "
-            "exemption",
-        ),
-        "episode_state.py": (
-            "grandfathered entries are checked",
-            "grandfathered: their entries are checked",
-            "are grandfathered under",
-            "is grandfathered",
-            "grandfathered ones",
-            "documented grandfathered",
-            "Grandfathering: entries first sealed "
-            "before the governance",
-            "the non-exemptible",
-            "D12-na grandfather pattern",
-            "Pre-cutoff entries are grandfathered",
-            "grandfathered entries keep the practice "
-            "of their declared",
-            "Grandfathered entries are untouched",
-            "grandfathers a DATE-ONLY first seal",
-            "grandfathering was never meant to cover",
-            "Grandfathered entries return [] here",
-            "'exempt' (pre-receipt era",
-            "return 'exempt'",
-            "Pre-receipt records are exempt by",
-            "are grandfathered and always",
-            "grandfathering covers records created "
-            "before LEGACY_CUTOFF",
-            "exemption — a markerless record whose "
-            "own entry",
-            "Grandfathered entries keep D6 in the "
-            "attestation set",
-            # Batch 17 (B17-11): two doc lines naming
-            # the SAME retained date-only disposition
-            # (no new exemption — the S-6 leg REMOVES
-            # the timestamp form of it).
-            "Date-only pre-cutoff seals stay "
-            "grandfathered",
-            "only for grandfathered entries, whose "
-            "era the sealed",
-        ),
-    }
-    offenders = []
-    for f in gate_files:
-        for i, line in enumerate(
-                f.read_text().split("\n"), 1):
-            if pattern.search(line):
-                ok = any(a in line for a in
-                         allowed.get(f.name, ()))
-                if not ok:
-                    offenders.append(
-                        f"{f.name}:{i}: {line.strip()}")
+    # the gate sources. Batch 17 (B17-10(b), design
+    # Q5 migration): the v2.10-era keyword grep with
+    # its hand-pinned line allowlist is REPLACED by
+    # the typed boundary in the Batch 17 Segment D
+    # suite — an AST pass over every gate source
+    # asserting the overrides channel has exactly one
+    # home (episode_state) and no exemption-shaped
+    # definition or import exists anywhere. The era
+    # applicability that used to need allowlisted
+    # lines is data-driven since B17-11(b) (closed
+    # E1..E10 membership), so no line needs pinning.
+    import test_v211_batch17_d as b17d
+    q5_errors = b17d.exemption_boundary_errors()
     expect("B16-Q5 no exemption-shaped branch in "
            "the gate sources beyond the pinned "
            "allowlist (grandfathering is a human "
            "disposition, not a code path)",
-           not offenders, "; ".join(offenders[:4]))
+           not q5_errors, "; ".join(q5_errors[:4]))
     spec_text = (ROOT / "docs" /
                  "DELIVERABLE-SPEC.md").read_text()
     expect("B16-Q5c DELIVERABLE-SPEC states the "

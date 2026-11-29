@@ -194,7 +194,6 @@ rows are keyed by mechanism (`runner:`, `qc:`, `suite:`,
 {
   "seal:rules": ["A1a", "A1c", "A1d", "M1", "M2", "DATE"],
   "seal:evidence": ["A1a", "A1b", "A1c", "K2a"],
-  "seal:quotes": ["C1", "C2", "M2"],
   "seal:proof": ["C2"],
   "seal:quote_plan": ["C1"],
   "check_render:A": ["spec:DELIVERABLE-SPEC.md — text placement / plate hug"],

@@ -4019,10 +4019,11 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             entry, base=base, record_path=record_path))
     if stage == 'text_lock' and base is not None:
         # X5's mechanical half runs here (Batch 15: it used
-        # to run only via the transition trio's separate
-        # _stage_check_quotes, so a direct stage_rule_errors
-        # adjudication — the seal's own surface — never saw
-        # it). _quote_errors gates itself on the X7 era.
+        # to run only via a separate transition-path adapter
+        # — deleted in Batch 17, B17-10c — so a direct
+        # stage_rule_errors adjudication, the seal's own
+        # surface, never saw it). _quote_errors gates itself
+        # on the X7 era.
         errors.extend(_quote_errors(base, entry))
     if stage == 'full_render':
         # v2.11 (Class A1, item 12): the governed full_render
@@ -4891,7 +4892,14 @@ def _quote_plan_errors(base, entry):
 # (record, stage, entry, base, record_path) and returns error
 # strings. record_stage, _previous_stage_errors and
 # verify_stage ALL call stage_check_errors — there is no second
-# assembly left to bypass. The verify-only whole-record checks
+# assembly left to bypass. (Batch 17, B17-10c: the former
+# quotes adapter is DELETED — it had returned []
+# unconditionally since Batch 15 moved X5's mechanical half
+# into stage_rule_errors; the live quote checks are
+# _stage_check_proof and _stage_check_quote_plan, and the
+# CONTROL-PLAN "seal:quotes" row is deleted with it. No live
+# consumer existed: the adapter's only output was the empty
+# list on every path.) The verify-only whole-record checks
 # (_all_artifacts_errors, _chain_errors, _date_errors,
 # _receipt_chain_errors) stay verify-side: they are properties
 # of the whole record, not of one stage entry. status() stays
@@ -4908,22 +4916,6 @@ def _stage_check_rules(record, stage, entry, base,
 def _stage_check_evidence(record, stage, entry, base,
                           record_path=None):
     return _evidence_errors(base, stage, entry)
-
-
-def _stage_check_quotes(record, stage, entry, base,
-                        record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
-        # Legacy records (no stage_rules marker) are
-        # rules-vacuous by the system's own doctrine — the
-        # trio never adjudicated them, and the shared set
-        # must not start doing so on the transition path
-        # (the shipped e3/e4/e5 packets are the standing
-        # proof: their quotations predate the corpus rule).
-        return []
-    # Batch 15: X5 runs inside stage_rule_errors now (one
-    # home) — returning it here too would report every
-    # violation twice on the transition path.
-    return []
 
 
 def _stage_check_proof(record, stage, entry, base,
@@ -4970,7 +4962,6 @@ def _stage_check_quote_plan(record, stage, entry, base,
 STAGE_CHECKS = (
     _stage_check_rules,
     _stage_check_evidence,
-    _stage_check_quotes,
     _stage_check_proof,
     _stage_check_quote_plan,
 )
