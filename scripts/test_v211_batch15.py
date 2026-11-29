@@ -258,38 +258,77 @@ def encode_noise_video(dest, frames=90, w=1920, h=1080,
     """The Batch 14 conforming-video recipe (noise frames,
     setparams colour trio, faststart, edit list
     suppressed), optionally with an audio track encoded
-    from a PCM WAV path."""
+    from a PCM WAV path. Batch 17 (FIX-20): with audio
+    the recipe is TWO-PASS (video-only encode at -bf 0,
+    audio-only encode, -c copy remux) — no single-pass
+    shape satisfies the start-offset, T-2 grid, parity
+    and flash frame-binding legs at once; see
+    test_v211_batch13.encode_master. The audio pass
+    measures the WAV + 0.0213 s (AAC priming in the
+    track duration), so callers plant WAVs short by
+    that constant where durations must agree."""
     rng = np.random.default_rng(seed)
+    vid = dest if audio_pcm is None else Path(
+        str(dest) + ".vid.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{w}x{h}", "-r", "30", "-i", "-"]
-    if audio_pcm is not None:
-        cmd += ["-i", str(audio_pcm)]
     cmd += ["-vf", "setparams=color_primaries=bt709:"
                    "color_trc=bt709:colorspace=bt709",
             "-c:v", "libx264", "-profile:v", "high",
             "-level", "4.0", "-pix_fmt", "yuv420p",
+            "-bf", "0",
             "-b:v", "8M", "-maxrate", "25M",
             "-bufsize", "25M", "-preset", "veryfast",
             "-video_track_timescale", "90000"]
-    if audio_pcm is not None:
-        cmd += ["-c:a", "aac", "-profile:a", "aac_low",
-                "-b:a", "256k", "-ar", "48000", "-ac", "1"]
-        if gain_af:
-            cmd += ["-af", gain_af]
-    cmd += ["-movflags", "+faststart", "-use_editlist", "0",
-            str(dest)]
+    if audio_pcm is None:
+        cmd += ["-movflags", "+faststart",
+                "-use_editlist", "0"]
+    cmd += [str(vid)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
+    # Segment C migration (same adjudication as
+    # _a_chunk_file): the carrier noise is
+    # amplitude-limited (128 +/- 12) — full-range
+    # noise overspends the B17-7 bitrate ceiling and
+    # strobes under the whole-frame flash check, so
+    # no consumer of this carrier could ever present
+    # a conforming file. Every consumer's subject is
+    # an audio/other leg; the carrier now conforms.
     for _ in range(frames):
-        f = (rng.random((h, w, 3)) * 255).astype(np.uint8)
+        f = rng.integers(116, 141,
+                         (h, w, 3)).astype(np.uint8)
         p.stdin.write(f.tobytes())
     p.stdin.close()
     err = p.stderr.read().decode()
     p.wait()
     if p.returncode != 0:
         raise RuntimeError(f"encode failed: {err[-400:]}")
+    if audio_pcm is None:
+        return dest
+    aud = Path(str(dest) + ".aud.m4a")
+    acmd = ["ffmpeg", "-v", "error", "-y",
+            "-i", str(audio_pcm),
+            "-c:a", "aac", "-profile:a", "aac_low",
+            "-b:a", "256k", "-ar", "48000", "-ac", "1"]
+    if gain_af:
+        acmd += ["-af", gain_af]
+    acmd += ["-use_editlist", "0", str(aud)]
+    r = subprocess.run(acmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"audio encode failed: {r.stderr[-400:]}")
+    r = subprocess.run(
+        ["ffmpeg", "-v", "error", "-y",
+         "-i", str(vid), "-i", str(aud),
+         "-map", "0:v", "-map", "1:a", "-c", "copy",
+         "-movflags", "+faststart", "-use_editlist", "0",
+         str(dest)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"remux failed: {r.stderr[-400:]}")
+    vid.unlink(missing_ok=True)
+    aud.unlink(missing_ok=True)
     return dest
 
 
@@ -317,7 +356,7 @@ if [ "$1" = "render" ]; then
   seg="$3"; dest="$4"; frames=""
   for a in "$@"; do case "$a" in --frames=*) frames="${a#--frames=}";; esac; done
   start="${frames%-*}"; end="${frames#*-}"
-  src=$(printf '%s/%s-%06d-%06d.mp4' "$FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
+  src=$(printf '%s/%s-%06d-%06d.mp4' "$TAL_RENDER_FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
   cp "$src" "$dest"
   exit 0
 fi
@@ -334,17 +373,31 @@ def _a_chunk_file(path, seed):
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1920x1080", "-r", "30", "-i", "-",
            "-vf", "setparams=color_primaries=bt709:"
-                  "color_trc=bt709:colorspace=bt709",
+                  "color_trc=bt709:colorspace=bt709"
+                  ",setsar=1",
            "-c:v", "libx264", "-profile:v", "high",
            "-level", "4.0", "-pix_fmt", "yuv420p",
            "-preset", "veryfast",
+           "-b:v", "8M", "-maxrate", "25M",
+           "-bufsize", "31250k",
            "-video_track_timescale", "90000", str(path)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
+    # B17-7/B17-9 migration (Segment C adjudication
+    # of the pre-declared item (9) family): the chunk
+    # content is amplitude-limited noise (128 +/- 12)
+    # at the pinned encode — the old full-range
+    # noise measures ~200 Mbps (over the B17-7
+    # measured-average ceiling) and strobes under
+    # the whole-frame flash check; the limited form
+    # measures ~8.7 Mbps and passes both, as the
+    # Batch 17 _c suite's gated-assembly fixture
+    # proved. The subject (assembly + gates) is
+    # unchanged; the carrier now conforms.
     for _ in range(A_CHUNK_FRAMES):
-        f = (rng.random((1080, 1920, 3)) * 255
-             ).astype(np.uint8)
+        f = rng.integers(116, 141,
+                         (1080, 1920, 3)).astype(np.uint8)
         p.stdin.write(f.tobytes())
     p.stdin.close()
     err = p.stderr.read().decode()
@@ -385,12 +438,31 @@ def b15_a(td):
         _a_chunk_file(src / f"{seg}-000000-"
                             f"{A_CHUNK_FRAMES - 1:06d}.mp4",
                       seed=21 + i)
-    master = td / "master.m4a"
-    make_master_m4a(master, timeline_s=3.0,
-                    trim_samples=6000)
+    # B17-9 migration (pre-declared item (9),
+    # adjudicated Segment C): the assembly's master
+    # is the LOSSLESS timeline (the production
+    # shape) — an AAC master double-encodes through
+    # the bake and decorrelates under the sync
+    # check's floors (the same codec physics the
+    # coordinator accepted for B16-T4c/T9c at
+    # Segment B). make_master_m4a calibrates the
+    # timeline; the WAV carries its presented PCM.
+    _pcm = make_master_m4a(td / "master.m4a",
+                           timeline_s=3.0,
+                           trim_samples=6000)
+    _raw_wav = td / "master-raw.wav"
+    _write_wav(_raw_wav, _pcm)
+    master = td / "master.wav"
+    # The m4a path applied the 0.75 limiter at encode
+    # time; the WAV must carry the same limiting or
+    # the bake's true peak overshoots the -1.0
+    # ceiling (measured -0.65 dBTP unlimited).
+    ff(["-i", str(_raw_wav), "-af",
+        "alimiter=limit=0.75:level=false",
+        str(master)])
     out = td / "out"
     (out / "chunks").mkdir(parents=True)
-    env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+    env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
     driver = TOOLS / "render_chunks.py"
     for seg in A_SEGMENTS:
         dest = out / "chunks" / (f"{seg}-000000-"
@@ -400,11 +472,52 @@ def b15_a(td):
                  f"{seg}:0-{A_CHUNK_FRAMES - 1}",
                  "--chunk-out", str(dest)], env=env)
         assert r.returncode == 0, (r.stdout + r.stderr)[-400:]
+    # v2.11 Batch 17 (B17-7, pre-declared migration 1):
+    # the §H gate trio is REQUIRED for assembly now —
+    # the join-only exemption this fixture used is the
+    # deleted one. The trio is minted for the fixture
+    # project; the checker is a stub honouring the
+    # current interface (outcomes file + printed spec
+    # hash) because check_render is not this fixture's
+    # subject — assembly + final_gates are.
+    shotlist = td / "shotlist.json"
+    shotlist.write_text(json.dumps({"shots": [
+        {"shot_id": f"{s}-S1"} for s in A_SEGMENTS]}))
+    manifest = td / "manifest.json"
+    manifest.write_text(json.dumps({"shots": [
+        {"shot_id": f"{s}-S1"} for s in A_SEGMENTS]}))
+    rc_mod = load_module("render_chunks_b15a",
+                         TOOLS / "render_chunks.py")
+    pf_rec = {"shotlist_sha256": sha(shotlist.read_bytes()),
+              "manifest_sha256": sha(manifest.read_bytes()),
+              "data_sha256": sha(
+                  (proj / "src" / "data.json").read_bytes())}
+    pf_rec["record_sha256"] = rc_mod.record_self_hash(pf_rec)
+    pf_path = td / "preflight-record.json"
+    pf_path.write_text(json.dumps(pf_rec))
+    stub = td / "stub_check_render.py"
+    stub.write_text(
+        "#!/usr/bin/env python3\n"
+        "import hashlib, json, sys\n"
+        "from pathlib import Path\n"
+        "a = sys.argv[1:]\n"
+        "if '--outcomes-out' in a:\n"
+        "    Path(a[a.index('--outcomes-out') + 1])"
+        ".write_text('[]')\n"
+        "if '--spec' in a:\n"
+        "    print('spec_sha256=' + hashlib.sha256(\n"
+        "        Path(a[a.index('--spec') + 1])"
+        ".read_bytes()).hexdigest())\n"
+        "sys.exit(0)\n")
     r = run([sys.executable, str(driver), "--project",
-             str(proj), "--out", str(out), "--join-only",
+             str(proj), "--out", str(out),
              "--chunk-frames", str(A_CHUNK_FRAMES),
              "--audio-master", str(master),
              "--plan-frames", "90",
+             "--shotlist", str(shotlist),
+             "--manifest", str(manifest),
+             "--preflight-record", str(pf_path),
+             "--check-render", str(stub),
              "--record", str(out / "run-record.json")],
             env=env)
     final = out / "final.mp4"
@@ -448,13 +561,14 @@ def b15_a(td):
     # ---- A2 (H7): the offset plant. av_parity compares
     # durations only, so a 125 ms placement error sails
     # through it; the offset proof must catch it. (The
-    # WAV is 2.9333 s for a 3.0 s film: PM-B13-3's
-    # measured +0.0667 s recipe constant for the
-    # elst-suppressed AAC encode, so durations agree and
-    # parity is not the discriminator.)
+    # WAV is 2.9787 s for a 3.0 s film: PM-B13-3's
+    # measured recipe constant for the elst-suppressed
+    # AAC encode — +0.0213 s under the Batch 17 FIX-20
+    # two-pass encode_noise_video — so durations agree
+    # and parity is not the discriminator.)
     sr = 48000
     rng = np.random.default_rng(5)
-    n2 = int(2.9333 * sr)
+    n2 = int(2.9787 * sr)
     # PM-B15-7: the timeline is calibrated to the spec's
     # loudness band (probe-encode method, as
     # make_master_m4a) — uncalibrated pink x0.4 measures
@@ -485,7 +599,14 @@ def b15_a(td):
     plant = td / "a2-plant.mp4"
     encode_noise_video(plant, frames=90,
                        audio_pcm=shifted_wav)
-    g = final_gates(plant, 90, master=good_master)
+    # B17-9 migration (item (9) family): the sync
+    # check judges PRESENTED timelines — the AAC
+    # master's presented timeline disagrees with the
+    # video's by its priming shape, so the fixture
+    # judges against the lossless timeline source
+    # (the production master shape). The plant's
+    # discriminator is unchanged.
+    g = final_gates(plant, 90, master=good_wav)
     cl = checks_line(g.stdout)
     expect("B15-A2 offset plant (audio +125 ms): "
            "av_parity PASSes but sync_offset FAILs and "
@@ -496,7 +617,7 @@ def b15_a(td):
     control = td / "a2-control.mp4"
     encode_noise_video(control, frames=90,
                        audio_pcm=good_wav)
-    g = final_gates(control, 90, master=good_master)
+    g = final_gates(control, 90, master=good_wav)
     expect("B15-A2 unshifted control PASSes sync_offset",
            g.returncode == 0
            and "sync_offset=PASS" in checks_line(g.stdout),
@@ -538,7 +659,9 @@ def b15_g(td):
     raw = SPEC_PATH.read_text()
     nan_spec = Path(td) / "spec-nan.json"
     doc = json.loads(raw)
-    doc["loudness"]["target_lufs"] = float("nan")
+    # B17-4 migration: the NaN rides a surviving
+    # numeric key (the loudness group left the spec).
+    doc["media"]["fps"] = float("nan")
     nan_spec.write_text(json.dumps(doc))
     inf_spec = Path(td) / "spec-inf.json"
     doc = json.loads(raw)
@@ -580,6 +703,18 @@ def b15_g(td):
         m = mutated_spec(td, **loosened)
         g2 = final_gates(master_path, frames, spec=m)
         return g1, g2
+
+    def legacy_spec(name, group, values):
+        # B17-4: a spec carrying a group that LEFT
+        # the spec (loudness / av_parity — their
+        # values are code constants now) refuses at
+        # load; the plant's loosened run is that
+        # refusal, never a loosened verdict.
+        doc = json.loads(SPEC_PATH.read_text())
+        doc[group] = values
+        out = Path(td) / name
+        out.write_text(json.dumps(doc))
+        return out
 
     # black: 2 s of black in a 3 s master.
     black = td / "g2-black.mp4"
@@ -645,9 +780,17 @@ def b15_g(td):
     # under-spend far below the 64k setting and defeat
     # the loosened-floor control).
     lowbr = td / "g2-lowbr.mp4"
+    # Batch 17 (FIX-20 family): the m4a encode carries
+    # -use_editlist 0 so its first packet sits at 0 —
+    # without it the packet starts at -0.0213 (AAC
+    # priming behind an edit list) and the remux below
+    # stretches the second video packet by that amount
+    # to compensate, tripping the frame-grid leg
+    # instead of this plant's own audio-bitrate leg.
     ff(["-i", str(wav3), "-vn", "-c:a", "aac",
         "-profile:a", "aac_low", "-b:a", "64k", "-ar",
-        "48000", "-ac", "1", str(td / "g2-lowbr.m4a")])
+        "48000", "-ac", "1", "-use_editlist", "0",
+        str(td / "g2-lowbr.m4a")])
     vid_only = td / "g2-vid.mp4"
     encode_noise_video(vid_only, frames=90)
     ff(["-i", str(vid_only), "-i",
@@ -677,15 +820,24 @@ def b15_g(td):
     quiet = td / "g2-quiet.mp4"
     encode_noise_video(quiet, frames=90,
                        audio_pcm=quiet_wav)
-    g1, g2 = plant_verdicts(
-        quiet, 90, {"loudness.integrated_min_lufs": -30.0})
+    g1 = final_gates(quiet, 90)
+    g2 = final_gates(quiet, 90, spec=legacy_spec(
+        "spec-legacy-loud.json", "loudness",
+        {"integrated_min_lufs": -30.0,
+         "integrated_max_lufs": -14.5,
+         "true_peak_max_dbtp": -1.0}))
     expect("B15-G2 loudness plant: loudness leg FAILs "
-           "under the shipped band, PASSes with "
-           "loudness.integrated_min_lufs loosened",
+           "under the shipped band (a code constant "
+           "since B17-4); a spec carrying the loosened "
+           "band is REFUSED at load — the plant cannot "
+           "loosen the gate any more",
            "loudness=FAIL" in checks_line(g1.stdout)
-           and "loudness=PASS" in checks_line(g2.stdout),
+           and g2.returncode == 1
+           and "cannot load deliverable spec"
+           in g2.stdout
+           and "loudness=PASS" not in g2.stdout,
            checks_line(g1.stdout) + " || "
-           + checks_line(g2.stdout))
+           + (g2.stdout)[-200:])
 
     # true-peak ceiling: a 12 kHz wave phased so its
     # SAMPLES sit at +/-0.99 while its continuous peak
@@ -698,12 +850,22 @@ def b15_g(td):
                np.sin(np.pi / 4 + _k * np.pi / 2) * 1.4)
     hot = td / "g2-hot.mp4"
     encode_noise_video(hot, frames=90, audio_pcm=hot_wav)
-    g1, g2 = plant_verdicts(
-        hot, 90, {"loudness.true_peak_max_dbtp": 6.0})
+    g1 = final_gates(hot, 90)
+    g2 = final_gates(hot, 90, spec=legacy_spec(
+        "spec-legacy-tp.json", "loudness",
+        {"integrated_min_lufs": -15.5,
+         "integrated_max_lufs": -14.5,
+         "true_peak_max_dbtp": 6.0}))
     expect("B15-G2 true-peak plant: a 'true peak' "
            "failure appears under the shipped ceiling "
-           "and disappears with the ceiling loosened",
+           "(a code constant since B17-4); a spec "
+           "carrying the loosened ceiling is REFUSED "
+           "at load — the failure cannot be spec'd "
+           "away",
            "true peak" in g1.stdout
+           and g2.returncode == 1
+           and "cannot load deliverable spec"
+           in g2.stdout
            and "true peak" not in g2.stdout,
            (g1.stdout)[-300:] + " || " + (g2.stdout)[-300:])
 
@@ -1080,8 +1242,16 @@ def b15_b(td):
            len(errs) > 0
            and any("era" in e.lower() for e in errs),
            str(errs)[:240])
+    # Batch 17 (B17-11b; S-6): the genuinely
+    # pre-governance seal form is DATE-ONLY — every
+    # shipped pre-cutoff seal (E1–E8) is date-only,
+    # and a full-timestamp seal predating the
+    # governance cutoff is the S-6 clock-minted shape
+    # itself, which _is_governed now governs. The
+    # control's entry takes the era's true form; the
+    # assertion is unchanged.
     legacy_entry = {"date": "2026-11-22",
-                    "sealed_on": "2026-11-22T12:00:00+00:00",
+                    "sealed_on": "2026-11-22",
                     "preflight": entry["preflight"]}
     errs = E._d6_machine_errors(legacy_entry, pkt)
     expect("B15-B2 control: the same stripped record "
@@ -1576,7 +1746,16 @@ ROLLUP = TOOLS / "run_rollup.py"
 
 
 def b15_c(td):
-    # ---- C1 (H1): --join-only compares input hashes.
+    # ---- C1 (H1): the join compares input hashes.
+    # v2.11 Batch 17 (B17-7, pre-declared migration 2):
+    # --join-only is deleted; the invocation is the one
+    # guarded command. A chunk whose recomputed input
+    # hash differs from its evidence is NOT silently
+    # joined — it is re-rendered under the current
+    # inputs and the NEW evidence binds the new hash
+    # (B12-6 semantics). The property C1 exists for —
+    # a drifted input never joins on stale evidence —
+    # is asserted on the evidence itself.
     base = td / "c1"
     base.mkdir()
     project = t11.make_project(base)
@@ -1586,18 +1765,51 @@ def b15_c(td):
     out = base / "out"
     out.mkdir()
     t11.chunk_jobs(base, project, src, out)
+    # B17-7 migration (Q4): the FIRST join must run
+    # under the same renderer env as the chunk jobs
+    # (the fixture already did this for the second
+    # join below) — the env is an input, and a join
+    # under a different env cannot carry any chunk.
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
     r = t11.join_run(project, out)
     expect("B15-C1 control: the join succeeds on "
            "untouched inputs", r.returncode == 0,
            (r.stdout + r.stderr)[-300:])
+    ev_before = json.loads(
+        Path(str(out / "chunks" / "SegA-000000-000044.mp4")
+             + ".evidence.json").read_text())
     (project / "src" / "chart.mjs").write_text(
         "export const chart = 2; // Hark's edit\n",
         encoding="utf-8")
-    r = t11.join_run(project, out)
-    expect("B15-C1 --join-only refuses when a chunk's "
-           "recomputed input hash differs from its "
-           "evidence (the chart.mjs edit)",
-           r.returncode != 0, (r.stdout + r.stderr)[-300:])
+    _old_env = os.environ.get(
+        "TAL_RENDER_FAKE_CHUNKS_DIR")
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
+    try:
+        r = t11.join_run(project, out)
+    finally:
+        if _old_env is None:
+            os.environ.pop(
+                "TAL_RENDER_FAKE_CHUNKS_DIR", None)
+        else:
+            os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = \
+                _old_env
+    ev_after = json.loads(
+        Path(str(out / "chunks" / "SegA-000000-000044.mp4")
+             + ".evidence.json").read_text())
+    expect("B15-C1 a chunk whose recomputed input hash "
+           "differs from its evidence is re-rendered, "
+           "never silently joined: the run succeeds and "
+           "the evidence now binds the EDITED inputs "
+           "(templates hash moved)",
+           r.returncode == 0
+           and ev_after.get("input_hash")
+           != ev_before.get("input_hash")
+           and ev_after.get("inputs_sha256", {}).get(
+               "templates")
+           != ev_before.get("inputs_sha256", {}).get(
+               "templates"),
+           f"rc={r.returncode} "
+           f"{(r.stdout + r.stderr)[-300:]}")
 
     # ---- C2 (H2 + gaps): enumeration completeness,
     # via the Batch-12 harness's evidence deltas.
@@ -1804,7 +2016,7 @@ def b15_d(td):
         [sys.executable, str(RUNNER), "--artifact",
          str(artifact), "--steps", str(steps),
          "--record", str(rec_path), "--task-id",
-         "e15/killed"], stdout=subprocess.PIPE,
+         "e15-killed"], stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True)
     import time as _time
     _time.sleep(3)
@@ -1820,7 +2032,7 @@ def b15_d(td):
            "record (started-record updated at outcome; "
            "a kill leaves the INCOMPLETE started "
            "record)",
-           rec.get("task_id") == "e15/killed"
+           rec.get("task_id") == "e15-killed"
            and rec.get("outcome") == "INCOMPLETE",
            f"rec={ {k: rec.get(k) for k in ('task_id', 'outcome', 'attempt')} }")
     r, rep = _rollup_report(rec_dir)
@@ -1828,7 +2040,7 @@ def b15_d(td):
     expect("B15-D1 the roll-up counts the killed task "
            "in the population",
            tasks == 1
-           or (rep == {} and "e15/killed" in r.stdout),
+           or (rep == {} and "e15-killed" in r.stdout),
            f"rc={r.returncode} tasks={tasks} "
            f"{r.stdout[-200:]}")
 
@@ -1848,7 +2060,7 @@ def b15_d(td):
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec1), "--task-id",
-             "e15/rerun"])
+             "e15-rerun"])
     expect("B15-D2 control: the first run records "
            "attempt 1", r.returncode == 0
            and rec1.exists(), (r.stdout + r.stderr)[-200:])
@@ -1856,7 +2068,7 @@ def b15_d(td):
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec2), "--task-id",
-             "e15/rerun"])
+             "e15-rerun"])
     expect("B15-D2 a rerun omitting attempt + cause "
            "with the artifact UNCHANGED is refused "
            "(no record minted)",
@@ -1864,14 +2076,19 @@ def b15_d(td):
            f"rc={r.returncode} exists={rec2.exists()} "
            f"{(r.stdout + r.stderr)[-200:]}")
     artifact.write_bytes(b"artifact-v2")
+    # B17-8 migration (ledger pre-declaration 6): the
+    # Batch 15 auto-derived 'superseded' expectation
+    # is stale under the Batch 16 Q3 hybrid — after a
+    # PASS the cause is DECLARED, never inferred from
+    # artifact bytes.
     r = run([sys.executable, str(RUNNER), "--artifact",
              str(artifact), "--steps", str(steps),
              "--record", str(rec2), "--task-id",
-             "e15/rerun"])
+             "e15-rerun", "--rerun-cause", "superseded"])
     rec2d = json.loads(rec2.read_text()) \
         if rec2.exists() else {}
-    expect("B15-D2 a rerun omitting attempt + cause "
-           "with the artifact CHANGED derives attempt "
+    expect("B15-D2 a rerun with the artifact CHANGED "
+           "and the cause declared runs attempt "
            "2 with cause 'superseded'",
            r.returncode == 0
            and rec2d.get("attempt") == 2

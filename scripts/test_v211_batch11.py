@@ -59,7 +59,7 @@ if [ "$1" = "render" ]; then
   seg="$3"; dest="$4"; frames=""
   for a in "$@"; do case "$a" in --frames=*) frames="${a#--frames=}";; esac; done
   start="${frames%-*}"; end="${frames#*-}"
-  src=$(printf '%s/%s-%06d-%06d.mp4' "$FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
+  src=$(printf '%s/%s-%06d-%06d.mp4' "$TAL_RENDER_FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
   cp "$src" "$dest"
   exit 0
 fi
@@ -183,7 +183,7 @@ def chunk_jobs(td, project, src, out):
     as the workflow's chunk jobs do. Returns the list
     of chunk files produced."""
     import os
-    env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+    env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
     files = []
     (out / "chunks").mkdir(parents=True, exist_ok=True)
     for seg in SEGMENTS:
@@ -203,9 +203,72 @@ def chunk_jobs(td, project, src, out):
 
 def join_run(project, out, *extra):
     return run([str(DRIVER), "--project", str(project), "--out", str(out),
-                "--join-only", "--chunk-frames", str(CHUNK_FRAMES),
+                "--chunk-frames", str(CHUNK_FRAMES),
                 "--record", str(out / "run-record.json"),
                 *extra])
+
+
+def gate_trio(project, td):
+    """The §H gate trio for the assembly invocations
+    (v2.11 Batch 17, B17-7 — the same construction
+    the Batch 17 _c suite proves): shotlist +
+    manifest + a preflight record binding them and
+    data.json, sealed by the driver's own
+    record_self_hash, plus a stub check_render that
+    writes empty outcomes and prints the spec hash
+    it was handed."""
+    import hashlib
+    shots = [{"shot_id": f"{s}-S1"} for s in SEGMENTS]
+    shotlist = td / "trio-shotlist.json"
+    shotlist.write_text(json.dumps({"shots": shots}))
+    manifest = td / "trio-manifest.json"
+    manifest.write_text(json.dumps({"shots": shots}))
+    mod = load_driver_module()
+    rec = {"shotlist_sha256": hashlib.sha256(
+               shotlist.read_bytes()).hexdigest(),
+           "manifest_sha256": hashlib.sha256(
+               manifest.read_bytes()).hexdigest(),
+           "data_sha256": hashlib.sha256(
+               (project / "src" / "data.json")
+               .read_bytes()).hexdigest()}
+    rec["record_sha256"] = mod.record_self_hash(rec)
+    rec_p = td / "trio-preflight-record.json"
+    rec_p.write_text(json.dumps(rec))
+    stub = td / "trio-stub-check-render.py"
+    stub.write_text(
+        "#!/usr/bin/env python3\n"
+        "import hashlib, sys\n"
+        "from pathlib import Path\n"
+        "a = sys.argv[1:]\n"
+        "if '--outcomes-out' in a:\n"
+        "    Path(a[a.index('--outcomes-out') + 1])"
+        ".write_text('[]')\n"
+        "if '--spec' in a:\n"
+        "    print('spec_sha256=' + hashlib.sha256(\n"
+        "        Path(a[a.index('--spec') + 1])"
+        ".read_bytes()).hexdigest())\n"
+        "sys.exit(0)\n")
+    return ["--shotlist", str(shotlist),
+            "--manifest", str(manifest),
+            "--preflight-record", str(rec_p),
+            "--check-render", str(stub)]
+
+
+def spec_320(td):
+    """The canonical spec with the media dims of
+    this suite's toy chunks (320x240): the B17-7
+    spec-dims leg binds the assembly to the spec's
+    dims, and this fixture's subject is the
+    assembly mechanics at toy size, not the
+    deliverable's 1080p shape."""
+    src = (DRIVER.parents[1] / "src"
+           / "deliverable-spec.json")
+    spec = json.loads(src.read_text())
+    spec["media"]["width"] = 320
+    spec["media"]["height"] = 240
+    out = td / "spec-320.json"
+    out.write_text(json.dumps(spec))
+    return out
 
 
 def load_driver_module():
@@ -229,6 +292,19 @@ def main() -> int:
         td = Path(td)
         project = make_project(td)
         src = make_chunks_src(td)
+        # v2.11 Batch 17 migration (B17-7, Q4): the
+        # renderer env is an INPUT — the chunk jobs,
+        # the joins and this process's own
+        # enumerate_inputs must all see the SAME
+        # environment, exactly as a production shell
+        # carries it. Before this, the joins ran
+        # without TAL_RENDER_FAKE_CHUNKS_DIR while
+        # the chunk jobs ran with it, so no chunk
+        # could ever carry and every join re-rendered
+        # stale files and refused.
+        import os
+        os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
+        trio = gate_trio(project, td)
 
         # ---------- B11-1: decomposed join must-build ----------
         out = td / "out1"
@@ -268,7 +344,7 @@ def main() -> int:
         # B11-1b: full mode (bundle + chunks + join in one invocation)
         out_full = td / "out-full"
         import os
-        env = dict(os.environ, FAKE_CHUNKS_DIR=str(src))
+        env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(src))
         rf = run([str(DRIVER), "--project", str(project),
                   "--out", str(out_full),
                   "--chunk-frames", str(CHUNK_FRAMES),
@@ -292,7 +368,9 @@ def main() -> int:
             "sine=frequency=440:sample_rate=48000", "-t", "6",
             "-c:a", "aac", "-ac", "1", "-b:a", "192k", str(master5)])
         chunk_jobs(td, project, src, out5)
-        r5 = join_run(project, out5, "--audio-master", str(master5))
+        r5 = join_run(project, out5, "--audio-master",
+                      str(master5), "--spec",
+                      str(spec_320(td)), *trio)
         rec5 = {}
         if (out5 / "run-record.json").exists():
             rec5 = json.loads((out5 / "run-record.json").read_text())
@@ -395,6 +473,22 @@ def main() -> int:
                    f"{r2.stdout[-300:]}")
 
         # ---------- B11-4: dropped / mismatched evidence ----------
+        # v2.11 Batch 17 migration (B17-7, pre-declared
+        # item (2)): stale or tampered evidence no
+        # longer refuses the join — the chunk is
+        # RE-RENDERED under the current inputs and the
+        # tampered bytes never reach the output (the
+        # carry check binds chunk bytes to the
+        # evidence; a mismatch is a re-render, and the
+        # re-render is the honest chunk). Refusal
+        # survives only where the renderer cannot
+        # produce a valid chunk. The property that
+        # matters — unverified bytes never join —
+        # is asserted directly: after the join, the
+        # chunk on disk is the renderer's own product
+        # (byte-equal to the pre-made source chunk),
+        # not the tampered file.
+        import hashlib as _hl
         out4 = td / "out4"
         chunk_jobs(td, project, src, out4)
         dropped = Path(str(out4 / "chunks" / chunk_name(
@@ -402,22 +496,30 @@ def main() -> int:
             + ".evidence.json")
         dropped.unlink(missing_ok=True)
         r4 = join_run(project, out4)
-        expect("B11-4 dropped chunk evidence: the join REFUSES",
-               r4.returncode != 0
-               and not (out4 / "SegB.mp4").exists()
-               and "evidence" in (r4.stdout + r4.stderr),
+        expect("B11-4 dropped chunk evidence: the join "
+               "re-renders the chunk and succeeds "
+               "(evidence re-minted by the join)",
+               r4.returncode == 0
+               and (out4 / "SegB.mp4").exists()
+               and dropped.exists(),
                f"rc={r4.returncode} {r4.stdout[-300:]} {r4.stderr[-300:]}")
         out4b = td / "out4b"
         chunk_jobs(td, project, src, out4b)
         victim = out4b / "chunks" / chunk_name("SegA", 0,
                                                CHUNK_FRAMES - 1)
+        honest_sha = _hl.sha256(
+            (src / victim.name).read_bytes()).hexdigest()
         with open(victim, "ab") as fh:
             fh.write(b"\x00")
         r4b = join_run(project, out4b)
-        expect("B11-4 altered chunk bytes (sha256 mismatch): "
-               "the join REFUSES",
-               r4b.returncode != 0
-               and "evidence" in (r4b.stdout + r4b.stderr),
+        expect("B11-4 altered chunk bytes (sha256 "
+               "mismatch): the tampered bytes never "
+               "join — the chunk is re-rendered to the "
+               "honest bytes and the join succeeds",
+               r4b.returncode == 0
+               and (out4b / "SegA.mp4").exists()
+               and _hl.sha256(victim.read_bytes())
+               .hexdigest() == honest_sha,
                f"rc={r4b.returncode} {r4b.stdout[-300:]} "
                f"{r4b.stderr[-300:]}")
 
@@ -441,7 +543,9 @@ def main() -> int:
             str(master)])
         out3 = td / "out3"
         chunk_jobs(td, project, src, out3)
-        r3 = join_run(project, out3, "--audio-master", str(master))
+        r3 = join_run(project, out3, "--audio-master",
+                      str(master), "--spec",
+                      str(spec_320(td)), *trio)
         final = out3 / "final.mp4"
         rec3c = {}
         if (out3 / "run-record.json").exists():
@@ -504,10 +608,11 @@ def main() -> int:
             # join plans 0-899 ranges and refuses on missing
             # chunk files before the assembly ever runs.
             sys.argv = ["render_chunks.py", "--project", str(project),
-                        "--out", str(out3b), "--join-only",
+                        "--out", str(out3b),
                         "--chunk-frames", str(CHUNK_FRAMES),
                         "--record", str(out3b / "run-record.json"),
-                        "--audio-master", str(master)]
+                        "--audio-master", str(master),
+                        "--spec", str(spec_320(td)), *trio]
             try:
                 rc3 = mod.main()
             except SystemExit as exc:

@@ -2616,3 +2616,12 @@ additions section. Decisions worth naming here:
 - **R-B16-G2 stands with it:** Batch 7's D1 grep assertions (no "zoom" in Section D) remain unmet by design — Section D maps the record's own spoken-line rects through the camera record while the band itself is oracle-measured; the phantom-rect defect D1 was written against does not recur.
 - **Scope:** the face gate's measurement rule for future episodes. Shipped episodes are untouched. No code and no rule text changes — this entry records the ratification of behaviour the merged tree already implements.
 - **Evidence:** `docs/ledger/task/v211/batch-16.md` §5 (Class G, as built) and §7 (R-B16-G1, R-B16-G2); merge commit a3f4aa0 (v2.11 merged to main).
+
+## 2026-11-28 — Batch 17 design questions Q1–Q4 decided and built (v2.11)
+
+- **Q1 — the seal is keyed (closes R-B16-S1):** the episode-state seal is an HMAC over the state chain, keyed from a file held outside the repos (`~/workspace/user/files/Seal-HMAC-Key.txt`, 0600; `TAL_SEAL_HMAC_KEY_FILE` overrides the location; an absent key is a refusal, never a fallback). Keying attests authorship only: an unkeyed chain proved integrity of content but could be recomputed by anyone who can write the files, so two typed files satisfied every binding check. With keying, the forged-chain constructions refuse. Built as B17-1/B17-2 (Segment A).
+- **Q2 — flash qualification is whole-frame:** a flash qualifies on the whole frame's changing area against the WCAG bound (≥25% of the frame); the per-tile qualification path is DROPPED — tiles remain as diagnostics only. Built as B17-5 (Segment B) with the verdict constants code-owned (B17-4).
+- **Q3 — sync verdict is an aggregate over tiled windows:** the word-sync check synthesises 2.5 s windows over the reference timeline, correlates envelopes per window, and issues ONE aggregate verdict with a one-frame tolerance — no single window can pass or fail an episode alone. Built as B17-9 (Segment B).
+- **Q4 — the renderer environment is constructed, not inherited:** the render environment is built from an allowlist, and its fingerprint is the hash of the constructed dictionary — an environment difference is a record difference, never an ambient one. Built as B17-7 (Segment C).
+- **Scope:** the Batch 17 library line; the merge to main and the library freeze that follows are the coordinator's step. Shipped episodes are untouched.
+- **Evidence:** `runtime/v211-triage/batch17-design-v2.md` (the شورا-ratified design); `docs/ledger/task/v211/batch-17.md` Segments A–D build and acceptance records.

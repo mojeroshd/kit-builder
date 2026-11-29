@@ -207,8 +207,16 @@ class DateFixtures(Fixture):
         # Sealed 2026-11-22 — before EVIDENCE_FROM (2026-11-23),
         # so no evidence binding is owed; the git shapes below
         # are the variable under test, nothing else.
+        # v2.11 Batch 17 migration (B17-11, S-6/DuckA-F6): the
+        # seal is DATE-ONLY — the pre-cutoff era's true format
+        # (every shipped pre-cutoff seal, E1-E8, is date-only).
+        # This fixture previously used a full-timestamp seal
+        # dated 2026-11-22; that shape is self-contradictory
+        # (the timestamp format postdates the cutoff) and is
+        # governed under B17-11, which would move these tests'
+        # subject from git-dates to governance.
         tl = self.entry('narration.md', '2026-11-22',
-                        '2026-11-22T12:00:00+00:00',
+                        '2026-11-22',
                         attest('text_lock', exclude=('X7',)))
         return self.build_record(self.base_entries(tl))
 
@@ -283,8 +291,17 @@ class DateFixtures(Fixture):
 
     def test_d4_pre_v29_record_keeps_its_eras_rules(self):
         # Control: sealed 2026-11-24 — before the v2.9 release.
-        # The proof and X7 do not bind it, on a fresh import,
-        # under the derived dates exactly as under the old.
+        # The proof does not bind it (the proof's own
+        # PROOF_FROM is 2026-11-25, by its own table).
+        # v2.11 Batch 17 verdict change (B17-11, CP-1,
+        # pre-declared by the finding's fix shape): X7 DOES
+        # bind it now. This entry is GOVERNED (a timestamp
+        # seal on the governance cutoff day), and CP-1's
+        # adjudication closes exactly this hole — a governed
+        # text_lock sealed 2026-11-24 escaping the quote plan
+        # through X7's release-date keying. Governance is the
+        # regime; the release-date path remains only for
+        # grandfathered entries.
         tl = self._proof_era_entry(
             '2026-11-24',
             'The bank organised the silver pool.\n', False)
@@ -292,7 +309,7 @@ class DateFixtures(Fixture):
         self.build_record(self.base_entries(tl))
         errs = self.verrors('text_lock')
         self.assertNotIn('A4 proof', errs)
-        self.assertNotIn('X7', errs)
+        self.assertIn('X7', errs)
 
     def test_d5_release_day_lock_binds_the_releases_checks(self):
         tl = self._proof_era_entry(
@@ -348,6 +365,17 @@ class A1EraFixtures(Fixture):
 
     def _stale_record_errors(self, mutate):
         rec = tm.build_current_record(self.dir)
+        # v2.11 Batch 17 migration (B17-11): the trust-model
+        # builder now models the CURRENT writer (face-era
+        # complete, no version stamp). This class's subject
+        # is a pre-face-era record, so the face content is
+        # stripped explicitly — the shape the A1 restamp
+        # variants then re-stamp.
+        rec.get('layers', {}).pop('face_overlap', None)
+        rec.pop('face_check', None)
+        rec.pop('manifest_540p_sha256', None)
+        rec.get('receipt', {}).get('tools', {}).pop(
+            'face_overlap.py', None)
         rec['receipt']['tools']['window_gates.py'] = '0' * 64
         mutate(rec)
         tm.seal(rec)
@@ -370,33 +398,37 @@ class A1EraFixtures(Fixture):
                     for e in errs),
                 label + ': the stale receipt must BLOCK under '
                 'every stamp: ' + str(errs)[:200])
-        # v2.11 Batch 15 (§3.2 face floor): the stamp is
-        # decisive in exactly ONE place by design — a
-        # receipt-era record with no face-era content is
-        # excused only when its writer predates the face
-        # era (stamp < 2.10); at/above 2.10, or with no
-        # stamp at all, the missing face content FAILs.
-        # Measured partition (probe, 2026-11-27): {2.10,
-        # deleted} carry that one extra error, {2.9, 2.1}
-        # do not, and the stale-receipt BLOCK above is
-        # identical under every stamp — the A-1 subject.
-        # The face error's own text names the stamp it
-        # judged, so the lists are compared with that
+        # v2.11 Batch 15 (§3.2 face floor) made the stamp
+        # decisive in exactly one place: a receipt-era
+        # record with no face-era content was excused when
+        # its stamp predated the face era (< 2.10).
+        # v2.11 Batch 17 verdict change (B17-11, DuckA-F13,
+        # CONFIRMED by execution in the final red-team):
+        # that decisiveness was the hole — the record's own
+        # stamp selected its regime. The floor is
+        # UNCONDITIONAL now: the face FAIL fires under
+        # EVERY stamp, so a restamp moves no verdict
+        # anywhere, the A-1 subject in its purest form.
+        # The face error's text names the stamp it declined
+        # to consult, so the lists are compared with that
         # mention normalised.
         import re as _re
 
         def norm(errs):
-            return [_re.sub(r"version [^)]*\)", 'version X)',
-                            e) for e in errs]
+            return [_re.sub(r"stamp [^ ]+ is not consulted",
+                            'stamp X is not consulted', e)
+                    for e in errs]
         self.assertEqual(norm(seen['stamped 2.10']),
                          norm(seen['stamp deleted']))
         self.assertEqual(norm(seen['stamped 2.9']),
                          norm(seen['numeric 2.1']))
-        self.assertEqual(len(seen['stamped 2.10']),
-                         len(seen['stamped 2.9']) + 1)
-        extra = [e for e in seen['stamped 2.10']
-                 if 'face-era content' in e]
-        self.assertEqual(len(extra), 1, str(seen))
+        self.assertEqual(norm(seen['stamped 2.10']),
+                         norm(seen['stamped 2.9']))
+        for label, errs in seen.items():
+            extra = [e for e in errs
+                     if 'face-era content' in e]
+            self.assertEqual(len(extra), 1,
+                             label + ': ' + str(errs)[:200])
 
     TRIAGE_TEXT = ('# Stills-review triage (fixture)\n\n'
                    '- E7_13 route reads as overland — ACCEPTED: '
@@ -872,12 +904,18 @@ class M2Fixtures(Fixture):
         # plus one BACKFILL row, in this class's tmp dir.
         reg = json.loads((ROOT / 'docs/exceptions-register.json')
                          .read_text(encoding='utf-8'))
+        # v2.11 Batch 17 migration (B17-2): register rows are
+        # record-scoped for the backfill check now too — the
+        # row names this fixture record by its true
+        # register-relative path.
+        reg_path = self.dir / 'exceptions-register.json'
+        record_rel = self.state.resolve().relative_to(
+            reg_path.resolve().parents[1]).as_posix()
         reg['exceptions'].append({
             'id': 'W-BF', 'rule': 'BACKFILL', 'owner': 'Nikita',
             'reason': 'fixture backfill row (Batch 15 migration)',
-            'path': 'fixture backfill record',
+            'path': record_rel,
             'expires': '2999-01-01'})
-        reg_path = self.dir / 'exceptions-register.json'
         reg_path.write_text(json.dumps(reg), encoding='utf-8')
         self._old_register_env = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(reg_path)

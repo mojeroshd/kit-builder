@@ -118,7 +118,28 @@ from pathlib import Path
 
 from PIL import Image
 
-INK_DROP = 40        # luminance levels below the paper tone
+INK_LINEAR_FLOOR = 0.09  # ink = a pixel whose LINEAR-light
+# value deviates from the paper tone's by at least this
+# (Batch 17, B17-6b — the floor Batch 16 promised when it
+# found the blind spot: the old rule, 40 gamma levels,
+# is not a constant amount of light — at bright paper
+# (246) 40 levels is ~0.30 of linear light, so a
+# continuation line printed at 224 on 246, a real 0.17
+# of linear deviation, read as NO ink and the derived
+# band ended mid-passage). A linear floor is the same
+# amount of light at every paper tone; paper noise
+# (+-5 levels ~ 0.035 linear at bright paper) stays
+# well under it.
+
+
+def _srgb_linear(v255):
+    """The sRGB EOTF for one 0..255 code value."""
+    v = v255 / 255.0
+    return v / 12.92 if v <= 0.04045 \
+        else ((v + 0.055) / 1.055) ** 2.4
+
+
+_LIN_LUT = [_srgb_linear(v) for v in range(256)]
 FRAME = 0.0075       # ignored outer frame (scan borders)
 BORDER_FRAC = 0.80   # a row/col >= 80% ink at an edge = border
 BORDER_CAP = 0.06    # border strips excluded up to 6% per side
@@ -175,19 +196,26 @@ def _extract_ink(im):
     px = im.load()
     hist = im.histogram()
     paper = max(range(256), key=lambda i: hist[i])
-    thresh = paper - INK_DROP
     # Batch 16 (Class G, light-ink): the extraction is
-    # two-sided — ink deviates from the paper tone by
-    # INK_DROP in EITHER direction. The one-sided rule
-    # found "no ink" on a dark page with light type and
-    # the derivation went vacuous (the same definition
-    # pixel_oracle.ink_mask now shares).
-    thresh_hi = paper + INK_DROP
+    # two-sided — ink deviates from the paper tone in
+    # EITHER direction. The one-sided rule found "no
+    # ink" on a dark page with light type and the
+    # derivation went vacuous. Batch 17: the deviation
+    # is measured in LINEAR light against
+    # INK_LINEAR_FLOOR (see the constant) — the gamma-
+    # level form's blind spot at bright paper is the
+    # defect this closes. pixel_oracle.ink_mask does
+    # NOT share this definition any more (Batch 17):
+    # containment re-measures with its own, wider
+    # definition so a derivation blind spot cannot
+    # also blind the check that contains it.
+    paper_lin = _LIN_LUT[paper]
     fx, fy = int(w * FRAME), int(h * FRAME)
     raw = set()
     for y in range(h):
         for x in range(w):
-            if px[x, y] < thresh or px[x, y] > thresh_hi:
+            if abs(_LIN_LUT[px[x, y]] - paper_lin) \
+                    >= INK_LINEAR_FLOOR:
                 raw.add((x, y))
     # Speckle removal (v2.9, B-F6; strengthened v2.11): a
     # pixel with fewer than TWO ink neighbours is scan

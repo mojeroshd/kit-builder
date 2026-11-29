@@ -72,10 +72,17 @@ def b15h_12(td):
     manifest.write_text(json.dumps({"shots": []}))
     data_bytes = (h.project / "src" / "data.json").read_bytes()
     record = td / "preflight-record.json"
-    record.write_text(json.dumps({
+    # B17-7 migration (A-3): a record presented as a
+    # preflight BINDING must carry record_sha256 as
+    # well as data_sha256, both verifying — seal it
+    # the way still_preflight's writer seals.
+    _rec = {
         "shotlist_sha256": sha(shotlist.read_bytes()),
         "manifest_sha256": sha(manifest.read_bytes()),
-        "data_sha256": sha(data_bytes)}))
+        "data_sha256": sha(data_bytes)}
+    _rec["record_sha256"] = t11.load_driver_module() \
+        .record_self_hash(_rec)
+    record.write_text(json.dumps(_rec))
     master = td / "master.m4a"
     t15.make_master_m4a(master)
     gate_args = ["--shotlist", str(shotlist),
@@ -156,6 +163,12 @@ def b15h_3(td):
     src = t11.make_chunks_src(td)
     out = td / "out"
     t11.chunk_jobs(td, project, src, out)
+    # B17-7 migration (Q4): the renderer env is an
+    # input — the join and this process's own
+    # enumerate_inputs must run under the SAME env
+    # as the chunk jobs, as a production shell
+    # carries it (the Batch 11 lesson).
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
     r = t11.join_run(project, out)
     expect("B15H-H3 control: the honest join passes",
            r.returncode == 0,
@@ -504,13 +517,29 @@ def b15h_11(td):
     r, rep = t15._rollup_report(d)
     eps = rep.get("episodes", {}) if isinstance(rep, dict) \
         else {}
+    # B17-8 migration (R-2): the artifact-hash
+    # backstop no longer CHARGES an escape across
+    # unmerged populations (Hark: it charged a
+    # repair to an unrelated task) — the shared
+    # attempt-1 artifact is REPORTED as a lineage
+    # suspect for a human to merge, and no escape is
+    # charged across the rename.
+    suspects = rep.get("lineage_suspects", []) \
+        if isinstance(rep, dict) else []
     expect("B15H-H11 a defect rerun renamed to a new "
-           "task_id still attributes the escape to the "
-           "original task's lineage (artifact link)",
+           "task_id is REPORTED as a lineage suspect "
+           "with the original task (shared attempt-1 "
+           "artifact) — and no escape is charged "
+           "across the unmerged populations (B17-8)",
            r.returncode == 0
+           and any(s.get("artifact_sha256") == A
+                   and s.get("tasks") == [
+                       "e11/voice", "e11/voice-repair"]
+                   for s in suspects)
            and eps.get("e11", {}).get("escaped_defects")
-           == 1,
-           f"rc={r.returncode} eps={eps} {r.stdout[-200:]}")
+           == 0,
+           f"rc={r.returncode} eps={eps} "
+           f"suspects={suspects} {r.stdout[-200:]}")
     # Negative control: the defect record bound to a
     # DIFFERENT artifact links nothing.
     d = td / "unlinked"
@@ -527,11 +556,15 @@ def b15h_11(td):
     eps = rep.get("episodes", {}) if isinstance(rep, dict) \
         else {}
     expect("B15H-H11 control: a defect rerun on a "
-           "different artifact attributes no escape",
+           "different artifact attributes no escape "
+           "and raises no lineage suspect",
            r.returncode == 0
            and eps.get("e11", {}).get("escaped_defects")
-           == 0,
-           f"rc={r.returncode} eps={eps}")
+           == 0
+           and not (rep.get("lineage_suspects")
+                    if isinstance(rep, dict) else None),
+           f"rc={r.returncode} eps={eps} "
+           f"suspects={rep.get('lineage_suspects') if isinstance(rep, dict) else None}")
     # REGRESSION PIN (report-3 F9a; Batch 14 item B): an
     # orphan attempt-2 with no attempt-1 is INCOMPLETE.
     d = td / "orphan"
@@ -1002,9 +1035,14 @@ def b15h_8(td):
     m = t15.mutated_spec(
         td, **{"flash.max_flashes_in_window": 1000})
     r = run(fc + ["--spec", str(m)])
+    # B17-4 migration: max_flashes_in_window is a
+    # code constant in flash_check now — a spec
+    # carrying it refuses at load, so the loosened
+    # run is a REFUSAL and the strobe never passes.
     expect("B15H-H8 plant flash.max_flashes_in_window "
-           "loosened flips the strobe to PASS",
-           r.returncode == 0,
+           "loosened: the spec refuses at load (the "
+           "value is a code constant since B17-4)",
+           r.returncode != 0,
            f"rc={r.returncode} {r.stdout[-200:]}")
 
     # music.*: small_speaker_check on matched stems
@@ -1172,8 +1210,13 @@ def b15h_8(td):
            f"groups={sorted(spec_doc)}")
     have_groups = "probe_rules" in spec_doc \
         and "small_speaker" in spec_doc
+    # B17-4 migration: probe std bounds are finite
+    # now — [500.0, None] refuses at load before it
+    # can flip anything. The plant keeps its shape
+    # with an IN-RANGE impossible floor: a text
+    # min_std of 200 (the range ceiling is 255).
     m = t15.mutated_spec(
-        td, **{"probe_rules.text": [500.0, None]}) \
+        td, **{"probe_rules.text": [200.0, 255.0]}) \
         if have_groups else None
     manifest = {
         "env": {"width": 1920, "height": 1080, "fps": 30},
@@ -1230,7 +1273,7 @@ def b15h_8(td):
         outcomes2 = json.loads(out_p.read_text()) \
             if out_p.exists() else {}
         expect("B15H-H8 plant probe_rules: a spec-carried "
-               "text min_std of 500 flips section B to FAIL",
+               "text min_std of 200 flips section B to FAIL",
                _section(outcomes2, "B").get("outcome")
                == "FAIL",
                f"B={_section(outcomes2, 'B')}")

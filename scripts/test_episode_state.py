@@ -73,10 +73,18 @@ class EpisodeStateFixture(unittest.TestCase):
             (ROOT / 'docs/exceptions-register.json')
             .read_text(encoding='utf-8'))['exceptions']
         self.register_path = self.dir / 'exceptions-register.json'
+        # v2.11 Batch 17 migration (B17-2): register rows are
+        # record-scoped for every consumer now, so the W-BF
+        # row names this fixture record by its true
+        # register-relative path (the Waivers class pattern).
+        record_rel = (self.dir / 'episode-state.json').resolve(
+            ).relative_to(
+                self.register_path.resolve().parents[1]).as_posix()
         self.register_path.write_text(json.dumps(
             {'version': 1,
              'exceptions': real_rows + [register_row(
-                 'W-BF', rule='BACKFILL')]}), encoding='utf-8')
+                 'W-BF', rule='BACKFILL', path=record_rel)]}),
+            encoding='utf-8')
         os.environ[E.REGISTER_ENV] = str(self.register_path)
         self.addCleanup(self._restore_register_env)
         self.state = self.dir / 'episode-state.json'
@@ -395,9 +403,12 @@ class TtsJournalCli(EpisodeStateFixture):
         self.assertTrue(
             any(e.startswith('INCOMPLETE: ') for e in errs),
             errs)
+        # v2.11 Batch 17 migration (B17-2): the clean verify
+        # also passes the record's path, as production does.
         self.assertEqual(
             E.stage_rule_errors(E.load(self.state), 'voice',
-                                base=self.dir),
+                                base=self.dir,
+                                record_path=self.state),
             [])
 
     def test_cli_without_tts_journal_cannot_seal_voice(self):
@@ -503,8 +514,13 @@ class StageRules(EpisodeStateFixture):
                        '2026-11-22', attestations=attest('text_lock'),
                        evidence=self.evidence_kit(),
                        backfill_register='W-BF')
+        # v2.11 Batch 17 migration (B17-2): the verify call
+        # passes the record's path, as production does —
+        # register scoping fails closed without it.
         self.assertEqual(
-            E.stage_rule_errors(E.load(self.state), 'text_lock'), [])
+            E.stage_rule_errors(E.load(self.state), 'text_lock',
+                                base=self.dir,
+                                record_path=self.state), [])
 
     def test_na_attestation_needs_a_reason(self):
         # An 'na' attestation must carry its justification.
@@ -1578,7 +1594,12 @@ class DateGovernance(EpisodeStateFixture):
     def errors(self, stage, entry):
         record = {'schema': E.SCHEMA, 'episode': 'fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+        # v2.11 Batch 17 migration (B17-2): production callers
+        # always pass the record's path (register rows are
+        # record-scoped for the backfill check now too).
+        return E.stage_rule_errors(record, stage, entry,
+                                   base=self.dir,
+                                   record_path=self.state)
 
     def test_rerecord_preserves_first_seal(self):
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
@@ -1601,8 +1622,12 @@ class DateGovernance(EpisodeStateFixture):
     def test_backfill_with_register_row_passes(self):
         register = self.dir / 'exceptions-register.json'
         import json
+        # v2.11 Batch 17 migration (B17-2): the row names this
+        # record by its true register-relative path.
+        record_rel = self.state.resolve().relative_to(
+            register.resolve().parents[1]).as_posix()
         register.write_text(json.dumps({'version': 1, 'exceptions': [
-            register_row('W-BF', rule='BACKFILL',
+            register_row('W-BF', rule='BACKFILL', path=record_rel,
                          expires='2027-02-20')]}), encoding='utf-8')
         old = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(register)
@@ -1662,9 +1687,15 @@ class NaRestriction(EpisodeStateFixture):
         os.environ[E.REGISTER_ENV] = str(self.register)
         self.addCleanup(self._restore_env)
         import json
+        # v2.11 Batch 17 migration (B17-2): register rows are
+        # record-scoped for the 'na' check now too — the rows
+        # name this fixture record by its true path.
+        record_rel = self.state.resolve().relative_to(
+            self.register.resolve().parents[1]).as_posix()
         self.register.write_text(json.dumps({'version': 1, 'exceptions': [
-            register_row('W-NA-T', rule='T1'),
-            register_row('W-NA-X', rule='X1')]}), encoding='utf-8')
+            register_row('W-NA-T', rule='T1', path=record_rel),
+            register_row('W-NA-X', rule='X1', path=record_rel)]}),
+            encoding='utf-8')
 
     def _restore_env(self):
         if self._old_env is None:
@@ -1686,7 +1717,11 @@ class NaRestriction(EpisodeStateFixture):
     def errors(self, stage, entry):
         record = {'schema': E.SCHEMA, 'episode': 'fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, stage, entry, base=self.dir)
+        # v2.11 Batch 17 migration (B17-2): pass the record's
+        # path, as production callers do.
+        return E.stage_rule_errors(record, stage, entry,
+                                   base=self.dir,
+                                   record_path=self.state)
 
     def test_na_for_x_rule_invalid_even_with_register_row(self):
         e = self.entry('text_lock', attest(

@@ -91,8 +91,8 @@ if [ "$1" = "bundle" ]; then
 fi
 if [ "$1" = "render" ]; then
   dest="$4"
-  case "$FAKE_REMOTION_MODE" in
-    fresh) cp "$FAKE_FRESH_MP4" "$dest" ;;
+  case "$TAL_RENDER_FAKE_MODE" in
+    fresh) cp "$TAL_RENDER_FAKE_FRESH_MP4" "$dest" ;;
     garbage) printf 'not a video' > "$dest" ;;
     noop) : ;;
   esac
@@ -112,7 +112,7 @@ LOCK_WITH_CLI = {
         "node_modules/remotion": {"version": "4.0.546"}}}
 
 STUB_CHECKER = """#!/usr/bin/env python3
-import json, os, sys
+import hashlib, json, os, sys
 from pathlib import Path
 args = sys.argv[1:]
 if "--outcomes-out" in args:
@@ -120,6 +120,15 @@ if "--outcomes-out" in args:
         Path(os.environ["RPN_STUB_OUTCOMES"]).read_text())
     Path(args[args.index("--outcomes-out") + 1]).write_text(
         json.dumps(outcomes))
+# v2.11 Batch 17 (B17-7): the stub emulates the real
+# checker's current interface — it prints the hash of
+# the spec it was handed, because render_chunks now
+# forwards the resolved spec and cross-checks the
+# printed hash on EVERY run (A-5).
+if "--spec" in args:
+    print("spec_sha256=" + hashlib.sha256(
+        Path(args[args.index("--spec") + 1])
+        .read_bytes()).hexdigest())
 print("stub check_render ran")
 sys.exit(int(os.environ.get("RPN_STUB_EXIT", "1")))
 """
@@ -309,8 +318,8 @@ def main() -> int:
             outdir.mkdir()
             dest = outdir / "chunk.mp4"
             dest.write_bytes(stale.read_bytes())
-            env = {**os.environ, "FAKE_REMOTION_MODE": mode,
-                   "FAKE_FRESH_MP4": str(fresh)}
+            env = {**os.environ, "TAL_RENDER_FAKE_MODE": mode,
+                   "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
             r = run([str(DRIVER), "--project", str(project),
                      "--out", str(outdir), "--chunk", "SegA:0-9",
                      "--chunk-out", str(dest)], env=env)
@@ -350,8 +359,8 @@ def main() -> int:
         r = run([str(DRIVER), "--project", str(nodims_project),
                  "--out", str(td / "out-nodims"), "--chunk", "SegA:0-9",
                  "--chunk-out", str(td / "out-nodims.mp4")],
-                env={**os.environ, "FAKE_REMOTION_MODE": "fresh",
-                     "FAKE_FRESH_MP4": str(fresh)})
+                env={**os.environ, "TAL_RENDER_FAKE_MODE": "fresh",
+                     "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)})
         expect("driver rejects a segment without w/h",
                r.returncode != 0 and "no w/h" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
@@ -364,8 +373,8 @@ def main() -> int:
         r = run([str(DRIVER), "--project", str(wrong_project),
                  "--out", str(wrong_out), "--chunk", "SegA:0-9",
                  "--chunk-out", str(wrong_out / "chunk.mp4")],
-                env={**os.environ, "FAKE_REMOTION_MODE": "fresh",
-                     "FAKE_FRESH_MP4": str(small)})
+                env={**os.environ, "TAL_RENDER_FAKE_MODE": "fresh",
+                     "TAL_RENDER_FAKE_FRESH_MP4": str(small)})
         expect("driver rejects a wrong-size render (160x120 for 320x240)",
                r.returncode != 0 and "dimensions" in (r.stdout + r.stderr)
                and "failing closed" in (r.stdout + r.stderr),
@@ -378,17 +387,19 @@ def main() -> int:
         (outdir / "chunks" / "SegA-000000-000009.mp4").write_bytes(
             b"not a video at all")
         r = run([str(DRIVER), "--project", str(project), "--out",
-                 str(outdir), "--join-only"])
+                 str(outdir)])
         expect("driver turns a corrupt chunk at the join into a "
-               "controlled FAIL (v2.11, W1 / CE-B11-3: the "
-               "refusal now surfaces at chunk-evidence "
-               "verification — a chunk carrying no bound "
-               "evidence record is refused before any probe "
-               "runs; the controlled-failure property is "
-               "unchanged)",
+               "controlled FAIL (v2.11, W1 / CE-B11-3; Batch 17 "
+               "migration: --join-only is deleted, so the bare "
+               "bytes are first offered to the render path — "
+               "the fake renderer here writes nothing, the "
+               "driver refuses to certify the absent render, "
+               "and no joined segment is produced. The "
+               "controlled-failure property is unchanged: a "
+               "chunk with no bound evidence never joins)",
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
-               and "evidence" in (r.stdout + r.stderr)
-               and "refuses" in (r.stdout + r.stderr),
+               and "failing closed" in (r.stdout + r.stderr)
+               and not (outdir / "SegA.mp4").exists(),
                r.stdout + r.stderr)
 
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------
@@ -486,8 +497,8 @@ def main() -> int:
                            "SegA:0-9", "--chunk-out",
                            str(chunk_file)],
                           env={**os.environ,
-                               "FAKE_REMOTION_MODE": "fresh",
-                               "FAKE_FRESH_MP4": str(fresh)})
+                               "TAL_RENDER_FAKE_MODE": "fresh",
+                               "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)})
             if r_chunk.returncode != 0:
                 raise RuntimeError(
                     "fixture chunk production failed: "
@@ -499,14 +510,35 @@ def main() -> int:
             outcomes_f = td / f"join-{name}-outcomes.json"
             outcomes_f.write_text(json.dumps(outcomes))
             record = outdir / "run-record.json"
+            # v2.11 Batch 17 (B17-7 migration completed):
+            # --join-only is deleted, and a shotlist
+            # invocation requires a preflight record.
+            # The record is the determinism probes body
+            # (no binding keys, no receipt — the §H
+            # binding block does not engage, and with
+            # no --stills-dir the spot-check records
+            # NOT_APPLICABLE), sealed with the canonical
+            # self-hash. The join env also carries the
+            # chunk jobs' fake-render vars: under Q4
+            # the renderer env is an input, and a join
+            # under a different env cannot carry the
+            # chunk the fixture just produced.
+            prec_body = {"probes": []}
+            prec_body["record_sha256"] = seal_pattern(
+                prec_body)
+            prec = td / f"join-{name}-preflight.json"
+            prec.write_text(json.dumps(prec_body))
             env = {**os.environ,
                    "RPN_STUB_OUTCOMES": str(outcomes_f),
-                   "RPN_STUB_EXIT": str(stub_exit)}
+                   "RPN_STUB_EXIT": str(stub_exit),
+                   "TAL_RENDER_FAKE_MODE": "fresh",
+                   "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
             r = run([str(DRIVER), "--project", str(project),
-                     "--out", str(outdir), "--join-only",
+                     "--out", str(outdir),
                      "--shotlist", str(shotlist),
                      "--manifest", str(manifest),
                      "--check-render", str(stub),
+                     "--preflight-record", str(prec),
                      "--record", str(record)], env=env)
             rec = json.loads(record.read_text()) \
                 if record.exists() else {}
@@ -659,8 +691,8 @@ def main() -> int:
                            "SegA:0-9", "--chunk-out",
                            str(chunk_file)],
                           env={**os.environ,
-                               "FAKE_REMOTION_MODE": "fresh",
-                               "FAKE_FRESH_MP4": str(fresh)})
+                               "TAL_RENDER_FAKE_MODE": "fresh",
+                               "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)})
             if r_chunk.returncode != 0:
                 raise RuntimeError(
                     "fixture chunk production failed: "
@@ -672,11 +704,16 @@ def main() -> int:
             outcomes_f = td / f"det-{name}-outcomes.json"
             outcomes_f.write_text(json.dumps([]))
             record_p = outdir / "run-record.json"
+            # Q4 (B17-7): the join env carries the
+            # chunk jobs' fake-render vars, as in
+            # join_run above — the env is an input.
             env = {**os.environ,
                    "RPN_STUB_OUTCOMES": str(outcomes_f),
-                   "RPN_STUB_EXIT": "0"}
+                   "RPN_STUB_EXIT": "0",
+                   "TAL_RENDER_FAKE_MODE": "fresh",
+                   "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
             r = run([str(DRIVER), "--project", str(project),
-                     "--out", str(outdir), "--join-only",
+                     "--out", str(outdir),
                      "--shotlist", str(shotlist),
                      "--manifest", str(manifest),
                      "--check-render", str(stub),

@@ -135,13 +135,15 @@ ADJUDICATED — visible in the report, counted separately, never as
 PASS, and it does not fail the run. An entry bound to a different
 artifact does not apply (fail closed, with a loud note).
 PRE-REGISTRATION IS PROVEN, NOT ASSERTED (v2.6, red-team B2): the
-register must be a git-committed file, clean as run; the entry's
-introducing commit must agree with recorded_on under the seal
-convention; and that commit must not postdate the artifact it
-excuses (for a segment artifact: nor the artifact hash's first
-citation in the packet's own records). A register fabricated after
-a FAIL — uncommitted, or committed afterwards — does not apply,
-however it is dated. See adjudication_proof(). check_id
+register must be a git-committed file, clean as run; and the
+entry's introducing commit must be an ancestor-or-equal of the
+artifact's first appearance (for a segment artifact: of the
+artifact hash's first citation in the packet's own records).
+Ordering is by commit ancestry only — neither wall-clock nor
+git commit dates are proof inputs (v2.11 Batch 17, CP-2). A
+register fabricated after a FAIL — uncommitted, or committed
+afterwards — does not apply, however it is dated. See
+adjudication_proof(). check_id
 format: "<section>:<shot_id>:<metric>", e.g. "I:E8_52:map_visibility"
 or "A:E8_09:plate_lead" — derived from the failure line's own
 section, shot and metric (see derive_check_id). --outcomes-out FILE
@@ -335,26 +337,33 @@ def overlap(a, b):
 # FAIL — dated "today", bound to the hash the FAIL itself
 # reported — turned the run ADJUDICATED (exit 0), and
 # render_chunks treats ADJUDICATED as non-blocking at the
-# full-render join. Pre-registration is now PROVEN from git
-# history, the repo's own seal pattern (episode_state.py's
-# _git_seal_errors: the ledger is the clock):
+# full-render join. Pre-registration is PROVEN from git history:
 #   1. the register file must be tracked by git and CLEAN against
 #      HEAD exactly as run (an uncommitted or edited register
 #      proves nothing);
 #   2. the entry must appear in the register's git history
-#      (pickaxe on its id, else its artifact hash); the OLDEST
-#      introducing commit is its registration moment, and
-#      recorded_on must agree with that commit under the seal
-#      convention (the recorded day measured from its end, 24 h
-#      tolerance, never before the recorded day's start);
-#   3. the entry's commit must not postdate the artifact it
-#      excuses: for a manifest artifact, the commit that
-#      introduced the manifest's current content (the entry may
-#      share that commit — the register rides with the artifact's
-#      first record, as E9's does — or precede it); for a segment
-#      artifact (a git-external video), the first commit OUTSIDE
-#      the register that cites the artifact's hash in the
-#      register's packet directory (the episode's own records).
+#      (pickaxe on its id, else its artifact hash); its
+#      registration commit is the pickaxe candidate that is an
+#      ancestor of every other candidate — its first appearance
+#      in the history's own order;
+#   3. the entry's commit must be an ancestor-or-equal of the
+#      artifact's first appearance: for a manifest artifact, the
+#      first commit holding the manifest's current content (the
+#      entry may share that commit — the register rides with the
+#      artifact's first record, as E9's does — or precede it);
+#      for a segment artifact (a git-external video), the first
+#      commit OUTSIDE the register that cites the artifact's
+#      hash in the register's packet directory (the episode's
+#      own records).
+# v2.11 Batch 17 (CP-2): ordering is by commit ANCESTRY only.
+# The v2.6 proof also compared commit TIMES (recorded_on
+# agreement; entry-time vs artifact-time) — CONTROL-PLAN row
+# DATE rules that neither wall-clock nor git commit dates are
+# verdict inputs (a history-rewritten packet's verdict must
+# not depend on the clone's clock), so every time comparison
+# is deleted; recorded_on is no longer a proof input at all
+# (the caller's own recorded_on-vs-run-date sanity check in
+# main() is a separate, caller-side rule and stays).
 # Any missing link fails closed: the entry does not apply and the
 # line stays FAIL, with a loud note. Known residual, recorded in
 # docs/DECISIONS.md: a fabricator who re-commits the artifact
@@ -373,34 +382,48 @@ def _git_out(cwd, *argv, binary=False):
     return r.stdout if r.returncode == 0 else None
 
 
-def _parse_commit_time(raw):
+def _is_ancestor(repo_top, anc, desc):
+    """True when commit `anc` is an ancestor-or-equal of `desc`
+    (git merge-base --is-ancestor; a commit is its own
+    ancestor). Ordering by ancestry only — commit dates are
+    never consulted (v2.11 Batch 17, CP-2)."""
+    if anc == desc:
+        return True
     try:
-        t = datetime.datetime.fromisoformat(raw.strip())
-    except ValueError:
-        return None
-    if t.tzinfo is None:
-        t = t.replace(tzinfo=datetime.timezone.utc)
-    return t
+        r = subprocess.run(
+            ["git", "-C", str(repo_top), "merge-base",
+             "--is-ancestor", anc, desc],
+            capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return r.returncode == 0
 
 
-def _pickaxe_oldest(repo_top, scope_args, marker):
-    """(commit_hash, commit_time) of the OLDEST commit whose diff
-    under scope_args changes the marker's occurrence count."""
-    out = _git_out(repo_top, "log", "--format=%H %cI", "-S", marker,
+def _ancestry_first(repo_top, commits):
+    """The candidate that is an ancestor of every other
+    candidate — the first appearance in the history's own
+    order — or None when the candidates diverge (no unique
+    first: a rewritten history fails closed)."""
+    uniq = list(dict.fromkeys(commits))
+    for cand in uniq:
+        if all(_is_ancestor(repo_top, cand, other)
+               for other in uniq):
+            return cand
+    return None
+
+
+def _pickaxe_first(repo_top, scope_args, marker):
+    """The registration commit for `marker`: among the commits
+    whose diff under scope_args changes the marker's occurrence
+    count, the ancestry-first one (see _ancestry_first)."""
+    out = _git_out(repo_top, "log", "--format=%H", "-S", marker,
                    "--", *scope_args)
     if not out:
         return None
-    best = None
-    for line in out.splitlines():
-        parts = line.split(" ", 1)
-        if len(parts) != 2:
-            continue
-        t = _parse_commit_time(parts[1])
-        if t is None:
-            continue
-        if best is None or t < best[1]:
-            best = (parts[0], t)
-    return best
+    commits = [ln.strip() for ln in out.splitlines() if ln.strip()]
+    if not commits:
+        return None
+    return _ancestry_first(repo_top, commits)
 
 
 def _committed_clean(path):
@@ -423,7 +446,9 @@ def _committed_clean(path):
 def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
                        segments_given, rec_on):
     """(ok, why_not) — the git proof of pre-registration for one
-    candidate entry, per the rules above."""
+    candidate entry, per the rules above. `rec_on` is accepted
+    for signature compatibility and deliberately NOT consulted:
+    recorded_on is not a proof input (v2.11 Batch 17, CP-2)."""
     committed, why = _committed_clean(Path(reg_path))
     if committed is None:
         return False, f"register {why}"
@@ -431,38 +456,22 @@ def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
     marker = entry.get("id") or entry.get("artifact_sha256")
     if not marker:
         return False, "entry carries neither an id nor an artifact hash"
-    found = _pickaxe_oldest(top, [rel], str(marker))
-    if found is None:
+    entry_commit = _pickaxe_first(top, [rel], str(marker))
+    if entry_commit is None:
         return False, ("entry is absent from the register's git "
-                       "history (never committed)")
-    entry_hash, entry_time = found
-    # recorded_on agreement, the seal convention: the recorded day
-    # measured from its END on the commit's own clock, 24 h
-    # tolerance, and never more than 24 h before its start.
-    tz = entry_time.tzinfo
-    day_end = (datetime.datetime(rec_on.year, rec_on.month, rec_on.day,
-                                 tzinfo=tz) + datetime.timedelta(hours=24))
-    if entry_time > day_end + datetime.timedelta(hours=24):
-        return False, (f"recorded_on {rec_on} disagrees with the "
-                       f"register's git history: the entry entered "
-                       f"history at {entry_time.isoformat()}, more "
-                       f"than 24 h after the recorded day")
-    if entry_time < day_end - datetime.timedelta(hours=48):
-        return False, (f"recorded_on {rec_on} disagrees with the "
-                       f"register's git history: the entry entered "
-                       f"history at {entry_time.isoformat()}, before "
-                       f"the recorded day")
+                       "history (never committed), or its "
+                       "introducing commits diverge")
     if not segments_given:
         # The artifact is the manifest file itself.
         mcommitted, mwhy = _committed_clean(Path(manifest_path))
         if mcommitted is None:
             return False, f"artifact (manifest) {mwhy}"
         mtop, mrel = mcommitted
-        log = _git_out(mtop, "log", "--format=%H %cI", "--", mrel)
-        art = None
+        log = _git_out(mtop, "log", "--format=%H", "--", mrel)
+        matching = []
         for line in (log or "").splitlines():
-            parts = line.split(" ", 1)
-            if len(parts) != 2:
+            cand = line.strip()
+            if not cand:
                 continue
             # K2a (W-09): the blob is hashed — capture it as
             # bytes and hash the blob itself. At v2.10 the
@@ -470,41 +479,40 @@ def adjudication_proof(reg_path, entry, artifact_sha, manifest_path,
             # re-encoded it, so a blob whose bytes are not
             # clean UTF-8 (or carry CRLF) hashed to a digest
             # of different bytes than git holds.
-            blob = _git_out(mtop, "show", f"{parts[0]}:{mrel}",
+            blob = _git_out(mtop, "show", f"{cand}:{mrel}",
                             binary=True)
             if blob is None:
                 continue
-            if hashlib.sha256(blob).hexdigest() != artifact_sha:
-                continue
-            t = _parse_commit_time(parts[1])
-            if t is not None and (art is None or t < art[1]):
-                art = (parts[0], t)
-        if art is None:
+            if hashlib.sha256(blob).hexdigest() == artifact_sha:
+                matching.append(cand)
+        if not matching:
             return False, ("the manifest's current content is absent "
                            "from its git history (never committed)")
-        if entry_time > art[1] and entry_hash != art[0]:
-            return False, (f"entry was committed at "
-                           f"{entry_time.isoformat()}, after the "
-                           f"artifact it excuses entered history at "
-                           f"{art[1].isoformat()} — not pre-registered")
+        art_commit = _ancestry_first(mtop, matching)
+        if art_commit is None:
+            return False, ("the manifest's git history diverges "
+                           "— its first appearance is unprovable")
+        if not _is_ancestor(top, entry_commit, art_commit):
+            return False, ("entry was committed after the "
+                           "artifact it excuses entered history "
+                           "(commit ancestry) — not pre-registered")
         return True, None
     # Segment artifact: a git-external video; its hash must be
     # cited by the episode's own records (any file in the
-    # register's packet directory except the register itself) no
-    # later than the entry's own commit.
+    # register's packet directory except the register itself) in
+    # a commit the entry's commit precedes or equals.
     packet_dir = Path(rel).parent.as_posix()
     scope = [packet_dir if packet_dir != "." else ".",
              f":(exclude){rel}"]
-    cited = _pickaxe_oldest(top, scope, artifact_sha)
-    if cited is None:
+    cited_commit = _pickaxe_first(top, scope, artifact_sha)
+    if cited_commit is None:
         return False, ("the segment artifact's hash is cited "
                        "nowhere in the packet's git history outside "
                        "the register — pre-registration unprovable")
-    if entry_time > cited[1] and entry_hash != cited[0]:
-        return False, (f"entry was committed at "
-                       f"{entry_time.isoformat()}, after the "
-                       f"artifact's first record at "
-                       f"{cited[1].isoformat()} — not pre-registered")
+    if not _is_ancestor(top, entry_commit, cited_commit):
+        return False, ("entry was committed after the "
+                       "artifact's first record (commit "
+                       "ancestry) — not pre-registered")
     return True, None
 
 
@@ -788,7 +796,35 @@ def _run(args) -> int:
             if zoom:
                 db = doc_el["bbox"]
                 gates = limits.get("gates") or {}
-                band_el_a = next((e for e in els if e["kind"] == "band"), None)
+
+                def _req(group, key):
+                    # Batch 17 (B17-6): fail-closed limits
+                    # resolution. The docpage/band rules
+                    # below used to read their values with
+                    # literal fallbacks (gates.get(key,
+                    # 1.5)) — a limits file that lost a
+                    # key silently re-judged every shot by
+                    # a number buried in this code. The
+                    # checker carries NO fallback now: an
+                    # absent value is an F line naming the
+                    # key, and the judgement that needed
+                    # it does not run. Production limits
+                    # carry every key (verified against
+                    # this file's old literals in the
+                    # Batch 17 ledger), so no production
+                    # verdict moves.
+                    v = (limits.get(group) or {}).get(key)
+                    if v is None:
+                        F(f"{sid}: limits {group}.{key} is "
+                          f"absent — the rule it feeds "
+                          f"cannot be judged (fail closed, "
+                          f"no literal fallback)")
+                    return v
+
+                band_els_a = [e for e in els
+                              if e["kind"] == "band"]
+                band_el_a = band_els_a[0] \
+                    if band_els_a else None
                 if band_el_a is None:
                     # LAYOUT TEST (iteration -04): for a BAND-LESS
                     # DocPage the push-in's landing is the document's
@@ -824,13 +860,14 @@ def _run(args) -> int:
                     # containsAt), not the safe margins. Judging
                     # every move by the push-in rule false-failed
                     # honest pans and pull-outs.
-                    bb = band_el_a["bbox"]
                     fx = db["x"] + db["w"] / 2
                     fy = db["y"] + db["h"] / 2
-                    glob_a = limits.get("global") or {}
-                    mx = glob_a["safe_margin_x_frac"] * W
-                    mt = glob_a["safe_margin_top_frac"] * H
-                    mb = glob_a["safe_margin_bottom_frac"] * H
+                    _smx = _req("global", "safe_margin_x_frac")
+                    _smt = _req("global", "safe_margin_top_frac")
+                    _smb = _req("global", "safe_margin_bottom_frac")
+                    _band_ok = None not in (_smx, _smt, _smb)
+                    if _band_ok:
+                        mx, mt, mb = _smx * W, _smt * H, _smb * H
                     _cam_a = doc_el.get("cam") \
                         if isinstance(doc_el.get("cam"), dict) \
                         else None
@@ -859,66 +896,74 @@ def _run(args) -> int:
                             f"{bounds[3]:.0f}) "
                             f"(band-in-frame rule, format v2.0)")
 
-                    if _move_a in ("pan-h", "pan-v") \
-                            and _cam_a is not None \
-                            and isinstance(
-                                _cam_a.get("from"), dict):
-                        _axis = "x" if _move_a == "pan-h" \
-                            else "y"
-                        _half = dict(bb)
-                        _first = dict(bb)
-                        if _axis == "x":
-                            _half["x"] = bb["x"] + bb["w"] / 2
-                            _half["w"] = bb["w"] / 2
-                            _first["w"] = bb["w"] / 2
-                        else:
-                            _half["y"] = bb["y"] + bb["h"] / 2
-                            _half["h"] = bb["h"] / 2
-                            _first["h"] = bb["h"] / 2
-                        _safe = (mx, W - mx, mt, H - mb)
-                        _r_to = _rect_at_state(zoom, _half)
-                        if _r_to[0] < _safe[0] - 2 \
-                                or _r_to[1] > _safe[1] + 2 \
-                                or _r_to[2] < _safe[2] - 2 \
-                                or _r_to[3] > _safe[3] + 2:
-                            _band_fail("band last-half end",
-                                       _r_to, _safe)
-                        _r_from = _rect_at_state(
-                            _cam_a["from"], _first)
-                        if _r_from[0] < _safe[0] - 2 \
-                                or _r_from[1] > _safe[1] + 2 \
-                                or _r_from[2] < _safe[2] - 2 \
-                                or _r_from[3] > _safe[3] + 2:
-                            _band_fail("band first-half start",
-                                       _r_from, _safe)
-                    elif _move_a == "pull-out":
-                        _r_full = _rect_at_state(zoom, bb)
-                        _frame = (0, W, 0, H)
-                        if _r_full[0] < _frame[0] - 2 \
-                                or _r_full[1] > _frame[1] + 2 \
-                                or _r_full[2] < _frame[2] - 2 \
-                                or _r_full[3] > _frame[3] + 2:
-                            _band_fail("band end", _r_full,
-                                       _frame)
-                    else:
-                        _r_full = _rect_at_state(zoom, bb)
-                        _safe = (mx, W - mx, mt, H - mb)
-                        if _r_full[0] < _safe[0] - 2 \
-                                or _r_full[1] > _safe[1] + 2 \
-                                or _r_full[2] < _safe[2] - 2 \
-                                or _r_full[3] > _safe[3] + 2:
-                            _band_fail("band end", _r_full,
-                                       _safe)
+                    # Batch 17 (B17-6): EVERY band is judged,
+                    # not only the first — a second band
+                    # leaving the frame passed when the
+                    # first was clean (Hark G medium).
+                    for _band_el in band_els_a:
+                        bb = _band_el["bbox"]
+                        if _band_ok and _move_a in ("pan-h", "pan-v") \
+                                and _cam_a is not None \
+                                and isinstance(
+                                    _cam_a.get("from"), dict):
+                            _axis = "x" if _move_a == "pan-h" \
+                                else "y"
+                            _half = dict(bb)
+                            _first = dict(bb)
+                            if _axis == "x":
+                                _half["x"] = bb["x"] + bb["w"] / 2
+                                _half["w"] = bb["w"] / 2
+                                _first["w"] = bb["w"] / 2
+                            else:
+                                _half["y"] = bb["y"] + bb["h"] / 2
+                                _half["h"] = bb["h"] / 2
+                                _first["h"] = bb["h"] / 2
+                            _safe = (mx, W - mx, mt, H - mb)
+                            _r_to = _rect_at_state(zoom, _half)
+                            if _r_to[0] < _safe[0] - 2 \
+                                    or _r_to[1] > _safe[1] + 2 \
+                                    or _r_to[2] < _safe[2] - 2 \
+                                    or _r_to[3] > _safe[3] + 2:
+                                _band_fail("band last-half end",
+                                           _r_to, _safe)
+                            _r_from = _rect_at_state(
+                                _cam_a["from"], _first)
+                            if _r_from[0] < _safe[0] - 2 \
+                                    or _r_from[1] > _safe[1] + 2 \
+                                    or _r_from[2] < _safe[2] - 2 \
+                                    or _r_from[3] > _safe[3] + 2:
+                                _band_fail("band first-half start",
+                                           _r_from, _safe)
+                        elif _band_ok and _move_a == "pull-out":
+                            _r_full = _rect_at_state(zoom, bb)
+                            _frame = (0, W, 0, H)
+                            if _r_full[0] < _frame[0] - 2 \
+                                    or _r_full[1] > _frame[1] + 2 \
+                                    or _r_full[2] < _frame[2] - 2 \
+                                    or _r_full[3] > _frame[3] + 2:
+                                _band_fail("band end", _r_full,
+                                           _frame)
+                        elif _band_ok:
+                            _r_full = _rect_at_state(zoom, bb)
+                            _safe = (mx, W - mx, mt, H - mb)
+                            if _r_full[0] < _safe[0] - 2 \
+                                    or _r_full[1] > _safe[1] + 2 \
+                                    or _r_full[2] < _safe[2] - 2 \
+                                    or _r_full[3] > _safe[3] + 2:
+                                _band_fail("band end", _r_full,
+                                           _safe)
                 # LAYOUT TEST (iteration -05): the end zoom must sit
                 # inside the visible band — the -04 samples shipped
                 # z = 1.00–1.10 and the pages read as static. Format
                 # v2.0: a BANDED shot whose band cannot fit at 1.5
                 # may land lower, but never below
                 # gates.docpage_band_fit_min_zoom.
-                zmin = gates.get("docpage_min_end_zoom", 1.5)
+                zmin = _req("gates", "docpage_min_end_zoom")
                 if band_el_a is not None:
-                    zmin = gates.get("docpage_band_fit_min_zoom", 1.15)
-                zmax = gates.get("docpage_max_end_zoom", 2.0)
+                    zmin = _req("gates",
+                                "docpage_band_fit_min_zoom")
+                zmax = _req("gates", "docpage_max_end_zoom")
+                _z_ok = zmin is not None and zmax is not None
                 # Batch 16 (Class G, report #4): the end-zoom
                 # range is the PUSH-IN's rule. The layout's
                 # other moves have their own end states
@@ -935,12 +980,12 @@ def _run(args) -> int:
                     or "push-in"
                 _from_z = ((_cam_z or {}).get("from") or {}) \
                     .get("z")
-                if _move_z == "pull-out":
+                if _z_ok and _move_z == "pull-out":
                     if abs(zoom["z"] - 1.0) > 0.011:
                         F(f"{sid}: pull-out end zoom "
                           f"{zoom['z']} is not the full "
                           f"view (z = 1) (visible-zoom rule)")
-                elif _move_z in ("pan-h", "pan-v"):
+                elif _z_ok and _move_z in ("pan-h", "pan-v"):
                     if not (zmin - 0.011 <= zoom["z"]
                             <= zmax + 0.011):
                         F(f"{sid}: pan end zoom {zoom['z']} "
@@ -953,7 +998,7 @@ def _run(args) -> int:
                           f"({_from_z} -> {zoom['z']}) — a "
                           f"pan holds a constant z "
                           f"(visible-zoom rule)")
-                elif _move_z == "pan-zoom":
+                elif _z_ok and _move_z == "pan-zoom":
                     if not (zmin - 0.011 <= zoom["z"]
                             <= zmax + 0.011):
                         F(f"{sid}: pan-zoom end zoom "
@@ -966,7 +1011,7 @@ def _run(args) -> int:
                           f"{abs(zoom['z'] - _from_z):.2f} "
                           f"below the 0.25 minimum "
                           f"(visible-zoom rule)")
-                elif not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
+                elif _z_ok and not (zmin - 0.011 <= zoom["z"] <= zmax + 0.011):
                     F(f"{sid}: doc end zoom {zoom['z']} outside [{zmin}, {zmax}] (visible-zoom rule)")
                 # LAND + HOLD + SIZE FLOORS (iteration -06): the
                 # layout records the landing time as zoom.land_s; the
@@ -975,33 +1020,46 @@ def _run(args) -> int:
                 # must start readable and land big (either dimension
                 # may satisfy a floor).
                 if shot["template"] == "DocPage":
-                    glob = limits.get("global") or {}
                     cap_t = ((shot.get("props") or {}).get("caption") or {}).get("text", "")
                     cap_words = sum(1 for t in cap_t.split() if any(c.isalnum() for c in t))
-                    need = max(glob.get("min_hold_s", 1.2),
-                               cap_words / glob.get("hold_words_per_second", 2.5) if cap_t else 0)
+                    _mh = _req("global", "min_hold_s")
+                    _hw = _req("global", "hold_words_per_second")
                     land = zoom.get("land_s")
                     if land is None:
                         F(f"{sid}: DocPage zoom carries no land_s — the push-in would "
                                      f"run the whole shot and leave no reading hold (iteration -06)")
-                    elif shot["duration_s"] - land < need - 0.011:
-                        F(f"{sid}: DocPage final state holds "
-                                     f"{shot['duration_s'] - land:.2f}s < required {need:.2f}s (land-and-hold, iteration -06)")
+                    elif _mh is not None and _hw is not None:
+                        need = max(_mh,
+                                   cap_words / _hw if cap_t else 0)
+                        if shot["duration_s"] - land < need - 0.011:
+                            F(f"{sid}: DocPage final state holds "
+                                         f"{shot['duration_s'] - land:.2f}s < required {need:.2f}s (land-and-hold, iteration -06)")
                     sw, sh_ = db["w"] / W * 100, db["h"] / H * 100
                     ew, eh = sw * zoom["z"], sh_ * zoom["z"]
-                    if (sw < gates.get("docpage_min_start_width_frac", 0.55) * 100
-                            and sh_ < gates.get("docpage_min_start_height_frac", 0.70) * 100):
+                    _swf = _req("gates", "docpage_min_start_width_frac")
+                    _shf = _req("gates", "docpage_min_start_height_frac")
+                    _ewf = _req("gates", "docpage_min_end_width_frac")
+                    _ehf = _req("gates", "docpage_min_end_height_frac")
+                    if None not in (_swf, _shf) and (
+                            sw < _swf * 100
+                            and sh_ < _shf * 100):
                         F(f"{sid}: DocPage starts too small ({sw:.1f}%W / {sh_:.1f}%H) (iteration -06)")
-                    if (ew < gates.get("docpage_min_end_width_frac", 0.85) * 100
-                            and eh < gates.get("docpage_min_end_height_frac", 0.85) * 100):
+                    if None not in (_ewf, _ehf) and (
+                            ew < _ewf * 100
+                            and eh < _ehf * 100):
                         F(f"{sid}: DocPage end state too small ({ew:.1f}%W / {eh:.1f}%H) (iteration -06)")
-                    band_el = next((e for e in els if e["kind"] == "band"), None)
-                    if band_el is not None:
+                    # Batch 17 (B17-6): the draw-window rule
+                    # judges EVERY band, as the landing test
+                    # above now does — the first-band-only
+                    # form let a later band snap on whole.
+                    _draw_min = _req("gates",
+                                     "docpage_band_min_draw_s")
+                    for band_el in band_els_a:
                         draw = band_el.get("draw")
                         if not draw:
                             F(f"{sid}: DocPage band carries no draw window — the highlight "
                                          f"would appear as a complete rectangle (iteration -06)")
-                        elif draw["to"] - draw["from"] < gates.get("docpage_band_min_draw_s", 0.6) - 0.011:
+                        elif _draw_min is not None and draw["to"] - draw["from"] < _draw_min - 0.011:
                             F(f"{sid}: DocPage band draw window "
                                          f"{draw['to'] - draw['from']:.2f}s below the minimum (iteration -06)")
         # statement token integrity (iteration -03 mirror of the
@@ -1294,6 +1352,96 @@ def _run(args) -> int:
             u = min(1.0, max(0.0, u))
             raw = 1.0 - (1.0 + 6.0 * u) * math.exp(-6.0 * u)
             return raw / (1.0 - 7.0 * math.exp(-6.0))
+
+        def _draw_early_bounds(doc_el, bounds_px, kx, ky,
+                               t_s, duration_s):
+            """The band's bounds at an EARLY frame, from
+            its measured end-state bounds (Batch 17,
+            B17-6): invert the measured bounds through
+            the END camera state (the landed state the
+            containment proof assumes) to the band's
+            base rect, then map that rect through the
+            camera state at t_s, reconstructed with the
+            renderer's spring — the same reconstruction
+            face_overlap.doc_chain performs (cam record:
+            from->to over land_s; legacy zoom: 1->z with
+            the centre travelling doc-centre->(cx, cy)).
+            Returns pixel bounds, or None when the
+            camera record cannot be reconstructed (the
+            proof is then INCOMPLETE, never judged on
+            the end-state rect). With no camera record
+            at all, the renderer's <= 1.05 drift is
+            inside the zones' own slack (drawn factor
+            0.85, undrawn offset +0.18) and the measured
+            bounds stand."""
+            if doc_el is None:
+                return bounds_px
+            db = doc_el.get("bbox") or {}
+            if not all(isinstance(db.get(k), (int, float))
+                       for k in ("x", "y", "w", "h")):
+                return None
+            fx = db["x"] + db["w"] / 2
+            fy = db["y"] + db["h"] / 2
+            cam = doc_el.get("cam") \
+                if isinstance(doc_el.get("cam"), dict) \
+                else None
+            zoom_rec = doc_el.get("zoom") \
+                if isinstance(doc_el.get("zoom"), dict) \
+                else None
+            zend = _eff_zoom(doc_el)
+            if zend is None:
+                if cam is None and zoom_rec is None:
+                    return bounds_px
+                return None
+            if not all(isinstance(zend.get(k), (int, float))
+                       for k in ("z", "cx", "cy")) \
+                    or zend["z"] == 0:
+                return None
+            bx, by, bw, bh = bounds_px
+            gx0 = fx + (bx / kx - zend["cx"]) / zend["z"]
+            gx1 = fx + ((bx + bw) / kx
+                        - zend["cx"]) / zend["z"]
+            gy0 = fy + (by / ky - zend["cy"]) / zend["z"]
+            gy1 = fy + ((by + bh) / ky
+                        - zend["cy"]) / zend["z"]
+            if cam is not None:
+                fr, to = cam.get("from"), cam.get("to")
+                if not (isinstance(fr, dict)
+                        and isinstance(to, dict)) \
+                        or not all(
+                        isinstance(fr.get(k), (int, float))
+                        and isinstance(to.get(k),
+                                       (int, float))
+                        for k in ("z", "cx", "cy")):
+                    return None
+                win = cam.get("land_s") \
+                    or zend.get("land_s") or duration_s
+                p = spring_progress(t_s / win) \
+                    if win else 1.0
+                zs = fr["z"] + (to["z"] - fr["z"]) * p
+                cxs = fr["cx"] + (to["cx"] - fr["cx"]) * p
+                cys = fr["cy"] + (to["cy"] - fr["cy"]) * p
+            elif zoom_rec is not None:
+                if not all(isinstance(zoom_rec.get(k),
+                                       (int, float))
+                           for k in ("z", "cx", "cy")):
+                    return None
+                win = zoom_rec.get("land_s") or duration_s
+                p = spring_progress(t_s / win) \
+                    if win else 1.0
+                zs = 1.0 + (zoom_rec["z"] - 1.0) * p
+                cxs = fx + (zoom_rec["cx"] - fx) * p
+                cys = fy + (zoom_rec["cy"] - fy) * p
+            else:
+                return None
+            ex0 = cxs + zs * (gx0 - fx)
+            ex1 = cxs + zs * (gx1 - fx)
+            ey0 = cys + zs * (gy0 - fy)
+            ey1 = cys + zs * (gy1 - fy)
+            return (int(round(min(ex0, ex1) * kx)),
+                    int(round(min(ey0, ey1) * ky)),
+                    int(round(abs(ex1 - ex0) * kx)),
+                    int(round(abs(ey1 - ey0) * ky)))
 
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
@@ -1608,6 +1756,26 @@ def _run(args) -> int:
                                 continue
                             eimg = Image.open(early_png)
                             dp = spring_progress(0.3)
+                            # Batch 17 (B17-6): the zones are
+                            # the band's bounds AT THE EARLY
+                            # FRAME — the measured bounds
+                            # above live at the end camera
+                            # state, and sampling them on the
+                            # early frame judges pixels the
+                            # band only reaches later (a
+                            # push-in that moves its centre
+                            # fooled the proof — Hark G
+                            # medium). Unreconstructable
+                            # camera data makes the proof
+                            # INCOMPLETE, never approximated.
+                            _eb = _draw_early_bounds(
+                                doc_d, (bx, by, bw, bh),
+                                _kx, _ky, early_local / fps,
+                                srec["duration_s"])
+                            if _eb is None:
+                                F(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
+                                continue
+                            bx, by, bw, bh = _eb
                             drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
                             ux = bx + int(bw * min(0.92, dp + 0.18))
                             undrawn = (ux, by, max(2, bx + bw - ux), bh)

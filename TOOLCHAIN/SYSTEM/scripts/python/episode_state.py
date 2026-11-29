@@ -619,6 +619,19 @@ def _is_governed(entry):
     is grandfathered; an entry with no parseable seal and no
     declared date cannot prove it predates governance, so it is
     governed (fail closed).
+
+    v2.11 Batch 17 (B17-11b; red-team S-6/DuckA-F6): a FULL
+    TIMESTAMP seal dated BEFORE the cutoff is governed too.
+    The timestamp seal format postdates the cutoff — every
+    shipped pre-cutoff seal (E1–E8) is date-only — so a
+    timestamp predating the cutoff is self-contradictory: it
+    can only have been minted by the current tooling on a
+    backdated clock, and a clock-minted "legacy" episode sheds
+    the whole governed regime under the old reading. Era from
+    content and format, never from the stamp's date alone.
+    Date-only pre-cutoff seals stay grandfathered (the honest
+    shipped shape), and the date-only at-cutoff carve-out is
+    unchanged.
     """
     moment, is_timestamp = _first_seal(entry)
     cutoff = _parse_date(GOVERNANCE_CUTOFF)
@@ -627,7 +640,7 @@ def _is_governed(entry):
             return True
         if moment.date() == cutoff:
             return is_timestamp
-        return False
+        return is_timestamp
     declared = _parse_date(entry.get('date'))
     if declared is not None:
         return declared > cutoff
@@ -642,6 +655,13 @@ def _backfill_errors(stage, entry, record_path=None):
     exceptions-register row recording it in
     ``backfill_register`` (the row must exist and be unexpired
     on the seal date). Grandfathered entries are untouched.
+
+    v2.11 Batch 17 (B17-2a): the row's applicability — rule,
+    record path, stage scope, expiry — is judged by the one
+    authority, _applicable_rows; the backfill check previously
+    verified existence and expiry only, so one eternal
+    cross-episode row excused any backfill (red-team Opus
+    F1/F2, executed).
     """
     if not _is_governed(entry):
         # Batch 16 (Class S, verify-d D3): _is_governed
@@ -697,16 +717,34 @@ def _backfill_errors(stage, entry, record_path=None):
     if not isinstance(wid, str) or not wid.strip():
         return [label + "; the entry names no row in "
                 "'backfill_register'"]
-    by_id, errors = _load_register()
+    row, problems, errors = _applicable_rows(
+        wid, 'BACKFILL', record_path, stage, moment.date())
     if errors:
         return [label + '; the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return [label + '; register row ' + wid +
                 ' does not exist in the exceptions register']
-    expires = _parse_date(row.get('expires'))
-    if expires is not None and expires < moment.date():
+    if 'rule' in problems:
+        return [label + '; register row ' + wid + ' covers rule ' +
+                str(row.get('rule')) + ', not BACKFILL']
+    if 'no_record_path' in problems:
+        return [label + '; register row ' + wid + ' cannot be '
+                "verified without the record's path — a backfill "
+                'claim checked without a record path fails '
+                'closed (v2.11 Batch 17, B17-2)']
+    row_path, row_stage = _row_path_stage(row.get('path'))
+    if 'stage' in problems:
+        return [label + '; register row ' + wid + ' is scoped '
+                'to the ' + str(row_stage) + ' stage only, not ' +
+                stage + ' (v2.11 Batch 17, B17-2)']
+    if 'path' in problems:
+        return [label + '; register row ' + wid + ' names ' +
+                row_path + ', not this record (' +
+                str(_record_relpath(record_path)) +
+                ') — a register row excuses only the record it '
+                'names (v2.11 Batch 17, B17-2)']
+    if 'expiry' in problems:
         return [label + '; register row ' + wid + ' expired ' +
                 str(row.get('expires')) + ', before the first seal']
     return []
@@ -853,6 +891,80 @@ def _record_relpath(record_path):
         return None
 
 
+def _row_path_stage(raw):
+    """Split a register row's path field into (path, stage).
+
+    The path may carry a trailing "(<stage> stage only)"
+    suffix — the register's own stage-scoping syntax. Returns
+    (path, None) when the row names no stage.
+    """
+    text = raw if isinstance(raw, str) else ''
+    scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', text)
+    if scoped:
+        return scoped.group(1), scoped.group(2)
+    return text, None
+
+
+def _applicable_rows(row_id, rule, record_path, stage, on_date):
+    """Whether a named register row applies — THE authority.
+
+    v2.11 Batch 17 (B17-2a; red-team Opus F1/F2, Gemini S-5):
+    register applicability used to be three near-copies — the
+    waiver checked rule, record path, stage scope and expiry;
+    the 'na' check verified rule and expiry only; the backfill
+    check verified existence and expiry only — so one eternal,
+    cross-episode, cross-rule row excused a backfill in the
+    executed construction. Every consumer now asks here
+    (INV-2: one authority per quantity), and a row applies
+    only when ALL of these hold:
+
+    - the row exists (the register itself structurally
+      requires a parseable ``expires`` on every row — no
+      expiry, no waiver — so an eternal row cannot be
+      minted through the register's own validation);
+    - its rule equals the claimed rule;
+    - its path (minus an optional "(<stage> stage only)"
+      suffix) equals the record's register-relative path;
+    - when the row names a stage, it equals this stage;
+    - ``on_date`` is on or before the row's expiry.
+
+    Scoping runs identically under the test override (v2.6,
+    red-team C4): a claim checked without a record path fails
+    closed. Returns (row, problems, register_errors): ``row``
+    is the register dict or None; ``problems`` is a list of
+    neutral kinds from {'missing', 'rule', 'no_record_path',
+    'path', 'stage', 'no_date', 'expiry'} — consumers render
+    their own messages from the kinds, so each consumer's
+    wording (and its suite) is unchanged; ``register_errors``
+    carries _load_register's structural errors verbatim.
+    """
+    by_id, errors = _load_register()
+    if errors:
+        return None, ['register'], errors
+    row = by_id.get(row_id)
+    if row is None:
+        return None, ['missing'], []
+    problems = []
+    if row.get('rule') != rule:
+        problems.append('rule')
+    if record_path is None:
+        problems.append('no_record_path')
+    else:
+        relpath = _record_relpath(record_path)
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if relpath is None or row_path != relpath:
+            problems.append('path')
+        if row_stage is not None and row_stage != stage:
+            problems.append('stage')
+    if on_date is None:
+        problems.append('no_date')
+    else:
+        expires = _parse_date(row.get('expires'))
+        if expires is None or expires < on_date:
+            problems.append('expiry')
+    return row, problems, []
+
+
 def _waiver_errors(stage, rule, item, entry, record_path=None):
     """A 'waived' attestation stands only on a matching register row.
 
@@ -879,22 +991,25 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'waived' without naming an exceptions register row" +
                 " ('waiver': <row id>)"]
-    by_id, errors = _load_register()
+    # v2.11 Batch 17 (B17-2a): applicability is judged by the
+    # one authority, _applicable_rows; this consumer only
+    # renders its own messages from the problem kinds.
+    row, problems, errors = _applicable_rows(
+        wid, rule, record_path, stage, _applicability_date(entry))
     if errors:
         return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ' but the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return ["stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ', which has no row in the exceptions register' +
                 ' (docs/exceptions-register.json)']
     out = []
-    if row.get('rule') != rule:
+    if 'rule' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
-    if record_path is None:
+    if 'no_record_path' in problems:
         out.append(
             "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
             wid + ' but the check was invoked without the record\'s '
@@ -903,27 +1018,23 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
             'fails closed (v2.6, red-team C4)')
     else:
         relpath = _record_relpath(record_path)
-        row_path = str(row.get('path') or '')
-        scoped = re.match(r'^(.*?)\s*\((\w+) stage only\)\s*$', row_path)
-        if scoped:
-            row_path = scoped.group(1)
-            if scoped.group(2) != stage:
-                out.append(
-                    "stage '" + stage + "' attestation " + rule +
-                    ' claims waiver ' + wid + ', which is scoped to the ' +
-                    scoped.group(2) + ' stage only, not ' + stage)
-        if relpath is None or row_path != relpath:
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if 'stage' in problems:
+            out.append(
+                "stage '" + stage + "' attestation " + rule +
+                ' claims waiver ' + wid + ', which is scoped to the ' +
+                str(row_stage) + ' stage only, not ' + stage)
+        if 'path' in problems:
             out.append(
                 "stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                 wid + ', whose register row names ' + row_path +
                 ', not this record (' + str(relpath) +
                 ') — a waiver stands only on its own record')
-    entry_date = _applicability_date(entry)
-    if entry_date is None:
+    if 'no_date' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ' but the stage entry carries no parseable date' +
                    " to test the waiver's expiry against")
-    elif _parse_date(row['expires']) < entry_date:
+    elif 'expiry' in problems:
         out.append("stage '" + stage + "' attestation " + rule + ' claims waiver ' +
                    wid + ', which expired ' + row['expires'] +
                    ", before the stage entry's date " + str(entry.get('date')) +
@@ -1320,26 +1431,53 @@ def _na_register_errors(stage, rule, item, entry, record_path=None):
                 " is 'na' without naming an exceptions register row" +
                 " ('register': <row id>) — from 2026-11-24 a bare "
                 'reason no longer suffices (docs/STAGE_RULES.md)']
-    by_id, errors = _load_register()
+    # v2.11 Batch 17 (B17-2a): applicability is judged by the
+    # one authority, _applicable_rows — the 'na' check gains
+    # the record-path and stage scoping it previously skipped
+    # (red-team Opus F1/F2: one cross-record row excused any
+    # stage's 'na'). This consumer renders its own messages.
+    row, problems, errors = _applicable_rows(
+        wid, rule, record_path, stage, _applicability_date(entry))
     if errors:
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'na' on register row " + wid +
                 ' but the exceptions register is defective: ' +
                 '; '.join(errors)]
-    row = by_id.get(wid)
     if row is None:
         return ["stage '" + stage + "' attestation " + rule +
                 " is 'na' on register row " + wid +
                 ', which has no row in the exceptions register']
     out = []
-    if row.get('rule') != rule:
+    if 'rule' in problems:
         out.append("stage '" + stage + "' attestation " + rule +
                    " is 'na' on register row " + wid +
                    ', which covers rule ' + str(row.get('rule')) +
                    ', not ' + rule)
-    entry_date = _applicability_date(entry)
-    expires = _parse_date(row.get('expires'))
-    if entry_date is None or expires is None or expires < entry_date:
+    if 'no_record_path' in problems:
+        out.append("stage '" + stage + "' attestation " + rule +
+                   " is 'na' on register row " + wid +
+                   ' but the check was invoked without the '
+                   "record's path, so the row's record and stage "
+                   'scoping cannot be established — an \'na\' '
+                   'claim without a record path fails closed '
+                   '(v2.11 Batch 17, B17-2)')
+    else:
+        relpath = _record_relpath(record_path)
+        row_path, row_stage = _row_path_stage(row.get('path'))
+        if 'stage' in problems:
+            out.append("stage '" + stage + "' attestation " + rule +
+                       " is 'na' on register row " + wid +
+                       ', which is scoped to the ' +
+                       str(row_stage) + ' stage only, not ' + stage +
+                       ' (v2.11 Batch 17, B17-2)')
+        if 'path' in problems:
+            out.append("stage '" + stage + "' attestation " + rule +
+                       " is 'na' on register row " + wid +
+                       ', whose register row names ' + row_path +
+                       ', not this record (' + str(relpath) +
+                       ') — a register row excuses only the '
+                       'record it names (v2.11 Batch 17, B17-2)')
+    if 'no_date' in problems or 'expiry' in problems:
         out.append("stage '" + stage + "' attestation " + rule +
                    " is 'na' on register row " + wid +
                    ', which is expired or untestable on the '
@@ -1614,6 +1752,152 @@ def _frozen_src_dir():
             / 'FROZEN_FORMAT_V1' / 'src')
 
 
+_SEAL_KEY = None
+
+
+def _seal_key():
+    """The seal HMAC module (v2.11 Batch 17, B17-1e; شورا
+    Q1, KEY THE SEAL): loaded lazily through the same
+    frozen-tools path pattern as _check_runner, and
+    cached. The key itself lives outside the tree (see
+    seal_key.py); this loader only finds the code."""
+    global _SEAL_KEY
+    if _SEAL_KEY is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'seal_key', _frozen_tools_dir() / 'seal_key.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _SEAL_KEY = mod
+    return _SEAL_KEY
+
+
+_DELIVERABLE_SPEC = None
+
+
+def _deliverable_spec():
+    """The shared spec loader module, loaded lazily
+    through the frozen-tools path pattern (as
+    _seal_key) and cached."""
+    global _DELIVERABLE_SPEC
+    if _DELIVERABLE_SPEC is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'deliverable_spec',
+            _frozen_tools_dir() / 'deliverable_spec.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _DELIVERABLE_SPEC = mod
+    return _DELIVERABLE_SPEC
+
+
+def _in_force_spec_sha256():
+    """The SHA-256 of the deliverable spec IN FORCE: the
+    shipped src/deliverable-spec.json of this frozen
+    format (v2.11 Batch 17, B17-1c). The run record's
+    final_gates entry must name exactly this hash — a
+    spec edited after the gate ran, or a gate run
+    against another spec, does not bind. Batch 17
+    Segment C (INV-2): re-pointed to the ONE
+    ResolvedSpec — deliverable_spec.resolve_spec reads
+    and validates the shipped bytes once; the hash
+    returned is that read's. An unreadable or invalid
+    in-force spec yields None (no hash can bind)."""
+    try:
+        _doc, _raw, sha = _deliverable_spec().resolve_spec(
+            _frozen_src_dir() / 'deliverable-spec.json')
+    except (OSError, ValueError):
+        return None
+    return sha
+
+
+# The run record's outcome vocabulary — the format
+# contract render_chunks.OUTCOME_VOCABULARY defines; the
+# seal validates structure against it without importing
+# the recorder.
+_RUN_OUTCOME_VOCABULARY = (
+    'PASS', 'FAIL', 'ADJUDICATED', 'NOT_APPLICABLE',
+    'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN')
+_RUN_BLOCKING_OUTCOMES = frozenset({
+    'FAIL', 'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN'})
+
+
+def _run_record_errors(run_doc):
+    """Structural validation of a machine run record
+    (v2.11 Batch 17, B17-1a/b): the record the seal reads
+    the final_gates verdict from must be the recorder's
+    shape — a gate_outcomes list of entries each naming
+    a gate and check_id and carrying an outcome from the
+    format vocabulary, and a phases list of named phase
+    dicts when present. Anything else is not the
+    recorder's output, whatever its signature says (the
+    signature attests authorship, never shape)."""
+    errors = []
+    outcomes = run_doc.get('gate_outcomes')
+    if not isinstance(outcomes, list):
+        return ['the run record carries no gate_outcomes '
+                'list — it is not the recorder\'s shape '
+                '(v2.11 Batch 17, B17-1)']
+    for i, e in enumerate(outcomes):
+        if not isinstance(e, dict) \
+                or not isinstance(e.get('gate'), str) \
+                or not e.get('gate') \
+                or not isinstance(e.get('check_id'), str) \
+                or not e.get('check_id') \
+                or e.get('outcome') \
+                not in _RUN_OUTCOME_VOCABULARY:
+            errors.append(
+                'run record gate_outcomes[' + str(i) + '] '
+                'is not a {gate, check_id, outcome} entry '
+                'with an outcome from the format vocabulary '
+                '— the record is not the recorder\'s shape '
+                '(v2.11 Batch 17, B17-1)')
+    phases = run_doc.get('phases')
+    if phases is not None:
+        if not isinstance(phases, list) or any(
+                not isinstance(p, dict)
+                or not isinstance(p.get('name'), str)
+                for p in phases):
+            errors.append(
+                'the run record\'s phases are not a list of '
+                'named phase records — the record is not '
+                'the recorder\'s shape (v2.11 Batch 17, '
+                'B17-1)')
+    return errors
+
+
+def _bound_preflight_verdict_errors(record):
+    """FAIL verdicts a preflight record declares about
+    itself (v2.11 Batch 17, B17-1; Hark seed r3v): a
+    layer reporting FAIL, a window-gate section reporting
+    pass=false, or a receipt exit_status other than
+    'complete'. The seal-side mirror of render_chunks'
+    preflight_verdict_problems, applied to the record
+    the run record's final_gates entry binds."""
+    problems = []
+    layers = record.get('layers')
+    if isinstance(layers, dict):
+        for name, verdict in layers.items():
+            if verdict == 'FAIL':
+                problems.append('layer ' + str(name)
+                                + ' reports FAIL')
+    gates = record.get('window_gates')
+    if isinstance(gates, dict):
+        for name, section in gates.items():
+            if isinstance(section, dict) \
+                    and section.get('pass') is False:
+                problems.append('window gate ' + str(name)
+                                + ' reports pass=false')
+    receipt = record.get('receipt')
+    if isinstance(receipt, dict):
+        status = receipt.get('exit_status')
+        if status is not None and status != 'complete':
+            problems.append('receipt exit_status is '
+                            + repr(status)
+                            + ", not 'complete'")
+    return problems
+
+
 def _preflight_self_hash_ok(record):
     """The still_preflight record_sha256 scheme: canonical JSON
     over the record minus its digest field (the _seal encoding)."""
@@ -1760,6 +2044,35 @@ def _pre_receipt_evidenced(record):
         return False
     if not _V22_CHARACTERISTIC_KEYS <= set(record):
         return False
+    # Batch 17 (B17-11; Hark S-F10): presence is not
+    # evidence — the Batch 16 test read the key SET, so
+    # a full-shape record whose unread keys (the hashes
+    # and fields no seal leg consumes) carried nulls was
+    # "evidenced" and sealed. Every characteristic key
+    # must carry a value of the era writer's kind,
+    # measured on E9's genuine record: hashes are
+    # 64-hex strings, created / pack_dir / stills_dir
+    # are non-empty strings, fps is a positive number,
+    # asset_mix / stills are dicts, probes is a list.
+    for key in _V22_CHARACTERISTIC_KEYS:
+        value = record.get(key)
+        if key.endswith('_sha256'):
+            if not isinstance(value, str) or not re.fullmatch(
+                    r'[0-9a-f]{64}', value):
+                return False
+        elif key in ('created', 'pack_dir', 'stills_dir'):
+            if not isinstance(value, str) or not value.strip():
+                return False
+        elif key == 'fps':
+            if not isinstance(value, (int, float)) \
+                    or isinstance(value, bool) or value <= 0:
+                return False
+        elif key in ('asset_mix', 'stills'):
+            if not isinstance(value, dict):
+                return False
+        elif key == 'probes':
+            if not isinstance(value, list):
+                return False
     layers = record.get('layers')
     if not isinstance(layers, dict) \
             or set(layers) != _V22_LAYERS:
@@ -1773,16 +2086,28 @@ def _find_packet_file_by_hash(base, want_sha):
     The search is recursive and extension-free (v2.7 fix
     round 1, harvest-7 N2): the flat *.json glob missed bound
     inputs filed in packet subdirectories — a layout trap,
-    since the hash, never the name or place, is the trust."""
+    since the hash, never the name or place, is the trust.
+
+    Batch 17 (B17-1; Hark S-medium): the walk never follows
+    a candidate OUT of the packet — a symlink planted in
+    the packet pointing at another episode's file (or any
+    outside file) whose bytes hash to the wanted value is
+    skipped, on the same containment rule _resolve_triage
+    applies to triage references (v2.9, C-F6). A symlink
+    resolving INSIDE the packet still counts: containment
+    is judged on the resolved path, not on symlinkhood."""
     if base is None or not isinstance(want_sha, str):
         return None
     try:
+        root = Path(base).resolve()
         candidates = sorted(p for p in Path(base).rglob('*')
                             if p.is_file())
     except OSError:
         return None
     for p in candidates:
         try:
+            if not p.resolve().is_relative_to(root):
+                continue
             if _digest(p.read_bytes()) == want_sha:
                 return p
         except OSError:
@@ -2397,21 +2722,32 @@ def _d6_trust_errors(entry, base, preflight,
                         'harvest-7 N1; v2.11, Class A1: era from '
                         'content, not the deleted version '
                         'self-stamp)'))
-    if isinstance(receipt, dict):
-        # v2.9 (item 11; audit-3 #2): the record's layers
-        # verdicts and the receipt's exit_status used to be
-        # WRITE-ONLY fields — still_preflight records both,
-        # and the seal read neither, so a record claiming
-        # layers FAIL sealed exactly like one claiming PASS.
-        # On the receipt path: a missing layers section or a
-        # non-complete exit_status is BLOCKED (the writer
-        # always emits both); a layer verdict other than PASS
-        # is a FAIL.
+    # v2.9 (item 11; audit-3 #2): the record's layers
+    # verdicts and the receipt's exit_status used to be
+    # WRITE-ONLY fields — still_preflight records both, and
+    # the seal read neither, so a record claiming layers FAIL
+    # sealed exactly like one claiming PASS. A missing layers
+    # section is BLOCKED (the writer always emits one); a
+    # layer verdict other than PASS is a FAIL.
+    #
+    # v2.11 Batch 17 (B17-2b; red-team DuckA-F2, executed):
+    # the layers read used to sit INSIDE the receipt branch,
+    # so stripping the receipt silenced every stored layer
+    # FAIL — the one remaining blocked kind (receipt_stripped)
+    # was then excused by a loud override and the record
+    # sealed over a stored FAIL. The layers read now runs on
+    # the receipt-era path whether or not the receipt
+    # survived: stored layer verdicts are re-derived facts
+    # about the record, not receipt content. (The
+    # receipt_stripped excusal itself stays as the Batch 15
+    # B3 / Batch 16 S4d H6 boundary — see the batch-17
+    # ledger note under B17-2.)
+    if _is_receipt_era(preflight):
         layers = preflight.get('layers')
         if not isinstance(layers, dict):
             blocked.append(('layers', P + ' is BLOCKED: the '
-                            'bound preflight record carries a '
-                            'receipt but no layers section — the '
+                            'bound preflight record carries '
+                            'no layers section — the '
                             'writer always emits one (v2.9, '
                             'harvest-7 audit-3 #2)'))
         else:
@@ -2430,6 +2766,7 @@ def _d6_trust_errors(entry, base, preflight,
                                  'PASS — layer verdicts are read '
                                  'at seal time (v2.9, harvest-7 '
                                  'audit-3 #2)')
+    if isinstance(receipt, dict):
         if receipt.get('exit_status') != 'complete':
             blocked.append(('exit_status', P + ' is BLOCKED: '
                             'the preflight receipt exit_status '
@@ -2502,6 +2839,28 @@ def _d6_trust_errors(entry, base, preflight,
                                 'the receipt is stale; '
                                 're-run the preflight '
                                 '(v2.11 Batch 16, H9)'))
+        # Batch 17 (B17-2; Hark S-F6): the H9 pair must
+        # AGREE. The writer stamps spec_sha256 and the
+        # deliverable_spec.py tool hash together, always;
+        # a receipt carrying exactly one of them was
+        # stripped of the other — deleting spec_sha256
+        # (or the loader tool key) to make a later spec
+        # edit invisible is refused here. Both absent is
+        # the pre-H9 shape (E10's receipt) and stays
+        # tolerated, as H9 designed; both present are
+        # value-checked by the two legs above.
+        if (receipt.get('spec_sha256') is not None) \
+                != ('deliverable_spec.py' in recorded_tools):
+            blocked.append(('stale_spec', P + ' is BLOCKED: '
+                            'the preflight receipt carries '
+                            'only one of the spec binding pair '
+                            '(spec_sha256, the '
+                            'deliverable_spec.py tool hash) — '
+                            'the writer stamps both together, '
+                            'so one was stripped after the '
+                            'run; re-run the preflight '
+                            '(v2.11 Batch 17, B17-2; Hark '
+                            'S-F6)'))
         if _is_face_era(preflight):
             # v2.10 (items B + D3): a face-era writer always
             # runs the face-overlap layer and the 540p layout
@@ -2726,18 +3085,28 @@ def _d6_trust_errors(entry, base, preflight,
                 'binding-level pass (v2.11 Batch 15, C3)')
         if _is_receipt_era(preflight) \
                 and not _is_face_era(preflight):
-            _vt = _version_tuple(preflight.get('version'))
-            if _vt is None or _vt >= (2, 10):
-                fails.append(
-                    P + ': the bound preflight record is '
-                    'receipt-era but carries no face-era '
-                    'content, while its writer is a '
-                    'face-era writer (version '
-                    + repr(preflight.get('version'))
-                    + ') — the face fields were stripped '
-                    'or the writer was bypassed; a face '
-                    'FAIL cannot be edited into silence '
-                    '(v2.11 Batch 15, H13)')
+            # v2.11 Batch 17 (B17-11a; red-team DuckA-F13):
+            # the floor used to fire only when the record's
+            # own version stamp was absent or >= 2.10 — the
+            # record's self-declared stamp selected the
+            # regime, so stamping "2.7"/"2.9" silenced it.
+            # The floor is UNCONDITIONAL now: a governed
+            # entry binding a receipt-era record binds a
+            # record the current writer produced, and the
+            # current writer always emits face-era content.
+            # The stamp is reported, never consulted.
+            fails.append(
+                P + ': the bound preflight record is '
+                'receipt-era but carries no face-era '
+                'content — under the current regime the '
+                'writer always emits face-era content, '
+                'whatever version stamp the record carries '
+                '(stamp ' + repr(preflight.get('version'))
+                + ' is not consulted) — the face fields '
+                'were stripped or the writer was bypassed; '
+                'a face FAIL cannot be edited into silence '
+                '(v2.11 Batch 15, H13; v2.11 Batch 17, '
+                'B17-11)')
     # v2.11 (Class A1, control row A1b): the narration the
     # samples were gated on is re-derived at seal time — the
     # preflight record's narration_sha256 is recomputed from
@@ -2786,6 +3155,31 @@ def _d6_trust_errors(entry, base, preflight,
             binding, dict) else None
         excused = set()
         _ov_rows, _ov_malformed = _load_overrides_checked(base)
+        # Batch 17 (B17-2; Hark S-medium): an entry
+        # carrying the overrides binding honors the file
+        # only as it stood at seal time. A changed (or
+        # newly created, or deleted) overrides.json makes
+        # its rows inert for this entry — the excusals
+        # the seal was granted are the ones recorded
+        # then, not ones appended afterwards. Entries
+        # sealed before the binding existed carry no
+        # stamp and keep the old behavior.
+        if 'overrides_sha256' in entry:
+            _ov_now = None
+            _ov_path = Path(base) / 'overrides.json' \
+                if base is not None else None
+            if _ov_path is not None and _ov_path.is_file():
+                try:
+                    _ov_now = _digest(_ov_path.read_bytes())
+                except OSError:
+                    _ov_now = None
+            if _ov_now != entry.get('overrides_sha256'):
+                _ov_rows = []
+                notes.append(
+                    'overrides.json changed after this '
+                    'entry was sealed — its rows are inert '
+                    'for this entry (v2.11 Batch 17, '
+                    'B17-2; Hark S-medium)')
         if _ov_malformed:
             fails.append(_check_runner().incomplete_marker(
                 P + ': the packet overrides.json is present but '
@@ -3282,7 +3676,28 @@ def _final_gates_binding_errors(entry, base):
       untouched, and so is a PROSE final_gates
       string — the v2.3-era record form (E8's
       shipped doc), from before any run record
-      existed to bind."""
+      existed to bind.
+
+    Batch 17 (B17-1) adds, in order: the run record's
+    HMAC signature is verified FIRST (شورا Q1: the
+    signature attests authorship by a key holder; an
+    absent key, an absent signature, or a mismatch is
+    a refusal with no unkeyed fallback); the record
+    must carry the recorder's structure
+    (_run_record_errors); the gate_outcomes must be
+    COMPLETE for sealing — exactly one final_gates:
+    final entry and no sibling outcome in a blocking
+    state (an omitted or failed sibling gate cannot
+    hide behind the one PASS); the deliverable hash
+    must be a real hash naming a file present in the
+    packet; the entry's spec_sha256 must EQUAL the
+    in-force spec's hash (a value compare, not the
+    Batch 16 presence check — deleting the field, or
+    a gate run against an edited spec, refuses); and
+    when the entry binds the preflight record the
+    render consumed (preflight_sha256, Hark seed
+    r3v), that record's own declared FAIL verdicts
+    refuse the seal."""
     if not isinstance(entry, dict) or base is None:
         return []
     sealed = entry.get('sealed_on')
@@ -3327,7 +3742,13 @@ def _final_gates_binding_errors(entry, base):
     if not era_content:
         lib = doc.get('format_library')
         if isinstance(lib, str):
-            m = re.search(r'v(\d+)\.(\d+)', lib)
+            # Batch 17 (B17-11; Hark S-F4): the version
+            # claim is read case-insensitively and with
+            # the 'v' optional — "V2.11" and a bare
+            # "2.11" claim the same era "v2.11" does, and
+            # the old lowercase-v-only pattern let both
+            # spellings shed the binding.
+            m = re.search(r'[vV]?(\d+)\.(\d+)', lib)
             if m and (int(m.group(1)), int(m.group(2))) \
                     >= (2, 11):
                 era_content = True
@@ -3374,6 +3795,18 @@ def _final_gates_binding_errors(entry, base):
                 'unreadable, or does not hash to the '
                 'bound sha256 — the final_gates verdict '
                 'cannot bind (v2.11 Batch 16, Class S)']
+    # Batch 17 (B17-1e): the signature is verified
+    # FIRST, before any content is read from the record.
+    # The signature attests authorship only; the content
+    # checks below still judge what the record says.
+    ok, why = _seal_key().verify_record(run_doc)
+    if not ok:
+        return [P + ': the bound run record fails seal '
+                'signature verification — ' + str(why)
+                + ' (v2.11 Batch 17, B17-1)']
+    shape_errors = _run_record_errors(run_doc)
+    if shape_errors:
+        return [P + ': ' + e for e in shape_errors]
     matches = [e for e in run_doc.get('gate_outcomes', [])
                if isinstance(e, dict)
                and e.get('gate') == 'final_gates'
@@ -3385,12 +3818,47 @@ def _final_gates_binding_errors(entry, base):
                 'verdict cannot bind (v2.11 Batch 16, '
                 'Class S)']
     fg = matches[0]
+    # Batch 17 (B17-1b): completeness — no sibling gate
+    # outcome may sit in a blocking state behind the one
+    # PASS. The mandatory set beyond final_gates:final
+    # is invocation-dependent in the recorder's design
+    # (check_render runs only with segments, the clean
+    # comparison only when due), so completeness is
+    # exactly-one-final plus no non-PASS sibling; a
+    # sibling the recorder ran and reported FAIL /
+    # BLOCKED / ERROR / INCOMPLETE / NOT_RUN refuses.
+    blocking = [e for e in run_doc['gate_outcomes']
+                if e is not fg
+                and e.get('outcome')
+                in _RUN_BLOCKING_OUTCOMES]
+    if blocking:
+        named = ', '.join(
+            str(e.get('gate')) + ':' + str(e.get('check_id'))
+            + '=' + str(e.get('outcome')) for e in blocking)
+        return [P + ': the bound run record carries '
+                'non-PASS gate outcomes beside the '
+                'final_gates PASS (' + named + ') — the '
+                'run the verdict travels with is not clean '
+                '(v2.11 Batch 17, B17-1)']
     if fg.get('outcome') != 'PASS':
         return [P + ': the run record\'s final_gates '
                 'outcome is ' + repr(fg.get('outcome'))
                 + ', not PASS — the deliverable gate\'s '
                 'verdict travels with the seal (v2.11 '
                 'Batch 15, item A)']
+    # Batch 17 (B17-1c): the deliverable hash must be a
+    # real hash naming a file present in the packet —
+    # the Batch 16 code compared two strings a single
+    # hand could type consistently (Hark S-F5 /
+    # DuckA-F5's empty-string shape included).
+    if not re.fullmatch(r'[0-9a-f]{64}', want) \
+            or _find_packet_file_by_hash(base, want) \
+            is None:
+        return [P + ': the deliverable hash this record '
+                'names (' + want[:12] + '…) is not a '
+                'SHA-256 naming a file present in the '
+                'packet — the verdict binds a deliverable '
+                'that must exist (v2.11 Batch 17, B17-1)']
     if fg.get('file_sha256') != want:
         return [P + ': the run record\'s final_gates '
                 'PASS is for file hash '
@@ -3399,12 +3867,49 @@ def _final_gates_binding_errors(entry, base):
                 + want[:12] + '…) — the verdict must bind '
                 'the exact final.mp4 (v2.11 Batch 16, '
                 'Class S)']
-    if not isinstance(fg.get('spec_sha256'), str) \
-            or not fg.get('spec_sha256'):
+    # Batch 17 (B17-1c; Hark S-F6): the spec binding is
+    # a VALUE compare against the in-force spec — the
+    # Batch 16 presence check let any non-empty string
+    # (and a deleted field beside an edited spec) pass.
+    in_force_spec = _in_force_spec_sha256()
+    if in_force_spec is None \
+            or fg.get('spec_sha256') != in_force_spec:
         return [P + ': the run record\'s final_gates '
-                'entry binds no spec_sha256 — the gate '
-                'run must name the spec it judged '
-                'against (v2.11 Batch 16, Class S)']
+                'entry names spec_sha256 '
+                + str(fg.get('spec_sha256'))[:12] + '…, '
+                'not the in-force deliverable spec ('
+                + str(in_force_spec)[:12] + '…) — the gate '
+                'must have judged against the spec in '
+                'force (v2.11 Batch 17, B17-1)']
+    # Batch 17 (B17-1; Hark seed r3v): when the entry
+    # binds the preflight record the render consumed,
+    # that record's own declared FAIL verdicts refuse
+    # the seal — the scene_sample stage may have judged
+    # a different, passing record.
+    pf_sha = fg.get('preflight_sha256')
+    if isinstance(pf_sha, str) and pf_sha:
+        pf_path = _find_packet_file_by_hash(base, pf_sha)
+        pf_doc = None
+        if pf_path is not None:
+            try:
+                pf_doc = json.loads(pf_path.read_bytes())
+            except ValueError:
+                pf_doc = None
+        if not isinstance(pf_doc, dict):
+            return [P + ': the run record\'s final_gates '
+                    'entry binds a preflight record ('
+                    + pf_sha[:12] + '…) that is not present '
+                    'and readable in the packet (v2.11 '
+                    'Batch 17, B17-1)']
+        pf_problems = _bound_preflight_verdict_errors(
+            pf_doc)
+        if pf_problems:
+            return [P + ': the preflight record the '
+                    'render consumed reports failure ('
+                    + '; '.join(pf_problems) + ') — a FAIL '
+                    'preflight cannot underlie a sealed '
+                    'render (v2.11 Batch 17, B17-1; Hark '
+                    'seed r3v)']
     return []
 
 
@@ -3514,10 +4019,11 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             entry, base=base, record_path=record_path))
     if stage == 'text_lock' and base is not None:
         # X5's mechanical half runs here (Batch 15: it used
-        # to run only via the transition trio's separate
-        # _stage_check_quotes, so a direct stage_rule_errors
-        # adjudication — the seal's own surface — never saw
-        # it). _quote_errors gates itself on the X7 era.
+        # to run only via a separate transition-path adapter
+        # — deleted in Batch 17, B17-10c — so a direct
+        # stage_rule_errors adjudication, the seal's own
+        # surface, never saw it). _quote_errors gates itself
+        # on the X7 era.
         errors.extend(_quote_errors(base, entry))
     if stage == 'full_render':
         # v2.11 (Class A1, item 12): the governed full_render
@@ -4022,7 +4528,19 @@ def _x7_binds(entry):
     seal), an absent or unparseable date binds (fail
     closed), and a pre-adoption entry — which carries no
     X7 attestation — keeps its era exactly as the sealed
-    corpus does."""
+    corpus does.
+
+    v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a GOVERNED
+    entry binds unconditionally. The date machinery keys X7
+    to its rule-release date (2.10 -> 2026-11-25), one day
+    after the governance cutoff, so a governed text_lock
+    first-sealed on the cutoff day itself escaped the plan
+    check while every other governed check bound it.
+    Governance is the regime; the release-date path remains
+    only for grandfathered entries, whose era the sealed
+    corpus fixes."""
+    if _is_governed(entry):
+        return True
     return _rule_binds('text_lock', 'X7',
                        _applicability_date(entry))
 
@@ -4114,6 +4632,46 @@ def _quote_errors(base, entry):
         if folder.is_dir():
             corpus_files.extend(
                 p for p in sorted(folder.rglob('*')) if p.is_file())
+    # Batch 17 (B17-11; Hark seed r6v): the claim ledger
+    # is not corpus WHEREVER it sits. H14 excluded it by
+    # location (the packet root scan never picked it
+    # up), so a ledger filed under sources/ or
+    # transcripts/ silently joined the corpus and a
+    # fabricated quotation restated only there verified
+    # itself. The exclusion is a content rule: a file
+    # bound as the entry's claim_ledger evidence, or
+    # whose first line is a CSV header naming a claim
+    # column (the csv-claim-header signature), is never
+    # corpus.
+    _ledger_paths = set()
+    _ev = entry.get('evidence')
+    _ev_files = _ev.get('files') if isinstance(_ev, dict) \
+        else None
+    _ledger_spec = _ev_files.get('claim_ledger') \
+        if isinstance(_ev_files, dict) else None
+    if isinstance(_ledger_spec, dict) \
+            and isinstance(_ledger_spec.get('artifact'), str):
+        try:
+            _ledger_paths.add(_artifact_path(
+                base, _ledger_spec['artifact']).resolve())
+        except (OSError, ValueError):
+            pass
+
+    def _is_claim_ledger(p):
+        try:
+            if p.resolve() in _ledger_paths:
+                return True
+            first = p.read_text(
+                encoding='utf-8', errors='ignore'
+            ).splitlines()[0]
+        except (OSError, IndexError):
+            return False
+        fields = [f.strip().strip('"').lower()
+                  for f in first.split(',')]
+        return 'claim' in fields
+
+    corpus_files = [p for p in corpus_files
+                    if not _is_claim_ledger(p)]
     # Case-insensitive name matching (R5-#7/#28): the real packet
     # file is research-brief.md, which the old case-sensitive
     # '*Research_Brief*' glob never matched — the brief silently
@@ -4334,7 +4892,14 @@ def _quote_plan_errors(base, entry):
 # (record, stage, entry, base, record_path) and returns error
 # strings. record_stage, _previous_stage_errors and
 # verify_stage ALL call stage_check_errors — there is no second
-# assembly left to bypass. The verify-only whole-record checks
+# assembly left to bypass. (Batch 17, B17-10c: the former
+# quotes adapter is DELETED — it had returned []
+# unconditionally since Batch 15 moved X5's mechanical half
+# into stage_rule_errors; the live quote checks are
+# _stage_check_proof and _stage_check_quote_plan, and the
+# CONTROL-PLAN "seal:quotes" row is deleted with it. No live
+# consumer existed: the adapter's only output was the empty
+# list on every path.) The verify-only whole-record checks
 # (_all_artifacts_errors, _chain_errors, _date_errors,
 # _receipt_chain_errors) stay verify-side: they are properties
 # of the whole record, not of one stage entry. status() stays
@@ -4353,44 +4918,43 @@ def _stage_check_evidence(record, stage, entry, base,
     return _evidence_errors(base, stage, entry)
 
 
-def _stage_check_quotes(record, stage, entry, base,
-                        record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
-        # Legacy records (no stage_rules marker) are
-        # rules-vacuous by the system's own doctrine — the
-        # trio never adjudicated them, and the shared set
-        # must not start doing so on the transition path
-        # (the shipped e3/e4/e5 packets are the standing
-        # proof: their quotations predate the corpus rule).
-        return []
-    # Batch 15: X5 runs inside stage_rule_errors now (one
-    # home) — returning it here too would report every
-    # violation twice on the transition path.
-    return []
-
-
 def _stage_check_proof(record, stage, entry, base,
                        record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
+    if stage != 'text_lock' or not (rules_bound(record)
+                                    or _markerless_governed(
+                                        record, entry)):
         # Legacy records (no stage_rules marker) are
         # rules-vacuous by the system's own doctrine — the
         # trio never adjudicated them, and the shared set
         # must not start doing so on the transition path
         # (the shipped e3/e4/e5 packets are the standing
         # proof: their quotations predate the corpus rule).
+        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a
+        # MARKERLESS GOVERNED record is not legacy —
+        # stage_rule_errors already judges it by the full
+        # current set (H10), and the transition-path adapters
+        # now apply the same predicate, so the A4 proof runs
+        # there too. The marker is not a regime selector.
         return []
     return _proof_errors(base, entry)
 
 
 def _stage_check_quote_plan(record, stage, entry, base,
                             record_path=None):
-    if stage != 'text_lock' or not rules_bound(record):
+    if stage != 'text_lock' or not (rules_bound(record)
+                                    or _markerless_governed(
+                                        record, entry)):
         # Legacy records (no stage_rules marker) are
         # rules-vacuous by the system's own doctrine — the
         # trio never adjudicated them, and the shared set
         # must not start doing so on the transition path
         # (the shipped e3/e4/e5 packets are the standing
         # proof: their quotations predate the corpus rule).
+        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): the
+        # markerless-governed carve-out of _stage_check_proof
+        # applies here identically — the X7 plan check runs
+        # on the transition path for governed records, with
+        # or without the marker.
         return []
     return _quote_plan_errors(base, entry)
 
@@ -4398,7 +4962,6 @@ def _stage_check_quote_plan(record, stage, entry, base,
 STAGE_CHECKS = (
     _stage_check_rules,
     _stage_check_evidence,
-    _stage_check_quotes,
     _stage_check_proof,
     _stage_check_quote_plan,
 )
@@ -4794,6 +5357,18 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             raise ValueError('Preflight record missing: ' + str(pf))
         entry['preflight'] = {'artifact': preflight,
                               'sha256': _digest(pf.read_bytes())}
+    if stage == 'scene_sample':
+        # Batch 17 (B17-2; Hark S-medium): the entry binds
+        # the packet's overrides file as it stands at seal
+        # time (its hash, or None when absent). The D6
+        # excusal honors the file only while it still
+        # hashes to this value — a row appended after the
+        # seal is inert, where before it retroactively
+        # excused the seal's BLOCKED items.
+        ov_path = base / 'overrides.json'
+        entry['overrides_sha256'] = (
+            _digest(ov_path.read_bytes())
+            if ov_path.is_file() else None)
     if backfill_register is not None:
         entry['backfill_register'] = backfill_register
     elif isinstance(existing_entry, dict) \

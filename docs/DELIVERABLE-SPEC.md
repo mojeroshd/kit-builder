@@ -74,6 +74,29 @@ groups joined the machine spec — `probe_rules`
 music check's secondary criteria) — each with
 mutation fixtures in the Batch 15 suite.
 
+**Batch 17 amendments (2026-11-28, B17-4):** the
+safety/compliance values whose in-range spec values
+could disarm their gates LEFT the machine spec for
+code constants, at the same values this sheet
+records: the A/V parity bound (50 ms —
+`final_gates.AV_PARITY_MAX_ABS_S`), the loudness
+band and true-peak ceiling (−15.5..−14.5 LUFS,
+−1.0 dBTP — `final_gates.LOUDNESS_MIN_LUFS` /
+`LOUDNESS_MAX_LUFS` / `TRUE_PEAK_MAX_DBTP`), and
+the flash verdict values (luma_delta 25.5,
+dark_mean_max 204, area_frac 0.25, red_ratio 0.8,
+max 3 flashes per 1.0 s window — `flash_check`
+constants). The flash separation is no longer a
+millisecond value at all: `flash_check` DERIVES it
+from the file's measured frame period (334 ms
+guideline in whole frames). The machine spec's
+flash group keeps only `decode`; the `av_parity`
+and `loudness` groups are gone, and a spec
+carrying them refuses at load. Every remaining
+numeric key in the machine spec carries a finite
+plausibility range (schema meta-test, Batch 17
+suite section B17C-4).
+
 ## Container / file
 
 | Property | Target | Enforcement |

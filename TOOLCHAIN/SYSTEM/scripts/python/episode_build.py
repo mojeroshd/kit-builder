@@ -176,7 +176,68 @@ def build_cue_spans(sentences, words, total_end):
         spans[0]["span_start"] = 0.0
         if emitted[-1] == len(sentences) - 1:
             spans[-1]["span_end"] = round(total_end, 3)
+    spans = _merge_extend_cues(spans, total_end)
     return {"spans": spans, "incomplete": incomplete}
+
+
+# The reading floor validate_srt enforces (publication_
+# step's constants, restated here as the builder's half
+# of the one contract — the values are the D6 shape:
+# duration >= max(1.2 s, words / 6 wps)).
+_CUE_MIN_HOLD_S = 1.2
+_CUE_MAX_WPS = 6.0
+_CUE_MIN_GAP_S = 0.08
+
+
+def _merge_extend_cues(spans, total_end):
+    """Make every cue ABLE to satisfy the reading floor
+    (v2.11 Batch 17, B17-3, U-4): a cue whose spoken
+    span is shorter than its floor first EXTENDS its
+    cue_end toward the floor, clamped 80 ms before the
+    next cue's start (the last cue clamps at
+    total_end); a cue that still cannot reach the
+    floor — back-to-back short sentences tiling the
+    timeline — MERGES with the next span (one displayed
+    cue carrying both sentences' text, the word stream
+    preserved; the merged span records its sentence
+    ids in `merged_ids`). Spans whose spoken duration
+    already meets the floor are untouched, so the
+    Batch-9 tiling and the spoken-bounds contract are
+    unchanged for ordinary sentences."""
+    def floor_of(group):
+        words = sum(len(sp["text"].split())
+                    for sp in group)
+        return max(_CUE_MIN_HOLD_S,
+                   words / _CUE_MAX_WPS)
+
+    out = []
+    i = 0
+    while i < len(spans):
+        group = [spans[i]]
+        while True:
+            start = group[0]["cue_start"]
+            spoken_end = group[-1]["cue_end"]
+            nxt = spans[i + len(group)] \
+                if i + len(group) < len(spans) else None
+            limit = (nxt["cue_start"] - _CUE_MIN_GAP_S) \
+                if nxt is not None else total_end
+            end = max(spoken_end,
+                      min(start + floor_of(group), limit))
+            if end - start >= floor_of(group) - 1e-9 \
+                    or nxt is None:
+                break
+            group.append(nxt)
+        first = dict(group[0])
+        if len(group) > 1:
+            first["text"] = " ".join(
+                sp["text"] for sp in group)
+            first["merged_ids"] = [sp["id"]
+                                   for sp in group]
+            first["span_end"] = group[-1]["span_end"]
+        first["cue_end"] = round(end, 3)
+        out.append(first)
+        i += len(group)
+    return out
 
 
 # ----------------------------------------------------------------

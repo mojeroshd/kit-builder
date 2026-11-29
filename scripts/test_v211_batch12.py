@@ -65,7 +65,7 @@ DRIVER = TOOLS / "render_chunks.py"
 RUNNER = TOOLS / "dispatch_runner.py"
 
 FAKE_REMOTION = """#!/bin/sh
-echo "$1" >> "$FAKE_LOG"
+echo "$1" >> "$TAL_RENDER_FAKE_LOG"
 if [ "$1" = "bundle" ]; then
   prev=""; out=""
   for a in "$@"; do [ "$prev" = "--out-dir" ] && out="$a"; prev="$a"; done
@@ -76,8 +76,8 @@ if [ "$1" = "render" ]; then
   seg="$3"; dest="$4"; frames=""
   for a in "$@"; do case "$a" in --frames=*) frames="${a#--frames=}";; esac; done
   start="${frames%-*}"; end="${frames#*-}"
-  echo "render $seg:$start-$end" >> "$FAKE_LOG"
-  src=$(printf '%s/%s-%06d-%06d.mp4' "$FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
+  echo "render $seg:$start-$end" >> "$TAL_RENDER_FAKE_LOG"
+  src=$(printf '%s/%s-%06d-%06d.mp4' "$TAL_RENDER_FAKE_CHUNKS_DIR" "$seg" "$start" "$end")
   cp "$src" "$dest"
   exit 0
 fi
@@ -219,8 +219,8 @@ class Harness:
         self.src = make_chunks_src(self.dir)
         self.log = self.dir / "remotion.log"
         self.log.write_text("")
-        self.env = dict(os.environ, FAKE_CHUNKS_DIR=str(self.src),
-                        FAKE_LOG=str(self.log))
+        self.env = dict(os.environ, TAL_RENDER_FAKE_CHUNKS_DIR=str(self.src),
+                        TAL_RENDER_FAKE_LOG=str(self.log))
         self.out = self.dir / "out"
 
     def full_run(self, *extra):

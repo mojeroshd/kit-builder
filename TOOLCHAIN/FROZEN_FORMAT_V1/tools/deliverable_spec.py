@@ -60,12 +60,13 @@ spec that passes here can still be incomplete for a
 particular consumer, which keeps failing closed on its
 own reads exactly as before.
 """
+import hashlib
 import json
 import math
 from pathlib import Path
 
-CORE_GROUPS = ("av_parity", "silence", "black",
-               "loudness", "media", "flash")
+CORE_GROUPS = ("silence", "black",
+               "media", "flash")
 
 ALL_GROUPS = CORE_GROUPS + (
     "music", "small_speaker", "word_sync",
@@ -77,6 +78,7 @@ MEDIA_KEYS = ("codec", "profile", "level", "pix_fmt",
               "color_primaries", "color_transfer",
               "color_space", "fps",
               "video_bitrate_floor_kbps",
+              "video_bitrate_ceiling_kbps",
               "video_maxrate_kbps",
               "video_bufsize_max_kbit",
               "audio_codec",
@@ -229,8 +231,6 @@ class _Group:
 
 
 _GROUPS = [
-    _Group("av_parity", {
-        "max_abs_s": ("num", 0.000001, 10.0)}),
     _Group("silence", {
         "detect_min_s": ("num", 0.000001, 60.0),
         "fail_run_s": ("num", 0.000001, 3600.0),
@@ -239,23 +239,33 @@ _GROUPS = [
         "detect_min_s": ("num", 0.000001, 60.0),
         "fail_event_s": ("num", 0.000001, 3600.0),
         "pix_th": ("num", 0.000001, 1.0)}),
-    _Group("loudness", {
-        "integrated_min_lufs": ("num", -70.0, 0.0),
-        "integrated_max_lufs": ("num", -70.0, 0.0),
-        "true_peak_max_dbtp": ("num", -30.0, 0.0)}),
     _Group("media", {
         "codec": ("str", None, None),
         "profile": ("str", None, None),
-        "level": ("int", 1, None),
+        # v2.11 Batch 17 (B17-4): every numeric key
+        # carries a FINITE plausibility range — the
+        # pre-fix ranges were type limits (level
+        # unbounded above, dims from 1), so in-range
+        # values could disarm or absurdly bind a leg
+        # (the P cluster). Bounds are the format's
+        # own domain: H.264 levels run 1..62; a
+        # deliverable frame is at most 16K; rates
+        # and counts sit inside what the containers
+        # and the level's caps admit.
+        "level": ("int", 1, 62),
         "pix_fmt": ("str", None, None),
         "field_order": ("str", None, None),
-        "width": ("int", 1, None),
-        "height": ("int", 1, None),
+        "width": ("int", 16, 16384),
+        "height": ("int", 16, 16384),
         "color_primaries": ("str", None, None),
         "color_transfer": ("str", None, None),
         "color_space": ("str", None, None),
-        "fps": ("num", 0.000001, 1000.0),
-        "video_bitrate_floor_kbps": ("int", 1, None),
+        "fps": ("num", 1.0, 120.0),
+        "video_bitrate_floor_kbps": ("int", 1, 25000),
+        # Batch 17 (B17-7): the measured-average ceiling
+        # (final_gates' media leg) — bounded by the
+        # level's VCL cap like the maxrate beside it.
+        "video_bitrate_ceiling_kbps": ("int", 1, 25000),
         # Q6 (re-check شورا): High@L4.0 caps the VCL at
         # 25 Mbit/s and the CPB at 31.25 Mbit — the
         # bufsize range ceiling IS the level's CPB cap,
@@ -264,22 +274,29 @@ _GROUPS = [
         "video_bufsize_max_kbit": ("int", 1, 31250),
         "audio_codec": ("str", None, None),
         "audio_profile": ("str", None, None),
-        "audio_sample_rate": ("int", 1, None),
-        "audio_channels": ("int", 1, None),
-        "audio_bitrate_floor_kbps": ("int", 1, None),
+        "audio_sample_rate": ("int", 8000, 192000),
+        "audio_channels": ("int", 1, 8),
+        "audio_bitrate_floor_kbps": ("int", 1, 2000),
         "faststart": ("bool", None, None),
         "edit_list_allowed": ("bool", None, None)}),
+    # v2.11 Batch 17 (B17-4): the flash group keeps
+    # ONLY its decode key. The verdict values
+    # (luma_delta, dark_mean_max, area_frac, red_ratio,
+    # max_flashes_in_window, window_s) are
+    # photosensitivity SAFETY constants — they live
+    # in flash_check as code constants at the shipped
+    # values, and min_separation is DERIVED there from
+    # the measured frame period (334 ms guideline in
+    # exact frame counts). A spec that could retune
+    # them could disarm the gate in-range (P-1:
+    # min_separation_ms 0.0004 loaded and rounded the
+    # separation to 0 — every flash exempt). The
+    # av_parity and loudness groups left the spec the
+    # same way: final_gates owns AV_PARITY_MAX_ABS_S
+    # and the loudness band as code constants at the
+    # settled values (0.05 s; −15.5..−14.5 LUFS;
+    # −1.0 dBTP).
     _Group("flash", {
-        "luma_delta": ("num", 0.000001, 255.0),
-        "dark_mean_max": ("num", 0.000001, 255.0),
-        "area_frac": ("num", 0.000001, 1.0),
-        "red_ratio": ("num", 0.000001, 1.0),
-        "max_flashes_in_window": ("int", 0, 100),
-        # A separation of 0 exempts EVERY flash (every
-        # gap is >= 0 from both neighbours) — the gate
-        # would count nothing; the floor is structural.
-        "min_separation_ms": ("num", 0.000001, 10000.0),
-        "window_s": ("num", 0.000001, 60.0),
         "decode": ("str", None, None)}),
     _Group("music", {
         "approved_gap_rel_db": ("num", -60.0, 0.0),
@@ -299,15 +316,51 @@ _GROUPS = [
         "diff_threshold_pct": ("num", 0.000001, 100.0)}),
 ]
 
+# v2.11 Batch 17 (B17-4): EVERY render_checks key
+# carries a finite range. The pre-fix table covered
+# four keys and defaulted the rest to (0.0, None) —
+# blackscreen_mean_max=0.0 and
+# credit_endstate_min_std=0.0 LOADED and disarmed
+# their legs in-range (Sol-7). Luma/std/warmth keys
+# sit in the 8-bit domain; fraction floors must stay
+# positive (0 disables the leg they floor); travel
+# floors likewise; ceilings that merely bound a
+# quantity (drift, pads, lead) may touch 0.
 _RENDER_CHECK_RANGES = {
+    "blackscreen_mean_max": (0.000001, 255.0),
+    "blackscreen_std_max": (0.000001, 255.0),
+    "centre_content_chart_mean_max": (0.000001, 255.0),
+    "centre_content_chart_std_max": (0.000001, 255.0),
+    "centre_content_mean_max": (0.000001, 255.0),
+    "centre_content_std_max": (0.000001, 255.0),
+    "credit_endstate_max_mean_luma": (0.000001, 255.0),
+    "credit_endstate_min_std": (0.000001, 255.0),
     "docpage_min_ink_frac": (0.000001, 1.0),
+    "highlight_min_warmth_delta": (0.000001, 255.0),
     "map_line_min_on_line_frac": (0.000001, 1.0),
+    "map_line_min_warmth_delta": (0.000001, 255.0),
+    "map_registration_max_drift_px_at_1080": (0.0, 4096.0),
+    "photo_min_camera_path": (0.000001, 10.0),
+    "photo_min_scale_travel": (0.000001, 10.0),
+    "plate_max_lead_s": (0.0, 60.0),
+    "plate_pad_max_px_at_1080": (0.0, 4096.0),
+    "plate_pad_min_px_at_1080": (0.0, 4096.0),
     "text_completeness_min_span_frac": (0.000001, 1.0),
-    "plate_max_lead_s": (0.000001, 60.0),
 }
 _GROUPS.append(_Group("render_checks", {
-    k: ("num",) + _RENDER_CHECK_RANGES.get(k, (0.0, None))
+    k: ("num",) + _RENDER_CHECK_RANGES[k]
     for k in RENDER_CHECK_KEYS}))
+
+
+# probe_rules bounds (B17-4, Opus-7): a [min_std,
+# min_mean] pair lives in the 8-bit pooled domain —
+# std in (0, 255], mean null or in [0, 255]. The
+# pre-fix check required only std > 0 and a numeric
+# mean, so [1e-9, null] (a probe that accepts
+# everything) and [8.0, -1e9] (a probe that can
+# never pass) both loaded.
+PROBE_STD_RANGE = (0.000001, 255.0)
+PROBE_MEAN_RANGE = (0.0, 255.0)
 
 
 def _validate_probe_rules(doc):
@@ -335,14 +388,22 @@ def _validate_probe_rules(doc):
                 f"spec probe_rules.{kind} must be a "
                 f"[min_std, min_mean] pair, got {rule!r}")
         std, mean = rule
-        if not _is_num(std) or std <= 0:
+        if not _is_num(std) \
+                or not (PROBE_STD_RANGE[0] < std
+                        <= PROBE_STD_RANGE[1]):
             raise ValueError(
                 f"spec probe_rules.{kind} min_std must "
-                f"be a positive number, got {std!r}")
-        if mean is not None and not _is_num(mean):
+                f"be in (0, 255], got {std!r} — a std "
+                f"at the domain edge disarms the probe "
+                f"or makes it unpassable (B17-4)")
+        if mean is not None and (
+                not _is_num(mean)
+                or not (PROBE_MEAN_RANGE[0] <= mean
+                        <= PROBE_MEAN_RANGE[1])):
             raise ValueError(
                 f"spec probe_rules.{kind} min_mean must "
-                f"be a number or null, got {mean!r}")
+                f"be null or in [0, 255], got {mean!r} "
+                f"(B17-4)")
 
 
 def _validate_flash_decode(doc):
@@ -372,15 +433,6 @@ def _cross_field(doc):
             "the detector could never report an event "
             "the fail threshold judges; the leg would "
             "be inert")
-    loud = doc["loudness"]
-    if not loud["integrated_min_lufs"] \
-            < loud["integrated_max_lufs"]:
-        raise ValueError(
-            "spec loudness band is inverted or empty: "
-            f"integrated_min_lufs "
-            f"({loud['integrated_min_lufs']}) must be "
-            f"below integrated_max_lufs "
-            f"({loud['integrated_max_lufs']})")
     media = doc["media"]
     if media["video_maxrate_kbps"] \
             < media["video_bitrate_floor_kbps"]:
@@ -390,6 +442,31 @@ def _cross_field(doc):
             f"video_bitrate_floor_kbps "
             f"({media['video_bitrate_floor_kbps']}) — "
             "no encode could satisfy both")
+    # B17-4: the measured-average ceiling must sit
+    # between the floor and the maxrate — below the
+    # floor no encode satisfies both bitrate legs;
+    # above the maxrate the ceiling leg is inert.
+    if not (media["video_bitrate_floor_kbps"]
+            <= media["video_bitrate_ceiling_kbps"]
+            <= media["video_maxrate_kbps"]):
+        raise ValueError(
+            "spec media.video_bitrate_ceiling_kbps "
+            f"({media['video_bitrate_ceiling_kbps']}) "
+            f"must sit between the floor "
+            f"({media['video_bitrate_floor_kbps']}) "
+            f"and the maxrate "
+            f"({media['video_maxrate_kbps']}) — "
+            "outside that band a bitrate leg is "
+            "unsatisfiable or inert (B17-4)")
+    if media["video_bufsize_max_kbit"] \
+            < media["video_maxrate_kbps"]:
+        raise ValueError(
+            "spec media.video_bufsize_max_kbit "
+            f"({media['video_bufsize_max_kbit']}) is "
+            f"below video_maxrate_kbps "
+            f"({media['video_maxrate_kbps']}) — the "
+            "CPB cannot hold one second of maxrate; "
+            "no conforming encode exists (B17-4)")
     rc = doc["render_checks"]
     if rc["plate_pad_min_px_at_1080"] \
             > rc["plate_pad_max_px_at_1080"]:
@@ -430,6 +507,30 @@ def load_spec(path):
                      object_pairs_hook=_no_dup_keys,
                      parse_constant=_bad_constant)
     return _validate_doc(doc)
+
+
+DEFAULT_SPEC_PATH = Path(__file__).resolve().parent.parent \
+    / "src" / "deliverable-spec.json"
+
+
+def resolve_spec(path=None):
+    """THE ResolvedSpec (v2.11 Batch 17, INV-2 — one
+    authority per quantity): read the spec's bytes
+    ONCE and return (document, raw_bytes, sha256) —
+    the validated document and the bound hash are the
+    same bytes by construction. Every consumer that
+    both judges against the spec and names its hash
+    resolves through here: render_chunks' evidence,
+    final_gates, the seal's in-force comparison and
+    still_preflight's stamp. Before this, final_gates
+    read the file twice (a FIFO could serve a lax spec
+    to the loader and the canonical bytes to the hash)
+    and each consumer kept its own read."""
+    p = Path(path).expanduser() if path \
+        else DEFAULT_SPEC_PATH
+    raw = p.read_bytes()
+    doc = load_spec_bytes(raw)
+    return doc, raw, hashlib.sha256(raw).hexdigest()
 
 
 def _validate_doc(doc):

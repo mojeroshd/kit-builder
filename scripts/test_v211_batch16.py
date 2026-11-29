@@ -218,9 +218,16 @@ def section_s(td):
         "adjudications_sha256": "a" * 64,
         "asr_words_sha256": "b" * 64,
         "asset_mix": {}, "cues_sha256": "c" * 64,
+        # Batch 17 (B17-11; Hark S-F10): probes is a
+        # LIST and stills a DICT in E9's measured
+        # record — this fixture had the two container
+        # types swapped, invisible while the era test
+        # read key presence only; the value-shape test
+        # exposes it. Types now match the measured
+        # record; assertions unchanged.
         "fps": 30, "pack_dir": "pack", "pack_sha256":
-        "d" * 64, "pool_sha256": "e" * 64, "probes": {},
-        "stills": [], "stills_dir": "stills",
+        "d" * 64, "pool_sha256": "e" * 64, "probes": [],
+        "stills": {}, "stills_dir": "stills",
         "layers": {n: "PASS" for n in (
             "geometry", "layout", "stills_pack",
             "validator", "window_gates", "word_sync")},
@@ -470,18 +477,52 @@ def section_s(td):
            E._final_gates_binding_errors(
                fg_entry("2026-11-29T00:00:00+00:00"),
                pkt) != [])
-    run_ok = {"gate_outcomes": [{
-        "gate": "final_gates",
-        "check_id": "final_gates:final",
-        "outcome": "PASS", "file_sha256": want,
-        "spec_sha256": "s" * 64}]}
-    pkt = fg_packet("s-ok", {"deliverable":
-                             {"sha256": want}}, run_ok)
-    expect("B16-S5z the honest machine-bound PASS "
-           "seals clean",
-           E._final_gates_binding_errors(
-               fg_entry("2026-11-29T00:00:00+00:00"),
-               pkt) == [])
+    # Batch 17 (B17-1): the honest record is minted by
+    # the REAL recorder (INV-3) — render_chunks'
+    # record_gate_outcomes, HMAC-signing with this
+    # suite's OWN throwaway key — naming the in-force
+    # spec's real hash and a deliverable file present
+    # in the packet. The Batch 16 hand-typed run_ok
+    # (spec_sha256 "s"*64, no deliverable file in the
+    # packet, unsigned) is exactly Hark's S-F1 attack
+    # shape; under Batch 17 it refuses like one, so it
+    # can no longer pose as the honest control.
+    _rc_spec = importlib.util.spec_from_file_location(
+        "render_chunks_b16", TOOLS / "render_chunks.py")
+    _rc = importlib.util.module_from_spec(_rc_spec)
+    _rc_spec.loader.exec_module(_rc)
+    pkt = td / "s-ok"; pkt.mkdir()
+    (pkt / "final.mp4").write_bytes(b"film")
+    _key_file = td / "throwaway-seal-key.txt"
+    _key_file.write_text("batch16-throwaway-key\n",
+                         encoding="utf-8")
+    _old_env = os.environ.get("TAL_SEAL_HMAC_KEY_FILE")
+    os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(_key_file)
+    try:
+        _rc.record_gate_outcomes(
+            pkt / "run-record.json", [{
+                "gate": "final_gates",
+                "check_id": "final_gates:final",
+                "section": "",
+                "outcome": "PASS", "file_sha256": want,
+                "spec_sha256": E._in_force_spec_sha256()}])
+        _run_raw = (pkt / "run-record.json").read_bytes()
+        (pkt / "full-render-record.json").write_text(
+            json.dumps({"deliverable": {"sha256": want},
+                        "run_record": {
+                            "artifact": "run-record.json",
+                            "sha256": sha(_run_raw)}}),
+            encoding="utf-8")
+        expect("B16-S5z the honest machine-bound PASS "
+               "seals clean",
+               E._final_gates_binding_errors(
+                   fg_entry("2026-11-29T00:00:00+00:00"),
+                   pkt) == [])
+    finally:
+        if _old_env is None:
+            os.environ.pop("TAL_SEAL_HMAC_KEY_FILE", None)
+        else:
+            os.environ["TAL_SEAL_HMAC_KEY_FILE"] = _old_env
     pkt = fg_packet("s-e10", {
         "format_library": "Frozen Format v2.10 "
                           "(kit main 3303ae5)",
@@ -592,11 +633,30 @@ def section_a(td):
                       .read_bytes())}
         if record_extra:
             record.update(record_extra)
+        # v2.11 Batch 17 (B17-7, A-3; pre-declared
+        # migration 3): a record presented as a preflight
+        # binding must carry its self-hash — computed by
+        # the real record_self_hash, as the writer does.
+        record["record_sha256"] = rc.record_self_hash(record)
         rec_p = td_ / "preflight-record.json"
         rec_p.write_text(json.dumps(record))
+        # v2.11 Batch 17 (B17-7): the spec-dims leg
+        # binds the assembly to the spec's dims — the
+        # harness project is 320x240, so the assembly
+        # invocations carry a dims-matched spec (the
+        # shipped values otherwise). A caller passing
+        # its own --spec AFTER these args overrides it
+        # (argparse last-wins) and owns its dims.
+        spec_p = td_ / "spec-320.json"
+        if not spec_p.exists():
+            sdoc = json.loads(SPEC_PATH.read_text())
+            sdoc["media"]["width"] = 320
+            sdoc["media"]["height"] = 240
+            spec_p.write_text(json.dumps(sdoc))
         return ["--shotlist", str(shotlist),
                 "--manifest", str(manifest),
-                "--preflight-record", str(rec_p)]
+                "--preflight-record", str(rec_p),
+                "--spec", str(spec_p)]
 
     def fg_entries(h):
         rec = json.loads((h.out / "run-record.json")
@@ -661,11 +721,17 @@ def section_a(td):
     toy = td / "a-toy-spec.json"
     doc = json.loads(SPEC_PATH.read_text())
     doc["media"]["video_bitrate_floor_kbps"] = 7000
+    # B17-7: the toy also carries the harness dims
+    # (see gate_args) — its subject is the FORWARDING
+    # (the floor marker + the bound hash), and the
+    # assembly must really run under it.
+    doc["media"]["width"] = 320
+    doc["media"]["height"] = 240
     toy.write_text(json.dumps(doc, indent=1) + "\n")
     h5 = t12.Harness(td, "a-c2")
     r = h5.full_run("--audio-master", str(master),
-                    "--spec", str(toy),
-                    *gate_args(h5, td))
+                    *gate_args(h5, td),
+                    "--spec", str(toy))
     ents = fg_entries(h5)
     expect("B16-A2 final_gates judged against the "
            "FORWARDED spec (its entry binds the toy "
@@ -742,15 +808,20 @@ def section_a(td):
     shotlist = td / "a-c9-shotlist.json"
     shotlist.write_text(json.dumps({"shots": []}))
     bad_rec = td / "a-c9-record.json"
-    bad_rec.write_text(json.dumps({
-        "shotlist_sha256": sha(shotlist.read_bytes()),
-        "data_sha256": "0" * 64}))
+    _bad = {"shotlist_sha256": sha(shotlist.read_bytes()),
+            "data_sha256": "0" * 64}
+    # Batch 17 (A-3): the record carries its self-hash
+    # (by the real function) so the DATA mismatch is
+    # the refusing leg, not the missing-hash refusal.
+    _bad["record_sha256"] = rc.record_self_hash(_bad)
+    bad_rec.write_text(json.dumps(_bad))
     r = t11.join_run(proj, out, "--shotlist",
                      str(shotlist),
                      "--preflight-record", str(bad_rec))
-    expect("B16-A5 a --join-only invocation with a "
+    expect("B16-A5 an invocation with a "
            "preflight record whose data binding fails "
-           "REFUSES (no join-only exemption)",
+           "REFUSES (no join-only exemption; the mode "
+           "itself is deleted, Batch 17 B17-7)",
            r.returncode != 0, (r.stdout + r.stderr)[-300:])
 
     # ---- A-paramsets + A-E5: the join proof's new
@@ -762,6 +833,12 @@ def section_a(td):
     src = t11.make_chunks_src(td / "a-a6")
     out = td / "a-a6" / "out"
     t11.chunk_jobs(td / "a-a6", proj, src, out)
+    # B17-7 migration (Q4): the join must run under
+    # the chunk jobs' renderer env (the Batch 11
+    # lesson) — the env is an input, and under a
+    # different env no chunk carries and the forced
+    # re-render cannot find the fake chunks at all.
+    os.environ["TAL_RENDER_FAKE_CHUNKS_DIR"] = str(src)
     r = t11.join_run(proj, out)
     assert r.returncode == 0, (r.stdout + r.stderr)[-300:]
     data = json.loads((proj / "src" / "data.json")
@@ -841,7 +918,7 @@ def section_a(td):
     # clean build — it needs the harness's fake-
     # Remotion environment in the process env.
     _saved_env = {k: os.environ.get(k)
-                  for k in ("FAKE_CHUNKS_DIR", "FAKE_LOG")}
+                  for k in ("TAL_RENDER_FAKE_CHUNKS_DIR", "TAL_RENDER_FAKE_LOG")}
     os.environ.update({k: v for k, v in h7.env.items()
                        if k in _saved_env})
     try:
@@ -963,10 +1040,15 @@ def section_p(td):
     # A4's four string poisons (verify-a) — the loader
     # itself must now refuse each: a string is never a
     # number, never a boolean.
+    # B17-4 migration: the poisoned keys are
+    # surviving spec keys (av_parity / loudness /
+    # flash verdict keys left the spec for code
+    # constants; the subject — a string is never a
+    # number — is unchanged).
     for dotted, value in [
-            ("av_parity.max_abs_s", "nan"),
-            ("flash.luma_delta", "nan"),
-            ("loudness.integrated_max_lufs", "inf"),
+            ("silence.noise_db", "nan"),
+            ("black.pix_th", "nan"),
+            ("silence.fail_run_s", "inf"),
             ("media.edit_list_allowed", "false")]:
         p = mutated_spec(td, f"p-str-{dotted}.json",
                          **{dotted: value})
@@ -976,15 +1058,15 @@ def section_p(td):
     # Variant: a bool where a number belongs (the
     # E7(iii) coercion, at the loader).
     p = mutated_spec(td, "p-bool.json",
-                     **{"loudness.integrated_max_lufs": True})
+                     **{"silence.fail_run_s": True})
     ok, err = spec_loads(p)
-    expect("B16-P1v bool loudness ceiling refused at "
+    expect("B16-P1v bool numeric value refused at "
            "load (no float(True) coercion)", not ok, err)
     # Variant: a numeric string with a plausible value.
     p = mutated_spec(td, "p-numstr.json",
-                     **{"av_parity.max_abs_s": "0.05"})
+                     **{"black.pix_th": "0.5"})
     ok, err = spec_loads(p)
-    expect("B16-P1v numeric-string parity bound refused "
+    expect("B16-P1v numeric-string bound refused "
            "at load", not ok, err)
 
     # E7's four legs, at the loader.
@@ -1024,22 +1106,36 @@ def section_p(td):
     ok, err = spec_loads(p)
     expect("B16-P5 media: [] refused (group must be an "
            "object)", not ok, err)
+    # B17-4: min_separation_ms and area_frac LEFT
+    # the spec (the separation is derived in
+    # flash_check from the frame period; the area
+    # fraction is a code constant) — a spec carrying
+    # them refuses as an unknown key, which is the
+    # stronger form of P6's refusal: the value can
+    # no longer reach the gate at all.
     p = mutated_spec(td, "p-sep0.json",
                      **{"flash.min_separation_ms": 0})
     ok, err = spec_loads(p)
     expect("B16-P6 min_separation_ms: 0 refused (it "
-           "would exempt every flash)", not ok, err)
+           "would exempt every flash; since B17-4 "
+           "the key itself refuses)", not ok, err)
     p = mutated_spec(td, "p-area101.json",
                      **{"flash.area_frac": 1.01})
     ok, err = spec_loads(p)
-    expect("B16-P6v area_frac: 1.01 refused (range)",
-           not ok, err)
+    expect("B16-P6v area_frac: 1.01 refused (the key "
+           "left the spec, B17-4)", not ok, err)
+    # B17-4 migration: the inverted-band subject
+    # moves to the surviving cross-field pair (the
+    # loudness band is a code constant now): a
+    # bitrate ceiling below the floor refuses.
     p = mutated_spec(td, "p-loudinv.json",
-                     **{"loudness.integrated_min_lufs": -14.0,
-                        "loudness.integrated_max_lufs": -15.0})
+                     **{"media.video_bitrate_ceiling_kbps":
+                        100})
     ok, err = spec_loads(p)
-    expect("B16-P7 inverted loudness band refused "
-           "(min < max cross-field)", not ok, err)
+    expect("B16-P7 bitrate ceiling below the floor "
+           "refused (cross-field feasibility; the "
+           "loudness band's successor check)", not ok,
+           err)
 
     # The sweep's class-(d) deletion matrix: EVERY
     # group deletion must fail the load, and every
@@ -1469,7 +1565,8 @@ def _noise_master(td, name, seconds=20, seed=7):
     return _wav(td, name, s.astype("int16")), s
 
 
-def _av_file(td, name, audio_wav, seconds=20):
+def _av_file(td, name, audio_wav, seconds=20,
+             codec="aac"):
     dest = td / name
     if dest.exists():
         return dest
@@ -1478,7 +1575,7 @@ def _av_file(td, name, audio_wav, seconds=20):
              f"color=c=blue:s=320x240:r=30:d={seconds}",
              "-i", str(audio_wav), "-map", "0:v",
              "-map", "1:a", "-c:v", "libx264",
-             "-pix_fmt", "yuv420p", "-c:a", "aac",
+             "-pix_fmt", "yuv420p", "-c:a", codec,
              "-ar", "48000", "-ac", "1", str(dest)])
     assert r.returncode == 0, r.stderr[-500:]
     return dest
@@ -1515,9 +1612,17 @@ def section_t(td):
               (np.random.default_rng(13)
                .standard_normal(2 * 48000) * 5000)
               .astype("int16"))
+    # Batch 17 migration (B17-7): assemble_final's
+    # choke point requires the §H gate trio bound;
+    # the CLI binds it after verifying the trio
+    # documents (that binding is section_a's and
+    # the _c suite's subject). This section's
+    # subject is the assembly's timelines, so the
+    # fixture binds the fact directly.
     hentries = rc.assemble_final(asm_dir, hsegs,
                                  hjoined, hm, None,
-                                 fps=30)
+                                 fps=30,
+                                 gate_trio_bound=True)
     honest_asm = asm_dir / "final.mp4"
     expect("B16-T0 the real assembly of honest "
            "1080p segments reports no FAIL entry",
@@ -1583,8 +1688,21 @@ def section_t(td):
     # ---- T4 (C1): tiled sync windows.
     master_wav, master = _noise_master(td, "t-master"
                                        ".wav")
-    honest = _av_file(td, "t-sync-honest.mp4",
-                      master_wav)
+    # Batch 17 migration (coordinator acceptance,
+    # 2026-11-28): the honest control is LOSSLESS.
+    # The Batch 17 sync floors (peak 0.8 / envelope
+    # 0.85) are calibrated on real production audio —
+    # measured 44/44 windows PASS on real AAC-encoded
+    # narration — but AAC decorrelates WHITE NOISE to
+    # a ~0.64 correlation peak by codec physics, so a
+    # noise master through AAC fails the shape floors
+    # without any defect in the pair. The control's
+    # question is "no false fire on an honest pair";
+    # the lossy calibration is pinned where it
+    # belongs, in test_v211_batch17_b.py B17-B9-14
+    # (speech-like master through the AAC encode).
+    honest = _av_file(td, "t-sync-honest-pcm.mp4",
+                      master_wav, codec="pcm_s16le")
     ch, _ = _fg_checks(honest, 600, master=master_wav)
     expect("B16-T4c honest assembly PASSes "
            "sync_offset", ch.get("sync_offset") == "PASS",
@@ -1711,7 +1829,8 @@ def section_t(td):
                .standard_normal(2 * 48000) * 5000)
               .astype("int16"))
     entries = rc.assemble_final(out_dir, segs, joined,
-                                m2, None, fps=30)
+                                m2, None, fps=30,
+                                gate_trio_bound=True)
     fails = [e for e in entries
              if e["outcome"] == "FAIL"]
     expect("B16-T7 the real assembly of offset "
@@ -1771,7 +1890,14 @@ def section_t(td):
            "(230 s replaced between the old "
            "windows) FAILs the tiled sync check",
            len(fails9) > 0, str(fails9[:2]))
-    big_honest = td / "t-big-honest.mp4"
+    # Batch 17 migration (same note as T4c): the
+    # honest 600 s control is LOSSLESS — a white-
+    # noise master through AAC decorrelates to
+    # ~0.64 peak by codec physics and trips the
+    # Batch 17 shape floors with no defect in the
+    # pair; the attack above stays AAC and FAILs
+    # on shape regardless of codec.
+    big_honest = td / "t-big-honest-pcm.mp4"
     if not big_honest.exists():
         r = run(["ffmpeg", "-y", "-v", "error",
                  "-f", "lavfi", "-i",
@@ -1780,7 +1906,7 @@ def section_t(td):
                  "-map", "0:v", "-map", "1:a",
                  "-c:v", "libx264", "-preset",
                  "ultrafast", "-pix_fmt", "yuv420p",
-                 "-c:a", "aac", "-ar", "48000",
+                 "-c:a", "pcm_s16le", "-ar", "48000",
                  "-ac", "1", str(big_honest)])
         assert r.returncode == 0, r.stderr[-500:]
     fails9c, _ = fg.sync_offset_check(
@@ -2198,7 +2324,7 @@ def section_r(td):
                  "--artifact", str(artifact),
                  "--steps", str(steps),
                  "--record", str(rec),
-                 "--task-id", "e16/job"] + list(extra))
+                 "--task-id", "e16-job"] + list(extra))
         got = {}
         if rec.exists():
             got = json.loads(rec.read_text())
@@ -2261,16 +2387,16 @@ def section_r(td):
     # run follows a PASS, so without a declared cause
     # it must refuse even with the lineage link.
     r, rec4 = dispatch("four.json", "--task-id",
-                       "e16/job-renamed",
-                       "--supersedes-task-id", "e16/job")
+                       "e16-job-renamed",
+                       "--supersedes-task-id", "e16-job")
     expect("B16-R8 a renamed dispatch after a PASS "
            "still needs a declared cause (the link "
            "does not invent one)",
            r.returncode != 0 and not rec4,
            f"rc={r.returncode} {rec4}")
     r, rec4 = dispatch(
-        "four.json", "--task-id", "e16/job-renamed",
-        "--supersedes-task-id", "e16/job",
+        "four.json", "--task-id", "e16-job-renamed",
+        "--supersedes-task-id", "e16-job",
         "--rerun-cause", "defect")
     expect("B16-R8v the renamed defect rerun "
            "writes lineage + attempt 4 + cause "
@@ -2279,7 +2405,7 @@ def section_r(td):
            and rec4.get("attempt") == 4
            and rec4.get("rerun_cause") == "defect"
            and (rec4.get("lineage") or {}).get(
-               "supersedes_task_id") == "e16/job",
+               "supersedes_task_id") == "e16-job",
            f"rc={r.returncode} {rec4}")
 
 
@@ -2296,17 +2422,42 @@ def section_u(td):
 
     d = td / "u"
     d.mkdir()
+    # v2.11 Batch 17 migration (B17-3): the video is
+    # a REAL file (verify_caption_binding now probes
+    # its duration for validate_srt's duration bound)
+    # and the alignment is the REAL sealed
+    # narration-alignment/1 artifact, minted by the
+    # real tool and bound in the state record — the
+    # pre-B17-3 self-declared {narration, word_times}
+    # shape is the U-2 forgery and now refuses.
     video = d / "video.mp4"
-    video.write_bytes(b"video-bytes")
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi",
+         "-i", "testsrc=duration=3:size=320x240:rate=30",
+         "-f", "lavfi", "-i",
+         "sine=frequency=440:duration=3",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-shortest", str(video)],
+        check=True, capture_output=True)
     video_sha = sha(video.read_bytes())
     narration = "Alpha bravo charlie. Delta echo foxtrot."
-    # word_times (ms): two cues, each word 300 ms.
+    # atoms: two cues, each word 300 ms.
     words = narration.split()
-    wt = []
-    t0 = 0
-    for i, w in enumerate(words):
-        wt.append([t0, t0 + 300])
-        t0 += 300
+    atoms = [{"word": w, "start": i * 0.3,
+              "end": i * 0.3 + 0.3}
+             for i, w in enumerate(words)]
+    (d / "narration.txt").write_text(narration)
+    _na_spec = iu.spec_from_file_location(
+        "narration_alignment_b16u",
+        TOOLS / "narration_alignment.py")
+    na = iu.module_from_spec(_na_spec)
+    _na_spec.loader.exec_module(na)
+    align = d / "alignment.json"
+    align.write_text(json.dumps(na.seal(
+        na.build_alignment(
+            narration.encode(),
+            json.dumps({"words": atoms}).encode()))))
+    align_sha = sha(align.read_bytes())
     srt = ("1\n00:00:00,000 --> 00:00:00,900\n"
            "Alpha bravo charlie.\n\n"
            "2\n00:00:00,900 --> 00:00:01,800\n"
@@ -2314,9 +2465,6 @@ def section_u(td):
     srt_path = d / "captions.srt"
     srt_path.write_text(srt)
     srt_sha = sha(srt.encode())
-    align = d / "alignment.json"
-    align.write_text(json.dumps(
-        {"narration": narration, "word_times": wt}))
     package = d / "final-package-record.json"
     package.write_text(json.dumps({
         "qc_status": "QC complete",
@@ -2327,6 +2475,12 @@ def section_u(td):
         "captions": {"file_sha256": srt_sha}}))
     state = {"schema": E.SCHEMA, "episode": "u-fixture",
              "stages": {
+                 "text_lock": {
+                     "artifact": "narration.txt",
+                     "sha256": sha(narration.encode())},
+                 "voice": {"checks": {
+                     "narration_alignment": {
+                         "sha256": align_sha}}},
                  "full_render": {"sha256": video_sha},
                  "final_package": {
                      "artifact":
@@ -2478,6 +2632,7 @@ def section_u(td):
     vargs = _t2.SimpleNamespace(
         state=str(state_path), video=str(video),
         video_id="VID1", captions=str(bad),
+        alignment=str(align),
         upload_record=str(d / "upload-record.json"),
         client="c", token="t", publish_at=None,
         record_out=None)
@@ -2522,17 +2677,32 @@ def section_g(td):
     forehead = det(100, 100, 400, 920, 0.60)
     out = fo.classify_detections([seed, forehead])
     faces = out["faces"]
+    # Batch 17 migration (B17-6a, coordinator
+    # acceptance 2026-11-28): the Batch 16 form
+    # asserted the outside detection is DROPPED
+    # (one face). Hark's G-1 proved the drop is a
+    # hole — the dropped detection's eyes were
+    # never judged and a plate over both passed.
+    # The Batch 17 rule: no absorption and no
+    # silent drop — the detection stands as its
+    # OWN judged face, and the seed's measured
+    # face is still not stretched (no union
+    # dilution: the 400 face below is intact).
     expect("B16-G1 a detection whose centre sits "
-           "outside the seed's expanded box cannot "
-           "stretch the measured face (no chaining, "
-           "no union dilution)",
-           len(faces) == 1
-           and faces[0]["y"] == 100
-           and faces[0]["h"] == 400,
+           "outside the seed's expanded box does "
+           "not stretch the measured face — it is "
+           "judged as its own face (Batch 17: no "
+           "silent drop)",
+           len(faces) == 2
+           and any(f["y"] == 100 and f["h"] == 400
+                   for f in faces)
+           and any(f["h"] == 920 for f in faces),
            str([(f["y"], f["h"]) for f in faces]))
-    if faces:
-        vis = {"x": faces[0]["x"], "y": faces[0]["y"],
-               "w": faces[0]["w"], "h": faces[0]["h"]}
+    seed_face = next(
+        (f for f in faces if f["h"] == 400), None)
+    if seed_face is not None:
+        vis = {"x": seed_face["x"], "y": seed_face["y"],
+               "w": seed_face["w"], "h": seed_face["h"]}
         cov = fo.union_coverage(vis, [(100, 420, 400, 80)])
         expect("B16-G1 the 20% plate reads 0.20 of "
                "the true box (not 0.1333 of a dilated "
@@ -2910,79 +3080,24 @@ def section_g(td):
 def section_q(td):
     import test_v211_batch15 as t15
     # ---- Q5: no exemption-shaped branch exists in
-    # the gate sources beyond the pinned allowlist.
-    import re
-    gate_files = [
-        TOOLS / "check_render.py",
-        TOOLS / "final_gates.py",
-        TOOLS / "flash_check.py",
-        SYSTEM_PY / "episode_state.py",
-    ]
-    pattern = re.compile(
-        r"grandfather|exempt|whitelist|allowlist_"
-        r"exempt|skip_if_shipped|legacy_exempt",
-        re.IGNORECASE)
-    # The pinned allowlist: grandfathering in
-    # episode_state is ERA APPLICABILITY (which rules
-    # a stage is judged under — Batch 15's sealed-era
-    # machinery), never a deliverable-value exemption;
-    # each allowed line names its context.
-    allowed = {
-        # flash_check's "exempt" is the WCAG
-        # guideline's own term for an isolated flash
-        # (separation rule), not a deliverable
-        # exemption — each line pinned verbatim.
-        "flash_check.py": (
-            "a flash is EXEMPT only when it stands",
-            "The separation exemption",
-            "a flash is exempt only when it stands",
-            "non-exempt flashes within",
-        ),
-        "episode_state.py": (
-            "grandfathered entries are checked",
-            "grandfathered: their entries are checked",
-            "are grandfathered under",
-            "is grandfathered",
-            "grandfathered ones",
-            "documented grandfathered",
-            "Grandfathering: entries first sealed "
-            "before the governance",
-            "the non-exemptible",
-            "D12-na grandfather pattern",
-            "Pre-cutoff entries are grandfathered",
-            "grandfathered entries keep the practice "
-            "of their declared",
-            "Grandfathered entries are untouched",
-            "grandfathers a DATE-ONLY first seal",
-            "grandfathering was never meant to cover",
-            "Grandfathered entries return [] here",
-            "'exempt' (pre-receipt era",
-            "return 'exempt'",
-            "Pre-receipt records are exempt by",
-            "are grandfathered and always",
-            "grandfathering covers records created "
-            "before LEGACY_CUTOFF",
-            "exemption — a markerless record whose "
-            "own entry",
-            "Grandfathered entries keep D6 in the "
-            "attestation set",
-        ),
-    }
-    offenders = []
-    for f in gate_files:
-        for i, line in enumerate(
-                f.read_text().split("\n"), 1):
-            if pattern.search(line):
-                ok = any(a in line for a in
-                         allowed.get(f.name, ()))
-                if not ok:
-                    offenders.append(
-                        f"{f.name}:{i}: {line.strip()}")
+    # the gate sources. Batch 17 (B17-10(b), design
+    # Q5 migration): the v2.10-era keyword grep with
+    # its hand-pinned line allowlist is REPLACED by
+    # the typed boundary in the Batch 17 Segment D
+    # suite — an AST pass over every gate source
+    # asserting the overrides channel has exactly one
+    # home (episode_state) and no exemption-shaped
+    # definition or import exists anywhere. The era
+    # applicability that used to need allowlisted
+    # lines is data-driven since B17-11(b) (closed
+    # E1..E10 membership), so no line needs pinning.
+    import test_v211_batch17_d as b17d
+    q5_errors = b17d.exemption_boundary_errors()
     expect("B16-Q5 no exemption-shaped branch in "
            "the gate sources beyond the pinned "
            "allowlist (grandfathering is a human "
            "disposition, not a code path)",
-           not offenders, "; ".join(offenders[:4]))
+           not q5_errors, "; ".join(q5_errors[:4]))
     spec_text = (ROOT / "docs" /
                  "DELIVERABLE-SPEC.md").read_text()
     expect("B16-Q5c DELIVERABLE-SPEC states the "

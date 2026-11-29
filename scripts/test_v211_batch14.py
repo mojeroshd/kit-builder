@@ -161,8 +161,27 @@ def flash_clips(td):
     # grain: a fixed textured scene + small per-frame
     # noise (the batch-13 §3.3 grain shape, at clip
     # scale).
+    # Segment C adjudication (B17-5 interaction): the
+    # base is a SCENE-shaped texture (smooth gradient
+    # field). The original per-pixel white-noise base
+    # is, under the whole-frame checker, genuinely a
+    # near-full-frame rapid change on ~98% of tiles —
+    # the checker is right about it, and it is not
+    # what "grain on a scene" means. Verified
+    # standalone (runtime/b17c/a9-repro*.py): the
+    # white-noise base FAILs with 31 flashes counted;
+    # this scene base with the SAME sigma-6 grain
+    # PASSes. The subject — grain must not false-fire
+    # the flash gate — is unchanged.
     rng = np.random.default_rng(11)
-    base = (rng.random((FH, FW, 3)) * 255).astype(np.uint8)
+    yy, xx = np.mgrid[0:FH, 0:FW]
+    base1 = (90 + 60 * np.sin(xx / 300.0)
+             + 40 * np.cos(yy / 200.0)
+             + 30 * np.sin((xx + yy) / 90.0))
+    base1 = np.clip(base1, 0, 255).astype(np.uint8)
+    base = np.stack([base1, (base1 * 0.92).astype(np.uint8),
+                     (base1 * 0.85).astype(np.uint8)],
+                    axis=-1)
     frames = []
     for i in range(FN):
         nz = rng.normal(0, 6, (FH, FW, 3))
@@ -222,8 +241,10 @@ def b14_a(td):
 def encode_master_1080(dest, kind, gain_db, interlaced=False):
     """The B13-2/B13-4 recipe: setparams colour trio,
     pink-noise audio generated short by the measured
-    0.0667 s recipe constant, alimiter 0.75, faststart,
-    edit list suppressed."""
+    recipe constant (0.0213 s under the Batch 17
+    FIX-20 two-pass shape — see
+    test_v211_batch13.encode_master), alimiter 0.75,
+    faststart, edit list suppressed."""
     rng = np.random.default_rng(7)
     frames = []
     for i in range(90):
@@ -245,28 +266,21 @@ def encode_master_1080(dest, kind, gain_db, interlaced=False):
             f = (rng.random((1080, 1920, 3)) * 255
                  ).astype(np.uint8)
         frames.append(f)
+    vid = Path(str(dest) + ".vid.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", "1920x1080", "-r", "30", "-i", "-",
-           "-f", "lavfi", "-i",
-           "anoisesrc=color=pink:sample_rate=48000:"
-           "duration=2.9333",
-           "-af", f"volume={gain_db}dB,"
-                  "alimiter=limit=0.75:level=false",
            "-vf", "setparams=color_primaries=bt709:"
                   "color_trc=bt709:colorspace=bt709",
            "-c:v", "libx264", "-profile:v", "high",
            "-level", "4.0", "-pix_fmt", "yuv420p",
+           "-bf", "0",
            "-b:v", "8M", "-maxrate", "25M",
            "-bufsize", "25M", "-preset", "veryfast"]
     if interlaced:
         cmd += ["-flags", "+ilme+ildct",
                 "-x264opts", "interlaced=1"]
-    cmd += ["-c:a", "aac", "-profile:a", "aac_low",
-            "-b:a", "256k", "-ar", "48000", "-ac", "1",
-            "-video_track_timescale", "90000",
-            "-movflags", "+faststart",
-            "-use_editlist", "0", str(dest)]
+    cmd += ["-video_track_timescale", "90000", str(vid)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE,
                          stderr=subprocess.PIPE)
@@ -277,6 +291,29 @@ def encode_master_1080(dest, kind, gain_db, interlaced=False):
     p.wait()
     if p.returncode != 0:
         raise RuntimeError(f"encode failed: {err[-400:]}")
+    aud = Path(str(dest) + ".aud.m4a")
+    r = run(["ffmpeg", "-v", "error", "-y",
+             "-f", "lavfi", "-i",
+             "anoisesrc=color=pink:sample_rate=48000:"
+             "duration=2.9787",
+             "-af", f"volume={gain_db}dB,"
+                    "alimiter=limit=0.75:level=false",
+             "-c:a", "aac", "-profile:a", "aac_low",
+             "-b:a", "256k", "-ar", "48000", "-ac", "1",
+             "-use_editlist", "0", str(aud)])
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"audio encode failed: {r.stderr[-400:]}")
+    r = run(["ffmpeg", "-v", "error", "-y",
+             "-i", str(vid), "-i", str(aud),
+             "-map", "0:v", "-map", "1:a", "-c", "copy",
+             "-movflags", "+faststart",
+             "-use_editlist", "0", str(dest)])
+    if r.returncode != 0:
+        raise RuntimeError(
+            f"remux failed: {r.stderr[-400:]}")
+    vid.unlink(missing_ok=True)
+    aud.unlink(missing_ok=True)
     return dest
 
 
@@ -313,8 +350,16 @@ def b14_a11_d(td):
     expect("B14-D2 final_gates prints the shipped spec's "
            "sha256", f"spec_sha256={h}" in r.stdout,
            r.stdout[:300])
-    m = mutated_spec(td, **{"loudness.true_peak_max_dbtp":
-                             -6.0})
+    # B17-4 migration: the override mutation moves a
+    # surviving key (the loudness group left the spec;
+    # the subject is the printed hash + the bind).
+    # The bitrate floor cannot carry it any more: a
+    # floor above the shipped ceiling refuses at
+    # LOAD under the B17-4 cross-field rule (ceiling
+    # must sit inside [floor, maxrate]), before any
+    # hash prints. The dims key keeps the shape:
+    # loadable, its own hash printed, the run FAILs.
+    m = mutated_spec(td, **{"media.width": 160})
     mh = hashlib.sha256(m.read_bytes()).hexdigest()
     r2 = final_gates(master, 90, spec=m)
     expect("B14-D2 a --spec override is loud (its own "

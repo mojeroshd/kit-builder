@@ -119,7 +119,19 @@ ADJUDICATION_IOU = 0.3
 # The gate-FIXED re-detection parameter set (item 9): an
 # adjudication's re-detection proof stands only when it
 # names exactly this set — the gate's own enumeration
-# parameters on the raw backing at native resolution.
+# parameters: the full multi-scale pass set enumeration
+# itself runs (native, 0.5x, 0.25x, the onscreen-tiles
+# pass at the carrier's own magnification, 2x for small
+# natives). Batch 17 (G-4): the set previously ran the
+# enumeration core at magnification 1.0, so the
+# onscreen-tiles pass — the one pass that finds a small
+# face on a magnified carrier — never ran in
+# re-detection, and a false_face row could stand on a
+# face enumeration itself had found. The id is
+# unchanged: the set only ever gets STRONGER, and the
+# gate re-derives every proof itself at verdict time,
+# so a row that stood under the weaker search is
+# re-judged under this one, never grandfathered by it.
 REDETECTION_PARAMS_ID = "gate-fixed/1"
 REDETECTION_PARAMS = {
     "params_id": REDETECTION_PARAMS_ID,
@@ -127,7 +139,10 @@ REDETECTION_PARAMS = {
     "score_threshold": SCORE_THRESHOLD,
     "nms_threshold": 0.3,
     "top_k": 5000,
-    "input": "raw-backing-native",
+    "input": "raw-backing, enumeration pass set "
+             "(native / 0.5x / 0.25x / onscreen-tiles "
+             "at the carrier magnification / 2x "
+             "small-native)",
 }
 
 ENUMERATION_SCORE_FLOOR = REVIEW_BAND_MIN  # detector creation
@@ -179,55 +194,31 @@ def _get_detector(width, height, score_threshold):
     return det
 
 
-_XMP_ORIENTATION_RE = None  # compiled lazily (re is stdlib)
+def _apply_orientation(im, image_path=None):
+    """Transpose a PIL image by its recorded orientation.
+    THE one authority (Batch 17, B17-6 / Hark G-3):
+    ImageOps.exif_transpose — the same call bake_grade,
+    still_preflight and the renderer make, so detection
+    and derivation can never judge different dimensions
+    of the same file.
 
-
-def _xmp_orientation(image_path):
-    """The XMP tiff:Orientation of a file, or None. The
-    fallback half of the ONE transpose authority (Batch 16,
-    E6 partial): some writers record orientation ONLY in
-    the XMP packet, and the bake honours it — a reader
-    that looks only at EXIF judges a differently-oriented
-    image than the one that was presented."""
-    global _XMP_ORIENTATION_RE
-    if _XMP_ORIENTATION_RE is None:
-        import re
-        _XMP_ORIENTATION_RE = re.compile(
-            rb'tiff:Orientation\s*=\s*"([1-8])"')
-    try:
-        data = Path(image_path).read_bytes()
-    except OSError:
-        return None
-    m = _XMP_ORIENTATION_RE.search(data)
-    return int(m.group(1)) if m else None
-
-
-def _apply_orientation(im, image_path):
-    """Transpose a PIL image by its recorded orientation:
-    EXIF first (ImageOps.exif_transpose — the authority
-    bake_grade and still_preflight already use), XMP
-    tiff:Orientation as the fallback when EXIF carries
-    none. Mirrors PIL's own orientation map."""
-    from PIL import Image, ImageOps
-    try:
-        exif_orientation = im.getexif().get(274)
-    except Exception:
-        exif_orientation = None
-    if exif_orientation:
-        return ImageOps.exif_transpose(im)
-    xmp = _xmp_orientation(image_path)
-    if not xmp or xmp == 1:
-        return im
-    method = {
-        2: Image.Transpose.FLIP_LEFT_RIGHT,
-        3: Image.Transpose.ROTATE_180,
-        4: Image.Transpose.FLIP_TOP_BOTTOM,
-        5: Image.Transpose.TRANSPOSE,
-        6: Image.Transpose.ROTATE_270,
-        7: Image.Transpose.TRANSVERSE,
-        8: Image.Transpose.ROTATE_90,
-    }.get(xmp)
-    return im.transpose(method) if method is not None else im
+    The Batch 16 XMP fallback this replaces regex-
+    searched the WHOLE RAW FILE for tiff:Orientation
+    when EXIF carried none. Executed evidence (Hark
+    G-3, re-verified at this batch): a PNG whose tEXt
+    Comment chunk merely MENTIONS tiff:Orientation="6"
+    was rotated by detection and not by any derivation
+    path — the two paths judged different dimensions
+    of one file. The fallback's premise does not hold
+    on this stack: no other reader honours raw XMP
+    text, and where a genuine XMP packet exists
+    Pillow folds it into getexif (the iTXt fixture's
+    EXIF reads 6), so exif_transpose already honours
+    every orientation any other path can see. A
+    regex over raw bytes is not an orientation
+    authority; it is a second one, and it is gone."""
+    from PIL import ImageOps
+    return ImageOps.exif_transpose(im)
 
 
 def _read_image(image_path):
@@ -239,10 +230,12 @@ def _read_image(image_path):
             "cannot run") from exc
     # Batch 16 (E6 partial): detection reads the image AS
     # PRESENTED — orientation applied through the one
-    # transpose authority (EXIF, XMP fallback) before the
-    # detector sees a pixel. cv2.imread applies neither,
-    # so the read goes through PIL and converts to the
-    # BGR layout the detector stack expects.
+    # transpose authority (ImageOps.exif_transpose;
+    # Batch 17 removed the raw-file XMP regex fallback,
+    # see _apply_orientation) before the detector sees
+    # a pixel. cv2.imread applies neither, so the read
+    # goes through PIL and converts to the BGR layout
+    # the detector stack expects.
     try:
         from PIL import Image
         with Image.open(str(image_path)) as im:
@@ -372,7 +365,17 @@ def classify_detections(dets):
     forehead detection whose centre sits outside the
     expanded seed cannot stretch the box it merely
     overlaps. Review-band detections cluster by the
-    same seed rule among themselves."""
+    same seed rule among themselves.
+
+    Batch 17 (G-1): claiming and extending are the
+    SAME act — a detection whose centre falls
+    outside the expanded seed is not claimed at
+    all (the pre-fix code claimed it and dropped
+    it, silently). It seeds its own entry instead.
+    Each face record carries its members; the eye
+    judgement runs per member (see _evaluate_face),
+    so a member's eyes are judged on the member's
+    own geometry, never on the union's."""
     ordered = sorted(dets, key=lambda d: -d["score"])
     claimed = [False] * len(ordered)
 
@@ -386,11 +389,27 @@ def classify_detections(dets):
                 continue
             if _iou(d, seed) < ADJUDICATION_IOU:
                 continue
-            claimed[j] = True  # joins at most one face
             cx = d["x"] + d["w"] / 2
             cy = d["y"] + d["h"] / 2
             if ex0 <= cx <= ex1 and ey0 <= cy <= ey1:
+                claimed[j] = True  # joins at most one face
                 members.append(d)
+            # Batch 17 (B17-6, G-1): a detection the
+            # seed overlaps (IoU >= 0.3) but does NOT
+            # extend — its centre outside the expanded
+            # seed box — is NOT claimed. The pre-fix
+            # rule claimed it and then dropped it from
+            # the members, so it vanished from every
+            # record: at the executed geometry (a
+            # truncated seed claiming the full
+            # detection at IoU 0.44) the full face was
+            # never judged and plates over both its
+            # eyes PASSed; which face survived also
+            # flipped with input order at tied scores.
+            # Unclaimed, it seeds its own face (or
+            # review-band entry) below and is judged
+            # on its own geometry — no absorption
+            # without extension, no silent drop.
 
     def _union(seed, members):
         x0 = min(d["x"] for d in members)
@@ -410,6 +429,14 @@ def classify_detections(dets):
         members = [seed]
         _extend(seed, members)
         face = _union(seed, members)
+        # Batch 17 (B17-6): the members ride along —
+        # the eye judgement runs PER MEMBER on each
+        # member's own box and landmarks (see
+        # _evaluate_face). The union box remains the
+        # measured box for width/coverage (the
+        # ratified seed-anchored rule); what changes
+        # is only whose eyes are judged, and where.
+        face["members"] = list(members)
         face["review"] = seed["score"] < MARGINAL_REVIEW_MAX
         face["eye_path"] = eye_path(face)
         face["source"] = "detector"
@@ -575,6 +602,29 @@ class _Chain:
         return self._max_scale
 
 
+def _require_numbers(obj, keys, label):
+    """Batch 17 (B17-6, Hark G medium): a malformed
+    camera record must fail as a NAMED validation
+    error at chain construction, not as a KeyError
+    traceback mid-evaluation (check_render's own
+    zoom reader falls back silently on the same
+    data — the two readers disagreed about whether
+    the record was even readable). Raises
+    FaceDataError naming the record and the field."""
+    if not isinstance(obj, dict):
+        raise FaceDataError(
+            f"{label}: a camera record must be an "
+            f"object carrying {list(keys)}, got "
+            f"{type(obj).__name__}")
+    for k in keys:
+        v = obj.get(k)
+        if not isinstance(v, (int, float)) \
+                or not math.isfinite(v):
+            raise FaceDataError(
+                f"{label}: field {k!r} must be a "
+                f"finite number, got {v!r}")
+
+
 def photo_chain(iw, ih, focal, camera, width, height):
     """The PhotoBg / MapShot chain: cover-fit with
     object-position = focal, then translate(tx%, 0)
@@ -584,6 +634,10 @@ def photo_chain(iw, ih, focal, camera, width, height):
     fx, fy = (focal or {}).get("x", 0.5), (focal or {}).get("y", 0.5)
     off_x = (width - iw * cs) * fx
     off_y = (height - ih * cs) * fy
+    if camera is not None:
+        _require_numbers(
+            camera, ("scaleFrom", "scaleTo", "txFrom",
+                     "txTo"), "photo camera")
     cam = camera or {"scaleFrom": 1.0, "scaleTo": 1.0,
                      "txFrom": 0.0, "txTo": 0.0}
 
@@ -624,7 +678,14 @@ def doc_chain(pw, ph, doc_el, width, height):
     spring-lerped over [0, land_s] (cam record), or the
     legacy zoom (z: 1→zoom.z, C: O→zoom centre), or the
     plain 1+0.05p drift when neither is recorded."""
+    if not isinstance(doc_el.get("bbox"), dict):
+        raise FaceDataError(
+            "doc element: a bbox object carrying "
+            "x/y/w/h is required, got "
+            f"{doc_el.get('bbox')!r}")
     db = doc_el["bbox"]
+    _require_numbers(db, ("x", "y", "w", "h"),
+                     "doc element bbox")
     crop = doc_el.get("crop") or {"x0": 0.0, "y0": 0.0,
                                   "x1": 1.0, "y1": 1.0}
     kx = db["w"] / ((crop["x1"] - crop["x0"]) * pw)
@@ -634,6 +695,23 @@ def doc_chain(pw, ph, doc_el, width, height):
     ox, oy = db["x"] + db["w"] / 2, db["y"] + db["h"] / 2
     cam = doc_el.get("cam")
     zoom = doc_el.get("zoom")
+    if cam is not None:
+        if not isinstance(cam, dict) \
+                or not isinstance(cam.get("from"), dict) \
+                or not isinstance(cam.get("to"), dict):
+            raise FaceDataError(
+                "doc camera: a cam record must carry "
+                f"'from' and 'to' objects, got {cam!r}")
+        _require_numbers(cam["from"], ("z", "cx", "cy"),
+                         "doc camera 'from'")
+        _require_numbers(cam["to"], ("z", "cx", "cy"),
+                         "doc camera 'to'")
+        if cam.get("land_s") is not None:
+            _require_numbers(cam, ("land_s",),
+                             "doc camera")
+    if zoom is not None:
+        _require_numbers(zoom, ("z", "cx", "cy"),
+                         "doc zoom")
     if cam:
         land_s = cam.get("land_s")
         z_max = max(cam["from"]["z"], cam["to"]["z"])
@@ -759,6 +837,18 @@ def _dilate(rect, d):
     return (x - d, y - d, w + 2 * d, h + 2 * d)
 
 
+def _clip_rect(rect, x0, y0, x1, y1):
+    """rect ([x, y, w, h]) intersected with the window
+    (x0, y0)-(x1, y1); None when the intersection is
+    empty. The H16 visible-part clip (Batch 17 FIX-21)."""
+    cx0, cy0 = max(rect[0], x0), max(rect[1], y0)
+    cx1 = min(rect[0] + rect[2], x1)
+    cy1 = min(rect[1] + rect[3], y1)
+    if cx1 - cx0 <= 0 or cy1 - cy0 <= 0:
+        return None
+    return (cx0, cy0, cx1 - cx0, cy1 - cy0)
+
+
 def _disk_hits_rect(cx, cy, r, rect):
     x, y, w, h = rect
     nx = min(max(cx, x), x + w)
@@ -798,7 +888,8 @@ def adjudication_for(rows, shot_id, face):
     return None
 
 
-def redetection_outcome(image_path, claimed_box):
+def redetection_outcome(image_path, claimed_box,
+                        max_magnification=1.0):
     """The gate's own re-detection at the gate-FIXED
     parameters (REDETECTION_PARAMS) on the raw backing:
     'found' when a detection at the fixed threshold overlaps
@@ -811,15 +902,22 @@ def redetection_outcome(image_path, claimed_box):
     # here too; the single native-scale pass this
     # replaced could contradict the enumeration it was
     # meant to confirm.
+    # Batch 17 (G-4): the search runs at the CARRIER's
+    # magnification, as enumeration does — at the
+    # default 1.0 the onscreen-tiles pass never ran,
+    # so the one pass that finds a small face on a
+    # magnified carrier was missing from the very
+    # proof meant to confirm enumeration's result.
     img = _read_image(image_path)
-    dets, _passes = _enumerate_dets(img, 1.0)
+    dets, _passes = _enumerate_dets(img, max_magnification)
     for d in classify_detections(dets)["faces"]:
         if _iou(d, claimed_box) >= ADJUDICATION_IOU:
             return "found"
     return "not_found"
 
 
-def redetection_outcome_region(image_path, region):
+def redetection_outcome_region(image_path, region,
+                               max_magnification=1.0):
     """The gate's own re-detection at the gate-FIXED
     parameters (REDETECTION_PARAMS) over a REGION of the
     raw backing — the cross-check false_face shape (F-1b):
@@ -840,8 +938,11 @@ def redetection_outcome_region(image_path, region):
     # Batch 16 (Class G, C9): same multi-scale core as
     # enumeration, run on the region — a face small in
     # its region is searched at 2x here too, not only
-    # at the region's native scale.
-    dets, _passes = _enumerate_dets(img[y0:y1, x0:x1], 1.0)
+    # at the region's native scale. Batch 17 (G-4):
+    # and at the carrier's magnification, as in
+    # redetection_outcome.
+    dets, _passes = _enumerate_dets(img[y0:y1, x0:x1],
+                                    max_magnification)
     faces = classify_detections(dets)["faces"]
     return "found" if faces else "not_found"
 
@@ -1093,7 +1194,9 @@ def _cross_check_adjudication(sid, cluster, rep_face,
                 continue
             for ci, pre in mapped:
                 if redetection_outcome_region(
-                        carriers[ci]["asset"], pre) \
+                        carriers[ci]["asset"], pre,
+                        carriers[ci]["chain"]
+                        .max_scale()) \
                         == "found":
                     found_any = True
                     break
@@ -1241,7 +1344,8 @@ def check_shot(spec):
                 continue  # author-chosen parameters never stand
             claimed = {"x": float(box[0]), "y": float(box[1]),
                        "w": float(box[2]), "h": float(box[3])}
-            if redetection_outcome(asset, claimed) \
+            if redetection_outcome(
+                    asset, claimed, chain.max_scale()) \
                     == "not_found":
                 stood_ff.append((row, claimed))
         enum = enumerate_backing(asset, chain.max_scale())
@@ -1508,7 +1612,20 @@ def _evaluate_face(face, ci, carrier, chain, spec,
                              "max_width_frac":
                                  rec["max_width_frac"]}
         return rec
-    if rec["eye_path"] == "none":
+    # Batch 17 (B17-6): the eye judgement runs PER
+    # MEMBER — each member detection's eyes are
+    # judged on ITS OWN box and landmarks. The
+    # pre-fix code judged the seed's landmarks
+    # against the UNION box: a member extending
+    # below the seed moved the union's eye-band
+    # strip off the real eyes, and a second face
+    # absorbed as a member was judged with the
+    # first face's eyes entirely (Opus-3 / G-5 /
+    # the IoU-0.333 merge). The face is unjudgable
+    # only when NO member carries a judgable path.
+    members = face.get("members") or [face]
+    member_paths = [(m, eye_path(m)) for m in members]
+    if all(p == "none" for _, p in member_paths):
         rec["incomplete"] = "landmarks_unmeasurable"
         return rec
     # H16: the visible portion is the derived box
@@ -1569,40 +1686,90 @@ def _evaluate_face(face, ci, carrier, chain, spec,
         if cov > worst_area:
             worst_area, worst_area_frame = cov, frame
         if eye_hit is None:
-            if rec["eye_path"] == "landmarks":
-                r = EYE_DISK_RADIUS_FRAC * box["w"]
-                for lm_idx in (0, 1):
-                    pt = _map_point(at,
-                                    face["landmarks"][lm_idx])
-                    if not (vis["x"] - r <= pt[0]
-                            <= vis["x"] + vis["w"] + r
-                            and vis["y"] - r <= pt[1]
-                            <= vis["y"] + vis["h"] + r):
-                        continue  # the eye is not presented
-                    if any(_disk_hits_rect(pt[0], pt[1], r,
-                                           _dilate(o, bound))
-                           for o in occ):
-                        eye_hit = {"frame": frame,
-                                   "eye": lm_idx}
-                        break
-            else:  # eye-band fallback
-                strip = (box["x"],
-                         box["y"] + EYE_BAND_FRac[0] * box["h"],
-                         box["w"],
-                         (EYE_BAND_FRac[1] - EYE_BAND_FRac[0])
-                         * box["h"])
-                if any(_rects_overlap(strip, _dilate(o, bound))
-                       for o in occ):
-                    eye_hit = {"frame": frame, "eye": "band"}
+            for m, mp in member_paths:
+                if mp == "none":
+                    continue
+                mbox = _map_box(at, m)
+                mvx0, mvy0 = max(mbox["x"], 0.0), \
+                    max(mbox["y"], 0.0)
+                mvx1 = min(mbox["x"] + mbox["w"], width)
+                mvy1 = min(mbox["y"] + mbox["h"], height)
+                if view is not None:
+                    mvx0 = max(mvx0, vrect[0])
+                    mvy0 = max(mvy0, vrect[1])
+                    mvx1 = min(mvx1, vrect[2])
+                    mvy1 = min(mvy1, vrect[3])
+                if mvx1 - mvx0 <= 0 or mvy1 - mvy0 <= 0:
+                    continue  # member not presented
+                if mp == "landmarks":
+                    r = EYE_DISK_RADIUS_FRAC * mbox["w"]
+                    for lm_idx in (0, 1):
+                        pt = _map_point(
+                            at, m["landmarks"][lm_idx])
+                        if not (mvx0 - r <= pt[0]
+                                <= mvx1 + r
+                                and mvy0 - r <= pt[1]
+                                <= mvy1 + r):
+                            continue  # eye not presented
+                        # Batch 17 (FIX-21; H16): the
+                        # disk is judged on its VISIBLE
+                        # part only — the dilated
+                        # occluder is clipped to the
+                        # member's visible rect before
+                        # the hit test, exactly as the
+                        # coverage leg judges the visible
+                        # box. An occluder touching only
+                        # the off-view part of the disk
+                        # covers nothing that is shown
+                        # (B15-E2 dir2 is the pin).
+                        if any(_disk_hits_rect(
+                                pt[0], pt[1], r, clipped)
+                                for clipped in (
+                                    _clip_rect(
+                                        _dilate(o, bound),
+                                        mvx0, mvy0, mvx1,
+                                        mvy1)
+                                    for o in occ)
+                                if clipped is not None):
+                            eye_hit = {
+                                "frame": frame,
+                                "eye": lm_idx,
+                                "member": _raw_out(m)}
+                            break
+                else:  # eye-band fallback, member's box
+                    strip = (mbox["x"],
+                             mbox["y"]
+                             + EYE_BAND_FRac[0] * mbox["h"],
+                             mbox["w"],
+                             (EYE_BAND_FRac[1]
+                              - EYE_BAND_FRac[0])
+                             * mbox["h"])
+                    # Batch 17 (FIX-21; H16): the strip
+                    # is likewise judged on its visible
+                    # part only.
+                    strip = _clip_rect(strip, mvx0, mvy0,
+                                       mvx1, mvy1)
+                    if strip is not None and any(
+                            _rects_overlap(
+                                strip, _dilate(o, bound))
+                            for o in occ):
+                        eye_hit = {
+                            "frame": frame, "eye": "band",
+                            "member": _raw_out(m)}
+                if eye_hit is not None:
+                    break
     rec["max_coverage"] = round(worst_area, 4)
     if eye_hit is not None:
-        rec["violations"].append(
-            {"rule": "landmark-eye", "frame": eye_hit["frame"],
-             "eye": eye_hit["eye"],
-             "face": _raw_out(face),
-             "detail": "an occluder covers an eye (disk / "
-                       "eye-band test, occluders dilated by "
-                       "the transform-error bound)"})
+        violation = {
+            "rule": "landmark-eye", "frame": eye_hit["frame"],
+            "eye": eye_hit["eye"],
+            "face": _raw_out(face),
+            "detail": "an occluder covers an eye (disk / "
+                      "eye-band test, occluders dilated by "
+                      "the transform-error bound)"}
+        if eye_hit.get("member") is not None:
+            violation["member"] = eye_hit["member"]
+        rec["violations"].append(violation)
     if worst_area >= COVERAGE_LIMIT:
         rec["violations"].append(
             {"rule": "area", "frame": worst_area_frame,
