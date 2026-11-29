@@ -1290,6 +1290,23 @@ migrations, each landed in the suite named:
   question inside Segment B's accepted rewrite —
   no face code or fixture changed here; the
   coordinator adjudicates.
+- (23) render_pipeline_negative_tests: the B17-7
+  migration removed --join-only from its join
+  fixtures but left two debts, both completed in a
+  follow-up commit: (a) the five gate-outcome join
+  cases invoke --shotlist without a preflight
+  record, which the post-deletion driver refuses —
+  they now present a sealed probes-shaped record
+  (no binding keys, no receipt; the §H binding
+  block does not engage and the spot-check records
+  NOT_APPLICABLE without --stills-dir); (b) the
+  join invocations in join_run and det_join ran
+  under a different renderer env than their chunk
+  jobs (the TAL_RENDER_FAKE_* vars were set only
+  for the chunk jobs) — under Q4 no chunk could
+  carry; both joins now carry the chunk jobs' env,
+  the (13) lesson applied to the negative-tests
+  harness.
 - (22) batch16 section_q: B16-Q5's source scan
   flagged ONE line — the B17-4 comment in
   flash_check.py narrating the P-1 mechanism with

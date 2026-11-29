@@ -510,14 +510,35 @@ def main() -> int:
             outcomes_f = td / f"join-{name}-outcomes.json"
             outcomes_f.write_text(json.dumps(outcomes))
             record = outdir / "run-record.json"
+            # v2.11 Batch 17 (B17-7 migration completed):
+            # --join-only is deleted, and a shotlist
+            # invocation requires a preflight record.
+            # The record is the determinism probes body
+            # (no binding keys, no receipt — the §H
+            # binding block does not engage, and with
+            # no --stills-dir the spot-check records
+            # NOT_APPLICABLE), sealed with the canonical
+            # self-hash. The join env also carries the
+            # chunk jobs' fake-render vars: under Q4
+            # the renderer env is an input, and a join
+            # under a different env cannot carry the
+            # chunk the fixture just produced.
+            prec_body = {"probes": []}
+            prec_body["record_sha256"] = seal_pattern(
+                prec_body)
+            prec = td / f"join-{name}-preflight.json"
+            prec.write_text(json.dumps(prec_body))
             env = {**os.environ,
                    "RPN_STUB_OUTCOMES": str(outcomes_f),
-                   "RPN_STUB_EXIT": str(stub_exit)}
+                   "RPN_STUB_EXIT": str(stub_exit),
+                   "TAL_RENDER_FAKE_MODE": "fresh",
+                   "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
             r = run([str(DRIVER), "--project", str(project),
                      "--out", str(outdir),
                      "--shotlist", str(shotlist),
                      "--manifest", str(manifest),
                      "--check-render", str(stub),
+                     "--preflight-record", str(prec),
                      "--record", str(record)], env=env)
             rec = json.loads(record.read_text()) \
                 if record.exists() else {}
@@ -683,9 +704,14 @@ def main() -> int:
             outcomes_f = td / f"det-{name}-outcomes.json"
             outcomes_f.write_text(json.dumps([]))
             record_p = outdir / "run-record.json"
+            # Q4 (B17-7): the join env carries the
+            # chunk jobs' fake-render vars, as in
+            # join_run above — the env is an input.
             env = {**os.environ,
                    "RPN_STUB_OUTCOMES": str(outcomes_f),
-                   "RPN_STUB_EXIT": "0"}
+                   "RPN_STUB_EXIT": "0",
+                   "TAL_RENDER_FAKE_MODE": "fresh",
+                   "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
             r = run([str(DRIVER), "--project", str(project),
                      "--out", str(outdir),
                      "--shotlist", str(shotlist),
