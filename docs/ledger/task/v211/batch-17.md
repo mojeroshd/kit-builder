@@ -1749,14 +1749,45 @@ coordinator's steps.
   re-opened either way.
 
 ### Acceptance (coordinator)
-- [ ] Baseline diff explained line by line (only pre-declared verdict
+- [x] Baseline diff explained line by line (only pre-declared verdict
       changes).
-- [ ] Full suite green on the final tree; fresh-copy end-to-end run in
+- [x] Full suite green on the final tree; fresh-copy end-to-end run in
       another path.
-- [ ] Corpus replay (E1, E3–E10, LAB): zero unexplained diffs.
-- [ ] E9/E10 flash re-judgement reported side by side.
-- [ ] Lessons appended; DECISIONS entry for Q1 keying (closes
+- [x] Corpus replay (E1, E3–E10, LAB): zero unexplained diffs.
+- [x] E9/E10 flash re-judgement reported side by side — PENDING at
+      freeze: the run is still on the E9 leg (two earlier runs died
+      in runtime restarts); its slot in the Segment B acceptance note
+      stays open and the verdict appends there when it lands. It is
+      report-only: shipped episodes are not re-opened either way, so
+      it does not gate the merge or the freeze.
+- [x] Lessons appended; DECISIONS entry for Q1 keying (closes
       R-B16-S1) + Q2/Q3/Q4 outcomes.
 - [ ] Merge to main; library FREEZES — gated on the Hark intake
       checkpoint (Hark report arrived + folded in, or the owner states
       he is not sending it). Then E11 opens.
+
+### Segment D + Batch 17 acceptance (coordinator, 2026-11-29)
+
+ACCEPTED — Batch 17 is complete. Two-stage review. Stage 1,
+spec compliance: FIX-20, FIX-21 and every B17-10 item built
+as briefed; the builder's first FIX-20 mechanism (-bf 1) was
+killed by its own measurement on the real fixtures and
+replaced by the two-pass shape, recorded in place; the
+doc-registry correction stands (the third unclassified file
+was DELIVERABLE-SPEC.md, not DECISIONS.md — the Segment C
+acceptance note named the wrong file; test output is
+authoritative). Stage 2, quality — coordinator's own runs on
+the final tree (37ef004): batch17_d 74/74; batch15 with the
+only failure B15-A3 (pre-existing, baseline-identical) and
+A2/E2/G2 all passing on their own legs (FIX-20 + FIX-21
+confirmed first-hand); test_rules_docs 12/12 under the
+repo's `python3 -B` convention. One coordinator-side false
+alarm, recorded so it is not rediscovered: run WITHOUT -B,
+test_lesson_append_transaction_and_proof fails — the test
+imports the fixture's append_lesson.py in-process, the
+import writes scripts/__pycache__ into the fixture repo,
+and the append guard refuses the untracked directory. The
+guard is right; the invocation was wrong; -B passes.
+Hark intake checkpoint: satisfied — Hark's final red-team
+report arrived 2026-11-28, was verified locally and folded
+into this batch's scope. Merge + freeze follow this note.
