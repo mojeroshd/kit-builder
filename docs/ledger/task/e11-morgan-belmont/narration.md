@@ -2,7 +2,10 @@
 
 Status: DRAFT, prepared 2026-11-29 for the coordinator's شورا round;
 fix pass F-1..F-12 applied the same day on the شورا ruling (LOCK
-WITH FIXES). NOT text-locked. Every factual assertion is bound to
+WITH FIXES); coordinator adjudication fix-up applied the same day
+(calculated interest restored to its exact spoken form, the
+Chronicle sentence's "a newspaper's arithmetic" label restored,
+the December 1895 reserve rounding ratified). NOT text-locked. Every factual assertion is bound to
 the claim ledger (`claim-ledger.csv`); the sentence-by-sentence
 trace, including every declared rounding, is in
 `narration-claims.md`. Spoken numbers are in word form; digit forms
@@ -14,13 +17,13 @@ live on the Ledger card (screen text) and in the claim trace.
 | --- | ---: | ---: |
 | The Exhibit | 67 | 4.1% |
 | The Question | 87 | 5.3% |
-| The Rules | 178 | 10.9% |
+| The Rules | 178 | 10.8% |
 | The Machine | 296 | 18.0% |
 | The Warning | 147 | 9.0% |
 | The Break | 280 | 17.1% |
-| The Ledger | 407 | 24.8% |
-| The Echo | 178 | 10.9% |
-| **Total** | **1,640** | 100% |
+| The Ledger | 409 | 24.9% |
+| The Echo | 178 | 10.8% |
+| **Total** | **1,642** | 100% |
 
 Counts are spoken words only (the Ledger card is screen text and is
 not counted). Shares against docs/STORY_FORMAT.md: all inside the
@@ -62,7 +65,7 @@ By February 1895, the pile was nearly gone. On February 8, the reserve stood at 
 
 ## The Ledger
 
-Now settle it from the book itself. The syndicate's American account opened with participations of thirty-one million, one hundred fifty-seven thousand, seven hundred dollars. It was the members' own money, subscribed firm by firm. On September 20, 1895, the account was closed: a profit of four point nine two five percent — one million, five hundred thirty-four thousand, five hundred sixteen dollars and seventy-two cents — plus interest of one and three-quarter percent on the same money: about five hundred forty-five thousand dollars. The managers' own lines — Morgan and Belmont, the two firms: J. P. Morgan and Company took about one hundred thirty-two thousand dollars; August Belmont and Company, about one hundred thirty-six thousand. The managers also drew a three-quarter-percent commission on the bonds sold; the book never strikes its total: unknown. The Commercial and Financial Chronicle reckoned the syndicate's profit at four million, eight hundred thirty thousand dollars gross — four million, three hundred forty thousand, net. The bonds touched a hundred and twelve cents on the dollar within a week — early resale prices, not the blended result; members had paid in at just under a hundred and four and a half. Who paid? The United States: four percent on sixty-two million dollars of bonds for thirty years — two million, four hundred ninety-three thousand dollars of interest a year. Cleveland reckoned the gold bonds Congress refused would have saved about five hundred thirty-nine thousand dollars a year — about sixteen million, one hundred seventy-five thousand dollars over the bonds' life. Who bore the cost? The public — in thirty years of interest, and in what the money did not buy: the contract retired no claim on the reserve. Their work ran on: through September 11 they deposited another sixteen million, one hundred twenty-seven thousand dollars in gold for the Treasury's notes — the chain still turning. By December, the reserve had slid back to about seventy-nine million dollars. The book that survives is the American syndicate's alone: London's profit is not in it — unknown — and the press's four million was newspaper arithmetic on the whole issue at the top early price, a hypothetical, never a booked profit. And who walked away clean? On this record, the rescuers: their profit on what they put in sits in their own book, to the cent — smaller than the country believed, and entirely kept. The commission on top of it was never written down.
+Now settle it from the book. The syndicate's American account opened with participations of thirty-one million, one hundred fifty-seven thousand, seven hundred dollars. It was the members' own money, subscribed firm by firm. On September 20, 1895, the account was closed: a profit of four point nine two five percent — one million, five hundred thirty-four thousand, five hundred sixteen dollars and seventy-two cents — plus interest of one and three-quarter percent on the same money: about five hundred forty-five thousand dollars. The managers' lines — Morgan and Belmont, the two firms: J. P. Morgan and Company took about one hundred thirty-two thousand dollars; August Belmont and Company, about one hundred thirty-six thousand. The managers drew a three-quarter-percent commission on the bonds sold; the book never strikes its total: unknown. The Commercial and Financial Chronicle reckoned the syndicate's profit at four million, eight hundred thirty thousand dollars gross — four million, three hundred forty thousand, net: a newspaper's arithmetic. The bonds touched a hundred and twelve cents on the dollar within a week — early resale prices, not the blended result; members had paid in at just under a hundred and four and a half. Who paid? The United States: four percent on sixty-two million dollars of bonds for thirty years — two million, four hundred ninety-two thousand, six hundred sixteen dollars of interest a year. Cleveland reckoned the gold bonds Congress refused would have saved about five hundred thirty-nine thousand dollars a year — about sixteen million, one hundred seventy-five thousand dollars over the bonds' life. Who bore the cost? The public — in thirty years of interest, and in what the money did not buy: the contract retired no claim on the reserve. Their work ran on: through September 11 they deposited another sixteen million, one hundred twenty-seven thousand dollars in gold for the Treasury's notes — the chain still turning. By December, the reserve had slid to about seventy-nine million dollars. The book that survives is the American syndicate's alone: London's profit is not in it — unknown — and the press's four million was newspaper arithmetic on the whole issue at the top early price, a hypothetical, never a booked profit. And who walked away clean? On this record, the rescuers: their profit on what they put in sits in their own book, to the cent — smaller than the country believed, and entirely kept. The commission on top of it was never written down.
 
 **The Ledger card (screen text):**
 

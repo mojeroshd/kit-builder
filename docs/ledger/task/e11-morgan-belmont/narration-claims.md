@@ -24,18 +24,22 @@ Gate 1 verification confirmed against the same sources.
 | "about five hundred thirty-nine thousand dollars a year" (refused-substitute saving) | $539,159 (rounded to nearest thousand) | C07 |
 | "about sixteen million, one hundred seventy-five thousand dollars" (saving over the bonds' life) | $16,174,770 (rounded to nearest thousand) | C07 |
 | "sixteen million, one hundred twenty-seven thousand dollars" (post-contract deposits) | $16,127,432.94 (rounded to nearest thousand) | C10 |
-| "about seventy-nine million dollars" (reserve, December 1895) | $79,333,966 (rounded to nearest million) | C15 |
+| "about seventy-nine million dollars" (reserve, December 1895) | $79,333,966 (rounded to nearest million; rounding coordinator-ratified 2026-11-29) | C15 |
 | "just under a hundred and four and a half" (members' paid-in price) | 104.4946 (syndicate books; contract price 104.495) | C29 / C11 |
 | "just over a hundred and eleven" (1896 issue price) | 111.166 | C24 |
 
 One calculated figure: the interest cost is exact arithmetic on
 C03 (4% × $62,315,400 = $2,492,616.00), a calculation, not a
-sourced total; in speech it is declared-rounded to the nearest
-thousand ("two million, four hundred ninety-three thousand
-dollars of interest a year") and the card carries the exact
-$2,492,616. All other spoken money figures are exact spoken forms
-of the ledger values. Cents survive in speech only on the payoff
-figure, $1,534,516.72 (شورا fix F-3).
+sourced total; it is spoken exact — "two million, four hundred
+ninety-two thousand, six hundred sixteen dollars of interest a
+year" — and the card carries the same exact $2,492,616. (The
+fix pass had declared-rounded it to the nearest thousand as a
+flex trim; the coordinator's adjudication of 2026-11-29
+reverted that rounding — the figure is the "Who paid?" answer
+and was spoken exact in the verified draft.) Every other spoken
+money figure is an exact spoken form of the ledger value or one
+of the declared roundings in the table above. Cents survive in
+speech only on the payoff figure, $1,534,516.72 (شورا fix F-3).
 
 ## The Exhibit
 
@@ -175,7 +179,7 @@ figure, $1,534,516.72 (شورا fix F-3).
 - Members paid in at 104.4946 — **C29** / brief (declared
   approximation).
 - Interest cost: $2,492,616 a year — calculated from **C03** (see
-  above; spoken in declared rounding, exact on the card).
+  above; spoken exact, and exact on the card).
 - Cleveland's refused-substitute saving: $539,159 a year;
   $16,174,770 over the bonds' life — **C07** (declared
   roundings).
@@ -184,7 +188,7 @@ figure, $1,534,516.72 (شورا fix F-3).
   Treasury notes — **C10** (declared rounding; kept distinct
   from the contract deposits, as the source keeps it).
 - Reserve relapse: $79,333,966 by December 1895 — **C15**
-  (declared rounding).
+  (declared rounding, coordinator-ratified 2026-11-29).
 - Scope sentence (شورا fix F-4): the book that survives is the
   American syndicate's alone; London's profit is not in it and is
   unknown (**C29** notes); the press's four million was

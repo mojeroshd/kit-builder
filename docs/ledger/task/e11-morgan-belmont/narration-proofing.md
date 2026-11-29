@@ -162,3 +162,41 @@ changed. All roundings introduced are declared in
   dates; the removed phrasings ("charged it", "Both numbers
   cannot be true", "still open on the syndicate's desk") are
   absent; 112¼ is still unused; C28 is still unused.
+
+## Coordinator adjudication fix-up — 2026-11-29
+
+**Outcome: PASS.** The coordinator's two-stage review of the fix
+pass found three items in The Ledger; all are resolved here.
+This note supersedes the "Flex trims" bullet above on item 1.
+
+1. **Calculated interest restored exact.** The fix pass had
+   declared-rounded the calculated interest ($2,492,616/yr,
+   C03) to the nearest thousand as a flex trim — an unrequested
+   rounding of the "Who paid?" answer. Reverted: the spoken
+   text again reads "two million, four hundred ninety-two
+   thousand, six hundred sixteen dollars of interest a year",
+   exact as in the verified draft and on the card. The trace
+   in `narration-claims.md` is updated (no longer a declared
+   rounding; labelled a calculation).
+2. **Chronicle label restored.** The Chronicle sentence again
+   ends "…four million, three hundred forty thousand, net: a
+   newspaper's arithmetic" — the C30 figures appear only inside
+   the sentence that names them a newspaper's reckoning
+   (Gate 1 W-2), as in the verified draft.
+3. **December 1895 reserve rounding ratified.** "About
+   seventy-nine million dollars" ($79,333,966, C15) stays
+   rounded to the nearest million — coordinator-approved; the
+   ratification is recorded in `narration-claims.md`. Exact
+   value remains in the trace and on the card.
+
+Flex: items 1–2 added six words to The Ledger; four words of
+pure connective wording were trimmed elsewhere in the section
+("itself" in the opening line, "own" in "the managers' own
+lines", "also" in "the managers also drew", "back" in "had
+slid back to") — no fact, figure value, mandated شورا wording
+(F-1..F-12), the scope sentence, or the closing lines touched.
+Word counts recomputed (spoken words, card excluded): Exhibit
+67, Question 87, Rules 178, Machine 296, Warning 147, Break
+280, Ledger 409, Echo 178 — total 1,642. The Ledger stands at
+24.9% against its 20±5 flex; all eight sections inside the
+flex. The narration header table is updated to match.
