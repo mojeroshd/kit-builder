@@ -110,8 +110,9 @@ the fetched watch page).
   is in the documentary record we verified. (d) the syndicate "he
   split with N.M. Rothschild and Sons" omits J. S. Morgan & Co.
   as London co-manager and the two-account structure (American
-  participations $31,157,700). (e) No profit figure at all: the
-  price of the rescue is never audited.
+  participations $31,157,700). (e) No profit figure at all in
+  the description or chapter map: the price of the rescue is
+  never audited there.
 
 ## T3 — "J.P. Morgan: The Man Who Was America's Central Bank" (zB0wKRhwaT8)
 
@@ -138,8 +139,8 @@ minutes (last chapter begins 21:38).
 ## Synthesis — what our episode does differently (M2)
 
 Every competitor treats 1895 as one chapter in a Morgan story.
-Ours is the whole episode, and it is the only treatment that opens
-the syndicate's own ledger:
+Ours is the whole episode, and it is the only one of the three
+compared treatments that opens the syndicate's own ledger:
 
 1. **The booked number, not the newspaper estimate.** The
    strongest competitor (T1) still has to lean on the Chronicle's
@@ -156,7 +157,7 @@ the syndicate's own ledger:
    counterfactual, the separate $16.1M exchange operation, and the
    reserve's relapse to $79,333,966 by December — the rescue
    bought months, not a cure. No competitor has room for this.
-3. **The right Belmont.** Belmont Jr., the contract's signer, kept
+3. **The right Belmont.** Belmont Jr., the contract's Belmont, kept
    distinct from his father — with a cleared portrait of the son,
    where T2 blurs the two men into one.
 4. **Honest edges kept:** the Europe clause is stated as written,
@@ -175,3 +176,15 @@ the syndicate's own ledger:
   treatment difference are stated above from the preserved inputs.
 - M3: this comparison is recorded in episode-state.json at Gate 1,
   before any Text Lock.
+
+---
+
+*Amendment, 2026-11-29 (pre-lock red-team fix pass): three
+synthesis wordings were scoped to the evidence actually gathered —
+T2's missing profit figure is now scoped to its description and
+chapter map; "the only treatment that opens the syndicate's own
+ledger" is scoped to the three compared treatments; "the
+contract's signer" became "the contract's Belmont" (the firms
+signed, per the contract's signature block). No evidence,
+verdict, or competitor finding changed. The comparison stage was
+re-recorded in episode-state.json on this amendment.*

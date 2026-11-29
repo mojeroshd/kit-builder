@@ -44,6 +44,17 @@ layer), page renders in runtime/e11/hunt/.
 - S9 — Annual Report of the Secretary of the Treasury, 1896
   (FRASER): the January 6, 1896 circular and the $100M public
   issue.
+- S10 — *Commercial and Financial Chronicle*, September 28, 1895
+  (Vol. 61, No. 1579), pp. 535–536, "Syndicate Profits under the
+  Bond Contract" — read directly in the FRASER full text on
+  2026-11-29 (pre-lock red-team verification): gross $4,832,800
+  (hypothetical, at the 112¼ offer price), net $4,344,428 (its
+  own estimate), and the actual 4.925% + 1¾% distribution printed
+  in the same column. Public domain.
+- S11 — Democratic Party platform, 1896 (finance plank) — full
+  text read 2026-11-29 in a contemporary newspaper printing
+  (Daily Capital Journal, September 16, 1896): condemnation of
+  "trafficking with banking syndicates". Public domain.
 
 Research inputs (not evidence):
 - The external research brief (owner's idle external agent,

@@ -131,11 +131,11 @@ result was the 4.925% above.
 
 ## 4. Arithmetic appendix (recomputed, not copied)
 
-- Premium to Treasury: $65,116,244.62 − $62,315,400 = **$2,800,844.62**; price = 104.4953% ✓
+- Premium to Treasury: $65,116,244.62 − $62,315,400 = **$2,800,844.62**; price = 104.4946% ✓ (corrected 2026-11-29: $65,116,244.62 / $62,315,400 = 104.4946%, matching the participation certificate's printed 104.4946; an earlier draft of this line read 104.4953%)
   matches the 104.495 in *United States Bonds and Currency*.
 - Contract interest cost: 4% × $62,315,400 = $2,492,616/yr ≈ $74.78M over 30 years (context for
   Cleveland's substitution saving of $539,159/yr × 30 = $16,174,770 ✓ internally consistent).
-- Book profit check: 4.925% × $31,157,700 = $1,534,516.72 ✓ exactly the p. 24 total.
+- Book profit check: 4.925% × $31,157,700 = $1,534,516.725; the book strikes $1,534,516.72 on p. 24 ✓ (the book's total sits a half-cent below the exact product — noted 2026-11-29; spoken and card figures follow the book).
   Interest check: 1.75% × $31,157,700 = $545,259.75 ✓ exactly the p. 24 total.
 - Hypothetical full-issue resale at 112: $62,315,400 × 1.12 = $69,793,248 → gross spread over
   Treasury receipts $4,677,003. **Illustrative only** — the books show this was not the realised
