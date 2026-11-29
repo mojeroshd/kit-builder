@@ -837,6 +837,18 @@ def _dilate(rect, d):
     return (x - d, y - d, w + 2 * d, h + 2 * d)
 
 
+def _clip_rect(rect, x0, y0, x1, y1):
+    """rect ([x, y, w, h]) intersected with the window
+    (x0, y0)-(x1, y1); None when the intersection is
+    empty. The H16 visible-part clip (Batch 17 FIX-21)."""
+    cx0, cy0 = max(rect[0], x0), max(rect[1], y0)
+    cx1 = min(rect[0] + rect[2], x1)
+    cy1 = min(rect[1] + rect[3], y1)
+    if cx1 - cx0 <= 0 or cy1 - cy0 <= 0:
+        return None
+    return (cx0, cy0, cx1 - cx0, cy1 - cy0)
+
+
 def _disk_hits_rect(cx, cy, r, rect):
     x, y, w, h = rect
     nx = min(max(cx, x), x + w)
@@ -1699,10 +1711,26 @@ def _evaluate_face(face, ci, carrier, chain, spec,
                                 and mvy0 - r <= pt[1]
                                 <= mvy1 + r):
                             continue  # eye not presented
+                        # Batch 17 (FIX-21; H16): the
+                        # disk is judged on its VISIBLE
+                        # part only — the dilated
+                        # occluder is clipped to the
+                        # member's visible rect before
+                        # the hit test, exactly as the
+                        # coverage leg judges the visible
+                        # box. An occluder touching only
+                        # the off-view part of the disk
+                        # covers nothing that is shown
+                        # (B15-E2 dir2 is the pin).
                         if any(_disk_hits_rect(
-                                pt[0], pt[1], r,
-                                _dilate(o, bound))
-                                for o in occ):
+                                pt[0], pt[1], r, clipped)
+                                for clipped in (
+                                    _clip_rect(
+                                        _dilate(o, bound),
+                                        mvx0, mvy0, mvx1,
+                                        mvy1)
+                                    for o in occ)
+                                if clipped is not None):
                             eye_hit = {
                                 "frame": frame,
                                 "eye": lm_idx,
@@ -1716,8 +1744,14 @@ def _evaluate_face(face, ci, carrier, chain, spec,
                              (EYE_BAND_FRac[1]
                               - EYE_BAND_FRac[0])
                              * mbox["h"])
-                    if any(_rects_overlap(
-                            strip, _dilate(o, bound))
+                    # Batch 17 (FIX-21; H16): the strip
+                    # is likewise judged on its visible
+                    # part only.
+                    strip = _clip_rect(strip, mvx0, mvy0,
+                                       mvx1, mvy1)
+                    if strip is not None and any(
+                            _rects_overlap(
+                                strip, _dilate(o, bound))
                             for o in occ):
                         eye_hit = {
                             "frame": frame, "eye": "band",

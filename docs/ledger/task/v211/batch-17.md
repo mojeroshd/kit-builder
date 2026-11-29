@@ -1428,6 +1428,49 @@ per-group commit rule.
 - [ ] B17-8 artifact-deletion BLOCKED asserted as BLOCKED.
 - [ ] All 12 PARTIALs carry a written disposition in this ledger.
 
+### Segment D build notes — pre-declared BEFORE the fixes (2026-11-28)
+
+- FIX-20 mechanism chosen BY MEASUREMENT (scratch encodes,
+  runtime/b17d/scratch/fix20-measure.py + fix20-matrix.py):
+  the recipes' shape (rawvideo -> libx264 default B-frames,
+  -use_editlist 0) starts video at 0.066667 (2-frame reorder
+  delay exposed). -bf 0 starts both streams at 0 but the
+  muxer stretches the first video packet (0.054667 s) by the
+  AAC priming amount — the T-2 grid leg refuses it (frame 1
+  sits 20.6 ms off the first/last grid, bound = period/4)
+  and parity breaks the other way (video duration inflated
+  +0.0213). -bf 1 MEASURES CLEAN on every leg: video start
+  0.033333 vs audio 0.000000 (offset 0.0333 <= 0.050 bound),
+  video duration exact, uniform grid (deviation 0), audio
+  measured = generated + 0.0333. The recipes therefore take
+  -bf 1, and the two recipes that generate their audio
+  (batch13 encode_master, batch14 encode_master_1080)
+  recalibrate the PM-B13-1 constant 0.0667 -> 0.0333 so the
+  MEASURED audio duration stays the planted audio_s
+  (B13-2's 30 ms plant requires it: unrecalibrated it would
+  measure 63 ms short and fail the bound it must pass).
+  batch15's encode_noise_video takes caller-built WAVs (no
+  internal constant); its consumers are re-verified as-is.
+  The GATES do not change.
+- FIX-21 (built): face_overlap._evaluate_face judges each
+  member's eyes on the VISIBLE part only (H16): the dilated
+  occluder is clipped to the member's visible rect before
+  the disk test (_clip_rect), and the eye-band strip is
+  clipped likewise. Acceptance on the build tree: B15-E2
+  both legs PASS (runtime/b17d/fix21-b15e.log, section E
+  8/8); batch17_b 75/75 (runtime/b17d/fix21-b17b.log).
+- B16-Q5 migration (B17-10(b), declared here before the
+  change): the keyword-grep scanner is REPLACED by an
+  import-boundary check + behavioural fixtures in the new
+  suite scripts/test_v211_batch17_d.py; B16-Q5's check
+  keeps its name and subject (no exemption-shaped branch
+  in the gates) and delegates to the new mechanism.
+- The E9/E10 flash re-judgement had NOT landed at Segment
+  D start (the coordinator's run is still on the E9 leg,
+  runtime/b17b/rejudge.log); its slot in the Segment B
+  acceptance note stays PENDING and is flagged in the
+  Segment D report for the coordinator to append.
+
 ### Acceptance (coordinator)
 - [ ] Baseline diff explained line by line (only pre-declared verdict
       changes).
