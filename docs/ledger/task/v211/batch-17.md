@@ -1699,6 +1699,55 @@ anywhere in it).
   landing and draw-window tests (B6-09: a second band
   drawing in 0.3 s FAILs while the first is clean).
 
+### Segment D build results (2026-11-28)
+
+Commits on task/v211-batch17: 1bda8d8 (FIX-21),
+9417c43 (FIX-20), ee697d9 (B17-10), 6c3b813 (boxes).
+Not pushed, not merged — the merge + freeze are the
+coordinator's steps.
+
+- FIX-21: B15-E2 both legs PASS (batch15 section E
+  8/8); batch17_b 75/75 under python3.13. Acceptance
+  as briefed, no fixture change.
+- FIX-20: results table in its own section above.
+  Every predicted mover moved; no other verdict in
+  the four consumer suites changed in either
+  direction.
+- B17-10: new suite test_v211_batch17_d.py 74/74;
+  batch16 ALL PASS with the Q5 delegation (180
+  checks, fresh copy); batch17_a 63/63 and batch13's
+  mapping enumeration clean after the seal:quotes
+  deletion; test_rules_docs 12/12 OK.
+- Baseline diff (whole segment): the only verdict
+  changes vs the Segment C tree are the FIX-20
+  movers and FIX-21's E2, all pre-declared. Every
+  other suite's failure set is name-identical to
+  its baseline: batch12 {B12-3}, batch13 {B13-6,
+  B13-7 x4}, batch14 {B14-B2}, batch15 {B15-A3},
+  batch15_h {H8}, test_episode_state {1 failure +
+  4 errors, byte-identical names vs a pristine
+  41b5b44 worktree}.
+- Fresh-copy end-to-end (git clone of the branch
+  tip into runtime/b17d/fresh-copy, another path):
+  batch9 35/35, batch11 ALL PASS, batch16 ALL PASS,
+  batch17_a 63/63, batch17_b 75/75, batch17_c ALL
+  PASS, batch17_d 74/74, rpnt PASS, rules_docs OK;
+  failure sets as above. Logs:
+  runtime/b17d/freshcopy/.
+- Corpus replay (E1, E3-E10, LAB): the verdict
+  grids on the Segment C tree (41b5b44) and on the
+  Segment D tip are identical, and identical to
+  the standing Nov 27 grid; the per-episode logs
+  are byte-identical. Zero diffs, explained or
+  otherwise. Grids: runtime/b17d/corpus-preD/,
+  corpus-postD/, corpus-pre-nov27/.
+- E9/E10 flash re-judgement: STILL PENDING — the
+  coordinator's run (runtime/b17b/rejudge.log) had
+  not landed at Segment D close; the slot in the
+  Segment B acceptance note stays PENDING for the
+  coordinator to append. Shipped episodes are not
+  re-opened either way.
+
 ### Acceptance (coordinator)
 - [ ] Baseline diff explained line by line (only pre-declared verdict
       changes).
