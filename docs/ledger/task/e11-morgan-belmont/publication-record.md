@@ -26,10 +26,16 @@ record that cannot honestly exist.
   (PLM0mXuLjdWnw) and "Panics & Crashes | Time And Ledger"
   (PLHmbfiC1TpXQ); membership verified by read-back for both.
 - Thumbnail (P4): three pairings in publication-package.md; the owner
-  renders the images (Nano Banana), the coordinator typesets the text
-  and sets the chosen one via thumbnails.set. PENDING his renders.
-- Scheduling (P1): publishAt 16:00 America/New_York on the next slot
-  after the thumbnail is set — target Tuesday 2026-12-01 21:00 UTC.
-  Set via videos.update, then read back. PENDING thumbnail.
+  rendered 12 images (Nano Banana, 2026-11-30 zip); coordinator picked
+  Banker 89d1a9a4 / Ledger 6d858222 / Coins fdc390f3, viewed all 12 —
+  no defects — and typeset the texts (NotoSansDisplay-Black, white with
+  black stroke, 1280×720; runtime/e11/thumbs-final/T1-banker.jpg,
+  T2-ledger.jpg, T3-coins.jpg). Pairing 1 (T1, "HE BOUGHT THE GOLD") set
+  via thumbnails.set; read-back shows the custom maxres thumbnail live.
+  T2/T3 are held for the owner's Studio Test & compare.
+- Scheduling (P1): slot rule checked (no other scheduled videos);
+  publishAt set to Tuesday 2026-12-01 21:00 UTC (16:00 America/New_York)
+  via videos.update; read-back confirms privacyStatus private +
+  publishAt 2026-12-01T21:00:00Z.
 - Owner's manual Studio steps (flagged once, not gating): A/B Test &
-  compare, video location.
+  compare (with T2/T3), video location.
