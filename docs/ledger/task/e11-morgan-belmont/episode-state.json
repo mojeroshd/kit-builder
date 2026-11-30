@@ -25,6 +25,186 @@
       "sealed_on": "2026-11-29T06:27:30+00:00",
       "sha256": "f7ccfaad8c3116468163581ec8f8189c7030091776faac2cb3c78210b43fe693"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "b3a9931b5d584d04642aeb5308ab28b91184a177f45a3a919c6a7dabe1aec22f",
+        "routes": [
+          "gemini-web",
+          "qwen-web"
+        ],
+        "triage_ref": "docs/ledger/task/e11-morgan-belmont/cold-review-triage-samples.md",
+        "triage_sha256": "5acf35096cd64152dbadb5a450b1b1069b53a554520d8f4ceee217ae2bf9f0f7"
+      },
+      "date": "2026-11-29",
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "preflight-record.json",
+        "sha256": "2d80bb9e5d70ba4486193de1657d407010f3f357cf82b01a6836236f9746e54c"
+      },
+      "prev_digest": "5345a9feb7186fcd8036dd67e127a1404c441e6239a7c948b8747dc506cf6198",
+      "recorded_by": "Agent (E11 scene seal)",
+      "seal_diff": {
+        "asset_overrides": [
+          "E11_08"
+        ],
+        "config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e11/docs/exceptions-register.json",
+          "sha256": "51ae66963eb11fd5031efd8c106afd668c0e698fb7e4cf2ea12dc5bede1d3dd0"
+        },
+        "face_status": "ADJUDICATED",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-11-30T00:43:45+00:00",
+      "sha256": "859ab5e94731cce50b281099c6746a44c6cc706f8044f7c24f1f8a956da8fb89",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 18,
+          "results": [
+            {
+              "qid": "Q-E11_11",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_20",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_21",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_22",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_23",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_37",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_41",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_45",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_46",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_48",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_50",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_52",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_53",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_56",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_57",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_58",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_61",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E11_68",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e11-morgan-belmont/stills-pack.json",
+        "pack_sha256": "c2db9f54b62d16aaeabfa87921d44a6f415b0786a960418e90bdc93eb33e55fa",
+        "routes": [
+          "gemini-web",
+          "duck-web"
+        ],
+        "triage_ref": "docs/ledger/task/e11-morgan-belmont/stills-triage.md",
+        "triage_sha256": "763b9a6f4b7203dd70394efa377d521075a5d849caffe28c2f405b218a88e41b"
+      }
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -158,5 +338,5 @@
       "sha256": "bfa70a538887621ab45011550e1f95868564ae39a2d2bcde7869acc656747715"
     }
   },
-  "state_sha256": "0044de5fec626b0cb02ccbace7a285ac67f8a184904f25a4932e98b758e2ed17"
+  "state_sha256": "92f21a8407d758494ae91573e8a9f574f5bf038c282f62e5d4fe106de72eb574"
 }
