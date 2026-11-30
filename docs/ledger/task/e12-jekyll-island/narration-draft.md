@@ -10,6 +10,14 @@ Red-team round 1 (Xingchi Sol): FIX-THEN-LOCK, 20 findings; 16
 accepted and fixed in this draft, 2 rejected with evidence (the
 review packet lacked brief sections 1–3, which carry the full
 Vanderlip passage and the election facts), 2 partially accepted.
+Red-team round 2 (Duck Opus 5.5): FIX-THEN-LOCK, 14 findings; all
+accepted and fixed (ownership→control in the Ledger; the secrecy
+line's false causation; dividend-cap attribution restored; the
+quarter-of-wealth legend re-attributed to Griffin 1994; "quietly"
+and "in both parties" cut; paid-in→subscribed arithmetic; the
+Ledger now names the unknown; Echo's "still runs" cut). Brief
+errata recorded in redteam-adjudication.md (the brief itself is
+hash-bound and is not edited).
 
 ## The Exhibit
 
@@ -17,11 +25,10 @@ In a private railroad car in late November 1910, six men agreed to
 leave their last names behind. A senator, a Treasury official, a
 Morgan partner, a bank president, a Wall Street theorist, and the
 senator's secretary rode south under a duck-hunting story, and for
-about ten days, on an island off Georgia, they wrote the Aldrich
+about ten days, on an island off Georgia, they drafted the Aldrich
 Plan: a complete design for America's money. The document they
-produced still
-exists. This episode reads it the way an auditor reads a ledger:
-who owns it, who governs it, and who gets paid.
+produced still exists. This episode reads it the way an auditor
+reads a ledger: who owns it, who governs it, and who gets paid.
 
 ## The Question
 
@@ -42,8 +49,8 @@ answered to the bond market, not to business. When panic came,
 there was no lender of last resort; reserves sat scattered in
 thousands of banks, pyramided upward to New York, and every autumn
 the harvest drained cash from the cities just when trade needed it
-most. A generation earlier the same drain had emptied the
-Treasury's gold reserve, and the Government had been rescued by a
+most. A generation earlier, the Treasury's gold reserve had
+emptied, and the Government had been rescued by a
 syndicate of the very bankers the public distrusted. The Panic of
 1907 forced Congress to act. The
 Aldrich-Vreeland Act of 1908 created a National Monetary
@@ -60,7 +67,7 @@ outline in January 1911 and revised that October; it is the
 revised plan this episode reads. A single National Reserve Association,
 chartered for fifty years, headquartered in Washington, and made
 the Government's own fiscal agent. Membership had a fixed price:
-a subscribing bank paid in exactly twenty per cent of its own capital, about
+a subscribing bank subscribed exactly twenty per cent of its own capital, about
 three hundred million dollars across the system, half paid in
 cash, half callable; the revision also admitted state banks and
 trust companies, on conditions. Shares could be owned by no one but a
@@ -97,9 +104,9 @@ was selected by the President, but only from a list the board
 itself submitted, and the board could remove him, by a two-thirds
 vote, for cause. Frank
 Vanderlip, who was in the room, later explained why the room had
-to stay secret: that bill would have no chance whatever of
-passage by Congress if the public learned who had written it. He
-was right about the secrecy. He was also right about the bill.
+to stay secret. Exposure would be fatal, he wrote: that bill
+would have no chance whatever of passage by Congress. The secret
+held. The bill died anyway.
 
 ## The Break
 
@@ -112,7 +119,7 @@ in the precise way legislatures kill things. The Senate committee
 considered the bill and never reported it. The House never took
 it up. The institution had been named, carefully, an Association,
 not a bank; its enemies called it a central bank anyway, and the
-progressives in both parties attacked it as one. In 1912 the Democratic platform, shaped by William
+progressives attacked it as one. In 1912 the Democratic platform, shaped by William
 Jennings Bryan, wrote the verdict into the party's creed: We
 oppose the so-called Aldrich bill or the establishment of a
 central bank. Woodrow Wilson won, the Democrats took both houses,
@@ -120,7 +127,7 @@ and the Aldrich Plan was dead. Not defeated in a vote. Never
 allowed one. But the need that had filled the private car had not
 died with it, and neither had the drafting. In 1913, Senator
 Robert Owen and Congressman Carter Glass built the government's
-answer, and the expert they consulted, quietly and directly, was
+answer, and an expert they consulted directly was
 Paul Warburg, the theorist from the island. The machine would get
 its second drafting, this time in the open, and this time the
 fight over the keys would decide it.
@@ -134,7 +141,8 @@ could earn: a dividend of four per cent, cumulative, rising by a
 fixed formula to a ceiling of five, after which every further
 dollar of earnings would have flowed, in the end, entirely to the Government
 of the United States. The banks' profit would have been real, and it would have been
-capped; the cap was honest, and it was also the price of the
+capped. Its defenders could call the cap a public safeguard; its
+critics could answer that the cap was the price of the
 control, because the same document that capped the dividend
 handed the banks the board. Who bore the cost if the machine
 failed? The local associations guaranteed the paper, and their
@@ -143,12 +151,17 @@ surplus. The notes in the public's hands were redeemable in lawful
 money at the Association's offices and receivable for the
 Government's dues, but the debtor on them was the Association,
 not the nation; behind them stood a first lien on the
-Association's assets, and nothing else. That is the ledger of the plan that died. Now the
+Association's assets, and no promise of the United States at all.
+And one line of this ledger stays blank: what the Commission
+itself spent of the public's money. The Act appropriated a sum
+sufficient, and no total we could open records it. That figure
+stays unknown. That is the ledger of the plan that died. Now the
 ledger of the law that replaced it. In December 1913 the Federal
 Reserve Act kept the machine, pooled reserves, rediscounting, an
 elastic currency, and rewrote the control. Twelve regional Reserve
 Banks instead of one association. Banks subscribed six per cent
-of their capital and surplus, not twenty. The dividend rose to
+of their capital and surplus, where the plan had demanded twenty
+per cent of capital alone. The dividend rose to
 six per cent, cumulative, but after it was paid and the surplus
 filled, all remaining earnings went to the United States as a
 franchise tax. Above the banks sat a Federal Reserve Board of
@@ -160,12 +173,12 @@ association would have held fifty against everything at once.
 And the notes, the clearest
 line in either document, changed their debtor: Federal Reserve
 notes were made obligations of the United States, issued only
-through the Board's own agents. The popular version of Jekyll
-Island says the six men represented a quarter of the wealth of
-the world. No document supports that figure; it is newspaper
-arithmetic grown into legend, and this film marks it as such.
+through the Board's own agents. A popular book of the nineteen
+nineties says the men on that trip represented a quarter of the
+wealth of the world. No document supports that figure; it is a
+legend grown in print, and this film marks it as such.
 What the documents do support is narrower, and stranger: much of
-the machine was adopted; its ownership, its legal shape, and the
+the machine was adopted; its control, its legal shape, and the
 name on its notes were refused.
 
 ## The Echo
@@ -179,7 +192,9 @@ the six had become seven in some accounts, a man who was never on
 the island had been put on the train, and the plan had become,
 in legend, the thing itself, the Federal Reserve, created whole
 in a duck blind. The documents say otherwise, and the documents
-are still there to be read. Much of the machine the six men drafted still runs, under keys they were not allowed to hold. But taking
+are still there to be read. Much of the machine the six men
+drafted was built within three years, under keys they were not
+allowed to hold. But taking
 the keys settled nothing for long. Twenty years after Wilson
 signed the Act, the government that had insisted the money
 answer to the public would order the public to hand over its
