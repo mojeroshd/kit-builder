@@ -66,7 +66,10 @@ The design the six settled on the island was published as an
 outline in January 1911 and revised that October; it is the
 revised plan this episode reads. A single National Reserve Association,
 chartered for fifty years, headquartered in Washington, and made
-the Government's own fiscal agent. Membership had a fixed price:
+the Government's own fiscal agent. The Government and the member
+banks would be its only depositors; every dollar of Government
+receipts would be deposited with it, every disbursement made
+through it, and it would pay no interest on any of it. Membership had a fixed price:
 a subscribing bank subscribed exactly twenty per cent of its own capital, about
 three hundred million dollars across the system, half paid in
 cash, half callable; the revision also admitted state banks and
@@ -76,14 +79,15 @@ a branch, stood under the Association; beneath them, local groups
 of banks guaranteed the longer paper their members brought in,
 and shared any loss in proportion to their capital and surplus. The
 Association would rediscount only paper arising out of real
-commerce, never paper for carrying stocks or bonds, and its
+commerce, never paper for carrying stocks or bonds: twenty-eight
+days at most on a bank's own endorsement, four months when the
+local association guaranteed it. And its
 discount rate would be one rate, uniform throughout the United
-States. Its notes, replacing the old bond-secured currency, had
-to be covered at least one-third by gold or lawful money, the
-rest by commercial paper or obligations of the United States; against all its demand liabilities it
-had to hold a reserve of fifty per cent, and a graduated tax,
-rising one and a half per cent a year for every two and a half per cent
-of shortfall, or fraction of it, punished any dip below it. Counting the old
+States. Its notes, replacing the old bond-secured currency, would
+be issued as the Association offered for one year to buy up, at
+not less than par and accrued
+interest, the two per cent bonds that secured the old notes, and
+took over their redemption. Those notes had to be covered at least one-third by gold or lawful money. The rest was commercial paper or obligations of the United States. Against all its demand liabilities, the Association had to hold a reserve of fifty per cent. A graduated tax punished any dip below it: one and a half per cent a year for every two and a half per cent of shortfall, or fraction of it. Counting the old
 national-bank notes still outstanding, circulation beyond nine hundred
 million dollars not covered by lawful money paid a further tax of
 one and a half per cent a year, rising to five per cent beyond
@@ -134,49 +138,44 @@ fight over the keys would decide it.
 
 ## The Ledger
 
-Now settle the account, as the document itself writes it. Who
+Now settle the account. Who
 paid? The member banks would have paid in their subscriptions,
 half in cash, and stood behind the rest. In return the plan capped what they
-could earn: a dividend of four per cent, cumulative, rising by a
-fixed formula to a ceiling of five, after which every further
-dollar of earnings would have flowed, in the end, entirely to the Government
-of the United States. The banks' profit would have been real, and it would have been
-capped. Its defenders could call the cap a public safeguard; its
+could earn: a dividend of four per cent, cumulative, rising by
+formula to a ceiling of five, after which every further
+dollar of earnings would have flowed entirely to the Government
+of the United States. The banks' profit would have been real, and capped. Its defenders could call the cap a public safeguard; its
 critics could answer that the cap was the price of the
 control, because the same document that capped the dividend
 handed the banks the board. Who bore the cost if the machine
 failed? The local associations guaranteed the paper, and their
 member banks shared the losses in proportion to capital and
 surplus. The notes in the public's hands were redeemable in lawful
-money at the Association's offices and receivable for the
-Government's dues, but the debtor on them was the Association,
+money and receivable for the Government's dues, but the debtor
+was the Association,
 not the nation; behind them stood a first lien on the
 Association's assets, and no promise of the United States at all.
 And one line of this ledger stays blank: what the Commission
-itself spent of the public's money. The Act appropriated a sum
-sufficient, and no total we could open records it. That figure
+spent. No total we could open
+records it. That figure
 stays unknown. That is the ledger of the plan that died. Now the
 ledger of the law that replaced it. In December 1913 the Federal
-Reserve Act kept the machine, pooled reserves, rediscounting, an
-elastic currency, and rewrote the control. Twelve regional Reserve
+Reserve Act kept the machine and rewrote the control. Twelve regional Reserve
 Banks instead of one association. Banks subscribed six per cent
-of their capital and surplus, where the plan had demanded twenty
+of their capital and surplus, where the plan demanded twenty
 per cent of capital alone. The dividend rose to
 six per cent, cumulative, but after it was paid and the surplus
 filled, all remaining earnings went to the United States as a
-franchise tax. Above the banks sat a Federal Reserve Board of
-seven, five of them appointed by the President, barred from
-holding bank stock or bank office. The new system even kept its
-reserves differently: thirty-five per cent against deposits,
-forty per cent in gold against the notes, where Aldrich's single
+franchise tax. Above them sat a Federal Reserve Board of
+seven, five appointed by the President, barred from
+holding bank stock or bank office. Its reserves differed too: thirty-five per cent against deposits,
+forty per cent in gold against the notes, where the single
 association would have held fifty against everything at once.
-And the notes, the clearest
-line in either document, changed their debtor: Federal Reserve
+And the notes changed their debtor: Federal Reserve
 notes were made obligations of the United States, issued only
 through the Board's own agents. A popular book of the nineteen
 nineties says the men on that trip represented a quarter of the
-wealth of the world. No document supports that figure; it is a
-legend grown in print, and this film marks it as such.
+wealth of the world. No document supports that figure.
 What the documents do support is narrower, and stranger: much of
 the machine was adopted; its control, its legal shape, and the
 name on its notes were refused.

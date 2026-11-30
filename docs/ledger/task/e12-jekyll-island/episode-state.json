@@ -25,6 +25,65 @@
       "sealed_on": "2026-11-30T21:42:19+00:00",
       "sha256": "b00c81fcdef00e1c57513693cb4a2c9ec9f9506341a7800330d86672cb229734"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-30",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "72ebdb28d832f57c09559dfeb7ac987359014768252ebf487f677758ba47a425"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "45778070ac2ca26e020b4a4193ab65c84f592821acba0ca43d44ef4345143969"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "e6b96bb45a85182e1ff6721adabd34be9f14673874dd05526d07e766f0d3502e"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "6c147c372e9fb9029d587876cbf99dd9eefff6d88370ba6055405c5df79974ec"
+          }
+        },
+        "reviewer": "Independent reviewer X1 story-craft sheet (x1-review.md, LOCK WITH FIXES) with both fixes re-checked PASS (x1-recheck.md), plus pre-lock red-team, two rounds — Xingchi Sol (20 findings) and Duck Opus 5.5 (14 findings), all accepted findings fixed and re-traced; adjudication in redteam-adjudication.md, 2026-11-30"
+      },
+      "prev_digest": "3295aab914749ef0c73c6d6f342bf1c90c88b4d9e4d80ccad96911d41e7faf13",
+      "recorded_by": "Agent (E12 text lock) — council-reviewed under owner delegation; X1 sheet LOCK WITH FIXES, both fixes applied and re-checked PASS (x1-recheck.md)",
+      "sealed_on": "2026-11-30T22:02:50+00:00",
+      "sha256": "b75b741de6ffa782d058803b0dab0a01fd332273416d4b81906de0fabc37fca0"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [
@@ -52,5 +111,5 @@
       "sha256": "a35ebb8adaffee1d75eb273361e1ce8523cc1257cc7b30dadafcb0456a475b71"
     }
   },
-  "state_sha256": "bbd95ef2f2132f7a8a2bbc79f04137bc08a766cc2eb85bea843c1c26be5b9aa0"
+  "state_sha256": "9bce53dfed065fb20c563648bf024c6eb68d3e4590ccf127776d345774279647"
 }
