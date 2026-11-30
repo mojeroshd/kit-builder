@@ -296,8 +296,8 @@
      "out": 7.76
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
+     "x": 0.26,
+     "y": 0.17
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -857,8 +857,14 @@
     },
     "kicker": "BEHIND EVERY PAPER DOLLAR",
     "focal": {
-     "x": 0.5,
+     "x": 0.55,
      "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.03,
+     "txFrom": 0,
+     "txTo": 0
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -889,7 +895,7 @@
     },
     "focal": {
      "x": 0.52,
-     "y": 0.35
+     "y": 0.38
     }
    },
    "asset_id": "photo-cleveland",
@@ -1039,7 +1045,7 @@
        "at": 8.76
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 10.02
     },
     "focal": {
@@ -1477,6 +1483,12 @@
      "x": 0.5,
      "y": 0.4
     },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.01,
+     "txFrom": 0,
+     "txTo": 0
+    },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-ar1895-redemption-crop",
@@ -1754,9 +1766,9 @@
      "y": 0.4
     }
    },
-   "asset_id": "photo-treasury-bldg-crop",
+   "asset_id": "photo-treasury-stereo-crop",
    "asset": {
-    "file": "photo-treasury-bldg-crop.jpg"
+    "file": "photo-treasury-stereo-crop.jpg"
    },
    "credit": "Library of Congress \u00b7 No known restrictions"
   },
@@ -1875,14 +1887,15 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.35
-    }
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "photo-cleveland-alt",
+   "asset_id": "doc-ar1895-p75",
    "asset": {
-    "file": "photo-cleveland-alt.jpg"
+    "file": "doc-ar1895-p75.png"
    },
-   "credit": "Library of Congress \u00b7 No known restrictions"
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
    "shot_id": "E11_25",
@@ -1990,15 +2003,16 @@
      "out": 6.28
     },
     "focal": {
-     "x": 0.52,
-     "y": 0.35
-    }
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "photo-cleveland-crop",
+   "asset_id": "doc-ar1895-p72",
    "asset": {
-    "file": "photo-cleveland-crop.jpg"
+    "file": "doc-ar1895-p72.png"
    },
-   "credit": "Library of Congress \u00b7 No known restrictions"
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
    "shot_id": "E11_26",
@@ -2275,13 +2289,13 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.1
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-tribune-1-crop",
+   "asset_id": "doc-tribune-2-ws",
    "asset": {
-    "file": "doc-tribune-1-crop.jpg"
+    "file": "doc-tribune-2-ws.jpg"
    },
    "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
   },
@@ -2847,19 +2861,15 @@
   {
    "shot_id": "E11_34",
    "start": 254.518,
-   "end": 265.678,
-   "duration_s": 11.16,
+   "end": 260.178,
+   "duration_s": 5.66,
    "narration": {
-    "cue_ids": [
-     "E11_045",
-     "E11_046",
-     "E11_047"
-    ]
+    "cue_id": "E11_045"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold. The silver purchases were stopped in 1893. The notes already issued were not.",
+     "text": "And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold.",
      "words": [
       {
        "text": "And",
@@ -2912,76 +2922,109 @@
       {
        "text": "gold.",
        "at": 4.4
-      },
-      {
-       "text": "The",
-       "at": 5.66
-      },
-      {
-       "text": "silver",
-       "at": 5.82
-      },
-      {
-       "text": "purchases",
-       "at": 6.04
-      },
-      {
-       "text": "were",
-       "at": 6.4
-      },
-      {
-       "text": "stopped",
-       "at": 6.64
-      },
-      {
-       "text": "in",
-       "at": 6.98
-      },
-      {
-       "text": "1893.",
-       "at": 7.12
-      },
-      {
-       "text": "The",
-       "at": 8.5
-      },
-      {
-       "text": "notes",
-       "at": 8.6
-      },
-      {
-       "text": "already",
-       "at": 8.8
-      },
-      {
-       "text": "issued",
-       "at": 9.1
-      },
-      {
-       "text": "were",
-       "at": 9.54
-      },
-      {
-       "text": "not.",
-       "at": 9.84
       }
      ],
      "zone": "center",
-     "out": 11.16
+     "out": 5.66
     },
     "focal": {
      "x": 0.5,
-     "y": 0.35
-    }
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "photo-stewart-crop",
+   "asset_id": "doc-ar1895-p74",
    "asset": {
-    "file": "photo-stewart-crop.jpg"
+    "file": "doc-ar1895-p74.png"
    },
-   "credit": "Library of Congress \u00b7 No known restrictions"
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
    "shot_id": "E11_35",
+   "start": 260.178,
+   "end": 265.678,
+   "duration_s": 5.5,
+   "narration": {
+    "cue_ids": [
+     "E11_046",
+     "E11_047"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The silver purchases were stopped in 1893. The notes already issued were not.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "silver",
+       "at": 0.16
+      },
+      {
+       "text": "purchases",
+       "at": 0.38
+      },
+      {
+       "text": "were",
+       "at": 0.74
+      },
+      {
+       "text": "stopped",
+       "at": 0.98
+      },
+      {
+       "text": "in",
+       "at": 1.32
+      },
+      {
+       "text": "1893.",
+       "at": 1.46
+      },
+      {
+       "text": "The",
+       "at": 2.84
+      },
+      {
+       "text": "notes",
+       "at": 2.94
+      },
+      {
+       "text": "already",
+       "at": 3.14
+      },
+      {
+       "text": "issued",
+       "at": 3.44
+      },
+      {
+       "text": "were",
+       "at": 3.88
+      },
+      {
+       "text": "not.",
+       "at": 4.18
+      }
+     ],
+     "zone": "center",
+     "out": 5.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-p67",
+   "asset": {
+    "file": "doc-ar1895-p67.png"
+   },
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E11_36",
    "start": 265.678,
    "end": 270.598,
    "duration_s": 4.92,
@@ -3057,6 +3100,12 @@
      "x": 0.5,
      "y": 0.4
     },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.03,
+     "txFrom": 0,
+     "txTo": 0
+    },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-ar1895-text-crop",
@@ -3066,7 +3115,7 @@
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_36",
+   "shot_id": "E11_37",
    "start": 270.598,
    "end": 280.658,
    "duration_s": 10.06,
@@ -3114,7 +3163,7 @@
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_37",
+   "shot_id": "E11_38",
    "start": 280.658,
    "end": 287.9384,
    "duration_s": 7.28,
@@ -3148,7 +3197,7 @@
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_38",
+   "shot_id": "E11_39",
    "start": 287.9384,
    "end": 293.3584,
    "duration_s": 5.42,
@@ -3178,7 +3227,7 @@
    "credit": "Wikimedia Commons \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_39",
+   "shot_id": "E11_40",
    "start": 293.3584,
    "end": 297.698,
    "duration_s": 4.34,
@@ -3208,7 +3257,7 @@
    "credit": "Library of Congress \u00b7 No known restrictions"
   },
   {
-   "shot_id": "E11_40",
+   "shot_id": "E11_41",
    "start": 297.698,
    "end": 304.211,
    "duration_s": 6.513,
@@ -3254,7 +3303,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_41",
+   "shot_id": "E11_42",
    "start": 304.211,
    "end": 311.631,
    "duration_s": 7.42,
@@ -3280,7 +3329,7 @@
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_42",
+   "shot_id": "E11_43",
    "start": 311.631,
    "end": 319.131,
    "duration_s": 7.5,
@@ -3289,7 +3338,7 @@
    },
    "template": "DocPage",
    "props": {
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "caption": {
      "text": "THE FIFTH CLAUSE \u00b7 THE INFLUENCE PROMISE",
      "reveal": [
@@ -3304,7 +3353,7 @@
      "x1": 0.8334,
      "y1": 0.8334
     },
-    "docAspect": 2.9223,
+    "docAspect": 2.3421,
     "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
    },
    "asset_id": "doc-contract-2-fifth",
@@ -3314,7 +3363,7 @@
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_43",
+   "shot_id": "E11_44",
    "start": 319.131,
    "end": 328.471,
    "duration_s": 9.34,
@@ -3458,7 +3507,7 @@
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_44",
+   "shot_id": "E11_45",
    "start": 328.471,
    "end": 336.811,
    "duration_s": 8.34,
@@ -3503,7 +3552,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_45",
+   "shot_id": "E11_46",
    "start": 336.811,
    "end": 345.491,
    "duration_s": 8.68,
@@ -3549,7 +3598,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_46",
+   "shot_id": "E11_47",
    "start": 345.491,
    "end": 355.731,
    "duration_s": 10.24,
@@ -3705,7 +3754,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_47",
+   "shot_id": "E11_48",
    "start": 355.731,
    "end": 371.251,
    "duration_s": 15.52,
@@ -3754,7 +3803,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_48",
+   "shot_id": "E11_49",
    "start": 371.251,
    "end": 375.088,
    "duration_s": 3.837,
@@ -3780,7 +3829,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_49",
+   "shot_id": "E11_50",
    "start": 375.088,
    "end": 384.288,
    "duration_s": 9.2,
@@ -3829,7 +3878,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_50",
+   "shot_id": "E11_51",
    "start": 384.288,
    "end": 390.948,
    "duration_s": 6.66,
@@ -3930,7 +3979,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_51",
+   "shot_id": "E11_52",
    "start": 390.948,
    "end": 402.928,
    "duration_s": 11.98,
@@ -3976,7 +4025,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_52",
+   "shot_id": "E11_53",
    "start": 402.928,
    "end": 409.448,
    "duration_s": 6.52,
@@ -4022,7 +4071,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_53",
+   "shot_id": "E11_54",
    "start": 409.448,
    "end": 418.648,
    "duration_s": 9.2,
@@ -4151,7 +4200,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_54",
+   "shot_id": "E11_55",
    "start": 418.648,
    "end": 426.348,
    "duration_s": 7.7,
@@ -4252,7 +4301,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_55",
+   "shot_id": "E11_56",
    "start": 426.348,
    "end": 438.488,
    "duration_s": 12.14,
@@ -4298,7 +4347,7 @@
    "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_56",
+   "shot_id": "E11_57",
    "start": 438.488,
    "end": 448.706,
    "duration_s": 10.218,
@@ -4343,7 +4392,7 @@
    }
   },
   {
-   "shot_id": "E11_57",
+   "shot_id": "E11_58",
    "start": 448.706,
    "end": 459.806,
    "duration_s": 11.1,
@@ -4392,7 +4441,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_58",
+   "shot_id": "E11_59",
    "start": 459.806,
    "end": 471.546,
    "duration_s": 11.74,
@@ -4534,18 +4583,18 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.68
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-ar1895-text2",
+   "asset_id": "doc-ar1895-p27",
    "asset": {
-    "file": "doc-ar1895-text2.png"
+    "file": "doc-ar1895-p27.png"
    },
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_59",
+   "shot_id": "E11_60",
    "start": 471.546,
    "end": 481.126,
    "duration_s": 9.58,
@@ -4684,7 +4733,7 @@
    "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
   },
   {
-   "shot_id": "E11_60",
+   "shot_id": "E11_61",
    "start": 481.126,
    "end": 490.166,
    "duration_s": 9.04,
@@ -4730,7 +4779,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_61",
+   "shot_id": "E11_62",
    "start": 490.166,
    "end": 496.066,
    "duration_s": 5.9,
@@ -4823,7 +4872,7 @@
    "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_62",
+   "shot_id": "E11_63",
    "start": 496.066,
    "end": 501.5856,
    "duration_s": 5.52,
@@ -4916,7 +4965,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_63",
+   "shot_id": "E11_64",
    "start": 501.5856,
    "end": 510.246,
    "duration_s": 8.66,
@@ -5045,7 +5094,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_64",
+   "shot_id": "E11_65",
    "start": 510.246,
    "end": 521.243,
    "duration_s": 10.997,
@@ -5204,7 +5253,7 @@
    "credit": "Library of Congress \u00b7 No known restrictions"
   },
   {
-   "shot_id": "E11_65",
+   "shot_id": "E11_66",
    "start": 521.243,
    "end": 523.123,
    "duration_s": 1.88,
@@ -5226,7 +5275,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_66",
+   "shot_id": "E11_67",
    "start": 523.123,
    "end": 537.703,
    "duration_s": 14.58,
@@ -5386,22 +5435,28 @@
        "at": 13.42
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 14.58
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.35
+     "x": 0.47,
+     "y": 0.28
+    },
+    "camera": {
+     "scaleFrom": 1.02,
+     "scaleTo": 1.08,
+     "txFrom": 0,
+     "txTo": 0
     }
    },
-   "asset_id": "photo-carlisle",
+   "asset_id": "photo-carlisle-crop",
    "asset": {
-    "file": "photo-carlisle.jpg"
+    "file": "photo-carlisle-crop.jpg"
    },
    "credit": "Bureau of Engraving and Printing \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_67",
+   "shot_id": "E11_68",
    "start": 537.703,
    "end": 547.683,
    "duration_s": 9.98,
@@ -5447,7 +5502,7 @@
    "credit": "U.S. Treasury Annual Report 1896 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_68",
+   "shot_id": "E11_69",
    "start": 547.683,
    "end": 557.903,
    "duration_s": 10.22,
@@ -5583,7 +5638,7 @@
    "credit": "Library of Congress \u00b7 No known restrictions"
   },
   {
-   "shot_id": "E11_69",
+   "shot_id": "E11_70",
    "start": 557.903,
    "end": 562.083,
    "duration_s": 4.18,
@@ -5613,7 +5668,7 @@
    "credit": "Library of Congress \u00b7 No known restrictions"
   },
   {
-   "shot_id": "E11_70",
+   "shot_id": "E11_71",
    "start": 562.083,
    "end": 564.683,
    "duration_s": 2.6,
@@ -5669,7 +5724,7 @@
    "credit": "Library of Congress \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_71",
+   "shot_id": "E11_72",
    "start": 564.683,
    "end": 572.803,
    "duration_s": 8.12,
@@ -5770,7 +5825,7 @@
    "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain"
   },
   {
-   "shot_id": "E11_72",
+   "shot_id": "E11_73",
    "start": 572.803,
    "end": 578.9428,
    "duration_s": 6.14,
@@ -5863,7 +5918,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_73",
+   "shot_id": "E11_74",
    "start": 578.9428,
    "end": 588.663,
    "duration_s": 9.72,
@@ -5972,7 +6027,7 @@
        "at": 8.16
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "out": 9.72
     },
     "focal": {
@@ -5988,7 +6043,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_74",
+   "shot_id": "E11_75",
    "start": 588.663,
    "end": 592.36,
    "duration_s": 3.697,
@@ -6052,7 +6107,7 @@
    "credit": "Morgan Library \u00b7 ARC 108"
   },
   {
-   "shot_id": "E11_75",
+   "shot_id": "E11_76",
    "start": 592.36,
    "end": 598.86,
    "duration_s": 6.5,

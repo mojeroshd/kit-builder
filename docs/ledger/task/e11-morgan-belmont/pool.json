@@ -314,7 +314,7 @@
    "file": "doc-contract-2-fifth.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of the contract's second page as printed in House Report 53-1824: the tail of the Fourth clause above, then the complete Fifth clause \u2014 the firms 'will exert all financial influence and will make all legitimate efforts to protect the Treasury of the United States against the withdrawals of gold' \u2014 with the witness line and the signature block below.",
+   "identity_as_read": "Crop of the contract's second page as printed in House Report 53-1824: the complete Fifth clause \u2014 the firms 'will exert all financial influence and will make all legitimate efforts to protect the Treasury of the United States against the withdrawals of gold' \u2014 with the witness line and the signature block below.",
    "narration_line": "The firms also promised to exert all the financial influence they properly could against further withdrawals: best efforts, not a guarantee.",
    "credit": "House Report 53-1824, 53rd Congress \u00b7 Public domain",
    "content_class": "document",
@@ -344,7 +344,7 @@
    "file": "doc-ar1895-gold-crop.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of the gold statement table (Annual Report 1895, p. 290): the yearly rows of total gold, gold certificates and net gold in the Treasury, 1879\u20131895.",
+   "identity_as_read": "Crop of the gold statement table (Annual Report 1895, p. 290), with the table's title: the yearly rows of total gold, gold certificates and net gold in the Treasury, 1879\u20131895.",
    "narration_line": "Behind those claims stood the reserve: one hundred million dollars in gold that the Treasury had long maintained.",
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
    "content_class": "document",
@@ -384,7 +384,7 @@
    "file": "doc-ar1895-redemption-crop.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of Table No. 25 (Annual Report 1895): the fiscal-1895 block of Treasury notes of 1890 issued, redeemed and outstanding, by denomination.",
+   "identity_as_read": "Crop of Table No. 25 (Annual Report 1895): the fiscal-1894 and fiscal-1895 blocks of Treasury notes of 1890 \u2014 denomination, issued during the year, total issued, redeemed during the year and total redeemed.",
    "narration_line": "The cycle had a name: the endless chain.",
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
    "content_class": "document",
@@ -420,11 +420,11 @@
    "content_class": "document",
    "license": "Public domain"
   },
-  "doc-ar1895-text2": {
-   "file": "doc-ar1895-text2.png",
+  "doc-ar1895-p27": {
+   "file": "doc-ar1895-p27.png",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "A narrative page of the Treasury Annual Report 1895 (the report's page 63): the Secretary's discussion including the 3 per cent gold bond question.",
+   "identity_as_read": "Printed page XXVII of the Treasury Annual Report 1895 (the Secretary's narrative, 'Loans and Currency'): the bond issues of 1894\u201395 \u2014 the $50,000,000 of 5 per cent bonds dated February 1, 1894, and the 4 per cent bonds dated February 1, 1895, $62,315,400, issued and delivered under the contract executed February 8, 1895 in payment for 3,500,000 ounces of gold coin.",
    "narration_line": "Cleveland reckoned the gold bonds Congress refused would have saved about five hundred thirty-nine thousand dollars a year \u2014 about sixteen million, one hundred seventy-five thousand dollars over the bonds' life.",
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
    "content_class": "document",
@@ -436,6 +436,46 @@
    "audit_verdict": "PASS",
    "identity_as_read": "A narrative page of the Treasury Annual Report 1895 (the report's page 70): the Secretary's account of the contract \u2014 3,500,000 ounces of standard gold coin at $17.80441 per ounce.",
    "narration_line": "A bond sale could refill the pile, but it retired none of the claims on it.",
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1895-p75": {
+   "file": "doc-ar1895-p75.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page LXXV of the Treasury Annual Report 1895 (the Secretary's essay on the condition of the Treasury and the currency): the two classes of notes presented for redemption have amounted to more than $375,000,000, and the great withdrawals of gold \u2014 $33,420,727 in the last seven months of 1892 and $58,746,008 in the nine months before March 1, 1893.",
+   "narration_line": "On January 28, Cleveland told Congress that more than one hundred seventy-two million dollars in gold had been drawn out over the preceding year.",
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1895-p72": {
+   "file": "doc-ar1895-p72.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page LXXII of the Treasury Annual Report 1895 (the Secretary's essay): the United States notes and Treasury notes should be retired from circulation at the earliest practicable day; bonds of more than $257,000,000 sold to redeem the notes and more than $407,000,000 redeemed in gold, yet the notes still outstanding.",
+   "narration_line": "That day he asked Congress for authority to sell bonds payable in gold, and to retire the notes that kept coming back.",
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1895-p74": {
+   "file": "doc-ar1895-p74.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page LXXIV of the Treasury Annual Report 1895 (the Secretary's essay): silver could not be raised to a parity with gold at the established ratio; $423,289,309 of full legal-tender silver coined and $155,931,002 of notes issued for the purchase of silver bullion; the fear of the free and unlimited coinage of silver.",
+   "narration_line": "And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold.",
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1895-p67": {
+   "file": "doc-ar1895-p67.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page LXVII of the Treasury Annual Report 1895 (the Secretary's essay): the acts forbidding the retirement of the notes \u2014 they shall not be retired, canceled or destroyed, but reissued and paid out again and kept in circulation \u2014 Secretary Sherman's 1877 discussion, and the rule that the Treasury notes of the silver-purchasing act must be reissued when redeemed in gold.",
+   "narration_line": "The silver purchases were stopped in 1893. The notes already issued were not.",
    "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
    "content_class": "document",
    "license": "Public domain"
@@ -500,11 +540,11 @@
    "content_class": "document",
    "license": "Public domain"
   },
-  "doc-tribune-1-crop": {
-   "file": "doc-tribune-1-crop.jpg",
+  "doc-tribune-2-ws": {
+   "file": "doc-tribune-2-ws.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of the Tribune's front page (February 9, 1895): the headline block 'A Bond Issue Announced \u2014 To Be Made In Ten Days \u2014 The President Informs Congress Of His Intentions' and the head of the article.",
+   "identity_as_read": "Crop of the Tribune's page 2 (February 9, 1895): the column headed 'The Feeling In Wall Street \u2014 A Hard Bargain Driven By The Bankers \u2014 With A Helpless Government' and its article on the Morgan-Belmont syndicate's bargain with the Administration, under the page's running head.",
    "narration_line": "Fear did the rest: any holder who doubted the government could keep paying gold had every reason to take his gold now.",
    "credit": "New-York Daily Tribune, February 9, 1895 \u00b7 Public domain",
    "content_class": "document",
@@ -544,38 +584,6 @@
     "x1": 0.7692,
     "y0": 0.2044,
     "y1": 0.5862
-   }
-  },
-  "photo-cleveland-alt": {
-   "file": "photo-cleveland-alt.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Grover Cleveland, head-and-shoulders portrait photograph, facing right, dated 1892 (Library of Congress item 96522562).",
-   "narration_line": "On January 28, Cleveland told Congress that more than one hundred seventy-two million dollars in gold had been drawn out over the preceding year.",
-   "credit": "Library of Congress \u00b7 No known restrictions",
-   "content_class": "photograph",
-   "license": "No known restrictions",
-   "face": {
-    "x0": 0.3158,
-    "x1": 0.7344,
-    "y0": 0.1547,
-    "y1": 0.6003
-   }
-  },
-  "photo-cleveland-crop": {
-   "file": "photo-cleveland-crop.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Tight crop of the Cleveland portrait (LOC 14458474): the President's head and shoulders, facing right.",
-   "narration_line": "That day he asked Congress for authority to sell bonds payable in gold, and to retire the notes that kept coming back.",
-   "credit": "Library of Congress \u00b7 No known restrictions",
-   "content_class": "photograph",
-   "license": "No known restrictions",
-   "face": {
-    "x0": 0.4837,
-    "x1": 0.7584,
-    "y0": 0.2676,
-    "y1": 0.5807
    }
   },
   "photo-belmont": {
@@ -636,22 +644,6 @@
     "y1": 0.565
    }
   },
-  "photo-stewart-crop": {
-   "file": "photo-stewart-crop.jpg",
-   "verdict": "PASS",
-   "audit_verdict": "PASS",
-   "identity_as_read": "Tight crop of the C. M. Bell studio portrait of Senator William M. Stewart: his head and shoulders and long white beard.",
-   "narration_line": "And Stewart's remedy was the opposite of Cleveland's: more silver, not defended gold. The silver purchases were stopped in 1893. The notes already issued were not.",
-   "credit": "Library of Congress \u00b7 No known restrictions",
-   "content_class": "photograph",
-   "license": "No known restrictions",
-   "face": {
-    "x0": 0.5017,
-    "x1": 0.6656,
-    "y0": 0.306,
-    "y1": 0.5468
-   }
-  },
   "photo-sherman": {
    "file": "photo-sherman.jpg",
    "verdict": "PASS",
@@ -700,11 +692,11 @@
     "y1": 0.2973
    }
   },
-  "photo-carlisle": {
-   "file": "photo-carlisle.jpg",
+  "photo-carlisle-crop": {
+   "file": "photo-carlisle-crop.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "John G. Carlisle, engraved portrait by the Bureau of Engraving and Printing: head and shoulders in an oval vignette.",
+   "identity_as_read": "Crop of the Bureau of Engraving and Printing engraved portrait of John G. Carlisle: head and shoulders in an oval vignette, the head in the upper centre of the frame.",
    "narration_line": "The verdict the evidence supports: the contract worked, and it did not cure. The gold came; the reserve recovered; the endless chain was left exactly as it was, and by December the pile was leaking again.",
    "credit": "Bureau of Engraving and Printing \u00b7 Public domain",
    "content_class": "photograph",
@@ -712,8 +704,8 @@
    "face": {
     "x0": 0.3476,
     "x1": 0.587,
-    "y0": 0.2847,
-    "y1": 0.5391
+    "y0": 0.0655,
+    "y1": 0.5198
    }
   },
   "photo-poster": {
@@ -799,11 +791,11 @@
    "content_class": "photograph",
    "license": "No known restrictions"
   },
-  "photo-treasury-bldg-crop": {
-   "file": "photo-treasury-bldg-crop.jpg",
+  "photo-treasury-stereo-crop": {
+   "file": "photo-treasury-stereo-crop.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Crop of the 1896 stereograph view of the U.S. Treasury Building, Washington: the building's colonnaded front.",
+   "identity_as_read": "The U.S. Treasury Building, Washington, from the street corner \u2014 the left view of the A. S. Campbell stereograph card (Library of Congress item 2017647130), cropped from the stereo card at pool build: the colonnaded front seen along the street, with horse-drawn carriages in the foreground.",
    "narration_line": "In January 1895, forty-five million, one hundred thousand dollars followed.",
    "credit": "Library of Congress \u00b7 No known restrictions",
    "content_class": "photograph",
