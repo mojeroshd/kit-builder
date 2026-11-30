@@ -2568,6 +2568,23 @@ E9 (runtime/e9/full/e9-full-v2.mp4): FLASH PASS,
 PASS, 16,873 frames, 20 flashes. Both counts are
 identical to Batch 14's recorded evidence.
 
+CORRECTION (2026-11-30, red-team finding F-1 + شورا
+decision): both PASS verdicts above are UNVERIFIED.
+The frozen flash checker is proven blind to
+phase-offset strobing (a 5 Hz two-band strobe passes
+with 0 transitions when one band lags 1 frame; the
+coordinator reproduced this by execution). These
+verdicts stand in the record as UNVERIFIED until the
+E9/E10 re-judgement with the coordinator's
+independent scan (flash_scan.py, sha256
+f89affb1c1195360a2ebbb2b4b74aca3cc3c4635c59951392334dc7671887438)
+lands in the Batch 17 Segment B acceptance note.
+شورا (6 voices, 2026-11-30) decided B with a
+tripwire: no freeze exception unless the
+re-judgement shows the pattern in a shipped
+episode; if it does, the reset fix + standing test
+follow at once under the freeze rule's own terms.
+
 ### 7.5 End-to-end CLI runs (one per touched tool)
 
 - render_chunks.py: the B15 A1 repro driver run
