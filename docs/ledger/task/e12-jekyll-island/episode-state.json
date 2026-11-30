@@ -109,7 +109,54 @@
       "recorded_by": "coordinator",
       "sealed_on": "2026-11-30T21:42:10+00:00",
       "sha256": "a35ebb8adaffee1d75eb273361e1ce8523cc1257cc7b30dadafcb0456a475b71"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "/home/hatch/workspace/studio-work/kit-wt-e12/docs/ledger/task/e12-jekyll-island/narration-alignment.json",
+          "sha256": "21d80189b8ff6a4caa5d9b758e2628d9acf9e3ae13164724a5d27c5d45b61930"
+        },
+        "repair_log": "voice.md",
+        "repair_requests": 0,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "/home/hatch/workspace/studio-work/kit-wt-e12/docs/ledger/task/e12-jekyll-island/tts-journal.jsonl",
+          "sha256": "7d9d2e1c7ffc9a97594fb7a57adccb933de687fb2a58bd6ec01574a728a951c2"
+        }
+      },
+      "date": "2026-11-30",
+      "prev_digest": "30cfaec805ab0f459deddbed659a879955b6fd97efd06101ebde2d9099ee451d",
+      "recorded_by": "Agent (E12 voice) — single-take rule; take main accepted, zero repairs; ASR deviations adjudicated by independent clip passes (voice.md)",
+      "sealed_on": "2026-11-30T22:15:32+00:00",
+      "sha256": "c68ed0f9487ae3bd6a6acdce0a9aebee8622b9e4693408495bb6b55c783af6db"
     }
   },
-  "state_sha256": "9bce53dfed065fb20c563648bf024c6eb68d3e4590ccf127776d345774279647"
+  "state_sha256": "261170712ce66ca606a1880b131c1711a7a1c0ec21dbf3e75b2c3de9f0d015a8"
 }
