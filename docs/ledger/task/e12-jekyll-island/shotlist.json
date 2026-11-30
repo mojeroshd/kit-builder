@@ -1,0 +1,2925 @@
+{
+ "episode": "e12-jekyll-island",
+ "fps": 30,
+ "master_sha256": "cec1fc4e6c8fc1a96ea72a6a9d4dfc403da9a2043346ab665cee4f5638561269",
+ "shots": [
+  {
+   "shot_id": "E12_01",
+   "start": 0.0,
+   "end": 6.72,
+   "duration_s": 6.72,
+   "narration": {
+    "cue_id": "E12_001"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-railcar",
+   "asset": {
+    "file": "photo-railcar.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E12_02",
+   "start": 6.72,
+   "end": 25.18,
+   "duration_s": 18.46,
+   "narration": {
+    "cue_id": "E12_002"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.3,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-jekyll-club",
+   "asset": {
+    "file": "photo-jekyll-club.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_03",
+   "start": 25.18,
+   "end": 27.72,
+   "duration_s": 2.54,
+   "narration": {
+    "cue_id": "E12_003"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.5889,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-title",
+   "asset": {
+    "file": "doc-plan-title.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_04",
+   "start": 27.72,
+   "end": 34.96,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_id": "E12_004"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This episode reads it the way an auditor reads a ledger: who owns it, who governs it, and who gets paid.",
+     "words": [
+      {
+       "text": "This",
+       "at": 0.0
+      },
+      {
+       "text": "episode",
+       "at": 0.14
+      },
+      {
+       "text": "reads",
+       "at": 0.54
+      },
+      {
+       "text": "it",
+       "at": 0.92
+      },
+      {
+       "text": "the",
+       "at": 1.08
+      },
+      {
+       "text": "way",
+       "at": 1.26
+      },
+      {
+       "text": "an",
+       "at": 1.38
+      },
+      {
+       "text": "auditor",
+       "at": 1.5
+      },
+      {
+       "text": "reads",
+       "at": 1.84
+      },
+      {
+       "text": "a",
+       "at": 2.24
+      },
+      {
+       "text": "ledger:",
+       "at": 2.48
+      },
+      {
+       "text": "who",
+       "at": 3.28
+      },
+      {
+       "text": "owns",
+       "at": 3.36
+      },
+      {
+       "text": "it,",
+       "at": 3.64
+      },
+      {
+       "text": "who",
+       "at": 4.18
+      },
+      {
+       "text": "governs",
+       "at": 4.3
+      },
+      {
+       "text": "it,",
+       "at": 4.7
+      },
+      {
+       "text": "and",
+       "at": 4.88
+      },
+      {
+       "text": "who",
+       "at": 5.6
+      },
+      {
+       "text": "gets",
+       "at": 5.7
+      },
+      {
+       "text": "paid.",
+       "at": 5.86
+      }
+     ],
+     "zone": "center",
+     "out": 7.24
+    },
+    "focal": {
+     "x": 0.3,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-ledger-page",
+   "asset": {
+    "file": "photo-ledger-page.jpg"
+   },
+   "credit": "Ohio History Connection via DPLA \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_05",
+   "start": 34.96,
+   "end": 44.56,
+   "duration_s": 9.6,
+   "narration": {
+    "cue_id": "E12_005"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.55,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-ny-1907",
+   "asset": {
+    "file": "photo-ny-1907.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E12_06",
+   "start": 44.56,
+   "end": 49.32,
+   "duration_s": 4.76,
+   "narration": {
+    "cue_id": "E12_006"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.42,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-first-bank-portico",
+   "asset": {
+    "file": "photo-first-bank-portico.jpg"
+   },
+   "credit": "Historic American Buildings Survey \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_07",
+   "start": 49.32,
+   "end": 52.26,
+   "duration_s": 2.94,
+   "narration": {
+    "cue_id": "E12_007"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.47,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-subtreasury",
+   "asset": {
+    "file": "photo-subtreasury.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_08",
+   "start": 52.26,
+   "end": 55.7,
+   "duration_s": 3.44,
+   "narration": {
+    "cue_id": "E12_008"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.45,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-subtreasury-crop",
+   "asset": {
+    "file": "photo-subtreasury-crop.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_09",
+   "start": 55.7,
+   "end": 59.9,
+   "duration_s": 4.2,
+   "narration": {
+    "cue_id": "E12_009"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.35,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-jekyll-night",
+   "asset": {
+    "file": "photo-jekyll-night.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_10",
+   "start": 59.9,
+   "end": 65.64,
+   "duration_s": 5.74,
+   "narration": {
+    "cue_id": "E12_010"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-bank-bldg",
+   "asset": {
+    "file": "photo-bank-bldg.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_11",
+   "start": 65.64,
+   "end": 74.014,
+   "duration_s": 8.374,
+   "narration": {
+    "cue_id": "E12_011"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "National banks issued notes only against government bonds deposited in Washington, so the supply of money answered to the bond market, not to business.",
+     "words": [
+      {
+       "text": "National",
+       "at": 0.0
+      },
+      {
+       "text": "banks",
+       "at": 0.34
+      },
+      {
+       "text": "issued",
+       "at": 0.62
+      },
+      {
+       "text": "notes",
+       "at": 0.98
+      },
+      {
+       "text": "only",
+       "at": 1.26
+      },
+      {
+       "text": "against",
+       "at": 1.7
+      },
+      {
+       "text": "government",
+       "at": 2.06
+      },
+      {
+       "text": "bonds",
+       "at": 2.4
+      },
+      {
+       "text": "deposited",
+       "at": 2.8
+      },
+      {
+       "text": "in",
+       "at": 3.28
+      },
+      {
+       "text": "Washington,",
+       "at": 3.5
+      },
+      {
+       "text": "so",
+       "at": 4.48
+      },
+      {
+       "text": "the",
+       "at": 4.56
+      },
+      {
+       "text": "supply",
+       "at": 4.7
+      },
+      {
+       "text": "of",
+       "at": 5.02
+      },
+      {
+       "text": "money",
+       "at": 5.16
+      },
+      {
+       "text": "answered",
+       "at": 5.46
+      },
+      {
+       "text": "to",
+       "at": 5.64
+      },
+      {
+       "text": "the",
+       "at": 6.02
+      },
+      {
+       "text": "bond",
+       "at": 6.14
+      },
+      {
+       "text": "market,",
+       "at": 6.32
+      },
+      {
+       "text": "not",
+       "at": 6.915
+      },
+      {
+       "text": "to",
+       "at": 7.034
+      },
+      {
+       "text": "business.",
+       "at": 7.174
+      }
+     ],
+     "zone": "center",
+     "out": 8.374
+    },
+    "focal": {
+     "x": 0.2,
+     "y": 0.21
+    }
+   },
+   "asset_id": "photo-natbank-note",
+   "asset": {
+    "file": "photo-natbank-note.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E12_12",
+   "start": 74.014,
+   "end": 86.874,
+   "duration_s": 12.86,
+   "narration": {
+    "cue_id": "E12_012"
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "map-reserve-pyramid",
+   "asset": {
+    "file": "map-reserve-pyramid.jpg"
+   },
+   "credit": "US War Department (1910) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_13",
+   "start": 86.874,
+   "end": 94.894,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_id": "E12_013"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.45,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-gold-vault",
+   "asset": {
+    "file": "photo-gold-vault.jpg"
+   },
+   "credit": "National Archives \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_14",
+   "start": 94.894,
+   "end": 98.414,
+   "duration_s": 3.52,
+   "narration": {
+    "cue_id": "E12_014"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "ALDRICH-VREELAND ACT \u00b7 1908",
+     "reveal": [
+      0.97,
+      1.77
+     ],
+     "out": 3.52
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6641,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-av-act",
+   "asset": {
+    "file": "doc-av-act.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 546"
+  },
+  {
+   "shot_id": "E12_15",
+   "start": 98.414,
+   "end": 109.294,
+   "duration_s": 10.88,
+   "narration": {
+    "cue_id": "E12_015"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "NELSON W. ALDRICH",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 10.88,
+     "subline": "CHAIRMAN \u00b7 NATIONAL MONETARY COMMISSION"
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-aldrich",
+   "asset": {
+    "file": "photo-aldrich.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_16",
+   "start": 109.294,
+   "end": 113.774,
+   "duration_s": 4.48,
+   "narration": {
+    "cue_id": "E12_016"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "A SUM SUFFICIENT \u00b7 \u00a716",
+     "reveal": [
+      1.53,
+      2.33
+     ],
+     "out": 4.48
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6667,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-av-sum",
+   "asset": {
+    "file": "doc-av-sum.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 552"
+  },
+  {
+   "shot_id": "E12_17",
+   "start": 113.774,
+   "end": 120.394,
+   "duration_s": 6.62,
+   "narration": {
+    "cue_ids": [
+     "E12_017",
+     "E12_018"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-newspapers",
+   "asset": {
+    "file": "photo-newspapers.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E12_18",
+   "start": 120.394,
+   "end": 125.7945,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_id": "E12_019"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "THE OUTLINE \u00b7 JANUARY 1911",
+     "reveal": [
+      2.45,
+      3.25
+     ],
+     "out": 5.4
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.5873,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-jan",
+   "asset": {
+    "file": "doc-plan-jan.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_19",
+   "start": 125.7945,
+   "end": 130.294,
+   "duration_s": 4.5,
+   "narration": {
+    "cue_id": "E12_019"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE REVISION \u00b7 OCTOBER 1911",
+     "reveal": [
+      1.55,
+      2.35
+     ],
+     "out": 4.5
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6163,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-outline2",
+   "asset": {
+    "file": "doc-plan-outline2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_20",
+   "start": 130.294,
+   "end": 139.094,
+   "duration_s": 8.8,
+   "narration": {
+    "cue_id": "E12_020"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "RESERVE ASSOCIATION OF AMERICA",
+     "reveal": [
+      6.25,
+      7.05
+     ],
+     "out": 8.8
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.5631,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-outline",
+   "asset": {
+    "file": "doc-plan-outline.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_21",
+   "start": 139.094,
+   "end": 149.829,
+   "duration_s": 10.735,
+   "narration": {
+    "cue_id": "E12_021"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6171,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-deposits",
+   "asset": {
+    "file": "doc-plan-deposits.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_22",
+   "start": 149.829,
+   "end": 160.3889,
+   "duration_s": 10.56,
+   "narration": {
+    "cue_id": "E12_022"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "CAPITAL AND MEMBERSHIP",
+     "reveal": [
+      8.41,
+      9.21
+     ],
+     "out": 10.56
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-capital",
+   "asset": {
+    "file": "doc-plan-capital.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_23",
+   "start": 160.3889,
+   "end": 164.569,
+   "duration_s": 4.18,
+   "narration": {
+    "cue_id": "E12_022"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-membership",
+   "asset": {
+    "file": "doc-plan-membership.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_24",
+   "start": 164.569,
+   "end": 168.689,
+   "duration_s": 4.12,
+   "narration": {
+    "cue_id": "E12_023"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.617,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-shares",
+   "asset": {
+    "file": "doc-plan-shares.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_25",
+   "start": 168.689,
+   "end": 180.129,
+   "duration_s": 11.44,
+   "narration": {
+    "cue_id": "E12_024"
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "map-districts",
+   "asset": {
+    "file": "map-districts.jpg"
+   },
+   "credit": "Rand McNally (1920) \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_26",
+   "start": 180.129,
+   "end": 191.689,
+   "duration_s": 11.56,
+   "narration": {
+    "cue_id": "E12_025"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-rediscount",
+   "asset": {
+    "file": "doc-plan-rediscount.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_27",
+   "start": 191.689,
+   "end": 196.789,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E12_026"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6163,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-rate",
+   "asset": {
+    "file": "doc-plan-rate.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_28",
+   "start": 196.789,
+   "end": 209.229,
+   "duration_s": 12.44,
+   "narration": {
+    "cue_id": "E12_027"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-notes",
+   "asset": {
+    "file": "doc-plan-notes.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_29",
+   "start": 209.229,
+   "end": 217.029,
+   "duration_s": 7.8,
+   "narration": {
+    "cue_ids": [
+     "E12_028",
+     "E12_029"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.617,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-cover",
+   "asset": {
+    "file": "doc-plan-cover.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_30",
+   "start": 217.029,
+   "end": 221.703,
+   "duration_s": 4.674,
+   "narration": {
+    "cue_id": "E12_030"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-reserve",
+   "asset": {
+    "file": "doc-plan-reserve.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_31",
+   "start": 221.703,
+   "end": 230.103,
+   "duration_s": 8.4,
+   "narration": {
+    "cue_id": "E12_031"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 1.0632,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-reserve-tax",
+   "asset": {
+    "file": "doc-plan-reserve-tax.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_32",
+   "start": 230.103,
+   "end": 244.883,
+   "duration_s": 14.78,
+   "narration": {
+    "cue_id": "E12_032"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "UP TO $900M",
+       "value": 0,
+       "valueText": "0%"
+      },
+      {
+       "label": "$900M \u2013 $1.2B",
+       "value": 1.5,
+       "valueText": "1.5%"
+      },
+      {
+       "label": "BEYOND $1.2B",
+       "value": 5,
+       "valueText": "5%"
+      }
+     ],
+     "reveal": [
+      0.4,
+      10.346
+     ],
+     "out": 14.78
+    },
+    "source": "THE ALDRICH PLAN \u00b7 \u00a769",
+    "title": {
+     "text": "THE NOTE TAX",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 14.78
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-cover-tax",
+   "asset": {
+    "file": "doc-plan-cover-tax.png"
+   }
+  },
+  {
+   "shot_id": "E12_33",
+   "start": 244.883,
+   "end": 248.843,
+   "duration_s": 3.96,
+   "narration": {
+    "cue_id": "E12_033"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-jekyll-day",
+   "asset": {
+    "file": "photo-jekyll-day.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_34",
+   "start": 248.843,
+   "end": 251.683,
+   "duration_s": 2.84,
+   "narration": {
+    "cue_id": "E12_034"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.53,
+     "y": 0.38
+    }
+   },
+   "asset_id": "photo-capitol-night",
+   "asset": {
+    "file": "photo-capitol-night.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_35",
+   "start": 251.683,
+   "end": 255.603,
+   "duration_s": 3.92,
+   "narration": {
+    "cue_id": "E12_035"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "45",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.9,
+       "value": 45
+      }
+     ],
+     "out": 3.92
+    },
+    "label": {
+     "text": "DIRECTORS OF THE ASSOCIATION",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 3.92
+    },
+    "kicker": "THE BOARD",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-board",
+   "asset": {
+    "file": "doc-plan-board.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_36",
+   "start": 255.603,
+   "end": 261.783,
+   "duration_s": 6.18,
+   "narration": {
+    "cue_id": "E12_036"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Six sat ex officio, and of those, only three were officers of the United States.",
+     "words": [
+      {
+       "text": "Six",
+       "at": 0.0
+      },
+      {
+       "text": "sat",
+       "at": 0.28
+      },
+      {
+       "text": "ex",
+       "at": 0.8
+      },
+      {
+       "text": "officio,",
+       "at": 1.16
+      },
+      {
+       "text": "and",
+       "at": 2.02
+      },
+      {
+       "text": "of",
+       "at": 2.12
+      },
+      {
+       "text": "those,",
+       "at": 2.2
+      },
+      {
+       "text": "only",
+       "at": 2.84
+      },
+      {
+       "text": "three",
+       "at": 2.98
+      },
+      {
+       "text": "were",
+       "at": 3.36
+      },
+      {
+       "text": "officers",
+       "at": 3.56
+      },
+      {
+       "text": "of",
+       "at": 3.94
+      },
+      {
+       "text": "the",
+       "at": 4.32
+      },
+      {
+       "text": "United",
+       "at": 4.44
+      },
+      {
+       "text": "States.",
+       "at": 4.72
+      }
+     ],
+     "zone": "center",
+     "out": 6.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-governor",
+   "asset": {
+    "file": "doc-plan-governor.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_37",
+   "start": 261.783,
+   "end": 264.483,
+   "duration_s": 2.7,
+   "narration": {
+    "cue_id": "E12_037"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "BRANCH BOARDS",
+     "reveal": [
+      0.55,
+      1.35
+     ],
+     "out": 2.7
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.0277,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-archive-branch",
+   "asset": {
+    "file": "doc-plan-archive-branch.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_38",
+   "start": 264.483,
+   "end": 270.623,
+   "duration_s": 6.14,
+   "narration": {
+    "cue_id": "E12_038"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.1865,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-archive-vote",
+   "asset": {
+    "file": "doc-plan-archive-vote.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_39",
+   "start": 270.623,
+   "end": 280.003,
+   "duration_s": 9.38,
+   "narration": {
+    "cue_id": "E12_039"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Twelve more were chosen by those twenty-seven, to speak for industry, commerce, and agriculture; they could not be bank officers, but the bankers' directors picked them.",
+     "groups": [
+      {
+       "text": "Twelve more were chosen by those twenty-seven,",
+       "at": 0.0
+      },
+      {
+       "text": "to speak for industry, commerce, and agriculture;",
+       "at": 2.5
+      },
+      {
+       "text": "they could not be bank officers, but the bankers' directors picked them.",
+       "at": 5.54
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 9.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-archive",
+   "asset": {
+    "file": "doc-plan-archive.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_40",
+   "start": 280.003,
+   "end": 290.123,
+   "duration_s": 10.12,
+   "narration": {
+    "cue_id": "E12_040"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 1.1642,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-governor-exec",
+   "asset": {
+    "file": "doc-plan-governor-exec.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_41",
+   "start": 290.123,
+   "end": 295.518,
+   "duration_s": 5.395,
+   "narration": {
+    "cue_id": "E12_041"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "FRANK A. VANDERLIP",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 5.395,
+     "subline": "PRESIDENT \u00b7 NATIONAL CITY BANK"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    }
+   },
+   "asset_id": "photo-vanderlip",
+   "asset": {
+    "file": "photo-vanderlip.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_42",
+   "start": 295.518,
+   "end": 302.158,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_id": "E12_042"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "that bill would have no chance whatever of passage by Congress",
+     "reveal": [
+      0.81,
+      2.01
+     ],
+     "out": 6.64
+    },
+    "attribution": {
+     "text": "FRANK A. VANDERLIP \u00b7 WRITING IN 1935",
+     "reveal": [
+      3.41,
+      4.01
+     ],
+     "out": 6.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-vanderlip-crop",
+   "asset": {
+    "file": "photo-vanderlip-crop.jpg"
+   },
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_43",
+   "start": 302.158,
+   "end": 306.098,
+   "duration_s": 3.94,
+   "narration": {
+    "cue_ids": [
+     "E12_043",
+     "E12_044"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-jekyll-ferry",
+   "asset": {
+    "file": "photo-jekyll-ferry.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_44",
+   "start": 306.098,
+   "end": 312.918,
+   "duration_s": 6.82,
+   "narration": {
+    "cue_id": "E12_045"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.49,
+     "y": 0.42
+    }
+   },
+   "asset_id": "photo-capitol-band",
+   "asset": {
+    "file": "photo-capitol-band.jpg"
+   },
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_45",
+   "start": 312.918,
+   "end": 323.298,
+   "duration_s": 10.38,
+   "narration": {
+    "cue_id": "E12_046"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "NATIONAL MONETARY COMMISSION",
+     "reveal": [
+      8.23,
+      9.03
+     ],
+     "out": 10.38
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.5835,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-jan2",
+   "asset": {
+    "file": "doc-plan-jan2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_46",
+   "start": 323.298,
+   "end": 333.418,
+   "duration_s": 10.12,
+   "narration": {
+    "cue_ids": [
+     "E12_047",
+     "E12_048",
+     "E12_049"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.35,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-senate",
+   "asset": {
+    "file": "photo-senate.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_47",
+   "start": 333.418,
+   "end": 343.438,
+   "duration_s": 10.02,
+   "narration": {
+    "cue_id": "E12_050"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE NATIONAL RESERVE ASSOCIATION",
+     "reveal": [
+      7.47,
+      8.27
+     ],
+     "out": 10.02
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.5426,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-capital-head",
+   "asset": {
+    "file": "doc-plan-capital-head.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_48",
+   "start": 343.438,
+   "end": 355.238,
+   "duration_s": 11.8,
+   "narration": {
+    "cue_id": "E12_051"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "DEMOCRATIC PLATFORM \u00b7 1912",
+     "reveal": [
+      9.25,
+      10.05
+     ],
+     "out": 11.8
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6243,
+    "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
+   },
+   "asset_id": "doc-platform-1912",
+   "asset": {
+    "file": "doc-platform-1912.jpg"
+   },
+   "credit": "Official Proceedings \u00b7 Democratic National Convention, 1912"
+  },
+  {
+   "shot_id": "E12_49",
+   "start": 355.238,
+   "end": 361.138,
+   "duration_s": 5.9,
+   "narration": {
+    "cue_id": "E12_052"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "WOODROW WILSON",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 5.9,
+     "subline": "PRESIDENT OF THE UNITED STATES"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.32
+    }
+   },
+   "asset_id": "photo-wilson",
+   "asset": {
+    "file": "photo-wilson.jpg"
+   },
+   "credit": "Pach Brothers (1912) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_50",
+   "start": 361.138,
+   "end": 363.918,
+   "duration_s": 2.78,
+   "narration": {
+    "cue_ids": [
+     "E12_053",
+     "E12_054"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6168,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-final",
+   "asset": {
+    "file": "doc-plan-final.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_51",
+   "start": 363.918,
+   "end": 369.359,
+   "duration_s": 5.441,
+   "narration": {
+    "cue_id": "E12_055"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-jekyll-porch",
+   "asset": {
+    "file": "photo-jekyll-porch.jpg"
+   },
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_52",
+   "start": 369.359,
+   "end": 375.8394,
+   "duration_s": 6.48,
+   "narration": {
+    "cue_id": "E12_056"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "ROBERT L. OWEN",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 6.48,
+     "subline": "SENATOR FROM OKLAHOMA"
+    },
+    "focal": {
+     "x": 0.42,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-owen",
+   "asset": {
+    "file": "photo-owen.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_53",
+   "start": 375.8394,
+   "end": 380.739,
+   "duration_s": 4.9,
+   "narration": {
+    "cue_id": "E12_056"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "PAUL M. WARBURG",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 4.9,
+     "subline": "THE THEORIST FROM THE ISLAND"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.3
+    }
+   },
+   "asset_id": "photo-warburg",
+   "asset": {
+    "file": "photo-warburg.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_54",
+   "start": 380.739,
+   "end": 387.699,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E12_057"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "CARTER GLASS",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 6.96,
+     "subline": "CONGRESSMAN FROM VIRGINIA"
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.42
+    }
+   },
+   "asset_id": "photo-glass-trim",
+   "asset": {
+    "file": "photo-glass-trim.jpg"
+   },
+   "credit": "National Photo Company \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_55",
+   "start": 387.699,
+   "end": 392.339,
+   "duration_s": 4.64,
+   "narration": {
+    "cue_ids": [
+     "E12_058",
+     "E12_059"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now settle the account. Who paid?",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "settle",
+       "at": 1.6
+      },
+      {
+       "text": "the",
+       "at": 1.88
+      },
+      {
+       "text": "account.",
+       "at": 2.02
+      },
+      {
+       "text": "Who",
+       "at": 3.1
+      },
+      {
+       "text": "paid?",
+       "at": 3.18
+      }
+     ],
+     "zone": "center",
+     "out": 4.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-ledger",
+   "asset": {
+    "file": "doc-plan-ledger.png"
+   },
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)"
+  },
+  {
+   "shot_id": "E12_56",
+   "start": 392.339,
+   "end": 397.219,
+   "duration_s": 4.88,
+   "narration": {
+    "cue_id": "E12_060"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The member banks would have paid in their subscriptions, half in cash, and stood behind the rest.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "member",
+       "at": 0.06
+      },
+      {
+       "text": "banks",
+       "at": 0.32
+      },
+      {
+       "text": "would",
+       "at": 0.52
+      },
+      {
+       "text": "have",
+       "at": 0.76
+      },
+      {
+       "text": "paid",
+       "at": 0.86
+      },
+      {
+       "text": "in",
+       "at": 1.1
+      },
+      {
+       "text": "their",
+       "at": 1.32
+      },
+      {
+       "text": "subscriptions,",
+       "at": 1.46
+      },
+      {
+       "text": "half",
+       "at": 2.4
+      },
+      {
+       "text": "in",
+       "at": 2.58
+      },
+      {
+       "text": "cash,",
+       "at": 2.66
+      },
+      {
+       "text": "and",
+       "at": 3.06
+      },
+      {
+       "text": "stood",
+       "at": 3.22
+      },
+      {
+       "text": "behind",
+       "at": 3.48
+      },
+      {
+       "text": "the",
+       "at": 3.76
+      },
+      {
+       "text": "rest.",
+       "at": 3.94
+      }
+     ],
+     "zone": "center",
+     "out": 4.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-ledger-crop",
+   "asset": {
+    "file": "doc-plan-ledger-crop.png"
+   },
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)"
+  },
+  {
+   "shot_id": "E12_57",
+   "start": 397.219,
+   "end": 412.839,
+   "duration_s": 15.62,
+   "narration": {
+    "cue_ids": [
+     "E12_061",
+     "E12_062"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "5%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.02,
+       "value": 4
+      },
+      {
+       "at": 6.88,
+       "value": 5
+      }
+     ],
+     "out": 15.62
+    },
+    "label": {
+     "text": "THE DIVIDEND CAP",
+     "reveal": [
+      3.02,
+      3.7199999999999998
+     ],
+     "out": 15.62
+    },
+    "kicker": "AFTER THE CAP \u2014 EVERY DOLLAR TO THE GOVERNMENT",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-dividend",
+   "asset": {
+    "file": "doc-plan-dividend.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_58",
+   "start": 412.839,
+   "end": 423.419,
+   "duration_s": 10.58,
+   "narration": {
+    "cue_id": "E12_063"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-capitol-1913-crop",
+   "asset": {
+    "file": "photo-capitol-1913-crop.jpg"
+   },
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_59",
+   "start": 423.419,
+   "end": 432.339,
+   "duration_s": 8.92,
+   "narration": {
+    "cue_ids": [
+     "E12_064",
+     "E12_065"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who bore the cost if the machine failed? The local associations guaranteed the paper, and their member banks shared the losses in proportion to capital and surplus.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "bore",
+       "at": 0.1
+      },
+      {
+       "text": "the",
+       "at": 0.24
+      },
+      {
+       "text": "cost",
+       "at": 0.4
+      },
+      {
+       "text": "if",
+       "at": 0.68
+      },
+      {
+       "text": "the",
+       "at": 0.82
+      },
+      {
+       "text": "machine",
+       "at": 0.96
+      },
+      {
+       "text": "failed?",
+       "at": 1.16
+      },
+      {
+       "text": "The",
+       "at": 2.46
+      },
+      {
+       "text": "local",
+       "at": 2.56
+      },
+      {
+       "text": "associations",
+       "at": 2.9
+      },
+      {
+       "text": "guaranteed",
+       "at": 3.56
+      },
+      {
+       "text": "the",
+       "at": 3.98
+      },
+      {
+       "text": "paper,",
+       "at": 4.16
+      },
+      {
+       "text": "and",
+       "at": 4.84
+      },
+      {
+       "text": "their",
+       "at": 4.96
+      },
+      {
+       "text": "member",
+       "at": 5.06
+      },
+      {
+       "text": "banks",
+       "at": 5.32
+      },
+      {
+       "text": "shared",
+       "at": 5.52
+      },
+      {
+       "text": "the",
+       "at": 5.8
+      },
+      {
+       "text": "losses",
+       "at": 5.96
+      },
+      {
+       "text": "in",
+       "at": 6.24
+      },
+      {
+       "text": "proportion",
+       "at": 6.42
+      },
+      {
+       "text": "to",
+       "at": 6.78
+      },
+      {
+       "text": "capital",
+       "at": 7.04
+      },
+      {
+       "text": "and",
+       "at": 7.44
+      },
+      {
+       "text": "surplus.",
+       "at": 7.7
+      }
+     ],
+     "zone": "center",
+     "out": 8.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-ledger-crop2",
+   "asset": {
+    "file": "doc-plan-ledger-crop2.png"
+   },
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)"
+  },
+  {
+   "shot_id": "E12_60",
+   "start": 432.339,
+   "end": 446.881,
+   "duration_s": 14.542,
+   "narration": {
+    "cue_id": "E12_066"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6163,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-notes2",
+   "asset": {
+    "file": "doc-plan-notes2.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_61",
+   "start": 446.881,
+   "end": 457.961,
+   "duration_s": 11.08,
+   "narration": {
+    "cue_ids": [
+     "E12_067",
+     "E12_068",
+     "E12_069",
+     "E12_070"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And one line of this ledger stays blank: what the Commission spent. No total we could open records it. That figure stays unknown. That is the ledger of the plan that died.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "one",
+       "at": 0.14
+      },
+      {
+       "text": "line",
+       "at": 0.38
+      },
+      {
+       "text": "of",
+       "at": 0.68
+      },
+      {
+       "text": "this",
+       "at": 0.84
+      },
+      {
+       "text": "ledger",
+       "at": 1.02
+      },
+      {
+       "text": "stays",
+       "at": 1.28
+      },
+      {
+       "text": "blank:",
+       "at": 1.56
+      },
+      {
+       "text": "what",
+       "at": 2.56
+      },
+      {
+       "text": "the",
+       "at": 2.66
+      },
+      {
+       "text": "Commission",
+       "at": 2.82
+      },
+      {
+       "text": "spent.",
+       "at": 3.06
+      },
+      {
+       "text": "No",
+       "at": 4.3
+      },
+      {
+       "text": "total",
+       "at": 4.4
+      },
+      {
+       "text": "we",
+       "at": 4.76
+      },
+      {
+       "text": "could",
+       "at": 4.92
+      },
+      {
+       "text": "open",
+       "at": 5.04
+      },
+      {
+       "text": "records",
+       "at": 5.32
+      },
+      {
+       "text": "it.",
+       "at": 5.81
+      },
+      {
+       "text": "That",
+       "at": 6.3
+      },
+      {
+       "text": "figure",
+       "at": 6.42
+      },
+      {
+       "text": "stays",
+       "at": 6.68
+      },
+      {
+       "text": "unknown.",
+       "at": 7.0
+      },
+      {
+       "text": "That",
+       "at": 8.46
+      },
+      {
+       "text": "is",
+       "at": 8.6
+      },
+      {
+       "text": "the",
+       "at": 8.88
+      },
+      {
+       "text": "ledger",
+       "at": 9.04
+      },
+      {
+       "text": "of",
+       "at": 9.26
+      },
+      {
+       "text": "the",
+       "at": 9.42
+      },
+      {
+       "text": "plan",
+       "at": 9.56
+      },
+      {
+       "text": "that",
+       "at": 9.78
+      },
+      {
+       "text": "died.",
+       "at": 9.94
+      }
+     ],
+     "zone": "center",
+     "out": 11.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-ledger-crop3",
+   "asset": {
+    "file": "doc-plan-ledger-crop3.png"
+   },
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)"
+  },
+  {
+   "shot_id": "E12_62",
+   "start": 457.961,
+   "end": 460.721,
+   "duration_s": 2.76,
+   "narration": {
+    "cue_id": "E12_071"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.48,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-eccles",
+   "asset": {
+    "file": "photo-eccles.jpg"
+   },
+   "credit": "US Government photograph (1937) \u00b7 Public domain"
+  },
+  {
+   "shot_id": "E12_63",
+   "start": 460.721,
+   "end": 465.961,
+   "duration_s": 5.24,
+   "narration": {
+    "cue_id": "E12_072"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.62,
+     "y": 0.43
+    }
+   },
+   "asset_id": "photo-fed-signing",
+   "asset": {
+    "file": "photo-fed-signing.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_64",
+   "start": 465.961,
+   "end": 469.081,
+   "duration_s": 3.12,
+   "narration": {
+    "cue_id": "E12_073"
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "map-fed-districts",
+   "asset": {
+    "file": "map-fed-districts.jpg"
+   },
+   "credit": "Reserve Bank Organization Committee (1914)"
+  },
+  {
+   "shot_id": "E12_65",
+   "start": 469.081,
+   "end": 475.581,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_id": "E12_074"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "THE PLAN",
+       "value": 20,
+       "valueText": "20%"
+      },
+      {
+       "label": "THE ACT",
+       "value": 6,
+       "valueText": "6%"
+      }
+     ],
+     "reveal": [
+      0.4,
+      4.55
+     ],
+     "out": 6.5
+    },
+    "source": "ALDRICH PLAN \u00a72 \u00b7 FEDERAL RESERVE ACT \u00a75",
+    "title": {
+     "text": "THE SUBSCRIPTION",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 6.5
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fedact-shares",
+   "asset": {
+    "file": "doc-fedact-shares.jpg"
+   }
+  },
+  {
+   "shot_id": "E12_66",
+   "start": 475.581,
+   "end": 484.861,
+   "duration_s": 9.28,
+   "narration": {
+    "cue_id": "E12_075"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6678,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fedact-dividend",
+   "asset": {
+    "file": "doc-fedact-dividend.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258"
+  },
+  {
+   "shot_id": "E12_67",
+   "start": 484.861,
+   "end": 492.641,
+   "duration_s": 7.78,
+   "narration": {
+    "cue_id": "E12_076"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6719,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fedact-board",
+   "asset": {
+    "file": "doc-fedact-board.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260"
+  },
+  {
+   "shot_id": "E12_68",
+   "start": 492.641,
+   "end": 502.621,
+   "duration_s": 9.98,
+   "narration": {
+    "cue_id": "E12_077"
+   },
+   "template": "BarChart",
+   "props": {
+    "chart": {
+     "bars": [
+      {
+       "label": "PLAN \u00b7 ALL",
+       "value": 50,
+       "valueText": "50%"
+      },
+      {
+       "label": "ACT \u00b7 DEPOSITS",
+       "value": 35,
+       "valueText": "35%"
+      },
+      {
+       "label": "ACT \u00b7 NOTES",
+       "value": 40,
+       "valueText": "40%"
+      }
+     ],
+     "reveal": [
+      0.4,
+      6.986
+     ],
+     "out": 9.98
+    },
+    "source": "ALDRICH PLAN \u00a755 \u00b7 FEDERAL RESERVE ACT",
+    "title": {
+     "text": "THE RESERVES",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.98
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-reserve-crop",
+   "asset": {
+    "file": "doc-plan-reserve-crop.png"
+   }
+  },
+  {
+   "shot_id": "E12_69",
+   "start": 502.621,
+   "end": 511.341,
+   "duration_s": 8.72,
+   "narration": {
+    "cue_id": "E12_078"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6706,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fedact-notes",
+   "asset": {
+    "file": "doc-fedact-notes.jpg"
+   },
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 265"
+  },
+  {
+   "shot_id": "E12_70",
+   "start": 511.341,
+   "end": 519.722,
+   "duration_s": 8.381,
+   "narration": {
+    "cue_ids": [
+     "E12_079",
+     "E12_080"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A popular book of the nineteen nineties says the men on that trip represented a quarter of the wealth of the world. No document supports that figure.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "popular",
+       "at": 0.56
+      },
+      {
+       "text": "book",
+       "at": 0.98
+      },
+      {
+       "text": "of",
+       "at": 1.2
+      },
+      {
+       "text": "the",
+       "at": 1.32
+      },
+      {
+       "text": "nineteen",
+       "at": 1.42
+      },
+      {
+       "text": "nineties",
+       "at": 1.42
+      },
+      {
+       "text": "says",
+       "at": 2.14
+      },
+      {
+       "text": "the",
+       "at": 2.32
+      },
+      {
+       "text": "men",
+       "at": 2.46
+      },
+      {
+       "text": "on",
+       "at": 2.6
+      },
+      {
+       "text": "that",
+       "at": 2.74
+      },
+      {
+       "text": "trip",
+       "at": 2.861
+      },
+      {
+       "text": "represented",
+       "at": 3.121
+      },
+      {
+       "text": "a",
+       "at": 3.201
+      },
+      {
+       "text": "quarter",
+       "at": 3.801
+      },
+      {
+       "text": "of",
+       "at": 4.141
+      },
+      {
+       "text": "the",
+       "at": 4.321
+      },
+      {
+       "text": "wealth",
+       "at": 4.421
+      },
+      {
+       "text": "of",
+       "at": 4.661
+      },
+      {
+       "text": "the",
+       "at": 4.801
+      },
+      {
+       "text": "world.",
+       "at": 4.901
+      },
+      {
+       "text": "No",
+       "at": 6.061
+      },
+      {
+       "text": "document",
+       "at": 6.321
+      },
+      {
+       "text": "supports",
+       "at": 6.841
+      },
+      {
+       "text": "that",
+       "at": 7.241
+      },
+      {
+       "text": "figure.",
+       "at": 7.421
+      }
+     ],
+     "zone": "center",
+     "out": 8.381
+    },
+    "focal": {
+     "x": 0.3,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-books",
+   "asset": {
+    "file": "photo-books.jpg"
+   },
+   "credit": "Wikimedia Commons \u00b7 CC0"
+  },
+  {
+   "shot_id": "E12_71",
+   "start": 519.722,
+   "end": 530.502,
+   "duration_s": 10.78,
+   "narration": {
+    "cue_id": "E12_081"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "caption": {
+     "text": "THE PLAN \u00b7 ORGANIZATION",
+     "reveal": [
+      8.23,
+      9.03
+     ],
+     "out": 10.78
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6627,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-functions",
+   "asset": {
+    "file": "doc-plan-functions.png"
+   },
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission"
+  },
+  {
+   "shot_id": "E12_72",
+   "start": 530.502,
+   "end": 537.242,
+   "duration_s": 6.74,
+   "narration": {
+    "cue_id": "E12_082"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "LESLIE'S WEEKLY \u00b7 1916",
+     "reveal": [
+      4.19,
+      4.99
+     ],
+     "out": 6.74
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7329,
+    "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
+   },
+   "asset_id": "doc-forbes-1916",
+   "asset": {
+    "file": "doc-forbes-1916.png"
+   },
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916"
+  },
+  {
+   "shot_id": "E12_73",
+   "start": 537.242,
+   "end": 547.002,
+   "duration_s": 9.76,
+   "narration": {
+    "cue_id": "E12_083"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pull-out",
+    "caption": {
+     "text": "THE AUTHORIZED BIOGRAPHY \u00b7 1930",
+     "reveal": [
+      6.81,
+      7.61
+     ],
+     "out": 9.76
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6363,
+    "band_none": "the spoken passage is carried by this framed page region itself; the frozen line measurer merges this letterpress scan's rows, so no derived band can be grounded (lab F-MEASURE-1 precedent)"
+   },
+   "asset_id": "doc-stephenson",
+   "asset": {
+    "file": "doc-stephenson.jpg"
+   },
+   "credit": "Nathaniel Wright Stephenson \u00b7 Nelson W. Aldrich (1930)"
+  },
+  {
+   "shot_id": "E12_74",
+   "start": 547.002,
+   "end": 563.702,
+   "duration_s": 16.7,
+   "narration": {
+    "cue_id": "E12_084"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.42,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-puck-cartoon",
+   "asset": {
+    "file": "photo-puck-cartoon.jpg"
+   },
+   "credit": "Udo Keppler \u00b7 Puck magazine (1904) \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_75",
+   "start": 563.702,
+   "end": 568.262,
+   "duration_s": 4.56,
+   "narration": {
+    "cue_id": "E12_085"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 2.4445,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-forbes-head",
+   "asset": {
+    "file": "doc-forbes-head.png"
+   },
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916"
+  },
+  {
+   "shot_id": "E12_76",
+   "start": 568.262,
+   "end": 576.442,
+   "duration_s": 8.18,
+   "narration": {
+    "cue_ids": [
+     "E12_086",
+     "E12_087"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.35
+    }
+   },
+   "asset_id": "photo-capitol-1913",
+   "asset": {
+    "file": "photo-capitol-1913.jpg"
+   },
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E12_77",
+   "start": 576.442,
+   "end": 586.642,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_id": "E12_088"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.25,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-double-eagle",
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E12_78",
+   "start": 586.642,
+   "end": 591.12,
+   "duration_s": 4.478,
+   "narration": {
+    "cue_id": "E12_089"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.55,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-treasury-bldg",
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   },
+   "credit": "Library of Congress \u00b7 No known restrictions"
+  },
+  {
+   "shot_id": "E12_79",
+   "start": 591.12,
+   "end": 597.62,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE GOLD ORDER",
+     "subline": "The government takes America's gold \u2014 at a price it set itself.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}
