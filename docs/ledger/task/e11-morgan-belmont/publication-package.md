@@ -18,15 +18,15 @@ the owner's acceptance.
 Three pairings, one per title. The owner renders the images himself with
 Nano Banana from these prompts; the agent typesets the text (1280×720 JPG).
 
-1. (Title 1) Text: "HE BOUGHT THE GOLD" — Prompt: a stern bearded 1890s
+1. (Title 1) Text: "HE BOUGHT THE GOLD" — Prompt: YouTube Thumbnail — a stern bearded 1890s
    Wall Street banker in a black suit holding a gold bar, the U.S.
    Treasury building behind him, stormy sky, dramatic cinematic side
    light, painterly, high contrast, no text, no words.
-2. (Title 2) Text: "THE SECRET BOOK" — Prompt: a leather-bound 1895 bank
+2. (Title 2) Text: "THE SECRET BOOK" — Prompt: YouTube Thumbnail — a leather-bound 1895 bank
    ledger open on a dark desk, handwritten accounts visible, gold coins
    and a fountain pen beside it, candlelight, moody dark background,
    cinematic, painterly, no readable text.
-3. (Title 3) Text: "GOLD FOR BONDS" — Prompt: stacks of gold coins beside
+3. (Title 3) Text: "GOLD FOR BONDS" — Prompt: YouTube Thumbnail — stacks of gold coins beside
    a pile of 1895 United States bond certificates on a bank vault table,
    dramatic side light, dark background, cinematic, painterly, no
    readable text.
