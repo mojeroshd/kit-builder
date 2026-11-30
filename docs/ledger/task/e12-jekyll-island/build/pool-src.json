@@ -1,0 +1,941 @@
+{
+ "assets": [
+  {
+   "asset_id": "doc-plan-title",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Title page of the January 1911 edition: 'Suggested Plan for Monetary Legislation \u2014 Submitted to the National Monetary Commission by Hon. Nelson W. Aldrich', GPO, Washington, 1911.",
+   "license": "Public domain",
+   "narration_line": "The document they produced still exists.",
+   "src": "assets/doc-plan-title.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-jan",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "First page of Aldrich's transmittal letter, datelined Washington, January 16, 1911: he has 'prepared an outline for a tentative plan for the revision of our national-banking legislation' at the Commission's suggestion.",
+   "license": "Public domain",
+   "narration_line": "The design the six settled on the island was published as an outline in January 1911 and revised that October; it is the revised plan this episode reads.",
+   "src": "assets/doc-plan-jan.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-outline2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Aldrich's letter presenting the October 1911 revision: he recalls the January outline and lists the three questions it left open \u2014 State banks, the 2 per cent bonds, reserves and note issues. Signed October 14, 1911.",
+   "license": "Public domain",
+   "narration_line": "The design the six settled on the island was published as an outline in January 1911 and revised that October; it is the revised plan this episode reads.",
+   "src": "assets/doc-plan-outline2.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-outline",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "First text page of the January 1911 outline, headed 'RESERVE ASSOCIATION OF AMERICA \u2014 CHARTER AND LOCATION': authorized capital approximately $300,000,000, charter 50 years, 15 districts, only national banks may subscribe 20 per cent, fifty per cent called in cash, shares not transferable.",
+   "license": "Public domain",
+   "narration_line": "A single National Reserve Association, chartered for fifty years, headquartered in Washington, and made the Government's own fiscal agent.",
+   "src": "assets/doc-plan-outline.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-capital",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "First article page of the revised plan (printed p. 5): \u00a71 charters the National Reserve Association as the Government's principal fiscal agent, capital '20 per cent of the capital of the banks eligible for membership (approximately 300 millions)'; \u00a72 membership and the 20 per cent subscription, fifty per cent called in cash.",
+   "license": "Public domain",
+   "narration_line": "Membership had a fixed price: a subscribing bank subscribed exactly twenty per cent of its own capital, about three hundred million dollars across the system, half paid in cash, half callable; the revision also admitted state banks and trust companies, on conditions.",
+   "src": "assets/doc-plan-capital.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-membership",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 20 of the revised plan: under 'STATE BANKS AND TRUST COMPANIES', \u00a760 admits a State bank or trust company to subscribe 'in the same manner and under the same conditions as prescribed for national banks'; \u00a761 begins the conditions.",
+   "license": "Public domain",
+   "narration_line": "Membership had a fixed price: a subscribing bank subscribed exactly twenty per cent of its own capital, about three hundred million dollars across the system, half paid in cash, half callable; the revision also admitted state banks and trust companies, on conditions.",
+   "src": "assets/doc-plan-membership.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-shares",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 6 of the revised plan: the shares may 'under no circumstances be owned by any corporation other than the subscribing bank nor by any individual'; \u00a74 below gives stockholders 4 per cent, dividends capped at 5 per cent.",
+   "license": "Public domain",
+   "narration_line": "Shares could be owned by no one but a subscribing bank, and never traded.",
+   "src": "assets/doc-plan-shares.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-deposits",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 14 of the revised plan: \u00a735 \u2014 'The Government of the United States and those banks owning stock in the National Reserve Association shall be the sole depositors'; \u00a736 makes the Association the Government's cash depository for all receipts and disbursements.",
+   "license": "Public domain",
+   "narration_line": "The Government and the member banks would be its only depositors; every dollar of Government receipts would be deposited with it, every disbursement made through it, and it would pay no interest on any of it.",
+   "src": "assets/doc-plan-deposits.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-rediscount",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 15 of the revised plan: \u00a737 (no interest on deposits) and \u00a738 \u2014 rediscount only of 'notes and bills of exchange arising out of commercial transactions', never for carrying stocks or bonds; maturity not more than 28 days on a bank's own endorsement.",
+   "license": "Public domain",
+   "narration_line": "The Association would rediscount only paper arising out of real commerce, never paper for carrying stocks or bonds: twenty-eight days at most on a bank's own endorsement, four months when the local association guaranteed it.",
+   "src": "assets/doc-plan-rediscount.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-rate",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 16 of the revised plan: \u00a741 \u2014 'The rates of discount which the National Reserve Association shall have authority to fix from time to time shall be published when fixed, and shall be uniform throughout the United States.'",
+   "license": "Public domain",
+   "narration_line": "And its discount rate would be one rate, uniform throughout the United States.",
+   "src": "assets/doc-plan-rate.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-notes",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 21 of the revised plan: 'NOTE ISSUES' opens at the foot \u2014 \u00a766: the Association 'must, for a period of one year, offer to purchase at a price not less than par and accrued interest the 2 per cent bonds held by subscribing national banks'.",
+   "license": "Public domain",
+   "narration_line": "Its notes, replacing the old bond-secured currency, would be issued as the Association offered for one year to buy up, at not less than par and accrued interest, the two per cent bonds that secured the old notes, and took over their redemption.",
+   "src": "assets/doc-plan-notes.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-cover",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 22 of the revised plan: \u00a768 \u2014 'All note issues of the National Reserve Association must be covered to the extent of at least one-third by gold or other lawful money, and the remaining portion by bankable commercial paper \u2026 or obligations of the United States'; \u00a769's note tax below.",
+   "license": "Public domain",
+   "narration_line": "Those notes had to be covered at least one-third by gold or lawful money. The rest was commercial paper or obligations of the United States.",
+   "src": "assets/doc-plan-cover.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-cover-tax",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Lower region of printed p. 22 of the revised plan: \u00a769 taxes uncovered notes above $900,000,000 at 1\u00bd per cent per annum and above $1,200,000,000 at 5 per cent; \u00a770 makes the notes a first lien on the Association's assets.",
+   "license": "Public domain",
+   "narration_line": "Counting the old national-bank notes still outstanding, circulation beyond nine hundred million dollars not covered by lawful money paid a further tax of one and a half per cent a year, rising to five per cent beyond twelve hundred million.",
+   "src": "assets/doc-plan-cover-tax.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-reserve",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 19 of the revised plan: \u00a755 \u2014 'All demand liabilities, including deposits and circulating notes \u2026 shall be covered to the extent of 50 per cent by a reserve of gold \u2026 or of other money of the United States', with the graduated tax on any deficiency.",
+   "license": "Public domain",
+   "narration_line": "Against all its demand liabilities, the Association had to hold a reserve of fifty per cent.",
+   "src": "assets/doc-plan-reserve.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-reserve-tax",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Lower region of printed p. 19 of the revised plan: \u00a755's graduated deficiency tax \u2014 whenever the reserve 'shall fall and remain below 50 per cent' the Association pays a special tax rising at 1\u00bd per cent per annum for each 2\u00bd per cent of shortfall.",
+   "license": "Public domain",
+   "narration_line": "A graduated tax punished any dip below it: one and a half per cent a year for every two and a half per cent of shortfall, or fraction of it.",
+   "src": "assets/doc-plan-reserve-tax.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-reserve-crop",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Upper region of printed p. 19 of the revised plan: \u00a7\u00a753\u201354, the member-bank reserve articles (time deposits; savings deposits at 40 per cent of the demand-deposit reserve), above the '(B) RESERVES OF NATIONAL RESERVE ASSOCIATION' heading.",
+   "license": "Public domain",
+   "narration_line": "Its reserves differed too: thirty-five per cent against deposits, forty per cent in gold against the notes, where the single association would have held fifty against everything at once.",
+   "src": "assets/doc-plan-reserve-crop.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-board",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 7 of the revised plan: 'ORGANIZATION' \u2014 \u00a75 local associations, \u00a76 'The country shall be divided at first into 15 districts', and the head 'OFFICERS AND DIRECTORS' with \u00a78 on local boards. (Rendered from the FRASER scan and viewed by the coordinator at pool build.)",
+   "license": "Public domain",
+   "narration_line": "Count the Association's board: forty-five directors.",
+   "src": "assets/doc-plan-board.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-governor",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 11 of the revised plan: \u00a7\u00a720\u201324 \u2014 \u00a720 bars legislators from the board, \u00a721 the executive committee, \u00a723 the board of supervision chaired by the Secretary of the Treasury, \u00a724 the executive officers and the governor's selection and removal.",
+   "license": "Public domain",
+   "narration_line": "Six sat ex officio, and of those, only three were officers of the United States.",
+   "src": "assets/doc-plan-governor.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-governor-exec",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Region of printed p. 11 of the revised plan carrying '(E) EXECUTIVE OFFICERS OF THE NATIONAL RESERVE ASSOCIATION' and \u00a724 in full: 'The governor shall be selected by the President of the United States from a list submitted by the board of directors, and shall be subject to removal by a two-thirds vote of the board of directors for cause.'",
+   "license": "Public domain",
+   "narration_line": "The governor was selected by the President, but only from a list the board itself submitted, and the board could remove him, by a two-thirds vote, for cause.",
+   "src": "assets/doc-plan-governor-exec.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-archive",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 8 of the revised plan: the local-association election rules (each member bank one representative and one vote regardless of size for three-fifths of the directors; votes weighted by shares held for the remaining two-fifths), then \u00a7\u00a79\u201310 on branch boards.",
+   "license": "Public domain",
+   "narration_line": "Twelve more were chosen by those twenty-seven, to speak for industry, commerce, and agriculture; they could not be bank officers, but the bankers' directors picked them.",
+   "src": "assets/doc-plan-archive.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-archive-vote",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Upper region of printed p. 8 of the revised plan: the local-association voting rules \u2014 one vote per bank regardless of size for three-fifths of the directors, the remaining two-fifths by votes weighted to shareholdings.",
+   "license": "Public domain",
+   "narration_line": "Twelve were elected by votes weighted by the number of shares, so the largest banks carried the largest voice.",
+   "src": "assets/doc-plan-archive-vote.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-archive-branch",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Lower region of printed p. 8 of the revised plan: '(B) DIRECTORS OF BRANCHES' \u2014 \u00a79, each branch's board elected one director per local association; \u00a710, added directors chosen through voting representatives.",
+   "license": "Public domain",
+   "narration_line": "Fifteen came up through the branch boards.",
+   "src": "assets/doc-plan-archive-branch.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-capital-head",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Head region of printed p. 5 of the revised plan: the running title 'THE NATIONAL RESERVE ASSOCIATION OF THE UNITED STATES \u2014 CHARTER CAPITAL AND LOCATION' and the opening of \u00a71.",
+   "license": "Public domain",
+   "narration_line": "The institution had been named, carefully, an Association, not a bank; its enemies called it a central bank anyway, and the progressives attacked it as one.",
+   "src": "assets/doc-plan-capital-head.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-final",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "The plan's last page (printed p. 24 of the revised edition): only the tail of \u00a775 and the bracketed closing note \u2014 '[The effect of this exchange and agreement will be to enable the United States to provide permanently for a large part of the public debt at a net interest charge of 1\u00bd per cent.]' \u2014 then the printer's end mark.",
+   "license": "Public domain",
+   "narration_line": "Not defeated in a vote. Never allowed one.",
+   "src": "assets/doc-plan-final.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-jan2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 4 of the January 1911 edition \u2014 the second page of Aldrich's transmittal letter: the present system is 'a great number of isolated units', and the remedy is 'the formation of an association of all the banks of the country'. (Rendered from the Internet Archive scan and viewed by the coordinator at pool build.)",
+   "license": "Public domain",
+   "narration_line": "His own Senate term expired that March; the plan outlived its author's seat, though he stayed on as the Commission's chairman and delivered its report in January 1912.",
+   "src": "assets/doc-plan-jan2.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-functions",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 12 of the revised plan: '(F) EXECUTIVE OFFICERS OF BRANCHES' and '(G) EXECUTIVE OFFICERS OF THE LOCAL ASSOCIATIONS' \u2014 \u00a7\u00a725\u201328, the machine's by-laws and officers all the way down. (Rendered from the FRASER scan and viewed by the coordinator at pool build.)",
+   "license": "Public domain",
+   "narration_line": "What the documents do support is narrower, and stranger: much of the machine was adopted; its control, its legal shape, and the name on its notes were refused.",
+   "src": "assets/doc-plan-functions.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-ledger",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)",
+   "identity_as_read": "A dense two-column comparison page from the Fourth National Bank's 1911 reprint in the Aldrich Papers: the plan set as 'NEW TEXT' (October revision) against 'ORIGINAL TEXT' (January outline) under 'The National Reserve Association \u2014 Capital and Location', with the commentary's computation \u2014 national banks alone 'a capital of $200,000,000 to start with. The other $100,000,000 \u2026 by trust companies and State banks'.",
+   "license": "Public domain",
+   "narration_line": "Now settle the account. Who paid?",
+   "src": "assets/doc-plan-ledger.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-ledger-crop",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)",
+   "identity_as_read": "Lower region of the Fourth National Bank comparison page: 'Membership\u2014How Secured' in parallel NEW TEXT / ORIGINAL TEXT columns \u2014 the 20 per cent subscription and its conditions.",
+   "license": "Public domain",
+   "narration_line": "The member banks would have paid in their subscriptions, half in cash, and stood behind the rest.",
+   "src": "assets/doc-plan-ledger-crop.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-ledger-crop2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)",
+   "identity_as_read": "Upper region of the Fourth National Bank comparison page: the head 'The National Reserve Association \u2014 Capital and Location' and the tops of the NEW TEXT / ORIGINAL TEXT columns.",
+   "license": "Public domain",
+   "narration_line": "Who bore the cost if the machine failed? The local associations guaranteed the paper, and their member banks shared the losses in proportion to capital and surplus.",
+   "src": "assets/doc-plan-ledger-crop2.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-ledger-crop3",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Fourth National Bank of New York \u00b7 The New Aldrich Currency System (1911)",
+   "identity_as_read": "Middle band of the Fourth National Bank comparison page: the commentary paragraph between the capital sections, computing what the Association would have \u2014 '$200,000,000 to start with' from the national banks alone.",
+   "license": "Public domain",
+   "narration_line": "And one line of this ledger stays blank: what the Commission spent. No total we could open records it. That figure stays unknown. That is the ledger of the plan that died.",
+   "src": "assets/doc-plan-ledger-crop3.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-dividend",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Lower region of printed p. 6 of the revised plan: \u00a74 'EARNINGS AND DIVIDENDS' \u2014 stockholders receive 4 per cent after expenses and taxes; further earnings divide between surplus, the Government and stockholders, with dividends capped at 5 per cent.",
+   "license": "Public domain",
+   "narration_line": "In return the plan capped what they could earn: a dividend of four per cent, cumulative, rising by formula to a ceiling of five, after which every further dollar of earnings would have flowed entirely to the Government of the United States. The banks' profit would have been real, and capped.",
+   "src": "assets/doc-plan-dividend.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-plan-notes2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "identity_as_read": "Printed p. 23 of the revised plan: \u00a770 (notes 'redeemable in lawful money on presentation'), \u00a771 (notes 'received at par in payment of all taxes, excises, and other dues to the United States'), \u00a7\u00a773\u201375 on the bond exchange and the 1\u00bd per cent franchise tax.",
+   "license": "Public domain",
+   "narration_line": "The notes in the public's hands were redeemable in lawful money and receivable for the Government's dues, but the debtor was the Association, not the nation; behind them stood a first lien on the Association's assets, and no promise of the United States at all.",
+   "src": "assets/doc-plan-notes2.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-av-act",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 546",
+   "identity_as_read": "Printed page 546 of the Statutes at Large: the lower half opens 'CHAP. 229.\u2014An Act To amend the national banking laws' \u2014 the Aldrich-Vreeland Act, 'May 30, 1908. [H. R. 21871.] [Public, No. 169.]', national currency associations formed by not less than ten national banks.",
+   "license": "Public domain",
+   "narration_line": "The Panic of 1907 forced Congress to act.",
+   "src": "assets/doc-av-act.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-av-sum",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 35 Stat. 552",
+   "identity_as_read": "Printed page 552 of the Statutes at Large: \u00a716 (margin head 'Appropriation') \u2014 'That a sum sufficient to carry out the purposes of the preceding sections of this Act is hereby appropriated'; \u00a717 immediately below creates the National Monetary Commission, nine senators and nine House members.",
+   "license": "Public domain",
+   "narration_line": "The Act gave the Commission, in its own words, a sum sufficient.",
+   "src": "assets/doc-av-sum.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-fedact-dividend",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258",
+   "identity_as_read": "Printed page 258 of the Statutes at Large: under 'DIVISION OF EARNINGS', \u00a77 \u2014 'the stockholders shall be entitled to receive an annual dividend of six per centum on the paid-in capital stock, which dividend shall be cumulative'; after it, net earnings to the United States as a franchise tax.",
+   "license": "Public domain",
+   "narration_line": "The dividend rose to six per cent, cumulative, but after it was paid and the surplus filled, all remaining earnings went to the United States as a franchise tax.",
+   "src": "assets/doc-fedact-dividend.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-fedact-shares",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 258",
+   "identity_as_read": "Upper region of printed page 258 of the Statutes at Large: the close of \u00a75/\u00a76 \u2014 cancellation of surrendered shares and the treatment of insolvent member banks' stock, above the 'DIVISION OF EARNINGS' heading.",
+   "license": "Public domain",
+   "narration_line": "Banks subscribed six per cent of their capital and surplus, where the plan demanded twenty per cent of capital alone.",
+   "src": "assets/doc-fedact-shares.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-fedact-board",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260",
+   "identity_as_read": "Printed page 260 of the Statutes at Large: under 'FEDERAL RESERVE BOARD', \u00a710 \u2014 the Board 'shall consist of seven members, including the Secretary of the Treasury and the Comptroller of the Currency, who shall be members ex officio, and five members appointed by the President'.",
+   "license": "Public domain",
+   "narration_line": "Above them sat a Federal Reserve Board of seven, five appointed by the President, barred from holding bank stock or bank office.",
+   "src": "assets/doc-fedact-board.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-fedact-notes",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 265",
+   "identity_as_read": "Printed page 265 of the Statutes at Large: under 'NOTE ISSUES', \u00a716 \u2014 'The said notes shall be obligations of the United States and shall be receivable by all national and member banks and Federal reserve banks and for all taxes, customs, and other public dues.'",
+   "license": "Public domain",
+   "narration_line": "And the notes changed their debtor: Federal Reserve notes were made obligations of the United States, issued only through the Board's own agents.",
+   "src": "assets/doc-fedact-notes.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-platform-1912",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Official Proceedings \u00b7 Democratic National Convention, 1912",
+   "identity_as_read": "Printed page 370 of the 1912 Democratic convention's official proceedings: the 'BANKING LEGISLATION' plank in full \u2014 'We oppose the so-called Aldrich bill or the establishment of a central bank\u2026' and 'Banks exist for the accommodation of the public, and not for the control of business.'",
+   "license": "Public domain",
+   "narration_line": "In 1912 the Democratic platform, shaped by William Jennings Bryan, wrote the verdict into the party's creed: We oppose the so-called Aldrich bill or the establishment of a central bank.",
+   "src": "assets/doc-platform-1912.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-forbes-1916",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916",
+   "identity_as_read": "First page of B. C. Forbes's 'Men Who Are Making America' (Leslie's Weekly, Oct 19, 1916, p. 423): the headline 'WHO WROTE THE ALDRICH CURRENCY REPORT \u2026 HERE TOLD FOR THE FIRST TIME', an oval portrait of Paul Warburg at center, and the left column's revelation \u2014 'Picture a party of the nation's greatest bankers stealing out of New York in a private railroad car under cover of darkness\u2026'",
+   "license": "Public domain",
+   "narration_line": "The secret held for six years, until a journalist named B.C. Forbes printed the story in 1916.",
+   "src": "assets/doc-forbes-1916.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-forbes-head",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Leslie's Weekly \u00b7 October 19, 1916",
+   "identity_as_read": "Banner region of the Forbes page (Leslie's Weekly, Oct 19, 1916, p. 423): the series head 'MEN WHO ARE MAKING AMERICA' and the headline 'WHO WROTE THE ALDRICH CURRENCY REPORT, THE BASIS OF OUR NEW BANKING SYSTEM, HERE TOLD FOR THE FIRST TIME \u2014 BY B. C. FORBES'.",
+   "license": "Public domain",
+   "narration_line": "The documents say otherwise, and the documents are still there to be read.",
+   "src": "assets/doc-forbes-head.png",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-stephenson",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Nathaniel Wright Stephenson \u00b7 Nelson W. Aldrich (1930)",
+   "identity_as_read": "Opening page of Chapter XXIV, 'JEKYL ISLAND', of Stephenson's authorized biography (1930), printed p. 373: 'In the autumn of 1910, six men went out to shoot ducks\u2026 The duck-shoot was a blind.'",
+   "license": "Public domain",
+   "narration_line": "The participants denied it for twenty years in all, until Aldrich's authorized biography confirmed the meeting in 1930, and Vanderlip told it in his own words in 1935.",
+   "src": "assets/doc-stephenson.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-railcar",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "identity_as_read": "Full side view of the dark wooden Pullman private car CRAIG-Y-NOS (photographed 1904), arched windows and rear observation platform, uniformed staff and passengers along the platform edge.",
+   "license": "Public domain",
+   "narration_line": "In a private railroad car in late November 1910, six men agreed to leave their last names behind.",
+   "src": "assets/photo-railcar.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-jekyll-club",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "identity_as_read": "Plate 'CLUB HOUSE AND APARTMENT HOUSE' from the club's own 1916 booklet: wide view across the lawn \u2014 the turreted clubhouse at left, the long apartment-house annex with a windmill on its roof at right, palms and live oaks between.",
+   "license": "Public domain",
+   "narration_line": "A senator, a Treasury official, a Morgan partner, a bank president, a Wall Street theorist, and the senator's secretary rode south under a duck-hunting story, and for about ten days, on an island off Georgia, they drafted the Aldrich Plan: a complete design for America's money.",
+   "src": "assets/photo-jekyll-club.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-ledger-page",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Ohio History Connection via DPLA \u00b7 Public domain",
+   "identity_as_read": "An open bank passbook of The Market Exchange Bank Co., Columbus, Ohio: printed columns DATE / WITHDRAWN / DEPOSITED / BALANCE filled in ink and date stamps, entries running 1917\u20131922 \u2014 an authentic period handwritten bank ledger page.",
+   "license": "Public domain",
+   "narration_line": "This episode reads it the way an auditor reads a ledger: who owns it, who governs it, and who gets paid.",
+   "src": "assets/photo-ledger-page.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-ny-1907",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "identity_as_read": "A queue of depositors in 1907 dress crowds the sidewalk outside the Nineteenth Ward Bank during the Panic of 1907; the bank's name is lettered on the windows and the print's own caption reads 'RUN ON 19TH WARD BANK'. The LOC master scan is 1536\u00d71088 \u2014 the best that exists for this image.",
+   "license": "Public domain",
+   "narration_line": "Three years earlier, in the Panic of 1907, the country's money had stopped moving, and one private banker, J.P. Morgan, had done the work of a central bank.",
+   "src": "assets/photo-ny-1907.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-first-bank-portico",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Historic American Buildings Survey \u00b7 Library of Congress",
+   "identity_as_read": "Portico-weighted crop of the HABS survey photograph of the First Bank of the United States, Philadelphia (1797): the marble Corinthian portico and pediment with the carved eagle fill the frame; the brick side wing with its window air-conditioners and the modern street furniture are cropped out. No period photograph of the building exists.",
+   "license": "Public domain",
+   "narration_line": "America had abolished two central banks already, and hated the idea of a third.",
+   "src": "assets/photo-first-bank-portico.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 identity read plus the frozen gate's YuNet enumeration (no face recorded for this image in face-measurements.json)",
+    "checked_on": "2026-11-30",
+    "identity_audit_ref": "photo-first-bank-portico"
+   }
+  },
+  {
+   "asset_id": "photo-subtreasury",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "identity_as_read": "The New York Sub-Treasury (Federal Hall) on Wall Street, c. 1905: Greek Revival portico and broad steps with the Washington statue, pushcarts and a newsboy in the street, early skyscrapers behind.",
+   "license": "Public domain",
+   "narration_line": "So the question of 1910 was double.",
+   "src": "assets/photo-subtreasury.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-treasury-bldg",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "identity_as_read": "The US Treasury Building from across 15th Street, c. 1912 (photomechanical postcard print): the long colonnaded east front with its two pediments, awnings at the windows, empty dirt street in front.",
+   "license": "Public domain",
+   "narration_line": "That order, and the ledger it wrote, is the next episode.",
+   "src": "assets/photo-treasury-bldg.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-jekyll-night",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "identity_as_read": "Plate 'FROM CLUB HOUSE LOOKING SOUTH' from the club's 1916 booklet: an elevated daylight panorama over the cottage rooftops, lawns and shell roads of the club grounds. (Asset id retained from the design; the plate is a day view and is never captioned as night.)",
+   "license": "Public domain",
+   "narration_line": "And could the men who designed it afford to be seen designing it?",
+   "src": "assets/photo-jekyll-night.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-bank-bldg",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "identity_as_read": "The First National Bank of Kansas City, Mo.: a grand white-marble bank temple on a city corner \u2014 six Ionic columns, 'FIRST NATIONAL BANK' carved on the frieze, horse-drawn carriage and pedestrians in 1900s dress.",
+   "license": "Public domain",
+   "narration_line": "Under the rules of 1910, the United States had no central bank and no elastic currency.",
+   "src": "assets/photo-bank-bldg.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-natbank-note",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "A $10 Series of 1902 Red Seal national bank note (First National Bank of Williamson, West Virginia): obverse above \u2014 McKinley portrait, red seal, 'WILL PAY TO THE BEARER ON DEMAND \u2014 TEN DOLLARS'; reverse below, the allegorical figure with a battleship.",
+   "license": "Public domain",
+   "narration_line": "National banks issued notes only against government bonds deposited in Washington, so the supply of money answered to the bond market, not to business.",
+   "src": "assets/photo-natbank-note.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.1609,
+    "y0": 0.152,
+    "x1": 0.2308,
+    "y1": 0.2602
+   }
+  },
+  {
+   "asset_id": "photo-gold-vault",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Archives \u00b7 Public domain",
+   "identity_as_read": "Inside a government bullion vault (NARA photograph 296609): walls of stacked gold ingots floor to ceiling on three sides of a concrete room, a workbench on trestles, a single bare bulb overhead.",
+   "license": "Public domain",
+   "narration_line": "A generation earlier, the Treasury's gold reserve had emptied, and the Government had been rescued by a syndicate of the very bankers the public distrusted.",
+   "src": "assets/photo-gold-vault.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 identity read plus the frozen gate's YuNet enumeration (no face recorded for this image in face-measurements.json)",
+    "checked_on": "2026-11-30",
+    "identity_audit_ref": "photo-gold-vault"
+   }
+  },
+  {
+   "asset_id": "photo-aldrich",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "identity_as_read": "Studio portrait of Nelson W. Aldrich in strict right profile (LOC Harris & Ewing, 1905; the record's own title is 'ALDRICH, NELSON W. SENATOR'): white-haired, white-mustached, dark suit and wing collar against a black backdrop.",
+   "license": "Public domain",
+   "narration_line": "The Aldrich-Vreeland Act of 1908 created a National Monetary Commission, nine senators and nine House members under Senator Nelson Aldrich, and sent it to study how Europe did this.",
+   "src": "assets/photo-aldrich.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.4461,
+    "y0": 0.1876,
+    "x1": 0.6447,
+    "y1": 0.4407
+   }
+  },
+  {
+   "asset_id": "photo-newspapers",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "identity_as_read": "A three-gallery library hall (c. 1900s) overflowing with stacked books and bound newspaper volumes \u2014 piles on tables, shelves and the floor, a clerk's desk with a bowler hat in the foreground. Modest resolution (1148\u00d71536); a background/atmosphere use.",
+   "license": "Public domain",
+   "narration_line": "What the Commission actually spent, in total, no document we could open records. That figure stays unknown.",
+   "src": "assets/photo-newspapers.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-jekyll-day",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "identity_as_read": "Plate 'CLUB HOUSE LAWN' from the club's 1916 booklet: the club lawn in bright sun \u2014 a curving shell drive lined with palmettos and a globe lamp, dense oak shade at left.",
+   "license": "Public domain",
+   "narration_line": "The machine was, on its own terms, carefully built.",
+   "src": "assets/photo-jekyll-day.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-capitol-night",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "identity_as_read": "The Capitol's west front across the winter grounds, c. 1910: dome and both wings above bare trees and curving paths under a dramatic clouded sky \u2014 the moodiest of the three Capitol views. (A daylight photograph; the asset id is retained from the design.)",
+   "license": "Public domain",
+   "narration_line": "The fight was about the keys.",
+   "src": "assets/photo-capitol-night.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 identity read plus the frozen gate's YuNet enumeration (no face recorded for this image in face-measurements.json)",
+    "checked_on": "2026-11-30",
+    "identity_audit_ref": "photo-capitol-night"
+   }
+  },
+  {
+   "asset_id": "photo-jekyll-ferry",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "identity_as_read": "Plate 'WHARF' from the club's 1916 booklet: the club wharf \u2014 a long wooden pier with railings and a narrow track running out over the river to the covered landing pavilion; a small boat moored at the left.",
+   "license": "Public domain",
+   "narration_line": "The secret held. The bill died anyway.",
+   "src": "assets/photo-jekyll-ferry.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-capitol-band",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "identity_as_read": "The photograph band of the Detroit Publishing glass plate (c. 1910), cropped from the plate's white margins at pool build: a panoramic east-front view of the Capitol under a cloudy sky \u2014 dome centred, both wings, bare trees.",
+   "license": "Public domain",
+   "narration_line": "Aldrich published the plan in January 1911, weeks after the midterm elections had handed the House to the Democrats.",
+   "src": "assets/photo-capitol-band.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-senate",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "identity_as_read": "The empty US Senate chamber (1918): rows of senators' desks facing the rostrum and clock, the public gallery and vice-presidential busts in their niches above.",
+   "license": "Public domain",
+   "narration_line": "Congress then did nothing, in the precise way legislatures kill things. The Senate committee considered the bill and never reported it. The House never took it up.",
+   "src": "assets/photo-senate.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 identity read plus the frozen gate's YuNet enumeration (no face recorded for this image in face-measurements.json)",
+    "checked_on": "2026-11-30",
+    "identity_audit_ref": "photo-senate"
+   }
+  },
+  {
+   "asset_id": "photo-wilson",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Pach Brothers (1912) \u00b7 Public domain",
+   "identity_as_read": "The classic December 1912 Pach Bros. studio portrait of Woodrow Wilson: three-quarter view, pince-nez, dark suit and tie against a dark studio backdrop.",
+   "license": "Public domain",
+   "narration_line": "Woodrow Wilson won, the Democrats took both houses, and the Aldrich Plan was dead.",
+   "src": "assets/photo-wilson.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.2868,
+    "y0": 0.1453,
+    "x1": 0.6437,
+    "y1": 0.5443
+   }
+  },
+  {
+   "asset_id": "photo-jekyll-porch",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Jekyl Island Club booklet (1916) \u00b7 Public domain",
+   "identity_as_read": "Plate ''LAWN PARTY' MISTLETOE COTTAGE' from the club's 1916 booklet: club members and guests in period dress gathered on the lawn before the cottage \u2014 wicker chairs, garden umbrellas, women in white dresses and hats, men in suits.",
+   "license": "Public domain",
+   "narration_line": "But the need that had filled the private car had not died with it, and neither had the drafting.",
+   "src": "assets/photo-jekyll-porch.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-owen",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "identity_as_read": "Studio bust portrait of Robert L. Owen (LOC Harris & Ewing; the negative's own label strip reads 'Owen, Hon. Robert L.'): three-quarter view, slight smile, pinstripe suit, patterned tie, white pocket square.",
+   "license": "Public domain",
+   "narration_line": "In 1913, Senator Robert Owen and Congressman Carter Glass built the government's answer, and an expert they consulted directly was Paul Warburg, the theorist from the island.",
+   "src": "assets/photo-owen.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.2371,
+    "y0": 0.141,
+    "x1": 0.5768,
+    "y1": 0.4978
+   }
+  },
+  {
+   "asset_id": "photo-warburg",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "identity_as_read": "Studio bust portrait of Paul M. Warburg (LOC National Photo Company, 1909): facing the camera \u2014 balding, large dark handlebar mustache, double-breasted suit, striped tie with pearl pin.",
+   "license": "Public domain",
+   "narration_line": "In 1913, Senator Robert Owen and Congressman Carter Glass built the government's answer, and an expert they consulted directly was Paul Warburg, the theorist from the island.",
+   "src": "assets/photo-warburg.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.3343,
+    "y0": 0.1726,
+    "x1": 0.6407,
+    "y1": 0.4823
+   }
+  },
+  {
+   "asset_id": "photo-glass-trim",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Photo Company \u00b7 Library of Congress",
+   "identity_as_read": "Carter Glass outdoors in 1918 (LOC National Photo Company; identity from the record's own title), plate borders trimmed at pool build: Glass smiles at the centre in a heavy overcoat, officials in top hats around him, a columned building behind.",
+   "license": "Public domain",
+   "narration_line": "The machine would get its second drafting, this time in the open, and this time the fight over the keys would decide it.",
+   "src": "assets/photo-glass-trim.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.3912,
+    "y0": 0.3456,
+    "x1": 0.5751,
+    "y1": 0.5661
+   }
+  },
+  {
+   "asset_id": "photo-capitol-1913",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "identity_as_read": "Wilson's inauguration, March 1913 (Bain News Service): the Capitol east front draped with huge flags, the inaugural stand, massed crowds on every roof and step, uniformed troops formed up in the plaza foreground.",
+   "license": "Public domain",
+   "narration_line": "Much of the machine the six men drafted was built within three years, under keys they were not allowed to hold. But taking the keys settled nothing for long.",
+   "src": "assets/photo-capitol-1913.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-capitol-1913-crop",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "identity_as_read": "Centre region of the 1913 inauguration photograph: the flag-draped inaugural stand against the Capitol's east front, crowds massed on the steps and plaza.",
+   "license": "Public domain",
+   "narration_line": "Its defenders could call the cap a public safeguard; its critics could answer that the cap was the price of the control, because the same document that capped the dividend handed the banks the board.",
+   "src": "assets/photo-capitol-1913-crop.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-eccles",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Government photograph (1937) \u00b7 Public domain",
+   "identity_as_read": "The Federal Reserve (Eccles) Building in 1937: white marble facade with the eagle over the portico and 'FEDERAL RESERVE' inscribed, seen across the lawn through oak leaves.",
+   "license": "Public domain",
+   "narration_line": "Now the ledger of the law that replaced it.",
+   "src": "assets/photo-eccles.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 identity read plus the frozen gate's YuNet enumeration (no face recorded for this image in face-measurements.json)",
+    "checked_on": "2026-11-30",
+    "identity_audit_ref": "photo-eccles"
+   }
+  },
+  {
+   "asset_id": "photo-fed-signing",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "identity_as_read": "President Wilson seated at his White House desk, pen in hand, signing a document while four officials stand behind him (LOC Harris & Ewing; the record identifies the bill as the San Diego Exposition bill). No photograph of Wilson signing the Federal Reserve Act itself exists \u2014 he signed it at night on 23 Dec 1913 \u2014 so this period signing-era photograph stands in WITHOUT any on-screen caption claiming it is the Act signing.",
+   "license": "Public domain",
+   "narration_line": "In December 1913 the Federal Reserve Act kept the machine and rewrote the control.",
+   "src": "assets/photo-fed-signing.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.5827,
+    "y0": 0.3653,
+    "x1": 0.665,
+    "y1": 0.5021
+   }
+  },
+  {
+   "asset_id": "photo-vanderlip",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "identity_as_read": "Head-and-shoulders portrait of Frank A. Vanderlip facing slightly right (LOC Harris & Ewing, negative dated 1917): white hair, light mustache, round pince-nez spectacles, pinstripe suit.",
+   "license": "Public domain",
+   "narration_line": "Frank Vanderlip, who was in the room, later explained why the room had to stay secret.",
+   "src": "assets/photo-vanderlip.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.3318,
+    "y0": 0.1424,
+    "x1": 0.719,
+    "y1": 0.5456
+   }
+  },
+  {
+   "asset_id": "photo-vanderlip-crop",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "George Grantham Bain Collection \u00b7 Library of Congress",
+   "identity_as_read": "A second, distinct Bain photograph of Frank A. Vanderlip (1915) \u2014 despite the asset id, NOT a crop of photo-vanderlip: a frontal bust portrait, the negative itself inscribed 'F.A. VANDERLIP / 3859-8' at the top; pince-nez and light mustache, high wing collar; emulsion spotting at the negative's edges, the face clear.",
+   "license": "Public domain",
+   "narration_line": "Exposure would be fatal, he wrote: that bill would have no chance whatever of passage by Congress.",
+   "src": "assets/photo-vanderlip-crop.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.368,
+    "y0": 0.2226,
+    "x1": 0.6745,
+    "y1": 0.5151
+   }
+  },
+  {
+   "asset_id": "photo-puck-cartoon",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Udo Keppler \u00b7 Puck magazine (1904) \u00b7 Library of Congress",
+   "identity_as_read": "Udo Keppler's 'Next!' (Puck, 7 September 1904): the Standard Oil trust as an octopus \u2014 a storage tank with tentacles seizing the US Capitol, the steel and copper industries and a ship, crushing small businessmen below, one tentacle reaching toward the White House.",
+   "license": "Public domain",
+   "narration_line": "By then the telling had already begun to grow in the dark: the six had become seven in some accounts, a man who was never on the island had been put on the train, and the plan had become, in legend, the thing itself, the Federal Reserve, created whole in a duck blind.",
+   "src": "assets/photo-puck-cartoon.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-subtreasury-crop",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Detroit Publishing Co. \u00b7 Library of Congress",
+   "identity_as_read": "Tighter crop of the same Detroit Publishing photograph of the New York Sub-Treasury (c. 1905), made at pool build: the Greek Revival portico, the broad steps and the Washington statue fill the frame; the street, pushcarts and skyscrapers of the full view are cropped out.",
+   "license": "Public domain",
+   "narration_line": "What machine could keep money elastic without a king?",
+   "src": "assets/photo-subtreasury-crop.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-books",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Wikimedia Commons \u00b7 CC0",
+   "identity_as_read": "Modern colour photograph, soft focus: teetering stacks of old clothbound books in a second-hand bookshop, warm light. Not a period image; used only under the kinetic statement for the modern legend claim, where the narration itself is about a popular book of the 1990s.",
+   "license": "CC0",
+   "narration_line": "A popular book of the nineteen nineties says the men on that trip represented a quarter of the wealth of the world. No document supports that figure.",
+   "src": "assets/photo-books.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-double-eagle",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Both faces of a 1907 Saint-Gaudens double eagle ($20 gold) on black: obverse \u2014 Liberty striding forward with torch and olive branch over sun rays, 'LIBERTY', date 1907; reverse \u2014 a flying eagle over the rising sun, 'UNITED STATES OF AMERICA / TWENTY DOLLARS'.",
+   "license": "Public domain",
+   "narration_line": "Twenty years after Wilson signed the Act, the government that had insisted the money answer to the public would order the public to hand over its gold, at a price the government set.",
+   "src": "assets/photo-double-eagle.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "map-reserve-pyramid",
+   "audit_verdict": "PASS",
+   "content_class": "map",
+   "credit": "US War Department (1910) \u00b7 Public domain",
+   "identity_as_read": "'Map Showing Stations Occupied by the United States Army' (October 1910): a full period wall map of the United States \u2014 state boundaries, cities and railroads, the Army's military departments outlined in red.",
+   "license": "Public domain",
+   "narration_line": "When panic came, there was no lender of last resort; reserves sat scattered in thousands of banks, pyramided upward to New York, and every autumn the harvest drained cash from the cities just when trade needed it most.",
+   "src": "assets/map-reserve-pyramid.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "map-districts",
+   "audit_verdict": "PASS",
+   "content_class": "map",
+   "credit": "Rand McNally (1920) \u00b7 Library of Congress",
+   "identity_as_read": "Rand McNally's 'new official railroad map of the United States and southern Canada' (1920): every state outlined in gold with its railroad net in red \u2014 the standard commercial US wall map of the era, for the fifteen-district machine.",
+   "license": "Public domain",
+   "narration_line": "Fifteen districts, each with a branch, stood under the Association; beneath them, local groups of banks guaranteed the longer paper their members brought in, and shared any loss in proportion to their capital and surplus.",
+   "src": "assets/map-districts.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "map-fed-districts",
+   "audit_verdict": "PASS",
+   "content_class": "map",
+   "credit": "Reserve Bank Organization Committee (1914)",
+   "identity_as_read": "The official 1914 map, captioned in the image itself: 'Map showing the Location of the Twelve Federal Reserve Banks and the Boundaries of the Twelve Federal Reserve Districts as determined by the Reserve Bank Organization Committee' \u2014 districts numbered 1\u201312, bank cities underlined. 1483\u00d7960; full-frame use only.",
+   "license": "Public domain",
+   "narration_line": "Twelve regional Reserve Banks instead of one association.",
+   "src": "assets/map-fed-districts.jpg",
+   "verdict": "PASS"
+  }
+ ]
+}
