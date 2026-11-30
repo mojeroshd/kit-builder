@@ -1,0 +1,56 @@
+{
+  "episode": "e12-jekyll-island",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-30",
+      "prev_digest": "56ca582fdc2f6ba3905e7abd2482478d41cbe7566cb6b5663fb5120c41362910",
+      "recorded_by": "coordinator",
+      "sealed_on": "2026-11-30T21:42:19+00:00",
+      "sha256": "b00c81fcdef00e1c57513693cb4a2c9ec9f9506341a7800330d86672cb229734"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-11-30",
+      "prev_digest": null,
+      "recorded_by": "coordinator",
+      "sealed_on": "2026-11-30T21:42:10+00:00",
+      "sha256": "a35ebb8adaffee1d75eb273361e1ce8523cc1257cc7b30dadafcb0456a475b71"
+    }
+  },
+  "state_sha256": "bbd95ef2f2132f7a8a2bbc79f04137bc08a766cc2eb85bea843c1c26be5b9aa0"
+}
