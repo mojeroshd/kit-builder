@@ -1,0 +1,49 @@
+claim_id,claim,source,status
+C01,"The Aldrich-Vreeland Act (May 30, 1908) created the NMC: 9 senators + 9 House members, Aldrich chairman","Act §§17–18, FRASER",verified
+C02,"The Act appropriated ""a sum sufficient"" for the Commission's expenses — no fixed figure",Act §19,verified
+C03,The NMC's total cost to the Treasury,"No primary total found; Mullins' ~$300,000 (European tour) unverified",unresolved
+C04,"Six men met at Jekyll Island: Aldrich, Andrew, Davison, Shelton, Vanderlip, Warburg",Stephenson ch. XXIV (via Mullins); Federal Reserve History,verified
+C05,"The meeting was most likely convened at Davison's suggestion; a club member, most likely Morgan, arranged the facilities",Federal Reserve History,secondary
+C06,Cover story was a duck hunt; reporters at Brunswick were talked into dispersing by Davison,Stephenson ch. XXIV (via Mullins),"verified (substance); Mullins wording REFUTED as verbatim at Gate 2 — paraphrase only, never quote"
+C07,"Participants travelled one at a time to a NJ terminal, left last names behind, boarded Aldrich's private car","Vanderlip, SEP, Feb 9 1935",verified
+C08,"Aboard, first names only; the group later called itself the ""First Name Club""",Federal Reserve History,secondary
+C09,"Duration ""a week or ten days""; work ""morning, noon, and night""","Vanderlip, SEP 1935",verified
+C10,"Meeting dates: Nov 20–30, 1910 (Fed History) vs departure night of Nov 22 (Forbes tradition)",Federal Reserve History; Forbes 1916 via Mullins,"unresolved (minor — narrate ""late November 1910"")"
+C11,"Secrecy's purpose, in Vanderlip's words: exposure that Wall Street men had written the bill would give it ""no chance whatever of passage""","Vanderlip, SEP 1935",verified
+C12,"Vanderlip: the expedition was ""the actual conception of what eventually became the Federal Reserve System""","Vanderlip, SEP 1935",verified (as his characterization — the episode's frame qualifies it)
+C13,"Warburg: ""The matter of a uniform discount rate was discussed and settled at Jekyll Island""",Warburg memorandum in Stephenson (via Mullins),unresolved as a Stephenson quotation (Gate 2: printed page never read) — do not quote; the uniform rate itself is C14
+C14,The plan's discount rate is uniform throughout the US,Aldrich Plan (rev.) §41,verified
+C15,Aldrich fell ill after the return; Vanderlip + one other prepared the report in Washington,"Vanderlip, SEP 1935; Federal Reserve History (names Strong)",verified
+C16,Aldrich presented the plan to the NMC in January 1911 without disclosing how it was developed,Federal Reserve History,secondary
+C17,"Plan outline submitted January 16, 1911 (""Reserve Association of America,"" 15 districts, ≈$300M capital, national banks only)","Senate Doc. 784, Jan. ed. (FRASER)",verified
+C18,"Revised plan dated October 14, 1911, renamed National Reserve Association, state banks/trust companies admitted under conditions","Senate Doc. 784, rev. ed., §§1–2, 60–64",verified
+C19,"NMC report transmitted to Congress January 8, 1912, with bill text following the revised plan with minor changes",Senate Doc. 243; Federal Reserve History,verified
+C20,"NRA capital ≈ $300M = 20% of eligible banks' capital; each bank subscribes 20% of its own capital; 50% paid in, 50% callable; shares non-transferable, bank-owned only",Aldrich Plan §§1–3,verified
+C21,"NRA board of 45: 6 ex officio (governor, 2 deputies, Treasury, Commerce & Labor, Comptroller) + 15 branch-elected + 12 share-weighted + 12 co-opted non-bank-officers",Aldrich Plan §§14–17,verified
+C22,Governor selected by the President from a list submitted by the board; removable by 2/3 board vote for cause,Aldrich Plan §24,verified
+C23,"Dividends 4%, capped at 5%; surplus to 20% of paid-in capital; thereafter excess earnings to the Government, ultimately in full",Aldrich Plan §4,verified
+C24,"Government and member banks sole depositors; Government receipts deposited, disbursements through the NRA; no interest on deposits",Aldrich Plan §§35–37,verified
+C25,"Notes covered ≥⅓ gold/lawful money, rest commercial paper or US obligations; first lien on all assets; receivable for US dues; redeemable in lawful money","Aldrich Plan §§68, 70–71",verified
+C26,"Reserve of 50% (gold/lawful money) against all demand liabilities, with a graduated deficiency tax",Aldrich Plan §55 (rate OCR-degraded),verified incl. rate (Gate 2: +1.5% per annum for each 2.5% or fraction of shortfall below 50%)
+C27,Note-issue tax thresholds $900M / $1.2B (incl. outstanding national-bank notes),Aldrich Plan §69 (first-step rate OCR-degraded),verified incl. rates (Gate 2: 1.5% per annum above $900M uncovered; 5% per annum above $1.2B)
+C28,National-bank note issue frozen; NRA to buy the 2% circulation bonds at par + accrued for one year and substitute its own notes,Aldrich Plan §§65–66,verified
+C29,Rediscounts confined to commercial paper (not stock/bond-carrying paper): ≤28 days on bank endorsement; ≤4 months with local-association guarantee,Aldrich Plan §§38–39,verified
+C30,"Local associations: ≥10 banks, ≥$5M combined capital and surplus; guarantee losses shared pro rata to capital and surplus","Aldrich Plan §§5, 29–30",verified
+C31,The Aldrich bill: Senate Banking Committee considered but did not report it; the House never took it up,Jaremski & Wheelock 2024,secondary
+C32,"1912 Democratic platform: ""We oppose the so-called Aldrich bill or the establishment of a central bank"" (platform drafted largely by Bryan)","Platform text as quoted in Lowenstein, via Jaremski & Wheelock",secondary
+C33,Glass and Owen consulted Warburg during the 1913 drafting,Federal Reserve History,secondary
+C34,FRA: 8–12 districts; member subscription 6% of capital and surplus (≈3% paid in); minimum Reserve Bank capital $4M; 20-year corporate succession,"FRA §§2, 4",verified
+C35,"FRA Board: 7 members — Treasury Secretary + Comptroller ex officio, 5 presidential appointees, Senate-confirmed, 10-year terms, barred from bank office/stock",FRA §10,verified
+C36,FRA dividend 6% cumulative; surplus to 40% of paid-in capital; remaining net earnings to the US as a franchise tax; liquidation surplus to the US,FRA §7,verified
+C37,"Federal Reserve notes are obligations of the United States, issued through Federal Reserve Agents against equal collateral; 40% gold reserve vs notes, 35% vs deposits",FRA §16,verified
+C38,"Federal Reserve History's summary: the Act's technical details closely resembled the Aldrich Plan; ""the major differences were the political and decision-making structures""",Federal Reserve History,secondary
+C39,Benjamin Strong attended the Jekyll Island meeting,Vanderlip's recollection only; Federal Reserve History judges it unlikely; no other account,press-only (do not state; state the opposite with attribution)
+C40,Charles D. Norton attended / was at Hoboken with the party,Mullins 1952 only; absent from Stephenson and Federal Reserve History rosters,press-only
+C41,"The attendees ""represented one-fourth of the world's wealth"" (Griffin) / ""one-sixth of the movable wealth of the civilized world"" (Mysteries Of History)",Griffin 1994; competitor description,press-only (banned as fact)
+C42,"The meeting was first revealed publicly by B.C. Forbes in 1916 (Leslie's Weekly, Oct 19, 1916); participants denied it until Stephenson's biography (1930)",Federal Reserve History,secondary
+C43,Aldrich left the Senate at the expiry of his term in March 1911,Standard record; not re-verified from a primary source in this pass,"verified (Gate 2: Biographical Directory of Congress A000083 — service ended March 3, 1911, term expiry; NMC chairman 1908-1912)"
+C44,"Warburg's 1907 NYT judgment: the US system stood ""at about the same point that had been reached by Europe at the time of the Medicis""","Warburg 1907, as quoted in Federal Reserve History",secondary
+C45,"Stephenson's summary of the Jekyll control conclusion: government represented and fully informed, ""but a majority of the directors were to be chosen, directly or indirectly, by the banks""",Stephenson ch. XXIV (via Mullins),"verified (substance); Mullins wording REFUTED as verbatim at Gate 2 (dropped ""not"", ""banks"" for ""members"") — paraphrase only, never quote"
+C46,"In the Panic of 1907, J.P. Morgan personally performed central-bank functions to stop the panic",E3 sealed episode research (Panic of 1907),"verified (cross-episode, sealed)"
+C47,The 1893-95 gold drain emptied the Treasury reserve and the Government was rescued by the Morgan-Belmont syndicate (Feb 1895),E11 sealed Gate 1 brief (ARC 108; Treasury Annual Reports),"verified (cross-episode, sealed)"
+C48,Aldrich Plan S74: franchise tax of 1.5% per annum on the par value of transferred circulation bonds,"Gate 2 verification (Aldrich bill in statutory form, Aldrich Papers FRASER Reel 55; Fourth National Bank reprint 1911)",verified
