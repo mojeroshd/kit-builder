@@ -25,6 +25,144 @@
       "sealed_on": "2026-11-30T21:42:19+00:00",
       "sha256": "b00c81fcdef00e1c57513693cb4a2c9ec9f9506341a7800330d86672cb229734"
     },
+    "scene_sample": {
+      "artifact": "scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "c4a9c16d72b41132ab9e667c5f521ecbe5728ab027a6b05eced7449327c167c1",
+        "routes": [
+          "qwen-web",
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e12-jekyll-island/cold-review-triage-samples.md",
+        "triage_sha256": "8524d8d222fbaa1b2a54a32a534f12fb80817a84805e9d5faceb582b62423c94"
+      },
+      "date": "2026-12-01",
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "preflight-record.json",
+        "sha256": "0b25c8685a428ee8ec9ee089a9a76427afa8c121798ea94d3006008dfc07e546"
+      },
+      "prev_digest": "b807d30939933fe1d6090e29e985c34171be0c4ec8f96f3968a3d9d3ea32725b",
+      "recorded_by": "coordinator",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e12/docs/exceptions-register.json",
+          "sha256": "51ae66963eb11fd5031efd8c106afd668c0e698fb7e4cf2ea12dc5bede1d3dd0"
+        },
+        "face_status": "ADJUDICATED",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-01T15:08:30+00:00",
+      "sha256": "03916b386c7fbe6fa39cdd4f35656469523f00d634bfa31600c2d10ac2b92404",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 8,
+          "results": [
+            {
+              "qid": "Q-E12_12",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_25",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_32",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_35",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_57",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_64",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_65",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E12_68",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e12-jekyll-island/stills-pack.json",
+        "pack_sha256": "a885a107cd418130c96e2a4608572060c0688a8cebbd48d10b3cb8530ba35bfb",
+        "routes": [
+          "duck-web",
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e12-jekyll-island/stills-triage.md",
+        "triage_sha256": "8931bac18da02e0e7f0932ad34f005f6911fbbd0aa512bc8906df554ee40456f"
+      }
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -158,5 +296,5 @@
       "sha256": "c68ed0f9487ae3bd6a6acdce0a9aebee8622b9e4693408495bb6b55c783af6db"
     }
   },
-  "state_sha256": "261170712ce66ca606a1880b131c1711a7a1c0ec21dbf3e75b2c3de9f0d015a8"
+  "state_sha256": "236094a982fbb46a2deb7c15ecb87b8aef823194a68e4b9c444387cf75986cc3"
 }
