@@ -1,0 +1,38 @@
+[
+ {
+  "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
+  "event": [
+   11.8,
+   -31.51,
+   472.39,
+   549.08
+  ],
+  "expires": "2027-02-28",
+  "kind": "false_face",
+  "note": "The corroborated still event sits on the frame's top-left corner: open sky, two out-of-focus leaf silhouettes and the First Bank portico's column capitals at the edge. The coordinator viewed the crop of the still at the event (file e12-06-event.png in the packet, sha256 in viewed_crop_sha256): there is no face there, drawn or photographic. The backing's own enumeration finds no face on this asset at any scale; the row stands or falls on the gate's fixed re-detection over the event's preimage.",
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "shot_id": "E12_06",
+  "viewed_crop_sha256": "653db844682e49f49985f51f88a650a5a653747fa458b69a47f45a4217f009a5"
+ },
+ {
+  "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
+  "event": [
+   1051.61,
+   781.64,
+   173.23,
+   204.6
+  ],
+  "expires": "2027-02-28",
+  "kind": "false_face",
+  "note": "The corroborated still event sits on the wicker chair's slatted back, the seated woman's dress folds and the grass at the frame's lower centre-right in the 1916 Jekyll Island Club lawn-party photograph. The coordinator viewed the crop of the still at the event (file e12-51-event.png in the packet, sha256 in viewed_crop_sha256): chair slats and cloth, no face \u2014 a persistent texture feature of a registered backing, the E10_03 vault-door pattern. The row stands or falls on the gate's fixed re-detection over the event's preimage on the backing.",
+  "redetection": {
+   "params_id": "gate-fixed/1",
+   "outcome": "not_found"
+  },
+  "shot_id": "E12_51",
+  "viewed_crop_sha256": "5fccd8edcf553cee439b9a055135d4dad99e23c76a1a561582764f59aab8dba4"
+ }
+]

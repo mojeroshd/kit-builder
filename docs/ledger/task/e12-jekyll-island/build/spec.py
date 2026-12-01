@@ -15,9 +15,27 @@ Design notes:
   45-director count over the plan's organization page), the
   Ledger section's comparison pages and cards (S55–S61).
 - DocPage moves never repeat adjacently across the episode's 31
-  DocPages: push-in, pan-v, pull-out, pan-zoom, then the cycle
-  push-in, pull-out, pan-v, pan-zoom repeated (assigned in shot
-  order in build_spec below).
+  DocPages. Moves are ALSO constrained by each page's geometry
+  (learned at the E12 stills sweep, 2026-12-01 — 8 of 79 shots
+  failed their first render on move geometry): a pull-out ENDS on
+  the page's full view, which must cover ≥85% of frame width or
+  height, so narrow portrait excerpts (~27%W / ~80%H) can never
+  take pull-out — they take push-in or a pan; a pan-zoom needs its
+  two derived zooms to differ by ≥0.25, so a wide, short excerpt
+  whose zooms cap out equal takes push-in instead. Assign the
+  move per page, never by blind rotation. BANDED pages (the
+  fourteen passage shots) add two more constraints, learned at
+  the band stills sweep the same night: (1) a banded pan-v
+  derives its travel from the band alone — focus and zoom
+  overrides change nothing (E12_30 failed at exactly 9.62%
+  twice, with and without them) — and a short or centred band
+  yields under the 12% minimum travel (four shots failed at
+  1.5–11.8%), so banded pages take push-in or pan-zoom;
+  (2) pull-out is closed to portrait pages entirely: the
+  layout's full view of a portrait page is only ~27%W / 77%H,
+  under the 85% floor, whatever the page. E12_30/E12_31 are
+  the worked example: the reserve page takes push-in and its
+  tax crop takes pan-zoom so the pair stays move-distinct.
 - Three letterpress passage pages (the 1912 platform, Forbes
   1916, Stephenson 1930) ship as framed page regions with
   BAND_NONE_PASSAGE: the frozen line measurer merges their rows,
@@ -70,7 +88,16 @@ FOCAL = {
     "photo-ledger-page": {"x": 0.30, "y": 0.45},
     "photo-puck-cartoon": {"x": 0.42, "y": 0.40},
     "map-reserve-pyramid": {"x": 0.50, "y": 0.45},
-    "map-districts": {"x": 0.50, "y": 0.45},
+    # map-districts y 0.45 -> 0.52 -> 0.58 (2026-12-01, face
+    # gate): a detector artefact on the map's California
+    # coastline lettering derives into the bottom-left credit
+    # zone (17.6% coverage of its box by the credit plate at
+    # 0.45; 17.0% at 0.52 — the first shift was NOT enough, the
+    # worst frame is mid-drift, frame 19). At 0.58 the derived
+    # box sits ~21 px higher and clears the credit with margin;
+    # the framing shift is a slight southward emphasis on a
+    # full-US overview map, acceptable to the eye.
+    "map-districts": {"x": 0.50, "y": 0.58},
     "map-fed-districts": {"x": 0.50, "y": 0.45},
 }
 PAGE_FOCAL = {"x": 0.50, "y": 0.40}
@@ -82,7 +109,7 @@ def focal_for(asset):
 
 def docpage(asset, caption, start, end, band_none=None,
             zoom=1.7, camera_move="push-in", cap_reveal=None,
-            focus_center=None, focus_size=None):
+            focus_center=None, focus_size=None, passage=None):
     dur = round(end - start, 3)
     props = {"camera_move": camera_move}
     if caption:
@@ -99,6 +126,13 @@ def docpage(asset, caption, start, end, band_none=None,
     out = {"template": "DocPage", "asset": asset, "props": props}
     if band_none:
         out["props_extra_band_none"] = band_none
+    if passage:
+        # v2.11 Class I: the data names only the passage (line
+        # indices into the pool text_block's whole-page inventory);
+        # build_shotlist.py derives props.band_derived with the
+        # frozen measurer and the validator re-derives it exactly.
+        out["props_extra_passage"] = {"lines": [int(passage[0]),
+                                                int(passage[1])]}
     return out
 
 
@@ -115,6 +149,21 @@ BAND_NONE_PASSAGE = (
     "itself; the frozen line measurer merges this letterpress "
     "scan's rows, so no derived band can be grounded "
     "(lab F-MEASURE-1 precedent)")
+
+# Highlight bands (2026-12-01, owner's E11 catch — E11 shipped
+# with zero bands because its pool had no text_blocks): fourteen
+# DocPages carry passage=(first, last) — line indices into the
+# pool text_block's whole-page inventory, read off annotated
+# line maps by the coordinator (scenes/bands-plan.md carries the
+# full table and the per-shot printed text). The band itself is
+# DERIVED by the frozen measurer at build time (Class I), never
+# authored. Not banded, with reasons: doc-av-sum (measurer's
+# inventory fragments on the photographed statute page);
+# doc-plan-archive-branch (the spoken count is stated in §8,
+# not on this crop); the three Federal Reserve Act pages (the
+# measurer refuses Statutes-at-Large pages — marginalia reads
+# as multiple columns); the three letterpress passage pages
+# above (BAND_NONE_PASSAGE).
 
 
 def build_spec(H):
@@ -147,7 +196,7 @@ def build_spec(H):
         return f
 
     def DP(asset, caption, band_none=None, zoom=None, move="push-in",
-           focus_center=None, focus_size=None):
+           focus_center=None, focus_size=None, passage=None):
         # Pan moves travel across the focus region at a zoom the
         # frozen layout caps at 2.0; at the default 1.7 framing the
         # region is not larger than the framed window on the pan
@@ -160,7 +209,7 @@ def build_spec(H):
             return docpage(asset, caption, s, e, band_none=band_none,
                            zoom=zoom, camera_move=move,
                            focus_center=focus_center,
-                           focus_size=focus_size)
+                           focus_size=focus_size, passage=passage)
         return f
 
     def PF(asset):
@@ -200,7 +249,7 @@ def build_spec(H):
     S["S15"] = PC("photo-aldrich", "NELSON W. ALDRICH",
                   "CHAIRMAN · NATIONAL MONETARY COMMISSION")
     S["S16"] = DP("doc-av-sum", "A SUM SUFFICIENT · §16",
-                  move="pull-out")
+                  move="push-in")
     S["S17"] = PF("photo-newspapers")
     # ---- Machine ----
     S["S18"] = DP("doc-plan-jan", "THE OUTLINE · JANUARY 1911",
@@ -208,19 +257,28 @@ def build_spec(H):
     S["S19"] = DP("doc-plan-outline2", "THE REVISION · OCTOBER 1911",
                   move="push-in")
     S["S20"] = DP("doc-plan-outline", "RESERVE ASSOCIATION OF AMERICA",
-                  move="pull-out")
-    S["S21"] = DP("doc-plan-deposits", None, move="pan-v")
+                  move="pan-zoom", passage=(3, 9))
+    S["S21"] = DP("doc-plan-deposits", None, move="push-in",
+                  passage=(19, 22))
     S["S22"] = DP("doc-plan-capital", "CAPITAL AND MEMBERSHIP",
-                  move="pan-zoom")
-    S["S23"] = DP("doc-plan-membership", None, move="push-in")
-    S["S24"] = DP("doc-plan-shares", None, move="pull-out")
+                  move="pan-zoom", passage=(7, 9))
+    S["S23"] = DP("doc-plan-membership", None, move="push-in",
+                  passage=(26, 33))
+    S["S24"] = DP("doc-plan-shares", None, move="pan-zoom",
+                  passage=(2, 4))
     S["S25"] = MS("map-districts")
-    S["S26"] = DP("doc-plan-rediscount", None, move="pan-v")
-    S["S27"] = DP("doc-plan-rate", None, move="pan-zoom")
-    S["S28"] = DP("doc-plan-notes", None, move="push-in")
-    S["S29"] = DP("doc-plan-cover", None, move="pull-out")
-    S["S30"] = DP("doc-plan-reserve", None, move="pan-v")
-    S["S31"] = DP("doc-plan-reserve-tax", None, move="pan-zoom")
+    S["S26"] = DP("doc-plan-rediscount", None, move="push-in",
+                  passage=(4, 14))
+    S["S27"] = DP("doc-plan-rate", None, move="pan-zoom",
+                  passage=(7, 10))
+    S["S28"] = DP("doc-plan-notes", None, move="push-in",
+                  passage=(32, 36))
+    S["S29"] = DP("doc-plan-cover", None, move="pan-zoom",
+                  passage=(20, 24))
+    S["S30"] = DP("doc-plan-reserve", None, move="push-in",
+                  passage=(22, 27))
+    S["S31"] = DP("doc-plan-reserve-tax", None, move="pan-zoom",
+                  passage=(12, 19))
 
     def _s32(s, e):
         dur = round(e - s, 3)
@@ -249,8 +307,9 @@ def build_spec(H):
         kicker="THE BOARD"))
     S["S36"] = KSW(["E12_036"], "doc-plan-governor")
     S["S37"] = DP("doc-plan-archive-branch", "BRANCH BOARDS",
-                  move="push-in")
-    S["S38"] = DP("doc-plan-archive-vote", None, move="pull-out")
+                  move="pan-v")
+    S["S38"] = DP("doc-plan-archive-vote", None, move="push-in",
+                  passage=(8, 11))
     # S39: the sentence runs to the cue's last instant (its final
     # word's onset is 0.14 s before the span end), so word-by-word
     # reveal cannot satisfy the static-first tail rule; the
@@ -271,48 +330,82 @@ def build_spec(H):
         b["props"]["focal"] = focal_for("doc-plan-archive")
         return b
     S["S39"] = _s39
-    S["S40"] = DP("doc-plan-governor-exec", None, move="pan-v")
+    S["S40"] = DP("doc-plan-governor-exec", None, move="pan-zoom",
+                  passage=(12, 15))
     # ---- Warning ----
     S["S41"] = PC("photo-vanderlip", "FRANK A. VANDERLIP",
                   "PRESIDENT · NATIONAL CITY BANK")
-    # S42: the episode's only QuoteCard — Vanderlip's sentence
-    # over the second Bain portrait. The D6 holds (quote >= 4.40 s,
-    # attribution >= 2.40 s) cannot fit a reveal that completes
-    # after the spoken word inside this 6.64 s shot, so the card
-    # lands as the narrator says "he wrote:" — the quote completes
-    # 0.55 s before its first spoken word and holds while the
-    # voice reads it; the attribution follows during the reading.
+    # S42: the episode's only QuoteCard — Vanderlip's sentence.
+    # The D6 holds (quote >= 4.40 s, attribution >= 2.40 s) cannot
+    # fit a reveal that completes after the spoken word inside
+    # this 6.64 s shot, so the card lands as the narrator says
+    # "he wrote:" — the quote completes 0.55 s before its first
+    # spoken word and holds while the voice reads it; the
+    # attribution follows during the reading.
+    # BACKING (changed 2026-12-01, face gate): the shot first
+    # rode the second Bain portrait, but the frozen QuoteCard
+    # layout centres its plate at 47% of frame height with no
+    # zone control, and over a full-frame portrait the plate
+    # covered Vanderlip's eye band during the reveal and 17.8%
+    # of his face at rest — a photographic face has NO
+    # adjudication path in the face gate, and no focal moves a
+    # centred plate off a centred face. The bare QuoteCard
+    # rides the banked black-gold backdrop plateless (the
+    # designed path), and S41's PhotoCard names him with his
+    # portrait immediately before. photo-vanderlip-crop leaves
+    # the pool unused.
     def _s42(s, e):
         dur = round(e - s, 3)
         onset = W_at("E12_042", "that", s)
+        # Asset-less shots carry no real-image backing, so the
+        # validator caps the first text reveal at 0.5 s into the
+        # shot (the backdrop alone may not sit empty longer).
+        # onset - 1.75 = 0.81 s broke that cap; the reveal now
+        # starts at 0.45 s and still completes 0.55 s before the
+        # first spoken word — only the reveal runs longer.
+        reveal_start = max(0.3, min(onset - 1.75, 0.45))
         return {"template": "QuoteCard",
-                "asset": "photo-vanderlip-crop",
+                "asset": None,
                 "props": {
                     "quote": {"text": "that bill would have no chance "
                                       "whatever of passage by Congress",
-                              "reveal": [round(onset - 1.75, 3),
+                              "reveal": [round(reveal_start, 3),
                                          round(onset - 0.55, 3)],
                               "out": dur},
                     "attribution": {"text": "FRANK A. VANDERLIP · "
                                             "WRITING IN 1935",
                                     "reveal": [round(onset + 0.85, 3),
                                                round(onset + 1.45, 3)],
-                                    "out": dur},
-                    "focal": focal_for("photo-vanderlip-crop")}}
+                                    "out": dur}}}
     S["S42"] = _s42
     S["S43"] = PF("photo-jekyll-ferry")
     # ---- Break ----
     S["S44"] = PF("photo-capitol-band")
     S["S45"] = DP("doc-plan-jan2", "NATIONAL MONETARY COMMISSION",
-                  move="pan-zoom")
+                  move="pan-v")
     S["S46"] = PF("photo-senate")
     S["S47"] = DP("doc-plan-capital-head",
                   "THE NATIONAL RESERVE ASSOCIATION", move="push-in")
     S["S48"] = DP("doc-platform-1912", "DEMOCRATIC PLATFORM · 1912",
-                  band_none=BAND_NONE_PASSAGE, move="pull-out")
+                  band_none=BAND_NONE_PASSAGE, move="pan-zoom")
     S["S49"] = PC("photo-wilson", "WOODROW WILSON",
                   "PRESIDENT OF THE UNITED STATES")
-    S["S50"] = DP("doc-plan-final", None, move="pan-v")
+    # S50 (2026-12-01, coordinator's viewer's-eye pass): the
+    # plan's final page carries one bracketed paragraph at its
+    # top and is blank below (the text literally runs out —
+    # the beat's point), but a pan-v across the whole page put
+    # an ~85%-blank frame on screen for 2.8 s. First fix —
+    # an off-centre push-in focus (0.5, 0.25) — FAILED the
+    # validator: the frozen visible-zoom rule requires a
+    # band-less DocPage target at the view centre, and its own
+    # prescribed remedy is to crop the excerpt so the spoken
+    # lines sit at its centre. So the asset is cropped to the
+    # closing region (see gen_pool_src) and this is a plain
+    # centred push-in at the widest allowed end zoom (1.5), so
+    # the paragraph's long lines stay inside the landing frame.
+    # Neighbours 48 pan-zoom / 60 pan-zoom — the sequence
+    # stays distinct.
+    S["S50"] = DP("doc-plan-final", None, move="push-in", zoom=1.5)
     S["S51"] = PF("photo-jekyll-porch")
     S["S52"] = PC("photo-owen", "ROBERT L. OWEN",
                   "SENATOR FROM OKLAHOMA")
@@ -330,7 +423,8 @@ def build_spec(H):
         unit="%"))
     S["S58"] = PF("photo-capitol-1913-crop")
     S["S59"] = KSW(["E12_064", "E12_065"], "doc-plan-ledger-crop2")
-    S["S60"] = DP("doc-plan-notes2", None, move="pan-zoom")
+    S["S60"] = DP("doc-plan-notes2", None, move="pan-zoom",
+                  passage=(2, 12))
     S["S61"] = KSW(["E12_067", "E12_068", "E12_069", "E12_070"],
                    "doc-plan-ledger-crop3")
     # ---- Ledger (the law's) ----
@@ -377,7 +471,7 @@ def build_spec(H):
     S["S72"] = DP("doc-forbes-1916", "LESLIE'S WEEKLY · 1916",
                   band_none=BAND_NONE_PASSAGE, move="push-in")
     S["S73"] = DP("doc-stephenson", "THE AUTHORIZED BIOGRAPHY · 1930",
-                  band_none=BAND_NONE_PASSAGE, move="pull-out")
+                  band_none=BAND_NONE_PASSAGE, move="pan-v")
     S["S74"] = PF("photo-puck-cartoon")
     S["S75"] = DP("doc-forbes-head", None, move="push-in")  # pan-v is
     # geometrically impossible on this wide, short headline crop:

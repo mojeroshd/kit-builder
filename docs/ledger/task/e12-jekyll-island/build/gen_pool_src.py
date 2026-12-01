@@ -35,7 +35,7 @@ GOV = "Public domain"
 ROWS = [
     # ---- documents: the Aldrich Plan (Senate Doc. 784) ----
     ("doc-plan-title", "doc-plan-title.png", "document",
-     "Senate Document 784 · National Monetary Commission", GOV,
+     "Senate Document 784 · January 1911", GOV,
      "Title page of the January 1911 edition: 'Suggested Plan for "
      "Monetary Legislation — Submitted to the National Monetary "
      "Commission by Hon. Nelson W. Aldrich', GPO, Washington, 1911.",
@@ -215,7 +215,12 @@ ROWS = [
      "effect of this exchange and agreement will be to enable the "
      "United States to provide permanently for a large part of the "
      "public debt at a net interest charge of 1½ per cent.]' — "
-     "then the printer's end mark.",
+     "then the printer's end mark. Cropped 2026-12-01 to the "
+     "closing region (rows 81–837 of the full page; full page "
+     "kept in assets-original/doc-plan-final-full.png): the page "
+     "is blank below the note, and the frozen visible-zoom rule "
+     "requires a band-less push-in target at the view centre, so "
+     "the excerpt centres the note instead of zooming off-centre.",
      ("E12_053", "E12_054"), None),
     ("doc-plan-jan2", "doc-plan-jan2.png", "document",
      "Senate Document 784 · National Monetary Commission", GOV,
@@ -234,9 +239,16 @@ ROWS = [
      "all the way down. (Rendered from the FRASER scan and viewed "
      "by the coordinator at pool build.)",
      ("E12_081",), None),
+    # Credit length is a D6 constraint, not a style choice
+    # (preflight window-gates, 2026-12-01): a credit must read
+    # inside its shot — words/2.5 seconds. The ledger family's
+    # full 12-word credit failed on the 4.4–4.6 s Ledger-opening
+    # shots, and the title page's 6-word credit failed on its
+    # 2.54 s shot; both are shortened here (the full attribution
+    # stays in identity_as_read). Rule for future pools: keep
+    # credits ≤ ~5 words when any using shot is under ~5 s.
     ("doc-plan-ledger", "doc-plan-ledger.png", "document",
-     "Fourth National Bank of New York · The New Aldrich Currency "
-     "System (1911)", GOV,
+     "The New Aldrich Currency System (1911)", GOV,
      "A dense two-column comparison page from the Fourth National "
      "Bank's 1911 reprint in the Aldrich Papers: the plan set as "
      "'NEW TEXT' (October revision) against 'ORIGINAL TEXT' "
@@ -247,24 +259,21 @@ ROWS = [
      "banks'.",
      ("E12_058", "E12_059"), None),
     ("doc-plan-ledger-crop", "doc-plan-ledger-crop.png", "document",
-     "Fourth National Bank of New York · The New Aldrich Currency "
-     "System (1911)", GOV,
+     "The New Aldrich Currency System (1911)", GOV,
      "Lower region of the Fourth National Bank comparison page: "
      "'Membership—How Secured' in parallel NEW TEXT / ORIGINAL "
      "TEXT columns — the 20 per cent subscription and its "
      "conditions.",
      ("E12_060",), None),
     ("doc-plan-ledger-crop2", "doc-plan-ledger-crop2.png", "document",
-     "Fourth National Bank of New York · The New Aldrich Currency "
-     "System (1911)", GOV,
+     "The New Aldrich Currency System (1911)", GOV,
      "Upper region of the Fourth National Bank comparison page: "
      "the head 'The National Reserve Association — Capital and "
      "Location' and the tops of the NEW TEXT / ORIGINAL TEXT "
      "columns.",
      ("E12_064", "E12_065"), None),
     ("doc-plan-ledger-crop3", "doc-plan-ledger-crop3.png", "document",
-     "Fourth National Bank of New York · The New Aldrich Currency "
-     "System (1911)", GOV,
+     "The New Aldrich Currency System (1911)", GOV,
      "Middle band of the Fourth National Bank comparison page: the "
      "commentary paragraph between the capital sections, computing "
      "what the Association would have — '$200,000,000 to start "
@@ -581,15 +590,14 @@ ROWS = [
      "white hair, light mustache, round pince-nez spectacles, "
      "pinstripe suit.",
      ("E12_041",), ("photo-vanderlip.jpg", 0)),
-    ("photo-vanderlip-crop", "photo-vanderlip-crop.jpg", "photograph",
-     "George Grantham Bain Collection · Library of Congress", GOV,
-     "A second, distinct Bain photograph of Frank A. Vanderlip "
-     "(1915) — despite the asset id, NOT a crop of "
-     "photo-vanderlip: a frontal bust portrait, the negative "
-     "itself inscribed 'F.A. VANDERLIP / 3859-8' at the top; "
-     "pince-nez and light mustache, high wing collar; emulsion "
-     "spotting at the negative's edges, the face clear.",
-     ("E12_042",), ("photo-vanderlip-crop.jpg", 0)),
+    # photo-vanderlip-crop (a second, distinct Bain portrait of
+    # Vanderlip, 1915) was sourced for S42's QuoteCard and left
+    # the pool on 2026-12-01: the frozen QuoteCard plate is
+    # centred and cannot clear a full-frame portrait's face
+    # (face gate, no adjudication path for photographs), so the
+    # QuoteCard rides the banked backdrop and S41's PhotoCard
+    # carries the portrait beat. The file stays in assets/ with
+    # the other deliberately unused originals.
     ("photo-puck-cartoon", "photo-puck-cartoon.jpg", "photograph",
      "Udo Keppler · Puck magazine (1904) · Library of Congress",
      GOV,
@@ -609,13 +617,22 @@ ROWS = [
      "skyscrapers of the full view are cropped out.",
      ("E12_008",), None),
     ("photo-books", "photo-books.jpg", "photograph",
-     "Wikimedia Commons · CC0", "CC0",
-     "Modern colour photograph, soft focus: teetering stacks of "
-     "old clothbound books in a second-hand bookshop, warm light. "
-     "Not a period image; used only under the kinetic statement "
-     "for the modern legend claim, where the narration itself is "
-     "about a popular book of the 1990s.",
-     ("E12_079", "E12_080"), None),
+     "Stewart Butterfield · Wikimedia Commons", "CC BY 2.0",
+     "Modern colour photograph: wooden bookshelves filled with "
+     "books, warm light, the nearest shelf in sharp focus "
+     "(Stewart Butterfield's library photograph, Flickr via "
+     "Wikimedia Commons). Not a period image; used only under "
+     "the kinetic statement for the modern legend claim, where "
+     "the narration itself is about a popular book of the "
+     "1990s. REPLACED 2026-12-01 (face gate): the original "
+     "pick, a soft-focus bookshop photo with a blurred figure "
+     "in the background, drew four detector 'faces' on its "
+     "blurred shelves that the frozen gate protects as faces "
+     "with no adjudication path; this photograph's enumeration "
+     "reads clean (no faces, one review-band artefact). The "
+     "original file is kept at assets-original/photo-books-"
+     "orig.jpg.",
+     ("E12_079", "E12_080"), "face_none"),
     ("photo-double-eagle", "photo-double-eagle.jpg", "photograph",
      "Smithsonian National Numismatic Collection", GOV,
      "Both faces of a 1907 Saint-Gaudens double eagle ($20 gold) "
@@ -661,13 +678,54 @@ for aid, src, cls, credit, lic, ident, cue_ids, face in ROWS:
         e["face"] = face_box(*face)
     elif face == "face_none":
         e["face_none"] = {
-            "checked_by": ("coordinator pool audit — identity read "
-                           "plus the frozen gate's YuNet enumeration "
-                           "(no face recorded for this image in "
-                           "face-measurements.json)"),
-            "checked_on": "2026-11-30",
+            "checked_by": ("coordinator pool audit — the image "
+                           "was viewed and its YuNet enumeration "
+                           "in face-measurements.json reviewed; "
+                           "no face requiring a box stands "
+                           "(detections, if any, are background "
+                           "figures or review-band artefacts, "
+                           "adjudicated at pool build; "
+                           "photo-books was replaced 2026-12-01 "
+                           "with a bookshelf photograph whose "
+                           "enumeration reads clean, after the "
+                           "original's blurred-shelf detections "
+                           "proved unadjudicable at the face "
+                           "gate)"),
+            "checked_on": "2026-12-01",
             "identity_audit_ref": aid}
     assets.append(e)
+
+# Highlight bands (2026-12-01, owner's E11 catch): the assets
+# whose DocPage shots carry a derived band (spec.py PASSAGES)
+# must carry the measurer's whole-page text_block in the pool —
+# the validator grounds props.passage in its line inventory and
+# re-derives the band from it (v2.11, Class I). The measurements
+# live in scenes/textblocks/<asset_id>.json (frozen
+# measure_text_block.py, whole page, region [0,0,1,1]).
+import hashlib as _hl
+BANDED_ASSETS = (
+    "doc-plan-outline", "doc-plan-deposits", "doc-plan-capital",
+    "doc-plan-membership", "doc-plan-shares", "doc-plan-rediscount",
+    "doc-plan-rate", "doc-plan-notes", "doc-plan-cover",
+    "doc-plan-reserve", "doc-plan-reserve-tax",
+    "doc-plan-archive-vote", "doc-plan-governor-exec",
+    "doc-plan-notes2",
+)
+_by_id = {e["asset_id"]: e for e in assets}
+for _aid in BANDED_ASSETS:
+    _tb_path = SCENES / "textblocks" / f"{_aid}.json"
+    if not _tb_path.exists():
+        raise SystemExit(f"banded asset {_aid}: missing {_tb_path}")
+    _tb = json.loads(_tb_path.read_text())
+    if _tb.get("region") != [0.0, 0.0, 1.0, 1.0] or not _tb.get("line_boxes"):
+        raise SystemExit(f"banded asset {_aid}: text_block is not a "
+                         "whole-page measurement with a line inventory")
+    _sha = _hl.sha256((SCENES / _by_id[_aid]["src"]).read_bytes()).hexdigest()
+    if _tb.get("source_sha256") not in (None, _sha):
+        raise SystemExit(f"banded asset {_aid}: text_block source hash "
+                         "does not match the asset file — re-measure")
+    _by_id[_aid]["text_block"] = _tb
+print("text_block attached for", len(BANDED_ASSETS), "banded assets")
 
 (SCENES / "pool-src.json").write_text(
     json.dumps({"assets": assets}, indent=1))

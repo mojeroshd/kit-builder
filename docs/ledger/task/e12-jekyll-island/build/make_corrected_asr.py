@@ -160,6 +160,20 @@ for e in corrected:
     e["end"] = max(e["end"], e["start"])
     prev = e["start"]
 
+# Clamp each atom's end at the next atom's start, so the corrected
+# stream TILES instead of overlapping (E12 preflight, 2026-12-01:
+# cue 039's last atom "them." kept Whisper's padded end 280.3034,
+# crossing cue 040's span start 280.003 — the word-sync layer
+# then read it as the next shot's first spoken word at 279.86 and
+# failed E12_39's statement as a stale element). Trimming a padded
+# tail to the next word's onset matches what a listener hears;
+# starts are untouched, so every onset-derived window is stable.
+for i in range(len(corrected) - 1):
+    corrected[i]["end"] = min(corrected[i]["end"],
+                              corrected[i + 1]["start"])
+    corrected[i]["end"] = max(corrected[i]["end"],
+                              corrected[i]["start"])
+
 (SCENES / "asr-corrected.json").write_text(json.dumps(corrected, indent=1))
 log["entries"] = len(corrected)
 log["raw_entries"] = len(raw)

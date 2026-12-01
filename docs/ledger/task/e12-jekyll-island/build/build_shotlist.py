@@ -25,6 +25,10 @@ TOTAL_END = 591.12
 ENDCARD_HOLD = 6.5
 TOTAL_WITH_CARD = TOTAL_END + ENDCARD_HOLD
 MASTER_SHA = "cec1fc4e6c8fc1a96ea72a6a9d4dfc403da9a2043346ab665cee4f5638561269"
+# Frozen band measurer (v2.11 Class I): banded DocPages record
+# props.band_derived produced by this tool's --passage mode.
+MEASURER = (Path.home() / "workspace/studio-work/kit-wt-e12/TOOLCHAIN/"
+            "FROZEN_FORMAT_V1/tools/measure_text_block.py")
 
 cues = {s["id"]: s for s in json.loads((FROZEN / "cues.json").read_text())["spans"]}
 cue_order = list(cues.keys())
@@ -433,10 +437,30 @@ for _wi, (sid, start, end) in enumerate(frozen_windows):
     bn = built.get("props_extra_band_none")
     if bn:
         shot["props"]["band_none"] = bn
+    pg = built.get("props_extra_passage")
+    if pg:
+        # v2.11 Class I: the shot names only the passage; the band
+        # record is produced by the frozen measurer, never authored.
+        # A derivation the measurer cannot construct fails the
+        # build loudly (INCOMPLETE) — the author then chooses a
+        # presentation from the approved set.
+        import subprocess as _sp
+        _r = _sp.run([sys.executable, "-B", str(MEASURER),
+                      pool_src[built["asset"]]["src"],
+                      "--passage", f"{pg['lines'][0]},{pg['lines'][1]}"],
+                     capture_output=True, text=True)
+        if _r.returncode != 0:
+            raise SystemExit(
+                f"{sid}: band derivation INCOMPLETE for "
+                f"{built['asset']} passage {pg['lines']}: "
+                f"{(_r.stdout + _r.stderr).strip()[:300]}")
+        shot["props"]["passage"] = pg
+        shot["props"]["band_derived"] = json.loads(_r.stdout)
     # E8/E9 convention: a document-class asset shown without a
     # highlight band carries the standard band_none declaration.
     if (built.get("asset") and not shot["props"].get("band")
             and not shot["props"].get("band_none")
+            and not shot["props"].get("band_derived")
             and pool_src[built["asset"]].get("content_class") == "document"):
         shot["props"]["band_none"] = (
             "document shown as texture under the episode's own "

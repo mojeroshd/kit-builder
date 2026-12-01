@@ -1,0 +1,46 @@
+{
+ "muted_probe": {
+  "questions": 8,
+  "results": [
+   {
+    "qid": "Q-E12_12",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_25",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_32",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_35",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_57",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_64",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_65",
+    "verdict": "match"
+   },
+   {
+    "qid": "Q-E12_68",
+    "verdict": "match"
+   }
+  ]
+ },
+ "pack_ref": "docs/ledger/task/e12-jekyll-island/stills-pack.json",
+ "pack_sha256": "a885a107cd418130c96e2a4608572060c0688a8cebbd48d10b3cb8530ba35bfb",
+ "routes": [
+  "duck-web"
+ ],
+ "triage_ref": "docs/ledger/task/e12-jekyll-island/stills-triage.md",
+ "triage_sha256": "0c7bb6c0c88ac797ff91abd49844c3f0c0db4bc39c7dc3a709404c2f681bbc26"
+}
