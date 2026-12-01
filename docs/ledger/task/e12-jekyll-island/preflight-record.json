@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-01T10:06:36.311237+00:00",
+ "created": "2026-12-01T14:09:41.717807+00:00",
  "shotlist_sha256": "bf6727030199e477c80d502b5b227ca12cb4335849c27a4de311bf531b8d9dce",
  "data_sha256": "99e0d08d38c8234977d19b3618ff7eae8edb0162d7532f2455e26751127de991",
  "pool_sha256": "0321d19ed4586e667b5a56fe50c1bfa7d7589823985e63775742b74c47a00bae",
@@ -2004,7 +2004,7 @@
        "w": 615.05,
        "h": 714.89
       },
-      "note": "The corroborated still event sits on the frame's top-left corner: open sky, two out-of-focus leaf silhouettes and the First Bank portico's column capitals at the edge. The coordinator viewed the crop of the still at the event (file face-crops/e12-06-event.png in the episode's runtime scenes folder, sha256 in viewed_crop_sha256): there is no face there, drawn or photographic. The backing's own enumeration finds no face on this asset at any scale; the row stands or falls on the gate's fixed re-detection over the event's preimage.",
+      "note": "The corroborated still event sits on the frame's top-left corner: open sky, two out-of-focus leaf silhouettes and the First Bank portico's column capitals at the edge. The coordinator viewed the crop of the still at the event (file e12-06-event.png in the packet, sha256 in viewed_crop_sha256): there is no face there, drawn or photographic. The backing's own enumeration finds no face on this asset at any scale; the row stands or falls on the gate's fixed re-detection over the event's preimage.",
       "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
       "expires": "2027-02-28",
       "redetection": {
@@ -5676,7 +5676,7 @@
        "w": 152.77,
        "h": 180.43
       },
-      "note": "The corroborated still event sits on the wicker chair's slatted back, the seated woman's dress folds and the grass at the frame's lower centre-right in the 1916 Jekyll Island Club lawn-party photograph. The coordinator viewed the crop of the still at the event (file face-crops/e12-51-event.png in the episode's runtime scenes folder, sha256 in viewed_crop_sha256): chair slats and cloth, no face \u2014 a persistent texture feature of a registered backing, the E10_03 vault-door pattern. The row stands or falls on the gate's fixed re-detection over the event's preimage on the backing.",
+      "note": "The corroborated still event sits on the wicker chair's slatted back, the seated woman's dress folds and the grass at the frame's lower centre-right in the 1916 Jekyll Island Club lawn-party photograph. The coordinator viewed the crop of the still at the event (file e12-51-event.png in the packet, sha256 in viewed_crop_sha256): chair slats and cloth, no face \u2014 a persistent texture feature of a registered backing, the E10_03 vault-door pattern. The row stands or falls on the gate's fixed re-detection over the event's preimage on the backing.",
       "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
       "expires": "2027-02-28",
       "redetection": {
@@ -15967,7 +15967,7 @@
      "w": 615.05,
      "h": 714.89
     },
-    "note": "The corroborated still event sits on the frame's top-left corner: open sky, two out-of-focus leaf silhouettes and the First Bank portico's column capitals at the edge. The coordinator viewed the crop of the still at the event (file face-crops/e12-06-event.png in the episode's runtime scenes folder, sha256 in viewed_crop_sha256): there is no face there, drawn or photographic. The backing's own enumeration finds no face on this asset at any scale; the row stands or falls on the gate's fixed re-detection over the event's preimage.",
+    "note": "The corroborated still event sits on the frame's top-left corner: open sky, two out-of-focus leaf silhouettes and the First Bank portico's column capitals at the edge. The coordinator viewed the crop of the still at the event (file e12-06-event.png in the packet, sha256 in viewed_crop_sha256): there is no face there, drawn or photographic. The backing's own enumeration finds no face on this asset at any scale; the row stands or falls on the gate's fixed re-detection over the event's preimage.",
     "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
     "expires": "2027-02-28",
     "redetection": {
@@ -16004,7 +16004,7 @@
      "w": 152.77,
      "h": 180.43
     },
-    "note": "The corroborated still event sits on the wicker chair's slatted back, the seated woman's dress folds and the grass at the frame's lower centre-right in the 1916 Jekyll Island Club lawn-party photograph. The coordinator viewed the crop of the still at the event (file face-crops/e12-51-event.png in the episode's runtime scenes folder, sha256 in viewed_crop_sha256): chair slats and cloth, no face \u2014 a persistent texture feature of a registered backing, the E10_03 vault-door pattern. The row stands or falls on the gate's fixed re-detection over the event's preimage on the backing.",
+    "note": "The corroborated still event sits on the wicker chair's slatted back, the seated woman's dress folds and the grass at the frame's lower centre-right in the 1916 Jekyll Island Club lawn-party photograph. The coordinator viewed the crop of the still at the event (file e12-51-event.png in the packet, sha256 in viewed_crop_sha256): chair slats and cloth, no face \u2014 a persistent texture feature of a registered backing, the E10_03 vault-door pattern. The row stands or falls on the gate's fixed re-detection over the event's preimage on the backing.",
     "by": "Muse (coordinator), visual inspection of the still crop, 2026-12-01",
     "expires": "2027-02-28",
     "redetection": {
@@ -24051,7 +24051,7 @@
   ],
   "status": "PASS"
  },
- "face_adjudications_sha256": "abb9d84fc29f603e00f4737cd62cd8ab567ee93cbaca18cabdf3e0f593c81b1e",
+ "face_adjudications_sha256": "f17cac5eec5a0a7b68acb433386400332d7a26487032a34eaa426404990e316c",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
@@ -25098,7 +25098,7 @@
   ]
  },
  "receipt": {
-  "run_id": "36552090bda80f33",
+  "run_id": "665886b29ec8726b",
   "tools": {
    "still_preflight.py": "b2b8fa7933548c9419c86f16e1f6ba67f1de081097911b5d4a290fea5a8adcd1",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -25116,10 +25116,10 @@
   "config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "a0bae70dc25d7f9c397d86fd4c9cef26ab5b5448",
-   "dirty": true
+   "commit": "58279bac62ed1ab41b368f145308204f2faa9bc4",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "d08551dd50cc6c81db8c275fe130fa7e5a87fa88d7db40d35a828c7733199288"
+ "record_sha256": "c987d4551dde0bc3f0115e3c1d71456fa40d53a5ad8519298179a64077a32dc1"
 }
