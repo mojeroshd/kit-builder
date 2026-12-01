@@ -188,3 +188,132 @@ contact-sheet scale and verified legible at delivery resolution. The
 three confirmed observations (T-3/T-4/T-5) are minor, source- or
 template-true, and change nothing. The stills gate proceeds to samples
 on the current preflight PASS (shotlist bf6727030199…).
+
+---
+
+# Gemini web route — stills cold review + triage (added 2026-12-01)
+
+Route: gemini.google.com, cloud browser Environment 1, account
+kokojamboooai@gmail.com (Pro) — session already signed in. Same pack
+(27 sheets, 79 shots), 6 batches in 6 new chats, verbatim stills cold
+prompt + the pack's 8 questions in every batch. Raw replies:
+`gemini-stills.md` in this folder. Chats: f39f0fe2f69ea818,
+9a4004e4ae0fafdb, d03dde2d71bb08c1, ccf5830efa9bd14c, 2090244f095a32a2,
+9a7f5635eb498e17.
+
+## Question outcomes (Gemini route, vs the pack's expected readings)
+
+- Q-E12_12: "not clear enough to answer completely" — no route, start,
+  end or title stated; the faint lines it describes are the map's own
+  printed lines. No invented route. Consistent with the no-route
+  design.
+- Q-E12_25: no drawn route line, no legible title. **MATCH.**
+- Q-E12_32: title "THE NOTE TAX" read; values unreadable at sheet
+  scale (verified legible full-res, Duck route + coordinator pass).
+- Q-E12_35: "45" + "DIRECTORS OF THE ASSOCIATION" read. **MATCH.**
+- Q-E12_57: "5%" read; line under it unreadable at sheet scale
+  (verified legible full-res: "THE DIVIDEND CAP").
+- Q-E12_64: no drawn route line exists on the map; title too blurry at
+  sheet scale. **MATCH** on the route (the design carries none).
+- Q-E12_65: title "THE SUBSCRIPTION" read; values unreadable at sheet
+  scale (verified legible full-res: 20% / 6%).
+- Q-E12_68: title "THE RESERVES" read; bar order read correctly
+  (tallest, shortest, middle = 50 / 35 / 40); values unreadable at
+  sheet scale (verified legible full-res).
+
+The Gemini route corroborates the recorded probe verdicts on all 8
+questions: no wrong figure, no invented route, on either route.
+
+## Gemini-route findings — frame-verified by the coordinator
+
+### New claims, checked against the frames and the record
+- E12_50 "black circle/ring artifact": REJECTED — the ring is the
+  document's own printed end mark (○) below the bracketed paragraph,
+  visible on the full-res final still; it is ink on the 1911 page,
+  not a render artifact.
+- E12_74 "vertical glass/light bar down the centre of the cartoon":
+  CONFIRMED PRESENT, source-authentic — the bar is the bound volume's
+  centrefold gutter in the Library of Congress scan itself (measured
+  in the pool asset: the centre strip is brighter than the rest of
+  the image, 127.3 vs 107.2 mean luma). Recorded as observation T-6
+  below; no fix (same family as T-4's glass-plate borders).
+- E12_59 "plate collides with the word 'The'": REJECTED — the
+  full-res final still shows the statement plate sitting in the open
+  space above "The National Reserve Association" with clear space
+  below it; no overlap. The lines sliced at the frame's bottom edge
+  are the page continuing past the crop, as on every DocPage.
+- E12_36 "banner cuts off '...of the United States'": REJECTED — the
+  shotlist's statement text for E12_36 is the complete sentence
+  ("Six sat ex officio, and of those, only three were officers of the
+  United States."); the reviewer read a mid-reveal frame. The
+  preflight assembly check re-assembled all 9 statements in narration
+  order (PASS).
+- E12_42 "omits 'Exposure would be fatal...'": REJECTED — the card
+  carries the episode's one verbatim quotation exactly as locked
+  (X7); the "Exposure…" words are the narration's framing, not part
+  of the quoted sentence (same disposition as the Duck route).
+- E12_75 "zoom crops the headline's edges": REJECTED — the full
+  headline is readable in the shot's opening state; the push-in lands
+  on the byline ("BY B. C. FORBES"), the beat's subject. A push-in
+  landing is a sub-region of the page by definition; the reviewer
+  themselves read the headline comfortably from the earlier frames.
+
+### Same classes as the Duck route — rejected on the same evidence
+- Sheet-scale illegibility (credits, caption chips, chart labels and
+  values, name-card sub-lines, DocPage body text at the full-page
+  start states): every item verified legible on the full-res finals
+  in the coordinator's pass and the Duck triage.
+- DocPage matte ("pages floating in black voids"), long document
+  holds, caption chips "popping in" mid-shot: the frozen template
+  grammar and the designed caption reveal; durations are the locked
+  narration's cue lengths; the story format is document-led.
+- Highlight bands "too faint / coffee stains / red": the derived
+  bands are yellow-tan (the "red" readings are sheet-scale colour
+  errors); all 14 bands sit exactly on the spoken passages (band
+  pass + preflight band-fit PASS).
+- KSW plates over document text (E12_04/11/55/56/61): plates grow
+  only with the words already revealed and sit on the measured
+  emptiest zone (window gates PASS); backings ghost through frosted
+  plates by the settled rule. E12_61's backing is the plan's own
+  ledger page under a ledger statement — designed.
+- Motion judged from stills (E12_01/05/46/51/58/62/63/76/77 "static /
+  slideshow"): stills cannot judge motion; both video routes
+  reviewed the actual movement and raised no such defect.
+- E12_13 vault "contradiction", E12_25 "districts don't light up",
+  E12_52/53 split sentence, E12_33/43 illustrative PhotoFull beats,
+  E12_03's 2.5 s title page (D6 text_hold PASS): all disposed of in
+  the Duck triage on the same evidence.
+- E12_65/68 "giant beige blocks, empty margins": the frozen BarChart
+  styling — the values differ materially (20 vs 6; 50/35/40), the
+  charts carry the comparison, and the styling upgrade is the
+  adopted v2.12 programme (additive new templates), not an E12 fix.
+- E12_79 EndCard "tiny text, identical frames": the frozen series
+  EndCard is a static hold card; its text was verified exact and
+  legible full-res in the coordinator's pass.
+
+### Confirmed present — accepted, no fix (Gemini route)
+- T-6 · E12_74: the Puck cartoon's source scan carries the bound
+  volume's centrefold gutter as a vertical light bar through the
+  image centre (measured in the asset itself). Source-authentic —
+  the physical magazine's fold, presented as part of the archival
+  scan, like T-4's plate borders. No fix.
+
+### Gemini route — verdicts (structured)
+
+ACCEPTED: T-6 (E12_74 centrefold gutter in the source scan) —
+confirmed present, source-authentic, no fix.
+
+REJECTED: every other Gemini-route finding — the E12_50 end mark (the
+page's own printed ink), the E12_59 plate (clears the header on the
+full-res final), the E12_36 statement (complete in the shotlist), the
+E12_42 quote (the locked verbatim text), the E12_75 headline (readable
+in the opening state; the landing is the byline), and the repeated
+Duck-route classes (sheet-scale artifacts, frozen template grammar,
+settled design), each disposed of above.
+
+## Combined stills verdict (Duck + Gemini routes)
+
+**Zero accepted defects. Zero fixes required.** Four confirmed
+observations (T-3/T-4/T-5 from the Duck route, T-6 from the Gemini
+route), all minor and source- or template-true. All 8 pack questions
+corroborated on both routes.

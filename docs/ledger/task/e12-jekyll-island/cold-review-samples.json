@@ -1,8 +1,9 @@
 {
  "file_sha256": "c4a9c16d72b41132ab9e667c5f521ecbe5728ab027a6b05eced7449327c167c1",
  "routes": [
-  "qwen-web"
+  "qwen-web",
+  "gemini-web"
  ],
  "triage_ref": "docs/ledger/task/e12-jekyll-island/cold-review-triage-samples.md",
- "triage_sha256": "5187c59ec330341814ad54b4392fe8706e76a28c4f917932d43ceca5bd312756"
+ "triage_sha256": "8524d8d222fbaa1b2a54a32a534f12fb80817a84805e9d5faceb582b62423c94"
 }

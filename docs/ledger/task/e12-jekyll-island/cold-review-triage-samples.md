@@ -66,3 +66,61 @@ design / viewer taste, no defect.
 ## Consequence
 Gate 4 proceeds to record `scene_sample` on the current preflight PASS
 (shotlist sha256 bf6727030199…) with no changes to shots, stills or mix.
+
+---
+
+# Gemini web route — video cold review + triage (added 2026-12-01)
+
+Route: gemini.google.com, cloud browser Environment 1, account
+kokojamboooai@gmail.com (Pro) — the session was already signed in; no
+2-Step step arose. File: e12-samples-review.mp4 (14,310,831 bytes),
+verbatim video cold prompt. Raw reply: `gemini-video.md` in this folder.
+Chat: https://gemini.google.com/app/6cfd653f157013ce
+
+The excerpt map governs (built from the sealed shotlist before any
+review): sample 0–20 s = episode 0.00–20.00 (E12_01, E12_02); 20–40 s =
+episode 230.10–250.10 (E12_32 BarChart, E12_33, E12_34); 40–60 s =
+episode 577.62–597.62 (E12_77, E12_78, E12_79 EndCard). The seams at
+sample 0:20 and 0:35–0:40 are excerpt boundaries, not episode edits.
+
+### Gemini route — verdicts (structured)
+
+ACCEPTED: none — zero accepted defects on the Gemini route either.
+
+REJECTED: the 0:20 "abrupt jump / unrelated clips" and the 0:35–0:40
+"jarring pacing / mid-sentence cut" and the "abrupt audio cuts" — all
+three are the sample's excerpt seams (map above); in the episode the
+narration runs continuously. The club-photo "over-sharpened / static"
+point — E12_02's backing is the Jekyll Island Club's own 1916 booklet
+halftone; its character is the source (same class as the E12_09
+halftone rejection in the stills triage). The "document text too faint
+behind the chart" — the frosted-plate grammar ghosts the backing by
+settled design; the chart's labels were verified legible full-res. The
+"bars grow before labels" point — the frozen chart draw-on grammar,
+labels land and hold, owner-approved across E8–E11. The "0% bar
+missing" point — a 0% value has zero height; its label sits on the
+baseline, which is the honest rendering. The "'twelve hundred million'
+vs $1.2B" point — narration speaks numbers in words by the standing
+rule; chart labels use compact figures; both are correct. The "1907
+coin under 1933 narration" point — the same point the Qwen route
+raised, rejected there: the narration over E12_77 speaks of the public
+handing over its gold at a set price, and the double eagle is that gold
+coinage — the object surrendered; no claim is made that the coin dates
+from 1933. The Treasury "halftone / moiré" point — the archival print's
+own character, verified in the stills pass. The "generic end card"
+point — the frozen series EndCard, identical across episodes, settled
+design. The "USB mic / untreated room / boxiness" voice point — the
+voice is the sealed synthetic take (Gemini TTS, Charon): there is no
+room and no microphone; the mix measured −14.88 LUFS, TP −1.78, bed
+REL −13.45 against the approved −13.83, and the Qwen route, which
+processes the audio directly, reported the sound clean; the review
+copy is also a CRF-30 encode. The "music swell at 0:53" point — the
+EndCard carries no narration and the bed runs at constant gain (no
+follower, settled recipe); the voice stopping unmasks the bed, it does
+not raise it.
+
+Positives noted by the reviewer (opening hook, credit discipline,
+chart palette, narration pacing) agree with the coordinator's pass.
+
+**Combined video verdict (Qwen + Gemini routes): zero accepted
+defects, zero fixes.**

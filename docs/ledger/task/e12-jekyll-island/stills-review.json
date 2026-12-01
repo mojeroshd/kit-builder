@@ -39,8 +39,9 @@
  "pack_ref": "docs/ledger/task/e12-jekyll-island/stills-pack.json",
  "pack_sha256": "a885a107cd418130c96e2a4608572060c0688a8cebbd48d10b3cb8530ba35bfb",
  "routes": [
-  "duck-web"
+  "duck-web",
+  "gemini-web"
  ],
  "triage_ref": "docs/ledger/task/e12-jekyll-island/stills-triage.md",
- "triage_sha256": "0c7bb6c0c88ac797ff91abd49844c3f0c0db4bc39c7dc3a709404c2f681bbc26"
+ "triage_sha256": "8931bac18da02e0e7f0932ad34f005f6911fbbd0aa512bc8906df554ee40456f"
 }
