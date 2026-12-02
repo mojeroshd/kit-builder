@@ -82,7 +82,11 @@ Two runs (budget 5 requests/episode; 3 used):
   a provider outage, not a film finding. The film itself was
   frame-verified by the coordinator (152+ frames across the E11/E12
   checks), cold-reviewed by three routes at Gate 4, and viewed and
-  approved by the owner. One retry is planned before the Dec 3
-  publication; if the provider is still down, the record stands as
-  "video pass unavailable — provider 503" and publication proceeds on
-  the completed evidence.
+  approved by the owner. Retry 3 ran 2026-12-02 (~03:51 EST): the
+  provider dropped the connection without a response, again 0
+  requests served (total QC spend unchanged: 3 of 5). One final retry
+  is planned on Dec 3 before publication; if the provider is still
+  down, the waiver will be carried by a registered, episode-scoped
+  exceptions-register row (not by this prose alone — defect-hunt
+  finding, ChatGPT round, 2026-12-02) and publication proceeds on the
+  completed evidence.
