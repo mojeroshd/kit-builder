@@ -121,10 +121,14 @@ def classify(name, classification):
 
 def inspect_markdown(root):
     # Walk the entire checkout, including ignored/generated material. Git's own
-    # metadata and symlinked external directories are not repository contents.
+    # metadata, symlinked external directories and the front tooling's
+    # regenerated third-party payload cache (test-deps/, the pip --target
+    # directory named in .gitignore and provisioned by front_research) are
+    # not repository contents.
     found = []
     for directory, subdirs, files in os.walk(root, followlinks=False):
-        subdirs[:] = [d for d in subdirs if d != '.git' and not (Path(directory) / d).is_symlink()]
+        subdirs[:] = [d for d in subdirs if d != '.git' and d != 'test-deps'
+                      and not (Path(directory) / d).is_symlink()]
         for name in files:
             if name.lower().endswith(('.md', '.markdown', '.txt', '.text', '.rst', '.adoc', '.asciidoc', '.org', '.jsonl')):
                 found.append((Path(directory) / name).relative_to(root).as_posix())
