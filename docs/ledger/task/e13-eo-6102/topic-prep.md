@@ -54,3 +54,11 @@ line chart is named at Gate 1/2 under the template-expansion
 rules. Series A's honest shape is a 141-year flat line with one
 step — the flatness is the story; it must not be stretched into
 a slope.
+
+## Gate 1 comparison correction (2026-12-02)
+
+The competitor scan (build/competitor-scan.md) REFUTED s.5 of
+the brief: The Old Ledger DOES have an EO 6102 video, and it is
+the strongest in the field. The correction and the rebuilt
+differentiation are recorded in comparison.md. The topic
+decision is unchanged; the edge is treatment, not novelty.
