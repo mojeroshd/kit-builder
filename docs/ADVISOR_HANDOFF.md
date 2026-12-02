@@ -2,41 +2,19 @@
 
 # Current state
 
-This page is a pointer page, not a record: it carries no head, count or
-verdict of its own. Anything stated as current anywhere else in the repo
-is history unless it is re-verified live at read time.
+This page is a pointer page, not a record: it carries no head, count or verdict of its own. Anything stated as current anywhere else in the repo is history unless it is re-verified live at read time.
 
 ## Verify the live state before trusting any of it
 
-- **Live heads:** `git ls-remote origin` (kit-builder and Studio),
-  compared with `git rev-parse HEAD` in the working clone. A head
-  written in any document — including this page's own history — is a
-  claim about the past, never about now.
-- **Library:** Frozen Format v2.11, frozen 2026-11-29
-  (docs/FROZEN_FORMAT_V1.md); changes only under the freeze rules and
-  the recorded exceptions (docs/DECISIONS.md, 2026-12-02).
-- **Episode state:** each episode's packet under
-  `docs/ledger/task/<episode>/` is its own record. Inventory with
-  `find docs/ledger -name episode-state.json` and read the record
-  itself, never a summary of it.
-- **Programme state:** the v2.12 programme (شورا decision, 2026-12-01)
-  executes item by item on branches off main; an item is current only
-  when its own repo record has landed.
+- **Live heads:** `git ls-remote origin` (kit-builder and Studio), compared with `git rev-parse HEAD` in the working clone. A head written in any document — including this page's own history — is a claim about the past, never about now.
+- **Library:** Frozen Format v2.11, frozen 2026-11-29 (docs/FROZEN_FORMAT_V1.md); changes only under the freeze rules and the recorded exceptions (docs/DECISIONS.md, 2026-12-02).
+- **Episode state:** each episode's packet under `docs/ledger/task/<episode>/` is its own record. Inventory with `find docs/ledger -name episode-state.json` and read the record itself, never a summary of it.
+- **Programme state:** the v2.12 programme (شورا decision, 2026-12-01) executes item by item on branches off main; an item is current only when its own repo record has landed.
 
 ## Where things live
 
-- Rules: [docs/RULES.md](RULES.md) — the only active rule source.
-- Stage checklists: [docs/STAGE_RULES.md](STAGE_RULES.md).
-- Owner decisions: [docs/DECISIONS.md](DECISIONS.md) — append-only;
-  this page links to the register and never restates a decision.
-- Operations: [docs/RUNBOOK.md](RUNBOOK.md). Roadmap and Backlog:
-  [PROJECT.md](../PROJECT.md).
-- Entry order for a new agent: [AGENTS.md](../AGENTS.md) (Step 0),
-  then the reads above.
+Rules: [docs/RULES.md](RULES.md) (the only active rule source). Stage checklists: [docs/STAGE_RULES.md](STAGE_RULES.md). Owner decisions: [docs/DECISIONS.md](DECISIONS.md) (append-only; this page links to the register and never restates a decision). Operations: [docs/RUNBOOK.md](RUNBOOK.md). Roadmap: [PROJECT.md](../PROJECT.md). Entry order: [AGENTS.md](../AGENTS.md) (Step 0), then the reads above.
 
 ## Standing duties
 
-Search prior work before building, in both repositories and their
-releases. Production and scheduled publication run under the
-full-autonomy directive (docs/RULES.md [C16]–[C17]) within the daily
-cap; the gates are internal quality checks, not owner approvals.
+Search prior work before building, in both repositories and their releases. Production and scheduled publication run under the full-autonomy directive (docs/RULES.md [C16]–[C17]) within the daily cap; the gates are internal quality checks, not owner approvals.
