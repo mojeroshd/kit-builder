@@ -145,7 +145,14 @@ def install_hooks(repo, hooks):
     a server-side guarantee.
     """
     require(hooks.is_dir(), 'Hooks directory missing: ' + str(hooks))
-    git(repo, 'config', '--local', 'core.hooksPath', str(hooks))
+    # Only write when the binding is missing or different: a config
+    # write rewrites .git/config even for an unchanged value, which
+    # breaks the second run's byte-and-mtime idempotency (the same
+    # no-change discipline as the fetch path above).
+    current = subprocess.run(['git', '-C', str(repo), 'config', '--local', '--get', 'core.hooksPath'],
+                             capture_output=True, text=True)
+    if current.returncode != 0 or current.stdout.strip() != str(hooks):
+        git(repo, 'config', '--local', 'core.hooksPath', str(hooks))
 
 
 def safe_link(link, target):
