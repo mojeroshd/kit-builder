@@ -67,17 +67,35 @@ jobs:
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
       - name: Unit suites (REQUIRED — episode_state, youtube_upload)
         run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+      - name: Install ffmpeg (acceptance prerequisite)
+        # The audio/ASR acceptance suites shell out to ffmpeg and fail
+        # closed without it ("Missing prerequisite: ffmpeg"); a clean
+        # runner image does not preinstall it (run 46876391947).
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Provide offline Zod 4 (acceptance prerequisite)
+        # test_owner_transcripts requires an offline Zod 4 package
+        # directory via LEDGER_TEST_ZOD and attempts no installation
+        # itself (run 46876391947). Version matches the copy the
+        # suites pass against locally (Studio node_modules, 4.5.4).
+        run: |
+          npm --prefix "$RUNNER_TEMP/zod4" install --no-save --no-audit --no-fund zod@4.5.4
+          echo "LEDGER_TEST_ZOD=$RUNNER_TEMP/zod4/node_modules/zod" >> "$GITHUB_ENV"
       - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
         run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
       - name: Skipped-test ceiling
         if: always()
         run: |
           python3 - <<'EOF'
-          import json
+          import json, os
           # Ceiling = the faithful non-root baseline's total
           # skip count on the v2.12 item-2 branch (measured
           # 2026-12-02; see runtime/v212-item2-report.md).
           CEILING = 0
+          if not os.path.exists('acceptance-report.json'):
+              raise SystemExit(
+                  '::error::acceptance report missing — the '
+                  'acceptance step did not complete, so the '
+                  'skipped-test ceiling cannot be evaluated')
           report = json.load(open('acceptance-report.json'))
           skipped = report['skipped']
           print(f'acceptance skips: {skipped} (ceiling {CEILING})')

@@ -35,7 +35,7 @@
         "install": "python3 -m pip install --target <deps-dir> -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock <extras>",
         "link": "Symlink <repo>/test-deps -> <deps-dir> (git-ignored via .git/info/exclude; bootstrap_sandbox.py manages this in its own workspace layout).",
         "lock": "TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock",
-        "lock_sha256": "8b9f53e01b872be03816df15174ad3566dedfc237a4f86eeda1e1fe835b4753f"
+        "lock_sha256": "7a7802a43e1f70bdda4fab110793d4053314a580e48199743bdcd36b564d2841"
     },
     "recorded": "2026-11-18",
     "repo": "mojeroshd/kit-builder",
