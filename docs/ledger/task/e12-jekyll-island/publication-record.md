@@ -34,10 +34,14 @@ exist.
   publishAt set to Thursday 2026-12-03 21:00 UTC (16:00
   America/New_York) via videos.update; read-back confirms
   privacyStatus private + publishAt 2026-12-03T21:00:00Z.
-- Machine QC (P5): gemini_qc run on the final film 2026-12-01
-  (4 requests of the 5-request budget: video, audio, stills, text) —
-  report at runtime/e12/full-render/gemini-qc-report.json; outcome
-  recorded here on completion.
+- Machine QC (P5): gemini_qc run on the final film 2026-12-01 —
+  3 requests served of the 5-request budget across two runs (run 1:
+  text + audio; run 2: stills; the video pass was refused by the
+  provider with HTTP 503 on both runs, 0 requests served). Full
+  combined outcome in the "Machine QC" section at the end of this
+  record. (This line corrects an earlier draft of itself that said
+  "4 requests" and implied all four passes ran in run 1 — they did
+  not; flagged by the v2.12 شورا verification pass, 2026-12-01.)
 - Thumbnail (P4): the owner rendered 12 images (Nano Banana,
   2026-12-01 zip) from the coordinator's three prompts; the
   coordinator viewed all 12 and picked one per pairing, typeset the
