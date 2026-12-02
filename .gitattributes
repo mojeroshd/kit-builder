@@ -42,3 +42,9 @@ docs/ledger/**/*.zst binary
 docs/ledger/**/*.mp4 binary
 docs/ledger/**/*.wav binary
 docs/ledger/**/*.mp3 binary
+# Sealed Phase 1 fixtures (era-rule شورا decision, 2026-12-02): the
+# EP2 handoff ledger mixes CRLF record terminators with LF inside
+# quoted cells, and the fixtures are verified byte-for-byte against
+# recorded SHA-256 digests. No line-ending conversion may ever touch
+# them on checkout or add.
+tests/fixtures/** -text

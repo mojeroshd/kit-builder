@@ -22629,6 +22629,62 @@
       "reason": "Prevent numeric-gate fabrication, rounding or parsing regressions in the front draft assessor",
       "profile": "default_acceptance",
       "profile_reason": "Regression coverage for current five-gate work."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_sealed_fixture_doctor_passes",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_flipped_cell_blocks",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_single_lf_terminator_blocks",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_unpinned_project_blocks",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_changed_sealed_bytes_block",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_terminator_shape_blocks",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_ep2_handoff_ledger.Ep2HandoffLedger.test_repinned_cell_drift_blocks",
+      "path": "tests/test_ep2_handoff_ledger.py",
+      "status": "active",
+      "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
+      "profile": "extended_active",
+      "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
