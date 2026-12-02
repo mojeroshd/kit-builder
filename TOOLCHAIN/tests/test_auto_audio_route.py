@@ -147,7 +147,15 @@ class AutomaticRoute(unittest.TestCase):
   sentences=[q for b in spec['beats'] for chunk in b['chunks'] for q in chunk]
   nouns=['authority','agency','council','office','assembly','department','commission','administration','bureau','board','ministry','treasury','municipality','government']
   for row,noun in zip(sentences,nouns):row['text']=row['text'].replace('authority',noun)
-  for row in sentences:row['text']=(row['text'].strip()+' ')*16
+  # Lock requires exactly one sentence per span record, so
+  # the over-cap length must live INSIDE each sentence:
+  # drop the final stop and continue with comma-free
+  # 'and'-clauses that carry no sentence terminator, then
+  # close with a single stop. 14 sentences x ~1.67k chars
+  # puts the narration over the 16k cap with each beat
+  # (~11.7k) still fitting one part of the 2-part split.
+  filler=' and the clerks entered every payment in the public ledger'
+  for row in sentences:row['text']=row['text'].strip().removesuffix('.')+filler*27+'.'
   T.draft(self.root,self.fixture.file('draft.json',spec));T.record_review(self.root,self.fixture.answer());T.lock(self.root)
   result=O.export(self.root)
   S.consent(self.root,'SYNTHETIC TEST ONLY, provider mocks','TEST-ONLY:grant',0)
