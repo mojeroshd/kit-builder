@@ -893,17 +893,10 @@ class EraVoiceCeiling(EpisodeStateFixture):
                        if 'synthesis_requests is' in e]
             self.assertEqual(ceiling, [], (name, errs))
 
-    @unittest.expectedFailure
-    def test_journal_duplicate_main_rows_are_detected(self):
-        # FINDING (Notion's audit point, era draft 2026-12-02):
-        # _tts_journal_errors collects completed main parts
-        # into a SET, so two OK 'main' rows for part 1 collapse
-        # into {1} and a journal showing two completed main
-        # takes verifies against a record claiming one planned
-        # main. This negative control is an expected failure
-        # while the hole stands; when the checker counts rows,
-        # the test turns into an unexpected success and the
-        # marker must come off. Not fixed in this branch.
+    def duplicate_main_detected(self, date):
+        """Whether a journal with two OK 'main' rows for part 1
+        is caught against a record claiming one planned main —
+        at record time or at check time, either is detection."""
         self.record_through_text_lock()
         (self.dir / 'tts-journal.jsonl').write_text(
             json.dumps({'part': 1, 'take': 'main',
@@ -919,18 +912,34 @@ class EraVoiceCeiling(EpisodeStateFixture):
                       'sha256': self._sha('alignment.json')}}
         try:
             E.record_stage(self.state, 'voice', 'voice.mp3',
-                           'test', '2026-11-25', checks=checks,
+                           'test', date, checks=checks,
                            attestations=attest('voice'),
                            backfill_register='W-BF')
         except ValueError as exc:
-            self.assertIn('tts_journal', str(exc))
-            return
+            return 'tts_journal' in str(exc)
         record = E.load(self.state)
         errs = E.stage_rule_errors(record, 'voice',
                                    base=self.dir,
                                    record_path=self.state)
-        self.assertTrue(
-            any('tts_journal' in e for e in errs), errs)
+        return any('tts_journal' in e for e in errs)
+
+    def test_journal_duplicate_main_rows_are_detected(self):
+        # FINDING (Notion's audit point, era draft 2026-12-02),
+        # FIXED in v2.12 item 6 (Decision 2): _tts_journal_errors
+        # used to collect completed main parts into a SET, so
+        # two OK 'main' rows for part 1 collapsed into {1} and
+        # verified against a record claiming one planned main.
+        # The checker now counts rows: exactly one completed
+        # main per part. This control was committed as an
+        # expected failure while the hole stood; the marker
+        # came off in the same commit as the fix.
+        self.assertTrue(self.duplicate_main_detected('2026-11-25'))
+
+    def test_journal_duplicate_main_rows_detected_single_take(self):
+        # The twin at the single-take tier (dated >= 2026-11-29,
+        # Hark's amendment): the same duplicate-main journal
+        # against a single-take-era record is detected too.
+        self.assertTrue(self.duplicate_main_detected('2026-11-30'))
 
 
 class Waivers(EpisodeStateFixture):
@@ -2815,6 +2824,65 @@ class TtsJournalBinding(EpisodeStateFixture):
         e['sealed_on'] = '2026-11-23'
         self.assertFalse(any('tts_journal' in x
                              for x in self.errors(e)))
+
+    # v2.12 item 6 (Decision 2): row-level counting and the
+    # closed take vocabulary.
+
+    def custom_errors(self, journal_text, mains=1, repairs=0):
+        import hashlib
+        (self.dir / 'tts-journal.jsonl').write_text(
+            journal_text, encoding='utf-8')
+        entry = self.entry(
+            mains=mains, repairs=repairs,
+            sha=hashlib.sha256(
+                journal_text.encode()).hexdigest())
+        return self.errors(entry)
+
+    @staticmethod
+    def row(part, take, status):
+        return json.dumps({'part': part, 'take': take,
+                           'status': status}) + '\n'
+
+    def test_unknown_take_value_blocks(self):
+        errs = self.custom_errors(
+            self.row(1, 'main', 'OK') + self.row(1, 'mani', 'OK'),
+            repairs=1)
+        self.assertTrue(any('closed take vocabulary' in x
+                            for x in errs), errs)
+
+    def test_alias_takes_are_not_repairs(self):
+        journal = (self.row(1, 'main', 'OK')
+                   + self.row(1, 'alias1', 'OK')
+                   + self.row(1, 'alias2', 'OK'))
+        self.assertEqual(self.custom_errors(journal, repairs=0),
+                         [])
+        errs = self.custom_errors(journal, repairs=1)
+        self.assertTrue(any('journal shows 0' in x for x in errs),
+                        errs)
+
+    def test_repair_spellings_count_as_repairs(self):
+        journal = (self.row(1, 'main', 'OK')
+                   + self.row(1, 'repair1', 'OK'))
+        self.assertEqual(self.custom_errors(journal, repairs=1),
+                         [])
+
+    def test_second_main_dispatch_blocks(self):
+        journal = (self.row(1, 'main', 'DISPATCH')
+                   + self.row(1, 'main', 'DISPATCH')
+                   + self.row(1, 'main', 'OK'))
+        errs = self.custom_errors(journal)
+        self.assertTrue(any('dispatches take' in x for x in errs),
+                        errs)
+
+    def test_dispatch_without_ok_counts_as_nothing(self):
+        # A refused/failed attempt is logged as DISPATCH (and
+        # FAIL) rows with no OK: an attempt, not a synthesis.
+        journal = (self.row(1, 'main', 'DISPATCH')
+                   + self.row(1, 'main', 'OK')
+                   + self.row(1, 'r1', 'DISPATCH')
+                   + self.row(1, 'r1', 'FAIL'))
+        self.assertEqual(self.custom_errors(journal, repairs=0),
+                         [])
 
 
 class AbsoluteBindingRefusal(EpisodeStateFixture):

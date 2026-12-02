@@ -4492,6 +4492,17 @@ def _tts_journal_errors(entry, base, record=None,
     correctly-hashed but incomplete journal fails — and the
     completed repair takes must number exactly
     repair_requests (a recorded 0 means the journal shows 0).
+
+    v2.12 item 6 (Decision 2): counting is at ROW level —
+    exactly one completed 'main' row per part (the former
+    set-collapse let two OK mains for one part verify against
+    a claim of one). The take vocabulary is closed: 'main',
+    'r<n>' / 'repair<n>' repairs, 'alias<n>' aliases (counted
+    separately from repairs); any other take value is an
+    error. A second DISPATCH of take 'main' for the same part
+    is an error — a re-synthesis is a repair take; a DISPATCH
+    row without OK is an attempt, not a synthesis, and counts
+    as neither a main nor a repair.
     """
     if not _is_governed(entry):
         return []
@@ -4534,8 +4545,10 @@ def _tts_journal_errors(entry, base, record=None,
     if _digest(path.read_bytes()) != binding['sha256']:
         return ["stage 'voice' tts_journal has changed since it "
                 'was bound (SHA-256 mismatch): ' + str(path)]
-    main_parts = set()
-    repair_count = 0
+    main_ok = {}
+    repair_ok = 0
+    alias_ok = 0
+    main_dispatches = {}
     errors = []
     for lineno, line in enumerate(
             path.read_text(encoding='utf-8', errors='replace')
@@ -4560,30 +4573,83 @@ def _tts_journal_errors(entry, base, record=None,
                           'journal format is the one the voice '
                           'tooling writes (V1)')
             continue
+        take = row['take']
+        # v2.12 item 6 (Decision 2): the take vocabulary is
+        # closed — 'main'; 'r<n>' / 'repair<n>' repair takes
+        # (both legacy spellings kept); 'alias<n>' alias takes,
+        # counted separately from repairs. Any other value is
+        # an error: a typo no longer silently becomes a
+        # "repair".
+        if take == 'main':
+            kind = 'main'
+        elif re.fullmatch(r'(r|repair)\d+', take):
+            kind = 'repair'
+        elif re.fullmatch(r'alias\d+', take):
+            kind = 'alias'
+        else:
+            errors.append(
+                "stage 'voice' tts_journal line " + str(lineno) +
+                ' names take ' + repr(take) + ', which is outside '
+                "the closed take vocabulary ('main', 'r<n>' / "
+                "'repair<n>', 'alias<n>') — a take outside the "
+                'vocabulary cannot be counted (V1; v2.12 item 6, '
+                'Decision 2)')
+            continue
+        if row.get('status') == 'DISPATCH':
+            # Attempt discipline (Decision 2): a DISPATCH row
+            # without OK is an attempt, not a synthesis — it
+            # counts as neither a main nor a repair. But a
+            # part's planned main take is dispatched exactly
+            # once: a re-synthesis is a repair take, never a
+            # second main dispatch.
+            if kind == 'main':
+                main_dispatches[row['part']] = \
+                    main_dispatches.get(row['part'], 0) + 1
+            continue
         if row.get('status') != 'OK':
             continue
-        if row['take'] == 'main':
-            main_parts.add(row['part'])
+        if kind == 'main':
+            main_ok[row['part']] = main_ok.get(row['part'], 0) + 1
+        elif kind == 'repair':
+            repair_ok += 1
         else:
-            repair_count += 1
+            alias_ok += 1
     if errors:
         return errors
+    for part in sorted(main_dispatches):
+        if main_dispatches[part] > 1:
+            errors.append(
+                "stage 'voice' tts_journal dispatches take 'main' "
+                'for part ' + str(part) + ' ' +
+                str(main_dispatches[part]) + ' times — a planned '
+                'main take is dispatched exactly once; a '
+                're-synthesis is recorded as a repair take (V1; '
+                'v2.12 item 6, Decision 2)')
+    for part in sorted(main_ok):
+        if main_ok[part] > 1:
+            errors.append(
+                "stage 'voice' tts_journal shows " +
+                str(main_ok[part]) + " completed 'main' takes for "
+                'part ' + str(part) + ' — exactly one completed '
+                'main take per part stands; the count is at row '
+                'level, never collapsed into a set (V1; v2.12 '
+                'item 6, Decision 2)')
     mains = checks.get('synthesis_requests')
     repairs = checks.get('repair_requests')
     if isinstance(mains, int) and not isinstance(mains, bool):
-        if main_parts != set(range(1, mains + 1)):
+        if sorted(main_ok) != list(range(1, mains + 1)):
             errors.append(
                 "stage 'voice' tts_journal covers main takes for "
                 'parts ' + (', '.join(str(p) for p in
-                                       sorted(main_parts)) or 'none') +
+                                       sorted(main_ok)) or 'none') +
                 ' but checks.synthesis_requests claims ' +
                 str(mains) + ' — the journal must cover every '
                 'synthesized piece the counts claim (V1)')
     if isinstance(repairs, int) and not isinstance(repairs, bool):
-        if repair_count != repairs:
+        if repair_ok != repairs:
             errors.append(
                 "stage 'voice' tts_journal shows " +
-                str(repair_count) + ' completed repair take(s) but '
+                str(repair_ok) + ' completed repair take(s) but '
                 'checks.repair_requests records ' + str(repairs) +
                 ' — a recorded count must mean the journal shows '
                 'exactly that many (V1)')
