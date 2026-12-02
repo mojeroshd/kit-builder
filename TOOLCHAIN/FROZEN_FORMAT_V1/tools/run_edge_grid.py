@@ -81,7 +81,17 @@ def build_grid(work: Path):
         fname = shot["asset"]["file"]
         wpx = 1600
         hpx = max(40, round(wpx / case["asset_aspect"]))
-        _img = Image.new("RGB", (wpx, hpx), (96, 84, 70))
+        # v2.12 (edge-grid P0): the synthetic page is a
+        # document page in the toolchain's own recipe
+        # (warm paper, dark ink — the batch7/batch17
+        # make_page colours), so the pool-stage measurement
+        # below runs on a page inside the measurer's
+        # linear-light ink contract (B17-6: |lin(v) -
+        # lin(paper)| >= 0.09). The stability build's
+        # dark-on-dark page (96,84,70)/(20,16,12) deviates
+        # by 0.0875 linear — under the floor, no ink — and
+        # the grid died in build_grid the day B17-6 landed.
+        _img = Image.new("RGB", (wpx, hpx), (232, 224, 205))
         # v2.9 (item 7): a banded case's page carries drawn
         # text lines inside the band's full-image footprint,
         # so the pool's text_block below is a real measurement
@@ -121,7 +131,7 @@ def build_grid(work: Path):
                 while _x < _bx1 - 10:
                     _seg = min(_x + 80, _bx1)
                     _dr.rectangle([_x, _ty0, _seg, _ty1],
-                                  fill=(20, 16, 12))
+                                  fill=(40, 36, 30))
                     _x = _seg + 10
         _img.save(assets / fname)
         # v2.7 A3: a statement/quote case's cue text is the
