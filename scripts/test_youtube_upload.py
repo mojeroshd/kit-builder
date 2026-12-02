@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -363,46 +364,34 @@ class BoundaryTests(unittest.TestCase):
     rights status, repair visibility, caption read-back."""
 
     def setUp(self):
-        # v2.11 Batch 15 migration (CE-B15-B1): the seal is
-        # the real clock, so build_record's historical
-        # declared dates are backfills naming a register
-        # row, and its records are governed (see
-        # build_record). The fixture register is the real
-        # one plus one BACKFILL row, in a class-lifetime
-        # tmp dir; the register override is honoured only
-        # under the test sentinel.
+        # v2.12 item 2: the seal is the module clock (C2,
+        # Batch 15), so this fixture pins that clock to a
+        # fixed governed instant — 2026-11-25T12:00Z, after
+        # every cutoff — and build_record declares that same
+        # date. The Batch 15 W-BF backfill apparatus is gone:
+        # the declared dates are no longer compared against
+        # the wall clock, so the records are never backfills
+        # and no register row is consulted. (The wall-clock
+        # comparison is what kept these tests red from
+        # 2026-11-28: each day widened the declared-vs-seal
+        # gap the backfill rule measures.)
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                                / "TOOLCHAIN/SYSTEM/scripts/python"))
         import episode_state as E
         self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
         os.environ[E.TEST_SENTINEL_ENV] = "1"
+        self._prev_clock = E._set_clock_for_tests(
+            lambda: datetime(2026, 11, 25, 12, 0,
+                             tzinfo=timezone.utc))
         self.addCleanup(self._restore_env)
-        self._reg_tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._reg_tmp.cleanup)
-        reg = json.loads((Path(__file__).resolve().parents[1]
-                          / "docs/exceptions-register.json")
-                         .read_text(encoding="utf-8"))
-        reg["exceptions"].append({
-            "id": "W-BF", "rule": "BACKFILL", "owner": "Nikita",
-            "reason": "fixture backfill row (Batch 15 migration)",
-            "path": "fixture backfill record",
-            "expires": "2999-01-01"})
-        reg_path = Path(self._reg_tmp.name) \
-            / "exceptions-register.json"
-        reg_path.write_text(json.dumps(reg), encoding="utf-8")
-        self._old_register_env = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(reg_path)
 
     def _restore_env(self):
         import episode_state as E
+        E._set_clock_for_tests(self._prev_clock)
         if self._old_sentinel is None:
             os.environ.pop(E.TEST_SENTINEL_ENV, None)
         else:
             os.environ[E.TEST_SENTINEL_ENV] = self._old_sentinel
-        if self._old_register_env is None:
-            os.environ.pop(E.REGISTER_ENV, None)
-        else:
-            os.environ[E.REGISTER_ENV] = self._old_register_env
 
     def fake_api(self, channel_id=None, publish_ats=(), track_kind="standard",
                  served_cues=("One.", "Two.")):
@@ -470,21 +459,33 @@ class BoundaryTests(unittest.TestCase):
         base = Path(tmp)
         files = {"topic": "plan.md", "comparison": "comparison.md",
                  "text_lock": "lock.json", "voice": "voice.md",
-                 "scene_sample": "sample.mp4", "full_render": "full.mp4",
+                 "scene_sample": "sample.mp4",
+                 "full_render": "full-render-record.json",
                  "final_package": "package.json"}
         for name in files.values():
             (base / name).write_bytes((name + "-bytes").encode())
+        # The deliverable film itself, and the render-record
+        # document the sealed full_render entry binds:
+        # B17-3 (INV-2) — the entry binds the document, never
+        # the MP4; the MP4's hash lives inside it as
+        # deliverable.sha256 (the shape E3–E5/E7/E8's sealed
+        # records carry).
+        (base / "full.mp4").write_bytes(b"full.mp4-bytes")
+        (base / "full-render-record.json").write_text(json.dumps({
+            "deliverable": {"file": "full.mp4",
+                            "sha256": self.VIDEO_SHA256}}))
         if package is not None:
             (base / "package.json").write_text(json.dumps(package))
         # v2.11 Batch 15 migration (CE-B15-B1): the records
-        # below are GOVERNED (real-clock seal), so the
+        # below are GOVERNED (module-clock seal), so the
         # builder carries the governed chain's kit — the
         # same one test_v211_batch10's build_state uses:
         # clean-prose lock artifact, role-checked text_lock
         # evidence, a real TTS journal + sealed narration
         # alignment for voice, cold/stills/preflight
         # records for the render stages. The declared date
-        # stays 2026-11-19, named as a backfill (W-BF).
+        # is the pinned fixture date (2026-11-25, setUp), so
+        # the seal and the declaration agree.
         def _sha(p):
             return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -534,11 +535,35 @@ class BoundaryTests(unittest.TestCase):
         (base / "manifest.json").write_text("{}\n")
         (base / "pool.json").write_text("{}\n")
         _sec = {"status": "pass", "violations": []}
+        # v2.12 item 2: the preflight record carries the
+        # v2.2 writer's FULL characteristic shape — since
+        # Batch 16 a bare '2.2' stamp is a claim, not era
+        # evidence; _pre_receipt_evidenced requires the
+        # complete key inventory, the exact six-layer set
+        # and the tool name (measured on E9's genuine
+        # record), and D15 reads asset_mix.text_flat_pct.
         preflight = {
             "version": "2.2",
+            "tool": "still_preflight.py",
+            "created": "2026-11-25T12:00:00+00:00",
+            "fps": 30,
+            "pack_dir": "stills-pack",
+            "stills_dir": "stills",
             "shotlist_sha256": _sha(base / "shotlist.json"),
             "manifest_sha256": _sha(base / "manifest.json"),
             "pool_sha256": _sha(base / "pool.json"),
+            "adjudications_sha256": "0" * 64,
+            "asr_words_sha256": "0" * 64,
+            "cues_sha256": "0" * 64,
+            "pack_sha256": "0" * 64,
+            "probes": [],
+            "stills": {},
+            "layers": {"geometry": dict(_sec),
+                       "layout": dict(_sec),
+                       "stills_pack": dict(_sec),
+                       "validator": dict(_sec),
+                       "window_gates": dict(_sec),
+                       "word_sync": dict(_sec)},
             "window_gates": {
                 "text_hold": {"status": "pass",
                               "min_margin_s": 0.42,
@@ -576,18 +601,23 @@ class BoundaryTests(unittest.TestCase):
                          "note": "triage note"}]}}
         state = base / "episode-state.json"
         for stage in E.STAGES:
-            kw = {"attestations": attest(stage),
-                  "backfill_register": "W-BF"}
+            kw = {"attestations": attest(stage)}
             if stage == "text_lock":
                 kw["evidence"] = evidence
             if stage == "voice":
                 kw["checks"] = voice_checks
             if stage in ("scene_sample", "full_render"):
-                kw["cold_review"] = review(files[stage])
+                # The cold review binds the delivered FILM
+                # (for full_render: the deliverable the
+                # render record names — E8's sealed shape),
+                # not the stage's artifact document.
+                kw["cold_review"] = review(
+                    "full.mp4" if stage == "full_render"
+                    else files[stage])
                 kw["stills_review"] = stills()
                 kw["preflight"] = "preflight-record.json"
             E.record_stage(state, stage, files[stage], "test",
-                           "2026-11-19", **kw)
+                           "2026-11-25", **kw)
         return state, base / "full.mp4"
 
     # The fixture video built by build_record is b"full.mp4-bytes".
@@ -912,13 +942,17 @@ class UploadOrderingTests(unittest.TestCase):
 
 class VisibilityOrderingTests(unittest.TestCase):
     """cmd_set_visibility must finish every verification before the
-    update call itself (the verification-before-mutation property,
-    relocated by CE-B10-2): channel binding, then the hash-bound
-    state record, then — and only then — videos.update. A
-    verification failure must mean the update callable was never
-    invoked."""
+    update call itself (the verification-before-mutation property).
+    ORDER (v2.11 Batch 17, B17-3; tests rewritten to it in v2.12
+    item 2 — the pre-B17 channel-first order is gone): the sealed
+    state record verifies FIRST, before any token or channel
+    call; then the upload record's identity (video_id + video
+    hash against the sealed deliverable); then the channel
+    binding; then — and only then — videos.update. A failure at
+    any step must mean every later callable was never invoked."""
 
-    def run_visibility(self, fail_at=None):
+    def run_visibility(self, fail_at=None, up_rec_video_id="VID",
+                       up_rec_sha="a" * 64):
         import contextlib
         import io
         import types
@@ -936,13 +970,22 @@ class VisibilityOrderingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             video = Path(tmp) / "v.mp4"
             video.write_bytes(b"x" * 10)
+            up_rec = Path(tmp) / "upload-record.json"
+            up_rec.write_text(json.dumps({
+                "kind": "youtube_upload_record",
+                "video_id": up_rec_video_id,
+                "video_sha256": up_rec_sha}))
             args = types.SimpleNamespace(
                 video_id="VID", video=str(video), state="state.json",
+                upload_record=str(up_rec),
+                captions=None, alignment=None,
                 publish=True, publish_at=None,
                 client="client.json", token="token.json")
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token",
                                       return_value="tok"), \
+                    mock.patch.object(up, "_final_package_doc",
+                                      return_value={}), \
                     mock.patch.object(up, "verify_channel",
                                       side_effect=recorder("verify_channel")), \
                     mock.patch.object(
@@ -969,18 +1012,37 @@ class VisibilityOrderingTests(unittest.TestCase):
     def test_state_verification_failure_means_no_update(self):
         calls, error = self.run_visibility(fail_at="verify_state_record")
         self.assertIsNotNone(error)
-        self.assertEqual(calls, ["verify_channel", "verify_state_record"])
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("verify_channel", calls)
         self.assertNotIn("update_video_status", calls)
 
-    def test_channel_failure_stops_before_state_and_update(self):
+    def test_upload_record_mismatch_means_no_update(self):
+        # The upload record names a different video than the one
+        # being published: refused after the seal verifies,
+        # before any channel call (B17-3).
+        calls, error = self.run_visibility(up_rec_video_id="OTHER")
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("update_video_status", calls)
+
+    def test_upload_record_hash_mismatch_means_no_update(self):
+        calls, error = self.run_visibility(up_rec_sha="c" * 64)
+        self.assertIsNotNone(error)
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("update_video_status", calls)
+
+    def test_channel_failure_stops_before_update(self):
         calls, error = self.run_visibility(fail_at="verify_channel")
         self.assertIsNotNone(error)
-        self.assertEqual(calls, ["verify_channel"])
+        self.assertEqual(calls, ["verify_state_record",
+                                 "verify_channel"])
+        self.assertNotIn("update_video_status", calls)
 
-    def test_happy_path_order_is_channel_state_update(self):
+    def test_happy_path_order_is_state_channel_update(self):
         calls, error = self.run_visibility()
         self.assertIsNone(error)
-        self.assertEqual(calls, ["verify_channel", "verify_state_record",
+        self.assertEqual(calls, ["verify_state_record",
+                                 "verify_channel",
                                  "update_video_status"])
 
 
