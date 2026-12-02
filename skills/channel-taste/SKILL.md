@@ -79,6 +79,10 @@ fails is fixed in the work, not argued away.
       no more, no fewer?
 - [ ] Is it on **body text only — never page furniture** (running heads, headers,
       folios, reprint banners)?
+- [ ] Is the band **slightly larger than the text it marks** — the full text
+      inside the band with a **safe margin on every side**? A band that clips
+      letters on any edge is a defect (owner ruling, 2026-11-25, caught by his
+      own eyes on an E10 frame the reviews had passed).
 
 ## Shot backing — no black-screen shots
 

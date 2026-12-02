@@ -48,3 +48,16 @@ docs/ledger/**/*.mp3 binary
 # recorded SHA-256 digests. No line-ending conversion may ever touch
 # them on checkout or add.
 tests/fixtures/** -text
+# Binary payloads under the ledger are never text: the docs/ledger/**
+# text rule above rewrote E9's JPEG sheets (CRLF->LF) at commit and
+# broke their sealed hashes (archive decision, DECISIONS 2026-12-02).
+docs/ledger/**/*.jpg binary
+docs/ledger/**/*.jpeg binary
+docs/ledger/**/*.png binary
+docs/ledger/**/*.gif binary
+docs/ledger/**/*.webp binary
+docs/ledger/**/*.pdf binary
+docs/ledger/**/*.zip binary
+docs/ledger/**/*.mp4 binary
+docs/ledger/**/*.wav binary
+docs/ledger/**/*.mp3 binary
