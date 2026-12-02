@@ -11,7 +11,7 @@ class IsolationChecks(unittest.TestCase):
         result = front_recipe.verify(ROOT)
         self.assertEqual(result['status'], 'PASS')
         self.assertEqual(result['research_files_checked'], 49)
-        self.assertEqual(result['requirements_checked'], 17)
+        self.assertEqual(result['requirements_checked'], 19)
 
     def test_changed_dependency_fails_closed(self):
         with patch.object(front_recipe.metadata, 'version', return_value='0.0.0'):
