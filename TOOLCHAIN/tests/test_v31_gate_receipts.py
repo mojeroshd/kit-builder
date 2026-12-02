@@ -146,8 +146,17 @@ class ContentAudio(unittest.TestCase):
   self.assertEqual(record['plan_sha256'],result['plan_sha256'])
  def test_restored_plan_requires_fresh_consent_then_rebinds(self):
   import front_safety as S,v31_content_audio as A
+  import tempfile
+  from unittest.mock import patch
   first=A.plan(self.root,1);checkpoint=S.create(self.root,'audio')
-  restored=self.f.base/'restored-v31-plan';S.restore(checkpoint['zip'],restored)
+  restored=self.f.base/'restored-v31-plan'
+  # The restore's read-only Text Lock verification runs in
+  # a fresh temp sandbox; keep that sandbox inside this
+  # fixture's declared tree (tempdir pointed at the base)
+  # so the stage gate's legacy marker covers it — the
+  # sandbox holds hash-bound checkpoint evidence only.
+  with patch.object(tempfile,'tempdir',str(self.f.base)):
+   S.restore(checkpoint['zip'],restored)
   # F2: the carried epoch and consent rebind the plan exactly after restore.
   self.assertEqual(first,A.plan(restored,1))
   # A changed epoch with no recorded grant still requires fresh consent, and
@@ -204,7 +213,10 @@ class ContentAudio(unittest.TestCase):
   import v31_content_audio as A,front_safety as S,v31_gate_receipts as V
   from unittest.mock import patch
   receipt=V.require_shot_receipt(self.root);S.consent(self.root,receipt['owner_message'],receipt['intent_ref'],0)
-  checkpoint=S.create(self.root,'audio');restored=self.f.base/'restored-v31-run';S.restore(checkpoint['zip'],restored)
+  checkpoint=S.create(self.root,'audio');restored=self.f.base/'restored-v31-run'
+  import tempfile
+  with patch.object(tempfile,'tempdir',str(self.f.base)):
+   S.restore(checkpoint['zip'],restored)
   # F2: the carried grant is the action-scoped Text Lock grant and the epoch is
   # unchanged, so the restored project passes the audio authority check as-is.
   A._require_audio_authority(restored,V.require_shot_receipt(restored))
@@ -629,7 +641,11 @@ class ListeningExport(unittest.TestCase):
  def test_listening_export_after_restore_needs_fresh_scoped_consent(self):
   import v31_listening as L,front_safety as S,front_cli as CLI
   self.pending();p=L.prepare(self.root);r=L.confirm(self.root,p['packet_sha256'],'approve','TEST-ONLY:listening');checkpoint=S.create(self.root,'timing')
-  dest=self.f.base/'restore-listening';S.restore(checkpoint['zip'],dest)
+  dest=self.f.base/'restore-listening'
+  import tempfile
+  from unittest.mock import patch
+  with patch.object(tempfile,'tempdir',str(self.f.base)):
+   S.restore(checkpoint['zip'],dest)
   expected=L.consent_packet(dest,r['receipt_sha256'])['accepted_sentence']
   args=CLI.parser().parse_args(['handoff-v31',str(dest),'--out',str(self.f.base/'cli-restored-out'),'--listening-receipt',r['receipt_sha256']])
   # F2: the carried epoch and consent keep the epoch-bound listening packet

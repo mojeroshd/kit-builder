@@ -19,6 +19,19 @@ def draft_spec():
 class FrontM2(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.root=self.base/'project';self.env=patch.dict(os.environ,{'LEDGER_CHANNEL_DIR':str(self.base/'channel'),'LEDGER_FRONT_CHECKPOINT_DIR':str(self.base/'checkpoints'),'LEDGER_FRONT_FAILURE_LOG':str(self.base/'failures.jsonl')});self.env.start();self.addCleanup(self.env.stop);CLI.init(self.root,'road-funding',7,front_gate_model=None)  # Pre-v3.1 compatibility fixture.
+  # v2.12 item 2 (acceptance fixtures): since the 2026-11-22
+  # fail-closed stage gate (audit finding 2), a record-less
+  # project must declare itself through the gate's own legacy
+  # path — a legacy-no-record.json marker naming the episode
+  # and the reason no record exists. This fixture is exactly
+  # that case: a synthetic front project with no episode-state
+  # record by design.
+  (self.root/'legacy-no-record.json').write_text(json.dumps({'episode':'road-funding','reason':'Synthetic front-route test fixture; no episode-state record exists by design.'}))
+  # The same declaration at the fixture base: checkpoint
+  # restores and their verification sandboxes live beside
+  # the project (under this base), within the gate's
+  # ancestor walk of the project itself.
+  (self.base/'legacy-no-record.json').write_text(json.dumps({'episode':'road-funding','reason':'Synthetic front-route test fixture; no episode-state record exists by design.'}))
  def file(self,name,data):
   p=self.base/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(C.encode(data));return p
  def ledger(self,c=None):return Q.create_ledger(self.root,self.file('claims.json',{'schema':'timeledger.claim-ledger.v2','claims':[c or claim()]}))
@@ -567,6 +580,12 @@ class FrontM2(unittest.TestCase):
   import shutil
   original=project_fixture('ep2');self.assertTrue(original.is_dir(),'EP2 fixture required')
   moved=self.base/'different-location'/'EPISODE_2';shutil.copytree(original,moved)
+  # v2.12 item 2: EP2 predates the episode-state record
+  # system, so the moved copy declares exactly that through
+  # the stage gate's own legacy path (a marker naming the
+  # episode and the reason). The sealed fixture itself is
+  # never rewritten; this copy is the test's disposable tree.
+  (moved/'legacy-no-record.json').write_text(json.dumps({'episode':'EP2','reason':'Historical fixture episode; predates the episode-state record system.'}))
   S.new_epoch(moved);S.restore_check_consent(moved,'SYNTHETIC TEST ONLY','TEST-ONLY:restore')
   # Ordinary runtime must reject the witness-free old packet under today's rule.
   self.assertEqual(S.doctor(moved)['status'],'BLOCKED')

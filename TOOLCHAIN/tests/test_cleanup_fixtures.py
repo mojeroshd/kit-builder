@@ -22,6 +22,11 @@ class CleanupFixtures(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.base = Path(cls.temp.name)
         project = project_fixture('ep2')
+        # v2.12 item 2: EP2 predates the episode-state
+        # record system; the disposable fixture copy
+        # declares that through the stage gate's own
+        # legacy path before the handoff is assembled.
+        (project/'legacy-no-record.json').write_text(json.dumps({'episode':'EP2','reason':'Historical fixture episode; predates the episode-state record system.'}))
         cls.ledger = json.loads((project/'PROJECT.json').read_text())['front_handoff_ledger']['file']
         with frozen_ep2_research(project):
             _, cls.payload, _ = handoff.assemble(project, cls.ledger)

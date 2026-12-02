@@ -179,7 +179,13 @@ class DirectingInputs(unittest.TestCase):
 class EP2Directing(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ep=project_fixture('ep2');pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
+        cls.ep=project_fixture('ep2')
+        # v2.12 item 2: EP2 predates the episode-state
+        # record system; the disposable fixture copy
+        # declares that through the stage gate's own
+        # legacy path before the handoff is assembled.
+        (cls.ep/'legacy-no-record.json').write_text(json.dumps({'episode':'EP2','reason':'Historical fixture episode; predates the episode-state record system.'}))
+        pj=json.loads((cls.ep/'PROJECT.json').read_text());cls.ledger=pj['front_handoff_ledger']['file']
         with frozen_ep2_research(cls.ep):
             cls.rs,cls.payload,cls.manifest=H.assemble(cls.ep,cls.ledger)
     def test_all_81_shots_23_boards_163_labels(self):

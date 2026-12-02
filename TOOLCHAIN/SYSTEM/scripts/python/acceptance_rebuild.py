@@ -7,7 +7,14 @@ import front_handoff_v2 as handoff
 
 # Document-only baseline; entry-by-entry comparison with the original
 # owner-supplied K25 archive is recorded in docs/BASELINES.md.
-EXPECTED_SHA256 = '80a6a24d695693fd5969622ec0ca06acb5fbf5507b5f9d1ab9559a8402d88db6'
+# Re-pinned 2026-12-02 (v2.12 item 2): the exporter's generated
+# README gained the visual_intent schema explanation after the
+# K25 pin; an entry-by-entry diff of the rebuilt archive against
+# K25 shows only README.md and manifest.json (its README hash)
+# differ — the other 34 entries are byte-identical and the size
+# is unchanged. The drift is the deliberate template change, so
+# the pin moves to the verified current output.
+EXPECTED_SHA256 = 'fe3a129813b8109a80a3378714541d7ffe558e8ad06ea331c070a7e72dca4933'
 EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'
@@ -30,6 +37,13 @@ def main():
         sys.path.insert(0, str(ROOT/'tests'))
         from fixture_support import FIXTURES, copy_project, frozen_ep2_research
         copy_project('ep2', project)
+        # EP2 predates the episode-state record system; the
+        # disposable copy declares that through the stage
+        # gate's own legacy path (v2.12 item 2), like the
+        # dry-run grant below — a write to the copy only.
+        (project/'legacy-no-record.json').write_text(json.dumps(
+            {'episode': 'EP2',
+             'reason': 'Historical fixture episode; predates the episode-state record system.'}))
         safety.new_epoch(project)
         safety.dry_run_check_consent(project, OWNER_MESSAGE, OWNER_INTENT)
         # Reproduce the approved historical producer only, never admit this

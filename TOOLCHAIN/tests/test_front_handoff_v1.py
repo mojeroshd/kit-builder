@@ -17,6 +17,13 @@ class HandoffV1(unittest.TestCase):
  def setUpClass(cls):
   cls.tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
   cls.base=Path(cls.tmp.name)
+  # v2.12 item 2: the golden Kreuger project predates the
+  # episode-state record system; declare that through the
+  # stage gate's own legacy path before assembling. Only
+  # the disposable fixture copy gains the marker — an
+  # env-provided real project is never written to.
+  if 'TIMELEDGER_GOLDEN_PROJECT' not in os.environ:
+   (GOLDEN/'legacy-no-record.json').write_text(json.dumps({'episode':'kreuger','reason':'Historical golden fixture project; predates the episode-state record system.'}))
   cls.rs,cls.payload,cls.manifest=H.assemble(GOLDEN,LEDGER)
   cls.source=cls.base/'source';cls.source.mkdir()
   for name in cls.rs.files:
@@ -24,6 +31,11 @@ class HandoffV1(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
   self.p=self.root/'project';shutil.copytree(self.source,self.p,copy_function=os.link)
+  # The per-test copy carries the same legacy declaration
+  # as the golden fixture it was copied from (see
+  # setUpClass); without it the stage gate refuses before
+  # the behaviour each test targets is reached.
+  (self.p/'legacy-no-record.json').write_text(json.dumps({'episode':'kreuger','reason':'Historical golden fixture project; predates the episode-state record system.'}))
   self.out=self.root/'out'
  def replace(self,name,raw):
   p=self.p/name;t=p.with_name(p.name+'.new');t.write_bytes(raw);os.replace(t,p)

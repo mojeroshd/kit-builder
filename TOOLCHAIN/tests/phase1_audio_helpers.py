@@ -23,6 +23,13 @@ def fixture_tts_audio(blobs):
 class AudioFlow(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
+  # v2.12 item 2 (acceptance fixtures): since the 2026-11-22
+  # fail-closed stage gate (audit finding 2), a record-less
+  # project must declare itself through the gate's own legacy
+  # path — a legacy-no-record.json marker naming the episode
+  # and the reason no record exists. This synthetic audioflow
+  # project is exactly that case.
+  (self.root/'legacy-no-record.json').write_text(json.dumps({'episode':'botany-demo','reason':'Synthetic audioflow test fixture; no episode-state record exists by design.'}))
   self.env=patch.dict(os.environ,{'PATH':os.environ.get('PATH','')},clear=True);self.env.start();self.addCleanup(self.env.stop)
   for target in ['socket.socket.connect','socket.socket.connect_ex','socket.create_connection']:
    guard=patch(target,side_effect=AssertionError('Offline AudioFlow tests must not contact providers'));guard.start();self.addCleanup(guard.stop)
