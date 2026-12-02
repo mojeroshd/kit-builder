@@ -134,6 +134,21 @@ class AutomaticRoute(unittest.TestCase):
   self.write_record('2026-12-01T09:00:00+00:00');self.assertEqual(A.synthesis_ceiling(self.root),1)
   self.write_record('2026-11-20T09:00:00+00:00');self.assertEqual(A.synthesis_ceiling(self.root),5)
   (self.root/'episode-state.json').write_text('not json');self.assertEqual(A.synthesis_ceiling(self.root),1)
+ def gate_record(self):
+  # The text_lock stage gate verifies the recorded
+  # comparison stage before a lock and re-hashes every
+  # recorded stage's artifact. The write_record stub
+  # carries only a bare voice seal, so bind the comparison
+  # stage and the voice stage to synthetic artifacts and
+  # chain the voice entry to the comparison entry, exactly
+  # as a record sealed by the tooling reads.
+  import episode_state as ES
+  comp_bytes=b'{"synthetic":"TEST ONLY comparison"}\n';voice_bytes=b'SYNTHETIC TEST ONLY voice record\n'
+  (self.root/'comparison.json').write_bytes(comp_bytes);(self.root/'voice.md').write_bytes(voice_bytes)
+  comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True}
+  rec=json.loads((self.root/'episode-state.json').read_text());rec['stages']['comparison']=comp
+  rec['stages']['voice'].update(artifact='voice.md',sha256=C.sha(voice_bytes),prev_digest=ES._entry_digest(comp))
+  rec['state_sha256']=ES._seal(rec);(self.root/'episode-state.json').write_text(json.dumps(rec))
  def test_tts_parts_default_refuses_split(self):
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
   with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25)
@@ -156,7 +171,7 @@ class AutomaticRoute(unittest.TestCase):
   # (~11.7k) still fitting one part of the 2-part split.
   filler=' and the clerks entered every payment in the public ledger'
   for row in sentences:row['text']=row['text'].strip().removesuffix('.')+filler*27+'.'
-  T.draft(self.root,self.fixture.file('draft.json',spec));T.record_review(self.root,self.fixture.answer());T.lock(self.root)
+  T.draft(self.root,self.fixture.file('draft.json',spec));T.record_review(self.root,self.fixture.answer());self.gate_record();T.lock(self.root)
   result=O.export(self.root)
   S.consent(self.root,'SYNTHETIC TEST ONLY, provider mocks','TEST-ONLY:grant',0)
   self.shots=C.load(self.root/'AUDIO_HANDOFF/NARRATION_SHOTS.json')['shots'];return result
@@ -169,8 +184,8 @@ class AutomaticRoute(unittest.TestCase):
   self.ready_long()
   stored=C.load(self.root/'AUDIO_HANDOFF/TTS_REQUEST_PLAN.json');self.assertEqual(stored['requests'],2)
   plan=A.auto_plan(self.root,1);self.assertEqual(plan['synthesis_requests_maximum'],5)
-  self.assertEqual(len(plan['external_requests'][0]['parts']),2)
-  self.write_record('2026-12-01T09:00:00+00:00')
+  self.assertEqual(plan['external_requests'][0]['maximum_requests'],2)
+  self.write_record('2026-12-01T09:00:00+00:00');self.gate_record()
   self.assertEqual(A.synthesis_ceiling(self.root),1)
   with self.assertRaisesRegex(ValueError,'single-take'):O.export(self.root)
   with self.assertRaisesRegex(ValueError,'single-take'):A.auto_plan(self.root,1)
