@@ -2811,3 +2811,37 @@ record). Each fix landed fixture-first.
   consolidated v27 55/55, all 14 scripts suites OK
   (episode_state 153, gemini_qc 42, trust model 31/31),
   test_rules_docs 12 OK.
+
+## Library v2.11 — the prevention-by-design build (2026-11-28) — FROZEN 2026-11-29
+
+v2.11 is the build the frozen library now stands on. Its method, set
+before the build started: prevention by design — intent-only data,
+derivations carrying their inputs' failure modes, gates asserting
+universal invariants independently of the builder, planted-defect
+fixtures required before any green counts, and fixes by class, not by
+item. The build ran as Batches 1–17 over the v2.10 base: the word-order
+fidelity line hardened (locked-narration subsequence binding, ASR stamp
+sanity, fail-closed fidelity at shotlist build), the trust model
+completed (keyed HMAC seal — Batch 17 Q1; whole-frame flash
+qualification — Q2; aggregate word-sync verdict — Q3; constructed
+render environment — Q4), the face gate's seed-anchored measurement
+ratified (Batch 16), and the two-act upload contract (Batch 10).
+
+- **Merge and freeze.** The v2.11 line merged to main at a3f4aa0
+  (2026-11-28; docs/DECISIONS.md, 2026-11-28 face-gate entry). Batch 17
+  — the final fix round — merged at 0b83fb3 (2026-11-29 00:53 EST),
+  whose commit subject records the act: "library FREEZES at this
+  merge". The library is frozen at v2.11 from that commit.
+- **Produced under v2.11:** Episode 11 (the Morgan–Belmont gold
+  syndicate, published 2026-12-01) and Episode 12 (Jekyll Island,
+  scheduled 2026-12-03).
+- **The freeze rule from here:** after v2.11 the library does not grow
+  by accretion. A change is allowed only for a viewer-visible escape
+  in a shipped episode, fixed by removing a freedom — plus the one
+  recorded exception: the owner's narrow tool-file exception of
+  2026-12-01 (docs/DECISIONS.md, 2026-12-02) for `render_chunks.py`,
+  `check_render.py` and the frozen `render.yml` copy, with template
+  bytes (`src/`, contracts, goldens) untouched and hash-checked
+  before and after. New templates arrive only through the v2.12
+  additive programme (new names and contracts; existing templates are
+  never modified in place).
