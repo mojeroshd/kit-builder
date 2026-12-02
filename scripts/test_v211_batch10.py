@@ -9,8 +9,12 @@ is wired to the same fake). NO real YouTube calls, NO real uploads.
   insert body is private and carries no publishAt; the upload
   record states viewing != approval.
 - B10-2 no flag combination produces a public upload: --approved,
-  --publish-at, --state, --privacy on `upload` all die at argparse
-  with zero transport calls.
+  --publish-at, --privacy on `upload` all die at argparse with
+  zero transport calls. (`--state` left this list in v2.12
+  item 2: it is a legal upload argument now — the private
+  viewing upload may carry the state record, consulted only
+  when --captions binds captions to the seal; it can never
+  make an upload public, and B10-2 asserts exactly that.)
 - B10-3 an unapproved visibility change is REFUSED (unverifiable
   state record; missing --state) with zero videos.update calls.
 - B10-4 a hash-mismatched approval record is REFUSED, zero updates.
@@ -167,17 +171,20 @@ def _sha(path):
 
 def build_state(base):
     """A fully sealed episode-state record over synthetic stage
-    files (the existing suite's proven builder shape). The video
-    artifact's bytes are VIDEO_BYTES, so its sealed full_render
-    hash is VIDEO_SHA256."""
+    files (the existing suite's proven builder shape). The
+    deliverable film's bytes are VIDEO_BYTES; the sealed
+    full_render entry binds the render-record document whose
+    deliverable.sha256 is VIDEO_SHA256 (B17-3 INV-2)."""
     base = Path(base)
     base.mkdir(parents=True, exist_ok=True)
     files = {"topic": "plan.md", "comparison": "comparison.md",
              "text_lock": "lock.json", "voice": "voice.md",
-             "scene_sample": "sample.mp4", "full_render": "full.mp4",
+             "scene_sample": "sample.mp4",
+             "full_render": "full-render-record.json",
              "final_package": "package.json"}
     for name in files.values():
         (base / name).write_bytes((name + "-bytes").encode())
+    (base / "full.mp4").write_bytes(VIDEO_BYTES)
     (base / "package.json").write_text(json.dumps(valid_package()))
     # v2.11 Batch 15 migration (CE-B15-B1): the seal is the
     # real clock, so every record this builder makes is
@@ -233,11 +240,23 @@ def build_state(base):
     (base / "manifest.json").write_text("{}\n")
     (base / "pool.json").write_text("{}\n")
     _sec = {"status": "pass", "violations": []}
+    # Batch 16 era evidence: the FULL v2.2 characteristic
+    # shape, not the bare stamp (see test_episode_state).
     preflight = {
-        "version": "2.2",
+        "version": "2.2", "tool": "still_preflight.py",
+        "created": "2026-11-25T00:00:00+00:00", "fps": 30,
+        "pack_dir": "stills-pack", "stills_dir": "stills",
         "shotlist_sha256": _sha(base / "shotlist.json"),
         "manifest_sha256": _sha(base / "manifest.json"),
         "pool_sha256": _sha(base / "pool.json"),
+        "adjudications_sha256": "0" * 64,
+        "asr_words_sha256": "0" * 64,
+        "cues_sha256": "0" * 64,
+        "pack_sha256": "0" * 64,
+        "probes": [], "stills": {},
+        "layers": {name: dict(_sec) for name in (
+            "geometry", "layout", "stills_pack", "validator",
+            "window_gates", "word_sync")},
         "window_gates": {
             "text_hold": {"status": "pass", "min_margin_s": 0.42,
                           "violations": []},
@@ -255,6 +274,26 @@ def build_state(base):
         "Triage\n\n- Finding one — ACCEPTED: fixed in the "
         "stills.\n")
     (base / "stills-pack.json").write_text("{}\n")
+    # The Batch 15–17 full-render chain, minted through the
+    # real recorder under the suite's throwaway seal key
+    # (set in setUp): run record signed by render_chunks,
+    # render record binding it by hash.
+    rc_spec = importlib.util.spec_from_file_location(
+        "render_chunks",
+        ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+        / "render_chunks.py")
+    rc = importlib.util.module_from_spec(rc_spec)
+    rc_spec.loader.exec_module(rc)
+    rc.record_gate_outcomes(base / "run-record.json", [{
+        "gate": "final_gates", "check_id": "final_gates:final",
+        "section": "", "outcome": "PASS",
+        "file_sha256": VIDEO_SHA256,
+        "spec_sha256": E._in_force_spec_sha256()}])
+    (base / "full-render-record.json").write_text(json.dumps({
+        "deliverable": {"file": "full.mp4",
+                        "sha256": VIDEO_SHA256},
+        "run_record": {"artifact": "run-record.json",
+                       "sha256": _sha(base / "run-record.json")}}))
 
     def review(artifact_name):
         return {"file_sha256": _sha(base / artifact_name),
@@ -281,7 +320,12 @@ def build_state(base):
         if stage == "voice":
             kw["checks"] = voice_checks
         if stage in ("scene_sample", "full_render"):
-            kw["cold_review"] = review(files[stage])
+            # The cold review binds the delivered film —
+            # for full_render, the deliverable the render
+            # record names (E8's sealed shape).
+            kw["cold_review"] = review(
+                "full.mp4" if stage == "full_render"
+                else files[stage])
             kw["stills_review"] = stills()
             kw["preflight"] = "preflight-record.json"
         # v2.11 Batch 15 migration (CE-B15-B1): the seal
@@ -299,6 +343,21 @@ class Batch10Fixtures(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
+        # Throwaway seal key for the fixture run records
+        # (INV-3): build_state's recorder signs with it and
+        # the seal verifies against it, all in-process.
+        import os
+        self._old_seal_env = os.environ.get(
+            "TAL_SEAL_HMAC_KEY_FILE")
+        key = base / "throwaway-seal-key.txt"
+        key.write_text("batch10-throwaway-key\n", encoding="utf-8")
+        os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(key)
+        # The B17-3 upload record set-visibility requires:
+        # the viewing upload's own identity for VID43.
+        self.upload_record = base / "upload-record.json"
+        self.upload_record.write_text(json.dumps({
+            "kind": "youtube_upload_record",
+            "video_id": "VID43", "video_sha256": VIDEO_SHA256}))
         self.package = base / "package.md"
         self.package.write_text(PACKAGE, encoding="utf-8")
         self.client = base / "client.json"
@@ -309,6 +368,12 @@ class Batch10Fixtures(unittest.TestCase):
         self.transport = FakeTransport()
 
     def tearDown(self):
+        import os
+        if self._old_seal_env is None:
+            os.environ.pop("TAL_SEAL_HMAC_KEY_FILE", None)
+        else:
+            os.environ["TAL_SEAL_HMAC_KEY_FILE"] = \
+                self._old_seal_env
         self.tmp.cleanup()
 
     def upload_argv(self, *extra):
@@ -321,6 +386,7 @@ class Batch10Fixtures(unittest.TestCase):
     def visibility_argv(self, state, video, *extra):
         return ["set-visibility", "--video-id", "VID43",
                 "--state", str(state), "--video", str(video),
+                "--upload-record", str(self.upload_record),
                 "--client", str(self.client),
                 "--token", str(Path(self.tmp.name) / "token.json"),
                 *extra]
@@ -341,7 +407,7 @@ class Batch10Fixtures(unittest.TestCase):
 
     # B10-2 ------------------------------------------------------
     def test_b10_2_no_flag_combination_uploads_public(self):
-        for extra in (["--approved"], ["--state", "x.json"],
+        for extra in (["--approved"],
                       ["--publish-at", "2026-11-30T21:00:00Z"],
                       ["--privacy", "public"]):
             transport = FakeTransport()
@@ -349,6 +415,20 @@ class Batch10Fixtures(unittest.TestCase):
             self.assertIsInstance(rc, SystemExit, extra)
             self.assertEqual(rc.code, 2, extra)
             self.assertEqual(transport.calls, [], extra)
+        # --state is LEGAL on upload (v2.12 item 2 re-pin):
+        # the invocation runs, and what it produces is the
+        # private viewing upload — never a public one. The
+        # state record is consulted only when --captions
+        # binds captions to the seal.
+        transport = FakeTransport()
+        rc, _ = run_cli(self.upload_argv("--state", "x.json"),
+                        transport)
+        self.assertEqual(rc, 0)
+        body = transport.insert_body
+        self.assertIsNotNone(body)
+        self.assertEqual(body["status"]["privacyStatus"],
+                         "private")
+        self.assertNotIn("publishAt", body["status"])
 
     # B10-3 ------------------------------------------------------
     def test_b10_3_unapproved_visibility_change_refused(self):
