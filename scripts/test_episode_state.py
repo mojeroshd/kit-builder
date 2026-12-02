@@ -2817,6 +2817,62 @@ class TtsJournalBinding(EpisodeStateFixture):
                              for x in self.errors(e)))
 
 
+class AbsoluteBindingRefusal(EpisodeStateFixture):
+    """v2.12 item 6, root fix (شورا Decision 1, 2026-12-02):
+    _artifact_path used to resolve (base / rel) and test
+    containment, so an ABSOLUTE binding whose path happened
+    to sit inside the sealing machine's base passed there and
+    failed on every other machine (the E12 voice defect).
+    Absolute bindings are now refused outright — by the
+    checker at verify time and by the recorder at record
+    time, across all bound fields."""
+
+    def governed_entry(self, artifact):
+        return {'artifact': 'voice.mp3',
+                'sha256': self._sha('voice.mp3'),
+                'date': '2026-11-25', 'recorded_by': 'test',
+                'sealed_on': '2026-11-25T09:30:00+00:00',
+                'checks': {'synthesis_requests': 1,
+                           'repair_requests': 0,
+                           'tts_journal': {
+                               'artifact': artifact,
+                               'sha256': self._sha(
+                                   'tts-journal.jsonl')}},
+                'attestations': attest('voice')}
+
+    def test_absolute_binding_inside_the_base_is_refused(self):
+        # The sealing-machine case: the absolute path EXISTS
+        # and sits inside the record's own directory, so the
+        # old containment test passed it. It must now fail.
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        entry = self.governed_entry(
+            str(self.dir / 'tts-journal.jsonl'))
+        errs = E.stage_rule_errors(record, 'voice', entry,
+                                   base=self.dir)
+        self.assertTrue(
+            any('tts_journal' in x and 'escapes' in x
+                for x in errs), errs)
+
+    def test_recorder_refuses_absolute_binding(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        checks = self.voice_checks(1)
+        checks['tts_journal'] = {
+            'artifact': str(self.dir / 'tts-journal.jsonl'),
+            'sha256': self._sha('tts-journal.jsonl')}
+        with self.assertRaisesRegex(
+                ValueError, 'absolute binding path'):
+            E.record_stage(self.state, 'voice', 'voice.mp3',
+                           'test', '2026-11-21', checks=checks,
+                           attestations=attest('voice'),
+                           backfill_register='W-BF')
+
+
 class StillsPackContainment(EpisodeStateFixture):
     """R6-F19 + R4-A: pack-internal hashes re-verified, probe
     cross-checked against the pack's own questions."""

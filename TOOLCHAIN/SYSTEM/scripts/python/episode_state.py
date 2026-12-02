@@ -592,6 +592,18 @@ def load(path):
 
 
 def _artifact_path(base, rel):
+    if isinstance(rel, str) and Path(rel).is_absolute():
+        # v2.12 item 6 (root fix; شورا Decision 1, 2026-12-02):
+        # an absolute rel discards the base in (Path(base) /
+        # rel), so a binding written on the sealing machine
+        # resolved there and failed on every other machine —
+        # seal-time and CI verdicts diverged by environment
+        # (the E12 voice defect). Bindings are packet-relative,
+        # full stop: an absolute rel is refused wherever it
+        # points, including inside the base itself.
+        raise ValueError(
+            'Stage artifact path is absolute, not '
+            'packet-relative: ' + rel)
     p = (Path(base) / rel).resolve()
     if not p.is_relative_to(Path(base).resolve()):
         raise ValueError('Stage artifact escapes the episode directory: ' + str(rel))
@@ -608,6 +620,38 @@ def stage_valid(record, base, stage):
 
 def rules_bound(record):
     return record.get('stage_rules') == RULES_MARKER
+
+
+_BINDING_PATH_KEYS = ('artifact', 'repair_log', 'triage_ref',
+                      'pack_ref', 'file', 'path')
+
+
+def _absolute_binding_paths(structure, where=''):
+    """Dotted locations of absolute-path binding values inside
+    a caller-supplied record structure (v2.12 item 6, root fix).
+
+    Bindings name packet files, so every path-shaped value in
+    a checks / review structure must be packet-relative. The
+    scan keys on the binding field names the record format
+    uses ('artifact', 'repair_log', '*_ref', 'file', 'path'),
+    so free-text values are never mistaken for paths."""
+    found = []
+    if isinstance(structure, dict):
+        for key, value in structure.items():
+            here = where + '.' + str(key) if where else str(key)
+            if isinstance(value, str) \
+                    and (key in _BINDING_PATH_KEYS
+                         or str(key).endswith('_ref')
+                         or str(key).endswith('_path')) \
+                    and Path(value).is_absolute():
+                found.append(here + ' = ' + value)
+            else:
+                found.extend(_absolute_binding_paths(value, here))
+    elif isinstance(structure, list):
+        for i, value in enumerate(structure):
+            found.extend(_absolute_binding_paths(
+                value, where + '[' + str(i) + ']'))
+    return found
 
 
 def _parse_date(value):
@@ -5497,6 +5541,25 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                            'sha256': _digest(fpath.read_bytes())}
         entry['evidence'] = {'files': files,
                              'reviewer': evidence.get('reviewer')}
+    # v2.12 item 6 (root fix): the recorder refuses absolute
+    # binding paths at record time, across every bound field
+    # the caller supplies — an absolute binding seals the
+    # sealing machine's directory layout into the record, and
+    # the seal then verifies only on that machine (the E12
+    # voice defect). The stage artifact, the preflight path
+    # and the evidence paths already refuse absolutes through
+    # _artifact_path above; checks and the review kits are
+    # stored verbatim, so they are scanned here.
+    for label, structure in (('checks', checks),
+                             ('cold_review', cold_review),
+                             ('stills_review', stills_review)):
+        absolute = _absolute_binding_paths(structure)
+        if absolute:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': " + label +
+                ' carries an absolute binding path (' +
+                '; '.join(absolute) + ') — bindings are '
+                'recorded packet-relative (v2.12 item 6)')
     if rules_bound(record):
         errors = stage_check_errors(record, stage, entry,
                                     base=base, record_path=path)
