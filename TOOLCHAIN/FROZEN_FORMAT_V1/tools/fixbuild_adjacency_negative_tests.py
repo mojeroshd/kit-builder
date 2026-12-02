@@ -92,7 +92,13 @@ def main() -> int:
             # the text_block — a solid-colour stand-in is not
             # a measurement of anything (B-F2 ink check).
             from PIL import ImageDraw
-            img = Image.new("RGB", (632, 1000), (90, 80, 70))
+            # v2.12 (edge-grid P0): document recipe
+            # (warm paper / dark ink) — the old
+            # dark-on-dark page deviates 0.078 in linear
+            # light, under B17-6's 0.09 ink floor, and
+            # the shared measurer read it as inkless.
+            img = Image.new("RGB", (632, 1000),
+                            (232, 224, 205))
             dr = ImageDraw.Draw(img)
             for row in range(6):
                 y = 420 + row * 28
@@ -106,7 +112,7 @@ def main() -> int:
                 while x < 550:
                     seg = min(x + 70, 550)
                     dr.rectangle([x, y, seg, y + 7],
-                                 fill=(20, 18, 16))
+                                 fill=(40, 36, 30))
                     x = seg + 10
             img.save(assets / f"page-{i}.jpg")
             # v2.11 Batch 8 (CE-B8-1): the pool block is

@@ -220,7 +220,12 @@ def main() -> int:
         # _derived_for (the band rect survives only as the
         # span-recovery input, never in a shotlist).
         from PIL import Image, ImageDraw
-        img = Image.new("RGB", (632, 1000), (90, 80, 70))
+        # v2.12 (edge-grid P0): the measured page takes
+        # the document recipe (warm paper / dark ink) —
+        # the old dark-on-dark colours deviate 0.078 in
+        # linear light, under B17-6's 0.09 ink floor, so
+        # the shared measurer read the page as inkless.
+        img = Image.new("RGB", (632, 1000), (232, 224, 205))
         dr = ImageDraw.Draw(img)
         for row in range(6):
             y = 330 + row * 55
@@ -232,7 +237,7 @@ def main() -> int:
             while x < 520:
                 seg = min(x + 70, 520)
                 dr.rectangle([x, y, seg, y + 7],
-                             fill=(20, 18, 16))
+                             fill=(40, 36, 30))
                 x = seg + 10
         img.save(assets / "a1.jpg")
         # v2.11 Batch 8 (CE-B8-1): the pool block is the
@@ -1083,7 +1088,8 @@ def main() -> int:
         # spans only y 0.33-0.61, so no A1 passage is tall
         # enough to pan across once the band is the ink
         # itself; the tall page's ink spans y 0.09-0.85.
-        _tall_img = Image.new("RGB", (632, 1000), (90, 80, 70))
+        _tall_img = Image.new("RGB", (632, 1000),
+                              (232, 224, 205))
         _tall_dr = ImageDraw.Draw(_tall_img)
         for _row in range(15):
             _y = 90 + _row * 54
@@ -1091,7 +1097,7 @@ def main() -> int:
             while _x < 520:
                 _seg = min(_x + 70, 520)
                 _tall_dr.rectangle([_x, _y, _seg, _y + 7],
-                                   fill=(20, 18, 16))
+                                   fill=(40, 36, 30))
                 _x = _seg + 10
         _tall_img.save(assets / "a1tall.jpg")
         _tall_block = _mtb.measure(assets / "a1tall.jpg")
