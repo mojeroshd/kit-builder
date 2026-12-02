@@ -38,10 +38,23 @@ exist.
   (4 requests of the 5-request budget: video, audio, stills, text) —
   report at runtime/e12/full-render/gemini-qc-report.json; outcome
   recorded here on completion.
-- Thumbnail (P4): three pairings to be recorded here when set — the
-  owner renders the images himself (Nano Banana) from the
-  coordinator's prompts (sent 2026-12-01); the coordinator typesets
-  the texts; pairing 1 is set via thumbnails.set, the other two held
-  for the owner's Studio Test & compare.
+- Thumbnail (P4): the owner rendered 12 images (Nano Banana,
+  2026-12-01 zip) from the coordinator's three prompts; the
+  coordinator viewed all 12 and picked one per pairing, typeset the
+  texts (NotoSansDisplay-Black, white with black stroke, 1280×720;
+  runtime/e12/thumbs-final/):
+  1. ★ T1-table.jpg (sha256 a2f3111a…) — the six men around the table,
+     text "THE SECRET FED MEETING", paired with the recommended
+     title. SET via thumbnails.set; read-back shows the custom maxres
+     thumbnail live.
+  2. T2-hunters.jpg (sha256 d52d54c4…) — the private car and the
+     hunters, text "THEY HID THEIR NAMES", paired with title 2.
+  3. T3-document.jpg (sha256 b57417bd…) — the Reserve Association
+     document, text "THE PLAN THAT BECAME THE FED", paired with
+     title 3.
+  T2/T3 are held for the owner's Studio Test & compare. Two of the
+  twelve renders were defective and were not used: one document
+  render is upside down (its title reads inverted) and one repeats
+  "OF AMERICA" in its title; the owner was told plainly.
 - Owner's manual Studio steps (flagged once, not gating): A/B Test &
   compare (with pairings 2/3), video location.
