@@ -171,6 +171,36 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+# Injectable clock (v2.12, item 2): every wall-clock read in this
+# module goes through _now()/_today(). Production always reads
+# the real clock — the CLI exposes no clock control, and a
+# caller-chosen seal is exactly what C2 (Batch 15) closed. Tests
+# pin time through _set_clock_for_tests so fixtures stop
+# comparing hard-coded historical dates against the wall clock
+# (the failure that kept CI step 1 red from 2026-11-28).
+_clock_override = None
+
+
+def _now():
+    if _clock_override is not None:
+        return _clock_override()
+    return datetime.now(timezone.utc)
+
+
+def _today():
+    return _now().date()
+
+
+def _set_clock_for_tests(fn):
+    """Pin the module clock (test support only).
+
+    fn() must return an aware datetime; pass None to restore
+    the real clock. Returns the previous override."""
+    global _clock_override
+    prev = _clock_override
+    _clock_override = fn
+    return prev
+
 SCHEMA = 'timeledger.episode-state.v1'
 STATE_NAME = 'episode-state.json'
 STAGES = ('topic', 'comparison', 'text_lock', 'voice', 'scene_sample',
@@ -471,7 +501,7 @@ def _date_errors(record):
         parsed = _parse_date(entry.get('date'))
         if parsed is None:
             continue
-        if parsed > date.today():
+        if parsed > _today():
             errors.append(
                 "stage '" + stage + "' date " + str(entry.get('date')) +
                 ' is in the future — stage dates are never future '
@@ -2233,7 +2263,7 @@ def _face_receipt_errors(entry, base, preflight, adjudicated):
     sys.path.insert(0, str(_frozen_tools_dir()))
     import face_overlap as _fo
     app_date = _applicability_date(entry) \
-        if isinstance(entry, dict) else date.today()
+        if isinstance(entry, dict) else _today()
     errors = []
     for adj in adjudicated:
         label = (P + ': adjudicated depiction on shot '
@@ -2405,7 +2435,7 @@ def _face_item9_errors(entry, base, preflight, entries,
     sys.path.insert(0, str(_frozen_tools_dir()))
     import face_overlap as _fo
     app_date = _applicability_date(entry) \
-        if isinstance(entry, dict) else date.today()
+        if isinstance(entry, dict) else _today()
     errors = []
     for adj in entries:
         label = (P + ': face ' + shape + ' adjudication on '
@@ -5305,10 +5335,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             raise ValueError(
                 "Cannot record stage '" + stage + "': the previous stage '" +
                 prev + "' is missing or invalid: " + '; '.join(prev_errors))
-    entry_date = on or date.today().isoformat()
+    entry_date = on or _today().isoformat()
     parsed = _parse_date(entry_date)
     if parsed is not None:
-        if parsed > date.today():
+        if parsed > _today():
             raise ValueError(
                 "Cannot record stage '" + stage + "': date " + entry_date +
                 ' is in the future — backdating and postdating are both '
@@ -5365,7 +5395,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         first_seal = existing_entry['sealed_on']
     else:
         # C2 (Batch 15): a NEW entry's first seal is the
-        # REAL clock, always. The caller's --date is the
+        # module clock, always — the real clock in
+        # production (the injectable override exists only
+        # for tests; the CLI exposes no clock control).
+        # The caller's --date is the
         # declared production date (kept in `date`, checked
         # monotone + not-future above) — it is NOT the seal:
         # a caller-chosen seal let a dirty lock sealed "at"
@@ -5373,7 +5406,7 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # never had. Era derives from the first seal's
         # recorded content (the receipt chain), and the
         # seal itself is now a fact, not a claim.
-        first_seal = datetime.now(timezone.utc).isoformat(
+        first_seal = _now().isoformat(
             timespec='seconds')
     entry = {
         'artifact': artifact,
