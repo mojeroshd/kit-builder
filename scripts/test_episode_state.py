@@ -41,7 +41,13 @@ def attest(stage, **overrides):
 
 def register_row(rid, rule='X2', path='fixture text_lock record',
                  reason='fixture reason', owner='Nikita',
-                 expires='2027-02-20'):
+                 expires='2999-01-01'):
+    # The row SHAPE mirrors the shipped register's; the
+    # horizon does not: fixture records are sealed against
+    # the real wall clock and rows are judged on the seal
+    # date, so a shipped-style 2027 horizon would make every
+    # fixture chain a calendar bomb. Shipped rows keep their
+    # real horizons and are judged on stored historical seals.
     return {'id': rid, 'rule': rule, 'path': path, 'reason': reason,
             'owner': owner, 'expires': expires}
 
@@ -120,10 +126,27 @@ class EpisodeStateFixture(unittest.TestCase):
         (self.dir / 'manifest.json').write_bytes(mf)
         (self.dir / 'pool.json').write_bytes(pool)
         sec = {'status': 'pass', 'violations': []}
-        pf = {'version': '2.2',
+        # Batch 16 era evidence: _pre_receipt_evidenced
+        # requires the v2.2 writer's FULL characteristic
+        # shape (every key, correctly typed) — the bare
+        # version stamp this fixture once carried no
+        # longer proves the era. Only the hashes the
+        # binding legs resolve are real; the rest are
+        # inert 64-hex values the legs never open.
+        pf = {'version': '2.2', 'tool': 'still_preflight.py',
+              'created': '2026-11-19T00:00:00+00:00', 'fps': 30,
+              'pack_dir': 'stills-pack', 'stills_dir': 'stills',
               'shotlist_sha256': hashlib.sha256(sl).hexdigest(),
               'manifest_sha256': hashlib.sha256(mf).hexdigest(),
               'pool_sha256': hashlib.sha256(pool).hexdigest(),
+              'adjudications_sha256': '0' * 64,
+              'asr_words_sha256': '0' * 64,
+              'cues_sha256': '0' * 64,
+              'pack_sha256': '0' * 64,
+              'probes': [], 'stills': {},
+              'layers': {name: dict(sec) for name in (
+                  'geometry', 'layout', 'stills_pack', 'validator',
+                  'window_gates', 'word_sync')},
               'window_gates': {
                   'text_hold': {'status': 'pass',
                                 'min_margin_s': 0.42,
@@ -993,15 +1016,64 @@ class ColdReviewGate(EpisodeStateFixture):
         with self.assertRaisesRegex(ValueError, 'triage_ref'):
             self.record_sample(cold_review=bad)
 
+    def write_render_chain(self):
+        """The Batch 15–17 full-render chain, minted the
+        only legitimate way: the real recorder
+        (render_chunks) signs a run record with a
+        throwaway key (INV-3), and the render record
+        binds it by hash — the shape the final_gates
+        binding demands of a governed full_render entry
+        (a bare 'full.mp4' artifact is not a readable
+        render record and refuses at item A before the
+        cold-review check this class exists to test)."""
+        import hashlib
+        import importlib.util
+        key = self.dir / 'throwaway-seal-key.txt'
+        key.write_text('episode-state-fixture-key\n',
+                       encoding='utf-8')
+        old = os.environ.get('TAL_SEAL_HMAC_KEY_FILE')
+        os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
+        self.addCleanup(self._restore_seal_env, old)
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        spec = importlib.util.spec_from_file_location(
+            'render_chunks', tools / 'render_chunks.py')
+        rc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rc)
+        film_sha = hashlib.sha256(b'full.mp4-bytes').hexdigest()
+        rc.record_gate_outcomes(self.dir / 'run-record.json', [{
+            'gate': 'final_gates',
+            'check_id': 'final_gates:final', 'section': '',
+            'outcome': 'PASS', 'file_sha256': film_sha,
+            'spec_sha256': E._in_force_spec_sha256()}])
+        run_raw = (self.dir / 'run-record.json').read_bytes()
+        (self.dir / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {'file': 'full.mp4',
+                                         'sha256': film_sha},
+                        'run_record': {
+                            'artifact': 'run-record.json',
+                            'sha256': hashlib.sha256(
+                                run_raw).hexdigest()}}),
+            encoding='utf-8')
+
+    @staticmethod
+    def _restore_seal_env(old):
+        if old is None:
+            os.environ.pop('TAL_SEAL_HMAC_KEY_FILE', None)
+        else:
+            os.environ['TAL_SEAL_HMAC_KEY_FILE'] = old
+
     def test_full_render_after_cutoff_without_cold_review_blocks(self):
         self.record_through_voice()
         self.record_sample(cold_review=self.review('sample.mp4'))
+        self.write_render_chain()
         with self.assertRaisesRegex(ValueError, 'cold_review record'):
-            E.record_stage(self.state, 'full_render', 'full.mp4', 'test',
+            E.record_stage(self.state, 'full_render',
+                           'full-render-record.json', 'test',
                            '2026-11-22',
                            attestations=attest('full_render'),
                        backfill_register='W-BF')
-        E.record_stage(self.state, 'full_render', 'full.mp4', 'test',
+        E.record_stage(self.state, 'full_render',
+                       'full-render-record.json', 'test',
                        '2026-11-22', attestations=attest('full_render'),
                        cold_review=self.review('full.mp4'),
                        stills_review=self.stills_kit(),
@@ -1794,20 +1866,40 @@ class D6Machine(EpisodeStateFixture):
             (self.dir / 'manifest.json').write_bytes(mf)
             section = {'status': 'pass', 'violations': []}
             data = {
-                # Batch 15 migration (CE-B15-B2): a governed
-                # entry's bound record must prove an era in
-                # one direction or the other. This record
-                # models the pre-receipt writer (E9's shape):
-                # a version stamp below 2.7 is the positive
-                # pre-receipt evidence the floor accepts, and
+                # Batch 15 migration (CE-B15-B2), hardened by
+                # Batch 16: a governed entry's bound record
+                # must prove an era in one direction or the
+                # other. This record models the pre-receipt
+                # writer (E9's shape): since Batch 16 the
+                # positive pre-receipt evidence is the FULL
+                # v2.2 characteristic shape (every key of
+                # _V22_CHARACTERISTIC_KEYS, correctly typed)
+                # at a version below the receipt floor — a
+                # bare stamp no longer proves anything — and
                 # the stored window-gate verdicts are read
                 # exactly as the binding-level path reads
-                # them.
+                # them. asset_mix rides along because the
+                # errors() path also runs the D15 check.
                 'version': '2.2',
+                'tool': 'still_preflight.py',
+                'created': '2026-11-25T00:00:00+00:00',
+                'fps': 30,
+                'pack_dir': 'stills-pack',
+                'stills_dir': 'stills',
                 'shotlist_sha256':
                     hashlib.sha256(sl).hexdigest(),
                 'manifest_sha256':
                     hashlib.sha256(mf).hexdigest(),
+                'pool_sha256': '0' * 64,
+                'adjudications_sha256': '0' * 64,
+                'asr_words_sha256': '0' * 64,
+                'cues_sha256': '0' * 64,
+                'pack_sha256': '0' * 64,
+                'probes': [], 'stills': {},
+                'layers': {name: dict(section) for name in (
+                    'geometry', 'layout', 'stills_pack',
+                    'validator', 'window_gates', 'word_sync')},
+                'asset_mix': {'text_flat_pct': 0.0},
                 'window_gates': {
                     'text_hold': {'status': 'pass',
                                   'min_margin_s': 0.42,
