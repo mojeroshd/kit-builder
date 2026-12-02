@@ -14,7 +14,16 @@ import front_handoff_v2 as handoff
 # differ — the other 34 entries are byte-identical and the size
 # is unchanged. The drift is the deliberate template change, so
 # the pin moves to the verified current output.
-EXPECTED_SHA256 = 'fe3a129813b8109a80a3378714541d7ffe558e8ad06ea331c070a7e72dca4933'
+# Re-pinned again 2026-12-02 (v2.12 item 6): the voice-ceiling
+# change deliberately edited producer sources (front_text.py,
+# front_audio.py), which the manifest fingerprints. An
+# entry-by-entry diff of the rebuilt archive against the
+# item-2 output shows only manifest.json differs, and within
+# it only input_fingerprint and producer/source_sha256 — the
+# other 35 entries are byte-identical and the size is
+# unchanged. The drift is the deliberate source change, so
+# the pin moves to the verified current output.
+EXPECTED_SHA256 = '70c27fcb26ff1127d62f33f23486297bbcf03d8154239de897ad8e349dd2cd34'
 EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'
