@@ -7,7 +7,10 @@
 # core.hooksPath by scripts/bootstrap_sandbox.py — it binds only
 # clones on machines where that config ran; it is a local
 # tripwire, not a server-side guarantee (free private repos have
-# no branch protection, and there is no CI).
+# no branch protection; GitHub Actions CI — .github/workflows/
+# ci.yml — runs this same command list server-side on push to
+# main, and adds the rules-docs suite, the ledger self-check
+# and the edge grid).
 set -e
 root=$(git rev-parse --show-toplevel)
 cd "$root"
