@@ -110,11 +110,35 @@ def asr_run(root,package,config,confirm):
          'requests_maximum':expected['external_requests'][0]['maximum_requests'],'alignment_status':'UNVERIFIED'}
 
 
+def synthesis_ceiling(root):
+ """The planned-main synthesis ceiling for this project
+ (v2.12 item 6, Decision 4): exactly 1, unless the project's
+ episode record already holds a voice entry first sealed
+ before the single-take era, in which case the legacy bound
+ of 5 applies. The era is read with the episode-state
+ checker's own helpers (discover, _first_seal,
+ SINGLE_TAKE_FROM) — never a second date literal here. No
+ sealed record, an unreadable record, or no voice entry in
+ it means the current rule: 1, never 5 (fail closed)."""
+ import episode_state as ES
+ try:
+  state=ES.discover(root)
+  if state is None:return 1
+  record=ES.load(state)
+ except (ValueError,OSError):
+  return 1
+ voice=(record.get('stages') or {}).get('voice')
+ if not isinstance(voice,dict):return 1
+ moment,_precise=ES._first_seal(voice)
+ if moment is not None and moment.date().isoformat()<ES.SINGLE_TAKE_FROM:return 5
+ return 1
+
+
 def _locked_tts_parts(root, script):
  from audioflow import owner_audio as O
  from front_text import tts_parts, clean
  _, rows=O._chunks(script)
- original=tts_parts(rows)
+ original=tts_parts(rows,max_requests=synthesis_ceiling(root))
  require(load(safe(root,'AUDIO_HANDOFF/TTS_REQUEST_PLAN.json'))==original,'TTS plan differs from locked narration')
  clean_rows=[(sid,clean(text)) for sid,text in rows]
  texts=[text for _,text in clean_rows]
@@ -143,6 +167,7 @@ def auto_plan(root, max_asr_requests=10):
  require(export['narration_sha256']==sha(narration),'Narration export changed')
  expected,parts=_locked_tts_parts(root,script)
  require(''.join(parts).encode()==narration,'TTS plan differs from narration export')
+ ceiling=synthesis_ceiling(root)
  require(type(max_asr_requests) is int and max_asr_requests>0,'Explicit positive ASR request ceiling required')
  policy=W.policy();tts=policy.get('synthesis',{});align=policy.get('alignment',{})
  require(policy.get('synthesis_enabled') is True,'Automatic synthesis disabled in channel policy')
@@ -150,10 +175,11 @@ def auto_plan(root, max_asr_requests=10):
  require(tts['model']=='gemini-3.8-flash-tts' and tts['voice']=='Charon' and tts.get('style')=='Investigative, conversational','Channel voice/model/style mismatch')
  from audioflow.groq_acquisition import _config
  asr={k:align.get(k) for k in ('provider','model','api_key_env','free_only')};_config(asr,c.get('language','en'))
- require(0<len(parts)<=5 and all(len(x)<=tts['max_characters_per_request'] for x in parts),'TTS plan exceeds the five-request limit')
+ require(0<len(parts)<=ceiling and all(len(x)<=tts['max_characters_per_request'] for x in parts),'TTS plan has '+str(len(parts))+' part(s); the synthesis ceiling for this project is '+str(ceiling)+' (v2.12 item 6, Decision 4)')
  md=load(safe(root,'AUDIO_HANDOFF/speech_metadata.json'))
  require(md.get('voice')==tts['voice'] and md.get('style')==tts['style'],'Locked voice metadata differs from policy')
  plan={'schema':'timeledger.auto-audio-plan.v1','project_id':c['authorization_origin']['project_id'],
+       'synthesis_requests_maximum':ceiling,
        'export_sha256':sha(safe(root,'AUDIO_HANDOFF/NARRATION_EXPORT.json').read_bytes()),
        'narration_sha256':sha(narration),'route_sha256':sha(safe(root,'AUDIO_HANDOFF/AUDIO_ROUTE.json').read_bytes()),'parts_sha256':sha(encode(expected)),'synthesis_text_sha256':sha(encode(parts)),
        'alignment_policy':align,'aliases_sha256':sha(encode(W.aliases(root))),
@@ -198,7 +224,7 @@ def auto_run(root, confirm, max_asr_requests=10, send=None):
  secrets=C.read_private_env(None,{tts['api_key_env'],plan['alignment']['api_key_env']})
  lock=W.assert_unlocked(audio_project)
  try:
-  raw,stitch=W.synthesize(audio_project,secrets,guarded_send)
+  raw,stitch=W.synthesize(audio_project,secrets,guarded_send,max_requests=plan['synthesis_requests_maximum'])
   master_lock,master=W.lock_master(audio_project,raw,'.wav','tts')
   stitch_path=work/'stitch-record.json'
   if stitch_path.exists(): require(load(stitch_path)==stitch,'Synthesis stitch record changed')

@@ -34,4 +34,17 @@ class TwoChunkPlan(unittest.TestCase):
   with self.assertRaisesRegex(base.c.Blocked,'At most two'):base.w.run(pr,confirm='not a valid grant',send=send)
   with self.assertRaisesRegex(base.c.Blocked,'At most two'):base.w.synthesize(pr,{},send)
   send.assert_not_called()
+ def test_ceiling_one_blocks_two_turn_plan_synthesis_and_run(self):
+  # v2.12 item 6, Decision 4: a caller carrying the
+  # current-era ceiling (1) closes this route's two-request
+  # allowance at every door, before any provider call.
+  a=self.fixture;pr=a.project();send=base.Mock()
+  with self.assertRaisesRegex(base.c.Blocked,'At most 1'):base.w.make_plan(pr,max_requests=1)
+  with self.assertRaisesRegex(base.c.Blocked,'At most 1'):base.w.synthesize(pr,{},send,max_requests=1)
+  with self.assertRaisesRegex(base.c.Blocked,'At most 1'):base.w.run(pr,confirm='not a valid grant',send=send,max_requests=1)
+  send.assert_not_called()
+ def test_explicit_ceiling_two_keeps_two_turn_allowance(self):
+  a=self.fixture;pr,env,calls,send,plan,_=a.cloud(True)
+  plan=base.w.make_plan(pr,max_requests=2)
+  synthesis=[r for r in plan['external_requests'] if r['operation']=='synthesis'];self.assertEqual(synthesis[0]['maximum_requests'],2)
 if __name__=='__main__':unittest.main(verbosity=2)

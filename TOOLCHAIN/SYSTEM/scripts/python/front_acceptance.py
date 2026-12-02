@@ -19,13 +19,13 @@ ACCEPTED = {
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
     'tests/test_owner_transcript_intake.py': (18, '11bf7573a4551bac34814ac5e44bfabb909424e6170049d369f163d817cbfbaf'),
-    'tests/test_auto_audio_route.py': (9, '376f9db667d19b8052c97e3c6a7c436935d28e58d0ed60e7d5dabc57814f833a'),
+    'tests/test_auto_audio_route.py': (12, 'ec2e91ec4b8754738c4685e077b915327e61bf53bb333dda85fa1881cf38da31'),
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),
     'tests/test_evidence_tools.py': (39, '344eb63ff2069989d802a86dc9b89ef773f066c36c5bc497f6ab50b06805fd06'),
     'tests/test_front_handoff_v1.py': (40, '7a792e6b4d9a8e5dcf1420c08951b145884aee9cce1e69adfe0aaf8314fb522b'),
     'tests/test_full_workflow_v25.py': (12, '150d20ec4fa2048ab49d4579ca8068e436e7c32762aef62a36d5bfaef8402608'),
-    'tests/test_operator_two_chunk_consent.py': (3, '42d7f48825881b68f9abbd103b7101af243a285585e107e301602687a6397cae'),
+    'tests/test_operator_two_chunk_consent.py': (5, '8d3b772a9d16c035b9d3dc7dc3151d274f5136abfbc3c093214758d2004667be'),
     'tests/test_owner_transcripts.py': (5, 'fde01e9168882ccd3e5fbcf7b81d5c58b6f4c0e6ecace99805aca7dec3831a9c'),
     'tests/test_runlog_v30_2.py': (14, '91fe6bd68cc280c77c0c8f21217df80648e1feeda767a0adf5dcf3c5ccf5e747'),
     'tests/test_stage3_asr_repair.py': (26, '4d89633fe751d0c39f629b2f22befc1e3e0eec68dbf9754c1f03aa614fd2d93f'),
@@ -37,6 +37,7 @@ ACCEPTED = {
     'tests/test_groq_provider.py': (15, '85be875a113f2302243d7a95c3ea6a133526179e7ceda19baad4f3f41c47a243'),
     'tests/test_groq_acquisition.py': (16, '7e813f2aa8d62375f1be65e5fed897bbf7a0f1498bfc1add4649e1657e9af06b'),
     'tests/test_groq_integration.py': (5, '833fab3d2024fa50332375d63c8f04e112753322808d103e7813c1e06de3945b'),
+    'tests/test_voice_dispatch.py': (7, '817ae8461c0481c078498ad16b3ce6f6a4ea0fa1b5cc1d7a9ff14771fb21f5ef'),
 }
 RESEARCH_ROOT = 'tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests'
 RESEARCH_COUNT = 117

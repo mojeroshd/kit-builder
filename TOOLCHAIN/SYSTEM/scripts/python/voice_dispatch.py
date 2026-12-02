@@ -1,0 +1,222 @@
+"""Canonical voice dispatcher (v2.12 item 6, Decision 4).
+
+The one committed tool that synthesizes an episode's voice
+takes and writes the DISPATCH/OK tts-journal the episode-state
+gate binds (checks.tts_journal). Built from the lineage of the
+per-episode runtime scripts (runtime/e11/voice/gen.py,
+runtime/e12/voice/gen.py) that voiced E11 and E12 — the route
+that actually wrote both packets' journals — canonicalized so
+no future episode needs an uncommitted script.
+
+The single-take ceiling lives HERE, at the dispatch door:
+
+- a plan (spec) holding more than one part is refused
+  outright, before anything is dispatched;
+- a 'main' take is dispatched exactly once per project: once
+  the journal holds a main DISPATCH (let alone a main OK), a
+  second main dispatch is refused — a re-synthesis is a
+  repair take (r<n>), never a second main (the checker's
+  attempt discipline, Decision 2, is the same rule read from
+  the other side).
+
+One attempt per invocation; no automatic retries, ever. A
+provider refusal (429) is logged as a FAIL row — an attempt,
+not a synthesis — and is a hard stop (CLI exit 42).
+
+Usage:
+  voice_dispatch.py --work DIR --spec SPEC.json --part 1 \
+      --take main [--dry-run]
+
+The spec is the runtime scripts' spec.json shape:
+{"model": ..., "voice": ..., "max_characters_per_request": N,
+ "parts": [{"part": 1, "delivery": <text>, "chars": N,
+            "words": N, "style": ...}]}
+The provider key is read from the GEMINI_API_KEY environment
+variable (GEMINI_KEY_LABEL labels it in the journal); the key
+itself is never printed or journaled. --dry-run validates the
+plan and the journal state and dispatches nothing.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+import sys
+import time
+import wave
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audioflow import providers  # noqa: E402
+from audioflow.core import pcm_wav_info, sha  # noqa: E402
+
+JOURNAL_NAME = 'tts-journal.jsonl'
+
+
+class DispatchRefused(ValueError):
+    """The plan or the journal state forbids this dispatch."""
+
+
+class ProviderFailure(Exception):
+    """The provider call failed; `rate_limited` marks a 429."""
+
+    def __init__(self, message, rate_limited=False):
+        super().__init__(message)
+        self.rate_limited = rate_limited
+
+
+def journal_rows(work):
+    """The project's existing journal rows ([] when none)."""
+    path = Path(work) / JOURNAL_NAME
+    if not path.is_file():
+        return []
+    rows = []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        if line.strip():
+            rows.append(json.loads(line))
+    return rows
+
+
+def _log(work, event):
+    with (Path(work) / JOURNAL_NAME).open(
+            'a', encoding='utf-8') as f:
+        f.write(json.dumps(
+            {'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ',
+                                 time.gmtime()),
+             **event}, ensure_ascii=False) + '\n')
+
+
+def refusal(spec, rows, take):
+    """Why this dispatch is refused, or None when it may run.
+
+    Pure plan/journal arithmetic — the same function the
+    dry-run path and the tests exercise, so what is validated
+    is what would be enforced."""
+    parts = spec.get('parts')
+    if not isinstance(parts, list) or len(parts) != 1:
+        return ('the voice plan holds ' +
+                (str(len(parts)) if isinstance(parts, list)
+                 else 'no') +
+                ' part(s); the single-take rule allows exactly '
+                'one planned part per episode (v2.12 item 6, '
+                'Decision 4)')
+    if take == 'main':
+        prior = [r for r in rows
+                 if r.get('take') == 'main'
+                 and r.get('status') in ('DISPATCH', 'OK')]
+        if prior:
+            return ('a main take is already dispatched for '
+                    'this project (the journal holds a main '
+                    'DISPATCH/OK row); a re-synthesis is a '
+                    'repair take (r<n>), never a second main '
+                    '(v2.12 item 6, Decisions 2 and 4)')
+    return None
+
+
+def dispatch(work, spec, part, take, key_label='unknown',
+             send=None, dry_run=False, environ=None):
+    """Dispatch one take of the project's single-part plan.
+
+    `send` is the provider call (delivery_text, cfg, key) ->
+    wav bytes; it defaults to the Gemini TTS provider the
+    runtime scripts used, and tests inject a fake so no
+    provider is ever called. Returns a result dict; raises
+    DispatchRefused before any journal write or provider call
+    when the ceiling forbids the dispatch, and ProviderFailure
+    after logging a FAIL row when the provider refuses."""
+    work = Path(work)
+    rows = journal_rows(work)
+    why = refusal(spec, rows, take)
+    if why is not None:
+        raise DispatchRefused(why)
+    p = next((x for x in spec['parts'] if x.get('part') == part),
+             None)
+    if p is None:
+        raise DispatchRefused(
+            'the plan holds no part ' + str(part))
+    if dry_run:
+        return {'status': 'DRY_RUN', 'part': part, 'take': take,
+                'chars': p.get('chars')}
+    environ = os.environ if environ is None else environ
+    cfg = {'provider': 'gemini_interactions_tts',
+           'model': spec['model'], 'voice': spec['voice'],
+           'api_key_env': 'GEMINI_API_KEY',
+           'max_characters_per_request':
+               spec['max_characters_per_request'],
+           'style': p['style']}
+    if send is None:
+        key = environ['GEMINI_API_KEY'].strip()
+        send = providers.gemini_tts
+    else:
+        key = environ.get('GEMINI_API_KEY', 'TEST-ONLY').strip()
+    spec_sha = hashlib.sha256(json.dumps(
+        spec, sort_keys=True).encode()).hexdigest()
+    _log(work, {'part': part, 'take': take, 'key': key_label,
+                'status': 'DISPATCH', 'spec_sha256': spec_sha,
+                'chars': p['chars'], 'words': p['words'],
+                'model': spec['model'], 'voice': spec['voice'],
+                'style': p['style']})
+    try:
+        data = send(p['delivery'], cfg, key)
+    except Exception as exc:  # one attempt; no retry
+        msg = type(exc).__name__ + ': ' + str(exc)[:600]
+        _log(work, {'part': part, 'take': take, 'key': key_label,
+                    'status': 'FAIL', 'error': msg})
+        raise ProviderFailure(
+            msg, rate_limited='429' in str(exc)) from exc
+    pcm_wav_info(data)
+    outdir = work / 'candidates'
+    outdir.mkdir(exist_ok=True)
+    out = outdir / f'P{part}-{take}.wav'
+    out.write_bytes(data)
+    with wave.open(io.BytesIO(data), 'rb') as r:
+        dur = r.getnframes() / r.getframerate()
+    _log(work, {'part': part, 'take': take, 'key': key_label,
+                'status': 'OK', 'bytes': len(data),
+                'sha256': sha(data),
+                'duration_s': round(dur, 2)})
+    return {'status': 'OK', 'part': part, 'take': take,
+            'bytes': len(data), 'sha256': sha(data),
+            'duration_s': round(dur, 2), 'file': str(out)}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        prog='voice_dispatch',
+        description='Canonical single-take voice dispatcher '
+                    '(v2.12 item 6, Decision 4).')
+    ap.add_argument('--work', required=True,
+                    help='project voice work directory (holds '
+                         'the spec and the tts journal)')
+    ap.add_argument('--spec', required=True,
+                    help='the voice plan (spec.json)')
+    ap.add_argument('--part', type=int, required=True)
+    ap.add_argument('--take', required=True,
+                    help="'main' for the planned take, 'r<n>' "
+                         'for a whole-take repair')
+    ap.add_argument('--dry-run', action='store_true',
+                    help='validate the plan and journal state; '
+                         'dispatch nothing')
+    a = ap.parse_args(argv)
+    spec = json.loads(Path(a.spec).read_text(encoding='utf-8'))
+    try:
+        result = dispatch(
+            a.work, spec, a.part, a.take,
+            key_label=os.environ.get('GEMINI_KEY_LABEL',
+                                     'unknown'),
+            dry_run=a.dry_run)
+    except DispatchRefused as exc:
+        print('REFUSED: ' + str(exc))
+        return 2
+    except ProviderFailure as exc:
+        if exc.rate_limited:
+            print('RATE_LIMITED: ' + str(exc))
+            return 42
+        print('FAILED: ' + str(exc))
+        return 1
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

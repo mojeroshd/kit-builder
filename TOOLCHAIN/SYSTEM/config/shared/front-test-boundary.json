@@ -22685,6 +22685,102 @@
       "reason": "Era-rule council decision (2026-12-02): negative controls for the hash-pinned sealed EP2 handoff-ledger terminator tolerance; the tolerance must never widen beyond the one sealed artifact",
       "profile": "extended_active",
       "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_synthesis_ceiling_eras",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_tts_parts_default_refuses_split",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_auto_audio_route.AutomaticRoute.test_long_narration_legacy_plan_then_current_era_refusal",
+      "path": "tests/test_auto_audio_route.py",
+      "status": "active",
+      "reason": "Automatic and owner-supplied audio route offline regression",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_operator_two_chunk_consent.TwoChunkPlan.test_ceiling_one_blocks_two_turn_plan_synthesis_and_run",
+      "path": "tests/test_operator_two_chunk_consent.py",
+      "status": "active",
+      "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_operator_two_chunk_consent.TwoChunkPlan.test_explicit_ceiling_two_keeps_two_turn_allowance",
+      "path": "tests/test_operator_two_chunk_consent.py",
+      "status": "active",
+      "reason": "Active research, script/Text Lock, audio/timing, consent, checkpoint or handoff responsibility",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_two_part_plan_refused_with_zero_sends",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_single_part_dispatch_writes_journal_and_wav",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_second_main_dispatch_refused",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_repair_take_after_main_proceeds",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_dry_run_validates_and_writes_nothing",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_provider_429_logs_fail_row",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_voice_dispatch.VoiceDispatch.test_cli_dry_run_and_refusal_exit_codes",
+      "path": "tests/test_voice_dispatch.py",
+      "status": "active",
+      "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

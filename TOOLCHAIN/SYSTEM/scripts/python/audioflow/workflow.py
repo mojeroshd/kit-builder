@@ -45,7 +45,7 @@ def restore_clearance(project,expected_sha256,evidence):
     marker.unlink()
     return record
 
-def make_plan(project,audio=None):
+def make_plan(project,audio=None,max_requests=None):
     adopted=channel_project(project)  # Existing-audio/import and new synthesis share the pre-audio decision.
     duration_sha=None
     frozen_meta=read_json(local(project['workspace'],'audio-lock.json')) if local(project['workspace'],'audio-lock.json').is_file() else None
@@ -101,7 +101,16 @@ def make_plan(project,audio=None):
         except (ImportError,ValueError,OSError):enabled=False
         if not enabled:raise Blocked('Gemini synthesis is disabled for this channel. Use python run.py audio owner-export / owner-intake, or set tts.synthesis_enabled=true explicitly. No request sent.')
     if not audio_path:
-        if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests per approved plan; a third requires a separately scoped decision, not this route')
+        # v2.12 item 6 (Decision 4): the request ceiling is a
+        # parameter. The default keeps this route's standing
+        # consent model (an approved plan covers at most two
+        # normal requests); a caller carrying a stricter era
+        # bound — the front route passes the episode ceiling
+        # (1 for a current-era project) — closes the allowance
+        # to that bound here, before any request is planned.
+        if max_requests is None:
+            if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests per approved plan; a third requires a separately scoped decision, not this route')
+        elif len(tts_turns(project)) > max_requests:raise Blocked('At most '+str(max_requests)+' normal synthesis requests per approved plan under the ceiling this route was given; a further request requires a separately scoped decision, not this route')
         providers.validate_tts_config(tts)
         if any(len(s['text'])>tts['max_characters_per_request'] for s in tts_turns(project)):raise Blocked('A source turn exceeds the explicitly configured TTS limit')
         requests.append({'operation':'synthesis','provider':'gemini_interactions_tts','destination':'generativelanguage.googleapis.com','maximum_requests':len(tts_turns(project)),'text_characters':sum(len(s['text']) for s in tts_turns(project)),'model':tts['model'],'voice':tts['voice'],'secret_env_name':tts['api_key_env']})
@@ -316,8 +325,13 @@ def reconcile_request(project, attempt_file, expected_sha256, decision, evidence
         return {'status':'ONE_RETRY_AUTHORIZED','attempt_file':attempt_file,'publish_ready':False}
     finally:lock.unlink(missing_ok=True)
 
-def synthesize(project,secrets,send):
-    if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests; no request sent')
+def synthesize(project,secrets,send,max_requests=None):
+    # v2.12 item 6 (Decision 4): the ceiling parameter, as in
+    # make_plan — default two (the standing consent model);
+    # the front route passes its era bound (1 current-era).
+    if max_requests is None:
+        if len(tts_turns(project)) > 2:raise Blocked('At most two normal synthesis requests; no request sent')
+    elif len(tts_turns(project)) > max_requests:raise Blocked('At most '+str(max_requests)+' normal synthesis requests under the ceiling this route was given; no request sent')
     script_stream_identity(project)
     if local(project['workspace'],'resume-required.json').exists():raise Blocked('RESTORE_RECONCILIATION_REQUIRED before acquisition')
     cfg=project['config']['tts'];work=project['workspace']
@@ -395,7 +409,7 @@ def synthesize(project,secrets,send):
                 chunks.append({'span_ids':tts_turns(project)[i]['span_ids'],'start_sample':start,'end_sample':frame})
     return output.getvalue(),{'gap_ms':gap,'crossfade_ms':0,'speed_change':False,'chunks':chunks}
 
-def run(project,audio=None,env_file=None,confirm=None,send=None):
+def run(project,audio=None,env_file=None,confirm=None,send=None,max_requests=None):
     adopted=channel_project(project)
     # Channel research is a channel dependency, not a generic AudioFlow dependency.
     # Provisional episode work still cannot acquire narration before research.
@@ -417,7 +431,7 @@ def run(project,audio=None,env_file=None,confirm=None,send=None):
     from episode_state import enforce_near
     try:enforce_near([project['root']],'voice')
     except ValueError as exc:raise Blocked(str(exc))
-    plan=make_plan(project,audio)
+    plan=make_plan(project,audio,max_requests=max_requests)
     if confirm!=plan['consent_sha256']:raise Blocked('Explicit current plan consent hash is required before executing; input/settings changes invalidate it')
     import scoped_requests as accounting
     observation_context=accounting.context(project,plan)
@@ -444,7 +458,7 @@ def run(project,audio=None,env_file=None,confirm=None,send=None):
             old_audio=local(work,old['file']);lock,master=lock_master(project,old_audio.read_bytes(),old_audio.suffix,'tts')
         else:
             if alignment_inputs(project)!={k:plan[k] for k in ('imported_words_sha256','local_model_sha256')}:raise Blocked('Alignment inputs changed before acquisition')
-            raw,stitch=synthesize(project,private,send or providers.request);lock,master=lock_master(project,raw,'.wav','tts');atomic_json(local(work,'stitch-record.json'),stitch,replace=False)
+            raw,stitch=synthesize(project,private,send or providers.request,max_requests=max_requests);lock,master=lock_master(project,raw,'.wav','tts');atomic_json(local(work,'stitch-record.json'),stitch,replace=False)
         if lock.get('duration_plan_sha256') is not None:
             from adaptive_duration import measured
             adopted=channel_project(project)

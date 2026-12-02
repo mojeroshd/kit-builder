@@ -320,7 +320,9 @@ def owner_export(root,host,script,lock_state):
  from audioflow.owner_audio import _chunks
  from workflow_state import transition
  c=project(root);require_lock(script);P,rows=_chunks(script);text='\n\n'.join(clean(t) for _,t in rows)+'\n'
- metadata=load(safe(root,c['front_draft']['directory']+'/spec.json'))['speech_metadata'];parts=tts_parts(rows)
+ metadata=load(safe(root,c['front_draft']['directory']+'/spec.json'))['speech_metadata']
+ from front_audio import synthesis_ceiling
+ parts=tts_parts(rows,max_requests=synthesis_ceiling(root))
  short=short_spans(root,script);sentence_rows=[(r['shot_id'],r['narration']) for r in short['spans']]
  files={'NARRATION_SCRIPT.txt':text.encode(),'NARRATION_SHOTS.json':encode({'shots':[{'shot_id':sid,'text':t} for sid,t in sentence_rows]}),'spans.json':encode(short),'speech_metadata.json':encode(metadata),'VOICE_DIRECTION.txt':('Voice: '+metadata['voice']+'\nStyle: '+metadata['style']+'\n').encode(),'TTS_REQUEST_PLAN.json':encode(parts)}
  hand=Path(root)/'AUDIO_HANDOFF'
@@ -331,10 +333,17 @@ def owner_export(root,host,script,lock_state):
   if p.exists():require(p.read_bytes()==raw,'Narration export conflict: '+n)
  for n,raw in files.items():atomic(hand/n,raw)
  rec={'schema':'ledger.narration-export.v1','converter':'verbatim-en@1','text_lock':lock_state,'script_file':str(Path(script).relative_to(root)),'script_sha256':sha(Path(script).read_bytes()),'narration_sha256':sha(files['NARRATION_SCRIPT.txt']),'shots_sha256':sha(files['NARRATION_SHOTS.json']),'voice_direction_sha256':sha(files['VOICE_DIRECTION.txt']),'aliases_sha256':sha(encode({})),'shots':[{'shot_id':sid,'narration':t} for sid,t in sentence_rows],'readings':[],'binding':'Reviewed wording retained verbatim; delivery metadata separate; no ASR/timing edits'}
- atomic(hand/'NARRATION_EXPORT.json',encode(rec));transition(root,'WAITING_OWNER_AUDIO','audio owner-export',['AUDIO_HANDOFF/NARRATION_EXPORT.json','AUDIO_HANDOFF/NARRATION_SCRIPT.txt','AUDIO_HANDOFF/VOICE_DIRECTION.txt']);return {'status':'PASS','line':'EXPORT PASS: reviewed wording preserved; one request checked, at most 2 planned parts at a beat boundary. Owner supplies audio.'}
-def tts_parts(rows,max_chars=16000):
+ atomic(hand/'NARRATION_EXPORT.json',encode(rec));transition(root,'WAITING_OWNER_AUDIO','audio owner-export',['AUDIO_HANDOFF/NARRATION_EXPORT.json','AUDIO_HANDOFF/NARRATION_SCRIPT.txt','AUDIO_HANDOFF/VOICE_DIRECTION.txt']);return {'status':'PASS','line':'EXPORT PASS: reviewed wording preserved; '+str(parts['requests'])+' planned part(s) under the project synthesis ceiling. Owner supplies audio.'}
+def tts_parts(rows,max_chars=16000,max_requests=1):
  texts=[t for _,t in rows];joined='\n\n'.join(texts)+'\n'
  if len(joined)<=max_chars:return {'requests':1,'parts':[joined],'basis':'Kit planning char cap, not a provider maximum; no calls/retries executed'}
+ # v2.12 item 6 (Decision 4): the default is the current-era
+ # rule — one request must hold the whole script. An
+ # over-length narration is an owner decision, never a
+ # silent split. Only a caller carrying a legacy-era bound
+ # (max_requests >= 2, from front_audio.synthesis_ceiling)
+ # reaches the historical 2-part split below.
+ require(max_requests>=2,'The locked narration is '+str(len(joined))+' characters, over the '+str(max_chars)+'-character single-request cap; the single-take rule allows exactly one synthesis request for a current-era episode, so the narration is not split — shorten it or take the over-length case to the owner as a decision (v2.12 item 6, Decision 4)')
  choices=[]
  for i in range(1,len(rows)):
   if rows[i][0].split('_')[0]==rows[i-1][0].split('_')[0]:continue
