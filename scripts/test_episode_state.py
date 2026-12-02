@@ -2873,6 +2873,159 @@ class AbsoluteBindingRefusal(EpisodeStateFixture):
                            backfill_register='W-BF')
 
 
+class VoiceRelocation(EpisodeStateFixture):
+    """v2.12 item 6, Decision 1: the coded relocation exception.
+    A voice entry first sealed before the root fix, whose two
+    bindings were sealed as absolute paths, verifies when a
+    register row scoped to this exact record + voice stage
+    names both bindings with their recorded hashes and the
+    packet-relative replacements — resolution inside the
+    packet is by hash, and every other shape stays blocked."""
+
+    def setUp(self):
+        super().setUp()
+        self.register = self.dir / 'exceptions-register.json'
+        self.record_rel = self.state.resolve().relative_to(
+            self.register.resolve().parents[1]).as_posix()
+        self.journal_abs = str(self.dir / 'tts-journal.jsonl')
+        self.alignment_abs = str(self.dir / 'alignment.json')
+        self.write_register([self.bf_row(), self.relocation_row()])
+
+    def bf_row(self):
+        return register_row('W-BF', rule='BACKFILL',
+                            path=self.record_rel)
+
+    def relocation_row(self, **overrides):
+        row = {'id': 'W-REL', 'rule': 'RELOCATION',
+               'path': self.record_rel + ' (voice stage only)',
+               'reason': 'fixture relocation reason',
+               'owner': 'Nikita', 'expires': '2999-01-01',
+               'bindings': [
+                   {'field': 'tts_journal',
+                    'artifact': self.journal_abs,
+                    'sha256': self._sha('tts-journal.jsonl'),
+                    'path': 'tts-journal.jsonl'},
+                   {'field': 'narration_alignment',
+                    'artifact': self.alignment_abs,
+                    'sha256': self._sha('alignment.json'),
+                    'path': 'alignment.json'}]}
+        row.update(overrides)
+        return row
+
+    def write_register(self, rows):
+        self.register.write_text(json.dumps(
+            {'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+
+    def entry(self, **check_overrides):
+        checks = {'synthesis_requests': 1, 'repair_requests': 0,
+                  'tts_journal': {
+                      'artifact': self.journal_abs,
+                      'sha256': self._sha('tts-journal.jsonl')},
+                  'narration_alignment': {
+                      'artifact': self.alignment_abs,
+                      'sha256': self._sha('alignment.json')}}
+        checks.update(check_overrides)
+        return {'artifact': 'voice.mp3',
+                'sha256': self._sha('voice.mp3'),
+                'date': '2026-11-30', 'recorded_by': 'test',
+                'sealed_on': '2026-11-30T22:15:32+00:00',
+                'checks': checks,
+                'attestations': attest('voice')}
+
+    def errors(self, entry):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        record = E.load(self.state)
+        return E.stage_rule_errors(record, 'voice', entry,
+                                   base=self.dir,
+                                   record_path=self.state)
+
+    def test_relocation_passes_and_is_visible(self):
+        entry = self.entry()
+        self.assertEqual(self.errors(entry), [])
+        record = E.load(self.state)
+        record['stages']['voice'] = entry
+        notes = E.public_waiver_notes(record, 'voice', self.dir,
+                                      self.state)
+        self.assertEqual(len(notes), 2)
+        self.assertTrue(all(n.startswith('WAIVED W-REL')
+                            for n in notes), notes)
+
+    def test_no_row_stays_blocked(self):
+        self.write_register([self.bf_row()])
+        errs = self.errors(self.entry())
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+        self.assertTrue(any('narration_alignment' in x
+                            and 'escapes' in x for x in errs), errs)
+
+    def test_wrong_hash_in_row_stays_blocked(self):
+        row = self.relocation_row()
+        row['bindings'][0]['sha256'] = '0' * 64
+        self.write_register([self.bf_row(), row])
+        errs = self.errors(self.entry())
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_unnamed_field_gets_no_exception(self):
+        row = self.relocation_row()
+        row['bindings'] = row['bindings'][:1]
+        self.write_register([self.bf_row(), row])
+        errs = self.errors(self.entry())
+        self.assertFalse(any('tts_journal' in x for x in errs),
+                         errs)
+        self.assertTrue(any('narration_alignment' in x
+                            and 'escapes' in x for x in errs), errs)
+
+    def test_wrong_stage_scope_stays_blocked(self):
+        self.write_register([self.bf_row(), self.relocation_row(
+            path=self.record_rel + ' (scene_sample stage only)')])
+        errs = self.errors(self.entry())
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_wrong_record_path_stays_blocked(self):
+        self.write_register([self.bf_row(), self.relocation_row(
+            path='docs/ledger/task/other/episode-state.json '
+                 '(voice stage only)')])
+        errs = self.errors(self.entry())
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_missing_replacement_file_stays_blocked(self):
+        entry = self.entry()
+        (self.dir / 'tts-journal.jsonl').unlink()
+        errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x for x in errs),
+                        errs)
+
+    def test_symlink_escape_stays_blocked(self):
+        import tempfile
+        entry = self.entry()
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        outside = Path(td.name) / 'journal.jsonl'
+        outside.write_bytes(
+            (self.dir / 'tts-journal.jsonl').read_bytes())
+        (self.dir / 'tts-journal.jsonl').unlink()
+        (self.dir / 'tts-journal.jsonl').symlink_to(outside)
+        errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_post_fix_seal_gets_no_exception(self):
+        entry = self.entry()
+        entry['sealed_on'] = '2026-12-05T10:00:00+00:00'
+        errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+
 class StillsPackContainment(EpisodeStateFixture):
     """R6-F19 + R4-A: pack-internal hashes re-verified, probe
     cross-checked against the pack's own questions."""

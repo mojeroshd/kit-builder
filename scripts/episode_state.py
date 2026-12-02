@@ -188,6 +188,14 @@ def main(argv=None):
             for line in E.public_override_notes(
                     E.load(a.state), Path(a.state).parent):
                 print(line)
+            # v2.12 item 6 (Decision 1): a pass that stands on
+            # the coded relocation exception says so, loudly —
+            # WAIVED lines, counted separately by the ledger
+            # self-check, never folded into a plain pass.
+            for line in E.public_waiver_notes(
+                    E.load(a.state), a.stage,
+                    Path(a.state).parent, Path(a.state)):
+                print(line)
         elif a.cmd == 'override':
             # H6 (v2.7 trust model): a hand-written correction
             # becomes a LOUD override — append-only, bound to

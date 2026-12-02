@@ -4099,9 +4099,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                     'record file logging each repair with its defect proof '
                     'and post-repair verification) [K06]')
     if stage == 'voice':
-        errors.extend(_tts_journal_errors(entry, base))
-        errors.extend(_alignment_binding_errors(record, entry,
-                                                base))
+        errors.extend(_tts_journal_errors(
+            entry, base, record=record, record_path=record_path))
+        errors.extend(_alignment_binding_errors(
+            record, entry, base, record_path=record_path))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
@@ -4340,7 +4341,139 @@ def _evidence_content_errors(name, path):
     return []
 
 
-def _tts_journal_errors(entry, base):
+# v2.12 item 6 (Decision 1; شورا 2026-12-02): the coded
+# relocation exception for voice bindings sealed with absolute
+# paths. The register rule the exception stands on, and the
+# first-seal boundary of its coverage: the _artifact_path root
+# fix landed 2026-12-02, so 2026-12-03 is the first day a seal
+# could only have been made by tooling that refuses absolute
+# bindings — an entry first sealed on or after it gets no
+# exception, ever.
+RELOCATION_RULE = 'RELOCATION'
+RELOCATION_SEALED_BEFORE = '2026-12-03'
+
+
+def _relocation_binding(record, entry, base, record_path,
+                        field, binding):
+    """The coded relocation exception for one voice binding
+    (v2.12 item 6, Decision 1; the D15 pattern).
+
+    Returns (row, path) when the binding may be resolved
+    inside the packet despite its sealed absolute path, else
+    None — the caller then reports the ordinary path error
+    (fail closed). ALL of these must hold:
+
+    - the sealed binding's artifact really is absolute, and
+      the entry was first sealed before
+      RELOCATION_SEALED_BEFORE (the root fix's landing);
+    - the exceptions register holds a row with rule
+      RELOCATION that _applicable_rows — the one applicability
+      authority — judges applicable to THIS record at the
+      voice stage on the entry's applicability date;
+    - that row's `bindings` list names THIS field with the
+      binding's exact sealed artifact string and recorded
+      SHA-256, and names a packet-relative replacement path;
+    - the replacement resolves inside the packet (containment
+      via _artifact_path), its bytes hash to the recorded
+      SHA-256, and it is the very file _find_packet_file_by_hash
+      locates by that hash — a filename alone is never trusted
+      (C-RT04), and a symlink out of the packet never counts.
+
+    The exception removes ONLY the path-escape error: the
+    caller runs every normal check on the resolved file
+    (hash, contents, self-consistency, linkage). A missing or
+    altered file stays blocked, waiver in place or not.
+    """
+    if not isinstance(binding, dict) \
+            or not isinstance(binding.get('artifact'), str) \
+            or not Path(binding['artifact']).is_absolute() \
+            or not isinstance(binding.get('sha256'), str):
+        return None
+    moment, _precise = _first_seal(entry)
+    if moment is None \
+            or moment.date() >= _parse_date(
+                RELOCATION_SEALED_BEFORE):
+        return None
+    by_id, reg_errors = _load_register()
+    if reg_errors or not by_id:
+        return None
+    on_date = _applicability_date(entry)
+    for rid in sorted(by_id):
+        row = by_id[rid]
+        if row.get('rule') != RELOCATION_RULE:
+            continue
+        _row, problems, errors = _applicable_rows(
+            rid, RELOCATION_RULE, record_path, 'voice', on_date)
+        if errors or problems:
+            continue
+        bindings = row.get('bindings')
+        if not isinstance(bindings, list):
+            continue
+        for item in bindings:
+            if not isinstance(item, dict) \
+                    or item.get('field') != field \
+                    or item.get('artifact') != binding['artifact'] \
+                    or item.get('sha256') != binding['sha256'] \
+                    or not isinstance(item.get('path'), str):
+                continue
+            try:
+                path = _artifact_path(base, item['path'])
+            except ValueError:
+                continue
+            if not path.is_file():
+                continue
+            if _digest(path.read_bytes()) != binding['sha256']:
+                continue
+            found = _find_packet_file_by_hash(base,
+                                              binding['sha256'])
+            if found is None \
+                    or found.resolve() != path.resolve():
+                continue
+            return row, path
+    return None
+
+
+def public_waiver_notes(record, stage, base=None,
+                        record_path=None):
+    """The loud WAIVED lines for a stage whose verdict stands
+    on a coded register exception (v2.12 item 6, Decision 1):
+    a waived pass is VISIBLE, never folded into a plain pass.
+    The CLI prints these after a successful check; the ledger
+    self-check counts them separately. Re-derived from the
+    register and the packet on every call — the same
+    derivation the binding checks themselves run."""
+    if stage != 'voice' or base is None \
+            or not isinstance(record, dict):
+        return []
+    entry = record.get('stages', {}).get(stage)
+    if not isinstance(entry, dict):
+        return []
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        return []
+    notes = []
+    for field in ('tts_journal', 'narration_alignment'):
+        binding = checks.get(field)
+        found = _relocation_binding(record, entry, base,
+                                    record_path, field, binding)
+        if found is None:
+            continue
+        row, path = found
+        notes.append(
+            'WAIVED ' + str(row.get('id')) + ": stage 'voice' " +
+            field + ' binding was sealed with an absolute path '
+            'and is verified via exceptions register row ' +
+            str(row.get('id')) + ' (rule ' + RELOCATION_RULE +
+            '): relocated to ' +
+            path.relative_to(Path(base).resolve()).as_posix() +
+            ' inside the packet, matched by its recorded '
+            'SHA-256, with all normal checks applied (v2.12 '
+            'item 6, Decision 1)')
+    return notes
+
+
+def _tts_journal_errors(entry, base, record=None,
+                        record_path=None):
     """V1 evidence binding (شورا decision, 2026-11-24).
 
     A governed voice entry binds the TTS adapter's
@@ -4385,8 +4518,17 @@ def _tts_journal_errors(entry, base):
     try:
         path = _artifact_path(base, binding['artifact'])
     except ValueError:
-        return ["stage 'voice' tts_journal path escapes the "
-                'record directory: ' + binding['artifact']]
+        # v2.12 item 6 (Decision 1): the coded relocation
+        # exception — a pre-fix seal whose register row covers
+        # this exact binding resolves inside the packet by
+        # hash; anything else keeps the ordinary escape error.
+        relocated = _relocation_binding(
+            record, entry, base, record_path, 'tts_journal',
+            binding)
+        if relocated is None:
+            return ["stage 'voice' tts_journal path escapes the "
+                    'record directory: ' + binding['artifact']]
+        path = relocated[1]
     if not path.is_file():
         return ["stage 'voice' tts_journal is missing: " + str(path)]
     if _digest(path.read_bytes()) != binding['sha256']:
@@ -4478,7 +4620,8 @@ def _alignment_tool():
 ALIGNMENT_FROM = '2026-11-26'
 
 
-def _alignment_binding_errors(record, entry, base):
+def _alignment_binding_errors(record, entry, base,
+                              record_path=None):
     """Sealed-alignment binding (v2.11, Class F, Batch 8).
 
     Batch 5 built the sealed narration alignment artifact
@@ -4546,9 +4689,16 @@ def _alignment_binding_errors(record, entry, base):
     try:
         path = _artifact_path(base, binding['artifact'])
     except ValueError:
-        return ["stage 'voice' narration_alignment path "
-                'escapes the record directory: '
-                + binding['artifact']]
+        # v2.12 item 6 (Decision 1): the coded relocation
+        # exception, exactly as in _tts_journal_errors.
+        relocated = _relocation_binding(
+            record, entry, base, record_path,
+            'narration_alignment', binding)
+        if relocated is None:
+            return ["stage 'voice' narration_alignment path "
+                    'escapes the record directory: '
+                    + binding['artifact']]
+        path = relocated[1]
     if not path.is_file():
         return ["stage 'voice' narration_alignment is "
                 'missing: ' + str(path)]
