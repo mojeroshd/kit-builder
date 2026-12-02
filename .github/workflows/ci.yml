@@ -115,18 +115,39 @@ jobs:
       - name: Ledger self-check (episode_state check over docs/ledger)
         run: |
           find docs/ledger -name episode-state.json | sort > /tmp/ledger-records.txt
-          fails=0; total=0
+          fails=0; total=0; waived=0
           while IFS= read -r f; do
             for stage in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["stages"]))' "$f"); do
               total=$((total+1))
-              if ! python3 -B scripts/episode_state.py check "$f" "$stage"; then
+              if out=$(python3 -B scripts/episode_state.py check "$f" "$stage" 2>&1); then
+                echo "$out"
+              else
+                echo "$out"
                 echo "::error::ledger check failed: $f stage $stage"
                 fails=$((fails+1))
               fi
+              if printf '%s\n' "$out" | grep -q '^WAIVED'; then
+                waived=$((waived+1))
+              fi
             done
           done < /tmp/ledger-records.txt
-          echo "ledger self-check: $total checks, $fails failures"
+          echo "ledger self-check: $total checks, $fails failures, $waived waived"
           [ "$fails" -eq 0 ]
+
+  # v2.12 item 6: the edge grid is its own job, decoupled from
+  # the gate-suites job — it runs (and its golden-run log is
+  # uploaded) even when a gate-suites step fails, so a ledger
+  # or acceptance failure can no longer hide the grid's
+  # verdict, and a grid failure cannot mask the gate suites.
+  edge-grid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
