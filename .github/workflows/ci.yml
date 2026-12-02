@@ -73,11 +73,16 @@ jobs:
         if: always()
         run: |
           python3 - <<'EOF'
-          import json
+          import json, os
           # Ceiling = the faithful non-root baseline's total
           # skip count on the v2.12 item-2 branch (measured
           # 2026-12-02; see runtime/v212-item2-report.md).
           CEILING = 0
+          if not os.path.exists('acceptance-report.json'):
+              raise SystemExit(
+                  '::error::acceptance report missing — the '
+                  'acceptance step did not complete, so the '
+                  'skipped-test ceiling cannot be evaluated')
           report = json.load(open('acceptance-report.json'))
           skipped = report['skipped']
           print(f'acceptance skips: {skipped} (ceiling {CEILING})')
