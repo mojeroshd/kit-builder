@@ -1,8 +1,8 @@
 > Scope: setup and commands. Active rules: docs/RULES.md.
 
-# Kit Builder — Phase 1
+# Kit Builder
 
-Phase 1 ends at a checked Studio handoff; it does not render or publish video.
+Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload (docs/RUNBOOK.md, "Current route"). The Phase 1 front pipeline — research to a checked handoff — is one part of that route.
 After the ordered [advisor entry](docs/ADVISOR_START.md), read the [episode runbook](docs/RUNBOOK.md) first for operations.
 Active rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
 Current status: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in [the consolidated history](docs/archive/ROOT_HISTORY.md), with originals in [the archive](docs/archive/README.md).
@@ -66,12 +66,12 @@ python3 -B scripts/provider_models_check.py groq --model whisper-large-v3
 
 A models-list success does not establish the account tier or remaining quota.
 
-Default acceptance selects 756 explicitly registered tests in 36 suites plus 117 research pytest tests (873 selected tests in 37 groups), and an offline EP2 rebuild in a temporary copy. Every active registry test has a `default_acceptance` or `extended_active` profile and reason; 695 extended-only tests across 21 additional suites are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects all 1,451 active registry tests plus 117 research tests; 1,782 historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
+Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests, and performs an offline EP2 rebuild in a temporary copy. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
 sample is retained in `tests/fixtures/handoffs/EP2_HANDOFF_K25.zip`;
 `tests/fixtures/handoffs/EP2_HANDOFF_PRE_K25.zip` is the earlier pre-K25 sample.
-Acceptance also compares all 36 entries to historical K25, independently checks
+Acceptance also compares all handoff entries to historical K25, independently checks
 the fingerprint, and allows only the README/manifest differences documented in
 `docs/BASELINES.md`. See `tests/fixtures/README.md` and `docs/CLEANUP.md`. No paid API is called
 by the check. For the extended active selection, use `python3 -B TOOLCHAIN/run.py test --extended`; historical `--legacy` remains an alias and does not run quarantined tests. See the [audit ledger](docs/ledger/task/external-static-audit.md) for the same-main failing baseline and exact scope.

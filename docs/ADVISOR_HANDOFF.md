@@ -1,30 +1,42 @@
 > Scope: status. Active rules: docs/RULES.md.
 
-**Sweet-Spot policy:** Follow the [owner decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification) and active rules; default and documentation tests govern independent merges. The CLI still enforces its receipt checks; front checkpoints now carry the recorded epoch and consent, so a restore reinstates them under the existing project bindings — see the [F2 ledger](ledger/task/workflow-audit-01-f2.md).
+# Current state
 
-[Project goal (standing)](DECISIONS.md#project-goal-standing)
-# Advisor handoff
-Start with [ADVISOR_START.md](ADVISOR_START.md); roadmap and Backlog: [PROJECT.md](../PROJECT.md). Check live Git heads and releases. Owner decisions: [decision register](DECISIONS.md) and [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md); historical context: [context history](ledger/task/docs-owner-context-history.md); operations and gate messages: [RUNBOOK.md](RUNBOOK.md). Current production route (2026-11-22): Frozen Format only, with autonomy suspended at the sample stage — see RUNBOOK.md, "Current route (2026-11-22)".
-## Current context
-### Current 1987 and cross-repository architecture handoff — 2026-11-14
-- Current code anchors: [Kit `main`](https://github.com/mojeroshd/kit-builder/tree/main) was `09d3d759a51d9ecabfbf4ba5ecda7d718686b800` at the start of this handoff update; the linked branch is authoritative for the current head (the commit containing this document necessarily comes later). Studio `main` at synchronization: [`77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f`](https://github.com/mojeroshd/studio/tree/77f6bfa815d2aa9e4cd51cc1ed149f59aabfb95f); verify both live heads before work.
-- 1987 handoff SHA-256 `4585a5875f2fab0fc6d2d66df184cf31659ee6ec4e5e4c42a044ba2942892211`; producer pin `e4dfe9a15b5c3c7d27372bdba95b7ba4b4fd1559`. [Baseline and provenance](ledger/task/episode-1987-gate3-and-handoff.md).
-- Reuse: owner-accepted [test-1987-samples-08](https://github.com/mojeroshd/studio/releases/tag/test-1987-samples-08) first, then [test-1987-opening-b1-02](https://github.com/mojeroshd/studio/releases/tag/test-1987-opening-b1-02); owner-reviewed [test-1987-samples-10](https://github.com/mojeroshd/studio/releases/tag/test-1987-samples-10) predates the offline horizontal correction, which has not been visually reviewed; [asset bank](https://github.com/mojeroshd/studio/releases/tag/studio-channel-asset-bank-v1) and [source cache](https://github.com/mojeroshd/studio/releases/tag/1987-b1-source-cache-v1). Latest owner decision and its precise scope: [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md#owner-verdict-and-sourcing-authorization--1987-documentary-overhaul-2026-11-14). Full-episode render is intentionally skipped; sample acceptance is not public-publication approval. Only one of the 17 revised document shots appeared in samples 08.
-### Three-step anti-hang and pre-render protocol
-**Protocol:** (1) Lightweight code and `plan-summary.md` turn first, target under 60 seconds with no Chromium; (2) when requested, three short half-size (`960×540`) samples; (3) full render only on explicit request. Existing active rules and owner gates still govern.
-### Deepening priorities and implemented offline boundaries
-**Status:** All five implemented within their verified scopes: (1) **EpisodePlan:** offline plan checks, not actual PDF context; (2) **FrameVerifier:** offline shared checks; pixel verification remains separate; (3) **SceneStage:** shared layer bands and sample-tested credits, with all-17-crop ink correction tested offline, not newly rendered; (4) **ProjectAuthority:** [opt-in offline inspection](../scripts/project_authority.py), no automatic consent, existing CLI guards unchanged; (5) **ExperienceJournal:** [append-only rebind and pin validation](ledger/task/deepen-experience-journal.md), including L313–L316.
+This page is a pointer page, not a record: it carries no head, count or
+verdict of its own. Anything stated as current anywhere else in the repo
+is history unless it is re-verified live at read time.
 
-Consult [Studio's catalog roadmap](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md#architecture-consolidation--next-phase-priorities) and current rules before implementation.
+## Verify the live state before trusting any of it
 
-The [standing project goal](DECISIONS.md#project-goal-standing) governs; [2008 is an end-to-end MVP route test, not for publication](ledger/task/question-r4-studio-input.md#resume-here--gate-3-blocked-on-missing-provider-keys-current). Gates 1–3 are complete: [topic and Text Lock evidence](ledger/task/question-r4-studio-input.md), [listening acceptance and 473.96-second narration](ledger/task/2008-resume-20261112.md#gate-3-continuation--checkpoint-mismatch-and-platform-stop). The duration rounds to 7:54 and is below the [standing duration decision](DECISIONS.md#2026-11-11--standing-duration-and-presentation-2008-question-and-topic-choice); it was not rewritten.
+- **Live heads:** `git ls-remote origin` (kit-builder and Studio),
+  compared with `git rev-parse HEAD` in the working clone. A head
+  written in any document — including this page's own history — is a
+  claim about the past, never about now.
+- **Library:** Frozen Format v2.11, frozen 2026-11-29
+  (docs/FROZEN_FORMAT_V1.md); changes only under the freeze rules and
+  the recorded exceptions (docs/DECISIONS.md, 2026-12-02).
+- **Episode state:** each episode's packet under
+  `docs/ledger/task/<episode>/` is its own record. Inventory with
+  `find docs/ledger -name episode-state.json` and read the record
+  itself, never a summary of it.
+- **Programme state:** the v2.12 programme (شورا decision, 2026-12-01)
+  executes item by item on branches off main; an item is current only
+  when its own repo record has landed.
 
-Gate 4 was closed by the owner solely as a route test on the hash-bound private 1080p video, not as commercial-quality acceptance. See the [owner decision](DECISIONS.md#2026-11-13--2008-gate-4-route-test-closeout-and-private-gate-5-package) and [Studio release](https://github.com/mojeroshd/studio/releases/tag/test-2008-full-gate4-1080p-01). The scoped visual fix pass and catalog update were subsequently merged to Studio main; see the [Kit ledger](ledger/task/2008-post-gate5-fixes.md).
-## Next action
-**Real Episode 2 — Gate 3 accepted, private handoff ready:** The owner accepted the disclosed 8:32.12 duration, all checkpoints and eight handoff-only timing estimates; CP02 is near 4:20.88, not 0:00. [Private Studio release](https://github.com/mojeroshd/kit-builder/releases/tag/1837-national-debt-e2-r5-handoff-v31) and [handoff ledger](ledger/task/e2-r5-gate3-private-handoff.md). Private technical samples were rendered; see [Studio’s active task ledger](https://github.com/mojeroshd/Studio/blob/task/visual-readiness-root-20261117/docs/ledger/task/visual-readiness-root-20261117.md) for the tested review-binding repair and remaining editorial and rights work. No full-episode visual acceptance or public publication is implied. **Real Episode 1 — 1987:** The owner closed Gates 4 and 5 as a sample-backed, unrendered MVP route test and accepted the private handoff-timed draft, not a full video or public publication. See [decision](DECISIONS.md#2026-11-13--1987-gate-5-route-test-closeout-and-studio-asset-bank), [Gate 5 ledger](ledger/task/episode-1987-gate5-publication.md) and [Studio closeout](https://github.com/mojeroshd/studio/blob/0398666d25fb68008b09bbce47d6382842bb2911/docs/ledger/task/1987-gate4-samples.md). Studio main `dbab49f08dcdd80aab3e12eb368cedfb3aeacb64` records the private `studio-channel-asset-bank-v1` (nine tracks and nine owner backgrounds; 02 and 11 excluded); see [bank ledger](https://github.com/mojeroshd/studio/blob/dbab49f08dcdd80aab3e12eb368cedfb3aeacb64/docs/ledger/task/channel-asset-bank.md). Record source URLs for reuse. CP02, ten estimated handoff-only projections, `CROWDED` and the 10:27.32 duration remain disclosed in the [handoff ledger](ledger/task/episode-1987-gate3-and-handoff.md).
+## Where things live
 
-**Earlier reusable-explainer Stage 4 handoff (historical):** Studio merged reusable explainer work and closed its ledger; the corrected sample still needs the owner’s visual/audio review and opinion. Follow the exact sample evidence and review procedure in the [Studio task ledger](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/ledger/task/reusable-explainer-templates.md) and [catalog](https://github.com/mojeroshd/studio/blob/bc3b1a080d2f104ad2f3bc7b1323e44c5d29ff34/docs/CATALOG.md); the [Kit sync ledger](ledger/task/studio-delivery-sync.md) distinguishes prior Studio results from fresh Kit tests. No full-episode render, corrected-sample acceptance or public publication is implied.
+- Rules: [docs/RULES.md](RULES.md) — the only active rule source.
+- Stage checklists: [docs/STAGE_RULES.md](STAGE_RULES.md).
+- Owner decisions: [docs/DECISIONS.md](DECISIONS.md) — append-only;
+  this page links to the register and never restates a decision.
+- Operations: [docs/RUNBOOK.md](RUNBOOK.md). Roadmap and Backlog:
+  [PROJECT.md](../PROJECT.md).
+- Entry order for a new agent: [AGENTS.md](../AGENTS.md) (Step 0),
+  then the reads above.
 
-The owner closed the private Gate 5 route test; see the [decision register](DECISIONS.md#2026-11-13--2008-gate-5-route-test-closeout) and [task ledger](ledger/task/2008-gate5-publication.md#resume-here). The scoped post-Gate-5 fix pass is complete on both repositories: Kit main `aa2c7fb0a2d06644df2b4f7640db1a45537f1c0d` first, then Studio main `a3653cca0d9f4af6097dce0a58bb3bdb2c20b5f4` with the visual work and C41 catalog row. See the [Kit scope decision](DECISIONS.md#2026-11-13--post-gate-5-kit-builder-scoped-completion), [Kit ledger](ledger/task/2008-post-gate5-fixes.md) and [Studio owner verdict and evidence](https://github.com/mojeroshd/studio/blob/main/docs/ledger/task/2008-gate4-full.md#post-gate-5-owner-approval--2026-11-13). The owner approved the specified sample and plan elements, not a new full render or public publication. Generic/offline consent coverage and channel isolation remain known limitations; existing behavior is preserved. Follow the current [roadmap](../PROJECT.md) and the [hygiene task ledger](ledger/task/repo-hygiene-and-gate-routing.md#resume-here).
 ## Standing duties
-Search prior work before building, including design, directing, storyboard and style under different names; consult Studio's catalog and both repositories/releases. Run route view at episode start and trace file access during real runs. Owner decisions are in the linked register and Studio catalog; operational limitations remain in the runbook; no public publication is approved.
+
+Search prior work before building, in both repositories and their
+releases. Production and scheduled publication run under the
+full-autonomy directive (docs/RULES.md [C16]–[C17]) within the daily
+cap; the gates are internal quality checks, not owner approvals.
