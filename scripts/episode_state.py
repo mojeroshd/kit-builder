@@ -15,9 +15,11 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
-stage requires --synthesis-requests (the planned main takes, at
-most 5 pieces split at real breath points, rule [K06] as amended
-2026-11-22) and --repair-requests (whole-piece regenerations for
+stage requires --synthesis-requests (the planned main takes:
+exactly 1 under the single-take rule from 2026-11-29, at most 5
+pieces split at real breath points under the legacy ceiling,
+rule [K06] as amended 2026-11-22 and 2026-12-02) and
+--repair-requests (whole-piece regenerations for
 proven defects, counted separately from the cap; when above 0,
 --repair-log must reference the repair log), and every stage
 requires --attestations, a JSON file holding one

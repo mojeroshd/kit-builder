@@ -115,9 +115,7 @@ class EpisodeStateFixture(unittest.TestCase):
         (self.dir / 'quotes-plan.json').write_text('[]')
         (self.dir / 'tts-journal.jsonl').write_text(
             json.dumps({'part': 1, 'take': 'main',
-                        'status': 'OK'}) + '\n'
-            + json.dumps({'part': 2, 'take': 'main',
-                          'status': 'OK'}) + '\n')
+                        'status': 'OK'}) + '\n')
         self._write_alignment()
         sl = json.dumps({'shots': []}).encode()
         mf = json.dumps({'shots': []}).encode()
@@ -201,11 +199,16 @@ class EpisodeStateFixture(unittest.TestCase):
                 'quotes_plan': 'quotes-plan.json',
                 'reviewer': 'test'}
 
-    def voice_checks(self, count=2, repairs=0, log=None):
+    def voice_checks(self, count=1, repairs=0, log=None):
         """Governed voice checks: the counts plus the V1
         journal binding (a journal written for exactly
         `count` takes, so the counts and the journal agree)
-        and the Class F sealed-alignment binding."""
+        and the Class F sealed-alignment binding. The default
+        count is 1: a fixture sealed by the current tooling is
+        governed and, from SINGLE_TAKE_FROM (era-rule شورا
+        decision, 2026-12-02), carries exactly one planned
+        main; multi-take shapes belong to hand-built legacy
+        entries of their era."""
         (self.dir / 'tts-journal.jsonl').write_text(
             ''.join(json.dumps({'part': i + 1, 'take': 'main',
                                 'status': 'OK'}) + '\n'
@@ -384,9 +387,7 @@ class TtsJournalCli(EpisodeStateFixture):
         journal = (self.dir / 'tts-journal.jsonl')
         journal.write_text(
             json.dumps({'part': 1, 'take': 'main',
-                        'status': 'OK'}) + '\n'
-            + json.dumps({'part': 2, 'take': 'main',
-                          'status': 'OK'}) + '\n')
+                        'status': 'OK'}) + '\n')
         att = self.dir / 'voice-attestations.json'
         att.write_text(json.dumps(attest('voice')))
         return journal, att
@@ -404,7 +405,7 @@ class TtsJournalCli(EpisodeStateFixture):
              '--by', 'test', '--date', '2026-11-25',
              '--backfill-register', 'W-BF',
              '--narration-alignment', 'alignment.json',
-             '--synthesis-requests', '2',
+             '--synthesis-requests', '1',
              '--repair-requests', '0', *extra],
             capture_output=True, text=True, cwd=self.dir)
 
@@ -477,7 +478,7 @@ class StageRules(EpisodeStateFixture):
                        evidence=self.evidence_kit(),
                        backfill_register='W-BF')
 
-    def record_voice(self, count=2, repairs=0, log=None):
+    def record_voice(self, count=1, repairs=0, log=None):
         # 2026-11-21: the first date the [K06] machine check binds
         # (MACHINE_RULE_EFFECTIVE_DATES); earlier entries predate it.
         E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-21',
@@ -572,46 +573,57 @@ class StageRules(EpisodeStateFixture):
                            attestations=attest('voice'))
 
     def test_voice_record_over_cap_blocks(self):
+        # Governed entry (sealed by the current tooling): from
+        # SINGLE_TAKE_FROM the binding ceiling is exactly one
+        # planned main (era-rule شورا decision, 2026-12-02);
+        # the legacy five-request cap is exercised on hand-built
+        # era entries in EraVoiceCeiling below.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'the cap is at most 5'):
+        with self.assertRaisesRegex(
+                ValueError, 'the single-take rule allows exactly 1'):
             self.record_voice(count=6)
 
     def test_voice_record_within_cap_passes_and_verifies(self):
         self.record_through_text_lock()
-        self.record_voice(count=2)
+        self.record_voice(count=1)
         self.assertEqual(E.verify_stage(self.state, 'voice'), 'voice')
         self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
 
     def test_voice_mains_and_repairs_with_log_pass(self):
         # Owner counting ruling, 2026-11-20: the [K06] cap counts the
         # planned main takes; proven-defect repairs count separately
-        # when the repair log is referenced.
+        # when the repair log is referenced. Under the single-take
+        # tier the one planned main plus seven repairs still passes.
         self.record_through_text_lock()
-        self.record_voice(count=2, repairs=7, log='voice.md')
+        self.record_voice(count=1, repairs=7, log='voice.md')
         self.assertEqual(E.verify_stage(self.state, 'voice'), 'voice')
         self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
 
     def test_voice_main_takes_over_cap_block_even_with_repairs(self):
+        # Updated to the tiered expectation (era-rule شورا
+        # decision, 2026-12-02): a governed entry is bound by
+        # the single-take ceiling, and repairs do not raise it.
         self.record_through_text_lock()
-        with self.assertRaisesRegex(ValueError, 'the cap is at most 5'):
+        with self.assertRaisesRegex(
+                ValueError, 'the single-take rule allows exactly 1'):
             self.record_voice(count=6, repairs=7, log='voice.md')
 
     def test_voice_repairs_without_log_reference_block(self):
         self.record_through_text_lock()
         with self.assertRaisesRegex(ValueError, 'checks.repair_log'):
-            self.record_voice(count=2, repairs=3)
+            self.record_voice(count=1, repairs=3)
 
     def test_voice_missing_repair_count_blocks(self):
         self.record_through_text_lock()
         with self.assertRaisesRegex(ValueError, 'checks.repair_requests'):
             E.record_stage(self.state, 'voice', 'voice.mp3', 'test', '2026-11-21',
-                           checks={'synthesis_requests': 2},
+                           checks={'synthesis_requests': 1},
                            attestations=attest('voice'),
                        backfill_register='W-BF')
 
     def test_verify_blocks_a_resealed_rule_violation(self):
         self.record_through_text_lock()
-        self.record_voice(count=2)
+        self.record_voice(count=1)
         record = E.load(self.state)
         record['stages']['voice']['checks']['synthesis_requests'] = 6
         record['state_sha256'] = E._seal(record)
@@ -723,7 +735,7 @@ class StageRules(EpisodeStateFixture):
         ok = run('record', str(self.state), 'voice', 'voice.mp3', '--by', 'test',
                  '--date', '2026-11-22',
                  '--backfill-register', 'W-BF',
-                 '--synthesis-requests', '2', '--repair-requests', '0',
+                 '--synthesis-requests', '1', '--repair-requests', '0',
                  '--tts-journal', 'tts-journal.jsonl',
                  '--narration-alignment', 'alignment.json',
                  '--attestations', str(att))
@@ -731,6 +743,194 @@ class StageRules(EpisodeStateFixture):
         checked = run('check', str(self.state), 'voice')
         self.assertEqual(checked.returncode, 0, checked.stderr)
         self.assertIn('Stage rules OK', checked.stdout)
+
+
+class EraVoiceCeiling(EpisodeStateFixture):
+    """Era-rule شورا decision (2026-12-02): the [K06] voice
+    ceiling is tiered by era. Entries the 2026-11-21 binding date
+    does not reach keep no count check (E1/E6 shapes); bound
+    entries before SINGLE_TAKE_FROM keep the legacy ceiling of
+    five planned mains (E7/E8 shapes, and the branch-held
+    E9/E10/lab voice records first sealed 2026-11-24/25); from
+    SINGLE_TAKE_FROM a governed entry carries exactly one
+    planned main, with repairs counted separately. Era shapes
+    are hand-built sealed entries of their era (the Batch 15
+    migration pattern): a record sealed by the current tooling
+    is governed at the real clock and cannot pose as legacy."""
+
+    def era_entry(self, declared, sealed_on, checks):
+        """stage_rule_errors for a hand-built voice entry of an era."""
+        entry = {'artifact': 'voice.mp3',
+                 'sha256': self._sha('voice.mp3'),
+                 'date': declared, 'recorded_by': 'test',
+                 'sealed_on': sealed_on,
+                 'checks': checks,
+                 'attestations': attest('voice')}
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(record, 'voice', entry,
+                                   base=self.dir)
+
+    def plain_checks(self, count, repairs=0, log=None):
+        checks = {'synthesis_requests': count,
+                  'repair_requests': repairs}
+        if log is not None:
+            checks['repair_log'] = log
+        return checks
+
+    def journal_checks(self, count, repairs=0):
+        # A governed era entry binds its TTS journal (V1); the
+        # sealed-alignment binding postdates these eras
+        # (ALIGNMENT_FROM 2026-11-26), so it is absent here.
+        checks = self.voice_checks(count, repairs)
+        del checks['narration_alignment']
+        return checks
+
+    def test_pre_binding_entry_keeps_no_count_check(self):
+        # E6's shape: declared 2026-11-20, ten section takes —
+        # the [K06] date does not bind it, so no ceiling applies.
+        errs = self.era_entry('2026-11-20', '2026-11-22',
+                              self.plain_checks(10, 3, 'voice.md'))
+        self.assertEqual(errs, [])
+
+    def test_legacy_entry_at_binding_date_with_five_passes(self):
+        errs = self.era_entry('2026-11-21', '2026-11-23',
+                              self.plain_checks(5))
+        self.assertEqual(errs, [])
+
+    def test_e7_shape_five_mains_with_repairs_passes(self):
+        errs = self.era_entry('2026-11-23', '2026-11-23',
+                              self.plain_checks(5, 3, 'voice.md'))
+        self.assertEqual(errs, [])
+
+    def test_e8_shape_at_governance_cutoff_passes(self):
+        # A date-only seal exactly at GOVERNANCE_CUTOFF is a
+        # legacy seal; five mains stay under the legacy ceiling
+        # and must NOT be caught by the single-take tier.
+        errs = self.era_entry('2026-11-24', '2026-11-24',
+                              self.plain_checks(5))
+        self.assertEqual(errs, [])
+
+    def test_branch_e9_shape_passes(self):
+        # task/e9-topic's voice record: synth 5, first sealed
+        # 2026-11-24 — the legacy ceiling tier when it merges.
+        errs = self.era_entry('2026-11-24', '2026-11-24',
+                              self.plain_checks(5))
+        self.assertEqual(errs, [])
+
+    def test_branch_e10_shape_passes(self):
+        # task/e10-topic's voice record: synth 5, first sealed
+        # 2026-11-25. Governed (seal after the cutoff), so it
+        # binds its journal — but its era is the legacy ceiling.
+        errs = self.era_entry('2026-11-25', '2026-11-25',
+                              self.journal_checks(5))
+        self.assertEqual(errs, [])
+
+    def test_branch_lab_shape_passes(self):
+        # task/lab-v29's voice record: synth 4, first sealed
+        # 2026-11-25 — legacy ceiling tier when it merges.
+        errs = self.era_entry('2026-11-25', '2026-11-25',
+                              self.journal_checks(4))
+        self.assertEqual(errs, [])
+
+    def test_legacy_entry_over_five_blocks(self):
+        errs = self.era_entry('2026-11-21', '2026-11-23',
+                              self.plain_checks(6))
+        self.assertTrue(
+            any('the cap is at most 5' in e for e in errs), errs)
+
+    def record_through_text_lock(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+
+    def record_governed_voice(self, count, repairs=0, log=None):
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-21',
+                       checks=self.voice_checks(count, repairs, log),
+                       attestations=attest('voice'),
+                       backfill_register='W-BF')
+
+    def test_governed_entry_with_two_mains_blocks(self):
+        self.record_through_text_lock()
+        with self.assertRaisesRegex(
+                ValueError, 'the single-take rule allows exactly 1'):
+            self.record_governed_voice(2)
+
+    def test_governed_entry_with_zero_mains_blocks(self):
+        self.record_through_text_lock()
+        with self.assertRaisesRegex(
+                ValueError, 'the single-take rule allows exactly 1'):
+            self.record_governed_voice(0)
+
+    def test_governed_entry_one_main_one_repair_passes(self):
+        # E11's shape: one planned main plus one proven-defect
+        # whole-take repair, counted separately.
+        self.record_through_text_lock()
+        self.record_governed_voice(1, repairs=1, log='voice.md')
+        self.assertEqual(E.verify_stage(self.state, 'voice'),
+                         'voice')
+
+    def test_sealed_records_have_no_voice_ceiling_error(self):
+        # Every sealed record on main keeps passing the [K06]
+        # count check under the tiers (other stages' bindings
+        # are judged by their own tests; only ceiling errors
+        # are asserted here).
+        self._restore_register_env()
+        for name in ('e1-1929', 'e6-wildcat', 'e7-central-america',
+                     'e8-panic-1792', 'e11-morgan-belmont',
+                     'e12-jekyll-island'):
+            state = (ROOT / 'docs/ledger/task' / name
+                     / 'episode-state.json')
+            record = E.load(state)
+            errs = E.stage_rule_errors(
+                record, 'voice', record['stages']['voice'],
+                base=state.parent, record_path=state)
+            ceiling = [e for e in errs
+                       if 'synthesis_requests is' in e]
+            self.assertEqual(ceiling, [], (name, errs))
+
+    @unittest.expectedFailure
+    def test_journal_duplicate_main_rows_are_detected(self):
+        # FINDING (Notion's audit point, era draft 2026-12-02):
+        # _tts_journal_errors collects completed main parts
+        # into a SET, so two OK 'main' rows for part 1 collapse
+        # into {1} and a journal showing two completed main
+        # takes verifies against a record claiming one planned
+        # main. This negative control is an expected failure
+        # while the hole stands; when the checker counts rows,
+        # the test turns into an unexpected success and the
+        # marker must come off. Not fixed in this branch.
+        self.record_through_text_lock()
+        (self.dir / 'tts-journal.jsonl').write_text(
+            json.dumps({'part': 1, 'take': 'main',
+                        'status': 'OK'}) + '\n'
+            + json.dumps({'part': 1, 'take': 'main',
+                          'status': 'OK'}) + '\n')
+        checks = {'synthesis_requests': 1, 'repair_requests': 0,
+                  'tts_journal': {
+                      'artifact': 'tts-journal.jsonl',
+                      'sha256': self._sha('tts-journal.jsonl')},
+                  'narration_alignment': {
+                      'artifact': 'alignment.json',
+                      'sha256': self._sha('alignment.json')}}
+        try:
+            E.record_stage(self.state, 'voice', 'voice.mp3',
+                           'test', '2026-11-25', checks=checks,
+                           attestations=attest('voice'),
+                           backfill_register='W-BF')
+        except ValueError as exc:
+            self.assertIn('tts_journal', str(exc))
+            return
+        record = E.load(self.state)
+        errs = E.stage_rule_errors(record, 'voice',
+                                   base=self.dir,
+                                   record_path=self.state)
+        self.assertTrue(
+            any('tts_journal' in e for e in errs), errs)
 
 
 class Waivers(EpisodeStateFixture):

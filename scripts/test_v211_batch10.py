@@ -212,8 +212,8 @@ def build_state(base):
         json.dumps({"seq": i, "status": "OK", "part": part,
                     "take": take, "text_sha256": "x"}) + "\n"
         for i, (part, take) in enumerate(
-            [(1, "main"), (2, "main"), (1, "r1"), (1, "r2"),
-             (2, "r3")], start=1))
+            [(1, "main"), (1, "r1"), (1, "r2"),
+             (1, "r3")], start=1))
     (base / "tts-journal.jsonl").write_text(journal)
     na_spec = importlib.util.spec_from_file_location(
         "narration_alignment",
@@ -228,8 +228,12 @@ def build_state(base):
         for i, w in enumerate(words)]}).encode()
     (base / "alignment.json").write_text(json.dumps(na.seal(
         na.build_alignment(lock_bytes, asr))))
+    # Era-rule شورا decision (2026-12-02): this fixture declares
+    # the current date (a normally sealed episode of today), so
+    # the single-take tier binds — one planned main, repairs
+    # counted separately.
     voice_checks = {
-        "synthesis_requests": 2, "repair_requests": 3,
+        "synthesis_requests": 1, "repair_requests": 3,
         "repair_log": "voice.md",
         "tts_journal": {"artifact": "tts-journal.jsonl",
                         "sha256": _sha(base / "tts-journal.jsonl")},

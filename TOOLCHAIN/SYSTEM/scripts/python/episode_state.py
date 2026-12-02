@@ -50,8 +50,10 @@ tooling carries the top-level marker ``stage_rules`` and is
 record fails closed on the stage's hard rules
 (``docs/STAGE_RULES.md``): the machine-checkable rules are read
 from the stage entry itself (voice: ``checks.synthesis_requests``
-— the planned main takes — must be present and at most
-``MAX_SYNTHESIS_REQUESTS``, and ``checks.repair_requests`` must
+— the planned main takes — must be present and within the era
+ceiling: at most ``MAX_SYNTHESIS_REQUESTS`` under the legacy
+ceiling, and exactly one from ``SINGLE_TAKE_FROM`` under the
+single-take rule; ``checks.repair_requests`` must
 be present; repairs of acoustically proven defects are counted
 separately from the cap, and when any occurred
 ``checks.repair_log`` must reference the voice record file that
@@ -224,7 +226,10 @@ LEGACY_MARKER = 'legacy-no-record.json'
 # Voice cap (owner amendment, 2026-11-22): at most five planned
 # main synthesis requests (pieces split at real breath points);
 # proven-defect repairs are whole-piece regenerations counted
-# separately in checks.repair_requests.
+# separately in checks.repair_requests. Era-rule شورا decision
+# (2026-12-02): this five-request ceiling is now the LEGACY tier
+# — from SINGLE_TAKE_FROM the single-take rule binds instead
+# (exactly one planned main); see SINGLE_TAKE_FROM below.
 MAX_SYNTHESIS_REQUESTS = 5
 # Machine-check binding dates, the RULE_EFFECTIVE_DATES pattern
 # applied to the machine checks: the [K06] count check binds
@@ -287,6 +292,21 @@ D15_FLAT_CAP_PCT = 40.0
 # journal (tts-journal.jsonl) and the gate validates the
 # journal's contents against the recorded counts.
 TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
+# Single-take ceiling (era-rule شورا decision, 2026-12-02): a
+# voice entry whose applicability date (_applicability_date) is
+# on/after this date must carry exactly one planned main
+# synthesis request — the owner's single-take rule, in force
+# since Episode 11 (docs/DECISIONS.md, 2026-12-02). The date is
+# E11's first seal (2026-11-29), the first governed voice seal:
+# applicability keys governed entries to their first seal, so a
+# declared date inside the BACKFILL_TOLERANCE window cannot pull
+# a single-take-era entry back under the legacy ceiling. Every
+# earlier bound entry — E7/E8 and the branch-held E9/E10/lab
+# voice records, first sealed 2026-11-23…2026-11-25 — keeps the
+# legacy MAX_SYNTHESIS_REQUESTS ceiling; entries the [K06] date
+# does not bind keep no count check at all. Repairs stay counted
+# separately at every tier.
+SINGLE_TAKE_FROM = '2026-11-29'
 # Text-lock entries dated on or after this date must bind their
 # evidence files (review sheet + claim ledger) by hash.
 EVIDENCE_FROM = '2026-11-23'
@@ -3994,16 +4014,24 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         return []
     errors = []
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
+    app_date = _applicability_date(entry)
     if stage == 'voice' and _machine_rule_binds(
-            'voice', 'V1', _applicability_date(entry)):
+            'voice', 'V1', app_date):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
             checks = {}
         count = checks.get('synthesis_requests')
+        single_take = app_date is not None and app_date >= _parse_date(
+            SINGLE_TAKE_FROM)
         if not isinstance(count, int) or isinstance(count, bool):
             errors.append(
                 "stage '" + stage + "' must carry checks.synthesis_requests "
                 "(the audio plan's planned main-take count) in its record entry [K06]")
+        elif single_take and count != 1:
+            errors.append(
+                "stage '" + stage + "' synthesis_requests is " + str(count) +
+                '; from ' + SINGLE_TAKE_FROM + ' the single-take rule '
+                'allows exactly 1 planned main synthesis request [K06]')
         elif count < 0 or count > MAX_SYNTHESIS_REQUESTS:
             errors.append(
                 "stage '" + stage + "' synthesis_requests is " + str(count) +
