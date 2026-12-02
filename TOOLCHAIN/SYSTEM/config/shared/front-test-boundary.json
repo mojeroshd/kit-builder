@@ -21831,7 +21831,7 @@
       "profile_reason": "Regression coverage for current five-gate work."
     },
     {
-      "id": "test_publication_step.SubtitleTests.test_overlap_at_tolerance_rejected",
+      "id": "test_publication_step.SubtitleTests.test_overlap_at_tolerance_passes_with_note",
       "path": "../scripts/test_publication_step.py",
       "status": "active",
       "reason": "Private draft publication and SRT validator fixtures",
