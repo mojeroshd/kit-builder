@@ -58,3 +58,27 @@ exist.
   "OF AMERICA" in its title; the owner was told plainly.
 - Owner's manual Studio steps (flagged once, not gating): A/B Test &
   compare (with pairings 2/3), video location.
+
+## Machine QC (Gemini API route) — combined outcome, 2026-12-01
+
+Two runs (budget 5 requests/episode; 3 used):
+- Text pass (run 1): CLEAN — every claim in the narration supported.
+- Audio pass (run 1): 34 findings, ALL triaged as artefacts of the QC
+  input file (it carried the packet header + section headings, which
+  the pass counted as dropped words; "per cent" vs transcript
+  "percent"; the third heard "dollars" is a transcript phantom — the
+  locked narration contains exactly two, verified). The sealed Gate-3
+  word-sync audit is authoritative; no real defect.
+- Stills pass (run 2): CLEAN — the 2 film stills + all 3 final
+  thumbnails checked: highlight bars correctly aligned with the
+  document lines, text fully legible, no clipping or overflow, no
+  duplicate visuals.
+- Video pass: NOT COMPLETED — Gemini returned HTTP 503 ("model
+  experiencing high demand") on both runs, 0 requests served. This is
+  a provider outage, not a film finding. The film itself was
+  frame-verified by the coordinator (152+ frames across the E11/E12
+  checks), cold-reviewed by three routes at Gate 4, and viewed and
+  approved by the owner. One retry is planned before the Dec 3
+  publication; if the provider is still down, the record stands as
+  "video pass unavailable — provider 503" and publication proceeds on
+  the completed evidence.
