@@ -229,6 +229,55 @@ class EpisodeStateFixture(unittest.TestCase):
             checks['repair_log'] = log
         return checks
 
+    def repair_evidence(self, repairs=1):
+        """A Decision-3-compliant governed voice evidence kit
+        (v2.12 item 6): a journal whose repair takes stand on
+        DEFECTIVE-DISCARDED adjudication rows for the takes
+        they replace, with the final take ACCEPTED, and a
+        hash-bound repair log holding exactly one Repair
+        section per repair, each carrying its defect proof
+        and post-repair verification."""
+        rows = [{'part': 1, 'take': 'main', 'status': 'DISPATCH'},
+                {'part': 1, 'take': 'main', 'status': 'OK'}]
+        for k in range(1, repairs + 1):
+            rows.append({'part': 1, 'take': f'r{k}',
+                         'status': 'DISPATCH'})
+            rows.append({'part': 1, 'take': f'r{k}',
+                         'status': 'OK'})
+        for take in ['main'] + [f'r{k}'
+                                for k in range(1, repairs)]:
+            rows.append({'part': 1, 'take': take,
+                         'status': 'DEFECTIVE-DISCARDED'})
+        if repairs:
+            rows.append({'part': 1, 'take': f'r{repairs}',
+                         'status': 'ACCEPTED'})
+        (self.dir / 'tts-journal.jsonl').write_text(
+            ''.join(json.dumps(r) + '\n' for r in rows),
+            encoding='utf-8')
+        sections = ['# Voice record\n']
+        for k in range(1, repairs + 1):
+            sections.append(
+                f'\n### Repair {k} — whole-take regeneration\n\n'
+                f'**Defect proof.** Proven defect {k}: the take '
+                'misread a locked word, proven by two '
+                'independent ASR passes.\n\n'
+                '**Post-repair verification.** Replacement take '
+                f'r{k} was adjudicated end to end with zero '
+                'genuine deviations.\n')
+        (self.dir / 'voice.md').write_text(''.join(sections),
+                                           encoding='utf-8')
+        return {'synthesis_requests': 1,
+                'repair_requests': repairs,
+                'tts_journal': {
+                    'artifact': 'tts-journal.jsonl',
+                    'sha256': self._sha('tts-journal.jsonl')},
+                'narration_alignment': {
+                    'artifact': 'alignment.json',
+                    'sha256': self._sha('alignment.json')},
+                'repair_log': {
+                    'artifact': 'voice.md',
+                    'sha256': self._sha('voice.md')}}
+
     def cold_kit(self, artifact):
         return {'file_sha256': self._sha(artifact),
                 'routes': ['gemini-web'],
@@ -593,9 +642,16 @@ class StageRules(EpisodeStateFixture):
         # Owner counting ruling, 2026-11-20: the [K06] cap counts the
         # planned main takes; proven-defect repairs count separately
         # when the repair log is referenced. Under the single-take
-        # tier the one planned main plus seven repairs still passes.
+        # tier the one planned main plus seven repairs still passes —
+        # with the repairs standing on the Decision-3 evidence
+        # (adjudicated journal rows, hash-bound repair log) the
+        # fixture builds (v2.12 item 6).
         self.record_through_text_lock()
-        self.record_voice(count=1, repairs=7, log='voice.md')
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-21',
+                       checks=self.repair_evidence(7),
+                       attestations=attest('voice'),
+                       backfill_register='W-BF')
         self.assertEqual(E.verify_stage(self.state, 'voice'), 'voice')
         self.assertEqual(E.verify_previous(self.state, 'scene_sample'), 'voice')
 
@@ -867,10 +923,17 @@ class EraVoiceCeiling(EpisodeStateFixture):
             self.record_governed_voice(0)
 
     def test_governed_entry_one_main_one_repair_passes(self):
-        # E11's shape: one planned main plus one proven-defect
-        # whole-take repair, counted separately.
+        # E11's shape under the current evidence rules: one
+        # planned main plus one proven-defect whole-take
+        # repair, counted separately — the repair standing on
+        # the adjudicated journal and the hash-bound repair
+        # log (v2.12 item 6, Decision 3).
         self.record_through_text_lock()
-        self.record_governed_voice(1, repairs=1, log='voice.md')
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-21',
+                       checks=self.repair_evidence(1),
+                       attestations=attest('voice'),
+                       backfill_register='W-BF')
         self.assertEqual(E.verify_stage(self.state, 'voice'),
                          'voice')
 
@@ -3092,6 +3155,151 @@ class VoiceRelocation(EpisodeStateFixture):
         errs = self.errors(entry)
         self.assertTrue(any('tts_journal' in x and 'escapes' in x
                             for x in errs), errs)
+
+
+class RepairLogBinding(EpisodeStateFixture):
+    """v2.12 item 6, Decision 3: the repair log is hash-bound
+    for new seals and verified structurally — journal
+    adjudications plus one Repair section per counted repair,
+    each with a defect-proof and a post-repair-verification
+    block. E11's sealed narrative form passes the compatible
+    verification against its real record; E12 (0 repairs)
+    passes on count only."""
+
+    JOURNAL = (
+        '{"part": 1, "take": "main", "status": "DISPATCH"}\n'
+        '{"part": 1, "take": "main", "status": "OK"}\n'
+        '{"part": 1, "take": "main", '
+        '"status": "DEFECTIVE-DISCARDED"}\n'
+        '{"part": 1, "take": "r1", "status": "DISPATCH"}\n'
+        '{"part": 1, "take": "r1", "status": "OK"}\n'
+        '{"part": 1, "take": "r1", "status": "ACCEPTED"}\n')
+
+    LOG = (
+        '# Voice record\n\n'
+        '### Repair 1 — whole-take regeneration\n\n'
+        '**Defect proof.** The take misread a locked word, '
+        'proven by two independent ASR passes.\n\n'
+        '**Post-repair verification.** The replacement take '
+        'was adjudicated end to end: zero genuine '
+        'deviations.\n')
+
+    def new_seal_entry(self, journal=None, log=None, repairs=1,
+                       log_shape='bound', log_sha=None):
+        (self.dir / 'tts-journal.jsonl').write_text(
+            self.JOURNAL if journal is None else journal,
+            encoding='utf-8')
+        checks = {'synthesis_requests': 1,
+                  'repair_requests': repairs,
+                  'tts_journal': {
+                      'artifact': 'tts-journal.jsonl',
+                      'sha256': self._sha('tts-journal.jsonl')},
+                  'narration_alignment': {
+                      'artifact': 'alignment.json',
+                      'sha256': self._sha('alignment.json')}}
+        if log_shape != 'absent':
+            (self.dir / 'voice.md').write_text(
+                self.LOG if log is None else log,
+                encoding='utf-8')
+            if log_shape == 'bound':
+                checks['repair_log'] = {
+                    'artifact': 'voice.md',
+                    'sha256': log_sha or self._sha('voice.md')}
+            else:
+                checks['repair_log'] = 'voice.md'
+        return {'artifact': 'voice.mp3',
+                'sha256': self._sha('voice.mp3'),
+                'date': '2026-11-30', 'recorded_by': 'test',
+                'sealed_on': '2026-12-05T10:00:00+00:00',
+                'checks': checks,
+                'attestations': attest('voice'),
+                'backfill_register': 'W-BF'}
+
+    def errors(self, entry):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        record = E.load(self.state)
+        return E.stage_rule_errors(record, 'voice', entry,
+                                   base=self.dir,
+                                   record_path=self.state)
+
+    def test_new_seal_bound_log_passes(self):
+        self.assertEqual(self.errors(self.new_seal_entry()), [])
+
+    def test_new_seal_bare_string_fails_closed(self):
+        errs = self.errors(self.new_seal_entry(log_shape='bare'))
+        self.assertTrue(any('hash-bound binding' in x
+                            for x in errs), errs)
+
+    def test_new_seal_tampered_log_fails(self):
+        errs = self.errors(self.new_seal_entry(log_sha='0' * 64))
+        self.assertTrue(any('repair_log has changed' in x
+                            for x in errs), errs)
+
+    def test_new_seal_missing_section_fails(self):
+        errs = self.errors(self.new_seal_entry(
+            log='# Voice record\n\nNo repairs logged.\n'))
+        self.assertTrue(any('Repair sections' in x for x in errs),
+                        errs)
+
+    def test_new_seal_section_without_proof_fails(self):
+        log = ('# Voice record\n\n'
+               '### Repair 1 — whole-take regeneration\n\n'
+               '**Post-repair verification.** Verified.\n')
+        errs = self.errors(self.new_seal_entry(log=log))
+        self.assertTrue(any('no defect-proof block' in x
+                            for x in errs), errs)
+
+    def test_sections_with_zero_repairs_fail(self):
+        journal = ('{"part": 1, "take": "main", '
+                   '"status": "OK"}\n')
+        errs = self.errors(self.new_seal_entry(
+            journal=journal, repairs=0))
+        self.assertTrue(any('Repair sections' in x for x in errs),
+                        errs)
+
+    def test_repair_without_discard_row_fails(self):
+        journal = self.JOURNAL.replace(
+            '{"part": 1, "take": "main", '
+            '"status": "DEFECTIVE-DISCARDED"}\n', '')
+        errs = self.errors(self.new_seal_entry(journal=journal))
+        self.assertTrue(any('DEFECTIVE-DISCARDED' in x
+                            for x in errs), errs)
+
+    def test_repair_without_accepted_row_fails(self):
+        journal = self.JOURNAL.replace(
+            '{"part": 1, "take": "r1", "status": "ACCEPTED"}\n',
+            '')
+        errs = self.errors(self.new_seal_entry(journal=journal))
+        self.assertTrue(any('no ACCEPTED' in x for x in errs),
+                        errs)
+
+    def test_e11_real_record_passes_compatible_verification(self):
+        # The synthesis's standing test: E11's sealed record —
+        # bare 'voice.md' reference, narrative Repair 1 form —
+        # passes against the REAL register and packet.
+        self._restore_register_env()
+        state = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
+                 / 'episode-state.json')
+        record = E.load(state)
+        self.assertEqual(
+            E.stage_rule_errors(record, 'voice',
+                                base=state.parent,
+                                record_path=state), [])
+
+    def test_e12_real_record_passes_on_count_only(self):
+        self._restore_register_env()
+        state = (ROOT / 'docs/ledger/task/e12-jekyll-island'
+                 / 'episode-state.json')
+        record = E.load(state)
+        self.assertEqual(
+            E.stage_rule_errors(record, 'voice',
+                                base=state.parent,
+                                record_path=state), [])
 
 
 class StillsPackContainment(EpisodeStateFixture):

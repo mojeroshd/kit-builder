@@ -4092,7 +4092,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                 '; it cannot be negative [K06]')
         elif repairs > 0:
             log = checks.get('repair_log')
-            if not isinstance(log, str) or not log.strip():
+            if not _repair_log_reference(log):
                 errors.append(
                     "stage '" + stage + "' carries repair_requests > 0 but no "
                     'checks.repair_log reference to the repair log (the voice '
@@ -4103,6 +4103,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             entry, base, record=record, record_path=record_path))
         errors.extend(_alignment_binding_errors(
             record, entry, base, record_path=record_path))
+        errors.extend(_repair_log_errors(
+            entry, base, record, record_path))
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
@@ -4800,6 +4802,284 @@ def _alignment_binding_errors(record, entry, base,
                 'was sealed against another narration cut '
                 '(v2.11, Class F)']
     return []
+
+
+def _repair_log_reference(log):
+    """Whether checks.repair_log stands as a repair-log
+    reference at all: a non-empty file reference (the sealed
+    shape before v2.12 item 6) or a {artifact, sha256} binding
+    dict (the shape Decision 3 requires of new seals). The
+    era shape itself is _repair_log_errors' business."""
+    if isinstance(log, str):
+        return bool(log.strip())
+    if isinstance(log, dict):
+        return isinstance(log.get('artifact'), str) \
+            and bool(log.get('artifact')) \
+            and isinstance(log.get('sha256'), str) \
+            and bool(log.get('sha256'))
+    return False
+
+
+# v2.12 item 6 (Decision 3): entries first sealed on or after
+# this date must HASH-BIND their repair log. The date is the
+# landing of the change itself (2026-12-02 commits; 2026-12-03
+# is the first day a seal could only have been made under it)
+# — the same boundary discipline as RELOCATION_SEALED_BEFORE.
+# Entries sealed before it keep their sealed shape and are
+# verified by the compatible narrative path instead; no sealed
+# record is rewritten.
+REPAIR_LOG_BINDING_FROM = '2026-12-03'
+
+
+_REPAIR_SECTION_RE = re.compile(r'^(#{1,6})\s*Repair\s+(\d+)\b',
+                                re.M)
+_HEADING_RE = re.compile(r'^(#{1,6})\s', re.M)
+
+
+def _repair_sections(text):
+    """The 'Repair N' sections of a repair log: {N: body}.
+
+    A section runs from its heading to the next heading of
+    the same or higher level, or to the end of the text."""
+    sections = {}
+    for m in _REPAIR_SECTION_RE.finditer(text):
+        level = len(m.group(1))
+        start = m.end()
+        end = len(text)
+        for hm in _HEADING_RE.finditer(text, start):
+            if len(hm.group(1)) <= level:
+                end = hm.start()
+                break
+        sections[int(m.group(2))] = text[start:end]
+    return sections
+
+
+def _repair_block_present(body, marker, until=None):
+    """Whether a section body carries a non-empty block under
+    `marker` (the '**Defect proof.**' / '**Post-repair
+    verification.**' lead-ins of the voice record format):
+    the marker must appear, and real text must follow it
+    (up to the `until` marker, when given)."""
+    i = body.find(marker)
+    if i < 0:
+        return False
+    rest = body[i + len(marker):]
+    if until is not None:
+        j = rest.find(until)
+        if j >= 0:
+            rest = rest[:j]
+    return bool(rest.strip(' \t\r\n.*#'))
+
+
+def _journal_rows(entry, base, record, record_path):
+    """The bound TTS journal's rows, or None when the journal
+    cannot be resolved and verified here (in which case
+    _tts_journal_errors already reports why — this reader
+    never duplicates its verdicts)."""
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        return None
+    binding = checks.get('tts_journal')
+    if not isinstance(binding, dict) \
+            or not isinstance(binding.get('artifact'), str) \
+            or not isinstance(binding.get('sha256'), str):
+        return None
+    try:
+        path = _artifact_path(base, binding['artifact'])
+    except ValueError:
+        relocated = _relocation_binding(
+            record, entry, base, record_path, 'tts_journal',
+            binding)
+        if relocated is None:
+            return None
+        path = relocated[1]
+    if not path.is_file() \
+            or _digest(path.read_bytes()) != binding['sha256']:
+        return None
+    rows = []
+    for line in path.read_text(encoding='utf-8',
+                               errors='replace').splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            return None
+        if isinstance(row, dict):
+            rows.append(row)
+    return rows
+
+
+def _repair_log_errors(entry, base, record, record_path):
+    """Repair-log binding + structural verification (v2.12
+    item 6, Decision 3; شورا 2026-12-02).
+
+    Scope: governed voice entries of the single-take era
+    (applicability date on or after SINGLE_TAKE_FROM).
+    Legacy-era entries keep the reference-only presence check
+    in the V1 block, exactly as sealed.
+
+    For entries first sealed on or after
+    REPAIR_LOG_BINDING_FROM the log must be a HASH-BOUND
+    binding — checks.repair_log {artifact, sha256}, resolved
+    through _artifact_path; a bare reference string fails
+    closed. Entries sealed before it (E11 is the specimen)
+    keep their bare reference and are verified by a narrowly
+    scoped compatible read of the narrative form the pipeline
+    actually wrote ('Repair N' sections carrying 'Defect
+    proof.' and 'Post-repair verification.' blocks).
+
+    Verification is structural, never a truth judgement: the
+    checker verifies the proof is PRESENT AND BOUND — each
+    counted repair take stands on a DEFECTIVE-DISCARDED
+    adjudication row for the take it replaces in the journal,
+    the final take carries an ACCEPTED row, and the log holds
+    exactly one Repair section per counted repair, each with
+    a defect-proof block and a post-repair-verification
+    block. Counts are two-sided: sections == repair_requests
+    == journal repair rows (the journal equality itself is
+    _tts_journal_errors'); sections present while
+    repair_requests == 0 fails. Whether a defect was real
+    stays a reviewer judgement.
+    """
+    if not _is_governed(entry) or base is None:
+        return []
+    checks = entry.get('checks')
+    if not isinstance(checks, dict):
+        return []
+    repairs = checks.get('repair_requests')
+    if not isinstance(repairs, int) or isinstance(repairs, bool) \
+            or repairs < 0:
+        return []
+    app = _applicability_date(entry)
+    if app is None or app < _parse_date(SINGLE_TAKE_FROM):
+        return []
+    errors = []
+    if repairs > 0:
+        rows = _journal_rows(entry, base, record, record_path)
+        if rows is not None:
+            repair_takes = []
+            for row in rows:
+                take = row.get('take')
+                if row.get('status') == 'OK' \
+                        and isinstance(take, str) \
+                        and re.fullmatch(r'(r|repair)\d+', take) \
+                        and take not in repair_takes:
+                    repair_takes.append(take)
+            repair_takes.sort(
+                key=lambda t: int(re.search(r'\d+', t).group()))
+            discarded = {row.get('take') for row in rows
+                         if row.get('status')
+                         == 'DEFECTIVE-DISCARDED'}
+            accepted = {row.get('take') for row in rows
+                        if row.get('status') == 'ACCEPTED'}
+            for i, take in enumerate(repair_takes):
+                replaced = 'main' if i == 0 else repair_takes[i - 1]
+                if replaced not in discarded:
+                    errors.append(
+                        "stage 'voice' repair take " + take +
+                        ' stands without a DEFECTIVE-DISCARDED '
+                        'adjudication row for the take it '
+                        'replaces (' + replaced + ') in the TTS '
+                        'journal — a repair is the whole-take '
+                        'regeneration of a take adjudicated '
+                        'defective (v2.12 item 6, Decision 3)')
+            if repair_takes \
+                    and repair_takes[-1] not in accepted:
+                errors.append(
+                    "stage 'voice' final repair take " +
+                    repair_takes[-1] + ' carries no ACCEPTED '
+                    'adjudication row in the TTS journal — the '
+                    'accepted take is named in the journal, '
+                    'not only in prose (v2.12 item 6, '
+                    'Decision 3)')
+    log = checks.get('repair_log')
+    moment, _precise = _first_seal(entry)
+    hash_bound = moment is not None and moment.date() >= \
+        _parse_date(REPAIR_LOG_BINDING_FROM)
+    text = None
+    if hash_bound:
+        if log is None:
+            pass  # repairs > 0 without a log: the V1 presence
+            # check already reports it.
+        elif not isinstance(log, dict) \
+                or not isinstance(log.get('artifact'), str) \
+                or not isinstance(log.get('sha256'), str):
+            errors.append(
+                "stage 'voice' checks.repair_log must be a "
+                'hash-bound binding ({artifact, sha256}) for '
+                'entries first sealed on or after ' +
+                REPAIR_LOG_BINDING_FROM + ' — a bare reference '
+                'is editable after sealing without detection '
+                'and fails closed (v2.12 item 6, Decision 3)')
+        else:
+            try:
+                path = _artifact_path(base, log['artifact'])
+            except ValueError:
+                errors.append(
+                    "stage 'voice' repair_log path escapes the "
+                    'record directory: ' + log['artifact'])
+                path = None
+            if path is not None:
+                if not path.is_file():
+                    errors.append(
+                        "stage 'voice' repair_log is missing: "
+                        + str(path))
+                elif _digest(path.read_bytes()) != log['sha256']:
+                    errors.append(
+                        "stage 'voice' repair_log has changed "
+                        'since it was bound (SHA-256 mismatch): '
+                        + str(path))
+                else:
+                    text = path.read_text(encoding='utf-8',
+                                          errors='replace')
+    elif isinstance(log, str) and log.strip():
+        try:
+            path = _artifact_path(base, log)
+        except ValueError:
+            path = None
+            if repairs > 0:
+                errors.append(
+                    "stage 'voice' repair_log path escapes the "
+                    'record directory: ' + log)
+        if path is not None and path.is_file():
+            text = path.read_text(encoding='utf-8',
+                                  errors='replace')
+        elif path is not None and repairs > 0:
+            errors.append(
+                "stage 'voice' repair_log is missing: "
+                + str(path))
+    if text is not None:
+        sections = _repair_sections(text)
+        if sorted(sections) != list(range(1, repairs + 1)):
+            errors.append(
+                "stage 'voice' repair log holds Repair sections "
+                + (', '.join(str(n) for n in sorted(sections))
+                   or 'none') + ' but checks.repair_requests '
+                'records ' + str(repairs) + ' — exactly one '
+                '"Repair N" section per counted repair, counted '
+                'two-sided (v2.12 item 6, Decision 3)')
+        for n in range(1, repairs + 1):
+            body = sections.get(n)
+            if body is None:
+                continue
+            if not _repair_block_present(
+                    body, 'Defect proof',
+                    'Post-repair verification'):
+                errors.append(
+                    "stage 'voice' repair log section 'Repair " +
+                    str(n) + "' carries no defect-proof block — "
+                    'each repair logs its defect proof (v2.12 '
+                    'item 6, Decision 3)')
+            if not _repair_block_present(
+                    body, 'Post-repair verification'):
+                errors.append(
+                    "stage 'voice' repair log section 'Repair " +
+                    str(n) + "' carries no post-repair-"
+                    'verification block — each repair logs how '
+                    'the replacement take was verified (v2.12 '
+                    'item 6, Decision 3)')
+    return errors
 
 
 def _evidence_errors(base, stage, entry):
