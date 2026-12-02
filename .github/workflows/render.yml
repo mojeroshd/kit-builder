@@ -204,7 +204,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install gate dependencies
         run: pip install --quiet numpy pillow
       - name: Download all chunks

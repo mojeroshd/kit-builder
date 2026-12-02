@@ -48,6 +48,7 @@ CLASSIFICATION = {
     'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),
     'docs/ADVISOR_QUEUE.md': ('history', 'historical prompt queue'),
     'docs/ADVISOR_START.md': ('entry', 'advisor entry'),
+    'docs/AGENT-DOCTRINE.md': ('rules', 'standing operating doctrines'),
     'docs/BASELINES.md': ('active', 'pins'),
     'docs/CHANNEL.md': ('active', 'creative direction'),
     'docs/CLEANUP.md': ('history', 'historical cleanup evidence'),
@@ -572,11 +573,11 @@ class RulesDocumentation(unittest.TestCase):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
         section = entry.split('## Read before each step', 1)[1].split('\n\nFor repository-specific', 1)[0]
         for label in ('Gate 1 — Topic & Research', 'Gate 2 — Script & Text Lock (~1,500 words)',
-                      'Gate 3 — Audio, ASR & v3.1 Handoff', 'Gate 4 — Studio Samples (3×20s) & 1080p Render',
-                      'Gate 5 — Publication Package'):
+                      'Gate 3 — Voice (audio & ASR)', 'Gate 4 — Scene design, samples & full render',
+                      'Gate 5 — Publication (final package)'):
             self.assertEqual(1, section.count(label), label)
         for term in ('L221, L290', 'L206, L291', 'L292–L294, L301–L303', 'L295–L300',
-                     'TOOLCHAIN/RULES/thumbnail-policy.md', 'scripts/publication_step.py'):
+                     'TOOLCHAIN/RULES/thumbnail-policy.md', 'scripts/youtube_upload.py'):
             self.assertIn(term, section)
         # Each named lesson must be actively routed at its gate in both entry and runbook.
         sys.path.insert(0, str(ROOT / 'scripts'))

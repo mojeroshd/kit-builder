@@ -48,7 +48,7 @@ jobs:
         run: unzip -q dl/render-segments-e7-full.zip -d check
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install gate dependencies
         run: pip install --quiet numpy pillow
       - name: Run check_render on the joined segments

@@ -31,7 +31,7 @@ from front_test_environment import child_test_environment, probe_python_dependen
 GATE_TAGS = {
     1: {'topic','research','comments','transcript','provenance','claims','quantities','discovery'},
     2: {'script','text','text-lock','gate2','editorial','duration','spoken-numbers','writing'},
-    3: {'audio','asr','listening','handoff','timing','alignment','v31'},
+    3: {'audio','asr','listening','handoff','timing','alignment','voice'},
     4: {'studio','render','graphics','visual','visual-review','document','pdf','crop','captions','camera','text-fit','motion'},
     5: {'publication','package','release','thumbnail','delivery','handoff'},
 }
