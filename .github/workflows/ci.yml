@@ -1,14 +1,26 @@
-# Gate suites on push to main (audit round 2, item 11).
+# Gate suites on push and pull requests (audit round 2, item 11;
+# v2.12 item 2 for the acceptance selection, Python 3.13, the
+# trigger widening and the skip ceiling).
 #
 # The pre-push hook (scripts/hooks/pre-push) is a local tripwire:
 # it binds only clones where the bootstrap set core.hooksPath, and
 # --no-verify skips it. This workflow runs the same suites
-# server-side on every push to main, so the guarantee holds for
-# every clone. The hook script itself is invoked for its suites —
-# its command list stays the single source — and CI adds the one
-# suite the round-2 triage named alongside them,
-# TOOLCHAIN/tests/test_rules_docs.py (the hook does not run it;
-# it roughly doubles local push latency).
+# server-side, so the guarantee holds for every clone. The hook
+# script itself is invoked for its suites — its command list stays
+# the single source — and CI adds the one suite the round-2 triage
+# named alongside them, TOOLCHAIN/tests/test_rules_docs.py (the
+# hook does not run it; it roughly doubles local push latency).
+#
+# The centre of the selection is the documented acceptance
+# command itself — `python3 -B TOOLCHAIN/run.py test` (K15) —
+# not a narrower subset: what CI runs is what a maintainer runs.
+# The fast unit suites stay as their own REQUIRED step as well.
+# The acceptance report's skip total is checked against a
+# ceiling: suites that skip (e.g. for want of cv2/YuNet) do not
+# count as verified, and green-by-skipping is not green. The
+# ceiling is the faithful-baseline skip count, recorded in the
+# step below; raising it requires the same review as any other
+# weakening.
 #
 # fetch-depth 0 is required: append_lesson.py verify-history walks
 # the full history from its introduction commit, which a shallow
@@ -17,18 +29,22 @@
 # Post-E8 fix build additions (R5-#10, R5-#17/#19/#20, shora
 # synthesis decision 10): the ledger polices itself — every
 # rules-bound record under docs/ledger/ is re-checked with
-# episode_state.py check on every push; the unittest suites are
-# a REQUIRED step in their own right (not only via the hook);
-# the edge grid runs at tier 1 minimum (with its red->green
-# self-test) and its log — the golden-run log — is uploaded as
-# an artifact of the run, so the grid's verdict is re-runnable
-# evidence instead of a claim in a commit message.
+# episode_state.py check; the edge grid runs at tier 1 minimum
+# (with its red->green self-test) and its log — the golden-run
+# log — is uploaded as an artifact of the run, so the grid's
+# verdict is re-runnable evidence instead of a claim in a commit
+# message. v2.12 item 2 removed the E5 text_lock carve-out from
+# the ledger self-check: the repaired X5 check passes E5 today,
+# so the carve-out was dead weight hiding a live control — the
+# control now is that it still passes with no carve-out.
 
 name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'episode/**']
+  pull_request:
+    branches: [main, 'episode/**']
 
 permissions:
   contents: read
@@ -42,45 +58,57 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
+      - name: Provision front dependencies (test-deps)
+        run: python3 -B TOOLCHAIN/run.py front setup --fetch
       - name: Pre-push gate suites (hook command list)
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
       - name: Unit suites (REQUIRED — episode_state, youtube_upload)
         run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
+      - name: Acceptance command (K15 — TOOLCHAIN/run.py test)
+        run: python3 -B TOOLCHAIN/run.py test --out acceptance-report.json
+      - name: Skipped-test ceiling
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json
+          # Ceiling = the faithful non-root baseline's total
+          # skip count on the v2.12 item-2 branch (measured
+          # 2026-12-02; see runtime/v212-item2-report.md).
+          CEILING = 0
+          report = json.load(open('acceptance-report.json'))
+          skipped = report['skipped']
+          print(f'acceptance skips: {skipped} (ceiling {CEILING})')
+          if skipped > CEILING:
+              raise SystemExit(
+                  f'::error::skipped-test ceiling exceeded: '
+                  f'{skipped} > {CEILING} — green-by-skipping '
+                  f'is not green')
+          EOF
+      - name: Upload acceptance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-report
+          path: acceptance-report.json
+          retention-days: 30
       - name: Ledger self-check (episode_state check over docs/ledger)
         run: |
           find docs/ledger -name episode-state.json | sort > /tmp/ledger-records.txt
-          fails=0; total=0; known=0
+          fails=0; total=0
           while IFS= read -r f; do
             for stage in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["stages"]))' "$f"); do
               total=$((total+1))
               if ! python3 -B scripts/episode_state.py check "$f" "$stage"; then
                 echo "::error::ledger check failed: $f stage $stage"
                 fails=$((fails+1))
-                # Known sealed-record defect, named (post-E8 fix
-                # build, 2026-11-24): E5's sealed text_lock entry
-                # records two quotations that are not verbatim in
-                # its packet corpus ("in his papers" — a fragment
-                # of a clause the review itself trimmed as
-                # unmapped — and a truncated Act title). The X5
-                # parser is repaired; this failure is a TRUE
-                # positive on a sealed record, and sealed records
-                # are never rewritten. It is counted and printed
-                # like every failure; it alone does not fail the
-                # step. Any OTHER failure fails the step. This
-                # line leaves only if the owner orders a record
-                # correction.
-                if [ "$f" = "docs/ledger/task/e5-1873/episode-state.json" ] && [ "$stage" = "text_lock" ]; then
-                  known=$((known+1))
-                  echo "::warning::known sealed-record defect (named above): $f stage $stage"
-                fi
               fi
             done
           done < /tmp/ledger-records.txt
-          echo "ledger self-check: $total checks, $fails failures, $known known"
-          [ "$fails" -eq "$known" ]
+          echo "ledger self-check: $total checks, $fails failures"
+          [ "$fails" -eq 0 ]
       - uses: actions/setup-node@v4
         with:
           node-version: "24"

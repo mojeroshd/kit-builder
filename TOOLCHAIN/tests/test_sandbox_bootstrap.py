@@ -45,9 +45,19 @@ class SandboxBootstrap(unittest.TestCase):
                 p = source / 'TOOLCHAIN/SYSTEM/config/shared'
                 p.mkdir(parents=True)
                 (p / 'front-requirements.lock').write_text('# fixture\n')
+                # The bootstrap installs the clone's tracked
+                # hooks (audit item R, 9683bb4): the fixture
+                # repo must carry the directory it points
+                # core.hooksPath at.
+                hooks = source / 'scripts/hooks'
+                hooks.mkdir(parents=True)
+                (hooks / 'pre-push').write_text('#!/bin/sh\n# fixture hook\n')
             else:
                 (source / 'package.json').write_text('{"name":"fixture","version":"1.0.0"}\n')
                 (source / 'package-lock.json').write_text('{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0"}}}\n')
+                hooks = source / '.githooks'
+                hooks.mkdir(parents=True)
+                (hooks / 'pre-commit').write_text('#!/bin/sh\n# fixture hook\n')
             git(source, 'add', '.')
             git(source, 'commit', '-qm', 'fixture')
             git(source, 'branch', 'task/already-existing')
