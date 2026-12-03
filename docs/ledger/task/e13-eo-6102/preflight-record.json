@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-03T04:47:34.469660+00:00",
+ "created": "2026-12-03T05:11:10.715046+00:00",
  "shotlist_sha256": "46042293baf8be6dab653b3ca3b98bcffb72cb3b83f902c983a04e689697251d",
  "data_sha256": "4a6179ae12f9057b9f6973d1971df7b11b72dfeeea8aecb6bc2ccb8270984921",
  "pool_sha256": "d78edfecb7f7de6f71f60028dfa707656d516e20485993fe840297fcd0d3bc21",
@@ -886,7 +886,7 @@
       "rule": "landmark-eye",
       "note": "The detected face is the engraved portrait of George Washington printed on the $20 gold certificate (photo-gold-cert-20) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving's lower portion as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust, cross-hatched intaglio work visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      },
      {
       "shot_id": "E13_03",
@@ -902,7 +902,7 @@
       "rule": "area",
       "note": "The detected face is the engraved portrait of George Washington printed on the $20 gold certificate (photo-gold-cert-20) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving's lower portion as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust, cross-hatched intaglio work visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      }
     ],
     "review_band": [
@@ -1048,7 +1048,7 @@
       "rule": "landmark-eye",
       "note": "The detected face is a halftone portrait printed on the St. Louis Post-Dispatch front page of April 5, 1933 (doc-postdispatch-19330405) \u2014 a depiction printed inside the document the shot presents as evidence, not a photographic backing subject. The shot is the episode's full-page KineticStatement treatment of the newspaper (design S05); the statement plate sits in the page's lower zone per the emptiest-zone rule and crosses the printed portrait's lower edge at the opening frame (28.9% of the derived box, no eye contact \u2014 the portrait is in profile and the gate's own eye path fell back to the eye band). Viewed crop: a man's head in right profile, halftone dot pattern visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      },
      {
       "shot_id": "E13_05",
@@ -1064,7 +1064,7 @@
       "rule": "area",
       "note": "The detected face is a halftone portrait printed on the St. Louis Post-Dispatch front page of April 5, 1933 (doc-postdispatch-19330405) \u2014 a depiction printed inside the document the shot presents as evidence, not a photographic backing subject. The shot is the episode's full-page KineticStatement treatment of the newspaper (design S05); the statement plate sits in the page's lower zone per the emptiest-zone rule and crosses the printed portrait's lower edge at the opening frame (28.9% of the derived box, no eye contact \u2014 the portrait is in profile and the gate's own eye path fell back to the eye band). Viewed crop: a man's head in right profile, halftone dot pattern visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      }
     ],
     "review_band": [
@@ -4780,7 +4780,7 @@
       "rule": "landmark-eye",
       "note": "No face exists at this box, depicted or photographic: the viewed crop of photo-double-eagle-1908 at the claimed box shows the raised date numeral '8' of '1908' struck in the coin's relief \u2014 a detector false positive on a coin feature. The AnimatedLineChart panel covers that part of the coin photograph as the chart's dimmed backdrop (the contract's declared use: the asset is not the photo subject). Recorded on the depiction path, the gate's only recorded path for a non-face detection on an object.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      },
      {
       "shot_id": "E13_33",
@@ -4796,7 +4796,7 @@
       "rule": "area",
       "note": "No face exists at this box, depicted or photographic: the viewed crop of photo-double-eagle-1908 at the claimed box shows the raised date numeral '8' of '1908' struck in the coin's relief \u2014 a detector false positive on a coin feature. The AnimatedLineChart panel covers that part of the coin photograph as the chart's dimmed backdrop (the contract's declared use: the asset is not the photo subject). Recorded on the depiction path, the gate's only recorded path for a non-face detection on an object.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      }
     ],
     "review_band": [
@@ -5820,7 +5820,7 @@
       "rule": "landmark-eye",
       "note": "The detected face is the engraved portrait of Salmon P. Chase printed on the $10,000 gold certificate (photo-gold-cert-10000) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust under the certificate's STATES OF legend, cross-hatched intaglio work visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      },
      {
       "shot_id": "E13_55",
@@ -5836,7 +5836,7 @@
       "rule": "area",
       "note": "The detected face is the engraved portrait of Salmon P. Chase printed on the $10,000 gold certificate (photo-gold-cert-10000) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust under the certificate's STATES OF legend, cross-hatched intaglio work visible throughout.",
       "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-      "expires": null
+      "expires": "2027-02-28"
      }
     ],
     "review_band": [
@@ -10313,7 +10313,7 @@
     "rule": "landmark-eye",
     "note": "The detected face is the engraved portrait of George Washington printed on the $20 gold certificate (photo-gold-cert-20) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving's lower portion as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust, cross-hatched intaglio work visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_03",
@@ -10329,7 +10329,7 @@
     "rule": "area",
     "note": "The detected face is the engraved portrait of George Washington printed on the $20 gold certificate (photo-gold-cert-20) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving's lower portion as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust, cross-hatched intaglio work visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_05",
@@ -10345,7 +10345,7 @@
     "rule": "landmark-eye",
     "note": "The detected face is a halftone portrait printed on the St. Louis Post-Dispatch front page of April 5, 1933 (doc-postdispatch-19330405) \u2014 a depiction printed inside the document the shot presents as evidence, not a photographic backing subject. The shot is the episode's full-page KineticStatement treatment of the newspaper (design S05); the statement plate sits in the page's lower zone per the emptiest-zone rule and crosses the printed portrait's lower edge at the opening frame (28.9% of the derived box, no eye contact \u2014 the portrait is in profile and the gate's own eye path fell back to the eye band). Viewed crop: a man's head in right profile, halftone dot pattern visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_05",
@@ -10361,7 +10361,7 @@
     "rule": "area",
     "note": "The detected face is a halftone portrait printed on the St. Louis Post-Dispatch front page of April 5, 1933 (doc-postdispatch-19330405) \u2014 a depiction printed inside the document the shot presents as evidence, not a photographic backing subject. The shot is the episode's full-page KineticStatement treatment of the newspaper (design S05); the statement plate sits in the page's lower zone per the emptiest-zone rule and crosses the printed portrait's lower edge at the opening frame (28.9% of the derived box, no eye contact \u2014 the portrait is in profile and the gate's own eye path fell back to the eye band). Viewed crop: a man's head in right profile, halftone dot pattern visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_33",
@@ -10377,7 +10377,7 @@
     "rule": "landmark-eye",
     "note": "No face exists at this box, depicted or photographic: the viewed crop of photo-double-eagle-1908 at the claimed box shows the raised date numeral '8' of '1908' struck in the coin's relief \u2014 a detector false positive on a coin feature. The AnimatedLineChart panel covers that part of the coin photograph as the chart's dimmed backdrop (the contract's declared use: the asset is not the photo subject). Recorded on the depiction path, the gate's only recorded path for a non-face detection on an object.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_33",
@@ -10393,7 +10393,7 @@
     "rule": "area",
     "note": "No face exists at this box, depicted or photographic: the viewed crop of photo-double-eagle-1908 at the claimed box shows the raised date numeral '8' of '1908' struck in the coin's relief \u2014 a detector false positive on a coin feature. The AnimatedLineChart panel covers that part of the coin photograph as the chart's dimmed backdrop (the contract's declared use: the asset is not the photo subject). Recorded on the depiction path, the gate's only recorded path for a non-face detection on an object.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_55",
@@ -10409,7 +10409,7 @@
     "rule": "landmark-eye",
     "note": "The detected face is the engraved portrait of Salmon P. Chase printed on the $10,000 gold certificate (photo-gold-cert-10000) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust under the certificate's STATES OF legend, cross-hatched intaglio work visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    },
    {
     "shot_id": "E13_55",
@@ -10425,7 +10425,7 @@
     "rule": "area",
     "note": "The detected face is the engraved portrait of Salmon P. Chase printed on the $10,000 gold certificate (photo-gold-cert-10000) \u2014 a banknote engraving, a depiction on an object, not a photographic face. The KineticStatement plate crosses the engraving as the statement reveals; no person's photograph is covered. Viewed crop: the oval-framed engraved bust under the certificate's STATES OF legend, cross-hatched intaglio work visible throughout.",
     "by": "Muse (stills-stage agent), visual inspection of the raw backing crop, 2026-12-03",
-    "expires": null
+    "expires": "2027-02-28"
    }
   ],
   "violations": [],
@@ -13486,7 +13486,7 @@
   ],
   "status": "PASS"
  },
- "face_adjudications_sha256": "f9d89ba35a20355f17cd2029253399a289818d76f4b7f2f44a1869cb5a281354",
+ "face_adjudications_sha256": "8b9f4395536ae114b256f39939d4498541a667205cde86e483ff09a6be8bbf67",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
@@ -14337,7 +14337,7 @@
   ]
  },
  "receipt": {
-  "run_id": "8c9107a213788b2a",
+  "run_id": "ce2b28841764fa05",
   "tools": {
    "still_preflight.py": "b2b8fa7933548c9419c86f16e1f6ba67f1de081097911b5d4a290fea5a8adcd1",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -14355,10 +14355,10 @@
   "config_sha256": "1b88d267f951af695c7c143137aba5b016c074e45b07e6f70f434b3d50a7c89d",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "edcb32ecd6e8afa1c08f3de3dcb7af881de90e50",
-   "dirty": true
+   "commit": "6540067c037c538080148d3d863ee8c0cb686a9e",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "b574f887500a87f700ac340aca323fdc64fe95a1ba54afd03a8526dd048796be"
+ "record_sha256": "b4d199b813ea542dfe2fd7c3557aa1a11b2eee9beb87d3d85e27261ff7e1705d"
 }
