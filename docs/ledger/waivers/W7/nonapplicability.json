@@ -1,0 +1,81 @@
+{
+  "episodes": [
+    {
+      "episode_field": "e11-morgan-belmont",
+      "non_applicable": true,
+      "shot_count": 76,
+      "shotlist": "docs/ledger/task/e11-morgan-belmont/shotlist.json",
+      "shotlist_sha256": "87c013768adb30215824c932778b78be31ee467732a7ddddd1bd0229c2843ac7",
+      "templates_carrying_band_none": [
+        "BarChart",
+        "DocPage",
+        "KineticStatement",
+        "LineChart",
+        "NumberCard",
+        "PhotoFull",
+        "QuoteCard"
+      ],
+      "templates_unknown_to_pre_admission_validator": [],
+      "templates_used": [
+        "BarChart",
+        "DocPage",
+        "EndCard",
+        "KineticStatement",
+        "LineChart",
+        "NumberCard",
+        "PhotoCard",
+        "PhotoFull",
+        "QuoteCard"
+      ]
+    },
+    {
+      "episode_field": "e12-jekyll-island",
+      "non_applicable": true,
+      "shot_count": 79,
+      "shotlist": "docs/ledger/task/e12-jekyll-island/shotlist.json",
+      "shotlist_sha256": "bf6727030199e477c80d502b5b227ca12cb4335849c27a4de311bf531b8d9dce",
+      "templates_carrying_band_none": [
+        "BarChart",
+        "DocPage",
+        "KineticStatement",
+        "NumberCard"
+      ],
+      "templates_unknown_to_pre_admission_validator": [],
+      "templates_used": [
+        "BarChart",
+        "DocPage",
+        "EndCard",
+        "KineticStatement",
+        "MapShot",
+        "NumberCard",
+        "PhotoCard",
+        "PhotoFull",
+        "QuoteCard"
+      ]
+    }
+  ],
+  "pre_admission_known_templates": [
+    "AreaCompare",
+    "BarChart",
+    "DocPage",
+    "DualLineChart",
+    "EndCard",
+    "KineticStatement",
+    "LineChart",
+    "MapShot",
+    "MoneyFlow",
+    "NumberCard",
+    "PhotoCard",
+    "PhotoFull",
+    "QuoteCard",
+    "ShareDonut",
+    "SlopeChart",
+    "TimeBreakdown",
+    "TimelineChart",
+    "UnitGrid",
+    "WaterfallChart"
+  ],
+  "pre_admission_revision": "21eeaba27dc5ad33362d96f5d2fe488f0d949588",
+  "pre_admission_validator_knows_band_none": true,
+  "verdict": "PASS"
+}

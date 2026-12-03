@@ -1,0 +1,69 @@
+{
+  "admission_commits_touching_bound_files": [
+    {
+      "files": [
+        "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py",
+        "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json",
+        "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.mjs"
+      ],
+      "sha": "40d882c071783a0c62c7dabec274d7e28af8e935",
+      "subject": "v2.12 chart admission: AnimatedLineChart template + E13+ BarChart ban"
+    },
+    {
+      "files": [
+        "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py"
+      ],
+      "sha": "fb19392d5c5df3c6c2e11485181a9a75dd9e4ed5",
+      "subject": "v2.12 chart re-landing: friction-258 band_none admission + A3 tick-label inset"
+    }
+  ],
+  "admission_revision": "3fc25584d31756f060d638bafb2f434667f56902",
+  "binding_check": "both receipts record validate_shotlist.py = pre-admission file hash and config_sha256 = pre-admission limits.json hash (verified by audit-output.json)",
+  "commits_after_fb19392_touching_bound_files": [],
+  "files": {
+    "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json": {
+      "post_sha256": "1b88d267f951af695c7c143137aba5b016c074e45b07e6f70f434b3d50a7c89d",
+      "pre_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312"
+    },
+    "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.mjs": {
+      "note": "generated mirror of limits.json (sync_library); not itself receipt-bound",
+      "post_sha256": "7d7f7f1412523eb8f4eb60e51e55a5a29956a21e256f6c407841fa2306662d94",
+      "pre_sha256": "4a7b75ed52bd9f404c2adff25549f749abcc5baa49d885c56b2010c9b22ddcec"
+    },
+    "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py": {
+      "post_sha256": "3f2baafcee9967c9022bfabf6fb6f0d8381d0496b95a789afa9f3b8962d97484",
+      "pre_sha256": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf"
+    }
+  },
+  "pre_admission_revision": "21eeaba27dc5ad33362d96f5d2fe488f0d949588",
+  "receipts": {
+    "e11-morgan-belmont": {
+      "cues_sha256": "09286e77815ad576c90c03b3185681bb91e9558c3adef8daa529d54f40409343",
+      "entry_sha256": "859ab5e94731cce50b281099c6746a44c6cc706f8044f7c24f1f8a956da8fb89",
+      "preflight_binding": {
+        "artifact": "preflight-record.json",
+        "sha256": "2d80bb9e5d70ba4486193de1657d407010f3f357cf82b01a6836236f9746e54c"
+      },
+      "preflight_record_sha256_field": "645690cdb4990934f2ff9e7a4f64a45b679fa26215acd134f8f496a8ad2e092a",
+      "receipt_config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+      "receipt_tools_validate_shotlist_py": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf",
+      "shotlist_sha256": "87c013768adb30215824c932778b78be31ee467732a7ddddd1bd0229c2843ac7",
+      "stage": "scene_sample",
+      "state_record": "docs/ledger/task/e11-morgan-belmont/episode-state.json"
+    },
+    "e12-jekyll-island": {
+      "cues_sha256": "81c82494a34a8e2ecc3c14b0578706766ec64b86c103080375f1d4ef2857f5cd",
+      "entry_sha256": "03916b386c7fbe6fa39cdd4f35656469523f00d634bfa31600c2d10ac2b92404",
+      "preflight_binding": {
+        "artifact": "preflight-record.json",
+        "sha256": "0b25c8685a428ee8ec9ee089a9a76427afa8c121798ea94d3006008dfc07e546"
+      },
+      "preflight_record_sha256_field": "c987d4551dde0bc3f0115e3c1d71456fa40d53a5ad8519298179a64077a32dc1",
+      "receipt_config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+      "receipt_tools_validate_shotlist_py": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf",
+      "shotlist_sha256": "bf6727030199e477c80d502b5b227ca12cb4335849c27a4de311bf531b8d9dce",
+      "stage": "scene_sample",
+      "state_record": "docs/ledger/task/e12-jekyll-island/episode-state.json"
+    }
+  }
+}

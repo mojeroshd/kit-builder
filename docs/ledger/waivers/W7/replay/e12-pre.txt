@@ -1,0 +1,2 @@
+VALIDATOR PASS: 79 shots, 89 cues covered exactly once, 77 unique assets, all text within limits, all holds satisfy D6
+  text fidelity (v2.7 A3): 9 statements, 1 quotes checked against the locked narration; 0 adjudicated differences

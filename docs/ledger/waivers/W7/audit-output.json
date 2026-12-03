@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "limits_deep_equal_after_removing_added_key": true,
+    "limits_only_added_key_is_new_template": true,
+    "validator_ast_identical_after_removals": true,
+    "validator_band_none_whitelist_inside_alc_branch": true,
+    "validator_barchart_ban_guard_is_episode_ge_13": true,
+    "validator_exactly_one_alc_elif_removed": true,
+    "validator_pre_has_no_new_template": true,
+    "validator_template_added_to_three_sets": true
+  },
+  "claim": "admission changes to the two D6-bound files are only the enumerated AnimatedLineChart additions",
+  "files": {
+    "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json": {
+      "post_sha256": "1b88d267f951af695c7c143137aba5b016c074e45b07e6f70f434b3d50a7c89d",
+      "pre_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312"
+    },
+    "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py": {
+      "post_sha256": "3f2baafcee9967c9022bfabf6fb6f0d8381d0496b95a789afa9f3b8962d97484",
+      "pre_sha256": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf"
+    }
+  },
+  "limits": {
+    "added_entry": {
+      "label_font_px_at_1080": 24,
+      "label_max_chars": 10,
+      "max_points": 60,
+      "min_final_hold_s": 2.0,
+      "min_points": 3,
+      "note_max_chars": 72,
+      "title_font_px_at_1080": 40,
+      "title_max_chars": 56,
+      "title_min_font_px_at_1080": 32,
+      "value_font_px_at_1080": 28,
+      "value_max_chars": 10
+    },
+    "added_entry_sha256": "1fa61f06763a74577b5fa09e89fad48e22ce8f0aabfeb29a88c58a884c87ec78",
+    "added_template_keys": [
+      "AnimatedLineChart"
+    ],
+    "deep_equal_after_removing_added_key": true,
+    "removed_template_keys": []
+  },
+  "post_revision": "3fc25584d31756f060d638bafb2f434667f56902",
+  "pre_revision": "21eeaba27dc5ad33362d96f5d2fe488f0d949588",
+  "validator": {
+    "ast_identical_after_removing_enumerated_additions": true,
+    "pre_contains_band_none": true,
+    "pre_contains_new_template_name": false,
+    "removed": {
+      "alc_elif_branches": 1,
+      "band_none_in_alc_branch": 1,
+      "barchart_ban_guard": "_ep_num >= 13",
+      "barchart_ban_statements": 4,
+      "import_re": 1,
+      "set_memberships": [
+        "AnimatedLineChart",
+        "AnimatedLineChart",
+        "AnimatedLineChart"
+      ]
+    }
+  },
+  "verdict": "PASS"
+}
