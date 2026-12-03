@@ -137,8 +137,7 @@ def build_spec(H):
                                 "countText": "5 OF 25",
                                 "reveal": _rev(dur), "out": dur},
                       "caption": {
-                          "text": "FIVE OF EVERY TWENTY-FIVE SQUARES — "
-                                  "ONE FIFTH OF ITS OWN CAPITAL",
+                          "text": "FIVE OF EVERY TWENTY-FIVE SQUARES",
                           "reveal": [round(0.24 * dur, 3),
                                      round(0.34 * dur, 3)],
                           "out": dur}},

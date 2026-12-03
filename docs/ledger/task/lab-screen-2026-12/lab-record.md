@@ -182,3 +182,20 @@ runtime/lab-screen/scenes/stills-pack/ — 9 shots, 3 sheets,
 Steps 0–6 complete. Per-template screening verdicts are NOT
 issued in this run — they belong to the step-11 close-out,
 after the samples and the film exist.
+
+---
+
+## Coordinator amendment — LAB_06 UnitGrid caption (2026-12-03)
+
+> The LAB_06 UnitGrid caption "FIVE OF EVERY TWENTY-FIVE
+> SQUARES — ONE FIFTH OF ITS OWN CAPITAL" (60 chars) passes the
+> frozen validator but the layout engine throws LimitError
+> (maxWidth 772, 1 line, minSize 24, garamond400). The caption
+> is lab-packet text, not library code: shorten it to a form
+> that fits — first try "FIVE OF EVERY TWENTY-FIVE SQUARES" —
+> keeping the spoken line and the 5-of-25 countText unchanged
+> (the narration carries the "one fifth of its own capital"
+> meaning). Finding F-1 stands recorded as the screening result
+> for the template's text envelope; the library question
+> (validator envelope vs layout fit) is explicitly deferred to
+> the close-out, NOT fixed here.
