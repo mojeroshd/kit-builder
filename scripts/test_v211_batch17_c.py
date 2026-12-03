@@ -14,6 +14,10 @@ import importlib.util
 import json
 import os
 import subprocess
+
+# v2.12 hardening fix 9: stub-checker test route (see
+# test_v211_batch11.py) — stub records cannot seal.
+os.environ["TAL_CHECK_RENDER_TEST_STUB"] = "1"
 import sys
 import tempfile
 import threading

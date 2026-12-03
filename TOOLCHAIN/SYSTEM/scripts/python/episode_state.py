@@ -3987,8 +3987,57 @@ def _markerless_governed(record, entry=None):
     return False
 
 
+def _record_commit(repo_root, record_path):
+    """HARDENING fixes 14/15 — the git commit the record
+    was sealed under: the last commit that touched the
+    episode record file. The seal resolves the checker
+    and the roster FROM this commit, not from current
+    disk state, so a checker or roster edited after the
+    seal cannot retro-bless (or retro-condemn) a release.
+    None when the record is not in a git worktree (the
+    callers then fall back to disk state, the fix-3/5
+    behaviour — the non-git path)."""
+    if record_path is None:
+        return None
+    try:
+        rel = Path(record_path).resolve().relative_to(
+            Path(repo_root).resolve()).as_posix()
+        r = subprocess.run(
+            ['git', '-C', str(repo_root), 'log', '-1',
+             '--format=%H', '--', rel],
+            capture_output=True, text=True, timeout=30)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def _git_blob(repo_root, commit, rel):
+    """The bytes of ``rel`` at ``commit``, or None."""
+    if commit is None:
+        return None
+    try:
+        r = subprocess.run(
+            ['git', '-C', str(repo_root), 'show',
+             f'{commit}:{rel}'],
+            capture_output=True, timeout=30)
+        if r.returncode == 0:
+            return r.stdout
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return None
+
+
+def _tools_rel(name):
+    """A frozen tool file's path relative to its repo
+    root (the path its blob carries in git history)."""
+    p = _frozen_tools_dir() / name
+    return p.relative_to(p.parents[3]).as_posix()
+
+
 def _released_outcome_errors(run_doc, base, want, entry,
-                               record_path):
+                               record_path, run_sha256=None):
     """The named-FAIL adjudication validation (v2.12
     item 6 remainder; شورا synthesis item 6).
 
@@ -4021,15 +4070,71 @@ def _released_outcome_errors(run_doc, base, want, entry,
       owes its fix before the next episode seals
       (synthesis item 6). This episode's own open ticket
       does not block its own seal.
+
+    HARDENING (2026-12-03, red-team constructions 1–5;
+    adjudication.py carries the shared rules): the seal
+    additionally re-reads the canonical checker file and
+    compares its hash with the release's binding (fix 3);
+    refuses evidence naming the film or the run record
+    by hash and requires a checker-produced evidence
+    artifact (fix 4); verifies the regression case as a
+    named repo test (fix 4); checks the register row's
+    owner against the council roster (fix 5); recomputes
+    the FAIL detail's hash (fix 10); requires a non-open
+    ticket to carry a hash-linked fix binding (fix 7);
+    and treats a legacy ADJUDICATED entry as a claim of
+    exactly the same kind — it stands only with a bound
+    release passing this same validation, otherwise it
+    blocks (fix 8; the legacy check_render
+    --adjudications outcome no longer seals on its own).
     """
     errors = []
     adj = _adjudication()
     P = "stage 'full_render'"
     entry_date = _applicability_date(entry)
     this_relpath = _record_relpath(record_path)
+    repo_root = _register_path().resolve().parents[1]
+    # HARDENING fixes 14/15 — the checker hash and the
+    # council roster are resolved from the record's git
+    # commit when history exists: the release must bind
+    # the checker AS OF the seal, judged by the roster AS
+    # OF the seal — current disk state is the fallback
+    # only where no git history resolves.
+    commit = _record_commit(repo_root, record_path)
+    commit_checker_sha = None
+    commit_roster = None
+    if commit is not None:
+        blob = _git_blob(repo_root, commit,
+                         _tools_rel('check_render.py'))
+        if blob is not None:
+            commit_checker_sha = _digest(blob)
+        rblob = _git_blob(repo_root, commit,
+                          _tools_rel('council_roster.json'))
+        if rblob is not None:
+            try:
+                rdoc = json.loads(rblob)
+                if isinstance(rdoc.get('seats'), list) \
+                        and rdoc.get('owner'):
+                    commit_roster = {
+                        'seats': list(rdoc['seats']),
+                        'owner': rdoc['owner']}
+            except ValueError:
+                commit_roster = None
     for e in run_doc.get('gate_outcomes', []):
         if not isinstance(e, dict) \
-                or e.get('outcome') != adj.RELEASED_OUTCOME:
+                or e.get('outcome') not in (
+                    adj.RELEASED_OUTCOME, 'ADJUDICATED'):
+            continue
+        if e.get('outcome') == 'ADJUDICATED' \
+                and not isinstance(e.get('release'), dict):
+            errors.append(
+                P + ': the entry ' + str(e.get('gate'))
+                + ':' + str(e.get('check_id'))
+                + ' carries the legacy ADJUDICATED outcome '
+                'with no bound release — an ADJUDICATED '
+                'entry stands only with a release that '
+                'passes the hardened adjudication '
+                'validation (v2.12 item 6 hardening, fix 8)')
             continue
         name = str(e.get('gate')) + ':' + str(e.get('check_id'))
         if e.get('original_outcome') != 'FAIL':
@@ -4059,26 +4164,97 @@ def _released_outcome_errors(run_doc, base, want, entry,
             continue
         for problem in adj.validate_release(
                 release, film_sha256=want,
-                require_bindings=True):
+                require_bindings=True,
+                roster=commit_roster):
             errors.append(P + ': released entry ' + name
                           + ': ' + problem
                           + ' (v2.12 item 6)')
-        bindings = []
-        if isinstance(release.get('evidence'), list):
-            bindings.extend(release['evidence'])
-        if isinstance(release.get('regression_case'), dict):
-            bindings.append(release['regression_case'])
-        for b in bindings:
-            sha = b.get('sha256') if isinstance(b, dict) \
-                else None
-            if isinstance(sha, str) \
-                    and _find_packet_file_by_hash(base, sha) \
-                    is None:
+        # HARDENING fix 10 — the detail hash recomputed
+        # from THIS entry: a detail edited after the
+        # release (the record re-signed over it) breaks.
+        if adj.detail_hash(e.get('detail')) \
+                != release.get('detail_sha256'):
+            errors.append(
+                P + ': released entry ' + name
+                + ' — the entry\'s detail does not hash '
+                'to the release\'s detail_sha256; the '
+                'words the ruling released are not the '
+                'words in the record (v2.12 item 6 '
+                'hardening, fix 10)')
+        # HARDENING fixes 3/14 — the checker hash is
+        # never trusted from the release alone: it must
+        # equal the canonical checker's blob at the
+        # record's commit (fix 14), or, where no git
+        # history resolves, the canonical file as it
+        # stands now (fix 3).
+        checker_binding = release.get('checker')
+        if isinstance(checker_binding, dict) \
+                and e.get('gate') in adj.GATE_CHECKER:
+            canon_sha = commit_checker_sha
+            if canon_sha is None:
+                canon = _frozen_tools_dir() \
+                    / adj.GATE_CHECKER[e.get('gate')]
+                try:
+                    canon_sha = _digest(canon.read_bytes())
+                except OSError:
+                    canon_sha = None
+            if canon_sha is None \
+                    or checker_binding.get('sha256') \
+                    != canon_sha:
                 errors.append(
                     P + ': released entry ' + name
-                    + ' binds a file (sha256 ' + sha[:12]
-                    + '…) that is not present in the '
-                    'packet by hash (v2.12 item 6)')
+                    + ' — its checker binding does not '
+                    'match the canonical checker as of '
+                    'the record\'s commit (v2.12 item 6 '
+                    'hardening, fixes 3/14)')
+        # HARDENING fix 4 — evidence: present by hash,
+        # never the film or the run record itself, and at
+        # least one file the hash finds must be a
+        # checker-produced artifact for the shot.
+        found_checker_artifact = False
+        if isinstance(release.get('evidence'), list):
+            for b in release['evidence']:
+                sha = b.get('sha256') \
+                    if isinstance(b, dict) else None
+                if not isinstance(sha, str):
+                    continue
+                if sha == want or (run_sha256 is not None
+                                   and sha == run_sha256):
+                    errors.append(
+                        P + ': released entry ' + name
+                        + ' binds the film or the run '
+                        'record itself as evidence — a '
+                        'check\'s evidence is the '
+                        'checker\'s own artifacts (v2.12 '
+                        'item 6 hardening, fix 4)')
+                    continue
+                found = _find_packet_file_by_hash(base, sha)
+                if found is None:
+                    errors.append(
+                        P + ': released entry ' + name
+                        + ' binds a file (sha256 '
+                        + sha[:12]
+                        + '…) that is not present in the '
+                        'packet by hash (v2.12 item 6)')
+                elif adj.is_checker_artifact_name(
+                        found.name,
+                        release.get('shot_id')):
+                    found_checker_artifact = True
+        if isinstance(release.get('evidence'), list) \
+                and release['evidence'] \
+                and not found_checker_artifact:
+            errors.append(
+                P + ': released entry ' + name
+                + ' — no evidence file in the packet is '
+                'a checker-produced artifact for this '
+                'check (v2.12 item 6 hardening, fix 4)')
+        # HARDENING fix 4 — the regression case verified
+        # as a named test in the repo's suite.
+        for problem in adj.verify_regression_case(
+                release, repo_root):
+            errors.append(P + ': released entry ' + name
+                          + ': ' + problem
+                          + ' (v2.12 item 6 hardening, fix 4)')
         rid = release.get('register_id')
         if isinstance(rid, str) and rid:
             _row, problems, reg_errors = _applicable_rows(
@@ -4093,6 +4269,21 @@ def _released_outcome_errors(run_doc, base, want, entry,
                     + rid + ' does not stand for this '
                     'record (' + ', '.join(problems)
                     + ') (v2.12 item 6)')
+            # HARDENING fixes 5/15 — the row's owner is
+            # the council roster's owner seat, the roster
+            # read as of the record's commit when history
+            # resolves.
+            roster_owner = commit_roster['owner'] \
+                if commit_roster else adj.roster_owner()
+            if _row is not None \
+                    and _row.get('owner') != roster_owner:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' — its exceptions-register row '
+                    + rid + ' names owner '
+                    + repr(_row.get('owner'))
+                    + ', not the council roster\'s owner '
+                    'seat (v2.12 item 6 hardening, fix 5)')
         ticket = release.get('checker_defect_ticket')
         if isinstance(ticket, dict):
             root = _register_path().resolve().parents[1]
@@ -4138,6 +4329,29 @@ def _released_outcome_errors(run_doc, base, want, entry,
                     + ') is still open — its fix must land '
                     'before the next episode seals '
                     '(v2.12 item 6)')
+            elif isinstance(tdoc, dict) \
+                    and tdoc.get('status') != 'open':
+                # HARDENING fixes 7/16 — a non-open ticket
+                # must PROVE its fix, and the proof is a
+                # named regression test in the suite: a
+                # bare status flip (construction 4b) or a
+                # binding to an unrelated file/commit
+                # closes nothing. CI running the suite
+                # green is the test's execution proof.
+                fix_problems = adj.verify_ticket_fix(
+                    tdoc, repo_root)
+                if fix_problems:
+                    errors.append(
+                        P + ': checker-defect ticket '
+                        + str(tdoc.get('id'))
+                        + ' is marked '
+                        + repr(tdoc.get('status'))
+                        + ' but its closure does not stand '
+                        '(' + '; '.join(fix_problems)
+                        + ') — a status flip without a '
+                        'named regression test closes '
+                        'nothing (v2.12 item 6 hardening, '
+                        'fixes 7/16)')
     return errors
 
 
@@ -4378,6 +4592,86 @@ def _final_gates_binding_errors(entry, base, record_path=None):
                 + str(in_force_spec)[:12] + '…) — the gate '
                 'must have judged against the spec in '
                 'force (v2.11 Batch 17, B17-1)']
+    # HARDENING fix 9 (red-team construction 2): the seal
+    # requires that check_render RAN — a check_render gate
+    # entry must exist, and the driver-bound checker
+    # identity entry (check_render:checker) must name the
+    # canonical checker file's hash as it stands now and
+    # the film hash this record seals. A record with no
+    # check_render entry (a render invoked without
+    # --shotlist/--manifest), or with stub-shaped PASS
+    # entries and no identity binding, does not seal.
+    cr_entries = [e for e in run_doc['gate_outcomes']
+                  if isinstance(e, dict)
+                  and e.get('gate') == 'check_render']
+    if not cr_entries:
+        return [P + ': the bound run record carries no '
+                'check_render gate entry — a full_render '
+                'seal requires check_render to have run '
+                '(v2.12 item 6 hardening, fix 9)']
+    identity = [e for e in cr_entries
+                if e.get('check_id') == 'check_render:checker']
+    if len(identity) != 1:
+        return [P + ': the bound run record carries '
+                + str(len(identity)) + ' check_render '
+                'checker-identity entries, not exactly one '
+                '— the checker that ran is not bound '
+                '(v2.12 item 6 hardening, fix 9)']
+    canon_checker_sha = None
+    try:
+        canon_checker_sha = _digest(
+            (_frozen_tools_dir()
+             / 'check_render.py').read_bytes())
+    except OSError:
+        canon_checker_sha = None
+    if canon_checker_sha is None \
+            or identity[0].get('checker_sha256') \
+            != canon_checker_sha:
+        return [P + ': the run record\'s checker-identity '
+                'entry does not bind the canonical '
+                'check_render.py as it stands now '
+                '(v2.12 item 6 hardening, fix 9)']
+    if identity[0].get('film_sha256') != want:
+        return [P + ': the run record\'s checker-identity '
+                'entry binds film hash '
+                + str(identity[0].get('film_sha256'))[:12]
+                + '…, not the deliverable this record '
+                'names (' + want[:12] + '…) — check_render '
+                'must have judged this film (v2.12 item 6 '
+                'hardening, fix 9)']
+    # HARDENING fix 12 — the band-off reference map is
+    # hash-bound in the identity entry: the map the
+    # checker consumed must be the map in the packet. A
+    # swapped map (different bytes than the bound hash)
+    # fails the by-hash lookup; and any highlight verdict
+    # in the record requires a bound, resolvable map —
+    # without one the verdict was judged against an
+    # unverifiable reference.
+    bo_sha = identity[0].get('band_off_sha256')
+    has_highlight = any(
+        isinstance(e, dict)
+        and e.get('gate') == 'check_render'
+        and isinstance(e.get('check_id'), str)
+        and e['check_id'].rsplit(':', 1)[-1] == 'highlight'
+        for e in run_doc['gate_outcomes'])
+    if bo_sha is not None:
+        if not isinstance(bo_sha, str) \
+                or _find_packet_file_by_hash(base, bo_sha) \
+                is None:
+            return [P + ': the checker-identity entry '
+                    'binds a band-off reference map ('
+                    + str(bo_sha)[:12] + '…) that is not '
+                    'present in the packet by hash — the '
+                    'map the checker used is not the map '
+                    'in the packet (v2.12 item 6 '
+                    'hardening, fix 12)']
+    elif has_highlight:
+        return [P + ': the run record carries highlight '
+                'verdicts but its checker-identity entry '
+                'binds no band-off reference map — the '
+                'highlight oracle\'s reference is '
+                'unverifiable (v2.12 item 6 hardening, '
+                'fix 12)']
     # Batch 17 (B17-1; Hark seed r3v): when the entry
     # binds the preflight record the render consumed,
     # that record's own declared FAIL verdicts refuse
@@ -4412,8 +4706,9 @@ def _final_gates_binding_errors(entry, base, record_path=None):
     # travel with is itself proven — each release is
     # checked field by field against the packet, the
     # register and the ticket ledger.
-    return _released_outcome_errors(run_doc, base, want,
-                                      entry, record_path)
+    return _released_outcome_errors(
+        run_doc, base, want, entry, record_path,
+        run_sha256=binding['sha256'])
 
 
 def stage_rule_errors(record, stage, entry=None, base=None,
