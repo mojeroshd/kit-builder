@@ -75,6 +75,7 @@ CLASSIFICATION = {
     'docs/ledger/task/rules-doc-shot-bounds.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/rules-studio-doc.md': ('history', 'task ledger, historical evidence'),
     'docs/ledger/task/single-rule-source.md': ('history', 'task ledger, historical evidence'),
+    'receipts/REVOKED.jsonl': ('data', 'signed revocation chain'),
 }
 
 

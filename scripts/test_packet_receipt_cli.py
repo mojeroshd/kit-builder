@@ -95,8 +95,10 @@ class PacketReceiptCli(unittest.TestCase):
         git(self.repo, "update-ref", "refs/remotes/origin/main",
             commit)
 
-    def cli(self, *args, key_file="default"):
+    def cli(self, *args, key_file="default", drop_env=()):
         env = dict(GIT_ENV)
+        for name in drop_env:
+            env.pop(name, None)
         if key_file == "default":
             env[pr.ENV_KEY_FILE] = str(self.key_file)
         elif key_file is not None:
@@ -218,7 +220,13 @@ class PacketReceiptCli(unittest.TestCase):
                             rec["digest"])
 
     def test_attest_incomplete_identity_refused(self):
-        r = self.cli("attest", "--run-id", "123", key_file=None)
+        # Hermetic: the CLI fills missing identity fields from the
+        # Actions env, so the incomplete state must be set explicitly
+        # here — never inherited from the runner this suite runs on.
+        r = self.cli("attest", "--run-id", "123", key_file=None,
+                     drop_env=("GITHUB_RUN_ID", "GITHUB_JOB",
+                               "GITHUB_SHA", "GITHUB_WORKFLOW_REF",
+                               "GITHUB_WORKFLOW"))
         self.assertEqual(r.returncode, 2)
         self.assertIn("BLOCKED", r.stderr)
 
