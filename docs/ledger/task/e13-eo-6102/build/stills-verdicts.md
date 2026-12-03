@@ -4,27 +4,28 @@ Reviewer: stills-stage agent, 2026-12-02/03. Method: every shot's
 start/mid/final probe stills viewed (contact sheets + full-size
 views where a sheet raised a question). Verdicts: PASS / FIX / FLAG.
 Shot numbering = the revised 62-shot list (2026-12-02 newspaper
-revision; E13_33 and E13_45 are the pending-chart-template shots
-and carry no stills in this stage).
+revision; E13_33 and E13_45 were the pending-chart-template shots
+— converted to AnimatedLineChart and rendered 2026-12-03, see the
+addendum at the end of this file).
 
 | Shot | Template / asset | Verdict | Notes |
 |---|---|---|---|
 | E13_01 | DocPage / doc-eo6102-p1.jpg | PASS | Push-in; §2 band draws on as ONE clean band with margin, on the spoken lines only; credit bottom-left + gold bar. |
 | E13_02 | KineticStatement / photo-indian-eagle.jpg | PASS | Coin relief backing; word-by-word reveal; frosted plate hugs text; credit correct. |
-| E13_03 | KineticStatement / photo-gold-cert-20.jpg | PASS | Gold certificate; plate frosted, portrait eyes stay visible above the plate; credit correct. |
+| E13_03 | KineticStatement / photo-gold-cert-20.jpg | PASS (depiction adjudication) | Gold certificate; plate frosted; credit correct. Face gate (2026-12-03): the plate crosses the ENGRAVED Washington portrait (eye + area at the derived box) — an engraving on the certificate, not a photograph; depiction row recorded in face-adjudications.json and stood at the full preflight. The earlier "eyes stay visible" note was read from the stale pre-renumbering stills and is corrected here. |
 | E13_04 | DocPage / doc-eo6102-p3.jpg | PASS | Pan-zoom; §9 penalty band one clean band with margin; credit correct. |
-| E13_05 | KineticStatement / doc-postdispatch-19330405.jpg | PASS | NEWSPAPER (owner decision 2026-12-02): KS over the full front page, focal on masthead/headline band, plate low — headline + "Text of President's Order" column stay visible; credit "St. Louis Post-Dispatch · April 5, 1933". |
+| E13_05 | KineticStatement / doc-postdispatch-19330405.jpg | PASS (depiction adjudication) | NEWSPAPER (owner decision 2026-12-02): KS over the full front page, focal on masthead/headline band, plate low — headline + "Text of President's Order" column stay visible; credit "St. Louis Post-Dispatch · April 5, 1933". Face gate (2026-12-03): the plate crosses 28.9% of a halftone portrait PRINTED on the page (a depiction inside the document evidence; profile view, no eye contact) — depiction row recorded in face-adjudications.json and stood at the full preflight. |
 | E13_06 | KineticStatement / photo-double-eagle-1908-rev.jpg | PASS | Groups-mode statement over the coin reverse; plate frosted; credit correct. |
-| E13_07 | PhotoCard / photo-bank-run.jpg | PASS | PhotoCard bank-run photo; card title bottom-right; credit correct. |
+| E13_07 | PhotoCard / photo-bank-run.jpg | PASS (face fix, re-rendered) | PhotoCard bank-run photo; card title bottom-right; credit correct. Face fix 2026-12-03: focal y 0.45→0.71 (a crowd face sat under the card plate: eye + 93.9% area) and a pure-pan camera override (the small 587×477 backing at the default zoom is sub-resolution for the face gate — floor 9.78 px < 11 px; the pan caps magnification at 3.27, floor 11.74 px). Re-rendered and viewed: crowd and bank windows read as designed, the woman's face at right is clear of the card. |
 | E13_08 | DocPage / doc-bulletin-review.jpg | PASS | Pan-v down the Bulletin review columns; ink centred; caption chip lands at final; credit correct. |
 | E13_09 | NumberCard / doc-bulletin-760.jpg | PASS | NumberCard $760,000,000 over the Bulletin page that prints the figure itself; count completes and holds; credit correct. |
-| E13_10 | KineticStatement / photo-fdr-fireside.jpg | PASS | FDR photo; face fully visible above the plate (eye-line clear); credit correct. |
+| E13_10 | KineticStatement / photo-fdr-fireside.jpg | PASS (face fix, re-rendered) | FDR photo; credit correct. Face fix 2026-12-03: at focal y 0.50 the lower plate covered 20.9% of FDR's derived face box (area rule); focal y raised to 0.57 and re-rendered — viewed final: face and eye-line fully clear, plate across the chest. |
 | E13_11 | KineticStatement / doc-res-preamble.jpg | PASS | KS over the Joint Resolution Statutes page; reveal correct; credit correct. |
 | E13_12 | KineticStatement / doc-eba-p2.jpg | PASS | KS over EBA p.2; the Treasury payment passage is the visible backing; credit correct. |
 | E13_13 | DocPage / doc-eba-p1.jpg | PASS | Push-in on EBA p.1; ink centred; credit correct. |
 | E13_14 | KineticStatement / photo-gold-cert-20-rev.jpg | PASS | KS over $20 certificate reverse; reveal correct; credit correct. |
 | E13_15 | KineticStatement / doc-eo6073.jpg | PASS | KS over EO 6073's own page; credit correct. |
-| E13_16 | KineticStatement / photo-gold-escort.jpg | PASS | Street photo; statement upper-centre; credit correct. |
+| E13_16 | KineticStatement / photo-gold-escort.jpg | PASS (face fix, re-rendered) | Street/escort photo; credit correct. Face fix 2026-12-03: the centre plate stack sat exactly on a small escort member's face (eye at frame 0, 100% once plate 2 appeared); statement zone moved center→lower and re-rendered — viewed final: plates stack over the lower street, the figures above stay clear. |
 | E13_17 | KineticStatement / photo-double-eagle-1907.jpg | PASS | Groups over the double-eagle obverse; Liberty head above the plate; credit correct. |
 | E13_18 | DocPage / doc-eo6102-p2.jpg | PASS | Pan-zoom; §4 payment band one clean band with margin; credit correct. |
 | E13_19 | KineticStatement / photo-gold-unload.jpg | PASS | Mail-truck loading photo (dark night shot, clearly readable — not a black-screen shot); groups reveal; credit correct. |
@@ -41,7 +42,7 @@ and carry no stills in this stage).
 | E13_30 | KineticStatement / doc-norman.jpg | PASS — adjudication KEEP | doc-norman under the indictment-basis cues: the Norman syllabus is the same statutory machinery the beat describes (gold-clause scheme, argued/decided with the Campbell wave); no pool asset fits better without stripping S26's subject page. KEEP. |
 | E13_31 | KineticStatement / photo-fdr-morgenthau.jpg | PASS | KS over the FDR car photo; faces above the plate; credit correct. |
 | E13_32 | DocPage / doc-frbny-gold-moves.jpg | PASS | Pan-v over the FRBNY gold-movements page ($35 / $20.67 passage visible); credit correct. |
-| E13_33 | LineChart / photo-double-eagle-1908.jpg | NO STILLS — pending chart template | LineChart shot; excluded from this stage by design. |
+| E13_33 | AnimatedLineChart / photo-double-eagle-1908.jpg | PASS | Converted 2026-12-03 to the admitted AnimatedLineChart (Series A: statutory gold price, claims C50/C14/C28/C51/C52, unit $). Viewed start/mid/final: zero-anchored axis [0, 50] with tick labels, time-proportional x (the 1792–1934 flatness reads as the story), callouts $19.39 / $35.00 / $42.22, 1971/1973 labels stacked without collision, credit inside the frame bottom-left with gold bar, final state holds 2.76 s. Face gate: the detector's "face" on the coin photo is the struck date numeral '8' — depiction-path row recorded (no face exists at that box). |
 | E13_34 | NumberCard / doc-frbny-goldstock.jpg | PASS | NumberCard over the gold-stock table; count $1,196→$2,800 anchored to the table's revaluation line (2,805.5); credit correct. |
 | E13_35 | QuoteCard / — | PASS | QuoteCard (asset-less by design): dark matte + gold rule, quote and White House attribution reveal by mid/final; not a black-screen defect — the frozen QuoteCard form. |
 | E13_36 | DocPage / doc-res-clause.jpg | PASS | Pan-zoom (move swapped from S34 at this stage) over the Joint Resolution page; credit correct. Preflight round then failed its landing containment in the TOOLCHAIN manifest (the pilot render had passed — the two layouts disagree); zoom raised 1.3→1.7 like E13_49 and re-rendered. |
@@ -53,7 +54,7 @@ and carry no stills in this stage).
 | E13_42 | KineticStatement / doc-perry-syllabus2.jpg | PASS | KS over Perry p.331 ("plighted faith" passage); credit correct. |
 | E13_43 | DocPage / doc-uebersee.jpg | PASS | Pan-v over the Uebersee page (double-eagle export facts); credit correct. |
 | E13_44 | NumberCard / doc-gra-fund.jpg | PASS | NumberCard $2,000M over GRA §8 (gold-purchase authority visible); count holds; credit correct. |
-| E13_45 | LineChart / doc-frbny-reserves.jpg | NO STILLS — pending chart template | LineChart shot; excluded from rendering in this stage by design. Data fix at this stage: props.source (rendered by the frozen layout as the chart credit) shortened from the 123-char declaration to "FEDERAL RESERVE BANK OF NEW YORK · 1934" — the full string escaped the frame in the preflight manifest (1,951 px); the declaration + caveat stand in design.md and cue 059b. |
+| E13_45 | AnimatedLineChart / doc-frbny-reserves.jpg | PASS | Converted 2026-12-03 to the admitted AnimatedLineChart (Series B: FRBNY gold stock 1929–37, claim C47, unit $M, breakFromPrevious on 1934). Viewed start/mid/final: axis [0, 20,000] with $M ticks, the 1929–33 flat run, the DASHED revaluation break into 1934 with its note placed clear under the segment, callouts $4,284M / $8,238M / $12,760M, credit inside the frame, final state holds 3.49 s. Two data fixes: (1) at the stills stage, props.source (rendered by the frozen layout as the chart credit) was shortened from the 123-char declaration to "FEDERAL RESERVE BANK OF NEW YORK · 1934" — the full string escaped the frame in the preflight manifest (1,951 px); the declaration + caveat stand in design.md and cue 059b. (2) At the conversion, the break note was shortened to "Revalued to $35": the golden's full note cannot be placed clear inside the plot at 540p, where label sizes floor at 22 px while the geometry scales (bisected against the 540p manifest; even "Revalued at $35/oz" fails). The full caveat travels in cue 059b's narration, as designed. |
 | E13_46 | KineticStatement / doc-frbny-statement.jpg | PASS | KS over the FRBNY liabilities table — the figures are the beat's subject; credit correct. |
 | E13_47 | KineticStatement / photo-assay-truck.jpg | PASS | Ledger "Bore the cost:" over the mail-truck photo; faces below the plate; credit correct. |
 | E13_48 | DocPage / doc-farber.jpg | PASS | Farber push-in lands on the indictment head; sheet-scale ghosting checked at full size — artefact of the thumbnail, frame is clean; credit correct. |
@@ -63,7 +64,7 @@ and carry no stills in this stage).
 | E13_52 | KineticStatement / photo-indian-eagle-rev.jpg | PASS | KS over the double-eagle reverse; eagle clear of the plate; credit correct. |
 | E13_53 | PhotoFull / photo-fort-knox.jpg | PASS + FLAG | Fort Knox PhotoFull: full-bleed depository, gates foreground, slight push across the probes — reads as a strong establishing beat. FLAG (per brief, not fixed): at the locked 2.08 s the window is short for a true hero dwell; the narration gives no more. Composition itself passes. |
 | E13_54 | KineticStatement / photo-assay-storage.jpg | PASS | Assay storage photo (rows of gold boxes); statement upper zone; credit correct. |
-| E13_55 | KineticStatement / photo-gold-cert-10000.jpg | PASS | KS over the $10,000 certificate; Chase portrait clear of the plate; credit correct. |
+| E13_55 | KineticStatement / photo-gold-cert-10000.jpg | PASS (depiction adjudication) | KS over the $10,000 certificate; credit correct. Face gate (2026-12-03): the plate crosses the ENGRAVED Chase portrait (eye at frame 66, 81.9% area at frame 181) — a banknote engraving, not a photograph; depiction row recorded in face-adjudications.json and stood at the full preflight. The earlier "portrait clear of the plate" note was read from the stale pre-renumbering stills and is corrected here. |
 | E13_56 | KineticStatement / photo-double-eagle-1933.jpg | PASS | KS over the 1933 double-eagle obverse; Liberty head above the plate; credit correct. |
 | E13_57 | KineticStatement / photo-double-eagle-1907-rev.jpg | PASS | KS over the 1907 double-eagle reverse; credit correct. |
 | E13_58 | KineticStatement / photo-gold-cert-10000-rev.jpg | PASS | KS over the $10,000 certificate reverse; credit correct. |
@@ -71,3 +72,63 @@ and carry no stills in this stage).
 | E13_60 | KineticStatement / photo-fort-knox-vault.jpg | PASS | KS over the distant Fort Knox view; statement upper zone; credit correct. |
 | E13_61 | PhotoCard / photo-supreme-court.jpg | PASS | PhotoCard Supreme Court queue; card "THE ORDER: FIVE MONTHS / THE LAW: FORTY YEARS"; credit correct. |
 | E13_62 | EndCard / — | PASS | EndCard: NEXT / THE PANIC OF 1893 plant, static matte by design. |
+
+## Addendum — chart conversion + full re-render (2026-12-03)
+
+The chart conversion (AnimatedLineChart admitted on the episode
+branch via merge 3cd88b1) unblocked the last preflight layer, and
+the full still_preflight then ran end to end for the first time.
+Three findings, in the order they were run down:
+
+1. STALE PROBE STILLS (root cause of the cross-check failures).
+   The face layer's unregistered-face events on E13_31/E13_47
+   (and the near-miss geometry behind several others) traced to
+   the probe stills themselves: they had been rendered under the
+   pre-renumbering pilot data and RENAMED +1 at the newspaper
+   revision, never re-rendered — render_stills.py skips existing
+   files, so the renamed files' frames no longer matched the
+   shots' current segment positions (proved by rendering
+   E13_47/E13_31 frames 0/last directly through Remotion: the
+   fresh renders match the manifest chain to ~5 px, the filed
+   stills were a shot-position out). Remedy: ALL 186 stills
+   deleted and re-rendered under the current data.json; the
+   composition verdicts above were re-based on the new set (the
+   three face-fixed shots re-viewed at full size; chart shots
+   viewed at full size). Lesson recorded in the stage record:
+   after ANY shotlist revision that renumbers or re-times
+   shots, delete the whole stills set — a rename is not a
+   re-render.
+2. FACE-OVERLAP GATE (first full run). 9 shots flagged. Four
+   are depictions on objects/documents and stand on recorded
+   adjudications (face-adjudications.json, 4 rows): the engraved
+   Washington (E13_03) and Chase (E13_55) banknote portraits,
+   the halftone portrait printed on the Post-Dispatch page
+   (E13_05), and a detector false positive on the double-eagle
+   coin's struck date numeral (E13_33 — no face at the box).
+   Three photographic occlusions were fixed in the design and
+   re-rendered: E13_07 (focal + pure-pan camera, see row),
+   E13_10 (focal), E13_16 (statement zone). Two cross-check
+   shots (E13_31, E13_47) cleared entirely once the stills were
+   honest. E13_35 (asset-less QuoteCard) needed the library's
+   banked backdrop files present in the episode assets dir —
+   copied in (quote-bg-04/05/06); its pick is quote-bg-06.
+   Final: face-overlap PASS — 61 backed shots, 43 protected
+   faces, 7 adjudicated, 269 review records, 15 glance records.
+3. EPISODE-BRANCH TOOLCHAIN FIX (flagged for the chart
+   re-landing on main). The admitted validator contradicts
+   itself for a document-backed AnimatedLineChart: the F4
+   document policy REQUIRES props.band_none on a
+   document-class asset in any non-DocPage template, while the
+   chart's strict grammar (validator + layout) REJECTS
+   band_none as undeclared. The admission goldens use a photo
+   asset, so the two checks never fired together. Minimal fix
+   on episode/e13 only: "band_none" admitted in the
+   AnimatedLineChart prop sets in validate_shotlist.py and
+   src/animated-line-chart.mjs (it is a declaration, not a
+   visual prop; the layout ignores it). E13_45
+   (doc-frbny-reserves backdrop) is the exercising shot.
+
+Final preflight (2026-12-03): every layer PASS, record written
+(runtime preflight-record, record_sha256 233287235ac634a5…;
+shotlist 6db258f614a6…). Cold-review pack rebuilt at 62 shots:
+21 sheets, pack_sha256 9d874f5596b495991aca6479c73b49ba1f0f8e532900a1f12fe992fc8e062a79.

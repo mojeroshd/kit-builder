@@ -535,7 +535,13 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.45
+     "y": 0.71
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.0,
+     "txFrom": 10,
+     "txTo": -10
     }
    },
    "asset_id": "photo-bank-run",
@@ -651,7 +657,7 @@
     },
     "focal": {
      "x": 0.52,
-     "y": 0.5
+     "y": 0.57
     }
    },
    "asset_id": "photo-fdr-fireside",
@@ -1408,7 +1414,7 @@
        "at": 10.782
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 11.762
     },
     "focal": {
@@ -2799,40 +2805,50 @@
    "narration": {
     "cue_id": "E13_047"
    },
-   "template": "LineChart",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
      "points": [
       {
+       "x": 1792,
        "label": "1792",
        "value": 19.39,
-       "valueText": "$19.39"
+       "valueText": "$19.39",
+       "claim": "C50"
       },
       {
+       "x": 1837,
        "label": "1837",
        "value": 20.67,
-       "valueText": "$20.67"
+       "claim": "C14"
       },
       {
+       "x": 1934,
        "label": "1934",
        "value": 35.0,
-       "valueText": "$35.00"
+       "valueText": "$35.00",
+       "claim": "C28"
       },
       {
+       "x": 1971,
        "label": "1971",
-       "value": 38.0
+       "value": 38.0,
+       "claim": "C51"
       },
       {
+       "x": 1973,
        "label": "1973",
        "value": 42.22,
-       "valueText": "$42.22"
+       "valueText": "$42.22",
+       "claim": "C52"
       }
      ],
      "reveal": [
       0.4,
       6.44
      ],
-     "out": 9.2
+     "out": 9.2,
+     "unit": "$"
     },
     "source": "COINAGE ACT 1792 \u00b7 GOLD RESERVE ACT 1934 \u00b7 PUB. L. 92-268 (1972) \u00b7 PUB. L. 93-110 (1973)",
     "title": {
@@ -2847,8 +2863,7 @@
    "asset_id": "photo-double-eagle-1908",
    "asset": {
     "file": "photo-double-eagle-1908.jpg"
-   },
-   "pending_chart_template": true
+   }
   },
   {
    "shot_id": "E13_34",
@@ -3619,55 +3634,78 @@
    "narration": {
     "cue_id": "E13_059"
    },
-   "template": "LineChart",
+   "template": "AnimatedLineChart",
    "props": {
     "chart": {
      "points": [
       {
+       "x": 1929,
        "label": "1929",
        "value": 4284,
-       "valueText": "$4,284M"
+       "valueText": "$4,284M",
+       "claim": "C47"
       },
       {
+       "x": 1930,
        "label": "1930",
-       "value": 4593
+       "value": 4593,
+       "claim": "C47"
       },
       {
+       "x": 1931,
        "label": "1931",
-       "value": 4460
+       "value": 4460,
+       "claim": "C47"
       },
       {
+       "x": 1932,
        "label": "1932",
-       "value": 4513
+       "value": 4513,
+       "claim": "C47"
       },
       {
+       "x": 1933,
        "label": "1933",
-       "value": 4323
+       "value": 4323,
+       "claim": "C47"
       },
       {
+       "x": 1934,
        "label": "1934",
        "value": 8238,
-       "valueText": "$8,238M"
+       "valueText": "$8,238M",
+       "claim": "C47",
+       "breakFromPrevious": {
+        "kind": "revaluation",
+        "note": "Revalued to $35"
+       }
       },
       {
+       "x": 1935,
        "label": "1935",
-       "value": 10125
+       "value": 10125,
+       "claim": "C47"
       },
       {
+       "x": 1936,
        "label": "1936",
-       "value": 11258
+       "value": 11258,
+       "claim": "C47"
       },
       {
+       "x": 1937,
        "label": "1937",
        "value": 12760,
-       "valueText": "$12,760M"
+       "valueText": "$12,760M",
+       "claim": "C47"
       }
      ],
      "reveal": [
       0.4,
       8.133
      ],
-     "out": 11.619
+     "out": 11.619,
+     "unit": "$M"
     },
     "source": "FEDERAL RESERVE BANK OF NEW YORK \u00b7 1934",
     "title": {
@@ -3683,8 +3721,7 @@
    "asset_id": "doc-frbny-reserves",
    "asset": {
     "file": "doc-frbny-reserves.jpg"
-   },
-   "pending_chart_template": true
+   }
   },
   {
    "shot_id": "E13_46",

@@ -427,7 +427,7 @@ for _wi, (sid, start, end) in enumerate(frozen_windows):
         if built["template"] not in ("MoneyFlow", "BarChart", "LineChart", "WaterfallChart",
                                      "SlopeChart", "AreaCompare", "ShareDonut",
                                      "TimeBreakdown", "UnitGrid", "TimelineChart",
-                                     "DualLineChart"):
+                                     "DualLineChart", "AnimatedLineChart"):
             shot["credit"] = pool_src[built["asset"]]["credit"]
         used_assets.append(built["asset"])
     if built["template"] == "DocPage" and built.get("asset"):
@@ -465,8 +465,9 @@ for _wi, (sid, start, end) in enumerate(frozen_windows):
         shot["props"]["band_none"] = (
             "document shown as texture under the episode's own "
             "typography; no specific printed line of it is spoken")
-    if shot.get("template") == "LineChart":
-        shot["pending_chart_template"] = True
+    # The pending_chart_template marker was retired 2026-12-03:
+    # the AnimatedLineChart template is admitted (kit main
+    # eba7319) and both chart shots declare it directly.
     shots.append(shot)
 
 from collections import Counter

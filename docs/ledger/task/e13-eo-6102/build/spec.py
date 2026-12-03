@@ -30,12 +30,16 @@ Design notes:
   banded pages take push-in or pan-zoom only; pull-out is closed
   to portrait pages; pan moves run at the 1.3 framing.
 - Chart beats: S29 (statutory gold price) and S40 (FRBNY gold
-  stock) are declared as LineChart with their full series and the
-  shot-level marker "pending_chart_template": true (added by the
-  builder). The frozen BarChart is BANNED for this episode and no
-  chart rendering exists yet — the animated line-chart template
-  is a separate track; these shots must not be rendered until it
-  lands.
+  stock) were declared as LineChart with the shot-level marker
+  "pending_chart_template": true while the animated line-chart
+  template was a separate track. CONVERTED 2026-12-03: the
+  template was admitted to the frozen library on kit main
+  (eba7319) as "AnimatedLineChart" and merged into episode/e13;
+  both shots now declare that template with the admitted input
+  shape (per-point x + claim id, chart unit, breakFromPrevious
+  grammar on CHART B's 1934 point), mirroring the library goldens
+  G-AnimatedLineChart / G-AnimatedLineChart-B. The frozen
+  BarChart is BANNED for this episode (validator-enforced).
 - Stills-sweep fix (2026-12-03): S34 (doc-perry) shipped as
   pan-zoom and is UNRENDERABLE — the Perry syllabus crop is a
   wide page (aspect 1.0132, displayed 44%W/77%H); a pan-zoom
@@ -64,8 +68,19 @@ FOCAL = {
     # Purchases section instead, under the $14.33 gold-difference
     # card. Asset KEPT; focal moved to the gold passage.
     "doc-frbny-imports": {"x": 0.50, "y": 0.19},
-    "photo-fdr-fireside": {"x": 0.52, "y": 0.50},
-    "photo-bank-run": {"x": 0.50, "y": 0.45},
+    # photo-fdr-fireside focal y raised at the chart-conversion
+    # stage (2026-12-03, face-overlap gate): at y 0.50 the lower
+    # statement plate (zone lower, y 705–806) covered 20.9% of
+    # FDR's derived face box at frame 0 (area rule). At y 0.57
+    # the face rides ~114 px higher and clears the plate at
+    # every frame (face layer PASS, prototyped on the manifest).
+    "photo-fdr-fireside": {"x": 0.52, "y": 0.57},
+    # photo-bank-run focal y raised at the same stage: at y 0.45
+    # a crowd face derived into the PhotoCard's bottom-right
+    # card plate (eye + 93.9% area at frame 6). At y 0.71 the
+    # face clears the card at every frame (face layer PASS,
+    # prototyped); see also the S6 camera override.
+    "photo-bank-run": {"x": 0.50, "y": 0.71},
     "photo-fdr-morgenthau": {"x": 0.60, "y": 0.40},
     "photo-gold-unload": {"x": 0.234, "y": 0.217},
     "photo-gold-escort": {"x": 0.50, "y": 0.50},
@@ -242,8 +257,23 @@ def build_spec(H):
                     "price of gold changed.", "This")],
         "photo-double-eagle-1908-rev")
     # ---- Question ----
-    S["S6"] = PC("photo-bank-run", "THE BANK RUNS",
-                 "DETROIT · FEBRUARY 1933")
+    # S6 camera override (2026-12-03, face-overlap gate): the
+    # bank-run photo is small (587×477); at the default camera
+    # the carrier magnification is 3.27 × 1.2 = 3.92, so a
+    # floor-sized face is 9.78 px native — below the gate's
+    # 11 px detectability floor, and with any occluder present
+    # the shot can only ever be INCOMPLETE. A pure pan at cover
+    # scale (max magnification 3.27, floor 11.74 px) certifies;
+    # the pan keeps the design's original direction sense
+    # (tx decreasing) and satisfies the photo-motion floor
+    # (path 0.20). Prototyped: face layer PASS.
+    def _s6(s, e):
+        b = PC("photo-bank-run", "THE BANK RUNS",
+               "DETROIT · FEBRUARY 1933")(s, e)
+        b["props"]["camera"] = {"scaleFrom": 1.0, "scaleTo": 1.0,
+                                 "txFrom": 10, "txTo": -10}
+        return b
+    S["S6"] = _s6
     S["S7"] = DP("doc-bulletin-review",
                  "FEDERAL RESERVE BULLETIN · APRIL 1933", move="pan-v")
     S["S8"] = NCF(lambda s, e: nc(
@@ -261,8 +291,16 @@ def build_spec(H):
                   move="push-in")
     S["S12"] = KSW(["E13_016"], "photo-gold-cert-20-rev")
     S["S12b"] = KSW(["E13_017", "E13_018"], "doc-eo6073")
+    # S13 zone lowered at the chart-conversion stage
+    # (2026-12-03, face-overlap gate): at zone center the
+    # three-plate stack (y 367–627) sat exactly on a small
+    # escort member's face (derived 56×80 at {1272, 380}) —
+    # eye covered at frame 0, 100% covered once plate 2
+    # appeared. Zone lower moves the stack to y ~606–906 and
+    # the face clears at every frame (face layer PASS,
+    # prototyped on the manifest).
     S["S13"] = KSW(["E13_019", "E13_020", "E13_021"],
-                   "photo-gold-escort")
+                   "photo-gold-escort", zone="lower")
     S["S14"] = KSG([
         ("E13_022", "A person could keep up to one hundred "
                     "dollars in gold coin and certificates, and "
@@ -298,19 +336,20 @@ def build_spec(H):
                   move="pan-v")
     def _s29(s, e):
         dur = round(e - s, 3)
-        return chart("LineChart", "photo-double-eagle-1908",
+        return chart("AnimatedLineChart", "photo-double-eagle-1908",
                      {"chart": {"points": [
-                         {"label": "1792", "value": 19.39,
-                          "valueText": "$19.39"},
-                         {"label": "1837", "value": 20.67,
-                          "valueText": "$20.67"},
-                         {"label": "1934", "value": 35.00,
-                          "valueText": "$35.00"},
-                         {"label": "1971", "value": 38.00},
-                         {"label": "1973", "value": 42.22,
-                          "valueText": "$42.22"}],
+                         {"x": 1792, "label": "1792", "value": 19.39,
+                          "valueText": "$19.39", "claim": "C50"},
+                         {"x": 1837, "label": "1837", "value": 20.67,
+                          "claim": "C14"},
+                         {"x": 1934, "label": "1934", "value": 35.00,
+                          "valueText": "$35.00", "claim": "C28"},
+                         {"x": 1971, "label": "1971", "value": 38.00,
+                          "claim": "C51"},
+                         {"x": 1973, "label": "1973", "value": 42.22,
+                          "valueText": "$42.22", "claim": "C52"}],
                          "reveal": [0.4, round(dur * 0.7, 3)],
-                         "out": dur}},
+                         "out": dur, "unit": "$"}},
                      "THE PRICE OF GOLD, BY LAW",
                      "COINAGE ACT 1792 · GOLD RESERVE ACT 1934 · "
                      "PUB. L. 92-268 (1972) · PUB. L. 93-110 (1973)",
@@ -374,22 +413,46 @@ def build_spec(H):
         kicker="PROFITTED · THE TREASURY", prefix="$"))
     def _s40(s, e):
         dur = round(e - s, 3)
-        return chart("LineChart", "doc-frbny-reserves",
+        return chart("AnimatedLineChart", "doc-frbny-reserves",
                      {"chart": {"points": [
-                         {"label": "1929", "value": 4284,
-                          "valueText": "$4,284M"},
-                         {"label": "1930", "value": 4593},
-                         {"label": "1931", "value": 4460},
-                         {"label": "1932", "value": 4513},
-                         {"label": "1933", "value": 4323},
-                         {"label": "1934", "value": 8238,
-                          "valueText": "$8,238M"},
-                         {"label": "1935", "value": 10125},
-                         {"label": "1936", "value": 11258},
-                         {"label": "1937", "value": 12760,
-                          "valueText": "$12,760M"}],
+                         {"x": 1929, "label": "1929", "value": 4284,
+                          "valueText": "$4,284M", "claim": "C47"},
+                         {"x": 1930, "label": "1930", "value": 4593,
+                          "claim": "C47"},
+                         {"x": 1931, "label": "1931", "value": 4460,
+                          "claim": "C47"},
+                         {"x": 1932, "label": "1932", "value": 4513,
+                          "claim": "C47"},
+                         {"x": 1933, "label": "1933", "value": 4323,
+                          "claim": "C47"},
+                         {"x": 1934, "label": "1934", "value": 8238,
+                          "valueText": "$8,238M", "claim": "C47",
+                          "breakFromPrevious": {
+                              "kind": "revaluation",
+                              # Note shortened at the chart
+                              # conversion (2026-12-03): the
+                              # golden's full note ("Revalued at
+                              # $35 an ounce — the price changed,
+                              # not the pile") renders clear at
+                              # 1080p but cannot be placed clear
+                              # inside the plot at 540p, where
+                              # label sizes floor at 22px while
+                              # the geometry scales (bisected
+                              # against the 540p manifest:
+                              # "Revalued at $35 an ounce" and
+                              # even "Revalued at $35/oz" fail;
+                              # this 15-char form passes). The
+                              # full caveat travels in cue 059b's
+                              # narration, as designed.
+                              "note": "Revalued to $35"}},
+                         {"x": 1935, "label": "1935", "value": 10125,
+                          "claim": "C47"},
+                         {"x": 1936, "label": "1936", "value": 11258,
+                          "claim": "C47"},
+                         {"x": 1937, "label": "1937", "value": 12760,
+                          "valueText": "$12,760M", "claim": "C47"}],
                          "reveal": [0.4, round(dur * 0.7, 3)],
-                         "out": dur}},
+                         "out": dur, "unit": "$M"}},
                      "THE GOLD STOCK, IN DOLLARS",
                      # Source shortened at the stills stage
                      # (2026-12-02, preflight round): the frozen

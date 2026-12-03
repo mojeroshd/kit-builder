@@ -42,7 +42,17 @@ const BREAK_KEYS = new Set(['kind', 'note']);
 // The frozen scaffold owns the backdrop props (focal / camera)
 // for every chart template; the strict grammar governs the
 // chart DATA keys above, where the override risk lives.
-const PROP_KEYS = new Set(['source', 'title', 'caption', 'chart', 'focal', 'camera']);
+// EPISODE-BRANCH FIX (episode/e13, 2026-12-03, E13 Gate 4):
+// 'band_none' is admitted alongside the declared props. The
+// validator's F4 document-content policy REQUIRES a
+// document-class asset in any non-DocPage template to declare
+// props.band_none, while this strict grammar rejected it — no
+// shotlist could satisfy both for a document-backed chart
+// (E13_45, doc-frbny-reserves). The admission goldens use a
+// photo asset, so the two checks never fired together.
+// band_none is a declaration, not a visual prop; the builder
+// below ignores it. Flagged for the chart re-landing on main.
+const PROP_KEYS = new Set(['source', 'title', 'caption', 'chart', 'focal', 'camera', 'band_none']);
 
 export function createAnimatedLineChartBuilder({ measureText, LimitError, chartLabel }) {
   function fail(shot, msg) {

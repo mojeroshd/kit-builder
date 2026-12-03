@@ -158,8 +158,8 @@ the districts map (S17 MapShot path points), never as boxes.
 - S28 DocPage 046 — doc-frbny-gold-moves (FRBNY Twentieth Annual
   Report, printed p.31: the Jan. 31, 1934 proclamation — 59.06 per
   cent, $35 buying rate — and payment at the old $20.67 rate).
-- S29 LineChart 047 — CHART A over photo-double-eagle-1908,
-  PENDING-CHART-TEMPLATE (see Chart declarations; the cue's "counted
+- S29 AnimatedLineChart 047 — CHART A over photo-double-eagle-1908
+  (converted 2026-12-03, see Chart declarations; the cue's "counted
   at $35" is the series' third point; the backing is the 1908 double
   eagle — the coin whose gold content the series prices).
 - S30 NumberCard 048 — $2,800,000,000 over doc-frbny-goldstock (the
@@ -208,9 +208,9 @@ the districts map (S17 MapShot path points), never as boxes.
   p.341, §10(b): "there is hereby appropriated… the sum of
   $2,000,000,000"; §7's covered-into-the-Treasury clause — the
   revaluation profit's destination — above it on the same page).
-- S42 LineChart 059a — CHART B over doc-frbny-reserves,
-  PENDING-CHART-TEMPLATE (the Bank's own report; its p.11 chart page
-  as texture).
+- S42 AnimatedLineChart 059a — CHART B over doc-frbny-reserves
+  (converted 2026-12-03, see Chart declarations; the Bank's own
+  report; its p.11 chart page as texture).
 - S43 KineticStatement 059b — doc-frbny-statement (the caveat in the
   Bank's own statement of condition: gold certificates $266,839,000.00
   at Dec. 31, 1933 → $1,836,675,210.83 at Dec. 31, 1934 — valuation
@@ -284,7 +284,7 @@ assets, each used exactly once — the builder asserts this).
 | KineticStatement over photos/coins | 19 | 176.6 | 30.2% |
 | NumberCard over documents | 4 | 35.0 | 6.0% |
 | PhotoCard | 2 | 23.0 | 3.9% |
-| LineChart (pending template) | 2 | 20.8 | 3.6% |
+| AnimatedLineChart | 2 | 20.8 | 3.6% |
 | MapShot | 1 | 13.6 | 2.3% |
 | QuoteCard (asset-less) | 1 | 14.7 | 2.5% |
 | PhotoFull | 1 | 2.1 | 0.4% |
@@ -352,27 +352,42 @@ designs should trial DocPage moves at design time — against the
 TOOLCHAIN layout (the still_preflight manifest), not only the
 pilot's vendored copy, which disagreed on S32.
 
-## Chart declarations (PENDING-CHART-TEMPLATE)
+## Chart declarations (CONVERTED to AnimatedLineChart, 2026-12-03)
 
-Both chart beats are declared in the shotlist as template `LineChart`
-with their full data series and `"pending_chart_template": true`. The
-frozen BarChart is BANNED (owner ruling); two-point slopes are
-banned. The animated line-chart template is a separate track; these
-shots must not be rendered until it lands.
+Both chart beats were declared at design time as template `LineChart`
+with `"pending_chart_template": true` and were not rendered while
+pending. The animated line-chart template was then ADMITTED to the
+library and merged into this branch (merge 3cd88b1 of eba7319), and
+on 2026-12-03 both shots were converted to template
+`AnimatedLineChart` in the admitted contract's exact input shape
+(integer-year x, label, value, valueText on first/peak/last, claim
+per point, unit, breakFromPrevious on Chart B's 1934 point). The
+frozen BarChart is BANNED (owner ruling; the E13+ ban is live in
+the validator on this branch); two-point slopes are banned.
+Conversion verified: the shotlist diff against the pre-conversion
+build touches ONLY E13_33 and E13_45, and the frozen validator
+PASSes with the chart shots included. Both shots' stills are
+rendered and verdicts recorded in stills-verdicts.md.
 
-- CHART A (S29, cue 047) — statutory gold price: (1792, $19.39) ·
-  (1837, $20.67) · (Jan 31 1934, $35.00) · (1971, $38.00) ·
-  (1973, $42.22). Flatness is the story: 141 years inside $1.28, then
-  the steps. Dating precision (Gate 1 addendum): $38 agreed Dec. 18,
-  1971, enacted Pub. L. 92-268 effective May 8, 1972; $42.22
-  announced Feb. 12, 1973, enacted Pub. L. 93-110 effective Oct. 18,
-  1973. Callouts on first/peak/last points per the frozen contract.
-- CHART B (S42, cue 059a) — FRBNY year-end gold stock, $M: 1929:
-  4284 · 1930: 4593 · 1931: 4460 · 1932: 4513 · 1933: 4323 · 1934:
-  8238 · 1935: 10125 · 1936: 11258 · 1937: 12760 (claim C47 + Gate 1
-  addendum extension). The caveat travels with the beat (cue 059b,
-  S43): a dollar-value series — the post-1934 points stand at the new
-  $35 valuation and include foreign inflow; they are not ounces.
+- CHART A (S29 → E13_33, cue 047) — statutory gold price: (1792,
+  $19.39, C50) · (1837, $20.67, C14) · (Jan 31 1934, $35.00, C28) ·
+  (1971, $38.00, C51) · (1973, $42.22, C52). Flatness is the story:
+  141 years inside $1.28, then the steps. Dating precision (Gate 1
+  addendum): $38 agreed Dec. 18, 1971, enacted Pub. L. 92-268
+  effective May 8, 1972; $42.22 announced Feb. 12, 1973, enacted
+  Pub. L. 93-110 effective Oct. 18, 1973. Callouts on first/peak/
+  last points per the frozen contract. Title "THE PRICE OF GOLD,
+  BY LAW"; source "COINAGE ACT 1792 · GOLD RESERVE ACT 1934 ·
+  PUB. L. 92-268 (1972) · PUB. L. 93-110 (1973)".
+- CHART B (S42 → E13_45, cue 059a) — FRBNY year-end gold stock, $M:
+  1929: 4284 · 1930: 4593 · 1931: 4460 · 1932: 4513 · 1933: 4323 ·
+  1934: 8238 · 1935: 10125 · 1936: 11258 · 1937: 12760 (all points
+  claim C47 + Gate 1 addendum extension). The 1934 point carries
+  breakFromPrevious {kind: "revaluation"} — that segment draws
+  dashed with its note on screen. The caveat travels with the beat
+  (cue 059b, S43): a dollar-value series — the post-1934 points
+  stand at the new $35 valuation and include foreign inflow; they
+  are not ounces.
   Stills-stage correction (2026-12-02): the chart's props.source
   is what the frozen layout renders as the chart's credit; the
   full declaration first written there (123 chars) measured
@@ -380,6 +395,52 @@ shots must not be rendered until it lands.
   source now reads "FEDERAL RESERVE BANK OF NEW YORK · 1934";
   the full declaration stands in this entry, and the caveat in
   cue 059b's narration, as designed.
+  Conversion correction (2026-12-03): the break note reads
+  "Revalued to $35". The golden's full note ("Revalued at $35 an
+  ounce — the price changed, not the pile") renders clear at
+  1080p but cannot be placed clear inside the plot at 540p,
+  where label sizes floor at 22 px while the geometry scales
+  (bisected against the 540p manifest: the full note and even
+  "Revalued at $35/oz" fail; the 15-char form passes). The full
+  caveat remains in cue 059b's narration, as designed.
+
+## Face-gate fixes at the conversion stage (2026-12-03)
+
+The conversion unblocked the still_preflight face-overlap layer,
+which then ran end to end for the first time. Nine shots flagged;
+the full account is in stills-verdicts.md (addendum) and
+face-adjudications.json. The three design changes:
+
+- S6 / E13_07 (PhotoCard, photo-bank-run): focal y 0.45 → 0.71 and
+  a pure-pan camera override {scale 1.0→1.0, tx +10→−10} — a crowd
+  face sat under the card plate, and the small backing at the
+  default zoom is below the face gate's resolution floor.
+- S9 / E13_10 (photo-fdr-fireside): focal y 0.50 → 0.57 — the
+  lower statement plate covered 20.9% of FDR's face box.
+- S13 / E13_16 (photo-gold-escort): statement zone center →
+  lower — the centre plate stack sat on a small escort member's
+  face (eye at frame 0, fully covered from plate 2).
+
+Four flagged faces are depictions (engraved banknote portraits ×2,
+a halftone portrait printed on the newspaper page, a detector
+false positive on a coin's date numeral) and stand on the recorded
+adjudications in face-adjudications.json. Two cross-check flags
+(E13_31, E13_47) traced to stale pre-renumbering probe stills and
+cleared after a full stills re-render — see the verdicts
+addendum. Final preflight: ALL LAYERS PASS, record written
+(233287235ac634a5…).
+
+Episode-branch toolchain fix (flagged for the chart re-landing on
+main): the admitted validator contradicts itself for a
+document-backed AnimatedLineChart — the F4 document policy
+requires props.band_none on a document-class asset in any
+non-DocPage template, while the chart's strict grammar (validator
+and layout) rejects band_none as undeclared; the admission
+goldens use a photo asset, so the two checks never fired
+together. On episode/e13 only, "band_none" is admitted in the
+AnimatedLineChart prop sets of validate_shotlist.py and
+src/animated-line-chart.mjs (a declaration, not a visual prop;
+the layout ignores it). E13_45 is the exercising shot.
 
 ## D-rules compliance
 
