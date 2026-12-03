@@ -1,0 +1,350 @@
+{
+ "assets": {
+  "photo-morgan": {
+   "file": "photo-morgan.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "J. P. Morgan, photographic portrait, head and shoulders, dated 1901 (Library of Congress item 2002706140).",
+   "narration_line": "That day, Secretary of the Treasury John G. Carlisle signed a contract \u2014 not with a government, but with two banking houses: August Belmont and Company, acting for the Rothschilds of London \u2014 the younger Belmont, not his father \u2014 and J. P. Morgan and Company, acting for J. S. Morgan and Company of London.",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "content_class": "photograph",
+   "license": "No known restrictions",
+   "face": {
+    "x0": 0.2276,
+    "x1": 0.6875,
+    "y0": 0.1742,
+    "y1": 0.5583
+   }
+  },
+  "doc-book-055": {
+   "file": "doc-book-055.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The syndicate's own typed copy of the contract, page 1 (ARC 108, scan 55): 'This Agreement, entered into the eighth day of February, 1895...' \u2014 3,500,000 ounces at $17.80441, and the First condition (at least one-half of the coin from Europe).",
+   "narration_line": "And the gold came in: sixty-five million, one hundred sixteen thousand, two hundred forty-four dollars and sixty-two cents of it, in coin and bullion.",
+   "credit": "Morgan Library \u00b7 ARC 108",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1895-gold-crop": {
+   "file": "doc-ar1895-gold-crop.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Crop of the gold statement table (Annual Report 1895, p. 290), with the table's title: the yearly rows of total gold, gold certificates and net gold in the Treasury, 1879\u20131895.",
+   "narration_line": "Behind those claims stood the reserve: one hundred million dollars in gold that the Treasury had long maintained.",
+   "credit": "U.S. Treasury Annual Report 1895 \u00b7 Public domain",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-treasury-bldg": {
+   "file": "photo-treasury-bldg.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The U.S. Treasury Building, Washington, 1896 \u2014 the left view of an A. S. Campbell stereograph (Library of Congress item 2017647130), cropped from the stereo card at pool build.",
+   "narration_line": "Present a note at the Treasury, and it paid out coin \u2014 by policy, gold \u2014 to keep paper and gold worth exactly the same.",
+   "credit": "Library of Congress \u00b7 No known restrictions",
+   "content_class": "photograph",
+   "license": "No known restrictions"
+  },
+  "doc-plan-board": {
+   "file": "doc-plan-board.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed p. 7 of the revised plan: 'ORGANIZATION' \u2014 \u00a75 local associations, \u00a76 'The country shall be divided at first into 15 districts', and the head 'OFFICERS AND DIRECTORS' with \u00a78 on local boards. (Rendered from the FRASER scan and viewed by the coordinator at pool build.)",
+   "narration_line": "Count the Association's board: forty-five directors.",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-plan-capital": {
+   "file": "doc-plan-capital.png",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First article page of the revised plan (printed p. 5): \u00a71 charters the National Reserve Association as the Government's principal fiscal agent, capital '20 per cent of the capital of the banks eligible for membership (approximately 300 millions)'; \u00a72 membership and the 20 per cent subscription, fifty per cent called in cash.",
+   "narration_line": "Membership had a fixed price: a subscribing bank subscribed exactly twenty per cent of its own capital, about three hundred million dollars across the system, half paid in cash, half callable; the revision also admitted state banks and trust companies, on conditions.",
+   "credit": "Senate Document 784 \u00b7 National Monetary Commission",
+   "content_class": "document",
+   "license": "Public domain",
+   "text_block": {
+    "x0": 0.1453,
+    "y0": 0.1592,
+    "x1": 0.8547,
+    "y1": 0.8741,
+    "lines": 33,
+    "line_pitch": 0.01999,
+    "line_pitch_x": 0.03241,
+    "line_boxes": [
+     [
+      0.1465,
+      0.1592,
+      0.8415,
+      0.1748
+     ],
+     [
+      0.4454,
+      0.181,
+      0.5426,
+      0.1966
+     ],
+     [
+      0.431,
+      0.2188,
+      0.557,
+      0.221
+     ],
+     [
+      0.2971,
+      0.2425,
+      0.6939,
+      0.2529
+     ],
+     [
+      0.1759,
+      0.2706,
+      0.8403,
+      0.2869
+     ],
+     [
+      0.1459,
+      0.2906,
+      0.8409,
+      0.3077
+     ],
+     [
+      0.1465,
+      0.3106,
+      0.8391,
+      0.3269
+     ],
+     [
+      0.1465,
+      0.3302,
+      0.8403,
+      0.3473
+     ],
+     [
+      0.1465,
+      0.351,
+      0.8403,
+      0.3673
+     ],
+     [
+      0.1465,
+      0.3706,
+      0.8391,
+      0.3873
+     ],
+     [
+      0.1459,
+      0.3906,
+      0.8403,
+      0.4076
+     ],
+     [
+      0.1465,
+      0.4113,
+      0.7845,
+      0.4272
+     ],
+     [
+      0.4148,
+      0.4428,
+      0.572,
+      0.4528
+     ],
+     [
+      0.1747,
+      0.4717,
+      0.8403,
+      0.4846
+     ],
+     [
+      0.1453,
+      0.4917,
+      0.8403,
+      0.5083
+     ],
+     [
+      0.1459,
+      0.5117,
+      0.8409,
+      0.5283
+     ],
+     [
+      0.1459,
+      0.532,
+      0.8397,
+      0.5483
+     ],
+     [
+      0.1483,
+      0.5516,
+      0.8403,
+      0.5672
+     ],
+     [
+      0.1453,
+      0.5716,
+      0.8409,
+      0.5864
+     ],
+     [
+      0.1459,
+      0.5916,
+      0.8415,
+      0.6076
+     ],
+     [
+      0.1459,
+      0.6113,
+      0.8409,
+      0.6275
+     ],
+     [
+      0.1459,
+      0.6309,
+      0.8547,
+      0.6472
+     ],
+     [
+      0.1459,
+      0.6509,
+      0.8415,
+      0.6668
+     ],
+     [
+      0.1459,
+      0.6705,
+      0.8415,
+      0.6868
+     ],
+     [
+      0.1459,
+      0.6905,
+      0.8415,
+      0.7068
+     ],
+     [
+      0.1465,
+      0.7108,
+      0.8397,
+      0.7271
+     ],
+     [
+      0.1465,
+      0.7308,
+      0.8421,
+      0.7475
+     ],
+     [
+      0.1459,
+      0.7512,
+      0.8421,
+      0.7668
+     ],
+     [
+      0.1459,
+      0.7712,
+      0.8427,
+      0.7879
+     ],
+     [
+      0.1459,
+      0.7916,
+      0.5186,
+      0.8082
+     ],
+     [
+      0.1747,
+      0.8119,
+      0.8421,
+      0.8282
+     ],
+     [
+      0.1471,
+      0.8319,
+      0.8415,
+      0.846
+     ],
+     [
+      0.488,
+      0.8641,
+      0.4976,
+      0.8741
+     ],
+     [
+      0.0072,
+      0.9582,
+      0.1921,
+      0.97
+     ],
+     [
+      0.0072,
+      0.973,
+      0.2311,
+      0.9848
+     ],
+     [
+      0.0072,
+      0.9878,
+      0.3037,
+      0.9926
+     ]
+    ],
+    "source_sha256": "8befcf3fc599609c3ca2b2ba30f6ba75b9d032d8be6b22912c5d0664c86ddbe3",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "region_edge_ink": [
+     "bottom",
+     "left"
+    ]
+   }
+  },
+  "photo-wilson": {
+   "file": "photo-wilson.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The classic December 1912 Pach Bros. studio portrait of Woodrow Wilson: three-quarter view, pince-nez, dark suit and tie against a dark studio backdrop.",
+   "narration_line": "Woodrow Wilson won, the Democrats took both houses, and the Aldrich Plan was dead.",
+   "credit": "Pach Brothers (1912) \u00b7 Public domain",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.2868,
+    "y0": 0.1453,
+    "x1": 0.6437,
+    "y1": 0.5443
+   }
+  },
+  "doc-fedact-board": {
+   "file": "doc-fedact-board.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed page 260 of the Statutes at Large: under 'FEDERAL RESERVE BOARD', \u00a710 \u2014 the Board 'shall consist of seven members, including the Secretary of the Treasury and the Comptroller of the Currency, who shall be members ex officio, and five members appointed by the President'.",
+   "narration_line": "Above them sat a Federal Reserve Board of seven, five appointed by the President, barred from holding bank stock or bank office.",
+   "credit": "United States Statutes at Large \u00b7 38 Stat. 260",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-gold-escort": {
+   "file": "photo-gold-escort.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "U.S. Mail trucks carrying gold crossing a cobblestone intersection under motorcycle escort, 1941 (Postal Service photograph of the protected gold shipments to the Bullion Depository).",
+   "narration_line": "Its rules were precise. Hoarding meant the withdrawal and withholding of gold from the recognized and customary channels of trade. Industry, professions and art kept what they legitimately used.",
+   "credit": "US Postal Service",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-gold-escort"
+   }
+  }
+ }
+}

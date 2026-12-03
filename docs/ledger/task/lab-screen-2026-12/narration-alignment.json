@@ -1,0 +1,7418 @@
+{
+ "alignment_sha256": "0ac3de92ef7bac918b39d1c0940c5ccef3062aa04e0971b0c45c7397ff3439e3",
+ "asr_sha256": "2e626021ef8a93c9902c2e1209bef2f92f25b8f153a46e8fc19fb811403344ec",
+ "atom_count": 478,
+ "atoms": [
+  {
+   "end": 0.1,
+   "start": 0.0
+  },
+  {
+   "end": 0.22,
+   "start": 0.1
+  },
+  {
+   "end": 0.5,
+   "start": 0.22
+  },
+  {
+   "end": 0.72,
+   "start": 0.5
+  },
+  {
+   "end": 2.56,
+   "start": 0.72
+  },
+  {
+   "end": 2.64,
+   "start": 2.56
+  },
+  {
+   "end": 3.0,
+   "start": 2.64
+  },
+  {
+   "end": 3.28,
+   "start": 3.0
+  },
+  {
+   "end": 3.4,
+   "start": 3.28
+  },
+  {
+   "end": 3.66,
+   "start": 3.4
+  },
+  {
+   "end": 3.98,
+   "start": 3.66
+  },
+  {
+   "end": 4.26,
+   "start": 3.98
+  },
+  {
+   "end": 4.6,
+   "start": 4.26
+  },
+  {
+   "end": 4.94,
+   "start": 4.6
+  },
+  {
+   "end": 5.44,
+   "start": 4.94
+  },
+  {
+   "end": 5.66,
+   "start": 5.44
+  },
+  {
+   "end": 5.78,
+   "start": 5.66
+  },
+  {
+   "end": 5.92,
+   "start": 5.78
+  },
+  {
+   "end": 6.26,
+   "start": 5.92
+  },
+  {
+   "end": 6.86,
+   "start": 6.26
+  },
+  {
+   "end": 7.18,
+   "start": 7.1
+  },
+  {
+   "end": 7.58,
+   "start": 7.18
+  },
+  {
+   "end": 7.86,
+   "start": 7.58
+  },
+  {
+   "end": 8.02,
+   "start": 7.86
+  },
+  {
+   "end": 8.32,
+   "start": 8.02
+  },
+  {
+   "end": 8.62,
+   "start": 8.32
+  },
+  {
+   "end": 8.94,
+   "start": 8.62
+  },
+  {
+   "end": 9.22,
+   "start": 8.94
+  },
+  {
+   "end": 9.42,
+   "start": 9.22
+  },
+  {
+   "end": 10.54,
+   "start": 9.42
+  },
+  {
+   "end": 10.9,
+   "start": 10.54
+  },
+  {
+   "end": 12.4,
+   "start": 10.9
+  },
+  {
+   "end": 12.82,
+   "start": 12.4
+  },
+  {
+   "end": 13.12,
+   "start": 12.82
+  },
+  {
+   "end": 13.48,
+   "start": 13.12
+  },
+  {
+   "end": 13.84,
+   "start": 13.48
+  },
+  {
+   "end": 14.9,
+   "start": 14.74
+  },
+  {
+   "end": 15.0,
+   "start": 14.9
+  },
+  {
+   "end": 15.4,
+   "start": 15.0
+  },
+  {
+   "end": 15.78,
+   "start": 15.4
+  },
+  {
+   "end": 15.92,
+   "start": 15.78
+  },
+  {
+   "end": 16.0,
+   "start": 15.92
+  },
+  {
+   "end": 16.46,
+   "start": 16.0
+  },
+  {
+   "end": 17.72,
+   "start": 16.46
+  },
+  {
+   "end": 18.04,
+   "start": 17.72
+  },
+  {
+   "end": 18.66,
+   "start": 18.04
+  },
+  {
+   "end": 19.06,
+   "start": 18.66
+  },
+  {
+   "end": 20.4,
+   "start": 20.14
+  },
+  {
+   "end": 20.66,
+   "start": 20.4
+  },
+  {
+   "end": 21.88,
+   "start": 20.66
+  },
+  {
+   "end": 21.92,
+   "start": 21.88
+  },
+  {
+   "end": 22.18,
+   "start": 21.92
+  },
+  {
+   "end": 22.42,
+   "start": 22.18
+  },
+  {
+   "end": 22.72,
+   "start": 22.42
+  },
+  {
+   "end": 22.98,
+   "start": 22.72
+  },
+  {
+   "end": 23.16,
+   "start": 22.98
+  },
+  {
+   "end": 23.28,
+   "start": 23.16
+  },
+  {
+   "end": 24.08,
+   "start": 23.28
+  },
+  {
+   "end": 24.16,
+   "start": 24.0
+  },
+  {
+   "end": 24.58,
+   "start": 24.16
+  },
+  {
+   "end": 24.76,
+   "start": 24.58
+  },
+  {
+   "end": 24.96,
+   "start": 24.76
+  },
+  {
+   "end": 26.28,
+   "start": 24.96
+  },
+  {
+   "end": 27.08,
+   "start": 26.28
+  },
+  {
+   "end": 28.62,
+   "start": 27.48
+  },
+  {
+   "end": 28.86,
+   "start": 28.62
+  },
+  {
+   "end": 29.5,
+   "start": 28.86
+  },
+  {
+   "end": 29.76,
+   "start": 29.5
+  },
+  {
+   "end": 30.04,
+   "start": 29.76
+  },
+  {
+   "end": 30.28,
+   "start": 30.04
+  },
+  {
+   "end": 30.66,
+   "start": 30.28
+  },
+  {
+   "end": 31.78,
+   "start": 31.62
+  },
+  {
+   "end": 32.02,
+   "start": 31.78
+  },
+  {
+   "end": 32.48,
+   "start": 32.02
+  },
+  {
+   "end": 32.78,
+   "start": 32.48
+  },
+  {
+   "end": 33.68,
+   "start": 32.78
+  },
+  {
+   "end": 33.78,
+   "start": 33.68
+  },
+  {
+   "end": 34.18,
+   "start": 33.78
+  },
+  {
+   "end": 34.46,
+   "start": 34.18
+  },
+  {
+   "end": 34.82,
+   "start": 34.46
+  },
+  {
+   "end": 35.74,
+   "start": 34.82
+  },
+  {
+   "end": 35.84,
+   "start": 35.72
+  },
+  {
+   "end": 37.42,
+   "start": 35.84
+  },
+  {
+   "end": 37.98,
+   "start": 37.42
+  },
+  {
+   "end": 38.58,
+   "start": 37.98
+  },
+  {
+   "end": 38.9,
+   "start": 38.58
+  },
+  {
+   "end": 40.0,
+   "start": 39.84
+  },
+  {
+   "end": 40.14,
+   "start": 40.0
+  },
+  {
+   "end": 40.3,
+   "start": 40.14
+  },
+  {
+   "end": 40.64,
+   "start": 40.3
+  },
+  {
+   "end": 41.12,
+   "start": 40.64
+  },
+  {
+   "end": 41.24,
+   "start": 41.12
+  },
+  {
+   "end": 41.48,
+   "start": 41.24
+  },
+  {
+   "end": 41.74,
+   "start": 41.48
+  },
+  {
+   "end": 41.96,
+   "start": 41.74
+  },
+  {
+   "end": 42.12,
+   "start": 41.96
+  },
+  {
+   "end": 43.36,
+   "start": 42.12
+  },
+  {
+   "end": 44.34,
+   "start": 43.36
+  },
+  {
+   "end": 45.6,
+   "start": 45.34
+  },
+  {
+   "end": 45.76,
+   "start": 45.6
+  },
+  {
+   "end": 46.06,
+   "start": 45.76
+  },
+  {
+   "end": 46.48,
+   "start": 46.06
+  },
+  {
+   "end": 46.8,
+   "start": 46.48
+  },
+  {
+   "end": 47.02,
+   "start": 46.8
+  },
+  {
+   "end": 47.3,
+   "start": 47.02
+  },
+  {
+   "end": 47.4,
+   "start": 47.3
+  },
+  {
+   "end": 47.52,
+   "start": 47.4
+  },
+  {
+   "end": 47.86,
+   "start": 47.52
+  },
+  {
+   "end": 48.12,
+   "start": 47.86
+  },
+  {
+   "end": 48.74,
+   "start": 48.12
+  },
+  {
+   "end": 49.04,
+   "start": 48.82
+  },
+  {
+   "end": 49.34,
+   "start": 49.04
+  },
+  {
+   "end": 49.5,
+   "start": 49.34
+  },
+  {
+   "end": 50.34,
+   "start": 49.5
+  },
+  {
+   "end": 51.34,
+   "start": 50.34
+  },
+  {
+   "end": 51.92,
+   "start": 51.74
+  },
+  {
+   "end": 52.14,
+   "start": 51.92
+  },
+  {
+   "end": 52.28,
+   "start": 52.14
+  },
+  {
+   "end": 52.4,
+   "start": 52.28
+  },
+  {
+   "end": 52.76,
+   "start": 52.4
+  },
+  {
+   "end": 52.96,
+   "start": 52.76
+  },
+  {
+   "end": 53.18,
+   "start": 52.96
+  },
+  {
+   "end": 53.48,
+   "start": 53.18
+  },
+  {
+   "end": 53.92,
+   "start": 53.48
+  },
+  {
+   "end": 54.14,
+   "start": 53.92
+  },
+  {
+   "end": 54.3,
+   "start": 54.14
+  },
+  {
+   "end": 54.4,
+   "start": 54.3
+  },
+  {
+   "end": 54.66,
+   "start": 54.4
+  },
+  {
+   "end": 54.88,
+   "start": 54.66
+  },
+  {
+   "end": 55.3,
+   "start": 54.88
+  },
+  {
+   "end": 56.12,
+   "start": 55.3
+  },
+  {
+   "end": 56.44,
+   "start": 56.28
+  },
+  {
+   "end": 56.78,
+   "start": 56.44
+  },
+  {
+   "end": 57.2,
+   "start": 56.78
+  },
+  {
+   "end": 57.6,
+   "start": 57.2
+  },
+  {
+   "end": 57.74,
+   "start": 57.6
+  },
+  {
+   "end": 57.92,
+   "start": 57.74
+  },
+  {
+   "end": 58.7,
+   "start": 57.92
+  },
+  {
+   "end": 59.12,
+   "start": 58.96
+  },
+  {
+   "end": 59.28,
+   "start": 59.12
+  },
+  {
+   "end": 59.76,
+   "start": 59.28
+  },
+  {
+   "end": 60.04,
+   "start": 59.76
+  },
+  {
+   "end": 60.16,
+   "start": 60.04
+  },
+  {
+   "end": 60.34,
+   "start": 60.16
+  },
+  {
+   "end": 62.6,
+   "start": 60.34
+  },
+  {
+   "end": 62.86,
+   "start": 62.6
+  },
+  {
+   "end": 63.08,
+   "start": 62.86
+  },
+  {
+   "end": 63.44,
+   "start": 63.08
+  },
+  {
+   "end": 64.5,
+   "start": 64.38
+  },
+  {
+   "end": 65.18,
+   "start": 64.5
+  },
+  {
+   "end": 65.24,
+   "start": 65.18
+  },
+  {
+   "end": 65.38,
+   "start": 65.24
+  },
+  {
+   "end": 65.64,
+   "start": 65.38
+  },
+  {
+   "end": 67.42,
+   "start": 65.64
+  },
+  {
+   "end": 67.78,
+   "start": 67.42
+  },
+  {
+   "end": 68.08,
+   "start": 67.78
+  },
+  {
+   "end": 68.84,
+   "start": 68.08
+  },
+  {
+   "end": 69.46,
+   "start": 69.3
+  },
+  {
+   "end": 69.9,
+   "start": 69.46
+  },
+  {
+   "end": 70.24,
+   "start": 69.9
+  },
+  {
+   "end": 70.4,
+   "start": 70.24
+  },
+  {
+   "end": 70.62,
+   "start": 70.4
+  },
+  {
+   "end": 71.48,
+   "start": 70.62
+  },
+  {
+   "end": 71.84,
+   "start": 71.7
+  },
+  {
+   "end": 72.1,
+   "start": 71.84
+  },
+  {
+   "end": 72.4,
+   "start": 72.1
+  },
+  {
+   "end": 72.58,
+   "start": 72.4
+  },
+  {
+   "end": 72.7,
+   "start": 72.58
+  },
+  {
+   "end": 72.96,
+   "start": 72.7
+  },
+  {
+   "end": 73.1,
+   "start": 72.96
+  },
+  {
+   "end": 73.84,
+   "start": 73.1
+  },
+  {
+   "end": 74.24,
+   "start": 73.84
+  },
+  {
+   "end": 75.3,
+   "start": 74.24
+  },
+  {
+   "end": 75.66,
+   "start": 75.6
+  },
+  {
+   "end": 76.04,
+   "start": 75.66
+  },
+  {
+   "end": 76.3,
+   "start": 76.04
+  },
+  {
+   "end": 76.54,
+   "start": 76.3
+  },
+  {
+   "end": 76.66,
+   "start": 76.54
+  },
+  {
+   "end": 76.98,
+   "start": 76.66
+  },
+  {
+   "end": 77.32,
+   "start": 76.98
+  },
+  {
+   "end": 77.76,
+   "start": 77.32
+  },
+  {
+   "end": 78.6,
+   "start": 77.76
+  },
+  {
+   "end": 79.28,
+   "start": 78.6
+  },
+  {
+   "end": 79.42,
+   "start": 79.28
+  },
+  {
+   "end": 79.74,
+   "start": 79.42
+  },
+  {
+   "end": 80.0,
+   "start": 79.74
+  },
+  {
+   "end": 80.36,
+   "start": 80.0
+  },
+  {
+   "end": 80.62,
+   "start": 80.36
+  },
+  {
+   "end": 81.5,
+   "start": 80.62
+  },
+  {
+   "end": 81.94,
+   "start": 81.74
+  },
+  {
+   "end": 82.28,
+   "start": 81.94
+  },
+  {
+   "end": 82.64,
+   "start": 82.28
+  },
+  {
+   "end": 82.88,
+   "start": 82.64
+  },
+  {
+   "end": 83.16,
+   "start": 82.88
+  },
+  {
+   "end": 83.46,
+   "start": 83.16
+  },
+  {
+   "end": 83.92,
+   "start": 83.46
+  },
+  {
+   "end": 84.06,
+   "start": 83.92
+  },
+  {
+   "end": 84.52,
+   "start": 84.06
+  },
+  {
+   "end": 85.18,
+   "start": 84.52
+  },
+  {
+   "end": 85.3,
+   "start": 85.18
+  },
+  {
+   "end": 85.7,
+   "start": 85.3
+  },
+  {
+   "end": 85.96,
+   "start": 85.7
+  },
+  {
+   "end": 86.66,
+   "start": 85.82
+  },
+  {
+   "end": 86.24,
+   "start": 85.96
+  },
+  {
+   "end": 86.8,
+   "start": 86.66
+  },
+  {
+   "end": 87.56,
+   "start": 86.8
+  },
+  {
+   "end": 87.72,
+   "start": 87.56
+  },
+  {
+   "end": 87.88,
+   "start": 87.72
+  },
+  {
+   "end": 88.02,
+   "start": 87.88
+  },
+  {
+   "end": 88.16,
+   "start": 88.02
+  },
+  {
+   "end": 88.64,
+   "start": 88.16
+  },
+  {
+   "end": 89.96,
+   "start": 88.64
+  },
+  {
+   "end": 90.26,
+   "start": 89.96
+  },
+  {
+   "end": 90.56,
+   "start": 90.26
+  },
+  {
+   "end": 91.3,
+   "start": 90.56
+  },
+  {
+   "end": 91.4,
+   "start": 91.3
+  },
+  {
+   "end": 91.54,
+   "start": 91.4
+  },
+  {
+   "end": 91.88,
+   "start": 91.54
+  },
+  {
+   "end": 92.0,
+   "start": 91.88
+  },
+  {
+   "end": 92.42,
+   "start": 92.0
+  },
+  {
+   "end": 92.86,
+   "start": 92.46
+  },
+  {
+   "end": 93.0,
+   "start": 92.86
+  },
+  {
+   "end": 93.24,
+   "start": 93.0
+  },
+  {
+   "end": 93.35999,
+   "start": 93.21999
+  },
+  {
+   "end": 93.759995,
+   "start": 93.35999
+  },
+  {
+   "end": 95.17999,
+   "start": 93.53999
+  },
+  {
+   "end": 94.02,
+   "start": 93.759995
+  },
+  {
+   "end": 95.34,
+   "start": 95.17999
+  },
+  {
+   "end": 95.619995,
+   "start": 95.34
+  },
+  {
+   "end": 95.799995,
+   "start": 95.619995
+  },
+  {
+   "end": 96.399994,
+   "start": 95.799995
+  },
+  {
+   "end": 97.479996,
+   "start": 96.399994
+  },
+  {
+   "end": 97.7,
+   "start": 97.479996
+  },
+  {
+   "end": 97.96,
+   "start": 97.7
+  },
+  {
+   "end": 98.119995,
+   "start": 97.96
+  },
+  {
+   "end": 98.2,
+   "start": 98.119995
+  },
+  {
+   "end": 98.479996,
+   "start": 98.2
+  },
+  {
+   "end": 99.619995,
+   "start": 98.479996
+  },
+  {
+   "end": 99.92,
+   "start": 99.619995
+  },
+  {
+   "end": 100.119995,
+   "start": 99.92
+  },
+  {
+   "end": 100.42,
+   "start": 100.119995
+  },
+  {
+   "end": 100.6,
+   "start": 100.42
+  },
+  {
+   "end": 100.84,
+   "start": 100.53999
+  },
+  {
+   "end": 100.96,
+   "start": 100.84
+  },
+  {
+   "end": 101.979996,
+   "start": 100.96
+  },
+  {
+   "end": 102.34,
+   "start": 101.979996
+  },
+  {
+   "end": 102.619995,
+   "start": 102.34
+  },
+  {
+   "end": 102.92,
+   "start": 102.619995
+  },
+  {
+   "end": 103.1,
+   "start": 102.92
+  },
+  {
+   "end": 103.24,
+   "start": 103.1
+  },
+  {
+   "end": 103.579994,
+   "start": 103.24
+  },
+  {
+   "end": 103.7,
+   "start": 103.579994
+  },
+  {
+   "end": 103.899994,
+   "start": 103.7
+  },
+  {
+   "end": 104.28,
+   "start": 103.899994
+  },
+  {
+   "end": 104.6,
+   "start": 104.28
+  },
+  {
+   "end": 105.2,
+   "start": 104.6
+  },
+  {
+   "end": 105.53999,
+   "start": 105.2
+  },
+  {
+   "end": 105.799995,
+   "start": 105.53999
+  },
+  {
+   "end": 106.38,
+   "start": 105.799995
+  },
+  {
+   "end": 106.579994,
+   "start": 105.88
+  },
+  {
+   "end": 106.939995,
+   "start": 106.579994
+  },
+  {
+   "end": 107.1,
+   "start": 106.939995
+  },
+  {
+   "end": 108.21999,
+   "start": 107.1
+  },
+  {
+   "end": 108.52,
+   "start": 108.21999
+  },
+  {
+   "end": 108.619995,
+   "start": 108.52
+  },
+  {
+   "end": 108.7,
+   "start": 108.619995
+  },
+  {
+   "end": 108.84,
+   "start": 108.7
+  },
+  {
+   "end": 109.46,
+   "start": 108.84
+  },
+  {
+   "end": 109.619995,
+   "start": 109.46
+  },
+  {
+   "end": 109.86,
+   "start": 109.619995
+  },
+  {
+   "end": 110.17999,
+   "start": 109.86
+  },
+  {
+   "end": 110.74,
+   "start": 110.17999
+  },
+  {
+   "end": 111.06,
+   "start": 110.74
+  },
+  {
+   "end": 111.159996,
+   "start": 111.06
+  },
+  {
+   "end": 112.17999,
+   "start": 111.159996
+  },
+  {
+   "end": 112.52,
+   "start": 112.17999
+  },
+  {
+   "end": 112.759995,
+   "start": 112.52
+  },
+  {
+   "end": 112.939995,
+   "start": 112.759995
+  },
+  {
+   "end": 113.38,
+   "start": 112.939995
+  },
+  {
+   "end": 113.71999,
+   "start": 113.439995
+  },
+  {
+   "end": 113.86,
+   "start": 113.71999
+  },
+  {
+   "end": 113.979996,
+   "start": 113.86
+  },
+  {
+   "end": 114.31999,
+   "start": 113.979996
+  },
+  {
+   "end": 114.6,
+   "start": 114.31999
+  },
+  {
+   "end": 115.36,
+   "start": 114.6
+  },
+  {
+   "end": 115.46,
+   "start": 115.36
+  },
+  {
+   "end": 115.899994,
+   "start": 115.46
+  },
+  {
+   "end": 116.56,
+   "start": 115.899994
+  },
+  {
+   "end": 116.74,
+   "start": 116.56
+  },
+  {
+   "end": 116.86,
+   "start": 116.74
+  },
+  {
+   "end": 116.979996,
+   "start": 116.86
+  },
+  {
+   "end": 117.939995,
+   "start": 116.979996
+  },
+  {
+   "end": 118.1,
+   "start": 117.939995
+  },
+  {
+   "end": 118.53999,
+   "start": 118.1
+  },
+  {
+   "end": 118.71999,
+   "start": 118.53999
+  },
+  {
+   "end": 119.06,
+   "start": 118.71999
+  },
+  {
+   "end": 119.52,
+   "start": 119.06
+  },
+  {
+   "end": 120.78,
+   "start": 120.159996
+  },
+  {
+   "end": 120.979996,
+   "start": 120.78
+  },
+  {
+   "end": 121.45999,
+   "start": 120.979996
+  },
+  {
+   "end": 121.619995,
+   "start": 121.45999
+  },
+  {
+   "end": 122.619995,
+   "start": 121.619995
+  },
+  {
+   "end": 122.78,
+   "start": 122.619995
+  },
+  {
+   "end": 122.95999,
+   "start": 122.78
+  },
+  {
+   "end": 123.14,
+   "start": 122.95999
+  },
+  {
+   "end": 123.28,
+   "start": 123.14
+  },
+  {
+   "end": 123.42,
+   "start": 123.28
+  },
+  {
+   "end": 123.979996,
+   "start": 123.42
+  },
+  {
+   "end": 124.08,
+   "start": 123.979996
+  },
+  {
+   "end": 124.22,
+   "start": 124.08
+  },
+  {
+   "end": 124.45999,
+   "start": 124.22
+  },
+  {
+   "end": 124.74,
+   "start": 124.45999
+  },
+  {
+   "end": 125.22,
+   "start": 124.74
+  },
+  {
+   "end": 125.86,
+   "start": 125.7
+  },
+  {
+   "end": 126.2,
+   "start": 125.86
+  },
+  {
+   "end": 126.399994,
+   "start": 126.2
+  },
+  {
+   "end": 126.58,
+   "start": 126.399994
+  },
+  {
+   "end": 126.81999,
+   "start": 126.58
+  },
+  {
+   "end": 127.72,
+   "start": 126.81999
+  },
+  {
+   "end": 127.899994,
+   "start": 127.72
+  },
+  {
+   "end": 128.14,
+   "start": 127.899994
+  },
+  {
+   "end": 128.54,
+   "start": 128.14
+  },
+  {
+   "end": 128.84,
+   "start": 128.54
+  },
+  {
+   "end": 128.98,
+   "start": 128.84
+  },
+  {
+   "end": 129.66,
+   "start": 128.98
+  },
+  {
+   "end": 130.22,
+   "start": 129.66
+  },
+  {
+   "end": 130.36,
+   "start": 130.22
+  },
+  {
+   "end": 130.81999,
+   "start": 130.36
+  },
+  {
+   "end": 131.14,
+   "start": 130.81999
+  },
+  {
+   "end": 132.34,
+   "start": 131.01999
+  },
+  {
+   "end": 131.36,
+   "start": 131.14
+  },
+  {
+   "end": 131.48,
+   "start": 131.36
+  },
+  {
+   "end": 132.48,
+   "start": 132.34
+  },
+  {
+   "end": 132.76,
+   "start": 132.48
+  },
+  {
+   "end": 132.95999,
+   "start": 132.76
+  },
+  {
+   "end": 133.09999,
+   "start": 132.95999
+  },
+  {
+   "end": 133.34,
+   "start": 133.09999
+  },
+  {
+   "end": 133.58,
+   "start": 133.34
+  },
+  {
+   "end": 133.84,
+   "start": 133.58
+  },
+  {
+   "end": 134.01999,
+   "start": 133.84
+  },
+  {
+   "end": 134.64,
+   "start": 134.01999
+  },
+  {
+   "end": 134.92,
+   "start": 134.64
+  },
+  {
+   "end": 135.42,
+   "start": 134.92
+  },
+  {
+   "end": 136.01999,
+   "start": 135.42
+  },
+  {
+   "end": 136.48,
+   "start": 136.01999
+  },
+  {
+   "end": 136.62,
+   "start": 136.48
+  },
+  {
+   "end": 136.79999,
+   "start": 136.62
+  },
+  {
+   "end": 136.92,
+   "start": 136.79999
+  },
+  {
+   "end": 137.22,
+   "start": 136.92
+  },
+  {
+   "end": 137.64,
+   "start": 137.26
+  },
+  {
+   "end": 137.79999,
+   "start": 137.64
+  },
+  {
+   "end": 138.44,
+   "start": 137.79999
+  },
+  {
+   "end": 138.76,
+   "start": 138.44
+  },
+  {
+   "end": 139.14,
+   "start": 138.76
+  },
+  {
+   "end": 139.92,
+   "start": 139.14
+  },
+  {
+   "end": 140.06,
+   "start": 139.92
+  },
+  {
+   "end": 140.58,
+   "start": 140.06
+  },
+  {
+   "end": 141.0,
+   "start": 140.58
+  },
+  {
+   "end": 141.22,
+   "start": 141.0
+  },
+  {
+   "end": 141.45999,
+   "start": 141.22
+  },
+  {
+   "end": 141.81999,
+   "start": 141.45999
+  },
+  {
+   "end": 141.98,
+   "start": 141.81999
+  },
+  {
+   "end": 142.48,
+   "start": 141.98
+  },
+  {
+   "end": 142.68,
+   "start": 142.48
+  },
+  {
+   "end": 142.98,
+   "start": 142.68
+  },
+  {
+   "end": 143.58,
+   "start": 142.98
+  },
+  {
+   "end": 143.7,
+   "start": 143.58
+  },
+  {
+   "end": 143.94,
+   "start": 143.7
+  },
+  {
+   "end": 144.18,
+   "start": 143.94
+  },
+  {
+   "end": 144.4,
+   "start": 144.01999
+  },
+  {
+   "end": 144.84,
+   "start": 144.4
+  },
+  {
+   "end": 145.2,
+   "start": 144.84
+  },
+  {
+   "end": 145.38,
+   "start": 145.2
+  },
+  {
+   "end": 146.14,
+   "start": 145.38
+  },
+  {
+   "end": 146.5,
+   "start": 146.14
+  },
+  {
+   "end": 147.4,
+   "start": 146.5
+  },
+  {
+   "end": 147.88,
+   "start": 147.4
+  },
+  {
+   "end": 148.01999,
+   "start": 147.88
+  },
+  {
+   "end": 148.44,
+   "start": 148.01999
+  },
+  {
+   "end": 149.0,
+   "start": 148.44
+  },
+  {
+   "end": 149.26,
+   "start": 149.0
+  },
+  {
+   "end": 149.4,
+   "start": 149.26
+  },
+  {
+   "end": 149.73999,
+   "start": 149.4
+  },
+  {
+   "end": 150.58,
+   "start": 149.73999
+  },
+  {
+   "end": 150.66,
+   "start": 150.58
+  },
+  {
+   "end": 150.84,
+   "start": 150.66
+  },
+  {
+   "end": 151.08,
+   "start": 150.84
+  },
+  {
+   "end": 152.29999,
+   "start": 151.06
+  },
+  {
+   "end": 151.48,
+   "start": 151.08
+  },
+  {
+   "end": 152.45999,
+   "start": 152.29999
+  },
+  {
+   "end": 152.62,
+   "start": 152.45999
+  },
+  {
+   "end": 152.78,
+   "start": 152.62
+  },
+  {
+   "end": 153.35999,
+   "start": 152.78
+  },
+  {
+   "end": 153.95999,
+   "start": 153.35999
+  },
+  {
+   "end": 154.26,
+   "start": 153.95999
+  },
+  {
+   "end": 154.56,
+   "start": 154.26
+  },
+  {
+   "end": 154.72,
+   "start": 154.56
+  },
+  {
+   "end": 154.85999,
+   "start": 154.72
+  },
+  {
+   "end": 155.23999,
+   "start": 154.85999
+  },
+  {
+   "end": 155.54,
+   "start": 155.23999
+  },
+  {
+   "end": 155.95999,
+   "start": 155.54
+  },
+  {
+   "end": 156.29999,
+   "start": 155.95999
+  },
+  {
+   "end": 156.44,
+   "start": 156.29999
+  },
+  {
+   "end": 156.57999,
+   "start": 156.44
+  },
+  {
+   "end": 156.72,
+   "start": 156.57999
+  },
+  {
+   "end": 156.82,
+   "start": 156.72
+  },
+  {
+   "end": 157.01999,
+   "start": 156.82
+  },
+  {
+   "end": 157.23999,
+   "start": 157.01999
+  },
+  {
+   "end": 157.92,
+   "start": 157.07999
+  },
+  {
+   "end": 158.48,
+   "start": 157.92
+  },
+  {
+   "end": 158.76,
+   "start": 158.48
+  },
+  {
+   "end": 159.04,
+   "start": 158.76
+  },
+  {
+   "end": 159.18,
+   "start": 159.04
+  },
+  {
+   "end": 159.32,
+   "start": 159.18
+  },
+  {
+   "end": 159.51999,
+   "start": 159.32
+  },
+  {
+   "end": 160.23999,
+   "start": 159.51999
+  },
+  {
+   "end": 160.44,
+   "start": 160.23999
+  },
+  {
+   "end": 160.78,
+   "start": 160.44
+  },
+  {
+   "end": 161.48,
+   "start": 160.78
+  },
+  {
+   "end": 161.73999,
+   "start": 161.48
+  },
+  {
+   "end": 162.26,
+   "start": 161.73999
+  },
+  {
+   "end": 163.07999,
+   "start": 162.26
+  },
+  {
+   "end": 163.18,
+   "start": 163.07999
+  },
+  {
+   "end": 163.35999,
+   "start": 163.18
+  },
+  {
+   "end": 163.66,
+   "start": 163.35999
+  },
+  {
+   "end": 164.0,
+   "start": 163.73999
+  },
+  {
+   "end": 164.38,
+   "start": 164.0
+  },
+  {
+   "end": 164.62,
+   "start": 164.38
+  },
+  {
+   "end": 164.72,
+   "start": 164.62
+  },
+  {
+   "end": 165.44,
+   "start": 164.72
+  },
+  {
+   "end": 165.72,
+   "start": 165.44
+  },
+  {
+   "end": 165.79999,
+   "start": 165.72
+  },
+  {
+   "end": 165.9,
+   "start": 165.79999
+  },
+  {
+   "end": 166.07999,
+   "start": 165.9
+  },
+  {
+   "end": 166.29999,
+   "start": 166.07999
+  },
+  {
+   "end": 166.54,
+   "start": 166.29999
+  },
+  {
+   "end": 166.66,
+   "start": 166.54
+  },
+  {
+   "end": 167.95999,
+   "start": 166.66
+  },
+  {
+   "end": 168.01999,
+   "start": 167.95999
+  },
+  {
+   "end": 168.26,
+   "start": 168.01999
+  },
+  {
+   "end": 168.64,
+   "start": 168.26
+  },
+  {
+   "end": 168.79999,
+   "start": 168.64
+  },
+  {
+   "end": 169.16,
+   "start": 168.79999
+  },
+  {
+   "end": 169.66,
+   "start": 168.92
+  },
+  {
+   "end": 169.82,
+   "start": 169.66
+  },
+  {
+   "end": 169.98,
+   "start": 169.82
+  },
+  {
+   "end": 170.29999,
+   "start": 169.98
+  },
+  {
+   "end": 170.73999,
+   "start": 170.29999
+  },
+  {
+   "end": 174.35999,
+   "start": 170.73999
+  },
+  {
+   "end": 174.7,
+   "start": 174.35999
+  },
+  {
+   "end": 175.04,
+   "start": 174.7
+  },
+  {
+   "end": 175.22,
+   "start": 175.04
+  },
+  {
+   "end": 175.38,
+   "start": 175.22
+  },
+  {
+   "end": 176.14,
+   "start": 175.34
+  },
+  {
+   "end": 175.51999,
+   "start": 175.38
+  },
+  {
+   "end": 177.06,
+   "start": 176.14
+  },
+  {
+   "end": 177.16,
+   "start": 177.06
+  },
+  {
+   "end": 177.29999,
+   "start": 177.16
+  },
+  {
+   "end": 177.94,
+   "start": 177.29999
+  },
+  {
+   "end": 178.07999,
+   "start": 177.94
+  },
+  {
+   "end": 179.7,
+   "start": 178.07999
+  },
+  {
+   "end": 179.73999,
+   "start": 179.7
+  },
+  {
+   "end": 179.85999,
+   "start": 179.73999
+  },
+  {
+   "end": 180.01999,
+   "start": 179.85999
+  },
+  {
+   "end": 180.42,
+   "start": 180.01999
+  },
+  {
+   "end": 180.7,
+   "start": 180.42
+  },
+  {
+   "end": 181.01999,
+   "start": 180.7
+  },
+  {
+   "end": 182.1,
+   "start": 181.94
+  },
+  {
+   "end": 182.45999,
+   "start": 182.1
+  },
+  {
+   "end": 182.62,
+   "start": 182.45999
+  },
+  {
+   "end": 183.34,
+   "start": 182.62
+  },
+  {
+   "end": 183.68,
+   "start": 183.34
+  },
+  {
+   "end": 183.82,
+   "start": 183.68
+  },
+  {
+   "end": 184.7,
+   "start": 183.82
+  },
+  {
+   "end": 184.85999,
+   "start": 184.7
+  },
+  {
+   "end": 185.06,
+   "start": 184.85999
+  },
+  {
+   "end": 185.79999,
+   "start": 185.06
+  },
+  {
+   "end": 186.04,
+   "start": 185.79999
+  }
+ ],
+ "narration_sha256": "796c69815ade59429609e557b38cff7909d4fd74231c0f6052e7e913772a5d70",
+ "schema": "narration-alignment/1",
+ "token_count": 544,
+ "tokens": [
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "the",
+   "words": [
+    "#",
+    "The"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "rescue",
+   "words": [
+    "Rescue,"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "numbers",
+   "words": [
+    "Numbers",
+    "—"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "lab"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "screening",
+   "words": [
+    "screening"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "narration",
+   "words": [
+    "narration"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "locked",
+   "words": [
+    "Locked"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "lab"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "design",
+   "words": [
+    "design"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "runtime",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "plan",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<2026>",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<12>",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<3>",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "design",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "md",
+   "words": [
+    "(runtime/lab-plan-2026-12-03/design.md"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<1>",
+   "words": [
+    "§1),"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<2026>",
+   "words": [
+    "2026-12-03."
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<12>",
+   "words": [
+    "2026-12-03."
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<3>",
+   "words": [
+    "2026-12-03."
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<533>",
+   "words": [
+    "533"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "spoken",
+   "words": [
+    "spoken"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "words",
+   "words": [
+    "words"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<9>",
+   "words": [
+    "nine"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "paragraphs",
+   "words": [
+    "paragraphs,"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<1>",
+   "words": [
+    "one"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "per",
+   "words": [
+    "per"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "lab"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "shot",
+   "words": [
+    "shot"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "LAB_01–LAB_09;"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<1>",
+   "words": [
+    "LAB_01–LAB_09;"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "LAB_01–LAB_09;"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<9>",
+   "words": [
+    "LAB_01–LAB_09;"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "lab",
+   "words": [
+    "LAB_10"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "num<10>",
+   "words": [
+    "LAB_10"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "endcard",
+   "words": [
+    "(EndCard)"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "is",
+   "words": [
+    "is"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "silent",
+   "words": [
+    "silent."
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "no",
+   "words": [
+    "No"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "verbatim",
+   "words": [
+    "verbatim"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "quotation",
+   "words": [
+    "quotation"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "appears",
+   "words": [
+    "appears"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "anywhere",
+   "words": [
+    "anywhere;"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "quotes",
+   "words": [
+    "quotes"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "plan",
+   "words": [
+    "plan"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "is",
+   "words": [
+    "is"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "empty",
+   "words": [
+    "empty"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "design",
+   "words": [
+    "design."
+   ]
+  },
+  {
+   "atom_first": 0,
+   "atom_last": 0,
+   "end": 0.1,
+   "onset": 0.0,
+   "token": "in",
+   "words": [
+    "In"
+   ]
+  },
+  {
+   "atom_first": 1,
+   "atom_last": 1,
+   "end": 0.22,
+   "onset": 0.1,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 2,
+   "atom_last": 2,
+   "end": 0.5,
+   "onset": 0.22,
+   "token": "winter",
+   "words": [
+    "winter"
+   ]
+  },
+  {
+   "atom_first": 3,
+   "atom_last": 3,
+   "end": 0.72,
+   "onset": 0.5,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 4,
+   "atom_last": 4,
+   "end": 2.56,
+   "onset": 0.72,
+   "token": "num<1895>",
+   "words": [
+    "eighteen",
+    "ninety-five,"
+   ]
+  },
+  {
+   "atom_first": 5,
+   "atom_last": 5,
+   "end": 2.64,
+   "onset": 2.56,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 6,
+   "atom_last": 6,
+   "end": 3.0,
+   "onset": 2.64,
+   "token": "treasury",
+   "words": [
+    "Treasury"
+   ]
+  },
+  {
+   "atom_first": 7,
+   "atom_last": 7,
+   "end": 3.28,
+   "onset": 3.0,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 8,
+   "atom_last": 8,
+   "end": 3.4,
+   "onset": 3.28,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 9,
+   "atom_last": 9,
+   "end": 3.66,
+   "onset": 3.4,
+   "token": "united",
+   "words": [
+    "United"
+   ]
+  },
+  {
+   "atom_first": 10,
+   "atom_last": 10,
+   "end": 3.98,
+   "onset": 3.66,
+   "token": "states",
+   "words": [
+    "States"
+   ]
+  },
+  {
+   "atom_first": 11,
+   "atom_last": 11,
+   "end": 4.26,
+   "onset": 3.98,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 12,
+   "atom_last": 12,
+   "end": 4.6,
+   "onset": 4.26,
+   "token": "losing",
+   "words": [
+    "losing"
+   ]
+  },
+  {
+   "atom_first": 13,
+   "atom_last": 13,
+   "end": 4.94,
+   "onset": 4.6,
+   "token": "gold",
+   "words": [
+    "gold"
+   ]
+  },
+  {
+   "atom_first": 14,
+   "atom_last": 14,
+   "end": 5.44,
+   "onset": 4.94,
+   "token": "faster",
+   "words": [
+    "faster"
+   ]
+  },
+  {
+   "atom_first": 15,
+   "atom_last": 15,
+   "end": 5.66,
+   "onset": 5.44,
+   "token": "than",
+   "words": [
+    "than"
+   ]
+  },
+  {
+   "atom_first": 16,
+   "atom_last": 16,
+   "end": 5.78,
+   "onset": 5.66,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 17,
+   "atom_last": 17,
+   "end": 5.92,
+   "onset": 5.78,
+   "token": "could",
+   "words": [
+    "could"
+   ]
+  },
+  {
+   "atom_first": 18,
+   "atom_last": 18,
+   "end": 6.26,
+   "onset": 5.92,
+   "token": "count",
+   "words": [
+    "count"
+   ]
+  },
+  {
+   "atom_first": 19,
+   "atom_last": 19,
+   "end": 6.86,
+   "onset": 6.26,
+   "token": "it",
+   "words": [
+    "it."
+   ]
+  },
+  {
+   "atom_first": 20,
+   "atom_last": 20,
+   "end": 7.18,
+   "onset": 7.1,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 21,
+   "atom_last": 21,
+   "end": 7.58,
+   "onset": 7.18,
+   "token": "reserve",
+   "words": [
+    "reserve"
+   ]
+  },
+  {
+   "atom_first": 22,
+   "atom_last": 22,
+   "end": 7.86,
+   "onset": 7.58,
+   "token": "behind",
+   "words": [
+    "behind"
+   ]
+  },
+  {
+   "atom_first": 23,
+   "atom_last": 23,
+   "end": 8.02,
+   "onset": 7.86,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 24,
+   "atom_last": 24,
+   "end": 8.32,
+   "onset": 8.02,
+   "token": "paper",
+   "words": [
+    "paper"
+   ]
+  },
+  {
+   "atom_first": 25,
+   "atom_last": 25,
+   "end": 8.62,
+   "onset": 8.32,
+   "token": "dollar",
+   "words": [
+    "dollar"
+   ]
+  },
+  {
+   "atom_first": 26,
+   "atom_last": 26,
+   "end": 8.94,
+   "onset": 8.62,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 27,
+   "atom_last": 27,
+   "end": 9.22,
+   "onset": 8.94,
+   "token": "fallen",
+   "words": [
+    "fallen"
+   ]
+  },
+  {
+   "atom_first": 28,
+   "atom_last": 28,
+   "end": 9.42,
+   "onset": 9.22,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 29,
+   "atom_last": 29,
+   "end": 10.54,
+   "onset": 9.42,
+   "token": "nearly",
+   "words": [
+    "nearly"
+   ]
+  },
+  {
+   "atom_first": 30,
+   "atom_last": 30,
+   "end": 10.9,
+   "onset": 10.54,
+   "token": "num<65000000>",
+   "words": [
+    "sixty-five",
+    "million",
+    "dollars"
+   ]
+  },
+  {
+   "atom_first": 31,
+   "atom_last": 31,
+   "end": 12.4,
+   "onset": 10.9,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 32,
+   "atom_last": 32,
+   "end": 12.82,
+   "onset": 12.4,
+   "token": "num<41000000>",
+   "words": [
+    "forty-one",
+    "million"
+   ]
+  },
+  {
+   "atom_first": 33,
+   "atom_last": 33,
+   "end": 13.12,
+   "onset": 12.82,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 34,
+   "atom_last": 34,
+   "end": 13.48,
+   "onset": 13.12,
+   "token": "num<7>",
+   "words": [
+    "seven"
+   ]
+  },
+  {
+   "atom_first": 35,
+   "atom_last": 35,
+   "end": 13.84,
+   "onset": 13.48,
+   "token": "months",
+   "words": [
+    "months."
+   ]
+  },
+  {
+   "atom_first": 36,
+   "atom_last": 36,
+   "end": 14.9,
+   "onset": 14.74,
+   "token": "so",
+   "words": [
+    "So"
+   ]
+  },
+  {
+   "atom_first": 37,
+   "atom_last": 37,
+   "end": 15.0,
+   "onset": 14.9,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 38,
+   "atom_last": 38,
+   "end": 15.4,
+   "onset": 15.0,
+   "token": "government",
+   "words": [
+    "government"
+   ]
+  },
+  {
+   "atom_first": 39,
+   "atom_last": 39,
+   "end": 15.78,
+   "onset": 15.4,
+   "token": "turned",
+   "words": [
+    "turned"
+   ]
+  },
+  {
+   "atom_first": 40,
+   "atom_last": 40,
+   "end": 15.92,
+   "onset": 15.78,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 41,
+   "atom_last": 41,
+   "end": 16.0,
+   "onset": 15.92,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 42,
+   "atom_last": 42,
+   "end": 16.46,
+   "onset": 16.0,
+   "token": "private",
+   "words": [
+    "private"
+   ]
+  },
+  {
+   "atom_first": 43,
+   "atom_last": 43,
+   "end": 17.72,
+   "onset": 16.46,
+   "token": "banker",
+   "words": [
+    "banker:"
+   ]
+  },
+  {
+   "atom_first": 44,
+   "atom_last": 44,
+   "end": 18.04,
+   "onset": 17.72,
+   "token": "john",
+   "words": [
+    "John"
+   ]
+  },
+  {
+   "atom_first": 45,
+   "atom_last": 45,
+   "end": 18.66,
+   "onset": 18.04,
+   "token": "pierpont",
+   "words": [
+    "Pierpont"
+   ]
+  },
+  {
+   "atom_first": 46,
+   "atom_last": 46,
+   "end": 19.06,
+   "onset": 18.66,
+   "token": "morgan",
+   "words": [
+    "Morgan."
+   ]
+  },
+  {
+   "atom_first": 47,
+   "atom_last": 47,
+   "end": 20.4,
+   "onset": 20.14,
+   "token": "twice",
+   "words": [
+    "Twice"
+   ]
+  },
+  {
+   "atom_first": 48,
+   "atom_last": 48,
+   "end": 20.66,
+   "onset": 20.4,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 49,
+   "atom_last": 49,
+   "end": 21.88,
+   "onset": 20.66,
+   "token": "num<1894>",
+   "words": [
+    "eighteen",
+    "ninety-four"
+   ]
+  },
+  {
+   "atom_first": 50,
+   "atom_last": 50,
+   "end": 21.92,
+   "onset": 21.88,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 51,
+   "atom_last": 51,
+   "end": 22.18,
+   "onset": 21.92,
+   "token": "treasury",
+   "words": [
+    "Treasury"
+   ]
+  },
+  {
+   "atom_first": 52,
+   "atom_last": 52,
+   "end": 22.42,
+   "onset": 22.18,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 53,
+   "atom_last": 53,
+   "end": 22.72,
+   "onset": 22.42,
+   "token": "already",
+   "words": [
+    "already"
+   ]
+  },
+  {
+   "atom_first": 54,
+   "atom_last": 54,
+   "end": 22.98,
+   "onset": 22.72,
+   "token": "gone",
+   "words": [
+    "gone"
+   ]
+  },
+  {
+   "atom_first": 55,
+   "atom_last": 55,
+   "end": 23.16,
+   "onset": 22.98,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 56,
+   "atom_last": 56,
+   "end": 23.28,
+   "onset": 23.16,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 57,
+   "atom_last": 57,
+   "end": 24.08,
+   "onset": 23.28,
+   "token": "public",
+   "words": [
+    "public,"
+   ]
+  },
+  {
+   "atom_first": 58,
+   "atom_last": 58,
+   "end": 24.16,
+   "onset": 24.0,
+   "token": "selling",
+   "words": [
+    "selling"
+   ]
+  },
+  {
+   "atom_first": 59,
+   "atom_last": 59,
+   "end": 24.58,
+   "onset": 24.16,
+   "token": "bonds",
+   "words": [
+    "bonds"
+   ]
+  },
+  {
+   "atom_first": 60,
+   "atom_last": 60,
+   "end": 24.76,
+   "onset": 24.58,
+   "token": "that",
+   "words": [
+    "that"
+   ]
+  },
+  {
+   "atom_first": 61,
+   "atom_last": 61,
+   "end": 24.96,
+   "onset": 24.76,
+   "token": "brought",
+   "words": [
+    "brought"
+   ]
+  },
+  {
+   "atom_first": 62,
+   "atom_last": 62,
+   "end": 26.28,
+   "onset": 24.96,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 63,
+   "atom_last": 63,
+   "end": 27.08,
+   "onset": 26.28,
+   "token": "num<58600000>",
+   "words": [
+    "fifty-eight",
+    "point",
+    "six",
+    "million",
+    "dollars,"
+   ]
+  },
+  {
+   "atom_first": 64,
+   "atom_last": 64,
+   "end": 28.62,
+   "onset": 27.48,
+   "token": "then",
+   "words": [
+    "then"
+   ]
+  },
+  {
+   "atom_first": 65,
+   "atom_last": 65,
+   "end": 28.86,
+   "onset": 28.62,
+   "token": "num<58500000>",
+   "words": [
+    "fifty-eight",
+    "point",
+    "five",
+    "million",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 66,
+   "atom_last": 66,
+   "end": 29.5,
+   "onset": 28.86,
+   "token": "almost",
+   "words": [
+    "almost"
+   ]
+  },
+  {
+   "atom_first": 67,
+   "atom_last": 67,
+   "end": 29.76,
+   "onset": 29.5,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 68,
+   "atom_last": 68,
+   "end": 30.04,
+   "onset": 29.76,
+   "token": "same",
+   "words": [
+    "same"
+   ]
+  },
+  {
+   "atom_first": 69,
+   "atom_last": 69,
+   "end": 30.28,
+   "onset": 30.04,
+   "token": "sum",
+   "words": [
+    "sum"
+   ]
+  },
+  {
+   "atom_first": 70,
+   "atom_last": 70,
+   "end": 30.66,
+   "onset": 30.28,
+   "token": "twice",
+   "words": [
+    "twice."
+   ]
+  },
+  {
+   "atom_first": 71,
+   "atom_last": 71,
+   "end": 31.78,
+   "onset": 31.62,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 72,
+   "atom_last": 72,
+   "end": 32.02,
+   "onset": 31.78,
+   "token": "third",
+   "words": [
+    "third"
+   ]
+  },
+  {
+   "atom_first": 73,
+   "atom_last": 73,
+   "end": 32.48,
+   "onset": 32.02,
+   "token": "operation",
+   "words": [
+    "operation"
+   ]
+  },
+  {
+   "atom_first": 74,
+   "atom_last": 74,
+   "end": 32.78,
+   "onset": 32.48,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 75,
+   "atom_last": 75,
+   "end": 33.68,
+   "onset": 32.78,
+   "token": "private",
+   "words": [
+    "private:"
+   ]
+  },
+  {
+   "atom_first": 76,
+   "atom_last": 76,
+   "end": 33.78,
+   "onset": 33.68,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 77,
+   "atom_last": 77,
+   "end": 34.18,
+   "onset": 33.78,
+   "token": "morgan",
+   "words": [
+    "Morgan"
+   ]
+  },
+  {
+   "atom_first": 78,
+   "atom_last": 78,
+   "end": 34.46,
+   "onset": 34.18,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 79,
+   "atom_last": 79,
+   "end": 34.82,
+   "onset": 34.46,
+   "token": "belmont",
+   "words": [
+    "Belmont"
+   ]
+  },
+  {
+   "atom_first": 80,
+   "atom_last": 80,
+   "end": 35.74,
+   "onset": 34.82,
+   "token": "contract",
+   "words": [
+    "contract,"
+   ]
+  },
+  {
+   "atom_first": 81,
+   "atom_last": 81,
+   "end": 35.84,
+   "onset": 35.72,
+   "token": "which",
+   "words": [
+    "which"
+   ]
+  },
+  {
+   "atom_first": 82,
+   "atom_last": 82,
+   "end": 37.42,
+   "onset": 35.84,
+   "token": "delivered",
+   "words": [
+    "delivered"
+   ]
+  },
+  {
+   "atom_first": 83,
+   "atom_last": 83,
+   "end": 37.98,
+   "onset": 37.42,
+   "token": "num<65100000>",
+   "words": [
+    "sixty-five",
+    "point",
+    "one",
+    "million",
+    "dollars"
+   ]
+  },
+  {
+   "atom_first": 84,
+   "atom_last": 84,
+   "end": 38.58,
+   "onset": 37.98,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 85,
+   "atom_last": 85,
+   "end": 38.9,
+   "onset": 38.58,
+   "token": "gold",
+   "words": [
+    "gold."
+   ]
+  },
+  {
+   "atom_first": 86,
+   "atom_last": 86,
+   "end": 40.0,
+   "onset": 39.84,
+   "token": "add",
+   "words": [
+    "Add"
+   ]
+  },
+  {
+   "atom_first": 87,
+   "atom_last": 87,
+   "end": 40.14,
+   "onset": 40.0,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 88,
+   "atom_last": 88,
+   "end": 40.3,
+   "onset": 40.14,
+   "token": "num<3>",
+   "words": [
+    "three"
+   ]
+  },
+  {
+   "atom_first": 89,
+   "atom_last": 89,
+   "end": 40.64,
+   "onset": 40.3,
+   "token": "together",
+   "words": [
+    "together,"
+   ]
+  },
+  {
+   "atom_first": 90,
+   "atom_last": 90,
+   "end": 41.12,
+   "onset": 40.64,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 91,
+   "atom_last": 91,
+   "end": 41.24,
+   "onset": 41.12,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 92,
+   "atom_last": 92,
+   "end": 41.48,
+   "onset": 41.24,
+   "token": "treasury",
+   "words": [
+    "Treasury"
+   ]
+  },
+  {
+   "atom_first": 93,
+   "atom_last": 93,
+   "end": 41.74,
+   "onset": 41.48,
+   "token": "took",
+   "words": [
+    "took"
+   ]
+  },
+  {
+   "atom_first": 94,
+   "atom_last": 94,
+   "end": 41.96,
+   "onset": 41.74,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 95,
+   "atom_last": 95,
+   "end": 42.12,
+   "onset": 41.96,
+   "token": "more",
+   "words": [
+    "more"
+   ]
+  },
+  {
+   "atom_first": 96,
+   "atom_last": 96,
+   "end": 43.36,
+   "onset": 42.12,
+   "token": "than",
+   "words": [
+    "than"
+   ]
+  },
+  {
+   "atom_first": 97,
+   "atom_last": 97,
+   "end": 44.34,
+   "onset": 43.36,
+   "token": "num<182000000>",
+   "words": [
+    "one",
+    "hundred",
+    "eighty-two",
+    "million",
+    "dollars."
+   ]
+  },
+  {
+   "atom_first": 98,
+   "atom_last": 98,
+   "end": 45.6,
+   "onset": 45.34,
+   "token": "set",
+   "words": [
+    "Set"
+   ]
+  },
+  {
+   "atom_first": 99,
+   "atom_last": 99,
+   "end": 45.76,
+   "onset": 45.6,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 100,
+   "atom_last": 100,
+   "end": 46.06,
+   "onset": 45.76,
+   "token": "real",
+   "words": [
+    "real"
+   ]
+  },
+  {
+   "atom_first": 101,
+   "atom_last": 101,
+   "end": 46.48,
+   "onset": 46.06,
+   "token": "reserve",
+   "words": [
+    "reserve"
+   ]
+  },
+  {
+   "atom_first": 102,
+   "atom_last": 102,
+   "end": 46.8,
+   "onset": 46.48,
+   "token": "against",
+   "words": [
+    "against"
+   ]
+  },
+  {
+   "atom_first": 103,
+   "atom_last": 103,
+   "end": 47.02,
+   "onset": 46.8,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 104,
+   "atom_last": 104,
+   "end": 47.3,
+   "onset": 47.02,
+   "token": "fund",
+   "words": [
+    "fund"
+   ]
+  },
+  {
+   "atom_first": 105,
+   "atom_last": 105,
+   "end": 47.4,
+   "onset": 47.3,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 106,
+   "atom_last": 106,
+   "end": 47.52,
+   "onset": 47.4,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 107,
+   "atom_last": 107,
+   "end": 47.86,
+   "onset": 47.52,
+   "token": "supposed",
+   "words": [
+    "supposed"
+   ]
+  },
+  {
+   "atom_first": 108,
+   "atom_last": 108,
+   "end": 48.12,
+   "onset": 47.86,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 109,
+   "atom_last": 109,
+   "end": 48.74,
+   "onset": 48.12,
+   "token": "be",
+   "words": [
+    "be."
+   ]
+  },
+  {
+   "atom_first": 110,
+   "atom_last": 110,
+   "end": 49.04,
+   "onset": 48.82,
+   "token": "cleveland",
+   "words": [
+    "Cleveland"
+   ]
+  },
+  {
+   "atom_first": 111,
+   "atom_last": 111,
+   "end": 49.34,
+   "onset": 49.04,
+   "token": "called",
+   "words": [
+    "called"
+   ]
+  },
+  {
+   "atom_first": 112,
+   "atom_last": 112,
+   "end": 49.5,
+   "onset": 49.34,
+   "token": "that",
+   "words": [
+    "that"
+   ]
+  },
+  {
+   "atom_first": 113,
+   "atom_last": 113,
+   "end": 50.34,
+   "onset": 49.5,
+   "token": "fund",
+   "words": [
+    "fund"
+   ]
+  },
+  {
+   "atom_first": 114,
+   "atom_last": 114,
+   "end": 51.34,
+   "onset": 50.34,
+   "token": "num<100000000>",
+   "words": [
+    "one",
+    "hundred",
+    "million",
+    "dollars,"
+   ]
+  },
+  {
+   "atom_first": 115,
+   "atom_last": 115,
+   "end": 51.92,
+   "onset": 51.74,
+   "token": "held",
+   "words": [
+    "held"
+   ]
+  },
+  {
+   "atom_first": 116,
+   "atom_last": 116,
+   "end": 52.14,
+   "onset": 51.92,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 117,
+   "atom_last": 117,
+   "end": 52.28,
+   "onset": 52.14,
+   "token": "meet",
+   "words": [
+    "meet"
+   ]
+  },
+  {
+   "atom_first": 118,
+   "atom_last": 118,
+   "end": 52.4,
+   "onset": 52.28,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 119,
+   "atom_last": 119,
+   "end": 52.76,
+   "onset": 52.4,
+   "token": "paper",
+   "words": [
+    "paper"
+   ]
+  },
+  {
+   "atom_first": 120,
+   "atom_last": 120,
+   "end": 52.96,
+   "onset": 52.76,
+   "token": "notes",
+   "words": [
+    "notes"
+   ]
+  },
+  {
+   "atom_first": 121,
+   "atom_last": 121,
+   "end": 53.18,
+   "onset": 52.96,
+   "token": "on",
+   "words": [
+    "on"
+   ]
+  },
+  {
+   "atom_first": 122,
+   "atom_last": 122,
+   "end": 53.48,
+   "onset": 53.18,
+   "token": "demand",
+   "words": [
+    "demand"
+   ]
+  },
+  {
+   "atom_first": 123,
+   "atom_last": 123,
+   "end": 53.92,
+   "onset": 53.48,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 124,
+   "atom_last": 124,
+   "end": 54.14,
+   "onset": 53.92,
+   "token": "not",
+   "words": [
+    "not"
+   ]
+  },
+  {
+   "atom_first": 125,
+   "atom_last": 125,
+   "end": 54.3,
+   "onset": 54.14,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 126,
+   "atom_last": 126,
+   "end": 54.4,
+   "onset": 54.3,
+   "token": "be",
+   "words": [
+    "be"
+   ]
+  },
+  {
+   "atom_first": 127,
+   "atom_last": 127,
+   "end": 54.66,
+   "onset": 54.4,
+   "token": "touched",
+   "words": [
+    "touched"
+   ]
+  },
+  {
+   "atom_first": 128,
+   "atom_last": 128,
+   "end": 54.88,
+   "onset": 54.66,
+   "token": "for",
+   "words": [
+    "for"
+   ]
+  },
+  {
+   "atom_first": 129,
+   "atom_last": 129,
+   "end": 55.3,
+   "onset": 54.88,
+   "token": "anything",
+   "words": [
+    "anything"
+   ]
+  },
+  {
+   "atom_first": 130,
+   "atom_last": 130,
+   "end": 56.12,
+   "onset": 55.3,
+   "token": "else",
+   "words": [
+    "else."
+   ]
+  },
+  {
+   "atom_first": 131,
+   "atom_last": 131,
+   "end": 56.44,
+   "onset": 56.28,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 132,
+   "atom_last": 132,
+   "end": 56.78,
+   "onset": 56.44,
+   "token": "reserve",
+   "words": [
+    "reserve"
+   ]
+  },
+  {
+   "atom_first": 133,
+   "atom_last": 133,
+   "end": 57.2,
+   "onset": 56.78,
+   "token": "crossed",
+   "words": [
+    "crossed"
+   ]
+  },
+  {
+   "atom_first": 134,
+   "atom_last": 134,
+   "end": 57.6,
+   "onset": 57.2,
+   "token": "below",
+   "words": [
+    "below"
+   ]
+  },
+  {
+   "atom_first": 135,
+   "atom_last": 135,
+   "end": 57.74,
+   "onset": 57.6,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 136,
+   "atom_last": 136,
+   "end": 57.92,
+   "onset": 57.74,
+   "token": "that",
+   "words": [
+    "that"
+   ]
+  },
+  {
+   "atom_first": 137,
+   "atom_last": 137,
+   "end": 58.7,
+   "onset": 57.92,
+   "token": "winter",
+   "words": [
+    "winter."
+   ]
+  },
+  {
+   "atom_first": 138,
+   "atom_last": 138,
+   "end": 59.12,
+   "onset": 58.96,
+   "token": "only",
+   "words": [
+    "Only"
+   ]
+  },
+  {
+   "atom_first": 139,
+   "atom_last": 139,
+   "end": 59.28,
+   "onset": 59.12,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 140,
+   "atom_last": 140,
+   "end": 59.76,
+   "onset": 59.28,
+   "token": "contract",
+   "words": [
+    "contract"
+   ]
+  },
+  {
+   "atom_first": 141,
+   "atom_last": 141,
+   "end": 60.04,
+   "onset": 59.76,
+   "token": "carried",
+   "words": [
+    "carried"
+   ]
+  },
+  {
+   "atom_first": 142,
+   "atom_last": 142,
+   "end": 60.16,
+   "onset": 60.04,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 143,
+   "atom_last": 143,
+   "end": 60.34,
+   "onset": 60.16,
+   "token": "back",
+   "words": [
+    "back"
+   ]
+  },
+  {
+   "atom_first": 144,
+   "atom_last": 144,
+   "end": 62.6,
+   "onset": 60.34,
+   "token": "above",
+   "words": [
+    "above",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 145,
+   "atom_last": 145,
+   "end": 62.86,
+   "onset": 62.6,
+   "token": "num<107600000>",
+   "words": [
+    "one",
+    "hundred",
+    "seven",
+    "point",
+    "six",
+    "million"
+   ]
+  },
+  {
+   "atom_first": 146,
+   "atom_last": 146,
+   "end": 63.08,
+   "onset": 62.86,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": 147,
+   "atom_last": 147,
+   "end": 63.44,
+   "onset": 63.08,
+   "token": "july",
+   "words": [
+    "July."
+   ]
+  },
+  {
+   "atom_first": 148,
+   "atom_last": 148,
+   "end": 64.5,
+   "onset": 64.38,
+   "token": "by",
+   "words": [
+    "By"
+   ]
+  },
+  {
+   "atom_first": 149,
+   "atom_last": 149,
+   "end": 65.18,
+   "onset": 64.5,
+   "token": "december",
+   "words": [
+    "December"
+   ]
+  },
+  {
+   "atom_first": 150,
+   "atom_last": 150,
+   "end": 65.24,
+   "onset": 65.18,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 151,
+   "atom_last": 151,
+   "end": 65.38,
+   "onset": 65.24,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 152,
+   "atom_last": 152,
+   "end": 65.64,
+   "onset": 65.38,
+   "token": "sinking",
+   "words": [
+    "sinking"
+   ]
+  },
+  {
+   "atom_first": 153,
+   "atom_last": 153,
+   "end": 67.42,
+   "onset": 65.64,
+   "token": "again",
+   "words": [
+    "again:"
+   ]
+  },
+  {
+   "atom_first": 154,
+   "atom_last": 154,
+   "end": 67.78,
+   "onset": 67.42,
+   "token": "num<79300000>",
+   "words": [
+    "seventy-nine",
+    "point",
+    "three",
+    "million,"
+   ]
+  },
+  {
+   "atom_first": 155,
+   "atom_last": 155,
+   "end": 68.08,
+   "onset": 67.78,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 156,
+   "atom_last": 156,
+   "end": 68.84,
+   "onset": 68.08,
+   "token": "falling",
+   "words": [
+    "falling."
+   ]
+  },
+  {
+   "atom_first": 157,
+   "atom_last": 157,
+   "end": 69.46,
+   "onset": 69.3,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 158,
+   "atom_last": 158,
+   "end": 69.9,
+   "onset": 69.46,
+   "token": "calendar",
+   "words": [
+    "calendar"
+   ]
+  },
+  {
+   "atom_first": 159,
+   "atom_last": 159,
+   "end": 70.24,
+   "onset": 69.9,
+   "token": "tells",
+   "words": [
+    "tells"
+   ]
+  },
+  {
+   "atom_first": 160,
+   "atom_last": 160,
+   "end": 70.4,
+   "onset": 70.24,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 161,
+   "atom_last": 161,
+   "end": 70.62,
+   "onset": 70.4,
+   "token": "same",
+   "words": [
+    "same"
+   ]
+  },
+  {
+   "atom_first": 162,
+   "atom_last": 162,
+   "end": 71.48,
+   "onset": 70.62,
+   "token": "story",
+   "words": [
+    "story."
+   ]
+  },
+  {
+   "atom_first": 163,
+   "atom_last": 163,
+   "end": 71.84,
+   "onset": 71.7,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 164,
+   "atom_last": 164,
+   "end": 72.1,
+   "onset": 71.84,
+   "token": "drain",
+   "words": [
+    "drain"
+   ]
+  },
+  {
+   "atom_first": 165,
+   "atom_last": 165,
+   "end": 72.4,
+   "onset": 72.1,
+   "token": "ran",
+   "words": [
+    "ran"
+   ]
+  },
+  {
+   "atom_first": 166,
+   "atom_last": 166,
+   "end": 72.58,
+   "onset": 72.4,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 167,
+   "atom_last": 167,
+   "end": 72.7,
+   "onset": 72.58,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 168,
+   "atom_last": 168,
+   "end": 72.96,
+   "onset": 72.7,
+   "token": "summer",
+   "words": [
+    "summer"
+   ]
+  },
+  {
+   "atom_first": 169,
+   "atom_last": 169,
+   "end": 73.1,
+   "onset": 72.96,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 170,
+   "atom_last": 170,
+   "end": 73.84,
+   "onset": 73.1,
+   "token": "num<1894>",
+   "words": [
+    "eighteen",
+    "ninety-four"
+   ]
+  },
+  {
+   "atom_first": 171,
+   "atom_last": 171,
+   "end": 74.24,
+   "onset": 73.84,
+   "token": "into",
+   "words": [
+    "into"
+   ]
+  },
+  {
+   "atom_first": 172,
+   "atom_last": 172,
+   "end": 75.3,
+   "onset": 74.24,
+   "token": "february",
+   "words": [
+    "February."
+   ]
+  },
+  {
+   "atom_first": 173,
+   "atom_last": 173,
+   "end": 75.66,
+   "onset": 75.6,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 174,
+   "atom_last": 174,
+   "end": 76.04,
+   "onset": 75.66,
+   "token": "contract",
+   "words": [
+    "contract"
+   ]
+  },
+  {
+   "atom_first": 175,
+   "atom_last": 175,
+   "end": 76.3,
+   "onset": 76.04,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 176,
+   "atom_last": 176,
+   "end": 76.54,
+   "onset": 76.3,
+   "token": "signed",
+   "words": [
+    "signed"
+   ]
+  },
+  {
+   "atom_first": 177,
+   "atom_last": 177,
+   "end": 76.66,
+   "onset": 76.54,
+   "token": "on",
+   "words": [
+    "on"
+   ]
+  },
+  {
+   "atom_first": 178,
+   "atom_last": 178,
+   "end": 76.98,
+   "onset": 76.66,
+   "token": "february",
+   "words": [
+    "February"
+   ]
+  },
+  {
+   "atom_first": 179,
+   "atom_last": 179,
+   "end": 77.32,
+   "onset": 76.98,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "eighth",
+   "words": [
+    "eighth,"
+   ]
+  },
+  {
+   "atom_first": 181,
+   "atom_last": 181,
+   "end": 78.6,
+   "onset": 77.76,
+   "token": "num<1895>",
+   "words": [
+    "eighteen",
+    "ninety-five,"
+   ]
+  },
+  {
+   "atom_first": 182,
+   "atom_last": 182,
+   "end": 79.28,
+   "onset": 78.6,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 183,
+   "atom_last": 183,
+   "end": 79.42,
+   "onset": 79.28,
+   "token": "its",
+   "words": [
+    "its"
+   ]
+  },
+  {
+   "atom_first": 184,
+   "atom_last": 184,
+   "end": 79.74,
+   "onset": 79.42,
+   "token": "gold",
+   "words": [
+    "gold"
+   ]
+  },
+  {
+   "atom_first": 185,
+   "atom_last": 185,
+   "end": 80.0,
+   "onset": 79.74,
+   "token": "kept",
+   "words": [
+    "kept"
+   ]
+  },
+  {
+   "atom_first": 186,
+   "atom_last": 186,
+   "end": 80.36,
+   "onset": 80.0,
+   "token": "arriving",
+   "words": [
+    "arriving"
+   ]
+  },
+  {
+   "atom_first": 187,
+   "atom_last": 187,
+   "end": 80.62,
+   "onset": 80.36,
+   "token": "through",
+   "words": [
+    "through"
+   ]
+  },
+  {
+   "atom_first": 188,
+   "atom_last": 188,
+   "end": 81.5,
+   "onset": 80.62,
+   "token": "june",
+   "words": [
+    "June."
+   ]
+  },
+  {
+   "atom_first": 189,
+   "atom_last": 189,
+   "end": 81.94,
+   "onset": 81.74,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 190,
+   "atom_last": 190,
+   "end": 82.28,
+   "onset": 81.94,
+   "token": "syndicate's",
+   "words": [
+    "syndicate's"
+   ]
+  },
+  {
+   "atom_first": 191,
+   "atom_last": 191,
+   "end": 82.64,
+   "onset": 82.28,
+   "token": "account",
+   "words": [
+    "account"
+   ]
+  },
+  {
+   "atom_first": 192,
+   "atom_last": 192,
+   "end": 82.88,
+   "onset": 82.64,
+   "token": "stayed",
+   "words": [
+    "stayed"
+   ]
+  },
+  {
+   "atom_first": 193,
+   "atom_last": 193,
+   "end": 83.16,
+   "onset": 82.88,
+   "token": "open",
+   "words": [
+    "open"
+   ]
+  },
+  {
+   "atom_first": 194,
+   "atom_last": 194,
+   "end": 83.46,
+   "onset": 83.16,
+   "token": "until",
+   "words": [
+    "until"
+   ]
+  },
+  {
+   "atom_first": 195,
+   "atom_last": 195,
+   "end": 83.92,
+   "onset": 83.46,
+   "token": "september",
+   "words": [
+    "September"
+   ]
+  },
+  {
+   "atom_first": 196,
+   "atom_last": 196,
+   "end": 84.06,
+   "onset": 83.92,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "twentieth",
+   "words": [
+    "twentieth",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 198,
+   "atom_last": 198,
+   "end": 85.18,
+   "onset": 84.52,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 199,
+   "atom_last": 199,
+   "end": 85.3,
+   "onset": 85.18,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 200,
+   "atom_last": 200,
+   "end": 85.7,
+   "onset": 85.3,
+   "token": "relapse",
+   "words": [
+    "relapse"
+   ]
+  },
+  {
+   "atom_first": 201,
+   "atom_last": 201,
+   "end": 85.96,
+   "onset": 85.7,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 203,
+   "atom_last": 203,
+   "end": 86.24,
+   "onset": 85.96,
+   "token": "already",
+   "words": [
+    "already"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "begun",
+   "words": [
+    "begun"
+   ]
+  },
+  {
+   "atom_first": 204,
+   "atom_last": 204,
+   "end": 86.8,
+   "onset": 86.66,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 205,
+   "atom_last": 205,
+   "end": 87.56,
+   "onset": 86.8,
+   "token": "july",
+   "words": [
+    "July,"
+   ]
+  },
+  {
+   "atom_first": 206,
+   "atom_last": 206,
+   "end": 87.72,
+   "onset": 87.56,
+   "token": "while",
+   "words": [
+    "while"
+   ]
+  },
+  {
+   "atom_first": 207,
+   "atom_last": 207,
+   "end": 87.88,
+   "onset": 87.72,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 208,
+   "atom_last": 208,
+   "end": 88.02,
+   "onset": 87.88,
+   "token": "ink",
+   "words": [
+    "ink"
+   ]
+  },
+  {
+   "atom_first": 209,
+   "atom_last": 209,
+   "end": 88.16,
+   "onset": 88.02,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 210,
+   "atom_last": 210,
+   "end": 88.64,
+   "onset": 88.16,
+   "token": "barely",
+   "words": [
+    "barely"
+   ]
+  },
+  {
+   "atom_first": 211,
+   "atom_last": 211,
+   "end": 89.96,
+   "onset": 88.64,
+   "token": "dry",
+   "words": [
+    "dry."
+   ]
+  },
+  {
+   "atom_first": 212,
+   "atom_last": 212,
+   "end": 90.26,
+   "onset": 89.96,
+   "token": "num<15>",
+   "words": [
+    "Fifteen"
+   ]
+  },
+  {
+   "atom_first": 213,
+   "atom_last": 213,
+   "end": 90.56,
+   "onset": 90.26,
+   "token": "years",
+   "words": [
+    "years"
+   ]
+  },
+  {
+   "atom_first": 214,
+   "atom_last": 214,
+   "end": 91.3,
+   "onset": 90.56,
+   "token": "later",
+   "words": [
+    "later,"
+   ]
+  },
+  {
+   "atom_first": 215,
+   "atom_last": 215,
+   "end": 91.4,
+   "onset": 91.3,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 216,
+   "atom_last": 216,
+   "end": 91.54,
+   "onset": 91.4,
+   "token": "men",
+   "words": [
+    "men"
+   ]
+  },
+  {
+   "atom_first": 217,
+   "atom_last": 217,
+   "end": 91.88,
+   "onset": 91.54,
+   "token": "designing",
+   "words": [
+    "designing"
+   ]
+  },
+  {
+   "atom_first": 218,
+   "atom_last": 218,
+   "end": 92.0,
+   "onset": 91.88,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 219,
+   "atom_last": 219,
+   "end": 92.42,
+   "onset": 92.0,
+   "token": "replacement",
+   "words": [
+    "replacement"
+   ]
+  },
+  {
+   "atom_first": 220,
+   "atom_last": 220,
+   "end": 92.86,
+   "onset": 92.46,
+   "token": "tried",
+   "words": [
+    "tried"
+   ]
+  },
+  {
+   "atom_first": 221,
+   "atom_last": 221,
+   "end": 93.0,
+   "onset": 92.86,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 222,
+   "atom_last": 222,
+   "end": 93.24,
+   "onset": 93.0,
+   "token": "build",
+   "words": [
+    "build"
+   ]
+  },
+  {
+   "atom_first": 223,
+   "atom_last": 223,
+   "end": 93.35999,
+   "onset": 93.21999,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 224,
+   "atom_last": 224,
+   "end": 93.759995,
+   "onset": 93.35999,
+   "token": "rescuer",
+   "words": [
+    "rescuer"
+   ]
+  },
+  {
+   "atom_first": 226,
+   "atom_last": 226,
+   "end": 94.02,
+   "onset": 93.759995,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "advance",
+   "words": [
+    "advance."
+   ]
+  },
+  {
+   "atom_first": 227,
+   "atom_last": 227,
+   "end": 95.34,
+   "onset": 95.17999,
+   "token": "their",
+   "words": [
+    "Their"
+   ]
+  },
+  {
+   "atom_first": 228,
+   "atom_last": 228,
+   "end": 95.619995,
+   "onset": 95.34,
+   "token": "board",
+   "words": [
+    "board"
+   ]
+  },
+  {
+   "atom_first": 229,
+   "atom_last": 229,
+   "end": 95.799995,
+   "onset": 95.619995,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 230,
+   "atom_last": 230,
+   "end": 96.399994,
+   "onset": 95.799995,
+   "token": "num<45>",
+   "words": [
+    "forty-five"
+   ]
+  },
+  {
+   "atom_first": 231,
+   "atom_last": 231,
+   "end": 97.479996,
+   "onset": 96.399994,
+   "token": "seats",
+   "words": [
+    "seats."
+   ]
+  },
+  {
+   "atom_first": 232,
+   "atom_last": 232,
+   "end": 97.7,
+   "onset": 97.479996,
+   "token": "num<6>",
+   "words": [
+    "Six"
+   ]
+  },
+  {
+   "atom_first": 233,
+   "atom_last": 233,
+   "end": 97.96,
+   "onset": 97.7,
+   "token": "belonged",
+   "words": [
+    "belonged"
+   ]
+  },
+  {
+   "atom_first": 234,
+   "atom_last": 234,
+   "end": 98.119995,
+   "onset": 97.96,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 235,
+   "atom_last": 235,
+   "end": 98.2,
+   "onset": 98.119995,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 236,
+   "atom_last": 236,
+   "end": 98.479996,
+   "onset": 98.2,
+   "token": "government",
+   "words": [
+    "government"
+   ]
+  },
+  {
+   "atom_first": 237,
+   "atom_last": 237,
+   "end": 99.619995,
+   "onset": 98.479996,
+   "token": "itself",
+   "words": [
+    "itself."
+   ]
+  },
+  {
+   "atom_first": 238,
+   "atom_last": 238,
+   "end": 99.92,
+   "onset": 99.619995,
+   "token": "num<15>",
+   "words": [
+    "Fifteen"
+   ]
+  },
+  {
+   "atom_first": 239,
+   "atom_last": 239,
+   "end": 100.119995,
+   "onset": 99.92,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 240,
+   "atom_last": 240,
+   "end": 100.42,
+   "onset": 100.119995,
+   "token": "elected",
+   "words": [
+    "elected"
+   ]
+  },
+  {
+   "atom_first": 241,
+   "atom_last": 241,
+   "end": 100.6,
+   "onset": 100.42,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": 242,
+   "atom_last": 242,
+   "end": 100.84,
+   "onset": 100.53999,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 243,
+   "atom_last": 243,
+   "end": 100.96,
+   "onset": 100.84,
+   "token": "local",
+   "words": [
+    "local"
+   ]
+  },
+  {
+   "atom_first": 244,
+   "atom_last": 244,
+   "end": 101.979996,
+   "onset": 100.96,
+   "token": "branches",
+   "words": [
+    "branches."
+   ]
+  },
+  {
+   "atom_first": 245,
+   "atom_last": 245,
+   "end": 102.34,
+   "onset": 101.979996,
+   "token": "num<12>",
+   "words": [
+    "Twelve"
+   ]
+  },
+  {
+   "atom_first": 246,
+   "atom_last": 246,
+   "end": 102.619995,
+   "onset": 102.34,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 247,
+   "atom_last": 247,
+   "end": 102.92,
+   "onset": 102.619995,
+   "token": "weighted",
+   "words": [
+    "weighted"
+   ]
+  },
+  {
+   "atom_first": 248,
+   "atom_last": 248,
+   "end": 103.1,
+   "onset": 102.92,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": 249,
+   "atom_last": 249,
+   "end": 103.24,
+   "onset": 103.1,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 250,
+   "atom_last": 250,
+   "end": 103.579994,
+   "onset": 103.24,
+   "token": "size",
+   "words": [
+    "size"
+   ]
+  },
+  {
+   "atom_first": 251,
+   "atom_last": 251,
+   "end": 103.7,
+   "onset": 103.579994,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 252,
+   "atom_last": 252,
+   "end": 103.899994,
+   "onset": 103.7,
+   "token": "each",
+   "words": [
+    "each"
+   ]
+  },
+  {
+   "atom_first": 253,
+   "atom_last": 253,
+   "end": 104.28,
+   "onset": 103.899994,
+   "token": "bank's",
+   "words": [
+    "bank's"
+   ]
+  },
+  {
+   "atom_first": 254,
+   "atom_last": 254,
+   "end": 104.6,
+   "onset": 104.28,
+   "token": "shares",
+   "words": [
+    "shares,"
+   ]
+  },
+  {
+   "atom_first": 255,
+   "atom_last": 255,
+   "end": 105.2,
+   "onset": 104.6,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 256,
+   "atom_last": 256,
+   "end": 105.53999,
+   "onset": 105.2,
+   "token": "num<12>",
+   "words": [
+    "twelve"
+   ]
+  },
+  {
+   "atom_first": 257,
+   "atom_last": 257,
+   "end": 105.799995,
+   "onset": 105.53999,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 258,
+   "atom_last": 258,
+   "end": 106.38,
+   "onset": 105.799995,
+   "token": "co",
+   "words": [
+    "co-opted"
+   ]
+  },
+  {
+   "atom_first": 258,
+   "atom_last": 258,
+   "end": 106.38,
+   "onset": 105.799995,
+   "token": "opted",
+   "words": [
+    "co-opted"
+   ]
+  },
+  {
+   "atom_first": 259,
+   "atom_last": 259,
+   "end": 106.579994,
+   "onset": 105.88,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 260,
+   "atom_last": 260,
+   "end": 106.939995,
+   "onset": 106.579994,
+   "token": "outside",
+   "words": [
+    "outside"
+   ]
+  },
+  {
+   "atom_first": 261,
+   "atom_last": 261,
+   "end": 107.1,
+   "onset": 106.939995,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 262,
+   "atom_last": 262,
+   "end": 108.21999,
+   "onset": 107.1,
+   "token": "banks",
+   "words": [
+    "banks."
+   ]
+  },
+  {
+   "atom_first": 263,
+   "atom_last": 263,
+   "end": 108.52,
+   "onset": 108.21999,
+   "token": "count",
+   "words": [
+    "Count"
+   ]
+  },
+  {
+   "atom_first": 264,
+   "atom_last": 264,
+   "end": 108.619995,
+   "onset": 108.52,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 265,
+   "atom_last": 265,
+   "end": 108.7,
+   "onset": 108.619995,
+   "token": "how",
+   "words": [
+    "how"
+   ]
+  },
+  {
+   "atom_first": 266,
+   "atom_last": 266,
+   "end": 108.84,
+   "onset": 108.7,
+   "token": "you",
+   "words": [
+    "you"
+   ]
+  },
+  {
+   "atom_first": 267,
+   "atom_last": 267,
+   "end": 109.46,
+   "onset": 108.84,
+   "token": "like",
+   "words": [
+    "like:"
+   ]
+  },
+  {
+   "atom_first": 268,
+   "atom_last": 268,
+   "end": 109.619995,
+   "onset": 109.46,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 269,
+   "atom_last": 269,
+   "end": 109.86,
+   "onset": 109.619995,
+   "token": "banks",
+   "words": [
+    "banks"
+   ]
+  },
+  {
+   "atom_first": 270,
+   "atom_last": 270,
+   "end": 110.17999,
+   "onset": 109.86,
+   "token": "chose",
+   "words": [
+    "chose"
+   ]
+  },
+  {
+   "atom_first": 271,
+   "atom_last": 271,
+   "end": 110.74,
+   "onset": 110.17999,
+   "token": "num<27>",
+   "words": [
+    "twenty-seven"
+   ]
+  },
+  {
+   "atom_first": 272,
+   "atom_last": 272,
+   "end": 111.06,
+   "onset": 110.74,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 273,
+   "atom_last": 273,
+   "end": 111.159996,
+   "onset": 111.06,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 274,
+   "atom_last": 274,
+   "end": 112.17999,
+   "onset": 111.159996,
+   "token": "num<45>",
+   "words": [
+    "forty-five."
+   ]
+  },
+  {
+   "atom_first": 275,
+   "atom_last": 275,
+   "end": 112.52,
+   "onset": 112.17999,
+   "token": "every",
+   "words": [
+    "Every"
+   ]
+  },
+  {
+   "atom_first": 276,
+   "atom_last": 276,
+   "end": 112.759995,
+   "onset": 112.52,
+   "token": "bank",
+   "words": [
+    "bank"
+   ]
+  },
+  {
+   "atom_first": 277,
+   "atom_last": 277,
+   "end": 112.939995,
+   "onset": 112.759995,
+   "token": "that",
+   "words": [
+    "that"
+   ]
+  },
+  {
+   "atom_first": 278,
+   "atom_last": 278,
+   "end": 113.38,
+   "onset": 112.939995,
+   "token": "joined",
+   "words": [
+    "joined"
+   ]
+  },
+  {
+   "atom_first": 279,
+   "atom_last": 279,
+   "end": 113.71999,
+   "onset": 113.439995,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 280,
+   "atom_last": 280,
+   "end": 113.86,
+   "onset": 113.71999,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 281,
+   "atom_last": 281,
+   "end": 113.979996,
+   "onset": 113.86,
+   "token": "put",
+   "words": [
+    "put"
+   ]
+  },
+  {
+   "atom_first": 282,
+   "atom_last": 282,
+   "end": 114.31999,
+   "onset": 113.979996,
+   "token": "real",
+   "words": [
+    "real"
+   ]
+  },
+  {
+   "atom_first": 283,
+   "atom_last": 283,
+   "end": 114.6,
+   "onset": 114.31999,
+   "token": "money",
+   "words": [
+    "money"
+   ]
+  },
+  {
+   "atom_first": 284,
+   "atom_last": 284,
+   "end": 115.36,
+   "onset": 114.6,
+   "token": "in",
+   "words": [
+    "in."
+   ]
+  },
+  {
+   "atom_first": 285,
+   "atom_last": 285,
+   "end": 115.46,
+   "onset": 115.36,
+   "token": "each",
+   "words": [
+    "Each"
+   ]
+  },
+  {
+   "atom_first": 286,
+   "atom_last": 286,
+   "end": 115.899994,
+   "onset": 115.46,
+   "token": "subscribed",
+   "words": [
+    "subscribed"
+   ]
+  },
+  {
+   "atom_first": 287,
+   "atom_last": 287,
+   "end": 116.56,
+   "onset": 115.899994,
+   "token": "num<20>",
+   "words": [
+    "twenty"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "percent",
+   "words": [
+    "percent"
+   ]
+  },
+  {
+   "atom_first": 288,
+   "atom_last": 288,
+   "end": 116.74,
+   "onset": 116.56,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 289,
+   "atom_last": 289,
+   "end": 116.86,
+   "onset": 116.74,
+   "token": "its",
+   "words": [
+    "its"
+   ]
+  },
+  {
+   "atom_first": 290,
+   "atom_last": 290,
+   "end": 116.979996,
+   "onset": 116.86,
+   "token": "own",
+   "words": [
+    "own"
+   ]
+  },
+  {
+   "atom_first": 291,
+   "atom_last": 291,
+   "end": 117.939995,
+   "onset": 116.979996,
+   "token": "capital",
+   "words": [
+    "capital:"
+   ]
+  },
+  {
+   "atom_first": 292,
+   "atom_last": 292,
+   "end": 118.1,
+   "onset": 117.939995,
+   "token": "num<5>",
+   "words": [
+    "five"
+   ]
+  },
+  {
+   "atom_first": 293,
+   "atom_last": 293,
+   "end": 118.53999,
+   "onset": 118.1,
+   "token": "squares",
+   "words": [
+    "squares"
+   ]
+  },
+  {
+   "atom_first": 294,
+   "atom_last": 294,
+   "end": 118.71999,
+   "onset": 118.53999,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 295,
+   "atom_last": 295,
+   "end": 119.06,
+   "onset": 118.71999,
+   "token": "every",
+   "words": [
+    "every"
+   ]
+  },
+  {
+   "atom_first": 296,
+   "atom_last": 296,
+   "end": 119.52,
+   "onset": 119.06,
+   "token": "num<25>",
+   "words": [
+    "twenty-five,"
+   ]
+  },
+  {
+   "atom_first": 297,
+   "atom_last": 297,
+   "end": 120.78,
+   "onset": 120.159996,
+   "token": "num<1>",
+   "words": [
+    "one"
+   ]
+  },
+  {
+   "atom_first": 297,
+   "atom_last": 297,
+   "end": 120.78,
+   "onset": 120.159996,
+   "token": "fifth",
+   "words": [
+    "fifth"
+   ]
+  },
+  {
+   "atom_first": 298,
+   "atom_last": 298,
+   "end": 120.979996,
+   "onset": 120.78,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 299,
+   "atom_last": 299,
+   "end": 121.45999,
+   "onset": 120.979996,
+   "token": "everything",
+   "words": [
+    "everything"
+   ]
+  },
+  {
+   "atom_first": 300,
+   "atom_last": 300,
+   "end": 121.619995,
+   "onset": 121.45999,
+   "token": "it",
+   "words": [
+    "it"
+   ]
+  },
+  {
+   "atom_first": 301,
+   "atom_last": 301,
+   "end": 122.619995,
+   "onset": 121.619995,
+   "token": "had",
+   "words": [
+    "had."
+   ]
+  },
+  {
+   "atom_first": 302,
+   "atom_last": 302,
+   "end": 122.78,
+   "onset": 122.619995,
+   "token": "half",
+   "words": [
+    "Half"
+   ]
+  },
+  {
+   "atom_first": 303,
+   "atom_last": 303,
+   "end": 122.95999,
+   "onset": 122.78,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 304,
+   "atom_last": 304,
+   "end": 123.14,
+   "onset": 122.95999,
+   "token": "paid",
+   "words": [
+    "paid"
+   ]
+  },
+  {
+   "atom_first": 305,
+   "atom_last": 305,
+   "end": 123.28,
+   "onset": 123.14,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 306,
+   "atom_last": 306,
+   "end": 123.42,
+   "onset": 123.28,
+   "token": "at",
+   "words": [
+    "at"
+   ]
+  },
+  {
+   "atom_first": 307,
+   "atom_last": 307,
+   "end": 123.979996,
+   "onset": 123.42,
+   "token": "once",
+   "words": [
+    "once."
+   ]
+  },
+  {
+   "atom_first": 308,
+   "atom_last": 308,
+   "end": 124.08,
+   "onset": 123.979996,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 309,
+   "atom_last": 309,
+   "end": 124.22,
+   "onset": 124.08,
+   "token": "other",
+   "words": [
+    "other"
+   ]
+  },
+  {
+   "atom_first": 310,
+   "atom_last": 310,
+   "end": 124.45999,
+   "onset": 124.22,
+   "token": "half",
+   "words": [
+    "half"
+   ]
+  },
+  {
+   "atom_first": 311,
+   "atom_last": 311,
+   "end": 124.74,
+   "onset": 124.45999,
+   "token": "stayed",
+   "words": [
+    "stayed"
+   ]
+  },
+  {
+   "atom_first": 312,
+   "atom_last": 312,
+   "end": 125.22,
+   "onset": 124.74,
+   "token": "callable",
+   "words": [
+    "callable,"
+   ]
+  },
+  {
+   "atom_first": 313,
+   "atom_last": 313,
+   "end": 125.86,
+   "onset": 125.7,
+   "token": "if",
+   "words": [
+    "if"
+   ]
+  },
+  {
+   "atom_first": 314,
+   "atom_last": 314,
+   "end": 126.2,
+   "onset": 125.86,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 315,
+   "atom_last": 315,
+   "end": 126.399994,
+   "onset": 126.2,
+   "token": "system",
+   "words": [
+    "system"
+   ]
+  },
+  {
+   "atom_first": 316,
+   "atom_last": 316,
+   "end": 126.58,
+   "onset": 126.399994,
+   "token": "ever",
+   "words": [
+    "ever"
+   ]
+  },
+  {
+   "atom_first": 317,
+   "atom_last": 317,
+   "end": 126.81999,
+   "onset": 126.58,
+   "token": "needed",
+   "words": [
+    "needed"
+   ]
+  },
+  {
+   "atom_first": 318,
+   "atom_last": 318,
+   "end": 127.72,
+   "onset": 126.81999,
+   "token": "it",
+   "words": [
+    "it."
+   ]
+  },
+  {
+   "atom_first": 319,
+   "atom_last": 319,
+   "end": 127.899994,
+   "onset": 127.72,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 320,
+   "atom_last": 320,
+   "end": 128.14,
+   "onset": 127.899994,
+   "token": "act",
+   "words": [
+    "act"
+   ]
+  },
+  {
+   "atom_first": 321,
+   "atom_last": 321,
+   "end": 128.54,
+   "onset": 128.14,
+   "token": "congress",
+   "words": [
+    "Congress"
+   ]
+  },
+  {
+   "atom_first": 322,
+   "atom_last": 322,
+   "end": 128.84,
+   "onset": 128.54,
+   "token": "passed",
+   "words": [
+    "passed"
+   ]
+  },
+  {
+   "atom_first": 323,
+   "atom_last": 323,
+   "end": 128.98,
+   "onset": 128.84,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 324,
+   "atom_last": 324,
+   "end": 129.66,
+   "onset": 128.98,
+   "token": "num<1913>",
+   "words": [
+    "nineteen",
+    "thirteen"
+   ]
+  },
+  {
+   "atom_first": 325,
+   "atom_last": 325,
+   "end": 130.22,
+   "onset": 129.66,
+   "token": "kept",
+   "words": [
+    "kept"
+   ]
+  },
+  {
+   "atom_first": 326,
+   "atom_last": 326,
+   "end": 130.36,
+   "onset": 130.22,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 327,
+   "atom_last": 327,
+   "end": 130.81999,
+   "onset": 130.36,
+   "token": "shape",
+   "words": [
+    "shape"
+   ]
+  },
+  {
+   "atom_first": 328,
+   "atom_last": 328,
+   "end": 131.14,
+   "onset": 130.81999,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 330,
+   "atom_last": 330,
+   "end": 131.36,
+   "onset": 131.14,
+   "token": "moved",
+   "words": [
+    "moved"
+   ]
+  },
+  {
+   "atom_first": 331,
+   "atom_last": 331,
+   "end": 131.48,
+   "onset": 131.36,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "numbers",
+   "words": [
+    "numbers."
+   ]
+  },
+  {
+   "atom_first": 332,
+   "atom_last": 332,
+   "end": 132.48,
+   "onset": 132.34,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 333,
+   "atom_last": 333,
+   "end": 132.76,
+   "onset": 132.48,
+   "token": "dividend",
+   "words": [
+    "dividend"
+   ]
+  },
+  {
+   "atom_first": 334,
+   "atom_last": 334,
+   "end": 132.95999,
+   "onset": 132.76,
+   "token": "on",
+   "words": [
+    "on"
+   ]
+  },
+  {
+   "atom_first": 335,
+   "atom_last": 335,
+   "end": 133.09999,
+   "onset": 132.95999,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 336,
+   "atom_last": 336,
+   "end": 133.34,
+   "onset": 133.09999,
+   "token": "bank's",
+   "words": [
+    "bank's"
+   ]
+  },
+  {
+   "atom_first": 337,
+   "atom_last": 337,
+   "end": 133.58,
+   "onset": 133.34,
+   "token": "shares",
+   "words": [
+    "shares"
+   ]
+  },
+  {
+   "atom_first": 338,
+   "atom_last": 338,
+   "end": 133.84,
+   "onset": 133.58,
+   "token": "rose",
+   "words": [
+    "rose"
+   ]
+  },
+  {
+   "atom_first": 339,
+   "atom_last": 339,
+   "end": 134.01999,
+   "onset": 133.84,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 340,
+   "atom_last": 340,
+   "end": 134.64,
+   "onset": 134.01999,
+   "token": "num<4>",
+   "words": [
+    "four"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "percent",
+   "words": [
+    "percent"
+   ]
+  },
+  {
+   "atom_first": 341,
+   "atom_last": 341,
+   "end": 134.92,
+   "onset": 134.64,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 342,
+   "atom_last": 342,
+   "end": 135.42,
+   "onset": 134.92,
+   "token": "num<6>",
+   "words": [
+    "six."
+   ]
+  },
+  {
+   "atom_first": 343,
+   "atom_last": 343,
+   "end": 136.01999,
+   "onset": 135.42,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 344,
+   "atom_last": 344,
+   "end": 136.48,
+   "onset": 136.01999,
+   "token": "surplus",
+   "words": [
+    "surplus"
+   ]
+  },
+  {
+   "atom_first": 345,
+   "atom_last": 345,
+   "end": 136.62,
+   "onset": 136.48,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 346,
+   "atom_last": 346,
+   "end": 136.79999,
+   "onset": 136.62,
+   "token": "bank",
+   "words": [
+    "bank"
+   ]
+  },
+  {
+   "atom_first": 347,
+   "atom_last": 347,
+   "end": 136.92,
+   "onset": 136.79999,
+   "token": "could",
+   "words": [
+    "could"
+   ]
+  },
+  {
+   "atom_first": 348,
+   "atom_last": 348,
+   "end": 137.22,
+   "onset": 136.92,
+   "token": "build",
+   "words": [
+    "build"
+   ]
+  },
+  {
+   "atom_first": 349,
+   "atom_last": 349,
+   "end": 137.64,
+   "onset": 137.26,
+   "token": "rose",
+   "words": [
+    "rose"
+   ]
+  },
+  {
+   "atom_first": 350,
+   "atom_last": 350,
+   "end": 137.79999,
+   "onset": 137.64,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 351,
+   "atom_last": 351,
+   "end": 138.44,
+   "onset": 137.79999,
+   "token": "num<20>",
+   "words": [
+    "twenty"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "percent",
+   "words": [
+    "percent"
+   ]
+  },
+  {
+   "atom_first": 352,
+   "atom_last": 352,
+   "end": 138.76,
+   "onset": 138.44,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 353,
+   "atom_last": 353,
+   "end": 139.14,
+   "onset": 138.76,
+   "token": "num<40>",
+   "words": [
+    "forty."
+   ]
+  },
+  {
+   "atom_first": 354,
+   "atom_last": 354,
+   "end": 139.92,
+   "onset": 139.14,
+   "token": "but",
+   "words": [
+    "But"
+   ]
+  },
+  {
+   "atom_first": 355,
+   "atom_last": 355,
+   "end": 140.06,
+   "onset": 139.92,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 356,
+   "atom_last": 356,
+   "end": 140.58,
+   "onset": 140.06,
+   "token": "subscription",
+   "words": [
+    "subscription"
+   ]
+  },
+  {
+   "atom_first": 357,
+   "atom_last": 357,
+   "end": 141.0,
+   "onset": 140.58,
+   "token": "each",
+   "words": [
+    "each"
+   ]
+  },
+  {
+   "atom_first": 358,
+   "atom_last": 358,
+   "end": 141.22,
+   "onset": 141.0,
+   "token": "bank",
+   "words": [
+    "bank"
+   ]
+  },
+  {
+   "atom_first": 359,
+   "atom_last": 359,
+   "end": 141.45999,
+   "onset": 141.22,
+   "token": "owed",
+   "words": [
+    "owed"
+   ]
+  },
+  {
+   "atom_first": 360,
+   "atom_last": 360,
+   "end": 141.81999,
+   "onset": 141.45999,
+   "token": "fell",
+   "words": [
+    "fell"
+   ]
+  },
+  {
+   "atom_first": 361,
+   "atom_last": 361,
+   "end": 141.98,
+   "onset": 141.81999,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 362,
+   "atom_last": 362,
+   "end": 142.48,
+   "onset": 141.98,
+   "token": "num<20>",
+   "words": [
+    "twenty"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "percent",
+   "words": [
+    "percent"
+   ]
+  },
+  {
+   "atom_first": 363,
+   "atom_last": 363,
+   "end": 142.68,
+   "onset": 142.48,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 364,
+   "atom_last": 364,
+   "end": 142.98,
+   "onset": 142.68,
+   "token": "num<6>",
+   "words": [
+    "six,"
+   ]
+  },
+  {
+   "atom_first": 365,
+   "atom_last": 365,
+   "end": 143.58,
+   "onset": 142.98,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 366,
+   "atom_last": 366,
+   "end": 143.7,
+   "onset": 143.58,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 367,
+   "atom_last": 367,
+   "end": 143.94,
+   "onset": 143.7,
+   "token": "gold",
+   "words": [
+    "gold"
+   ]
+  },
+  {
+   "atom_first": 368,
+   "atom_last": 368,
+   "end": 144.18,
+   "onset": 143.94,
+   "token": "held",
+   "words": [
+    "held"
+   ]
+  },
+  {
+   "atom_first": 369,
+   "atom_last": 369,
+   "end": 144.4,
+   "onset": 144.01999,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 370,
+   "atom_last": 370,
+   "end": 144.84,
+   "onset": 144.4,
+   "token": "reserve",
+   "words": [
+    "reserve"
+   ]
+  },
+  {
+   "atom_first": 371,
+   "atom_last": 371,
+   "end": 145.2,
+   "onset": 144.84,
+   "token": "fell",
+   "words": [
+    "fell"
+   ]
+  },
+  {
+   "atom_first": 372,
+   "atom_last": 372,
+   "end": 145.38,
+   "onset": 145.2,
+   "token": "from",
+   "words": [
+    "from"
+   ]
+  },
+  {
+   "atom_first": 373,
+   "atom_last": 373,
+   "end": 146.14,
+   "onset": 145.38,
+   "token": "num<50>",
+   "words": [
+    "fifty"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "percent",
+   "words": [
+    "percent"
+   ]
+  },
+  {
+   "atom_first": 374,
+   "atom_last": 374,
+   "end": 146.5,
+   "onset": 146.14,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 375,
+   "atom_last": 375,
+   "end": 147.4,
+   "onset": 146.5,
+   "token": "num<40>",
+   "words": [
+    "forty."
+   ]
+  },
+  {
+   "atom_first": 376,
+   "atom_last": 376,
+   "end": 147.88,
+   "onset": 147.4,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 377,
+   "atom_last": 377,
+   "end": 148.01999,
+   "onset": 147.88,
+   "token": "board",
+   "words": [
+    "board"
+   ]
+  },
+  {
+   "atom_first": 378,
+   "atom_last": 378,
+   "end": 148.44,
+   "onset": 148.01999,
+   "token": "itself",
+   "words": [
+    "itself"
+   ]
+  },
+  {
+   "atom_first": 379,
+   "atom_last": 379,
+   "end": 149.0,
+   "onset": 148.44,
+   "token": "shrank",
+   "words": [
+    "shrank,"
+   ]
+  },
+  {
+   "atom_first": 380,
+   "atom_last": 380,
+   "end": 149.26,
+   "onset": 149.0,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 381,
+   "atom_last": 381,
+   "end": 149.4,
+   "onset": 149.26,
+   "token": "its",
+   "words": [
+    "its"
+   ]
+  },
+  {
+   "atom_first": 382,
+   "atom_last": 382,
+   "end": 149.73999,
+   "onset": 149.4,
+   "token": "balance",
+   "words": [
+    "balance"
+   ]
+  },
+  {
+   "atom_first": 383,
+   "atom_last": 383,
+   "end": 150.58,
+   "onset": 149.73999,
+   "token": "flipped",
+   "words": [
+    "flipped."
+   ]
+  },
+  {
+   "atom_first": 384,
+   "atom_last": 384,
+   "end": 150.66,
+   "onset": 150.58,
+   "token": "of",
+   "words": [
+    "Of"
+   ]
+  },
+  {
+   "atom_first": 385,
+   "atom_last": 385,
+   "end": 150.84,
+   "onset": 150.66,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 386,
+   "atom_last": 386,
+   "end": 151.08,
+   "onset": 150.84,
+   "token": "plan's",
+   "words": [
+    "plan's"
+   ]
+  },
+  {
+   "atom_first": 388,
+   "atom_last": 388,
+   "end": 151.48,
+   "onset": 151.08,
+   "token": "num<45>",
+   "words": [
+    "forty-five"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "seats",
+   "words": [
+    "seats,"
+   ]
+  },
+  {
+   "atom_first": 389,
+   "atom_last": 389,
+   "end": 152.45999,
+   "onset": 152.29999,
+   "token": "num<6>",
+   "words": [
+    "six"
+   ]
+  },
+  {
+   "atom_first": 390,
+   "atom_last": 390,
+   "end": 152.62,
+   "onset": 152.45999,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 391,
+   "atom_last": 391,
+   "end": 152.78,
+   "onset": 152.62,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 392,
+   "atom_last": 392,
+   "end": 153.35999,
+   "onset": 152.78,
+   "token": "government's",
+   "words": [
+    "government's,"
+   ]
+  },
+  {
+   "atom_first": 393,
+   "atom_last": 393,
+   "end": 153.95999,
+   "onset": 153.35999,
+   "token": "num<27>",
+   "words": [
+    "twenty-seven"
+   ]
+  },
+  {
+   "atom_first": 394,
+   "atom_last": 394,
+   "end": 154.26,
+   "onset": 153.95999,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 395,
+   "atom_last": 395,
+   "end": 154.56,
+   "onset": 154.26,
+   "token": "chosen",
+   "words": [
+    "chosen"
+   ]
+  },
+  {
+   "atom_first": 396,
+   "atom_last": 396,
+   "end": 154.72,
+   "onset": 154.56,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": 397,
+   "atom_last": 397,
+   "end": 154.85999,
+   "onset": 154.72,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 398,
+   "atom_last": 398,
+   "end": 155.23999,
+   "onset": 154.85999,
+   "token": "banks",
+   "words": [
+    "banks,"
+   ]
+  },
+  {
+   "atom_first": 399,
+   "atom_last": 399,
+   "end": 155.54,
+   "onset": 155.23999,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 400,
+   "atom_last": 400,
+   "end": 155.95999,
+   "onset": 155.54,
+   "token": "num<12>",
+   "words": [
+    "twelve"
+   ]
+  },
+  {
+   "atom_first": 401,
+   "atom_last": 401,
+   "end": 156.29999,
+   "onset": 155.95999,
+   "token": "went",
+   "words": [
+    "went"
+   ]
+  },
+  {
+   "atom_first": 402,
+   "atom_last": 402,
+   "end": 156.44,
+   "onset": 156.29999,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 403,
+   "atom_last": 403,
+   "end": 156.57999,
+   "onset": 156.44,
+   "token": "men",
+   "words": [
+    "men"
+   ]
+  },
+  {
+   "atom_first": 404,
+   "atom_last": 404,
+   "end": 156.72,
+   "onset": 156.57999,
+   "token": "who",
+   "words": [
+    "who"
+   ]
+  },
+  {
+   "atom_first": 405,
+   "atom_last": 405,
+   "end": 156.82,
+   "onset": 156.72,
+   "token": "were",
+   "words": [
+    "were"
+   ]
+  },
+  {
+   "atom_first": 406,
+   "atom_last": 406,
+   "end": 157.01999,
+   "onset": 156.82,
+   "token": "not",
+   "words": [
+    "not"
+   ]
+  },
+  {
+   "atom_first": 407,
+   "atom_last": 407,
+   "end": 157.23999,
+   "onset": 157.01999,
+   "token": "bank",
+   "words": [
+    "bank"
+   ]
+  },
+  {
+   "atom_first": 408,
+   "atom_last": 408,
+   "end": 157.92,
+   "onset": 157.07999,
+   "token": "officers",
+   "words": [
+    "officers."
+   ]
+  },
+  {
+   "atom_first": 409,
+   "atom_last": 409,
+   "end": 158.48,
+   "onset": 157.92,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 410,
+   "atom_last": 410,
+   "end": 158.76,
+   "onset": 158.48,
+   "token": "act",
+   "words": [
+    "act"
+   ]
+  },
+  {
+   "atom_first": 411,
+   "atom_last": 411,
+   "end": 159.04,
+   "onset": 158.76,
+   "token": "cut",
+   "words": [
+    "cut"
+   ]
+  },
+  {
+   "atom_first": 412,
+   "atom_last": 412,
+   "end": 159.18,
+   "onset": 159.04,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 413,
+   "atom_last": 413,
+   "end": 159.32,
+   "onset": 159.18,
+   "token": "board",
+   "words": [
+    "board"
+   ]
+  },
+  {
+   "atom_first": 414,
+   "atom_last": 414,
+   "end": 159.51999,
+   "onset": 159.32,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 415,
+   "atom_last": 415,
+   "end": 160.23999,
+   "onset": 159.51999,
+   "token": "num<7>",
+   "words": [
+    "seven:"
+   ]
+  },
+  {
+   "atom_first": 416,
+   "atom_last": 416,
+   "end": 160.44,
+   "onset": 160.23999,
+   "token": "num<2>",
+   "words": [
+    "two"
+   ]
+  },
+  {
+   "atom_first": 417,
+   "atom_last": 417,
+   "end": 160.78,
+   "onset": 160.44,
+   "token": "government",
+   "words": [
+    "government"
+   ]
+  },
+  {
+   "atom_first": 418,
+   "atom_last": 418,
+   "end": 161.48,
+   "onset": 160.78,
+   "token": "officers",
+   "words": [
+    "officers,"
+   ]
+  },
+  {
+   "atom_first": 419,
+   "atom_last": 419,
+   "end": 161.73999,
+   "onset": 161.48,
+   "token": "num<5>",
+   "words": [
+    "five"
+   ]
+  },
+  {
+   "atom_first": 420,
+   "atom_last": 420,
+   "end": 162.26,
+   "onset": 161.73999,
+   "token": "presidential",
+   "words": [
+    "presidential"
+   ]
+  },
+  {
+   "atom_first": 421,
+   "atom_last": 421,
+   "end": 163.07999,
+   "onset": 162.26,
+   "token": "appointees",
+   "words": [
+    "appointees",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 422,
+   "atom_last": 422,
+   "end": 163.18,
+   "onset": 163.07999,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 423,
+   "atom_last": 423,
+   "end": 163.35999,
+   "onset": 163.18,
+   "token": "not",
+   "words": [
+    "not"
+   ]
+  },
+  {
+   "atom_first": 424,
+   "atom_last": 424,
+   "end": 163.66,
+   "onset": 163.35999,
+   "token": "num<1>",
+   "words": [
+    "one"
+   ]
+  },
+  {
+   "atom_first": 425,
+   "atom_last": 425,
+   "end": 164.0,
+   "onset": 163.73999,
+   "token": "seat",
+   "words": [
+    "seat"
+   ]
+  },
+  {
+   "atom_first": 426,
+   "atom_last": 426,
+   "end": 164.38,
+   "onset": 164.0,
+   "token": "elected",
+   "words": [
+    "elected"
+   ]
+  },
+  {
+   "atom_first": 427,
+   "atom_last": 427,
+   "end": 164.62,
+   "onset": 164.38,
+   "token": "by",
+   "words": [
+    "by"
+   ]
+  },
+  {
+   "atom_first": 428,
+   "atom_last": 428,
+   "end": 164.72,
+   "onset": 164.62,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 429,
+   "atom_last": 429,
+   "end": 165.44,
+   "onset": 164.72,
+   "token": "bank",
+   "words": [
+    "bank."
+   ]
+  },
+  {
+   "atom_first": 430,
+   "atom_last": 430,
+   "end": 165.72,
+   "onset": 165.44,
+   "token": "and",
+   "words": [
+    "And"
+   ]
+  },
+  {
+   "atom_first": 431,
+   "atom_last": 431,
+   "end": 165.79999,
+   "onset": 165.72,
+   "token": "when",
+   "words": [
+    "when"
+   ]
+  },
+  {
+   "atom_first": 432,
+   "atom_last": 432,
+   "end": 165.9,
+   "onset": 165.79999,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 433,
+   "atom_last": 433,
+   "end": 166.07999,
+   "onset": 165.9,
+   "token": "gold",
+   "words": [
+    "gold"
+   ]
+  },
+  {
+   "atom_first": 434,
+   "atom_last": 434,
+   "end": 166.29999,
+   "onset": 166.07999,
+   "token": "came",
+   "words": [
+    "came"
+   ]
+  },
+  {
+   "atom_first": 435,
+   "atom_last": 435,
+   "end": 166.54,
+   "onset": 166.29999,
+   "token": "home",
+   "words": [
+    "home"
+   ]
+  },
+  {
+   "atom_first": 436,
+   "atom_last": 436,
+   "end": 166.66,
+   "onset": 166.54,
+   "token": "in",
+   "words": [
+    "in"
+   ]
+  },
+  {
+   "atom_first": 437,
+   "atom_last": 437,
+   "end": 167.95999,
+   "onset": 166.66,
+   "token": "num<1934>",
+   "words": [
+    "nineteen",
+    "thirty-four,"
+   ]
+  },
+  {
+   "atom_first": 438,
+   "atom_last": 438,
+   "end": 168.01999,
+   "onset": 167.95999,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 439,
+   "atom_last": 439,
+   "end": 168.26,
+   "onset": 168.01999,
+   "token": "government",
+   "words": [
+    "government"
+   ]
+  },
+  {
+   "atom_first": 440,
+   "atom_last": 440,
+   "end": 168.64,
+   "onset": 168.26,
+   "token": "raised",
+   "words": [
+    "raised"
+   ]
+  },
+  {
+   "atom_first": 441,
+   "atom_last": 441,
+   "end": 168.79999,
+   "onset": 168.64,
+   "token": "its",
+   "words": [
+    "its"
+   ]
+  },
+  {
+   "atom_first": 442,
+   "atom_last": 442,
+   "end": 169.16,
+   "onset": 168.79999,
+   "token": "price",
+   "words": [
+    "price"
+   ]
+  },
+  {
+   "atom_first": 443,
+   "atom_last": 443,
+   "end": 169.66,
+   "onset": 168.92,
+   "token": "and",
+   "words": [
+    "and"
+   ]
+  },
+  {
+   "atom_first": 444,
+   "atom_last": 444,
+   "end": 169.82,
+   "onset": 169.66,
+   "token": "booked",
+   "words": [
+    "booked"
+   ]
+  },
+  {
+   "atom_first": 445,
+   "atom_last": 445,
+   "end": 169.98,
+   "onset": 169.82,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 446,
+   "atom_last": 446,
+   "end": 170.29999,
+   "onset": 169.98,
+   "token": "paper",
+   "words": [
+    "paper"
+   ]
+  },
+  {
+   "atom_first": 447,
+   "atom_last": 447,
+   "end": 170.73999,
+   "onset": 170.29999,
+   "token": "profit",
+   "words": [
+    "profit"
+   ]
+  },
+  {
+   "atom_first": 448,
+   "atom_last": 448,
+   "end": 174.35999,
+   "onset": 170.73999,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 448,
+   "atom_last": 448,
+   "end": 174.35999,
+   "onset": 170.73999,
+   "token": "num<2805000000>",
+   "words": [
+    "two",
+    "billion",
+    "eight",
+    "hundred",
+    "five",
+    "million",
+    "dollars."
+   ]
+  },
+  {
+   "atom_first": 448,
+   "atom_last": 448,
+   "end": 174.35999,
+   "onset": 170.73999,
+   "token": "num<2000000000>",
+   "words": [
+    "Two",
+    "billion"
+   ]
+  },
+  {
+   "atom_first": 449,
+   "atom_last": 449,
+   "end": 174.7,
+   "onset": 174.35999,
+   "token": "went",
+   "words": [
+    "went"
+   ]
+  },
+  {
+   "atom_first": 450,
+   "atom_last": 450,
+   "end": 175.04,
+   "onset": 174.7,
+   "token": "straight",
+   "words": [
+    "straight"
+   ]
+  },
+  {
+   "atom_first": 451,
+   "atom_last": 451,
+   "end": 175.22,
+   "onset": 175.04,
+   "token": "into",
+   "words": [
+    "into"
+   ]
+  },
+  {
+   "atom_first": 452,
+   "atom_last": 452,
+   "end": 175.38,
+   "onset": 175.22,
+   "token": "a",
+   "words": [
+    "a"
+   ]
+  },
+  {
+   "atom_first": 454,
+   "atom_last": 454,
+   "end": 175.51999,
+   "onset": 175.38,
+   "token": "new",
+   "words": [
+    "new"
+   ]
+  },
+  {
+   "atom_first": null,
+   "atom_last": null,
+   "end": null,
+   "onset": null,
+   "token": "stabilization",
+   "words": [
+    "stabilization"
+   ]
+  },
+  {
+   "atom_first": 455,
+   "atom_last": 455,
+   "end": 177.06,
+   "onset": 176.14,
+   "token": "fund",
+   "words": [
+    "fund."
+   ]
+  },
+  {
+   "atom_first": 456,
+   "atom_last": 456,
+   "end": 177.16,
+   "onset": 177.06,
+   "token": "what",
+   "words": [
+    "What"
+   ]
+  },
+  {
+   "atom_first": 457,
+   "atom_last": 457,
+   "end": 177.29999,
+   "onset": 177.16,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 458,
+   "atom_last": 458,
+   "end": 177.94,
+   "onset": 177.29999,
+   "token": "left",
+   "words": [
+    "left",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 459,
+   "atom_last": 459,
+   "end": 178.07999,
+   "onset": 177.94,
+   "token": "just",
+   "words": [
+    "just"
+   ]
+  },
+  {
+   "atom_first": 460,
+   "atom_last": 460,
+   "end": 179.7,
+   "onset": 178.07999,
+   "token": "over",
+   "words": [
+    "over"
+   ]
+  },
+  {
+   "atom_first": 460,
+   "atom_last": 460,
+   "end": 179.7,
+   "onset": 178.07999,
+   "token": "num<805000000>",
+   "words": [
+    "eight",
+    "hundred",
+    "five",
+    "million",
+    "—"
+   ]
+  },
+  {
+   "atom_first": 461,
+   "atom_last": 461,
+   "end": 179.73999,
+   "onset": 179.7,
+   "token": "fell",
+   "words": [
+    "fell"
+   ]
+  },
+  {
+   "atom_first": 462,
+   "atom_last": 462,
+   "end": 179.85999,
+   "onset": 179.73999,
+   "token": "to",
+   "words": [
+    "to"
+   ]
+  },
+  {
+   "atom_first": 463,
+   "atom_last": 463,
+   "end": 180.01999,
+   "onset": 179.85999,
+   "token": "the",
+   "words": [
+    "the"
+   ]
+  },
+  {
+   "atom_first": 464,
+   "atom_last": 464,
+   "end": 180.42,
+   "onset": 180.01999,
+   "token": "treasury's",
+   "words": [
+    "Treasury's"
+   ]
+  },
+  {
+   "atom_first": 465,
+   "atom_last": 465,
+   "end": 180.7,
+   "onset": 180.42,
+   "token": "general",
+   "words": [
+    "general"
+   ]
+  },
+  {
+   "atom_first": 466,
+   "atom_last": 466,
+   "end": 181.01999,
+   "onset": 180.7,
+   "token": "fund",
+   "words": [
+    "fund."
+   ]
+  },
+  {
+   "atom_first": 467,
+   "atom_last": 467,
+   "end": 182.1,
+   "onset": 181.94,
+   "token": "the",
+   "words": [
+    "The"
+   ]
+  },
+  {
+   "atom_first": 468,
+   "atom_last": 468,
+   "end": 182.45999,
+   "onset": 182.1,
+   "token": "rescue",
+   "words": [
+    "rescue"
+   ]
+  },
+  {
+   "atom_first": 469,
+   "atom_last": 469,
+   "end": 182.62,
+   "onset": 182.45999,
+   "token": "of",
+   "words": [
+    "of"
+   ]
+  },
+  {
+   "atom_first": 470,
+   "atom_last": 470,
+   "end": 183.34,
+   "onset": 182.62,
+   "token": "num<1895>",
+   "words": [
+    "eighteen",
+    "ninety-five"
+   ]
+  },
+  {
+   "atom_first": 471,
+   "atom_last": 471,
+   "end": 183.68,
+   "onset": 183.34,
+   "token": "had",
+   "words": [
+    "had"
+   ]
+  },
+  {
+   "atom_first": 472,
+   "atom_last": 472,
+   "end": 183.82,
+   "onset": 183.68,
+   "token": "been",
+   "words": [
+    "been"
+   ]
+  },
+  {
+   "atom_first": 473,
+   "atom_last": 473,
+   "end": 184.7,
+   "onset": 183.82,
+   "token": "private",
+   "words": [
+    "private."
+   ]
+  },
+  {
+   "atom_first": 474,
+   "atom_last": 474,
+   "end": 184.85999,
+   "onset": 184.7,
+   "token": "this",
+   "words": [
+    "This"
+   ]
+  },
+  {
+   "atom_first": 475,
+   "atom_last": 475,
+   "end": 185.06,
+   "onset": 184.85999,
+   "token": "num<1>",
+   "words": [
+    "one"
+   ]
+  },
+  {
+   "atom_first": 476,
+   "atom_last": 476,
+   "end": 185.79999,
+   "onset": 185.06,
+   "token": "was",
+   "words": [
+    "was"
+   ]
+  },
+  {
+   "atom_first": 477,
+   "atom_last": 477,
+   "end": 186.04,
+   "onset": 185.79999,
+   "token": "arithmetic",
+   "words": [
+    "arithmetic."
+   ]
+  }
+ ]
+}

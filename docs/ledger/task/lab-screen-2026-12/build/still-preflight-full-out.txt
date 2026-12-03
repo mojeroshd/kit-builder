@@ -1,0 +1,5 @@
+preflight: validator PASS
+PREFLIGHT FAIL at layout/manifest:
+MANIFEST FAIL: text does not fit: "FIVE OF EVERY TWENTY-FIVE SQUARES — ONE "… font=garamond400 maxWidth=772 maxLines=1 minSize=24
+
+no preflight record written — the full render must not start

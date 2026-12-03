@@ -1,0 +1,19 @@
+[ WARN:0@0.398] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@4.404] global net_impl_backend.cpp:345 setPreferableTarget Targets are not supported by the new graph engine for now
+preflight: validator PASS
+preflight: layout PASS
+preflight: layout PASS at 960x540 (v2.10, D3)
+preflight: geometry PASS
+preflight: word-sync PASS (0 words in 0 words-mode shots)
+preflight: assembly PASS (0 statement(s) re-assembled in narration order)
+preflight: window-gates PASS (plate_lead=pass, text_hold=pass, band_draw=not_applicable, count_window=not_applicable, first_reveal=pass)
+preflight: asset-mix measured (text-page flat backing 54.2% of runtime, subject 0.0%)
+preflight: stills pack PASS
+PREFLIGHT FAIL at face-overlap:
+  - LAB_07: rule landmark-eye at frame 44 — an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound) (v2.11, Class B; OQ-12 ruling)
+  - LAB_07: rule area at frame 0 — the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped) (v2.11, Class B; OQ-12 ruling)
+  - LAB_07: rule landmark-eye at frame 96 — an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound) (v2.11, Class B; OQ-12 ruling)
+  - LAB_07: rule area at frame 590 — the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped) (v2.11, Class B; OQ-12 ruling)
+  - LAB_09: rule landmark-eye at frame 0 — an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound) (v2.11, Class B; OQ-12 ruling)
+  - LAB_09: rule area at frame 0 — the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped) (v2.11, Class B; OQ-12 ruling)
+no preflight record written — the full render must not start
