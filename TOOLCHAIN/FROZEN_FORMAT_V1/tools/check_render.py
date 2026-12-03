@@ -189,7 +189,7 @@ TEXT_KINDS = {"text", "credit"}
 
 CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart",
                    "SlopeChart", "AreaCompare", "ShareDonut", "TimeBreakdown",
-                   "UnitGrid", "TimelineChart", "AnimatedLineChart"}
+                   "UnitGrid", "TimelineChart"}
 
 # Plates fade in over this many frames (the renderer's only plate
 # animation): templates.tsx elOpacity interpolates over

@@ -12,19 +12,6 @@ export const LIMITS = {
   "width_safety_factor": 1.05
  },
  "templates": {
-  "AnimatedLineChart": {
-   "label_font_px_at_1080": 24,
-   "label_max_chars": 10,
-   "max_points": 60,
-   "min_final_hold_s": 2.0,
-   "min_points": 3,
-   "note_max_chars": 72,
-   "title_font_px_at_1080": 40,
-   "title_max_chars": 56,
-   "title_min_font_px_at_1080": 32,
-   "value_font_px_at_1080": 28,
-   "value_max_chars": 10
-  },
   "AreaCompare": {
    "caption_font_px_at_1080": 28,
    "caption_max_chars": 70,

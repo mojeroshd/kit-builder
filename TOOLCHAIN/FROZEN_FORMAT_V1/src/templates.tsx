@@ -12,7 +12,6 @@ import {
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
 import { MARKER_GEOMETRY } from './chart.mjs';
-import { frontAt } from './animated-line-chart.mjs';
 // The count formatter comes from the ONE authoritative module
 // (src/format.mjs), the same module layout.mjs measures with —
 // rendered string = measured string by construction (post-E8
@@ -864,10 +863,6 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
   if (!g) return null;
   const stag = (i: number, n = 0.07) => Math.min(1, Math.max(0, u * (1 + n * 6) - i * n));
   let svg: React.ReactNode = null;
-  // AnimatedLineChart (v2.12): its front state, computed in its
-  // case below and read by the label painter (a value callout
-  // appears when the draw front passes its point — never before).
-  let alcFront: any = null;
   switch (anyEl.chartKind) {
     case 'MoneyFlow': {
       const clipW = el.bbox.x + u * el.bbox.w;
@@ -923,57 +918,6 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           ))}
           <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={GOLD} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
           <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={GOLD} />
-        </g>
-      );
-      break;
-    }
-    case 'AnimatedLineChart': {
-      // HONEST MOTION (the template's contract): the front sweeps
-      // DATA-x at a constant rate — raw linear progress, NOT the
-      // spring the family uses (a spring walks arc length and
-      // eases; both misstate the data). frontAt is the builder
-      // module's one reveal implementation: the renderer paints
-      // exactly what it returns, the gates sample the same call.
-      const lin = Math.min(1, Math.max(0, raw));
-      const front = frontAt(g, lin);
-      alcFront = front;
-      const plot = g.plot;
-      svg = (
-        <g>
-          {(g.ticks as any[]).map((t: any, i: number) => (
-            <line key={`gr${i}`} x1={plot.x} y1={t.y} x2={plot.x + plot.w} y2={t.y}
-              stroke="rgba(184,176,160,0.18)" strokeWidth={1} />
-          ))}
-          <line x1={plot.x} y1={g.axisBaseY} x2={plot.x + plot.w} y2={g.axisBaseY}
-            stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
-          {g.zeroY !== null && g.zeroY !== undefined && Math.abs(g.zeroY - g.axisBaseY) > 0.5 ? (
-            <line x1={plot.x} y1={g.zeroY} x2={plot.x + plot.w} y2={g.zeroY}
-              stroke="rgba(184,176,160,0.4)" strokeWidth={1} strokeDasharray="4 5" />
-          ) : null}
-          {(g.ticks as any[]).map((t: any, i: number) => (
-            <text key={`tk${i}`} x={plot.x - 10} y={t.y + g.tickSize * 0.35} textAnchor="end"
-              fontFamily="EB Garamond" fontSize={g.tickSize} fill={MUTED}>{t.text}</text>
-          ))}
-          {front.drawnSegments.map((sg: any, i: number) => (
-            <line key={`sg${i}`} x1={sg.pts[0][0]} y1={sg.pts[0][1]} x2={sg.pts[1][0]} y2={sg.pts[1][1]}
-              stroke={sg.broken ? MUTED : GOLD} strokeWidth={3.5} strokeLinecap="round"
-              strokeDasharray={sg.broken ? '7 6' : undefined} />
-          ))}
-          {(g.points as any[]).filter((p: any) => !p.gap).map((p: any) => (
-            <circle key={`pt${p.i}`} cx={p.cx} cy={p.cy} r={MARKER_GEOMETRY.pointDiscR} fill={GOLD}
-              opacity={front.visiblePoints.includes(p.i) ? 1 : 0.15} />
-          ))}
-          {front.dot ? (
-            <g>
-              <circle cx={front.dot[0]} cy={front.dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none"
-                stroke={GOLD} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
-              <circle cx={front.dot[0]} cy={front.dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={GOLD} />
-            </g>
-          ) : null}
-          {(g.notes as any[]).filter((n: any) => front.visibleNotes.includes(n.segmentTo)).map((n: any, i: number) => (
-            <text key={`nt${i}`} x={n.x + n.w / 2} y={n.y} textAnchor="middle" dominantBaseline="hanging"
-              fontFamily="EB Garamond" fontStyle="italic" fontSize={n.size} fill={MUTED}>{n.text}</text>
-          ))}
         </g>
       );
       break;
@@ -1121,18 +1065,9 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
   return (
     <>
       <svg style={{ position: 'absolute', inset: 0, opacity: baseO }} width={width} height={height}>{svg}</svg>
-      {allLabels.map((l: any, i: number) => {
-        // AnimatedLineChart: a value callout appears when the
-        // draw front passes its point (alcFront), at full opacity
-        // — the family's spring fade does not apply to it.
-        let op = fade;
-        if (alcFront && l.role === 'value-callout') {
-          op = alcFront.visibleCallouts.includes(l.point) ? baseO : 0;
-        }
-        return (
-          <div key={i} style={{ opacity: op }}><ChartLabel l={l} /></div>
-        );
-      })}
+      {allLabels.map((l: any, i: number) => (
+        <div key={i} style={{ opacity: fade }}><ChartLabel l={l} /></div>
+      ))}
       {(g.legendRows ?? []).map((r: any, i: number) => {
         const size = r.chip ?? 26;
         return (
@@ -1169,7 +1104,6 @@ export const MoneyFlow: React.FC<{ shot: ShotData }> = ChartShot;
 export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
-export const AnimatedLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1180,7 +1114,7 @@ export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, BarChart, LineChart, DualLineChart, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
+  MoneyFlow, BarChart, LineChart, DualLineChart, WaterfallChart, SlopeChart, AreaCompare,
   ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 
