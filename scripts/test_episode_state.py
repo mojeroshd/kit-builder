@@ -36,6 +36,13 @@ def attest(stage, **overrides):
         item = {'rule': 'D6', 'status': 'done'}
         item.update(overrides.get('D6', {}))
         out.insert(5, item)
+        # D12 likewise (v2.12 item 6 remainder): a machine rule
+        # for entries dated on/after 2026-12-04, an attestation
+        # before; the helper carries the line and measurement-
+        # era fixtures strip it explicitly.
+        item = {'rule': 'D12', 'status': 'done'}
+        item.update(overrides.get('D12', {}))
+        out.append(item)
     return out
 
 
@@ -3823,7 +3830,11 @@ class D12Measurement(unittest.TestCase):
         raw = json.dumps(doc).encode()
         (self.base / 'scene-sample-record.json').write_bytes(raw)
         if attestations is None:
-            attestations = attest('scene_sample')
+            # Measurement-era entries carry no D12
+            # attestation (the helper adds the legacy
+            # line; strip it, as governed D6 fixtures do).
+            attestations = [a for a in attest('scene_sample')
+                            if a['rule'] != 'D12']
         return {'artifact': 'scene-sample-record.json',
                 'sha256': hashlib.sha256(raw).hexdigest(),
                 'date': sealed, 'recorded_by': 'test',
@@ -3885,10 +3896,8 @@ class D12Measurement(unittest.TestCase):
                         errors)
 
     def test_pre_era_entry_keeps_the_attestation_form(self):
-        atts = attest('scene_sample') + [
-            {'rule': 'D12', 'status': 'done'}]
         entry = self._entry(sealed='2026-12-03',
-                            attestations=atts)
+                            attestations=attest('scene_sample'))
         self.assertEqual(E._d12_machine_errors(
             entry, base=self.base), [])
         self.assertEqual(self._d12_errors(entry), [])

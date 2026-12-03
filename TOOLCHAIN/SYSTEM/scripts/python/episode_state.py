@@ -295,12 +295,13 @@ D15_FLAT_CAP_PCT = 40.0
 # samples half of D12 is a machine rule: the gate probes
 # the samples file the record binds by hash and fails on
 # any disagreement with the declaration. The date is the
-# day after this build's landing day (2026-12-03), the
-# REPAIR_LOG_BINDING_FROM discipline: E13's scene_sample
-# was sealed 2026-12-03 under the attestation form,
-# owner-approved, before this check existed, and no
-# sealed record is retro-failed; entries first sealed
-# on/after 2026-12-04 are measured. The 1080p-stills half
+# day after this build's landing day (2026-12-03):
+# E13's scene_sample was sealed 2026-12-03 under the
+# attestation form, owner-approved, before this check
+# existed, and no sealed record is retro-failed;
+# entries dated on/after 2026-12-04 are measured (the
+# era keys on the declared production date — see
+# _d12_is_machine). The 1080p-stills half
 # of D12 is already measured by the stills/preflight
 # machinery (D14).
 D12_MEASUREMENT_FROM = '2026-12-04'
@@ -3512,16 +3513,28 @@ def _d15_waiver_errors(entry, record_path=None):
 
 def _d12_is_machine(entry):
     """Whether D12 binds `entry` as a machine rule:
-    governed, and first sealed on/after
-    D12_MEASUREMENT_FROM. An unparseable first seal on a
-    governed entry binds (fail closed — the repair-log
-    era discipline)."""
+    governed, and the entry's production (declared)
+    date is on/after D12_MEASUREMENT_FROM — the D13
+    era discipline ("entries dated on or after"),
+    judged on the declared date the backfill rules
+    already police (monotone, never future, a gap to
+    the seal over the tolerance only on a register
+    row). The era keys on when the samples were MADE,
+    not on when a later chain happened to record them:
+    a first-seal keying would make every historical
+    chain re-recorded after the era date suddenly owe
+    a measurement its production never took. An entry
+    with neither a declared date nor a parseable seal
+    binds (fail closed)."""
     if not _is_governed(entry):
         return False
-    moment, _ts = _first_seal(entry)
-    if moment is None:
+    day = _parse_date(entry.get('date'))
+    if day is None:
+        moment, _ts = _first_seal(entry)
+        day = moment.date() if moment is not None else None
+    if day is None:
         return True
-    return moment.date() >= _parse_date(D12_MEASUREMENT_FROM)
+    return day >= _parse_date(D12_MEASUREMENT_FROM)
 
 
 def _d12_probe(path):
