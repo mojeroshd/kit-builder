@@ -395,53 +395,23 @@ def sealed_deliverable_sha256(state_path, record):
     return values.pop()
 
 
-def verify_state_record(state_path, video_path):
-    """Bind the upload to the episode's sealed state record.
-
-    The final_package stage must verify rule-clean; the video
-    file's SHA-256 must equal the deliverable hash the sealed
-    full_render entry resolves to (sealed_deliverable_sha256 —
-    the entry binds the render-record document, whose
-    deliverable hash names the MP4); the
-    final-package record must state QC explicitly — BOTH a
-    qc_status string AND a content-validated gemini_qc_video_pass
-    accounting block (R4-D) — and bind its recorded deliverable
-    hash to that same file; every listed asset must declare an
-    acceptable rights_status; and — when the voice repair count
-    is high — the record must carry a repair_note. Returns a
-    report dict including the repair count for the upload report.
-    """
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import episode_state as state_mod
-    state_path = Path(state_path)
-    try:
-        state_mod.verify_stage(state_path, "final_package")
-        record = state_mod.load(state_path)
-    except ValueError as exc:
-        raise UploadError(
-            f"refusing: the episode state record does not verify: {exc}"
-        ) from exc
-    stages = record.get("stages", {})
-    digest = _sha256_file(video_path)
-    sealed_digest = sealed_deliverable_sha256(
-        state_path, record)
-    if digest != sealed_digest:
-        raise UploadError(
-            "refusing: the video file's SHA-256 does not match the "
-            "deliverable hash the sealed full_render entry resolves "
-            "to — the upload must be the exact sealed render")
-    base = state_path.parent
-    artifact_rel = stages.get("final_package", {}).get("artifact", "")
-    artifact_path = base / artifact_rel
-    if not artifact_path.is_file():
-        raise UploadError(
-            f"refusing: the final-package record is missing: {artifact_path}")
-    try:
-        package = json.loads(artifact_path.read_text(encoding="utf-8"))
-    except ValueError as exc:
-        raise UploadError(
-            f"refusing: the final-package record is not JSON: {exc}"
-        ) from exc
+def _verify_package_contents(package, digest, stages, *,
+                               doc_label):
+    """The approval document's content contract (R4-D and
+    the 2026-11-22 audit items I/J), shared by BOTH
+    approval routes: the sealed final-package record and
+    the Gate-5 ruling record (v2.12 item 6 remainder) —
+    one contract, two documents, so the ruling route can
+    never become the softer route. The document must
+    state QC explicitly — BOTH a qc_status string AND a
+    content-validated gemini_qc_video_pass accounting
+    block — and bind its recorded deliverable hash to
+    the file being uploaded; every listed asset must
+    declare an acceptable rights_status; and — when the
+    voice repair count is high — the document must carry
+    a repair_note. Returns (qc_status, repair_requests).
+    ``doc_label`` names the document in refusals
+    ("final-package record" / "Gate-5 ruling record")."""
     # QC presence is AND, with content validation (R4-D, incl. the
     # round-8 precision): a lone prose qc_status, an empty dict, or a
     # block whose accounting was never inspected no longer passes.
@@ -449,13 +419,13 @@ def verify_state_record(state_path, video_path):
     qc_status = package.get("qc_status")
     if not (isinstance(qc_status, str) and qc_status.strip()):
         raise UploadError(
-            "refusing: the final-package record states no QC outcome "
+            f"refusing: the {doc_label} states no QC outcome "
             "(no non-empty qc_status) — QC presence must be explicit, "
             "not assumed")
     qc_block = package.get("gemini_qc_video_pass")
     if not isinstance(qc_block, dict):
         raise UploadError(
-            "refusing: the final-package record carries no "
+            f"refusing: the {doc_label} carries no "
             "gemini_qc_video_pass accounting block — a prose qc_status "
             "alone does not establish the QC pass (R4-D)")
     attempts = qc_block.get("attempts")
@@ -515,19 +485,19 @@ def verify_state_record(state_path, video_path):
         package, DELIVERABLE_SPELLINGS)
     if len(_values) > 1:
         raise UploadError(
-            "refusing: the final-package record carries "
+            f"refusing: the {doc_label} carries "
             f"conflicting deliverable hashes "
             f"({sorted(_values)}) — ambiguous bindings "
             f"refuse, never resolve to the first")
     deliverable_hash = _values.pop() if _values else None
     if deliverable_hash is None:
         raise UploadError(
-            "refusing: the final-package record carries no deliverable "
+            f"refusing: the {doc_label} carries no deliverable "
             "file hash (deliverable.sha256, uploaded_artifact.sha256 or "
             "video.file_sha256) binding its QC evidence to a file")
     if deliverable_hash != digest:
         raise UploadError(
-            "refusing: the final-package record's deliverable hash "
+            f"refusing: the {doc_label}'s deliverable hash "
             "does not match the video file being uploaded — the QC "
             "evidence must be about this exact file")
     # Rights: when the record carries an assets list, EVERY entry
@@ -567,14 +537,118 @@ def verify_state_record(state_path, video_path):
             raise UploadError(
                 f"refusing: the voice entry records {repairs} repair "
                 f"generations (>={REPAIR_NOTE_THRESHOLD}) but the "
-                "final-package record carries no repair_note explaining "
+                f"{doc_label} carries no repair_note explaining "
                 "them (audit 2026-11-22, item J — visibility, not a cap)")
+    return qc_status, repairs
+
+
+def verify_state_record(state_path, video_path, ruling_path=None):
+    """Bind the upload to the episode's sealed state record.
+
+    Two approval routes, one content contract
+    (_verify_package_contents):
+
+    * SEALED (default): the final_package stage must verify
+      rule-clean and its record carries the contract.
+    * RULING (v2.12 item 6 remainder — the E11/E12
+      pattern): publication was hand-executed under a
+      recorded Gate-5 ruling, so no sealed final_package
+      exists. ``ruling_path`` names the ruling record —
+      a JSON document carrying the SAME content contract
+      (QC accounting, deliverable binding, rights,
+      repair note) PLUS a ``ruling`` block naming the
+      owner and the basis. Only the package stage is
+      replaced: the full_render stage must still verify
+      rule-clean, and the video's SHA-256 must still
+      equal the deliverable hash the sealed full_render
+      entry resolves to. The ruling file's own SHA-256
+      travels in the report (``ruling_sha256``) and is
+      bound into the visibility record, so the approval
+      a publication rode on is named by hash, forever.
+
+    Returns a report dict including the approval route,
+    the repair count and the QC status for the upload
+    report.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    state_path = Path(state_path)
+    ruling = ruling_path is not None
+    try:
+        state_mod.verify_stage(
+            state_path, "full_render" if ruling
+            else "final_package")
+        record = state_mod.load(state_path)
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the episode state record does not verify: {exc}"
+        ) from exc
+    stages = record.get("stages", {})
+    digest = _sha256_file(video_path)
+    sealed_digest = sealed_deliverable_sha256(
+        state_path, record)
+    if digest != sealed_digest:
+        raise UploadError(
+            "refusing: the video file's SHA-256 does not match the "
+            "deliverable hash the sealed full_render entry resolves "
+            "to — the upload must be the exact sealed render")
+    ruling_sha256 = None
+    if ruling:
+        doc_path = Path(ruling_path)
+        if not doc_path.is_file():
+            raise UploadError(
+                f"refusing: the Gate-5 ruling record is missing: "
+                f"{doc_path}")
+        try:
+            package = json.loads(
+                doc_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise UploadError(
+                f"refusing: the Gate-5 ruling record is not JSON: "
+                f"{exc}") from exc
+        ruling_block = package.get("ruling") \
+            if isinstance(package, dict) else None
+        if not isinstance(ruling_block, dict) \
+                or not (isinstance(ruling_block.get("owner"), str)
+                        and ruling_block["owner"].strip()) \
+                or not (isinstance(ruling_block.get("basis"), str)
+                        and ruling_block["basis"].strip()):
+            raise UploadError(
+                "refusing: the Gate-5 ruling record carries no "
+                "ruling block (ruling: {owner, basis}) — the "
+                "ruling route stands on a recorded ruling naming "
+                "who ruled and on what basis, never on a bare "
+                "document (v2.12 item 6)")
+        ruling_sha256 = _sha256_file(doc_path)
+        doc_label = "Gate-5 ruling record"
+    else:
+        base = state_path.parent
+        artifact_rel = stages.get("final_package", {}).get(
+            "artifact", "")
+        artifact_path = base / artifact_rel
+        if not artifact_path.is_file():
+            raise UploadError(
+                f"refusing: the final-package record is missing: "
+                f"{artifact_path}")
+        try:
+            package = json.loads(
+                artifact_path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise UploadError(
+                f"refusing: the final-package record is not JSON: "
+                f"{exc}") from exc
+        doc_label = "final-package record"
+    qc_status, repairs = _verify_package_contents(
+        package, digest, stages, doc_label=doc_label)
     return {"video_sha256": digest,
-            "final_package_sha256": stages.get(
-                "final_package", {}).get("sha256"),
+            "approval_route": "ruling" if ruling
+            else "sealed_final_package",
+            "ruling_sha256": ruling_sha256,
+            "final_package_sha256": None if ruling else
+            stages.get("final_package", {}).get("sha256"),
             "repair_requests": repairs,
-            "qc_status": qc_status if isinstance(qc_status, str) else
-            "gemini_qc_video_pass accounting present"}
+            "qc_status": qc_status if isinstance(qc_status, str)
+            else "gemini_qc_video_pass accounting present"}
 
 
 def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
@@ -1167,6 +1241,27 @@ def _final_package_doc(state_path):
             f"JSON: {exc}") from exc
 
 
+def _approval_doc(state_path, ruling_path=None):
+    """The approval document for the caption binding: the
+    sealed final-package record, or — on the ruling
+    route (v2.12 item 6 remainder) — the Gate-5 ruling
+    record, which binds the caption hash under the same
+    spellings (_bound_caption_sha)."""
+    if ruling_path is None:
+        return _final_package_doc(state_path)
+    doc_path = Path(ruling_path)
+    if not doc_path.is_file():
+        raise UploadError(
+            f"refusing: the Gate-5 ruling record is missing: "
+            f"{doc_path}")
+    try:
+        return json.loads(doc_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the Gate-5 ruling record is not "
+            f"JSON: {exc}") from exc
+
+
 def _bound_caption_sha(package):
     """The caption hash the sealed final_package record
     binds, under any of the spellings the record
@@ -1371,7 +1466,8 @@ def _video_duration_ms(video_path):
 
 
 def verify_caption_binding(state_path, video_path,
-                           captions_path, alignment_path):
+                           captions_path, alignment_path,
+                           ruling_path=None):
     """Class U (v2.11 Batch 16) + Batch 17 (B17-3):
     captions may ride an upload ONLY when (1) the
     episode's sealed final_package record verifies
@@ -1388,13 +1484,24 @@ def verify_caption_binding(state_path, video_path,
     inserts and read-back-verifies exactly these
     bytes (caption TOCTOU: a file swapped after this
     check used to reach YouTube under an honest
-    record hash)."""
-    report = verify_state_record(state_path, video_path)
-    package = _final_package_doc(state_path)
+    record hash).
+
+    On the ruling route (v2.12 item 6 remainder) the
+    approval document is the Gate-5 ruling record: it
+    binds the caption hash under the same spellings,
+    and its own hash travels in the returned report."""
+    if ruling_path is None:
+        report = verify_state_record(state_path, video_path)
+    else:
+        report = verify_state_record(
+            state_path, video_path, ruling_path=ruling_path)
+    package = _approval_doc(state_path, ruling_path)
+    doc_kind = "Gate-5 ruling record" if ruling_path \
+        else "sealed final_package record"
     bound = _bound_caption_sha(package)
     if bound is None:
         raise UploadError(
-            "refusing: the sealed final_package record "
+            f"refusing: the {doc_kind} "
             "binds no caption hash (captions.file_sha256 "
             "/ upload.captions.sha256) — captions that "
             "the seal does not bind cannot be uploaded "
@@ -1404,8 +1511,8 @@ def verify_caption_binding(state_path, video_path,
     if cap_sha != bound:
         raise UploadError(
             "refusing: the caption file's SHA-256 does "
-            "not match the hash bound in the sealed "
-            "final_package record — the captions being "
+            f"not match the hash bound in the {doc_kind} "
+            "— the captions being "
             "uploaded are not the sealed captions")
     narration, word_times, alignment_sha = \
         _load_alignment(alignment_path, state_path)
@@ -1424,6 +1531,8 @@ def verify_caption_binding(state_path, video_path,
     return {"captions_sha256": cap_sha,
             "alignment_sha256": alignment_sha,
             "srt_bytes": srt_bytes,
+            "approval_route": report.get("approval_route"),
+            "ruling_sha256": report.get("ruling_sha256"),
             "final_package_sha256":
                 report["final_package_sha256"]}
 
@@ -1530,11 +1639,26 @@ def cmd_set_visibility(args):
     whenever captions are bound — the full caption binding all
     verify BEFORE any token or channel call; the caption read-back
     against the serving track runs before the single
-    videos.update call (update_video_status)."""
-    report = verify_state_record(args.state, args.video)
-    print(f"approval verified: the sealed final_package record "
-          f"(sha256 {report['final_package_sha256']}) binds this "
-          f"file (SHA-256 matches the sealed deliverable)")
+    videos.update call (update_video_status).
+
+    With --ruling (v2.12 item 6 remainder — the E11/E12
+    pattern), the approval is a Gate-5 ruling record in
+    place of the sealed final_package; the ruling's own
+    SHA-256 is bound into the visibility record."""
+    ruling = getattr(args, "ruling", None)
+    if ruling:
+        report = verify_state_record(args.state, args.video,
+                                      ruling_path=ruling)
+        print(f"approval verified: the Gate-5 ruling record "
+              f"(sha256 {report['ruling_sha256']}) replaces the "
+              f"sealed final_package under a recorded ruling "
+              f"and binds this file (SHA-256 matches the sealed "
+              f"full_render deliverable)")
+    else:
+        report = verify_state_record(args.state, args.video)
+        print(f"approval verified: the sealed final_package record "
+              f"(sha256 {report['final_package_sha256']}) binds this "
+              f"file (SHA-256 matches the sealed deliverable)")
     try:
         up_rec = json.loads(Path(
             args.upload_record).read_text(
@@ -1557,7 +1681,7 @@ def cmd_set_visibility(args):
             "hash — the record does not describe this "
             "file (B17-3)")
     bound = _bound_caption_sha(
-        _final_package_doc(args.state))
+        _approval_doc(args.state, ruling))
     captions_bound = bound is not None \
         or up_rec.get("captions_sha256") is not None
     caption_binding = None
@@ -1575,15 +1699,17 @@ def cmd_set_visibility(args):
                 or not getattr(args, "alignment", None):
             raise UploadError(
                 "refusing: captions are bound for this "
-                "episode (the sealed final_package "
-                "record and/or the upload record carry "
+                "episode (the "
+                + ("Gate-5 ruling record" if ruling else
+                   "sealed final_package record")
+                + " and/or the upload record carry "
                 "a caption hash) — set-visibility "
                 "requires --captions and --alignment "
                 "so they are re-verified before any "
                 "visibility change (B17-3)")
         caption_binding = verify_caption_binding(
             args.state, args.video, args.captions,
-            args.alignment)
+            args.alignment, ruling_path=ruling)
         if up_rec.get("captions_sha256") is not None \
                 and up_rec["captions_sha256"] != \
                 caption_binding["captions_sha256"]:
@@ -1627,6 +1753,8 @@ def cmd_set_visibility(args):
         "kind": "youtube_visibility_record",
         "video_id": args.video_id,
         "video_sha256": report["video_sha256"],
+        "approval_route": report.get("approval_route"),
+        "ruling_sha256": report.get("ruling_sha256"),
         "final_package_sha256": report["final_package_sha256"],
         "status": status_sent,
     }
@@ -1635,7 +1763,7 @@ def cmd_set_visibility(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility under Gate-5 approval (set-visibility, bound to the sealed final_package record).")
+    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility under Gate-5 approval (set-visibility, bound to the sealed final_package record or to a Gate-5 ruling record).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("parse", help="parse a publication package and print metadata (offline)")
@@ -1710,7 +1838,14 @@ def main(argv=None):
                         "its video_id and video hash must match this publication (B17-3)")
     p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
                                                   "approval record; its final_package stage must "
-                                                  "verify against the seal")
+                                                  "verify against the seal (or its full_render stage, "
+                                                  "when --ruling is given)")
+    p.add_argument("--ruling", help="the Gate-5 ruling record JSON (v2.12 item 6): publication "
+                                    "hand-executed under a recorded ruling — the E11/E12 pattern. "
+                                    "The ruling record carries the final-package content contract "
+                                    "plus a ruling block {owner, basis} and replaces the sealed "
+                                    "final_package stage; its SHA-256 is bound into the "
+                                    "visibility record")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     group = p.add_mutually_exclusive_group(required=True)

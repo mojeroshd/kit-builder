@@ -1046,5 +1046,198 @@ class VisibilityOrderingTests(unittest.TestCase):
                                  "update_video_status"])
 
 
+class RulingRouteTests(unittest.TestCase):
+    """v2.12 item 6 (remainder): the ruling-accepting
+    publish route. An episode published by hand under a
+    recorded Gate-5 ruling (the E11/E12 pattern) has no
+    sealed final_package; verify_state_record must accept
+    a ruling record carrying the SAME content contract
+    plus a ruling block, verify the full_render stage
+    instead, and bind the ruling's own hash into the
+    report. The seal verification itself is
+    episode_state's tested surface and is seamed here
+    (the B16-U / B17C precedent); every binding leg
+    under test runs for real."""
+
+    def setUp(self):
+        import subprocess
+        system_py = (Path(__file__).resolve().parents[1]
+                     / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                     / "python")
+        sys.path.insert(0, str(system_py))
+        import episode_state as E
+        na_spec = importlib.util.spec_from_file_location(
+            "narration_alignment",
+            Path(__file__).resolve().parents[1]
+            / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+            / "narration_alignment.py")
+        na = importlib.util.module_from_spec(na_spec)
+        na_spec.loader.exec_module(na)
+        self.E = E
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = Path(self.tmp.name)
+        self.dir = d
+        self.video = d / "video.mp4"
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error",
+             "-f", "lavfi", "-i",
+             "testsrc=duration=3:size=320x240:rate=30",
+             "-f", "lavfi", "-i",
+             "sine=frequency=440:duration=3",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p",
+             "-c:a", "aac", "-shortest", str(self.video)],
+            check=True)
+        self.video_sha = hashlib.sha256(
+            self.video.read_bytes()).hexdigest()
+        narration = ("Alpha bravo charlie. "
+                     "Delta echo foxtrot.")
+        (d / "narration.txt").write_text(narration)
+        atoms = [{"word": w, "start": i * 0.5,
+                  "end": i * 0.5 + 0.5}
+                 for i, w in enumerate(narration.split())]
+        asr = json.dumps({"words": atoms}).encode()
+        artifact = na.seal(na.build_alignment(
+            narration.encode(), asr))
+        self.align = d / "alignment.json"
+        self.align.write_text(json.dumps(artifact))
+        align_sha = hashlib.sha256(
+            self.align.read_bytes()).hexdigest()
+        srt = ("1\n00:00:00,000 --> 00:00:01,500\n"
+               "Alpha bravo charlie.\n\n"
+               "2\n00:00:01,500 --> 00:00:03,000\n"
+               "Delta echo foxtrot.\n")
+        self.srt = d / "captions.srt"
+        self.srt.write_text(srt)
+        self.srt_sha = hashlib.sha256(
+            srt.encode()).hexdigest()
+        render_doc = {"deliverable": {"sha256": self.video_sha}}
+        (d / "full-render-record.json").write_text(
+            json.dumps(render_doc))
+        self.contract = {
+            "qc_status": "QC complete",
+            "gemini_qc_video_pass": {
+                "attempts": ["fixture pass"],
+                "budget_accounting": "fixture"},
+            "deliverable": {"sha256": self.video_sha},
+            "captions": {"file_sha256": self.srt_sha}}
+        self.ruling_doc = dict(
+            self.contract,
+            ruling={"owner": "Nikita",
+                    "basis": "Gate-5 ruling fixture: hand-"
+                             "executed publication, E11/E12 "
+                             "pattern"})
+        self.ruling = d / "gate5-ruling.json"
+        self._write_ruling(self.ruling_doc)
+        self.stages = {
+            "text_lock": {
+                "artifact": "narration.txt",
+                "sha256": hashlib.sha256(
+                    narration.encode()).hexdigest()},
+            "voice": {"checks": {
+                "narration_alignment": {"sha256": align_sha}}},
+            "full_render": {
+                "artifact": "full-render-record.json",
+                "sha256": hashlib.sha256(
+                    json.dumps(render_doc).encode()
+                ).hexdigest()}}
+        self.state = d / "episode-state.json"
+        self._write_state(self.stages)
+        self.verified_stages = []
+        original = E.verify_stage
+        self.addCleanup(setattr, E, "verify_stage", original)
+        E.verify_stage = lambda path, stage: \
+            self.verified_stages.append(stage)
+
+    def _write_ruling(self, doc):
+        self.ruling.write_text(json.dumps(doc))
+        self.ruling_sha = hashlib.sha256(
+            self.ruling.read_bytes()).hexdigest()
+
+    def _write_state(self, stages):
+        state = {"schema": self.E.SCHEMA,
+                 "episode": "ruling-fixture",
+                 "stages": stages}
+        state["state_sha256"] = self.E._seal(state)
+        self.state.write_text(json.dumps(state))
+
+    def test_ruling_route_accepts_and_binds(self):
+        report = up.verify_state_record(
+            self.state, self.video, ruling_path=self.ruling)
+        self.assertEqual(report["approval_route"], "ruling")
+        self.assertEqual(report["ruling_sha256"],
+                         self.ruling_sha)
+        self.assertIsNone(report["final_package_sha256"])
+        self.assertEqual(report["video_sha256"],
+                         self.video_sha)
+        self.assertEqual(self.verified_stages, ["full_render"])
+
+    def test_ruling_for_another_film_refuses(self):
+        doc = dict(self.ruling_doc)
+        doc["deliverable"] = {"sha256": "0" * 64}
+        self._write_ruling(doc)
+        with self.assertRaises(up.UploadError):
+            up.verify_state_record(
+                self.state, self.video,
+                ruling_path=self.ruling)
+
+    def test_ruling_without_ruling_block_refuses(self):
+        self._write_ruling(dict(self.contract))
+        with self.assertRaisesRegex(up.UploadError,
+                                    "ruling block"):
+            up.verify_state_record(
+                self.state, self.video,
+                ruling_path=self.ruling)
+
+    def test_ruling_without_qc_accounting_refuses(self):
+        doc = dict(self.ruling_doc)
+        del doc["gemini_qc_video_pass"]
+        self._write_ruling(doc)
+        with self.assertRaisesRegex(up.UploadError,
+                                    "Gate-5 ruling record"):
+            up.verify_state_record(
+                self.state, self.video,
+                ruling_path=self.ruling)
+
+    def test_ruling_qc_fail_verdict_refuses(self):
+        doc = json.loads(json.dumps(self.ruling_doc))
+        doc["gemini_qc_video_pass"]["verdict"] = "FAIL"
+        self._write_ruling(doc)
+        with self.assertRaisesRegex(up.UploadError, "FAIL"):
+            up.verify_state_record(
+                self.state, self.video,
+                ruling_path=self.ruling)
+
+    def test_ruling_caption_binding(self):
+        binding = up.verify_caption_binding(
+            self.state, self.video, self.srt, self.align,
+            ruling_path=self.ruling)
+        self.assertEqual(binding["captions_sha256"],
+                         self.srt_sha)
+        self.assertEqual(binding["ruling_sha256"],
+                         self.ruling_sha)
+        self.assertIsNone(binding["final_package_sha256"])
+
+    def test_sealed_route_unchanged(self):
+        package = dict(self.contract)
+        (self.dir / "final-package-record.json").write_text(
+            json.dumps(package))
+        stages = dict(self.stages)
+        stages["final_package"] = {
+            "artifact": "final-package-record.json",
+            "sha256": hashlib.sha256(
+                json.dumps(package).encode()).hexdigest()}
+        self._write_state(stages)
+        report = up.verify_state_record(self.state, self.video)
+        self.assertEqual(report["approval_route"],
+                         "sealed_final_package")
+        self.assertIsNone(report["ruling_sha256"])
+        self.assertEqual(
+            report["final_package_sha256"],
+            stages["final_package"]["sha256"])
+        self.assertEqual(self.verified_stages,
+                         ["final_package"])
+
+
 if __name__ == "__main__":
     unittest.main()
