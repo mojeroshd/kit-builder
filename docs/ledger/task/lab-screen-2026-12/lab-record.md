@@ -1,6 +1,8 @@
 # Lab screening record — The Rescue, by the Numbers (lab-screen-2026-12)
 
-**Status: SCREENING IN PROGRESS (build steps 0–6 of the design).**
+**Status: SCREENING IN PROGRESS (build steps 0–9 of the design;
+samples built, film rendered, final gates executed — steps 10
+(film cold review) and 11 (close-out) remain).**
 Output vocabulary per the شورا forwards: per-template verdicts will be
 SCREENED-CLEAN or SCREENED-WITH-FINDINGS — never "ready". No admission,
 promotion or library change is granted by this lab; no library code is
@@ -247,3 +249,64 @@ after the samples and the film exist.
   97df08e48dd5b185f0ad3a4ab731141170917c2ccf3ad033917c566fc9985329
   (the preflight's internal pack build is byte-identical —
   same sha256). This supersedes the 9-shot pack of steps 5–6.
+
+---
+
+## Steps 7–9 — samples, box render, final gates (2026-12-03)
+
+- **Step 7 (samples).** The eight chart shots (LAB_02–LAB_09)
+  rendered as motion excerpts by the episode sample route
+  (per-shot Remotion renders of the pilot's segment
+  compositions, muxed with the lab mix windows, concatenated).
+  The **excerpt map was built from the sealed shotlist BEFORE
+  any review**: runtime/lab-screen/samples/excerpt-map.md
+  (sample time → lab time → shot, segment frames). Samples
+  file: runtime/lab-screen/samples/lab-samples.mp4 —
+  166.588 s, 51,112,926 B, sha256
+  5f1a590dd64f73d6400b48b14fe2f3cbd874ba2f571ade7a26fc2e2c63749d95;
+  review encode lab-samples-review.mp4 sha256
+  7568baa9936c91a418cc173e9eaaa09b270f38d21e389f742fbc9be0385d3af0.
+  (The samples cold review is design step 7's second half and
+  runs with the step-10 film review — outside this run's
+  deliverables; the map exists before either is read.)
+- **Audio master.** runtime/lab-screen/full-render/mix.wav,
+  sha256 fa5d2e6f178e0949477a1df9331f1fb038a7e3f05cd8c495e12714157b602db2
+  — the E13 recipe at the approved ratio, verified on the
+  delivered file (LUFS −14.71, TP −1.8, REL −13.85 over the
+  narration span). The build took three attempts; the
+  post-mortem (incl. the EndCard-tail measurement flaw and
+  its narration-span correction) is recorded in
+  build/final-gates-lab.md.
+- **Step 8 (box render).** Smoke first (SegA through the same
+  driver + the full gate suite on its output): driver path
+  proven, check_render PASS on the segment, final_gates'
+  segment FAILs all segment-shape artifacts (recorded
+  verbatim in build/final-gates-lab.md). Full render:
+  render_chunks rc=0, 24 chunks, all three segments joined;
+  box run record 16/16 gate outcomes PASS (unsigned on the
+  box, per §4 item 10). Segments pulled sha-verified
+  (SegA 3449a280…, SegB 1da3a59e…, SegC 5e7d5eb1…).
+  Assembly: the frozen assemble_final is choke-pointed to a
+  bound gate trio the lab cannot carry (no preflight record
+  exists — the face FAILs are by design), so the film was
+  assembled locally with the toolchain's own assembly
+  helpers, steps and assertions mirrored — including
+  FINDING A-1 (segment time_base mismatch, SegB 1/90000;
+  normalised by stream-copy rewrap before the concat).
+  Full account: build/final-gates-lab.md.
+  **Film: runtime/lab-screen/full-render/final.mp4, sha256
+  ca177452e58544a68f738459b057218b2ad14cbcae5d70a33cde5f622c082d44,
+  238,985,849 B, 5,796 frames, 193.20 s.**
+- **Step 9 (final gates).** check_render on the joined film:
+  **CHECK PASS** (overall PASS, failures [], incomplete []).
+  final_gates on the assembled film: **FINAL GATES PASS** —
+  frame_count / av_parity / silence / black / loudness /
+  media / flash / sync_offset all PASS (LUFS −14.72,
+  TP −1.34, vbitrate 9,678.5 kbps, flashes=6, sync worst
+  lag +0.0000 s). Face layer as rendered: LAB_07 FAIL (4
+  violations — the design probe), LAB_09 FAIL (F-2, 2
+  violations), LAB_01 PASS. All verdicts verbatim in
+  build/final-gates-lab.md.
+
+Steps 7–9 complete. Remaining: step 10 (samples + film cold
+reviews, triaged) and step 11 (close-out verdicts).
