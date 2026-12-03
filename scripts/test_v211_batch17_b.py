@@ -1513,7 +1513,8 @@ def _paint_band(img, rect, opacity=1.0, sweep=1.0):
 
 
 def _run_check_render(td, name, manifest, shotlist,
-                      limits_path, segments=None):
+                      limits_path, segments=None,
+                      bo_segments=None):
     man_p = td / f"{name}-manifest.json"
     man_p.write_text(json.dumps(manifest))
     sl_p = td / f"{name}-shotlist.json"
@@ -1529,6 +1530,11 @@ def _run_check_render(td, name, manifest, shotlist,
         seg_p = td / f"{name}-segments.json"
         seg_p.write_text(json.dumps(segments))
         cmd += ["--segments", str(seg_p)]
+    if bo_segments is not None:
+        bo_p = td / f"{name}-band-off.json"
+        bo_p.write_text(json.dumps(
+            {"segments": bo_segments}))
+        cmd += ["--band-off-segments", str(bo_p)]
     r = run(cmd, timeout=900)
     outcomes = {}
     if out_p.exists():
@@ -1757,9 +1763,21 @@ def section_render(td):
     segments = [{"video": str(video), "fps": 30,
                  "shots": [{"shot_id": sid,
                             "start_frame": 0}]}]
+    # v2.12 item 6 (remainder): the highlight oracle
+    # measures a band only against a band-off render of
+    # the same shot/frame — this fixture's frames 200+
+    # are that reference (the camera has landed by
+    # t=5 s, so frame 205 shows the with-frame's exact
+    # camera state with the band gone). first_frame
+    # shifts the index: the reference for the
+    # with-frame (band_to - 5 = 195) lands on frame 205.
+    bo_segments = [{"video": str(video), "fps": 30,
+                    "first_frame": -10,
+                    "shots": [{"shot_id": sid,
+                               "start_frame": 0}]}]
     outcomes, log = _run_check_render(
         td, "d-move", manifest, shotlist_d,
-        limits_path, segments)
+        limits_path, segments, bo_segments=bo_segments)
     d_sec = outcomes.get("sections", {}).get("D", {})
     check("B17-B6-10 an honest draw-on under a "
           "centre-moving push-in PASSes Section D "

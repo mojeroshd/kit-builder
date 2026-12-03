@@ -286,6 +286,30 @@ D6_MACHINE_FROM = GOVERNANCE_CUTOFF
 # apply to them at all (E8's seal is never re-opened by it).
 D15_MACHINE_FROM = GOVERNANCE_CUTOFF
 D15_FLAT_CAP_PCT = 40.0
+# D12 measurement (v2.12 item 6 remainder; شورا synthesis
+# item 6 + the synthesis rule that measurable attestations
+# are MEASURED, not declared): the rule text names three
+# 20-second samples at 960x540, but E12's scene-sample
+# record declared 1920x1080 and was marked done — the
+# attestation measured nothing. From this date the
+# samples half of D12 is a machine rule: the gate probes
+# the samples file the record binds by hash and fails on
+# any disagreement with the declaration. The date is the
+# day after this build's landing day (2026-12-03):
+# E13's scene_sample was sealed 2026-12-03 under the
+# attestation form, owner-approved, before this check
+# existed, and no sealed record is retro-failed;
+# entries dated on/after 2026-12-04 are measured (the
+# era keys on the declared production date — see
+# _d12_is_machine). The 1080p-stills half
+# of D12 is already measured by the stills/preflight
+# machinery (D14).
+D12_MEASUREMENT_FROM = '2026-12-04'
+D12_SAMPLE_WIDTH = 960
+D12_SAMPLE_HEIGHT = 540
+D12_SAMPLE_FPS = 30
+D12_SAMPLE_TOTAL_S = 60.0
+D12_EXCERPT_S = 20.0
 # V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
 # R5-#1+#2): governed voice entries bind checks.tts_journal
 # {artifact, sha256} to the TTS adapter's machine-written
@@ -383,9 +407,14 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # _d6_machine_errors and the attestation assembly in
 # stage_rule_errors). D15 joined in the same build (owner
 # ruling, 2026-11-24): governed entries only, no attestation
-# form at any date (see _d15_machine_errors).
+# form at any date (see _d15_machine_errors). D12 joined in
+# v2.12 item 6 (remainder): governed entries first sealed
+# on/after D12_MEASUREMENT_FROM are measured; earlier
+# entries keep D12 as an attestation (see
+# _d12_machine_errors and the attestation assembly).
 MACHINE_RULES = {'voice': ('V1',),
-                 'scene_sample': ('D6', 'D13', 'D14', 'D15'),
+                 'scene_sample': ('D6', 'D12', 'D13', 'D14',
+                                  'D15'),
                  'full_render': ('F7', 'F8')}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
@@ -396,7 +425,7 @@ ATTESTATION_RULES = {
     'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7'),
     'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
     'scene_sample': ('D1', 'D2', 'D3', 'D4', 'D5', 'D7', 'D8',
-                     'D9', 'D10', 'D11', 'D12'),
+                     'D9', 'D10', 'D11'),
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
 }
@@ -1866,6 +1895,28 @@ def _seal_key():
     return _SEAL_KEY
 
 
+_ADJUDICATION = None
+
+
+def _adjudication():
+    """The shared adjudication module (v2.12 item 6
+    remainder): the release shape rules the apply tool
+    (adjudicate_run_record.py) and this seal both
+    validate through, loaded lazily through the
+    frozen-tools path pattern (as _seal_key) and cached,
+    so the two sides cannot drift."""
+    global _ADJUDICATION
+    if _ADJUDICATION is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'adjudication',
+            _frozen_tools_dir() / 'adjudication.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _ADJUDICATION = mod
+    return _ADJUDICATION
+
+
 _DELIVERABLE_SPEC = None
 
 
@@ -1911,7 +1962,16 @@ def _in_force_spec_sha256():
 # the recorder.
 _RUN_OUTCOME_VOCABULARY = (
     'PASS', 'FAIL', 'ADJUDICATED', 'NOT_APPLICABLE',
-    'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN')
+    'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN',
+    # v2.12 item 6 (remainder): the named-FAIL adjudication
+    # outcome — spelled exactly as the synthesis names it.
+    # A FAIL released by ruling keeps this outcome with
+    # its original FAIL preserved on the entry; it is NOT
+    # in _RUN_BLOCKING_OUTCOMES because the release itself
+    # is validated field by field in
+    # _released_outcome_errors — an unvalidated or broken
+    # release refuses there, never by vocabulary.
+    'released_by_ruling')
 _RUN_BLOCKING_OUTCOMES = frozenset({
     'FAIL', 'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN'})
 
@@ -3451,6 +3511,195 @@ def _d15_waiver_errors(entry, record_path=None):
     return reasons
 
 
+def _d12_is_machine(entry):
+    """Whether D12 binds `entry` as a machine rule:
+    governed, and the entry's production (declared)
+    date is on/after D12_MEASUREMENT_FROM — the D13
+    era discipline ("entries dated on or after"),
+    judged on the declared date the backfill rules
+    already police (monotone, never future, a gap to
+    the seal over the tolerance only on a register
+    row). The era keys on when the samples were MADE,
+    not on when a later chain happened to record them:
+    a first-seal keying would make every historical
+    chain re-recorded after the era date suddenly owe
+    a measurement its production never took. An entry
+    with neither a declared date nor a parseable seal
+    binds (fail closed)."""
+    if not _is_governed(entry):
+        return False
+    day = _parse_date(entry.get('date'))
+    if day is None:
+        moment, _ts = _first_seal(entry)
+        day = moment.date() if moment is not None else None
+    if day is None:
+        return True
+    return day >= _parse_date(D12_MEASUREMENT_FROM)
+
+
+def _d12_probe(path):
+    """ffprobe the samples file: (width, height, fps,
+    duration_s) or None when the probe cannot run."""
+    try:
+        r = subprocess.run(
+            ['ffprobe', '-v', 'error', '-select_streams',
+             'v:0', '-show_entries',
+             'stream=width,height,avg_frame_rate,duration',
+             '-of', 'json', str(path)],
+            capture_output=True, text=True, timeout=60)
+        streams = json.loads(r.stdout).get('streams') or []
+        st = streams[0]
+        num, _, den = str(st['avg_frame_rate']).partition('/')
+        fps = float(num) / float(den or 1)
+        return (int(st['width']), int(st['height']), fps,
+                float(st['duration']))
+    except (OSError, ValueError, KeyError, IndexError,
+            subprocess.SubprocessError):
+        return None
+
+
+def _d12_machine_errors(entry, base=None):
+    """D12 as a machine rule (v2.12 item 6 remainder).
+
+    The rule text names three 20-second samples
+    (beginning, middle, end) at 960x540. As an
+    attestation it measured nothing — E12's record
+    declared 1920x1080 and was marked done. For entries
+    in the measurement era the samples are MEASURED:
+    the scene-sample record's ``deliverable`` block
+    names the samples file by SHA-256 with its declared
+    resolution, fps, frames, duration, episode duration
+    and the three excerpt windows; the gate finds the
+    file in the packet by hash and probes it. A missing
+    record, block or file is BLOCKED; a probed value
+    that breaks the rule, or a declaration that
+    disagrees with the probe, is a FAIL — the
+    declaration is never the measurement.
+    """
+    if not _d12_is_machine(entry):
+        return []
+    P = "stage 'scene_sample' D12"
+    if base is None:
+        return [P + ' is BLOCKED: no packet base was '
+                'given, so the samples cannot be measured '
+                '(docs/STAGE_RULES.md, D12)']
+    doc = None
+    try:
+        doc = json.loads(_artifact_path(
+            base, entry.get('artifact')).read_text(
+                encoding='utf-8'))
+    except (OSError, ValueError):
+        doc = None
+    if not isinstance(doc, dict):
+        return [P + ' is BLOCKED: the scene-sample record '
+                'is not readable, so its declared samples '
+                'cannot be measured (docs/STAGE_RULES.md, '
+                'D12)']
+    d = doc.get('deliverable')
+    fields = ('file', 'sha256', 'resolution', 'fps',
+              'frames', 'duration_s', 'episode_duration_s',
+              'excerpts')
+    if not isinstance(d, dict) or any(
+            d.get(f) is None for f in fields) \
+            or not isinstance(d.get('excerpts'), list):
+        return [P + ' is BLOCKED: the scene-sample '
+                'record\'s deliverable block does not '
+                'carry the D12 measurement fields (file, '
+                'sha256, resolution, fps, frames, '
+                'duration_s, episode_duration_s, '
+                'excerpts) — the samples cannot be '
+                'measured (docs/STAGE_RULES.md, D12)']
+    samples = _find_packet_file_by_hash(base, d['sha256']) \
+        if isinstance(d['sha256'], str) else None
+    if samples is None:
+        return [P + ' is BLOCKED: the samples file the '
+                'record names by SHA-256 is not present '
+                'in the packet — the measurement cannot '
+                'be taken (docs/STAGE_RULES.md, D12)']
+    probe = _d12_probe(samples)
+    if probe is None:
+        return [P + ' is BLOCKED: ffprobe could not '
+                'measure the samples file '
+                '(docs/STAGE_RULES.md, D12)']
+    width, height, fps, duration = probe
+    errors = []
+
+    def fail(msg):
+        errors.append(P + ': ' + msg
+                      + ' (docs/STAGE_RULES.md, D12)')
+
+    if (width, height) != (D12_SAMPLE_WIDTH,
+                            D12_SAMPLE_HEIGHT):
+        fail(f'the samples measure {width}x{height}, not '
+             f'the {D12_SAMPLE_WIDTH}x{D12_SAMPLE_HEIGHT} '
+             f'the rule names')
+    if abs(fps - D12_SAMPLE_FPS) > 0.01:
+        fail(f'the samples measure {fps:.2f} fps, not '
+             f'{D12_SAMPLE_FPS}')
+    if abs(duration - D12_SAMPLE_TOTAL_S) > 1.5:
+        fail(f'the samples measure {duration:.2f}s, not '
+             f'the three 20-second samples '
+             f'({D12_SAMPLE_TOTAL_S:.0f}s in total)')
+    declared_res = str(d['resolution']).replace('×', 'x')
+    if declared_res != f'{width}x{height}':
+        fail(f'the record declares resolution '
+             f'{d["resolution"]} but the file measures '
+             f'{width}x{height} — the declaration is not '
+             f'the measurement (the E12 shape: declared '
+             f'1920x1080, marked done)')
+    if d['fps'] != round(fps):
+        fail(f'the record declares fps {d["fps"]} but '
+             f'the file measures {fps:.2f}')
+    if not isinstance(d['duration_s'], (int, float)) \
+            or abs(d['duration_s'] - duration) > 1.5:
+        fail(f'the record declares duration_s '
+             f'{d["duration_s"]} but the file measures '
+             f'{duration:.2f}s')
+    if not isinstance(d['frames'], int) \
+            or abs(d['frames'] - duration * fps) > fps:
+        fail(f'the record declares {d["frames"]} frames '
+             f'but the measured duration and rate give '
+             f'~{round(duration * fps)}')
+    excerpts = d['excerpts']
+    ep = d['episode_duration_s']
+    if len(excerpts) != 3 or not isinstance(ep,
+                                            (int, float)):
+        fail('the record must declare exactly three '
+             'excerpt windows and the episode duration')
+    else:
+        windows = []
+        for ex in excerpts:
+            if not isinstance(ex, dict) \
+                    or not isinstance(ex.get('start_s'),
+                                      (int, float)) \
+                    or not isinstance(ex.get('end_s'),
+                                      (int, float)):
+                windows = None
+                break
+            windows.append((ex['start_s'], ex['end_s']))
+        if windows is None:
+            fail('an excerpt window carries no numeric '
+                 'start_s/end_s')
+        else:
+            for i, (start, end) in enumerate(windows):
+                if abs((end - start) - D12_EXCERPT_S) > 0.6:
+                    fail(f'excerpt {i + 1} spans '
+                         f'{end - start:.2f}s, not a '
+                         f'20-second sample')
+            if abs(windows[0][0]) > 0.6:
+                fail('the first excerpt does not start '
+                     'at the beginning of the episode')
+            if abs(windows[-1][1] - ep) > 0.6:
+                fail('the last excerpt does not end at '
+                     'the end of the episode')
+            mid = ep / 2
+            if not (windows[1][0] - 0.6 <= mid
+                    <= windows[1][1] + 0.6):
+                fail('the middle excerpt does not cover '
+                     'the middle of the episode')
+    return errors
+
+
 def _d15_machine_errors(entry, base=None, record_path=None):
     """D15 as a machine rule (owner ruling, 2026-11-24; W2).
 
@@ -3738,7 +3987,161 @@ def _markerless_governed(record, entry=None):
     return False
 
 
-def _final_gates_binding_errors(entry, base):
+def _released_outcome_errors(run_doc, base, want, entry,
+                               record_path):
+    """The named-FAIL adjudication validation (v2.12
+    item 6 remainder; شورا synthesis item 6).
+
+    A run-record entry whose outcome is
+    ``released_by_ruling`` is not a PASS and not a
+    blocking outcome — it is a claim, and every part of
+    the claim is verified here, at seal time, against
+    the live files:
+
+    * the original FAIL stays visible
+      (``original_outcome`` == 'FAIL'; the detail line is
+      the recorder's own and is never rewritten);
+    * the bound release object names THIS entry's check
+      (releasing X must not release Y) and validates
+      through the shared adjudication module against
+      the deliverable hash this record seals — checker
+      version binding, shot, root cause, complete
+      sign-off (every seated voice + the owner), and
+      the apply-time bindings (register id, and the
+      checker-defect ticket for a controlled metric);
+    * every bound evidence / regression file is present
+      in the packet BY HASH;
+    * the register row the release auto-entered stands
+      for this record, this stage and the entry's date
+      (_applicable_rows, the one authority);
+    * a bound checker-defect ticket resolves by hash to
+      the ticket it names;
+    * and no checker-defect ticket from ANOTHER episode
+      is still open — adjudicating a controlled check
+      owes its fix before the next episode seals
+      (synthesis item 6). This episode's own open ticket
+      does not block its own seal.
+    """
+    errors = []
+    adj = _adjudication()
+    P = "stage 'full_render'"
+    entry_date = _applicability_date(entry)
+    this_relpath = _record_relpath(record_path)
+    for e in run_doc.get('gate_outcomes', []):
+        if not isinstance(e, dict) \
+                or e.get('outcome') != adj.RELEASED_OUTCOME:
+            continue
+        name = str(e.get('gate')) + ':' + str(e.get('check_id'))
+        if e.get('original_outcome') != 'FAIL':
+            errors.append(
+                P + ': the released entry ' + name
+                + ' does not preserve its original FAIL '
+                '(original_outcome) — a release that hides '
+                'the FAIL does not stand (v2.12 item 6)')
+            continue
+        release = e.get('release')
+        if not isinstance(release, dict):
+            errors.append(
+                P + ': the released entry ' + name
+                + ' carries no release object — an outcome '
+                'of released_by_ruling without the bound '
+                'ruling is not a release (v2.12 item 6)')
+            continue
+        if release.get('gate') != e.get('gate') \
+                or release.get('check_id') != e.get('check_id'):
+            errors.append(
+                P + ': the release bound into entry ' + name
+                + ' names a different check ('
+                + str(release.get('gate')) + ':'
+                + str(release.get('check_id'))
+                + ') — releasing X must not release Y '
+                '(v2.12 item 6)')
+            continue
+        for problem in adj.validate_release(
+                release, film_sha256=want,
+                require_bindings=True):
+            errors.append(P + ': released entry ' + name
+                          + ': ' + problem
+                          + ' (v2.12 item 6)')
+        bindings = []
+        if isinstance(release.get('evidence'), list):
+            bindings.extend(release['evidence'])
+        if isinstance(release.get('regression_case'), dict):
+            bindings.append(release['regression_case'])
+        for b in bindings:
+            sha = b.get('sha256') if isinstance(b, dict) \
+                else None
+            if isinstance(sha, str) \
+                    and _find_packet_file_by_hash(base, sha) \
+                    is None:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' binds a file (sha256 ' + sha[:12]
+                    + '…) that is not present in the '
+                    'packet by hash (v2.12 item 6)')
+        rid = release.get('register_id')
+        if isinstance(rid, str) and rid:
+            _row, problems, reg_errors = _applicable_rows(
+                rid, name, record_path, 'full_render',
+                entry_date)
+            for problem in reg_errors:
+                errors.append(P + ': ' + problem)
+            if problems:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' — its exceptions-register row '
+                    + rid + ' does not stand for this '
+                    'record (' + ', '.join(problems)
+                    + ') (v2.12 item 6)')
+        ticket = release.get('checker_defect_ticket')
+        if isinstance(ticket, dict):
+            root = _register_path().resolve().parents[1]
+            tdoc = None
+            try:
+                raw = (root / str(
+                    ticket.get('artifact', ''))).read_bytes()
+                if _digest(raw) == ticket.get('sha256'):
+                    tdoc = json.loads(raw)
+            except (OSError, ValueError):
+                tdoc = None
+            if not isinstance(tdoc, dict) \
+                    or tdoc.get('id') != ticket.get('id') \
+                    or tdoc.get('check') != name:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' — its checker-defect ticket binding '
+                    'does not resolve to the ticket it '
+                    'names (v2.12 item 6)')
+    ticket_dir = (_register_path().resolve().parent
+                  / 'ledger' / 'checker-defects')
+    if ticket_dir.is_dir():
+        for tpath in sorted(ticket_dir.glob('*.json')):
+            try:
+                tdoc = json.loads(tpath.read_bytes())
+            except (OSError, ValueError):
+                errors.append(
+                    P + ': the checker-defect ticket '
+                    + tpath.name + ' is unreadable — an '
+                    'unverifiable ticket cannot prove its '
+                    'fix landed (v2.12 item 6)')
+                continue
+            if isinstance(tdoc, dict) \
+                    and tdoc.get('status') == 'open' \
+                    and tdoc.get('episode_record') \
+                    != this_relpath:
+                errors.append(
+                    P + ': checker-defect ticket '
+                    + str(tdoc.get('id')) + ' ('
+                    + str(tdoc.get('check'))
+                    + ', opened for '
+                    + str(tdoc.get('episode_record'))
+                    + ') is still open — its fix must land '
+                    'before the next episode seals '
+                    '(v2.12 item 6)')
+    return errors
+
+
+def _final_gates_binding_errors(entry, base, record_path=None):
     """The final_gates verdict binding for full_render
     entries (Batch 15, item A; Batch 16, Class S:
     verify-a A3, verify-c C10, verify-d D1).
@@ -4004,7 +4407,13 @@ def _final_gates_binding_errors(entry, base):
                     'preflight cannot underlie a sealed '
                     'render (v2.11 Batch 17, B17-1; Hark '
                     'seed r3v)']
-    return []
+    # v2.12 item 6 (remainder): entries released by
+    # ruling are validated last, once the record they
+    # travel with is itself proven — each release is
+    # checked field by field against the packet, the
+    # register and the ticket ledger.
+    return _released_outcome_errors(run_doc, base, want,
+                                      entry, record_path)
 
 
 def stage_rule_errors(record, stage, entry=None, base=None,
@@ -4122,6 +4531,11 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # over-cap mix blocks the full_render transition too.
         errors.extend(_d15_machine_errors(
             entry, base=base, record_path=record_path))
+        # D12 measurement (v2.12 item 6 remainder): for
+        # entries in the measurement era the samples are
+        # probed, not attested — the check self-gates on
+        # the era predicate.
+        errors.extend(_d12_machine_errors(entry, base=base))
     if stage == 'text_lock' and base is not None:
         # X5's mechanical half runs here (Batch 15: it used
         # to run only via a separate transition-path adapter
@@ -4144,12 +4558,18 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # as full_render (and so cannot be made visible:
         # set-visibility verifies this same entry).
         errors.extend(_final_gates_binding_errors(
-            entry, base))
+            entry, base, record_path=record_path))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,
         # in its checklist position (after D5).
         full.insert(5, 'D6')
+    if stage == 'scene_sample' \
+            and not _d12_is_machine(entry):
+        # Entries before the D12 measurement era keep D12
+        # in the attestation set, in its checklist
+        # position (last).
+        full.append('D12')
     entry_date = _applicability_date(entry)
     want = [rule for rule in full
             if _rule_binds(stage, rule, entry_date)]

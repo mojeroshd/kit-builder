@@ -2423,7 +2423,8 @@ LIMITS = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "src" \
     / "limits.json"
 
 
-def _f_run(td, name, manifest, shotlist, segments=None):
+def _f_run(td, name, manifest, shotlist, segments=None,
+           extra_argv=()):
     man_p = td / f"{name}-manifest.json"
     man_p.write_text(json.dumps(manifest))
     sl_p = td / f"{name}-shotlist.json"
@@ -2437,6 +2438,7 @@ def _f_run(td, name, manifest, shotlist, segments=None):
         seg_p = td / f"{name}-segments.json"
         seg_p.write_text(json.dumps(segments))
         argv += ["--segments", str(seg_p)]
+    argv += list(extra_argv)
     r = run(argv, timeout=600)
     outcomes = {}
     if out_p.exists():
