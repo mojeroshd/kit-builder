@@ -755,6 +755,219 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+# --- encode floor (v2.12 item 6 remainder) -------------------
+# The deliverable spec's whole-file average-bitrate floor
+# (media.video_bitrate_floor_kbps, 8,000) is judged by
+# final_gates on the JOINED film. An ABR target cannot
+# guarantee it: on low-complexity content (a dark, near-
+# static passage) x264 has nothing to spend bits on and
+# lands far under target — measured on a black 1080p
+# fixture: 19 kbps against a 9M target — and a few such
+# chunks dragged E12's joined average to 7,901 kbps, a
+# genuine final_gates FAIL that no ruling could release.
+# The guarantee therefore lives here, in the driver (the
+# synthesis is explicit: never in the hash-gated spec or
+# limits): after the render-or-carry pass and before the
+# join, every chunk is MEASURED with final_gates' own
+# method (video packet bytes over stream duration); a
+# segment with any chunk under the floor is re-encoded
+# WHOLE — every chunk of the segment, so the segment's
+# chunks keep ONE parameter-set tuple and the join's
+# chunk-contract proof still holds — with a minimum-rate
+# encode (x264 HRD filler: nal-hrd=cbr + filler at a
+# constant rate), re-measured after each attempt with an
+# escalating rate, and the driver fails closed if the
+# floor still does not hold. A segment already at/above
+# the floor is never touched (its bytes stay the
+# renderer's own).
+
+FLOOR_REENCODE_TARGETS_KBPS = (10000, 12000, 14000)
+
+
+def measure_avg_video_bitrate_kbps(dest):
+    """A file's average video bitrate in kbps, measured
+    exactly as final_gates measures the deliverable
+    (sum of video packet sizes over the video stream's
+    duration). None when the file cannot be probed —
+    callers fail closed on None."""
+    dest = Path(dest)
+    pk = run(["ffprobe", "-v", "error", "-select_streams",
+              "v:0", "-show_entries", "packet=size",
+              "-of", "csv=p=0", str(dest)])
+    st = run(["ffprobe", "-v", "error", "-select_streams",
+              "v:0", "-show_entries", "stream=duration",
+              "-of", "csv=p=0", str(dest)])
+    if pk.returncode != 0 or st.returncode != 0:
+        return None
+    try:
+        total = sum(int(x) for x in pk.stdout.split()
+                    if x.strip().isdigit())
+        vdur = float(st.stdout.strip().splitlines()[0])
+    except (ValueError, IndexError):
+        return None
+    if vdur <= 0:
+        return None
+    return total * 8 / vdur / 1000.0
+
+
+def filler_reencode_command(src, dest, target_kbps, fps,
+                            bufsize_kbps):
+    """The minimum-rate re-encode: libx264 at a constant
+    rate with HRD filler NAL units, so even a black frame
+    consumes the rate (the broadcast stuffing mechanism —
+    the decoder skips filler; the pictures are the source
+    chunk's own, re-encoded at a rate far above their
+    complexity). The pinned contract trio (yuv420p,
+    bt709, preset medium) matches the render pin, so a
+    floored chunk's measured contract fields stay the
+    segment's own.
+
+    The VBV buffer is part of the mechanism, not a detail:
+    x264's filler can only stuff bits as the HRD buffer
+    drains, so over a chunk shorter than the buffer's own
+    duration the measured average plateaus far under the
+    target (measured: a 10-frame chunk at a 10M target
+    with a 2 s buffer reaches only ~4.0M; with the buffer
+    at the chunk's own duration it reaches ~9.0M; at two
+    frames' worth, ~9.8M). The caller therefore sizes the
+    buffer from the shortest sub-floor chunk of the
+    segment (see enforce_encode_floor) — one uniform
+    profile per segment, because the join's contract
+    requires identical parameter sets across a segment's
+    chunks and the buffer size is written into the SPS."""
+    rate = f"{int(target_kbps)}k"
+    return ["ffmpeg", "-y", "-v", "error", "-i", str(src),
+            "-map", "0:v:0", "-c:v", "libx264",
+            "-preset", ENCODE_X264_PRESET,
+            "-pix_fmt", ENCODE_PIXEL_FORMAT,
+            "-b:v", rate, "-minrate", rate, "-maxrate", rate,
+            "-bufsize", f"{int(bufsize_kbps)}k",
+            # The colour trio rides as x264 params as well
+            # as the ffmpeg flags: on ffmpeg 8.x the flags
+            # alone do not reach the SPS VUI (measured —
+            # the re-encoded chunk probed "unknown" and
+            # the chunk evidence refused it), while the
+            # params land in the VUI the contract probes.
+            "-x264-params", "nal-hrd=cbr:filler=1:"
+                            "colorprim=bt709:transfer=bt709:"
+                            "colormatrix=bt709",
+            "-color_primaries", "bt709", "-color_trc", "bt709",
+            "-colorspace", "bt709",
+            "-r", str(fps), str(dest)]
+
+
+def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
+                         seg_dims, spec=None):
+    """The floor guarantee, applied per segment over the
+    plan's chunk files at `dest_for(item)`. Returns a list
+    of phase dicts (one per segment that needed the pass,
+    plus one summary phase when none did is NOT emitted —
+    silence means every segment already held the floor).
+    Raises SystemExit (failing the run closed) when a
+    chunk cannot be measured, a re-encode fails, a
+    re-encoded chunk's frames/dimensions move, or the
+    floor still does not hold at the top target."""
+    phases = []
+    by_segment = {}
+    for item in plan:
+        by_segment.setdefault(item["segment"], []).append(item)
+    for seg_id, items in sorted(by_segment.items()):
+        measured = {}
+        for item in items:
+            dest = Path(dest_for(item))
+            avg = measure_avg_video_bitrate_kbps(dest)
+            if avg is None:
+                raise SystemExit(
+                    f"encode floor: chunk {dest.name} cannot "
+                    f"be measured — the floor cannot be "
+                    f"guaranteed, failing closed")
+            measured[item["start"]] = avg
+        if all(a >= floor_kbps for a in measured.values()):
+            continue
+        before_min = min(measured.values())
+        # The buffer is sized from the shortest sub-floor
+        # chunk (the chunk with the least time to catch up
+        # is the binding one), clamped to [2 frames, 2 s]
+        # of rate: long segments keep the quality-safe 2 s
+        # buffer; a sub-second black tail cannot hold the
+        # whole segment's profile hostage beyond what its
+        # own stuffing needs.
+        shortest_sub_s = min(
+            item["frames"] / fps for item in items
+            if measured[item["start"]] < floor_kbps)
+        # Re-encode the WHOLE segment at an escalating
+        # constant rate until every chunk holds the floor.
+        landed = None
+        for target in FLOOR_REENCODE_TARGETS_KBPS:
+            bufsize = int(target * max(2.0 / fps,
+                                       min(2.0,
+                                           shortest_sub_s)))
+            for item in items:
+                dest = Path(dest_for(item))
+                tmp = dest.with_name(dest.name + ".floor.mp4")
+                r = run(filler_reencode_command(
+                    dest, tmp, target, fps, bufsize))
+                if r.returncode != 0 or not tmp.is_file():
+                    raise SystemExit(
+                        f"encode floor: filler re-encode of "
+                        f"{dest.name} at {target} kbps failed "
+                        f"— failing closed: {r.stderr[-400:]}")
+                got = probe_frames(tmp)
+                dims = probe_dims(tmp)
+                if got != item["frames"] or dims != tuple(
+                        seg_dims[seg_id]):
+                    tmp.unlink(missing_ok=True)
+                    raise SystemExit(
+                        f"encode floor: re-encoded chunk "
+                        f"{dest.name} measures {got} frames "
+                        f"at {dims}, the plan binds "
+                        f"{item['frames']} frames at "
+                        f"{seg_dims[seg_id]} — failing closed")
+                tmp.replace(dest)
+            after = {item["start"]:
+                     measure_avg_video_bitrate_kbps(
+                         Path(dest_for(item)))
+                     for item in items}
+            if all(a is not None and a >= floor_kbps
+                   for a in after.values()):
+                landed = (target, bufsize, min(after.values()))
+                break
+        if landed is None:
+            raise SystemExit(
+                f"encode floor: segment {seg_id} still "
+                f"measures below the {floor_kbps:.0f} kbps "
+                f"floor at the top filler target "
+                f"({FLOOR_REENCODE_TARGETS_KBPS[-1]} kbps) "
+                f"— failing closed rather than joining a "
+                f"film the deliverable gate must fail")
+        # The chunk files changed: their bound evidence is
+        # re-issued over the floored bytes, with the same
+        # input bindings the render carried.
+        for item in items:
+            dest = Path(dest_for(item))
+            write_chunk_evidence(
+                dest, item, tuple(seg_dims[seg_id]), fps,
+                item["frames"],
+                inputs_sha256=item.get("inputs_sha256"),
+                input_hash=item.get("input_hash"), spec=spec)
+        phases.append({
+            "name": f"encode-floor:{seg_id}",
+            "segment": seg_id,
+            "floor_kbps": floor_kbps,
+            "min_before_kbps": round(before_min, 1),
+            "target_kbps": landed[0],
+            "bufsize_kbps": landed[1],
+            "min_after_kbps": round(landed[2], 1),
+            "chunks": len(items)})
+        print(f"encode floor: segment {seg_id}: minimum "
+              f"chunk average {before_min:.0f} kbps was "
+              f"below the {floor_kbps:.0f} kbps floor — "
+              f"segment re-encoded with HRD filler at "
+              f"{landed[0]} kbps; minimum now "
+              f"{landed[2]:.0f} kbps")
+    return phases
+
+
 # --- chunk evidence (v2.11, W1 — Batch 11) -------------------
 # The chunk job verifies the chunk it rendered (freshness,
 # decoded frame count, dimensions — render_one) and records
@@ -787,17 +1000,24 @@ CHUNK_EVIDENCE_FORMATS = (CHUNK_EVIDENCE_FORMAT,
 # item 1's library half): the render path no longer
 # inherits the renderer's defaults. Encoder libx264 via
 # Remotion's h264 codec; rate control VBR — target
-# 8,000 kbps, maxrate 25M inside H.264 High@L4.0's
-# 25,000 kbps MaxBR, VBV buffer 31250k — the spec's
-# video_bufsize_max_kbit pin (Batch 16, Q6: the buffer
-# is 1.25x the maxrate, the HRD pair the SPS leg binds
-# when an encode signals it); pixel format
-# yuv420p; colour space bt709 (the pinned trio the
-# chunk contract asserts); the x264 preset is Remotion's
-# own default, NAMED so the behaviour is written in the
-# library, not inherited silently.
+# 9,000 kbps (v2.12 item 6 remainder: raised from 8M — an
+# 8M ABR target let low-complexity chunks land far under
+# the spec's 8,000 kbps floor and dragged E12's joined
+# average to 7,901, a final_gates FAIL), maxrate 25M
+# inside H.264 High@L4.0's 25,000 kbps MaxBR, VBV buffer
+# 31250k — the spec's video_bufsize_max_kbit pin (Batch
+# 16, Q6: the buffer is 1.25x the maxrate, the HRD pair
+# the SPS leg binds when an encode signals it); pixel
+# format yuv420p; colour space bt709 (the pinned trio
+# the chunk contract asserts); the x264 preset is
+# Remotion's own default, NAMED so the behaviour is
+# written in the library, not inherited silently. The
+# target alone is NOT the floor guarantee: the floor is
+# enforced by enforce_encode_floor below (a measured
+# per-segment minimum-rate pass), never by this pin and
+# never by editing the hash-gated spec.
 ENCODE_CODEC = "h264"
-ENCODE_VIDEO_BITRATE = "8M"
+ENCODE_VIDEO_BITRATE = "9M"
 ENCODE_MAX_RATE = "25M"
 ENCODE_BUFFER_SIZE = "31250k"
 ENCODE_PIXEL_FORMAT = "yuv420p"
@@ -3119,6 +3339,35 @@ def main() -> int:
     now_phase(record_path, {"name": "render-wall", "seconds": wall,
                             "outer": True, "chunks": len(phases)})
     print(f"all chunks rendered: wall {wall}s")
+
+    # v2.12 item 6 (remainder): the encode floor. The
+    # spec's floor is read through the same loader the
+    # chunk evidence binds (no literal fallback — a spec
+    # without the floor cannot guarantee one); the pass
+    # measures every chunk and re-encodes any segment
+    # whose minimum would drag the joined average under
+    # the floor, BEFORE the join consumes the evidence.
+    _floor_media, _floor_spec_sha = _evidence_spec(args.spec)
+    _floor_kbps = _floor_media.get("video_bitrate_floor_kbps")
+    if not isinstance(_floor_kbps, (int, float)) \
+            or isinstance(_floor_kbps, bool):
+        raise SystemExit(
+            "encode floor: the deliverable spec carries no "
+            "numeric media.video_bitrate_floor_kbps — the "
+            "floor has no home, failing closed")
+    _floor_phases = enforce_encode_floor(
+        plan, chunk_dest, floor_kbps=float(_floor_kbps),
+        fps=fps, seg_dims=seg_dims, spec=args.spec)
+    for _fp in _floor_phases:
+        now_phase(record_path, _fp)
+    record_gate_outcomes(record_path, [{
+        "gate": "encode_floor", "check_id": "encode_floor",
+        "section": "", "outcome": "PASS",
+        "detail": f"every chunk measures at or above the "
+                  f"{float(_floor_kbps):.0f} kbps floor "
+                  f"(spec {str(_floor_spec_sha)[:12]}…); "
+                  f"{len(_floor_phases)} segment(s) needed "
+                  f"the filler re-encode"}])
 
     # Join each segment's chunks by stream copy. v2.11, W1:
     # the join first consumes every chunk's bound evidence
