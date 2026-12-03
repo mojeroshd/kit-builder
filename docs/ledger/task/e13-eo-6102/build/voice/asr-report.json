@@ -1,0 +1,859 @@
+{
+ "audio_duration": 583.91,
+ "locked_tokens": 1628,
+ "heard_tokens": 1573,
+ "strict_matched": 1513,
+ "k26_exclusions": [],
+ "deviations": [
+  {
+   "op": "replace",
+   "locked": [
+    "1"
+   ],
+   "heard": [
+    "1st"
+   ],
+   "t": 28.26,
+   "ctx": "bank, on or before May 1st. The order set the price"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "to",
+    "ten",
+    "thousand",
+    "dollars"
+   ],
+   "heard": [
+    "to$10,000"
+   ],
+   "t": 36.44,
+   "ctx": "refusing, a fine of up to $10,000, up to 10 years in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ten"
+   ],
+   "heard": [
+    "10"
+   ],
+   "t": 38.12,
+   "ctx": "of up to $10,000, up to 10 years in prison, or both."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "six",
+    "hundred"
+   ],
+   "heard": [
+    "600"
+   ],
+   "t": 68.62,
+   "ctx": "Reserve banks, and more than 600 million of it was gold"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seven",
+    "hundred",
+    "and",
+    "sixty"
+   ],
+   "heard": [
+    "$760"
+   ],
+   "t": 74.6,
+   "ctx": "Federal Reserve's own bulletin counted $760 million in gold and certificates"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 76.14,
+   "ctx": "own bulletin counted $760 million in gold and certificates still"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "hand"
+   ],
+   "t": 92.02,
+   "ctx": "peacetime order a whole country hand to over its gold? And"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "hand"
+   ],
+   "heard": [],
+   "t": 92.62,
+   "ctx": "a whole country hand to over its gold? And once"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "time"
+   ],
+   "t": 109.94,
+   "ctx": "the president control gold in time a of war. On March"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "time"
+   ],
+   "heard": [],
+   "t": 110.48,
+   "ctx": "control gold in time a of war. On March 9,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "past"
+   ],
+   "t": 115.74,
+   "ctx": "Banking Act, Congress stretched that past section wartime to any national"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "past"
+   ],
+   "heard": [],
+   "t": 116.74,
+   "ctx": "Congress stretched that past section wartime to any national emergency"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "6"
+   ],
+   "heard": [
+    "6th"
+   ],
+   "t": 126.12,
+   "ctx": "he could forbid. On March 6th, the president had already the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "the"
+   ],
+   "t": 127.74,
+   "ctx": "6th, the president had already the declared bank holiday and barred"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "the"
+   ],
+   "heard": [],
+   "t": 128.42,
+   "ctx": "president had already the declared bank holiday and barred the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "10"
+   ],
+   "heard": [
+    "10th"
+   ],
+   "t": 131.98,
+   "ctx": "paying out gold. On March 10th, a second order ended bank's"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "banks"
+   ],
+   "t": 133.36,
+   "ctx": "10th, a second order ended bank's the redemption of gold certificates"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "banks"
+   ],
+   "heard": [],
+   "t": 134.0,
+   "ctx": "second order ended bank's the redemption of gold certificates in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "the"
+   ],
+   "heard": [
+    "a"
+   ],
+   "t": 138.66,
+   "ctx": "gold. Executive Order 6102 was a third step of staircase. the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "staircase"
+   ],
+   "t": 139.56,
+   "ctx": "was a third step of staircase. the same Its rules were"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "staircase"
+   ],
+   "heard": [],
+   "t": 141.42,
+   "ctx": "step of staircase. the same Its rules were precise. Hoarding"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "recognized"
+   ],
+   "t": 145.9,
+   "ctx": "and withholding of gold from recognized the and customary of channels"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "recognized"
+   ],
+   "heard": [],
+   "t": 146.66,
+   "ctx": "of gold from recognized the and customary of channels trade."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "of"
+   ],
+   "t": 147.4,
+   "ctx": "from recognized the and customary of channels trade. Industry, professions, and"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "of"
+   ],
+   "heard": [],
+   "t": 148.04,
+   "ctx": "the and customary of channels trade. Industry, professions, and art"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "$100"
+   ],
+   "t": 153.86,
+   "ctx": "used. A person could keep $100 up to in gold coin"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "one",
+    "hundred",
+    "dollars"
+   ],
+   "heard": [],
+   "t": 154.9,
+   "ctx": "could keep $100 up to in gold coin and certificates"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "delivered"
+   ],
+   "t": 164.16,
+   "ctx": "was earmarked for them. And delivered, for everything the order promised"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "delivered"
+   ],
+   "heard": [],
+   "t": 165.48,
+   "ctx": "them. And delivered, for everything the order promised payment. In"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "meant"
+   ],
+   "t": 175.72,
+   "ctx": "the United States. In practice, meant equivalent the old legal price, $20.67"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "meant"
+   ],
+   "heard": [],
+   "t": 176.34,
+   "ctx": "States. In practice, meant equivalent the old legal price, $20.67 an"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "price",
+    "twenty",
+    "dollars",
+    "and",
+    "sixtyseven",
+    "cents"
+   ],
+   "heard": [
+    "price$20.67"
+   ],
+   "t": 176.96,
+   "ctx": "meant equivalent the old legal price, $20.67 an ounce. The machine ran"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "had"
+   ],
+   "t": 183.66,
+   "ctx": "deadlines. Gold owned by April had 28 to be delivered by"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "had"
+   ],
+   "heard": [],
+   "t": 184.62,
+   "ctx": "owned by April had 28 to be delivered by May"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "receipt"
+   ],
+   "t": 189.82,
+   "ctx": "to be delivered within three receipt. days of The Treasury paid"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "receipt"
+   ],
+   "heard": [],
+   "t": 191.38,
+   "ctx": "within three receipt. days of The Treasury paid the cost"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "be"
+   ],
+   "t": 232.89,
+   "ctx": "certificates, and dollars could no be longer redeemed in gold. The"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "be"
+   ],
+   "heard": [],
+   "t": 233.59,
+   "ctx": "dollars could no be longer redeemed in gold. The Reserve"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentyseven"
+   ],
+   "heard": [
+    "27"
+   ],
+   "t": 250.37,
+   "ctx": "Frederick Barber Campbell had deposited 27 bars bullion of gold with"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "bullion"
+   ],
+   "t": 251.23,
+   "ctx": "Campbell had deposited 27 bars bullion of gold with the Chase"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "bullion"
+   ],
+   "heard": [],
+   "t": 252.19,
+   "ctx": "27 bars bullion of gold with the Chase National Bank"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirteen"
+   ],
+   "heard": [
+    "13"
+   ],
+   "t": 254.49,
+   "ctx": "Chase National Bank for safekeeping, 13 bars in October 1932, 14"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fourteen"
+   ],
+   "heard": [
+    "14"
+   ],
+   "t": 256.59,
+   "ctx": "13 bars in October 1932, 14 more in January 1933, over"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "five",
+    "thousand"
+   ],
+   "heard": [
+    "5,000"
+   ],
+   "t": 260.09,
+   "ctx": "more in January 1933, over 5,000 ounces in all. When the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "number"
+   ],
+   "heard": [
+    "no"
+   ],
+   "t": 307.13,
+   "ctx": "the order that replaced it, No. 6260. When the prosecutions are"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fiftynine",
+    "percent"
+   ],
+   "heard": [
+    "59%"
+   ],
+   "t": 321.21,
+   "ctx": "gold dollar at just over 59% of what it had been."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "at",
+    "twenty",
+    "dollars",
+    "and",
+    "sixtyseven",
+    "cents"
+   ],
+   "heard": [
+    "at$20.67"
+   ],
+   "t": 325.03,
+   "ctx": "that the public had delivered at $20.67 an ounce was now, by"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "proclamation",
+    "thirtyfive",
+    "dollars"
+   ],
+   "heard": [
+    "proclamation$35"
+   ],
+   "t": 328.71,
+   "ctx": "an ounce was now, by proclamation, $35 an ounce. The write-up on"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "roughly",
+    "two",
+    "point",
+    "eight"
+   ],
+   "heard": [
+    "roughly$2.8"
+   ],
+   "t": 335.35,
+   "ctx": "the Treasury held came to roughly $2.8 billion. The White House statement"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 338.53,
+   "ctx": "held came to roughly $2.8 billion. The White House statement said"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "two"
+   ],
+   "heard": [
+    "$2"
+   ],
+   "t": 340.81,
+   "ctx": "statement said where it went, $2 billion to a new stabilization"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "five"
+   ],
+   "heard": [
+    "for",
+    "5"
+   ],
+   "t": 368.47,
+   "ctx": "the cancellation for private contracts, For 5 to 4. the government's own"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "four",
+    "for"
+   ],
+   "heard": [
+    "4"
+   ],
+   "t": 368.79,
+   "ctx": "private contracts, For 5 to 4. the government's own Gold Clause"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "goldclause"
+   ],
+   "heard": [
+    "gold",
+    "clause"
+   ],
+   "t": 371.03,
+   "ctx": "to 4. the government's own Gold Clause Liberty Bond, the court said"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "paid",
+    "twenty",
+    "dollars",
+    "and",
+    "sixtyseven",
+    "cents"
+   ],
+   "heard": [
+    "paid$20.67"
+   ],
+   "t": 393.35,
+   "ctx": "under the 1933 orders was paid $20.67 an ounce, months before the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "at",
+    "thirtyfive"
+   ],
+   "heard": [
+    "at$35"
+   ],
+   "t": 397.99,
+   "ctx": "state repriced that same gold at $35, a difference of $14.33 on every"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "of",
+    "fourteen",
+    "dollars",
+    "and",
+    "thirtythree",
+    "cents"
+   ],
+   "heard": [
+    "of$14.33"
+   ],
+   "t": 399.73,
+   "ctx": "same gold at $35, a difference of $14.33 on every ounce decided by"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "uebersee",
+    "finanzkorporation"
+   ],
+   "heard": [
+    "obersay",
+    "finanzkooperation"
+   ],
+   "t": 414.61,
+   "ctx": "the difference. A Swiss firm, Obersay Finanzkooperation, had a million and a"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "besides"
+   ],
+   "t": 436.8,
+   "ctx": "to the Federal Reserve Bank's besides. gold The Reserve Bank of"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "besides"
+   ],
+   "heard": [],
+   "t": 438.12,
+   "ctx": "Federal Reserve Bank's besides. gold The Reserve Bank of New"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "four",
+    "point",
+    "three"
+   ],
+   "heard": [
+    "about$4.3"
+   ],
+   "t": 444.06,
+   "ctx": "valued in dollars, rising from about $4.3 billion at the end of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "eight",
+    "point",
+    "two"
+   ],
+   "heard": [
+    "about$8.2"
+   ],
+   "t": 447.66,
+   "ctx": "the end of 1933 to about $8.2 billion a later. year The"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "later"
+   ],
+   "t": 449.16,
+   "ctx": "1933 to about $8.2 billion a later. year The second figure measured"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "later"
+   ],
+   "heard": [],
+   "t": 449.74,
+   "ctx": "about $8.2 billion a later. year The second figure measured at"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirteen",
+    "twentydollar"
+   ],
+   "heard": [
+    "13$20"
+   ],
+   "t": 467.5,
+   "ctx": "Francisco jeweler convicted of acquiring 13 $20 gold coins without a license,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "refiners"
+   ],
+   "t": 470.92,
+   "ctx": "gold coins without a license, refiners New York whose gold was"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "refiners"
+   ],
+   "heard": [],
+   "t": 471.84,
+   "ctx": "a license, refiners New York whose gold was forfeited, a"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "a",
+    "fivehundreddollar"
+   ],
+   "heard": [
+    "a$500"
+   ],
+   "t": 474.76,
+   "ctx": "who drew six months and a $500 fine for 78 ounces. Unknown,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seventyeight"
+   ],
+   "heard": [
+    "78"
+   ],
+   "t": 476.1,
+   "ctx": "months and a $500 fine for 78 ounces. Unknown, the total the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "are"
+   ],
+   "t": 482.8,
+   "ctx": "official total exists. The surviving are figures dated components that do"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "are"
+   ],
+   "heard": [],
+   "t": 483.56,
+   "ctx": "exists. The surviving are figures dated components that do not"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "a"
+   ],
+   "t": 493.18,
+   "ctx": "order itself wrote. The hundred a dollars person, the collector's coins,"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "a"
+   ],
+   "heard": [],
+   "t": 493.84,
+   "ctx": "wrote. The hundred a dollars person, the collector's coins, lawful"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "bullion"
+   ],
+   "heard": [
+    "buoyant"
+   ],
+   "t": 500.54,
+   "ctx": "Fort Knox. The United States buoyant depository there was finished in"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "the"
+   ],
+   "t": 504.44,
+   "ctx": "finished in December 1936, and the through first half of 1937,"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "the"
+   ],
+   "heard": [],
+   "t": 504.74,
+   "ctx": "December 1936, and the through first half of 1937, the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "own"
+   ],
+   "heard": [
+    "on"
+   ],
+   "t": 511.36,
+   "ctx": "United States Mail The mints on history describes what the vault"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "it"
+   ],
+   "t": 531.6,
+   "ctx": "with a king of Egypt it. After a seizure and a"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "for",
+    "eighteen",
+    "million",
+    "eight",
+    "hundred",
+    "seventytwo",
+    "thousand",
+    "two",
+    "hundred",
+    "fifty",
+    "dollars"
+   ],
+   "heard": [
+    "for$18,872,250"
+   ],
+   "t": 537.5,
+   "ctx": "in 2021, it sold again for $18,872,250, a record price for a"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fortyone"
+   ],
+   "heard": [
+    "41"
+   ],
+   "t": 559.92,
+   "ctx": "the last day of 1974, 41 years after the order, did"
+  }
+ ]
+}

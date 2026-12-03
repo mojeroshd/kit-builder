@@ -1,0 +1,237 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e13-eo-6102",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 5,
+    "used_requests": 1
+  },
+  "passes": [
+    {
+      "name": "audio",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "requests": 1,
+      "findings": [
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…on april num<5>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'st' (after '…bank on or before may num<1>')",
+          "evidence": "script: '' | heard: 'st'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…time of war on march num<9>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…he could forbid on march num<6>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…paying out gold on march num<10>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'the' is heard as 'a' (after '…in gold executive order num<6102> was')",
+          "evidence": "script: 'the' | heard: 'a'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…deadlines gold owned by april num<28>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'st' (after '…to be delivered by may num<1>')",
+          "evidence": "script: '' | heard: 'st'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…num<1> gold acquired after april num<28>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…reserve bank then on december num<28>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…united states himself by january num<17>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'banks' is heard as 'bank's' (after '…and interest in the federal reserve')",
+          "evidence": "script: 'banks' | heard: 'bank's'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'banks' is heard as 'bank's' (after '…be redeemed in gold the reserve')",
+          "evidence": "script: 'banks' | heard: 'bank's'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'ounces' is heard as 'oz' (after '…more in january num<1933> over num<5000>')",
+          "evidence": "script: 'ounces' | heard: 'oz'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'st' (after '…order num<6102> itself on january num<31>')",
+          "evidence": "script: '' | heard: 'st'"
+        },
+        {
+          "type": "dropped_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script words missing from the narration: 'percent' (after '…gold dollar at just over num<59>')",
+          "evidence": "script: 'percent' | heard: ''"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'write up' is heard as 'writeup' (after '…by proclamation num<35> an ounce the')",
+          "evidence": "script: 'write up' | heard: 'writeup'"
+        },
+        {
+          "type": "dropped_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script words missing from the narration: 'to' (after '…the cancellation for private contracts num<5>')",
+          "evidence": "script: 'to' | heard: ''"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'uebersee finanz korporation' is heard as 'oberse finance corporation' (after '…up the difference a swiss firm')",
+          "evidence": "script: 'uebersee finanz korporation' | heard: 'oberse finance corporation'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'coins' is heard as 'coin' (after '…and a quarter dollars in gold')",
+          "evidence": "script: 'coins' | heard: 'coin'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<1320> dollar' is heard as 'num<13> num<20>' (after '…san francisco jeweler convicted of acquiring')",
+          "evidence": "script: 'num<1320> dollar' | heard: 'num<13> num<20>'"
+        },
+        {
+          "type": "dropped_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script words missing from the narration: 'dollar' (after '…drew num<6> months and a num<500>')",
+          "evidence": "script: 'dollar' | heard: ''"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'ounces' is heard as 'oz' (after '…a num<500> dollar fine for num<78>')",
+          "evidence": "script: 'ounces' | heard: 'oz'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'hundred dollars' is heard as 'num<100>' (after '…exemptions the order itself wrote the')",
+          "evidence": "script: 'hundred dollars' | heard: 'num<100>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'mint's own' is heard as 'mint on' (after '…by the united states mail the')",
+          "evidence": "script: 'mint's own' | heard: 'mint on'"
+        },
+        {
+          "type": "number_mismatch",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Number values differ — script ['num<1000000000>', 'num<1000000>', 'num<10000>', 'num<100>', 'num<10>', 'num<1320>', 'num<13>', 'num<14.33>', 'num<14>', 'num<17>', 'num<18872250>', 'num<1917>', 'num<1923>', 'num<1932>', 'num<1933>', 'num<1934>', 'num<1935>', 'num<1936>', 'num<1937>', 'num<1944>', 'num<1961>', 'num<1964>', 'num<1974>', 'num<1>', 'num<20.67>', 'num<2000000000>', 'num<2021>', 'num<27>', 'num<2800000000>', 'num<28>', 'num<31>', 'num<35>', 'num<3>', 'num<41>', 'num<4300000000>', 'num<4>', 'num<5000>', 'num<500>', 'num<59>', 'num<5>', 'num<600000000>', 'num<6102>', 'num<6260>', 'num<6>', 'num<760000000>', 'num<78>', 'num<8200000000>', 'num<9>'] vs heard ['num<1000000000>', 'num<1000000>', 'num<10000>', 'num<100>', 'num<10>', 'num<13>', 'num<14.33>', 'num<14>', 'num<17>', 'num<18872250>', 'num<1917>', 'num<1923>', 'num<1932>', 'num<1933>', 'num<1934>', 'num<1935>', 'num<1936>', 'num<1937>', 'num<1944>', 'num<1961>', 'num<1964>', 'num<1974>', 'num<1>', 'num<20.67>', 'num<2000000000>', 'num<2021>', 'num<20>', 'num<27>', 'num<2800000000>', 'num<28>', 'num<31>', 'num<35>', 'num<3>', 'num<41>', 'num<4300000000>', 'num<4>', 'num<5000>', 'num<500>', 'num<59>', 'num<5>', 'num<600000000>', 'num<6102>', 'num<6260>', 'num<6>', 'num<760000000>', 'num<78>', 'num<8200000000>', 'num<9>']",
+          "evidence": "script numbers: ['num<1000000000>', 'num<1000000>', 'num<10000>', 'num<100>', 'num<10>', 'num<10>', 'num<1320>', 'num<13>', 'num<14.33>', 'num<14>', 'num<17>', 'num<18872250>', 'num<1917>', 'num<1923>', 'num<1932>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1934>', 'num<1934>', 'num<1935>', 'num<1936>', 'num<1937>', 'num<1944>', 'num<1961>', 'num<1964>', 'num<1974>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<20.67>', 'num<20.67>', 'num<20.67>', 'num<2000000000>', 'num<2000000000>', 'num<2021>', 'num<27>', 'num<2800000000>', 'num<28>', 'num<28>', 'num<28>', 'num<31>', 'num<31>', 'num<35>', 'num<35>', 'num<3>', 'num<41>', 'num<4300000000>', 'num<4>', 'num<4>', 'num<4>', 'num<5000>', 'num<500>', 'num<59>', 'num<5>', 'num<5>', 'num<5>', 'num<5>', 'num<600000000>', 'num<6102>', 'num<6102>', 'num<6102>', 'num<6102>', 'num<6260>', 'num<6>', 'num<6>', 'num<760000000>', 'num<78>', 'num<8200000000>', 'num<9>'] | heard: ['num<1000000000>', 'num<1000000>', 'num<10000>', 'num<100>', 'num<100>', 'num<10>', 'num<10>', 'num<13>', 'num<13>', 'num<14.33>', 'num<14>', 'num<17>', 'num<18872250>', 'num<1917>', 'num<1923>', 'num<1932>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1933>', 'num<1934>', 'num<1934>', 'num<1935>', 'num<1936>', 'num<1937>', 'num<1944>', 'num<1961>', 'num<1964>', 'num<1974>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<20.67>', 'num<20.67>', 'num<20.67>', 'num<2000000000>', 'num<2000000000>', 'num<2021>', 'num<20>', 'num<27>', 'num<2800000000>', 'num<28>', 'num<28>', 'num<28>', 'num<31>', 'num<31>', 'num<35>', 'num<35>', 'num<3>', 'num<41>', 'num<4300000000>', 'num<4>', 'num<4>', 'num<4>', 'num<5000>', 'num<500>', 'num<59>', 'num<5>', 'num<5>', 'num<5>', 'num<5>', 'num<600000000>', 'num<6102>', 'num<6102>', 'num<6102>', 'num<6102>', 'num<6260>', 'num<6>', 'num<6>', 'num<760000000>', 'num<78>', 'num<8200000000>', 'num<9>']"
+        },
+        {
+          "type": "currency_mismatch",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Currency units differ — script {'dollars': 12} vs heard {'dollars': 17}; a swapped unit changes the claim",
+          "evidence": "script units: {'dollars': 12} | heard: {'dollars': 17}"
+        }
+      ],
+      "summary": "Model transcript: 1595 tokens vs script 1646 tokens; local diff produced 27 finding(s)."
+    }
+  ],
+  "verdict": "FAIL"
+}
