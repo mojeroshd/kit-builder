@@ -154,6 +154,24 @@ def main() -> int:
                         + ".evidence.json").is_file()
                    for it in items),
                str(sorted(p.name for p in seg_dir.iterdir())))
+        # The re-encode must be bit-deterministic: the
+        # W2 clean comparison judges an incremental build
+        # against a clean build frame for frame, and a
+        # multithreaded x264 encode is not reproducible
+        # across runs on a shared-quota host (measured —
+        # the batch16 A-C7 regression this guards).
+        det_src = td / "floor-det-src.mp4"
+        make_video(det_src, [("black", 60)])
+        det_hashes = set()
+        for i in range(2):
+            det_dest = td / f"floor-det-{i}.mp4"
+            sh(rc.filler_reencode_command(
+                det_src, det_dest, 10000, 30, 1500))
+            det_hashes.add(hashlib.sha256(
+                det_dest.read_bytes()).hexdigest())
+        expect("the filler re-encode is bit-deterministic "
+               "across runs (W2 clean-compare contract)",
+               len(det_hashes) == 1, str(det_hashes))
 
         # A segment already above the floor is untouched.
         rich = td / "rich.mp4"

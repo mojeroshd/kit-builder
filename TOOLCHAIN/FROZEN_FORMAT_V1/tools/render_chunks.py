@@ -859,6 +859,18 @@ def filler_reencode_command(src, dest, target_kbps, fps,
     rate = f"{int(target_kbps)}k"
     return ["ffmpeg", "-y", "-v", "error", "-i", str(src),
             "-map", "0:v:0", "-c:v", "libx264",
+            # One thread, pinned: a multithreaded x264
+            # encode is NOT bit-deterministic across runs
+            # on a shared-quota host (measured: the same
+            # chunk re-encoded twice hashed differently,
+            # which fails the W2 clean comparison's
+            # frame-for-frame equality between the
+            # incremental and clean builds). The floor
+            # pass runs only on sub-floor segments —
+            # by construction the simplest content in
+            # the film — so the single thread costs
+            # little and buys exact reproducibility.
+            "-threads", "1",
             "-preset", ENCODE_X264_PRESET,
             "-pix_fmt", ENCODE_PIXEL_FORMAT,
             "-b:v", rate, "-minrate", rate, "-maxrate", rate,
