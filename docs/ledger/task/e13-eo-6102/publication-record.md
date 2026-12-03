@@ -82,3 +82,26 @@ Budget 5 requests/episode; 3 used in total:
   delivered file, and the owner viewed and approved it. The remaining
   budget is not spent on further video-pass attempts; waiver W8
   carries the incomplete pass.
+
+## Main thumbnail — API set attempt, 2026-12-03 (~18:15 ET)
+
+The video's Test & compare (configured in Studio) is ineligible until
+the video is public, so the video needs its own thumbnail set for the
+moment of publication. Attempted via the YouTube Data API
+(`thumbnails.set`, toolchain `youtube_upload.set_thumbnail`, channel
+verified `UC60bHFNe0g4hlUEC1dyTdog`) with
+`runtime/e13/thumbs/T1.jpg` (223,410 B, verified 1280×720 JPEG):
+
+- Result: **REFUSED — HTTP 403**, domain `youtube.thumbnail`, reason
+  `forbidden` ("The thumbnail can't be set for the specified video.
+  The request might not be properly authorized."). The same refusal
+  came back on a second direct call with `uploadType=media` added, so
+  the refusal is on the video, not the request shape.
+- Read-back (`videos.list`, snippet.thumbnails) confirms NO custom
+  thumbnail is present: only the auto-generated frames (served from
+  i9.ytimg.com). For comparison, E11's and E12's videos both carry
+  custom thumbnails (served from i.ytimg.com) — the API route serves
+  this channel's other videos; it refuses this scheduled, private
+  video. The schedule was NOT touched to test the hypothesis.
+- Remaining route: set the base thumbnail in the Studio edit page
+  (browser task) before publication, Sat 2026-12-05 16:00 ET.
