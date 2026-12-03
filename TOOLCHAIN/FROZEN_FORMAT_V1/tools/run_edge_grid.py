@@ -98,6 +98,7 @@ def build_grid(work: Path):
         # (the v2.7 code copied the band into the pool, which
         # manufactured the provenance band-fit now verifies).
         _band0 = (shot.get("props") or {}).get("band")
+        _bd0 = (shot.get("props") or {}).get("band_derived")
         if _band0:
             from PIL import ImageDraw
             _crop0 = (shot.get("props") or {}).get("crop")
@@ -110,23 +111,55 @@ def build_grid(work: Path):
                        "y1": _crop0["y0"] + _band0["y1"] * _ch}
             else:
                 _fp = _band0
+        elif _bd0:
+            # v2.12: the golden migrated to the Class I derived
+            # regime (no hand band) — the derived rect is
+            # already in full-page coords, so it is the ink
+            # footprint directly; without this fallback the
+            # banded DocPage grid cases silently lose their
+            # ink and their band coverage.
+            _r = _bd0["rect"]
+            _fp = {"x0": _r[0], "y0": _r[1],
+                   "x1": _r[2], "y1": _r[3]}
+        if _band0 or _bd0:
+            from PIL import ImageDraw
             _dr = ImageDraw.Draw(_img)
             _bx0, _by0 = _fp["x0"] * wpx, _fp["y0"] * hpx
             _bx1, _by1 = _fp["x1"] * wpx, _fp["y1"] * hpx
-            _pitch = (_by1 - _by0) / 3.0
-            for _li in range(3):
-                # v2.11 (Class I, CE-B8-4): integer
-                # raster-safe proportions (0.2 offset,
-                # 0.6 height) — the float 0.15/0.7 recipe
-                # rasterized the band-wide case's lines
-                # 2-3 px apart, a page no band can be
-                # derived on (half-gap < the oracle's
-                # 2 px tolerance); the case data is
-                # unchanged, only the synthetic ink's
-                # leading is drawn at integer pixels.
-                _ty0 = round(_by0 + _li * _pitch
-                             + 0.2 * _pitch)
-                _ty1 = _ty0 + max(2, round(0.6 * _pitch))
+            # v2.12: fixed-pixel line recipe — the measurer
+            # expands thin drawn lines by several px (JPEG
+            # bleed), so proportional lines in a tight
+            # derived band measure 2 px apart and no band
+            # can derive (CE-B8-4 class; the old run passed
+            # only because two of its lines merged into one
+            # measured row). Lines are 12 px tall: roomy
+            # footprints spread three across the whole
+            # footprint (the derived band keeps its extent);
+            # tight ones hold as many 12 px lines with 9 px
+            # gaps as fit, at least one.
+            _fh = _by1 - _by0
+            if _fh >= 54:
+                _nlines = 3
+                _pitch = _fh / 3.0
+                _lh = 12.0
+                _y = _by0 + (_pitch - _lh) / 2.0
+                _step = _pitch
+            elif _fh >= 21:
+                _nlines = max(1, int((_fh + 12) // 24))
+                _total = _nlines * 12 + (_nlines - 1) * 12
+                _y = _by0 + (_fh - _total) / 2.0
+                _step = 24.0
+                _lh = 12.0
+            else:
+                _nlines = 1
+                _lh = max(2.0, _fh - 4.0)
+                _y = _by0 + (_fh - _lh) / 2.0
+                _step = _fh
+            for _li in range(_nlines):
+                # v2.11 (Class I, CE-B8-4): the synthetic
+                # ink's leading is drawn at integer pixels.
+                _ty0 = round(_y + _li * _step)
+                _ty1 = _ty0 + max(2, round(_lh))
                 _x = _bx0
                 while _x < _bx1 - 10:
                     _seg = min(_x + 80, _bx1)
@@ -155,7 +188,8 @@ def build_grid(work: Path):
         # (v2.7 D4 copied the band itself into the pool —
         # the copy-the-band shape band-fit now rejects).
         _band = (shot.get("props") or {}).get("band")
-        if _band:
+        _bd = (shot.get("props") or {}).get("band_derived")
+        if _band or _bd:
             import measure_text_block as _mtb
             _tb = _mtb.measure(assets / fname)
             pool_assets[f"A-{cid}"]["text_block"] = _tb
@@ -169,7 +203,10 @@ def build_grid(work: Path):
             # minimum margin allows); the band derives
             # from those lines' measured ink and the
             # authored rectangle/window are deleted from
-            # the case data.
+            # the case data. v2.12: a case that already
+            # carries band_derived takes the same path —
+            # the record is re-grounded on the synthetic
+            # page instead of keeping the real page's.
             _lbs = _tb["line_boxes"]
             _med_h = sorted(b[3] - b[1] for b in _lbs)[
                 len(_lbs) // 2]
