@@ -109,6 +109,7 @@ Usage:
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -117,7 +118,8 @@ import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
                   "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
-                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
+                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
+                  "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
 # Chart templates (format v1.4, ported from the vendored Remocn
@@ -128,7 +130,8 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
 CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
-                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart"}
+                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
+                   "AnimatedLineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
@@ -1755,6 +1758,33 @@ def _main_inner(v: Violations) -> int:
         well_formed.append(s)
     shots = well_formed
 
+    # ---- E13+ BarChart ban (v2.12 chart admission; owner ruling
+    # recorded at E12 Gate 5 and in the E13 topic prep) ----
+    # The frozen BarChart's flat full-rectangle slabs are banned
+    # from Episode 13 onward. Scoped by the shotlist's OWN declared
+    # episode identity ("episode": "e13-eo-6102" — every production
+    # shotlist carries the field): the numeric prefix decides, so
+    # E14 and later are covered by construction and no hardcoded
+    # episode list exists to drift or be escaped. A shotlist whose
+    # episode field is absent or carries no number is legacy or
+    # fixture data (sealed pre-E13 shotlists, the synthetic test
+    # fixtures) and the ban does not reach it. Exact template name
+    # only: 'AnimatedLineChart' is a different template and is
+    # never caught by this ban.
+    _ep_raw = shotlist.get("episode")
+    _ep_num = None
+    if isinstance(_ep_raw, str):
+        _ep_m = re.match(r"^e(\d+)", _ep_raw.strip().lower())
+        if _ep_m:
+            _ep_num = int(_ep_m.group(1))
+    if _ep_num is not None and _ep_num >= 13:
+        for s in shots:
+            if s.get("template") == "BarChart":
+                v.add(f"{s.get('shot_id')}: BarChart is banned from Episode 13 onward "
+                      f"(this shotlist declares episode {_ep_raw!r}) — the frozen "
+                      f"BarChart's flat slabs carry no comparison; use AnimatedLineChart, "
+                      f"the documents themselves, or number cards (v2.12)")
+
     # Stability build: the contract set must cover every template
     # the format knows — a template added to limits.json without
     # a contract is an untested envelope by definition.
@@ -2497,6 +2527,82 @@ def _main_inner(v: Violations) -> int:
                                 if isinstance(p.get("value"), (int, float))]
                     if all_vals and max(all_vals) == min(all_vals):
                         v.add(f"{sid}: DualLineChart of two flat series says nothing")
+                elif tpl == "AnimatedLineChart":
+                    # v2.12 template expansion: the validator mirror
+                    # of src/animated-line-chart.mjs — the same
+                    # envelopes and the same strict grammar, so a
+                    # shotlist that passes here cannot fail at
+                    # layout for these rules. The axis is DERIVED
+                    # (zero-anchored, fixed at frame 0): an axis
+                    # override key, or any undeclared key (extra
+                    # motion, e.g. a concurrentMotion declaration
+                    # beyond the contract's 2 movers / cap 4), is
+                    # rejected BY NAME.
+                    for key in props:
+                        if key not in ("source", "title", "caption", "chart", "focal", "camera"):
+                            v.add(f"{sid}: AnimatedLineChart undeclared prop {key!r} — strict grammar (the contract declares source/title/caption/chart only)")
+                    for key in chart:
+                        if key not in ("points", "reveal", "out", "unit"):
+                            v.add(f"{sid}: AnimatedLineChart undeclared chart key {key!r} — strict grammar: the axis is derived (zero-anchored) and motion is the draw only; an axis override or extra motion is outside the contract")
+                    pts = chart.get("points") or []
+                    if not (L["min_points"] <= len(pts) <= L["max_points"]):
+                        v.add(f"{sid}: AnimatedLineChart needs {L['min_points']}..{L['max_points']} points — a two-point line is a slope, not a series")
+                    prev_x = None
+                    solid_idx = []
+                    for i, p in enumerate(pts):
+                        if not isinstance(p, dict):
+                            v.add(f"{sid}: AnimatedLineChart point {i} is not an object")
+                            continue
+                        for key in p:
+                            if key not in ("x", "label", "value", "valueText", "claim", "breakFromPrevious"):
+                                v.add(f"{sid}: AnimatedLineChart point {i}: undeclared key {key!r} — strict grammar")
+                        x = p.get("x")
+                        if isinstance(x, (int, float)) and not isinstance(x, bool):
+                            if prev_x is not None and x <= prev_x:
+                                v.add(f"{sid}: AnimatedLineChart point {i} x={x} is not strictly increasing")
+                            prev_x = x
+                        else:
+                            v.add(f"{sid}: AnimatedLineChart point {i} x must be a finite number")
+                        if p.get("label") is not None:
+                            _str_check(v, sid, p.get("label"), L["label_max_chars"], f"point {i} label")
+                        val = p.get("value")
+                        if val is not None:
+                            _num_check(v, sid, val, f"point {i} value")
+                            if not (isinstance(p.get("claim"), str) and p.get("claim")):
+                                v.add(f"{sid}: AnimatedLineChart point {i} carries a value but no claim id — every plotted value is bound to a claim-ledger id")
+                            if p.get("valueText") is not None:
+                                _str_check(v, sid, p.get("valueText"), L["value_max_chars"], f"point {i} valueText")
+                            solid_idx.append(i)
+                        brk = p.get("breakFromPrevious")
+                        if brk is not None:
+                            if not isinstance(brk, dict):
+                                v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious must be an object")
+                            else:
+                                for key in brk:
+                                    if key not in ("kind", "note"):
+                                        v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious: undeclared key {key!r}")
+                                _str_check(v, sid, brk.get("note"), L["note_max_chars"], f"point {i} break note")
+                                if i == 0:
+                                    v.add(f"{sid}: AnimatedLineChart point 0 cannot declare breakFromPrevious — there is no previous segment")
+                    if pts:
+                        if pts[0].get("label") is None:
+                            v.add(f"{sid}: AnimatedLineChart the first point must carry an axis label")
+                        if pts[-1].get("label") is None:
+                            v.add(f"{sid}: AnimatedLineChart the last point must carry an axis label")
+                    svals = [pts[i].get("value") for i in solid_idx
+                             if isinstance(pts[i].get("value"), (int, float))]
+                    if len(svals) == len(solid_idx) and svals:
+                        if max(svals) == min(svals):
+                            v.add(f"{sid}: AnimatedLineChart of a flat series says nothing — use NumberCard")
+                        else:
+                            peak_i = solid_idx[svals.index(max(svals))]
+                            for i in {solid_idx[0], peak_i, solid_idx[-1]}:
+                                if not pts[i].get("valueText"):
+                                    v.add(f"{sid}: AnimatedLineChart point {i} (first/peak/last) needs a valueText callout")
+                    _rev = chart.get("reveal") or []
+                    if len(_rev) == 2 and isinstance(chart.get("out"), (int, float)):
+                        if chart["out"] - _rev[1] < L["min_final_hold_s"] - 1e-6:
+                            v.add(f"{sid}: AnimatedLineChart final state holds {chart['out'] - _rev[1]:.2f}s < {L['min_final_hold_s']}s — the completed chart must rest (expansion gate: final state holds >= 2s)")
                 elif tpl == "WaterfallChart":
                     start = chart.get("start") or {}
                     _str_check(v, sid, start.get("label"), L["label_max_chars"], "waterfall start label")
@@ -2659,7 +2765,7 @@ def _main_inner(v: Violations) -> int:
         has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
             "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
             "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
-            "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart")
+            "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "AnimatedLineChart")
         if not has_real_image:
             firsts = []
             for key in ("caption", "label", "quote", "attribution"):

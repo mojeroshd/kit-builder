@@ -17,6 +17,7 @@ import {
   countDecimals, formatCountValue, formatDeclaredCount, parseDeclaredText,
   valueTextConsistent, anchoredCountValue, cubicBezierEase, FREE_COUNT_EASE,
 } from './format.mjs';
+import { createAnimatedLineChartBuilder } from './animated-line-chart.mjs';
 
 // Re-exported so existing consumers (tools/v23_negative_tests.py)
 // keep importing the formatter from the layout module; the ONE
@@ -296,8 +297,11 @@ function baseEnv(env) {
 // horizontal line above the text that -02 shipped. The rule geometry
 // is part of the credit element's box so the manifest and the render
 // describe the same pixels.
-// The ten chart templates share one scaffold (see the validator).
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart']);
+// The chart templates share one scaffold (see the validator).
+// AnimatedLineChart joined additively under the v2.12 template
+// expansion (2026-12-02): a new name, its own contract, its own
+// builder module — no existing template's code changed.
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart']);
 
 function creditElement(shot, ctx, elements) {
   // Format v2.0 (flaw F6a): a chart's credit names its DATA SOURCE
@@ -487,6 +491,13 @@ function chartLabel(text, x, y, w, fontKey, size, color, align = 'left', role = 
     ...(role ? { role } : {}),
   };
 }
+
+// AnimatedLineChart's builder (v2.12 template expansion): the
+// geometry core lives in its own module (src/animated-line-chart.mjs)
+// and receives this module's measureText / LimitError / chartLabel
+// by injection — the lab core's zero-layout-import design, so the
+// module never imports layout.mjs back (no cycle).
+const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText, LimitError, chartLabel });
 
 // Pushes photo + chart plate + optional title (+ optional bottom
 // caption), returns { plot, win } for the caller's geometry builder.
@@ -717,6 +728,34 @@ export function chartRegistration(shot, chartEl) {
           }, 'exact');
         });
       }
+      break;
+    }
+    case 'AnimatedLineChart': {
+      // Segments register per segment (never one extent across a
+      // gap — a gap is undrawn space other drawables may use);
+      // markers at their painted bounds, as the line family;
+      // tick labels and break notes are text and register as
+      // labels/callouts so clearance sees them.
+      for (const seg of g.segments) {
+        add('chart-line', 'series', regExtent([[seg.x1, seg.y1], [seg.x2, seg.y2]], pad), 'padded-extent');
+      }
+      const solidPts = g.points.filter((p) => !p.gap);
+      const lastSolid = solidPts[solidPts.length - 1];
+      for (const p of solidPts) {
+        const reach = markerReach(p === lastSolid);
+        add('chart-marker', 'marker', {
+          x: round2(p.cx - reach), y: round2(p.cy - reach),
+          w: round2(2 * reach), h: round2(2 * reach),
+        }, 'exact');
+      }
+      axisH(g.plot.x, g.plot.x + g.plot.w, g.axisBaseY);
+      for (const t of g.ticks) {
+        add('chart-label', 'tick-label', {
+          x: round2(g.plot.x - 10 - t.w), y: round2(t.y - g.tickSize * 0.65),
+          w: t.w, h: round2(g.tickSize * FONT_METRICS.garamond400.line_height),
+        }, 'exact');
+      }
+      for (const n of g.notes) add('chart-callout', 'chart-note', regBox(n), 'exact');
       break;
     }
     case 'WaterfallChart': {
@@ -3321,6 +3360,11 @@ export function layoutShot(shot, env) {
     case 'DualLineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'DualLineChart', plot, win, buildDualLineChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'AnimatedLineChart': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'AnimatedLineChart', plot, win, buildAnimatedLineChart(shot, ctx, plot, L));
       break;
     }
     case 'WaterfallChart': {
