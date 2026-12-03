@@ -23,6 +23,19 @@ against the real validator + layout path (not the lab harness):
    AnimatedLineChart — a distinct template name — is NOT caught
    by the ban in an E13 shotlist.
 
+3. The document-backed chart (v2.12 re-landing, friction 258):
+   the F4 document-content policy requires a document-class
+   asset in any non-DocPage template to declare props.band_none,
+   and the chart's strict grammar originally rejected that key —
+   no shotlist could satisfy both. A document-backed
+   AnimatedLineChart WITH the declaration now passes the
+   validator AND builds a manifest whose chart geometry is
+   identical to the photo-backed build (the declaration is
+   ignored by the layout); WITHOUT it (or with a blank reason)
+   the validator fails it naming F4. The registered
+   G-AnimatedLineChart-Doc golden exercises the same pair in
+   the golden set.
+
 Run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/\
 chart_admission_negative_tests.py
 """
@@ -160,6 +173,61 @@ def main() -> int:
                    chart["geometry"]["motion"]["moving_objects"] == 2)
             expect("axis is zero-anchored [0, 50] for the gold-price series",
                    chart["geometry"]["domain"] == {"lo": 0, "hi": 50})
+
+        # ---- the document-backed chart (friction 258) ----
+        _Image.new("RGB", (100, 100), (90, 80, 70)).save(assets / "a2.jpg")
+        pool2 = json.loads((td / "pool.json").read_text())
+        pool2["assets"]["A2"] = {"file": "a2.jpg", "verdict": "PASS",
+                                 "license": "Public domain",
+                                 "narration_line": "fixture",
+                                 "credit": "Public domain",
+                                 "content_class": "document"}
+        (td / "pool.json").write_text(json.dumps(pool2))
+
+        def doc_sl(props):
+            doc = sl("AnimatedLineChart", props, 8, "e13-eo-6102")
+            doc["shots"][0]["asset_id"] = "A2"
+            doc["shots"][0]["asset"] = {"file": "a2.jpg"}
+            return doc
+
+        doc_props = copy.deepcopy(ALC_PROPS)
+        doc_props["band_none"] = ("document shown as texture under the "
+                                  "chart plate; no specific printed "
+                                  "line of it is spoken")
+        rc, out = run_validator(doc_sl(doc_props), 8)
+        expect("document-backed AnimatedLineChart WITH band_none "
+               "passes the validator (F4 + strict grammar together)",
+               rc == 0, f"exit {rc}:\n{out}")
+        rc, out = run_manifest(doc_sl(doc_props))
+        expect("document-backed AnimatedLineChart WITH band_none "
+               "builds a manifest (layout admits the declaration)",
+               rc == 0, f"exit {rc}:\n{out}")
+        if rc == 0:
+            doc_chart = [e for s in json.loads(
+                (td / "manifest.json").read_text())["shots"]
+                for e in s["elements"] if e["kind"] == "chart"][0]
+            rc2, out2 = run_manifest(
+                sl("AnimatedLineChart", ALC_PROPS, 8, "e13-eo-6102"))
+            photo_chart = [e for s in json.loads(
+                (td / "manifest.json").read_text())["shots"]
+                for e in s["elements"] if e["kind"] == "chart"][0]
+            expect("band_none is ignored by the layout (chart "
+                   "geometry identical to the photo-backed build)",
+                   rc2 == 0 and doc_chart["geometry"] == photo_chart["geometry"],
+                   f"manifest exit {rc2}:\n{out2}")
+
+        rc, out = run_validator(doc_sl(copy.deepcopy(ALC_PROPS)), 8)
+        expect("document-backed AnimatedLineChart WITHOUT band_none "
+               "fails the validator naming F4",
+               rc == 1 and "no highlight declaration" in out,
+               f"exit {rc}:\n{out}")
+        blank_props = copy.deepcopy(doc_props)
+        blank_props["band_none"] = "   "
+        rc, out = run_validator(doc_sl(blank_props), 8)
+        expect("document-backed AnimatedLineChart with a BLANK "
+               "band_none reason fails the validator naming F4",
+               rc == 1 and "no highlight declaration" in out,
+               f"exit {rc}:\n{out}")
 
         # ---- negative controls, both layers ----
         def mutated(fn):

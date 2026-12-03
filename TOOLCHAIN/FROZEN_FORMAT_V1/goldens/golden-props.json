@@ -1402,6 +1402,69 @@
    }
   },
   {
+   "shot_id": "G-AnimatedLineChart-Doc",
+   "template": "AnimatedLineChart",
+   "duration_s": 6,
+   "asset": {
+    "file": "doc-b3c3-statute-sec3.jpg"
+   },
+   "props": {
+    "source": "Congressional Research Service · Federal Reserve History · Proclamation 2072",
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken",
+    "title": {
+     "text": "THE OFFICIAL PRICE OF GOLD",
+     "reveal": [
+      0.3,
+      0.9
+     ],
+     "out": 5.8
+    },
+    "chart": {
+     "reveal": [
+      0.4,
+      2.4
+     ],
+     "out": 5.8,
+     "unit": "$",
+     "points": [
+      {
+       "x": 1792,
+       "label": "1792",
+       "value": 19.39,
+       "valueText": "$19.39",
+       "claim": "C50"
+      },
+      {
+       "x": 1837,
+       "label": "1837",
+       "value": 20.67,
+       "claim": "C14"
+      },
+      {
+       "x": 1934,
+       "label": "1934",
+       "value": 35,
+       "valueText": "$35.00",
+       "claim": "C28"
+      },
+      {
+       "x": 1971,
+       "label": "1971",
+       "value": 38,
+       "claim": "C51"
+      },
+      {
+       "x": 1973,
+       "label": "1973",
+       "value": 42.22,
+       "valueText": "$42.22",
+       "claim": "C52"
+      }
+     ]
+    }
+   }
+  },
+  {
    "shot_id": "G-AnimatedLineChart-B",
    "template": "AnimatedLineChart",
    "duration_s": 6,
