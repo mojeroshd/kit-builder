@@ -227,13 +227,20 @@ def is_checker_artifact_name(name, shot_id):
     return False
 
 
-def sign_off_complete(release):
+def sign_off_complete(release, roster=None):
     """HARDENING fix 5 — sign-off is complete only when
     the seated voices are EXACTLY the authoritative
     roster's seats (none invented, none missing), every
     rostered seat ACCEPTed, and the owner ACCEPTed. The
-    release's own seat list is never the authority."""
-    roster = load_roster()
+    release's own seat list is never the authority.
+    HARDENING fix 15: the roster may be supplied by the
+    caller — the seal passes the roster as of the
+    record's git commit, never the current disk state;
+    the validity floor is the owner PLUS at least two
+    rostered voices ACCEPT (implied here by the stricter
+    full-roster rule kept from fix 5)."""
+    if roster is None:
+        roster = load_roster()
     if roster is None:
         return False
     voices = release.get("seated_voices")
@@ -272,57 +279,77 @@ def _parse_day(value):
         return None
 
 
-def verify_regression_case(release, repo_root):
-    """HARDENING fix 4 — the regression case must be a
-    NAMED TEST in the repo's test suite, not any packet
-    file: regression_case.artifact is
-    '<repo-relative test file>::<test name>', its sha256
-    is that file's hash, and the test name must appear in
-    the file. Returns a list of problems (empty = stands).
-    Shared by the apply tool and the seal so the two sides
-    cannot drift."""
-    binding = release.get("regression_case") \
-        if isinstance(release, dict) else None
+def verify_named_test(binding, repo_root, what):
+    """A '<repo-relative test file>::<test name>' binding,
+    hash-bound: the file must exist under ``repo_root``,
+    hash to the bound sha256, and contain the test name.
+    ``what`` names the binding in messages ('regression
+    case', 'ticket fix'). Returns problems (empty =
+    stands). One authority for fix 4 (a release's
+    regression case) and fix 16 (a ticket's closure)."""
     if not _binding_ok(binding):
-        return ["the release binds no hashed regression "
-                "case (regression_case: {artifact, sha256})"]
+        return [f"the {what} binds no hashed test "
+                f"({{artifact, sha256}})"]
     artifact = binding["artifact"]
     if "::" not in artifact:
-        return ["the regression case names no test — its "
-                "artifact must be '<test file>::<test name>' "
-                "(v2.12 item 6 hardening, fix 4)"]
+        return [f"the {what} names no test — its artifact "
+                f"must be '<test file>::<test name>'"]
     rel, _sep, test_name = artifact.partition("::")
     if not rel or not test_name.strip():
-        return ["the regression case's artifact does not "
-                "name a test file and a test name"]
+        return [f"the {what}'s artifact does not name a "
+                f"test file and a test name"]
     parts = Path(rel).parts
     if Path(rel).is_absolute() or ".." in parts \
             or not rel.endswith(".py"):
-        return ["the regression case's test file is not a "
-                "repo-relative Python path"]
+        return [f"the {what}'s test file is not a "
+                f"repo-relative Python path"]
     try:
         root = Path(repo_root).resolve()
         target = (root / rel).resolve()
         if not target.is_relative_to(root) \
                 or not target.is_file():
-            return ["the regression case's test file does "
-                    "not exist in the repo"]
+            return [f"the {what}'s test file does not "
+                    f"exist in the repo"]
         raw = target.read_bytes()
     except OSError:
-        return ["the regression case's test file cannot "
-                "be read"]
+        return [f"the {what}'s test file cannot be read"]
     if hashlib.sha256(raw).hexdigest() != binding["sha256"]:
-        return ["the regression case's test file does not "
-                "hash to the bound sha256"]
+        return [f"the {what}'s test file does not hash "
+                f"to the bound sha256"]
     if test_name.strip() not in raw.decode(
             "utf-8", errors="replace"):
-        return ["the named test does not appear in the "
-                "regression case's test file"]
+        return [f"the named test does not appear in the "
+                f"{what}'s test file"]
     return []
 
 
+def verify_regression_case(release, repo_root):
+    """HARDENING fix 4 — the regression case must be a
+    NAMED TEST in the repo's test suite, not any packet
+    file. Returns a list of problems (empty = stands).
+    Shared by the apply tool and the seal so the two
+    sides cannot drift."""
+    binding = release.get("regression_case") \
+        if isinstance(release, dict) else None
+    return verify_named_test(binding, repo_root,
+                             "regression case")
+
+
+def verify_ticket_fix(ticket, repo_root):
+    """HARDENING fix 16 — a non-open ticket closes only
+    by a fix binding naming a regression test that
+    exists in the suite (the same named-test binding as
+    a release's regression case); a binding pointing at
+    an unrelated commit or file alone does not close
+    it. CI running the suite green is the execution
+    proof. Returns problems (empty = closed)."""
+    fix = ticket.get("fix") if isinstance(ticket, dict) \
+        else None
+    return verify_named_test(fix, repo_root, "ticket fix")
+
+
 def validate_release(release, *, film_sha256,
-                     require_bindings=False):
+                     require_bindings=False, roster=None):
     """Structural validation of one release object.
 
     ``film_sha256`` is the hash the release must name —
@@ -458,13 +485,13 @@ def validate_release(release, *, film_sha256,
                 "artifacts — the case that proves the fix "
                 "cannot be the evidence it is judged from "
                 "(v2.12 item 6 hardening, fix 4)")
-    if not sign_off_complete(release):
+    if not sign_off_complete(release, roster=roster):
         problems.append(
             "the sign-off is incomplete — the seated "
             "voices must be exactly the council roster "
             "(council_roster.json), every seat and the "
             "owner ACCEPTing (v2.12 item 6 hardening, "
-            "fix 5)")
+            "fixes 5/15)")
     recorded = release.get("recorded_on")
     expires = release.get("expires")
     rec_day = _parse_day(recorded) \

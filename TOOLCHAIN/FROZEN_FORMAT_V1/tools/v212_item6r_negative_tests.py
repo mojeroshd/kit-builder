@@ -615,22 +615,62 @@ exit 0
             packet.mkdir(parents=True)
             (packet / "full.mp4").write_bytes(film_bytes)
             (packet / "T1_01-frame.png").write_bytes(ev_bytes)
-            (packet / "episode-state.json").write_text("{}")
+            (packet / "T1_02-frame.png").write_bytes(
+                b"evidence-frame-bytes-t102")
+            (packet / "episode-state.json").write_text(
+                json.dumps({"episode": "e99-test"}))
+            # Fix 13 reproduction inputs: a checker run on
+            # these packet files FAILs both checks below —
+            # T1_01's off-centre push-in (doc_zoom_centre,
+            # the zoom fixture's shape) and T1_02's
+            # slab plate (plate_hug).
+            cr_manifest = {
+                "env": {"width": 1920, "height": 1080,
+                        "fps": 30},
+                "shots": [
+                    {"shot_id": "T1_01", "elements": [
+                        {"kind": "doc", "id": "T1_01:doc",
+                         "frames": {"from": 0, "to": 60},
+                         "bbox": {"x": 673.11, "y": 64.8,
+                                  "w": 573.78, "h": 864},
+                         "zoom": {"z": 1.5, "cx": 700,
+                                  "cy": 496.8,
+                                  "land_s": 1.5}}]},
+                    {"shot_id": "T1_02", "elements": [
+                        {"kind": "plate", "id": "T1_02:plate",
+                         "frames": {"from": 0, "to": 60},
+                         "bbox": {"x": 100, "y": 100,
+                                  "w": 1500, "h": 800}},
+                        {"kind": "text", "id": "T1_02:text",
+                         "plate": True,
+                         "frames": {"from": 0, "to": 60},
+                         "bbox": {"x": 700, "y": 400,
+                                  "w": 200, "h": 50}}]}]}
+            (packet / "cr-manifest.json").write_text(
+                json.dumps(cr_manifest))
+            (packet / "cr-shotlist.json").write_text(
+                json.dumps({"shots": [
+                    {"shot_id": "T1_01",
+                     "template": "DocPage",
+                     "duration_s": 2.0, "props": {}},
+                    {"shot_id": "T1_02",
+                     "template": "PhotoCard",
+                     "duration_s": 2.0, "props": {}}]}))
             run_record = {"gate_outcomes": [
                 {"gate": "final_gates",
                  "check_id": "final_gates:final",
                  "outcome": "PASS", "file_sha256": film_sha,
                  "spec_sha256": "s" * 64},
                 {"gate": "check_render",
-                 "check_id": "D:T1_01:highlight",
+                 "check_id": "A:T1_01:doc_zoom_centre",
                  "outcome": "FAIL",
-                 "detail": "highlight proof T1_01: band "
-                           "measurement incomplete"},
+                 "detail": "doc_zoom_centre T1_01: push-in "
+                           "centre off the document centre"},
                 {"gate": "check_render",
-                 "check_id": "D:T1_02:highlight",
+                 "check_id": "A:T1_02:plate_hug",
                  "outcome": "FAIL",
-                 "detail": "highlight proof T1_02: band "
-                           "not visible"}],
+                 "detail": "plate padding T1_02: plate "
+                           "does not hug its text"}],
                 "phases": []}
             if record_mutate:
                 record_mutate(run_record)
@@ -649,9 +689,12 @@ exit 0
                 "|----|------|------|--------|-------|---------|\n")
             release = {
                 "gate": "check_render",
-                "check_id": "D:T1_01:highlight",
+                "check_id": "A:T1_01:doc_zoom_centre",
                 "checker": {"tool": "check_render.py",
                             "sha256": checker_sha},
+                "checker_run": {
+                    "shotlist": "cr-shotlist.json",
+                    "manifest": "cr-manifest.json"},
                 "film_sha256": film_sha,
                 "shot_id": "T1_01",
                 "evidence": [{"artifact": "T1_01-frame.png",
@@ -702,8 +745,9 @@ exit 0
         doc = json.loads(rr_path.read_text())
         by_id = {(e["gate"], e["check_id"]): e
                  for e in doc["gate_outcomes"]}
-        rel_entry = by_id[("check_render", "D:T1_01:highlight")]
-        other = by_id[("check_render", "D:T1_02:highlight")]
+        rel_entry = by_id[("check_render",
+                           "A:T1_01:doc_zoom_centre")]
+        other = by_id[("check_render", "A:T1_02:plate_hug")]
         reg_doc = json.loads(reg_path.read_text())
         ticket_path = (root / "docs" / "ledger"
                        / "checker-defects" / "E99-CD1.json")
@@ -723,7 +767,7 @@ exit 0
                len(reg_doc["exceptions"]) == 1
                and reg_doc["exceptions"][0]["id"] == "E99-ADJ1"
                and reg_doc["exceptions"][0]["rule"]
-               == "check_render:D:T1_01:highlight"
+               == "check_render:A:T1_01:doc_zoom_centre"
                and "E99-ADJ1" in sr_path.read_text()
                and ticket_path.is_file()
                and rel_entry["release"]
@@ -815,6 +859,53 @@ exit 0
                "(fix 7)", r.returncode != 0,
                f"rc={r.returncode}")
 
+        # Fix 11 (forward 3, construction 4-2): applying
+        # this episode's release with ANOTHER episode's
+        # episode-state.json is refused — the ticket can
+        # no longer be made to read as the other
+        # episode's own.
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("mislabelled")
+        other_packet = (root / "docs" / "ledger" / "task"
+                        / "e98-other")
+        other_packet.mkdir(parents=True)
+        (other_packet / "episode-state.json").write_text(
+            json.dumps({"episode": "e98-other"}))
+        r = sh([PY, "-B",
+                str(TOOLS / "adjudicate_run_record.py"),
+                "--run-record", str(rr_path),
+                "--adjudication", str(adj_path),
+                "--packet", str(packet),
+                "--episode-record",
+                str(other_packet / "episode-state.json"),
+                "--register", str(reg_path),
+                "--stage-rules", str(sr_path),
+                "--ticket-dir",
+                str(root / "docs" / "ledger"
+                    / "checker-defects")],
+               env=adj_env)
+        expect("hardening: another episode's "
+               "--episode-record is refused (fix 11)",
+               r.returncode != 0, f"rc={r.returncode}")
+
+        # Fix 13: checker_run inputs that do NOT
+        # reproduce the FAIL (the same shot, honestly
+        # centred) refuse the release — a fabricated FAIL
+        # entry cannot be applied.
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("norepro")
+        clean_manifest = json.loads(
+            (packet / "cr-manifest.json").read_text())
+        clean_manifest["shots"][0]["elements"][0][
+            "zoom"]["cx"] = 960
+        (packet / "cr-manifest.json").write_text(
+            json.dumps(clean_manifest))
+        r = run_adj_tool(rr_path, adj_path, packet, reg_path,
+                         sr_path)
+        expect("hardening: a FAIL the canonical checker "
+               "does not reproduce is refused (fix 13)",
+               r.returncode != 0, f"rc={r.returncode}")
+
         (root, packet, rr_path, adj_path, reg_path,
          sr_path) = make_adj_case("tampered")
         raw = json.loads(rr_path.read_text())
@@ -828,21 +919,22 @@ exit 0
         # A non-controlled metric releases WITHOUT a ticket.
         def make_noncontrolled(a):
             a["releases"][0].update(
-                check_id="C:T1_01:centre_content")
-
-        def record_noncontrolled(record):
-            record["gate_outcomes"][1]["check_id"] = \
-                "C:T1_01:centre_content"
+                check_id="A:T1_02:plate_hug",
+                shot_id="T1_02",
+                evidence=[{
+                    "artifact": "T1_02-frame.png",
+                    "sha256": hashlib.sha256(
+                        b"evidence-frame-bytes-t102"
+                    ).hexdigest()}])
 
         (root, packet, rr_path, adj_path, reg_path,
          sr_path) = make_adj_case("noncontrolled",
-                                  make_noncontrolled,
-                                  record_noncontrolled)
+                                  make_noncontrolled)
         r = run_adj_tool(rr_path, adj_path, packet, reg_path,
                          sr_path)
         doc = json.loads(rr_path.read_text())
         rel_entry = [e for e in doc["gate_outcomes"]
-                     if e["check_id"] == "C:T1_01:centre_content"][0]
+                     if e["check_id"] == "A:T1_02:plate_hug"][0]
         expect("a non-controlled release lands with no "
                "checker-defect ticket",
                r.returncode == 0

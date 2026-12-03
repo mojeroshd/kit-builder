@@ -3967,13 +3967,32 @@ class AdjudicationPath(unittest.TestCase):
             reg_text, encoding='utf-8')
         self.reg_sha = hashlib.sha256(
             reg_text.encode('utf-8')).hexdigest()
-        self.fix_sha = hashlib.sha256(
-            b'fix-proof-bytes').hexdigest()
-        (self.root / 'fix-proof.txt').write_bytes(
-            b'fix-proof-bytes')
         tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
         self.checker_sha = hashlib.sha256(
             (tools / 'check_render.py').read_bytes()).hexdigest()
+        self.bo_sha = hashlib.sha256(
+            b'band-off-map-bytes').hexdigest()
+        (self.base / 'band-off-segments.json').write_bytes(
+            b'band-off-map-bytes')
+        # Fixes 14/15: the seal resolves the checker and
+        # the roster from the record's git commit — the
+        # fixture root is a git repo whose history carries
+        # byte-identical copies at the toolchain paths,
+        # plus the episode record itself.
+        fixture_tools = (self.root / 'TOOLCHAIN'
+                         / 'FROZEN_FORMAT_V1' / 'tools')
+        fixture_tools.mkdir(parents=True)
+        (fixture_tools / 'check_render.py').write_bytes(
+            (tools / 'check_render.py').read_bytes())
+        (fixture_tools / 'council_roster.json').write_bytes(
+            (tools / 'council_roster.json').read_bytes())
+        def _git(*a):
+            subprocess.run(['git', '-C', str(self.root), *a],
+                           check=True, capture_output=True)
+        _git('init', '-q')
+        _git('add', '-A')
+        _git('-c', 'user.email=fixture@test', '-c',
+             'user.name=fixture', 'commit', '-qm', 'fixture')
         self.detail = ('highlight proof T1_01: band '
                        'measurement incomplete')
         self.detail_sha = hashlib.sha256(
@@ -4004,8 +4023,12 @@ class AdjudicationPath(unittest.TestCase):
                'register_id': 'E99-ADJ1', 'status': status,
                'opened_on': '2026-12-04'}
         if status != 'open':
-            doc['fix'] = {'artifact': 'fix-proof.txt',
-                          'sha256': self.fix_sha}
+            # Fix 16: closure binds a NAMED regression
+            # test in the tree, not any file.
+            doc['fix'] = {
+                'artifact': 'regression_tests.py::'
+                            'test_highlight_oracle_regression',
+                'sha256': self.reg_sha}
         return (json.dumps(doc, indent=1, sort_keys=True)
                 + '\n').encode('utf-8')
 
@@ -4045,7 +4068,7 @@ class AdjudicationPath(unittest.TestCase):
 
     def _build(self, release=None, rows='default',
                entry_extra=None, identity=True,
-               with_release=True):
+               with_release=True, band_off='bound'):
         if rows == 'default':
             rows = [{'id': 'E99-ADJ1',
                      'rule': 'check_render:D:T1_01:highlight',
@@ -4068,15 +4091,20 @@ class AdjudicationPath(unittest.TestCase):
             'outcome': 'PASS', 'file_sha256': self.film_sha,
             'spec_sha256': E._in_force_spec_sha256()}]
         if identity:
+            if band_off == 'swapped':
+                (self.base
+                 / 'band-off-segments.json').write_bytes(
+                    b'swapped-map-bytes')
             outcomes.append({
                 'gate': 'check_render',
                 'check_id': 'check_render:checker', 'section': '',
                 'outcome': 'PASS',
                 'checker_sha256': self.checker_sha,
                 'film_sha256': self.film_sha,
+                'band_off_sha256': self.bo_sha,
                 'detail': 'checker identity bound by the '
                           'driver (fixture, v2.12 hardening '
-                          'fix 9)'})
+                          'fixes 9/12)'})
         if release is not None:
             entry = {'gate': 'check_render',
                      'check_id': 'D:T1_01:highlight',
@@ -4277,7 +4305,7 @@ class AdjudicationPath(unittest.TestCase):
                + '\n').encode('utf-8')
         (self.ticket_dir / 'E98-CD1.json').write_bytes(raw)
         errors = self._errors(release=self._release())
-        self.assertTrue(any('fix binding' in e
+        self.assertTrue(any('closure does not stand' in e
                             for e in errors), errors)
 
     def test_legacy_adjudicated_entry_blocks(self):
@@ -4287,6 +4315,34 @@ class AdjudicationPath(unittest.TestCase):
             release=self._release(), with_release=False,
             entry_extra={'outcome': 'ADJUDICATED'})
         self.assertTrue(any('ADJUDICATED' in e
+                            for e in errors), errors)
+
+    def test_swapped_band_off_map_blocks(self):
+        """Fix 12: the identity entry binds the band-off
+        map's hash; a swapped map in the packet (different
+        bytes) fails the seal."""
+        self.assertEqual(self._errors(release=self._release()),
+                         [])
+        errors = self._errors(release=self._release(),
+                              band_off='swapped')
+        self.assertTrue(any('band-off' in e for e in errors),
+                        errors)
+
+    def test_ticket_fix_must_name_a_test(self):
+        """Fix 16: a ticket closed by a binding to a plain
+        file (no named test) does not stand."""
+        doc = json.loads(self._ticket_bytes(
+            tid='E98-CD1',
+            episode_record='docs/ledger/task/e98-other/'
+                           'episode-state.json',
+            status='fixed'))
+        doc['fix'] = {'artifact': 'regression_tests.py',
+                      'sha256': self.reg_sha}
+        raw = (json.dumps(doc, indent=1, sort_keys=True)
+               + '\n').encode('utf-8')
+        (self.ticket_dir / 'E98-CD1.json').write_bytes(raw)
+        errors = self._errors(release=self._release())
+        self.assertTrue(any('closure does not stand' in e
                             for e in errors), errors)
 
     def test_deleted_bound_ticket_blocks(self):

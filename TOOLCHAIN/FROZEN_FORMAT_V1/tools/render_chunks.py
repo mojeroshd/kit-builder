@@ -4068,6 +4068,14 @@ def main() -> int:
             "check_id": "check_render:checker",
             "section": "", "outcome": "PASS",
             "checker_sha256": sha256_file(checker),
+            # HARDENING fix 12: the band-off reference map
+            # the checker consumed is hash-bound here too
+            # — "same shot/frame" was asserted by a trusted
+            # JSON before; now the seal can verify the map
+            # in the packet is the map the checker used.
+            "band_off_sha256": sha256_file(_bo)
+            if _bo is not None and Path(_bo).is_file()
+            else None,
             "film_sha256": sha256_file(out / "final.mp4")
             if (out / "final.mp4").is_file() else None,
             "detail": "checker identity bound by the "

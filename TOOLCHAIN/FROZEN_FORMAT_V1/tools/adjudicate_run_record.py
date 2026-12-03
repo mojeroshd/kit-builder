@@ -16,6 +16,8 @@ The adjudication record names the releases:
                  "check_id": "D:E13_20:highlight",
                  "checker": {"tool": "check_render.py",
                              "sha256": "<checker file hash>"},
+                 "checker_run": {"shotlist": "...",
+                                 "manifest": "..."},
                  "film_sha256": "<final_gates file hash>",
                  "shot_id": "E13_20",
                  "evidence": [{"artifact": "E13_20-frame.png",
@@ -75,7 +77,10 @@ earlier would name a record that no longer exists.
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -209,6 +214,53 @@ def main():
             "release must bind cannot be read from it")
     film_sha = fg[0].get("file_sha256")
 
+    # HARDENING fix 11 — the ticket's episode binding is
+    # derived from --episode-record, and the first build
+    # never checked it against the episode being
+    # adjudicated (forward 3, construction 4-2): applying
+    # episode A's release with episode B's record made
+    # the ticket read as B's, and B's seal exempted it as
+    # B's own. Now: the run record AND the episode record
+    # must both live inside the packet being adjudicated
+    # (B's record is never inside A's packet), and the
+    # episode record's own episode slug must name the
+    # adjudication's episode (the slug is the short id,
+    # lowercased, optionally followed by '-<title>').
+    packet_root = Path(args.packet).resolve()
+    if not run_record_path.resolve().is_relative_to(
+            packet_root):
+        raise SystemExit(
+            "the run record is not inside the packet — "
+            "an adjudication binds one episode's packet, "
+            "run record and episode record together "
+            "(v2.12 item 6 hardening, fix 11)")
+    episode_record_path = Path(args.episode_record).resolve()
+    if not episode_record_path.is_relative_to(packet_root):
+        raise SystemExit(
+            "the --episode-record is not inside the "
+            "packet — another episode's record would make "
+            "the checker-defect ticket read as that "
+            "episode's own at its seal (v2.12 item 6 "
+            "hardening, fix 11)")
+    try:
+        ep_doc = json.loads(
+            episode_record_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ep_doc = None
+    ep_slug = ep_doc.get("episode") if isinstance(
+        ep_doc, dict) else None
+    short = episode.lower()
+    if not isinstance(ep_slug, str) or not ep_slug \
+            or not (ep_slug.lower() == short
+                    or ep_slug.lower().startswith(
+                        short + "-")):
+        raise SystemExit(
+            "the --episode-record names episode "
+            f"{ep_slug!r}, not the adjudication's "
+            f"episode {episode!r} — the ticket it would "
+            f"open must belong to the episode whose FAIL "
+            f"is released (v2.12 item 6 hardening, fix 11)")
+
     register_path = Path(args.register)
     register = json.loads(register_path.read_text())
     rows = register.get("exceptions")
@@ -312,6 +364,79 @@ def main():
                 f"names is not the canonical checker file "
                 f"as it stands now — re-issue the "
                 f"adjudication against the current checker")
+        # HARDENING fix 13 — reproduction: the canonical
+        # checker is re-run NOW, scoped by the release's
+        # own checker_run inputs (packet-relative paths
+        # to the shotlist/manifest — and segments /
+        # band-off map / spec when the check needs them),
+        # and the released check must FAIL again in the
+        # fresh outcomes. A fabricated FAIL entry (or a
+        # fabricated checker) cannot reproduce: the entry
+        # in the record is no longer taken on trust.
+        cr = release.get("checker_run")
+        if not isinstance(cr, dict) \
+                or not isinstance(cr.get("shotlist"), str) \
+                or not isinstance(cr.get("manifest"), str):
+            raise SystemExit(
+                f"release {name}: it names no checker_run "
+                f"inputs (shotlist + manifest inside the "
+                f"packet) — without them the FAIL cannot "
+                f"be reproduced, and an unreproduced FAIL "
+                f"is not released (v2.12 item 6 "
+                f"hardening, fix 13)")
+        cr_cmd = [sys.executable, str(canonical_checker)]
+        for key, flag in (("shotlist", "--shotlist"),
+                          ("manifest", "--manifest"),
+                          ("segments", "--segments"),
+                          ("band_off_segments",
+                           "--band-off-segments"),
+                          ("spec", "--spec")):
+            if cr.get(key) is None:
+                continue
+            if not isinstance(cr[key], str):
+                raise SystemExit(
+                    f"release {name}: checker_run.{key} "
+                    f"is not a packet-relative path")
+            cpath = (packet_root / cr[key]).resolve()
+            if not cpath.is_relative_to(packet_root) \
+                    or not cpath.is_file():
+                raise SystemExit(
+                    f"release {name}: checker_run.{key} "
+                    f"({cr[key]}) is not a file inside "
+                    f"the packet")
+            cr_cmd += [flag, str(cpath)]
+        fd, tmp_out = tempfile.mkstemp(
+            prefix="adjudication-repro-", suffix=".json")
+        try:
+            os.close(fd)
+            cr_cmd += ["--outcomes-out", tmp_out]
+            rr = subprocess.run(
+                cr_cmd, capture_output=True, text=True,
+                timeout=1200)
+            try:
+                outcomes = json.loads(
+                    Path(tmp_out).read_text(
+                        encoding="utf-8"))
+            except (OSError, ValueError):
+                outcomes = None
+        finally:
+            try:
+                Path(tmp_out).unlink()
+            except OSError:
+                pass
+        reproduced = isinstance(outcomes, dict) and any(
+            isinstance(f, dict)
+            and f.get("check_id") == release["check_id"]
+            for f in outcomes.get("failures") or [])
+        if not reproduced:
+            raise SystemExit(
+                f"release {name}: re-running the "
+                f"canonical checker on the release's own "
+                f"inputs does not reproduce this FAIL — "
+                f"the entry is not the checker's verdict "
+                f"on these inputs, and a fabricated FAIL "
+                f"is not released (v2.12 item 6 "
+                f"hardening, fix 13)")
         # HARDENING fix 4 — evidence relevance: an evidence
         # hash naming the film itself or this run record
         # proves nothing (construction 1 used the film for
