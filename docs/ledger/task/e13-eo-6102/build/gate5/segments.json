@@ -1,0 +1,268 @@
+[
+ {
+  "video": "/home/boxes/e13run/out/SegA.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E13_01",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E13_02",
+    "start_frame": 368
+   },
+   {
+    "shot_id": "E13_03",
+    "start_frame": 533
+   },
+   {
+    "shot_id": "E13_04",
+    "start_frame": 893
+   },
+   {
+    "shot_id": "E13_05",
+    "start_frame": 1237
+   },
+   {
+    "shot_id": "E13_06",
+    "start_frame": 1369
+   },
+   {
+    "shot_id": "E13_07",
+    "start_frame": 1597
+   },
+   {
+    "shot_id": "E13_08",
+    "start_frame": 1783
+   },
+   {
+    "shot_id": "E13_09",
+    "start_frame": 2162
+   },
+   {
+    "shot_id": "E13_10",
+    "start_frame": 2596
+   },
+   {
+    "shot_id": "E13_11",
+    "start_frame": 2673
+   },
+   {
+    "shot_id": "E13_12",
+    "start_frame": 2985
+   },
+   {
+    "shot_id": "E13_13",
+    "start_frame": 3340
+   },
+   {
+    "shot_id": "E13_14",
+    "start_frame": 3774
+   },
+   {
+    "shot_id": "E13_15",
+    "start_frame": 3949
+   },
+   {
+    "shot_id": "E13_16",
+    "start_frame": 4243
+   },
+   {
+    "shot_id": "E13_17",
+    "start_frame": 4596
+   },
+   {
+    "shot_id": "E13_18",
+    "start_frame": 4902
+   },
+   {
+    "shot_id": "E13_19",
+    "start_frame": 5418
+   }
+  ]
+ },
+ {
+  "video": "/home/boxes/e13run/out/SegB.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E13_20",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E13_21",
+    "start_frame": 407
+   },
+   {
+    "shot_id": "E13_22",
+    "start_frame": 799
+   },
+   {
+    "shot_id": "E13_23",
+    "start_frame": 1313
+   },
+   {
+    "shot_id": "E13_24",
+    "start_frame": 1573
+   },
+   {
+    "shot_id": "E13_25",
+    "start_frame": 1714
+   },
+   {
+    "shot_id": "E13_26",
+    "start_frame": 2114
+   },
+   {
+    "shot_id": "E13_27",
+    "start_frame": 2318
+   },
+   {
+    "shot_id": "E13_28",
+    "start_frame": 2658
+   },
+   {
+    "shot_id": "E13_29",
+    "start_frame": 3026
+   },
+   {
+    "shot_id": "E13_30",
+    "start_frame": 3186
+   },
+   {
+    "shot_id": "E13_31",
+    "start_frame": 3525
+   },
+   {
+    "shot_id": "E13_32",
+    "start_frame": 3738
+   },
+   {
+    "shot_id": "E13_33",
+    "start_frame": 3972
+   },
+   {
+    "shot_id": "E13_34",
+    "start_frame": 4248
+   },
+   {
+    "shot_id": "E13_35",
+    "start_frame": 4414
+   },
+   {
+    "shot_id": "E13_36",
+    "start_frame": 4855
+   },
+   {
+    "shot_id": "E13_37",
+    "start_frame": 5109
+   },
+   {
+    "shot_id": "E13_38",
+    "start_frame": 5365
+   },
+   {
+    "shot_id": "E13_39",
+    "start_frame": 5642
+   }
+  ]
+ },
+ {
+  "video": "/home/boxes/e13run/out/SegC.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E13_40",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E13_41",
+    "start_frame": 290
+   },
+   {
+    "shot_id": "E13_42",
+    "start_frame": 459
+   },
+   {
+    "shot_id": "E13_43",
+    "start_frame": 715
+   },
+   {
+    "shot_id": "E13_44",
+    "start_frame": 1175
+   },
+   {
+    "shot_id": "E13_45",
+    "start_frame": 1455
+   },
+   {
+    "shot_id": "E13_46",
+    "start_frame": 1804
+   },
+   {
+    "shot_id": "E13_47",
+    "start_frame": 1978
+   },
+   {
+    "shot_id": "E13_48",
+    "start_frame": 2270
+   },
+   {
+    "shot_id": "E13_49",
+    "start_frame": 2415
+   },
+   {
+    "shot_id": "E13_50",
+    "start_frame": 2512
+   },
+   {
+    "shot_id": "E13_51",
+    "start_frame": 2654
+   },
+   {
+    "shot_id": "E13_52",
+    "start_frame": 2962
+   },
+   {
+    "shot_id": "E13_53",
+    "start_frame": 3241
+   },
+   {
+    "shot_id": "E13_54",
+    "start_frame": 3304
+   },
+   {
+    "shot_id": "E13_55",
+    "start_frame": 3640
+   },
+   {
+    "shot_id": "E13_56",
+    "start_frame": 3890
+   },
+   {
+    "shot_id": "E13_57",
+    "start_frame": 4283
+   },
+   {
+    "shot_id": "E13_58",
+    "start_frame": 4638
+   },
+   {
+    "shot_id": "E13_59",
+    "start_frame": 4856
+   },
+   {
+    "shot_id": "E13_60",
+    "start_frame": 5032
+   },
+   {
+    "shot_id": "E13_61",
+    "start_frame": 5325
+   },
+   {
+    "shot_id": "E13_62",
+    "start_frame": 5829
+   }
+  ]
+ }
+]

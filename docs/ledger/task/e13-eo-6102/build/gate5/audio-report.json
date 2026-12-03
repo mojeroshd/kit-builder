@@ -1,0 +1,63 @@
+{
+ "music": {
+  "track": "Density & Time \u2014 EBB (runtime/e3/bank/EBB-Density-and-Time.mp3)",
+  "offset_s": 0.8,
+  "recipe": "bed self-leveling (bed alone, 15 s windows, +/-4 dB clamp) + constant gain, no follower, no synthesis",
+  "leveling": {
+   "window_s": 15.0,
+   "clamp_db": 4.0,
+   "correction_min_db": -4.0,
+   "correction_max_db": 4.0,
+   "bed_2s_window_spread_p90_p10_db_before": 9.65,
+   "bed_2s_window_spread_p90_p10_db_after": 3.49
+  },
+  "approved_rel_db": -13.83,
+  "raw_rel_db": -0.37,
+  "gain_iterations": [
+   {
+    "iter": 1,
+    "gain_db": -13.46,
+    "rel_on_mastered_wav": -8.17,
+    "lufs": -14.59,
+    "tp": -1.79
+   },
+   {
+    "iter": 2,
+    "gain_db": -19.12,
+    "rel_on_mastered_wav": -13.51,
+    "lufs": -14.71,
+    "tp": -1.79
+   }
+  ],
+  "solved_gain_db": -19.12,
+  "rel_on_stems_at_solved_gain": -19.49
+ },
+ "SegA": {
+  "window_s": [
+   0.0,
+   191.4
+  ],
+  "frames": 5742
+ },
+ "SegB": {
+  "window_s": [
+   191.384,
+   389.617
+  ],
+  "frames": 5947
+ },
+ "SegC": {
+  "window_s": [
+   389.626,
+   590.426
+  ],
+  "frames": 6024
+ },
+ "master": {
+  "lufs": -14.71,
+  "true_peak_dbtp": -1.79,
+  "target_lufs": -14.5,
+  "rel_on_mastered_wav_db": -13.51,
+  "rel_delta_vs_approved": 0.32
+ }
+}
