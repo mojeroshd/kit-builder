@@ -83,3 +83,20 @@ and 10).
 ## Build log
 
 (appended as steps complete)
+- 2026-12-03 steps 0–1: packet assembled on branch lab/screen-2026-12
+  @ 036021a (pushed at first commit). Pool: 9 assets copied from the
+  sealed E11/E12/E13 runtime pools, sha256-verified, pool entries
+  carried verbatim (runtime/lab-screen/scenes/pool-src.json).
+- 2026-12-03 step 2 (voice): ONE single take via the canonical
+  dispatcher — P1-main.wav, 186.68 s, 533 words at 171 wpm, sha256
+  5c54e7c3…; repairs 0 (see voice.md).
+- 2026-12-03 step 3 (ASR + alignment): Groq whisper-large-v3,
+  478 atoms, strict match 81.05% (deviations all adjudicated ASR
+  artefacts — number folding dominant; voice.md). Alignment sealed,
+  verify PASS. Cues: 37, tiling [0, 186.68]; item-9 cross-check PASS.
+- 2026-12-03 step 4 (shotlist): VALIDATOR PASS — 10 shots, 37 cues
+  covered exactly once, 9 unique assets, all text within limits, all
+  holds satisfy D6; text fidelity 0 statements / 0 quotes (by
+  construction). word_sync_audit on the corrected stream: PASS
+  (0 words-mode shots — the lab carries no word-timed elements; the
+  audit's verdict is vacuous by construction and is reported as such).
