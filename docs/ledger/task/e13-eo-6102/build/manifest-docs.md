@@ -44,6 +44,28 @@ fully legible, verified by viewing.
   112: preamble reciting that gold clauses in obligations "are
   contrary to public policy" in substance and obstruct Congress's
   power to regulate the value of money.
+- **doc-eo6073** — Executive Order No. 6073, March 10, 1933, first
+  page as printed in the appendix to the respondent's brief in
+  Norman v. Baltimore & Ohio R. Co. (294 U.S. 240), appendix p.12:
+  issued under Section 5(b) as amended by the Act of March 9,
+  1933; the Secretary of the Treasury empowered to license member
+  banks to resume their usual banking functions, applications
+  filed through the Federal Reserve Banks. Sourced at the
+  validator fix round for cues 017+018 (the March 10 step).
+- **doc-norman** — Norman v. Baltimore & Ohio R. Co., 294 U.S.
+  240, syllabus p.240: the Gold Clause Cases caption (with United
+  States v. Bankers Trust Co.); points 1–3 — a gold-clause bond
+  is a contract for payment in money, not gold coin as a
+  commodity, and the June 5, 1933 resolution is read 'in its
+  legislative setting, with other measures in pari materia';
+  footnote names Nortz (p. 317) and Perry (p. 330). Pooled at
+  the validator fix round for cues 043+044.
+- **doc-frbny-imports** — FRBNY Twentieth Annual Report (1934),
+  printed p.8: the gold-price increase stimulating new gold
+  mining (1934 production about $108,000,000; scrap gold close
+  to $100,000,000), above the Silver Purchases section. Pooled
+  at the validator fix round as the $14.33 NumberCard's dimmed
+  backdrop (cue 054).
 - **doc-res-clause** — 48 Stat. 113, first page: the operative clause
   — provisions for payment in gold or a particular kind of coin or
   currency "are declared to be against public policy", every
@@ -233,10 +255,10 @@ fully legible, verified by viewing.
 
 ## Sourced, not pooled
 
-- **doc-norman** (294 U.S. 240) — its dollar-for-dollar syllabus
-  duplicates the resolution text banded on doc-res-clause.
-- **doc-frbny-imports** (FRBNY 1934, printed p.8) — a silver-
-  purchases page; off-beat for this episode.
 - **doc-uebersee-license** (83 F.2d 225, printed p.227) — the
-  license application and its denial; not pooled (see design.md
-  gap 6).
+  license application and its denial; not pooled: it is the full
+  page of which doc-uebersee is a region crop, so pooling both
+  would repeat the page (see design.md gap 6).
+- **doc-baraban-caption** (94 F.2d 17, printed p.17) — the
+  Baraban caption block; not pooled: the forfeiture page
+  (p.18, doc-baraban) carries the beat alone.

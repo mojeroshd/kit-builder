@@ -1,0 +1,5238 @@
+{
+ "episode": "e13-eo-6102",
+ "fps": 30,
+ "master_sha256": "c813ef59c8a1a90fe99a764511c384621fa20ad4ced154ebd2bb504d4912cc94",
+ "shots": [
+  {
+   "shot_id": "E13_01",
+   "start": 0.0,
+   "end": 12.28,
+   "duration_s": 12.28,
+   "narration": {
+    "cue_id": "E13_001"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7329,
+    "passage": {
+     "lines": [
+      29,
+      33
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "ba057e35abca1de745e7f2c49030faac77718656228580fc0a648855e0353677",
+     "passage": [
+      29,
+      33
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.1443,
+       0.5013,
+       0.8494,
+       0.5232
+      ],
+      [
+       0.1045,
+       0.5232,
+       0.8502,
+       0.5447
+      ],
+      [
+       0.1072,
+       0.5447,
+       0.849,
+       0.5664
+      ],
+      [
+       0.1064,
+       0.5664,
+       0.8498,
+       0.588
+      ],
+      [
+       0.1053,
+       0.588,
+       0.2182,
+       0.6095
+      ]
+     ],
+     "rect": [
+      0.1045,
+      0.5013,
+      0.8502,
+      0.6095
+     ]
+    }
+   },
+   "asset_id": "doc-eo6102-p1",
+   "asset": {
+    "file": "doc-eo6102-p1.jpg"
+   },
+   "credit": "Executive Order 6102 \u00b7 GPO"
+  },
+  {
+   "shot_id": "E13_02",
+   "start": 12.28,
+   "end": 17.76,
+   "duration_s": 5.48,
+   "narration": {
+    "cue_id": "E13_002"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Not to steal it, not to smuggle it: to hold it back.",
+     "words": [
+      {
+       "text": "Not",
+       "at": 0.0
+      },
+      {
+       "text": "to",
+       "at": 1.08
+      },
+      {
+       "text": "steal",
+       "at": 1.28
+      },
+      {
+       "text": "it,",
+       "at": 1.56
+      },
+      {
+       "text": "not",
+       "at": 1.76
+      },
+      {
+       "text": "to",
+       "at": 2.18
+      },
+      {
+       "text": "smuggle",
+       "at": 2.4
+      },
+      {
+       "text": "it:",
+       "at": 2.6
+      },
+      {
+       "text": "to",
+       "at": 2.84
+      },
+      {
+       "text": "hold",
+       "at": 3.6
+      },
+      {
+       "text": "it",
+       "at": 3.86
+      },
+      {
+       "text": "back.",
+       "at": 4.0
+      }
+     ],
+     "zone": "center",
+     "out": 5.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-indian-eagle",
+   "asset": {
+    "file": "photo-indian-eagle.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_03",
+   "start": 17.76,
+   "end": 29.78,
+   "duration_s": 12.02,
+   "narration": {
+    "cue_id": "E13_003"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every person in the continental United States was ordered to deliver their gold coin, gold bullion and gold certificates to a Federal Reserve Bank or a member bank, on or before May 1.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.0
+      },
+      {
+       "text": "person",
+       "at": 0.36
+      },
+      {
+       "text": "in",
+       "at": 0.86
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "continental",
+       "at": 1.18
+      },
+      {
+       "text": "United",
+       "at": 1.68
+      },
+      {
+       "text": "States",
+       "at": 2.06
+      },
+      {
+       "text": "was",
+       "at": 2.36
+      },
+      {
+       "text": "ordered",
+       "at": 2.6
+      },
+      {
+       "text": "to",
+       "at": 2.92
+      },
+      {
+       "text": "deliver",
+       "at": 3.1
+      },
+      {
+       "text": "their",
+       "at": 3.46
+      },
+      {
+       "text": "gold",
+       "at": 3.68
+      },
+      {
+       "text": "coin,",
+       "at": 3.92
+      },
+      {
+       "text": "gold",
+       "at": 4.7
+      },
+      {
+       "text": "bullion",
+       "at": 4.9
+      },
+      {
+       "text": "and",
+       "at": 5.28
+      },
+      {
+       "text": "gold",
+       "at": 5.94
+      },
+      {
+       "text": "certificates",
+       "at": 6.12
+      },
+      {
+       "text": "to",
+       "at": 6.62
+      },
+      {
+       "text": "a",
+       "at": 6.9
+      },
+      {
+       "text": "Federal",
+       "at": 7.08
+      },
+      {
+       "text": "Reserve",
+       "at": 7.28
+      },
+      {
+       "text": "Bank",
+       "at": 7.62
+      },
+      {
+       "text": "or",
+       "at": 7.92
+      },
+      {
+       "text": "a",
+       "at": 8.22
+      },
+      {
+       "text": "member",
+       "at": 8.42
+      },
+      {
+       "text": "bank,",
+       "at": 8.56
+      },
+      {
+       "text": "on",
+       "at": 9.36
+      },
+      {
+       "text": "or",
+       "at": 9.54
+      },
+      {
+       "text": "before",
+       "at": 9.78
+      },
+      {
+       "text": "May",
+       "at": 10.24
+      },
+      {
+       "text": "1.",
+       "at": 10.5
+      }
+     ],
+     "zone": "center",
+     "out": 12.02
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-gold-cert-20",
+   "asset": {
+    "file": "photo-gold-cert-20.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_04",
+   "start": 29.78,
+   "end": 41.24,
+   "duration_s": 11.46,
+   "narration": {
+    "cue_id": "E13_004"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.7304,
+    "passage": {
+     "lines": [
+      10,
+      15
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "65cc6ec2076946a07eec3a8177d889824b90513d9f64fa309bc998d5491fe6d9",
+     "passage": [
+      10,
+      15
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.1656,
+       0.2395,
+       0.8734,
+       0.2612
+      ],
+      [
+       0.127,
+       0.2612,
+       0.873,
+       0.2826
+      ],
+      [
+       0.1273,
+       0.2826,
+       0.873,
+       0.3043
+      ],
+      [
+       0.1281,
+       0.3043,
+       0.873,
+       0.326
+      ],
+      [
+       0.127,
+       0.326,
+       0.8734,
+       0.3475
+      ],
+      [
+       0.1273,
+       0.3475,
+       0.2785,
+       0.3757
+      ]
+     ],
+     "rect": [
+      0.127,
+      0.2395,
+      0.8734,
+      0.3757
+     ]
+    }
+   },
+   "asset_id": "doc-eo6102-p3",
+   "asset": {
+    "file": "doc-eo6102-p3.jpg"
+   },
+   "credit": "Executive Order 6102 \u00b7 GPO"
+  },
+  {
+   "shot_id": "E13_05",
+   "start": 41.24,
+   "end": 53.22,
+   "duration_s": 11.98,
+   "narration": {
+    "cue_ids": [
+     "E13_005",
+     "E13_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The document still exists, and it is short enough to read whole. This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
+     "groups": [
+      {
+       "text": "The document still exists, and it is short enough to read whole.",
+       "at": 0.0
+      },
+      {
+       "text": "This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
+       "at": 4.38
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle-1908-rev",
+   "asset": {
+    "file": "photo-double-eagle-1908-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_06",
+   "start": 53.22,
+   "end": 59.42,
+   "duration_s": 6.2,
+   "narration": {
+    "cue_id": "E13_007"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE BANK RUNS",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 6.2,
+     "subline": "DETROIT \u00b7 FEBRUARY 1933"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-bank-run",
+   "asset": {
+    "file": "photo-bank-run.jpg"
+   },
+   "credit": "National Archives"
+  },
+  {
+   "shot_id": "E13_07",
+   "start": 59.42,
+   "end": 72.06,
+   "duration_s": 12.64,
+   "narration": {
+    "cue_id": "E13_008"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "FEDERAL RESERVE BULLETIN \u00b7 APRIL 1933",
+     "reveal": [
+      9.29,
+      10.09
+     ],
+     "out": 12.64
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.7276,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-bulletin-review",
+   "asset": {
+    "file": "doc-bulletin-review.jpg"
+   },
+   "credit": "Federal Reserve Bulletin \u00b7 April 1933"
+  },
+  {
+   "shot_id": "E13_08",
+   "start": 72.06,
+   "end": 86.542,
+   "duration_s": 14.482,
+   "narration": {
+    "cue_id": "E13_009"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$760,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.542,
+       "value": 0
+      },
+      {
+       "at": 3.992,
+       "value": 760000000
+      }
+     ],
+     "out": 14.482
+    },
+    "label": {
+     "text": "STILL OUTSIDE THE TREASURY \u00b7 MARCH 31, 1933",
+     "reveal": [
+      2.542,
+      3.242
+     ],
+     "out": 14.482
+    },
+    "kicker": "THE FEDERAL RESERVE'S OWN BULLETIN",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-bulletin-760",
+   "asset": {
+    "file": "doc-bulletin-760.jpg"
+   },
+   "credit": "Federal Reserve Bulletin \u00b7 April 1933"
+  },
+  {
+   "shot_id": "E13_09",
+   "start": 86.542,
+   "end": 89.102,
+   "duration_s": 2.56,
+   "narration": {
+    "cue_id": "E13_010"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So the question of April 1933 was double.",
+     "groups": [
+      {
+       "text": "So the question of April 1933 was double.",
+       "at": 0.0
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 2.56
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-fdr-fireside",
+   "asset": {
+    "file": "photo-fdr-fireside.jpg"
+   },
+   "credit": "National Archives"
+  },
+  {
+   "shot_id": "E13_10",
+   "start": 89.102,
+   "end": 99.502,
+   "duration_s": 10.4,
+   "narration": {
+    "cue_ids": [
+     "E13_011",
+     "E13_012"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Could a president, in peacetime, order a whole country to hand over its gold? And once the gold was in \u2014 what was to stop the same government from changing what that gold was worth?",
+     "words": [
+      {
+       "text": "Could",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.68
+      },
+      {
+       "text": "president,",
+       "at": 0.84
+      },
+      {
+       "text": "in",
+       "at": 1.16
+      },
+      {
+       "text": "peacetime,",
+       "at": 1.48
+      },
+      {
+       "text": "order",
+       "at": 1.86
+      },
+      {
+       "text": "a",
+       "at": 2.32
+      },
+      {
+       "text": "whole",
+       "at": 2.46
+      },
+      {
+       "text": "country",
+       "at": 2.66
+      },
+      {
+       "text": "to",
+       "at": 3.02
+      },
+      {
+       "text": "hand",
+       "at": 3.18
+      },
+      {
+       "text": "over",
+       "at": 3.52
+      },
+      {
+       "text": "its",
+       "at": 3.66
+      },
+      {
+       "text": "gold?",
+       "at": 3.84
+      },
+      {
+       "text": "And",
+       "at": 4.78
+      },
+      {
+       "text": "once",
+       "at": 4.9
+      },
+      {
+       "text": "the",
+       "at": 5.12
+      },
+      {
+       "text": "gold",
+       "at": 5.28
+      },
+      {
+       "text": "was",
+       "at": 5.48
+      },
+      {
+       "text": "in",
+       "at": 5.64
+      },
+      {
+       "text": "\u2014",
+       "at": 5.64
+      },
+      {
+       "text": "what",
+       "at": 6.4
+      },
+      {
+       "text": "was",
+       "at": 6.52
+      },
+      {
+       "text": "to",
+       "at": 6.7
+      },
+      {
+       "text": "stop",
+       "at": 6.84
+      },
+      {
+       "text": "the",
+       "at": 7.06
+      },
+      {
+       "text": "same",
+       "at": 7.2
+      },
+      {
+       "text": "government",
+       "at": 7.5
+      },
+      {
+       "text": "from",
+       "at": 7.88
+      },
+      {
+       "text": "changing",
+       "at": 8.12
+      },
+      {
+       "text": "what",
+       "at": 8.54
+      },
+      {
+       "text": "that",
+       "at": 8.78
+      },
+      {
+       "text": "gold",
+       "at": 8.92
+      },
+      {
+       "text": "was",
+       "at": 9.14
+      },
+      {
+       "text": "worth?",
+       "at": 9.28
+      }
+     ],
+     "zone": "center",
+     "out": 10.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-res-preamble",
+   "asset": {
+    "file": "doc-res-preamble.jpg"
+   },
+   "credit": "Joint Resolution of June 5, 1933 \u00b7 48 Stat. 112"
+  },
+  {
+   "shot_id": "E13_11",
+   "start": 99.502,
+   "end": 111.342,
+   "duration_s": 11.84,
+   "narration": {
+    "cue_ids": [
+     "E13_013",
+     "E13_014"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The order did not claim a new power. It reached back to a wartime statute, the Trading with the Enemy Act of 1917, whose section 5(b) let the President control gold in a time of war.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "order",
+       "at": 0.52
+      },
+      {
+       "text": "did",
+       "at": 0.76
+      },
+      {
+       "text": "not",
+       "at": 0.94
+      },
+      {
+       "text": "claim",
+       "at": 1.1
+      },
+      {
+       "text": "a",
+       "at": 1.32
+      },
+      {
+       "text": "new",
+       "at": 1.5
+      },
+      {
+       "text": "power.",
+       "at": 1.6
+      },
+      {
+       "text": "It",
+       "at": 2.75
+      },
+      {
+       "text": "reached",
+       "at": 2.75
+      },
+      {
+       "text": "back",
+       "at": 2.9
+      },
+      {
+       "text": "to",
+       "at": 3.12
+      },
+      {
+       "text": "a",
+       "at": 3.3
+      },
+      {
+       "text": "wartime",
+       "at": 3.46
+      },
+      {
+       "text": "statute,",
+       "at": 3.76
+      },
+      {
+       "text": "the",
+       "at": 4.74
+      },
+      {
+       "text": "Trading",
+       "at": 4.88
+      },
+      {
+       "text": "with",
+       "at": 5.12
+      },
+      {
+       "text": "the",
+       "at": 5.38
+      },
+      {
+       "text": "Enemy",
+       "at": 5.62
+      },
+      {
+       "text": "Act",
+       "at": 5.78
+      },
+      {
+       "text": "of",
+       "at": 6.06
+      },
+      {
+       "text": "1917,",
+       "at": 6.18
+      },
+      {
+       "text": "whose",
+       "at": 7.82
+      },
+      {
+       "text": "section",
+       "at": 7.94
+      },
+      {
+       "text": "5(b)",
+       "at": 8.2
+      },
+      {
+       "text": "let",
+       "at": 8.72
+      },
+      {
+       "text": "the",
+       "at": 9.22
+      },
+      {
+       "text": "President",
+       "at": 9.36
+      },
+      {
+       "text": "control",
+       "at": 9.6
+      },
+      {
+       "text": "gold",
+       "at": 10.0
+      },
+      {
+       "text": "in",
+       "at": 10.32
+      },
+      {
+       "text": "a",
+       "at": 10.54
+      },
+      {
+       "text": "time",
+       "at": 10.64
+      },
+      {
+       "text": "of",
+       "at": 10.98
+      },
+      {
+       "text": "war.",
+       "at": 11.0
+      }
+     ],
+     "zone": "center",
+     "out": 11.84
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-eba-p2",
+   "asset": {
+    "file": "doc-eba-p2.jpg"
+   },
+   "credit": "Emergency Banking Act \u00b7 48 Stat. 1"
+  },
+  {
+   "shot_id": "E13_12",
+   "start": 111.342,
+   "end": 125.802,
+   "duration_s": 14.46,
+   "narration": {
+    "cue_id": "E13_015"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6584,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-eba-p1",
+   "asset": {
+    "file": "doc-eba-p1.jpg"
+   },
+   "credit": "Emergency Banking Act \u00b7 48 Stat. 1"
+  },
+  {
+   "shot_id": "E13_13",
+   "start": 125.802,
+   "end": 131.642,
+   "duration_s": 5.84,
+   "narration": {
+    "cue_id": "E13_016"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 6 the President had already declared the bank holiday and barred the banks from paying out gold.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "March",
+       "at": 0.1
+      },
+      {
+       "text": "6",
+       "at": 0.32
+      },
+      {
+       "text": "the",
+       "at": 0.74
+      },
+      {
+       "text": "President",
+       "at": 1.16
+      },
+      {
+       "text": "had",
+       "at": 1.42
+      },
+      {
+       "text": "already",
+       "at": 1.7
+      },
+      {
+       "text": "declared",
+       "at": 2.06
+      },
+      {
+       "text": "the",
+       "at": 2.42
+      },
+      {
+       "text": "bank",
+       "at": 2.62
+      },
+      {
+       "text": "holiday",
+       "at": 2.82
+      },
+      {
+       "text": "and",
+       "at": 3.24
+      },
+      {
+       "text": "barred",
+       "at": 3.5
+      },
+      {
+       "text": "the",
+       "at": 3.86
+      },
+      {
+       "text": "banks",
+       "at": 4.04
+      },
+      {
+       "text": "from",
+       "at": 4.26
+      },
+      {
+       "text": "paying",
+       "at": 4.42
+      },
+      {
+       "text": "out",
+       "at": 4.66
+      },
+      {
+       "text": "gold.",
+       "at": 4.84
+      }
+     ],
+     "zone": "center",
+     "out": 5.84
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-cert-20-rev",
+   "asset": {
+    "file": "photo-gold-cert-20-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_14",
+   "start": 131.642,
+   "end": 141.422,
+   "duration_s": 9.78,
+   "narration": {
+    "cue_ids": [
+     "E13_017",
+     "E13_018"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 10, a second order ended the banks' redemption of gold certificates in gold. Executive Order 6102 was the third step of the same staircase.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "March",
+       "at": 0.1
+      },
+      {
+       "text": "10,",
+       "at": 0.34
+      },
+      {
+       "text": "a",
+       "at": 0.68
+      },
+      {
+       "text": "second",
+       "at": 1.08
+      },
+      {
+       "text": "order",
+       "at": 1.34
+      },
+      {
+       "text": "ended",
+       "at": 1.6
+      },
+      {
+       "text": "the",
+       "at": 1.92
+      },
+      {
+       "text": "banks'",
+       "at": 2.1
+      },
+      {
+       "text": "redemption",
+       "at": 2.36
+      },
+      {
+       "text": "of",
+       "at": 2.74
+      },
+      {
+       "text": "gold",
+       "at": 2.94
+      },
+      {
+       "text": "certificates",
+       "at": 3.14
+      },
+      {
+       "text": "in",
+       "at": 3.66
+      },
+      {
+       "text": "gold.",
+       "at": 3.92
+      },
+      {
+       "text": "Executive",
+       "at": 5.18
+      },
+      {
+       "text": "Order",
+       "at": 5.54
+      },
+      {
+       "text": "6102",
+       "at": 5.84
+      },
+      {
+       "text": "was",
+       "at": 6.66
+      },
+      {
+       "text": "the",
+       "at": 7.02
+      },
+      {
+       "text": "third",
+       "at": 7.16
+      },
+      {
+       "text": "step",
+       "at": 7.44
+      },
+      {
+       "text": "of",
+       "at": 7.74
+      },
+      {
+       "text": "the",
+       "at": 7.96
+      },
+      {
+       "text": "same",
+       "at": 8.06
+      },
+      {
+       "text": "staircase.",
+       "at": 8.38
+      }
+     ],
+     "zone": "center",
+     "out": 9.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-eo6073",
+   "asset": {
+    "file": "doc-eo6073.jpg"
+   },
+   "credit": "Executive Order 6073 \u00b7 March 10, 1933"
+  },
+  {
+   "shot_id": "E13_15",
+   "start": 141.422,
+   "end": 153.184,
+   "duration_s": 11.762,
+   "narration": {
+    "cue_ids": [
+     "E13_019",
+     "E13_020",
+     "E13_021"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Its rules were precise. Hoarding meant the withdrawal and withholding of gold from the recognized and customary channels of trade. Industry, professions and art kept what they legitimately used.",
+     "words": [
+      {
+       "text": "Its",
+       "at": 0.0
+      },
+      {
+       "text": "rules",
+       "at": 0.1
+      },
+      {
+       "text": "were",
+       "at": 0.46
+      },
+      {
+       "text": "precise.",
+       "at": 0.72
+      },
+      {
+       "text": "Hoarding",
+       "at": 2.18
+      },
+      {
+       "text": "meant",
+       "at": 2.5
+      },
+      {
+       "text": "the",
+       "at": 2.68
+      },
+      {
+       "text": "withdrawal",
+       "at": 2.78
+      },
+      {
+       "text": "and",
+       "at": 3.18
+      },
+      {
+       "text": "withholding",
+       "at": 3.42
+      },
+      {
+       "text": "of",
+       "at": 3.94
+      },
+      {
+       "text": "gold",
+       "at": 4.08
+      },
+      {
+       "text": "from",
+       "at": 4.32
+      },
+      {
+       "text": "the",
+       "at": 4.62
+      },
+      {
+       "text": "recognized",
+       "at": 4.78
+      },
+      {
+       "text": "and",
+       "at": 5.242
+      },
+      {
+       "text": "customary",
+       "at": 5.582
+      },
+      {
+       "text": "channels",
+       "at": 6.142
+      },
+      {
+       "text": "of",
+       "at": 6.442
+      },
+      {
+       "text": "trade.",
+       "at": 6.622
+      },
+      {
+       "text": "Industry,",
+       "at": 7.702
+      },
+      {
+       "text": "professions",
+       "at": 8.522
+      },
+      {
+       "text": "and",
+       "at": 9.022
+      },
+      {
+       "text": "art",
+       "at": 9.142
+      },
+      {
+       "text": "kept",
+       "at": 9.402
+      },
+      {
+       "text": "what",
+       "at": 9.922
+      },
+      {
+       "text": "they",
+       "at": 10.082
+      },
+      {
+       "text": "legitimately",
+       "at": 10.222
+      },
+      {
+       "text": "used.",
+       "at": 10.782
+      }
+     ],
+     "zone": "center",
+     "out": 11.762
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-gold-escort",
+   "asset": {
+    "file": "photo-gold-escort.jpg"
+   },
+   "credit": "US Postal Service"
+  },
+  {
+   "shot_id": "E13_16",
+   "start": 153.184,
+   "end": 163.384,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_ids": [
+     "E13_022",
+     "E13_023"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A person could keep up to one hundred dollars in gold coin and certificates, and coins with a recognized special value to collectors. Foreign governments and central banks kept what was earmarked for them.",
+     "groups": [
+      {
+       "text": "A person could keep up to one hundred dollars in gold coin and certificates, and coins with a recognized special value to collectors.",
+       "at": 0.0
+      },
+      {
+       "text": "Foreign governments and central banks kept what was earmarked for them.",
+       "at": 7.32
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.2
+    },
+    "focal": {
+     "x": 0.49,
+     "y": 0.2
+    }
+   },
+   "asset_id": "photo-double-eagle-1907",
+   "asset": {
+    "file": "photo-double-eagle-1907.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_17",
+   "start": 163.384,
+   "end": 180.584,
+   "duration_s": 17.2,
+   "narration": {
+    "cue_id": "E13_024"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.7325,
+    "passage": {
+     "lines": [
+      9,
+      12
+     ]
+    },
+    "band_derived": {
+     "tool": "measure_text_block/2.11",
+     "source_sha256": "285b0027e82f19f0e5880ef4bf9735b5b67939b905d5783e416818c6e8ee5c07",
+     "passage": [
+      9,
+      12
+     ],
+     "view": null,
+     "lines": [
+      [
+       0.1928,
+       0.2811,
+       0.8955,
+       0.3039
+      ],
+      [
+       0.1549,
+       0.3039,
+       0.8959,
+       0.3252
+      ],
+      [
+       0.1545,
+       0.3252,
+       0.8967,
+       0.3471
+      ],
+      [
+       0.1545,
+       0.3471,
+       0.54,
+       0.3672
+      ]
+     ],
+     "rect": [
+      0.1545,
+      0.2811,
+      0.8967,
+      0.3672
+     ]
+    }
+   },
+   "asset_id": "doc-eo6102-p2",
+   "asset": {
+    "file": "doc-eo6102-p2.jpg"
+   },
+   "credit": "Executive Order 6102 \u00b7 GPO"
+  },
+  {
+   "shot_id": "E13_18",
+   "start": 180.584,
+   "end": 191.384,
+   "duration_s": 10.8,
+   "narration": {
+    "cue_ids": [
+     "E13_025",
+     "E13_026",
+     "E13_027"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The machine ran on deadlines. Gold owned by April 28 had to be delivered by May 1. Gold acquired after April 28 had to be delivered within three days of receipt.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "machine",
+       "at": 0.1
+      },
+      {
+       "text": "ran",
+       "at": 0.48
+      },
+      {
+       "text": "on",
+       "at": 0.84
+      },
+      {
+       "text": "deadlines.",
+       "at": 1.02
+      },
+      {
+       "text": "Gold",
+       "at": 2.28
+      },
+      {
+       "text": "owned",
+       "at": 2.44
+      },
+      {
+       "text": "by",
+       "at": 2.76
+      },
+      {
+       "text": "April",
+       "at": 2.92
+      },
+      {
+       "text": "28",
+       "at": 2.99
+      },
+      {
+       "text": "had",
+       "at": 3.08
+      },
+      {
+       "text": "to",
+       "at": 4.04
+      },
+      {
+       "text": "be",
+       "at": 4.14
+      },
+      {
+       "text": "delivered",
+       "at": 4.24
+      },
+      {
+       "text": "by",
+       "at": 4.56
+      },
+      {
+       "text": "May",
+       "at": 4.74
+      },
+      {
+       "text": "1.",
+       "at": 4.92
+      },
+      {
+       "text": "Gold",
+       "at": 5.82
+      },
+      {
+       "text": "acquired",
+       "at": 6.12
+      },
+      {
+       "text": "after",
+       "at": 6.74
+      },
+      {
+       "text": "April",
+       "at": 7.08
+      },
+      {
+       "text": "28",
+       "at": 7.3
+      },
+      {
+       "text": "had",
+       "at": 7.74
+      },
+      {
+       "text": "to",
+       "at": 8.16
+      },
+      {
+       "text": "be",
+       "at": 8.28
+      },
+      {
+       "text": "delivered",
+       "at": 8.36
+      },
+      {
+       "text": "within",
+       "at": 8.72
+      },
+      {
+       "text": "three",
+       "at": 8.94
+      },
+      {
+       "text": "days",
+       "at": 9.26
+      },
+      {
+       "text": "of",
+       "at": 9.54
+      },
+      {
+       "text": "receipt.",
+       "at": 9.72
+      }
+     ],
+     "zone": "lower",
+     "out": 10.8
+    },
+    "focal": {
+     "x": 0.234,
+     "y": 0.217
+    }
+   },
+   "asset_id": "photo-gold-unload",
+   "asset": {
+    "file": "photo-gold-unload.jpg"
+   },
+   "credit": "US Postal Service"
+  },
+  {
+   "shot_id": "E13_19",
+   "start": 191.384,
+   "end": 204.964,
+   "duration_s": 13.58,
+   "narration": {
+    "cue_ids": [
+     "E13_028",
+     "E13_029"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "path": {
+     "points": [
+      [
+       0.86,
+       0.3
+      ],
+      [
+       0.845,
+       0.345
+      ],
+      [
+       0.83,
+       0.375
+      ],
+      [
+       0.775,
+       0.36
+      ],
+      [
+       0.815,
+       0.425
+      ],
+      [
+       0.755,
+       0.52
+      ],
+      [
+       0.695,
+       0.335
+      ],
+      [
+       0.675,
+       0.44
+      ],
+      [
+       0.615,
+       0.26
+      ],
+      [
+       0.595,
+       0.42
+      ],
+      [
+       0.575,
+       0.555
+      ],
+      [
+       0.075,
+       0.375
+      ]
+     ]
+    }
+   },
+   "asset_id": "map-fed-sun",
+   "asset": {
+    "file": "map-fed-sun.jpg"
+   },
+   "credit": "The Sun \u00b7 April 3, 1914"
+  },
+  {
+   "shot_id": "E13_20",
+   "start": 204.964,
+   "end": 218.024,
+   "duration_s": 13.06,
+   "narration": {
+    "cue_id": "E13_030"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then, on December 28, 1933, the Secretary of the Treasury ordered what gold coin, bullion and certificates remained to be delivered to the Treasurer of the United States himself, by January 17, 1934.",
+     "words": [
+      {
+       "text": "Then,",
+       "at": 0.0
+      },
+      {
+       "text": "on",
+       "at": 0.22
+      },
+      {
+       "text": "December",
+       "at": 0.52
+      },
+      {
+       "text": "28,",
+       "at": 0.92
+      },
+      {
+       "text": "1933,",
+       "at": 1.97
+      },
+      {
+       "text": "the",
+       "at": 3.02
+      },
+      {
+       "text": "Secretary",
+       "at": 3.14
+      },
+      {
+       "text": "of",
+       "at": 3.46
+      },
+      {
+       "text": "the",
+       "at": 3.68
+      },
+      {
+       "text": "Treasury",
+       "at": 3.8
+      },
+      {
+       "text": "ordered",
+       "at": 4.1
+      },
+      {
+       "text": "what",
+       "at": 4.48
+      },
+      {
+       "text": "gold",
+       "at": 4.8
+      },
+      {
+       "text": "coin,",
+       "at": 5.26
+      },
+      {
+       "text": "bullion",
+       "at": 5.96
+      },
+      {
+       "text": "and",
+       "at": 6.3
+      },
+      {
+       "text": "certificates",
+       "at": 6.6
+      },
+      {
+       "text": "remained",
+       "at": 7.1
+      },
+      {
+       "text": "to",
+       "at": 7.1
+      },
+      {
+       "text": "be",
+       "at": 8.16
+      },
+      {
+       "text": "delivered",
+       "at": 8.24
+      },
+      {
+       "text": "to",
+       "at": 8.62
+      },
+      {
+       "text": "the",
+       "at": 8.8
+      },
+      {
+       "text": "Treasurer",
+       "at": 8.96
+      },
+      {
+       "text": "of",
+       "at": 9.32
+      },
+      {
+       "text": "the",
+       "at": 9.48
+      },
+      {
+       "text": "United",
+       "at": 9.58
+      },
+      {
+       "text": "States",
+       "at": 9.88
+      },
+      {
+       "text": "himself,",
+       "at": 10.24
+      },
+      {
+       "text": "by",
+       "at": 10.7
+      },
+      {
+       "text": "January",
+       "at": 11.28
+      },
+      {
+       "text": "17,",
+       "at": 11.76
+      },
+      {
+       "text": "1934.",
+       "at": 12.41
+      }
+     ],
+     "zone": "center",
+     "out": 13.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-gold-train",
+   "asset": {
+    "file": "photo-gold-train.jpg"
+   },
+   "credit": "US Postal Service"
+  },
+  {
+   "shot_id": "E13_21",
+   "start": 218.024,
+   "end": 235.146,
+   "duration_s": 17.122,
+   "narration": {
+    "cue_id": "E13_031"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "GOLD RESERVE ACT \u00b7 JANUARY 1934",
+     "reveal": [
+      13.772,
+      14.572
+     ],
+     "out": 17.122
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.665,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-gra-vesting",
+   "asset": {
+    "file": "doc-gra-vesting.jpg"
+   },
+   "credit": "Gold Reserve Act \u00b7 48 Stat. 337"
+  },
+  {
+   "shot_id": "E13_22",
+   "start": 235.146,
+   "end": 243.806,
+   "duration_s": 8.66,
+   "narration": {
+    "cue_id": "E13_032"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Reserve Banks' gold now had one owner, and its price one author \u2014 set by proclamation, inside limits Congress had written.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "Reserve",
+       "at": 0.18
+      },
+      {
+       "text": "Banks'",
+       "at": 0.46
+      },
+      {
+       "text": "gold",
+       "at": 0.78
+      },
+      {
+       "text": "now",
+       "at": 0.92
+      },
+      {
+       "text": "had",
+       "at": 1.16
+      },
+      {
+       "text": "one",
+       "at": 1.38
+      },
+      {
+       "text": "owner,",
+       "at": 1.64
+      },
+      {
+       "text": "and",
+       "at": 2.06
+      },
+      {
+       "text": "its",
+       "at": 2.54
+      },
+      {
+       "text": "price",
+       "at": 2.66
+      },
+      {
+       "text": "one",
+       "at": 3.44
+      },
+      {
+       "text": "author",
+       "at": 3.58
+      },
+      {
+       "text": "\u2014",
+       "at": 3.58
+      },
+      {
+       "text": "set",
+       "at": 4.66
+      },
+      {
+       "text": "by",
+       "at": 4.78
+      },
+      {
+       "text": "proclamation,",
+       "at": 4.96
+      },
+      {
+       "text": "inside",
+       "at": 6.12
+      },
+      {
+       "text": "limits",
+       "at": 6.56
+      },
+      {
+       "text": "Congress",
+       "at": 6.96
+      },
+      {
+       "text": "had",
+       "at": 7.36
+      },
+      {
+       "text": "written.",
+       "at": 7.54
+      }
+     ],
+     "zone": "center",
+     "out": 8.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-thomas",
+   "asset": {
+    "file": "doc-thomas.jpg"
+   },
+   "credit": "Agricultural Adjustment Act \u00b7 48 Stat. 51"
+  },
+  {
+   "shot_id": "E13_23",
+   "start": 243.806,
+   "end": 248.526,
+   "duration_s": 4.72,
+   "narration": {
+    "cue_id": "E13_033"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One man tested the machine in court \u2014 before the machine was even finished.",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "man",
+       "at": 0.22
+      },
+      {
+       "text": "tested",
+       "at": 0.62
+      },
+      {
+       "text": "the",
+       "at": 1.02
+      },
+      {
+       "text": "machine",
+       "at": 1.18
+      },
+      {
+       "text": "in",
+       "at": 1.48
+      },
+      {
+       "text": "court",
+       "at": 1.66
+      },
+      {
+       "text": "\u2014",
+       "at": 1.66
+      },
+      {
+       "text": "before",
+       "at": 2.4
+      },
+      {
+       "text": "the",
+       "at": 2.6
+      },
+      {
+       "text": "machine",
+       "at": 2.82
+      },
+      {
+       "text": "was",
+       "at": 3.02
+      },
+      {
+       "text": "even",
+       "at": 3.22
+      },
+      {
+       "text": "finished.",
+       "at": 3.4
+      }
+     ],
+     "zone": "center",
+     "out": 4.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-campbell-caption",
+   "asset": {
+    "file": "doc-campbell-caption.jpg"
+   },
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
+  },
+  {
+   "shot_id": "E13_24",
+   "start": 248.526,
+   "end": 261.846,
+   "duration_s": 13.32,
+   "narration": {
+    "cue_id": "E13_034"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.4081,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-campbell-facts",
+   "asset": {
+    "file": "doc-campbell-facts.jpg"
+   },
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
+  },
+  {
+   "shot_id": "E13_25",
+   "start": 261.846,
+   "end": 268.666,
+   "duration_s": 6.82,
+   "narration": {
+    "cue_id": "E13_035"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6278,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-campbell-letter",
+   "asset": {
+    "file": "doc-campbell-letter.jpg"
+   },
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
+  },
+  {
+   "shot_id": "E13_26",
+   "start": 268.666,
+   "end": 279.986,
+   "duration_s": 11.32,
+   "narration": {
+    "cue_ids": [
+     "E13_036",
+     "E13_037",
+     "E13_038",
+     "E13_039"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In November, Judge John Woolsey ruled. The Emergency Banking Act was constitutional. Its delegation of power was constitutional. The count charging Campbell with failing to file a return on his gold stood.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "November,",
+       "at": 0.12
+      },
+      {
+       "text": "Judge",
+       "at": 1.02
+      },
+      {
+       "text": "John",
+       "at": 1.28
+      },
+      {
+       "text": "Woolsey",
+       "at": 1.66
+      },
+      {
+       "text": "ruled.",
+       "at": 1.9
+      },
+      {
+       "text": "The",
+       "at": 2.5
+      },
+      {
+       "text": "Emergency",
+       "at": 2.84
+      },
+      {
+       "text": "Banking",
+       "at": 3.24
+      },
+      {
+       "text": "Act",
+       "at": 3.66
+      },
+      {
+       "text": "was",
+       "at": 3.84
+      },
+      {
+       "text": "constitutional.",
+       "at": 4.04
+      },
+      {
+       "text": "Its",
+       "at": 4.68
+      },
+      {
+       "text": "delegation",
+       "at": 5.32
+      },
+      {
+       "text": "of",
+       "at": 5.72
+      },
+      {
+       "text": "power",
+       "at": 5.98
+      },
+      {
+       "text": "was",
+       "at": 6.3
+      },
+      {
+       "text": "constitutional.",
+       "at": 6.52
+      },
+      {
+       "text": "The",
+       "at": 7.0
+      },
+      {
+       "text": "count",
+       "at": 7.94
+      },
+      {
+       "text": "charging",
+       "at": 8.16
+      },
+      {
+       "text": "Campbell",
+       "at": 8.56
+      },
+      {
+       "text": "with",
+       "at": 8.9
+      },
+      {
+       "text": "failing",
+       "at": 9.06
+      },
+      {
+       "text": "to",
+       "at": 9.4
+      },
+      {
+       "text": "file",
+       "at": 9.6
+      },
+      {
+       "text": "a",
+       "at": 9.82
+      },
+      {
+       "text": "return",
+       "at": 9.94
+      },
+      {
+       "text": "on",
+       "at": 10.18
+      },
+      {
+       "text": "his",
+       "at": 10.32
+      },
+      {
+       "text": "gold",
+       "at": 10.46
+      },
+      {
+       "text": "stood.",
+       "at": 10.76
+      }
+     ],
+     "zone": "center",
+     "out": 11.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-campbell-summary",
+   "asset": {
+    "file": "doc-campbell-summary.jpg"
+   },
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
+  },
+  {
+   "shot_id": "E13_27",
+   "start": 279.986,
+   "end": 292.246,
+   "duration_s": 12.26,
+   "narration": {
+    "cue_ids": [
+     "E13_040",
+     "E13_041"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.63,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-campbell-holding",
+   "asset": {
+    "file": "doc-campbell-holding.jpg"
+   },
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
+  },
+  {
+   "shot_id": "E13_28",
+   "start": 292.246,
+   "end": 297.568,
+   "duration_s": 5.322,
+   "narration": {
+    "cue_id": "E13_042"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Campbell's bars were surrendered to the Treasurer anyway, under the Secretary's own December order.",
+     "words": [
+      {
+       "text": "Campbell's",
+       "at": 0.0
+      },
+      {
+       "text": "bars",
+       "at": 0.44
+      },
+      {
+       "text": "were",
+       "at": 0.56
+      },
+      {
+       "text": "surrendered",
+       "at": 0.78
+      },
+      {
+       "text": "to",
+       "at": 1.18
+      },
+      {
+       "text": "the",
+       "at": 1.38
+      },
+      {
+       "text": "Treasurer",
+       "at": 1.76
+      },
+      {
+       "text": "anyway,",
+       "at": 1.82
+      },
+      {
+       "text": "under",
+       "at": 2.682
+      },
+      {
+       "text": "the",
+       "at": 2.842
+      },
+      {
+       "text": "Secretary's",
+       "at": 2.982
+      },
+      {
+       "text": "own",
+       "at": 3.422
+      },
+      {
+       "text": "December",
+       "at": 3.682
+      },
+      {
+       "text": "order.",
+       "at": 4.062
+      }
+     ],
+     "zone": "center",
+     "out": 5.322
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-farber-opinion",
+   "asset": {
+    "file": "doc-farber-opinion.jpg"
+   },
+   "credit": "United States v. Farber \u00b7 114 F.2d 5"
+  },
+  {
+   "shot_id": "E13_29",
+   "start": 297.568,
+   "end": 308.888,
+   "duration_s": 11.32,
+   "narration": {
+    "cue_ids": [
+     "E13_043",
+     "E13_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And there is a fact about his case that the retellings miss: Campbell was never charged under Executive Order 6102 at all. His indictment rested on the order that replaced it, number 6260.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "there",
+       "at": 0.12
+      },
+      {
+       "text": "is",
+       "at": 0.24
+      },
+      {
+       "text": "a",
+       "at": 0.32
+      },
+      {
+       "text": "fact",
+       "at": 0.42
+      },
+      {
+       "text": "about",
+       "at": 0.66
+      },
+      {
+       "text": "his",
+       "at": 0.82
+      },
+      {
+       "text": "case",
+       "at": 0.94
+      },
+      {
+       "text": "that",
+       "at": 1.24
+      },
+      {
+       "text": "the",
+       "at": 1.44
+      },
+      {
+       "text": "retellings",
+       "at": 1.6
+      },
+      {
+       "text": "miss:",
+       "at": 2.0
+      },
+      {
+       "text": "Campbell",
+       "at": 3.16
+      },
+      {
+       "text": "was",
+       "at": 3.36
+      },
+      {
+       "text": "never",
+       "at": 3.54
+      },
+      {
+       "text": "charged",
+       "at": 3.8
+      },
+      {
+       "text": "under",
+       "at": 4.28
+      },
+      {
+       "text": "Executive",
+       "at": 4.58
+      },
+      {
+       "text": "Order",
+       "at": 4.92
+      },
+      {
+       "text": "6102",
+       "at": 5.28
+      },
+      {
+       "text": "at",
+       "at": 5.9
+      },
+      {
+       "text": "all.",
+       "at": 6.04
+      },
+      {
+       "text": "His",
+       "at": 6.94
+      },
+      {
+       "text": "indictment",
+       "at": 7.04
+      },
+      {
+       "text": "rested",
+       "at": 7.52
+      },
+      {
+       "text": "on",
+       "at": 7.84
+      },
+      {
+       "text": "the",
+       "at": 7.98
+      },
+      {
+       "text": "order",
+       "at": 8.1
+      },
+      {
+       "text": "that",
+       "at": 8.32
+      },
+      {
+       "text": "replaced",
+       "at": 8.5
+      },
+      {
+       "text": "it,",
+       "at": 8.96
+      },
+      {
+       "text": "number",
+       "at": 9.56
+      },
+      {
+       "text": "6260.",
+       "at": 10.44
+      }
+     ],
+     "zone": "center",
+     "out": 11.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-norman",
+   "asset": {
+    "file": "doc-norman.jpg"
+   },
+   "credit": "Norman v. Baltimore & Ohio R. Co. \u00b7 294 U.S. 240"
+  },
+  {
+   "shot_id": "E13_30",
+   "start": 308.888,
+   "end": 315.968,
+   "duration_s": 7.08,
+   "narration": {
+    "cue_id": "E13_045"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "When the prosecutions are counted from the record, the record shows no conviction under Executive Order 6102 itself.",
+     "words": [
+      {
+       "text": "When",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.1
+      },
+      {
+       "text": "prosecutions",
+       "at": 0.24
+      },
+      {
+       "text": "are",
+       "at": 0.82
+      },
+      {
+       "text": "counted",
+       "at": 1.02
+      },
+      {
+       "text": "from",
+       "at": 1.34
+      },
+      {
+       "text": "the",
+       "at": 1.52
+      },
+      {
+       "text": "record,",
+       "at": 1.64
+      },
+      {
+       "text": "the",
+       "at": 2.44
+      },
+      {
+       "text": "record",
+       "at": 2.52
+      },
+      {
+       "text": "shows",
+       "at": 2.84
+      },
+      {
+       "text": "no",
+       "at": 3.1
+      },
+      {
+       "text": "conviction",
+       "at": 3.3
+      },
+      {
+       "text": "under",
+       "at": 3.72
+      },
+      {
+       "text": "Executive",
+       "at": 4.28
+      },
+      {
+       "text": "Order",
+       "at": 4.66
+      },
+      {
+       "text": "6102",
+       "at": 4.96
+      },
+      {
+       "text": "itself.",
+       "at": 5.7
+      }
+     ],
+     "zone": "lower",
+     "out": 7.08
+    },
+    "focal": {
+     "x": 0.6,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-fdr-morgenthau",
+   "asset": {
+    "file": "photo-fdr-morgenthau.jpg"
+   },
+   "credit": "National Archives"
+  },
+  {
+   "shot_id": "E13_31",
+   "start": 315.968,
+   "end": 323.788,
+   "duration_s": 7.82,
+   "narration": {
+    "cue_id": "E13_046"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "FEDERAL RESERVE BANK OF NEW YORK \u00b7 1934",
+     "reveal": [
+      3.67,
+      4.47
+     ],
+     "out": 7.82
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6219,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-gold-moves",
+   "asset": {
+    "file": "doc-frbny-gold-moves.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 1934"
+  },
+  {
+   "shot_id": "E13_32",
+   "start": 323.788,
+   "end": 332.988,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "E13_047"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "1792",
+       "value": 19.39,
+       "valueText": "$19.39"
+      },
+      {
+       "label": "1837",
+       "value": 20.67,
+       "valueText": "$20.67"
+      },
+      {
+       "label": "1934",
+       "value": 35.0,
+       "valueText": "$35.00"
+      },
+      {
+       "label": "1971",
+       "value": 38.0
+      },
+      {
+       "label": "1973",
+       "value": 42.22,
+       "valueText": "$42.22"
+      }
+     ],
+     "reveal": [
+      0.4,
+      6.44
+     ],
+     "out": 9.2
+    },
+    "source": "COINAGE ACT 1792 \u00b7 GOLD RESERVE ACT 1934 \u00b7 PUB. L. 92-268 (1972) \u00b7 PUB. L. 93-110 (1973)",
+    "title": {
+     "text": "THE PRICE OF GOLD, BY LAW",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 9.2
+    }
+   },
+   "asset_id": "photo-double-eagle-1908",
+   "asset": {
+    "file": "photo-double-eagle-1908.jpg"
+   },
+   "pending_chart_template": true
+  },
+  {
+   "shot_id": "E13_33",
+   "start": 332.988,
+   "end": 338.528,
+   "duration_s": 5.54,
+   "narration": {
+    "cue_id": "E13_048"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$2,800",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.18,
+       "value": 0
+      },
+      {
+       "at": 3.48,
+       "value": 2800
+      }
+     ],
+     "out": 5.54
+    },
+    "label": {
+     "text": "MILLION DOLLARS",
+     "reveal": [
+      2.18,
+      2.88
+     ],
+     "out": 5.54
+    },
+    "kicker": "THE TREASURY'S WRITE-UP \u00b7 JANUARY 31, 1934",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-goldstock",
+   "asset": {
+    "file": "doc-frbny-goldstock.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 1934"
+  },
+  {
+   "shot_id": "E13_34",
+   "start": 338.528,
+   "end": 353.208,
+   "duration_s": 14.68,
+   "narration": {
+    "cue_id": "E13_049"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "the balance will be converted into the general fund of the Treasury",
+     "reveal": [
+      0.45,
+      8.09
+     ],
+     "out": 14.68
+    },
+    "attribution": {
+     "text": "THE WHITE HOUSE \u00b7 STATEMENT ON PROCLAMATION 2072",
+     "reveal": [
+      9.49,
+      10.09
+     ],
+     "out": 14.68
+    }
+   }
+  },
+  {
+   "shot_id": "E13_35",
+   "start": 353.208,
+   "end": 361.688,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_id": "E13_050"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.66,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-res-clause",
+   "asset": {
+    "file": "doc-res-clause.jpg"
+   },
+   "credit": "Joint Resolution \u00b7 48 Stat. 113"
+  },
+  {
+   "shot_id": "E13_36",
+   "start": 361.688,
+   "end": 370.226,
+   "duration_s": 8.538,
+   "narration": {
+    "cue_ids": [
+     "E13_051",
+     "E13_052"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Bondholders sued. In February 1935 the Supreme Court upheld the cancellation for private contracts, five to four.",
+     "words": [
+      {
+       "text": "Bondholders",
+       "at": 0.0
+      },
+      {
+       "text": "sued.",
+       "at": 0.46
+      },
+      {
+       "text": "In",
+       "at": 1.72
+      },
+      {
+       "text": "February",
+       "at": 1.88
+      },
+      {
+       "text": "1935",
+       "at": 2.32
+      },
+      {
+       "text": "the",
+       "at": 3.72
+      },
+      {
+       "text": "Supreme",
+       "at": 3.76
+      },
+      {
+       "text": "Court",
+       "at": 4.1
+      },
+      {
+       "text": "upheld",
+       "at": 4.4
+      },
+      {
+       "text": "the",
+       "at": 4.76
+      },
+      {
+       "text": "cancellation",
+       "at": 4.918
+      },
+      {
+       "text": "for",
+       "at": 5.318
+      },
+      {
+       "text": "private",
+       "at": 5.618
+      },
+      {
+       "text": "contracts,",
+       "at": 5.898
+      },
+      {
+       "text": "five",
+       "at": 6.838
+      },
+      {
+       "text": "to",
+       "at": 6.998
+      },
+      {
+       "text": "four.",
+       "at": 7.098
+      }
+     ],
+     "zone": "center",
+     "out": 8.538
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-norman-p241",
+   "asset": {
+    "file": "doc-norman-p241.jpg"
+   },
+   "credit": "Norman v. Baltimore & Ohio \u00b7 294 U.S. 240"
+  },
+  {
+   "shot_id": "E13_37",
+   "start": 370.226,
+   "end": 379.4658,
+   "duration_s": 9.24,
+   "narration": {
+    "cue_id": "E13_053"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 1.0132,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-perry",
+   "asset": {
+    "file": "doc-perry.jpg"
+   },
+   "credit": "Perry v. United States \u00b7 294 U.S. 330"
+  },
+  {
+   "shot_id": "E13_38",
+   "start": 379.4658,
+   "end": 389.626,
+   "duration_s": 10.16,
+   "narration": {
+    "cue_id": "E13_053"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and then awarded the bondholder nothing, because in a country where gold could not lawfully be held or exported, he had lost nothing the law could measure.",
+     "words": [
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "then",
+       "at": 1.34
+      },
+      {
+       "text": "awarded",
+       "at": 1.48
+      },
+      {
+       "text": "the",
+       "at": 1.74
+      },
+      {
+       "text": "bondholder",
+       "at": 1.88
+      },
+      {
+       "text": "nothing,",
+       "at": 2.24
+      },
+      {
+       "text": "because",
+       "at": 2.64
+      },
+      {
+       "text": "in",
+       "at": 3.56
+      },
+      {
+       "text": "a",
+       "at": 3.8
+      },
+      {
+       "text": "country",
+       "at": 3.92
+      },
+      {
+       "text": "where",
+       "at": 4.16
+      },
+      {
+       "text": "gold",
+       "at": 4.36
+      },
+      {
+       "text": "could",
+       "at": 4.66
+      },
+      {
+       "text": "not",
+       "at": 4.88
+      },
+      {
+       "text": "lawfully",
+       "at": 5.04
+      },
+      {
+       "text": "be",
+       "at": 5.4
+      },
+      {
+       "text": "held",
+       "at": 5.6
+      },
+      {
+       "text": "or",
+       "at": 5.82
+      },
+      {
+       "text": "exported,",
+       "at": 5.96
+      },
+      {
+       "text": "he",
+       "at": 7.1
+      },
+      {
+       "text": "had",
+       "at": 7.18
+      },
+      {
+       "text": "lost",
+       "at": 7.38
+      },
+      {
+       "text": "nothing",
+       "at": 7.72
+      },
+      {
+       "text": "the",
+       "at": 8.08
+      },
+      {
+       "text": "law",
+       "at": 8.28
+      },
+      {
+       "text": "could",
+       "at": 8.4
+      },
+      {
+       "text": "measure.",
+       "at": 8.56
+      }
+     ],
+     "zone": "center",
+     "out": 10.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-perry-p332",
+   "asset": {
+    "file": "doc-perry-p332.jpg"
+   },
+   "credit": "Perry v. United States \u00b7 294 U.S. 332"
+  },
+  {
+   "shot_id": "E13_39",
+   "start": 389.626,
+   "end": 399.2858,
+   "duration_s": 9.66,
+   "narration": {
+    "cue_id": "E13_054"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Paid: everyone who delivered gold under the 1933 orders was paid twenty dollars and sixty-seven cents an ounce \u2014 months before the state repriced that same gold at thirty-five,",
+     "words": [
+      {
+       "text": "Paid:",
+       "at": 0.0
+      },
+      {
+       "text": "everyone",
+       "at": 0.82
+      },
+      {
+       "text": "who",
+       "at": 1.26
+      },
+      {
+       "text": "delivered",
+       "at": 1.5
+      },
+      {
+       "text": "gold",
+       "at": 1.82
+      },
+      {
+       "text": "under",
+       "at": 2.14
+      },
+      {
+       "text": "the",
+       "at": 2.38
+      },
+      {
+       "text": "1933",
+       "at": 2.52
+      },
+      {
+       "text": "orders",
+       "at": 3.18
+      },
+      {
+       "text": "was",
+       "at": 3.48
+      },
+      {
+       "text": "paid",
+       "at": 3.72
+      },
+      {
+       "text": "twenty",
+       "at": 4.45
+      },
+      {
+       "text": "dollars",
+       "at": 4.82
+      },
+      {
+       "text": "and",
+       "at": 4.91
+      },
+      {
+       "text": "sixty-seven",
+       "at": 5.0
+      },
+      {
+       "text": "cents",
+       "at": 5.09
+      },
+      {
+       "text": "an",
+       "at": 5.18
+      },
+      {
+       "text": "ounce",
+       "at": 5.52
+      },
+      {
+       "text": "\u2014",
+       "at": 5.52
+      },
+      {
+       "text": "months",
+       "at": 6.32
+      },
+      {
+       "text": "before",
+       "at": 6.58
+      },
+      {
+       "text": "the",
+       "at": 6.88
+      },
+      {
+       "text": "state",
+       "at": 7.02
+      },
+      {
+       "text": "repriced",
+       "at": 7.26
+      },
+      {
+       "text": "that",
+       "at": 7.72
+      },
+      {
+       "text": "same",
+       "at": 7.88
+      },
+      {
+       "text": "gold",
+       "at": 8.14
+      },
+      {
+       "text": "at",
+       "at": 8.36
+      },
+      {
+       "text": "thirty-five,",
+       "at": 8.58
+      }
+     ],
+     "zone": "center",
+     "out": 9.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle-1933-rev",
+   "asset": {
+    "file": "photo-double-eagle-1933-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_40",
+   "start": 399.2858,
+   "end": 404.926,
+   "duration_s": 5.64,
+   "narration": {
+    "cue_id": "E13_054"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$14.33",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.67,
+       "value": 14.33
+      }
+     ],
+     "out": 5.64
+    },
+    "label": {
+     "text": "THE DIFFERENCE, PER OUNCE",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 5.64
+    },
+    "kicker": "PAID \u00b7 THE SURRENDER PRICE VS. THE NEW PRICE",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-imports",
+   "asset": {
+    "file": "doc-frbny-imports.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 Annual Report 1934"
+  },
+  {
+   "shot_id": "E13_41",
+   "start": 404.926,
+   "end": 413.446,
+   "duration_s": 8.52,
+   "narration": {
+    "cue_id": "E13_055"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Bondholders who had lent against a promise of gold were paid in legal tender, dollar for dollar, and the courts refused to make up the difference.",
+     "words": [
+      {
+       "text": "Bondholders",
+       "at": 0.0
+      },
+      {
+       "text": "who",
+       "at": 0.4
+      },
+      {
+       "text": "had",
+       "at": 0.62
+      },
+      {
+       "text": "lent",
+       "at": 0.82
+      },
+      {
+       "text": "against",
+       "at": 0.96
+      },
+      {
+       "text": "a",
+       "at": 1.24
+      },
+      {
+       "text": "promise",
+       "at": 1.36
+      },
+      {
+       "text": "of",
+       "at": 1.62
+      },
+      {
+       "text": "gold",
+       "at": 1.74
+      },
+      {
+       "text": "were",
+       "at": 2.0
+      },
+      {
+       "text": "paid",
+       "at": 2.54
+      },
+      {
+       "text": "in",
+       "at": 2.76
+      },
+      {
+       "text": "legal",
+       "at": 2.94
+      },
+      {
+       "text": "tender,",
+       "at": 3.18
+      },
+      {
+       "text": "dollar",
+       "at": 4.32
+      },
+      {
+       "text": "for",
+       "at": 4.44
+      },
+      {
+       "text": "dollar,",
+       "at": 4.58
+      },
+      {
+       "text": "and",
+       "at": 5.78
+      },
+      {
+       "text": "the",
+       "at": 5.96
+      },
+      {
+       "text": "courts",
+       "at": 6.1
+      },
+      {
+       "text": "refused",
+       "at": 6.28
+      },
+      {
+       "text": "to",
+       "at": 6.62
+      },
+      {
+       "text": "make",
+       "at": 6.76
+      },
+      {
+       "text": "up",
+       "at": 6.88
+      },
+      {
+       "text": "the",
+       "at": 6.96
+      },
+      {
+       "text": "difference.",
+       "at": 7.04
+      }
+     ],
+     "zone": "center",
+     "out": 8.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-perry-syllabus2",
+   "asset": {
+    "file": "doc-perry-syllabus2.jpg"
+   },
+   "credit": "Perry v. United States \u00b7 294 U.S. 331"
+  },
+  {
+   "shot_id": "E13_42",
+   "start": 413.446,
+   "end": 428.806,
+   "duration_s": 15.36,
+   "narration": {
+    "cue_ids": [
+     "E13_056",
+     "E13_057"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.603,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-uebersee",
+   "asset": {
+    "file": "doc-uebersee.jpg"
+   },
+   "credit": "Uebersee v. Rosenblatt \u00b7 83 F.2d 225"
+  },
+  {
+   "shot_id": "E13_43",
+   "start": 428.806,
+   "end": 438.124,
+   "duration_s": 9.318,
+   "narration": {
+    "cue_id": "E13_058"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$2,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.82,
+       "value": 0
+      },
+      {
+       "at": 2.52,
+       "value": 2000
+      }
+     ],
+     "out": 9.318
+    },
+    "label": {
+     "text": "MILLION DOLLARS \u00b7 INTO THE STABILIZATION FUND",
+     "reveal": [
+      0.82,
+      1.52
+     ],
+     "out": 9.318
+    },
+    "kicker": "PROFITTED \u00b7 THE TREASURY",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-gra-fund",
+   "asset": {
+    "file": "doc-gra-fund.jpg"
+   },
+   "credit": "Gold Reserve Act \u00b7 48 Stat. 341"
+  },
+  {
+   "shot_id": "E13_44",
+   "start": 438.124,
+   "end": 449.7435,
+   "duration_s": 11.619,
+   "narration": {
+    "cue_id": "E13_059"
+   },
+   "template": "LineChart",
+   "props": {
+    "chart": {
+     "points": [
+      {
+       "label": "1929",
+       "value": 4284,
+       "valueText": "$4,284M"
+      },
+      {
+       "label": "1930",
+       "value": 4593
+      },
+      {
+       "label": "1931",
+       "value": 4460
+      },
+      {
+       "label": "1932",
+       "value": 4513
+      },
+      {
+       "label": "1933",
+       "value": 4323
+      },
+      {
+       "label": "1934",
+       "value": 8238,
+       "valueText": "$8,238M"
+      },
+      {
+       "label": "1935",
+       "value": 10125
+      },
+      {
+       "label": "1936",
+       "value": 11258
+      },
+      {
+       "label": "1937",
+       "value": 12760,
+       "valueText": "$12,760M"
+      }
+     ],
+     "reveal": [
+      0.4,
+      8.133
+     ],
+     "out": 11.619
+    },
+    "source": "FEDERAL RESERVE BANK OF NEW YORK \u00b7 YEAR-END, MILLIONS OF DOLLARS \u00b7 POST-1934 AT THE $35 VALUATION, FOREIGN INFLOW INCLUDED",
+    "title": {
+     "text": "THE GOLD STOCK, IN DOLLARS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 11.619
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-reserves",
+   "asset": {
+    "file": "doc-frbny-reserves.jpg"
+   },
+   "pending_chart_template": true
+  },
+  {
+   "shot_id": "E13_45",
+   "start": 449.7435,
+   "end": 455.543,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E13_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "the second figure measured at the new price, and the stock swollen by gold flowing in from abroad.",
+     "words": [
+      {
+       "text": "the",
+       "at": 0.0
+      },
+      {
+       "text": "second",
+       "at": 0.46
+      },
+      {
+       "text": "figure",
+       "at": 0.72
+      },
+      {
+       "text": "measured",
+       "at": 1.02
+      },
+      {
+       "text": "at",
+       "at": 1.34
+      },
+      {
+       "text": "the",
+       "at": 1.48
+      },
+      {
+       "text": "new",
+       "at": 1.6
+      },
+      {
+       "text": "price,",
+       "at": 1.72
+      },
+      {
+       "text": "and",
+       "at": 2.08
+      },
+      {
+       "text": "the",
+       "at": 2.32
+      },
+      {
+       "text": "stock",
+       "at": 2.48
+      },
+      {
+       "text": "swollen",
+       "at": 2.76
+      },
+      {
+       "text": "by",
+       "at": 3.14
+      },
+      {
+       "text": "gold",
+       "at": 3.48
+      },
+      {
+       "text": "flowing",
+       "at": 3.76
+      },
+      {
+       "text": "in",
+       "at": 4.08
+      },
+      {
+       "text": "from",
+       "at": 4.22
+      },
+      {
+       "text": "abroad.",
+       "at": 4.56
+      }
+     ],
+     "zone": "center",
+     "out": 5.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-statement",
+   "asset": {
+    "file": "doc-frbny-statement.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 1934"
+  },
+  {
+   "shot_id": "E13_46",
+   "start": 455.543,
+   "end": 465.2835,
+   "duration_s": 9.74,
+   "narration": {
+    "cue_id": "E13_060"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014",
+     "words": [
+      {
+       "text": "Bore",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "cost:",
+       "at": 0.3
+      },
+      {
+       "text": "the",
+       "at": 0.76
+      },
+      {
+       "text": "savers",
+       "at": 1.26
+      },
+      {
+       "text": "who",
+       "at": 1.68
+      },
+      {
+       "text": "had",
+       "at": 1.921
+      },
+      {
+       "text": "kept",
+       "at": 2.041
+      },
+      {
+       "text": "gold",
+       "at": 2.361
+      },
+      {
+       "text": "outside",
+       "at": 2.721
+      },
+      {
+       "text": "the",
+       "at": 3.18
+      },
+      {
+       "text": "banks",
+       "at": 3.4
+      },
+      {
+       "text": "\u2014",
+       "at": 3.4
+      },
+      {
+       "text": "the",
+       "at": 3.96
+      },
+      {
+       "text": "very",
+       "at": 4.161
+      },
+      {
+       "text": "holding",
+       "at": 4.4
+      },
+      {
+       "text": "the",
+       "at": 4.8
+      },
+      {
+       "text": "order",
+       "at": 5.02
+      },
+      {
+       "text": "named",
+       "at": 5.26
+      },
+      {
+       "text": "hoarding;",
+       "at": 5.56
+      },
+      {
+       "text": "the",
+       "at": 6.46
+      },
+      {
+       "text": "handful",
+       "at": 6.541
+      },
+      {
+       "text": "who",
+       "at": 6.9
+      },
+      {
+       "text": "were",
+       "at": 7.12
+      },
+      {
+       "text": "actually",
+       "at": 7.24
+      },
+      {
+       "text": "prosecuted",
+       "at": 7.5
+      },
+      {
+       "text": "under",
+       "at": 8.161
+      },
+      {
+       "text": "the",
+       "at": 8.46
+      },
+      {
+       "text": "successor",
+       "at": 8.62
+      },
+      {
+       "text": "orders",
+       "at": 8.981
+      },
+      {
+       "text": "\u2014",
+       "at": 8.981
+      }
+     ],
+     "zone": "center",
+     "out": 9.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.55
+    }
+   },
+   "asset_id": "photo-assay-truck",
+   "asset": {
+    "file": "photo-assay-truck.jpg"
+   },
+   "credit": "US Postal Service"
+  },
+  {
+   "shot_id": "E13_47",
+   "start": 465.2835,
+   "end": 470.1235,
+   "duration_s": 4.84,
+   "narration": {
+    "cue_id": "E13_060"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.6842,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-farber",
+   "asset": {
+    "file": "doc-farber.jpg"
+   },
+   "credit": "United States v. Farber \u00b7 114 F.2d 5"
+  },
+  {
+   "shot_id": "E13_48",
+   "start": 470.1235,
+   "end": 473.3435,
+   "duration_s": 3.22,
+   "narration": {
+    "cue_id": "E13_060"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-zoom",
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6272,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-baraban",
+   "asset": {
+    "file": "doc-baraban.jpg"
+   },
+   "credit": "United States v. Baraban \u00b7 94 F.2d 17"
+  },
+  {
+   "shot_id": "E13_49",
+   "start": 473.3435,
+   "end": 478.103,
+   "duration_s": 4.76,
+   "narration": {
+    "cue_id": "E13_060"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6423,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ruffino",
+   "asset": {
+    "file": "doc-ruffino.jpg"
+   },
+   "credit": "Ruffino \u00b7 Ninth Circuit, 1940"
+  },
+  {
+   "shot_id": "E13_50",
+   "start": 478.103,
+   "end": 488.344,
+   "duration_s": 10.241,
+   "narration": {
+    "cue_ids": [
+     "E13_061",
+     "E13_062"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Unknown: the total the public surrendered. No official total exists; the surviving figures are dated components that do not reconcile, and this show will not invent one.",
+     "words": [
+      {
+       "text": "Unknown:",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.541
+      },
+      {
+       "text": "total",
+       "at": 0.68
+      },
+      {
+       "text": "the",
+       "at": 1.02
+      },
+      {
+       "text": "public",
+       "at": 1.161
+      },
+      {
+       "text": "surrendered.",
+       "at": 1.44
+      },
+      {
+       "text": "No",
+       "at": 2.621
+      },
+      {
+       "text": "official",
+       "at": 2.74
+      },
+      {
+       "text": "total",
+       "at": 3.12
+      },
+      {
+       "text": "exists;",
+       "at": 3.44
+      },
+      {
+       "text": "the",
+       "at": 4.32
+      },
+      {
+       "text": "surviving",
+       "at": 4.4
+      },
+      {
+       "text": "figures",
+       "at": 4.781
+      },
+      {
+       "text": "are",
+       "at": 5.161
+      },
+      {
+       "text": "dated",
+       "at": 5.46
+      },
+      {
+       "text": "components",
+       "at": 5.721
+      },
+      {
+       "text": "that",
+       "at": 6.26
+      },
+      {
+       "text": "do",
+       "at": 6.46
+      },
+      {
+       "text": "not",
+       "at": 6.7
+      },
+      {
+       "text": "reconcile,",
+       "at": 6.88
+      },
+      {
+       "text": "and",
+       "at": 7.541
+      },
+      {
+       "text": "this",
+       "at": 8.0
+      },
+      {
+       "text": "show",
+       "at": 8.14
+      },
+      {
+       "text": "will",
+       "at": 8.38
+      },
+      {
+       "text": "not",
+       "at": 8.56
+      },
+      {
+       "text": "invent",
+       "at": 8.9
+      },
+      {
+       "text": "one.",
+       "at": 9.26
+      }
+     ],
+     "zone": "center",
+     "out": 10.241
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frbny-liabilities",
+   "asset": {
+    "file": "doc-frbny-liabilities.jpg"
+   },
+   "credit": "Federal Reserve Bank of New York \u00b7 1934"
+  },
+  {
+   "shot_id": "E13_51",
+   "start": 488.344,
+   "end": 497.663,
+   "duration_s": 9.319,
+   "narration": {
+    "cue_id": "E13_063"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And who walked away clean: everyone who used the exemptions the order itself wrote \u2014 the hundred dollars a person, the collectors' coins \u2014 lawful then, lawful now.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "who",
+       "at": 0.099
+      },
+      {
+       "text": "walked",
+       "at": 0.3
+      },
+      {
+       "text": "away",
+       "at": 0.579
+      },
+      {
+       "text": "clean:",
+       "at": 0.76
+      },
+      {
+       "text": "everyone",
+       "at": 1.639
+      },
+      {
+       "text": "who",
+       "at": 2.06
+      },
+      {
+       "text": "used",
+       "at": 2.279
+      },
+      {
+       "text": "the",
+       "at": 2.5
+      },
+      {
+       "text": "exemptions",
+       "at": 2.639
+      },
+      {
+       "text": "the",
+       "at": 3.18
+      },
+      {
+       "text": "order",
+       "at": 3.339
+      },
+      {
+       "text": "itself",
+       "at": 3.599
+      },
+      {
+       "text": "wrote",
+       "at": 4.0
+      },
+      {
+       "text": "\u2014",
+       "at": 4.0
+      },
+      {
+       "text": "the",
+       "at": 4.62
+      },
+      {
+       "text": "hundred",
+       "at": 4.82
+      },
+      {
+       "text": "dollars",
+       "at": 5.019
+      },
+      {
+       "text": "a",
+       "at": 5.3
+      },
+      {
+       "text": "person,",
+       "at": 5.5
+      },
+      {
+       "text": "the",
+       "at": 6.079
+      },
+      {
+       "text": "collectors'",
+       "at": 6.3
+      },
+      {
+       "text": "coins",
+       "at": 6.68
+      },
+      {
+       "text": "\u2014",
+       "at": 6.68
+      },
+      {
+       "text": "lawful",
+       "at": 7.339
+      },
+      {
+       "text": "then,",
+       "at": 7.7
+      },
+      {
+       "text": "lawful",
+       "at": 8.099
+      },
+      {
+       "text": "now.",
+       "at": 8.42
+      }
+     ],
+     "zone": "center",
+     "out": 9.319
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-indian-eagle-rev",
+   "asset": {
+    "file": "photo-indian-eagle-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_52",
+   "start": 497.663,
+   "end": 499.744,
+   "duration_s": 2.081,
+   "narration": {
+    "cue_id": "E13_064"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "asset_id": "photo-fort-knox",
+   "asset": {
+    "file": "photo-fort-knox.jpg"
+   },
+   "credit": "Library of Congress"
+  },
+  {
+   "shot_id": "E13_53",
+   "start": 499.744,
+   "end": 510.961,
+   "duration_s": 11.217,
+   "narration": {
+    "cue_id": "E13_065"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York \u2014 by the United States mail.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "United",
+       "at": 0.219
+      },
+      {
+       "text": "States",
+       "at": 0.539
+      },
+      {
+       "text": "Bullion",
+       "at": 0.799
+      },
+      {
+       "text": "Depository",
+       "at": 1.199
+      },
+      {
+       "text": "there",
+       "at": 1.819
+      },
+      {
+       "text": "was",
+       "at": 2.019
+      },
+      {
+       "text": "finished",
+       "at": 2.199
+      },
+      {
+       "text": "in",
+       "at": 2.579
+      },
+      {
+       "text": "December",
+       "at": 2.799
+      },
+      {
+       "text": "1936,",
+       "at": 3.279
+      },
+      {
+       "text": "and",
+       "at": 4.399
+      },
+      {
+       "text": "through",
+       "at": 4.739
+      },
+      {
+       "text": "the",
+       "at": 4.819
+      },
+      {
+       "text": "first",
+       "at": 4.999
+      },
+      {
+       "text": "half",
+       "at": 5.219
+      },
+      {
+       "text": "of",
+       "at": 5.419
+      },
+      {
+       "text": "1937",
+       "at": 5.539
+      },
+      {
+       "text": "the",
+       "at": 6.519
+      },
+      {
+       "text": "shipments",
+       "at": 6.659
+      },
+      {
+       "text": "arrived",
+       "at": 6.979
+      },
+      {
+       "text": "from",
+       "at": 7.419
+      },
+      {
+       "text": "Philadelphia",
+       "at": 7.579
+      },
+      {
+       "text": "and",
+       "at": 8.119
+      },
+      {
+       "text": "New",
+       "at": 8.399
+      },
+      {
+       "text": "York",
+       "at": 8.557
+      },
+      {
+       "text": "\u2014",
+       "at": 8.557
+      },
+      {
+       "text": "by",
+       "at": 8.777
+      },
+      {
+       "text": "the",
+       "at": 9.337
+      },
+      {
+       "text": "United",
+       "at": 9.457
+      },
+      {
+       "text": "States",
+       "at": 9.877
+      },
+      {
+       "text": "mail.",
+       "at": 10.297
+      }
+     ],
+     "zone": "center",
+     "out": 11.217
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-assay-storage",
+   "asset": {
+    "file": "photo-assay-storage.jpg"
+   },
+   "credit": "US Postal Service"
+  },
+  {
+   "shot_id": "E13_54",
+   "start": 510.961,
+   "end": 519.301,
+   "duration_s": 8.34,
+   "narration": {
+    "cue_id": "E13_066"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Mint's own history describes what the vault holds: bars, including, in its words, coin bars resulting from the melting of gold coins.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "Mint's",
+       "at": 0.22
+      },
+      {
+       "text": "own",
+       "at": 0.39
+      },
+      {
+       "text": "history",
+       "at": 0.56
+      },
+      {
+       "text": "describes",
+       "at": 0.94
+      },
+      {
+       "text": "what",
+       "at": 1.44
+      },
+      {
+       "text": "the",
+       "at": 1.62
+      },
+      {
+       "text": "vault",
+       "at": 1.84
+      },
+      {
+       "text": "holds:",
+       "at": 1.94
+      },
+      {
+       "text": "bars,",
+       "at": 2.36
+      },
+      {
+       "text": "including,",
+       "at": 3.24
+      },
+      {
+       "text": "in",
+       "at": 3.82
+      },
+      {
+       "text": "its",
+       "at": 4.02
+      },
+      {
+       "text": "words,",
+       "at": 4.22
+      },
+      {
+       "text": "coin",
+       "at": 4.54
+      },
+      {
+       "text": "bars",
+       "at": 5.06
+      },
+      {
+       "text": "resulting",
+       "at": 5.4
+      },
+      {
+       "text": "from",
+       "at": 5.92
+      },
+      {
+       "text": "the",
+       "at": 6.18
+      },
+      {
+       "text": "melting",
+       "at": 6.32
+      },
+      {
+       "text": "of",
+       "at": 6.66
+      },
+      {
+       "text": "gold",
+       "at": 6.96
+      },
+      {
+       "text": "coins.",
+       "at": 7.24
+      }
+     ],
+     "zone": "center",
+     "out": 8.34
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-gold-cert-10000",
+   "asset": {
+    "file": "photo-gold-cert-10000.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_55",
+   "start": 519.301,
+   "end": 532.381,
+   "duration_s": 13.08,
+   "narration": {
+    "cue_ids": [
+     "E13_067",
+     "E13_068"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One coin stands apart from the story: the 1933 double eagle, never issued, its minting almost all melted. One specimen was licensed for export in 1944 and ended up with a king of Egypt.",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "coin",
+       "at": 0.24
+      },
+      {
+       "text": "stands",
+       "at": 0.6
+      },
+      {
+       "text": "apart",
+       "at": 0.94
+      },
+      {
+       "text": "from",
+       "at": 1.22
+      },
+      {
+       "text": "the",
+       "at": 1.44
+      },
+      {
+       "text": "story:",
+       "at": 1.62
+      },
+      {
+       "text": "the",
+       "at": 2.14
+      },
+      {
+       "text": "1933",
+       "at": 2.38
+      },
+      {
+       "text": "double",
+       "at": 3.2
+      },
+      {
+       "text": "eagle,",
+       "at": 3.72
+      },
+      {
+       "text": "never",
+       "at": 3.98
+      },
+      {
+       "text": "issued,",
+       "at": 4.64
+      },
+      {
+       "text": "its",
+       "at": 5.06
+      },
+      {
+       "text": "minting",
+       "at": 5.5
+      },
+      {
+       "text": "almost",
+       "at": 5.88
+      },
+      {
+       "text": "all",
+       "at": 6.4
+      },
+      {
+       "text": "melted.",
+       "at": 6.72
+      },
+      {
+       "text": "One",
+       "at": 7.88
+      },
+      {
+       "text": "specimen",
+       "at": 8.1
+      },
+      {
+       "text": "was",
+       "at": 8.54
+      },
+      {
+       "text": "licensed",
+       "at": 8.82
+      },
+      {
+       "text": "for",
+       "at": 9.24
+      },
+      {
+       "text": "export",
+       "at": 9.44
+      },
+      {
+       "text": "in",
+       "at": 9.84
+      },
+      {
+       "text": "1944",
+       "at": 9.98
+      },
+      {
+       "text": "and",
+       "at": 10.7
+      },
+      {
+       "text": "ended",
+       "at": 11.14
+      },
+      {
+       "text": "up",
+       "at": 11.38
+      },
+      {
+       "text": "with",
+       "at": 11.52
+      },
+      {
+       "text": "a",
+       "at": 11.66
+      },
+      {
+       "text": "king",
+       "at": 11.86
+      },
+      {
+       "text": "of",
+       "at": 12.02
+      },
+      {
+       "text": "Egypt.",
+       "at": 12.26
+      }
+     ],
+     "zone": "center",
+     "out": 13.08
+    },
+    "focal": {
+     "x": 0.53,
+     "y": 0.27
+    }
+   },
+   "asset_id": "photo-double-eagle-1933",
+   "asset": {
+    "file": "photo-double-eagle-1933.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_56",
+   "start": 532.381,
+   "end": 544.241,
+   "duration_s": 11.86,
+   "narration": {
+    "cue_id": "E13_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "After a seizure and a Treasury settlement, it was sold \u2014 and in 2021 it sold again for eighteen million, eight hundred seventy-two thousand, two hundred fifty dollars \u2014 a record price for a coin.",
+     "words": [
+      {
+       "text": "After",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.08
+      },
+      {
+       "text": "seizure",
+       "at": 0.24
+      },
+      {
+       "text": "and",
+       "at": 0.56
+      },
+      {
+       "text": "a",
+       "at": 0.8
+      },
+      {
+       "text": "Treasury",
+       "at": 1.1
+      },
+      {
+       "text": "settlement,",
+       "at": 1.24
+      },
+      {
+       "text": "it",
+       "at": 1.94
+      },
+      {
+       "text": "was",
+       "at": 1.96
+      },
+      {
+       "text": "sold",
+       "at": 2.12
+      },
+      {
+       "text": "\u2014",
+       "at": 2.12
+      },
+      {
+       "text": "and",
+       "at": 2.9
+      },
+      {
+       "text": "in",
+       "at": 3.1
+      },
+      {
+       "text": "2021",
+       "at": 3.22
+      },
+      {
+       "text": "it",
+       "at": 4.32
+      },
+      {
+       "text": "sold",
+       "at": 4.38
+      },
+      {
+       "text": "again",
+       "at": 4.68
+      },
+      {
+       "text": "for",
+       "at": 5.12
+      },
+      {
+       "text": "eighteen",
+       "at": 7.37
+      },
+      {
+       "text": "million,",
+       "at": 7.37
+      },
+      {
+       "text": "eight",
+       "at": 7.37
+      },
+      {
+       "text": "hundred",
+       "at": 7.37
+      },
+      {
+       "text": "seventy-two",
+       "at": 7.42
+      },
+      {
+       "text": "thousand,",
+       "at": 7.42
+      },
+      {
+       "text": "two",
+       "at": 7.42
+      },
+      {
+       "text": "hundred",
+       "at": 7.42
+      },
+      {
+       "text": "fifty",
+       "at": 7.42
+      },
+      {
+       "text": "dollars",
+       "at": 9.62
+      },
+      {
+       "text": "\u2014",
+       "at": 9.62
+      },
+      {
+       "text": "a",
+       "at": 10.1
+      },
+      {
+       "text": "record",
+       "at": 10.26
+      },
+      {
+       "text": "price",
+       "at": 10.58
+      },
+      {
+       "text": "for",
+       "at": 10.88
+      },
+      {
+       "text": "a",
+       "at": 11.08
+      },
+      {
+       "text": "coin.",
+       "at": 11.16
+      }
+     ],
+     "zone": "center",
+     "out": 11.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle-1907-rev",
+   "asset": {
+    "file": "photo-double-eagle-1907-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_57",
+   "start": 544.241,
+   "end": 551.481,
+   "duration_s": 7.24,
+   "narration": {
+    "cue_ids": [
+     "E13_070",
+     "E13_071"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The ban itself outlived its author by decades. In 1961 an Eisenhower order extended it to gold held abroad.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "ban",
+       "at": 0.34
+      },
+      {
+       "text": "itself",
+       "at": 0.54
+      },
+      {
+       "text": "outlived",
+       "at": 0.92
+      },
+      {
+       "text": "its",
+       "at": 1.38
+      },
+      {
+       "text": "author",
+       "at": 1.56
+      },
+      {
+       "text": "by",
+       "at": 1.84
+      },
+      {
+       "text": "decades.",
+       "at": 2.0
+      },
+      {
+       "text": "In",
+       "at": 3.02
+      },
+      {
+       "text": "1961",
+       "at": 3.04
+      },
+      {
+       "text": "an",
+       "at": 3.98
+      },
+      {
+       "text": "Eisenhower",
+       "at": 4.08
+      },
+      {
+       "text": "order",
+       "at": 4.6
+      },
+      {
+       "text": "extended",
+       "at": 4.86
+      },
+      {
+       "text": "it",
+       "at": 5.34
+      },
+      {
+       "text": "to",
+       "at": 5.54
+      },
+      {
+       "text": "gold",
+       "at": 5.7
+      },
+      {
+       "text": "held",
+       "at": 6.06
+      },
+      {
+       "text": "abroad.",
+       "at": 6.3
+      }
+     ],
+     "zone": "center",
+     "out": 7.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-cert-10000-rev",
+   "asset": {
+    "file": "photo-gold-cert-10000-rev.jpg"
+   },
+   "credit": "Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E13_58",
+   "start": 551.481,
+   "end": 557.361,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E13_072"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In 1964 the Treasury legalized holding the old gold certificates as collectibles.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "1964",
+       "at": 0.08
+      },
+      {
+       "text": "the",
+       "at": 1.26
+      },
+      {
+       "text": "Treasury",
+       "at": 1.38
+      },
+      {
+       "text": "legalized",
+       "at": 1.66
+      },
+      {
+       "text": "holding",
+       "at": 2.36
+      },
+      {
+       "text": "the",
+       "at": 2.44
+      },
+      {
+       "text": "old",
+       "at": 2.96
+      },
+      {
+       "text": "gold",
+       "at": 3.3
+      },
+      {
+       "text": "certificates",
+       "at": 3.54
+      },
+      {
+       "text": "as",
+       "at": 4.14
+      },
+      {
+       "text": "collectibles.",
+       "at": 4.34
+      }
+     ],
+     "zone": "center",
+     "out": 5.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-nortz",
+   "asset": {
+    "file": "doc-nortz.jpg"
+   },
+   "credit": "Nortz v. United States \u00b7 294 U.S. 317"
+  },
+  {
+   "shot_id": "E13_59",
+   "start": 557.361,
+   "end": 567.121,
+   "duration_s": 9.76,
+   "narration": {
+    "cue_id": "E13_073"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Only on the last day of 1974 \u2014 forty-one years after the order \u2014 did the successor regime end, and Americans could lawfully own gold freely again.",
+     "words": [
+      {
+       "text": "Only",
+       "at": 0.0
+      },
+      {
+       "text": "on",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 0.26
+      },
+      {
+       "text": "last",
+       "at": 0.38
+      },
+      {
+       "text": "day",
+       "at": 0.78
+      },
+      {
+       "text": "of",
+       "at": 0.92
+      },
+      {
+       "text": "1974",
+       "at": 1.06
+      },
+      {
+       "text": "\u2014",
+       "at": 1.06
+      },
+      {
+       "text": "forty-one",
+       "at": 1.99
+      },
+      {
+       "text": "years",
+       "at": 2.92
+      },
+      {
+       "text": "after",
+       "at": 3.24
+      },
+      {
+       "text": "the",
+       "at": 3.5
+      },
+      {
+       "text": "order",
+       "at": 3.66
+      },
+      {
+       "text": "\u2014",
+       "at": 3.66
+      },
+      {
+       "text": "did",
+       "at": 4.24
+      },
+      {
+       "text": "the",
+       "at": 4.44
+      },
+      {
+       "text": "successor",
+       "at": 4.6
+      },
+      {
+       "text": "regime",
+       "at": 5.12
+      },
+      {
+       "text": "end,",
+       "at": 5.58
+      },
+      {
+       "text": "and",
+       "at": 6.3
+      },
+      {
+       "text": "Americans",
+       "at": 6.34
+      },
+      {
+       "text": "could",
+       "at": 6.74
+      },
+      {
+       "text": "lawfully",
+       "at": 7.0
+      },
+      {
+       "text": "own",
+       "at": 7.5
+      },
+      {
+       "text": "gold",
+       "at": 7.84
+      },
+      {
+       "text": "freely",
+       "at": 8.14
+      },
+      {
+       "text": "again.",
+       "at": 8.48
+      }
+     ],
+     "zone": "center",
+     "out": 9.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-fort-knox-vault",
+   "asset": {
+    "file": "photo-fort-knox-vault.jpg"
+   },
+   "credit": "Kevyn Jacobs (public domain)"
+  },
+  {
+   "shot_id": "E13_60",
+   "start": 567.121,
+   "end": 583.91,
+   "duration_s": 16.789,
+   "narration": {
+    "cue_ids": [
+     "E13_074",
+     "E13_075"
+    ]
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE ORDER: FIVE MONTHS",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 16.789,
+     "subline": "THE LAW: FORTY YEARS"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   "asset_id": "photo-supreme-court",
+   "asset": {
+    "file": "photo-supreme-court.jpg"
+   },
+   "credit": "Harris & Ewing \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E13_61",
+   "start": 583.91,
+   "end": 590.41,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PANIC OF 1893",
+     "subline": "America's gold reserve runs dry.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

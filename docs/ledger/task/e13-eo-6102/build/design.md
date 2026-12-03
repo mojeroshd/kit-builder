@@ -51,8 +51,15 @@ the districts map (S17 MapShot path points), never as boxes.
   p.213: "On March 31 the total amount of gold and gold certificates
   outside the Treasury and the Federal reserve banks was
   $760,000,000" — printed on the page; the same page reprints the order).
-- S09 KineticStatement 010+011+012 — photo-fdr-fireside (the double
-  question over Roosevelt at the first fireside-chat microphones).
+- S09 KineticStatement 010 — photo-fdr-fireside (the double
+  question posed over Roosevelt at the first fireside-chat
+  microphones; groups mode — the short cue's own tail is too
+  tight for words mode).
+- S09b KineticStatement 011+012 — doc-res-preamble (the question's
+  two halves over the preamble of the June 5, 1933 joint
+  resolution, 48 Stat. 112 — Congress rehearsing the emergency
+  the question asks about). Split at the validator's statement
+  caps (40 words / 220 chars per statement).
 
 ### The Rules (013–024, 99.5–180.6 s)
 - S10 KineticStatement 013+014 — doc-eba-p2 (Emergency Banking Act
@@ -64,10 +71,16 @@ the districts map (S17 MapShot path points), never as boxes.
   presentation, reason recorded in bands-plan.md; the §5(b) amendment
   text — "export, hoarding, melting, or earmarking of gold or silver
   coin or bullion or currency" — is the page's lower block).
-- S12 KineticStatement 016+017+018 — photo-gold-cert-20-rev (March 6
-  the bank holiday, March 10 the end of the banks' redemption of gold
-  certificates — over the orange reverse of the $20 gold certificate
-  whose redemption just ended).
+- S12 KineticStatement 016 — photo-gold-cert-20-rev (March 6, the
+  bank holiday and the bar on paying out gold — over the orange
+  reverse of the $20 gold certificate).
+- S12b KineticStatement 017+018 — doc-eo6073 (March 10, the end of
+  the banks' redemption of gold certificates, and 6102 as the
+  third step — over the first page of Executive Order 6073
+  itself, March 10, 1933, as printed in the appendix to the
+  respondent's brief in Norman, 294 U.S. 240: the Secretary
+  licensing member banks to reopen, applications through the
+  Federal Reserve Banks). Split at the statement caps.
 - S13 KineticStatement 019+020+021 — photo-gold-escort (the definition
   of hoarding over gold moving through the recognized channels, under
   motorcycle escort).
@@ -112,10 +125,15 @@ the districts map (S17 MapShot path points), never as boxes.
   framed page with the focus on the passage, bands-plan.md; printed
   p.175: the requisition power "was lodged only in the Secretary of
   the Treasury… and not in the President"). HERO.
-- S26 KineticStatement 042+043+044 — doc-farber-opinion (the successor
-  machinery quoted in full on printed p.7 of Farber: EO 6260's
-  acquisition ban and collector exception, the Act's penalty, GRA §4
-  forfeiture).
+- S26 KineticStatement 042 — doc-farber-opinion (the surrender of
+  Campbell's bars under the Secretary's December order, over the
+  Farber opinion page).
+- S26b KineticStatement 043+044 — doc-norman (never charged under
+  6102; the indictment rested on 6260 — over the syllabus page of
+  Norman v. Baltimore & Ohio R. Co., 294 U.S. 240, the Gold
+  Clause Cases' charter: gold-clause bonds are contracts for
+  money, and the June 5 resolution read 'in its legislative
+  setting'). Split at the statement caps.
 - S27 KineticStatement 045 — photo-fdr-morgenthau (the record sentence
   — no conviction under Executive Order 6102 itself — over Roosevelt
   and Morgenthau in the inscribed 1934 car photograph).
@@ -135,13 +153,12 @@ the districts map (S17 MapShot path points), never as boxes.
   House statement sentence on Proclamation 2072 ("the balance will be
   converted into the general fund of the Treasury"). Asset-less, per
   the header note (E12 S42 designed path).
-- S32 KineticStatement 050a — doc-res-preamble (the June 5, 1933 joint
-  resolution, preamble page, 48 Stat. 112).
-- S33 DocPage 050b — doc-res-clause, unbanded (govinfo Statutes
+- S32 DocPage 050 — doc-res-clause, unbanded (govinfo Statutes
   scan, inventory explodes like S19's; framed page, bands-plan.md;
   48 Stat. 113: "declared to be against public policy… discharged
   upon payment, dollar for dollar"; "Approved, June 5, 1933.
-  4.40 p.m.").
+  4.40 p.m."). The resolution's preamble page (48 Stat. 112) is
+  sourced but not pooled — the operative page carries the cue.
 - S34 KineticStatement 051+052 — doc-norman-p241 (Norman syllabus
   point (f): private contracts understood as made subject to the
   Government's rightful authority; point (e): ownership of gold coin
@@ -154,9 +171,15 @@ the districts map (S17 MapShot path points), never as boxes.
   actually suffered; the $1.69-for-$1 demand refused).
 
 ### The Ledger (054–063, 389.6–497.7 s)
-- S37 KineticStatement 054 — photo-double-eagle-1933-rev (Paid: face
-  value, in currency not redeemable in gold — the eagle reverse of
-  the surrendered coin).
+- S37 KineticStatement 054a — photo-double-eagle-1933-rev (Paid:
+  face value, in currency not redeemable in gold — the eagle
+  reverse of the surrendered coin; the cue's first 29 tokens).
+- S37b NumberCard 054b — $14.33 over doc-frbny-imports (the
+  difference per ounce, counted as it is spoken, over printed
+  p.8 of the FRBNY 1934 annual report — the price increase
+  stimulating new gold production; the frozen NumberCard's
+  12-char value cap is why S30/S41 count in millions). Split at
+  the statement caps (the cue alone is 45 words).
 - S38 KineticStatement 055 — doc-perry-syllabus2 (syllabus point 12:
   the Liberty Bond holder who "promised payment in gold of that
   standard, claimed payment after the Government… had withdrawn all
@@ -165,7 +188,7 @@ the districts map (S17 MapShot path points), never as boxes.
   gold coins of the face value of $1,250,000, "known as double
   eagles", stored with Ladenburg, Thalmann & Co. — and the pivot the
   cue itself makes: "Profited: the Treasury of the United States").
-- S41 NumberCard 058 — $2,000,000,000 over doc-gra-fund (GRA printed
+- S41 NumberCard 058 — $2,000 MILLION over doc-gra-fund (GRA printed
   p.341, §10(b): "there is hereby appropriated… the sum of
   $2,000,000,000"; §7's covered-into-the-Treasury clause — the
   revaluation profit's destination — above it on the same page).
@@ -182,10 +205,7 @@ the districts map (S17 MapShot path points), never as boxes.
 - S45 DocPage 060b — doc-farber (indictment paragraph crop: Gus
   Farber, diamond and jewelry merchant of San Francisco, acquired
   thirteen genuine $20 gold coins, under Executive Order No. 6260).
-- S46 KineticStatement 060c-i — doc-baraban-caption (United States v.
-  71.41 Ounces Gold Filled Scrap et al., Claim of Baraban et al.,
-  Second Circuit, Jan. 10, 1938 — caption block crop).
-- S47 DocPage 060c-ii — doc-baraban (printed p.18: license issued
+- S47 DocPage 060c — doc-baraban (printed p.18: license issued
   June 1, 1934, revoked September 24, 1934; the borrowed license; the
   pasteboard box of gold coins seized; forfeiture under §§3–4 of the
   Gold Reserve Act).
@@ -199,12 +219,14 @@ the districts map (S17 MapShot path points), never as boxes.
   clean: the exemptions used lawfully — the collectors' coin kept).
 
 ### The Echo (064–075, 497.7–583.91 s)
-- S51 PhotoFull 064+065a — photo-fort-knox (the United States Bullion
+- S51 PhotoFull 064 — photo-fort-knox (the United States Bullion
   Depository from outside its gated entrance, 1939). HERO.
-- S52 KineticStatement 065b — photo-assay-storage (the depository
+- S52 KineticStatement 065 — photo-assay-storage (the depository
   finished in December 1936 and the first gold arrived in January
   1937 — over the shipments' staging point: hundreds of U.S. Mail
-  bullion boxes on skids at the New York Assay Office).
+  bullion boxes on skids at the New York Assay Office). Cue 065
+  rides this backing whole: the frozen narration model admits no
+  full-cue + trailing-partial shot.
 - S53 KineticStatement 066 — photo-gold-cert-10000 (the Mint's "coin
   bars resulting from the melting of gold coins" over the Series 1934
   $10,000 gold certificate — Chase portrait, Morgenthau signature;
@@ -217,42 +239,70 @@ the districts map (S17 MapShot path points), never as boxes.
 - S56 KineticStatement 070+071 — photo-gold-cert-10000-rev (the ban
   outlived its author; the 1961 extension to gold held abroad — the
   certificate's orange reverse).
-- S57 KineticStatement 072+073 — doc-nortz (1964, the old
-  certificates lawful to hold again, and the long road to 1974 —
-  Nortz v. United States, 294 U.S. 317: a gold certificate "is not a
-  warehouse receipt… but is currency"; Congress's authority to take
-  over all gold coin and certificates).
-- S58 KineticStatement 074+075 — photo-supreme-court (the order itself
-  had lived less than five months, but the law that followed it stood
-  for four decades — the crowd in the Supreme Court's marble hall,
-  Oct. 5, 1936, where that law was sealed).
+- S57 KineticStatement 072 — doc-nortz (1964, the old certificates
+  lawful to hold again — Nortz v. United States, 294 U.S. 317: a
+  gold certificate "is not a warehouse receipt… but is currency";
+  Congress's authority to take over all gold coin and
+  certificates).
+- S57b KineticStatement 073 — photo-fort-knox-vault (the last day
+  of 1974, gold lawful again — over the depository's present-day
+  exterior, 1998, declared modern: the gold stayed; the freedom
+  came back). Split at the statement caps.
+- S58 PhotoCard 074+075 — photo-supreme-court (title "THE ORDER:
+  FIVE MONTHS", subline "THE LAW: FORTY YEARS" — the closing
+  cues ride a card, not a statement: their combined 50 words
+  exceed the statement caps; the crowd in the Supreme Court's
+  marble hall, Oct. 5, 1936, where that law was sealed).
 - S60 EndCard — asset-less (E12 precedent). The D9 plant for E14 (the
   Panic of 1893) rides the final narration seconds and the end card.
 
-Cue coverage: 75/75, no cue repeated, no asset repeated (56 pooled
+Cue coverage: 75/75, no cue repeated, no asset repeated (59 pooled
 assets, each used exactly once — the builder asserts this).
 
-## Mix table (design-stage, runtime-weighted vs 583.91 s master)
+## Mix table (AS BUILT — from the validated shotlist, vs 583.91 s master)
 
-| Class | Shots | ≈Seconds | ≈Share |
+| Class | Shots | Seconds | Share |
 |---|---|---|---|
-| DocPage (document as subject) | 15 | 179 | 30.7% |
-| KineticStatement over documents | 13 | 122 | 20.9% |
-| KineticStatement over photos/coins | 20 | 165 | 28.3% |
-| PhotoCard / PhotoFull | 2 | 20 | 3.4% |
-| NumberCard over documents | 2 | 20 | 3.4% |
-| LineChart (pending template) | 2 | 18 | 3.1% |
-| MapShot | 1 | 14 | 2.4% |
-| QuoteCard | 1 | 15 | 2.5% |
-| KineticStatement over case captions | 2 | 12 | 2.1% |
+| DocPage (document as subject) | 16 | 171.3 | 29.3% |
+| KineticStatement over documents | 14 | 122.5 | 21.0% |
+| KineticStatement over photos/coins | 19 | 181.0 | 31.0% |
+| NumberCard over documents | 4 | 35.0 | 6.0% |
+| PhotoCard | 2 | 23.0 | 3.9% |
+| LineChart (pending template) | 2 | 20.8 | 3.6% |
+| MapShot | 1 | 13.6 | 2.3% |
+| QuoteCard (asset-less) | 1 | 14.7 | 2.5% |
+| PhotoFull | 1 | 2.1 | 0.4% |
 | EndCard | 1 | 6.5 (past master) | — |
+
+Total: 61 entries (60 content + EndCard), 59 pooled assets, each
+used exactly once; 75/75 cues covered exactly once. Frozen
+validator: PASS (see the Gate 4 record).
 
 Text-page FLAT backing (D15): by construction ≈0 s — every
 document-backed KineticStatement rides a page whose own content is
 the beat's evidence (caption blocks, syllabus points, statement
 tables), and DocPage shots are the subject treatment, which the D15
-measure excludes. DocPage subject share ≈30.7% < 40% cap under any
+measure excludes. DocPage subject share 29.3% < 40% cap under any
 reading.
+
+Validator fix round (recorded): the first build failed the frozen
+validator with 25 violations in five classes — (1) statements over
+the 40-word / 220-char caps: five shots split at cue/token
+boundaries over five newly pooled backings (res-preamble,
+eo6073 — sourced for this fix from the Norman brief appendix,
+norman, frbny-imports, fort-knox-vault) and the closing pair
+re-templated as a PhotoCard; (2) word-by-word tail rests under
+the 0.3 s static-first minimum: two shots converted to groups
+mode (the groups tail rule binds the last group's onset) and one
+short cue likewise; (3) NumberCard values over the 12-char cap:
+the two billion-dollar cards count in millions with a MILLION
+DOLLARS label, and a fourth card ($14.33, the per-ounce
+difference) was split out of cue 054; anchor windows widened to
+satisfy the 1.2 s count-span and final-hold rules; (4) focal/face
+audits: the three coin-relief focals and the gold-unload guard's
+focal set to their recorded face boxes; (5) asset binding: the
+Fort Knox PhotoFull's pool line re-bound to cue 064 alone after
+the narration-model split. Rebuilt: PASS with zero violations.
 
 ## Chart declarations (PENDING-CHART-TEMPLATE)
 
@@ -325,11 +375,10 @@ shots must not be rendered until it lands.
    Morgenthau Jr. photograph instead.
 6. Sourced but NOT pooled: doc-norman (294 U.S. 240 — its
    dollar-for-dollar syllabus duplicates the resolution text shown
-   at S33; the p.241 page is pooled instead); doc-frbny-imports
-   (silver-purchases page, off-beat); photo-fort-knox-vault (1998
-   depository exterior — the 1939 LOC photograph covers the
-   depository and the modern exterior is not needed);
-   doc-uebersee-license (83 F.2d 225, printed p.227 — the license
+   at S33; the p.241 page is pooled instead);
+   doc-baraban-caption (94 F.2d 17,
+   printed p.17 — the forfeiture page, p.18, carries the Baraban
+   beat alone); doc-uebersee-license (83 F.2d 225, printed p.227 — the license
    application and its 1935 denial; the episode's license beats are
    carried by the Farber and Baraban pages, and the Uebersee beat
    itself rides the facts crop); the unlisted coin/certificate

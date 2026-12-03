@@ -86,14 +86,7 @@ ROWS = [
      "heads the provision 'Hoarding, etc., deemed an offense. "
      "Penalty.'",
      ("E13_013", "E13_014"), None),
-    ("doc-res-preamble", "doc-res-preamble.jpg", "document",
-     "Joint Resolution · 48 Stat. 112", GOV,
-     "Preamble page of the Joint Resolution of June 5, 1933 (48 "
-     "Stat. 112): the recitals that provisions for payment in gold "
-     "obstruct Congress's constitutional power to regulate the "
-     "value of money and are contrary to public policy.",
-     ("E13_050",), None),
-    ("doc-res-clause", "doc-res-clause.jpg", "document",
+        ("doc-res-clause", "doc-res-clause.jpg", "document",
      "Joint Resolution · 48 Stat. 113", GOV,
      "Operative page of the June 5, 1933 resolution (48 Stat. 113): "
      "gold-payment provisions 'are declared to be against public "
@@ -213,15 +206,8 @@ ROWS = [
      "gold withheld, acquired, transported, melted or treated… "
      "shall be forfeited to the United States'. One small "
      "redaction bar touches only the running head.",
-     ("E13_042", "E13_043", "E13_044"), None),
-    ("doc-baraban-caption", "doc-baraban-caption.jpg", "document",
-     "United States v. Baraban · 94 F.2d 17", GOV,
-     "Caption block of United States v. 71.41 Ounces Gold Filled "
-     "Scrap et al. (94 F.2d 17): 'Claim of BARABAN et al. / No. "
-     "132. / Circuit Court of Appeals, Second Circuit. / Jan. 10, "
-     "1938.' Cropped to the caption block at pool build.",
-     ("E13_060",), None),
-    ("doc-baraban", "doc-baraban.jpg", "document",
+     ("E13_042",), None),
+        ("doc-baraban", "doc-baraban.jpg", "document",
      "United States v. Baraban · 94 F.2d 17", GOV,
      "Printed page 18 of the Baraban opinion: the Baraban "
      "Refining Company's Treasury license, issued June 1, 1934, "
@@ -262,7 +248,7 @@ ROWS = [
      "coin, and gold certificates outstanding shall be taken over "
      "by the Government'; point 6 — the holder who surrendered "
      "his certificate dollar for dollar suffered no actual loss.",
-     ("E13_072", "E13_073"), None),
+     ("E13_072",), None),
     ("doc-norman-p241", "doc-norman-p241.jpg", "document",
      "Norman v. Baltimore & Ohio · 294 U.S. 240", GOV,
      "Syllabus page 241 of Norman v. Baltimore & Ohio Railroad "
@@ -389,7 +375,7 @@ ROWS = [
      "National Archives", GOV,
      "Franklin D. Roosevelt at his desk before two network "
      "microphones — the first fireside chat, March 12, 1933.",
-     ("E13_010", "E13_011", "E13_012"), ("photo-fdr-fireside.jpg", 0)),
+     ("E13_010",), ("photo-fdr-fireside.jpg", 0)),
     ("photo-fdr-morgenthau", "photo-fdr-morgenthau.jpg", "photograph",
      "National Archives", GOV,
      "Franklin D. Roosevelt and Henry Morgenthau Jr. in an open "
@@ -438,7 +424,7 @@ ROWS = [
      "gated entrance, 1939 (Library of Congress, cph.3c34603, no "
      "known restrictions; the negative's film border is cropped "
      "out).",
-     ("E13_064", "E13_065"), None),
+     ("E13_064",), None),
     ("photo-supreme-court", "photo-supreme-court.jpg", "photograph",
      "Harris & Ewing · Library of Congress", GOV,
      "A crowd queueing inside the Supreme Court's marble hall, "
@@ -472,7 +458,7 @@ ROWS = [
      "Reverse of the $20 gold certificate, Series 1922: the "
      "orange reverse — 'TWENTY DOLLARS' over the shield of the "
      "Great Seal (National Numismatic Collection photograph).",
-     ("E13_016", "E13_017", "E13_018"), None),
+     ("E13_016",), None),
     ("photo-double-eagle-1907", "photo-double-eagle-1907.jpg",
      "photograph",
      "Smithsonian National Numismatic Collection", GOV,
@@ -548,6 +534,57 @@ ROWS = [
      "numbered, reserve-bank cities dotted, bold line art. A "
      "different map from all three used in E12.",
      ("E13_028", "E13_029"), None),
+
+    # ---- added at the validator fix round (statement caps) ----
+    ("doc-res-preamble", "doc-res-preamble.jpg", "document",
+     "Joint Resolution of June 5, 1933 · 48 Stat. 112", GOV,
+     "First page of the joint resolution of June 5, 1933 "
+     "(48 Stat. 112): the preamble recitals rehearsing the "
+     "banking emergency and the gold clauses in public and "
+     "private contracts, ahead of the operative clause at "
+     "48 Stat. 113.",
+     ("E13_011", "E13_012"), None),
+    ("doc-eo6073", "doc-eo6073.jpg", "document",
+     "Executive Order 6073 · March 10, 1933", GOV,
+     "First page of Executive Order No. 6073, March 10, 1933, "
+     "as printed in the appendix to the respondent's brief in "
+     "Norman v. Baltimore & Ohio R. Co. (294 U.S. 240): issued "
+     "under Section 5(b) as amended by the Act of March 9, 1933; "
+     "the Secretary of the Treasury is empowered to license "
+     "member banks to resume their usual banking functions, "
+     "applications filed through the Federal Reserve Banks.",
+     ("E13_017", "E13_018"), None),
+    ("doc-norman", "doc-norman.jpg", "document",
+     "Norman v. Baltimore & Ohio R. Co. · 294 U.S. 240", GOV,
+     "Syllabus page 240 of Norman v. Baltimore & Ohio Railroad "
+     "Co., 294 U.S. 240 (decided February 18, 1935): the Gold "
+     "Clause Cases caption (with United States v. Bankers Trust "
+     "Co.); syllabus points 1-3 — a gold-clause bond is a "
+     "contract for payment in money, not in gold coin as a "
+     "commodity, and the Joint Resolution of June 5, 1933 is to "
+     "be considered 'in its legislative setting, with other "
+     "measures in pari materia'; the footnote names Nortz "
+     "(p. 317) and Perry (p. 330).",
+     ("E13_043", "E13_044"), None),
+    ("doc-frbny-imports", "doc-frbny-imports.jpg", "document",
+     "Federal Reserve Bank of New York · Annual Report 1934", GOV,
+     "Federal Reserve Bank of New York, Twentieth Annual Report "
+     "(1934), printed page 8: the substantial increase in the "
+     "price of gold stimulating the mining of new gold (new gold "
+     "produced in the United States during 1934 about "
+     "$108,000,000; scrap gold purchased by assay offices and "
+     "mints close to $100,000,000), above the report's Silver "
+     "Purchases section.",
+     ("E13_054",), None),
+    ("photo-fort-knox-vault", "photo-fort-knox-vault.jpg",
+     "photograph",
+     "Kevyn Jacobs (public domain)", GOV,
+     "The United States Bullion Depository at Fort Knox from "
+     "outside, photograph dated January 6, 1998, released into "
+     "the public domain by the photographer. A modern view, "
+     "used as the building's present-day portrait, never as "
+     "period evidence.",
+     ("E13_073",), "face_none"),
 ]
 
 assets = []

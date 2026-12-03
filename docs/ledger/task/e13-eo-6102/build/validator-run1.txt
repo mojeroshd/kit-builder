@@ -1,0 +1,26 @@
+VALIDATOR FAIL (25 violations):
+  - E13_05: completed statement rests < static-first minimum (word-by-word tail rule)
+  - E13_05: static-first — no instant where all text is fully revealed together (complete at 11.81s, first exit 11.98s)
+  - E13_09: statement over 40 words
+  - E13_09: statement over 220 chars
+  - E13_12: statement over 40 words
+  - E13_12: statement over 220 chars
+  - E13_14: the audited face (centre 0.49, 0.20 of the image) leaves the frame under the cover crop + camera (lands at 0.50, -0.04) — set props.focal toward the face or choose another asset (focal/face audit, root-fix build; the E1 Fisher class)
+  - E13_14: completed statement rests < static-first minimum (word-by-word tail rule)
+  - E13_14: static-first — no instant where all text is fully revealed together (complete at 10.27s, first exit 10.20s)
+  - E13_16: props.focal (0.30, 0.30) lies outside the recorded face box (0.21, 0.18)-(0.26, 0.25) expanded by 0.25 of its size — the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)
+  - E13_26: statement over 40 words
+  - E13_26: statement over 220 chars
+  - E13_30: value over 12 chars
+  - E13_30: final value holds 1.08s to shot end < required 2.40s (final-value hold, iteration -05)
+  - E13_30: final value holds 1.08s to its fade < required 2.40s (final-value hold, iteration -05)
+  - E13_30: value-label hold 1.92s < required 2.40s (D6)
+  - E13_36: statement over 40 words
+  - E13_36: statement over 220 chars
+  - E13_39: value over 12 chars
+  - E13_39: anchored count span 0.76s < 1.2s minimum (counter flicker rule)
+  - E13_48: asset was audited for the line 'Much of the gold went to Fort Knox. The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York — by the United States mail.' but this shot's narration is 'Much of the gold went to Fort Knox.' — the pool binding and the shotlist assignment diverge (the E1 FDR class): the two lines share 0 content word(s) [], below the 2-word binding threshold (v2.7, harvest-5 F27); rebind the asset or record props.asset_override with the reason (asset-binding audit, root-fix build)
+  - E13_54: statement over 220 chars
+  - E13_55: statement over 40 words
+  - E13_55: statement over 220 chars
+  - E13_56: endcard subline over 64 chars
