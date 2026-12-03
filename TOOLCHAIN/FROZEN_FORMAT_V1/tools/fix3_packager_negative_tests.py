@@ -159,6 +159,27 @@ def main():
           "run-record.timings.json" in wf_a
           and "run_record_sha256" in wf_a
           and 'open(rec_path, "w")' not in wf_a)
+    # Defect 3 (proven by run 47047372275): the driver's
+    # input fingerprint binds the constructed renderer env,
+    # PATH included (Q4) — and each setup action prepends
+    # its toolcache dir, so a different setup ORDER in the
+    # join job than in the render jobs makes a different
+    # PATH string, a different input hash, and the join
+    # refuses every chunk the matrix rendered. The standing
+    # invariant: in the render and join jobs, setup-python
+    # precedes setup-node (the uniform order every job
+    # shares), so both construct the identical PATH.
+    def _setup_order(job_name):
+        seg = wf_a.split(f"\n  {job_name}:", 1)[1]
+        seg = seg.split("\n  join:", 1)[0] \
+            if job_name == "render" else seg
+        py = seg.find("actions/setup-python")
+        nd = seg.find("actions/setup-node")
+        return py != -1 and nd != -1 and py < nd
+    check("render.yml setup order is uniform (setup-python "
+          "before setup-node in render and join — the PATH "
+          "fingerprint invariant)",
+          _setup_order("render") and _setup_order("join"))
 
     print()
     if FAILURES:

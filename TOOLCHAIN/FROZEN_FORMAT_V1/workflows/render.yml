@@ -26,6 +26,17 @@
 # dispatch-ref trust is a recorded, accepted residual risk
 # (docs/DECISIONS.md, 2026-11-22).
 #
+# SETUP ORDER IS LOAD-BEARING (v2.12 item 3, defect proven by
+# run 47047372275): the driver's input fingerprint binds the
+# constructed renderer environment, PATH included (v2.11 Q4).
+# Each setup action PREPENDS its toolcache dir to PATH, so the
+# order of setup steps decides the PATH string — and the join
+# can only carry chunks whose evidence binds the SAME string.
+# Every job therefore runs the same setup order (checkout ->
+# setup-python -> setup-node); the run above proved the point
+# by refusing all 7 chunks when the join's order differed,
+# with <env:renderer> the only differing input category.
+#
 # SHAPE: plan (chunk matrix from the package's data.json) ->
 # render (one matrix job per frame-range chunk, each rendering via
 # tools/render_chunks.py --chunk against its own bundle) ->
@@ -172,6 +183,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
@@ -211,9 +225,6 @@ jobs:
       - name: Install project dependencies
         working-directory: inputs/project
         run: npm ci --no-audit --no-fund
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
       - name: Install gate dependencies
         run: pip install --quiet numpy pillow
       - name: Download all chunks
