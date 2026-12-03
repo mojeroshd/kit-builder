@@ -100,3 +100,85 @@ and 10).
   construction). word_sync_audit on the corrected stream: PASS
   (0 words-mode shots — the lab carries no word-timed elements; the
   audit's verdict is vacuous by construction and is reported as such).
+
+## Steps 5–6 — project, stills, preflights, pack (2026-12-03)
+
+Front project prepped at front-projects/lab-screen-2026-12/
+06_FROZEN_PILOT (9 assets baked with the series grade; segments
+SegA 0–69.3s/2079f, SegB 69.3–127.72s/1753f, SegC 127.72–193.18s/
+1964f; 5,796 frames). Stills rendered: 27 of 30 (LAB_01–LAB_05,
+LAB_07–LAB_10 × start/mid/final).
+
+FINDING F-1 (LAB_06, UnitGrid — RENDER-BLOCKING): the full stills
+run aborted at LAB_06 with, verbatim:
+  FAIL LAB_06__start.png:  LimitError  text does not fit: "FIVE OF
+  EVERY TWENTY-FIVE SQUARES — ONE "… font=garamond400 maxWidth=772
+  maxLines=1 minSize=24
+The 60-character caption is inside the design's stated caption
+envelope (≤70 chars, design §3) and the frozen validator PASSed
+the shotlist — but the UnitGrid caption cannot fit one line at
+its laid-out width (772 px, garamond400, min size 24). The
+validator's text-limit envelope and the layout engine's fit
+disagree for this template/caption pair. LAB_06 has no stills
+and is excluded from the pack below; recorded, not fixed (no
+library changes in a screening build).
+
+stage_preflight.py --gate 4 (clean tree): ran, rc=0; diagnostic
+only — "Project-specific checks NOT RUN; supply --project
+before project operations" (a ledger-packet lab has no Studio
+PROJECT.json project; the --packet route is Gate-2-only per the
+tool's own block message). The binding Gate-4 machine evidence
+is still_preflight, per the E13 packet precedent.
+
+still_preflight.py on the full 10-shot list, verbatim:
+  preflight: validator PASS
+  PREFLIGHT FAIL at layout/manifest:
+  MANIFEST FAIL: text does not fit: "FIVE OF EVERY TWENTY-FIVE
+  SQUARES — ONE "… font=garamond400 maxWidth=772 maxLines=1
+  minSize=24
+  no preflight record written — the full render must not start
+(F-1 again, at the preflight's layout layer; the run stops
+there, so the face layer does not execute in the full pass.)
+
+A filtered 9-shot list (LAB_06 removed) is refused by the
+validator, verbatim: "VALIDATOR FAIL (5 violations): LAB_07:
+timeline gap/overlap — starts 127.72 after previous end 112.18;
+narration coverage broken: cue LAB_022 is not covered by any
+shot; LAB_023; LAB_024; LAB_025" — a mid-timeline exclusion is
+not a legal shotlist, so the face verdicts were produced by
+running the frozen face layer itself (still_preflight.
+run_face_layer, unmodified; one-shot manifests from the
+toolchain's build_manifest.mjs; driver build/face_diag.py,
+full output build/face-layer-diagnostic.json):
+
+FACE VERDICTS (design §4.8 — real PASS/FAIL with counts):
+- LAB_01 (MoneyFlow over the Morgan photograph): PASS —
+  shots_checked 1, subject faces 1 (detector score 0.9239,
+  protected), violations 0. The near-equal dual-source payload
+  does not touch the face under the gate's rules.
+- LAB_07 (SlopeChart over the Wilson photograph): FAIL —
+  shots_checked 1, subject faces 2, violations 4, verbatim:
+  (1) landmark-eye, frame 44, eye 1, face score 0.9043 — "an
+  occluder covers an eye (disk / eye-band test, occluders
+  dilated by the transform-error bound)";
+  (2) area, frame 0, coverage 0.9248 — "the union of occluders
+  covers >= 15% of the derived true box (visible portion when
+  frame-cropped)";
+  (3) landmark-eye, frame 96, eye 0, second face score 0.5208;
+  (4) area, frame 590, coverage 0.8213.
+  Layer totals: shots_checked 2, subject_faces 3, status FAIL,
+  review_faces 12, glance_faces 0, cross_check_review 0.
+  This is the design §3 LAB_07 probe answered: the slope lines
+  and endpoint labels at P1 value 6 / P2 value 40 DO collide
+  with the face — a violation, not a legible near-miss.
+
+Step 6 — stills pack (tools/build_stills_pack.py over the
+9 renderable shots; LAB_06 excluded per F-1):
+runtime/lab-screen/scenes/stills-pack/ — 9 shots, 3 sheets,
+7 muted-probe questions; pack_sha256
+58e18231dc5e0bc536cd9fc615ebf7cc177258127dd551fda63a936f6553a719
+(pack.json sha256 identical).
+
+Steps 0–6 complete. Per-template screening verdicts are NOT
+issued in this run — they belong to the step-11 close-out,
+after the samples and the film exist.
