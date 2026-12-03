@@ -3732,6 +3732,14 @@ class EnforcementDrift(unittest.TestCase):
                 'scene_sample',
                 entry('scene_sample', 'sample.mp4', '2026-11-25',
                       '2026-11-25T09:00:00+00:00')))
+        # D12: a governed entry first sealed in the
+        # measurement era (2026-12-04) whose artifact is
+        # not a readable scene-sample record.
+        fired[('scene_sample', 'D12')] = any(
+            'D12 is BLOCKED' in x for x in errs(
+                'scene_sample',
+                entry('scene_sample', 'sample.mp4', '2026-12-04',
+                      '2026-12-04T09:00:00+00:00')))
         # D13: scene_sample after the cold-review cutoff, none.
         e = entry('scene_sample', 'sample.mp4', '2026-11-22',
                   '2026-11-22')
@@ -3763,6 +3771,127 @@ class EnforcementDrift(unittest.TestCase):
                 in E.MACHINE_RULES.items() for rule in rules}
         self.assertEqual(set(fired), want)
         self.assertTrue(all(fired.values()), fired)
+
+
+class D12Measurement(unittest.TestCase):
+    """v2.12 item 6 (remainder): D12 is measured, not
+    declared. The gate probes the samples file the
+    scene-sample record binds by hash — 960x540, 30 fps,
+    three 20-second windows at the beginning, middle and
+    end — and fails on any disagreement between the
+    record's declaration and the probe (the E12 shape:
+    declared 1920x1080, marked done). Entries first
+    sealed before 2026-12-04 keep the attestation form."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.samples = self.base / 'samples.mp4'
+        self._encode(self.samples, '960x540', 60)
+        self.samples_sha = hashlib.sha256(
+            self.samples.read_bytes()).hexdigest()
+        self.episode_s = 597.62
+
+    @staticmethod
+    def _encode(path, size, seconds):
+        import subprocess
+        subprocess.run(
+            ['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi',
+             '-i', f'color=c=black:s={size}:r=30:d={seconds}',
+             '-c:v', 'libx264', '-preset', 'ultrafast',
+             '-crf', '51', '-pix_fmt', 'yuv420p', str(path)],
+            check=True)
+
+    def _deliverable(self, **overrides):
+        d = {'file': 'samples.mp4', 'sha256': self.samples_sha,
+             'resolution': '960x540', 'fps': 30, 'frames': 1800,
+             'duration_s': 60.0,
+             'episode_duration_s': self.episode_s,
+             'excerpts': [
+                 {'start_s': 0.0, 'end_s': 20.0},
+                 {'start_s': 288.81, 'end_s': 308.81},
+                 {'start_s': 577.62, 'end_s': 597.62}]}
+        d.update(overrides)
+        return d
+
+    def _entry(self, deliverable=None, sealed='2026-12-04',
+               attestations=None):
+        doc = {'deliverable': deliverable
+               if deliverable is not None
+               else self._deliverable()}
+        raw = json.dumps(doc).encode()
+        (self.base / 'scene-sample-record.json').write_bytes(raw)
+        if attestations is None:
+            attestations = attest('scene_sample')
+        return {'artifact': 'scene-sample-record.json',
+                'sha256': hashlib.sha256(raw).hexdigest(),
+                'date': sealed, 'recorded_by': 'test',
+                'sealed_on': sealed + 'T09:00:00+00:00',
+                'attestations': attestations}
+
+    def _d12_errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        errors = E.stage_rule_errors(
+            record, 'scene_sample', entry, base=self.base)
+        return [e for e in errors
+                if e.startswith("stage 'scene_sample' D12")]
+
+    def test_compliant_samples_measure_clean(self):
+        self.assertEqual(self._d12_errors(self._entry()), [])
+
+    def test_declared_1080p_against_540p_file_fails(self):
+        entry = self._entry(self._deliverable(
+            resolution='1920x1080'))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('declares resolution' in e
+                            for e in errors), errors)
+
+    def test_real_1080p_file_fails_the_rule(self):
+        big = self.base / 'samples-1080.mp4'
+        self._encode(big, '1920x1080', 2)
+        sha = hashlib.sha256(big.read_bytes()).hexdigest()
+        entry = self._entry(self._deliverable(
+            file='samples-1080.mp4', sha256=sha,
+            resolution='1920x1080', frames=60, duration_s=2.0))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('measure 1920x1080, not the '
+                            '960x540' in e for e in errors),
+                        errors)
+
+    def test_missing_samples_file_is_blocked(self):
+        entry = self._entry(self._deliverable(
+            sha256='0' * 64))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('D12 is BLOCKED' in e
+                            for e in errors), errors)
+
+    def test_two_excerpt_windows_fail(self):
+        entry = self._entry(self._deliverable(excerpts=[
+            {'start_s': 0.0, 'end_s': 20.0},
+            {'start_s': 577.62, 'end_s': 597.62}]))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('exactly three' in e
+                            for e in errors), errors)
+
+    def test_middle_window_off_centre_fails(self):
+        entry = self._entry(self._deliverable(excerpts=[
+            {'start_s': 0.0, 'end_s': 20.0},
+            {'start_s': 100.0, 'end_s': 120.0},
+            {'start_s': 577.62, 'end_s': 597.62}]))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('middle' in e for e in errors),
+                        errors)
+
+    def test_pre_era_entry_keeps_the_attestation_form(self):
+        atts = attest('scene_sample') + [
+            {'rule': 'D12', 'status': 'done'}]
+        entry = self._entry(sealed='2026-12-03',
+                            attestations=atts)
+        self.assertEqual(E._d12_machine_errors(
+            entry, base=self.base), [])
+        self.assertEqual(self._d12_errors(entry), [])
 
 
 class AdjudicationPath(unittest.TestCase):
