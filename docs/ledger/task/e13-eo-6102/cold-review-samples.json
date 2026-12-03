@@ -1,0 +1,8 @@
+{
+ "file_sha256": "bcd8ea8725a0fe0da0af7735c572e00ea3232cf4f756f5681bd7655e1289527c",
+ "routes": [
+  "gemini-web"
+ ],
+ "triage_ref": "docs/ledger/task/e13-eo-6102/cold-review-triage-samples.md",
+ "triage_sha256": "316d89ba08101ed7bc1a0dbaacd5061f3df1d80af980ba71008eca944af371e6"
+}
