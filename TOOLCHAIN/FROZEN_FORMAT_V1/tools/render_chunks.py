@@ -240,6 +240,104 @@ def renderer_env(source=None):
     return dict(sorted(out.items()))
 
 
+def _fingerprint_path_value(value, env):
+    """Normalize a PATH value for the input fingerprint
+    (v2.12 item 3 hardening, red-team A3): literal HOME
+    and TMPDIR prefixes are machine-specific BY
+    CONSTRUCTION — two honest runs by different users, or
+    with different temp dirs, produced different input
+    hashes for identical inputs and tools. Those prefixes
+    become placeholders; the ORDER and identity of the
+    remaining entries stay bound (the Actions setup-order
+    guarantee is not weakened: python-before-node still
+    hashes differently from node-before-python, because
+    the toolcache entries keep their tool + version
+    segments). What remains environment-bound, by design:
+    the non-placeholder path entries themselves, the
+    allowlisted locale/TZ/node-option values, and the
+    tool versions bound separately below."""
+    home = str(env.get("HOME") or "")
+    tmpdir = str(env.get("TMPDIR") or "")
+    out = []
+    for entry in str(value).split(os.pathsep):
+        e = entry
+        if tmpdir and (e == tmpdir or e.startswith(tmpdir + "/")):
+            e = "<TMPDIR>" + e[len(tmpdir):]
+        elif home and (e == home or e.startswith(home + "/")):
+            e = "<HOME>" + e[len(home):]
+        elif e.startswith("/opt/hostedtoolcache/"):
+            # <TOOLCACHE>/<Tool>/<version>/... — drop the
+            # arch segment's machine spelling, keep tool
+            # and version (they are real inputs).
+            parts = e.split("/")
+            if len(parts) >= 6:
+                e = "<TOOLCACHE>/" + "/".join(
+                    [parts[3], parts[4]] + parts[6:])
+            else:
+                e = "<TOOLCACHE>" + e[len("/opt/hostedtoolcache"):]
+        out.append(e)
+    return os.pathsep.join(out)
+
+
+def _tool_versions(env):
+    """The versions of the tools that actually steer a
+    render (v2.12 item 3 hardening, red-team A1-2/A2):
+    the PATH string alone never bound the BINARIES.
+    Resolved through the constructed env's PATH and run
+    for their first version line; a tool that cannot be
+    found or run records "absent" — a later run that
+    finds it hashes differently, failing closed."""
+    versions = {"python": ".".join(str(v) for v in
+                                   sys.version_info[:3])}
+    search_path = str(env.get("PATH") or "")
+    for tool, argv in (("node", ["--version"]),
+                       ("ffmpeg", ["-version"])):
+        exe = shutil.which(tool, path=search_path) \
+            if search_path else shutil.which(tool)
+        if exe is None:
+            versions[tool] = "absent"
+            continue
+        try:
+            r = subprocess.run([exe, *argv], capture_output=True,
+                               text=True, timeout=10)
+            line = (r.stdout or "").splitlines()
+            versions[tool] = line[0].strip() if line else "absent"
+        except (OSError, subprocess.SubprocessError):
+            versions[tool] = "absent"
+    return versions
+
+
+def renderer_env_fingerprint(source=None):
+    """The fingerprint form of the constructed renderer
+    environment — what enumerate_inputs hashes. This is
+    NOT the env any subprocess receives (that is
+    renderer_env(), literal values intact); it is the
+    env's identity for input-invalidation: HOME/TMPDIR
+    literal values normalized away (machine-specific by
+    construction), PATH normalized as above, plus the
+    resolved tool versions and, when the runner provides
+    them, the runner image identity (ImageOS /
+    ImageVersion — v2.12 item 3 hardening)."""
+    env = renderer_env(source)
+    fp = {}
+    for k, v in env.items():
+        if k == "HOME":
+            fp[k] = "<HOME>"
+        elif k == "TMPDIR":
+            fp[k] = "<TMPDIR>"
+        elif k == "PATH":
+            fp[k] = _fingerprint_path_value(v, env)
+        else:
+            fp[k] = v
+    fp["<tool_versions>"] = _tool_versions(env)
+    src = os.environ if source is None else source
+    image = {k: str(src[k]) for k in ("ImageOS", "ImageVersion")
+             if k in src}
+    if image:
+        fp["<runner_image>"] = image
+    return dict(sorted(fp.items()))
+
+
 # --- gate outcomes (post-E8 fix build; shora synthesis decision 2)
 # The six-state outcome vocabulary. The join's exit reflects only
 # BLOCKING outcomes; PASS / ADJUDICATED / NOT_APPLICABLE are
@@ -836,7 +934,7 @@ def render_command(remotion, serve_url, item, dest,
 
 def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
                          inputs_sha256=None, input_hash=None,
-                         spec=None):
+                         spec=None, plan_hash=None):
     """Measure chunk file `dest` and write its evidence record
     + packet-hash list beside it. Raises SystemExit (the chunk
     job fails, no evidence) when the chunk violates the
@@ -963,6 +1061,14 @@ def write_chunk_evidence(dest, item, dims, fps, decoded_frames,
     if inputs_sha256 is not None:
         record["inputs_sha256"] = inputs_sha256
         record["input_hash"] = input_hash
+    # v2.12 item 3 hardening: the evidence binds the PLAN
+    # it was rendered under (plan_hash — see
+    # compute_plan_hash). An explicit argument wins; the
+    # plan item's own field is the driver's normal path.
+    _plan_hash = plan_hash if plan_hash is not None \
+        else item.get("plan_hash")
+    if _plan_hash is not None:
+        record["plan_hash"] = _plan_hash
     record["record_sha256"] = record_self_hash(record)
     Path(str(dest) + ".evidence.json").write_bytes(
         (json.dumps(record, indent=1) + "\n").encode("utf-8"))
@@ -1138,6 +1244,35 @@ def load_chunk_evidence(chunk_path, item, spec=None):
                           f"rendered from different inputs "
                           f"(v2.11 Batch 15, Hark H1); the "
                           f"join refuses")
+        # v2.12 item 3 hardening (red-team A1): the plan
+        # binding. When the join's plan item carries a
+        # plan_hash (every driver invocation computes
+        # one), the evidence must bind the SAME plan —
+        # a chunk rendered under a different plan (a
+        # different segment set, fps or chunk size) does
+        # not carry into this join, however unchanged
+        # its inputs are. A /2 record with no plan_hash
+        # under a plan-bound join is a stripped binding:
+        # refused, like the spec strip above.
+        plan_hash = item.get("plan_hash")
+        if plan_hash is not None:
+            if record.get("plan_hash") is None:
+                return None, (f"chunk evidence for "
+                              f"{chunk_path.name} is a /2 "
+                              f"record carrying no plan_hash "
+                              f"— the plan binding was "
+                              f"stripped or predates it; the "
+                              f"join refuses (v2.12 item 3 "
+                              f"hardening)")
+            if record.get("plan_hash") != plan_hash:
+                return None, (f"chunk {chunk_path.name}: "
+                              f"its evidence binds plan hash "
+                              f"{str(record.get('plan_hash'))[:12]}… "
+                              f"but this join's plan hashes to "
+                              f"{plan_hash[:12]}… — the chunk "
+                              f"was rendered under a different "
+                              f"plan (v2.12 item 3 hardening); "
+                              f"the join refuses")
     return (record, hashes), None
 
 
@@ -1344,7 +1479,7 @@ def enumerate_inputs(project):
         # NODE_OPTIONS / TZ / LANG / FONTCONFIG / HOME /
         # PATH steer the render, so they steer the hash.
         encoder_map["<env:renderer>"] = _canonical_sha(
-            renderer_env())
+            renderer_env_fingerprint())
         encoder_map = dict(sorted(encoder_map.items()))
         _template_map = _hash_file_set(
             project, template_files)
@@ -2607,6 +2742,27 @@ def plan_chunks(segments, chunk_frames):
     return plan
 
 
+def compute_plan_hash(data, chunk_frames):
+    """The plan's identity (v2.12 item 3 hardening,
+    red-team A1): a chunk used to bind only its own
+    coordinates + inputs, so a chunk rendered under one
+    plan (segment set S) carried into a DIFFERENT plan's
+    join (S,T) when the inputs were unchanged. The plan
+    hash is derived from data.json's FULL segment list
+    (never the --segments subset — a subset join and the
+    chunk jobs that fed it must agree), the fps and the
+    chunk size, and every chunk's evidence binds it; the
+    join recomputes it and refuses a mismatch."""
+    full = plan_chunks(data["segments"], chunk_frames)
+    return _canonical_sha({
+        "fps": data.get("fps", 30),
+        "chunk_frames": chunk_frames,
+        "segments": [{"id": s["id"], "frames": s["frames"],
+                      "w": s.get("w"), "h": s.get("h")}
+                     for s in data["segments"]],
+        "chunks": full})
+
+
 def chunk_name(seg_id, start, end):
     return f"{seg_id}-{start:06d}-{end:06d}.mp4"
 
@@ -2679,6 +2835,21 @@ def main() -> int:
     if args.carry_only and args.chunk:
         ap.error("--carry-only cannot be combined with --chunk: "
                  "a chunk job renders; --carry-only renders nothing")
+    if args.carry_only and args.plan:
+        # v2.12 item 3 hardening (Codex C1): --plan used to
+        # return success BEFORE any carry check — a vacuous
+        # green that proved nothing about carryability. A
+        # plan print renders nothing and carries nothing;
+        # combined with --carry-only it can only mislead,
+        # so the combination is refused outright.
+        ap.error("--carry-only cannot be combined with --plan: "
+                 "a plan print carries nothing — refusing a "
+                 "vacuous carry success (v2.12 item 3 hardening)")
+    if args.carry_only and args.clean_compare:
+        ap.error("--carry-only cannot be combined with "
+                 "--clean-compare: the comparison spawns its "
+                 "own full-mode driver and renders (v2.12 "
+                 "item 3 hardening)")
 
     project = Path(args.project).expanduser().resolve()
     out = Path(args.out).expanduser().resolve()
@@ -2907,6 +3078,13 @@ def main() -> int:
             "--plan")
     fps = data.get("fps", 30)
     plan = plan_chunks(segments, args.chunk_frames)
+    # v2.12 item 3 hardening: every plan item binds the
+    # FULL plan's hash (compute_plan_hash — derived from
+    # data's unfiltered segment list, so a subset join
+    # and its chunk jobs agree on it).
+    plan_hash = compute_plan_hash(data, args.chunk_frames)
+    for _item in plan:
+        _item["plan_hash"] = plan_hash
     # v2.11, W2 (Batch 12): enumerate the build graph once
     # per invocation and bind every plan item to its input
     # hash. v2.11 Batch 15 (Hark H1): the join COMPARES
@@ -2927,10 +3105,20 @@ def main() -> int:
             item["inputs_sha256"], item["input_hash"] = \
                 seg_inputs[item["segment"]]
     if args.plan:
+        # input_hash is NOT printed (v2.12 item 3
+        # hardening): the plan job does not install the
+        # project's dependencies, so an input hash
+        # enumerated there matches nothing the render or
+        # join jobs compute — printing it misled readers
+        # of the plan log. plan_hash IS printed: it is
+        # derived from data.json alone and is identical
+        # in every job.
         printed = [{k: v for k, v in item.items()
-                    if k != "inputs_sha256"} for item in plan]
+                    if k not in ("inputs_sha256", "input_hash")}
+                   for item in plan]
         print(json.dumps({"fps": fps,
                           "chunk_frames": args.chunk_frames,
+                          "plan_hash": plan_hash,
                           "chunks": printed}, indent=1))
         return 0
     if args.clean_compare:
@@ -3117,7 +3305,8 @@ def main() -> int:
         if not args.chunk_out:
             raise SystemExit("--chunk requires --chunk-out")
         item = {"segment": seg_id, "start": start, "end": end,
-                "frames": end - start + 1}
+                "frames": end - start + 1,
+                "plan_hash": plan_hash}
         item["inputs_sha256"], item["input_hash"] = \
             chunk_inputs(categories, data, seg_id)
         record_build_graph(record_path, categories)

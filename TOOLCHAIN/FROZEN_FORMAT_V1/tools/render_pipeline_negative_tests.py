@@ -565,6 +565,122 @@ exit 0
                and "cannot be combined" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
+        # v2.12 item 3 hardening (Codex C1): --carry-only
+        # --plan used to return success BEFORE any carry
+        # check — a vacuous green. The combination is now
+        # refused outright at argument time.
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(zc_out), "--carry-only", "--plan"],
+                env=carry_env(zc_log))
+        expect("--carry-only refuses combination with --plan "
+               "(no vacuous carry success)",
+               r.returncode != 0
+               and "cannot be combined" in (r.stdout + r.stderr)
+               and "vacuous" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
+
+        # v2.12 item 3 hardening (red-team A2): a
+        # plan_frames value carrying driver flags, passed
+        # as ONE argument (the workflow's quoted path),
+        # dies in argument parsing — clean_compare is
+        # never dispatched and nothing is built.
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(zc_out), "--carry-only",
+                 "--plan-frames", "30 --clean-compare --force"],
+                env=carry_env(zc_log))
+        expect("a flag-carrying --plan-frames value is refused "
+               "at argument parsing (no clean-compare dispatch)",
+               r.returncode != 0
+               and "invalid int" in (r.stdout + r.stderr)
+               and not (zc_out / ".clean-build").exists(),
+               r.stdout + r.stderr)
+
+        # v2.12 item 3 hardening (red-team A1): plan
+        # binding. A chunk rendered under plan P1 (SegA
+        # alone) must NOT carry into plan P2's join (SegA
+        # + SegB) even though SegA's own inputs are
+        # unchanged — its evidence binds P1's plan hash.
+        xp_log = td / "xplan.log"
+        xp_a = carry_project("xplan-a")
+        xp_out_a = td / "out-xplan-a"
+        (xp_out_a / "chunks").mkdir(parents=True)
+        xp_chunk_a = xp_out_a / "chunks" / "SegA-000000-000009.mp4"
+        r = run([str(DRIVER), "--project", str(xp_a),
+                 "--out", str(xp_out_a), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(xp_chunk_a)],
+                env=carry_env(xp_log))
+        if r.returncode != 0:
+            raise RuntimeError("xplan fixture chunk failed: "
+                               + r.stdout + r.stderr)
+        # P2: the same SegA plus a SegB segment.
+        xp_b = make_project(td / "xplan-b", frames=10)
+        _b_data = json.loads(
+            (xp_b / "src" / "data.json").read_text())
+        _b_data["segments"].append(
+            {"id": "SegB", "frames": 10, "w": 320, "h": 240,
+             "shots": [{"from": 0, "shot": {"shot_id": "S1",
+                                            "asset": {"file": "a1.jpg"}}}]})
+        (xp_b / "src" / "data.json").write_text(
+            json.dumps(_b_data))
+        _stub_b = xp_b / "node_modules" / ".bin" / "remotion"
+        _stub_b.write_text(LOGGING_REMOTION)
+        _stub_b.chmod(0o755)
+        xp_out_b = td / "out-xplan-b"
+        (xp_out_b / "chunks").mkdir(parents=True)
+        # SegB's chunk is rendered under P2 itself, so the
+        # ONLY wrong-plan chunk in this join is SegA's.
+        xp_chunk_b = xp_out_b / "chunks" / "SegB-000000-000009.mp4"
+        r = run([str(DRIVER), "--project", str(xp_b),
+                 "--out", str(xp_out_b), "--chunk", "SegB:0-9",
+                 "--chunk-out", str(xp_chunk_b)],
+                env=carry_env(xp_log))
+        if r.returncode != 0:
+            raise RuntimeError("xplan SegB chunk failed: "
+                               + r.stdout + r.stderr)
+        for _suffix in ("", ".evidence.json", ".pkthashes"):
+            (xp_out_b / "chunks"
+             / ("SegA-000000-000009.mp4" + _suffix)).write_bytes(
+                Path(str(xp_chunk_a) + _suffix).read_bytes())
+        xp_log.write_text("")
+        r = run([str(DRIVER), "--project", str(xp_b),
+                 "--out", str(xp_out_b), "--carry-only"],
+                env=carry_env(xp_log))
+        expect("carry-only refuses a chunk rendered under a "
+               "different plan (plan-hash binding)",
+               r.returncode != 0
+               and "different plan" in (r.stdout + r.stderr)
+               and "SegA-000000-000009" in (r.stdout + r.stderr)
+               and not (xp_out_b / "SegA.mp4").exists()
+               and renders_in(xp_log) == [],
+               r.stdout + r.stderr)
+
+        # v2.12 item 3 hardening (red-team A3): the input
+        # fingerprint normalizes HOME/TMPDIR literals —
+        # two honest environments differing only in those
+        # values fingerprint the renderer env identically,
+        # while the tool versions stay bound.
+        import importlib.util as _ilu2
+        _spec2 = _ilu2.spec_from_file_location(
+            "render_chunks_fp", DRIVER)
+        _rc = _ilu2.module_from_spec(_spec2)
+        _spec2.loader.exec_module(_rc)
+        _env1 = {"PATH": "/home/alice/bin:/usr/bin",
+                 "HOME": "/home/alice", "TMPDIR": "/tmp/a",
+                 "LANG": "C.UTF-8"}
+        _env2 = {"PATH": "/home/bob/bin:/usr/bin",
+                 "HOME": "/home/bob", "TMPDIR": "/tmp/b",
+                 "LANG": "C.UTF-8"}
+        _fp1 = _rc.renderer_env_fingerprint(_env1)
+        _fp2 = _rc.renderer_env_fingerprint(_env2)
+        expect("renderer env fingerprint ignores literal "
+               "HOME/TMPDIR/PATH-prefix differences but "
+               "binds tool versions",
+               _fp1 == _fp2
+               and "<tool_versions>" in _fp1
+               and _fp1["<tool_versions>"].get("ffmpeg")
+               not in (None, "absent"),
+               f"fp1={_fp1} fp2={_fp2}")
+
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------
         import hashlib as _hl
         hs_proj = make_project(td / "hashset")

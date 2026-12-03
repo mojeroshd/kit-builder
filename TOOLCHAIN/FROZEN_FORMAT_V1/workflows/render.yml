@@ -37,6 +37,23 @@
 # by refusing all 7 chunks when the join's order differed,
 # with <env:renderer> the only differing input category.
 #
+# HARDENING (v2.12 item 3, red-team 2026-12-03): exact tool
+# pins (Python 3.13.9, Node 24.11.1) on ubuntu-24.04 (never
+# -latest); the fingerprint additionally binds the resolved
+# tool versions (node --version, ffmpeg -version) and the
+# runner image is recorded in the timings sidecar. The
+# fingerprint's HOME/TMPDIR literals are normalized away
+# (machine-specific by construction); what remains
+# environment-bound is documented in render_chunks.py
+# (renderer_env_fingerprint). plan.json is schema-validated
+# at every job's start; driver arguments travel only
+# through quoted bash arrays, and PLAN_FRAMES reaches the
+# driver as ONE quoted integer argument — plan data can
+# never become driver flags (the hostile-plan probe proves
+# it on every run, through the join's own argument path).
+# Chunk evidence binds the plan hash: a chunk rendered
+# under one plan cannot carry into another plan's join.
+#
 # SHAPE: plan (chunk matrix from the package's data.json) ->
 # render (one matrix job per frame-range chunk, each rendering via
 # tools/render_chunks.py --chunk against its own bundle) ->
@@ -76,54 +93,17 @@ permissions:
 
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - name: Download render inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          INPUTS_TAG: ${{ inputs.inputs_tag }}
-        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
-      - name: Verify inputs hash
-        env:
-          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
-        run: |
-          actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
-          if [ "$actual" != "$EXPECTED_SHA256" ]; then
-            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
-            exit 1
-          fi
-          echo "render inputs SHA-256 verified: $actual"
-      - name: Compute the chunk matrix
-        id: plan
-        env:
-          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
-          SEGMENTS: ${{ inputs.segments }}
-        run: |
-          unzip -q dl/render-inputs*.zip -d inputs
-          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
-          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
-            --project inputs/project --out plan-out $SEGARG \
-            --chunk-frames "$CHUNK_FRAMES" --plan > plan.json
-          echo "matrix=$(jq -c '{include: [.chunks[] | {segment, start, end}]}' plan.json)" >> "$GITHUB_OUTPUT"
-          jq -c . plan.json
-
-  render:
-    needs: plan
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+          python-version: "3.13.9"
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.13"
+          node-version: "24.11.1"
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
@@ -145,9 +125,165 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Validate plan.json
+        env:
+          PLAN_JSON: inputs/plan.json
+        run: |
+          python3 - <<'PYEOF'
+          # PLAN-VALIDATOR-BEGIN
+          import json, os, sys
+          _p = os.environ["PLAN_JSON"]
+          try:
+              _doc = json.load(open(_p))
+          except Exception as _e:
+              print(f"::error::plan.json is not valid JSON: {_e}")
+              sys.exit(1)
+          def _is_int(x):
+              return type(x) is int
+          _errs = []
+          if not isinstance(_doc, dict):
+              _errs.append("plan.json must be an object")
+          else:
+              if not _is_int(_doc.get("fps")) or _doc["fps"] <= 0:
+                  _errs.append("fps must be a positive integer")
+              _segs = _doc.get("segments")
+              if not isinstance(_segs, list) or not _segs:
+                  _errs.append("segments must be a non-empty list")
+              else:
+                  for _s in _segs:
+                      if not isinstance(_s, dict):
+                          _errs.append("each segment must be an object")
+                          continue
+                      if not isinstance(_s.get("id"), str) or not _s["id"]:
+                          _errs.append("segment id must be a non-empty string")
+                      for _f in ("frames", "w", "h"):
+                          if not _is_int(_s.get(_f)) or _s[_f] <= 0:
+                              _errs.append(f"segment {_f} must be a positive integer")
+              _fg = _doc.get("final_gates")
+              if _fg is not None:
+                  if not isinstance(_fg, dict):
+                      _errs.append("final_gates must be an object")
+                  else:
+                      if not isinstance(_fg.get("segment"), str) or not _fg["segment"]:
+                          _errs.append("final_gates.segment must be a non-empty string")
+                      if not _is_int(_fg.get("plan_frames")) or _fg["plan_frames"] <= 0:
+                          _errs.append("final_gates.plan_frames must be a positive integer (plan data is data, never shell text)")
+          if _errs:
+              for _e in _errs:
+                  print(f"::error::plan.json schema violation: {_e}")
+              sys.exit(1)
+          _fg = _doc.get("final_gates") or {}
+          if "plan_frames" in _fg:
+              with open(os.environ["GITHUB_ENV"], "a") as _fh:
+                  _fh.write(f"PLAN_FRAMES={_fg['plan_frames']}\n")
+          print("plan.json schema validated")
+          # PLAN-VALIDATOR-END
+          PYEOF
+      - name: Compute the chunk matrix
+        id: plan
+        env:
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+          SEGMENTS: ${{ inputs.segments }}
+        run: |
+          ARGS=(--project inputs/project --out plan-out
+                --chunk-frames "$CHUNK_FRAMES" --plan)
+          if [ -n "$SEGMENTS" ]; then
+            ARGS+=(--segments "$SEGMENTS")
+          fi
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            "${ARGS[@]}" > plan.json
+          echo "matrix=$(jq -c '{include: [.chunks[] | {segment, start, end}]}' plan.json)" >> "$GITHUB_OUTPUT"
+          jq -c . plan.json
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.9"
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Download render inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: gh release download "$INPUTS_TAG" --pattern 'render-inputs*.zip' --dir dl
+      - name: Verify inputs hash
+        env:
+          EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
+        run: |
+          actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
+            exit 1
+          fi
+          echo "render inputs SHA-256 verified: $actual"
+      - name: Extract render inputs
+        run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Validate plan.json
+        env:
+          PLAN_JSON: inputs/plan.json
+        run: |
+          python3 - <<'PYEOF'
+          # PLAN-VALIDATOR-BEGIN
+          import json, os, sys
+          _p = os.environ["PLAN_JSON"]
+          try:
+              _doc = json.load(open(_p))
+          except Exception as _e:
+              print(f"::error::plan.json is not valid JSON: {_e}")
+              sys.exit(1)
+          def _is_int(x):
+              return type(x) is int
+          _errs = []
+          if not isinstance(_doc, dict):
+              _errs.append("plan.json must be an object")
+          else:
+              if not _is_int(_doc.get("fps")) or _doc["fps"] <= 0:
+                  _errs.append("fps must be a positive integer")
+              _segs = _doc.get("segments")
+              if not isinstance(_segs, list) or not _segs:
+                  _errs.append("segments must be a non-empty list")
+              else:
+                  for _s in _segs:
+                      if not isinstance(_s, dict):
+                          _errs.append("each segment must be an object")
+                          continue
+                      if not isinstance(_s.get("id"), str) or not _s["id"]:
+                          _errs.append("segment id must be a non-empty string")
+                      for _f in ("frames", "w", "h"):
+                          if not _is_int(_s.get(_f)) or _s[_f] <= 0:
+                              _errs.append(f"segment {_f} must be a positive integer")
+              _fg = _doc.get("final_gates")
+              if _fg is not None:
+                  if not isinstance(_fg, dict):
+                      _errs.append("final_gates must be an object")
+                  else:
+                      if not isinstance(_fg.get("segment"), str) or not _fg["segment"]:
+                          _errs.append("final_gates.segment must be a non-empty string")
+                      if not _is_int(_fg.get("plan_frames")) or _fg["plan_frames"] <= 0:
+                          _errs.append("final_gates.plan_frames must be a positive integer (plan data is data, never shell text)")
+          if _errs:
+              for _e in _errs:
+                  print(f"::error::plan.json schema violation: {_e}")
+              sys.exit(1)
+          _fg = _doc.get("final_gates") or {}
+          if "plan_frames" in _fg:
+              with open(os.environ["GITHUB_ENV"], "a") as _fh:
+                  _fh.write(f"PLAN_FRAMES={_fg['plan_frames']}\n")
+          print("plan.json schema validated")
+          # PLAN-VALIDATOR-END
+          PYEOF
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "24.11.1"
           cache: npm
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
@@ -158,12 +294,14 @@ jobs:
           SEGMENT: ${{ matrix.segment }}
           START: ${{ matrix.start }}
           END: ${{ matrix.end }}
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
         run: |
           mkdir -p out
           PADDED="$(printf '%s-%06d-%06d' "$SEGMENT" "$START" "$END")"
           echo "PADDED=$PADDED" >> "$GITHUB_ENV"
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             --project inputs/project --out out \
+            --chunk-frames "$CHUNK_FRAMES" \
             --chunk "$SEGMENT:$START-$END" \
             --chunk-out "out/$PADDED.mp4" \
             --record out/timing.json
@@ -180,12 +318,12 @@ jobs:
 
   join:
     needs: render
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.13.9"
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
@@ -207,6 +345,60 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Validate plan.json
+        env:
+          PLAN_JSON: inputs/plan.json
+        run: |
+          python3 - <<'PYEOF'
+          # PLAN-VALIDATOR-BEGIN
+          import json, os, sys
+          _p = os.environ["PLAN_JSON"]
+          try:
+              _doc = json.load(open(_p))
+          except Exception as _e:
+              print(f"::error::plan.json is not valid JSON: {_e}")
+              sys.exit(1)
+          def _is_int(x):
+              return type(x) is int
+          _errs = []
+          if not isinstance(_doc, dict):
+              _errs.append("plan.json must be an object")
+          else:
+              if not _is_int(_doc.get("fps")) or _doc["fps"] <= 0:
+                  _errs.append("fps must be a positive integer")
+              _segs = _doc.get("segments")
+              if not isinstance(_segs, list) or not _segs:
+                  _errs.append("segments must be a non-empty list")
+              else:
+                  for _s in _segs:
+                      if not isinstance(_s, dict):
+                          _errs.append("each segment must be an object")
+                          continue
+                      if not isinstance(_s.get("id"), str) or not _s["id"]:
+                          _errs.append("segment id must be a non-empty string")
+                      for _f in ("frames", "w", "h"):
+                          if not _is_int(_s.get(_f)) or _s[_f] <= 0:
+                              _errs.append(f"segment {_f} must be a positive integer")
+              _fg = _doc.get("final_gates")
+              if _fg is not None:
+                  if not isinstance(_fg, dict):
+                      _errs.append("final_gates must be an object")
+                  else:
+                      if not isinstance(_fg.get("segment"), str) or not _fg["segment"]:
+                          _errs.append("final_gates.segment must be a non-empty string")
+                      if not _is_int(_fg.get("plan_frames")) or _fg["plan_frames"] <= 0:
+                          _errs.append("final_gates.plan_frames must be a positive integer (plan data is data, never shell text)")
+          if _errs:
+              for _e in _errs:
+                  print(f"::error::plan.json schema violation: {_e}")
+              sys.exit(1)
+          _fg = _doc.get("final_gates") or {}
+          if "plan_frames" in _fg:
+              with open(os.environ["GITHUB_ENV"], "a") as _fh:
+                  _fh.write(f"PLAN_FRAMES={_fg['plan_frames']}\n")
+          print("plan.json schema validated")
+          # PLAN-VALIDATOR-END
+          PYEOF
       - name: Verify the gate record derives from the package
         # v2.11 (Class A1, item 12): presence is not a gate.
         # The packager re-derives the record's claim from the
@@ -219,7 +411,7 @@ jobs:
         run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/package_render_inputs.py --verify-inputs inputs
       - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: "24.11.1"
           cache: npm
           cache-dependency-path: inputs/project/package-lock.json
       - name: Install project dependencies
@@ -232,34 +424,108 @@ jobs:
         with:
           pattern: chunk-*
           path: artifacts
+      - name: Hostile plan probe — plan data must never become driver flags
+        # v2.12 item 3 hardening (red-team A2, CRITICAL):
+        # plan_frames used to be expanded UNQUOTED into the
+        # join's arguments, so a plan.json carrying
+        # "30 --clean-compare --force" dispatched
+        # clean_compare BEFORE the carry preflight — and
+        # clean_compare spawns a full-mode driver WITHOUT
+        # --carry-only that RENDERS. Now: plan.json is
+        # schema-validated at every job's start (the
+        # Validate plan.json step exports PLAN_FRAMES only
+        # as a validated integer via GITHUB_ENV), and every
+        # driver argument is passed through a quoted bash
+        # array — plan data is one argument, never words.
+        # This probe exercises the SAME argument path as
+        # the real join (same array construction, same
+        # --plan-frames slot) with the hostile value and
+        # must be refused at argument parsing, with no
+        # clean-compare build and no segment.
+        env:
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+          SEGMENTS: ${{ inputs.segments }}
+        run: |
+          HOSTILE_PLAN_FRAMES="30 --clean-compare --force"
+          ARGS=(--project inputs/project --out hostile-out
+                --chunk-frames "$CHUNK_FRAMES" --carry-only
+                --record hostile-out/run-record.json
+                --plan-frames "$HOSTILE_PLAN_FRAMES")
+          if [ -n "$SEGMENTS" ]; then
+            ARGS+=(--segments "$SEGMENTS")
+          fi
+          if [ -f inputs/gates/preflight-record.json ]; then
+            ARGS+=(--preflight-record inputs/gates/preflight-record.json)
+          fi
+          if [ -f inputs/gates/samples-record.json ]; then
+            ARGS+=(--samples-record inputs/gates/samples-record.json)
+          fi
+          if [ -f inputs/gates/shotlist.json ]; then
+            ARGS+=(--shotlist inputs/gates/shotlist.json
+                   --manifest inputs/gates/manifest.json)
+          fi
+          mkdir -p hostile-out/chunks
+          set +e
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            "${ARGS[@]}" > hostile.log 2>&1
+          rc=$?
+          set -e
+          cat hostile.log
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::hostile plan probe FAILED: a plan_frames value carrying driver flags was accepted"
+            exit 1
+          fi
+          if ! grep -q "invalid int" hostile.log; then
+            echo "::error::hostile plan probe FAILED: the refusal was not the driver's integer argument parsing"
+            exit 1
+          fi
+          if [ -e hostile-out/.clean-build ] || ls hostile-out/*.mp4 >/dev/null 2>&1; then
+            echo "::error::hostile plan probe FAILED: the hostile value produced a build or a segment"
+            exit 1
+          fi
+          echo "hostile plan probe OK: flag-carrying plan_frames refused at argument parsing (exit $rc), nothing rendered"
       - name: Negative probe — a carry-only join over zero chunks must refuse
         # v2.12 item 3: the join's contract, proven on every
         # run BEFORE the real join: the same invocation over
         # an EMPTY chunks dir must fail loudly with a
         # controlled refusal and produce no segment. If this probe
         # ever exits 0, a join could silently render — the
-        # run stops here. (Assembly-only args — plan-frames,
-        # audio-master — are omitted: the carry refusal is a
-        # mechanics property and must not depend on them. A
-        # pre-B17 package's record refuses earlier, at the §H
-        # binding — that controlled refusal also satisfies
-        # the probe; a crash, i.e. a Traceback, does not.)
+        # run stops here. The probe exercises the SAME
+        # argument path as the real join (quoted array,
+        # gate args, the validated --plan-frames slot);
+        # only the assembly trigger (--audio-master) is
+        # omitted, because it changes the refusal class,
+        # not the argument path. A pre-B17 package's record
+        # refuses earlier, at the §H binding — that
+        # controlled refusal also satisfies the probe; a
+        # crash, i.e. a Traceback, does not.
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
           SEGMENTS: ${{ inputs.segments }}
         run: |
-          GATEARGS=""
-          [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"
-          [ -f inputs/gates/samples-record.json ] && GATEARGS="$GATEARGS --samples-record inputs/gates/samples-record.json"
-          [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
-          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
+          ARGS=(--project inputs/project --out probe-out
+                --chunk-frames "$CHUNK_FRAMES" --carry-only
+                --record probe-out/run-record.json)
+          if [ -n "$SEGMENTS" ]; then
+            ARGS+=(--segments "$SEGMENTS")
+          fi
+          if [ -f inputs/gates/preflight-record.json ]; then
+            ARGS+=(--preflight-record inputs/gates/preflight-record.json)
+          fi
+          if [ -f inputs/gates/samples-record.json ]; then
+            ARGS+=(--samples-record inputs/gates/samples-record.json)
+          fi
+          if [ -f inputs/gates/shotlist.json ]; then
+            ARGS+=(--shotlist inputs/gates/shotlist.json
+                   --manifest inputs/gates/manifest.json)
+          fi
+          if [ -n "${PLAN_FRAMES:-}" ]; then
+            ARGS+=(--plan-frames "$PLAN_FRAMES")
+          fi
           mkdir -p probe-out/chunks
           set +e
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
-            --project inputs/project --out probe-out $SEGARG \
-            --chunk-frames "$CHUNK_FRAMES" --carry-only \
-            --record probe-out/run-record.json $GATEARGS \
-            > probe.log 2>&1
+            "${ARGS[@]}" > probe.log 2>&1
           rc=$?
           set -e
           cat probe.log
@@ -292,23 +558,36 @@ jobs:
             cp "$d"/*.mp4.evidence.json "$d"/*.mp4.pkthashes out/chunks/
             cp "$d/timing.json" "out/timing-$(basename "$d").json"
           done
-          GATEARGS=""
-          [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"
-          [ -f inputs/gates/samples-record.json ] && GATEARGS="$GATEARGS --samples-record inputs/gates/samples-record.json"
-          [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
-          PLAN_FRAMES=$(jq -r '.final_gates.plan_frames // empty' inputs/plan.json)
-          [ -n "$PLAN_FRAMES" ] && GATEARGS="$GATEARGS --plan-frames $PLAN_FRAMES"
-          [ -f inputs/gates/audio-master.m4a ] && GATEARGS="$GATEARGS --audio-master inputs/gates/audio-master.m4a"
-          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
+          ARGS=(--project inputs/project --out out
+                --chunk-frames "$CHUNK_FRAMES" --carry-only
+                --record out/run-record.json)
+          if [ -n "$SEGMENTS" ]; then
+            ARGS+=(--segments "$SEGMENTS")
+          fi
+          if [ -f inputs/gates/preflight-record.json ]; then
+            ARGS+=(--preflight-record inputs/gates/preflight-record.json)
+          fi
+          if [ -f inputs/gates/samples-record.json ]; then
+            ARGS+=(--samples-record inputs/gates/samples-record.json)
+          fi
+          if [ -f inputs/gates/shotlist.json ]; then
+            ARGS+=(--shotlist inputs/gates/shotlist.json
+                   --manifest inputs/gates/manifest.json)
+          fi
+          if [ -n "${PLAN_FRAMES:-}" ]; then
+            ARGS+=(--plan-frames "$PLAN_FRAMES")
+          fi
+          if [ -f inputs/gates/audio-master.m4a ]; then
+            ARGS+=(--audio-master inputs/gates/audio-master.m4a)
+          fi
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
-            --project inputs/project --out out $SEGARG \
-            --chunk-frames "$CHUNK_FRAMES" --carry-only \
-            --record out/run-record.json $GATEARGS
+            "${ARGS[@]}"
       - name: Verify the join rendered nothing
         # v2.12 item 3: the run record is the proof — every
         # render phase must be a carry (carried, 0 seconds).
         # One chunk rendered on the join runner fails the
         # run here, however the join itself went.
+        if: always()
         run: |
           python3 - <<'EOF'
           import json, sys
@@ -347,11 +626,19 @@ jobs:
               rec_sha = hashlib.sha256(open(rec_path, "rb").read()).hexdigest()
               phases += json.load(open(rec_path)).get("phases", [])
           sidecar = {"run_record_sha256": rec_sha, "phases": phases}
+          # v2.12 item 3 hardening: the join evidence records
+          # the runner image it ran on (the fingerprint binds
+          # tool versions; the image identity is recorded
+          # here, beside the record it describes).
+          sidecar["runner_image"] = {
+              "ImageOS": os.environ.get("ImageOS"),
+              "ImageVersion": os.environ.get("ImageVersion")}
           with open("out/run-record.timings.json", "w") as fh:
               json.dump(sidecar, fh, indent=1)
               fh.write("\n")
           lines = ["## Render timings", "",
-                   f"run record sha256: {rec_sha}", "",
+                   f"run record sha256: {rec_sha}",
+                   f"runner image: {sidecar['runner_image']}", "",
                    "| phase | seconds |", "|---|---:|"]
           total = 0.0
           for p in phases:

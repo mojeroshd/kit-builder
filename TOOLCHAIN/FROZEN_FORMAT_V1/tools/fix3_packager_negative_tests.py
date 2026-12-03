@@ -128,8 +128,8 @@ def main():
           "gates/samples-record.json" in wf_a)
     check("render.yml passes --preflight-record only when "
           "present",
-          '[ -f inputs/gates/preflight-record.json ] && '
-          'GATEARGS="--preflight-record' in wf_a)
+          'ARGS+=(--preflight-record '
+          'inputs/gates/preflight-record.json)' in wf_a)
 
     # v2.12 item 3: the two proven Actions defects as standing
     # checks. (1) The join called the removed --join-only; it
@@ -146,7 +146,7 @@ def main():
     check("render.yml join runs --carry-only",
           "--carry-only" in wf_a)
     check("render.yml pins Python 3.13 in all three jobs",
-          wf_a.count('python-version: "3.13"') == 3,
+          wf_a.count('python-version: "3.13.9"') == 3,
           f"count={wf_a.count('python-version: ')}")
     check("render.yml proves the zero-chunk refusal before "
           "the join (negative probe step)",
@@ -180,6 +180,95 @@ def main():
           "before setup-node in render and join — the PATH "
           "fingerprint invariant)",
           _setup_order("render") and _setup_order("join"))
+
+    # v2.12 item 3 HARDENING (red-team 2026-12-03) ----------
+    # Exact pins + pinned runner image: floating versions
+    # made jobs in one run disagree (fail-closed, cadence
+    # cost) and ubuntu-latest let different images' chunks
+    # join silently.
+    check("render.yml pins Node exactly in all three jobs",
+          wf_a.count('node-version: "24.11.1"') == 3,
+          f"count={wf_a.count('node-version: ')}")
+    check("render.yml runs on the pinned ubuntu-24.04 image "
+          "in all three jobs, never -latest",
+          wf_a.count("runs-on: ubuntu-24.04") == 3
+          and "ubuntu-latest" not in wf_a)
+    check("render.yml records the runner image in the join "
+          "evidence (timings sidecar)",
+          "runner_image" in wf_a and "ImageVersion" in wf_a)
+    # Argument injection (A2, critical): plan data must
+    # never become driver flags. No unquoted expansion of
+    # plan/segment/gate argument strings survives; the
+    # validated plan_frames travels as ONE quoted argument
+    # through a bash array, in the probe and the join alike.
+    check("render.yml has no unquoted argument expansion "
+          "(no $GATEARGS / $SEGARG / --plan-frames $...)",
+          "$GATEARGS" not in wf_a and "$SEGARG" not in wf_a
+          and "--plan-frames $" not in wf_a
+          and '"${ARGS[@]}"' in wf_a)
+    check("render.yml passes plan_frames as one quoted "
+          "array argument",
+          'ARGS+=(--plan-frames "$PLAN_FRAMES")' in wf_a)
+    check("render.yml validates plan.json in all three jobs",
+          wf_a.count("- name: Validate plan.json") == 3
+          and wf_a.count("PLAN-VALIDATOR-BEGIN") == 3)
+    check("render.yml hostile-plan probe exercises the "
+          "join's argument path and demands refusal",
+          "Hostile plan probe" in wf_a
+          and "30 --clean-compare --force" in wf_a
+          and "invalid int" in wf_a)
+    check("render.yml zero-chunk probe uses the same "
+          "plan-frames argument path as the join",
+          wf_a.count('ARGS+=(--plan-frames "$PLAN_FRAMES")')
+          >= 2)
+    # The known wart, closed: the zero-render verification
+    # must run even after a red join.
+    _verify_seg = wf_a.split(
+        "Verify the join rendered nothing", 1)[1][:300]
+    check("render.yml 'verify join rendered nothing' runs "
+          "if: always()",
+          "if: always()" in _verify_seg)
+    # The plan validator itself, EXECUTED: extracted from
+    # the workflow and run against a good plan and the
+    # hostile plan — the hostile string plan_frames must
+    # be refused by the schema, before any shell sees it.
+    import os as _os
+    import textwrap as _tw
+    _val = _tw.dedent(wf_a.split("# PLAN-VALIDATOR-BEGIN", 1)[1]
+                      .split("# PLAN-VALIDATOR-END", 1)[0])
+    with tempfile.TemporaryDirectory() as _vtmp:
+        _vp = Path(_vtmp)
+        _val_file = _vp / "plan_validator.py"
+        _val_file.write_text(_val)
+        _good_plan = _vp / "plan-good.json"
+        _good_plan.write_text(_json.dumps({
+            "fps": 30, "segments": [{"id": "SegA",
+                                     "frames": 5904,
+                                     "w": 1920, "h": 1080}],
+            "final_gates": {"segment": "SegA",
+                            "plan_frames": 5904}}))
+        _hostile_plan = _vp / "plan-hostile.json"
+        _hostile_plan.write_text(_json.dumps({
+            "fps": 30, "segments": [{"id": "SegA",
+                                     "frames": 5904,
+                                     "w": 1920, "h": 1080}],
+            "final_gates": {"segment": "SegA", "plan_frames":
+                            "30 --clean-compare --force"}}))
+        def _validate(plan_path):
+            env = {**_os.environ, "PLAN_JSON": str(plan_path),
+                   "GITHUB_ENV": str(_vp / "gh-env.txt")}
+            return subprocess.run(
+                [sys.executable, str(_val_file)],
+                capture_output=True, text=True, env=env)
+        _r = _validate(_good_plan)
+        check("plan validator accepts a well-formed plan.json",
+              _r.returncode == 0, (_r.stdout + _r.stderr)[:200])
+        _r = _validate(_hostile_plan)
+        check("plan validator REFUSES a hostile plan_frames "
+              "string (the A2 injection, at schema time)",
+              _r.returncode != 0
+              and "plan_frames" in (_r.stdout + _r.stderr),
+              (_r.stdout + _r.stderr)[:200])
 
     print()
     if FAILURES:
