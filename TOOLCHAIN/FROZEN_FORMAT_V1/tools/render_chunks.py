@@ -2956,6 +2956,9 @@ def produce_band_off_references(project, out, manifest_path,
         shutil.rmtree(variant)
     variant.mkdir(parents=True)
     shutil.copytree(project / "src", variant / "src")
+    if (project / "public").is_dir():
+        shutil.copytree(project / "public",
+                        variant / "public")
     for name in ("package.json", "package-lock.json"):
         src = project / name
         if src.is_file():
