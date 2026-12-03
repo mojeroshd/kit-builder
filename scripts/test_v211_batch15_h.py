@@ -682,9 +682,10 @@ def b15h_13(td):
 # ----------------------------------------------------------------
 # H6 (F9 / F14) — check_render margins + section C pin
 # ----------------------------------------------------------------
-def _cr_run(td, name, manifest, shotlist, segments=None):
+def _cr_run(td, name, manifest, shotlist, segments=None,
+            extra_argv=()):
     return t15._f_run(td, name, manifest, shotlist,
-                      segments)
+                      segments, extra_argv=extra_argv)
 
 
 def b15h_6(td):
@@ -852,8 +853,24 @@ def b15h_7(td):
         segments = [{"video": str(video), "fps": 30,
                      "shots": [{"shot_id": "D1",
                                 "start_frame": 0}]}]
+        # v2.12 item 6 (remainder): the highlight oracle
+        # measures a band only against a band-off render
+        # of the same shot/frame — this fixture's frames
+        # 90+ ARE that reference (the same static page,
+        # the band gone from 90), so the band-off index
+        # names this video with first_frame shifted:
+        # the reference index for the with-frame
+        # (band_to - 5 = 84) lands on frame 90.
+        bo_p = td / f"{name}-band-off.json"
+        bo_p.write_text(json.dumps({"segments": [{
+            "video": str(video), "fps": 30,
+            "first_frame": -6,
+            "shots": [{"shot_id": "D1",
+                       "start_frame": 0}]}]}))
         return _cr_run(td, name, manifest, shotlist,
-                       segments)
+                       segments,
+                       extra_argv=["--band-off-segments",
+                                   str(bo_p)])
 
     r, outcomes = d_case("dok", 0)
     expect("B15H-H7 control: the painted band contains "

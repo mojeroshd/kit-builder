@@ -2896,8 +2896,24 @@ def section_g(td):
         segments = [{"video": str(video), "fps": 30,
                      "shots": [{"shot_id": "D1",
                                 "start_frame": 0}]}]
-        return t15h._cr_run(td, f"g5-{name}", manifest,
-                            shotlist, segments)
+        # v2.12 item 6 (remainder): the highlight oracle
+        # measures a band only against a band-off render
+        # of the same shot/frame — this fixture's frames
+        # 90+ ARE that reference (the same static page,
+        # the band simply no longer painted), so the
+        # band-off index names this video with
+        # first_frame shifted: the reference index for
+        # the with-frame (band_to - 5 = 84) lands on
+        # frame 90, the first band-free frame.
+        bo_p = td / f"g5-{name}-band-off.json"
+        bo_p.write_text(json.dumps({"segments": [{
+            "video": str(video), "fps": 30,
+            "first_frame": -6,
+            "shots": [{"shot_id": "D1",
+                       "start_frame": 0}]}]}))
+        return t15h._cr_run(
+            td, f"g5-{name}", manifest, shotlist, segments,
+            extra_argv=["--band-off-segments", str(bo_p)])
 
     def d_outcome(outcomes):
         return t15h._section(outcomes, "D").get(

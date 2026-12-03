@@ -381,10 +381,24 @@ def build_d_case(workdir, name, band_rect, doc_bbox, band_bbox, zoom,
     with open(seg_path, 'w') as fh:
         json.dump([{'video': video, 'fps': 30, 'shots': [
             {'shot_id': sid, 'start_frame': 0}]}], fh)
+    # v2.12 item 6 (remainder): the highlight oracle
+    # measures a band only against a band-off render of
+    # the same shot/frame — this fixture's frames 200+
+    # are that reference (the band's frames end at 200
+    # and its opacity is 0 from there), so the band-off
+    # index names this video with first_frame shifted:
+    # the reference index for the with-frame
+    # (band_to - 5 = 195) lands on frame 205.
+    bo_path = os.path.join(workdir, name + '_band_off.json')
+    with open(bo_path, 'w') as fh:
+        json.dump({'segments': [
+            {'video': video, 'fps': 30, 'first_frame': -10,
+             'shots': [{'shot_id': sid, 'start_frame': 0}]}]}, fh)
     out_path = os.path.join(workdir, name + '_outcomes.json')
     proc = subprocess.run(
         [sys.executable, CHECK_RENDER, '--manifest', man_path,
          '--shotlist', sl_path, '--segments', seg_path,
+         '--band-off-segments', bo_path,
          '--limits', LIMITS, '--outcomes-out', out_path],
         capture_output=True, text=True)
     outcomes = json.load(open(out_path)) if os.path.exists(out_path) else {}
