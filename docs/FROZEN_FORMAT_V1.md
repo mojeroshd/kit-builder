@@ -2942,3 +2942,65 @@ the full path — lab proof, admission, golden set, negative controls.
 - **Probation:** per the expansion rules the template is on
   probation through its first episode (E13); rollback is
   withdrawal of the template, recorded here if it happens.
+
+## Library v2.12 — chart RE-LANDING: AnimatedLineChart returns, with friction 258 + A3 (2026-12-03)
+
+The admission recorded above landed on main (`8f407e28`,
+`eba73192`), was reverted (`3915cafa`, `39d045fb`, 2026-12-02)
+because its integrity depended on the closed-packet receipt
+build, and is now re-landed. The receipt build is on main
+(`21eeaba`, CI green, the receipt-verify chain proven in CI run
+47165945561), satisfying the first re-landing condition in
+docs/DECISIONS.md (2026-12-03). The two admission commits were
+re-applied verbatim onto current main; the re-landing adds only
+what the condition names, plus the A3 fix E13's cold review
+produced:
+
+- **friction-258 `band_none` fix (root form):** the F4
+  document-content policy requires a document-class asset in
+  any non-DocPage template to declare `props.band_none`, while
+  the chart's strict grammar rejected the key — no shotlist
+  could satisfy both for a document-backed chart (proven on
+  E13_45 over doc-frbny-reserves; the admission goldens carry
+  photo backings, so the pair never fired together). The
+  declaration is now admitted in the contract
+  (contracts.json `band_none_declaration`; contracts.mjs
+  regenerated), in the validator's AnimatedLineChart prop
+  whitelist, and in the builder's PROP_KEYS. It is a
+  declaration, not a visual prop; the layout ignores it
+  (proven: chart geometry identical with and without it).
+- **Document-backed chart golden:** G-AnimatedLineChart-Doc —
+  the Series A chart over a document-class backing
+  (doc-b3c3-statute-sec3.jpg) with `band_none` declared,
+  rendered in the scratch pilot host with the library synced
+  at the re-landing code commit (`fb19392`). The check pair is
+  also a standing test (chart_admission_negative_tests:
+  with the declaration both layers pass; without it, or with
+  a blank reason, the validator fails the shot naming F4) and
+  an edge-grid case (`band-none`; grid 80/80).
+- **A3 tick-label inset** (E13 cold-review fix round 1,
+  finding A3): the scaffold left the plot only 36*s inside
+  the chart plate while the renderer end-anchors each y tick
+  label at plot.x − 10, so wide labels crossed the plate's
+  left edge onto the bright backdrop. The builder now insets
+  the plot's left edge by the widest tick label, measured at
+  the build's own resolution. On the golden series the labels
+  previously crossed by 3.4 px (Series A) and 57.4 px
+  (Series B); both now land exactly 8 px inside the plate.
+  Both ALC goldens were regenerated for it (golden_diff
+  0.609% / 1.477% of pixels — the designed geometry move).
+- **The E13+ BarChart ban** returns with the admission
+  commits, unchanged (validator rule, scoped by the
+  shotlist's declared episode field).
+- **Proof:** edge grid 80/80; chart_admission_negative_tests
+  ALL PASS (the original 24 checks + 6 document-backed);
+  the full golden set re-rendered under the re-landed library
+  — every other registered golden 0.000% except the
+  environment noise recorded at the original admission
+  (G-LineChart 0.033%, G-DualLineChart 0.272%; those two
+  registry PNGs are unchanged). No existing template's code
+  changed: the only builder touched is AnimatedLineChart's
+  own new module.
+- **Probation:** unchanged — the template remains on
+  probation through its first episode (E13, in production on
+  episode/e13 with these same fixes already applied there).
