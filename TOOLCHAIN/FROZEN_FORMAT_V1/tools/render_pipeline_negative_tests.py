@@ -680,6 +680,25 @@ exit 0
                and _fp1["<tool_versions>"].get("ffmpeg")
                not in (None, "absent"),
                f"fp1={_fp1} fp2={_fp2}")
+        # Post-mortem (smoke run 47101701608): the runner
+        # image was briefly fingerprinted — GitHub's pool
+        # is heterogeneous during image rollouts, so 3 of
+        # 7 chunks in one run hashed differently from the
+        # join and could not carry. The image is recorded
+        # in the join evidence, never bound: a fingerprint
+        # that changes with ImageOS/ImageVersion alone is
+        # the defect returning.
+        _env3 = {**_env1, "ImageOS": "ubuntu24",
+                 "ImageVersion": "20261122.23.1"}
+        _env4 = {**_env1, "ImageOS": "ubuntu24",
+                 "ImageVersion": "20261201.10.0"}
+        expect("renderer env fingerprint does NOT bind "
+               "the runner image (recorded, not bound)",
+               _rc.renderer_env_fingerprint(_env3)
+               == _rc.renderer_env_fingerprint(_env4)
+               == _fp1,
+               f"fp3={_rc.renderer_env_fingerprint(_env3)} "
+               f"fp1={_fp1}")
 
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------
         import hashlib as _hl

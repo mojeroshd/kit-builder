@@ -315,9 +315,7 @@ def renderer_env_fingerprint(source=None):
     env's identity for input-invalidation: HOME/TMPDIR
     literal values normalized away (machine-specific by
     construction), PATH normalized as above, plus the
-    resolved tool versions and, when the runner provides
-    them, the runner image identity (ImageOS /
-    ImageVersion — v2.12 item 3 hardening)."""
+    resolved tool versions (v2.12 item 3 hardening)."""
     env = renderer_env(source)
     fp = {}
     for k, v in env.items():
@@ -330,11 +328,15 @@ def renderer_env_fingerprint(source=None):
         else:
             fp[k] = v
     fp["<tool_versions>"] = _tool_versions(env)
-    src = os.environ if source is None else source
-    image = {k: str(src[k]) for k in ("ImageOS", "ImageVersion")
-             if k in src}
-    if image:
-        fp["<runner_image>"] = image
+    # The runner image (ImageOS / ImageVersion) is NOT
+    # bound here (post-mortem, smoke run 47101701608):
+    # it is recorded in the join evidence (the timings
+    # sidecar), never fingerprinted — GitHub's runner
+    # pool is heterogeneous during image rollouts, so
+    # two jobs in one run can sit on different image
+    # builds; binding the image made 3 of 7 chunks
+    # uncarryable by the join for a value that is not a
+    # render input. The image stays VISIBLE, not bound.
     return dict(sorted(fp.items()))
 
 
@@ -1533,13 +1535,20 @@ def chunk_inputs(categories, data, segment_id):
 def record_build_graph(record_path, categories):
     """Merge the invocation's build-graph enumeration into
     the run record's top-level `build_graph` block (the
-    phases list and gate outcomes are left untouched)."""
+    phases list and gate outcomes are left untouched).
+    The renderer-env fingerprint's COMPONENTS ride along
+    (audit data, not an input): when two jobs' input
+    hashes disagree, the record shows WHICH component
+    differed instead of leaving a bare hash to guess at
+    (post-mortem, smoke run 47101701608)."""
     if record_path is None:
         return
     record = {"phases": []}
     if record_path.exists():
         record = json.loads(record_path.read_text())
-    record["build_graph"] = {"categories": categories}
+    record["build_graph"] = {
+        "categories": categories,
+        "renderer_env_fingerprint": renderer_env_fingerprint()}
     _write_run_record(record_path, record)
 
 
