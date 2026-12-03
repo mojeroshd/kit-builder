@@ -5,8 +5,9 @@ document. v2 amends `fix-design.md` (v1, e39b6bb) after the
 شورا attack round; the full evidence and verdicts are in
 `synthesis.md` (same folder). **Where v2 and v1 conflict, v2
 governs. Everything in v1 that no attack touched stands as
-designed.** Amendment IDs A1–A15 are the stable references;
-each names the attack(s) it answers.
+designed.** Amendment IDs A1–A16 are the stable references;
+each names the attack(s) it answers. The attack round is
+complete — all voices, including Duck/Opus (final), are in.
 
 ---
 
@@ -137,6 +138,18 @@ mid-animation bridge connectors (no finding behind it).
   renders; (c) manifest-JSON identity for every payload that
   does not opt into the mechanism. A Route A change that
   cannot produce (a)+(b)+(c) clean does not land.
+- **Adversarial golden payloads (Opus, ND-22):** for every
+  piece of data-branching machinery the programme touches —
+  the residual rule (A4), clamps, label de-collision, the
+  unit rule — the golden set must include payloads that
+  **fire those branches**. A proof set in which a branch
+  never executes proves nothing about it.
+- **Cue-span manifest pinned (Opus, ND-26):** mechanism
+  goldens depend on narration timing; each mechanism golden's
+  record pins the **cue-span manifest** (cue ids, spans,
+  anchor onsets) it was rendered against. A golden whose
+  manifest does not match the sealed alignment is not a
+  proof of anything and fails the set.
 
 ---
 
@@ -176,7 +189,30 @@ mid-animation bridge connectors (no finding behind it).
   the elements the layout actually emits for every golden
   prop of the template, and an undeclared emitted element
   fails the build. Completeness is machine-gated, not
-  author-declared.
+  author-declared. The test is applied from the builder side
+  too (Opus): **an element is payload iff it consumes a
+  payload field** — a chrome/furniture declaration on an
+  element that reads payload data fails at layout, whichever
+  side mislabels it.
+- **Exclusivity (Opus, ND-21):** an anchor span may key
+  exactly ONE element across the whole shotlist. The
+  validator fails the build if a cue's words match another
+  element's anchor bound elsewhere — the swapped-bindings
+  construction then fails even when each element, read alone,
+  looks correctly keyed.
+- **Direction/sign check (Opus, ND-23):** where the anchor's
+  narration carries a direction word (rose / fell / grew /
+  shrank and their locked-narration equivalents), the
+  element's payload delta must agree in sign. A partial
+  correspondence proof beyond lexical identity — cheap, and
+  it catches the inverted-series construction the token test
+  alone can miss.
+- **Deictic narration is unanchorable (Opus, ND-27):** a cue
+  whose reference is deictic ("and this one…", "the other
+  one") carries no anchorable span and is **rejected at text
+  stage** for mechanism shots. This is an authoring cost,
+  recorded here as decided on purpose: narration for chart
+  shots must name what it shows.
 - Honesty limit (Hark): the anchor proves the right element
   on the right words. M7-type correspondence (the words
   describe an event the series window does not contain)
@@ -205,6 +241,14 @@ mid-animation bridge connectors (no finding behind it).
   catches accumulation the per-element gate cannot see. The
   per-element anchor gate is primary; the budget alone would
   still allow one badly late element (Hark).
+- **Displaced labels (Opus, ND-24):** a label that cannot sit
+  at its element (de-collision displacement) must carry a
+  **leader line or a colour match** to its element, and
+  check_render verifies the association is present and
+  unambiguous (no second element within the leader's target
+  tolerance). A displaced label with no verifiable
+  association fails the render check — displacement may not
+  silently sever a label from its data.
 
 ### A8 — The rendered proof: one frame-aware rule, region-level
 *(answers ND-1 — Xingchi + Notion + Hark convergence; ND-16 — Voice 3; Q6's mirror)*
@@ -264,17 +308,28 @@ stack verb.
 - check_render samples **≥ 1 intermediate frame** per element
   window: the element must be in a strict intermediate state
   there (neither absent nor final). An element that dumps its
-  full state in the first 0.1 s of a long window fails.
+  full state in the first 0.1 s of a long window fails. One of
+  the samples is taken **at anchor onset + δ** (the label
+  legibility instant, Opus) — not only before/after the window.
 - **MIN_REVEAL_S**: minimum draw duration per element.
   Successive element starts closer than MIN_REVEAL_S are
   legal only when the elements share one cue — they are then
-  one proof group (A8). No staccato sequences.
+  one proof group (A8). No staccato sequences. An
+  **elements-per-cue cap** bounds how many elements one cue
+  may carry as a group (Opus); the cap is a named constant
+  under A15's sequencing.
 - **Tail bound (TAIL_MAX_S):** after the last chart element
   completes, any remaining narration span longer than
   TAIL_MAX_S with no visual beat (an element of ANY prop in
   the shot) fails at validation. The wipe-and-freeze defect
   may not reappear at the tail; the shot must carry a later
   beat or be re-cut.
+- **Freeze bound (FREEZE_MAX_S; Opus, ND-28):** the tail
+  bound generalizes — at ANY point in the shot, while
+  narration words are being spoken, an interval longer than
+  FREEZE_MAX_S with no element transition (in any prop)
+  fails at validation. A chart may not finish early and sit
+  frozen through the middle of its own narration either.
 
 ### Composed entrance — resolved (Voice 3 N3; carried in A15)
 
@@ -321,6 +376,15 @@ inside the §0.5 proof set.
   becomes: components at claim precision, total 182.3, and
   the −0.1 residual visible — arithmetic the viewer can
   check, with no fictional component.
+- **Unit rule — precision or split (Opus, ND-29):** a
+  mixed-unit payload must either render at a common precision
+  that stays readable at output size (the same fit machinery
+  as A7 judges readability), or the chart **splits** — the
+  author may divide it into two shots rather than print
+  unreadable precision. What it may not do is mix units at
+  whatever precision each value happens to carry (the M18
+  class). The choice is the author's; the constraint is the
+  gate's.
 
 ### A5 — Pixel floor for segments: layout owns it, measured at 540p
 *(answers Q6 — Hark's pin + Voice 3's refinement)*
@@ -354,6 +418,10 @@ inside the §0.5 proof set.
   asset, face boxes bound to the **asset sha256 + detector
   version**; a provenance mismatch = no measurement = the
   validator refuses a chart-over-photo shot, as v1 specified.
+  Stated in so many words (Opus): **a photo plate with NO
+  face record fails closed** — absence of a record is a
+  refusal, never a pass (the standing absence-is-never-a-pass
+  rule, applied to faces).
 - **Legality is judged against the UNION of face boxes along
   the camera-drift path** — chart backings carry camera drift
   (chartScaffold's cameraFor(shot)), and LAB_07's violations
@@ -437,6 +505,20 @@ output.
   machine-counted — the count is verified, the declaration
   alone does not exempt) is exempt from PLATE_MIN_OCCUPANCY;
   the plate still hugs the payload extent.
+
+### A16 — Gate precedence: face-safety > legibility > occupancy
+*(answers ND-25 — Opus)*
+
+When gates conflict over the same plate, they resolve in a
+fixed order, recorded here so no conflict is settled by
+whichever gate happens to run first: **(1) face-safety**
+(A6 — a plate may never cover a face), **(2) legibility**
+(A7 fit + A5 floor — text and segments must be readable and
+honestly sized), **(3) occupancy / plate economy** (A13 —
+the plate hugs the payload). A lower gate yields to a higher
+one, and the yielding is recorded in the layout record (which
+gate yielded, to which) — a silent win is a defect in the
+machinery, not a resolution.
 
 ---
 
@@ -527,7 +609,8 @@ limits.json is hash-gated; gated spec values change only at
 episode boundaries (DECISIONS:2632). EARLY_TOL, LABEL_LAG's
 successor values, DRAW_CAP, SHOT_LATENESS_BUDGET,
 PLATE_MIN_OCCUPANCY, MIN_PAINT_PX, the marker threshold,
-MIN_REVEAL_S, TAIL_MAX_S and DISTINGUISH_MIN_PX are all such
+MIN_REVEAL_S, TAIL_MAX_S, FREEZE_MAX_S, the elements-per-cue
+cap and DISTINGUISH_MIN_PX are all such
 values, and "Route A, then lab-2" contains no episode
 boundary. The chosen sequence, stated explicitly:
 
@@ -596,26 +679,29 @@ boundary. The chosen sequence, stated explicitly:
   D-4 (sample cadence): still open**, coordinator decisions,
   unchanged from v1 §6. Nothing in the attack round bore on
   them.
-- **Outstanding voice:** Duck/Opus has not reported. A late
-  reply reopens only items it constructs something new
-  against.
+- **Outstanding voice:** none. The attack round is complete
+  (Duck/Opus reported last, 2026-12-03 18:20 EST; its
+  contributions are A1/A2/A4/A12 extensions, §0.5 additions,
+  and A16).
 
 ## Amendment index
 
 | ID | Amendment | Answers |
 | --- | --- | --- |
-| A1 | Anchor-word correspondence binding; magnitude probe; closed-world role inventory | Q2, Q1 (furniture) |
-| A2 | Anchor-bound tolerances; draw cap; 0.55 fade retired for successors; per-shot budget backstop | Q4 |
+| A1 | Anchor-word correspondence binding (token/lexeme tests, exclusivity, direction/sign, builder-side payload test); magnitude probe; closed-world role inventory; deictic cues rejected at text stage | Q2, Q1 (furniture), ND-21, ND-23, ND-27 |
+| A2 | Anchor-bound tolerances; draw cap; 0.55 fade retired for successors; per-shot budget backstop; displaced-label association verified | Q4, ND-24 |
 | A3 | Superseded names refused by episode number (BarChart-ban pattern) | Q3; closes D-3 |
-| A4 | Largest-remainder dropped; claim's precision wins; residual shown, never redistributed | Q5, ND-7 |
+| A4 | Largest-remainder dropped; claim's precision wins; residual shown, never redistributed; unit precision-or-split rule | Q5, ND-7, ND-29 |
 | A5 | Pixel floor owned by layout at 540p; ==0 marker; sub-minimum LimitError | Q6 |
-| A6 | Pre-layout face stage; union over drift path; bounded attempts + recorded NO_LEGAL_PLACEMENT | Q7, ND-12, ND-20 |
+| A6 | Pre-layout face stage; union over drift path; bounded attempts + recorded NO_LEGAL_PLACEMENT; no record = refusal | Q7, ND-12, ND-20 |
 | A7 | Per-shot dual-resolution envelope derivation, hash-bound; pixel text-bounds check retained | Q8, ND-19 |
 | A8 | One frame-aware sampling rule; shot-boundary PROOF-BY-RECORD; region/group-level proof | ND-1, ND-16 |
 | A9 | Stacked-row sweep growth (adjacency at every frame) | ND-2 |
 | A10 | Per-item route + proof obligations; M13/M10 mandatory-by-condition; S6 gated | ND-3, ND-9, ND-13 |
 | A11 | Near-equal distinguishability gate, all encodings | ND-18 |
-| A12 | Progression proof; MIN_REVEAL_S; tail-freeze bound | ND-4, ND-5, ND-6 |
+| A12 | Progression proof (incl. anchor+δ sample); MIN_REVEAL_S; elements-per-cue cap; tail-freeze + mid-shot freeze bounds | ND-4, ND-5, ND-6, ND-28 |
 | A13 | Plate fit + occupancy successor-names only; sparse exemption | ND-8 |
 | A14 | Lab-2: full fixture coverage; off-specimen fixtures; lab-only fixed in advance by ID | ND-11, ND-17 |
 | A15 | Sequencing: code constants under the exception → lab-2 → limits promotion at E14 boundary; composed-entrance exemption successor-scoped | ND-14, ND-15 |
+| A16 | Gate precedence: face-safety > legibility > occupancy, yielding recorded | ND-25 |
+| (§0.5) | Proof set: multi-frame goldens, shipped-shot re-renders, manifest-JSON identity, adversarial branch-firing payloads, pinned cue-span manifests | Q1, ND-22, ND-26 |

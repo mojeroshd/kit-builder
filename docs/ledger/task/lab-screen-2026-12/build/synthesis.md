@@ -22,10 +22,11 @@ is noted.
 | 3 — summary only | Gemini (Neon) | attack-gemini.md | Same |
 | 3 — summary only | ChatGPT | attack-chatgpt.md | Same |
 | 3 — summary only | Qwen (3.7-Plus) | attack-qwen.md | Same |
+| 3 — summary only | Duck / Opus 5.5 | attack-opus.md | Duck.ai chat; summary route; reported LAST (2026-12-03 18:20 EST) — the round is now COMPLETE, no voices outstanding |
 
-**Outstanding: Duck/Opus has not reported.** This synthesis
-does not wait for it; a late reply reopens only items it
-constructs something new against. Fable/Astra count as one
+**The attack round is complete.** Every roster voice has
+reported, including Duck/Opus (see the Opus addendum below).
+Fable/Astra count as one
 voice family (standing correlation finding); Astra was not
 separately polled.
 
@@ -345,6 +346,42 @@ retained as the independent detector (A7).
 | ND-18 | Near-equal distinguishability unfixed by v1 (encoding, not timing) | Fable, Gemini, ChatGPT, Qwen | A11 — distinguishability gate on rendered output, all encodings |
 | ND-19 | Single-path common-mode (F-1 fix removes the disagreement detector) | Fable, ChatGPT | A7 — rendered-pixel text-bounds check retained |
 | ND-20 | Face-box provenance / staleness | ChatGPT | A6 — boxes bound to asset hash + detector version |
+| ND-21 | No exclusivity check: a cue's words can match another element's key bound elsewhere, so cross-bound swaps survive per-element checks | Opus | A1 — exclusivity check added |
+| ND-22 | Golden proof is vacuous for data-branching machinery (reconciler, clamp, de-collision, unit rule) if no golden payload FIRES those branches | Opus | §0.5 — adversarial golden payloads required |
+| ND-23 | Direction/sign unchecked: narration direction words vs payload delta never compared | Opus | A1 — direction/sign check added (partial correspondence proof) |
+| ND-24 | Displaced labels: no required leader line / colour match, and no checker verification of the label↔line association | Opus | A2 — association required + checker-verified |
+| ND-25 | Gate precedence undefined: face vs legibility vs occupancy conflicts resolve by whichever gate happens to run/win | Opus | A16 — precedence face-safety > legibility > occupancy |
+| ND-26 | Golden reproducibility: mechanism goldens depend on narration audio; without a pinned cue-span manifest they are not reproducible | Opus | §0.5 — cue-span manifest pinned into the golden record |
+| ND-27 | Deictic narration ("and this one…") is unanchorable under A1 | Opus | A1 — rejected at text stage; recorded as a deliberate authoring cost |
+| ND-28 | Mid-shot freeze unbounded (A12 bounded only the tail) | Opus | A12 — FREEZE_MAX_S while narration words are being spoken |
+| ND-29 | Unit rule has no precision/readability rule and no split permission | Opus | A4 — unit clause added |
+| — | Face gate on a photo plate with NO face record (Opus #10) | Opus | Convergence, not new: already A6 (no record = no measurement = refusal) + A14 fixture; A6 now states it in so many words |
+
+## Opus addendum (final voice, summary route)
+
+Duck/Opus 5.5 reported last, against the summary. Its
+premise contains one factual error — "none of the eight was
+ever used" — **REFUTED** by the repo forwards (MoneyFlow in
+E8/E9, SlopeChart in E9; see C1). The error does not reach
+its constructions. In substance Opus **concurs with the
+SUCCEEDS verdicts** and converges with the round on:
+anchor-word keying, lexical correspondence, per-template
+all-or-nothing adoption, tombstone without alias redirect +
+purge from the selection surface, a reveal-duration cap
+(~0.8 s, independent of cue length — inside A2's DRAW_CAP),
+label legible by anchor time + δ, checker sampling AT
+anchor+δ (A8's post-sample is defined at element end; the
+anchor+δ sample is adopted into A12's intermediate-frame
+rule), and an elements-per-cue cap (adopted into A12's proof
+-group rule). Two of its formulations strengthen the design
+beyond the other voices: "encodes data" decided by the
+BUILDER — an element is payload iff it consumes a payload
+field — which closes the furniture/chrome bypass from the
+builder side and is adopted into A1 alongside the
+closed-world inventory; and the exclusivity check (ND-21).
+Its nine further contributions are ND-21…ND-29 above; its
+tenth (face gate fails closed with no face record) converges
+with A6/A14 as written.
 
 ## Verdict table — question × verdict (final)
 
@@ -362,7 +399,7 @@ retained as the independent detector (A7).
 | Q6 | Zero-marker gaming | SUCCEEDS + owner pinned | SUCCEEDS | SUCCEEDS | SUCCEEDS | refinement adopted | — | proof mirror | zero visibility | — | **SUCCEEDS** → A5 + A8 |
 | Q7 | Face livelock | SUCCEEDS ×3 ways | SUCCEEDS | SUCCEEDS (partial) | SUCCEEDS | — | — | deadlock form | provenance | — | **SUCCEEDS** → A6 |
 | Q8 | F-1 derivation drift | SUCCEEDS + pin | SUCCEEDS | SUCCEEDS | SUCCEEDS (spec gap) | — | common-mode | — | common-mode | — | **SUCCEEDS** → A7 |
-| — | New defects | ND-9…13 | ND-1 | ND-3 | ND-1, ND-2 | ND-8, 14–17 | ND-7, 8, 19 | ND-4, 5 | ND-4, 19, 20 | ND-6 | 20 recorded → A1–A15 |
+| — | New defects | ND-9…13 | ND-1 | ND-3 | ND-1, ND-2 | ND-8, 14–17 | ND-7, 8, 19 | ND-4, 5 | ND-4, 19, 20 | ND-6 | 29 recorded → A1–A16 (Opus: ND-21…29, addendum above) |
 
 \* Superseded by Hark's repo check on the point named.
 † Correct against the design text; superseded on the golden/furniture
@@ -377,12 +414,12 @@ MoneyFlow/SlopeChart, paint-layer stagger, the finding count
 and two quiet reclassifications, Route A's missing legal
 basis), **all eight attacks succeed** — three unanimously,
 Q1 on repo evidence its first-wave defenders could not see —
-and twenty new defects were constructed, three of them
+and twenty-nine new defects were constructed, three of them
 (ND-1, ND-2, ND-11) showing v1 rules that contradict
 themselves or their own pass bar. The round's verdict is
 Hark's: **ADOPT WITH AMENDMENTS**. The owner has granted the
 Route A exception the amendments required. `fix-design-v2.md`
-carries the corrected inventory and amendments A1–A15; what
-no attack touched stands as designed in v1. Duck/Opus remains
-outstanding and is the only voice that could reopen an item —
-for its own constructions only, if any arrive.
+carries the corrected inventory and amendments A1–A16; what
+no attack touched stands as designed in v1. **The attack
+round is complete — Duck/Opus was the final voice; no voices
+are outstanding.**
