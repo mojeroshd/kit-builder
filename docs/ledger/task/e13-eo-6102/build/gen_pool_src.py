@@ -63,6 +63,29 @@ ROWS = [
      "not more than ten years, or both'; signed Franklin D. "
      "Roosevelt, The White House, April 5, 1933, '[No. 6102]'.",
      ("E13_004",), None),
+    ("doc-postdispatch-19330405", "doc-postdispatch-19330405.jpg",
+     "document",
+     "St. Louis Post-Dispatch · April 5, 1933",
+     "1933 US newspaper via Internet Archive microfilm "
+     "collection; renewal-era copyright not documented — owner "
+     "decision 2026-12-02: evidence use inside the video only, "
+     "never thumbnail/promotion",
+     "Front page of the St. Louis Post-Dispatch, FINAL edition, "
+     "Wednesday, April 5, 1933 (Vol. 85, No. 212) — the day "
+     "Executive Order 6102 was signed. Masthead 'ST. LOUIS "
+     "POST-DISPATCH'; the lead headline at top-left reads "
+     "'PRESIDENT FORBIDS HOLDING GOLD OR CERTIFICATES OF GOLD IN "
+     "EXCESS OF $100' with the sub-headline 'DECREES FINE UP TO "
+     "$10,000, OR TEN YEARS IN PRISON, OR BOTH', and the column "
+     "beside it prints the full 'Text of President's Order "
+     "Calling For Return of Gold to Treasury'. The rest of the "
+     "page is the day's other news (the St. Louis mayoral "
+     "election, the Akron airship search). Cropped from the "
+     "Internet Archive microfilm scan to the printed page (the "
+     "facing comic page and scanner borders excluded); the bound "
+     "volume's gutter shadow touches the first letters of the "
+     "leftmost lines, as in the source.",
+     ("E13_005",), None),
     # ---- the statutes ----
     ("doc-eba-p1", "doc-eba-p1.jpg", "document",
      "Emergency Banking Act · 48 Stat. 1", GOV,

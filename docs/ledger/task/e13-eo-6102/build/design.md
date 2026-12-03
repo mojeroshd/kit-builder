@@ -37,8 +37,24 @@ the districts map (S17 MapShot path points), never as boxes.
 - S03 KineticStatement 003 — photo-gold-cert-20 (the paper gold ordered in).
 - S04 DocPage 004 — doc-eo6102-p3, BANDED §9 penalty (the cue speaks
   "ten thousand dollars… ten years" verbatim).
-- S05 KineticStatement 005+006 — photo-double-eagle-1908-rev (the
-  document still exists — over the eagle side of the money it governed).
+- S05 KineticStatement 005 — doc-postdispatch-19330405 (REVISED at
+  the stills stage, owner decision 2026-12-02: the St. Louis
+  Post-Dispatch front page of April 5, 1933 — the day the order was
+  signed — printing the order's full text under the headline
+  "PRESIDENT FORBIDS HOLDING GOLD OR CERTIFICATES OF GOLD IN EXCESS
+  OF $100". Cue 005's own words introduce a document; the shot now
+  shows one. Form: KineticStatement over the full page (the frozen
+  DocPage grammar centres its zoom target, so it cannot aim at the
+  top-left headline without an excerpt crop that would hide the
+  page; the episode's full-document KS form — S10, S24 — carries
+  it instead), focal on the masthead/headline band, plate low so
+  the headline stays visible. Rights: evidence use inside the
+  video only, never thumbnail/promotion — the pool record carries
+  the note verbatim.)
+- S05b KineticStatement 006 — photo-double-eagle-1908-rev (the
+  auditor's-ledger programme line, over the eagle side of the money
+  it governed; split from S05 at the cue boundary — no token split,
+  no band re-grounding: S05 carried no band).
 
 ### The Question (007–012, 53.2–99.5 s)
 - S06 PhotoCard 007 — photo-bank-run (Guardian Trust / National City,
@@ -256,7 +272,7 @@ the districts map (S17 MapShot path points), never as boxes.
 - S60 EndCard — asset-less (E12 precedent). The D9 plant for E14 (the
   Panic of 1893) rides the final narration seconds and the end card.
 
-Cue coverage: 75/75, no cue repeated, no asset repeated (59 pooled
+Cue coverage: 75/75, no cue repeated, no asset repeated (60 pooled
 assets, each used exactly once — the builder asserts this).
 
 ## Mix table (AS BUILT — from the validated shotlist, vs 583.91 s master)
@@ -264,8 +280,8 @@ assets, each used exactly once — the builder asserts this).
 | Class | Shots | Seconds | Share |
 |---|---|---|---|
 | DocPage (document as subject) | 16 | 171.3 | 29.3% |
-| KineticStatement over documents | 14 | 122.5 | 21.0% |
-| KineticStatement over photos/coins | 19 | 181.0 | 31.0% |
+| KineticStatement over documents | 15 | 126.9 | 21.7% |
+| KineticStatement over photos/coins | 19 | 176.6 | 30.2% |
 | NumberCard over documents | 4 | 35.0 | 6.0% |
 | PhotoCard | 2 | 23.0 | 3.9% |
 | LineChart (pending template) | 2 | 20.8 | 3.6% |
@@ -274,9 +290,11 @@ assets, each used exactly once — the builder asserts this).
 | PhotoFull | 1 | 2.1 | 0.4% |
 | EndCard | 1 | 6.5 (past master) | — |
 
-Total: 61 entries (60 content + EndCard), 59 pooled assets, each
+Total: 62 entries (61 content + EndCard), 60 pooled assets, each
 used exactly once; 75/75 cues covered exactly once. Frozen
-validator: PASS (see the Gate 4 record).
+validator: PASS (see the Gate 4 record; re-run after the
+2026-12-02 newspaper revision: PASS — 62 shots, 60 unique
+assets, 34 statements, 0 adjudicated differences).
 
 Text-page FLAT backing (D15): by construction ≈0 s — every
 document-backed KineticStatement rides a page whose own content is
@@ -304,6 +322,36 @@ focal set to their recorded face boxes; (5) asset binding: the
 Fort Knox PhotoFull's pool line re-bound to cue 064 alone after
 the narration-model split. Rebuilt: PASS with zero violations.
 
+Stills-stage fix round (recorded 2026-12-02): the first stills
+sweep exercised the frozen layout on every DocPage for the first
+time and two pan-zoom assignments proved unrepresentable. (1) S34
+(doc-perry, a near-square page, aspect 1.0132): pan-zoom splits
+the focus along its LONGER screen axis — x for this page — and
+both halves share the height-bound fill, so both derived zooms
+clamp to the 1.5 floor and the zoom change is 0 < 0.25. The
+portrait S32 (doc-res-clause) satisfies the same split along y.
+The two shots swap moves: S32 pan-zoom, S34 push-in — the
+no-adjacent-repeat rule still holds (…S31 pan-v, S32 pan-zoom,
+S34 push-in, S38 pan-v…). Refinement from the preflight round:
+S32's pan-zoom rendered in the pilot but failed the toolchain
+still_preflight manifest on the same containment check as S44
+(the pilot's vendored layout and the toolchain layout disagree
+on this geometry; the preflight is the authority) — S32 keeps
+pan-zoom at zoom 1.7, like S44. (2) S44 (doc-baraban): the pan-zoom
+landing at the clamped 1.5 zoom cannot contain the focus's last
+half (the focus was sized for the declared 1.3 zoom) — the shot
+keeps its pan-zoom but at zoom 1.7, whose smaller focus
+(0.588²) the landing window holds (trialled in data.json; the
+landing frame was viewed and reads well). Lesson, general:
+assign pan-zoom only where the page geometry leaves the landing
+zoom genuinely above the floor for both halves of the split —
+near-square and wide pages fail the x-split, and a focus sized
+above the floor zoom fails containment; the layout, not the
+design table, is the first place this is visible, so future
+designs should trial DocPage moves at design time — against the
+TOOLCHAIN layout (the still_preflight manifest), not only the
+pilot's vendored copy, which disagreed on S32.
+
 ## Chart declarations (PENDING-CHART-TEMPLATE)
 
 Both chart beats are declared in the shotlist as template `LineChart`
@@ -325,6 +373,13 @@ shots must not be rendered until it lands.
   addendum extension). The caveat travels with the beat (cue 059b,
   S43): a dollar-value series — the post-1934 points stand at the new
   $35 valuation and include foreign inflow; they are not ounces.
+  Stills-stage correction (2026-12-02): the chart's props.source
+  is what the frozen layout renders as the chart's credit; the
+  full declaration first written there (123 chars) measured
+  1,951 px and escaped the frame in the preflight manifest. The
+  source now reads "FEDERAL RESERVE BANK OF NEW YORK · 1934";
+  the full declaration stands in this entry, and the caveat in
+  cue 059b's narration, as designed.
 
 ## D-rules compliance
 
@@ -353,10 +408,12 @@ shots must not be rendered until it lands.
 
 ## Sourcing gaps (named, not substituted)
 
-1. 1933 newspaper front pages — NOT sourced: Chronicling America and
-   the loc.gov search API both refused this session's fetcher (HTTP
-   403). No newspaper beat is faked; the Federal Reserve Bulletin
-   pages carry the contemporary-print beats.
+1. 1933 newspaper front pages — SUPERSEDED 2026-12-02 (owner
+   decision): the St. Louis Post-Dispatch front page of April 5,
+   1933 was sourced via the Internet Archive microfilm collection
+   (the Chronicling America route remains refused, HTTP 403) and
+   integrated at S05 as doc-postdispatch-19330405 — evidence use
+   inside the video only, never thumbnail/promotion.
 2. Proclamation 2072's own printed page — the Statutes proclamations
    part is not in the govinfo package used; its substance is carried
    by the FRBNY report p.31 paragraph (S28) and the QuoteCard (S31).

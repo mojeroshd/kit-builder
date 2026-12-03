@@ -27,6 +27,23 @@ fully legible, verified by viewing.
   ("a fine of not more than $10,000… imprisonment for not more than
   ten years, or both"); signed Franklin D. Roosevelt, April 5, 1933,
   "[No. 6102]".
+- **doc-postdispatch-19330405** — St. Louis Post-Dispatch front
+  page, FINAL edition, Wednesday, April 5, 1933 (Vol. 85, No. 212),
+  via the Internet Archive microfilm collection (added 2026-12-02,
+  owner decision; the design stage's Chronicling America route was
+  refused, HTTP 403). Masthead "ST. LOUIS POST-DISPATCH"; lead
+  headline "PRESIDENT FORBIDS HOLDING GOLD OR CERTIFICATES OF GOLD
+  IN EXCESS OF $100", sub-headline "DECREES FINE UP TO $10,000, OR
+  TEN YEARS IN PRISON, OR BOTH", and the adjacent column prints the
+  full "Text of President's Order Calling For Return of Gold to
+  Treasury". Cropped to the printed page from the 15,912×17,372
+  microfilm scan (facing comic page and scanner borders excluded;
+  the bound volume's gutter shadow touches the first letters of
+  the leftmost lines, as in the source), downscaled to 4,096 px
+  wide for the pool. Rights: 1933 US newspaper via Internet
+  Archive microfilm collection; renewal-era copyright not
+  documented — owner decision 2026-12-02: evidence use inside the
+  video only, never thumbnail/promotion.
 - **doc-eba-p1** — Emergency Banking Act, 48 Stat. 1 (printed p.1 via
   the Statutes vol. 48 DJVU, page = printed + 26). Title I §1
   (Congress approves and confirms the President's actions since

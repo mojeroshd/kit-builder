@@ -36,10 +36,34 @@ Design notes:
   chart rendering exists yet — the animated line-chart template
   is a separate track; these shots must not be rendered until it
   lands.
+- Stills-sweep fix (2026-12-03): S34 (doc-perry) shipped as
+  pan-zoom and is UNRENDERABLE — the Perry syllabus crop is a
+  wide page (aspect 1.0132, displayed 44%W/77%H); a pan-zoom
+  splits its focus along the LONGER screen axis (x here), the
+  two halves share the height-bound fill, and both derived
+  zooms clamp to 1.5 (delta 0 < 0.25 minimum, layout LimitError).
+  Pull-out fails its end floors (44%W/77%H < 85%) and pan-h has
+  nothing to pan across. S34 now takes push-in, and S32
+  (doc-res-clause, portrait) takes the freed pan-zoom so no two
+  adjacent DocPages share a move (S31-adjacent sequence:
+  ... pan-v, pan-zoom, push-in, pan-v ...). Portrait pages split
+  along y, halving the binding height — the mechanism that makes
+  pan-zoom work there (cf. S25/E13_25). Lesson: assign pan-zoom
+  only where the focus region's longer displayed axis is y, or
+  where the band (not the height) binds both fills.
 - Every asset is used exactly once (builder asserts).
 """
 
 FOCAL = {
+    "doc-postdispatch-19330405": {"x": 0.30, "y": 0.14},
+    # doc-frbny-imports focal set at the stills stage (2026-12-02
+    # adjudication): the page's gold passage — 'The substantial
+    # increase in the price of gold…' ($108,000,000 new gold,
+    # ~$100,000,000 scrap) — sits at the page top (y ≈ 0.14–0.27);
+    # the default page focal (0.50, 0.40) framed the Silver
+    # Purchases section instead, under the $14.33 gold-difference
+    # card. Asset KEPT; focal moved to the gold passage.
+    "doc-frbny-imports": {"x": 0.50, "y": 0.19},
     "photo-fdr-fireside": {"x": 0.52, "y": 0.50},
     "photo-bank-run": {"x": 0.50, "y": 0.45},
     "photo-fdr-morgenthau": {"x": 0.60, "y": 0.40},
@@ -139,7 +163,12 @@ def build_spec(H):
         def f(s, e):
             b = fn(s, e)
             if "focal" not in b["props"]:
-                b["props"]["focal"] = PAGE_FOCAL
+                # focal_for, not a flat PAGE_FOCAL: a NumberCard
+                # backdrop with a recorded focal (doc-frbny-imports,
+                # stills-stage adjudication 2026-12-02) must frame
+                # its recorded region; assets without an entry keep
+                # the page default.
+                b["props"]["focal"] = focal_for(b["asset"])
             return b
         return f
 
@@ -189,9 +218,24 @@ def build_spec(H):
     S["S3"] = KSW(["E13_003"], "photo-gold-cert-20")
     S["S4"] = DP("doc-eo6102-p3", None, move="pan-zoom",
                  passage=(10, 15))
-    S["S5"] = KSG([
-        ("E13_005", "The document still exists, and it is short "
-                    "enough to read whole.", "The"),
+    # S5/S5b — REVISED at the stills stage (owner decision
+    # 2026-12-02, newspaper integration): cue 005's own words
+    # introduce a document ("The document still exists, and it is
+    # short enough to read whole") — the shot now shows one: the
+    # St. Louis Post-Dispatch front page of April 5, 1933, which
+    # printed the order's full text under the headline 'PRESIDENT
+    # FORBIDS HOLDING GOLD... IN EXCESS OF $100'. A DocPage
+    # cannot aim at the headline (the frozen grammar centres the
+    # zoom target; the aiming data would have to travel via an
+    # excerpt crop, which would hide the page), so the page
+    # carries the line as a KineticStatement backing — the form
+    # this episode already uses for full documents under spoken
+    # lines (S10, S24) — focal on the masthead/headline band,
+    # plate low so the headline stays visible. Cue 006 keeps the
+    # coin reverse, as a single-cue groups shot (S9's form).
+    S["S5"] = KSW(["E13_005"], "doc-postdispatch-19330405",
+                  zone="lower")
+    S["S5b"] = KSG([
         ("E13_006", "This episode reads it the way an auditor "
                     "reads a ledger: what it ordered, what it "
                     "paid, and who kept the difference when the "
@@ -300,10 +344,17 @@ def build_spec(H):
                                                round(onset + 1.45, 3)],
                                     "out": dur}}}
     S["S31"] = _s31
+    # S32 zoom revised at the stills stage (2026-12-02, preflight
+    # round): at the pan-zoom default 1.3 the shot RENDERED in the
+    # pilot but the toolchain still_preflight manifest failed the
+    # landing containment check (the 0.769² focus vs the clamped
+    # 1.5 landing window — the baraban class). At zoom 1.7 the
+    # focus sits inside the landing window under both layouts.
     S["S32"] = DP("doc-res-clause", None,
-                  band_none=BAND_NONE_MEASURER, move="push-in")
+                  band_none=BAND_NONE_MEASURER, move="pan-zoom",
+                  zoom=1.7)
     S["S33"] = KSW(["E13_051", "E13_052"], "doc-norman-p241")
-    S["S34"] = DP("doc-perry", None, move="pan-zoom")
+    S["S34"] = DP("doc-perry", None, move="push-in")
     S["S35"] = KSEG([("E13_053", 27, 54)], "doc-perry-p332")
     # ---- Ledger ----
     S["S36"] = KSEG([("E13_054", 0, 29)],
@@ -340,14 +391,31 @@ def build_spec(H):
                          "reveal": [0.4, round(dur * 0.7, 3)],
                          "out": dur}},
                      "THE GOLD STOCK, IN DOLLARS",
-                     "FEDERAL RESERVE BANK OF NEW YORK · YEAR-END, "
-                     "MILLIONS OF DOLLARS · POST-1934 AT THE $35 "
-                     "VALUATION, FOREIGN INFLOW INCLUDED", s, e)
+                     # Source shortened at the stills stage
+                     # (2026-12-02, preflight round): the frozen
+                     # layout renders a chart's credit FROM
+                     # props.source, and the full declaration
+                     # (year-end, millions of dollars, post-1934 at
+                     # the $35 valuation, foreign inflow included)
+                     # measured 1,951 px — wider than the frame.
+                     # The credit names the source; the full
+                     # declaration stays in design.md's CHART B
+                     # entry and the caveat travels in cue 059b's
+                     # narration, as designed.
+                     "FEDERAL RESERVE BANK OF NEW YORK · 1934", s, e)
     S["S40"] = _s40
     S["S41"] = KSEG([("E13_059", 39, 57)], "doc-frbny-statement")
     S["S42"] = KSEG([("E13_060", 0, 31)], "photo-assay-truck")
     S["S43"] = DP("doc-farber", None, move="push-in")
-    S["S44"] = DP("doc-baraban", None, move="pan-zoom")
+    # S44 zoom revised at the stills stage (2026-12-02): at the
+    # pan-zoom default zoom 1.3 the focus is sized 0.769², but the
+    # layout clamps the landing zoom to the 1.5 floor, whose window
+    # is smaller than the focus — the pan-zoom containment check
+    # (the landing must hold the focus's last half) fails. At zoom
+    # 1.7 the focus (0.588²) sits inside the landing window and the
+    # move renders as designed (trialled in data.json, landing
+    # frame viewed: the opinion's scrap-gold facts legible).
+    S["S44"] = DP("doc-baraban", None, move="pan-zoom", zoom=1.7)
     S["S45"] = DP("doc-ruffino", None, move="push-in")
     S["S46"] = KSW(["E13_061", "E13_062"], "doc-frbny-liabilities")
     S["S47"] = KSW(["E13_063"], "photo-indian-eagle-rev")
@@ -381,7 +449,8 @@ DESIGN = [
     ("S2", [("E13_002", None, None)]),
     ("S3", [("E13_003", None, None)]),
     ("S4", [("E13_004", None, None)]),
-    ("S5", [("E13_005", None, None), ("E13_006", None, None)]),
+    ("S5", [("E13_005", None, None)]),
+    ("S5b", [("E13_006", None, None)]),
     ("S6", [("E13_007", None, None)]),
     ("S7", [("E13_008", None, None)]),
     ("S8", [("E13_009", None, None)]),

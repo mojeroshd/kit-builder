@@ -404,26 +404,96 @@
   {
    "shot_id": "E13_05",
    "start": 41.24,
-   "end": 53.22,
-   "duration_s": 11.98,
+   "end": 45.62,
+   "duration_s": 4.38,
    "narration": {
-    "cue_ids": [
-     "E13_005",
-     "E13_006"
-    ]
+    "cue_id": "E13_005"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The document still exists, and it is short enough to read whole. This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
-     "groups": [
+     "text": "The document still exists, and it is short enough to read whole.",
+     "words": [
       {
-       "text": "The document still exists, and it is short enough to read whole.",
+       "text": "The",
        "at": 0.0
       },
       {
+       "text": "document",
+       "at": 0.14
+      },
+      {
+       "text": "still",
+       "at": 0.54
+      },
+      {
+       "text": "exists,",
+       "at": 0.8
+      },
+      {
+       "text": "and",
+       "at": 1.7
+      },
+      {
+       "text": "it",
+       "at": 1.8
+      },
+      {
+       "text": "is",
+       "at": 1.94
+      },
+      {
+       "text": "short",
+       "at": 2.08
+      },
+      {
+       "text": "enough",
+       "at": 2.32
+      },
+      {
+       "text": "to",
+       "at": 2.54
+      },
+      {
+       "text": "read",
+       "at": 2.72
+      },
+      {
+       "text": "whole.",
+       "at": 2.94
+      }
+     ],
+     "zone": "lower",
+     "out": 4.38
+    },
+    "focal": {
+     "x": 0.3,
+     "y": 0.14
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-postdispatch-19330405",
+   "asset": {
+    "file": "doc-postdispatch-19330405.jpg"
+   },
+   "credit": "St. Louis Post-Dispatch \u00b7 April 5, 1933"
+  },
+  {
+   "shot_id": "E13_06",
+   "start": 45.62,
+   "end": 53.22,
+   "duration_s": 7.6,
+   "narration": {
+    "cue_id": "E13_006"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
+     "groups": [
+      {
        "text": "This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
-       "at": 4.38
+       "at": 0.0
       }
      ],
      "zone": "center",
@@ -431,7 +501,7 @@
       0.05,
       0.9
      ],
-     "out": 11.98
+     "out": 7.6
     },
     "focal": {
      "x": 0.5,
@@ -445,7 +515,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_06",
+   "shot_id": "E13_07",
    "start": 53.22,
    "end": 59.42,
    "duration_s": 6.2,
@@ -475,7 +545,7 @@
    "credit": "National Archives"
   },
   {
-   "shot_id": "E13_07",
+   "shot_id": "E13_08",
    "start": 59.42,
    "end": 72.06,
    "duration_s": 12.64,
@@ -509,7 +579,7 @@
    "credit": "Federal Reserve Bulletin \u00b7 April 1933"
   },
   {
-   "shot_id": "E13_08",
+   "shot_id": "E13_09",
    "start": 72.06,
    "end": 86.542,
    "duration_s": 14.482,
@@ -555,7 +625,7 @@
    "credit": "Federal Reserve Bulletin \u00b7 April 1933"
   },
   {
-   "shot_id": "E13_09",
+   "shot_id": "E13_10",
    "start": 86.542,
    "end": 89.102,
    "duration_s": 2.56,
@@ -591,7 +661,7 @@
    "credit": "National Archives"
   },
   {
-   "shot_id": "E13_10",
+   "shot_id": "E13_11",
    "start": 89.102,
    "end": 99.502,
    "duration_s": 10.4,
@@ -763,7 +833,7 @@
    "credit": "Joint Resolution of June 5, 1933 \u00b7 48 Stat. 112"
   },
   {
-   "shot_id": "E13_11",
+   "shot_id": "E13_12",
    "start": 99.502,
    "end": 111.342,
    "duration_s": 11.84,
@@ -939,7 +1009,7 @@
    "credit": "Emergency Banking Act \u00b7 48 Stat. 1"
   },
   {
-   "shot_id": "E13_12",
+   "shot_id": "E13_13",
    "start": 111.342,
    "end": 125.802,
    "duration_s": 14.46,
@@ -965,7 +1035,7 @@
    "credit": "Emergency Banking Act \u00b7 48 Stat. 1"
   },
   {
-   "shot_id": "E13_13",
+   "shot_id": "E13_14",
    "start": 125.802,
    "end": 131.642,
    "duration_s": 5.84,
@@ -1069,7 +1139,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_14",
+   "shot_id": "E13_15",
    "start": 131.642,
    "end": 141.422,
    "duration_s": 9.78,
@@ -1205,7 +1275,7 @@
    "credit": "Executive Order 6073 \u00b7 March 10, 1933"
   },
   {
-   "shot_id": "E13_15",
+   "shot_id": "E13_16",
    "start": 141.422,
    "end": 153.184,
    "duration_s": 11.762,
@@ -1353,7 +1423,7 @@
    "credit": "US Postal Service"
   },
   {
-   "shot_id": "E13_16",
+   "shot_id": "E13_17",
    "start": 153.184,
    "end": 163.384,
    "duration_s": 10.2,
@@ -1396,7 +1466,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_17",
+   "shot_id": "E13_18",
    "start": 163.384,
    "end": 180.584,
    "duration_s": 17.2,
@@ -1468,7 +1538,7 @@
    "credit": "Executive Order 6102 \u00b7 GPO"
   },
   {
-   "shot_id": "E13_18",
+   "shot_id": "E13_19",
    "start": 180.584,
    "end": 191.384,
    "duration_s": 10.8,
@@ -1624,7 +1694,7 @@
    "credit": "US Postal Service"
   },
   {
-   "shot_id": "E13_19",
+   "shot_id": "E13_20",
    "start": 191.384,
    "end": 204.964,
    "duration_s": 13.58,
@@ -1700,7 +1770,7 @@
    "credit": "The Sun \u00b7 April 3, 1914"
   },
   {
-   "shot_id": "E13_20",
+   "shot_id": "E13_21",
    "start": 204.964,
    "end": 218.024,
    "duration_s": 13.06,
@@ -1860,7 +1930,7 @@
    "credit": "US Postal Service"
   },
   {
-   "shot_id": "E13_21",
+   "shot_id": "E13_22",
    "start": 218.024,
    "end": 235.146,
    "duration_s": 17.122,
@@ -1894,7 +1964,7 @@
    "credit": "Gold Reserve Act \u00b7 48 Stat. 337"
   },
   {
-   "shot_id": "E13_22",
+   "shot_id": "E13_23",
    "start": 235.146,
    "end": 243.806,
    "duration_s": 8.66,
@@ -2011,7 +2081,7 @@
    "credit": "Agricultural Adjustment Act \u00b7 48 Stat. 51"
   },
   {
-   "shot_id": "E13_23",
+   "shot_id": "E13_24",
    "start": 243.806,
    "end": 248.526,
    "duration_s": 4.72,
@@ -2096,7 +2166,7 @@
    "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
   },
   {
-   "shot_id": "E13_24",
+   "shot_id": "E13_25",
    "start": 248.526,
    "end": 261.846,
    "duration_s": 13.32,
@@ -2122,7 +2192,7 @@
    "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
   },
   {
-   "shot_id": "E13_25",
+   "shot_id": "E13_26",
    "start": 261.846,
    "end": 268.666,
    "duration_s": 6.82,
@@ -2148,7 +2218,7 @@
    "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
   },
   {
-   "shot_id": "E13_26",
+   "shot_id": "E13_27",
    "start": 268.666,
    "end": 279.986,
    "duration_s": 11.32,
@@ -2310,7 +2380,7 @@
    "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
   },
   {
-   "shot_id": "E13_27",
+   "shot_id": "E13_28",
    "start": 279.986,
    "end": 292.246,
    "duration_s": 12.26,
@@ -2339,7 +2409,7 @@
    "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156"
   },
   {
-   "shot_id": "E13_28",
+   "shot_id": "E13_29",
    "start": 292.246,
    "end": 297.568,
    "duration_s": 5.322,
@@ -2424,7 +2494,7 @@
    "credit": "United States v. Farber \u00b7 114 F.2d 5"
   },
   {
-   "shot_id": "E13_29",
+   "shot_id": "E13_30",
    "start": 297.568,
    "end": 308.888,
    "duration_s": 11.32,
@@ -2588,7 +2658,7 @@
    "credit": "Norman v. Baltimore & Ohio R. Co. \u00b7 294 U.S. 240"
   },
   {
-   "shot_id": "E13_30",
+   "shot_id": "E13_31",
    "start": 308.888,
    "end": 315.968,
    "duration_s": 7.08,
@@ -2688,7 +2758,7 @@
    "credit": "National Archives"
   },
   {
-   "shot_id": "E13_31",
+   "shot_id": "E13_32",
    "start": 315.968,
    "end": 323.788,
    "duration_s": 7.82,
@@ -2722,7 +2792,7 @@
    "credit": "Federal Reserve Bank of New York \u00b7 1934"
   },
   {
-   "shot_id": "E13_32",
+   "shot_id": "E13_33",
    "start": 323.788,
    "end": 332.988,
    "duration_s": 9.2,
@@ -2781,7 +2851,7 @@
    "pending_chart_template": true
   },
   {
-   "shot_id": "E13_33",
+   "shot_id": "E13_34",
    "start": 332.988,
    "end": 338.528,
    "duration_s": 5.54,
@@ -2827,7 +2897,7 @@
    "credit": "Federal Reserve Bank of New York \u00b7 1934"
   },
   {
-   "shot_id": "E13_34",
+   "shot_id": "E13_35",
    "start": 338.528,
    "end": 353.208,
    "duration_s": 14.68,
@@ -2855,7 +2925,7 @@
    }
   },
   {
-   "shot_id": "E13_35",
+   "shot_id": "E13_36",
    "start": 353.208,
    "end": 361.688,
    "duration_s": 8.48,
@@ -2864,7 +2934,7 @@
    },
    "template": "DocPage",
    "props": {
-    "camera_move": "push-in",
+    "camera_move": "pan-zoom",
     "focus": {
      "x0": 0.2059,
      "y0": 0.2059,
@@ -2881,7 +2951,7 @@
    "credit": "Joint Resolution \u00b7 48 Stat. 113"
   },
   {
-   "shot_id": "E13_36",
+   "shot_id": "E13_37",
    "start": 361.688,
    "end": 370.226,
    "duration_s": 8.538,
@@ -2981,7 +3051,7 @@
    "credit": "Norman v. Baltimore & Ohio \u00b7 294 U.S. 240"
   },
   {
-   "shot_id": "E13_37",
+   "shot_id": "E13_38",
    "start": 370.226,
    "end": 379.4658,
    "duration_s": 9.24,
@@ -2990,12 +3060,12 @@
    },
    "template": "DocPage",
    "props": {
-    "camera_move": "pan-zoom",
+    "camera_move": "push-in",
     "focus": {
-     "x0": 0.1154,
-     "y0": 0.1154,
-     "x1": 0.8846,
-     "y1": 0.8846
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
     },
     "docAspect": 1.0132,
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
@@ -3007,7 +3077,7 @@
    "credit": "Perry v. United States \u00b7 294 U.S. 330"
   },
   {
-   "shot_id": "E13_38",
+   "shot_id": "E13_39",
    "start": 379.4658,
    "end": 389.626,
    "duration_s": 10.16,
@@ -3144,7 +3214,7 @@
    "credit": "Perry v. United States \u00b7 294 U.S. 332"
   },
   {
-   "shot_id": "E13_39",
+   "shot_id": "E13_40",
    "start": 389.626,
    "end": 399.2858,
    "duration_s": 9.66,
@@ -3288,7 +3358,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_40",
+   "shot_id": "E13_41",
    "start": 399.2858,
    "end": 404.926,
    "duration_s": 5.64,
@@ -3323,7 +3393,7 @@
     "kicker": "PAID \u00b7 THE SURRENDER PRICE VS. THE NEW PRICE",
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.19
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -3334,7 +3404,7 @@
    "credit": "Federal Reserve Bank of New York \u00b7 Annual Report 1934"
   },
   {
-   "shot_id": "E13_41",
+   "shot_id": "E13_42",
    "start": 404.926,
    "end": 413.446,
    "duration_s": 8.52,
@@ -3467,7 +3537,7 @@
    "credit": "Perry v. United States \u00b7 294 U.S. 331"
   },
   {
-   "shot_id": "E13_42",
+   "shot_id": "E13_43",
    "start": 413.446,
    "end": 428.806,
    "duration_s": 15.36,
@@ -3496,7 +3566,7 @@
    "credit": "Uebersee v. Rosenblatt \u00b7 83 F.2d 225"
   },
   {
-   "shot_id": "E13_43",
+   "shot_id": "E13_44",
    "start": 428.806,
    "end": 438.124,
    "duration_s": 9.318,
@@ -3542,7 +3612,7 @@
    "credit": "Gold Reserve Act \u00b7 48 Stat. 341"
   },
   {
-   "shot_id": "E13_44",
+   "shot_id": "E13_45",
    "start": 438.124,
    "end": 449.7435,
    "duration_s": 11.619,
@@ -3599,7 +3669,7 @@
      ],
      "out": 11.619
     },
-    "source": "FEDERAL RESERVE BANK OF NEW YORK \u00b7 YEAR-END, MILLIONS OF DOLLARS \u00b7 POST-1934 AT THE $35 VALUATION, FOREIGN INFLOW INCLUDED",
+    "source": "FEDERAL RESERVE BANK OF NEW YORK \u00b7 1934",
     "title": {
      "text": "THE GOLD STOCK, IN DOLLARS",
      "reveal": [
@@ -3617,7 +3687,7 @@
    "pending_chart_template": true
   },
   {
-   "shot_id": "E13_45",
+   "shot_id": "E13_46",
    "start": 449.7435,
    "end": 455.543,
    "duration_s": 5.8,
@@ -3718,7 +3788,7 @@
    "credit": "Federal Reserve Bank of New York \u00b7 1934"
   },
   {
-   "shot_id": "E13_46",
+   "shot_id": "E13_47",
    "start": 455.543,
    "end": 465.2835,
    "duration_s": 9.74,
@@ -3870,7 +3940,7 @@
    "credit": "US Postal Service"
   },
   {
-   "shot_id": "E13_47",
+   "shot_id": "E13_48",
    "start": 465.2835,
    "end": 470.1235,
    "duration_s": 4.84,
@@ -3896,7 +3966,7 @@
    "credit": "United States v. Farber \u00b7 114 F.2d 5"
   },
   {
-   "shot_id": "E13_48",
+   "shot_id": "E13_49",
    "start": 470.1235,
    "end": 473.3435,
    "duration_s": 3.22,
@@ -3907,10 +3977,10 @@
    "props": {
     "camera_move": "pan-zoom",
     "focus": {
-     "x0": 0.1154,
-     "y0": 0.1154,
-     "x1": 0.8846,
-     "y1": 0.8846
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
     },
     "docAspect": 0.6272,
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
@@ -3922,7 +3992,7 @@
    "credit": "United States v. Baraban \u00b7 94 F.2d 17"
   },
   {
-   "shot_id": "E13_49",
+   "shot_id": "E13_50",
    "start": 473.3435,
    "end": 478.103,
    "duration_s": 4.76,
@@ -3948,7 +4018,7 @@
    "credit": "Ruffino \u00b7 Ninth Circuit, 1940"
   },
   {
-   "shot_id": "E13_50",
+   "shot_id": "E13_51",
    "start": 478.103,
    "end": 488.344,
    "duration_s": 10.241,
@@ -4088,7 +4158,7 @@
    "credit": "Federal Reserve Bank of New York \u00b7 1934"
   },
   {
-   "shot_id": "E13_51",
+   "shot_id": "E13_52",
    "start": 488.344,
    "end": 497.663,
    "duration_s": 9.319,
@@ -4228,7 +4298,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_52",
+   "shot_id": "E13_53",
    "start": 497.663,
    "end": 499.744,
    "duration_s": 2.081,
@@ -4249,7 +4319,7 @@
    "credit": "Library of Congress"
   },
   {
-   "shot_id": "E13_53",
+   "shot_id": "E13_54",
    "start": 499.744,
    "end": 510.961,
    "duration_s": 11.217,
@@ -4405,7 +4475,7 @@
    "credit": "US Postal Service"
   },
   {
-   "shot_id": "E13_54",
+   "shot_id": "E13_55",
    "start": 510.961,
    "end": 519.301,
    "duration_s": 8.34,
@@ -4525,7 +4595,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_55",
+   "shot_id": "E13_56",
    "start": 519.301,
    "end": 532.381,
    "duration_s": 13.08,
@@ -4692,7 +4762,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_56",
+   "shot_id": "E13_57",
    "start": 532.381,
    "end": 544.241,
    "duration_s": 11.86,
@@ -4860,7 +4930,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_57",
+   "shot_id": "E13_58",
    "start": 544.241,
    "end": 551.481,
    "duration_s": 7.24,
@@ -4967,7 +5037,7 @@
    "credit": "Smithsonian National Numismatic Collection"
   },
   {
-   "shot_id": "E13_58",
+   "shot_id": "E13_59",
    "start": 551.481,
    "end": 557.361,
    "duration_s": 5.88,
@@ -5044,7 +5114,7 @@
    "credit": "Nortz v. United States \u00b7 294 U.S. 317"
   },
   {
-   "shot_id": "E13_59",
+   "shot_id": "E13_60",
    "start": 557.361,
    "end": 567.121,
    "duration_s": 9.76,
@@ -5180,7 +5250,7 @@
    "credit": "Kevyn Jacobs (public domain)"
   },
   {
-   "shot_id": "E13_60",
+   "shot_id": "E13_61",
    "start": 567.121,
    "end": 583.91,
    "duration_s": 16.789,
@@ -5213,7 +5283,7 @@
    "credit": "Harris & Ewing \u00b7 Library of Congress"
   },
   {
-   "shot_id": "E13_61",
+   "shot_id": "E13_62",
    "start": 583.91,
    "end": 590.41,
    "duration_s": 6.5,
