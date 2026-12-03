@@ -1,0 +1,104 @@
+{
+ "tool": "check_render",
+ "episode": "e13",
+ "run_date": "2026-12-03",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/boxes/e13run/out/SegA.mp4": "4fdae9d122d0eeae536e895d2664a12ffdb2945c7bc0acba3052fe38b18f40c4",
+  "/home/boxes/e13run/out/SegB.mp4": "6ae7a192f41f111621e1c023615b139ba80c866412d9dc70fe111a7af2d371f3",
+  "/home/boxes/e13run/out/SegC.mp4": "742464a3354a6c674688c25ca026326dccafd17a9a93f69d9a3ea687f1cfac11"
+ },
+ "sections": {
+  "A": {
+   "outcome": "FAIL",
+   "fail": 4,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "FAIL",
+   "fail": 3,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "A:E13_08:doc_zoom_centre",
+   "line": "E13_08: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "A:E13_25:doc_zoom_centre",
+   "line": "E13_25: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "A:E13_32:doc_zoom_centre",
+   "line": "E13_32: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "A:E13_43:doc_zoom_centre",
+   "line": "E13_43: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "D:E13_01:highlight",
+   "line": "highlight proof E13_01: band not visible at frame 363 (oracle delta 0.0 < 6.0)"
+  },
+  {
+   "check_id": "D:E13_04:highlight",
+   "line": "highlight proof E13_04: band not visible at frame 1232 (oracle delta 0.0 < 6.0)"
+  },
+  {
+   "check_id": "D:E13_18:highlight",
+   "line": "highlight proof E13_18: band not visible at frame 5413 (oracle delta 0.0 < 6.0)"
+  },
+  {
+   "check_id": "E:E13_07:photo_motion",
+   "line": "photo motion gate E13_07: camera path 0.200 / scale travel 0.000 below the floor (0.14 / 0.1) \u2014 the shot reads as frozen"
+  },
+  {
+   "check_id": "G:E13_22:docpage_content_floor",
+   "line": "docpage content floor E13_22: landed page is near-blank (ink fraction 0.018 < 0.02) at frame 883 \u2014 wrong crop, blank leaf or washed-out scan (format v2.0)"
+  }
+ ],
+ "notes": []
+}
