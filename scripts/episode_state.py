@@ -133,7 +133,18 @@ def main(argv=None):
             if a.repair_requests is not None:
                 provided['repair_requests'] = a.repair_requests
             if a.repair_log is not None:
-                provided['repair_log'] = a.repair_log
+                # v2.12 item 6 (remainder): the repair log is a
+                # HASH-BOUND binding for governed-era seals
+                # (Decision 3) — the bare string this used to
+                # pass made the documented CLI path unable to
+                # seal a governed voice entry with repairs at
+                # all (E13's voice entry was recorded through
+                # the core API instead). Mirror --tts-journal /
+                # --narration-alignment exactly.
+                provided['repair_log'] = {
+                    'artifact': a.repair_log,
+                    'sha256': hashlib.sha256(
+                        Path(a.repair_log).read_bytes()).hexdigest()}
             if a.tts_journal is not None:
                 provided['tts_journal'] = {
                     'artifact': a.tts_journal,

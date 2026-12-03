@@ -491,6 +491,73 @@ class TtsJournalCli(EpisodeStateFixture):
         self.assertIn('tts_journal', r.stderr + r.stdout)
 
 
+class RepairLogCli(EpisodeStateFixture):
+    """v2.12 item 6 (remainder): the CLI wrapper gains the
+    hash-bound --repair-log. Decision 3 made checks.repair_log
+    a {artifact, sha256} binding for governed-era seals; the
+    wrapper passed the bare string, so the documented CLI
+    path could not seal a governed voice entry WITH repairs
+    at all — E13's voice entry was recorded through the core
+    API instead. These tests record a governed voice entry
+    with one proven-defect repair through the CLI, exactly
+    the shape that used to be impossible."""
+
+    def _setup_with_repair(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        (self.dir / 'voice.mp3').write_bytes(b'voice-bytes')
+        # The Decision-3 evidence kit: a journal whose repair
+        # take stands on a DEFECTIVE-DISCARDED row for the main
+        # it replaces with the final take ACCEPTED, and a
+        # repair log with one Repair section carrying its
+        # defect proof + post-repair verification.
+        self.repair_evidence(1)
+        att = self.dir / 'voice-attestations.json'
+        att.write_text(json.dumps(attest('voice')))
+        return att
+
+    def _run_cli(self, *extra):
+        return subprocess.run(
+            [sys.executable, '-B',
+             str(ROOT / 'scripts/episode_state.py'),
+             'record', str(self.state), 'voice', 'voice.mp3',
+             '--by', 'test', '--date', '2026-11-25',
+             '--backfill-register', 'W-BF',
+             '--narration-alignment', 'alignment.json',
+             '--synthesis-requests', '1',
+             '--repair-requests', '1', *extra],
+            capture_output=True, text=True, cwd=self.dir)
+
+    def test_cli_binds_repair_log_and_seals(self):
+        att = self._setup_with_repair()
+        r = self._run_cli('--tts-journal', 'tts-journal.jsonl',
+                          '--repair-log', 'voice.md',
+                          '--attestations', str(att))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entry = E.load(self.state)['stages']['voice']
+        self.assertEqual(
+            entry['checks']['repair_log'],
+            {'artifact': 'voice.md',
+             'sha256': hashlib.sha256(
+                 (self.dir / 'voice.md').read_bytes()).hexdigest()})
+        self.assertEqual(
+            E.stage_rule_errors(E.load(self.state), 'voice',
+                                base=self.dir,
+                                record_path=self.state),
+            [])
+
+    def test_cli_repairs_without_repair_log_cannot_seal(self):
+        att = self._setup_with_repair()
+        r = self._run_cli('--tts-journal', 'tts-journal.jsonl',
+                          '--attestations', str(att))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('repair_log', r.stderr + r.stdout)
+
+
 class PublicationWiring(EpisodeStateFixture):
     def run_step(self):
         return subprocess.run(
