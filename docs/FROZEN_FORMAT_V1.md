@@ -2845,3 +2845,100 @@ ratified (Batch 16), and the two-act upload contract (Batch 10).
   before and after. New templates arrive only through the v2.12
   additive programme (new names and contracts; existing templates are
   never modified in place).
+
+## Library v2.12 — chart admission: AnimatedLineChart + the E13+ BarChart ban (2026-12-02)
+
+The first admission under the template-expansion rules (shora round
+closed 2026-12-01; v2.12 synthesis): additive only, one candidate,
+the full path — lab proof, admission, golden set, negative controls.
+
+- **AnimatedLineChart** (new file `src/animated-line-chart.mjs`;
+  new entries in contracts.json + limits.json; new dispatch,
+  registration and render cases in layout.mjs / templates.tsx —
+  insertions and shared-set membership only; every existing
+  template's own code is byte-untouched, proven by the admission
+  diff and by re-rendering all 23 prior goldens in the pilot host:
+  18 are 0.000% (LineChart 0.033%, DualLineChart 0.272% —
+  environment noise, both under the 0.5% gate); the 5 DocPage
+  goldens moved by the golden-input migration below, not by any
+  template change).
+  A time-true line chart: x proportional to the data's own x,
+  a zero-anchored nice axis WITH tick labels (the visible
+  difference from the frozen line family — declared here, per the
+  lab contract), the draw front sweeping data-x at a constant
+  rate (no spring), gaps (`value: null`, never interpolated
+  across), break annotations (a re-denomination draws dashed
+  with its note), claim-id binding on every plotted value,
+  strict chart grammar (an axis override or extra-motion key is
+  rejected by name), first/peak/last valueText callouts, an
+  exactly-flat series rejected, near-flat the designed case,
+  3..60 points, final state holds ≥ 2 s, 2 moving objects
+  (contract cap 4). Lab-proven before admission (86/86 lab
+  gates); the admitted builder's geometry is numerically
+  identical to the lab core's on both lab series. Static
+  fallback per scene remains the frozen LineChart (declared in
+  the contract; the scene record opts in).
+- **Goldens:** two new — G-AnimatedLineChart (Series A, the
+  official gold price 1792–1973, claims C50/C14/C28/C51/C52) and
+  G-AnimatedLineChart-B (Series B, US monetary gold stock
+  1929–1937 with the 1934 revaluation break, claim C47). In the
+  library render path the completed frame is a pure function of
+  the final state: the Series A golden rendered from a
+  near-instant draw window is byte-identical to the golden
+  rendered from the normal draw window (final == static) WHEN
+  the shot_id is held constant — the default backdrop drift is
+  seeded by shot_id (layout.mjs), so the registered static
+  variant (a different shot_id) carries a different drift by
+  design and is not itself a registered golden.
+- **DocPage golden-input migration (same round):** the five
+  DocPage goldens still carried hand-set `props.band` (+
+  `bandWindow`), deleted by v2.11 Batch 8 Class I — the last
+  golden regen predated Batch 8 and no template change since
+  had forced a regen, so the stale input sat unnoticed until
+  this round's render failed all five with `props.band is
+  deleted`. Each golden now carries `passage` + `band_derived`
+  from the measured page (doc-b3c3-statute-sec3.jpg, 38-line
+  inventory): pull-out [14, 32]; pan-h / pan-zoom / G-DocPage
+  [11, 12]; pan-v redesigned to a tall excerpt (crop [0.035,
+  0.122, 0.962, 0.812], passage [11, 31]) — the old 80%-square
+  hand band is unrepresentable under the current gates (no real
+  passage on this page is both tall enough for the pan travel
+  and centred enough for the banded landing; [11, 32] missed
+  the bottom safe margin by 3.3 px; line 10 is a
+  measurer-merged artifact row and is excluded from every
+  passage). The derived bands move the goldens (pan-h 44.106%,
+  pan-v 68.732%, pan-zoom / G-DocPage 37.329%, pull-out 6.403%)
+  — a golden-input correction, recorded in goldens.json, not a
+  regression. `tools/run_edge_grid.py` follows the Class I
+  regime now: a banded grid case with no hand band falls back
+  to `band_derived.rect` as its ink footprint and re-grounds
+  the record on the synthetic page; the synthetic line recipe
+  is fixed-pixel (12 px lines, 9 px gaps) because proportional
+  lines in a tight derived band measure 2 px apart and no band
+  can derive. Grid still 79/79 with the DocPage case set
+  unchanged (same 6 cases, same passages).
+- **Render-loop marker finding (same round):** the golden
+  render script wrote its ALLDONE marker on loop exit even
+  when renders had failed — the marker now means every render
+  returned rc=0, and any failure leaves a FAILURES marker
+  naming the shots; verify a golden set by file inventory,
+  never by the marker alone. The render watcher keys on both
+  markers.
+- **The E13+ BarChart ban, in code** (validate_shotlist.py): the
+  owner ruling from E12 Gate 5 / the E13 topic prep is now a
+  validator rule. Scoped by the shotlist's own declared episode
+  field — numeric prefix ≥ 13 rejects any shot whose template is
+  exactly 'BarChart'; E14 and later are covered by construction,
+  no episode list exists to drift; a shotlist with no parseable
+  episode field is legacy/fixture data and out of scope.
+  AnimatedLineChart is a distinct name and is never caught.
+- **Proof:** edge grid 79/79 (6 new cases); new suite
+  tools/chart_admission_negative_tests.py — the ban scoping
+  (E12 pass / E13 fail / E14 fail / no-field pass), the template
+  negative controls at validator AND layout (two-point, axis
+  override, concurrent-motion, flat, short hold, missing claim),
+  and the frontAt invariants (constant-rate sweep, no segment
+  spans a gap, break identity at partial draw).
+- **Probation:** per the expansion rules the template is on
+  probation through its first episode (E13); rollback is
+  withdrawal of the template, recorded here if it happens.
