@@ -1,8 +1,8 @@
 # Lab screening record — The Rescue, by the Numbers (lab-screen-2026-12)
 
-**Status: SCREENING IN PROGRESS (build steps 0–9 of the design;
-samples built, film rendered, final gates executed — steps 10
-(film cold review) and 11 (close-out) remain).**
+**Status: SCREENING COMPLETE (steps 0–11; close-out verdicts at
+the end of this record — all eight templates
+SCREENED-WITH-FINDINGS, none SCREENED-CLEAN).**
 Output vocabulary per the شورا forwards: per-template verdicts will be
 SCREENED-CLEAN or SCREENED-WITH-FINDINGS — never "ready". No admission,
 promotion or library change is granted by this lab; no library code is
@@ -310,3 +310,143 @@ after the samples and the film exist.
 
 Steps 7–9 complete. Remaining: step 10 (samples + film cold
 reviews, triaged) and step 11 (close-out verdicts).
+
+---
+
+## Step 10 — samples cold review, triaged (2026-12-03)
+
+Gemini web, standard mode, on lab-samples.mp4 (the film cold review
+of the joined lab film was not separately run — the samples file
+carries all eight chart shots whole with the sealed mix, and the
+per-template verdicts below rest on the stills review + the samples
+review + both face-layer runs; recorded as the step-10 evidence set,
+not relabelled as a film review). Scores: Thesis 5, Causality 4,
+Composition 4, Information 6, Pacing 3. Full triage with frame
+evidence: runtime/lab-screen/samples-cold-review-triage.md (frames in
+runtime/lab-screen/samples/triage-frames/). The verbatim review file
+(samples-cold-review-gemini.md) is filed by the coordinator from the
+browser handoff — pending at this commit, noted in the triage header;
+no verdict below depends on its exact wording.
+
+**Triage counts: 20 findings — 15 ACCEPTED, 2 PARTIALLY ACCEPTED,
+3 REJECTED.** The rejected three, on evidence: the LAB_04 relapse
+bar is placed EXACTLY at 1895-07 (design data + pixel measurement
+against the axis scale; all four bars measure exact); the LAB_05
+centre text is fully legible at 1080p; the family-wide dark-on-dark
+contrast claim does not survive full-res verification (the real
+items are LAB_03's on-line labels over a numeric ghost table, and
+mid-fade label dimness inside the long single reveals). The motion
+review corroborates ALL of stills S1–S6 and adds the timing layer
+the stills could not show: simultaneous whole-payload reveals,
+labels trailing geometry, a missing second-half beat (LAB_06), and
+a fragment-sliver tween (LAB_08).
+
+## Step 11 — CLOSE-OUT: per-template verdicts (2026-12-03)
+
+Vocabulary per the design: SCREENED-CLEAN or
+SCREENED-WITH-FINDINGS. No verdict is an admission, a promotion or
+a library change; each binds to kit a7026ee + the frozen v2.11 gate
+tools recorded at the head of this record. **No template in this
+screening is SCREENED-CLEAN.**
+
+| Shot | Template | Verdict | Accepted findings on its record |
+| --- | --- | --- | --- |
+| LAB_02 | MoneyFlow | SCREENED-WITH-FINDINGS | M1 simultaneous reveal · M2 labels trail bars · M3 displayed rounding mismatch (182.2 vs 182.3) · M4 equal-reading slabs (S4) |
+| LAB_03 | DualLineChart | SCREENED-WITH-FINDINGS | M5 labels late · M6 $100M/FULL FUND labels on their own line · M7 narration-vs-series (lab-only) · S6 numeric ghost backdrop · trough point unlabelled (lab data) |
+| LAB_04 | TimelineChart | SCREENED-WITH-FINDINGS | S1/M8 milestone label CLIPPED at the frame edge ("ESERVE") + near-empty full-frame plate (major) |
+| LAB_05 | ShareDonut | SCREENED-WITH-FINDINGS | M10 punchline figure (27) not displayable — no grouped/derived callout · S5 donut-left, empty right half |
+| LAB_06 | UnitGrid | SCREENED-WITH-FINDINGS | F-1 validator-envelope vs layout-fit disagreement (render-blocking at build) · M12 empty right half (S5) · M13 no second visual state for the second narration beat |
+| LAB_07 | SlopeChart | SCREENED-WITH-FINDINGS | F-LAB_07 face FAIL (4 violations) + S2 viewer-corroborated face fragments · M14 coincident-endpoint label stacking (3 of 4 endpoints) · M15 narration/visual order (minor) |
+| LAB_08 | TimeBreakdown | SCREENED-WITH-FINDINGS | M16 zero segment invisible, unmarked (partial) · M17 fragment-sliver tween · S4/S5 flat bars in the top third of an empty plate |
+| LAB_09 | WaterfallChart | SCREENED-WITH-FINDINGS | F-2 face FAIL over the escort photo (frame 0) + S3 photo slivers · S4 flat slabs · M18 mixed units on screen |
+
+### Template-level findings (fix in the template before any real-episode use)
+
+1. **Single whole-payload reveal (family: MoneyFlow, DualLineChart,
+   and by construction the set).** One reveal window animates the
+   entire payload at once; narration beats inside the shot get no
+   sequenced visual counterpart (M1, X1-accepted-half). Labels are a
+   separate late fade, trailing the geometry they name (M2, M5).
+2. **Flat-slab treatment (family: MoneyFlow, TimeBreakdown,
+   WaterfallChart).** Full rectangles that read as unfinished —
+   the owner's E11 class — and in MoneyFlow the slab widths do not
+   encode the values (58.5 vs 65.1 read identical, M4; S4).
+3. **Fixed plate vs sparse payload (family).** The plate does not
+   hug the data: LAB_04's near-empty plate (S1), LAB_05's empty
+   right half, LAB_06's empty right half, LAB_08's top-third bars
+   (S5, M12).
+4. **Label placement has no collision/clamp discipline.**
+   TimelineChart milestone labels run off the frame edge (M8);
+   DualLineChart series labels sit on the flat line they name (M6);
+   SlopeChart coincident endpoints stack labels two-deep with no
+   de-collision (M14).
+5. **Zero and derived values are second-class.** TimeBreakdown
+   renders a zero segment as unmarked nothing (M16); ShareDonut
+   cannot show a grouped/derived figure (the 15+12=27 punchline,
+   M10); displayed rounding is unreconciled — independently rounded
+   components and totals can disagree on screen (M3).
+6. **Animation construction (TimeBreakdown).** The segment tween
+   passes through disconnected floating slivers (M17).
+7. **Chart-over-face is unsafe (SlopeChart, WaterfallChart).** Both
+   chart-over-photo uses failed the face layer (F-LAB_07, F-2) and
+   read as defects to the cold viewer (S2, S3). Neither template
+   may be used over a face-carrying photograph until placement is
+   face-aware (or the use is restricted to face-free backings).
+8. **No unit-consistency discipline (WaterfallChart path).** Mixed
+   B/M units in one chart pass every gate (M18).
+9. **UnitGrid text envelope (F-1).** The frozen validator's caption
+   envelope and the layout engine's fit disagree; a validator-PASS
+   caption threw LimitError at render. See the F-1 decision note
+   below.
+
+### Lab-only findings (this film's data/design choices — not template defects)
+
+- **M7 (LAB_03):** the narration says the reserve "crossed below"
+  the fund "that winter"; the lab's chosen series starts in July
+  1894 already below it. A series-window/narration choice.
+- **LAB_03 trough point unlabelled:** the Feb 1895 climax figure
+  ($41.3M) carries no valueText in the lab props (the other points
+  do). Data authoring.
+- **M15 (LAB_07):** the narration's walk order (dividend → surplus →
+  subscription → gold) is the lab text's choice; the template half
+  (no per-line sequencing) is item 1 above.
+- **M18's values (LAB_09):** the mixed-unit valueTexts were authored
+  in the lab props; the template half (no check) is item 8 above.
+- **The DERIVED figures** (LAB_02 total $182.29M, LAB_09 total
+  $805.51M, the 27-seat groupings) were flagged DERIVED in the
+  design's claim table from the start; their on-screen behaviour is
+  counted above (M3, M10, M18) but their derived status is a lab
+  design fact, not a finding.
+
+### F-1 decision note — the UnitGrid envelope question
+
+The library question deferred at the F-1 recovery: tighten the
+validator envelope, or make the layout wrap? **The triaging agent's
+recommendation (the coordinator rules): TIGHTEN THE VALIDATOR
+ENVELOPE — derive each template's text limits from the layout's own
+fit function.** Reasoning: (1) the validator is the contract every
+stage trusts; a shotlist that passes it must render — the envelope
+is the promise, so the envelope is what must become true, ideally
+by construction (the validator calls the same fit routine — font,
+laid-out width, min size, line count — that the layout uses, so the
+two cannot drift apart again); (2) wrapping treats the symptom by
+silently changing the design — the caption field is one-line by
+design, and a wrapped caption changes plate geometry and holds
+while masking over-length text instead of rejecting it at design
+time, where rejection is cheap; (3) the layout's LimitError stays
+as the fail-closed backstop, exactly as it behaved here. This is a
+recommendation recorded at close-out; no library code is changed
+by the lab (per the design), and the change, when made, is a
+v2.12-line item through the normal admission path.
+
+### Close-out disposition
+
+Screening complete for all eight target templates. Every template
+carries findings; the two hard machine FAILs (F-LAB_07, F-2), one
+render-blocking envelope defect (F-1), one hard text defect (LAB_04
+clipped label) and a family-wide reveal/plate/label discipline set
+are the screening's yield — the lab existed to surface exactly
+these before any real episode depended on them. No lab rebuild is
+triggered; no library code was changed by this programme; the
+packet is ready to be tag-pinned like packet-lab-v29.
+
