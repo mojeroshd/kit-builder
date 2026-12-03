@@ -164,3 +164,85 @@ jobs:
           name: golden-run-log
           path: edge-grid.log
           retention-days: 30
+
+  # v2.12 receipt build phase 2: the closed-packet receipt
+  # verify path, decoupled like the edge grid so it runs even
+  # when a gate-suites step fails. Three duties:
+  #   1. The receipt suites run here (library + CLI, including
+  #      the differential invariant) — the pre-push hook's
+  #      command list does not carry them.
+  #   2. Attestation production (decisions O2/O3): this run's
+  #      attestation digest is computed from the Actions run
+  #      identity and uploaded as an artifact; a receipt for a
+  #      packet sealed by a CI run binds that digest, and the
+  #      local signer issues only after it exists.
+  #   3. Every receipt in receipts/ is verified with the keyring
+  #      loaded from origin/main — NEVER the PR head — and the
+  #      revocation chain is checked append-only against
+  #      origin/main's bytes (a hash chain alone does not stop
+  #      truncation; the byte-prefix rule does). A non-VALID
+  #      verdict is NOT a failure here: by design it falls back
+  #      to full checking, and the gate suites in this same run
+  #      are those checks — the step warns loudly instead. A
+  #      truncated or edited revocation chain IS a failure:
+  #      that is an integrity violation, not a verdict.
+  receipt-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Receipt suites (library + CLI, differential invariant)
+        run: python3 -B -m unittest scripts.test_packet_receipt scripts.test_packet_receipt_cli
+      - name: Attestation digest for this run (O2/O3 production)
+        run: |
+          python3 -B scripts/packet_receipt_cli.py attest | tee attestation.json
+      - name: Upload attestation record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-attestation
+          path: attestation.json
+          retention-days: 30
+      - name: Fetch origin/main (keyring + chain baseline ref)
+        run: git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+      - name: Revocation chain append-only check (vs origin/main)
+        run: |
+          python3 -B - <<'EOF'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          import packet_receipt as pr
+          old = pr.read_ref_file('.', 'origin/main',
+                                 'receipts/REVOKED.jsonl')
+          # No chain on main yet (pre-landing): the baseline is
+          # empty and any chain in this tree is genesis-fresh.
+          old = b'' if old is None else old
+          chain = Path('receipts/REVOKED.jsonl')
+          new = chain.read_bytes() if chain.is_file() else b''
+          if not pr.check_append_only(old, new):
+              raise SystemExit(
+                  '::error::receipts/REVOKED.jsonl is not an '
+                  'append-only extension of origin/main — the '
+                  'revocation chain may only grow by appending '
+                  'whole signed entries')
+          print('revocation chain append-only: OK '
+                f'({len(old)} -> {len(new)} bytes)')
+          EOF
+      - name: Verify receipts (keyring from origin/main)
+        run: |
+          if ! ls receipts/*.receipt.json >/dev/null 2>&1; then
+            echo "no receipts in this tree — nothing to verify"
+            exit 0
+          fi
+          for f in receipts/*.receipt.json; do
+            echo "== $f"
+            if python3 -B scripts/packet_receipt_cli.py verify --receipt-path "$f"; then
+              echo "VALID — its bound checkers may be skipped"
+            else
+              echo "::warning::$f is not VALID — full checking applies to its packet (the gate suites in this run are those checks)"
+            fi
+          done

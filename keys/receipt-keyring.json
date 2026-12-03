@@ -1,0 +1,11 @@
+{
+ "keys": [
+  {
+   "key_id": "receipt-key-1",
+   "pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEArM5QkDfoEBePfQaSrtlN4JBdr5q37SVVt456W44c7Sc=\n-----END PUBLIC KEY-----\n",
+   "status": "active",
+   "valid_from_commit": "f516924c8cdb6f5de4ff25e6f5eb033018b169d4",
+   "retired_at_commit": null
+  }
+ ]
+}
