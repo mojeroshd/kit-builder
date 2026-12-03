@@ -2539,7 +2539,21 @@ def _main_inner(v: Violations) -> int:
                     # beyond the contract's 2 movers / cap 4), is
                     # rejected BY NAME.
                     for key in props:
-                        if key not in ("source", "title", "caption", "chart", "focal", "camera"):
+                        # v2.12 re-landing (2026-12-03, friction
+                        # 258): "band_none" is admitted here. The
+                        # F4 document-content policy (above)
+                        # REQUIRES a document-class asset in any
+                        # non-DocPage template to declare
+                        # props.band_none, while this strict
+                        # grammar rejected it — no shotlist could
+                        # satisfy both for a document-backed
+                        # chart (proven on episode/e13, E13_45,
+                        # doc-frbny-reserves; the original
+                        # admission goldens use a photo asset, so
+                        # the two checks never fired together).
+                        # band_none is a declaration, not a
+                        # visual prop; the layout ignores it.
+                        if key not in ("source", "title", "caption", "chart", "focal", "camera", "band_none"):
                             v.add(f"{sid}: AnimatedLineChart undeclared prop {key!r} — strict grammar (the contract declares source/title/caption/chart only)")
                     for key in chart:
                         if key not in ("points", "reveal", "out", "unit"):
