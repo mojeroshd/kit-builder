@@ -79,6 +79,37 @@ FOCAL = {
     # Purchases section instead, under the $14.33 gold-difference
     # card. Asset KEPT; focal moved to the gold passage.
     "doc-frbny-imports": {"x": 0.50, "y": 0.19},
+    # doc-res-preamble focal moved at the final cold-review fix
+    # round (2026-12-03, finding A1): 48 Stat. 112 carries three
+    # chapters — Ch. 46 (Menominee), Ch. 47 (Posheng Yen /
+    # West Point, S.J.Res. 48) and Ch. 48, the gold-clause
+    # abrogation Joint Resolution (H.J.Res. 192, "To assure
+    # uniform value to the coins and currencies of the United
+    # States", preamble "Whereas the holding of or dealing in
+    # gold affect the public interest…") at page y ≈ 0.66–0.84.
+    # The default page focal (0.50, 0.40) framed Ch. 47 under
+    # S9b's "Could a president, in peacetime…" — an unrelated
+    # document as texture. The new focal (0.50, 0.96) with the
+    # S9b camera override below centres the cover window on
+    # Ch. 48 (window centre ≈ y 0.79; start ≈ [0.64, 0.94],
+    # final ≈ [0.66, 0.92]): the Ch. 48 heading, title and full
+    # preamble are the legible subject; Ch. 47 is out of frame
+    # except its approval line at the first frames' top edge.
+    "doc-res-preamble": {"x": 0.50, "y": 0.96},
+    # doc-thomas focal moved at the same fix round (finding
+    # A2): 48 Stat. 51 carries §41 farm-credit loans at page
+    # y ≈ 0.38–0.49, then Part 8, then the Title III heading
+    # ("…EXERCISING POWER CONFERRED BY SECTION 8 OF ARTICLE I
+    # OF THE CONSTITUTION: TO COIN MONEY AND TO REGULATE THE
+    # VALUE THEREOF") at y ≈ 0.58–0.61 and Sec. 43 (the Thomas
+    # Amendment) from y ≈ 0.63. The default page focal framed
+    # §41 under S20's "The Reserve Banks' gold now had one
+    # owner…" with the Title III heading cut off at the bottom
+    # edge. The new focal (0.50, 0.82) centres the window on
+    # y ≈ 0.70 (start ≈ [0.54, 0.86], final ≈ [0.52, 0.88]):
+    # Title III + Sec. 43 are the legible subject and §41
+    # stays out of frame at every frame.
+    "doc-thomas": {"x": 0.50, "y": 0.82},
     # photo-fdr-fireside focal y raised at the chart-conversion
     # stage (2026-12-03, face-overlap gate): at y 0.50 the lower
     # statement plate (zone lower, y 705–806) covered 20.9% of
@@ -322,7 +353,23 @@ def build_spec(H):
     S["S9"] = KSG([
         ("E13_010", "So the question of April 1933 was double.",
          "So")], "photo-fdr-fireside", zone="lower")
-    S["S9b"] = KSW(["E13_011", "E13_012"], "doc-res-preamble")
+    # S9b camera override (2026-12-03, cold-review fix round 1,
+    # finding A1): the seed drift (1.04→1.20) leaves the cover
+    # window ≈ 0.31–0.35 of the page tall — twice the Ch. 48
+    # block (y ≈ 0.66–0.84) — so any focal either keeps half of
+    # Ch. 47 (Posheng Yen) in frame or slides the window past
+    # the resolution's end into ≈ 40% blank page. The tighter
+    # push-in (1.24→1.38, the seed's own tx drift kept) halves
+    # the excess: with the doc-res-preamble focal above, the
+    # window runs ≈ [0.64, 0.94] → [0.66, 0.92] over the shot.
+    # Photo-motion floor: path 0.14 + 0.024 = 0.164 ≥ 0.14,
+    # scale travel 0.14 ≥ 0.10.
+    def _s9b(s, e):
+        b = KSW(["E13_011", "E13_012"], "doc-res-preamble")(s, e)
+        b["props"]["camera"] = {"scaleFrom": 1.24, "scaleTo": 1.38,
+                                "txFrom": -1.2, "txTo": 1.2}
+        return b
+    S["S9b"] = _s9b
     # ---- Rules ----
     S["S10"] = KSW(["E13_013", "E13_014"], "doc-eba-p2")
     S["S11"] = DP("doc-eba-p1", None, band_none=BAND_NONE_MEASURER,

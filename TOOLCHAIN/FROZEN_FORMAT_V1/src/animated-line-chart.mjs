@@ -208,7 +208,31 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
     const hi = niceCeil(maxV);
     const xMin = ptsIn[0].x;
     const xMax = ptsIn[ptsIn.length - 1].x;
-    const px = (x) => r2(plot.x + padX + ((x - xMin) / (xMax - xMin)) * (plot.w - 2 * padX));
+
+    // EPISODE-BRANCH FIX (episode/e13, 2026-12-03, cold-review
+    // fix round 1, finding A3): the scaffold leaves the plot only
+    // 36*s inside the chart plate, but the renderer end-anchors
+    // each y tick label at plot.x - 10 (fixed px) — a wide label
+    // ("$M20,000", 83 px at 1080p) extends past the plate's left
+    // edge onto the bright backdrop (E13_45: label left edge 57 px
+    // outside the plate; E13_33 crosses by 3 px). Inset the plot's
+    // left edge by the widest tick label so every label lands
+    // fully inside the plate with an 8*s margin, at any
+    // resolution (the width is measured at this build's own
+    // resolution, so 1080p and 540p each get their correct
+    // inset). Flagged for the chart re-landing on main alongside
+    // the band_none fix above.
+    const tickStep0 = tickStep(hi - lo);
+    let maxTickW = 0;
+    for (let v = lo; v <= hi + 1e-9; v = r2(v + tickStep0)) {
+      maxTickW = Math.max(maxTickW, measureText(tickText(v, chart.unit ?? ''), 'garamond400', tickSize));
+    }
+    const tickInset = Math.max(0, r2(maxTickW + 10 + 8 * s - 36 * s));
+    const plotBox = tickInset > 0
+      ? { x: r2(plot.x + tickInset), y: plot.y, w: r2(plot.w - tickInset), h: plot.h }
+      : plot;
+
+    const px = (x) => r2(plotBox.x + padX + ((x - xMin) / (xMax - xMin)) * (plotBox.w - 2 * padX));
     const py = (v) => r2(axisBaseY - ((v - lo) / (hi - lo)) * (axisBaseY - topY));
 
     const points = ptsIn.map((p, i) => ({
@@ -250,7 +274,7 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
       if (pt.label === null) continue;
       const w = measureText(pt.label, 'garamond400', labelSize);
       let x = pt.cx - w / 2;
-      x = Math.max(plot.x, Math.min(plot.x + plot.w - w, x));
+      x = Math.max(plotBox.x, Math.min(plotBox.x + plotBox.w - w, x));
       let placed = null;
       for (let row = 0; row < 2 && !placed; row++) {
         const clash = rows[row].some((o) => !(x + w + CLEAR <= o.x || o.x + o.w + CLEAR <= x));
@@ -294,15 +318,15 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
       const vw = measureText(vt, 'garamond700', valueSize);
       const discR = markerReach(i === lastSolid);
       const gap = discR + CALLOUT_CLEAR;
-      const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, pt.cx - vw / 2));
+      const centeredX = Math.max(plotBox.x, Math.min(plotBox.x + plotBox.w - vw, pt.cx - vw / 2));
       const sideX = i === solid[0].i ? pt.cx + gap : pt.cx - gap - vw;
       const candidates = [
         { x: centeredX, y: pt.cy - gap - valueH },
         { x: centeredX, y: pt.cy + gap },
         { x: sideX, y: pt.cy - valueH / 2 },
       ];
-      const inside = (b) => b.x >= plot.x - 0.01 && b.y >= plot.y - 0.01
-        && b.x + vw <= plot.x + plot.w + 0.01 && b.y + valueH <= plot.y + plot.h + 0.01;
+      const inside = (b) => b.x >= plotBox.x - 0.01 && b.y >= plotBox.y - 0.01
+        && b.x + vw <= plotBox.x + plotBox.w + 0.01 && b.y + valueH <= plotBox.y + plotBox.h + 0.01;
       const pick = candidates.find((b) => inside(b)
         && !hitsDisc(b.x, b.y, vw, valueH) && !hitsLabel(b.x, b.y, vw, valueH)
         && !hitsCallout(b.x, b.y, vw, valueH));
@@ -322,15 +346,15 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
       const note = b.breakFromPrevious.note;
       const nw = measureText(note, 'garamond400', labelSize);
       const midX = (a.cx + b.cx) / 2;
-      const x0 = Math.max(plot.x, Math.min(plot.x + plot.w - nw, midX - nw / 2));
+      const x0 = Math.max(plotBox.x, Math.min(plotBox.x + plotBox.w - nw, midX - nw / 2));
       const candidates = [
         { x: x0, y: Math.min(a.cy, b.cy) - 14 * s - labelH },
         { x: x0, y: Math.max(a.cy, b.cy) + 14 * s },
-        { x: Math.max(plot.x, Math.min(plot.x + plot.w - nw, a.cx - nw / 2)), y: a.cy - 14 * s - labelH },
-        { x: Math.max(plot.x, Math.min(plot.x + plot.w - nw, b.cx - nw / 2)), y: b.cy + 14 * s },
+        { x: Math.max(plotBox.x, Math.min(plotBox.x + plotBox.w - nw, a.cx - nw / 2)), y: a.cy - 14 * s - labelH },
+        { x: Math.max(plotBox.x, Math.min(plotBox.x + plotBox.w - nw, b.cx - nw / 2)), y: b.cy + 14 * s },
       ];
-      const inside = (c) => c.x >= plot.x - 0.01 && c.y >= plot.y - 0.01
-        && c.x + nw <= plot.x + plot.w + 0.01 && c.y + labelH <= axisBaseY + 0.01;
+      const inside = (c) => c.x >= plotBox.x - 0.01 && c.y >= plotBox.y - 0.01
+        && c.x + nw <= plotBox.x + plotBox.w + 0.01 && c.y + labelH <= axisBaseY + 0.01;
       const hitsNote = (x, y, w, h) => notes.some((n) => !(
         x + w + CALLOUT_CLEAR <= n.x + 0.01 || n.x + n.w + CALLOUT_CLEAR <= x + 0.01
         || y + h + CALLOUT_CLEAR <= n.y + 0.01 || n.y + n.h + CALLOUT_CLEAR <= y + 0.01));
@@ -359,7 +383,7 @@ export function createAnimatedLineChartBuilder({ measureText, LimitError, chartL
 
     return {
       kind: 'animatedline',
-      plot, axisBaseY: r2(axisBaseY), topY: r2(topY), padX: r2(padX),
+      plot: plotBox, axisBaseY: r2(axisBaseY), topY: r2(topY), padX: r2(padX),
       domain: { lo, hi }, xMin, xMax,
       ticks, tickSize: r2(tickSize),
       zeroY: zeroY === null ? null : r2(zeroY),

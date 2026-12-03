@@ -834,7 +834,13 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.96
+    },
+    "camera": {
+     "scaleFrom": 1.24,
+     "scaleTo": 1.38,
+     "txFrom": -1.2,
+     "txTo": 1.2
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -2030,7 +2036,7 @@
     },
     "focal": {
      "x": 0.5,
-     "y": 0.4
+     "y": 0.82
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
