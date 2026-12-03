@@ -61,17 +61,17 @@ jobs:
           python-version: "3.13"
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
+      - name: Install ffmpeg (acceptance prerequisite)
+        # The audio/ASR acceptance suites shell out to ffmpeg and fail
+        # closed without it ("Missing prerequisite: ffmpeg"); a clean
+        # runner image does not preinstall it (run 46876391947).
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Pre-push gate suites (hook command list)
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
         run: python3 -B TOOLCHAIN/tests/test_rules_docs.py
       - name: Unit suites (REQUIRED — episode_state, youtube_upload)
         run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
-      - name: Install ffmpeg (acceptance prerequisite)
-        # The audio/ASR acceptance suites shell out to ffmpeg and fail
-        # closed without it ("Missing prerequisite: ffmpeg"); a clean
-        # runner image does not preinstall it (run 46876391947).
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Provide offline Zod 4 (acceptance prerequisite)
         # test_owner_transcripts requires an offline Zod 4 package
         # directory via LEDGER_TEST_ZOD and attempts no installation
