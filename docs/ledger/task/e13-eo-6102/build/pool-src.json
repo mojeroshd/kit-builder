@@ -1,0 +1,1388 @@
+{
+ "assets": [
+  {
+   "asset_id": "doc-eo6102-p1",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Executive Order 6102 \u00b7 GPO",
+   "identity_as_read": "First page of the GPO pamphlet of Executive Order No. 6102, 'Forbidding the Hoarding of Gold Coin, Gold Bullion and Gold Certificates': \u00a71 defines hoarding as the withdrawal and withholding of gold from the recognized and customary channels of trade; \u00a72 orders every person to deliver all gold coin, bullion and certificates on or before May 1, 1933, excepting (a) gold for legitimate industrial, professional or art use, (b) $100 in gold coin or certificates and coins of recognized special value to collectors, (c)/(d) earmarked and licensed gold.",
+   "license": "Public domain",
+   "narration_line": "On April 5, 1933, the President of the United States signed an order that made hoarding gold \u2014 keeping it back from the banks, beyond narrow exemptions the order itself wrote \u2014 a federal crime.",
+   "src": "assets/doc-eo6102-p1.jpg",
+   "verdict": "PASS",
+   "text_block": {
+    "x0": 0.118,
+    "y0": 0.016,
+    "x1": 0.8359,
+    "y1": 0.8397,
+    "lines": 38,
+    "line_pitch": 0.02147,
+    "line_pitch_x": 0.0293,
+    "line_boxes": [
+     [
+      0.4309,
+      0.016,
+      0.5102,
+      0.0352
+     ],
+     [
+      0.0531,
+      0.02,
+      0.0813,
+      0.0447
+     ],
+     [
+      0.0781,
+      0.0535,
+      0.0867,
+      0.0756
+     ],
+     [
+      0.0531,
+      0.0544,
+      0.3082,
+      0.0736
+     ],
+     [
+      0.5172,
+      0.081,
+      0.5527,
+      0.1065
+     ],
+     [
+      0.334,
+      0.0813,
+      0.3637,
+      0.1065
+     ],
+     [
+      0.0762,
+      0.0819,
+      0.0918,
+      0.1033
+     ],
+     [
+      0.5707,
+      0.0819,
+      0.5895,
+      0.1062
+     ],
+     [
+      0.0324,
+      0.0822,
+      0.6215,
+      0.1068
+     ],
+     [
+      0.0352,
+      0.0833,
+      0.0613,
+      0.1059
+     ],
+     [
+      0.4602,
+      0.0833,
+      0.4781,
+      0.1065
+     ],
+     [
+      0.4363,
+      0.0836,
+      0.4488,
+      0.1065
+     ],
+     [
+      0.3984,
+      0.1288,
+      0.5574,
+      0.1343
+     ],
+     [
+      0.118,
+      0.1509,
+      0.834,
+      0.1666
+     ],
+     [
+      0.4074,
+      0.1701,
+      0.5477,
+      0.1832
+     ],
+     [
+      0.1578,
+      0.2018,
+      0.8344,
+      0.2161
+     ],
+     [
+      0.1211,
+      0.2233,
+      0.8348,
+      0.2376
+     ],
+     [
+      0.1191,
+      0.2451,
+      0.8355,
+      0.2597
+     ],
+     [
+      0.1195,
+      0.2668,
+      0.8352,
+      0.2811
+     ],
+     [
+      0.1195,
+      0.2886,
+      0.8352,
+      0.3026
+     ],
+     [
+      0.1191,
+      0.31,
+      0.8352,
+      0.3246
+     ],
+     [
+      0.1199,
+      0.3318,
+      0.8352,
+      0.3461
+     ],
+     [
+      0.1199,
+      0.3536,
+      0.8355,
+      0.3676
+     ],
+     [
+      0.1203,
+      0.3753,
+      0.8359,
+      0.3894
+     ],
+     [
+      0.1211,
+      0.3974,
+      0.2086,
+      0.4085
+     ],
+     [
+      0.1586,
+      0.4186,
+      0.8352,
+      0.4326
+     ],
+     [
+      0.1207,
+      0.44,
+      0.8348,
+      0.4543
+     ],
+     [
+      0.1199,
+      0.4618,
+      0.8348,
+      0.4764
+     ],
+     [
+      0.1203,
+      0.4835,
+      0.5469,
+      0.4976
+     ],
+     [
+      0.159,
+      0.505,
+      0.8348,
+      0.5196
+     ],
+     [
+      0.1191,
+      0.5268,
+      0.8355,
+      0.5408
+     ],
+     [
+      0.1219,
+      0.5485,
+      0.8344,
+      0.5626
+     ],
+     [
+      0.1211,
+      0.5703,
+      0.8352,
+      0.5843
+     ],
+     [
+      0.1199,
+      0.5918,
+      0.2035,
+      0.6058
+     ],
+     [
+      0.1984,
+      0.6132,
+      0.8344,
+      0.6278
+     ],
+     [
+      0.2551,
+      0.6295,
+      0.8352,
+      0.6441
+     ],
+     [
+      0.2531,
+      0.6459,
+      0.8355,
+      0.6599
+     ],
+     [
+      0.2539,
+      0.6622,
+      0.8348,
+      0.6762
+     ],
+     [
+      0.2543,
+      0.6785,
+      0.2945,
+      0.6922
+     ],
+     [
+      0.1977,
+      0.6945,
+      0.8352,
+      0.7088
+     ],
+     [
+      0.2543,
+      0.7106,
+      0.8352,
+      0.7409
+     ],
+     [
+      0.1984,
+      0.7432,
+      0.8344,
+      0.7581
+     ],
+     [
+      0.2535,
+      0.7598,
+      0.8352,
+      0.7738
+     ],
+     [
+      0.2543,
+      0.7758,
+      0.357,
+      0.787
+     ],
+     [
+      0.1977,
+      0.7919,
+      0.8355,
+      0.8062
+     ],
+     [
+      0.2547,
+      0.8082,
+      0.8352,
+      0.8225
+     ],
+     [
+      0.2543,
+      0.8245,
+      0.7809,
+      0.8397
+     ]
+    ],
+    "source_sha256": "ba057e35abca1de745e7f2c49030faac77718656228580fc0a648855e0353677",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11"
+   }
+  },
+  {
+   "asset_id": "doc-eo6102-p2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Executive Order 6102 \u00b7 GPO",
+   "identity_as_read": "Second page of the pamphlet: \u00a73 requires gold acquired after April 28, 1933 to be delivered within three days; \u00a74 promises payment \u2014 the Federal reserve bank or member bank 'will pay therefor an equivalent amount of any other form of coin or currency coined or issued under the laws of the United States'; \u00a7\u00a75\u20138 cover member-bank delivery, transport costs, hardship extensions and further regulations.",
+   "license": "Public domain",
+   "narration_line": "And for everything delivered, the order promised payment \u2014 in its own words \u2014 \"an equivalent amount of any other form of coin or currency coined or issued under the laws of the United States.\" In practice, equivalent meant the old legal price: twenty dollars and sixty-seven cents an ounce.",
+   "src": "assets/doc-eo6102-p2.jpg",
+   "verdict": "PASS",
+   "text_block": {
+    "x0": 0.1668,
+    "y0": 0.0887,
+    "x1": 0.8855,
+    "y1": 0.8383,
+    "lines": 35,
+    "line_pitch": 0.02146,
+    "line_pitch_x": 0.0293,
+    "line_boxes": [
+     [
+      0.5168,
+      0.0887,
+      0.5262,
+      0.0984
+     ],
+     [
+      0.2047,
+      0.1139,
+      0.8781,
+      0.1279
+     ],
+     [
+      0.1668,
+      0.1353,
+      0.8789,
+      0.1494
+     ],
+     [
+      0.1668,
+      0.1568,
+      0.8793,
+      0.1708
+     ],
+     [
+      0.1672,
+      0.1785,
+      0.8797,
+      0.1923
+     ],
+     [
+      0.1672,
+      0.2,
+      0.8793,
+      0.2143
+     ],
+     [
+      0.1672,
+      0.2215,
+      0.8797,
+      0.2355
+     ],
+     [
+      0.168,
+      0.2429,
+      0.8809,
+      0.2572
+     ],
+     [
+      0.1688,
+      0.2647,
+      0.2945,
+      0.2761
+     ],
+     [
+      0.2074,
+      0.2861,
+      0.8809,
+      0.3001
+     ],
+     [
+      0.1695,
+      0.3076,
+      0.8812,
+      0.321
+     ],
+     [
+      0.1691,
+      0.3293,
+      0.882,
+      0.3433
+     ],
+     [
+      0.1691,
+      0.3508,
+      0.5254,
+      0.3622
+     ],
+     [
+      0.2082,
+      0.3722,
+      0.882,
+      0.3863
+     ],
+     [
+      0.1703,
+      0.3937,
+      0.882,
+      0.4077
+     ],
+     [
+      0.1695,
+      0.4152,
+      0.8812,
+      0.4289
+     ],
+     [
+      0.1695,
+      0.4372,
+      0.3438,
+      0.4509
+     ],
+     [
+      0.209,
+      0.4581,
+      0.8812,
+      0.4721
+     ],
+     [
+      0.1711,
+      0.4795,
+      0.8809,
+      0.4938
+     ],
+     [
+      0.1707,
+      0.5013,
+      0.8816,
+      0.5153
+     ],
+     [
+      0.1711,
+      0.5227,
+      0.8809,
+      0.5365
+     ],
+     [
+      0.1707,
+      0.5445,
+      0.882,
+      0.5582
+     ],
+     [
+      0.1711,
+      0.566,
+      0.8824,
+      0.58
+     ],
+     [
+      0.1715,
+      0.5874,
+      0.7469,
+      0.6011
+     ],
+     [
+      0.2098,
+      0.6089,
+      0.8824,
+      0.6229
+     ],
+     [
+      0.1715,
+      0.6306,
+      0.8832,
+      0.6446
+     ],
+     [
+      0.1715,
+      0.6518,
+      0.884,
+      0.6661
+     ],
+     [
+      0.1727,
+      0.6735,
+      0.8836,
+      0.6876
+     ],
+     [
+      0.1719,
+      0.6953,
+      0.8836,
+      0.709
+     ],
+     [
+      0.1723,
+      0.7167,
+      0.8844,
+      0.7308
+     ],
+     [
+      0.1727,
+      0.7376,
+      0.8844,
+      0.7519
+     ],
+     [
+      0.1727,
+      0.7594,
+      0.8848,
+      0.7737
+     ],
+     [
+      0.173,
+      0.7814,
+      0.7695,
+      0.7951
+     ],
+     [
+      0.2113,
+      0.8026,
+      0.8848,
+      0.8166
+     ],
+     [
+      0.1734,
+      0.824,
+      0.8855,
+      0.8383
+     ],
+     [
+      0.4719,
+      0.9894,
+      0.4832,
+      0.9906
+     ]
+    ],
+    "source_sha256": "285b0027e82f19f0e5880ef4bf9735b5b67939b905d5783e416818c6e8ee5c07",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11"
+   }
+  },
+  {
+   "asset_id": "doc-eo6102-p3",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Executive Order 6102 \u00b7 GPO",
+   "identity_as_read": "Last page of the pamphlet: \u00a79 \u2014 'Whoever willfully violates any provision of this Executive Order\u2026 may be fined not more than $10,000, or, if a natural person, may be imprisoned for not more than ten years, or both'; signed Franklin D. Roosevelt, The White House, April 5, 1933, '[No. 6102]'.",
+   "license": "Public domain",
+   "narration_line": "The order set the price the government would pay, and it set the maximum punishment for willfully refusing: a fine of up to ten thousand dollars, up to ten years in prison, or both.",
+   "src": "assets/doc-eo6102-p3.jpg",
+   "verdict": "PASS",
+   "text_block": {
+    "x0": 0.1074,
+    "y0": 0.028,
+    "x1": 0.8586,
+    "y1": 0.4708,
+    "lines": 20,
+    "line_pitch": 0.02168,
+    "line_pitch_x": 0.02969,
+    "line_boxes": [
+     [
+      0.9129,
+      0.0074,
+      0.9516,
+      0.0083
+     ],
+     [
+      0.0688,
+      0.028,
+      0.2664,
+      0.0499
+     ],
+     [
+      0.1105,
+      0.0593,
+      0.1965,
+      0.0708
+     ],
+     [
+      0.4938,
+      0.0884,
+      0.5027,
+      0.0981
+     ],
+     [
+      0.1414,
+      0.1138,
+      0.8574,
+      0.1278
+     ],
+     [
+      0.1418,
+      0.1352,
+      0.8582,
+      0.1495
+     ],
+     [
+      0.1422,
+      0.1569,
+      0.8586,
+      0.1709
+     ],
+     [
+      0.1414,
+      0.1786,
+      0.8582,
+      0.1926
+     ],
+     [
+      0.141,
+      0.2003,
+      0.8582,
+      0.214
+     ],
+     [
+      0.1418,
+      0.222,
+      0.6512,
+      0.2357
+     ],
+     [
+      0.1805,
+      0.2434,
+      0.8586,
+      0.2573
+     ],
+     [
+      0.1418,
+      0.265,
+      0.8582,
+      0.2787
+     ],
+     [
+      0.1422,
+      0.2864,
+      0.8582,
+      0.3004
+     ],
+     [
+      0.143,
+      0.3081,
+      0.8582,
+      0.3221
+     ],
+     [
+      0.1418,
+      0.3298,
+      0.8586,
+      0.3435
+     ],
+     [
+      0.1422,
+      0.3515,
+      0.2637,
+      0.3649
+     ],
+     [
+      0.4535,
+      0.3723,
+      0.5453,
+      0.3743
+     ],
+     [
+      0.1812,
+      0.3892,
+      0.807,
+      0.4031
+     ],
+     [
+      0.5508,
+      0.4134,
+      0.8191,
+      0.4245
+     ],
+     [
+      0.1812,
+      0.4351,
+      0.3527,
+      0.4462
+     ],
+     [
+      0.2961,
+      0.4568,
+      0.4125,
+      0.4708
+     ],
+     [
+      0.4586,
+      0.8185,
+      0.5453,
+      0.8317
+     ],
+     [
+      0.6691,
+      0.8882,
+      0.8602,
+      0.8939
+     ]
+    ],
+    "source_sha256": "65cc6ec2076946a07eec3a8177d889824b90513d9f64fa309bc998d5491fe6d9",
+    "region": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "tool": "measure_text_block/2.11",
+    "region_edge_ink": [
+     "top"
+    ]
+   }
+  },
+  {
+   "asset_id": "doc-eba-p1",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Emergency Banking Act \u00b7 48 Stat. 1",
+   "identity_as_read": "Printed page 1 of the Emergency Banking Act (48 Stat. 1): Title I \u00a71 \u2014 Congress approves and confirms the President's actions, proclamations and orders since March 4, 1933; \u00a72 amends \u00a75(b) of the Trading with the Enemy Act so the President may investigate, regulate or prohibit 'the export, hoarding, melting, or earmarking of gold or silver coin or bullion or currency'. The frozen measurer merges this page's Title I block into one inventory box; the page ships unbanded (bands-plan.md).",
+   "license": "Public domain",
+   "narration_line": "On March 9, 1933, in the Emergency Banking Act, Congress stretched that section past wartime \u2014 to any national emergency the President declared \u2014 and named hoarding, melting and earmarking of gold as things he could forbid.",
+   "src": "assets/doc-eba-p1.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-eba-p2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Emergency Banking Act \u00b7 48 Stat. 1",
+   "identity_as_read": "Printed page 2 of the Emergency Banking Act: \u00a73 amends \u00a711(n) of the Federal Reserve Act \u2014 the Secretary of the Treasury may require delivery of gold coin, bullion or certificates to the Treasurer of the United States, paying the equivalent in other coin or currency plus transport costs; the margin heads the provision 'Hoarding, etc., deemed an offense. Penalty.'",
+   "license": "Public domain",
+   "narration_line": "The order did not claim a new power. It reached back to a wartime statute, the Trading with the Enemy Act of 1917, whose section 5(b) let the President control gold in a time of war.",
+   "src": "assets/doc-eba-p2.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-res-preamble",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Joint Resolution \u00b7 48 Stat. 112",
+   "identity_as_read": "Preamble page of the Joint Resolution of June 5, 1933 (48 Stat. 112): the recitals that provisions for payment in gold obstruct Congress's constitutional power to regulate the value of money and are contrary to public policy.",
+   "license": "Public domain",
+   "narration_line": "In June 1933, Congress had declared every promise to pay in gold, in public and private contracts alike, against public policy.",
+   "src": "assets/doc-res-preamble.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-res-clause",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Joint Resolution \u00b7 48 Stat. 113",
+   "identity_as_read": "Operative page of the June 5, 1933 resolution (48 Stat. 113): gold-payment provisions 'are declared to be against public policy', and every obligation 'shall be discharged upon payment, dollar for dollar, in any coin or currency which at the time of payment is legal tender for public and private debts'; foot of the page: 'Approved, June 5, 1933. 4.40 p.m.'",
+   "license": "Public domain",
+   "narration_line": "In June 1933, Congress had declared every promise to pay in gold, in public and private contracts alike, against public policy.",
+   "src": "assets/doc-res-clause.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-gra-vesting",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Gold Reserve Act \u00b7 48 Stat. 337",
+   "identity_as_read": "Opening page of the Gold Reserve Act (48 Stat. 337): \u00a72(a) \u2014 on the Act's approval, title to all gold coin and gold bullion then held by the Federal Reserve Banks 'shall be vested in the United States', the Banks to deliver it to the Treasurer and receive credit in gold certificates.",
+   "license": "Public domain",
+   "narration_line": "A month later the Gold Reserve Act completed the design: all right, title and interest in the Federal Reserve Banks' gold passed to the United States, the Banks were paid in Treasury credits, payable in gold certificates, and dollars could no longer be redeemed in gold.",
+   "src": "assets/doc-gra-vesting.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-gra-fund",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Gold Reserve Act \u00b7 48 Stat. 341",
+   "identity_as_read": "Printed page 341 of the Gold Reserve Act: \u00a77 \u2014 an increase in the value of the gold held by the United States from a reduction in the gold dollar's weight 'shall be covered into the Treasury as a miscellaneous receipt'; \u00a710(a) establishes the stabilization fund; \u00a710(b) \u2014 'there is hereby appropriated, out of the receipts which are directed to be covered into the Treasury under section 7 hereof, the sum of $2,000,000,000'.",
+   "license": "Public domain",
+   "narration_line": "It took the revaluation profit \u2014 two billion dollars into its stabilization fund, the balance into its general fund \u2014 and it took title to the Federal Reserve Banks' gold besides.",
+   "src": "assets/doc-gra-fund.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-thomas",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Agricultural Adjustment Act \u00b7 48 Stat. 51",
+   "identity_as_read": "Printed page 51 of the Statutes at Large: 'TITLE III \u2014 FINANCING \u2014 AND EXERCISING POWER CONFERRED BY SECTION 8 OF ARTICLE I OF THE CONSTITUTION: TO COIN MONEY AND TO REGULATE THE VALUE THEREOF'; \u00a743 \u2014 whenever the President finds foreign commerce adversely affected by currency depreciation or that an economic emergency requires an expansion of credit, 'the President is authorized, in his discretion\u2014' to act, including fixing the gold content of the dollar within the section's limits.",
+   "license": "Public domain",
+   "narration_line": "The Reserve Banks' gold now had one owner, and its price one author \u2014 set by proclamation, inside limits Congress had written.",
+   "src": "assets/doc-thomas.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-campbell-caption",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156",
+   "identity_as_read": "Caption block of Campbell v. Chase Nat. Bank of City of New York, United States v. Campbell, and Campbell v. Medalie, U.S. Atty. (5 F. Supp. 156): 'District Court, S. D. New York. Nov. 16, 1933.' Cropped to the caption block at pool build; the case.law scan's redaction boxes begin below it.",
+   "license": "Public domain",
+   "narration_line": "One man tested the machine in court \u2014 before the machine was even finished.",
+   "src": "assets/doc-campbell-caption.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-campbell-facts",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156",
+   "identity_as_read": "The opinion's own statement of facts (right column of printed p. 158): 'WOOLSEY, District Judge\u2026 On or about October 11, 1932, the complainant, Frederick Barber Campbell\u2026 having purchased thirteen bars of gold bullion\u2026 deposited them for safe-keeping with the Chase National Bank\u2026 On or about January 25, 1933, having purchased fourteen more bars\u2026' Region crop; the column is fully legible.",
+   "license": "Public domain",
+   "narration_line": "Frederick Barber Campbell had deposited twenty-seven bars of gold bullion with the Chase National Bank for safekeeping \u2014 thirteen bars in October 1932, fourteen more in January 1933, over five thousand ounces in all.",
+   "src": "assets/doc-campbell-facts.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-campbell-letter",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156",
+   "identity_as_read": "Printed page 164 of the Campbell opinion, quoted in full: Campbell's September 16, 1933 letter to the Chase National Bank demanding return of his thirteen and fourteen gold bars held under safe-keeping receipts, and the bank's refusal, citing 'the Executive Orders\u2026 of April 5, 1933, April 20, 1933 and August 28, 1933'; below, the indictment narrative \u2014 the return required by the regulations under the Executive Order of August 28, 1933, on forms prescribed September 12, 1933.",
+   "license": "Public domain",
+   "narration_line": "When the bank refused to give his bars back, he sued, and in September 1933 he was indicted.",
+   "src": "assets/doc-campbell-letter.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-campbell-summary",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156",
+   "identity_as_read": "Printed page 174 of the Campbell opinion: 'In section 2, the President is given the authority to require returns from hoarders\u2026 In section 3, the Secretary of the Treasury has authority to requisition gold bullion\u2026'; and 'section 3 of the Executive Order of August 28, 1933, is the basis of the first count of the superseding indictment against the defendant Campbell'.",
+   "license": "Public domain",
+   "narration_line": "In November, Judge John Woolsey ruled. The Emergency Banking Act was constitutional. Its delegation of power was constitutional. The count charging Campbell with failing to file a return on his gold stood.",
+   "src": "assets/doc-campbell-summary.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-campbell-holding",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Campbell v. Chase National Bank \u00b7 5 F. Supp. 156",
+   "identity_as_read": "Printed page 175 of the Campbell opinion \u2014 the holding: 'the power to requisition gold bullion delegated by Congress was lodged only in the Secretary of the Treasury under section 3 of title 1 of the Act of March 9, 1933, and not in the President under section 2 thereof'. The two-column reporter's page cannot ground a derived band (inventory partial; bands-plan.md); the page is presented framed with its focus on this passage.",
+   "license": "Public domain",
+   "narration_line": "But the count built on his refusal to surrender the bullion fell \u2014 for one narrow reason. Congress had given the power to requisition gold to the Secretary of the Treasury, not to the President.",
+   "src": "assets/doc-campbell-holding.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-farber",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States v. Farber \u00b7 114 F.2d 5",
+   "identity_as_read": "Indictment paragraph of United States v. Farber (114 F.2d 5, printed p. 6), region crop: 'An indictment against Gus Farber, a diamond and jewelry merchant of San Francisco, Cal., charged in count one thereof that on or about February 21, 1939, he willfully, unlawfully, and knowingly acquired thirteen genuine $20 gold coins of\u2026'; the facing column completes it \u2014 'without a license in accordance with the President's Order No. 6260'. The footnote begins 'Executive Order No. 6260 was promul[gated]\u2026'.",
+   "license": "Public domain",
+   "narration_line": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "src": "assets/doc-farber.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-farber-opinion",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States v. Farber \u00b7 114 F.2d 5",
+   "identity_as_read": "Printed page 7 of the Farber opinion \u2014 the legal machinery in one page: \u00a75(b) of the Trading with the Enemy Act and its $10,000 / ten-year penalty; Executive Order 2039 (the Bank Holiday order, March 6, 1933); the March 9, 1933 amendment; 'It was under the latter that the President issued his Executive Order 6260'; the order's ban on acquiring gold coin without a license, with the collector exception for 'rare or unusual coin\u2026 recognized special value to collectors'; and \u00a74 of the Gold Reserve Act \u2014 'Any gold withheld, acquired, transported, melted or treated\u2026 shall be forfeited to the United States'. One small redaction bar touches only the running head.",
+   "license": "Public domain",
+   "narration_line": "Campbell's bars were surrendered to the Treasurer anyway, under the Secretary's own December order. And there is a fact about his case that the retellings miss: Campbell was never charged under Executive Order 6102 at all. His indictment rested on the order that replaced it, number 6260.",
+   "src": "assets/doc-farber-opinion.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-baraban-caption",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States v. Baraban \u00b7 94 F.2d 17",
+   "identity_as_read": "Caption block of United States v. 71.41 Ounces Gold Filled Scrap et al. (94 F.2d 17): 'Claim of BARABAN et al. / No. 132. / Circuit Court of Appeals, Second Circuit. / Jan. 10, 1938.' Cropped to the caption block at pool build.",
+   "license": "Public domain",
+   "narration_line": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "src": "assets/doc-baraban-caption.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-baraban",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "United States v. Baraban \u00b7 94 F.2d 17",
+   "identity_as_read": "Printed page 18 of the Baraban opinion: the Baraban Refining Company's Treasury license, issued June 1, 1934, was revoked September 24, 1934; the company worked on under Minnie Sarch's borrowed license; Secret Service operatives found 'a pasteboard box containing United States and foreign gold coins. The gold was seized'; the forfeiture libel rests on \u00a7\u00a73\u20134 of the Gold Reserve Act.",
+   "license": "Public domain",
+   "narration_line": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "src": "assets/doc-baraban.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-ruffino",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Ruffino \u00b7 Ninth Circuit, 1940",
+   "identity_as_read": "Ruffino v. United States, No. 9391 (9th Cir. 1940), printed p. 697: the indictment under \u00a75(b) as amended and the Gold Reserve Act of 1934, for acquiring and holding 'approximately 78.50 troy ounces of gold bullion, estimated .840 fine'; 'sentenced to serve six months in jail and to pay a fine of $500'.",
+   "license": "Public domain",
+   "narration_line": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "src": "assets/doc-ruffino.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-uebersee",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Uebersee v. Rosenblatt \u00b7 83 F.2d 225",
+   "identity_as_read": "Uebersee Finanz-Korporation v. Rosenblatt (83 F.2d 225), right column of printed p. 226, region crop: 'The complainant is a Swiss corporation\u2026 On February 27, 1933, it acquired\u2026 gold coins of the United States of the face value of $1,250,000, and known as double eagles\u2026 delivered to the defendant Ladenburg, Thalmann & Co. for storage\u2026'",
+   "license": "Public domain",
+   "narration_line": "A Swiss firm, Uebersee Finanz-Korporation, had a million and a quarter dollars in gold coins stored in New York; it was made to deliver them, was paid at the old value, and lost in the courts. Profited: the Treasury of the United States.",
+   "src": "assets/doc-uebersee.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-nortz",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Nortz v. United States \u00b7 294 U.S. 317",
+   "identity_as_read": "Syllabus page of Nortz v. United States (294 U.S. 317, decided February 18, 1935): point 2 \u2014 a gold certificate 'is not a warehouse receipt or a contract for a certain amount of gold as a commodity, but is currency'; point 5 \u2014 'Congress has complete authority over the currency system, including authority to provide that all gold bullion, gold coin, and gold certificates outstanding shall be taken over by the Government'; point 6 \u2014 the holder who surrendered his certificate dollar for dollar suffered no actual loss.",
+   "license": "Public domain",
+   "narration_line": "In 1964 the Treasury legalized holding the old gold certificates as collectibles. Only on the last day of 1974 \u2014 forty-one years after the order \u2014 did the successor regime end, and Americans could lawfully own gold freely again.",
+   "src": "assets/doc-nortz.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-norman-p241",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Norman v. Baltimore & Ohio \u00b7 294 U.S. 240",
+   "identity_as_read": "Syllabus page 241 of Norman v. Baltimore & Ohio Railroad (294 U.S. 240): point (e) \u2014 'The ownership of gold and silver coin is subject to those limitations which public policy may require\u2026 the power to coin money includes the power to forbid mutilation, melting and exportation of gold and silver coin'; point (f) \u2014 'Private contracts must be understood as having been made subject to the possible exercise of the rightful authority of the Government; and their impairment, resulting from such exercise, is not a taking of private property\u2026 without due process of law'.",
+   "license": "Public domain",
+   "narration_line": "Bondholders sued. In February 1935 the Supreme Court upheld the cancellation for private contracts, five to four.",
+   "src": "assets/doc-norman-p241.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-perry",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Perry v. United States \u00b7 294 U.S. 330",
+   "identity_as_read": "Region crop of the syllabus page of Perry v. United States (294 U.S. 330, decided February 18, 1935): the caption and syllabus points 1\u20133 \u2014 the Joint Resolution of June 5, 1933 cannot invalidate the Government's own obligations; 'Congress cannot use its power to regulate the value of money so as to invalidate the obligations which the Government has theretofore incurred'.",
+   "license": "Public domain",
+   "narration_line": "For the government's own gold-clause Liberty bond, the Court said something stranger: Congress had acted unconstitutionally \u2014 it could not repudiate the United States' own promise \u2014 and then awarded the bondholder nothing, because in a country where gold could not lawfully be held or exported, he had lost nothing the law could measure.",
+   "src": "assets/doc-perry.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-perry-syllabus2",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Perry v. United States \u00b7 294 U.S. 331",
+   "identity_as_read": "Syllabus page 331 of Perry v. United States: points 4\u201312, point 12 beginning \u2014 'The holder of a Liberty Bond, which was issued when gold was in circulation and when the standard of value was the gold dollar of 25.8 grains, nine-tenths fine, and which promised payment in gold of that standard, claimed payment after the Government\u2026 had withdrawn all gold coin\u2026'.",
+   "license": "Public domain",
+   "narration_line": "Bondholders who had lent against a promise of gold were paid in legal tender, dollar for dollar, and the courts refused to make up the difference.",
+   "src": "assets/doc-perry-syllabus2.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-perry-p332",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Perry v. United States \u00b7 294 U.S. 332",
+   "identity_as_read": "Syllabus page 332 of Perry v. United States: the bondholder 'demanded payment in an amount exceeding the face of the bond\u2026 or $1.69 of currency for every dollar of the bond'; Held (a) \u2014 'the Government's repudiation of the gold clause of the bond is unconstitutional [but] does not entitle the plaintiff to recover more than the loss he has actually suffered'; (b) \u2014 no authority to entertain an action for nominal damages.",
+   "license": "Public domain",
+   "narration_line": "For the government's own gold-clause Liberty bond, the Court said something stranger: Congress had acted unconstitutionally \u2014 it could not repudiate the United States' own promise \u2014 and then awarded the bondholder nothing, because in a country where gold could not lawfully be held or exported, he had lost nothing the law could measure.",
+   "src": "assets/doc-perry-p332.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-bulletin-review",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bulletin \u00b7 April 1933",
+   "identity_as_read": "Federal Reserve Bulletin, April 1933, printed p. 209, 'REVIEW OF THE MONTH': the return flow of currency between March 10 and April 5, 1933 \u2014 of the $1,225,000,000 that came back, '$645,000,000 consisted of gold coin and gold certificates'; the 'Beginning of the crisis' hoarding narrative below.",
+   "license": "Public domain",
+   "narration_line": "When the banks reopened, much of it came back: in those weeks, the White House said, more than a billion dollars in currency was returned to the Federal Reserve Banks, and more than six hundred million of it was gold and gold certificates.",
+   "src": "assets/doc-bulletin-review.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-bulletin-760",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bulletin \u00b7 April 1933",
+   "identity_as_read": "Federal Reserve Bulletin, April 1933, printed p. 213: left column \u2014 gold certificates in circulation rose to $760,000,000 on March 4, and 'Between March 4 and March 31, $260,000,000 of gold coin and $370,000,000 of gold certificates were returned to the Federal reserve banks and the Treasury'; right column, top \u2014 'On March 31 the total amount of gold and gold certificates outside the Treasury and the Federal reserve banks was $760,000,000, the lowest figure since 1923'; below, the Bulletin reprints the order under the head 'Executive order forbidding hoarding of gold'.",
+   "license": "Public domain",
+   "narration_line": "But the Federal Reserve's own bulletin counted seven hundred and sixty million dollars in gold and certificates still outside the Treasury and the Reserve Banks on March 31 \u2014 the lowest figure since 1923, and still beyond the government's reach.",
+   "src": "assets/doc-bulletin-760.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-frbny-gold-moves",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bank of New York \u00b7 1934",
+   "identity_as_read": "Twentieth Annual Report of the Federal Reserve Bank of New York (1934), printed p. 31, 'Foreign Exchanges and Gold Movements': the President's proclamation of January 31, 1934 fixing the gold dollar at 59.06 per cent of its former weight and the Treasury's $35 buying rate; and, under the Gold Reserve Act, the Reserve Banks deposited all gold coin and bullion with the Treasury for credits payable in gold certificates \u2014 'Payment was made at the old rate of $20.67 an ounce'.",
+   "license": "Public domain",
+   "narration_line": "On January 31, 1934, the President fixed the weight of the gold dollar at just over fifty-nine percent of what it had been.",
+   "src": "assets/doc-frbny-gold-moves.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-frbny-goldstock",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bank of New York \u00b7 1934",
+   "identity_as_read": "Twentieth Annual Report (1934), printed p. 35: the table of 'additions to the monetary gold stock of the United States during 1934 (in millions of dollars)' \u2014 Imports 1,153.8 at the new value; 'Increment resulting from reduction in weight of gold dollar on Jan. 31, 1934: 2,805.5'; 'Total increase: 4,205.3'.",
+   "license": "Public domain",
+   "narration_line": "The write-up on the gold the Treasury held came to roughly two point eight billion dollars.",
+   "src": "assets/doc-frbny-goldstock.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-frbny-statement",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bank of New York \u00b7 1934",
+   "identity_as_read": "Twentieth Annual Report (1934), printed p. 41, Statement of Condition: 'Gold certificates on hand and due from U.S. Treasury' \u2014 $1,836,675,210.83 at December 31, 1934 against $266,839,000.00 at December 31, 1933.",
+   "license": "Public domain",
+   "narration_line": "The Reserve Bank of New York's own table shows the country's monetary gold stock, valued in dollars, rising from about four point three billion at the end of 1933 to about eight point two billion a year later \u2014 the second figure measured at the new price, and the stock swollen by gold flowing in from abroad.",
+   "src": "assets/doc-frbny-statement.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-frbny-reserves",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bank of New York \u00b7 1934",
+   "identity_as_read": "Twentieth Annual Report (1934), printed p. 11: the excess-reserves discussion \u2014 including 'the profit resulting from the revaluation of the monetary gold stock at the end of January' \u2014 over the report's own chart, 'Reserve Position of New York City Member Banks, 1929\u20131934', with its 'BANK HOLIDAY' marker at 1933. Backdrop to the gold-stock chart beat: the Bank's own published figures.",
+   "license": "Public domain",
+   "narration_line": "The Reserve Bank of New York's own table shows the country's monetary gold stock, valued in dollars, rising from about four point three billion at the end of 1933 to about eight point two billion a year later \u2014 the second figure measured at the new price, and the stock swollen by gold flowing in from abroad.",
+   "src": "assets/doc-frbny-reserves.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "doc-frbny-liabilities",
+   "audit_verdict": "PASS",
+   "content_class": "document",
+   "credit": "Federal Reserve Bank of New York \u00b7 1934",
+   "identity_as_read": "Twentieth Annual Report (1934), printed p. 42, the liabilities side of the statement of condition: Federal Reserve notes in actual circulation $680,934,570.00 (Dec. 31, 1934) against $651,086,245.00 (Dec. 31, 1933); total liabilities $2,856,414,505.53 against $2,059,627,908.18.",
+   "license": "Public domain",
+   "narration_line": "Unknown: the total the public surrendered. No official total exists; the surviving figures are dated components that do not reconcile, and this show will not invent one.",
+   "src": "assets/doc-frbny-liabilities.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-bank-run",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Archives",
+   "identity_as_read": "Crowds outside the Guardian Trust Company and National City Bank, Detroit, after the Clearing House limited withdrawals to 5 per cent \u2014 February 28, 1933 (the Archives' own caption). The file is 587\u00d7477: PhotoCard use only.",
+   "license": "Public domain",
+   "narration_line": "Four weeks earlier, the country's banks had closed, and gold and currency had poured out of them.",
+   "src": "assets/photo-bank-run.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-bank-run"
+   }
+  },
+  {
+   "asset_id": "photo-fdr-fireside",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Archives",
+   "identity_as_read": "Franklin D. Roosevelt at his desk before two network microphones \u2014 the first fireside chat, March 12, 1933.",
+   "license": "Public domain",
+   "narration_line": "So the question of April 1933 was double. Could a president, in peacetime, order a whole country to hand over its gold? And once the gold was in \u2014 what was to stop the same government from changing what that gold was worth?",
+   "src": "assets/photo-fdr-fireside.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.4519,
+    "y0": 0.455,
+    "x1": 0.58,
+    "y1": 0.5834
+   }
+  },
+  {
+   "asset_id": "photo-fdr-morgenthau",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "National Archives",
+   "identity_as_read": "Franklin D. Roosevelt and Henry Morgenthau Jr. in an open car before a crowd; the print is inscribed 'For him from one of two of a kind, Franklin D. Roosevelt' and dated February 9, 1934 in the DPLA record. The enumerator finds twelve faces \u2014 the two principals in the foreground (both boxes in face-measurements.json) and the crowd behind the car; the recorded box is the largest foreground face.",
+   "license": "Public domain",
+   "narration_line": "When the prosecutions are counted from the record, the record shows no conviction under Executive Order 6102 itself.",
+   "src": "assets/photo-fdr-morgenthau.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.5853,
+    "y0": 0.3217,
+    "x1": 0.6879,
+    "y1": 0.4731
+   }
+  },
+  {
+   "asset_id": "photo-gold-escort",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Postal Service",
+   "identity_as_read": "U.S. Mail trucks carrying gold crossing a cobblestone intersection under motorcycle escort, 1941 (Postal Service photograph of the protected gold shipments to the Bullion Depository).",
+   "license": "Public domain",
+   "narration_line": "Its rules were precise. Hoarding meant the withdrawal and withholding of gold from the recognized and customary channels of trade. Industry, professions and art kept what they legitimately used.",
+   "src": "assets/photo-gold-escort.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-gold-escort"
+   }
+  },
+  {
+   "asset_id": "photo-gold-unload",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Postal Service",
+   "identity_as_read": "Night, 1941: two men pull a hand truck loaded with 'U.S. MAIL' bullion boxes out of mail truck 7021 while a uniformed guard stands by (Postal Service photograph).",
+   "license": "Public domain",
+   "narration_line": "The machine ran on deadlines. Gold owned by April 28 had to be delivered by May 1. Gold acquired after April 28 had to be delivered within three days of receipt.",
+   "src": "assets/photo-gold-unload.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.212,
+    "y0": 0.1814,
+    "x1": 0.255,
+    "y1": 0.2522
+   }
+  },
+  {
+   "asset_id": "photo-gold-train",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Postal Service",
+   "identity_as_read": "Army trucks backed to a railway mail car at Fort Knox, Kentucky, soldiers standing by \u2014 gold being transferred from train to trucks for the United States Bullion Depository, 1941 (Postal Service photograph).",
+   "license": "Public domain",
+   "narration_line": "Then, on December 28, 1933, the Secretary of the Treasury ordered what gold coin, bullion and certificates remained to be delivered to the Treasurer of the United States himself, by January 17, 1934.",
+   "src": "assets/photo-gold-train.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-gold-train"
+   }
+  },
+  {
+   "asset_id": "photo-assay-truck",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Postal Service",
+   "identity_as_read": "A U.S. Mail truck leaving the New York Assay Office with gold, a police officer walking alongside and a motorcycle officer behind, 1941 (Postal Service photograph).",
+   "license": "Public domain",
+   "narration_line": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "src": "assets/photo-assay-truck.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-assay-truck"
+   }
+  },
+  {
+   "asset_id": "photo-assay-storage",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "US Postal Service",
+   "identity_as_read": "Hundreds of 'U.S. MAIL' bullion boxes stacked on skids at the New York Assay Office, 1941 (Postal Service photograph).",
+   "license": "Public domain",
+   "narration_line": "The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York \u2014 by the United States mail.",
+   "src": "assets/photo-assay-storage.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-fort-knox",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Library of Congress",
+   "identity_as_read": "The United States Bullion Depository from outside its gated entrance, 1939 (Library of Congress, cph.3c34603, no known restrictions; the negative's film border is cropped out).",
+   "license": "Public domain",
+   "narration_line": "Much of the gold went to Fort Knox. The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York \u2014 by the United States mail.",
+   "src": "assets/photo-fort-knox.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-supreme-court",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Harris & Ewing \u00b7 Library of Congress",
+   "identity_as_read": "A crowd queueing inside the Supreme Court's marble hall, October 5, 1936 (Harris & Ewing, Library of Congress).",
+   "license": "Public domain",
+   "narration_line": "Executive Order 6102 itself had lived less than five months before a successor replaced it. But the law that followed it stood for four decades, and its ledger balanced one way: the gold went up in price, the paper stayed where it was, and the difference stayed with the Treasury.",
+   "src": "assets/photo-supreme-court.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-supreme-court"
+   }
+  },
+  {
+   "asset_id": "photo-indian-eagle",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of a 1907 Indian Head eagle ($10 gold): Liberty in a feathered headdress, thirteen stars, 1907 (National Numismatic Collection photograph). The enumerator resolves no face on the profile relief \u2014 face_none record.",
+   "license": "Public domain",
+   "narration_line": "Not to steal it, not to smuggle it: to hold it back.",
+   "src": "assets/photo-indian-eagle.jpg",
+   "verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-02",
+    "identity_audit_ref": "photo-indian-eagle"
+   }
+  },
+  {
+   "asset_id": "photo-indian-eagle-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the 1907 Indian Head eagle: a standing eagle on arrows and an olive branch, 'UNITED STATES OF AMERICA / TEN DOLLARS' (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "And who walked away clean: everyone who used the exemptions the order itself wrote \u2014 the hundred dollars a person, the collectors' coins \u2014 lawful then, lawful now.",
+   "src": "assets/photo-indian-eagle-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-gold-cert-20",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of a $20 gold certificate, Series 1922: Washington portrait, gold seal, 'TWENTY DOLLARS IN GOLD COIN PAYABLE TO THE BEARER ON DEMAND' (National Numismatic Collection photograph). The recorded face is the engraved portrait.",
+   "license": "Public domain",
+   "narration_line": "Every person in the continental United States was ordered to deliver their gold coin, gold bullion and gold certificates to a Federal Reserve Bank or a member bank, on or before May 1.",
+   "src": "assets/photo-gold-cert-20.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.4602,
+    "y0": 0.3458,
+    "x1": 0.5324,
+    "y1": 0.5563
+   }
+  },
+  {
+   "asset_id": "photo-gold-cert-20-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the $20 gold certificate, Series 1922: the orange reverse \u2014 'TWENTY DOLLARS' over the shield of the Great Seal (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "On March 6 the President had already declared the bank holiday and barred the banks from paying out gold. On March 10, a second order ended the banks' redemption of gold certificates in gold. Executive Order 6102 was the third step of the same staircase.",
+   "src": "assets/photo-gold-cert-20-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-double-eagle-1907",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of a 1907 high-relief Saint-Gaudens double eagle: Liberty striding with torch and olive branch, the Capitol at lower left, the Roman-numeral date MCMVII (National Numismatic Collection photograph). The recorded face is the relief's head.",
+   "license": "Public domain",
+   "narration_line": "A person could keep up to one hundred dollars in gold coin and certificates, and coins with a recognized special value to collectors. Foreign governments and central banks kept what was earmarked for them.",
+   "src": "assets/photo-double-eagle-1907.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.4625,
+    "y0": 0.1649,
+    "x1": 0.5252,
+    "y1": 0.2425
+   }
+  },
+  {
+   "asset_id": "photo-double-eagle-1907-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the 1907 high-relief double eagle: an eagle in flight over the rising sun (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "After a seizure and a Treasury settlement, it was sold \u2014 and in 2021 it sold again for eighteen million, eight hundred seventy-two thousand, two hundred fifty dollars \u2014 a record price for a coin.",
+   "src": "assets/photo-double-eagle-1907-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-double-eagle-1908",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of a 1908-D Saint-Gaudens double eagle (no motto): Liberty striding with torch and olive branch (National Numismatic Collection photograph). The recorded face is the relief's head (the enumerator's second detection; its first is an artefact on the reverse-side rim lettering of the combined scan, adjudicated at pool build).",
+   "license": "Public domain",
+   "narration_line": "Gold that the public had delivered at twenty dollars and sixty-seven cents an ounce was now, by proclamation, thirty-five dollars an ounce.",
+   "src": "assets/photo-double-eagle-1908.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.1393,
+    "y0": 0.1026,
+    "x1": 0.3574,
+    "y1": 0.3815
+   }
+  },
+  {
+   "asset_id": "photo-double-eagle-1908-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the 1908-D double eagle: an eagle in flight over the rising sun, 'IN GOD WE TRUST' in the rays (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "The document still exists, and it is short enough to read whole. This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
+   "src": "assets/photo-double-eagle-1908-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-double-eagle-1933",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of the 1933 Saint-Gaudens double eagle: Liberty striding with torch and olive branch, Capitol at lower left, 48 stars (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "One coin stands apart from the story: the 1933 double eagle, never issued, its minting almost all melted. One specimen was licensed for export in 1944 and ended up with a king of Egypt.",
+   "src": "assets/photo-double-eagle-1933.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-double-eagle-1933-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the 1933 double eagle: an eagle in flight over the sun, 'UNITED STATES OF AMERICA / TWENTY DOLLARS' (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "Paid: everyone who delivered gold under the 1933 orders was paid twenty dollars and sixty-seven cents an ounce \u2014 months before the state repriced that same gold at thirty-five, a difference of fourteen dollars and thirty-three cents on every ounce, decided by the calendar alone.",
+   "src": "assets/photo-double-eagle-1933-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "photo-gold-cert-10000",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Obverse of a $10,000 gold certificate, Series 1934: Salmon P. Chase portrait; 'TEN THOUSAND DOLLARS IN GOLD PAYABLE TO BEARER ON DEMAND AS AUTHORIZED BY LAW'; signatures of W. A. Julian, Treasurer, and Henry Morgenthau Jr., Secretary of the Treasury (National Numismatic Collection photograph). Private ownership of this series was itself unlawful. The recorded face is the engraved portrait.",
+   "license": "Public domain",
+   "narration_line": "The Mint's own history describes what the vault holds: bars, including, in its words, coin bars resulting from the melting of gold coins.",
+   "src": "assets/photo-gold-cert-10000.jpg",
+   "verdict": "PASS",
+   "face": {
+    "x0": 0.4694,
+    "y0": 0.3682,
+    "x1": 0.5614,
+    "y1": 0.6284
+   }
+  },
+  {
+   "asset_id": "photo-gold-cert-10000-rev",
+   "audit_verdict": "PASS",
+   "content_class": "photograph",
+   "credit": "Smithsonian National Numismatic Collection",
+   "identity_as_read": "Reverse of the $10,000 gold certificate, Series 1934: the orange reverse with '10,000' counters and the obligation text (National Numismatic Collection photograph).",
+   "license": "Public domain",
+   "narration_line": "The ban itself outlived its author by decades. In 1961 an Eisenhower order extended it to gold held abroad.",
+   "src": "assets/photo-gold-cert-10000-rev.jpg",
+   "verdict": "PASS"
+  },
+  {
+   "asset_id": "map-fed-sun",
+   "audit_verdict": "PASS",
+   "content_class": "map",
+   "credit": "The Sun \u00b7 April 3, 1914",
+   "identity_as_read": "'NEW U.S. BANK SYSTEM ANNOUNCED \u2014 Map Showing the Federal Reserve Districts and Cities', The Sun (New York), April 3, 1914, via Chronicling America: the twelve districts numbered, reserve-bank cities dotted, bold line art. A different map from all three used in E12.",
+   "license": "Public domain",
+   "narration_line": "The Treasury paid the cost of transporting the gold, insurance included, and the Secretary could extend a deadline where a sworn application showed extraordinary hardship. Member banks passed everything they received up to their Federal Reserve Bank.",
+   "src": "assets/map-fed-sun.jpg",
+   "verdict": "PASS"
+  }
+ ]
+}

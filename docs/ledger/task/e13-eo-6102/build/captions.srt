@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:12,280
+On April 5, 1933, the President of the United States signed an order that made hoarding gold — keeping it back from the banks, beyond narrow exemptions the order itself wrote — a federal crime.
+
+2
+00:00:12,280 --> 00:00:17,760
+Not to steal it, not to smuggle it: to hold it back.
+
+3
+00:00:17,760 --> 00:00:29,780
+Every person in the continental United States was ordered to deliver their gold coin, gold bullion and gold certificates to a Federal Reserve Bank or a member bank, on or before May 1.
+
+4
+00:00:29,780 --> 00:00:41,240
+The order set the price the government would pay, and it set the maximum punishment for willfully refusing: a fine of up to ten thousand dollars, up to ten years in prison, or both.
+
+5
+00:00:41,240 --> 00:00:45,620
+The document still exists, and it is short enough to read whole.
+
+6
+00:00:45,620 --> 00:00:53,220
+This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.
+
+7
+00:00:53,220 --> 00:00:59,420
+Four weeks earlier, the country's banks had closed, and gold and currency had poured out of them.
+
+8
+00:00:59,420 --> 00:01:12,060
+When the banks reopened, much of it came back: in those weeks, the White House said, more than a billion dollars in currency was returned to the Federal Reserve Banks, and more than six hundred million of it was gold and gold certificates.
+
+9
+00:01:12,060 --> 00:01:26,542
+But the Federal Reserve's own bulletin counted seven hundred and sixty million dollars in gold and certificates still outside the Treasury and the Reserve Banks on March 31 — the lowest figure since 1923, and still beyond the government's reach.
+
+10
+00:01:26,542 --> 00:01:29,102
+So the question of April 1933 was double.
+
+11
+00:01:29,102 --> 00:01:33,882
+Could a president, in peacetime, order a whole country to hand over its gold?
+
+12
+00:01:33,882 --> 00:01:39,502
+And once the gold was in — what was to stop the same government from changing what that gold was worth?
+
+13
+00:01:39,502 --> 00:01:42,202
+The order did not claim a new power.
+
+14
+00:01:42,202 --> 00:01:51,342
+It reached back to a wartime statute, the Trading with the Enemy Act of 1917, whose section 5(b) let the President control gold in a time of war.
+
+15
+00:01:51,342 --> 00:02:05,802
+On March 9, 1933, in the Emergency Banking Act, Congress stretched that section past wartime — to any national emergency the President declared — and named hoarding, melting and earmarking of gold as things he could forbid.
+
+16
+00:02:05,802 --> 00:02:11,642
+On March 6 the President had already declared the bank holiday and barred the banks from paying out gold.
+
+17
+00:02:11,642 --> 00:02:16,822
+On March 10, a second order ended the banks' redemption of gold certificates in gold.
+
+18
+00:02:16,822 --> 00:02:21,422
+Executive Order 6102 was the third step of the same staircase.
+
+19
+00:02:21,422 --> 00:02:23,602
+Its rules were precise.
+
+20
+00:02:23,602 --> 00:02:29,124
+Hoarding meant the withdrawal and withholding of gold from the recognized and customary channels of trade.
+
+21
+00:02:29,124 --> 00:02:33,184
+Industry, professions and art kept what they legitimately used.
+
+22
+00:02:33,184 --> 00:02:40,504
+A person could keep up to one hundred dollars in gold coin and certificates, and coins with a recognized special value to collectors.
+
+23
+00:02:40,504 --> 00:02:43,384
+Foreign governments and central banks kept what was earmarked for them.
+
+24
+00:02:43,384 --> 00:03:00,584
+And for everything delivered, the order promised payment — in its own words — "an equivalent amount of any other form of coin or currency coined or issued under the laws of the United States." In practice, equivalent meant the old legal price: twenty dollars and sixty-seven cents an ounce.
+
+25
+00:03:00,584 --> 00:03:02,864
+The machine ran on deadlines.
+
+26
+00:03:02,864 --> 00:03:06,404
+Gold owned by April 28 had to be delivered by May 1.
+
+27
+00:03:06,404 --> 00:03:11,384
+Gold acquired after April 28 had to be delivered within three days of receipt.
+
+28
+00:03:11,384 --> 00:03:21,024
+The Treasury paid the cost of transporting the gold, insurance included, and the Secretary could extend a deadline where a sworn application showed extraordinary hardship.
+
+29
+00:03:21,024 --> 00:03:24,964
+Member banks passed everything they received up to their Federal Reserve Bank.
+
+30
+00:03:24,964 --> 00:03:38,024
+Then, on December 28, 1933, the Secretary of the Treasury ordered what gold coin, bullion and certificates remained to be delivered to the Treasurer of the United States himself, by January 17, 1934.
+
+31
+00:03:38,024 --> 00:03:55,146
+A month later the Gold Reserve Act completed the design: all right, title and interest in the Federal Reserve Banks' gold passed to the United States, the Banks were paid in Treasury credits, payable in gold certificates, and dollars could no longer be redeemed in gold.
+
+32
+00:03:55,146 --> 00:04:03,806
+The Reserve Banks' gold now had one owner, and its price one author — set by proclamation, inside limits Congress had written.
+
+33
+00:04:03,806 --> 00:04:08,526
+One man tested the machine in court — before the machine was even finished.
+
+34
+00:04:08,526 --> 00:04:21,846
+Frederick Barber Campbell had deposited twenty-seven bars of gold bullion with the Chase National Bank for safekeeping — thirteen bars in October 1932, fourteen more in January 1933, over five thousand ounces in all.
+
+35
+00:04:21,846 --> 00:04:28,666
+When the bank refused to give his bars back, he sued, and in September 1933 he was indicted.
+
+36
+00:04:28,666 --> 00:04:31,166
+In November, Judge John Woolsey ruled.
+
+37
+00:04:31,166 --> 00:04:33,346
+The Emergency Banking Act was constitutional.
+
+38
+00:04:33,346 --> 00:04:35,666
+Its delegation of power was constitutional.
+
+39
+00:04:35,666 --> 00:04:39,986
+The count charging Campbell with failing to file a return on his gold stood.
+
+40
+00:04:39,986 --> 00:04:46,766
+But the count built on his refusal to surrender the bullion fell — for one narrow reason.
+
+41
+00:04:46,766 --> 00:04:52,246
+Congress had given the power to requisition gold to the Secretary of the Treasury, not to the President.
+
+42
+00:04:52,246 --> 00:04:57,568
+Campbell's bars were surrendered to the Treasurer anyway, under the Secretary's own December order.
+
+43
+00:04:57,568 --> 00:05:04,508
+And there is a fact about his case that the retellings miss: Campbell was never charged under Executive Order 6102 at all.
+
+44
+00:05:04,508 --> 00:05:08,888
+His indictment rested on the order that replaced it, number 6260.
+
+45
+00:05:08,888 --> 00:05:15,968
+When the prosecutions are counted from the record, the record shows no conviction under Executive Order 6102 itself.
+
+46
+00:05:15,968 --> 00:05:23,788
+On January 31, 1934, the President fixed the weight of the gold dollar at just over fifty-nine percent of what it had been.
+
+47
+00:05:23,788 --> 00:05:32,988
+Gold that the public had delivered at twenty dollars and sixty-seven cents an ounce was now, by proclamation, thirty-five dollars an ounce.
+
+48
+00:05:32,988 --> 00:05:38,528
+The write-up on the gold the Treasury held came to roughly two point eight billion dollars.
+
+49
+00:05:38,528 --> 00:05:53,208
+The White House statement said where it went: two billion to a new stabilization fund under the Secretary of the Treasury, and — in the statement's own words — "the balance will be converted into the general fund of the Treasury." The break had a second edge.
+
+50
+00:05:53,208 --> 00:06:01,688
+In June 1933, Congress had declared every promise to pay in gold, in public and private contracts alike, against public policy.
+
+51
+00:06:01,688 --> 00:06:03,408
+Bondholders sued.
+
+52
+00:06:03,408 --> 00:06:10,226
+In February 1935 the Supreme Court upheld the cancellation for private contracts, five to four.
+
+53
+00:06:10,226 --> 00:06:29,626
+For the government's own gold-clause Liberty bond, the Court said something stranger: Congress had acted unconstitutionally — it could not repudiate the United States' own promise — and then awarded the bondholder nothing, because in a country where gold could not lawfully be held or exported, he had lost nothing the law could measure.
+
+54
+00:06:29,626 --> 00:06:44,926
+Paid: everyone who delivered gold under the 1933 orders was paid twenty dollars and sixty-seven cents an ounce — months before the state repriced that same gold at thirty-five, a difference of fourteen dollars and thirty-three cents on every ounce, decided by the calendar alone.
+
+55
+00:06:44,926 --> 00:06:53,446
+Bondholders who had lent against a promise of gold were paid in legal tender, dollar for dollar, and the courts refused to make up the difference.
+
+56
+00:06:53,446 --> 00:07:05,386
+A Swiss firm, Uebersee Finanz-Korporation, had a million and a quarter dollars in gold coins stored in New York; it was made to deliver them, was paid at the old value, and lost in the courts.
+
+57
+00:07:05,386 --> 00:07:08,806
+Profited: the Treasury of the United States.
+
+58
+00:07:08,806 --> 00:07:18,124
+It took the revaluation profit — two billion dollars into its stabilization fund, the balance into its general fund — and it took title to the Federal Reserve Banks' gold besides.
+
+59
+00:07:18,124 --> 00:07:35,543
+The Reserve Bank of New York's own table shows the country's monetary gold stock, valued in dollars, rising from about four point three billion at the end of 1933 to about eight point two billion a year later — the second figure measured at the new price, and the stock swollen by gold flowing in from abroad.
+
+60
+00:07:35,543 --> 00:07:58,103
+Bore the cost: the savers who had kept gold outside the banks — the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders — a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.
+
+61
+00:07:58,103 --> 00:08:00,724
+Unknown: the total the public surrendered.
+
+62
+00:08:00,724 --> 00:08:08,344
+No official total exists; the surviving figures are dated components that do not reconcile, and this show will not invent one.
+
+63
+00:08:08,344 --> 00:08:17,663
+And who walked away clean: everyone who used the exemptions the order itself wrote — the hundred dollars a person, the collectors' coins — lawful then, lawful now.
+
+64
+00:08:17,663 --> 00:08:19,744
+Much of the gold went to Fort Knox.
+
+65
+00:08:19,744 --> 00:08:30,961
+The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York — by the United States mail.
+
+66
+00:08:30,961 --> 00:08:39,301
+The Mint's own history describes what the vault holds: bars, including, in its words, coin bars resulting from the melting of gold coins.
+
+67
+00:08:39,301 --> 00:08:47,181
+One coin stands apart from the story: the 1933 double eagle, never issued, its minting almost all melted.
+
+68
+00:08:47,181 --> 00:08:52,381
+One specimen was licensed for export in 1944 and ended up with a king of Egypt.
+
+69
+00:08:52,381 --> 00:09:04,241
+After a seizure and a Treasury settlement, it was sold — and in 2021 it sold again for eighteen million, eight hundred seventy-two thousand, two hundred fifty dollars — a record price for a coin.
+
+70
+00:09:04,241 --> 00:09:07,261
+The ban itself outlived its author by decades.
+
+71
+00:09:07,261 --> 00:09:11,481
+In 1961 an Eisenhower order extended it to gold held abroad.
+
+72
+00:09:11,481 --> 00:09:17,361
+In 1964 the Treasury legalized holding the old gold certificates as collectibles.
+
+73
+00:09:17,361 --> 00:09:27,121
+Only on the last day of 1974 — forty-one years after the order — did the successor regime end, and Americans could lawfully own gold freely again.
+
+74
+00:09:27,121 --> 00:09:32,721
+Executive Order 6102 itself had lived less than five months before a successor replaced it.
+
+75
+00:09:32,721 --> 00:09:43,910
+But the law that followed it stood for four decades, and its ledger balanced one way: the gold went up in price, the paper stayed where it was, and the difference stayed with the Treasury.

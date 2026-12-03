@@ -1,0 +1,1096 @@
+{
+ "doc-eo6102-p1": {
+  "src": "doc-eo6102-p1.jpg",
+  "orig_size": [
+   3840,
+   5239
+  ],
+  "ink_box": [
+   125,
+   84,
+   3209,
+   4398
+  ],
+  "margins": {
+   "left": 0.0326,
+   "right": 0.1643,
+   "top": 0.016,
+   "bottom": 0.1605
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2560,
+   3493
+  ]
+ },
+ "doc-eo6102-p2": {
+  "src": "doc-eo6102-p2.jpg",
+  "orig_size": [
+   3840,
+   5243
+  ],
+  "ink_box": [
+   641,
+   465,
+   3399,
+   5193
+  ],
+  "margins": {
+   "left": 0.1669,
+   "right": 0.1148,
+   "top": 0.0887,
+   "bottom": 0.0095
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2560,
+   3495
+  ]
+ },
+ "doc-eo6102-p3": {
+  "src": "doc-eo6102-p3.jpg",
+  "orig_size": [
+   3840,
+   5258
+  ],
+  "ink_box": [
+   265,
+   39,
+   3654,
+   4699
+  ],
+  "margins": {
+   "left": 0.069,
+   "right": 0.0484,
+   "top": 0.0074,
+   "bottom": 0.1063
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2560,
+   3505
+  ]
+ },
+ "doc-eba-p1": {
+  "src": "doc-eba-p1.jpg",
+  "orig_size": [
+   1920,
+   2916
+  ],
+  "ink_box": [
+   308,
+   499,
+   1732,
+   2598
+  ],
+  "margins": {
+   "left": 0.1604,
+   "right": 0.0979,
+   "top": 0.1711,
+   "bottom": 0.1091
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1920,
+   2916
+  ]
+ },
+ "doc-eba-p2": {
+  "src": "doc-eba-p2.jpg",
+  "orig_size": [
+   1920,
+   3330
+  ],
+  "ink_box": [
+   46,
+   292,
+   1674,
+   2952
+  ],
+  "margins": {
+   "left": 0.024,
+   "right": 0.1281,
+   "top": 0.0877,
+   "bottom": 0.1135
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1920,
+   3330
+  ]
+ },
+ "doc-res-preamble": {
+  "src": "doc-res-preamble.png",
+  "orig_size": [
+   2273,
+   3479
+  ],
+  "ink_box": [
+   0,
+   0,
+   2273,
+   3479
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2273,
+   3479
+  ]
+ },
+ "doc-res-clause": {
+  "src": "doc-res-clause.png",
+  "orig_size": [
+   2296,
+   3479
+  ],
+  "ink_box": [
+   0,
+   0,
+   2296,
+   3479
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2296,
+   3479
+  ]
+ },
+ "doc-gra-vesting": {
+  "src": "doc-gra-vesting.png",
+  "orig_size": [
+   2315,
+   3481
+  ],
+  "ink_box": [
+   0,
+   0,
+   2315,
+   3481
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2315,
+   3481
+  ]
+ },
+ "doc-norman": {
+  "src": "doc-norman.png",
+  "orig_size": [
+   1796,
+   2704
+  ],
+  "ink_box": [
+   165,
+   25,
+   1360,
+   2266
+  ],
+  "margins": {
+   "left": 0.0919,
+   "right": 0.2428,
+   "top": 0.0092,
+   "bottom": 0.162
+  },
+  "ink_cropped": true,
+  "asset_size": [
+   1239,
+   2298
+  ]
+ },
+ "doc-campbell-letter": {
+  "src": "doc-campbell-letter.png",
+  "orig_size": [
+   1891,
+   3012
+  ],
+  "ink_box": [
+   0,
+   0,
+   1888,
+   3012
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0016,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1891,
+   3012
+  ]
+ },
+ "doc-campbell-holding": {
+  "src": "doc-campbell-holding.png",
+  "orig_size": [
+   1900,
+   3016
+  ],
+  "ink_box": [
+   0,
+   0,
+   1900,
+   3016
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1900,
+   3016
+  ]
+ },
+ "doc-baraban": {
+  "src": "doc-baraban.png",
+  "orig_size": [
+   1884,
+   3004
+  ],
+  "ink_box": [
+   0,
+   0,
+   1882,
+   3004
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0011,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1884,
+   3004
+  ]
+ },
+ "doc-ruffino": {
+  "src": "doc-ruffino.png",
+  "orig_size": [
+   1932,
+   3008
+  ],
+  "ink_box": [
+   0,
+   0,
+   1932,
+   3008
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1932,
+   3008
+  ]
+ },
+ "doc-bulletin-review": {
+  "src": "doc-bulletin-review.png",
+  "orig_size": [
+   2268,
+   3117
+  ],
+  "ink_box": [
+   0,
+   0,
+   2268,
+   3117
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2268,
+   3117
+  ]
+ },
+ "doc-frbny-gold-moves": {
+  "src": "doc-frbny-gold-moves.png",
+  "orig_size": [
+   1500,
+   2412
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2412
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2412
+  ]
+ },
+ "doc-frbny-goldstock": {
+  "src": "doc-frbny-goldstock.png",
+  "orig_size": [
+   1500,
+   2394
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2394
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2394
+  ]
+ },
+ "doc-frbny-statement": {
+  "src": "doc-frbny-statement.png",
+  "orig_size": [
+   1500,
+   2412
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2412
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2412
+  ]
+ },
+ "doc-bulletin-760": {
+  "src": "doc-bulletin-760.png",
+  "orig_size": [
+   2268,
+   3117
+  ],
+  "ink_box": [
+   0,
+   0,
+   2268,
+   3117
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   2268,
+   3117
+  ]
+ },
+ "doc-campbell-summary": {
+  "src": "doc-campbell-summary.png",
+  "orig_size": [
+   1900,
+   3015
+  ],
+  "ink_box": [
+   0,
+   0,
+   1900,
+   3015
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1900,
+   3015
+  ]
+ },
+ "doc-perry-syllabus2": {
+  "src": "doc-perry-syllabus2.png",
+  "orig_size": [
+   1796,
+   2704
+  ],
+  "ink_box": [
+   212,
+   126,
+   1438,
+   2263
+  ],
+  "margins": {
+   "left": 0.118,
+   "right": 0.1993,
+   "top": 0.0466,
+   "bottom": 0.1631
+  },
+  "ink_cropped": true,
+  "asset_size": [
+   1270,
+   2201
+  ]
+ },
+ "doc-farber-opinion": {
+  "src": "doc-farber-opinion.png",
+  "orig_size": [
+   1923,
+   3015
+  ],
+  "ink_box": [
+   0,
+   0,
+   1923,
+   3015
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1923,
+   3015
+  ]
+ },
+ "doc-baraban-caption": {
+  "src": "doc-baraban-caption.png",
+  "method": "ink-profile caption block crop",
+  "asset_size": [
+   827,
+   356
+  ]
+ },
+ "doc-uebersee-license": {
+  "src": "doc-uebersee-license.png",
+  "orig_size": [
+   1888,
+   3005
+  ],
+  "ink_box": [
+   0,
+   0,
+   1888,
+   3005
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1888,
+   3005
+  ]
+ },
+ "doc-frbny-reserves": {
+  "src": "doc-frbny-reserves.png",
+  "orig_size": [
+   1500,
+   2388
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2388
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2388
+  ]
+ },
+ "doc-frbny-imports": {
+  "src": "doc-frbny-imports.png",
+  "orig_size": [
+   1500,
+   2400
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2400
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2400
+  ]
+ },
+ "doc-frbny-liabilities": {
+  "src": "doc-frbny-liabilities.png",
+  "orig_size": [
+   1500,
+   2419
+  ],
+  "ink_box": [
+   0,
+   0,
+   1500,
+   2419
+  ],
+  "margins": {
+   "left": 0.0,
+   "right": 0.0,
+   "top": 0.0,
+   "bottom": 0.0
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1500,
+   2419
+  ]
+ },
+ "doc-norman-p241": {
+  "src": "doc-norman-p241.png",
+  "orig_size": [
+   1796,
+   2704
+  ],
+  "ink_box": [
+   236,
+   133,
+   1394,
+   2294
+  ],
+  "margins": {
+   "left": 0.1314,
+   "right": 0.2238,
+   "top": 0.0492,
+   "bottom": 0.1516
+  },
+  "ink_cropped": true,
+  "asset_size": [
+   1202,
+   2225
+  ]
+ },
+ "doc-nortz": {
+  "src": "doc-nortz.png",
+  "orig_size": [
+   1796,
+   2704
+  ],
+  "ink_box": [
+   172,
+   115,
+   1416,
+   2220
+  ],
+  "margins": {
+   "left": 0.0958,
+   "right": 0.2116,
+   "top": 0.0425,
+   "bottom": 0.179
+  },
+  "ink_cropped": true,
+  "asset_size": [
+   1288,
+   2169
+  ]
+ },
+ "doc-gra-fund": {
+  "src": "doc-gra-fund.jpg",
+  "orig_size": [
+   1920,
+   2849
+  ],
+  "ink_box": [
+   299,
+   266,
+   1684,
+   2359
+  ],
+  "margins": {
+   "left": 0.1557,
+   "right": 0.1229,
+   "top": 0.0934,
+   "bottom": 0.172
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1920,
+   2849
+  ]
+ },
+ "doc-thomas": {
+  "src": "doc-thomas.jpg",
+  "orig_size": [
+   1920,
+   2881
+  ],
+  "ink_box": [
+   303,
+   254,
+   1711,
+   2449
+  ],
+  "margins": {
+   "left": 0.1578,
+   "right": 0.1089,
+   "top": 0.0882,
+   "bottom": 0.1499
+  },
+  "ink_cropped": false,
+  "asset_size": [
+   1920,
+   2881
+  ]
+ },
+ "doc-campbell-caption": {
+  "src": "doc-campbell-caption-src.png",
+  "method": "ink-bbox caption lines, pads 26/26/26/8",
+  "asset_size": [
+   760,
+   464
+  ]
+ },
+ "doc-campbell-facts": {
+  "src": "doc-campbell-facts.png",
+  "orig_size": [
+   1877,
+   3000
+  ],
+  "crop_frac": [
+   0.525,
+   0.235,
+   0.955,
+   0.895
+  ],
+  "asset_size": [
+   808,
+   1980
+  ]
+ },
+ "doc-farber": {
+  "src": "doc-farber.png",
+  "orig_size": [
+   1942,
+   3019
+  ],
+  "crop_frac": [
+   0.07,
+   0.72,
+   0.515,
+   0.89
+  ],
+  "asset_size": [
+   864,
+   513
+  ]
+ },
+ "doc-uebersee": {
+  "src": "doc-uebersee.png",
+  "orig_size": [
+   1880,
+   2992
+  ],
+  "crop_frac": [
+   0.505,
+   0.415,
+   0.975,
+   0.905
+  ],
+  "asset_size": [
+   884,
+   1466
+  ]
+ },
+ "doc-perry": {
+  "src": "doc-perry.png",
+  "orig_size": [
+   1796,
+   2704
+  ],
+  "crop_frac": [
+   0.05,
+   0.405,
+   0.95,
+   0.995
+  ],
+  "asset_size": [
+   1616,
+   1595
+  ]
+ },
+ "photo-double-eagle-1933": {
+  "src": "photo-double-eagle-1933.jpg",
+  "orig_size": [
+   7421,
+   3750
+  ],
+  "crop_px": [
+   106,
+   107,
+   3636,
+   3647
+  ],
+  "asset_size": [
+   2560,
+   2567
+  ]
+ },
+ "photo-double-eagle-1933-rev": {
+  "src": "photo-double-eagle-1933.jpg",
+  "orig_size": [
+   7421,
+   3750
+  ],
+  "crop_px": [
+   3636,
+   107,
+   7313,
+   3647
+  ],
+  "asset_size": [
+   2560,
+   2466
+  ]
+ },
+ "photo-double-eagle-1908": {
+  "src": "photo-double-eagle-1908.jpg",
+  "orig_size": [
+   9814,
+   5000
+  ],
+  "crop_px": [
+   187,
+   180,
+   4817,
+   4822
+  ],
+  "asset_size": [
+   2560,
+   2567
+  ]
+ },
+ "photo-double-eagle-1908-rev": {
+  "src": "photo-double-eagle-1908.jpg",
+  "orig_size": [
+   9814,
+   5000
+  ],
+  "crop_px": [
+   4817,
+   180,
+   9631,
+   4822
+  ],
+  "asset_size": [
+   2560,
+   2469
+  ]
+ },
+ "photo-gold-cert-20": {
+  "src": "photo-gold-cert-20.jpg",
+  "orig_size": [
+   4500,
+   3900
+  ],
+  "half": [
+   0,
+   1950
+  ],
+  "asset_size": [
+   2560,
+   1120
+  ]
+ },
+ "photo-gold-cert-20-rev": {
+  "src": "photo-gold-cert-20.jpg",
+  "orig_size": [
+   4500,
+   3900
+  ],
+  "half": [
+   1950,
+   3900
+  ],
+  "asset_size": [
+   2560,
+   1120
+  ]
+ },
+ "photo-double-eagle-1907": {
+  "src": "photo-double-eagle-1907.jpg",
+  "orig_size": [
+   9857,
+   5000
+  ],
+  "crop_px": [
+   156,
+   151,
+   4843,
+   4834
+  ],
+  "asset_size": [
+   2560,
+   2558
+  ]
+ },
+ "photo-double-eagle-1907-rev": {
+  "src": "photo-double-eagle-1907.jpg",
+  "orig_size": [
+   9857,
+   5000
+  ],
+  "crop_px": [
+   4843,
+   151,
+   9697,
+   4834
+  ],
+  "asset_size": [
+   2560,
+   2471
+  ]
+ },
+ "photo-indian-eagle": {
+  "src": "photo-indian-eagle-1907.jpg",
+  "orig_size": [
+   8891,
+   4500
+  ],
+  "crop_px": [
+   156,
+   148,
+   4353,
+   4346
+  ],
+  "asset_size": [
+   2560,
+   2561
+  ]
+ },
+ "photo-indian-eagle-rev": {
+  "src": "photo-indian-eagle-1907.jpg",
+  "orig_size": [
+   8891,
+   4500
+  ],
+  "crop_px": [
+   4353,
+   148,
+   8742,
+   4346
+  ],
+  "asset_size": [
+   2560,
+   2450
+  ]
+ },
+ "photo-gold-cert-10000": {
+  "src": "photo-gold-cert-10000.jpg",
+  "orig_size": [
+   4500,
+   3838
+  ],
+  "half": [
+   0,
+   1919
+  ],
+  "asset_size": [
+   2560,
+   1102
+  ]
+ },
+ "photo-gold-cert-10000-rev": {
+  "src": "photo-gold-cert-10000.jpg",
+  "orig_size": [
+   4500,
+   3838
+  ],
+  "half": [
+   1919,
+   3838
+  ],
+  "asset_size": [
+   2560,
+   1102
+  ]
+ },
+ "photo-fdr-fireside": {
+  "src": "photo-fdr-fireside.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   1280,
+   1624
+  ]
+ },
+ "photo-bank-run": {
+  "src": "photo-bank-run.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   587,
+   477
+  ]
+ },
+ "photo-fdr-morgenthau": {
+  "src": "photo-fdr-morgenthau.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   2560,
+   2016
+  ]
+ },
+ "photo-assay-storage": {
+  "src": "photo-assay-storage.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   1250,
+   1000
+  ]
+ },
+ "photo-assay-truck": {
+  "src": "photo-assay-truck.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   1500,
+   1250
+  ]
+ },
+ "photo-gold-escort": {
+  "src": "photo-gold-escort.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   918,
+   1000
+  ]
+ },
+ "photo-fort-knox": {
+  "src": "photo-fort-knox.tif",
+  "crop_frac": [
+   0.052,
+   0.07,
+   0.958,
+   0.928
+  ],
+  "asset_size": [
+   2560,
+   1928
+  ]
+ },
+ "photo-supreme-court": {
+  "src": "photo-supreme-court.jpg",
+  "crop_frac": [
+   0.03,
+   0.015,
+   0.988,
+   0.988
+  ],
+  "asset_size": [
+   2560,
+   2014
+  ]
+ },
+ "photo-fort-knox-vault": {
+  "src": "photo-fort-knox-vault.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   882,
+   574
+  ]
+ },
+ "photo-gold-train": {
+  "src": "photo-gold-train.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   1500,
+   1250
+  ]
+ },
+ "photo-gold-unload": {
+  "src": "photo-gold-unload.jpg",
+  "crop_frac": null,
+  "asset_size": [
+   1280,
+   1000
+  ]
+ },
+ "map-fed-sun": {
+  "src": "map-fed-sun.png",
+  "crop_frac": [
+   0.018,
+   0.108,
+   0.982,
+   0.995
+  ],
+  "asset_size": [
+   984,
+   690
+  ]
+ },
+ "doc-perry-p332": {
+  "src": "doc-perry-p332.png",
+  "asset_size": [
+   1700,
+   2560
+  ]
+ }
+}

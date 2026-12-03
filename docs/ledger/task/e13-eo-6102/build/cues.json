@@ -1,0 +1,604 @@
+{
+ "spans": [
+  {
+   "id": "E13_001",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "On April 5, 1933, the President of the United States signed an order that made hoarding gold \u2014 keeping it back from the banks, beyond narrow exemptions the order itself wrote \u2014 a federal crime.",
+   "span_start": 0.0,
+   "span_end": 12.28
+  },
+  {
+   "id": "E13_002",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "Not to steal it, not to smuggle it: to hold it back.",
+   "span_start": 12.28,
+   "span_end": 17.76
+  },
+  {
+   "id": "E13_003",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "Every person in the continental United States was ordered to deliver their gold coin, gold bullion and gold certificates to a Federal Reserve Bank or a member bank, on or before May 1.",
+   "span_start": 17.76,
+   "span_end": 29.78
+  },
+  {
+   "id": "E13_004",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "The order set the price the government would pay, and it set the maximum punishment for willfully refusing: a fine of up to ten thousand dollars, up to ten years in prison, or both.",
+   "span_start": 29.78,
+   "span_end": 41.24
+  },
+  {
+   "id": "E13_005",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "The document still exists, and it is short enough to read whole.",
+   "span_start": 41.24,
+   "span_end": 45.62
+  },
+  {
+   "id": "E13_006",
+   "para": "The Exhibit",
+   "beat": "The Exhibit",
+   "text": "This episode reads it the way an auditor reads a ledger: what it ordered, what it paid, and who kept the difference when the price of gold changed.",
+   "span_start": 45.62,
+   "span_end": 53.22
+  },
+  {
+   "id": "E13_007",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "Four weeks earlier, the country's banks had closed, and gold and currency had poured out of them.",
+   "span_start": 53.22,
+   "span_end": 59.42
+  },
+  {
+   "id": "E13_008",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "When the banks reopened, much of it came back: in those weeks, the White House said, more than a billion dollars in currency was returned to the Federal Reserve Banks, and more than six hundred million of it was gold and gold certificates.",
+   "span_start": 59.42,
+   "span_end": 72.06
+  },
+  {
+   "id": "E13_009",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "But the Federal Reserve's own bulletin counted seven hundred and sixty million dollars in gold and certificates still outside the Treasury and the Reserve Banks on March 31 \u2014 the lowest figure since 1923, and still beyond the government's reach.",
+   "span_start": 72.06,
+   "span_end": 86.542
+  },
+  {
+   "id": "E13_010",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "So the question of April 1933 was double.",
+   "span_start": 86.542,
+   "span_end": 89.102
+  },
+  {
+   "id": "E13_011",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "Could a president, in peacetime, order a whole country to hand over its gold?",
+   "span_start": 89.102,
+   "span_end": 93.882
+  },
+  {
+   "id": "E13_012",
+   "para": "The Question",
+   "beat": "The Question",
+   "text": "And once the gold was in \u2014 what was to stop the same government from changing what that gold was worth?",
+   "span_start": 93.882,
+   "span_end": 99.502
+  },
+  {
+   "id": "E13_013",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "The order did not claim a new power.",
+   "span_start": 99.502,
+   "span_end": 102.202
+  },
+  {
+   "id": "E13_014",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "It reached back to a wartime statute, the Trading with the Enemy Act of 1917, whose section 5(b) let the President control gold in a time of war.",
+   "span_start": 102.202,
+   "span_end": 111.342
+  },
+  {
+   "id": "E13_015",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "On March 9, 1933, in the Emergency Banking Act, Congress stretched that section past wartime \u2014 to any national emergency the President declared \u2014 and named hoarding, melting and earmarking of gold as things he could forbid.",
+   "span_start": 111.342,
+   "span_end": 125.802
+  },
+  {
+   "id": "E13_016",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "On March 6 the President had already declared the bank holiday and barred the banks from paying out gold.",
+   "span_start": 125.802,
+   "span_end": 131.642
+  },
+  {
+   "id": "E13_017",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "On March 10, a second order ended the banks' redemption of gold certificates in gold.",
+   "span_start": 131.642,
+   "span_end": 136.822
+  },
+  {
+   "id": "E13_018",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "Executive Order 6102 was the third step of the same staircase.",
+   "span_start": 136.822,
+   "span_end": 141.422
+  },
+  {
+   "id": "E13_019",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "Its rules were precise.",
+   "span_start": 141.422,
+   "span_end": 143.602
+  },
+  {
+   "id": "E13_020",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "Hoarding meant the withdrawal and withholding of gold from the recognized and customary channels of trade.",
+   "span_start": 143.602,
+   "span_end": 149.124
+  },
+  {
+   "id": "E13_021",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "Industry, professions and art kept what they legitimately used.",
+   "span_start": 149.124,
+   "span_end": 153.184
+  },
+  {
+   "id": "E13_022",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "A person could keep up to one hundred dollars in gold coin and certificates, and coins with a recognized special value to collectors.",
+   "span_start": 153.184,
+   "span_end": 160.504
+  },
+  {
+   "id": "E13_023",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "Foreign governments and central banks kept what was earmarked for them.",
+   "span_start": 160.504,
+   "span_end": 163.384
+  },
+  {
+   "id": "E13_024",
+   "para": "The Rules",
+   "beat": "The Rules",
+   "text": "And for everything delivered, the order promised payment \u2014 in its own words \u2014 \"an equivalent amount of any other form of coin or currency coined or issued under the laws of the United States.\" In practice, equivalent meant the old legal price: twenty dollars and sixty-seven cents an ounce.",
+   "span_start": 163.384,
+   "span_end": 180.584
+  },
+  {
+   "id": "E13_025",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "The machine ran on deadlines.",
+   "span_start": 180.584,
+   "span_end": 182.864
+  },
+  {
+   "id": "E13_026",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "Gold owned by April 28 had to be delivered by May 1.",
+   "span_start": 182.864,
+   "span_end": 186.404
+  },
+  {
+   "id": "E13_027",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "Gold acquired after April 28 had to be delivered within three days of receipt.",
+   "span_start": 186.404,
+   "span_end": 191.384
+  },
+  {
+   "id": "E13_028",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "The Treasury paid the cost of transporting the gold, insurance included, and the Secretary could extend a deadline where a sworn application showed extraordinary hardship.",
+   "span_start": 191.384,
+   "span_end": 201.024
+  },
+  {
+   "id": "E13_029",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "Member banks passed everything they received up to their Federal Reserve Bank.",
+   "span_start": 201.024,
+   "span_end": 204.964
+  },
+  {
+   "id": "E13_030",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "Then, on December 28, 1933, the Secretary of the Treasury ordered what gold coin, bullion and certificates remained to be delivered to the Treasurer of the United States himself, by January 17, 1934.",
+   "span_start": 204.964,
+   "span_end": 218.024
+  },
+  {
+   "id": "E13_031",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "A month later the Gold Reserve Act completed the design: all right, title and interest in the Federal Reserve Banks' gold passed to the United States, the Banks were paid in Treasury credits, payable in gold certificates, and dollars could no longer be redeemed in gold.",
+   "span_start": 218.024,
+   "span_end": 235.146
+  },
+  {
+   "id": "E13_032",
+   "para": "The Machine",
+   "beat": "The Machine",
+   "text": "The Reserve Banks' gold now had one owner, and its price one author \u2014 set by proclamation, inside limits Congress had written.",
+   "span_start": 235.146,
+   "span_end": 243.806
+  },
+  {
+   "id": "E13_033",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "One man tested the machine in court \u2014 before the machine was even finished.",
+   "span_start": 243.806,
+   "span_end": 248.526
+  },
+  {
+   "id": "E13_034",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "Frederick Barber Campbell had deposited twenty-seven bars of gold bullion with the Chase National Bank for safekeeping \u2014 thirteen bars in October 1932, fourteen more in January 1933, over five thousand ounces in all.",
+   "span_start": 248.526,
+   "span_end": 261.846
+  },
+  {
+   "id": "E13_035",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "When the bank refused to give his bars back, he sued, and in September 1933 he was indicted.",
+   "span_start": 261.846,
+   "span_end": 268.666
+  },
+  {
+   "id": "E13_036",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "In November, Judge John Woolsey ruled.",
+   "span_start": 268.666,
+   "span_end": 271.166
+  },
+  {
+   "id": "E13_037",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "The Emergency Banking Act was constitutional.",
+   "span_start": 271.166,
+   "span_end": 273.346
+  },
+  {
+   "id": "E13_038",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "Its delegation of power was constitutional.",
+   "span_start": 273.346,
+   "span_end": 275.666
+  },
+  {
+   "id": "E13_039",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "The count charging Campbell with failing to file a return on his gold stood.",
+   "span_start": 275.666,
+   "span_end": 279.986
+  },
+  {
+   "id": "E13_040",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "But the count built on his refusal to surrender the bullion fell \u2014 for one narrow reason.",
+   "span_start": 279.986,
+   "span_end": 286.766
+  },
+  {
+   "id": "E13_041",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "Congress had given the power to requisition gold to the Secretary of the Treasury, not to the President.",
+   "span_start": 286.766,
+   "span_end": 292.246
+  },
+  {
+   "id": "E13_042",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "Campbell's bars were surrendered to the Treasurer anyway, under the Secretary's own December order.",
+   "span_start": 292.246,
+   "span_end": 297.568
+  },
+  {
+   "id": "E13_043",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "And there is a fact about his case that the retellings miss: Campbell was never charged under Executive Order 6102 at all.",
+   "span_start": 297.568,
+   "span_end": 304.508
+  },
+  {
+   "id": "E13_044",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "His indictment rested on the order that replaced it, number 6260.",
+   "span_start": 304.508,
+   "span_end": 308.888
+  },
+  {
+   "id": "E13_045",
+   "para": "The Warning",
+   "beat": "The Warning",
+   "text": "When the prosecutions are counted from the record, the record shows no conviction under Executive Order 6102 itself.",
+   "span_start": 308.888,
+   "span_end": 315.968
+  },
+  {
+   "id": "E13_046",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "On January 31, 1934, the President fixed the weight of the gold dollar at just over fifty-nine percent of what it had been.",
+   "span_start": 315.968,
+   "span_end": 323.788
+  },
+  {
+   "id": "E13_047",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "Gold that the public had delivered at twenty dollars and sixty-seven cents an ounce was now, by proclamation, thirty-five dollars an ounce.",
+   "span_start": 323.788,
+   "span_end": 332.988
+  },
+  {
+   "id": "E13_048",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "The write-up on the gold the Treasury held came to roughly two point eight billion dollars.",
+   "span_start": 332.988,
+   "span_end": 338.528
+  },
+  {
+   "id": "E13_049",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "The White House statement said where it went: two billion to a new stabilization fund under the Secretary of the Treasury, and \u2014 in the statement's own words \u2014 \"the balance will be converted into the general fund of the Treasury.\" The break had a second edge.",
+   "span_start": 338.528,
+   "span_end": 353.208
+  },
+  {
+   "id": "E13_050",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "In June 1933, Congress had declared every promise to pay in gold, in public and private contracts alike, against public policy.",
+   "span_start": 353.208,
+   "span_end": 361.688
+  },
+  {
+   "id": "E13_051",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "Bondholders sued.",
+   "span_start": 361.688,
+   "span_end": 363.408
+  },
+  {
+   "id": "E13_052",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "In February 1935 the Supreme Court upheld the cancellation for private contracts, five to four.",
+   "span_start": 363.408,
+   "span_end": 370.226
+  },
+  {
+   "id": "E13_053",
+   "para": "The Break",
+   "beat": "The Break",
+   "text": "For the government's own gold-clause Liberty bond, the Court said something stranger: Congress had acted unconstitutionally \u2014 it could not repudiate the United States' own promise \u2014 and then awarded the bondholder nothing, because in a country where gold could not lawfully be held or exported, he had lost nothing the law could measure.",
+   "span_start": 370.226,
+   "span_end": 389.626
+  },
+  {
+   "id": "E13_054",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "Paid: everyone who delivered gold under the 1933 orders was paid twenty dollars and sixty-seven cents an ounce \u2014 months before the state repriced that same gold at thirty-five, a difference of fourteen dollars and thirty-three cents on every ounce, decided by the calendar alone.",
+   "span_start": 389.626,
+   "span_end": 404.926
+  },
+  {
+   "id": "E13_055",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "Bondholders who had lent against a promise of gold were paid in legal tender, dollar for dollar, and the courts refused to make up the difference.",
+   "span_start": 404.926,
+   "span_end": 413.446
+  },
+  {
+   "id": "E13_056",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "A Swiss firm, Uebersee Finanz-Korporation, had a million and a quarter dollars in gold coins stored in New York; it was made to deliver them, was paid at the old value, and lost in the courts.",
+   "span_start": 413.446,
+   "span_end": 425.386
+  },
+  {
+   "id": "E13_057",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "Profited: the Treasury of the United States.",
+   "span_start": 425.386,
+   "span_end": 428.806
+  },
+  {
+   "id": "E13_058",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "It took the revaluation profit \u2014 two billion dollars into its stabilization fund, the balance into its general fund \u2014 and it took title to the Federal Reserve Banks' gold besides.",
+   "span_start": 428.806,
+   "span_end": 438.124
+  },
+  {
+   "id": "E13_059",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "The Reserve Bank of New York's own table shows the country's monetary gold stock, valued in dollars, rising from about four point three billion at the end of 1933 to about eight point two billion a year later \u2014 the second figure measured at the new price, and the stock swollen by gold flowing in from abroad.",
+   "span_start": 438.124,
+   "span_end": 455.543
+  },
+  {
+   "id": "E13_060",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "Bore the cost: the savers who had kept gold outside the banks \u2014 the very holding the order named hoarding; the handful who were actually prosecuted under the successor orders \u2014 a San Francisco jeweler convicted of acquiring thirteen twenty-dollar gold coins without a license, New York refiners whose gold was forfeited, a man who drew six months and a five-hundred-dollar fine for seventy-eight ounces.",
+   "span_start": 455.543,
+   "span_end": 478.103
+  },
+  {
+   "id": "E13_061",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "Unknown: the total the public surrendered.",
+   "span_start": 478.103,
+   "span_end": 480.724
+  },
+  {
+   "id": "E13_062",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "No official total exists; the surviving figures are dated components that do not reconcile, and this show will not invent one.",
+   "span_start": 480.724,
+   "span_end": 488.344
+  },
+  {
+   "id": "E13_063",
+   "para": "The Ledger",
+   "beat": "The Ledger",
+   "text": "And who walked away clean: everyone who used the exemptions the order itself wrote \u2014 the hundred dollars a person, the collectors' coins \u2014 lawful then, lawful now.",
+   "span_start": 488.344,
+   "span_end": 497.663
+  },
+  {
+   "id": "E13_064",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "Much of the gold went to Fort Knox.",
+   "span_start": 497.663,
+   "span_end": 499.744
+  },
+  {
+   "id": "E13_065",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "The United States Bullion Depository there was finished in December 1936, and through the first half of 1937 the shipments arrived from Philadelphia and New York \u2014 by the United States mail.",
+   "span_start": 499.744,
+   "span_end": 510.961
+  },
+  {
+   "id": "E13_066",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "The Mint's own history describes what the vault holds: bars, including, in its words, coin bars resulting from the melting of gold coins.",
+   "span_start": 510.961,
+   "span_end": 519.301
+  },
+  {
+   "id": "E13_067",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "One coin stands apart from the story: the 1933 double eagle, never issued, its minting almost all melted.",
+   "span_start": 519.301,
+   "span_end": 527.181
+  },
+  {
+   "id": "E13_068",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "One specimen was licensed for export in 1944 and ended up with a king of Egypt.",
+   "span_start": 527.181,
+   "span_end": 532.381
+  },
+  {
+   "id": "E13_069",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "After a seizure and a Treasury settlement, it was sold \u2014 and in 2021 it sold again for eighteen million, eight hundred seventy-two thousand, two hundred fifty dollars \u2014 a record price for a coin.",
+   "span_start": 532.381,
+   "span_end": 544.241
+  },
+  {
+   "id": "E13_070",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "The ban itself outlived its author by decades.",
+   "span_start": 544.241,
+   "span_end": 547.261
+  },
+  {
+   "id": "E13_071",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "In 1961 an Eisenhower order extended it to gold held abroad.",
+   "span_start": 547.261,
+   "span_end": 551.481
+  },
+  {
+   "id": "E13_072",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "In 1964 the Treasury legalized holding the old gold certificates as collectibles.",
+   "span_start": 551.481,
+   "span_end": 557.361
+  },
+  {
+   "id": "E13_073",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "Only on the last day of 1974 \u2014 forty-one years after the order \u2014 did the successor regime end, and Americans could lawfully own gold freely again.",
+   "span_start": 557.361,
+   "span_end": 567.121
+  },
+  {
+   "id": "E13_074",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "Executive Order 6102 itself had lived less than five months before a successor replaced it.",
+   "span_start": 567.121,
+   "span_end": 572.721
+  },
+  {
+   "id": "E13_075",
+   "para": "The Echo",
+   "beat": "The Echo",
+   "text": "But the law that followed it stood for four decades, and its ledger balanced one way: the gold went up in price, the paper stayed where it was, and the difference stayed with the Treasury.",
+   "span_start": 572.721,
+   "span_end": 583.91
+  }
+ ]
+}
