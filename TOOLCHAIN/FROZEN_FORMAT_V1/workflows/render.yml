@@ -224,12 +224,15 @@ jobs:
       - name: Negative probe — a carry-only join over zero chunks must refuse
         # v2.12 item 3: the join's contract, proven on every
         # run BEFORE the real join: the same invocation over
-        # an EMPTY chunks dir must fail loudly, name the
-        # carry failure and produce no segment. If this probe
+        # an EMPTY chunks dir must fail loudly with a
+        # controlled refusal and produce no segment. If this probe
         # ever exits 0, a join could silently render — the
         # run stops here. (Assembly-only args — plan-frames,
         # audio-master — are omitted: the carry refusal is a
-        # mechanics property and must not depend on them.)
+        # mechanics property and must not depend on them. A
+        # pre-B17 package's record refuses earlier, at the §H
+        # binding — that controlled refusal also satisfies
+        # the probe; a crash, i.e. a Traceback, does not.)
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
           SEGMENTS: ${{ inputs.segments }}
@@ -253,8 +256,13 @@ jobs:
             echo "::error::negative probe FAILED: carry-only join over zero chunks exited 0"
             exit 1
           fi
-          if ! grep -q "cannot be carried" probe.log; then
-            echo "::error::negative probe FAILED: the refusal did not name the carry failure"
+          if ! grep -q "cannot be carried" probe.log \
+             && ! grep -q "preflight record binds no data_sha256" probe.log; then
+            echo "::error::negative probe FAILED: the refusal was not a controlled driver refusal (carry or gate-binding)"
+            exit 1
+          fi
+          if grep -q "Traceback" probe.log; then
+            echo "::error::negative probe FAILED: the driver crashed instead of refusing"
             exit 1
           fi
           if ls probe-out/*.mp4 >/dev/null 2>&1; then
@@ -318,6 +326,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import glob, hashlib, json, os
+          os.makedirs("out", exist_ok=True)
           phases = []
           for f in sorted(glob.glob("out/timing-*.json")):
               phases += json.load(open(f)).get("phases", [])
