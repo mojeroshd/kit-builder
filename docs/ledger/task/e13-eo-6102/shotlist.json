@@ -467,8 +467,14 @@
      "out": 4.38
     },
     "focal": {
-     "x": 0.3,
-     "y": 0.14
+     "x": 0.17,
+     "y": 0.085
+    },
+    "camera": {
+     "scaleFrom": 1.02,
+     "scaleTo": 1.18,
+     "txFrom": 1,
+     "txTo": 9
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
@@ -1715,58 +1721,6 @@
     "focal": {
      "x": 0.5,
      "y": 0.5
-    },
-    "path": {
-     "points": [
-      [
-       0.86,
-       0.3
-      ],
-      [
-       0.845,
-       0.345
-      ],
-      [
-       0.83,
-       0.375
-      ],
-      [
-       0.775,
-       0.36
-      ],
-      [
-       0.815,
-       0.425
-      ],
-      [
-       0.755,
-       0.52
-      ],
-      [
-       0.695,
-       0.335
-      ],
-      [
-       0.675,
-       0.44
-      ],
-      [
-       0.615,
-       0.26
-      ],
-      [
-       0.595,
-       0.42
-      ],
-      [
-       0.575,
-       0.555
-      ],
-      [
-       0.075,
-       0.375
-      ]
-     ]
     }
    },
    "asset_id": "map-fed-sun",

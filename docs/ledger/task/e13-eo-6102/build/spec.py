@@ -59,7 +59,18 @@ Design notes:
 """
 
 FOCAL = {
-    "doc-postdispatch-19330405": {"x": 0.30, "y": 0.14},
+    # doc-postdispatch-19330405 focal moved at the Gate 4
+    # cold-review fix round (2026-12-03): the original (0.30,
+    # 0.14) with the seed-drift camera framed the page's top
+    # strip full-width — the gold headline's left edge clipped
+    # at the frame edge while the unrelated mayor headline and
+    # portrait sat complete at equal weight. The new focal
+    # anchors the cover window on the gold story block (headline
+    # x 0.01–0.34, y 0.096–0.21; penalty subhead and the
+    # "Text of President's Order" column below it); the S5
+    # camera override below does the horizontal framing (a
+    # width-bound cover crop cannot move x by focal alone).
+    "doc-postdispatch-19330405": {"x": 0.17, "y": 0.085},
     # doc-frbny-imports focal set at the stills stage (2026-12-02
     # adjudication): the page's gold passage — 'The substantial
     # increase in the price of gold…' ($108,000,000 new gold,
@@ -213,16 +224,23 @@ def build_spec(H):
         return f
 
     def MS(asset):
+        # NO props.path (2026-12-03, Gate 4 cold-review fix
+        # round): the original 12-point polyline chained the
+        # district seats in an order no viewer could read — a
+        # zigzag scribble that ended in a coast-to-coast jump;
+        # the muted-probe route question failed outright. The
+        # MapShot contract makes the path optional end to end
+        # (contracts.json required_props []; the validator's
+        # check_path_points returns when path is absent; the
+        # layout emits a path element only if props.path; the
+        # renderer draws only when a path element exists), so
+        # the path is dropped and the 1914 districts map itself
+        # carries the shot on its camera drift while the two
+        # cues speak the flow (transport paid by the Treasury;
+        # member banks passed gold up to their Reserve Bank).
         def f(s, e):
             return {"template": "MapShot", "asset": asset,
-                    "props": {"focal": focal_for(asset),
-                              "path": {"points": [
-                                  [0.860, 0.300], [0.845, 0.345],
-                                  [0.830, 0.375], [0.775, 0.360],
-                                  [0.815, 0.425], [0.755, 0.520],
-                                  [0.695, 0.335], [0.675, 0.440],
-                                  [0.615, 0.260], [0.595, 0.420],
-                                  [0.575, 0.555], [0.075, 0.375]]}}}
+                    "props": {"focal": focal_for(asset)}}
         return f
 
     S = {}
@@ -248,8 +266,28 @@ def build_spec(H):
     # lines (S10, S24) — focal on the masthead/headline band,
     # plate low so the headline stays visible. Cue 006 keeps the
     # coin reverse, as a single-cue groups shot (S9's form).
-    S["S5"] = KSW(["E13_005"], "doc-postdispatch-19330405",
-                  zone="lower")
+    # S5 camera override (2026-12-03, Gate 4 cold-review fix
+    # round): frame-verified defect — the seed drift (scale
+    # 1.20→1.04, tx +1.2→−1.2) put the visible window at
+    # x [0.03, 0.99] of the page, clipping the gold headline's
+    # first letters ("PRESIDENT", "DECREES") at the left edge
+    # while the mayor headline ran complete. The override
+    # pushes in along the line scale = 1 + 0.02·tx at both
+    # ends (1.02/+1 → 1.18/+9), which pins the window's left
+    # edge to the page's left edge (u0 = 0) at every instant
+    # of the spring — no clip, no uncovered gap — while the
+    # right edge tightens 0.98 → 0.85: the gold headline,
+    # penalty subhead and the EO text column dominate the
+    # frame, and the mayor headline is cut mid-line at the
+    # right edge, its portrait cropped by the frame bottom.
+    # Path 0.16 + 0.08 = 0.24 clears the photo-motion floor.
+    def _s5(s, e):
+        b = KSW(["E13_005"], "doc-postdispatch-19330405",
+                zone="lower")(s, e)
+        b["props"]["camera"] = {"scaleFrom": 1.02, "scaleTo": 1.18,
+                                "txFrom": 1, "txTo": 9}
+        return b
+    S["S5"] = _s5
     S["S5b"] = KSG([
         ("E13_006", "This episode reads it the way an auditor "
                     "reads a ledger: what it ordered, what it "

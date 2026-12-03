@@ -191,3 +191,88 @@ coordinator-side items this stage surfaces: (1) the band_none
 contradiction fix rides this branch and is flagged for the
 chart re-landing on main; (2) no merge from main until the
 coordinator calls it.
+
+## Addendum — cold-review fix round (2026-12-03)
+
+Scope: the two frame-verified defects from the Gemini-web
+stills cold review of pack 9d874f5596b49… — E13_05 framing and
+the E13_20 route. Both fixes are data-only (spec.py); no other
+shot's data changed (shotlist diff vs edcb32e touches E13_05
+and E13_20 only; pool.json byte-identical).
+
+1. E13_05 REFRAMED on the gold story. Defect (coordinator
+   frame-verified on E13_05__final.png; the cold reviewer
+   flagged the same frame): the seed-drift framing took the
+   front page's top strip full-width — the gold headline's
+   left edge clipped at the frame edge while the unrelated
+   mayor headline ("DICKMANN IS ELECTED MAYOR BY 15,600…")
+   and the mayor-elect portrait sat complete at equal visual
+   weight. Fix: focal (0.30, 0.14) → (0.17, 0.085) anchors the
+   cover window on the gold story block, and a camera override
+   (scaleFrom 1.02, txFrom +1 → scaleTo 1.18, txTo +9) does
+   the horizontal framing a width-bound cover crop cannot do
+   by focal alone. Both ends lie on the line
+   scale = 1 + 0.02·tx, so the visible window's left edge
+   stays pinned to the page's left edge (u0 = 0) at every
+   instant of the spring — the headline can neither clip nor
+   uncover a gap — while the right edge tightens 0.98 → 0.85.
+   Camera path 0.16 + 0.08 = 0.24 (floor 0.14). New finals
+   viewed at full size: gold headline COMPLETE with margin on
+   every side; penalty subhead and the "Text of President's
+   Order" column dominate the left half; the mayor headline is
+   cut mid-line at the right edge and its portrait is cropped
+   by the frame bottom. Credit unchanged.
+2. E13_20 route REMOVED (the brief's preference 1). Defect
+   (coordinator frame-verified): the declared 12-point path
+   drew a zigzag scribble across the district map; the pack's
+   muted-probe route question failed outright. The MapShot
+   contract allows a shot WITHOUT a path end to end —
+   contracts.json MapShot required_props []; the validator's
+   check_path_points returns when props.path is absent;
+   layout.mjs emits a path element only `if (shot.props.path)`;
+   templates.tsx MapShot draws only when a path element
+   exists — so props.path was dropped in spec.py's MS builder.
+   The 1914 districts map now carries the shot on its camera
+   drift while cues 028+029 speak the flow. Template, asset,
+   cues, timings, credit unchanged → the design.md mix table
+   is unchanged (MapShot still 1 shot / 13.6 s / 2.3%); the
+   S17 entry and the D3 flows note in design.md were corrected
+   to match. TRIAGE NOTE: build_stills_pack generates its
+   fixed MapShot probe question ("The map's line has finished
+   drawing…") for every MapShot regardless of path, so the
+   rebuilt pack still asks it for E13_20 — the correct
+   sound-off answer is now "no route is drawn; the map
+   carries no title", which is the shot working as designed.
+3. Process: the two shots' stills were DELETED before
+   re-rendering (the renderer skips existing files), then
+   start/mid/final re-rendered and viewed at full size
+   (verdicts in stills-verdicts.md). The full still_preflight
+   was re-run on the rebuilt shotlist, regenerating the
+   manifest BEFORE any face verdict was trusted:
+   validator PASS (verbatim: "VALIDATOR PASS: 62 shots, 75
+   cues covered exactly once, 60 unique assets, all text
+   within limits, all holds satisfy D6 — text fidelity (v2.7
+   A3): 34 statements, 1 quotes checked against the locked
+   narration; 0 adjudicated differences"); layout PASS;
+   layout PASS at 960x540; geometry PASS; word-sync PASS
+   (771 words); assembly PASS; window-gates PASS; asset-mix
+   measured (text-page flat backing 29.4%, subject 29.0% —
+   unchanged); stills pack PASS; band-fit PASS; face-overlap
+   PASS (61 backed shots, 43 protected faces, 8 adjudicated,
+   269 review, 15 glance). Face detail: E13_05's printed
+   portrait derives larger in the tighter frame and now
+   raises two events (landmark-eye + area 47.2%, vs the old
+   single 28.9% event); both stood on the EXISTING depiction
+   row — face-adjudications.json is byte-unchanged (sha256
+   f9d89ba35a20…); its prose still quotes the old 28.9%
+   figure for the same depiction. Standalone
+   face_check_shots.py on the regenerated manifest:
+   E13_05 PASS, E13_20 PASS, status PASS.
+4. NEW RECORD: runtime preflight-record rewritten,
+   record_sha256 b574f887500a87f7…, shotlist 46042293baf8….
+   Cold-review pack rebuilt at 62 shots: 21 sheets, 7
+   muted-probe questions, pack_sha256
+   6468fb79446676d940629960bdcbdbb409b8afa32e16afb972e6dbef65a2eecf
+   (supersedes 9d874f5596b49…); the standalone copy at
+   runtime scenes/stills-pack was refreshed from the
+   preflight pack.

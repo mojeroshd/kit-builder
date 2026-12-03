@@ -27,7 +27,12 @@ Campbell holding page (the requisition power sat with the Secretary
 alone); S51 the Bullion Depository full-bleed. Series motif (D2): the
 period map returns once (S17) and the ledger frame carries the Ledger
 section. Flows (D3): the member-bank → Reserve Bank chain is drawn on
-the districts map (S17 MapShot path points), never as boxes.
+the districts map (S17 MapShot), never as boxes. (Fix round
+2026-12-03: S17's drawn polyline was REMOVED — the 12-point
+chain read as a meaningless zigzag and the muted-probe route
+question failed outright; the flow is now carried by the map
+itself under the narration, the form the MapShot contract
+declares optional. See the S17 entry.)
 
 ## Per-section plan (60 entries: 59 content shots + EndCard)
 
@@ -50,7 +55,20 @@ the districts map (S17 MapShot path points), never as boxes.
   it instead), focal on the masthead/headline band, plate low so
   the headline stays visible. Rights: evidence use inside the
   video only, never thumbnail/promotion — the pool record carries
-  the note verbatim.)
+  the note verbatim. REFRAMED at the Gate 4 cold-review fix round
+  (2026-12-03): the first framing took the page's top strip
+  full-width — the gold headline's left edge clipped at the frame
+  edge while the unrelated mayor headline and portrait sat
+  complete at equal weight (frame-verified on the final still;
+  the cold reviewer flagged the same frame). Focal moved to the
+  gold story block (0.17, 0.085) and a camera override
+  (1.02/+1 → 1.18/+9, both ends on the line scale = 1 + 0.02·tx)
+  pins the window's left edge to the page's left edge while the
+  right edge tightens to 0.85 of the page: the gold headline —
+  complete, with margin — the penalty subhead and the "Text of
+  President's Order" column dominate; the mayor headline is cut
+  mid-line at the right edge and its portrait is cropped by the
+  frame bottom. Same asset, framing/focal/camera only.)
 - S05b KineticStatement 006 — photo-double-eagle-1908-rev (the
   auditor's-ledger programme line, over the eagle side of the money
   it governed; split from S05 at the cue boundary — no token split,
@@ -111,7 +129,20 @@ the districts map (S17 MapShot path points), never as boxes.
   gold hauled off a mail truck at night under guard).
 - S17 MapShot 028+029 — map-fed-sun (member banks passed everything up
   to their Federal Reserve Bank: district flows on the 1914 districts
-  map from The Sun, Apr. 3, 1914).
+  map from The Sun, Apr. 3, 1914). PATH REMOVED at the Gate 4
+  cold-review fix round (2026-12-03): the declared 12-point route
+  drew a zigzag scribble across the districts (northeast → Arkansas
+  → Wisconsin → Kentucky → Indiana → Tennessee → Pennsylvania → a
+  long jump to the west coast) that communicated nothing — the
+  pack's muted-probe route question for this shot failed outright.
+  The MapShot contract makes props.path optional end to end
+  (contracts.json required_props []; validator check_path_points
+  returns on an absent path; layout and renderer draw only when a
+  path exists), so the shot now carries NO path: the districts map
+  itself, on its camera drift, under the two cues (Treasury paid
+  transport costs; member banks passed gold up to their district
+  Reserve Bank). Template, asset, cues, timings and credit are
+  unchanged, so the mix table below is unchanged.
 - S18 KineticStatement 030 — photo-gold-train (the Secretary's Dec. 28,
   1933 call-in; gold moving to the Treasury by rail, Fort Knox transfer
   photo, USPS).
