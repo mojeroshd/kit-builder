@@ -3765,5 +3765,252 @@ class EnforcementDrift(unittest.TestCase):
         self.assertTrue(all(fired.values()), fired)
 
 
+class AdjudicationPath(unittest.TestCase):
+    """v2.12 item 6 (remainder): the named-FAIL adjudication
+    path at the seal. A run-record entry released by ruling
+    seals only when every part of the release verifies —
+    the shared module's shape rules, the evidence by hash,
+    the standing register row, the ticket binding — and an
+    open checker-defect ticket from another episode blocks
+    the seal (the fix is owed before the next episode)."""
+
+    EP_RECORD = 'docs/ledger/task/e99-test/episode-state.json'
+
+    def setUp(self):
+        self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
+        os.environ[E.TEST_SENTINEL_ENV] = '1'
+        self.addCleanup(self._restore_env, E.TEST_SENTINEL_ENV,
+                        self._old_sentinel)
+        self._old_register = os.environ.get(E.REGISTER_ENV)
+        self.addCleanup(self._restore_env, E.REGISTER_ENV,
+                        self._old_register)
+        self._old_key = os.environ.get('TAL_SEAL_HMAC_KEY_FILE')
+        self.addCleanup(self._restore_env,
+                        'TAL_SEAL_HMAC_KEY_FILE', self._old_key)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.base = (self.root / 'docs' / 'ledger' / 'task'
+                     / 'e99-test')
+        self.base.mkdir(parents=True)
+        self.record_path = self.root / self.EP_RECORD
+        self.record_path.write_text('{}', encoding='utf-8')
+        self.register_path = (self.root / 'docs'
+                              / 'exceptions-register.json')
+        os.environ[E.REGISTER_ENV] = str(self.register_path)
+        key = self.root / 'throwaway-seal-key.txt'
+        key.write_text('adjudication-fixture-key\n',
+                       encoding='utf-8')
+        os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
+        self.film_sha = hashlib.sha256(
+            b'full.mp4-bytes').hexdigest()
+        (self.base / 'full.mp4').write_bytes(b'full.mp4-bytes')
+        self.ev_sha = hashlib.sha256(
+            b'evidence-frame-bytes').hexdigest()
+        (self.base / 'evidence.png').write_bytes(
+            b'evidence-frame-bytes')
+        self.reg_sha = hashlib.sha256(
+            b'regression-case-bytes').hexdigest()
+        (self.base / 'regression.json').write_bytes(
+            b'regression-case-bytes')
+        self.ticket_dir = (self.root / 'docs' / 'ledger'
+                           / 'checker-defects')
+        self.ticket_dir.mkdir(parents=True)
+
+    @staticmethod
+    def _restore_env(name, old):
+        if old is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = old
+
+    def _ticket_bytes(self, tid='E99-CD1', episode_record=None,
+                      status='open'):
+        doc = {'id': tid, 'episode': 'E99',
+               'episode_record': episode_record or self.EP_RECORD,
+               'check': 'check_render:D:T1_01:highlight',
+               'checker': {'tool': 'check_render.py',
+                           'sha256': 'a' * 64},
+               'root_cause': 'fixture root cause',
+               'regression_case': {
+                   'artifact': 'regression.json',
+                   'sha256': self.reg_sha},
+               'register_id': 'E99-ADJ1', 'status': status,
+               'opened_on': '2026-12-04'}
+        return (json.dumps(doc, indent=1, sort_keys=True)
+                + '\n').encode('utf-8')
+
+    def _release(self, **overrides):
+        ticket = self._ticket_bytes()
+        (self.ticket_dir / 'E99-CD1.json').write_bytes(ticket)
+        release = {
+            'gate': 'check_render',
+            'check_id': 'D:T1_01:highlight',
+            'checker': {'tool': 'check_render.py',
+                        'sha256': 'a' * 64},
+            'film_sha256': self.film_sha,
+            'shot_id': 'T1_01',
+            'evidence': [{'artifact': 'evidence.png',
+                          'sha256': self.ev_sha}],
+            'root_cause': 'the oracle borrowed the next '
+                          "shot's first frame",
+            'regression_case': {'artifact': 'regression.json',
+                                'sha256': self.reg_sha},
+            'seated_voices': ['Xingchi', 'Duck'],
+            'sign_off': {'owner': 'ACCEPT',
+                         'voices': {'Xingchi': 'ACCEPT',
+                                    'Duck': 'ACCEPT'}},
+            'recorded_on': '2026-12-04',
+            'expires': '2027-03-04',
+            'register_id': 'E99-ADJ1',
+            'checker_defect_ticket': {
+                'id': 'E99-CD1',
+                'artifact': 'docs/ledger/checker-defects/'
+                            'E99-CD1.json',
+                'sha256': hashlib.sha256(ticket).hexdigest()}}
+        release.update(overrides)
+        return release
+
+    def _build(self, release=None, rows='default',
+               entry_extra=None):
+        if rows == 'default':
+            rows = [{'id': 'E99-ADJ1',
+                     'rule': 'check_render:D:T1_01:highlight',
+                     'path': self.EP_RECORD,
+                     'reason': 'fixture release row',
+                     'owner': 'Nikita',
+                     'expires': '2027-03-04'}]
+        self.register_path.write_text(json.dumps(
+            {'version': 1, 'exceptions': rows}),
+            encoding='utf-8')
+        import importlib.util
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        spec = importlib.util.spec_from_file_location(
+            'render_chunks', tools / 'render_chunks.py')
+        rc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rc)
+        outcomes = [{
+            'gate': 'final_gates',
+            'check_id': 'final_gates:final', 'section': '',
+            'outcome': 'PASS', 'file_sha256': self.film_sha,
+            'spec_sha256': E._in_force_spec_sha256()}]
+        if release is not None:
+            entry = {'gate': 'check_render',
+                     'check_id': 'D:T1_01:highlight',
+                     'section': 'D',
+                     'outcome': 'released_by_ruling',
+                     'original_outcome': 'FAIL',
+                     'detail': 'highlight proof T1_01: band '
+                               'measurement incomplete',
+                     'release': release}
+            if entry_extra:
+                entry.update(entry_extra)
+            outcomes.append(entry)
+        rr_path = self.base / 'run-record.json'
+        if rr_path.exists():
+            rr_path.unlink()
+        rc.record_gate_outcomes(rr_path, outcomes)
+        run_raw = rr_path.read_bytes()
+        (self.base / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {
+                            'file': 'full.mp4',
+                            'sha256': self.film_sha},
+                        'run_record': {
+                            'artifact': 'run-record.json',
+                            'sha256': hashlib.sha256(
+                                run_raw).hexdigest()}}),
+            encoding='utf-8')
+        return {'artifact': 'full-render-record.json',
+                'sha256': hashlib.sha256(
+                    (self.base
+                     / 'full-render-record.json').read_bytes()
+                ).hexdigest(),
+                'date': '2026-12-04',
+                'sealed_on': '2026-12-04T10:00:00+00:00',
+                'recorded_by': 'test'}
+
+    def _errors(self, **kw):
+        entry = self._build(**kw)
+        return E._final_gates_binding_errors(
+            entry, self.base, record_path=self.record_path)
+
+    def test_valid_release_seals_clean(self):
+        self.assertEqual(self._errors(release=self._release()),
+                         [])
+
+    def test_tampered_sign_off_blocks(self):
+        release = self._release()
+        release['sign_off'] = {
+            'owner': 'ABSTAIN',
+            'voices': {'Xingchi': 'ACCEPT', 'Duck': 'ACCEPT'}}
+        errors = self._errors(release=release)
+        self.assertTrue(any('sign-off' in e for e in errors),
+                        errors)
+
+    def test_removed_register_row_blocks(self):
+        errors = self._errors(release=self._release(), rows=[])
+        self.assertTrue(any('does not stand' in e
+                            for e in errors), errors)
+
+    def test_release_naming_another_check_blocks(self):
+        release = self._release(check_id='D:T1_02:highlight')
+        errors = self._errors(release=release)
+        self.assertTrue(any('different check' in e
+                            for e in errors), errors)
+
+    def test_controlled_release_without_ticket_blocks(self):
+        release = self._release(checker_defect_ticket=None)
+        errors = self._errors(release=release)
+        self.assertTrue(any('checker-defect ticket' in e
+                            for e in errors), errors)
+
+    def test_missing_evidence_file_blocks(self):
+        errors = self._errors(release=self._release())
+        self.assertEqual(errors, [])
+        (self.base / 'evidence.png').unlink()
+        errors = self._errors(release=self._release())
+        self.assertTrue(any('not present in the packet by '
+                            'hash' in e for e in errors), errors)
+
+    def test_hidden_original_fail_blocks(self):
+        errors = self._errors(
+            release=self._release(),
+            entry_extra={'original_outcome': 'PASS'})
+        self.assertTrue(any('original FAIL' in e
+                            for e in errors), errors)
+
+    def test_open_ticket_from_another_episode_blocks(self):
+        self.assertEqual(self._errors(release=self._release()),
+                         [])
+        other = self._ticket_bytes(
+            tid='E98-CD1',
+            episode_record='docs/ledger/task/e98-other/'
+                           'episode-state.json')
+        (self.ticket_dir / 'E98-CD1.json').write_bytes(other)
+        errors = self._errors(release=self._release())
+        self.assertTrue(any('still open' in e for e in errors),
+                        errors)
+
+    def test_fixed_ticket_from_another_episode_passes(self):
+        fixed = self._ticket_bytes(
+            tid='E98-CD1',
+            episode_record='docs/ledger/task/e98-other/'
+                           'episode-state.json',
+            status='fixed')
+        (self.ticket_dir / 'E98-CD1.json').write_bytes(fixed)
+        self.assertEqual(self._errors(release=self._release()),
+                         [])
+
+    def test_hash_gate_is_unreleasable_in_the_module(self):
+        adj = E._adjudication()
+        release = self._release(gate='final_gates',
+                                check_id='final_gates:final')
+        problems = adj.validate_release(
+            release, film_sha256=self.film_sha,
+            require_bindings=True)
+        self.assertTrue(any('can never be released' in p
+                            for p in problems), problems)
+
+
 if __name__ == '__main__':
     unittest.main()

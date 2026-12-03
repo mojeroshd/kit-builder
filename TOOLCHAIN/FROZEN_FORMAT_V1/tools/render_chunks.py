@@ -253,7 +253,17 @@ OUTCOME_VOCABULARY = ("PASS", "FAIL", "ADJUDICATED",
                       # never a PASS, never blocking the
                       # mechanics invocation, and never
                       # sealable (the seal requires PASS).
-                      "NOT_RUN")
+                      "NOT_RUN",
+                      # v2.12 item 6 (remainder): the
+                      # named-FAIL adjudication outcome,
+                      # spelled as the synthesis names it.
+                      # Only adjudicate_run_record.py may
+                      # write it (normalize_outcome
+                      # uppercases checker strings, so a
+                      # checker can never mint it); the
+                      # seal validates the bound release
+                      # field by field.
+                      "released_by_ruling")
 BLOCKING_OUTCOMES = {"FAIL", "BLOCKED", "ERROR", "INCOMPLETE"}
 _OUTCOME_ALIASES = {"OK": "PASS", "PASSED": "PASS", "FAILED": "FAIL",
                     "NA": "NOT_APPLICABLE", "N/A": "NOT_APPLICABLE",

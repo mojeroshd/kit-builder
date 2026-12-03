@@ -562,6 +562,213 @@ exit 0
                "without the band-paint anchor",
                r.returncode != 0, f"rc={r.returncode}")
 
+        # ---------- adjudication path (apply tool) ----------
+        import seal_key
+        adj_dir = td / "adjudication"
+        key_file = adj_dir / "throwaway-key.txt"
+        key_file.parent.mkdir(parents=True)
+        key_file.write_text("v212-item6r-fixture-key\n")
+        adj_env = {**os.environ,
+                   "TAL_SEAL_HMAC_KEY_FILE": str(key_file)}
+        os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(key_file)
+        checker_sha = rc.sha256_file(TOOLS / "check_render.py")
+        film_bytes = b"film-bytes-for-adjudication"
+        film_sha = hashlib.sha256(film_bytes).hexdigest()
+        ev_bytes = b"evidence-frame-bytes"
+        ev_sha = hashlib.sha256(ev_bytes).hexdigest()
+        reg_bytes = b'{"case": "oracle-cross-shot"}'
+        reg_sha = hashlib.sha256(reg_bytes).hexdigest()
+
+        def make_adj_case(name, adj_mutate=None,
+                          record_mutate=None):
+            root = adj_dir / name
+            packet = (root / "docs" / "ledger" / "task"
+                      / "e99-test")
+            packet.mkdir(parents=True)
+            (packet / "full.mp4").write_bytes(film_bytes)
+            (packet / "evidence.png").write_bytes(ev_bytes)
+            (packet / "regression.json").write_bytes(reg_bytes)
+            (packet / "episode-state.json").write_text("{}")
+            run_record = {"gate_outcomes": [
+                {"gate": "final_gates",
+                 "check_id": "final_gates:final",
+                 "outcome": "PASS", "file_sha256": film_sha,
+                 "spec_sha256": "s" * 64},
+                {"gate": "check_render",
+                 "check_id": "D:T1_01:highlight",
+                 "outcome": "FAIL",
+                 "detail": "highlight proof T1_01: band "
+                           "measurement incomplete"},
+                {"gate": "check_render",
+                 "check_id": "D:T1_02:highlight",
+                 "outcome": "FAIL",
+                 "detail": "highlight proof T1_02: band "
+                           "not visible"}],
+                "phases": []}
+            if record_mutate:
+                record_mutate(run_record)
+            rr_path = packet / "run-record.json"
+            rc._write_run_record(rr_path, run_record)
+            register = {"comment": "fixture", "version": 1,
+                        "exceptions": []}
+            reg_path = root / "docs" / "exceptions-register.json"
+            reg_path.write_text(json.dumps(
+                register, separators=(",", ":"),
+                sort_keys=True))
+            sr_path = root / "docs" / "STAGE_RULES.md"
+            sr_path.write_text(
+                "## Exceptions register\n\n"
+                "| ID | Rule | Path | Reason | Owner | Expires |\n"
+                "|----|------|------|--------|-------|---------|\n")
+            release = {
+                "gate": "check_render",
+                "check_id": "D:T1_01:highlight",
+                "checker": {"tool": "check_render.py",
+                            "sha256": checker_sha},
+                "film_sha256": film_sha,
+                "shot_id": "T1_01",
+                "evidence": [{"artifact": "evidence.png",
+                              "sha256": ev_sha}],
+                "root_cause": "the oracle borrowed the "
+                              "next shot's first frame",
+                "regression_case": {
+                    "artifact": "regression.json",
+                    "sha256": reg_sha},
+                "seated_voices": ["Xingchi", "Duck"],
+                "sign_off": {"owner": "ACCEPT",
+                             "voices": {"Xingchi": "ACCEPT",
+                                        "Duck": "ACCEPT"}},
+                "recorded_on": "2026-12-03",
+                "expires": "2999-01-01"}
+            adj_doc = {"episode": "E99",
+                       "releases": [release]}
+            if adj_mutate:
+                adj_mutate(adj_doc)
+            adj_path = root / "adjudication.json"
+            adj_path.write_text(json.dumps(adj_doc))
+            return root, packet, rr_path, adj_path, reg_path, \
+                sr_path
+
+        def run_adj_tool(rr_path, adj_path, packet, reg_path,
+                         sr_path):
+            return sh([PY, "-B",
+                       str(TOOLS / "adjudicate_run_record.py"),
+                       "--run-record", str(rr_path),
+                       "--adjudication", str(adj_path),
+                       "--packet", str(packet),
+                       "--episode-record",
+                       str(packet / "episode-state.json"),
+                       "--register", str(reg_path),
+                       "--stage-rules", str(sr_path),
+                       "--ticket-dir",
+                       str(rr_path.parent.parent.parent
+                           / "checker-defects")],
+                      env=adj_env)
+
+        # Happy path: the release lands inside the signed
+        # record; the other FAIL (Y) is untouched; the
+        # register row and the checker-defect ticket land.
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("happy")
+        r = run_adj_tool(rr_path, adj_path, packet, reg_path,
+                         sr_path)
+        doc = json.loads(rr_path.read_text())
+        by_id = {(e["gate"], e["check_id"]): e
+                 for e in doc["gate_outcomes"]}
+        rel_entry = by_id[("check_render", "D:T1_01:highlight")]
+        other = by_id[("check_render", "D:T1_02:highlight")]
+        reg_doc = json.loads(reg_path.read_text())
+        ticket_path = (root / "docs" / "ledger"
+                       / "checker-defects" / "E99-CD1.json")
+        expect("adjudication lands: outcome released_by_"
+               "ruling, original FAIL preserved, Y untouched",
+               r.returncode == 0
+               and rel_entry["outcome"] == "released_by_ruling"
+               and rel_entry["original_outcome"] == "FAIL"
+               and rel_entry["release"]["register_id"]
+               == "E99-ADJ1"
+               and other["outcome"] == "FAIL",
+               f"rc={r.returncode} err={r.stderr[-300:]}")
+        expect("the re-signed record still verifies",
+               seal_key.verify_record(doc)[0])
+        expect("register row + STAGE_RULES row + ticket "
+               "landed (controlled metric)",
+               len(reg_doc["exceptions"]) == 1
+               and reg_doc["exceptions"][0]["id"] == "E99-ADJ1"
+               and reg_doc["exceptions"][0]["rule"]
+               == "check_render:D:T1_01:highlight"
+               and "E99-ADJ1" in sr_path.read_text()
+               and ticket_path.is_file()
+               and rel_entry["release"]
+               ["checker_defect_ticket"]["id"] == "E99-CD1")
+
+        def adj_refused(name, adj_mutate=None,
+                        record_mutate=None):
+            case = make_adj_case(name, adj_mutate,
+                                 record_mutate)
+            r = run_adj_tool(case[2], case[3], case[1],
+                             case[4], case[5])
+            return r.returncode != 0
+
+        expect("film hash mismatch is rejected",
+               adj_refused("badfilm", lambda a: a["releases"][0]
+                           .update(film_sha256="0" * 64)))
+        expect("an expired release is rejected",
+               adj_refused("expired", lambda a: a["releases"][0]
+                           .update(expires="2000-01-01")))
+        expect("an incomplete sign-off is rejected",
+               adj_refused("signoff", lambda a: a["releases"][0]
+                           ["sign_off"].update(
+                               voices={"Xingchi": "ACCEPT"})))
+        expect("a stale checker version is rejected",
+               adj_refused("checker", lambda a: a["releases"][0]
+                           ["checker"].update(
+                               sha256="0" * 64)))
+        expect("the final_gates hash gate can never be "
+               "released",
+               adj_refused("hashgate", lambda a: a.update(
+                   releases=[{**a["releases"][0],
+                              "gate": "final_gates",
+                              "check_id": "final_gates:final"}])))
+
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("tampered")
+        raw = json.loads(rr_path.read_text())
+        raw["gate_outcomes"][1]["detail"] = "rewritten"
+        rr_path.write_text(json.dumps(raw))
+        r = run_adj_tool(rr_path, adj_path, packet, reg_path,
+                         sr_path)
+        expect("a tampered (unsigned-content) run record "
+               "is refused", r.returncode != 0)
+
+        # A non-controlled metric releases WITHOUT a ticket.
+        def make_noncontrolled(a):
+            a["releases"][0].update(
+                check_id="C:T1_01:centre_content")
+
+        def record_noncontrolled(record):
+            record["gate_outcomes"][1]["check_id"] = \
+                "C:T1_01:centre_content"
+
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("noncontrolled",
+                                  make_noncontrolled,
+                                  record_noncontrolled)
+        r = run_adj_tool(rr_path, adj_path, packet, reg_path,
+                         sr_path)
+        doc = json.loads(rr_path.read_text())
+        rel_entry = [e for e in doc["gate_outcomes"]
+                     if e["check_id"] == "C:T1_01:centre_content"][0]
+        expect("a non-controlled release lands with no "
+               "checker-defect ticket",
+               r.returncode == 0
+               and rel_entry["release"]
+               ["checker_defect_ticket"] is None
+               and not (root / "docs" / "ledger"
+                        / "checker-defects").exists(),
+               f"rc={r.returncode} err={r.stderr[-300:]}")
+        del os.environ["TAL_SEAL_HMAC_KEY_FILE"]
+
     print(f"\n{len(fails)} failure(s)")
     for f in fails:
         print(" -", f)

@@ -1866,6 +1866,28 @@ def _seal_key():
     return _SEAL_KEY
 
 
+_ADJUDICATION = None
+
+
+def _adjudication():
+    """The shared adjudication module (v2.12 item 6
+    remainder): the release shape rules the apply tool
+    (adjudicate_run_record.py) and this seal both
+    validate through, loaded lazily through the
+    frozen-tools path pattern (as _seal_key) and cached,
+    so the two sides cannot drift."""
+    global _ADJUDICATION
+    if _ADJUDICATION is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'adjudication',
+            _frozen_tools_dir() / 'adjudication.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _ADJUDICATION = mod
+    return _ADJUDICATION
+
+
 _DELIVERABLE_SPEC = None
 
 
@@ -1911,7 +1933,16 @@ def _in_force_spec_sha256():
 # the recorder.
 _RUN_OUTCOME_VOCABULARY = (
     'PASS', 'FAIL', 'ADJUDICATED', 'NOT_APPLICABLE',
-    'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN')
+    'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN',
+    # v2.12 item 6 (remainder): the named-FAIL adjudication
+    # outcome — spelled exactly as the synthesis names it.
+    # A FAIL released by ruling keeps this outcome with
+    # its original FAIL preserved on the entry; it is NOT
+    # in _RUN_BLOCKING_OUTCOMES because the release itself
+    # is validated field by field in
+    # _released_outcome_errors — an unvalidated or broken
+    # release refuses there, never by vocabulary.
+    'released_by_ruling')
 _RUN_BLOCKING_OUTCOMES = frozenset({
     'FAIL', 'BLOCKED', 'ERROR', 'INCOMPLETE', 'NOT_RUN'})
 
@@ -3738,7 +3769,161 @@ def _markerless_governed(record, entry=None):
     return False
 
 
-def _final_gates_binding_errors(entry, base):
+def _released_outcome_errors(run_doc, base, want, entry,
+                               record_path):
+    """The named-FAIL adjudication validation (v2.12
+    item 6 remainder; شورا synthesis item 6).
+
+    A run-record entry whose outcome is
+    ``released_by_ruling`` is not a PASS and not a
+    blocking outcome — it is a claim, and every part of
+    the claim is verified here, at seal time, against
+    the live files:
+
+    * the original FAIL stays visible
+      (``original_outcome`` == 'FAIL'; the detail line is
+      the recorder's own and is never rewritten);
+    * the bound release object names THIS entry's check
+      (releasing X must not release Y) and validates
+      through the shared adjudication module against
+      the deliverable hash this record seals — checker
+      version binding, shot, root cause, complete
+      sign-off (every seated voice + the owner), and
+      the apply-time bindings (register id, and the
+      checker-defect ticket for a controlled metric);
+    * every bound evidence / regression file is present
+      in the packet BY HASH;
+    * the register row the release auto-entered stands
+      for this record, this stage and the entry's date
+      (_applicable_rows, the one authority);
+    * a bound checker-defect ticket resolves by hash to
+      the ticket it names;
+    * and no checker-defect ticket from ANOTHER episode
+      is still open — adjudicating a controlled check
+      owes its fix before the next episode seals
+      (synthesis item 6). This episode's own open ticket
+      does not block its own seal.
+    """
+    errors = []
+    adj = _adjudication()
+    P = "stage 'full_render'"
+    entry_date = _applicability_date(entry)
+    this_relpath = _record_relpath(record_path)
+    for e in run_doc.get('gate_outcomes', []):
+        if not isinstance(e, dict) \
+                or e.get('outcome') != adj.RELEASED_OUTCOME:
+            continue
+        name = str(e.get('gate')) + ':' + str(e.get('check_id'))
+        if e.get('original_outcome') != 'FAIL':
+            errors.append(
+                P + ': the released entry ' + name
+                + ' does not preserve its original FAIL '
+                '(original_outcome) — a release that hides '
+                'the FAIL does not stand (v2.12 item 6)')
+            continue
+        release = e.get('release')
+        if not isinstance(release, dict):
+            errors.append(
+                P + ': the released entry ' + name
+                + ' carries no release object — an outcome '
+                'of released_by_ruling without the bound '
+                'ruling is not a release (v2.12 item 6)')
+            continue
+        if release.get('gate') != e.get('gate') \
+                or release.get('check_id') != e.get('check_id'):
+            errors.append(
+                P + ': the release bound into entry ' + name
+                + ' names a different check ('
+                + str(release.get('gate')) + ':'
+                + str(release.get('check_id'))
+                + ') — releasing X must not release Y '
+                '(v2.12 item 6)')
+            continue
+        for problem in adj.validate_release(
+                release, film_sha256=want,
+                require_bindings=True):
+            errors.append(P + ': released entry ' + name
+                          + ': ' + problem
+                          + ' (v2.12 item 6)')
+        bindings = []
+        if isinstance(release.get('evidence'), list):
+            bindings.extend(release['evidence'])
+        if isinstance(release.get('regression_case'), dict):
+            bindings.append(release['regression_case'])
+        for b in bindings:
+            sha = b.get('sha256') if isinstance(b, dict) \
+                else None
+            if isinstance(sha, str) \
+                    and _find_packet_file_by_hash(base, sha) \
+                    is None:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' binds a file (sha256 ' + sha[:12]
+                    + '…) that is not present in the '
+                    'packet by hash (v2.12 item 6)')
+        rid = release.get('register_id')
+        if isinstance(rid, str) and rid:
+            _row, problems, reg_errors = _applicable_rows(
+                rid, name, record_path, 'full_render',
+                entry_date)
+            for problem in reg_errors:
+                errors.append(P + ': ' + problem)
+            if problems:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' — its exceptions-register row '
+                    + rid + ' does not stand for this '
+                    'record (' + ', '.join(problems)
+                    + ') (v2.12 item 6)')
+        ticket = release.get('checker_defect_ticket')
+        if isinstance(ticket, dict):
+            root = _register_path().resolve().parents[1]
+            tdoc = None
+            try:
+                raw = (root / str(
+                    ticket.get('artifact', ''))).read_bytes()
+                if _digest(raw) == ticket.get('sha256'):
+                    tdoc = json.loads(raw)
+            except (OSError, ValueError):
+                tdoc = None
+            if not isinstance(tdoc, dict) \
+                    or tdoc.get('id') != ticket.get('id') \
+                    or tdoc.get('check') != name:
+                errors.append(
+                    P + ': released entry ' + name
+                    + ' — its checker-defect ticket binding '
+                    'does not resolve to the ticket it '
+                    'names (v2.12 item 6)')
+    ticket_dir = (_register_path().resolve().parent
+                  / 'ledger' / 'checker-defects')
+    if ticket_dir.is_dir():
+        for tpath in sorted(ticket_dir.glob('*.json')):
+            try:
+                tdoc = json.loads(tpath.read_bytes())
+            except (OSError, ValueError):
+                errors.append(
+                    P + ': the checker-defect ticket '
+                    + tpath.name + ' is unreadable — an '
+                    'unverifiable ticket cannot prove its '
+                    'fix landed (v2.12 item 6)')
+                continue
+            if isinstance(tdoc, dict) \
+                    and tdoc.get('status') == 'open' \
+                    and tdoc.get('episode_record') \
+                    != this_relpath:
+                errors.append(
+                    P + ': checker-defect ticket '
+                    + str(tdoc.get('id')) + ' ('
+                    + str(tdoc.get('check'))
+                    + ', opened for '
+                    + str(tdoc.get('episode_record'))
+                    + ') is still open — its fix must land '
+                    'before the next episode seals '
+                    '(v2.12 item 6)')
+    return errors
+
+
+def _final_gates_binding_errors(entry, base, record_path=None):
     """The final_gates verdict binding for full_render
     entries (Batch 15, item A; Batch 16, Class S:
     verify-a A3, verify-c C10, verify-d D1).
@@ -4004,7 +4189,13 @@ def _final_gates_binding_errors(entry, base):
                     'preflight cannot underlie a sealed '
                     'render (v2.11 Batch 17, B17-1; Hark '
                     'seed r3v)']
-    return []
+    # v2.12 item 6 (remainder): entries released by
+    # ruling are validated last, once the record they
+    # travel with is itself proven — each release is
+    # checked field by field against the packet, the
+    # register and the ticket ledger.
+    return _released_outcome_errors(run_doc, base, want,
+                                      entry, record_path)
 
 
 def stage_rule_errors(record, stage, entry=None, base=None,
@@ -4144,7 +4335,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # as full_render (and so cannot be made visible:
         # set-visibility verifies this same entry).
         errors.extend(_final_gates_binding_errors(
-            entry, base))
+            entry, base, record_path=record_path))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,
