@@ -2655,6 +2655,12 @@ def main() -> int:
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
+    ap.add_argument("--carry-only", action="store_true",
+                    help="join mode: render NOTHING — every planned "
+                    "chunk must already exist and carry on evidence "
+                    "verified against the current inputs; any chunk "
+                    "that cannot be carried refuses the invocation "
+                    "(v2.12 item 3; the Actions join's contract)")
     ap.add_argument("--clean-compare", action="store_true",
                     help="W2 pre-publish comparison: when due "
                     "on its trimmed schedule, run one clean "
@@ -2670,6 +2676,9 @@ def main() -> int:
                     "comparison even when the schedule says "
                     "not due (operator override, recorded)")
     args = ap.parse_args()
+    if args.carry_only and args.chunk:
+        ap.error("--carry-only cannot be combined with --chunk: "
+                 "a chunk job renders; --carry-only renders nothing")
 
     project = Path(args.project).expanduser().resolve()
     out = Path(args.out).expanduser().resolve()
@@ -2994,6 +3003,26 @@ def main() -> int:
             return None
         return loaded[0]
 
+    def carry_refusal(item, dest):
+        """Why the chunk at `dest` cannot be carried, or None
+        when it can — carry_ok's exact checks, with the
+        evidence loader's refusal text preserved so a refusal
+        names its reason instead of failing silently."""
+        if item.get("input_hash") is None:
+            return "no current input hash was computed for this chunk"
+        if not Path(dest).is_file():
+            return f"chunk file is missing: {dest}"
+        loaded, refusal = load_chunk_evidence(dest, item,
+                                              spec=args.spec)
+        if refusal is not None:
+            return refusal
+        if loaded[0].get("input_hash") != item["input_hash"]:
+            return ("the chunk evidence binds input hash "
+                    f"{loaded[0].get('input_hash')}, the current "
+                    f"inputs hash to {item['input_hash']} — the "
+                    "inputs changed after the chunk was rendered")
+        return None
+
     def render_one(item, serve_url):
         name = chunk_name(item["segment"], item["start"], item["end"])
         dest = chunk_dest(item)
@@ -3013,6 +3042,16 @@ def main() -> int:
                     "segment": item["segment"],
                     "start": item["start"], "end": item["end"],
                     "frames": item["frames"], "carried": True}
+        if args.carry_only:
+            # v2.12 item 3: --carry-only renders nothing. The
+            # pre-flight in the join path already refused this
+            # invocation when any chunk could not be carried;
+            # this guard is defence in depth — if the world
+            # changed between the pre-flight and here, fail
+            # closed rather than fall through to a render.
+            raise SystemExit(
+                f"--carry-only: chunk {name} cannot be carried "
+                f"({carry_refusal(item, dest)}) — refusing to render")
         # Freshness (audit round 2, item 9): a reused out dir must
         # never let a previous run's file pass this run's probe.
         stale = clear_stale(dest)
@@ -3100,6 +3139,37 @@ def main() -> int:
     # enumeration the evidence was verified against
     # (Batch 15, H1).
     record_build_graph(record_path, categories)
+    if args.carry_only:
+        # v2.12 item 3: --carry-only is the Actions join's
+        # contract — assemble ONLY from chunks the matrix jobs
+        # already rendered, each carried on evidence verified
+        # against the CURRENT inputs (carry_ok's full
+        # discipline). A chunk that cannot be carried refuses
+        # the whole invocation here, BEFORE the bundle or any
+        # render: a join must never silently re-render a chunk
+        # on the join runner — that fall-through is what made
+        # the removed --join-only's breakage invisible (the
+        # flag is gone, but a default-mode join still renders
+        # any chunk whose carry fails, defeating the matrix
+        # and the per-job time cap). This flag is the deleted
+        # exemption's opposite: it removes the render
+        # fallback, never a gate — the §H trio binding above
+        # and every gate below run unchanged.
+        refusals = []
+        for it in plan:
+            why = carry_refusal(it, chunk_dest(it))
+            if why is not None:
+                nm = chunk_name(it["segment"], it["start"], it["end"])
+                refusals.append(f"{nm}: {why}")
+        if not plan:
+            refusals.append("the plan contains no chunks")
+        if refusals:
+            raise SystemExit(
+                "--carry-only: refusing to render; "
+                f"{len(refusals)} chunk(s) cannot be carried on "
+                "verified evidence:\n  " + "\n  ".join(refusals))
+        print(f"--carry-only: all {len(plan)} planned chunks "
+              "carry on verified evidence — rendering nothing")
     # Lazy bundle (W2): the bundle runs only when at
     # least one chunk actually renders; a fully carried
     # invocation bundles nothing.

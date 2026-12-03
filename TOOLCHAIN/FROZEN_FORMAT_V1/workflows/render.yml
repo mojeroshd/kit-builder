@@ -29,9 +29,12 @@
 # SHAPE: plan (chunk matrix from the package's data.json) ->
 # render (one matrix job per frame-range chunk, each rendering via
 # tools/render_chunks.py --chunk against its own bundle) ->
-# join (stream-copy join, frame-count verification, check_render /
-# final_gates, finished segments + merged run record as artifacts,
-# timings in the run summary).
+# join (--carry-only: assembles ONLY the matrix jobs' chunks, each
+# carried on evidence verified against the current inputs, and
+# renders nothing itself; check_render / final_gates; finished
+# segments + the signed run record as artifacts — the record is
+# never rewritten by the workflow, timings ride a sidecar that
+# references the record's SHA-256, plus the run summary).
 
 name: render
 
@@ -67,6 +70,9 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,6 +110,9 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Install ffmpeg
         run: |
           sudo apt-get update -qq
@@ -204,7 +213,7 @@ jobs:
         run: npm ci --no-audit --no-fund
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install gate dependencies
         run: pip install --quiet numpy pillow
       - name: Download all chunks
@@ -212,6 +221,47 @@ jobs:
         with:
           pattern: chunk-*
           path: artifacts
+      - name: Negative probe — a carry-only join over zero chunks must refuse
+        # v2.12 item 3: the join's contract, proven on every
+        # run BEFORE the real join: the same invocation over
+        # an EMPTY chunks dir must fail loudly, name the
+        # carry failure and produce no segment. If this probe
+        # ever exits 0, a join could silently render — the
+        # run stops here. (Assembly-only args — plan-frames,
+        # audio-master — are omitted: the carry refusal is a
+        # mechanics property and must not depend on them.)
+        env:
+          CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+          SEGMENTS: ${{ inputs.segments }}
+        run: |
+          GATEARGS=""
+          [ -f inputs/gates/preflight-record.json ] && GATEARGS="--preflight-record inputs/gates/preflight-record.json"
+          [ -f inputs/gates/samples-record.json ] && GATEARGS="$GATEARGS --samples-record inputs/gates/samples-record.json"
+          [ -f inputs/gates/shotlist.json ] && GATEARGS="$GATEARGS --shotlist inputs/gates/shotlist.json --manifest inputs/gates/manifest.json"
+          SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
+          mkdir -p probe-out/chunks
+          set +e
+          python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
+            --project inputs/project --out probe-out $SEGARG \
+            --chunk-frames "$CHUNK_FRAMES" --carry-only \
+            --record probe-out/run-record.json $GATEARGS \
+            > probe.log 2>&1
+          rc=$?
+          set -e
+          cat probe.log
+          if [ "$rc" -eq 0 ]; then
+            echo "::error::negative probe FAILED: carry-only join over zero chunks exited 0"
+            exit 1
+          fi
+          if ! grep -q "cannot be carried" probe.log; then
+            echo "::error::negative probe FAILED: the refusal did not name the carry failure"
+            exit 1
+          fi
+          if ls probe-out/*.mp4 >/dev/null 2>&1; then
+            echo "::error::negative probe FAILED: a segment was produced from zero chunks"
+            exit 1
+          fi
+          echo "negative probe OK: zero-chunk carry-only join refused (exit $rc), no segment produced"
       - name: Join, verify and gate
         env:
           CHUNK_FRAMES: ${{ inputs.chunk_frames }}
@@ -233,23 +283,58 @@ jobs:
           SEGARG=""; [ -n "$SEGMENTS" ] && SEGARG="--segments $SEGMENTS"
           python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py \
             --project inputs/project --out out $SEGARG \
-            --chunk-frames "$CHUNK_FRAMES" --join-only \
+            --chunk-frames "$CHUNK_FRAMES" --carry-only \
             --record out/run-record.json $GATEARGS
-      - name: Merge timings into the run record and summary
+      - name: Verify the join rendered nothing
+        # v2.12 item 3: the run record is the proof — every
+        # render phase must be a carry (carried, 0 seconds).
+        # One chunk rendered on the join runner fails the
+        # run here, however the join itself went.
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          rec = json.load(open("out/run-record.json"))
+          renders = [p for p in rec.get("phases", [])
+                     if str(p.get("name", "")).startswith("render:")]
+          if not renders:
+              print("no render phases in the run record — nothing was proven")
+              sys.exit(1)
+          bad = [p for p in renders
+                 if not p.get("carried") or p.get("seconds") != 0.0]
+          if bad:
+              print(f"the join rendered {len(bad)} chunk(s) itself: {bad}")
+              sys.exit(1)
+          print(f"join rendered zero chunks: all {len(renders)} render "
+                "phases are carries at 0 seconds")
+          EOF
+      - name: Merge timings into the sidecar and summary
+        # v2.12 item 3: the run record is HMAC-signed by the
+        # driver over canonical bytes — the old step rewrote
+        # out/run-record.json with a plain json.dump, silently
+        # destroying the signature. Timings now land in a
+        # SIDECAR referencing the record by its SHA-256; the
+        # record's bytes are never touched by this step.
         if: always()
         run: |
           python3 - <<'EOF'
-          import glob, json, os
+          import glob, hashlib, json, os
           phases = []
           for f in sorted(glob.glob("out/timing-*.json")):
               phases += json.load(open(f)).get("phases", [])
           rec_path = "out/run-record.json"
-          rec = json.load(open(rec_path)) if os.path.exists(rec_path) else {"phases": []}
-          rec["phases"] = phases + rec.get("phases", [])
-          json.dump(rec, open(rec_path, "w"), indent=1)
-          lines = ["## Render timings", "", "| phase | seconds |", "|---|---:|"]
+          rec_sha = None
+          if os.path.exists(rec_path):
+              rec_sha = hashlib.sha256(open(rec_path, "rb").read()).hexdigest()
+              phases += json.load(open(rec_path)).get("phases", [])
+          sidecar = {"run_record_sha256": rec_sha, "phases": phases}
+          with open("out/run-record.timings.json", "w") as fh:
+              json.dump(sidecar, fh, indent=1)
+              fh.write("\n")
+          lines = ["## Render timings", "",
+                   f"run record sha256: {rec_sha}", "",
+                   "| phase | seconds |", "|---|---:|"]
           total = 0.0
-          for p in rec["phases"]:
+          for p in phases:
               lines.append(f"| {p['name']} | {p['seconds']} |")
               total += p.get("seconds", 0)
           lines.append(f"| **sum of phases** | **{round(total, 1)}** |")
@@ -302,6 +387,7 @@ jobs:
             !out/final.mp4
             out/segments.json
             out/run-record.json
+            out/run-record.timings.json
             out/timings.md
           retention-days: 7
       - name: Upload final film

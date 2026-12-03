@@ -63,6 +63,22 @@ These tests pin the fail-closed behaviour of both:
   driver join, preflight record altered
     after its self-hash (determinism
     BLOCKED)                             -> exit 1, segments preserved
+  driver, --carry-only with a verified
+    chunk (logging fake remotion)        -> exit 0, segment
+    assembled, zero bundle/render lines in the renderer log
+    (v2.12 item 3: the Actions join's contract — the join
+    assembles only what the matrix jobs rendered)
+  driver, --carry-only over zero chunks  -> exit 1, the refusal
+    names the chunk, no segment, no render (the join must
+    fail loudly on zero chunks, never silently render)
+  driver, default mode over the same
+    empty out dir (control)              -> exit 0, renders the
+    chunk itself — the fall-through --carry-only removes
+  driver, --carry-only with a tampered
+    chunk (bytes changed after its
+    evidence was written)                -> exit 1, no segment
+  driver, --carry-only + --chunk         -> exit != 0, cannot
+    be combined
 
 Fixtures are generated in a temp dir (a fake `remotion` shell
 script stands in for the CLI; ffmpeg makes the tiny real mp4s).
@@ -400,6 +416,153 @@ def main() -> int:
                r.returncode != 0 and "Traceback" not in (r.stdout + r.stderr)
                and "failing closed" in (r.stdout + r.stderr)
                and not (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr)
+
+        # ---- driver: --carry-only (v2.12 item 3) ----------------------
+        # The Actions join's contract: assemble only from
+        # chunks that carry on verified evidence, and render
+        # NOTHING. The logging fake remotion records every
+        # invocation, so "zero renders" is proven by the log,
+        # not by trusting the driver's word. Chunk and join
+        # runs share one env: under Q4 the renderer env is an
+        # input, and a join under a different env cannot
+        # carry the chunk the fixture produced.
+        LOGGING_REMOTION = """#!/bin/sh
+echo "$1" >> "$TAL_RENDER_FAKE_LOG"
+if [ "$1" = "bundle" ]; then
+  prev=""; out=""
+  for a in "$@"; do [ "$prev" = "--out-dir" ] && out="$a"; prev="$a"; done
+  mkdir -p "$out"
+  exit 0
+fi
+if [ "$1" = "render" ]; then
+  cp "$TAL_RENDER_FAKE_FRESH_MP4" "$4"
+  exit 0
+fi
+exit 0
+"""
+
+        def carry_project(name):
+            project = make_project(td / name, frames=10)
+            stub = project / "node_modules" / ".bin" / "remotion"
+            stub.write_text(LOGGING_REMOTION)
+            stub.chmod(0o755)
+            return project
+
+        def carry_env(log):
+            return {**os.environ,
+                    "TAL_RENDER_FAKE_FRESH_MP4": str(fresh),
+                    "TAL_RENDER_FAKE_LOG": str(log)}
+
+        def renders_in(log):
+            if not log.exists():
+                return []
+            return [ln for ln in log.read_text().splitlines()
+                    if ln in ("bundle", "render")]
+
+        # positive: a verified chunk carries; the join
+        # assembles the segment and renders nothing.
+        co_log = td / "carry.log"
+        co_project = carry_project("carry")
+        co_out = td / "out-carry"
+        (co_out / "chunks").mkdir(parents=True)
+        co_chunk = co_out / "chunks" / "SegA-000000-000009.mp4"
+        r = run([str(DRIVER), "--project", str(co_project),
+                 "--out", str(co_out), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(co_chunk)], env=carry_env(co_log))
+        expect("carry-only fixture: the chunk job renders once",
+               r.returncode == 0 and co_chunk.exists()
+               and renders_in(co_log) == ["bundle", "render"],
+               r.stdout + r.stderr
+               + f" log={renders_in(co_log)}")
+        co_log.write_text("")
+        co_record = co_out / "run-record.json"
+        r = run([str(DRIVER), "--project", str(co_project),
+                 "--out", str(co_out), "--carry-only",
+                 "--record", str(co_record)], env=carry_env(co_log))
+        co_phases = []
+        if co_record.exists():
+            co_phases = json.loads(
+                co_record.read_text()).get("phases", [])
+        co_renders = [p for p in co_phases
+                      if str(p.get("name", "")).startswith("render:")]
+        expect("carry-only join assembles from the carried chunk "
+               "and renders nothing",
+               r.returncode == 0 and (co_out / "SegA.mp4").exists()
+               and renders_in(co_log) == []
+               and co_renders
+               and all(p.get("carried") and p.get("seconds") == 0.0
+                       for p in co_renders),
+               r.stdout + r.stderr
+               + f" log={renders_in(co_log)} phases={co_renders}")
+
+        # negative: zero chunks — the join must refuse loudly,
+        # name the chunk and produce no segment, even though
+        # a working renderer is right there.
+        zc_log = td / "zero.log"
+        zc_project = carry_project("zero")
+        zc_out = td / "out-zero"
+        (zc_out / "chunks").mkdir(parents=True)
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(zc_out), "--carry-only"],
+                env=carry_env(zc_log))
+        expect("carry-only join over zero chunks refuses loudly "
+               "and produces no segment",
+               r.returncode != 0
+               and "cannot be carried" in (r.stdout + r.stderr)
+               and "SegA-000000-000009" in (r.stdout + r.stderr)
+               and not (zc_out / "SegA.mp4").exists()
+               and renders_in(zc_log) == [],
+               r.stdout + r.stderr)
+
+        # control: the SAME empty out dir in default mode
+        # renders the chunk itself — the flag is the
+        # difference. (This fall-through is the behaviour
+        # --carry-only exists to remove from the join.)
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(zc_out)], env=carry_env(zc_log))
+        expect("control: default mode renders the missing chunk "
+               "itself (the fall-through carry-only removes)",
+               r.returncode == 0 and (zc_out / "SegA.mp4").exists()
+               and "render" in renders_in(zc_log),
+               r.stdout + r.stderr)
+
+        # negative: a chunk whose bytes changed after its
+        # evidence was written cannot be carried.
+        tc_log = td / "tamper.log"
+        tc_project = carry_project("tamper")
+        tc_out = td / "out-tamper"
+        (tc_out / "chunks").mkdir(parents=True)
+        tc_chunk = tc_out / "chunks" / "SegA-000000-000009.mp4"
+        r = run([str(DRIVER), "--project", str(tc_project),
+                 "--out", str(tc_out), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(tc_chunk)], env=carry_env(tc_log))
+        if r.returncode != 0:
+            raise RuntimeError("tamper fixture chunk failed: "
+                               + r.stdout + r.stderr)
+        with open(tc_chunk, "ab") as fh:
+            fh.write(b"tampered")
+        tc_log.write_text("")
+        r = run([str(DRIVER), "--project", str(tc_project),
+                 "--out", str(tc_out), "--carry-only"],
+                env=carry_env(tc_log))
+        expect("carry-only refuses a chunk whose bytes no longer "
+               "match its evidence",
+               r.returncode != 0
+               and "cannot be carried" in (r.stdout + r.stderr)
+               and not (tc_out / "SegA.mp4").exists()
+               and renders_in(tc_log) == [],
+               r.stdout + r.stderr)
+
+        # the combination is refused at argument time: a chunk
+        # job renders; --carry-only renders nothing.
+        r = run([str(DRIVER), "--project", str(zc_project),
+                 "--out", str(zc_out), "--chunk", "SegA:0-9",
+                 "--chunk-out", str(zc_out / "x.mp4"),
+                 "--carry-only"], env=carry_env(zc_log))
+        expect("--carry-only refuses combination with --chunk",
+               r.returncode != 0
+               and "cannot be combined" in (r.stdout + r.stderr),
                r.stdout + r.stderr)
 
         # ---- packager: preflight full hash set (R4-B / R5-#26) --------

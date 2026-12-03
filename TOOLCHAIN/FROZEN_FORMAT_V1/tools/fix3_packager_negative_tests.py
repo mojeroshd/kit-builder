@@ -131,6 +131,35 @@ def main():
           '[ -f inputs/gates/preflight-record.json ] && '
           'GATEARGS="--preflight-record' in wf_a)
 
+    # v2.12 item 3: the two proven Actions defects as standing
+    # checks. (1) The join called the removed --join-only; it
+    # now runs --carry-only, and the workflow proves the
+    # zero-chunk refusal on every run before joining.
+    # (2) The plan and render jobs set up no Python, so they
+    # ran the runner's default 3.12 while the toolchain
+    # requires 3.13 in EVERY job. And the timings merge used
+    # to rewrite the HMAC-signed run record with a plain
+    # json.dump — timings now ride a sidecar referencing the
+    # record's SHA-256; the record is never rewritten here.
+    check("render.yml carries no --join-only anywhere",
+          "--join-only" not in wf_a)
+    check("render.yml join runs --carry-only",
+          "--carry-only" in wf_a)
+    check("render.yml pins Python 3.13 in all three jobs",
+          wf_a.count('python-version: "3.13"') == 3,
+          f"count={wf_a.count('python-version: ')}")
+    check("render.yml proves the zero-chunk refusal before "
+          "the join (negative probe step)",
+          "Negative probe" in wf_a
+          and "cannot be carried" in wf_a)
+    check("render.yml verifies the join rendered nothing",
+          "Verify the join rendered nothing" in wf_a)
+    check("render.yml timings write the sidecar referencing "
+          "the record hash, never the record itself",
+          "run-record.timings.json" in wf_a
+          and "run_record_sha256" in wf_a
+          and 'open(rec_path, "w")' not in wf_a)
+
     print()
     if FAILURES:
         print(f"{len(FAILURES)} FAILING: {FAILURES}")
