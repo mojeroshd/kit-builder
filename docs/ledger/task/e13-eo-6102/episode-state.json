@@ -21,9 +21,68 @@
       ],
       "date": "2026-12-02",
       "prev_digest": "3633755f21143a19fcb13762999c33eff7ee1745bb7a8688abdb90a99890e73f",
-      "recorded_by": "coordinator",
+      "recorded_by": "Agent (E13 Gate 1 comparison re-record: preserved competitor descriptions bound)",
       "sealed_on": "2026-12-02T23:41:06+00:00",
-      "sha256": "501a74818985aad8cebceeb957321e350a9fbfa5da9bdf4dfe4e0f32eb8f0ecc"
+      "sha256": "68ecce8a440c49be93549b5efda96224cc1e51ca8ece0a9a1279434bd54a9b76"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-03",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "445e469e57b48c543234132c6091a619ed5460ccbcc72d6c339fd90029797c8e"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "2bde47fd140b7fb02471011ca8f2ba2a3d804ffb2f8dafd1fdc7213679aa744e"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "6d511b1693ee72c78dc3258f95fba6e400daa5e77531e06fd6e46168375926ab"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "30df8acda3cf6e24627500c13d182bfdb790a660606f1b08dcb0e6b0b8900f6c"
+          }
+        },
+        "reviewer": "Independent X1 story-craft sheet (x1-review.md) built from two parallel pre-lock red-team rounds — Xingchi Sol (13 findings) and Duck Opus 5.5 (17 findings), both FIX-THEN-LOCK; adjudication against claim-ledger.csv in build/redteam-adjudication.md (one material error caught by both: the C45 return figure first drafted as a withdrawal); changed material re-reviewed by Duck (x1-recheck.md): five further precision fixes applied, nine must-fix verdicts PASS, overall LOCK, 2026-12-02"
+      },
+      "prev_digest": "3613b781fc56fa06387aa574f04f831523c8a85bc16cd4fc0fc8da98e0e6cdc5",
+      "recorded_by": "Agent (E13 text lock)",
+      "sealed_on": "2026-12-03T00:01:06+00:00",
+      "sha256": "dac39084d5be4b9dea38f06b3f71ab15042ea4c235c3c0618a0d5c519ce26b13"
     },
     "topic": {
       "artifact": "research-brief.md",
@@ -52,5 +111,5 @@
       "sha256": "fd20412688a8f8d5c6537fa167bdb844851858c69c758d10eca1487be43838ff"
     }
   },
-  "state_sha256": "08dc7e0d4534b477a8cf53dedbf8e3ae6fb887017c3250a8fdff0fb3e4c19c17"
+  "state_sha256": "99344b299713c69afffd81830f0bb8cbc0e9c584419802b9cb96dd3a19433e7d"
 }

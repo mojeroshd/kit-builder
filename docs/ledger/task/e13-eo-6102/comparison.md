@@ -100,3 +100,20 @@ field's sensationalism is framing, not invented facts.
    E13 is the machine used at full power.
 
 Comparison finished and recorded before any Text Lock (M3).
+
+## Preserved competitor material (bound 2026-12-02)
+
+Transcripts were attempted by agent retrieval for every compared
+video; none exposed a caption listing (page-level observation,
+2026-12-02), so the preserved material is each video's full
+public description and chapter map, retrieved from its watch page
+on 2026-12-02 and stored in `transcripts/`:
+
+- transcripts/c1-old-ledger-description.txt — SHA-256 below
+- transcripts/c2-declassified-past-description.txt — SHA-256 below
+- transcripts/c3-wealth-wars-description.txt — SHA-256 below
+- transcripts/c4-odds-and-origins-description.txt — SHA-256 below
+cf3a27aa54dd3fc08b12f541e236302db679823b17b0a483130c23b19f8fa5f8  transcripts/c1-old-ledger-description.txt
+3d9c10f9e8a47bbfe17bb53050b3a341a8dea0fcbe054934485a3002d595c0d0  transcripts/c2-declassified-past-description.txt
+14230dc15ad9953d5c9fcbcc6427ce9d28d5188d5dd5b20f7e7fce0825691de3  transcripts/c3-wealth-wars-description.txt
+cd641fd934ec88c9a0077ade39b26a56c0245c97105b7430c9fcd7a0179e7bcc  transcripts/c4-odds-and-origins-description.txt
