@@ -89,13 +89,23 @@ FOCAL = {
     # gold affect the public interest…") at page y ≈ 0.66–0.84.
     # The default page focal (0.50, 0.40) framed Ch. 47 under
     # S9b's "Could a president, in peacetime…" — an unrelated
-    # document as texture. The new focal (0.50, 0.96) with the
-    # S9b camera override below centres the cover window on
-    # Ch. 48 (window centre ≈ y 0.79; start ≈ [0.64, 0.94],
-    # final ≈ [0.66, 0.92]): the Ch. 48 heading, title and full
-    # preamble are the legible subject; Ch. 47 is out of frame
-    # except its approval line at the first frames' top edge.
-    "doc-res-preamble": {"x": 0.50, "y": 0.96},
+    # document as texture. The new focal with the S9b camera
+    # override below centres the cover window on Ch. 48: the
+    # Ch. 48 heading, title and full preamble are the legible
+    # subject; Ch. 47 is out of frame except its approval line
+    # at the first frames' top edge. GEOMETRY CORRECTION (fix
+    # round 1, 2026-12-03): the first-pass focal y 0.96 fails
+    # the geometry check (E7_29 class) — under the recorded
+    # camera it lands at (0.49, 1.07) at the opening scale
+    # 1.24, outside the frame, and still_preflight wrote no
+    # record. Standalone geometry_check.mjs runs put the
+    # passing boundary at the closing scale 1.38: y 0.90 lands
+    # at 1.05, 0.87 at 1.01, 0.863 at 1.00 — all FAIL; y 0.862
+    # PASSES the full 62-shot check and is the closest passing
+    # value to 0.96. Windows at 0.862: start ≈ [0.58, 0.88],
+    # final ≈ [0.60, 0.86] (centre ≈ 0.73) — Ch. 48
+    # (y ≈ 0.66–0.84) stays fully inside at both ends.
+    "doc-res-preamble": {"x": 0.50, "y": 0.862},
     # doc-thomas focal moved at the same fix round (finding
     # A2): 48 Stat. 51 carries §41 farm-credit loans at page
     # y ≈ 0.38–0.49, then Part 8, then the Title III heading
