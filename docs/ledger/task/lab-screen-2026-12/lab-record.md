@@ -199,3 +199,51 @@ after the samples and the film exist.
 > for the template's text envelope; the library question
 > (validator envelope vs layout fit) is explicitly deferred to
 > the close-out, NOT fixed here.
+
+## F-1 recovery — caption amendment executed (2026-12-03)
+
+- Caption landed: **"FIVE OF EVERY TWENTY-FIVE SQUARES"**,
+  33 chars (the retired caption measures 64 chars by the same
+  count; the design's "≤70" envelope and F-1's "60-character"
+  phrasing used a different count — the fit failure is
+  unaffected). Spoken line and the "5 OF 25" countText are
+  unchanged. Change is lab-packet text only (build/spec.py);
+  no library code touched. Commit d907c08 (pushed).
+- Shotlist rebuilt; **frozen validator PASS**, verbatim:
+  "10 shots, 37 cues covered exactly once, 9 unique assets,
+  all text within limits, all holds satisfy D6". Front project
+  re-prepped; segments unchanged (SegA 2079f / SegB 1753f /
+  SegC 1964f; 5,796 frames).
+- LAB_06 stills rendered (watcher hook lab-stills-watch armed
+  after a clean DEAD-state dry run — death branch reached,
+  43 ms): 30/30 stills, done marker present. Viewed: start —
+  5×5 grid of 25 squares, none highlighted, title present;
+  mid/final — the first row of 5 squares highlighted gold,
+  "5 OF 25" count held large and legible, the shortened
+  caption on one fully legible line at the bottom.
+- still_preflight.py on the full 10-shot list, clean tree
+  (full output: build/still-preflight-recovery-out.txt):
+  validator PASS · **layout PASS** (and layout PASS at
+  960×540) — the F-1 LimitError is gone · geometry PASS ·
+  word-sync PASS (vacuous, as before) · assembly PASS ·
+  window-gates PASS · asset-mix measured (text-page flat
+  backing 54.2% of runtime) · stills pack PASS — then
+  **PREFLIGHT FAIL at face-overlap, no record written**:
+  LAB_07's 4 violations, identical to the step 5–6 diagnostic
+  (the recorded design-probe finding), plus a NEW pair on
+  LAB_09, verbatim: "rule landmark-eye at frame 0 — an
+  occluder covers an eye" and "rule area at frame 0 — the
+  union of occluders covers >= 15% of the derived true box".
+  FINDING F-2 (LAB_09, WaterfallChart over photo-gold-escort):
+  the full face layer enumerates a face in the escort
+  photograph that the chart occludes at frame 0. Design §4.8
+  named only LAB_01/LAB_07 as face-carrying; the full layer
+  disagrees for LAB_09's photo backing. Recorded, not fixed —
+  adjudication belongs to the close-out, like LAB_07's.
+- Stills pack rebuilt over all 10 shots
+  (tools/build_stills_pack.py; manifest = the preflight's own
+  work-dir manifest): runtime/lab-screen/scenes/stills-pack/ —
+  10 shots, 4 sheets, 8 muted-probe questions; pack_sha256
+  97df08e48dd5b185f0ad3a4ab731141170917c2ccf3ad033917c566fc9985329
+  (the preflight's internal pack build is byte-identical —
+  same sha256). This supersedes the 9-shot pack of steps 5–6.
