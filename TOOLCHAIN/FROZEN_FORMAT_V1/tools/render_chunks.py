@@ -3892,6 +3892,25 @@ def main() -> int:
     if args.shotlist and args.manifest:
         checker = Path(args.check_render).expanduser() \
             if args.check_render else TOOLS / "check_render.py"
+        # HARDENING fix 9 (red-team construction 2b): the
+        # checker is the canonical check_render.py or the
+        # invocation refuses — a stub or alternate checker
+        # pointed to by --check-render could mint PASS
+        # entries the seal had no way to distinguish. The
+        # one exception is the test harnesses' explicit
+        # stub env (TAL_CHECK_RENDER_TEST_STUB=1, set only
+        # by the negative-test suites): even then the
+        # identity entry below binds the ACTUAL checker's
+        # hash, so a stub-produced record can never seal
+        # (the seal demands the canonical hash).
+        if checker.resolve() != (TOOLS / "check_render.py").resolve() \
+                and os.environ.get(
+                    "TAL_CHECK_RENDER_TEST_STUB") != "1":
+            raise SystemExit(
+                "--check-render must name the canonical "
+                "checker (" + str(TOOLS / "check_render.py")
+                + "); an alternate or stub checker is "
+                "refused (v2.12 item 6 hardening, fix 9)")
         outcomes_path = out / "check_render-outcomes.json"
         clear_stale(outcomes_path)
         t0 = time.perf_counter()
@@ -4036,6 +4055,25 @@ def main() -> int:
                   f"{len(blocking)} blocking "
                   f"(exit {r.returncode} superseded by the "
                   f"outcomes file where they disagree)")
+        # HARDENING fix 9: the run record binds the
+        # checker's identity — the canonical checker
+        # file's hash and the film hash it judged beside —
+        # as its own gate entry, so the seal can require
+        # that check_render ran, with THIS checker, on
+        # THIS film (construction 2: a record with no
+        # check_render entry, or stub-shaped PASS entries,
+        # sealed clean).
+        entries = list(entries or []) + [{
+            "gate": "check_render",
+            "check_id": "check_render:checker",
+            "section": "", "outcome": "PASS",
+            "checker_sha256": sha256_file(checker),
+            "film_sha256": sha256_file(out / "final.mp4")
+            if (out / "final.mp4").is_file() else None,
+            "detail": "checker identity bound by the "
+                      "driver: the canonical check_render.py "
+                      "and the film it judged (v2.12 item 6 "
+                      "hardening, fix 9)"}]
         report_outcomes(entries)
         record_gate_outcomes(record_path, entries)
         print(f"check_render: {secs}s, segments preserved at "

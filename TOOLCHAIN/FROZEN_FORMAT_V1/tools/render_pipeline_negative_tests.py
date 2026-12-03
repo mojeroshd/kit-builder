@@ -78,6 +78,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+# v2.12 hardening fix 9: this suite drives the driver
+# with stub checkers — the driver's test-stub env is
+# the only route past the canonical-checker refusal,
+# and stub-produced records still cannot seal.
+os.environ["TAL_CHECK_RENDER_TEST_STUB"] = "1"
+
 HERE = Path(__file__).resolve().parent
 PACKAGER = HERE / "package_render_inputs.py"
 DRIVER = HERE / "render_chunks.py"
@@ -481,7 +487,8 @@ def main() -> int:
         stub = td / "stub_check_render.py"
         stub.write_text(STUB_CHECKER)
 
-        def join_run(name, outcomes, stub_exit):
+        def join_run(name, outcomes, stub_exit,
+                     drop_stub_env=False):
             project = make_project(td / f"join-{name}", frames=10)
             outdir = td / f"out-join-{name}"
             (outdir / "chunks").mkdir(parents=True)
@@ -533,6 +540,8 @@ def main() -> int:
                    "RPN_STUB_EXIT": str(stub_exit),
                    "TAL_RENDER_FAKE_MODE": "fresh",
                    "TAL_RENDER_FAKE_FRESH_MP4": str(fresh)}
+            if drop_stub_env:
+                env.pop("TAL_CHECK_RENDER_TEST_STUB", None)
             r = run([str(DRIVER), "--project", str(project),
                      "--out", str(outdir),
                      "--shotlist", str(shotlist),
@@ -543,6 +552,20 @@ def main() -> int:
             rec = json.loads(record.read_text()) \
                 if record.exists() else {}
             return r, outdir, rec.get("gate_outcomes", [])
+
+        # HARDENING fix 9: without the test-stub env, an
+        # alternate --check-render refuses outright — a
+        # stub checker cannot mint gate entries in a
+        # production-shaped invocation.
+        r, outdir, outcomes = join_run("stubrefused", [
+            {"check_id": "I.map-visibility.E8_52", "section": "I",
+             "outcome": "PASS", "detail": "stub pass"}], 0,
+            drop_stub_env=True)
+        expect("hardening: --check-render naming a stub "
+               "refuses without the test-stub env (fix 9)",
+               r.returncode != 0
+               and "canonical" in (r.stdout + r.stderr),
+               r.stdout + r.stderr)
 
         r, outdir, outcomes = join_run("adjudicated", [
             {"check_id": "I.map-visibility.E8_52", "section": "I",

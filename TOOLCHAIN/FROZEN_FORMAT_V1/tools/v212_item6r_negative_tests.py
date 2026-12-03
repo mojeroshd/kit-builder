@@ -594,8 +594,18 @@ exit 0
         film_sha = hashlib.sha256(film_bytes).hexdigest()
         ev_bytes = b"evidence-frame-bytes"
         ev_sha = hashlib.sha256(ev_bytes).hexdigest()
-        reg_bytes = b'{"case": "oracle-cross-shot"}'
-        reg_sha = hashlib.sha256(reg_bytes).hexdigest()
+        # Hardened contract (2026-12-03): the regression
+        # case is a named test in a repo file — this file
+        # itself, hashed at runtime; the token below is
+        # the named case: hardening_regression_case.
+        reg_sha = rc.sha256_file(
+            TOOLS / "v212_item6r_negative_tests.py")
+        reg_artifact = (
+            "TOOLCHAIN/FROZEN_FORMAT_V1/tools/"
+            "v212_item6r_negative_tests.py"
+            "::hardening_regression_case")
+        roster_seats = json.loads(
+            (TOOLS / "council_roster.json").read_text())["seats"]
 
         def make_adj_case(name, adj_mutate=None,
                           record_mutate=None):
@@ -604,8 +614,7 @@ exit 0
                       / "e99-test")
             packet.mkdir(parents=True)
             (packet / "full.mp4").write_bytes(film_bytes)
-            (packet / "evidence.png").write_bytes(ev_bytes)
-            (packet / "regression.json").write_bytes(reg_bytes)
+            (packet / "T1_01-frame.png").write_bytes(ev_bytes)
             (packet / "episode-state.json").write_text("{}")
             run_record = {"gate_outcomes": [
                 {"gate": "final_gates",
@@ -645,19 +654,19 @@ exit 0
                             "sha256": checker_sha},
                 "film_sha256": film_sha,
                 "shot_id": "T1_01",
-                "evidence": [{"artifact": "evidence.png",
+                "evidence": [{"artifact": "T1_01-frame.png",
                               "sha256": ev_sha}],
                 "root_cause": "the oracle borrowed the "
                               "next shot's first frame",
                 "regression_case": {
-                    "artifact": "regression.json",
+                    "artifact": reg_artifact,
                     "sha256": reg_sha},
-                "seated_voices": ["Xingchi", "Duck"],
+                "seated_voices": list(roster_seats),
                 "sign_off": {"owner": "ACCEPT",
-                             "voices": {"Xingchi": "ACCEPT",
-                                        "Duck": "ACCEPT"}},
+                             "voices": {s: "ACCEPT"
+                                        for s in roster_seats}},
                 "recorded_on": "2026-12-03",
-                "expires": "2999-01-01"}
+                "expires": "2027-03-03"}
             adj_doc = {"episode": "E99",
                        "releases": [release]}
             if adj_mutate:
@@ -748,6 +757,63 @@ exit 0
                    releases=[{**a["releases"][0],
                               "gate": "final_gates",
                               "check_id": "final_gates:final"}])))
+
+        # ---- hardening (2026-12-03 red-team constructions)
+        expect("hardening: a join_proof packet-identity "
+               "FAIL can never be released (fix 1)",
+               adj_refused("joinproof", lambda a: a.update(
+                   releases=[{**a["releases"][0],
+                              "gate": "join_proof",
+                              "check_id": "SegA:packet-identity",
+                              "shot_id": "SegA"}])))
+        expect("hardening: a shot that is not the check's "
+               "own shot is refused (fix 2)",
+               adj_refused("badshot", lambda a: a["releases"][0]
+                           .update(shot_id="T1_99")))
+        expect("hardening: a different checker tool is "
+               "refused (fix 3)",
+               adj_refused("badtool", lambda a: a["releases"][0]
+                           .update(checker={
+                               "tool": "seal_key.py",
+                               "sha256": rc.sha256_file(
+                                   TOOLS / "seal_key.py")})))
+        expect("hardening: the film itself as evidence is "
+               "refused (fix 4)",
+               adj_refused("filmev", lambda a: a["releases"][0]
+                           .update(evidence=[{
+                               "artifact": "full.mp4",
+                               "sha256": film_sha}])))
+        expect("hardening: a self-declared one-voice "
+               "roster is refused (fix 5)",
+               adj_refused("roster", lambda a: a["releases"][0]
+                           .update(
+                               seated_voices=["A"],
+                               sign_off={
+                                   "owner": "ACCEPT",
+                                   "voices": {"A": "ACCEPT"}})))
+        expect("hardening: a 2099 expiry is refused "
+               "(fix 6)",
+               adj_refused("longexp", lambda a: a["releases"][0]
+                           .update(expires="2099-12-31")))
+        # Construction 4a: a ticket dir outside the
+        # canonical scanned tree refuses at apply (fix 7).
+        (root, packet, rr_path, adj_path, reg_path,
+         sr_path) = make_adj_case("outsideticket")
+        r = sh([PY, "-B",
+                str(TOOLS / "adjudicate_run_record.py"),
+                "--run-record", str(rr_path),
+                "--adjudication", str(adj_path),
+                "--packet", str(packet),
+                "--episode-record",
+                str(packet / "episode-state.json"),
+                "--register", str(reg_path),
+                "--stage-rules", str(sr_path),
+                "--ticket-dir", str(adj_dir / "outside")],
+               env=adj_env)
+        expect("hardening: --ticket-dir outside the "
+               "canonical checker-defects tree is refused "
+               "(fix 7)", r.returncode != 0,
+               f"rc={r.returncode}")
 
         (root, packet, rr_path, adj_path, reg_path,
          sr_path) = make_adj_case("tampered")

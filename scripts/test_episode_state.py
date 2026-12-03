@@ -1386,11 +1386,19 @@ class ColdReviewGate(EpisodeStateFixture):
         rc = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(rc)
         film_sha = hashlib.sha256(b'full.mp4-bytes').hexdigest()
+        checker_sha = hashlib.sha256(
+            (tools / 'check_render.py').read_bytes()).hexdigest()
         rc.record_gate_outcomes(self.dir / 'run-record.json', [{
             'gate': 'final_gates',
             'check_id': 'final_gates:final', 'section': '',
             'outcome': 'PASS', 'file_sha256': film_sha,
-            'spec_sha256': E._in_force_spec_sha256()}])
+            'spec_sha256': E._in_force_spec_sha256()}, {
+            'gate': 'check_render',
+            'check_id': 'check_render:checker', 'section': '',
+            'outcome': 'PASS', 'checker_sha256': checker_sha,
+            'film_sha256': film_sha,
+            'detail': 'checker identity bound by the driver '
+                      '(fixture, v2.12 hardening fix 9)'}])
         run_raw = (self.dir / 'run-record.json').read_bytes()
         (self.dir / 'full-render-record.json').write_text(
             json.dumps({'deliverable': {'file': 'full.mp4',
@@ -3943,14 +3951,33 @@ class AdjudicationPath(unittest.TestCase):
         self.film_sha = hashlib.sha256(
             b'full.mp4-bytes').hexdigest()
         (self.base / 'full.mp4').write_bytes(b'full.mp4-bytes')
+        # Hardened fixture (v2.12 hardening): the evidence
+        # is a checker-produced frame capture named for
+        # the shot; the regression case is a named test in
+        # a repo file (at the fixture repo root, where the
+        # seal resolves it); a closed ticket binds its fix
+        # by hash to a repo file.
         self.ev_sha = hashlib.sha256(
             b'evidence-frame-bytes').hexdigest()
-        (self.base / 'evidence.png').write_bytes(
+        (self.base / 'T1_01-frame.png').write_bytes(
             b'evidence-frame-bytes')
+        reg_text = ('def test_highlight_oracle_regression():\n'
+                    '    pass\n')
+        (self.root / 'regression_tests.py').write_text(
+            reg_text, encoding='utf-8')
         self.reg_sha = hashlib.sha256(
-            b'regression-case-bytes').hexdigest()
-        (self.base / 'regression.json').write_bytes(
-            b'regression-case-bytes')
+            reg_text.encode('utf-8')).hexdigest()
+        self.fix_sha = hashlib.sha256(
+            b'fix-proof-bytes').hexdigest()
+        (self.root / 'fix-proof.txt').write_bytes(
+            b'fix-proof-bytes')
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        self.checker_sha = hashlib.sha256(
+            (tools / 'check_render.py').read_bytes()).hexdigest()
+        self.detail = ('highlight proof T1_01: band '
+                       'measurement incomplete')
+        self.detail_sha = hashlib.sha256(
+            self.detail.encode('utf-8')).hexdigest()
         self.ticket_dir = (self.root / 'docs' / 'ledger'
                            / 'checker-defects')
         self.ticket_dir.mkdir(parents=True)
@@ -3971,35 +3998,42 @@ class AdjudicationPath(unittest.TestCase):
                            'sha256': 'a' * 64},
                'root_cause': 'fixture root cause',
                'regression_case': {
-                   'artifact': 'regression.json',
+                   'artifact': 'regression_tests.py::'
+                               'test_highlight_oracle_regression',
                    'sha256': self.reg_sha},
                'register_id': 'E99-ADJ1', 'status': status,
                'opened_on': '2026-12-04'}
+        if status != 'open':
+            doc['fix'] = {'artifact': 'fix-proof.txt',
+                          'sha256': self.fix_sha}
         return (json.dumps(doc, indent=1, sort_keys=True)
                 + '\n').encode('utf-8')
 
     def _release(self, **overrides):
         ticket = self._ticket_bytes()
         (self.ticket_dir / 'E99-CD1.json').write_bytes(ticket)
+        seats = E._adjudication().load_roster()['seats']
         release = {
             'gate': 'check_render',
             'check_id': 'D:T1_01:highlight',
             'checker': {'tool': 'check_render.py',
-                        'sha256': 'a' * 64},
+                        'sha256': self.checker_sha},
             'film_sha256': self.film_sha,
             'shot_id': 'T1_01',
-            'evidence': [{'artifact': 'evidence.png',
+            'evidence': [{'artifact': 'T1_01-frame.png',
                           'sha256': self.ev_sha}],
             'root_cause': 'the oracle borrowed the next '
                           "shot's first frame",
-            'regression_case': {'artifact': 'regression.json',
-                                'sha256': self.reg_sha},
-            'seated_voices': ['Xingchi', 'Duck'],
+            'regression_case': {
+                'artifact': 'regression_tests.py::'
+                            'test_highlight_oracle_regression',
+                'sha256': self.reg_sha},
+            'seated_voices': list(seats),
             'sign_off': {'owner': 'ACCEPT',
-                         'voices': {'Xingchi': 'ACCEPT',
-                                    'Duck': 'ACCEPT'}},
+                         'voices': {s: 'ACCEPT' for s in seats}},
             'recorded_on': '2026-12-04',
             'expires': '2027-03-04',
+            'detail_sha256': self.detail_sha,
             'register_id': 'E99-ADJ1',
             'checker_defect_ticket': {
                 'id': 'E99-CD1',
@@ -4010,7 +4044,8 @@ class AdjudicationPath(unittest.TestCase):
         return release
 
     def _build(self, release=None, rows='default',
-               entry_extra=None):
+               entry_extra=None, identity=True,
+               with_release=True):
         if rows == 'default':
             rows = [{'id': 'E99-ADJ1',
                      'rule': 'check_render:D:T1_01:highlight',
@@ -4032,15 +4067,25 @@ class AdjudicationPath(unittest.TestCase):
             'check_id': 'final_gates:final', 'section': '',
             'outcome': 'PASS', 'file_sha256': self.film_sha,
             'spec_sha256': E._in_force_spec_sha256()}]
+        if identity:
+            outcomes.append({
+                'gate': 'check_render',
+                'check_id': 'check_render:checker', 'section': '',
+                'outcome': 'PASS',
+                'checker_sha256': self.checker_sha,
+                'film_sha256': self.film_sha,
+                'detail': 'checker identity bound by the '
+                          'driver (fixture, v2.12 hardening '
+                          'fix 9)'})
         if release is not None:
             entry = {'gate': 'check_render',
                      'check_id': 'D:T1_01:highlight',
                      'section': 'D',
                      'outcome': 'released_by_ruling',
                      'original_outcome': 'FAIL',
-                     'detail': 'highlight proof T1_01: band '
-                               'measurement incomplete',
-                     'release': release}
+                     'detail': self.detail}
+            if with_release:
+                entry['release'] = release
             if entry_extra:
                 entry.update(entry_extra)
             outcomes.append(entry)
@@ -4105,7 +4150,7 @@ class AdjudicationPath(unittest.TestCase):
     def test_missing_evidence_file_blocks(self):
         errors = self._errors(release=self._release())
         self.assertEqual(errors, [])
-        (self.base / 'evidence.png').unlink()
+        (self.base / 'T1_01-frame.png').unlink()
         errors = self._errors(release=self._release())
         self.assertTrue(any('not present in the packet by '
                             'hash' in e for e in errors), errors)
@@ -4146,8 +4191,113 @@ class AdjudicationPath(unittest.TestCase):
         problems = adj.validate_release(
             release, film_sha256=self.film_sha,
             require_bindings=True)
-        self.assertTrue(any('can never be released' in p
+        self.assertTrue(any('allowlist' in p
                             for p in problems), problems)
+
+    # ---- hardening (2026-12-03 red-team constructions) ----
+
+    def test_fabricated_release_for_genuine_fail_blocks(self):
+        """Construction 1 verbatim in spirit: shot_id of a
+        different shot, the film itself as evidence and
+        regression, one invented voice, 2099 expiry — every
+        lie must refuse (it applied and sealed pre-fix)."""
+        release = self._release(
+            shot_id='T1_99',
+            evidence=[{'artifact': 'full.mp4',
+                       'sha256': self.film_sha}],
+            regression_case={'artifact': 'full.mp4',
+                             'sha256': self.film_sha},
+            seated_voices=['A'],
+            sign_off={'owner': 'ACCEPT',
+                      'voices': {'A': 'ACCEPT'}},
+            expires='2099-12-31')
+        errors = self._errors(release=release)
+        self.assertTrue(errors)
+        self.assertTrue(any('shot' in e for e in errors),
+                        errors)
+        self.assertTrue(any('sign-off' in e or 'roster' in e
+                            for e in errors), errors)
+        self.assertTrue(any('90 days' in e or 'evidence' in e
+                            for e in errors), errors)
+
+    def test_join_proof_packet_identity_is_unreleasable(self):
+        """Construction 1b: an integrity FAIL whose id has
+        no denylist token was releasable pre-fix."""
+        adj = E._adjudication()
+        release = self._release(gate='join_proof',
+                                check_id='SegA:packet-identity')
+        problems = adj.validate_release(
+            release, film_sha256=self.film_sha,
+            require_bindings=True)
+        self.assertTrue(any('allowlist' in p
+                            for p in problems), problems)
+
+    def test_wrong_checker_tool_blocks(self):
+        """Construction 1c: checker = seal_key.py with its
+        real hash passed pre-fix."""
+        import hashlib as _h
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        seal_sha = _h.sha256(
+            (tools / 'seal_key.py').read_bytes()).hexdigest()
+        release = self._release(checker={
+            'tool': 'seal_key.py', 'sha256': seal_sha})
+        errors = self._errors(release=release)
+        self.assertTrue(any('check_render.py' in e
+                            for e in errors), errors)
+
+    def test_seal_without_check_render_blocks(self):
+        """Construction 2a: no check_render entry at all
+        sealed clean pre-fix."""
+        errors = self._errors(release=None, identity=False)
+        self.assertTrue(any('no check_render gate entry' in e
+                            for e in errors), errors)
+
+    def test_detail_edited_after_release_blocks(self):
+        """Fix 10: the release binds the detail's hash; an
+        edited detail (record re-signed over it) breaks."""
+        errors = self._errors(
+            release=self._release(),
+            entry_extra={'detail': 'rewritten detail'})
+        self.assertTrue(any('detail_sha256' in e
+                            for e in errors), errors)
+
+    def test_ticket_status_flip_without_fix_blocks(self):
+        """Construction 4b: a bare status flip closed the
+        ticket pre-fix; now a non-open ticket needs a
+        hash-linked fix binding."""
+        self.assertEqual(self._errors(release=self._release()),
+                         [])
+        doc = json.loads(self._ticket_bytes(
+            tid='E98-CD1',
+            episode_record='docs/ledger/task/e98-other/'
+                           'episode-state.json',
+            status='fixed'))
+        del doc['fix']
+        raw = (json.dumps(doc, indent=1, sort_keys=True)
+               + '\n').encode('utf-8')
+        (self.ticket_dir / 'E98-CD1.json').write_bytes(raw)
+        errors = self._errors(release=self._release())
+        self.assertTrue(any('fix binding' in e
+                            for e in errors), errors)
+
+    def test_legacy_adjudicated_entry_blocks(self):
+        """Construction 5: an ADJUDICATED entry with no
+        hardened release sealed clean pre-fix."""
+        errors = self._errors(
+            release=self._release(), with_release=False,
+            entry_extra={'outcome': 'ADJUDICATED'})
+        self.assertTrue(any('ADJUDICATED' in e
+                            for e in errors), errors)
+
+    def test_deleted_bound_ticket_blocks(self):
+        """Fix 7: deleting the ticket a release binds
+        fails the seal (the binding no longer resolves)."""
+        release = self._release()
+        self.assertEqual(self._errors(release=release), [])
+        (self.ticket_dir / 'E99-CD1.json').unlink()
+        errors = self._errors(release=release)
+        self.assertTrue(any('ticket' in e for e in errors),
+                        errors)
 
 
 if __name__ == '__main__':

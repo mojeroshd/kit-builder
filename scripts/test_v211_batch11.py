@@ -38,10 +38,17 @@ Exit 0 when every expectation holds.
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# v2.12 hardening fix 9: this suite drives the driver
+# with a stub checker — the driver's test-stub env is
+# the only route past the canonical-checker refusal,
+# and stub-produced records still cannot seal.
+os.environ["TAL_CHECK_RENDER_TEST_STUB"] = "1"
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent

@@ -44,8 +44,54 @@ This module is the ONE home of the release's shape rules:
 the apply tool (adjudicate_run_record.py) and the seal
 (episode_state.py, loaded through its frozen-tools path)
 both validate through here, so the two sides cannot drift.
+
+HARDENING (2026-12-03, red-team round on this path —
+runtime/redteam-2026-12-03/proofs.md, constructions 1–5
+all PROVEN against the first build). The first build
+checked FORM, not truth: a fabricated release for a
+genuine FAIL applied and sealed (self-declared sign-off
+roster, shot never compared with the check, the film
+itself accepted as evidence, 2099 expiry, a denylist that
+let join_proof packet-identity FAILs through). The rules
+below are the closures, each with a standing negative
+test in adjudication_hardening_negative_tests.py:
+
+1. ALLOWLIST: only (check_render, content metric) pairs
+   in RELEASABLE_METRICS can be released — final_gates,
+   join_proof, assembly, determinism, clean_compare and
+   anything unlisted are unreleasable by construction.
+2. The release's shot_id must EQUAL the shot embedded in
+   its check_id.
+3. gate→checker is a fixed map; the checker tool must be
+   exactly the canonical file, and the seal re-reads that
+   file and compares hashes.
+4. Evidence may not be the film or the run record (by
+   hash, checked by the callers); at least one evidence
+   artifact must be a checker-produced artifact for the
+   check; the regression case must name a test that
+   exists in the repo's test suite (verified by
+   verify_regression_case) and differ from the evidence.
+5. Sign-off seats come from the authoritative roster
+   (council_roster.json beside this module), never from
+   the release itself; the register row's owner is the
+   roster's owner seat.
+6. Expiry is at most recorded_on + 90 days.
+7. (Apply/seal side) tickets live only in the canonical
+   checker-defects directory, and a non-open ticket must
+   carry a hash-linked fix binding.
+8. (Seal side) a legacy ADJUDICATED entry stands only
+   with a release that passes this same validation.
+9. (Seal side) full_render completeness requires a
+   check_render entry binding the canonical checker's
+   hash and the film hash.
+10. The release binds a hash of the original FAIL
+    entry's detail; the seal recomputes it.
 """
+import hashlib
+import json
 import re
+from datetime import date
+from pathlib import Path
 
 # Metrics whose checkers carry planted negative controls.
 # Releasing one of these opens a checker-defect ticket:
@@ -55,19 +101,69 @@ import re
 # argument, proven by E12's oracle).
 CONTROLLED_METRICS = frozenset({"highlight", "doc_zoom_centre"})
 
-# Gates that can never be released: final_gates IS the
-# hash gate (its entries bind the deliverable and spec
-# hashes); a release there would release the film itself.
-NEVER_RELEASE_GATES = frozenset({"final_gates"})
+# HARDENING fix 1 — the ALLOWLIST. A release may name ONLY
+# a check_render content metric from this set (the metrics
+# check_render.derive_check_id can mint for content
+# checks). Every other (gate, metric) pair — final_gates,
+# join_proof (packet-identity, seams, chunk-contract,
+# parameter-sets), assembly, determinism_check,
+# clean_compare, any future gate — is unreleasable by
+# construction: there is no denylist left to slip past.
+RELEASABLE_METRICS = frozenset({
+    "black_screen", "centre_content", "credit_endstate",
+    "doc_zoom_centre", "docpage_content_floor", "highlight",
+    "map_registration", "map_visibility", "photo_motion",
+    "pixel_probe", "plate_content", "plate_foreign_text",
+    "plate_hug", "plate_lead", "shot_set",
+    "text_completeness",
+})
 
-# A check naming a hash or signature binding is a
-# hash-gate/signature failure by another name — never
-# releasable, whatever gate reported it.
-_NEVER_RELEASE_TOKENS = ("signature", "sha256")
+# HARDENING fix 3 — the fixed gate→checker map. A release
+# for a gate must name exactly this checker file (a bare
+# filename, resolved inside the tools directory by the
+# callers); absolute paths, "..", and other tools refuse.
+GATE_CHECKER = {"check_render": "check_render.py"}
+
+# HARDENING fix 6 — a release lives at most this long.
+MAX_EXPIRY_DAYS = 90
 
 RELEASED_OUTCOME = "released_by_ruling"
 
 _HEX64 = re.compile(r"[0-9a-f]{64}")
+
+_ROSTER_PATH = Path(__file__).resolve().parent \
+    / "council_roster.json"
+_ROSTER = None
+
+
+def load_roster():
+    """The authoritative شورا roster (council_roster.json
+    beside this module): the standing seats and the owner
+    seat's name. Returns None when the roster cannot be
+    read — callers fail closed on None, because a release
+    judged against a self-declared roster is the exact
+    hole construction 1 proved."""
+    global _ROSTER
+    if _ROSTER is None:
+        try:
+            doc = json.loads(_ROSTER_PATH.read_text(
+                encoding="utf-8"))
+            seats = doc.get("seats")
+            owner = doc.get("owner")
+            if isinstance(seats, list) and seats \
+                    and all(isinstance(s, str) and s
+                            for s in seats) \
+                    and isinstance(owner, str) and owner:
+                _ROSTER = {"seats": list(seats),
+                           "owner": owner}
+        except (OSError, ValueError):
+            _ROSTER = None
+    return _ROSTER
+
+
+def roster_owner():
+    roster = load_roster()
+    return roster["owner"] if roster else None
 
 
 def metric_of(check_id):
@@ -76,6 +172,18 @@ def metric_of(check_id):
     if not isinstance(check_id, str):
         return ""
     return check_id.rsplit(":", 1)[-1]
+
+
+def shot_of(check_id):
+    """The shot a check_id names — its middle segment
+    ('D:E13_20:highlight' -> 'E13_20'); None when the id
+    does not carry the <section>:<shot>:<metric> shape."""
+    if not isinstance(check_id, str):
+        return None
+    parts = check_id.split(":")
+    if len(parts) != 3 or not parts[1]:
+        return None
+    return parts[1]
 
 
 def is_controlled(check_id):
@@ -89,15 +197,50 @@ def check_name(release):
     return f"{release.get('gate')}:{release.get('check_id')}"
 
 
+def detail_hash(detail):
+    """HARDENING fix 10 — the hash a release binds for the
+    original FAIL entry's detail line. The detail is the
+    recorder's own text; binding its hash means a post-hoc
+    edit of the detail (before re-signing) breaks the
+    seal's recomputation."""
+    return hashlib.sha256(
+        (detail or "").encode("utf-8")).hexdigest()
+
+
+def is_checker_artifact_name(name, shot_id):
+    """HARDENING fix 4 — whether a file NAME marks it as a
+    checker-produced artifact for this check: the checker's
+    own outcomes file, the band-off reference segments the
+    checker consumed, or a frame capture named for the
+    shot. A bare packet file (the film, a regression blob)
+    is not checker evidence."""
+    if not isinstance(name, str) or not name:
+        return False
+    base = name.rsplit("/", 1)[-1]
+    if base in ("check_render-outcomes.json",
+                "band-off-segments.json"):
+        return True
+    if shot_id and shot_id in base and any(
+            tok in base for tok in
+            ("frame", "band-off", "band_off", "bandoff")):
+        return True
+    return False
+
+
 def sign_off_complete(release):
-    """Every seated voice AND the owner accepted. A
-    missing voice, a missing seat list, or any verdict
-    other than ACCEPT is incomplete — the release does
-    not stand."""
+    """HARDENING fix 5 — sign-off is complete only when
+    the seated voices are EXACTLY the authoritative
+    roster's seats (none invented, none missing), every
+    rostered seat ACCEPTed, and the owner ACCEPTed. The
+    release's own seat list is never the authority."""
+    roster = load_roster()
+    if roster is None:
+        return False
     voices = release.get("seated_voices")
     sign_off = release.get("sign_off")
-    if not isinstance(voices, list) or not voices \
-            or not all(isinstance(v, str) and v for v in voices):
+    if not isinstance(voices, list) \
+            or not all(isinstance(v, str) for v in voices) \
+            or sorted(voices) != sorted(roster["seats"]):
         return False
     if not isinstance(sign_off, dict):
         return False
@@ -106,7 +249,8 @@ def sign_off_complete(release):
     verdicts = sign_off.get("voices")
     if not isinstance(verdicts, dict):
         return False
-    return all(verdicts.get(v) == "ACCEPT" for v in voices)
+    return all(verdicts.get(v) == "ACCEPT"
+               for v in roster["seats"])
 
 
 def _is_hex64(value):
@@ -121,6 +265,62 @@ def _binding_ok(binding):
         and _is_hex64(binding.get("sha256"))
 
 
+def _parse_day(value):
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (ValueError, TypeError):
+        return None
+
+
+def verify_regression_case(release, repo_root):
+    """HARDENING fix 4 — the regression case must be a
+    NAMED TEST in the repo's test suite, not any packet
+    file: regression_case.artifact is
+    '<repo-relative test file>::<test name>', its sha256
+    is that file's hash, and the test name must appear in
+    the file. Returns a list of problems (empty = stands).
+    Shared by the apply tool and the seal so the two sides
+    cannot drift."""
+    binding = release.get("regression_case") \
+        if isinstance(release, dict) else None
+    if not _binding_ok(binding):
+        return ["the release binds no hashed regression "
+                "case (regression_case: {artifact, sha256})"]
+    artifact = binding["artifact"]
+    if "::" not in artifact:
+        return ["the regression case names no test — its "
+                "artifact must be '<test file>::<test name>' "
+                "(v2.12 item 6 hardening, fix 4)"]
+    rel, _sep, test_name = artifact.partition("::")
+    if not rel or not test_name.strip():
+        return ["the regression case's artifact does not "
+                "name a test file and a test name"]
+    parts = Path(rel).parts
+    if Path(rel).is_absolute() or ".." in parts \
+            or not rel.endswith(".py"):
+        return ["the regression case's test file is not a "
+                "repo-relative Python path"]
+    try:
+        root = Path(repo_root).resolve()
+        target = (root / rel).resolve()
+        if not target.is_relative_to(root) \
+                or not target.is_file():
+            return ["the regression case's test file does "
+                    "not exist in the repo"]
+        raw = target.read_bytes()
+    except OSError:
+        return ["the regression case's test file cannot "
+                "be read"]
+    if hashlib.sha256(raw).hexdigest() != binding["sha256"]:
+        return ["the regression case's test file does not "
+                "hash to the bound sha256"]
+    if test_name.strip() not in raw.decode(
+            "utf-8", errors="replace"):
+        return ["the named test does not appear in the "
+                "regression case's test file"]
+    return []
+
+
 def validate_release(release, *, film_sha256,
                      require_bindings=False):
     """Structural validation of one release object.
@@ -130,12 +330,14 @@ def validate_release(release, *, film_sha256,
     the sealed deliverable hash at seal time; a mismatch
     is a rejection, never a warning. ``require_bindings``
     (the seal side) additionally requires the apply-time
-    bindings: the register id, and the checker-defect
-    ticket binding when the metric is controlled. The
-    filesystem checks (evidence present by hash, checker
-    version current, register row standing) belong to the
-    callers, which own the paths. Returns a list of
-    problems; empty means the release is well-formed.
+    bindings: the register id, the detail hash (fix 10),
+    and the checker-defect ticket binding when the metric
+    is controlled. The filesystem checks (evidence present
+    by hash and not the film/record itself, checker
+    version current, regression test present, register
+    row standing) belong to the callers, which own the
+    paths. Returns a list of problems; empty means the
+    release is well-formed.
     """
     problems = []
     if not isinstance(release, dict):
@@ -146,17 +348,18 @@ def validate_release(release, *, film_sha256,
         problems.append("the release names no gate")
     if not isinstance(check_id, str) or not check_id:
         problems.append("the release names no check_id")
-    if isinstance(gate, str) and gate in NEVER_RELEASE_GATES:
-        problems.append(
-            f"gate {gate} can never be released — it is the "
-            f"hash gate itself (v2.12 item 6)")
-    if isinstance(check_id, str) and any(
-            tok in check_id.lower()
-            for tok in _NEVER_RELEASE_TOKENS):
-        problems.append(
-            f"check {check_id} names a hash/signature "
-            f"binding — such failures can never be released "
-            f"(v2.12 item 6)")
+    # HARDENING fix 1 — the allowlist replaces the
+    # denylist: only a listed check_render content metric
+    # can be released at all.
+    if isinstance(gate, str) and isinstance(check_id, str):
+        if gate not in GATE_CHECKER \
+                or metric_of(check_id) not in RELEASABLE_METRICS:
+            problems.append(
+                f"check {gate}:{check_id} is not on the "
+                f"releasable allowlist — only check_render "
+                f"content metrics can be released; hash, "
+                f"join, assembly and signature checks never "
+                f"can (v2.12 item 6 hardening, fix 1)")
     checker = release.get("checker")
     if not isinstance(checker, dict) \
             or not isinstance(checker.get("tool"), str) \
@@ -165,6 +368,16 @@ def validate_release(release, *, film_sha256,
         problems.append(
             "the release does not bind the checker version "
             "(checker: {tool, sha256})")
+    elif isinstance(gate, str) and gate in GATE_CHECKER \
+            and checker.get("tool") != GATE_CHECKER[gate]:
+        # HARDENING fix 3 — the checker is the fixed map's
+        # file, named exactly; any other string (another
+        # tool, an absolute path, a traversal) refuses.
+        problems.append(
+            f"the release names checker "
+            f"{checker.get('tool')!r} — gate {gate} is "
+            f"checked only by {GATE_CHECKER[gate]} "
+            f"(v2.12 item 6 hardening, fix 3)")
     if not _is_hex64(release.get("film_sha256")):
         problems.append("the release names no film SHA-256")
     elif film_sha256 is not None \
@@ -172,35 +385,118 @@ def validate_release(release, *, film_sha256,
         problems.append(
             "the release's film hash does not match the "
             "film it would release")
-    if not isinstance(release.get("shot_id"), str) \
-            or not release.get("shot_id"):
+    # HARDENING fix 2 — the shot is the check's own shot.
+    shot_id = release.get("shot_id")
+    if not isinstance(shot_id, str) or not shot_id:
         problems.append("the release names no shot")
+    elif isinstance(check_id, str):
+        want_shot = shot_of(check_id)
+        if want_shot is None:
+            problems.append(
+                "the check_id does not carry the "
+                "<section>:<shot>:<metric> shape, so its "
+                "shot cannot be bound")
+        elif shot_id != want_shot:
+            problems.append(
+                f"the release's shot {shot_id} is not the "
+                f"shot its check names ({want_shot}) — a "
+                f"release binds its own check's shot "
+                f"(v2.12 item 6 hardening, fix 2)")
     evidence = release.get("evidence")
     if not isinstance(evidence, list) or not evidence \
             or not all(_binding_ok(b) for b in evidence):
         problems.append(
             "the release binds no hashed evidence "
             "(evidence: [{artifact, sha256}, ...])")
+    else:
+        # HARDENING fix 4 — evidence relevance, structural
+        # half: the film / run record by NAME refuse here;
+        # by HASH the callers refuse. At least one artifact
+        # must be a checker-produced artifact for the shot.
+        for b in evidence:
+            base = b["artifact"].rsplit("/", 1)[-1]
+            if base in ("final.mp4", "run-record.json"):
+                problems.append(
+                    "the evidence names the film or the run "
+                    "record itself — a check's evidence is "
+                    "the checker's own artifacts, never the "
+                    "deliverable it judged (v2.12 item 6 "
+                    "hardening, fix 4)")
+                break
+        if not any(is_checker_artifact_name(
+                b["artifact"], shot_id if isinstance(
+                    shot_id, str) else None)
+                for b in evidence):
+            problems.append(
+                "no evidence artifact is a checker-produced "
+                "artifact for this check (a frame capture, "
+                "the band-off reference, or the checker's "
+                "outcomes file) (v2.12 item 6 hardening, "
+                "fix 4)")
     if not isinstance(release.get("root_cause"), str) \
             or not release.get("root_cause").strip():
         problems.append("the release states no root cause")
-    if not _binding_ok(release.get("regression_case")):
+    regression = release.get("regression_case")
+    if not _binding_ok(regression):
         problems.append(
             "the release binds no hashed regression case "
             "(regression_case: {artifact, sha256})")
+    else:
+        if "::" not in regression["artifact"]:
+            problems.append(
+                "the regression case names no test — its "
+                "artifact must be '<test file>::<test name>' "
+                "(v2.12 item 6 hardening, fix 4)")
+        if isinstance(evidence, list) and any(
+                isinstance(b, dict)
+                and (b.get("sha256") == regression["sha256"]
+                     or b.get("artifact")
+                     == regression["artifact"])
+                for b in evidence):
+            problems.append(
+                "the regression case is one of the evidence "
+                "artifacts — the case that proves the fix "
+                "cannot be the evidence it is judged from "
+                "(v2.12 item 6 hardening, fix 4)")
     if not sign_off_complete(release):
         problems.append(
-            "the sign-off is incomplete — every seated "
-            "voice and the owner must ACCEPT (v2.12 item 6)")
+            "the sign-off is incomplete — the seated "
+            "voices must be exactly the council roster "
+            "(council_roster.json), every seat and the "
+            "owner ACCEPTing (v2.12 item 6 hardening, "
+            "fix 5)")
     recorded = release.get("recorded_on")
     expires = release.get("expires")
-    if not isinstance(recorded, str) or not recorded:
-        problems.append("the release carries no recorded_on")
-    if not isinstance(expires, str) or not expires:
+    rec_day = _parse_day(recorded) \
+        if isinstance(recorded, str) else None
+    exp_day = _parse_day(expires) \
+        if isinstance(expires, str) else None
+    if rec_day is None:
         problems.append(
-            "the release carries no expires — a release "
-            "without an expiry does not stand")
+            "the release carries no parseable recorded_on")
+    if exp_day is None:
+        problems.append(
+            "the release carries no parseable expires — a "
+            "release without an expiry does not stand")
+    if rec_day is not None and exp_day is not None:
+        # HARDENING fix 6 — the 90-day outer bound.
+        if exp_day <= rec_day:
+            problems.append(
+                "the release expires on or before its "
+                "recorded_on — it never stood")
+        elif (exp_day - rec_day).days > MAX_EXPIRY_DAYS:
+            problems.append(
+                f"the release expires {(exp_day - rec_day).days} "
+                f"days after recorded_on — a release lives "
+                f"at most {MAX_EXPIRY_DAYS} days (v2.12 "
+                f"item 6 hardening, fix 6)")
     if require_bindings:
+        if not _is_hex64(release.get("detail_sha256")):
+            problems.append(
+                "the release binds no hash of the original "
+                "FAIL entry's detail (detail_sha256) — the "
+                "detail it released cannot be proven "
+                "untouched (v2.12 item 6 hardening, fix 10)")
         if not isinstance(release.get("register_id"), str) \
                 or not release.get("register_id"):
             problems.append(

@@ -18,17 +18,30 @@ The adjudication record names the releases:
                              "sha256": "<checker file hash>"},
                  "film_sha256": "<final_gates file hash>",
                  "shot_id": "E13_20",
-                 "evidence": [{"artifact": "frame.png",
+                 "evidence": [{"artifact": "E13_20-frame.png",
                                "sha256": "..."}],
                  "root_cause": "...",
-                 "regression_case": {"artifact": "...",
-                                     "sha256": "..."},
-                 "seated_voices": ["Xingchi", "Duck", ...],
+                 "regression_case": {
+                     "artifact": "<test file>::<test name>",
+                     "sha256": "<test file hash>"},
+                 "seated_voices": [<every roster seat>],
                  "sign_off": {"owner": "ACCEPT",
-                              "voices": {"Xingchi": "ACCEPT",
-                                         ...}},
+                              "voices": {<every seat>:
+                                         "ACCEPT"}},
                  "recorded_on": "2026-12-04",
                  "expires": "2027-03-04"}]}
+
+Hardened 2026-12-03 (red-team constructions 1–5): the
+releasable set is adjudication.py's allowlist; the shot
+must be the check's own; the checker must be the fixed
+map's canonical file; evidence must include a
+checker-produced artifact and may not be the film or
+this record; the regression case must name a repo test;
+the seats must be exactly council_roster.json's roster;
+expiry is at most recorded_on + 90 days; --ticket-dir
+must resolve to the canonical checker-defects directory;
+and the stored release binds the FAIL entry's detail
+hash (detail_sha256).
 
 For each release this tool verifies, IN ORDER, before
 writing anything: the run record's seal signature; the
@@ -214,6 +227,29 @@ def main():
             "be named")
 
     ticket_dir = Path(args.ticket_dir)
+    # HARDENING fix 7 — a ticket the seal cannot see is a
+    # hidden ticket (construction 4a wrote one to /tmp and
+    # no later seal ever scanned it). The ticket directory
+    # must be EXACTLY the canonical checker-defects
+    # directory the seal scans — derived from the register
+    # path, never from the caller.
+    canonical_ticket_dir = (register_path.resolve().parent
+                            / "ledger" / "checker-defects")
+    if ticket_dir.resolve() != canonical_ticket_dir:
+        raise SystemExit(
+            "the --ticket-dir does not resolve to the "
+            "canonical checker-defects directory the seal "
+            "scans (" + str(canonical_ticket_dir) + ") — a "
+            "ticket outside the scanned tree is a hidden "
+            "ticket (v2.12 item 6 hardening, fix 7)")
+    owner_name = adjudication.roster_owner()
+    if owner_name is None:
+        raise SystemExit(
+            "the council roster (council_roster.json) "
+            "cannot be read — no release can be judged "
+            "against an authoritative roster")
+    run_record_sha = hashlib.sha256(
+        run_record_path.read_bytes()).hexdigest()
     taken_register = {r.get("id") for r in rows
                       if isinstance(r, dict)}
     taken_tickets = set()
@@ -258,25 +294,78 @@ def main():
         # Checker version: the ruling was made about THIS
         # checker's behaviour; if the checker file has
         # changed since, the record must be re-issued
-        # against the new version.
+        # against the new version. HARDENING fix 3: the
+        # file must be the fixed map's canonical checker,
+        # resolved inside the tools directory — another
+        # tool, an absolute path or a traversal refuses
+        # (construction 1c named seal_key.py and passed).
         checker_file = TOOLS_DIR / release["checker"]["tool"]
-        if not checker_file.is_file() \
+        canonical_checker = (
+            TOOLS_DIR
+            / adjudication.GATE_CHECKER[release["gate"]])
+        if checker_file.resolve() != canonical_checker.resolve() \
+                or not checker_file.is_file() \
                 or render_chunks.sha256_file(checker_file) \
                 != release["checker"]["sha256"]:
             raise SystemExit(
                 f"release {name}: the checker version it "
-                f"names is not the checker file as it "
-                f"stands now — re-issue the adjudication "
-                f"against the current checker")
-        for binding in list(release["evidence"]) \
-                + [release["regression_case"]]:
-            if find_in_packet_by_hash(
-                    args.packet, binding["sha256"]) is None:
+                f"names is not the canonical checker file "
+                f"as it stands now — re-issue the "
+                f"adjudication against the current checker")
+        # HARDENING fix 4 — evidence relevance: an evidence
+        # hash naming the film itself or this run record
+        # proves nothing (construction 1 used the film for
+        # both evidence and regression); and the file the
+        # hash actually finds must, for at least one
+        # binding, be a checker-produced artifact by name.
+        found_checker_artifact = False
+        for binding in release["evidence"]:
+            if binding["sha256"] in (film_sha,
+                                     run_record_sha):
+                raise SystemExit(
+                    f"release {name}: the evidence binds "
+                    f"the film or the run record itself — "
+                    f"a check's evidence is the checker's "
+                    f"own artifacts (v2.12 item 6 "
+                    f"hardening, fix 4)")
+            found = find_in_packet_by_hash(
+                args.packet, binding["sha256"])
+            if found is None:
                 raise SystemExit(
                     f"release {name}: the bound file "
                     f"{binding['artifact']} (sha256 "
                     f"{binding['sha256'][:12]}…) is not "
                     f"present in the packet by hash")
+            if adjudication.is_checker_artifact_name(
+                    found.name, release["shot_id"]):
+                found_checker_artifact = True
+        if not found_checker_artifact:
+            raise SystemExit(
+                f"release {name}: no evidence file in the "
+                f"packet is a checker-produced artifact "
+                f"for this check (v2.12 item 6 hardening, "
+                f"fix 4)")
+        # HARDENING fix 4 — the regression case is a named
+        # test in the repo's suite, verified against the
+        # repo (never a packet file).
+        reg_problems = adjudication.verify_regression_case(
+            release, REPO_ROOT)
+        if reg_problems:
+            raise SystemExit(f"release {name}: "
+                             + "; ".join(reg_problems))
+        # HARDENING fix 10 — bind the FAIL entry's detail
+        # hash into the stored release; a release carrying
+        # a different detail hash than the entry's refuses.
+        computed_detail = adjudication.detail_hash(
+            entry.get("detail"))
+        if release.get("detail_sha256") is not None \
+                and release["detail_sha256"] != computed_detail:
+            raise SystemExit(
+                f"release {name}: its detail_sha256 does "
+                f"not match the FAIL entry's detail — the "
+                f"release was not made about this entry's "
+                f"own words (v2.12 item 6 hardening, fix 10)")
+        prepared_detail = computed_detail
         expires = _parse_day(release["expires"])
         if expires is None or expires < today:
             raise SystemExit(
@@ -289,16 +378,17 @@ def main():
                 f"release {name}: the root cause carries a "
                 f"'|' or a newline — it cannot be rendered "
                 f"in the register table")
-        prepared.append((release, entry))
+        prepared.append((release, entry, prepared_detail))
 
     # ---- land: tickets, register rows, then the record ----
     landed = []
-    for release, entry in prepared:
+    for release, entry, detail_sha in prepared:
         register_id = _smallest_free(f"{episode}-ADJ",
                                      taken_register)
         taken_register.add(register_id)
         stored = dict(release)
         stored["register_id"] = register_id
+        stored["detail_sha256"] = detail_sha
         ticket_binding = None
         if adjudication.is_controlled(release["check_id"]):
             ticket_id = _smallest_free(f"{episode}-CD",
@@ -341,7 +431,10 @@ def main():
             "reason": (f"Checker false positive released "
                        f"by ruling ({register_id}): "
                        f"{release['root_cause']}"),
-            "owner": "Nikita",
+            # HARDENING fix 5 — the row's owner is the
+            # roster's owner seat, never a hard-coded or
+            # release-supplied name.
+            "owner": owner_name,
             "expires": release["expires"],
         }
         rows.append(row)
