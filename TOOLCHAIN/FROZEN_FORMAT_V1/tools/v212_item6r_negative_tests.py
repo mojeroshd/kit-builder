@@ -192,6 +192,376 @@ def main() -> int:
                    "(fixture sanity)", False,
                    f"avg={rich_avg}")
 
+        # ---------- check_render: doc_zoom_centre scoping ----------
+        a_dir = td / "zoom"
+        a_dir.mkdir()
+
+        def zoom_fixture(name, doc_el, band_el=None):
+            els = [doc_el] + ([band_el] if band_el else [])
+            manifest = {"env": {"width": 1920, "height": 1080,
+                                "fps": 30},
+                        "shots": [{"shot_id": "T1_01",
+                                   "elements": els}]}
+            shotlist = {"shots": [{
+                "shot_id": "T1_01", "template": "DocPage",
+                "duration_s": 2.0, "props": {}}]}
+            mp = a_dir / f"{name}-manifest.json"
+            sp = a_dir / f"{name}-shotlist.json"
+            mp.write_text(json.dumps(manifest))
+            sp.write_text(json.dumps(shotlist))
+            out = a_dir / f"{name}-outcomes.json"
+            r = sh([PY, "-B", str(TOOLS / "check_render.py"),
+                    "--shotlist", str(sp), "--manifest", str(mp),
+                    "--outcomes-out", str(out)])
+            doc = json.loads(out.read_text()) \
+                if out.is_file() else {}
+            ids = [f["check_id"]
+                   for f in doc.get("failures", [])]
+            return ids
+
+        DOC_BBOX = {"x": 673.11, "y": 64.8, "w": 573.78,
+                    "h": 864}
+        honest_pan = {"kind": "doc", "id": "T1_01:doc",
+                      "frames": {"from": 0, "to": 60},
+                      "bbox": DOC_BBOX,
+                      "zoom": {"z": 1.5, "cx": 960,
+                               "cy": 496.8, "land_s": 1.92},
+                      "cam": {"move": "pan-v",
+                              "from": {"z": 2, "cx": 960,
+                                       "cy": 864},
+                              "to": {"z": 2, "cx": 960,
+                                     "cy": 216},
+                              "land_s": 1.92}}
+        ids = zoom_fixture("honest-pan", honest_pan)
+        expect("honest band-less pan-v passes doc_zoom_centre "
+               "(the E12 false positive)",
+               "A:T1_01:doc_zoom_centre" not in ids, str(ids))
+
+        zooming_pan = json.loads(json.dumps(honest_pan))
+        zooming_pan["cam"]["to"]["z"] = 2.5
+        ids = zoom_fixture("zooming-pan", zooming_pan)
+        expect("a 'pan-v' whose zoom changes is rejected "
+               "(anti-relabelling)",
+               "A:T1_01:doc_zoom_centre" in ids, str(ids))
+
+        drifting_pan = json.loads(json.dumps(honest_pan))
+        drifting_pan["cam"]["to"]["cx"] = 900
+        ids = zoom_fixture("drifting-pan", drifting_pan)
+        expect("a 'pan-v' travelling on the x axis is rejected",
+               "A:T1_01:doc_zoom_centre" in ids, str(ids))
+
+        offcentre_push = {"kind": "doc", "id": "T1_01:doc",
+                          "frames": {"from": 0, "to": 60},
+                          "bbox": DOC_BBOX,
+                          "zoom": {"z": 1.5, "cx": 700,
+                                   "cy": 496.8, "land_s": 1.5}}
+        ids = zoom_fixture("offcentre-push", offcentre_push)
+        expect("band-less push-in off the document centre "
+               "still fails (pre-v2.12 behaviour preserved)",
+               "A:T1_01:doc_zoom_centre" in ids, str(ids))
+
+        band_el = {"kind": "band", "id": "T1_01:band",
+                   "bbox": {"x": 760, "y": 300, "w": 400,
+                            "h": 200},
+                   "frames": {"from": 0, "to": 60},
+                   "lines": [{"x": 780, "y": 320, "w": 360,
+                              "h": 40}]}
+        ids = zoom_fixture("banded-zooming-pan", zooming_pan,
+                           band_el)
+        expect("a banded 'pan-v' whose zoom changes is "
+               "rejected too",
+               "A:T1_01:doc_zoom_centre" in ids, str(ids))
+        ids = zoom_fixture("banded-honest-pan", honest_pan,
+                           band_el)
+        expect("a banded honest pan-v is not rejected by "
+               "the anti-relabelling control",
+               "A:T1_01:doc_zoom_centre" not in ids, str(ids))
+
+        # ---------- check_render: highlight oracle ----------
+        from PIL import Image, ImageDraw
+        d_dir = td / "oracle"
+        d_dir.mkdir()
+        W, H, FPS, FRAMES = 320, 180, 30, 40
+        LINE2 = (40, 80, 280, 92)       # x0, y0, x1, y1
+        BAND = (30, 74, 290, 98)        # covers LINE2 + margin
+
+        def page(with_band, opaque_band=False):
+            img = Image.new("RGB", (W, H), (245, 242, 235))
+            dr = ImageDraw.Draw(img, "RGBA")
+            for (x0, y0, x1, y1) in ((40, 40, 280, 52), LINE2,
+                                     (40, 120, 280, 132)):
+                dr.rectangle([x0, y0, x1, y1], fill=(20, 20, 20))
+            if with_band:
+                if opaque_band:
+                    dr.rectangle([BAND[0], BAND[1], BAND[2],
+                                  BAND[3]], fill=(255, 217, 77))
+                else:
+                    dr.rectangle([BAND[0], BAND[1], BAND[2],
+                                  BAND[3]],
+                                 fill=(255, 217, 77, 140))
+            return img
+
+        def encode(frames, path):
+            tmp = d_dir / (path.stem + "-frames")
+            tmp.mkdir(exist_ok=True)
+            for i, fr in enumerate(frames):
+                fr.save(tmp / f"f{i:03d}.png")
+            # Lossless: the oracle's channel eps (3) sits
+            # just above the production masters' noise
+            # floor; a default-CRF toy encode rings around
+            # every glyph and drowns the differential.
+            r = sh(["ffmpeg", "-y", "-v", "error", "-framerate",
+                    str(FPS), "-i", str(tmp / "f%03d.png"),
+                    "-c:v", "libx264", "-qp", "0",
+                    "-pix_fmt", "yuv420p", str(path)])
+            if r.returncode != 0:
+                raise RuntimeError(r.stderr)
+
+        seg_video = d_dir / "seg.mp4"
+        encode([page(True)] * FRAMES
+               + [page(True, opaque_band=True)] * FRAMES,
+               seg_video)
+        # The band-off reference: T1_01's own page, band
+        # unpainted — one frame, at the with-frame index.
+        bo_video = d_dir / "band-off.mp4"
+        encode([page(False)], bo_video)
+
+        doc_el_d = {"kind": "doc", "id": "T1_01:doc",
+                    "frames": {"from": 0, "to": FRAMES},
+                    "bbox": {"x": 0, "y": 0, "w": W, "h": H},
+                    "zoom": {"z": 1.0, "cx": W / 2, "cy": H / 2,
+                             "land_s": 1.0}}
+        band_el_d = {"kind": "band", "id": "T1_01:band",
+                     "bbox": {"x": BAND[0], "y": BAND[1],
+                              "w": BAND[2] - BAND[0],
+                              "h": BAND[3] - BAND[1]},
+                     "frames": {"from": 0, "to": FRAMES},
+                     "lines": [{"x": LINE2[0], "y": LINE2[1],
+                                "w": LINE2[2] - LINE2[0],
+                                "h": LINE2[3] - LINE2[1]}]}
+        manifest_d = {"env": {"width": W, "height": H,
+                              "fps": FPS},
+                      "shots": [
+                          {"shot_id": "T1_01",
+                           "elements": [doc_el_d, band_el_d]},
+                          {"shot_id": "T1_02",
+                           "elements": [doc_el_d]}]}
+        shotlist_d = {"shots": [
+            {"shot_id": "T1_01", "template": "DocPage",
+             "duration_s": FRAMES / FPS, "props": {}},
+            {"shot_id": "T1_02", "template": "DocPage",
+             "duration_s": FRAMES / FPS,
+             "props": {"band_none": "second page shown as "
+                                    "evidence"}}]}
+        mp = d_dir / "manifest.json"
+        sp = d_dir / "shotlist.json"
+        mp.write_text(json.dumps(manifest_d))
+        sp.write_text(json.dumps(shotlist_d))
+        segs = d_dir / "segments.json"
+        segs.write_text(json.dumps([{
+            "video": str(seg_video), "fps": FPS,
+            "shots": [{"shot_id": "T1_01", "start_frame": 0},
+                      {"shot_id": "T1_02",
+                       "start_frame": FRAMES}]}]))
+        bosegs = d_dir / "band-off-segments.json"
+        bosegs.write_text(json.dumps({"segments": [{
+            "video": str(bo_video), "fps": FPS,
+            "first_frame": FRAMES - 5,
+            "shots": [{"shot_id": "T1_01",
+                       "start_frame": 0}]}]}))
+
+        def run_checker(extra):
+            out = d_dir / "outcomes.json"
+            r = sh([PY, "-B", str(TOOLS / "check_render.py"),
+                    "--shotlist", str(sp), "--manifest", str(mp),
+                    "--segments", str(segs),
+                    "--outcomes-out", str(out), *extra])
+            doc = json.loads(out.read_text()) \
+                if out.is_file() else {}
+            return r, doc
+
+        # (1) No band-off reference: UNDETERMINED — an
+        # INCOMPLETE entry, NOT a FAIL (the old code
+        # borrowed T1_02's first frame here and failed the
+        # honest band: the next shot's opaque band rect
+        # collapses the differential).
+        r, doc = run_checker([])
+        d_fails = [f for f in doc.get("failures", [])
+                   if f["check_id"] == "D:T1_01:highlight"]
+        d_inc = [f for f in doc.get("incomplete", [])
+                 if f["check_id"] == "D:T1_01:highlight"]
+        expect("no band-off reference -> UNDETERMINED "
+               "(INCOMPLETE), never a FAIL",
+               not d_fails and len(d_inc) == 1
+               and doc["sections"]["D"]["outcome"]
+               == "INCOMPLETE",
+               f"fails={d_fails} incomplete={d_inc}")
+        # (2) With the band-off reference of the same
+        # shot/frame: the honest band PASSes section D.
+        r, doc = run_checker(["--band-off-segments",
+                              str(bosegs)])
+        d_fails = [f for f in doc.get("failures", [])
+                   if f["check_id"].startswith("D:")]
+        d_inc = [f for f in doc.get("incomplete", [])
+                 if f["check_id"].startswith("D:")]
+        expect("band-off reference -> section D PASSes "
+               "the honest band",
+               not d_fails and not d_inc
+               and doc["sections"]["D"]["outcome"] == "PASS",
+               f"fails={d_fails} incomplete={d_inc}")
+        # (3) A band-off reference of a DIFFERENT page
+        # (its ink sits nowhere near the band): the
+        # containment proof FAILs — the reference is
+        # used, not trusted. (A reference with NO ink at
+        # all is the degenerate case: unmeasurable ->
+        # INCOMPLETE, like any unusable reference.)
+        wrong_bo = d_dir / "band-off-wrong.mp4"
+        wrong = Image.new("RGB", (W, H), (245, 242, 235))
+        _dr = ImageDraw.Draw(wrong)
+        for (x0, y0, x1, y1) in ((40, 16, 280, 28),
+                                 (40, 140, 280, 152),
+                                 (40, 158, 280, 170)):
+            _dr.rectangle([x0, y0, x1, y1], fill=(20, 20, 20))
+        encode([wrong], wrong_bo)
+        bosegs_wrong = d_dir / "band-off-segments-wrong.json"
+        bosegs_wrong.write_text(json.dumps({"segments": [{
+            "video": str(wrong_bo), "fps": FPS,
+            "first_frame": FRAMES - 5,
+            "shots": [{"shot_id": "T1_01",
+                       "start_frame": 0}]}]}))
+        r, doc = run_checker(["--band-off-segments",
+                              str(bosegs_wrong)])
+        d_fails = [f for f in doc.get("failures", [])
+                   if f["check_id"] == "D:T1_01:highlight"]
+        expect("band-off reference of another page -> "
+               "highlight FAIL (the proof still bites)",
+               len(d_fails) >= 1, str(doc.get("failures")))
+        # (4) parse_outcomes expands the UNDETERMINED
+        # channel into INCOMPLETE run-record entries.
+        r2, doc2 = run_checker([])
+        entries = rc.parse_outcomes(doc2)
+        inc_entries = [e for e in entries
+                       if e["outcome"] == "INCOMPLETE"
+                       and e["check_id"] == "D:T1_01:highlight"]
+        expect("parse_outcomes expands UNDETERMINED into "
+               "an INCOMPLETE entry",
+               len(inc_entries) == 1, str(entries))
+
+        # ---------- band-off variant machinery ----------
+        src_text = "a\nopacity: elOpacity(frame, band, 8, 5),\nb"
+        expect("band-off patch replaces the one anchor",
+               rc.patch_band_off_templates(src_text)
+               == "a\nopacity: 0,\nb")
+        for bad in ("no anchor here",
+                    src_text + "\n" + src_text):
+            try:
+                rc.patch_band_off_templates(bad)
+                ok = False
+            except ValueError:
+                ok = True
+            expect("band-off patch refuses a missing/"
+                   "duplicated anchor", ok)
+        plan = rc.band_off_plan(manifest_d, {"fps": FPS,
+                                             "segments": [{
+                                                 "id": "SegA",
+                                                 "shots": [
+                                                     {"from": 0,
+                                                      "shot": {"shot_id": "T1_01"}},
+                                                     {"from": FRAMES,
+                                                      "shot": {"shot_id": "T1_02"}}]}]})
+        expect("band_off_plan picks the banded shot at "
+               "band_to - 5",
+               plan == [{"shot_id": "T1_01",
+                         "segment": "SegA", "start_frame": 0,
+                         "frame": FRAMES - 5}], str(plan))
+
+        # End-to-end --band-off production against a fake
+        # remotion (the render_pipeline convention): the
+        # variant is a COPY — the source project's
+        # templates.tsx keeps its anchor byte for byte.
+        FAKE_REMOTION = """#!/bin/sh
+if [ "$1" = "bundle" ]; then
+  prev=""; out=""
+  for a in "$@"; do [ "$prev" = "--out-dir" ] && out="$a"; prev="$a"; done
+  mkdir -p "$out"
+  exit 0
+fi
+if [ "$1" = "render" ]; then
+  cp "$TAL_RENDER_FAKE_FRESH_MP4" "$4"
+  exit 0
+fi
+exit 0
+"""
+        bo_dir = td / "band-off-e2e"
+        proj = bo_dir / "proj"
+        (proj / "src" / "frozen").mkdir(parents=True)
+        (proj / "node_modules" / ".bin").mkdir(parents=True)
+        stub = proj / "node_modules" / ".bin" / "remotion"
+        stub.write_text(FAKE_REMOTION)
+        stub.chmod(0o755)
+        anchor_line = ("opacity: elOpacity(frame, band, "
+                       "8, 5),")
+        (proj / "src" / "frozen" / "templates.tsx").write_text(
+            "// fixture templates\nexport const x = {\n  "
+            + anchor_line + "\n};\n")
+        (proj / "src" / "index.tsx").write_text(
+            "export default 0;\n")
+        (proj / "package.json").write_text(
+            '{"name": "fixture", "version": "1.0.0"}\n')
+        data_bo = {"fps": FPS, "segments": [{
+            "id": "SegA", "frames": 2 * FRAMES, "w": W,
+            "h": H,
+            "shots": [{"from": 0,
+                       "shot": {"shot_id": "T1_01"}},
+                      {"from": FRAMES,
+                       "shot": {"shot_id": "T1_02"}}]}]}
+        (proj / "src" / "data.json").write_text(
+            json.dumps(data_bo))
+        man_bo = bo_dir / "manifest.json"
+        man_bo.write_text(json.dumps(manifest_d))
+        out_bo = bo_dir / "out"
+        env = {**os.environ,
+               "TAL_RENDER_FAKE_FRESH_MP4": str(bo_video)}
+        r = sh([PY, "-B", str(TOOLS / "render_chunks.py"),
+                "--project", str(proj), "--out", str(out_bo),
+                "--manifest", str(man_bo), "--band-off"],
+               env=env)
+        segfile = out_bo / "band-off-segments.json"
+        doc = json.loads(segfile.read_text()) \
+            if segfile.is_file() else {}
+        entries = doc.get("segments", [])
+        expect("--band-off production writes the reference "
+               "index for the banded shot",
+               r.returncode == 0 and len(entries) == 1
+               and entries[0]["first_frame"] == FRAMES - 5
+               and entries[0]["shots"] == [{
+                   "shot_id": "T1_01", "start_frame": 0}]
+               and Path(entries[0]["video"]).is_file(),
+               f"rc={r.returncode} doc={doc} "
+               f"err={r.stderr[-300:]}")
+        variant_tpl = (out_bo / "band-off-project" / "src"
+                       / "frozen" / "templates.tsx")
+        expect("the variant copy carries the band-off "
+               "patch; the source project is untouched",
+               variant_tpl.is_file()
+               and "opacity: 0," in variant_tpl.read_text()
+               and anchor_line not in variant_tpl.read_text()
+               and anchor_line in (
+                   proj / "src" / "frozen"
+                   / "templates.tsx").read_text())
+        # A project whose band paint moved: production
+        # refuses (the driver exits non-zero) rather than
+        # deriving a variant it cannot trust.
+        (proj / "src" / "frozen" / "templates.tsx").write_text(
+            "// no anchor here\n")
+        r = sh([PY, "-B", str(TOOLS / "render_chunks.py"),
+                "--project", str(proj), "--out", str(out_bo),
+                "--manifest", str(man_bo), "--band-off"],
+               env=env)
+        expect("--band-off production refuses a project "
+               "without the band-paint anchor",
+               r.returncode != 0, f"rc={r.returncode}")
+
     print(f"\n{len(fails)} failure(s)")
     for f in fails:
         print(" -", f)

@@ -308,8 +308,9 @@ def parse_outcomes(data):
     a summary object: {overall, exit_code, sections{A..I:
     {outcome, fail, adjudicated}}, adjudicated[{check_id, line,
     register_id, reason}], failures[{check_id, line}], notes[]}.
-    It expands to one entry per failure (FAIL) and per
-    adjudicated line (ADJUDICATED), plus one entry per section
+    It expands to one entry per failure (FAIL), per
+    adjudicated line (ADJUDICATED) and per incomplete line
+    (INCOMPLETE — the v2.12 UNDETERMINED channel), plus one entry per section
     whose outcome is BLOCKED or ERROR without a failure line
     (a missing segment video, a checker malfunction) so the
     join's blocking logic sees exactly what the checker
@@ -325,6 +326,16 @@ def parse_outcomes(data):
             if isinstance(item, dict):
                 entries.append(_outcome_entry(
                     item, "ADJUDICATED", len(entries)))
+        # v2.12 item 6 (remainder): the UNDETERMINED
+        # channel — checks that ran but could not be
+        # measured (the highlight oracle without a
+        # band-off reference) expand to INCOMPLETE
+        # entries: blocking at the seal, never a FAIL
+        # (no defect was found) and never silence.
+        for item in data.get("incomplete") or []:
+            if isinstance(item, dict):
+                entries.append(_outcome_entry(
+                    item, "INCOMPLETE", len(entries)))
         for section, sec in data["sections"].items():
             if not isinstance(sec, dict):
                 continue
@@ -2831,6 +2842,170 @@ def chunk_name(seg_id, start, end):
     return f"{seg_id}-{start:06d}-{end:06d}.mp4"
 
 
+# --- band-off references (v2.12 item 6 remainder) -------------
+# check_render's highlight oracle measures a painted band
+# against a band-free frame of the SAME shot at the SAME
+# camera state. No such frame exists inside a normal
+# render (the band lives for the whole shot), and the
+# pre-v2.12 oracle borrowed the next shot's first frame —
+# the cross-shot fallback that false-failed 14 honest
+# E12 bands. The reference is therefore RENDERED: a
+# variant project, copied from the render project, in
+# which the ONE band-paint expression in the copied
+# templates.tsx is set to opacity 0. The layout —
+# camera included — is computed by the unmodified
+# layout.mjs from the unmodified data.json, so the
+# variant's frames are the render's own frames with the
+# band unpainted. The frozen library itself is never
+# touched: the patch lands only in the copy, and the
+# copy is rebuilt from the project on every invocation.
+# If the anchor text is not found exactly once, the
+# variant is refused (SystemExit) and the caller runs
+# the checker without references — every banded shot
+# then reports UNDETERMINED, which escalates, instead
+# of a verdict borrowed from a neighbouring shot.
+
+BAND_OFF_ANCHOR = "opacity: elOpacity(frame, band, 8, 5),"
+BAND_OFF_REPLACEMENT = "opacity: 0,"
+
+
+def patch_band_off_templates(text):
+    """The band-off variant's one change: the band
+    element's paint opacity forced to 0. Raises ValueError
+    unless the anchor occurs exactly once — a library
+    whose band paint moved is a library this variant
+    cannot honestly derive from."""
+    n = text.count(BAND_OFF_ANCHOR)
+    if n != 1:
+        raise ValueError(
+            f"band paint anchor found {n} times, expected "
+            f"exactly 1 — the band-off variant cannot be "
+            f"derived from this templates.tsx")
+    return text.replace(BAND_OFF_ANCHOR,
+                        BAND_OFF_REPLACEMENT)
+
+
+def band_off_plan(manifest, data):
+    """The band-off renders a manifest + data.json need:
+    one per banded shot — {shot_id, segment, start_frame
+    (the shot's start in its segment), frame (the segment
+    frame of the band's last full-opacity frame,
+    band_to - 5)}. A shot whose band window is shorter
+    than the fade has no full-opacity frame and is
+    skipped here; the checker reports it UNDETERMINED
+    itself, explicitly."""
+    man = {s["shot_id"]: s for s in manifest.get("shots", [])}
+    plan = []
+    for seg in data.get("segments", []):
+        for sh in seg.get("shots", []):
+            shot = sh.get("shot") or {}
+            sid = shot.get("shot_id")
+            mshot = man.get(sid)
+            if not mshot:
+                continue
+            bands = [e for e in mshot.get("elements", [])
+                     if e.get("kind") == "band"]
+            if not bands:
+                continue
+            band = bands[0]
+            frames = band.get("frames") or {}
+            band_from = frames.get("from")
+            band_to = frames.get("to")
+            if not isinstance(band_from, int) \
+                    or not isinstance(band_to, int):
+                continue
+            if band_to - 5 < band_from:
+                continue
+            plan.append({"shot_id": sid,
+                         "segment": seg["id"],
+                         "start_frame": int(sh["from"]),
+                         "frame": int(sh["from"]) + band_to - 5})
+    return plan
+
+
+def produce_band_off_references(project, out, manifest_path,
+                                data, remotion):
+    """Build the band-off variant of `project`, render
+    the planned reference frames, and write
+    out/band-off-segments.json (the file check_render
+    --band-off-segments consumes). Returns the file's
+    path, or None when the manifest carries no banded
+    shot (no reference is needed). Raises SystemExit on
+    any failure — the variant is evidence machinery and
+    fails closed; the caller decides whether to proceed
+    without references (the checker then escalates every
+    banded shot as UNDETERMINED)."""
+    manifest = json.loads(Path(manifest_path).read_text())
+    plan = band_off_plan(manifest, data)
+    if not plan:
+        return None
+    project = Path(project)
+    out = Path(out)
+    variant = out / "band-off-project"
+    if variant.exists():
+        shutil.rmtree(variant)
+    variant.mkdir(parents=True)
+    shutil.copytree(project / "src", variant / "src")
+    for name in ("package.json", "package-lock.json"):
+        src = project / name
+        if src.is_file():
+            shutil.copy2(src, variant / name)
+    nm = project / "node_modules"
+    if nm.exists():
+        (variant / "node_modules").symlink_to(
+            nm.resolve(), target_is_directory=True)
+    templates = sorted((variant / "src").rglob("templates.tsx"))
+    if len(templates) != 1:
+        raise SystemExit(
+            f"band-off variant: expected exactly one "
+            f"templates.tsx under the project src, found "
+            f"{len(templates)} — failing closed")
+    tpl = templates[0]
+    try:
+        tpl.write_text(patch_band_off_templates(
+            tpl.read_text()))
+    except ValueError as exc:
+        raise SystemExit(f"band-off variant: {exc}")
+    entry = next((c for c in ("src/index.ts", "src/index.tsx")
+                  if (variant / c).exists()), None)
+    if entry is None:
+        raise SystemExit("band-off variant: no src/index.ts(x) "
+                         "entry point in the variant project")
+    bundle_dir = out / "band-off-bundle"
+    r = run([str(remotion), "bundle", entry,
+             "--out-dir", str(bundle_dir)], cwd=variant,
+            env=renderer_env())
+    if r.returncode != 0:
+        raise SystemExit("band-off variant: remotion bundle "
+                         f"failed: {r.stderr[-400:]}")
+    fps = data.get("fps", 30)
+    bo_dir = out / "band-off"
+    bo_dir.mkdir(parents=True, exist_ok=True)
+    segments = []
+    for item in plan:
+        dest = bo_dir / f"{item['shot_id']}.mp4"
+        r = run(render_command(
+            remotion, str(bundle_dir),
+            {"segment": item["segment"],
+             "start": item["frame"], "end": item["frame"]},
+            dest, 1), cwd=variant, env=renderer_env())
+        if r.returncode != 0 or not dest.is_file():
+            raise SystemExit(
+                f"band-off variant: reference render for "
+                f"{item['shot_id']} failed — failing closed")
+        segments.append({
+            "video": str(dest), "fps": fps,
+            "first_frame": item["frame"],
+            "shots": [{"shot_id": item["shot_id"],
+                       "start_frame": item["start_frame"]}]})
+    segfile = out / "band-off-segments.json"
+    segfile.write_text(json.dumps({"segments": segments},
+                                  indent=1) + "\n")
+    print(f"band-off references: {len(segments)} shot(s) -> "
+          f"{segfile}")
+    return segfile
+
+
 def main() -> int:
     wall_start = time.perf_counter()
     ap = argparse.ArgumentParser()
@@ -2873,6 +3048,10 @@ def main() -> int:
                     "is written and verified under it (§H-2)")
     ap.add_argument("--plan-frames", type=int, help="for final_gates on a single joined file")
     ap.add_argument("--plan", action="store_true", help="print the chunk plan JSON and exit")
+    ap.add_argument("--band-off", action="store_true",
+                    help="produce ONLY the band-off reference renders "
+                         "(check_render's highlight-oracle references) "
+                         "into --out and exit; requires --manifest")
     ap.add_argument("--chunk", help="SEG:START-END — render only this frame range")
     ap.add_argument("--chunk-out", help="output file for --chunk")
     ap.add_argument("--clean-compare", action="store_true",
@@ -2914,6 +3093,18 @@ def main() -> int:
                 f"segment {seg.get('id')}: data.json declares no w/h — every "
                 f"segment must carry its render dimensions (root-fix build)")
     seg_dims = {s["id"]: (s["w"], s["h"]) for s in segments}
+    if args.band_off:
+        # Mechanics mode (like --plan/--chunk): produce the
+        # highlight oracle's band-off references and exit.
+        if not args.manifest:
+            raise SystemExit("--band-off requires --manifest")
+        _remotion = project / "node_modules" / ".bin" / "remotion"
+        if not _remotion.exists():
+            raise SystemExit(f"remotion CLI not found at {_remotion}")
+        out.mkdir(parents=True, exist_ok=True)
+        produce_band_off_references(project, out, args.manifest,
+                                    data, _remotion)
+        return 0
     # §H (F15): an ASSEMBLY invocation produces the
     # deliverable — it must carry the full gate inputs.
     # A segments-only run (no --audio-master) is a
@@ -3684,6 +3875,24 @@ def main() -> int:
                   "--manifest", args.manifest,
                   "--segments", str(segfile),
                   "--outcomes-out", str(outcomes_path)]
+        # v2.12 item 6 (remainder): the highlight oracle's
+        # band-off references are produced from the same
+        # project before the checker runs. A production
+        # failure is loud but not fatal to the invocation:
+        # the checker then runs WITHOUT references and
+        # every banded shot escalates as UNDETERMINED
+        # (INCOMPLETE blocks the seal) — the failure can
+        # never silently become a borrowed-frame verdict.
+        try:
+            _bo = produce_band_off_references(
+                project, out, args.manifest, data, remotion)
+        except SystemExit as exc:
+            _bo = None
+            print(f"band-off references NOT produced ({exc}) "
+                  f"— check_render runs without them; banded "
+                  f"shots will report UNDETERMINED")
+        if _bo is not None:
+            cr_cmd += ["--band-off-segments", str(_bo)]
         # Batch 16 (Class A, C2): --spec reaches the
         # checker too — it used to stop at this driver,
         # so check_render judged against its default

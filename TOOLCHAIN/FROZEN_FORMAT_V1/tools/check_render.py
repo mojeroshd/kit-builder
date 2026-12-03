@@ -521,6 +521,13 @@ def main() -> int:
     ap.add_argument("--shotlist", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--segments")
+    ap.add_argument("--band-off-segments",
+                    help="JSON segments file of BAND-OFF renders (the same shots "
+                         "rendered from a variant project whose band paint is "
+                         "suppressed, layout identical) — section D's highlight "
+                         "oracle measures against these frames, never against a "
+                         "neighbouring shot's frame; a banded shot with no usable "
+                         "band-off reference is UNDETERMINED (INCOMPLETE)")
     ap.add_argument("--adjudications", help="JSON list of pre-registered adjudication entries")
     ap.add_argument("--outcomes-out", help="write the machine-readable outcomes JSON here")
     ap.add_argument("--episode", help="episode id for adjudication matching (default: derived from the first shot id)")
@@ -537,26 +544,37 @@ def main() -> int:
             Path(args.outcomes_out).write_bytes(json.dumps({
                 "tool": "check_render", "overall": "ERROR", "exit_code": 1,
                 "error": repr(exc), "sections": {}, "adjudicated": [],
-                "failures": [], "notes": []}, indent=1).encode("utf-8")
+                "failures": [], "incomplete": [],
+                "notes": []}, indent=1).encode("utf-8")
                 + b"\n")
         return 1
 
 
 def resolve_outcomes(adjudicated, unadjudicated, *,
                      blocked_sections, segments_given,
-                     sections_run):
+                     sections_run, incomplete=()):
     """Per-section outcomes + overall + exit code (v2.11,
     Class M1, F-43). A section that did not run — segments
     were given, it is not BLOCKED, and its block never marked
     itself in sections_run — is INCOMPLETE, never the PASS a
     zero-record section used to read as. NOT_APPLICABLE
     remains what it was: derived from the invocation (no
-    segments), never declared by a section."""
+    segments), never declared by a section.
+
+    v2.12 item 6 (remainder): a check that RAN but could
+    not be measured (the highlight oracle without a usable
+    band-off reference — UNDETERMINED) is reported through
+    the `incomplete` channel: its section reads INCOMPLETE,
+    never PASS and never FAIL — the checker found no
+    defect; it could not judge, and the run escalates
+    instead of passing or failing the film."""
     sections = {}
     for sec in "ABCDEFGHIJ":
         sec_fails = [r for r in unadjudicated
                      if r["check_id"].startswith(sec + ":")]
         sec_adj = [r for r in adjudicated
+                   if r["check_id"].startswith(sec + ":")]
+        sec_inc = [r for r in incomplete
                    if r["check_id"].startswith(sec + ":")]
         if sec in blocked_sections:
             outcome = "BLOCKED"
@@ -566,6 +584,8 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
             outcome = "INCOMPLETE"
         elif sec_fails:
             outcome = "FAIL"
+        elif sec_inc:
+            outcome = "INCOMPLETE"
         elif sec_adj:
             outcome = "ADJUDICATED"
         else:
@@ -669,6 +689,16 @@ def _run(args) -> int:
 
     def F(line):
         fails.append({"line": line, "check_id": derive_check_id(line)})
+
+    incompletes = []
+
+    def INC(line):
+        # A check that ran but could not be measured
+        # (UNDETERMINED): escalates as INCOMPLETE — it is
+        # not a defect finding and must never read as one,
+        # and it must never read as a pass either.
+        incompletes.append(
+            {"line": line, "check_id": derive_check_id(line)})
 
     man_shots = {sh["shot_id"]: sh for sh in manifest["shots"]}
     if set(man_shots) != {s_["shot_id"] for s_ in shotlist["shots"]}:
@@ -825,14 +855,82 @@ def _run(args) -> int:
                               if e["kind"] == "band"]
                 band_el_a = band_els_a[0] \
                     if band_els_a else None
+                # v2.12 item 6 (remainder): the camera checks
+                # are scoped by the manifest-DECLARED move
+                # (doc.cam.move — the declaration the layout
+                # itself wrote). The -04 centre test below
+                # judged every move by the push-in rule: for
+                # a pan, _eff_zoom returns the pan's END
+                # centre, which deliberately does NOT equal
+                # the document centre — E12's five honest
+                # pan-v shots (constant zoom, centre
+                # travelling on the vertical axis) all
+                # false-failed doc_zoom_centre. A declared
+                # pan is now judged as a pan: its zoom must
+                # NOT change (the anti-relabelling control —
+                # a "pan-v" whose zoom changes is a zoom
+                # wearing a pan's name, and the layout's
+                # pan fitting was never applied to it), and
+                # its centre must travel on the declared
+                # axis only.
+                _cam_a = doc_el.get("cam") \
+                    if isinstance(doc_el.get("cam"), dict) \
+                    else None
+                _move_a = (_cam_a or {}).get("move") \
+                    or "push-in"
+
+                def _pan_scoping_fail():
+                    """True when a FAIL was recorded. Judges
+                    a declared pan's camera record: both
+                    end states present, zoom constant,
+                    travel on the declared axis only."""
+                    fr = (_cam_a or {}).get("from")
+                    to = (_cam_a or {}).get("to")
+                    if not (isinstance(fr, dict)
+                            and isinstance(to, dict)
+                            and all(isinstance(fr.get(k),
+                                               (int, float))
+                                    and isinstance(to.get(k),
+                                                   (int, float))
+                                    for k in ("z", "cx",
+                                              "cy"))):
+                        F(f"{sid}: doc zoom centre: declared "
+                          f"{_move_a} carries no usable "
+                          f"from/to camera states — the move "
+                          f"cannot be verified")
+                        return True
+                    if abs(fr["z"] - to["z"]) > 0.01:
+                        F(f"{sid}: doc zoom centre: declared "
+                          f"{_move_a} but the zoom changes "
+                          f"from z={fr['z']} to z={to['z']} "
+                          f"— a pan does not zoom; the move "
+                          f"is mislabelled "
+                          f"(anti-relabelling control)")
+                        return True
+                    _off = "cx" if _move_a == "pan-v" \
+                        else "cy"
+                    if abs(fr[_off] - to[_off]) > 0.51:
+                        F(f"{sid}: doc zoom centre: declared "
+                          f"{_move_a} but the centre travels "
+                          f"on the {_off} axis "
+                          f"({fr[_off]} -> {to[_off]}) — a "
+                          f"{_move_a} moves on one axis only")
+                        return True
+                    return False
+
                 if band_el_a is None:
                     # LAYOUT TEST (iteration -04): for a BAND-LESS
                     # DocPage the push-in's landing is the document's
                     # own centre. The layout engine records where the
                     # doc centre lands as (zoom.cx, zoom.cy); it must
                     # equal the doc box centre (0.51 px = manifest
-                    # rounding).
-                    if (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
+                    # rounding). v2.12: scoped by the declared
+                    # move — a pull-out ends on the full view
+                    # (the same centred end state), a pan is
+                    # judged by the pan rules above.
+                    if _move_a in ("pan-h", "pan-v"):
+                        _pan_scoping_fail()
+                    elif (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
                             or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
                         F(f"{sid}: doc zoom centre is not the document centre")
                 else:
@@ -868,11 +966,16 @@ def _run(args) -> int:
                     _band_ok = None not in (_smx, _smt, _smb)
                     if _band_ok:
                         mx, mt, mb = _smx * W, _smt * H, _smb * H
-                    _cam_a = doc_el.get("cam") \
-                        if isinstance(doc_el.get("cam"), dict) \
-                        else None
-                    _move_a = (_cam_a or {}).get("move") \
-                        or "push-in"
+                    # (_cam_a / _move_a are computed once,
+                    # above the band-less/banded split.)
+                    # A banded pan carries the same
+                    # anti-relabelling control as a band-less
+                    # one: a "pan" whose zoom changes was
+                    # never fitted by the layout's pan rules,
+                    # so the half-band judgements below would
+                    # be judging a move that does not exist.
+                    if _move_a in ("pan-h", "pan-v"):
+                        _pan_scoping_fail()
 
                     def _rect_at_state(state, rect):
                         zz = state["z"]
@@ -1444,6 +1547,41 @@ def _run(args) -> int:
                     int(round(abs(ey1 - ey0) * ky)))
 
         segments = json.loads(Path(args.segments).read_text())
+        # v2.12 item 6 (remainder): the highlight oracle's
+        # reference frames come from BAND-OFF renders of
+        # the same shots (render_chunks --band-off): a
+        # variant project whose band PAINT is suppressed
+        # with the layout — camera included — identical,
+        # so the differential isolates exactly the painted
+        # band. The map is shot_id -> {video, first_frame,
+        # start_frame}: the frame for a shot-local frame L
+        # sits at index start_frame + L - first_frame in
+        # the band-off video (first_frame is the main
+        # composition frame the band-off video starts at —
+        # 0 for a whole-segment render, the with-frame
+        # itself for a single-frame render). A supplied but
+        # unreadable file leaves the map empty: every
+        # banded shot then reports UNDETERMINED rather
+        # than borrowing a neighbour's frame.
+        band_off = {}
+        if args.band_off_segments:
+            try:
+                _bo = json.loads(
+                    Path(args.band_off_segments).read_text())
+                for _sg in _bo.get("segments", []):
+                    for _sh in _sg.get("shots", []):
+                        band_off[_sh["shot_id"]] = {
+                            "video": _sg["video"],
+                            "first_frame": int(
+                                _sg.get("first_frame", 0)),
+                            "start_frame": int(
+                                _sh["start_frame"])}
+            except (OSError, ValueError, KeyError,
+                    TypeError) as exc:
+                print(f"highlight proof: band-off segments "
+                      f"file unreadable ({exc}) — every "
+                      f"banded shot is UNDETERMINED")
+                band_off = {}
         gates = limits.get("gates") or {}
         warm_min = spec_rc["highlight_min_warmth_delta"]
         shotlist_by_id = {s_["shot_id"]: s_ for s_ in shotlist["shots"]}
@@ -1493,16 +1631,29 @@ def _run(args) -> int:
                         # pan moves, banded landings), diluting the
                         # warmth below the gate and demanding the
                         # band be repainted brighter instead of
-                        # seeing it. The oracle needs no camera
-                        # record at all: the band fades out over
-                        # its final five frames (the renderer's
-                        # elOpacity), so the frame at frames.to - 5
-                        # (opacity 1.0) differenced against a frame
-                        # where the band is effectively gone
-                        # (frames.to + 1, or frames.to - 1 at
-                        # opacity 0.2 when the shot ends first)
-                        # isolates exactly the painted band,
-                        # wherever the camera put it.
+                        # seeing it.
+                        #
+                        # v2.12 item 6 (remainder): the oracle's
+                        # REFERENCE is a band-off render of the
+                        # SAME shot and frame (the with-frame is
+                        # frames.to - 5, the band's last
+                        # full-opacity frame). The fade-pair this
+                        # replaces differenced against
+                        # frames.to + 1 — for a full-lifetime
+                        # band that is the NEXT SHOT's first
+                        # frame, and when that page carries ink
+                        # in the band's rect the differential
+                        # collapses (E12: 14 highlight FAILs on
+                        # honest bands, deltas 0.0-4.5 against
+                        # the 6.0 gate — a checker false
+                        # positive, proven and adjudicated).
+                        # The cross-shot fallback is DELETED,
+                        # together with the frames.to - 1
+                        # partial-opacity stand-in: with no
+                        # usable band-off reference the proof
+                        # is UNDETERMINED (INCOMPLETE — it
+                        # escalates), never a borrowed frame
+                        # and never a verdict on the film.
                         oracle = _pixel_oracle()
                         draw = band.get("draw")
                         band_from = band["frames"]["from"]
@@ -1519,20 +1670,48 @@ def _run(args) -> int:
                                 return None
                             return png
 
+                        def extract_ref(local_frame):
+                            bo = band_off.get(sid)
+                            if bo is None:
+                                return None
+                            idx = bo["start_frame"] \
+                                + int(round(local_frame)) \
+                                - bo["first_frame"]
+                            if idx < 0:
+                                return None
+                            png = Path(td) / f"hlref-{sid}-{int(round(local_frame))}.png"
+                            proc = subprocess.run(
+                                ["ffmpeg", "-y", "-v", "error", "-i", bo["video"], "-vf",
+                                 f"select=eq(n\\,{idx})", "-vsync", "0", "-frames:v", "1", str(png)],
+                                check=False, stdin=subprocess.DEVNULL)
+                            if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
+                                return None
+                            return png
+
                         full_local = band_to - 5
                         if full_local < band_from:
-                            F(f"highlight proof {sid}: band window too short for a fade-pair measurement (oracle)")
+                            # The segment-boundary case, handled
+                            # explicitly: the band's window is
+                            # shorter than the fade — no
+                            # full-opacity frame of this band
+                            # exists inside its own shot, so
+                            # there is nothing to measure.
+                            INC(f"highlight proof {sid}: band window ({band_from}..{band_to}) is shorter than the band fade — no full-opacity frame exists inside the shot: UNDETERMINED (oracle)")
                             continue
                         full_png = extract(full_local)
-                        ref_png = extract(band_to + 1)
-                        if ref_png is None:
-                            ref_png = extract(band_to - 1)
-                        if full_png is None or ref_png is None:
+                        if full_png is None:
                             F(f"highlight proof {sid}: band frames unreadable for the oracle measurement")
+                            continue
+                        if sid not in band_off:
+                            INC(f"highlight proof {sid}: no band-off reference for this shot — the oracle measures a band only against a band-off render of the same shot and frame, never against a neighbouring shot: UNDETERMINED (oracle)")
+                            continue
+                        ref_png = extract_ref(full_local)
+                        if ref_png is None:
+                            INC(f"highlight proof {sid}: the band-off reference frame is unusable: UNDETERMINED (oracle)")
                             continue
                         m = oracle.measure_band(str(full_png), str(ref_png))
                         if m["status"] != "PASS":
-                            F(f"highlight proof {sid}: band measurement incomplete (oracle: {m['reason']})")
+                            INC(f"highlight proof {sid}: band measurement could not be taken (oracle: {m['reason']}): UNDETERMINED (oracle)")
                             continue
                         bx, by, bw, bh = m["bounds"]
                         delta = m["delta"]
@@ -1609,10 +1788,17 @@ def _run(args) -> int:
                             except Exception:
                                 ink_lines = None
                         if not ink_lines:
-                            F(f"highlight proof {sid}: spoken-line "
-                              f"ink unmeasurable on the reference "
-                              f"frame — containment proof "
-                              f"INCOMPLETE (oracle)")
+                            # v2.12 item 6 (remainder): an
+                            # INCOMPLETE proof is reported
+                            # through the incomplete channel
+                            # it names — it used to be a FAIL
+                            # line, so a proof the checker
+                            # could not take read as a defect
+                            # of the film.
+                            INC(f"highlight proof {sid}: spoken-line "
+                                f"ink unmeasurable on the reference "
+                                f"frame — containment proof "
+                                f"INCOMPLETE (oracle)")
                             continue
                         # Batch 16 (Class G, report #4): the
                         # spoken lines come from the RECORD —
@@ -1726,6 +1912,11 @@ def _run(args) -> int:
                             ink_lines=_marked, margin=5,
                             spec_path=args.spec,
                             page_x_range=_page_x)
+                        if _bv["status"] == "INCOMPLETE":
+                            INC(f"highlight proof {sid}: band "
+                                f"containment INCOMPLETE "
+                                f"(oracle: {_bv.get('reason')})")
+                            continue
                         if _bv["status"] != "PASS":
                             F(f"highlight proof {sid}: band "
                               f"containment {_bv['status']} "
@@ -1773,7 +1964,7 @@ def _run(args) -> int:
                                 _kx, _ky, early_local / fps,
                                 srec["duration_s"])
                             if _eb is None:
-                                F(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
+                                INC(f"highlight proof {sid}: the band's position at the draw frame cannot be reconstructed from the camera record — draw-on proof INCOMPLETE (oracle)")
                                 continue
                             bx, by, bw, bh = _eb
                             drawn = (bx, by, max(2, int(bw * dp * 0.85)), bh)
@@ -2407,7 +2598,8 @@ def _run(args) -> int:
         adjudicated, unadjudicated,
         blocked_sections=blocked_sections,
         segments_given=segments_given,
-        sections_run=sections_run)
+        sections_run=sections_run,
+        incomplete=incompletes)
     if args.outcomes_out:
         Path(args.outcomes_out).write_bytes(json.dumps({
             "tool": "check_render", "episode": episode,
@@ -2420,7 +2612,14 @@ def _run(args) -> int:
                              "reason": r["reason"]} for r in adjudicated],
             "failures": [{"check_id": r["check_id"], "line": r["line"]}
                          for r in unadjudicated],
+            "incomplete": [{"check_id": r["check_id"],
+                            "line": r["line"]}
+                           for r in incompletes],
             "notes": notes}, indent=1).encode("utf-8") + b"\n")
+    if incompletes:
+        print(f"CHECK INCOMPLETE ({len(incompletes)}):")
+        for r in incompletes:
+            print(f"  - [UNDETERMINED] {r['line']}")
     if adjudicated:
         print(f"CHECK ADJUDICATED ({len(adjudicated)}):")
         for r in adjudicated:
