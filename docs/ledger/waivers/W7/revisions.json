@@ -2,9 +2,11 @@
   "admission_commits_touching_bound_files": [
     {
       "files": [
-        "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py",
+        "TOOLCHAIN/FROZEN_FORMAT_V1/src/layout.mjs",
         "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json",
-        "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.mjs"
+        "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.mjs",
+        "TOOLCHAIN/FROZEN_FORMAT_V1/tools/build_stills_pack.py",
+        "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py"
       ],
       "sha": "40d882c071783a0c62c7dabec274d7e28af8e935",
       "subject": "v2.12 chart admission: AnimatedLineChart template + E13+ BarChart ban"
@@ -18,9 +20,13 @@
     }
   ],
   "admission_revision": "3fc25584d31756f060d638bafb2f434667f56902",
-  "binding_check": "both receipts record validate_shotlist.py = pre-admission file hash and config_sha256 = pre-admission limits.json hash (verified by audit-output.json)",
+  "binding_check": "all four receipts-bound files verified: both receipts record validate_shotlist.py, build_stills_pack.py and layout.mjs at their pre-admission hashes in the receipt tools map, and limits.json at its pre-admission hash as config_sha256 (verified by audit-output.json and audit-output-2.json). The admission changed exactly these four files in the receipts' whole bound surface (every other receipt tool, deliverable-spec.json, deliverable_spec.py and face_overlap.py are byte-identical between the two revisions).",
   "commits_after_fb19392_touching_bound_files": [],
   "files": {
+    "TOOLCHAIN/FROZEN_FORMAT_V1/src/layout.mjs": {
+      "post_sha256": "9059b911fb0a49d2d97caea6177615b4f8515f65349b78f5ed9d40f20dff6033",
+      "pre_sha256": "222e141b2b459987de31855ff70081cfcba1a310fc041247e4e50ea5c99ce0a1"
+    },
     "TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json": {
       "post_sha256": "1b88d267f951af695c7c143137aba5b016c074e45b07e6f70f434b3d50a7c89d",
       "pre_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312"
@@ -30,12 +36,17 @@
       "post_sha256": "7d7f7f1412523eb8f4eb60e51e55a5a29956a21e256f6c407841fa2306662d94",
       "pre_sha256": "4a7b75ed52bd9f404c2adff25549f749abcc5baa49d885c56b2010c9b22ddcec"
     },
+    "TOOLCHAIN/FROZEN_FORMAT_V1/tools/build_stills_pack.py": {
+      "post_sha256": "ba23570a2a699d9d7412ae786c4f28331cc473d34085742cfcf3ef7d1ff72ac0",
+      "pre_sha256": "dfe0e8dc4b7d51687cab2d41a87f4786f544d1074bd665eaa2a33096ed5f091a"
+    },
     "TOOLCHAIN/FROZEN_FORMAT_V1/tools/validate_shotlist.py": {
       "post_sha256": "3f2baafcee9967c9022bfabf6fb6f0d8381d0496b95a789afa9f3b8962d97484",
       "pre_sha256": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf"
     }
   },
   "pre_admission_revision": "21eeaba27dc5ad33362d96f5d2fe488f0d949588",
+  "receipt_surface_note": "The D6 trust check breaks at the first stale tool, so the ledger self-check only ever REPORTED validate_shotlist.py + limits.json; the full surface was enumerated by hashing every receipt-bound file at both revisions.",
   "receipts": {
     "e11-morgan-belmont": {
       "cues_sha256": "09286e77815ad576c90c03b3185681bb91e9558c3adef8daa529d54f40409343",
@@ -46,6 +57,8 @@
       },
       "preflight_record_sha256_field": "645690cdb4990934f2ff9e7a4f64a45b679fa26215acd134f8f496a8ad2e092a",
       "receipt_config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+      "receipt_tools_build_stills_pack_py": "dfe0e8dc4b7d51687cab2d41a87f4786f544d1074bd665eaa2a33096ed5f091a",
+      "receipt_tools_layout_mjs": "222e141b2b459987de31855ff70081cfcba1a310fc041247e4e50ea5c99ce0a1",
       "receipt_tools_validate_shotlist_py": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf",
       "shotlist_sha256": "87c013768adb30215824c932778b78be31ee467732a7ddddd1bd0229c2843ac7",
       "stage": "scene_sample",
@@ -60,6 +73,8 @@
       },
       "preflight_record_sha256_field": "c987d4551dde0bc3f0115e3c1d71456fa40d53a5ad8519298179a64077a32dc1",
       "receipt_config_sha256": "d27f2b8d21c4a21e3b430710f0505714499d4e0bcb3b8f2cb2f0daab24eb2312",
+      "receipt_tools_build_stills_pack_py": "dfe0e8dc4b7d51687cab2d41a87f4786f544d1074bd665eaa2a33096ed5f091a",
+      "receipt_tools_layout_mjs": "222e141b2b459987de31855ff70081cfcba1a310fc041247e4e50ea5c99ce0a1",
       "receipt_tools_validate_shotlist_py": "bd1781ea18696d31d87cf2ec8668cdd60b63b88e7395344b1bab55e2e5fc4adf",
       "shotlist_sha256": "bf6727030199e477c80d502b5b227ca12cb4335849c27a4de311bf531b8d9dce",
       "stage": "scene_sample",

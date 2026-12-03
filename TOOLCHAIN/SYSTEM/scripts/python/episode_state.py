@@ -1716,7 +1716,8 @@ def public_override_notes(record, base=None):
     return lines
 
 
-def _d6_machine_errors(entry, base=None, narration_sha256=None):
+def _d6_machine_errors(entry, base=None, narration_sha256=None,
+                       record_path=None, episode=None):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
     For governed scene_sample entries the text-hold verdict is
@@ -1811,7 +1812,8 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None):
     # code/config and RE-DERIVED. A hand-written record with the
     # right shape satisfies none of this.
     blocked, fails, _notes = _d6_trust_errors(
-        entry, base, preflight, narration_sha256=narration_sha256)
+        entry, base, preflight, narration_sha256=narration_sha256,
+        record_path=record_path, episode=episode)
     errors.extend(blocked)
     errors.extend(fails)
     return errors
@@ -2795,7 +2797,8 @@ def _derived_face_status(preflight, base, entry=None):
 
 
 def _d6_trust_errors(entry, base, preflight,
-                     narration_sha256=None):
+                     narration_sha256=None, record_path=None,
+                     episode=None):
     """C-RT04 + Group H checks over a resolved preflight record.
 
     Returns (blocked, fails, overridden_notes): missing or
@@ -3378,10 +3381,320 @@ def _d6_trust_errors(entry, base, preflight,
                          'layers', 'narration_unbound',
                          'face_layer', 'layout_540p',
                          'rederive_failed'}
-        blocked = [msg for key, msg in blocked
+        blocked = [(key, msg) for key, msg in blocked
                    if key in NON_EXCUSABLE
                    or key not in excused]
-    return blocked, fails, notes
+    # W7 (v2.12 chart re-landing; شورا ruling 2026-12-03,
+    # remedy (a)): a fully-bound D6 register row may waive
+    # EXACTLY the receipt-staleness findings inside its bound
+    # four-file surface — the validate_shotlist.py /
+    # build_stills_pack.py / layout.mjs tool staleness and
+    # the limits.json config staleness — and only after the
+    # verification in _d6_register_waiver re-proves every
+    # bound identity against the record, the receipt, the
+    # files on disk and the evidence bundle. Any other
+    # BLOCKED item, and any staleness beyond the bound set,
+    # stands. The waived findings leave as a loud note (the
+    # check prints them as WAIVED via public_waiver_notes);
+    # the receipt is never described as fresh.
+    if blocked:
+        blocked, _waiver_note = _d6_waive_staleness(
+            blocked, entry, preflight, record_path, episode)
+        if _waiver_note:
+            notes.append(_waiver_note)
+    return [msg for _key, msg in blocked], fails, notes
+
+
+# --- W7: the D6 register-waiver path (v2.12 chart re-landing;
+# شورا ruling 2026-12-03, remedy (a)) ---
+# The D15 path (_d15_waiver_errors) validates a register row's
+# rule, scope and expiry. A D6 staleness waiver needs more:
+# the finding is a hash mismatch between a sealed receipt and
+# the gate files on disk, so the row must bind the mismatch
+# itself — the exact records and preflight bindings, the
+# causing commits, the bound files' before/after hashes and a
+# digest of the evidence bundle — and the checker VERIFIES
+# every bound value at check time. A D6 row without the full
+# binding set is inert: it waives nothing, exactly as if the
+# row were absent. The bound set is the FULL staleness surface
+# of the finding it waives: the admission that caused it
+# changed four receipt-bound files (the trust check breaks at
+# the first mismatch, so only two were ever REPORTED, but a
+# row binding a subset must NOT waive — the surface check
+# below requires every stale item on the record to be inside
+# the bound set). The files' receipt-side identities are the
+# receipt's tools entries (validate_shotlist.py,
+# build_stills_pack.py, layout.mjs) and its config_sha256
+# (limits.json).
+D6_STALENESS_TOOL_PATH = ('TOOLCHAIN/FROZEN_FORMAT_V1/tools/'
+                          'validate_shotlist.py')
+D6_STALENESS_CONFIG_PATH = 'TOOLCHAIN/FROZEN_FORMAT_V1/src/limits.json'
+D6_STALENESS_PACK_PATH = ('TOOLCHAIN/FROZEN_FORMAT_V1/tools/'
+                          'build_stills_pack.py')
+D6_STALENESS_LAYOUT_PATH = 'TOOLCHAIN/FROZEN_FORMAT_V1/src/layout.mjs'
+D6_STALENESS_FILE_PATHS = frozenset({
+    D6_STALENESS_TOOL_PATH, D6_STALENESS_CONFIG_PATH,
+    D6_STALENESS_PACK_PATH, D6_STALENESS_LAYOUT_PATH})
+# The bound TOOL files' receipt-side names (the config file's
+# receipt identity is config_sha256, checked separately).
+D6_STALENESS_TOOL_NAMES = {
+    D6_STALENESS_TOOL_PATH: 'validate_shotlist.py',
+    D6_STALENESS_PACK_PATH: 'build_stills_pack.py',
+    D6_STALENESS_LAYOUT_PATH: 'layout.mjs',
+}
+_HEX64 = re.compile(r'^[0-9a-f]{64}$')
+_HEX40 = re.compile(r'^[0-9a-f]{40}$')
+
+
+def _bundle_digest(bundle_dir):
+    """SHA-256 over a directory's contents: one
+    '<relative path>  <file sha256>' line per regular file,
+    sorted by relative path. None when the directory is
+    missing or holds no files — an absent or empty bundle
+    proves nothing."""
+    if not isinstance(bundle_dir, Path) or not bundle_dir.is_dir():
+        return None
+    lines = []
+    for p in sorted(bundle_dir.rglob('*')):
+        if p.is_file() and not p.is_symlink():
+            lines.append(p.relative_to(bundle_dir).as_posix()
+                         + '  ' + _digest(p.read_bytes()))
+    if not lines:
+        return None
+    return _digest(('\n'.join(lines) + '\n').encode('utf-8'))
+
+
+def _d6_staleness_binding(row):
+    """The row's ``d6_staleness`` binding, or None when the
+    row does not carry the FULL binding set (an incomplete
+    row is inert — treated as no waiver, never as a partial
+    one). The set: the exact records (repository-relative
+    state-record path, scene_sample stage, episode slug,
+    sealed preflight binding hash), the causing admission
+    commits, ALL FOUR bound files with before/after SHA-256,
+    and the evidence bundle's path + content digest. A row
+    whose files list binds only a subset of the four (or any
+    other path) does not carry the full set and is inert."""
+    if not isinstance(row, dict):
+        return None
+    b = row.get('d6_staleness')
+    if not isinstance(b, dict):
+        return None
+    records = b.get('records')
+    if not isinstance(records, list) or not records:
+        return None
+    for item in records:
+        if not isinstance(item, dict):
+            return None
+        if not isinstance(item.get('state_record'), str) \
+                or not item['state_record'].strip():
+            return None
+        if item.get('stage') != 'scene_sample':
+            return None
+        if not isinstance(item.get('episode'), str) \
+                or not item['episode'].strip():
+            return None
+        if not _HEX64.match(str(item.get('preflight_sha256')
+                                or '')):
+            return None
+    commits = b.get('causing_commits')
+    if not isinstance(commits, list) or not commits:
+        return None
+    if any(not _HEX40.match(str(c or '')) for c in commits):
+        return None
+    files = b.get('files')
+    if not isinstance(files, list):
+        return None
+    paths = set()
+    for f in files:
+        if not isinstance(f, dict):
+            return None
+        if f.get('path') not in D6_STALENESS_FILE_PATHS:
+            return None
+        if not _HEX64.match(str(f.get('before_sha256') or '')) \
+                or not _HEX64.match(str(f.get('after_sha256')
+                                       or '')):
+            return None
+        paths.add(f['path'])
+    if paths != D6_STALENESS_FILE_PATHS:
+        return None
+    if not isinstance(b.get('evidence_bundle'), str) \
+            or not b['evidence_bundle'].strip():
+        return None
+    if not _HEX64.match(str(b.get('evidence_digest') or '')):
+        return None
+    return b
+
+
+def _d6_staleness_surface_ok(binding, receipt, root):
+    """The receipt's whole staleness surface is EXACTLY the
+    bound set: for every bound file the receipt recorded the
+    BEFORE hash and the file on disk now hashes to the AFTER
+    hash, and every OTHER receipt-bound tool/config value
+    still matches the file on disk — a later edit anywhere
+    else in the gate surface is a different staleness, and
+    this waiver does not reach it. A record whose staleness
+    extends beyond the bound set is NOT waived, and neither
+    is a record whose bound files are not all stale in
+    exactly the bound way."""
+    files = {f['path']: f for f in binding['files']}
+    recorded_tools = receipt.get('tools') \
+        if isinstance(receipt.get('tools'), dict) else {}
+
+    def _now(rel):
+        p = root / rel
+        return _digest(p.read_bytes()) if p.is_file() else None
+
+    for path, name in D6_STALENESS_TOOL_NAMES.items():
+        bound = files[path]
+        if recorded_tools.get(name) != bound['before_sha256']:
+            return False
+        if _now(path) != bound['after_sha256']:
+            return False
+    conf_b = files[D6_STALENESS_CONFIG_PATH]
+    if receipt.get('config_sha256') != conf_b['before_sha256']:
+        return False
+    if _now(D6_STALENESS_CONFIG_PATH) != conf_b['after_sha256']:
+        return False
+    tools_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+    src_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'src'
+    bound_names = set(D6_STALENESS_TOOL_NAMES.values())
+    for name in D6_GATE_MANIFEST['receipt_tools']:
+        if name in bound_names:
+            continue
+        p = (tools_dir / name) if (tools_dir / name).is_file() \
+            else (src_dir / name)
+        now = _digest(p.read_bytes()) if p.is_file() else None
+        if recorded_tools.get(name) != now:
+            return False
+    if 'deliverable_spec.py' in recorded_tools:
+        p = tools_dir / 'deliverable_spec.py'
+        now = _digest(p.read_bytes()) if p.is_file() else None
+        if recorded_tools.get('deliverable_spec.py') != now:
+            return False
+    if receipt.get('spec_sha256') is not None:
+        p = src_dir / 'deliverable-spec.json'
+        now = _digest(p.read_bytes()) if p.is_file() else None
+        if receipt.get('spec_sha256') != now:
+            return False
+    if 'face_overlap.py' in recorded_tools:
+        p = tools_dir / 'face_overlap.py'
+        now = _digest(p.read_bytes()) if p.is_file() else None
+        if recorded_tools.get('face_overlap.py') != now:
+            return False
+    return True
+
+
+def _d6_register_waiver(entry, receipt, record_path,
+                        episode=None, today=None):
+    """Whether a fully-bound register row waives THIS
+    record's D6 receipt staleness — VERIFIED, not merely
+    read. Returns (row, record_binding) or None. Every leg
+    must hold: the register loads clean; a rule-D6 row
+    carries the full binding set; the row is unexpired
+    TODAY (the expiry governs the authorization to waive
+    the finding, judged at check time — شورا ruling
+    2026-12-03); the row names this exact record (its
+    register-relative path), this episode and the entry's
+    sealed preflight binding; the receipt recorded the
+    bound BEFORE hashes and the files on disk hash to the
+    bound AFTER hashes, with no other staleness anywhere
+    in the receipt's surface; and the evidence bundle
+    exists at the named path with the bound digest. Any
+    failure is None — the finding stands unwaived."""
+    if not isinstance(entry, dict) \
+            or not isinstance(receipt, dict):
+        return None
+    if record_path is None:
+        return None
+    relpath = _record_relpath(record_path)
+    if relpath is None:
+        return None
+    binding = entry.get('preflight')
+    want = binding.get('sha256') if isinstance(binding, dict) \
+        else None
+    if not isinstance(want, str):
+        return None
+    if today is None:
+        today = date.today()
+    by_id, errors = _load_register()
+    if errors or not by_id:
+        return None
+    root = _register_path().resolve().parents[1]
+    for rid in sorted(by_id):
+        row = by_id[rid]
+        if row.get('rule') != 'D6':
+            continue
+        bound = _d6_staleness_binding(row)
+        if bound is None:
+            continue
+        expires = _parse_date(row.get('expires'))
+        if expires is None or today > expires:
+            continue
+        match = None
+        for item in bound['records']:
+            if item['state_record'] == relpath \
+                    and item['stage'] == 'scene_sample':
+                match = item
+                break
+        if match is None:
+            continue
+        if episode is not None \
+                and match['episode'] != episode:
+            continue
+        if match['preflight_sha256'] != want:
+            continue
+        if not _d6_staleness_surface_ok(bound, receipt, root):
+            continue
+        if _bundle_digest(root / bound['evidence_bundle']) \
+                != bound['evidence_digest']:
+            continue
+        return row, match
+    return None
+
+
+def _d6_waive_staleness(blocked, entry, preflight,
+                        record_path, episode):
+    """Apply the W7 register path to the surviving BLOCKED
+    (key, message) pairs: only the bound staleness findings
+    — stale_tool naming one of the three bound tool files
+    (validate_shotlist.py, build_stills_pack.py, layout.mjs),
+    and stale_config — may leave, and only when
+    _d6_register_waiver verifies the FULL four-file surface.
+    The trust loop breaks at the first stale tool, so in
+    practice one stale_tool pair is present; the surface
+    verification behind it covers all four files regardless.
+    Returns (kept, note)."""
+    receipt = preflight.get('receipt') \
+        if isinstance(preflight, dict) else None
+    if not isinstance(receipt, dict):
+        return blocked, None
+
+    def _is_target(pair):
+        key, msg = pair
+        if key == 'stale_config':
+            return True
+        return key == 'stale_tool' and any(
+            '(' + name + ')' in msg
+            for name in D6_STALENESS_TOOL_NAMES.values())
+
+    if not any(_is_target(p) for p in blocked):
+        return blocked, None
+    found = _d6_register_waiver(entry, receipt, record_path,
+                                episode=episode)
+    if found is None:
+        return blocked, None
+    row, _match = found
+    kept = [p for p in blocked if not _is_target(p)]
+    note = ('D6 receipt staleness (validate_shotlist.py, '
+            'limits.json, build_stills_pack.py, layout.mjs) '
+            'waived under exceptions register '
+            'row ' + str(row.get('id')) + ' (rule D6, '
+            'expires ' + str(row.get('expires')) + ') — the '
+            'receipt is stale, not fresh; the mismatch '
+            'stands as waived debt (v2.12 chart re-landing, '
+            'W7)')
+    return kept, note
 
 
 def _seal_diff(entry, base, preflight, overridden_notes):
@@ -4821,7 +5134,8 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # full_render record exactly like D13/D14.
         errors.extend(_d6_machine_errors(
             entry, base=base,
-            narration_sha256=_locked_narration_sha(record, base)))
+            narration_sha256=_locked_narration_sha(record, base),
+            record_path=record_path, episode=record.get('episode')))
         # D15 machine enforcement runs on the same path, so an
         # over-cap mix blocks the full_render transition too.
         errors.extend(_d15_machine_errors(
@@ -5159,12 +5473,52 @@ def public_waiver_notes(record, stage, base=None,
     self-check counts them separately. Re-derived from the
     register and the packet on every call — the same
     derivation the binding checks themselves run."""
-    if stage != 'voice' or base is None \
+    if stage not in ('voice', 'scene_sample') or base is None \
             or not isinstance(record, dict):
         return []
     entry = record.get('stages', {}).get(stage)
     if not isinstance(entry, dict):
         return []
+    if stage == 'scene_sample':
+        # W7 (v2.12 chart re-landing): the D6 receipt
+        # staleness stands waived only when the register
+        # verification re-proves it here, and the line
+        # carries the underlying mismatch verbatim — the
+        # receipt is stale, never fresh.
+        preflight, _errs = _bound_preflight(
+            entry, base, 'D6', 'no preflight binding')
+        if _errs or not isinstance(preflight, dict):
+            return []
+        receipt = preflight.get('receipt')
+        if not isinstance(receipt, dict):
+            return []
+        found = _d6_register_waiver(
+            entry, receipt, record_path,
+            episode=record.get('episode'))
+        if found is None:
+            return []
+        row, _match = found
+        bound = row['d6_staleness']
+        return [
+            'WAIVED ' + str(row.get('id')) + ": stage "
+            "'scene_sample' D6 receipt staleness stands "
+            'waived under exceptions register row '
+            + str(row.get('id')) + ' (rule D6, expires '
+            + str(row.get('expires')) + ') — hash staleness '
+            'from a non-applicable additive admission '
+            '(causing commits '
+            + ', '.join(c[:12] + '…' for c in
+                        bound['causing_commits'])
+            + '); evidence bundle '
+            + bound['evidence_bundle'] + ' verified against '
+            'the register digest. The receipt is STALE, not '
+            'fresh — the underlying mismatch stands as '
+            'waived debt: gate code changed since the '
+            'preflight ran (validate_shotlist.py, '
+            'build_stills_pack.py, layout.mjs) — the '
+            'receipt is stale; the gate config (limits.json) '
+            'changed since the preflight ran — the receipt '
+            'is stale (شورا ruling 2026-12-03, W7)']
     checks = entry.get('checks')
     if not isinstance(checks, dict):
         return []

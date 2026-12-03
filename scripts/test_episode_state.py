@@ -3239,6 +3239,277 @@ class VoiceRelocation(EpisodeStateFixture):
                             for x in errs), errs)
 
 
+class D6StalenessWaiver(unittest.TestCase):
+    """W7 (v2.12 chart re-landing; شورا ruling 2026-12-03,
+    remedy (a)): the D6 register-waiver path. A rule-D6 row
+    waives a record's receipt staleness only when it binds the
+    FULL four-file staleness surface (validate_shotlist.py,
+    limits.json, build_stills_pack.py, layout.mjs) and every
+    bound identity re-verifies at check time — the records and
+    their sealed preflight bindings, the causing commits, the
+    receipts' recorded before-hashes, the on-disk after-hashes,
+    no other staleness anywhere in the receipt's surface, and
+    the evidence bundle at its registered digest. A row
+    binding only a subset is inert, exactly as if absent."""
+
+    PRE = 'f' * 64
+    EXPIRES = '2027-03-03'
+    RECORD_REL = 'docs/ledger/task/fx-ep/episode-state.json'
+    BUNDLE_REL = 'docs/ledger/waivers/W7'
+
+    def setUp(self):
+        self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
+        os.environ[E.TEST_SENTINEL_ENV] = '1'
+        self.addCleanup(self._restore, E.TEST_SENTINEL_ENV,
+                        self._old_sentinel)
+        self._old_register = os.environ.get(E.REGISTER_ENV)
+        self.addCleanup(self._restore, E.REGISTER_ENV,
+                        self._old_register)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self._build_tree()
+        self._build_receipt()
+        self._build_bundle()
+        self.record_path = self.root / self.RECORD_REL
+        self.record_path.parent.mkdir(parents=True, exist_ok=True)
+        self.record_path.write_text('{}', encoding='utf-8')
+        self.entry = {'preflight': {'artifact': 'preflight.json',
+                                    'sha256': self.PRE}}
+        self.register = self.root / 'docs' / 'exceptions-register.json'
+        os.environ[E.REGISTER_ENV] = str(self.register)
+        self.write_register([self.row()])
+
+    def _restore(self, name, value):
+        if value is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = value
+
+    # -- fixture construction ------------------------------------
+    def _disk(self, rel):
+        return (self.root / rel).read_bytes()
+
+    def _build_tree(self):
+        tools = self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
+        src = self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1/src'
+        tools.mkdir(parents=True)
+        src.mkdir(parents=True)
+        self.after = {}
+        for name in E.D6_GATE_MANIFEST['receipt_tools']:
+            d = src if name.endswith('.mjs') else tools
+            (d / name).write_bytes((name + ' after').encode())
+            self.after[name] = self._sha_bytes(
+                (name + ' after').encode())
+        (src / 'limits.json').write_bytes(b'limits after')
+        self.after['limits.json'] = self._sha_bytes(b'limits after')
+        (src / 'deliverable-spec.json').write_bytes(b'spec after')
+        self.after['deliverable-spec.json'] = self._sha_bytes(
+            b'spec after')
+        (tools / 'face_overlap.py').write_bytes(b'face after')
+        self.after['face_overlap.py'] = self._sha_bytes(b'face after')
+        (tools / 'deliverable_spec.py').write_bytes(b'dspec after')
+        self.after['deliverable_spec.py'] = self._sha_bytes(
+            b'dspec after')
+        self.before = {}
+        for path, name in list(E.D6_STALENESS_TOOL_NAMES.items()) + [
+                (E.D6_STALENESS_CONFIG_PATH, 'limits.json')]:
+            self.before[path] = self._sha_bytes(
+                (name + ' before').encode())
+
+    @staticmethod
+    def _sha_bytes(b):
+        return hashlib.sha256(b).hexdigest()
+
+    def _build_receipt(self):
+        tools = {}
+        for name in E.D6_GATE_MANIFEST['receipt_tools']:
+            tools[name] = self.after[name]
+        for path, name in E.D6_STALENESS_TOOL_NAMES.items():
+            tools[name] = self.before[path]
+        tools['deliverable_spec.py'] = self.after[
+            'deliverable_spec.py']
+        tools['face_overlap.py'] = self.after['face_overlap.py']
+        self.receipt = {
+            'tools': tools,
+            'config_sha256': self.before[
+                E.D6_STALENESS_CONFIG_PATH],
+            'spec_sha256': self.after['deliverable-spec.json'],
+            'exit_status': 'complete', 'git': {'dirty': False}}
+
+    def _build_bundle(self):
+        bundle = self.root / self.BUNDLE_REL
+        bundle.mkdir(parents=True)
+        (bundle / 'README.md').write_bytes(b'fixture bundle')
+        (bundle / 'revisions.json').write_bytes(b'{}')
+        self.bundle_digest = E._bundle_digest(bundle)
+
+    def row(self, **overrides):
+        files = [{'path': p,
+                  'before_sha256': self.before[p],
+                  'after_sha256': self._after_for(p)}
+                 for p in sorted(E.D6_STALENESS_FILE_PATHS)]
+        row = {'id': 'W7', 'rule': 'D6',
+               'path': self.RECORD_REL + ' (scene_sample stage only)',
+               'reason': 'fixture W7 reason', 'owner': 'Nikita',
+               'expires': self.EXPIRES,
+               'd6_staleness': {
+                   'records': [{'state_record': self.RECORD_REL,
+                                'stage': 'scene_sample',
+                                'episode': 'fx-ep',
+                                'preflight_sha256': self.PRE}],
+                   'causing_commits': ['a' * 40, 'b' * 40],
+                   'files': files,
+                   'evidence_bundle': self.BUNDLE_REL,
+                   'evidence_digest': self.bundle_digest}}
+        row.update(overrides)
+        return row
+
+    def _after_for(self, path):
+        if path == E.D6_STALENESS_CONFIG_PATH:
+            return self.after['limits.json']
+        return self.after[E.D6_STALENESS_TOOL_NAMES[path]]
+
+    def write_register(self, rows):
+        self.register.write_text(json.dumps(
+            {'version': 1, 'exceptions': rows}), encoding='utf-8')
+
+    # -- the calls under test --------------------------------------
+    def waive(self, **kw):
+        import datetime
+        kw.setdefault('episode', 'fx-ep')
+        kw.setdefault('today', datetime.date(2026, 12, 3))
+        return E._d6_register_waiver(self.entry, self.receipt,
+                                     self.record_path, **kw)
+
+    def blocked_pairs(self):
+        return [('stale_tool', 'gate code changed since the '
+                 'preflight ran (validate_shotlist.py) — the '
+                 'receipt is stale'),
+                ('stale_config', 'the gate config (limits.json) '
+                 'changed since the preflight ran — the receipt '
+                 'is stale')]
+
+    def waive_blocked(self, blocked):
+        return E._d6_waive_staleness(
+            blocked, self.entry, {'receipt': self.receipt},
+            self.record_path, 'fx-ep')
+
+    # -- positive ---------------------------------------------------
+    def test_full_binding_waives(self):
+        found = self.waive()
+        self.assertIsNotNone(found)
+        row, match = found
+        self.assertEqual(row['id'], 'W7')
+        self.assertEqual(match['episode'], 'fx-ep')
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, [])
+        self.assertIn('W7', note)
+        self.assertIn('stale, not fresh', note)
+
+    def test_expiry_day_itself_still_waives(self):
+        import datetime
+        self.assertIsNotNone(self.waive(
+            today=datetime.date(2027, 3, 3)))
+
+    def test_non_target_blocked_items_stand(self):
+        pairs = self.blocked_pairs() + [
+            ('layers', 'the bound preflight record carries no '
+             'layers section')]
+        kept, note = self.waive_blocked(pairs)
+        self.assertEqual(kept, [pairs[2]])
+        self.assertIsNotNone(note)
+
+    def test_stale_tool_for_unbound_tool_stands(self):
+        pairs = [('stale_tool', 'gate code changed since the '
+                  'preflight ran (window_gates.py) — the '
+                  'receipt is stale')]
+        kept, note = self.waive_blocked(pairs)
+        self.assertEqual(kept, pairs)
+        self.assertIsNone(note)
+
+    # -- negatives: the binding itself ------------------------------
+    def test_subset_binding_is_inert(self):
+        row = self.row()
+        row['d6_staleness']['files'] = \
+            row['d6_staleness']['files'][:2]
+        self.assertIsNone(E._d6_staleness_binding(row))
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, self.blocked_pairs())
+        self.assertIsNone(note)
+
+    def test_foreign_path_in_binding_is_inert(self):
+        row = self.row()
+        row['d6_staleness']['files'].append({
+            'path': 'TOOLCHAIN/FROZEN_FORMAT_V1/src/other.json',
+            'before_sha256': '0' * 64, 'after_sha256': '1' * 64})
+        self.assertIsNone(E._d6_staleness_binding(row))
+
+    def test_missing_binding_is_inert(self):
+        row = self.row()
+        del row['d6_staleness']
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    # -- negatives: verification legs --------------------------------
+    def test_tampered_bundle_byte_no_waive(self):
+        bundle = self.root / self.BUNDLE_REL
+        (bundle / 'README.md').write_bytes(b'fixture bundle!')
+        self.assertIsNone(self.waive())
+
+    def test_wrong_after_hash_no_waive(self):
+        row = self.row()
+        row['d6_staleness']['files'][0]['after_sha256'] = '0' * 64
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_wrong_before_hash_no_waive(self):
+        row = self.row()
+        row['d6_staleness']['files'][0]['before_sha256'] = '0' * 64
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_expired_no_waive(self):
+        import datetime
+        self.assertIsNone(self.waive(
+            today=datetime.date(2027, 3, 4)))
+
+    def test_wrong_episode_scope_no_waive(self):
+        row = self.row()
+        row['d6_staleness']['records'][0]['episode'] = 'other-ep'
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_wrong_record_path_no_waive(self):
+        row = self.row()
+        row['d6_staleness']['records'][0]['state_record'] = \
+            'docs/ledger/task/other/episode-state.json'
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_wrong_preflight_binding_no_waive(self):
+        row = self.row()
+        row['d6_staleness']['records'][0]['preflight_sha256'] = \
+            'e' * 64
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_extra_staleness_beyond_bound_set_no_waive(self):
+        p = (self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
+             / 'window_gates.py')
+        p.write_bytes(b'window_gates.py edited later')
+        self.assertIsNone(self.waive())
+
+    def test_entry_removed_blocked_returns(self):
+        self.write_register([])
+        self.assertIsNone(self.waive())
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, self.blocked_pairs())
+        self.assertIsNone(note)
+
+
 class RepairLogBinding(EpisodeStateFixture):
     """v2.12 item 6, Decision 3: the repair log is hash-bound
     for new seals and verified structurally — journal
