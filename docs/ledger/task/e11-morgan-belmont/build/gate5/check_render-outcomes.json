@@ -1,0 +1,80 @@
+{
+ "tool": "check_render",
+ "episode": "e11",
+ "run_date": "2026-11-30",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/boxes/e11run/out/SegA.mp4": "1244ccadc03332c2339732d06033ec9fff9b95ec20ffec29fef14a96a48cfcd5",
+  "/home/boxes/e11run/out/SegB.mp4": "c88f988f6146e50980aebff915b16b511b74f9b68435cd235d26685b533d55ea",
+  "/home/boxes/e11run/out/SegC.mp4": "c43f90507793cbd127cd2470fb47031b5a48494b4284f8aa201a4be5e1e1395d"
+ },
+ "sections": {
+  "A": {
+   "outcome": "FAIL",
+   "fail": 2,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "A:E11_14:doc_zoom_centre",
+   "line": "E11_14: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "A:E11_49:doc_zoom_centre",
+   "line": "E11_49: doc zoom centre is not the document centre"
+  },
+  {
+   "check_id": "G:E11_01:docpage_content_floor",
+   "line": "docpage content floor E11_01: landed page is near-blank (ink fraction 0.017 < 0.02) at frame 84 \u2014 wrong crop, blank leaf or washed-out scan (format v2.0)"
+  }
+ ],
+ "notes": []
+}

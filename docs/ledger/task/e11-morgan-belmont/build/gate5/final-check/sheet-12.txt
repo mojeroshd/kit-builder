@@ -1,0 +1,8 @@
+file '72-E11_73-a.jpg'
+file '72-E11_73-b.jpg'
+file '73-E11_74-a.jpg'
+file '73-E11_74-b.jpg'
+file '74-E11_75-a.jpg'
+file '74-E11_75-b.jpg'
+file '75-E11_76-a.jpg'
+file '75-E11_76-b.jpg'

@@ -1,0 +1,324 @@
+[
+ {
+  "video": "/home/boxes/e11run/out/SegA.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E11_01",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E11_02",
+    "start_frame": 286
+   },
+   {
+    "shot_id": "E11_03",
+    "start_frame": 366
+   },
+   {
+    "shot_id": "E11_04",
+    "start_frame": 611
+   },
+   {
+    "shot_id": "E11_05",
+    "start_frame": 844
+   },
+   {
+    "shot_id": "E11_06",
+    "start_frame": 1150
+   },
+   {
+    "shot_id": "E11_07",
+    "start_frame": 1280
+   },
+   {
+    "shot_id": "E11_08",
+    "start_frame": 1463
+   },
+   {
+    "shot_id": "E11_09",
+    "start_frame": 1624
+   },
+   {
+    "shot_id": "E11_10",
+    "start_frame": 1822
+   },
+   {
+    "shot_id": "E11_11",
+    "start_frame": 2053
+   },
+   {
+    "shot_id": "E11_12",
+    "start_frame": 2258
+   },
+   {
+    "shot_id": "E11_13",
+    "start_frame": 2512
+   },
+   {
+    "shot_id": "E11_14",
+    "start_frame": 2813
+   },
+   {
+    "shot_id": "E11_15",
+    "start_frame": 3142
+   },
+   {
+    "shot_id": "E11_16",
+    "start_frame": 3385
+   },
+   {
+    "shot_id": "E11_17",
+    "start_frame": 3518
+   },
+   {
+    "shot_id": "E11_18",
+    "start_frame": 3813
+   },
+   {
+    "shot_id": "E11_19",
+    "start_frame": 3923
+   },
+   {
+    "shot_id": "E11_20",
+    "start_frame": 4077
+   },
+   {
+    "shot_id": "E11_21",
+    "start_frame": 4372
+   },
+   {
+    "shot_id": "E11_22",
+    "start_frame": 4779
+   },
+   {
+    "shot_id": "E11_23",
+    "start_frame": 4939
+   },
+   {
+    "shot_id": "E11_24",
+    "start_frame": 5102
+   },
+   {
+    "shot_id": "E11_25",
+    "start_frame": 5355
+   },
+   {
+    "shot_id": "E11_26",
+    "start_frame": 5544
+   }
+  ]
+ },
+ {
+  "video": "/home/boxes/e11run/out/SegB.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E11_27",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E11_28",
+    "start_frame": 209
+   },
+   {
+    "shot_id": "E11_29",
+    "start_frame": 580
+   },
+   {
+    "shot_id": "E11_30",
+    "start_frame": 781
+   },
+   {
+    "shot_id": "E11_31",
+    "start_frame": 978
+   },
+   {
+    "shot_id": "E11_32",
+    "start_frame": 1037
+   },
+   {
+    "shot_id": "E11_33",
+    "start_frame": 1409
+   },
+   {
+    "shot_id": "E11_34",
+    "start_frame": 1731
+   },
+   {
+    "shot_id": "E11_35",
+    "start_frame": 1901
+   },
+   {
+    "shot_id": "E11_36",
+    "start_frame": 2066
+   },
+   {
+    "shot_id": "E11_37",
+    "start_frame": 2214
+   },
+   {
+    "shot_id": "E11_38",
+    "start_frame": 2516
+   },
+   {
+    "shot_id": "E11_39",
+    "start_frame": 2734
+   },
+   {
+    "shot_id": "E11_40",
+    "start_frame": 2897
+   },
+   {
+    "shot_id": "E11_41",
+    "start_frame": 3027
+   },
+   {
+    "shot_id": "E11_42",
+    "start_frame": 3222
+   },
+   {
+    "shot_id": "E11_43",
+    "start_frame": 3445
+   },
+   {
+    "shot_id": "E11_44",
+    "start_frame": 3670
+   },
+   {
+    "shot_id": "E11_45",
+    "start_frame": 3950
+   },
+   {
+    "shot_id": "E11_46",
+    "start_frame": 4200
+   },
+   {
+    "shot_id": "E11_47",
+    "start_frame": 4461
+   },
+   {
+    "shot_id": "E11_48",
+    "start_frame": 4768
+   },
+   {
+    "shot_id": "E11_49",
+    "start_frame": 5233
+   },
+   {
+    "shot_id": "E11_50",
+    "start_frame": 5348
+   },
+   {
+    "shot_id": "E11_51",
+    "start_frame": 5624
+   },
+   {
+    "shot_id": "E11_52",
+    "start_frame": 5824
+   }
+  ]
+ },
+ {
+  "video": "/home/boxes/e11run/out/SegC.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E11_53",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E11_54",
+    "start_frame": 196
+   },
+   {
+    "shot_id": "E11_55",
+    "start_frame": 472
+   },
+   {
+    "shot_id": "E11_56",
+    "start_frame": 703
+   },
+   {
+    "shot_id": "E11_57",
+    "start_frame": 1067
+   },
+   {
+    "shot_id": "E11_58",
+    "start_frame": 1373
+   },
+   {
+    "shot_id": "E11_59",
+    "start_frame": 1706
+   },
+   {
+    "shot_id": "E11_60",
+    "start_frame": 2059
+   },
+   {
+    "shot_id": "E11_61",
+    "start_frame": 2346
+   },
+   {
+    "shot_id": "E11_62",
+    "start_frame": 2617
+   },
+   {
+    "shot_id": "E11_63",
+    "start_frame": 2794
+   },
+   {
+    "shot_id": "E11_64",
+    "start_frame": 2960
+   },
+   {
+    "shot_id": "E11_65",
+    "start_frame": 3220
+   },
+   {
+    "shot_id": "E11_66",
+    "start_frame": 3549
+   },
+   {
+    "shot_id": "E11_67",
+    "start_frame": 3606
+   },
+   {
+    "shot_id": "E11_68",
+    "start_frame": 4043
+   },
+   {
+    "shot_id": "E11_69",
+    "start_frame": 4343
+   },
+   {
+    "shot_id": "E11_70",
+    "start_frame": 4649
+   },
+   {
+    "shot_id": "E11_71",
+    "start_frame": 4775
+   },
+   {
+    "shot_id": "E11_72",
+    "start_frame": 4853
+   },
+   {
+    "shot_id": "E11_73",
+    "start_frame": 5096
+   },
+   {
+    "shot_id": "E11_74",
+    "start_frame": 5280
+   },
+   {
+    "shot_id": "E11_75",
+    "start_frame": 5572
+   },
+   {
+    "shot_id": "E11_76",
+    "start_frame": 5683
+   }
+  ]
+ }
+]
