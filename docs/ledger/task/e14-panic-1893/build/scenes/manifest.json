@@ -54,13 +54,13 @@
      "plate": false,
      "camera": {
       "scaleFrom": 1,
-      "scaleTo": 1.14,
+      "scaleTo": 1.022,
       "txFrom": -10,
       "txTo": -8
      },
      "focal": {
-      "x": 0.42,
-      "y": 0.185
+      "x": 0.38,
+      "y": 0.22
      }
     },
     {
@@ -420,7 +420,7 @@
   },
   {
    "shot_id": "E14_02",
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "elements": [
     {
      "id": "E14_02:credit",
@@ -483,13 +483,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 494.92,
+      "x": 466.49,
       "y": 361.23,
-      "w": 930.16,
+      "w": 987.02,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 272
      }
     },
@@ -503,15 +503,25 @@
      "fontSize": 150,
      "plate": true,
      "bbox": {
-      "x": 518.92,
+      "x": 490.49,
       "y": 375.23,
-      "w": 882.16,
+      "w": 939.02,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 272
-     }
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0
+      },
+      {
+       "value": 62315400,
+       "at": 2.16
+      }
+     ]
     },
     {
      "id": "E14_02:value-label-plate",
@@ -526,7 +536,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 272
      }
     },
@@ -546,7 +556,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 272
      }
     }
@@ -596,13 +606,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 494.92,
+      "x": 466.49,
       "y": 361.23,
-      "w": 930.16,
+      "w": 987.02,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 272
      },
      "basis": "element",
@@ -615,13 +625,13 @@
      "role": "value",
      "space": "frame",
      "bbox": {
-      "x": 518.92,
+      "x": 490.49,
       "y": 375.23,
-      "w": 882.16,
+      "w": 939.02,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 272
      },
      "basis": "element",
@@ -640,7 +650,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 272
      },
      "basis": "element",
@@ -659,7 +669,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 272
      },
      "basis": "element",
@@ -1020,7 +1030,7 @@
   },
   {
    "shot_id": "E14_04",
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "elements": [
     {
      "id": "E14_04:credit",
@@ -1083,13 +1093,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 525.32,
+      "x": 464.6,
       "y": 361.23,
-      "w": 869.36,
+      "w": 990.79,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 266
      }
     },
@@ -1103,15 +1113,25 @@
      "fontSize": 150,
      "plate": true,
      "bbox": {
-      "x": 549.32,
+      "x": 488.6,
       "y": 375.23,
-      "w": 821.36,
+      "w": 942.79,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 266
-     }
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0
+      },
+      {
+       "value": 41340181,
+       "at": 6.07
+      }
+     ]
     },
     {
      "id": "E14_04:value-label-plate",
@@ -1126,7 +1146,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 266
      }
     },
@@ -1146,7 +1166,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 266
      }
     }
@@ -1196,13 +1216,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 525.32,
+      "x": 464.6,
       "y": 361.23,
-      "w": 869.36,
+      "w": 990.79,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 266
      },
      "basis": "element",
@@ -1215,13 +1235,13 @@
      "role": "value",
      "space": "frame",
      "bbox": {
-      "x": 549.32,
+      "x": 488.6,
       "y": 375.23,
-      "w": 821.36,
+      "w": 942.79,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 266
      },
      "basis": "element",
@@ -1240,7 +1260,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 266
      },
      "basis": "element",
@@ -1259,7 +1279,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 266
      },
      "basis": "element",
@@ -8696,7 +8716,7 @@
   },
   {
    "shot_id": "E14_31",
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "elements": [
     {
      "id": "E14_31:credit",
@@ -8759,13 +8779,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 469.56,
+      "x": 429.8,
       "y": 361.23,
-      "w": 980.87,
+      "w": 1060.41,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 92,
       "to": 589
      }
     },
@@ -8779,15 +8799,25 @@
      "fontSize": 150,
      "plate": true,
      "bbox": {
-      "x": 493.56,
+      "x": 453.8,
       "y": 375.23,
-      "w": 932.87,
+      "w": 1012.41,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 97,
       "to": 589
-     }
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 3.22
+      },
+      {
+       "value": 155931002,
+       "at": 13.38
+      }
+     ]
     },
     {
      "id": "E14_31:value-label-plate",
@@ -8802,7 +8832,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 92,
       "to": 589
      }
     },
@@ -8822,7 +8852,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 97,
       "to": 589
      }
     }
@@ -8872,13 +8902,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 469.56,
+      "x": 429.8,
       "y": 361.23,
-      "w": 980.87,
+      "w": 1060.41,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 92,
       "to": 589
      },
      "basis": "element",
@@ -8891,13 +8921,13 @@
      "role": "value",
      "space": "frame",
      "bbox": {
-      "x": 493.56,
+      "x": 453.8,
       "y": 375.23,
-      "w": 932.87,
+      "w": 1012.41,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 97,
       "to": 589
      },
      "basis": "element",
@@ -8916,7 +8946,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 92,
       "to": 589
      },
      "basis": "element",
@@ -8935,7 +8965,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 97,
       "to": 589
      },
      "basis": "element",
@@ -8952,7 +8982,7 @@
      "id": "E14_32:credit",
      "shot_id": "E14_32",
      "kind": "credit",
-     "text": "U.S. Treasury Annual Report 1893",
+     "text": "President Cleveland · Message of August 8, 1893",
      "fontKey": "garamond400",
      "fontSize": 26,
      "letterSpacing": 0.6,
@@ -8968,7 +8998,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 438.45,
+      "w": 583.53,
       "h": 51.93
      },
      "frames": {
@@ -9288,7 +9318,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 438.45,
+      "w": 583.53,
       "h": 51.93
      },
      "frames": {
@@ -9545,9 +9575,9 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 638.89,
+      "x": 698.38,
       "y": 581.17,
-      "w": 642.23,
+      "w": 523.24,
       "h": 72.37
      },
      "frames": {
@@ -9560,14 +9590,14 @@
      "shot_id": "E14_33",
      "kind": "text",
      "role": "value-label",
-     "text": "OF NEW PAPER IN THREE YEARS",
+     "text": "OR MORE BY JULY 15, 1893",
      "fontKey": "garamond400",
      "fontSize": 34,
      "plate": true,
      "bbox": {
-      "x": 662.89,
+      "x": 722.38,
       "y": 595.17,
-      "w": 594.23,
+      "w": 475.24,
       "h": 44.37
      },
      "frames": {
@@ -9659,9 +9689,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 638.89,
+      "x": 698.38,
       "y": 581.17,
-      "w": 642.23,
+      "w": 523.24,
       "h": 72.37
      },
      "frames": {
@@ -9678,9 +9708,9 @@
      "role": "value-label",
      "space": "frame",
      "bbox": {
-      "x": 662.89,
+      "x": 722.38,
       "y": 595.17,
-      "w": 594.23,
+      "w": 475.24,
       "h": 44.37
      },
      "frames": {
@@ -10015,7 +10045,7 @@
      "id": "E14_35:credit",
      "shot_id": "E14_35",
      "kind": "credit",
-     "text": "TREASURY ANNUAL REPORTS · 1893–1895",
+     "text": "FORD · CLEVELAND'S MESSAGE · CARLISLE'S LETTER",
      "fontKey": "garamond400",
      "fontSize": 26,
      "letterSpacing": 0.6,
@@ -10031,7 +10061,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 598.03,
+      "w": 745.06,
       "h": 51.93
      },
      "frames": {
@@ -10219,10 +10249,10 @@
       ],
       "callouts": [
        {
-        "text": "$101.0M",
+        "text": "~$101M",
         "x": 99.36,
         "y": 198.17,
-        "w": 109.99,
+        "w": 103.19,
         "fontKey": "garamond700",
         "size": 28,
         "color": "#c9aa73",
@@ -10237,10 +10267,10 @@
         }
        },
        {
-        "text": "$93.0M",
-        "x": 1726.21,
+        "text": "~$93M",
+        "x": 1733,
         "y": 828.1,
-        "w": 94.43,
+        "w": 87.64,
         "fontKey": "garamond700",
         "size": 28,
         "color": "#c9aa73",
@@ -10340,7 +10370,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 598.03,
+      "w": 745.06,
       "h": 51.93
      },
      "frames": {
@@ -10505,7 +10535,7 @@
      "bbox": {
       "x": 99.36,
       "y": 198.17,
-      "w": 109.99,
+      "w": 103.19,
       "h": 36.54
      },
      "frames": {
@@ -10521,9 +10551,9 @@
      "role": "callout",
      "space": "frame",
      "bbox": {
-      "x": 1726.21,
+      "x": 1733,
       "y": 828.1,
-      "w": 94.43,
+      "w": 87.64,
       "h": 36.54
      },
      "frames": {
@@ -17002,7 +17032,7 @@
      "id": "E14_51:credit",
      "shot_id": "E14_51",
      "kind": "credit",
-     "text": "Comptroller of the Currency · Annual Report 1893",
+     "text": "Wicker · EH.net Encyclopedia",
      "fontKey": "garamond400",
      "fontSize": 26,
      "letterSpacing": 0.6,
@@ -17018,7 +17048,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 619.73,
+      "w": 382.92,
       "h": 51.93
      },
      "frames": {
@@ -17298,7 +17328,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 619.73,
+      "w": 382.92,
       "h": 51.93
      },
      "frames": {
@@ -19811,7 +19841,7 @@
      "id": "E14_60:credit",
      "shot_id": "E14_60",
      "kind": "credit",
-     "text": "TREASURY ANNUAL REPORT · 1895",
+     "text": "CARLISLE'S LETTER · TREASURY ANNUAL REPORT 1895",
      "fontKey": "garamond400",
      "fontSize": 26,
      "letterSpacing": 0.6,
@@ -19827,7 +19857,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 514.12,
+      "w": 784.32,
       "h": 51.93
      },
      "frames": {
@@ -19863,9 +19893,9 @@
      "kind": "plate",
      "plate": true,
      "bbox": {
-      "x": 39.36,
+      "x": 63.36,
       "y": 69.16,
-      "w": 1817.28,
+      "w": 1721.66,
       "h": 415.31
      },
      "frames": {
@@ -19883,7 +19913,7 @@
      "fontSize": 40,
      "plate": true,
      "bbox": {
-      "x": 626.32,
+      "x": 602.51,
       "y": 97.16,
       "w": 643.36,
       "h": 53.32
@@ -19899,9 +19929,9 @@
      "kind": "chart",
      "chartKind": "TimelineChart2",
      "bbox": {
-      "x": 75.36,
+      "x": 99.36,
       "y": 166.48,
-      "w": 1745.28,
+      "w": 1649.66,
       "h": 289.99
      },
      "frames": {
@@ -19914,59 +19944,59 @@
      },
      "geometry": {
       "axis": {
-       "x0": 75.36,
-       "x1": 1820.64,
+       "x0": 99.36,
+       "x1": 1749.02,
        "y": 215.11
       },
       "ticks": [
        {
-        "x": 75.36,
+        "x": 99.36,
         "text": "1894"
        },
        {
-        "x": 1571.31,
+        "x": 1199.13,
         "text": "1895"
        }
       ],
       "milestones": [
        {
-        "x": 75.36,
+        "x": 99.36,
         "y": 215.11
        },
        {
-        "x": 823.34,
+        "x": 649.25,
         "y": 215.11
        },
        {
-        "x": 1321.99,
+        "x": 1015.84,
         "y": 215.11
        },
        {
-        "x": 1695.98,
+        "x": 1290.78,
         "y": 215.11
        }
       ],
       "bars": [
        {
-        "x": 200.02,
+        "x": 191.01,
         "y": 267.11,
-        "w": 124.66,
+        "w": 91.65,
         "h": 30,
         "color": "rgba(201,170,115,0.14)",
         "stroke": "#c9aa73"
        },
        {
-        "x": 1321.99,
+        "x": 1015.84,
         "y": 333.11,
-        "w": 124.66,
+        "w": 91.65,
         "h": 30,
         "color": "rgba(201,170,115,0.14)",
         "stroke": "#c9aa73"
        },
        {
-        "x": 1571.31,
+        "x": 1290.78,
         "y": 399.11,
-        "w": 249.33,
+        "w": 366.59,
         "h": 30,
         "color": "rgba(201,170,115,0.14)",
         "stroke": "#c9aa73"
@@ -19975,7 +20005,7 @@
       "labels": [
        {
         "text": "$74.1M · JAN 1894",
-        "x": 75.36,
+        "x": 99.36,
         "y": 166.48,
         "w": 215.07,
         "fontKey": "garamond700",
@@ -19987,7 +20017,7 @@
        },
        {
         "text": "$64.9M · JUL 1894",
-        "x": 718.4,
+        "x": 544.31,
         "y": 166.48,
         "w": 209.87,
         "fontKey": "garamond700",
@@ -19999,7 +20029,7 @@
        },
        {
         "text": "SECOND ISSUE · NOV 1894",
-        "x": 1159.51,
+        "x": 853.36,
         "y": 166.48,
         "w": 324.95,
         "fontKey": "garamond700",
@@ -20011,7 +20041,7 @@
        },
        {
         "text": "$41.3M · FEB 1895",
-        "x": 1590.44,
+        "x": 1185.24,
         "y": 166.48,
         "w": 211.08,
         "fontKey": "garamond700",
@@ -20023,7 +20053,7 @@
        },
        {
         "text": "1894",
-        "x": 51.36,
+        "x": 75.36,
         "y": 221.11,
         "w": 48,
         "fontKey": "garamond400",
@@ -20035,7 +20065,7 @@
        },
        {
         "text": "1895",
-        "x": 1547.31,
+        "x": 1175.13,
         "y": 221.11,
         "w": 48,
         "fontKey": "garamond400",
@@ -20047,7 +20077,7 @@
        },
        {
         "text": "BONDS SOLD — FEBRUARY",
-        "x": 334.69,
+        "x": 292.66,
         "y": 265.79,
         "w": 330.07,
         "fontKey": "garamond400",
@@ -20059,7 +20089,7 @@
        },
        {
         "text": "BONDS SOLD — NOVEMBER",
-        "x": 1456.65,
+        "x": 1117.49,
         "y": 331.79,
         "w": 342.12,
         "fontKey": "garamond400",
@@ -20071,7 +20101,7 @@
        },
        {
         "text": "THE CONTRACT",
-        "x": 1581.31,
+        "x": 1300.78,
         "y": 397.79,
         "w": 209.05,
         "fontKey": "garamond400",
@@ -20095,7 +20125,7 @@
      "bbox": {
       "x": 63.36,
       "y": 983.79,
-      "w": 514.12,
+      "w": 784.32,
       "h": 51.93
      },
      "frames": {
@@ -20130,9 +20160,9 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 39.36,
+      "x": 63.36,
       "y": 69.16,
-      "w": 1817.28,
+      "w": 1721.66,
       "h": 415.31
      },
      "frames": {
@@ -20149,7 +20179,7 @@
      "role": "chart-title",
      "space": "frame",
      "bbox": {
-      "x": 626.32,
+      "x": 602.51,
       "y": 97.16,
       "w": 643.36,
       "h": 53.32
@@ -20168,9 +20198,9 @@
      "role": "chart-host",
      "space": "frame",
      "bbox": {
-      "x": 75.36,
+      "x": 99.36,
       "y": 166.48,
-      "w": 1745.28,
+      "w": 1649.66,
       "h": 289.99
      },
      "frames": {
@@ -20186,7 +20216,7 @@
      "role": "milestone-label",
      "space": "frame",
      "bbox": {
-      "x": 75.36,
+      "x": 99.36,
       "y": 166.48,
       "w": 215.07,
       "h": 32.63
@@ -20204,7 +20234,7 @@
      "role": "milestone-label",
      "space": "frame",
      "bbox": {
-      "x": 718.4,
+      "x": 544.31,
       "y": 166.48,
       "w": 209.87,
       "h": 32.63
@@ -20222,7 +20252,7 @@
      "role": "milestone-label",
      "space": "frame",
      "bbox": {
-      "x": 1159.51,
+      "x": 853.36,
       "y": 166.48,
       "w": 324.95,
       "h": 32.63
@@ -20240,7 +20270,7 @@
      "role": "milestone-label",
      "space": "frame",
      "bbox": {
-      "x": 1590.44,
+      "x": 1185.24,
       "y": 166.48,
       "w": 211.08,
       "h": 32.63
@@ -20258,7 +20288,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 51.36,
+      "x": 75.36,
       "y": 221.11,
       "w": 48,
       "h": 26.1
@@ -20276,7 +20306,7 @@
      "role": "axis-label",
      "space": "frame",
      "bbox": {
-      "x": 1547.31,
+      "x": 1175.13,
       "y": 221.11,
       "w": 48,
       "h": 26.1
@@ -20294,7 +20324,7 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 334.69,
+      "x": 292.66,
       "y": 265.79,
       "w": 330.07,
       "h": 32.63
@@ -20312,7 +20342,7 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1456.65,
+      "x": 1117.49,
       "y": 331.79,
       "w": 342.12,
       "h": 32.63
@@ -20330,7 +20360,7 @@
      "role": "event-label",
      "space": "frame",
      "bbox": {
-      "x": 1581.31,
+      "x": 1300.78,
       "y": 397.79,
       "w": 209.05,
       "h": 32.63
@@ -20348,9 +20378,9 @@
      "role": "axis",
      "space": "frame",
      "bbox": {
-      "x": 75.36,
+      "x": 99.36,
       "y": 213.11,
-      "w": 1745.28,
+      "w": 1649.66,
       "h": 4
      },
      "frames": {
@@ -20366,7 +20396,7 @@
      "role": "tick",
      "space": "frame",
      "bbox": {
-      "x": 74.36,
+      "x": 98.36,
       "y": 209.11,
       "w": 2,
       "h": 12
@@ -20384,7 +20414,7 @@
      "role": "tick",
      "space": "frame",
      "bbox": {
-      "x": 1570.31,
+      "x": 1198.13,
       "y": 209.11,
       "w": 2,
       "h": 12
@@ -20402,7 +20432,7 @@
      "role": "milestone",
      "space": "frame",
      "bbox": {
-      "x": 65.46,
+      "x": 89.46,
       "y": 205.21,
       "w": 19.8,
       "h": 19.8
@@ -20420,7 +20450,7 @@
      "role": "milestone",
      "space": "frame",
      "bbox": {
-      "x": 813.44,
+      "x": 639.35,
       "y": 205.21,
       "w": 19.8,
       "h": 19.8
@@ -20438,7 +20468,7 @@
      "role": "milestone",
      "space": "frame",
      "bbox": {
-      "x": 1312.09,
+      "x": 1005.94,
       "y": 205.21,
       "w": 19.8,
       "h": 19.8
@@ -20456,7 +20486,7 @@
      "role": "milestone",
      "space": "frame",
      "bbox": {
-      "x": 1686.08,
+      "x": 1280.88,
       "y": 205.21,
       "w": 19.8,
       "h": 19.8
@@ -20474,9 +20504,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 200.02,
+      "x": 191.01,
       "y": 267.11,
-      "w": 124.66,
+      "w": 91.65,
       "h": 30
      },
      "frames": {
@@ -20492,9 +20522,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 1321.99,
+      "x": 1015.84,
       "y": 333.11,
-      "w": 124.66,
+      "w": 91.65,
       "h": 30
      },
      "frames": {
@@ -20510,9 +20540,9 @@
      "role": "bar",
      "space": "frame",
      "bbox": {
-      "x": 1571.31,
+      "x": 1290.78,
       "y": 399.11,
-      "w": 249.33,
+      "w": 366.59,
       "h": 30
      },
      "frames": {
@@ -23897,7 +23927,7 @@
   },
   {
    "shot_id": "E14_70",
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "elements": [
     {
      "id": "E14_70:credit",
@@ -23960,13 +23990,13 @@
      "plate": true,
      "frosted": true,
      "bbox": {
-      "x": 477.04,
+      "x": 429.95,
       "y": 361.23,
-      "w": 965.91,
+      "w": 1060.1,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 287
      }
     },
@@ -23980,15 +24010,25 @@
      "fontSize": 150,
      "plate": true,
      "bbox": {
-      "x": 501.04,
+      "x": 453.95,
       "y": 375.23,
-      "w": 917.91,
+      "w": 1012.1,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 287
-     }
+     },
+     "anchors": [
+      {
+       "value": 0,
+       "at": 0
+      },
+      {
+       "value": 107571230,
+       "at": 5.31
+      }
+     ]
     },
     {
      "id": "E14_70:value-label-plate",
@@ -24003,7 +24043,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 287
      }
     },
@@ -24023,7 +24063,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 287
      }
     }
@@ -24073,13 +24113,13 @@
      "role": "occluder",
      "space": "frame",
      "bbox": {
-      "x": 477.04,
+      "x": 429.95,
       "y": 361.23,
-      "w": 965.91,
+      "w": 1060.1,
       "h": 227.95
      },
      "frames": {
-      "from": 11,
+      "from": 0,
       "to": 287
      },
      "basis": "element",
@@ -24092,13 +24132,13 @@
      "role": "value",
      "space": "frame",
      "bbox": {
-      "x": 501.04,
+      "x": 453.95,
       "y": 375.23,
-      "w": 917.91,
+      "w": 1012.1,
       "h": 199.95
      },
      "frames": {
-      "from": 15,
+      "from": 0,
       "to": 287
      },
      "basis": "element",
@@ -24117,7 +24157,7 @@
       "h": 72.37
      },
      "frames": {
-      "from": 5,
+      "from": 0,
       "to": 287
      },
      "basis": "element",
@@ -24136,7 +24176,7 @@
       "h": 44.37
      },
      "frames": {
-      "from": 9,
+      "from": 0,
       "to": 287
      },
      "basis": "element",

@@ -83,10 +83,10 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/scenes/preflight-record.json",
-        "sha256": "3013200e4298e7cab8b10bd69ae2a42ab44b50958f8ca83c122c14ba1eb27e41"
+        "sha256": "f3fa55204f74ca9b80e6175fa0c42ad6c4d7282f9382b5e1439674ed9259e1c2"
       },
       "prev_digest": "e7f87269679a02156d8a4194619128f80913dc162dfbb5448b9b97c11e7c002e",
-      "recorded_by": "Agent (E14 Gate 4 round-4 triage and scene_sample seal amendment, 2026-12-04)",
+      "recorded_by": "Agent (E14 Gate 4 second scene_sample seal amendment — fix-rounds preflight rebind, 2026-12-04)",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
@@ -111,7 +111,7 @@
         ]
       },
       "sealed_on": "2026-12-04T14:19:23+00:00",
-      "sha256": "0b49c0a7fae383bb0a9aceff12f278057f7804e909bdd79ba401833436f13afb",
+      "sha256": "67924d338b0b0681cedfc1035aa5d87613346d13c181e324f19f3ba584aed0c2",
       "stills_review": {
         "muted_probe": {
           "questions": 7,
@@ -298,5 +298,5 @@
       "sha256": "00e4184179a5d065b0f8970da507ce9c8d9cca383d2e726de427ae9b4dfaa4bb"
     }
   },
-  "state_sha256": "e1abe939744a9c42ca9ed5b7dcf75df4e1c51a8e7cfdeb94f930472b4a8e71c7"
+  "state_sha256": "6414089d01c9e602fb6c782baff388d902ac031ece7ddd433b2cf0e272a01f3d"
 }
