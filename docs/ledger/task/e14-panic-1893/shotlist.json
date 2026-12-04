@@ -89,8 +89,8 @@
      "y": 0.185
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.2,
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
      "txFrom": -10.0,
      "txTo": -8.0
     }
@@ -852,7 +852,13 @@
     },
     "focal": {
      "x": 0.53,
-     "y": 0.086
+     "y": 0.05
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -1.2,
+     "txTo": 1.2
     }
    },
    "asset_id": "photo-sherman",
@@ -1329,6 +1335,12 @@
     "focal": {
      "x": 0.48,
      "y": 0.095
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -1.2,
+     "txTo": 1.2
     }
    },
    "asset_id": "photo-cleveland-2",
@@ -1469,7 +1481,13 @@
     },
     "focal": {
      "x": 0.47,
-     "y": 0.2892
+     "y": 0.3872
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.1,
+     "txFrom": -1.2,
+     "txTo": 1.2
     }
    },
    "asset_id": "photo-carlisle",
@@ -1868,7 +1886,13 @@
     },
     "focal": {
      "x": 0.44,
-     "y": 0.28
+     "y": 0.2327
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": -1.2,
+     "txTo": 1.2
     }
    },
    "asset_id": "photo-gold-eagle",
@@ -5271,13 +5295,13 @@
     },
     "focal": {
      "x": 0.3515,
-     "y": 0.4908
+     "y": 0.32
     },
     "camera": {
-     "scaleFrom": 1.04,
-     "scaleTo": 1.2,
-     "txFrom": -10.0,
-     "txTo": -8.0
+     "scaleFrom": 1.0,
+     "scaleTo": 1.12,
+     "txFrom": -8.0,
+     "txTo": -10.0
     }
    },
    "asset_id": "photo-morgan",
@@ -5947,6 +5971,12 @@
     "focal": {
      "x": 0.45,
      "y": 0.086
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.14,
+     "txFrom": 1.2,
+     "txTo": -1.2
     }
    },
    "asset_id": "photo-morgan-2",
@@ -6140,7 +6170,13 @@
     },
     "focal": {
      "x": 0.41,
-     "y": 0.1685
+     "y": 0.1684
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.3,
+     "txFrom": 1.2,
+     "txTo": -1.2
     }
    },
    "asset_id": "photo-bryan",

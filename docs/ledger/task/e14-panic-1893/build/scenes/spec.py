@@ -66,14 +66,22 @@ FOCAL = {
     # eyes at screen y 0.500, gate PASS, camera unchanged).
     # In every cured shot the eyes leave the frame edge for the
     # upper-middle. X values unchanged (the defect was vertical).
+    # SUPERSEDED IN PART by the natural-framing round (the CAMERA
+    # table below): the owner ruled that curing the eye line by
+    # centring the face was itself the wrong framing — five of
+    # these focal Y values were re-anchored on the photos'
+    # natural compositions and all eight shots took explicit
+    # cameras; Cleveland's focal Y stands (its window is pinned
+    # by the plates, see the CAMERA note) and its cure now comes
+    # from the wider start and gentler push.
     "photo-cleveland": {"x": 0.42, "y": 0.185},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
-    "photo-sherman": {"x": 0.53, "y": 0.086},
-    "photo-carlisle": {"x": 0.47, "y": 0.2892},
-    "photo-morgan": {"x": 0.3515, "y": 0.4908},
+    "photo-sherman": {"x": 0.53, "y": 0.05},
+    "photo-carlisle": {"x": 0.47, "y": 0.3872},
+    "photo-morgan": {"x": 0.3515, "y": 0.32},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
-    "photo-bryan": {"x": 0.41, "y": 0.1685},
-    "photo-gold-eagle": {"x": 0.44, "y": 0.28},
+    "photo-bryan": {"x": 0.41, "y": 0.1684},
+    "photo-gold-eagle": {"x": 0.44, "y": 0.2327},
     "photo-cash-room": {"x": 0.62, "y": 0.47},
     # validator round 1: focals set on the pool's recorded face
     # boxes (focal/face audit) — the engraved note portraits, the
@@ -93,6 +101,58 @@ PAGE_FOCAL = {"x": 0.50, "y": 0.40}
 
 def focal_for(asset):
     return FOCAL.get(asset, PAGE_FOCAL)
+
+
+# Natural-framing round (owner correction, 2026-12-04, after the
+# fix round above): the fix round solved the eye line by moving
+# the cover WINDOW onto the face — the face sat centred and
+# filled the frame, the torso never appeared, and the zoom ran
+# to the frame centre. The owner rejected that: a shot starts
+# from the photo's NATURAL composition (head + torso, as much as
+# the asset holds) and the camera travels TOWARD THE EYES,
+# ending head-and-shoulders with the eyes on the eye band and
+# the face not filling the frame. CAMERA below re-derives the
+# eight dominant-face shots' paths on that rule (start scale
+# 1.00 = the widest cover framing; a gentle push; tx keeps each
+# shot's established drift direction), with the FOCAL values
+# above re-anchoring the window on the natural composition.
+# Every (focal, camera) pair was proven against the frozen face
+# gate (run_face_layer oracle) before landing, and the end
+# framings were frame-verified on the re-rendered stills
+# (build/scenes/natural-framing-round.md). Asset limits,
+# recorded not hidden: photo-cleveland's head is 0.357 of its
+# photo height and the 16:9 cover slice is 0.387 — no cover
+# framing of it shows the torso, and its window is further
+# pinned by the right-zone plates (a weak sub-detection's
+# phantom eye at source (1294, 1177) must stay below plate-3);
+# it takes the widest start and the gentlest legal push.
+# photo-morgan's cured crop is itself a close head-and-
+# shoulders portrait (head 0.86 of crop height); it keeps that
+# crop and takes the widest start with the drift carrying the
+# face further left, off the plates.
+CAMERA = {
+    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.12,
+                        "txFrom": -10.0, "txTo": -8.0},
+    "photo-sherman": {"scaleFrom": 1.00, "scaleTo": 1.14,
+                      "txFrom": -1.2, "txTo": 1.2},
+    "photo-cleveland-2": {"scaleFrom": 1.00, "scaleTo": 1.14,
+                          "txFrom": -1.2, "txTo": 1.2},
+    "photo-carlisle": {"scaleFrom": 1.00, "scaleTo": 1.10,
+                       "txFrom": -1.2, "txTo": 1.2},
+    "photo-gold-eagle": {"scaleFrom": 1.00, "scaleTo": 1.14,
+                         "txFrom": -1.2, "txTo": 1.2},
+    "photo-morgan": {"scaleFrom": 1.00, "scaleTo": 1.12,
+                     "txFrom": -8.0, "txTo": -10.0},
+    "photo-morgan-2": {"scaleFrom": 1.00, "scaleTo": 1.14,
+                       "txFrom": 1.2, "txTo": -1.2},
+    "photo-bryan": {"scaleFrom": 1.00, "scaleTo": 1.30,
+                    "txFrom": 1.2, "txTo": -1.2},
+}
+
+
+def camera_for(asset):
+    cam = CAMERA.get(asset)
+    return dict(cam) if cam else None
 
 
 def docpage(asset, caption, start, end, band_none=None,
@@ -145,6 +205,9 @@ def build_spec(H):
             b = (ks_words(cues[0], asset, s, e, zone) if len(cues) == 1
                  else ks_words2(cues, asset, s, e, zone))
             b["props"]["focal"] = focal_for(asset)
+            cam = camera_for(asset)
+            if cam:
+                b["props"]["camera"] = cam
             return b
         return f
 
@@ -161,6 +224,9 @@ def build_spec(H):
             text = " ".join(g[0] for g in groups)
             b = H.ks_groups(text, groups, asset, s, e, zone)
             b["props"]["focal"] = focal_for(asset)
+            cam = camera_for(asset)
+            if cam:
+                b["props"]["camera"] = cam
             return b
         return f
 
@@ -198,24 +264,13 @@ def build_spec(H):
 
     S = {}
     # ---- Exhibit ----
-    # S1/S61 camera: a slow leftward drift (tx -10 -> -8 with the
-    # standard 1.04 -> 1.20 push) carries the portrait left, off
-    # the right-zone statement plates — the face layer's eye/area
-    # rules measured the seed path's plates over both faces
-    # (preflight rounds 1-3). The drift is the shot's camera
-    # move, recorded in props like every other camera.
-    DRIFT_LEFT = {"scaleFrom": 1.04, "scaleTo": 1.20,
-                  "txFrom": -10.0, "txTo": -8.0}
-
-    def KSW_CAM(cues, asset, zone="center"):
-        base = KSW(cues, asset, zone)
-        def f(s, e):
-            b = base(s, e)
-            b["props"]["camera"] = dict(DRIFT_LEFT)
-            return b
-        return f
-
-    S["S1"] = KSW_CAM(["E14_001"], "photo-cleveland", zone="right")
+    # S1/S61 camera: the CAMERA table's leftward drift carries
+    # the portrait left, off the right-zone statement plates —
+    # the face layer's eye/area rules measured the seed path's
+    # plates over both faces (preflight rounds 1-3). The drift
+    # is the shot's camera move, recorded in props like every
+    # other camera.
+    S["S1"] = KSW(["E14_001"], "photo-cleveland", zone="right")
     S["S2"] = NCF(lambda s, e: nc(
         "doc-ar1895-contract", 62315400, 0,
         "IN BONDS, SOLD TO THE SYNDICATE",
@@ -420,8 +475,8 @@ def build_spec(H):
                      "THE FUND, AFTER THE REPEAL",
                      "TREASURY ANNUAL REPORT · 1895", s, e)
     S["S60"] = _s60
-    S["S61"] = KSW_CAM(["E14_093", "E14_094", "E14_095"],
-                       "photo-morgan", zone="right")
+    S["S61"] = KSW(["E14_093", "E14_094", "E14_095"],
+                   "photo-morgan", zone="right")
     S["S62"] = KSW(["E14_096"], "doc-ar1895-syndicate")
     S["S63"] = KSG(["E14_097"], "doc-book-f21")
     S["S64"] = KSW(["E14_098", "E14_099"], "doc-book-088")
