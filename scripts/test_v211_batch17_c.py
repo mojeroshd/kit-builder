@@ -1734,6 +1734,7 @@ def section_3(td):
             (d / "up.json").write_text(json.dumps(
                 {"video_id": "VID1",
                  "video_sha256": video_sha,
+                 "checked_sha256": video_sha,
                  "captions_sha256": srt_sha}))
             try:
                 up.cmd_set_visibility(va)

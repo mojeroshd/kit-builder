@@ -11,10 +11,14 @@ is wired to the same fake). NO real YouTube calls, NO real uploads.
 - B10-2 no flag combination produces a public upload: --approved,
   --publish-at, --privacy on `upload` all die at argparse with
   zero transport calls. (`--state` left this list in v2.12
-  item 2: it is a legal upload argument now — the private
-  viewing upload may carry the state record, consulted only
-  when --captions binds captions to the seal; it can never
-  make an upload public, and B10-2 asserts exactly that.)
+  item 2: it is a legal upload argument — the private viewing
+  upload may carry the state record. Since migration step 5
+  the named record is also consulted for the upload-hash
+  binding (identity, not approval): the file must be the
+  checked file the sealed full_render record names, and an
+  unreadable record refuses before any transport call. It
+  can never make an upload public, and B10-2 asserts
+  exactly that.)
 - B10-3 an unapproved visibility change is REFUSED (unverifiable
   state record; missing --state) with zero videos.update calls.
 - B10-4 a hash-mismatched approval record is REFUSED, zero updates.
@@ -361,7 +365,8 @@ class Batch10Fixtures(unittest.TestCase):
         self.upload_record = base / "upload-record.json"
         self.upload_record.write_text(json.dumps({
             "kind": "youtube_upload_record",
-            "video_id": "VID43", "video_sha256": VIDEO_SHA256}))
+            "video_id": "VID43", "video_sha256": VIDEO_SHA256,
+            "checked_sha256": VIDEO_SHA256}))
         self.package = base / "package.md"
         self.package.write_text(PACKAGE, encoding="utf-8")
         self.client = base / "client.json"
@@ -419,20 +424,51 @@ class Batch10Fixtures(unittest.TestCase):
             self.assertIsInstance(rc, SystemExit, extra)
             self.assertEqual(rc.code, 2, extra)
             self.assertEqual(transport.calls, [], extra)
-        # --state is LEGAL on upload (v2.12 item 2 re-pin):
-        # the invocation runs, and what it produces is the
-        # private viewing upload — never a public one. The
-        # state record is consulted only when --captions
-        # binds captions to the seal.
+        # --state is LEGAL on upload (v2.12 item 2 re-pin),
+        # and since migration step 5 it BINDS: a named state
+        # record is consulted for the upload-hash binding —
+        # the file must be the checked file the sealed
+        # full_render record names. With the honest record
+        # the invocation runs and produces the private
+        # viewing upload — never a public one. (The seal
+        # verification itself is episode_state's tested
+        # surface and is seamed here, the RulingRouteTests
+        # precedent; the binding legs run for real.)
+        base = Path(self.tmp.name)
+        video_sha = hashlib.sha256(
+            self.video.read_bytes()).hexdigest()
+        (base / "full-render-record.json").write_text(
+            json.dumps({"deliverable": {"sha256": video_sha}}))
+        state_doc = {
+            "schema": E.SCHEMA, "episode": "b10-2-fixture",
+            "stages": {"full_render": {
+                "artifact": "full-render-record.json",
+                "sha256": _sha(
+                    base / "full-render-record.json")}}}
+        state_doc["state_sha256"] = E._seal(state_doc)
+        state_path = base / "episode-state.json"
+        state_path.write_text(json.dumps(state_doc))
         transport = FakeTransport()
-        rc, _ = run_cli(self.upload_argv("--state", "x.json"),
-                        transport)
+        with mock.patch.object(E, "verify_stage",
+                               lambda path, stage: None):
+            rc, _ = run_cli(
+                self.upload_argv("--state", str(state_path)),
+                transport)
         self.assertEqual(rc, 0)
         body = transport.insert_body
         self.assertIsNotNone(body)
         self.assertEqual(body["status"]["privacyStatus"],
                          "private")
         self.assertNotIn("publishAt", body["status"])
+        # A state record that cannot be read binds nothing:
+        # the upload refuses before any transport call
+        # (a missing recorded hash is a refusal, step 5).
+        transport = FakeTransport()
+        rc, _ = run_cli(self.upload_argv(
+            "--state", str(base / "no-such-state.json")),
+            transport)
+        self.assertEqual(rc, 2)
+        self.assertEqual(transport.calls, [])
 
     # B10-3 ------------------------------------------------------
     def test_b10_3_unapproved_visibility_change_refused(self):
@@ -479,6 +515,10 @@ class Batch10Fixtures(unittest.TestCase):
         self.assertEqual(record["final_package_sha256"],
                          sealed["stages"]["final_package"]["sha256"])
         self.assertEqual(record["video_sha256"], VIDEO_SHA256)
+        # Migration step 5: both hashes ride in the record,
+        # equal — the uploaded bytes are the checked bytes.
+        self.assertEqual(record["checked_sha256"], VIDEO_SHA256)
+        self.assertEqual(record["uploaded_sha256"], VIDEO_SHA256)
 
     # B10-6 ------------------------------------------------------
     def test_b10_6_scheduled_visibility_change(self):
