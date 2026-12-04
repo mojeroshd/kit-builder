@@ -156,11 +156,11 @@ CAT_E13_ERA = {
               {"topic": "The Bank Holiday, 1933",
                "card_title": "THE BANK HOLIDAY"}]}
 
-out = ec.assess_card("THE PANIC OF 1893", CAT_E13_ERA)
+out = ec.assess_card({"title": "THE PANIC OF 1893"}, CAT_E13_ERA)
 expect("E13 card PASSes against its production-era catalogue",
        out["state"] == "PASS", f"{out}")
 
-out = ec.assess_card("THE PANIC OF 1907", CAT_NOW)
+out = ec.assess_card({"title": "THE PANIC OF 1907"}, CAT_NOW)
 expect("E14 pre-fix card FAILs BOTH prongs",
        out["state"] == "FAIL"
        and out["violations"] == ["ALREADY_PUBLISHED",
@@ -169,10 +169,10 @@ expect("E14 pre-fix card FAILs BOTH prongs",
        and out["expected_title"] == "THE BANK HOLIDAY",
        f"{out['violations']}")
 
-out = ec.assess_card("THE BANK HOLIDAY", CAT_NOW)
+out = ec.assess_card({"title": "THE BANK HOLIDAY"}, CAT_NOW)
 expect("E14 corrected card PASSes", out["state"] == "PASS")
 
-out = ec.assess_card("THE GOLD ORDER", CAT_NOW)
+out = ec.assess_card({"title": "THE GOLD ORDER"}, CAT_NOW)
 expect("alias of a published episode FAILs prong (a)",
        out["state"] == "FAIL"
        and "ALREADY_PUBLISHED" in out["violations"]
@@ -192,6 +192,445 @@ titled, untitled = ec.find_endcards({"shots": [
 expect("find_endcards separates titled from untitled",
        len(titled) == 1 and titled[0]["shot_id"] == "X1"
        and untitled == 1)
+
+# ============================================================
+# ADAPTER-LEVEL SECTION (gate repair round, 2026-12-04).
+# The 16 proofs above exercise the pure assessors; four
+# external red-team reports then broke both gates in the
+# seams those proofs never traversed — the adapter on a
+# real manifest, aggregation, input provenance, unread card
+# text (post-mortem: docs/DECISIONS.md, gate repair round).
+# Every case below is a red-team input, verbatim where the
+# report gave one, run through run_zoom_layer /
+# run_endcard_layer — the chain manifest -> adapter ->
+# assessor -> aggregate -> record. Face enumeration is
+# stubbed at the face layer's own seam (enumerate_backing)
+# with E14's RECORDED face boxes; detection itself is the
+# face layer's tested surface, not this gate's.
+# ============================================================
+import copy  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import tempfile  # noqa: E402
+
+import still_preflight as sp  # noqa: E402
+from PIL import Image  # noqa: E402
+
+FIXTURES = HERE / "root_gates_fixtures"
+E14_MANIFEST = json.loads(
+    (FIXTURES / "e14-manifest.json").read_text())
+E14_SHOTLIST = json.loads(
+    (FIXTURES / "e14-shotlist.json").read_text())
+ENV = {"width": 1920, "height": 1080}
+
+
+def _shots(doc, ids):
+    return {**doc, "shots": [s for s in doc["shots"]
+                             if s["shot_id"] in ids]}
+
+
+def _jpeg(td, name, w, h):
+    p = Path(td) / name
+    Image.new("RGB", (w, h), (90, 80, 70)).save(p)
+    return p
+
+
+class _StubFaces:
+    """enumerate_backing replaced by the recorded faces,
+    keyed by asset file name."""
+
+    def __init__(self, by_file):
+        self.by_file = by_file
+
+    def __enter__(self):
+        self.orig = sp.fo.enumerate_backing
+        by_file = self.by_file
+
+        def fake(path):
+            return {"faces": [dict(f) for f in
+                              by_file.get(Path(path).name,
+                                          [])]}
+        sp.fo.enumerate_backing = fake
+        return self
+
+    def __exit__(self, *exc):
+        sp.fo.enumerate_backing = self.orig
+        return False
+
+
+def _zoom(shotlist, manifest, assets_dir, rows=()):
+    return sp.run_zoom_layer(shotlist, manifest,
+                             Path(assets_dir), list(rows),
+                             ENV, 30)
+
+
+def _rec(layer, sid):
+    return next(s for s in layer["shots"]
+                if s["shot_id"] == sid)
+
+
+# --- Z1: the gate must RUN on a real manifest --------------
+# Census over E14's full real manifest + shotlist, assets
+# absent: layout gives every full-bleed photo element a
+# full-frame bbox; before the repair all 70 photo/map
+# carriers were OUT_OF_SCOPE "region carrier" and the layer
+# PASSed having judged nothing.
+with tempfile.TemporaryDirectory() as td:
+    layer = _zoom(E14_SHOTLIST, E14_MANIFEST, td)
+    region = [s for s in layer["shots"]
+              if (s.get("scope_reason") or "")
+              .startswith("region carrier")]
+    expect("Z1 census: no E14 carrier is region-skipped "
+           "(all 70 photo/map bboxes are full-frame)",
+           not region, f"{len(region)} region-skipped")
+    expect("Z1 census: E14_01 reaches the asset check "
+           "(INCOMPLETE no_raw_backing), not a scope skip",
+           _rec(layer, "E14_01")["state"] == "INCOMPLETE")
+
+# Z1: E14_01 pre-fix (focal y 0.48, the neck zoom) through
+# the adapter on the real manifest entry -> FAIL EYE_TARGET.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    man = copy.deepcopy(_shots(E14_MANIFEST, {"E14_01"}))
+    el = next(e for e in man["shots"][0]["elements"]
+              if e["kind"] == "photo")
+    el["focal"] = {"x": 0.42, "y": 0.48}
+    el["camera"] = {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": -10, "txTo": -8}
+    with _StubFaces({"photo-cleveland.jpg": [CLEVELAND]}):
+        layer = _zoom(_shots(E14_SHOTLIST, {"E14_01"}), man,
+                      td)
+    rec = _rec(layer, "E14_01")
+    expect("Z1 adapter: E14_01 pre-fix FAILs EYE_TARGET",
+           layer["status"] == "FAIL"
+           and rec["state"] == "FAIL"
+           and any(v["rule"] == "EYE_TARGET"
+                   for v in layer["violations"]),
+           f"state={rec['state']}")
+
+# Z1: E14_01 post-reframe (the real, current entries) is
+# JUDGED — its recorded verdict is a face-fill FAIL, never
+# a scope skip.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    with _StubFaces({"photo-cleveland.jpg": [CLEVELAND]}):
+        layer = _zoom(_shots(E14_SHOTLIST, {"E14_01"}),
+                      _shots(E14_MANIFEST, {"E14_01"}), td)
+    rec = _rec(layer, "E14_01")
+    flat = {r for f in rec["faces"] for r in f["violations"]}
+    expect("Z1 adapter: E14_01 post-reframe is judged "
+           "(FAIL on the fill prongs, not skipped)",
+           rec["state"] == "FAIL" and bool(rec["faces"])
+           and "END_FACE_FILL" in flat,
+           f"state={rec['state']} rules={sorted(flat)}")
+
+# Z1 control: E14_21 (Carlisle) post-reframe, real entries,
+# recorded face -> PASS through the whole chain.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-carlisle.jpg", 2560, 3294)
+    sl21 = _shots(E14_SHOTLIST, {"E14_21"})
+    asset21 = sl21["shots"][0]["asset"]["file"]
+    with _StubFaces({asset21: [CARLISLE]}):
+        layer = _zoom(sl21, _shots(E14_MANIFEST, {"E14_21"}),
+                      td)
+    rec = _rec(layer, "E14_21")
+    expect("Z1 adapter: E14_21 natural framing PASSes",
+           layer["status"] == "PASS"
+           and rec["state"] == "PASS",
+           f"state={rec['state']}")
+
+# --- Z2: a manual_face row must never displace the real
+# face (red-team report 3, attack 1, input verbatim and
+# executed by the reporter: the detector's real face FAILs
+# alone, dy -1.929; the larger manual box PASSes alone,
+# dy 0.000, and — judged as the only "dominant" face —
+# made the whole gate PASS).
+Z2_REAL = {"x": 520, "y": 900, "w": 110, "h": 150,
+           "landmarks": None}
+Z2_FAKE = {"x": 100, "y": 600, "w": 200, "h": 180,
+           "landmarks": None, "source": "manual"}
+Z2_CAM = {"scaleFrom": 1.04, "scaleTo": 1.20,
+          "txFrom": 0, "txTo": 0}
+Z2_FOCAL = {"x": 0.5, "y": 0.290133333}
+out = zf.assess_shot(1200, 1800, [Z2_REAL, Z2_FAKE],
+                     Z2_FOCAL, Z2_CAM, 1920, 1080, 6)
+expect("Z2 assessor: every engaged face is judged — the "
+       "real face's EYE_TARGET stands beside a fake manual",
+       out["state"] == "FAIL"
+       and any("EYE_TARGET" in a["violations"]
+               for a in out["assessments"]),
+       f"state={out['state']}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "fake-face.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "Z2", "duration_s": 6,
+                     "asset": {"file": "fake-face.jpg"}}]}
+    man = {"shots": [{"shot_id": "Z2", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    rows = [{"shot_id": "Z2", "kind": "manual_face",
+             "face": [100, 600, 200, 180], "by": "red-team",
+             "note": "planted fake dominant face"}]
+    with _StubFaces({"fake-face.jpg": [Z2_REAL]}):
+        layer = _zoom(sl, man, td, rows)
+    expect("Z2 adapter: manual_face injection FAILs the "
+           "layer on the real face",
+           layer["status"] == "FAIL"
+           and any(v["rule"] == "EYE_TARGET"
+                   for v in layer["violations"]),
+           f"status={layer['status']}")
+
+# --- Z3: NO_DOMINANT_FACE / detector silence on an
+# in-scope carrier is INCOMPLETE, never a pass (red-team
+# input verbatim: end_h 0.2498, would-be dy 1.113).
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "small.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "Z3A", "duration_s": 6,
+                     "asset": {"file": "small.jpg"}}]}
+    man = {"shots": [{"shot_id": "Z3A", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.5, "y": 0.95}}]}]}
+    small = {"x": 550, "y": 1200, "w": 100, "h": 140.5,
+             "landmarks": None}
+    with _StubFaces({"small.jpg": [small]}):
+        layer = _zoom(sl, man, td)
+    expect("Z3 adapter: a present-but-unengaged face is "
+           "INCOMPLETE, not a pass",
+           layer["status"] == "INCOMPLETE"
+           and _rec(layer, "Z3A")["state"] == "INCOMPLETE",
+           f"status={layer['status']}")
+    _jpeg(td, "plain.jpg", 1600, 1200)
+    sl = {"shots": [{"shot_id": "Z3B", "duration_s": 6,
+                     "asset": {"file": "plain.jpg"}}]}
+    man = {"shots": [{"shot_id": "Z3B", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    with _StubFaces({"plain.jpg": []}):
+        layer = _zoom(sl, man, td)
+    expect("Z3 adapter: detector silence on an in-scope "
+           "carrier is INCOMPLETE, not a pass",
+           layer["status"] == "INCOMPLETE"
+           and _rec(layer, "Z3B")["state"] == "INCOMPLETE",
+           f"status={layer['status']}")
+    with _StubFaces({"plain.jpg": []}):
+        layer = _zoom(sl, man, td,
+                      [{"shot_id": "Z3B", "kind": "no_face",
+                        "by": "red-team",
+                        "note": "attested: no face"}])
+    expect("Z3 adapter: a no_face adjudication attests the "
+           "absence and the carrier stands OUT_OF_SCOPE",
+           layer["status"] == "PASS"
+           and _rec(layer, "Z3B")["state"] == "OUT_OF_SCOPE",
+           f"status={layer['status']}")
+
+# --- Z4: face fill is bounded at the START state too
+# (zoom-out opening on a 0.963 face fill passed every prong
+# before the repair).
+out = zf.assess_shot(1200, 1800,
+                     [{"x": 400, "y": 500, "w": 400, "h": 500,
+                       "landmarks": None}],
+                     {"x": 0.5, "y": 0.2},
+                     {"scaleFrom": 1.30, "scaleTo": 0.90,
+                      "txFrom": 0, "txTo": 0},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z4: a zoom-out opening on a face fill FAILs "
+       "START_FACE_FILL",
+       out["state"] == "FAIL"
+       and "START_FACE_FILL" in a["violations"],
+       f"start_h={a.get('start_h_frac')}")
+
+# --- Z5: landscape assets are judged when the chain crops
+# (fourth report's exact geometry: 2000x1000 @ scaleTo
+# 1.8 — cover-fit has no vertical overflow, the zoom crops
+# anyway); the proven-inert class (no state ever crops)
+# stays out of scope.
+in_scope, _r = zf.carrier_scope(
+    2000, 1000, {"scaleFrom": 1.0, "scaleTo": 1.8,
+                 "txFrom": 0, "txTo": 0}, 1920, 1080)
+expect("Z5 scope: 2000x1000 @ scaleTo 1.8 is in scope",
+       in_scope)
+in_scope, _r = zf.carrier_scope(
+    2000, 1000, {"scaleFrom": 1.0, "scaleTo": 1.0,
+                 "txFrom": 0, "txTo": 5}, 1920, 1080)
+expect("Z5 scope: a chain that never crops the asset "
+       "height is proven inert (tx-only) and out of scope",
+       not in_scope)
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "wide.jpg", 2000, 1000)
+    sl = {"shots": [{"shot_id": "Z5", "duration_s": 6,
+                     "asset": {"file": "wide.jpg"}}]}
+    man = {"shots": [{"shot_id": "Z5", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.0, "scaleTo": 1.8,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    wide_face = {"x": 800, "y": 100, "w": 300, "h": 300,
+                 "landmarks": None}
+    with _StubFaces({"wide.jpg": [wide_face]}):
+        layer = _zoom(sl, man, td)
+    expect("Z5 adapter: the landscape zoom is judged and "
+           "FAILs EYE_TARGET",
+           layer["status"] == "FAIL"
+           and _rec(layer, "Z5")["state"] == "FAIL",
+           f"status={layer['status']}")
+
+# --- Z6: the gate evaluates the last RENDERED frame
+# (red-team input verbatim: at u=1 the fill reads 0.749900
+# and passes; the rendered last frame, 89 of 90, reads
+# 0.750020 and must FAIL).
+out = zf.assess_shot(1200, 1800,
+                     [{"x": 100, "y": 600, "w": 400,
+                       "h": 486.713942, "landmarks": None}],
+                     {"x": 0.5, "y": 0.386918622},
+                     {"scaleFrom": 1.20, "scaleTo": 1.04,
+                      "txFrom": 0, "txTo": 0},
+                     1920, 1080, 3.0)
+a = out["assessments"][0]
+expect("Z6: judged at the rendered last frame, the "
+       "threshold fill FAILs END_FACE_FILL",
+       out["state"] == "FAIL"
+       and "END_FACE_FILL" in a["violations"],
+       f"end_h={a['end_h_frac']:.6f}")
+
+# --- E1/E2: the whole card is read, on any template -----
+def _endcard_layer(shots, catalogue_doc=None, raw=None):
+    td = tempfile.mkdtemp()
+    p = Path(td) / "series-catalogue.json"
+    if raw is not None:
+        p.write_bytes(raw)
+    else:
+        p.write_text(json.dumps(catalogue_doc))
+    return sp.run_endcard_layer({"shots": shots}, p), p
+
+
+def _card_shot(template, card, sid="EC"):
+    return {"shot_id": sid, "template": template,
+            "props": {"card": card}}
+
+
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "No central bank. One man. "
+               "The Panic of 1907 returns."})], CAT_NOW)
+expect("E1: a published topic in the SUBLINE fails the "
+       "card (ALREADY_PUBLISHED)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "",
+    "subline": "THE PANIC OF 1907"})], CAT_NOW)
+expect("E1: the scan runs even when the title is empty "
+       "(false title in the subline)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("NextCard", {"title": "THE PANIC OF 1907"},
+                "EC2A"),
+     _card_shot("PhotoCard", {"kicker": "NEXT",
+                              "title": "THE PANIC OF 1837"},
+                "EC2B")], CAT_NOW)
+expect("E2: a NEXT card under any template is judged "
+       "(published title FAILs; NEXT kicker takes the "
+       "queue prong)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"]
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][1]["violations"],
+       f"{layer['cards']}")
+# Control: E14's real cards — the corrected EndCard and
+# the E14_75 PhotoCard whose subline names the episode's
+# OWN (unpublished) topic — pass the repaired layer.
+layer, _p = _endcard_layer(E14_SHOTLIST["shots"], CAT_NOW)
+expect("E1/E2 control: E14's real cards PASS the "
+       "repaired layer",
+       layer["status"] == "PASS",
+       f"{layer['cards']}")
+
+# --- E3: the catalogue is hash-bound; a self-tease is
+# refused -----------------------------------------------
+layer, p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "THE BANK HOLIDAY"})],
+    CAT_NOW)
+expect("E3: the layer binds the catalogue's sha256",
+       layer.get("catalogue_sha256")
+       == hashlib.sha256(p.read_bytes()).hexdigest())
+CAT_SELF = copy.deepcopy(CAT_NOW)
+CAT_SELF["in_production"] = {
+    "topic": "The Bank Holiday, 1933",
+    "card_title": "THE BANK HOLIDAY"}
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "THE BANK HOLIDAY"})],
+    CAT_SELF)
+expect("E3: an unpopped queue head equal to the "
+       "in-production topic is a SELF_TEASE, refused",
+       layer["status"] == "FAIL"
+       and "SELF_TEASE" in layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+
+# --- E4: normalise folds diacritics and confusables;
+# empty-normalising values are INCOMPLETE, never a match --
+expect("E4: normalise strips diacritics (Pánic)",
+       ec.normalise("Pánic of 1907") == "PANIC OF 1907",
+       ec.normalise("Pánic of 1907"))
+expect("E4: normalise folds a Cyrillic confusable "
+       "(А in BANK)",
+       ec.normalise("THE BАNK HOLIDAY") == "BANK HOLIDAY",
+       ec.normalise("THE BАNK HOLIDAY"))
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"title": "THE PАNIC OF 1907"})],
+    {"published": [{"n": 3, "topic": "Panic of 1907",
+                    "aliases": []}],
+     "queue": [{"topic": "Panic of 1907",
+                "card_title": "THE PАNIC OF 1907"}]})
+expect("E4: the poisoned-catalogue homoglyph pair no "
+       "longer passes (folds to the published title)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"title": "!!!"})],
+    {"published": [],
+     "queue": [{"topic": "Mystery", "card_title": "???"}]})
+expect("E4: punctuation-only title vs punctuation-only "
+       "queue title is INCOMPLETE, never a match",
+       layer["status"] == "INCOMPLETE",
+       f"{layer['cards']}")
+
+# --- E5: a malformed catalogue entry is INCOMPLETE, -----
+# never a crash -------------------------------------------
+try:
+    ec.load_catalogue(_endcard_layer(
+        [], raw=b'{"published": [null], "queue": '
+                 b'[{"topic": "X", "card_title": "X"}]}')[1])
+    expect("E5: a null published entry is a "
+           "CatalogueError", False)
+except ec.CatalogueError:
+    expect("E5: a null published entry is a "
+           "CatalogueError", True)
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"title": "THE BANK HOLIDAY"})],
+    raw=b'{"published": [null], "queue": '
+        b'[{"topic": "X", "card_title": "X"}]}')
+expect("E5: the layer converts a malformed catalogue "
+       "to INCOMPLETE (no crash)",
+       layer["status"] == "INCOMPLETE",
+       f"{layer.get('state')}")
 
 print()
 if FAILURES:
