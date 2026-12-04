@@ -1644,6 +1644,114 @@ class ColdReviewGate(EpisodeStateFixture):
                          'full_render')
 
 
+class FactualReviewGate(EpisodeStateFixture):
+    """Factual-review gate (root-fix batch 2, 2026-12-04; rule
+    D16): a scene_sample entry of an episode whose TOPIC entry
+    is dated on or after 2026-12-05 must carry a factual_review
+    record — the fresh-eyes factual viewer pass, hash-bound
+    with the cold review's mechanism. Episodes begun before
+    the date (E14, topic 2026-12-04) are never retro-blocked.
+
+    The post-effective cases cannot be minted through
+    record_stage today (a declared date in the future is
+    refused — postdating is closed), so they drive the rule
+    leg directly: a real sealed chain whose topic date is
+    moved in memory to the post-effective era, judged by
+    stage_rule_errors. The pre-effective case runs the full
+    record path."""
+
+    TRIAGE_TEXT = ('# Factual-pass triage (fixture)\n\n'
+                   '- Reserve figure on the chart — ACCEPTED: '
+                   'matches the claim ledger at the displayed '
+                   'precision.\n'
+                   '- EndCard promise — REJECTED as a finding: '
+                   'the card names the queue head.\n')
+
+    def setUp(self):
+        super().setUp()
+        (self.dir / 'factual-triage.md').write_text(
+            self.TRIAGE_TEXT, encoding='utf-8')
+        (self.dir / 'cold-triage.md').write_text(
+            self.TRIAGE_TEXT, encoding='utf-8')
+
+    def record_chain(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
+                       '2026-11-19',
+                       checks=self.voice_checks(),
+                       attestations=attest('voice'),
+                       backfill_register='W-BF')
+
+    def factual(self, sha=None):
+        import hashlib
+        return {'file_sha256': sha or hashlib.sha256(
+                    b'sample.mp4-bytes').hexdigest(),
+                'routes': ['fresh-eyes-agent'],
+                'triage_ref': 'factual-triage.md',
+                'triage_sha256': hashlib.sha256(
+                    self.TRIAGE_TEXT.encode()).hexdigest()}
+
+    def record_sample(self, **kw):
+        import hashlib
+        kw.setdefault('cold_review', {
+            'file_sha256': hashlib.sha256(
+                b'sample.mp4-bytes').hexdigest(),
+            'routes': ['gemini-web'],
+            'triage_ref': 'cold-triage.md',
+            'triage_sha256': hashlib.sha256(
+                self.TRIAGE_TEXT.encode()).hexdigest()})
+        kw.setdefault('stills_review', self.stills_kit())
+        kw.setdefault('preflight', 'preflight-record.json')
+        atts = [a for a in attest('scene_sample')
+                if a['rule'] != 'D6']
+        E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+                       'test', '2026-11-22', attestations=atts,
+                       backfill_register='W-BF', **kw)
+
+    def post_effective_errors(self):
+        record = E.load(self.state)
+        record['stages']['topic']['date'] = '2026-12-05'
+        entry = record['stages']['scene_sample']
+        errors = E.stage_rule_errors(
+            record, 'scene_sample', entry, base=self.dir,
+            record_path=self.state)
+        return [e for e in errors if 'factual' in e]
+
+    def test_post_effective_topic_without_factual_review_blocks(self):
+        self.record_chain()
+        self.record_sample()
+        errors = self.post_effective_errors()
+        self.assertTrue(
+            any('factual_review record' in e for e in errors),
+            errors)
+
+    def test_post_effective_topic_with_factual_review_passes(self):
+        self.record_chain()
+        self.record_sample(factual_review=self.factual())
+        self.assertEqual(self.post_effective_errors(), [])
+
+    def test_factual_review_hash_mismatch_blocks(self):
+        self.record_chain()
+        self.record_sample(
+            factual_review=self.factual(sha='0' * 64))
+        errors = self.post_effective_errors()
+        self.assertTrue(
+            any('factual_review.file_sha256' in e
+                for e in errors), errors)
+
+    def test_pre_effective_topic_needs_no_factual_review(self):
+        self.record_chain()
+        self.record_sample()
+        self.assertEqual(E.verify_stage(self.state,
+                                        'scene_sample'),
+                         'scene_sample')
+
+
 class StillsReviewGate(EpisodeStateFixture):
     """Stills-review gate (owner decision, 2026-11-23; rules
     D14/F8): a scene_sample / full_render entry dated on or after
@@ -4406,6 +4514,21 @@ class EnforcementDrift(unittest.TestCase):
         fired[('scene_sample', 'D14')] = any(
             'stills_review record' in x
             for x in errs('scene_sample', e))
+        # D16: a scene_sample entry of an episode whose
+        # topic is dated in the factual-review era, with no
+        # factual_review block.
+        record16 = {'schema': E.SCHEMA, 'episode': 'fixture',
+                    'stage_rules': E.RULES_MARKER,
+                    'stages': {'topic': {
+                        'artifact': 'plan.md',
+                        'date': '2026-12-05',
+                        'recorded_by': 'test'}}}
+        e = entry('scene_sample', 'sample.mp4', '2026-12-05',
+                  '2026-12-05')
+        fired[('scene_sample', 'D16')] = any(
+            'factual_review record' in x for x in
+            E.stage_rule_errors(record16, 'scene_sample', e,
+                                base=base))
         # F7 / F8 on full_render.
         e = entry('full_render', 'full.mp4', '2026-11-22',
                   '2026-11-22')

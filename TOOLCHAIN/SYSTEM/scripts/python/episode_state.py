@@ -128,6 +128,30 @@ verdict, note?}]}), every mismatch carrying its triage note.
 The stills review never replaces the cold review of the
 rendered file (D13/F7); it moves discovery before the render.
 
+Factual review (root-fix batch 2, 2026-12-04; rule D16): the
+cold-review skill's fresh-eyes factual viewer pass — an agent
+that did not build the episode reads the finished sample
+against the intent records (locked text, claim ledger, series
+catalogue, production queue) and verifies every on-screen
+date, figure, name and the EndCard promise — existed only as
+skill prose, so nothing bound it to the stage record (the
+prose-only sweep's row 3). A scene_sample entry of an episode
+whose TOPIC entry is dated on or after
+``FACTUAL_REVIEW_FROM`` must now carry a structured
+``factual_review`` record — {file_sha256, routes, triage_ref}
+— with the cold review's exact hash-binding mechanism: the
+file hash must equal the delivered file's recorded hash, the
+triage reference must resolve to the real structured triage
+file, and entries sealed by the current tooling pin its
+SHA-256 as ``triage_sha256``. The era keys to the TOPIC
+entry's date, not the sample's: the obligation is a property
+of the episode, so an episode begun before the rule exists
+(E14 and earlier) is never retro-blocked, and one begun after
+cannot shed the obligation by sealing its sample late or
+early. A topic entry whose date cannot be parsed cannot
+prove it predates the rule, so the gate applies (fail
+closed).
+
 Text-lock evidence (audit 2026-11-22, findings 7/14): a
 text_lock entry dated on or after ``EVIDENCE_FROM`` must bind
 its evidence files in ``evidence`` — the independent review
@@ -398,6 +422,18 @@ COLD_REVIEW_ROUTE = 'gemini-web'
 STILLS_REVIEW_CUTOFF = '2026-11-24'
 STILLS_REVIEW_STAGES = ('scene_sample', 'full_render')
 STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
+# The factual-review gate (root-fix batch 2, 2026-12-04; rule
+# D16) applies to the scene_sample entry of an episode whose
+# TOPIC entry is dated on or after this date. The fresh-eyes
+# factual viewer pass became a required sub-step of the
+# cold-review skill on 2026-12-04 (batch 1 of the root fix),
+# and E14 — the episode in flight that day, its topic entry
+# dated 2026-12-04 — is the episode the era protects, so the
+# cutoff is the day after, exactly the STILLS_REVIEW_CUTOFF
+# pattern (the E7 in-flight precedent). E15's topic, dated
+# later, binds.
+FACTUAL_REVIEW_FROM = '2026-12-05'
+FACTUAL_REVIEW_RULE = 'D16'
 STILLS_REVIEW_ROUTE = 'gemini-web'
 STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
@@ -414,7 +450,7 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # _d12_machine_errors and the attestation assembly).
 MACHINE_RULES = {'voice': ('V1',),
                  'scene_sample': ('D6', 'D12', 'D13', 'D14',
-                                  'D15'),
+                                  'D15', 'D16'),
                  'full_render': ('F7', 'F8')}
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
@@ -1371,6 +1407,121 @@ def _cold_review_errors(stage, entry, base=None):
                         ' — the receipt stored in the record must be the '
                         'exact triage file (docs/STAGE_RULES.md, ' +
                         rule + ')')
+    return errors
+
+
+def _factual_review_errors(record, entry, base=None):
+    """The factual-review gate (root-fix batch 2, 2026-12-04;
+    rule D16).
+
+    A scene_sample entry of an episode whose TOPIC entry is
+    dated on or after FACTUAL_REVIEW_FROM stands only with a
+    structured factual_review record of the exact delivered
+    file — the fresh-eyes factual viewer pass, hash-bound
+    with the cold review's mechanism. The era keys to the
+    topic entry: an episode begun before the rule (E14 and
+    earlier) is never retro-blocked; a topic entry whose
+    date cannot be parsed cannot prove it predates the
+    rule, so the gate applies (fail closed).
+    """
+    topic = (record.get('stages') or {}).get('topic')
+    # The era keys to the topic entry's DECLARED date — the
+    # day the episode's topic work was recorded. (Other
+    # gates key to their own entry's seal; this obligation
+    # is a property of when the episode began, and a topic
+    # entry always carries its declared date. The seal-based
+    # applicability date is the fallback for a topic entry
+    # whose declared date does not parse.) A record fragment
+    # carrying no topic entry at all is judged by the sample
+    # entry's own date — a production record always carries
+    # its topic (stage order), so the fragment path is the
+    # minimal-entry case only.
+    topic_date = None
+    if isinstance(topic, dict):
+        topic_date = _parse_date(topic.get('date'))
+        if topic_date is None:
+            topic_date = _applicability_date(topic)
+    if topic_date is None:
+        topic_date = _applicability_date(entry)
+    if (topic_date is not None
+            and topic_date < _parse_date(FACTUAL_REVIEW_FROM)):
+        return []
+    rule = FACTUAL_REVIEW_RULE
+    review = entry.get('factual_review')
+    if not isinstance(review, dict):
+        return ["stage 'scene_sample' must carry a "
+                'factual_review record {file_sha256, routes, '
+                'triage_ref}: the fresh-eyes factual viewer '
+                'pass — a non-builder reading the delivered '
+                'file against the locked text, claim ledger, '
+                'series catalogue and queue — is required for '
+                'episodes whose topic stage is dated on or '
+                'after ' + FACTUAL_REVIEW_FROM +
+                ' (docs/STAGE_RULES.md, ' + rule + ')']
+    errors = []
+    media_sha = None
+    if base is not None:
+        media_sha, _media_file = _json_media(base, entry)
+    want_sha = media_sha if media_sha is not None \
+        else entry.get('sha256')
+    if review.get('file_sha256') != want_sha:
+        errors.append(
+            "stage 'scene_sample' factual_review.file_sha256 "
+            'does not match ' +
+            ('the media hash declared by the stage manifest'
+             if media_sha is not None else
+             "the stage artifact's recorded SHA-256") +
+            ' — the factual pass must be on the exact '
+            'delivered file, and a re-render invalidates it '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    routes = review.get('routes')
+    if (not isinstance(routes, list) or not routes
+            or any(not isinstance(r, str) or not r.strip()
+                   for r in routes)):
+        errors.append(
+            "stage 'scene_sample' factual_review.routes must "
+            'list the route(s) that ran the fresh-eyes pass '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    triage = review.get('triage_ref')
+    if not isinstance(triage, str) or not triage.strip():
+        errors.append(
+            "stage 'scene_sample' factual_review.triage_ref "
+            'must reference the recorded triage of every '
+            'factual-pass finding (accepted / '
+            'rejected-with-evidence) '
+            '(docs/STAGE_RULES.md, ' + rule + ')')
+    else:
+        resolved = _resolve_triage(base, triage)
+        if resolved is None:
+            errors.append(
+                "stage 'scene_sample' factual_review."
+                "triage_ref '" + triage + "' does not resolve "
+                'to an existing file (looked relative to the '
+                'record directory and the repository root) — '
+                'the triage receipt must be a real recorded '
+                'file (docs/STAGE_RULES.md, ' + rule + ')')
+        else:
+            text = resolved.read_text(encoding='utf-8',
+                                      errors='replace')
+            if not re.search(r'ACCEPTED|REJECTED', text):
+                errors.append(
+                    "stage 'scene_sample' factual_review."
+                    "triage_ref '" + triage + "' holds no "
+                    'structured triage (no ACCEPTED / REJECTED '
+                    'finding verdicts) — the receipt must '
+                    'record the verdict and evidence per '
+                    'finding (docs/STAGE_RULES.md, ' + rule +
+                    ')')
+            if 'sealed_on' in entry:
+                digest = _digest(resolved.read_bytes())
+                if review.get('triage_sha256') != digest:
+                    errors.append(
+                        "stage 'scene_sample' factual_review."
+                        'triage_sha256 does not match the '
+                        'triage file at ' + triage + ' — the '
+                        'receipt stored in the record must be '
+                        'the exact triage file '
+                        '(docs/STAGE_RULES.md, ' + rule + ')')
     return errors
 
 
@@ -5330,6 +5481,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         errors.extend(_cold_review_errors(stage, entry, base=base))
     if stage in STILLS_REVIEW_STAGES:
         errors.extend(_stills_review_errors(stage, entry, base=base))
+    if stage == 'scene_sample':
+        errors.extend(_factual_review_errors(
+            record, entry, base=base))
     d6_machine = stage == 'scene_sample' and _is_governed(entry)
     if stage == 'scene_sample':
         # D6 machine enforcement also runs on the transition
@@ -7128,7 +7282,7 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
                  backfill_register=None, preflight=None,
-                 library_version=None):
+                 library_version=None, factual_review=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -7334,6 +7488,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['cold_review'] = cold_review
     if stills_review is not None:
         entry['stills_review'] = stills_review
+    if factual_review is not None:
+        entry['factual_review'] = factual_review
     if byte_source is not None:
         if not isinstance(byte_source, dict) \
                 or not byte_source.get('repo') \
@@ -7365,7 +7521,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     # stored verbatim, so they are scanned here.
     for label, structure in (('checks', checks),
                              ('cold_review', cold_review),
-                             ('stills_review', stills_review)):
+                             ('stills_review', stills_review),
+                             ('factual_review', factual_review)):
         absolute = _absolute_binding_paths(structure)
         if absolute:
             raise ValueError(

@@ -6,6 +6,7 @@ Usage:
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
+      [--factual-review FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
@@ -56,6 +57,13 @@ muted_probe} (owner decision, 2026-11-23; rules D14/F8): the
 cold review of the assembled stills pack that ran before the
 video render, its pack hash bound to the pack file and its
 muted-viewer probe carrying one reading per key-frame question.
+A scene_sample stage of an episode whose TOPIC stage is dated
+on or after 2026-12-05 additionally requires --factual-review,
+a JSON file holding the entry's factual_review record
+{file_sha256, routes, triage_ref} (root-fix batch 2, 2026-12-04;
+rule D16): the fresh-eyes factual viewer pass, hash-bound with
+the cold review's mechanism; episodes begun before the date
+(E14 and earlier) are never retro-blocked.
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -103,6 +111,7 @@ def main(argv=None):
     r.add_argument('--attestations')
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
+    r.add_argument('--factual-review')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
     r.add_argument('--preflight')
@@ -174,6 +183,10 @@ def main(argv=None):
             if a.stills_review is not None:
                 stills_review = json.loads(
                     Path(a.stills_review).read_text(encoding='utf-8'))
+            factual_review = None
+            if a.factual_review is not None:
+                factual_review = json.loads(
+                    Path(a.factual_review).read_text(encoding='utf-8'))
             byte_source = None
             if a.byte_source is not None:
                 byte_source = json.loads(
@@ -186,6 +199,7 @@ def main(argv=None):
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
                                  stills_review=stills_review,
+                                 factual_review=factual_review,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
                                  backfill_register=a.backfill_register,
