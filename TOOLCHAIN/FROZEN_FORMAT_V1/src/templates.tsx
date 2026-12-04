@@ -1203,6 +1203,48 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'TimeBreakdown2': {
+      // TimeBreakdown2 (fix-design v2 A9 + M16): unbound rows
+      // paint as ONE connected sweep — a single front crosses
+      // the row and each segment's local progress derives
+      // from the front, so the painted stack is always one
+      // connected interval (the original's per-rect stagger
+      // left the M17 fragments). Bound segments paint on
+      // their own windows. Zero markers are outline stubs in
+      // the segment's colour.
+      svg = (
+        <g>
+          {g.rows.map((row: any, ri: number) => {
+            const totalW = row.rects.reduce((a: number, r: any) => a + r.w, 0);
+            let cum = 0;
+            const rects = row.rects.map((r: any, i: number) => {
+              let p: number;
+              if (r.win) {
+                p = Math.min(1, Math.max(0, (frame - r.win.from) / Math.max(1, r.win.to - r.win.from)));
+              } else {
+                const front = u * totalW;
+                p = r.w > 0 ? Math.min(1, Math.max(0, (front - cum) / r.w)) : 0;
+              }
+              cum += r.w;
+              return (
+                <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} fill={r.color}
+                  style={{ transform: `scaleX(${p})`, transformBox: 'fill-box', transformOrigin: 'left', opacity: 0.92 }} />
+              );
+            });
+            return (
+              <g key={ri}>
+                {rects}
+                {(row.markers ?? []).map((mk: any, i: number) => (
+                  <rect key={`m${i}`} x={mk.x} y={mk.y} width={mk.w} height={mk.h} fill="none"
+                    stroke={mk.color} strokeWidth={1.5} opacity={u} />
+                ))}
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
     case 'UnitGrid': {
       const totalCells = g.cells.length;
       svg = (
@@ -1371,6 +1413,7 @@ export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimeBreakdown2: React.FC<{ shot: ShotData }> = ChartShot;
 export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
 export const UnitGrid2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1379,7 +1422,7 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, SlopeChart2, AreaCompare,
-  ShareDonut, ShareDonut2, TimeBreakdown, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
+  ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

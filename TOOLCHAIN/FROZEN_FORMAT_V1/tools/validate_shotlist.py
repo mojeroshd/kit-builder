@@ -118,7 +118,7 @@ import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
                   "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart", "SlopeChart2",
-                  "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
+                  "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                   "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
@@ -130,7 +130,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
 CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart", "SlopeChart2",
-                   "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
+                   "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                    "AnimatedLineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
@@ -887,7 +887,8 @@ SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
                         "TimelineChart": ("TimelineChart2", 14),
                         "ShareDonut": ("ShareDonut2", 14),
                         "UnitGrid": ("UnitGrid2", 14),
-                        "SlopeChart": ("SlopeChart2", 14)}
+                        "SlopeChart": ("SlopeChart2", 14),
+                        "TimeBreakdown": ("TimeBreakdown2", 14)}
 
 # Successor -> original, for the limits aliasing below: a
 # successor resolves its limits from its original's entry
@@ -899,7 +900,8 @@ SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow",
                   "TimelineChart2": "TimelineChart",
                   "ShareDonut2": "ShareDonut",
                   "UnitGrid2": "UnitGrid",
-                  "SlopeChart2": "SlopeChart"}
+                  "SlopeChart2": "SlopeChart",
+                  "TimeBreakdown2": "TimeBreakdown"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",

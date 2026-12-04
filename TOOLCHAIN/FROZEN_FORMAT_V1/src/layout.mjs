@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2', 'TimeBreakdown2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart', TimeBreakdown2: 'TimeBreakdown' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -639,6 +639,7 @@ function mechCandidates(shot, chartKind, plot, geometry) {
       }
       break;
     case 'TimeBreakdown':
+    case 'TimeBreakdown2':
       (c.segments ?? []).forEach((el, i) => {
         const b0 = geometry.rows[0]?.rects[i];
         const b1 = geometry.rows[1]?.rects[i];
@@ -948,7 +949,22 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   const plate1 = elements[base + 1].bbox; // photo at base, plate at base+1
   const ext = extentOf(geometry, first.plot);
   if (!ext) return { plot: first.plot, win: first.win, L: first.L, geometry };
-  const occ = (ext.w * ext.h) / (plate1.w * plate1.h);
+  // Occupancy (v1 §2.4's definition): the payload's PAINTED
+  // extent against the plate area. The painted extent is the
+  // chart geometry unioned with the plate's own text
+  // furniture (title, caption — kind 'text' elements the
+  // scaffold just pushed). The credit is NOT plate
+  // furniture: it sits on its own plate at the safe-area
+  // corner (creditElement), so it never counts here. A
+  // chart-geometry-only numerator false-fires on the
+  // design's own wide-short specimens (LAB_08 measures 57%
+  // geometry-only, 78% painted) — the gate's target is the
+  // empty panel, not the furniture every plate carries.
+  const paintedExtent = (geoExt) => unionExtent([
+    geoExt,
+    ...elements.slice(base).filter((e) => e.kind === 'text' && e.bbox).map((e) => e.bbox),
+  ]);
+  const occ = (paintedExtent(ext).w * paintedExtent(ext).h) / (plate1.w * plate1.h);
   if (occ >= MECH.PLATE_MIN_OCCUPANCY) {
     return { plot: first.plot, win: first.win, L: first.L, geometry };
   }
@@ -967,7 +983,7 @@ function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn,
   geometry = buildFn(shot, ctx, second.plot, second.L);
   const plate2 = elements[base + 1].bbox;
   const ext2 = extentOf(geometry, second.plot);
-  const occ2 = ext2 ? (ext2.w * ext2.h) / (plate2.w * plate2.h) : 0;
+  const occ2 = ext2 ? (paintedExtent(ext2).w * paintedExtent(ext2).h) / (plate2.w * plate2.h) : 0;
   if (marks > 2 && occ2 < MECH.PLATE_MIN_OCCUPANCY) {
     throw new LimitError(`${shot.shot_id}: ${kindLabel} payload covers ${Math.round(occ2 * 100)}% of its fitted plate, under the ${Math.round(MECH.PLATE_MIN_OCCUPANCY * 100)}% occupancy floor — the payload is too sparse for a plate; change the encoding or the shot (fix-design v2 A13)`);
   }
@@ -1188,9 +1204,13 @@ export function chartRegistration(shot, chartEl) {
       residuals.push({ kind: 'chart-donut-segment', reason: REGISTRATION_DONUT_RESIDUAL });
       break;
     }
-    case 'TimeBreakdown': {
+    case 'TimeBreakdown':
+    case 'TimeBreakdown2': {
       for (const row of g.rows) {
         for (const r of row.rects) add('chart-bar', 'bar', regBox(r), 'exact');
+        // TimeBreakdown2's M16 zero markers (absent on the
+        // original: its rows carry no markers field).
+        for (const mk of row.markers ?? []) add('chart-marker', 'zero-marker', regBox(mk), 'exact');
       }
       for (const r of g.legendRows) {
         add('chart-legend-chip', 'legend', {
@@ -1358,6 +1378,21 @@ function clearanceLegal(a, b, od) {
   if (kinds.has('chart-milestone') && kinds.has('chart-label')
       && Math.min(od.dx, od.dy) <= MILESTONE_CORNER_DEPTH + CLEARANCE_DUST) {
     return true;
+  }
+  // L4: a TimeBreakdown2 zero marker (M16) is an outline
+  // stub centred on its segment's stack boundary: it
+  // straddles the neighbouring bars by at most its
+  // half-width, with its centre on their shared edge —
+  // paint by design, bounded to exactly that straddle.
+  if (kinds.has('chart-marker') && kinds.has('chart-bar')) {
+    const mk = a.kind === 'chart-marker' ? a : b;
+    const bar = mk === a ? b : a;
+    if (mk.role === 'zero-marker') {
+      const cx = mk.bbox.x + mk.bbox.w / 2;
+      const onEdge = Math.abs(cx - bar.bbox.x) <= 0.5 + CLEARANCE_DUST
+        || Math.abs(cx - (bar.bbox.x + bar.bbox.w)) <= 0.5 + CLEARANCE_DUST;
+      if (onEdge && od.dx <= mk.bbox.w / 2 + 0.5 + CLEARANCE_DUST) return true;
+    }
   }
   return false;
 }
@@ -3177,6 +3212,144 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
   return { rows: rows.map((r) => ({ rects: r.rects })), labels, legendRows };
 }
 
+function buildTimeBreakdown2(shot, ctx, plot, L) {
+  // TimeBreakdown2 (fix-design v2 §3): buildTimeBreakdown's
+  // geometry and invariants verbatim (totals, A5 pixel
+  // floor, shared-edge rounding) plus per-segment windows
+  // and the M16 zero markers below.
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqStr(shot, c.beforeLabel, L.head_max_chars, 'breakdown beforeLabel');
+  reqStr(shot, c.afterLabel, L.head_max_chars, 'breakdown afterLabel');
+  reqNum(shot, c.beforeTotal, 'breakdown beforeTotal');
+  reqNum(shot, c.afterTotal, 'breakdown afterTotal');
+  const segs = c.segments;
+  if (!Array.isArray(segs) || segs.length < L.min_segments || segs.length > L.max_segments) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown2 needs ${L.min_segments}..${L.max_segments} segments`);
+  }
+  let sumB = 0;
+  let sumA = 0;
+  for (const [i, sg] of segs.entries()) {
+    reqStr(shot, sg.label, L.label_max_chars, `breakdown segment ${i} label`);
+    reqStr(shot, sg.beforeText, L.value_max_chars, `breakdown segment ${i} beforeText`);
+    reqStr(shot, sg.afterText, L.value_max_chars, `breakdown segment ${i} afterText`);
+    if (!(reqNum(shot, sg.before, `breakdown segment ${i} before`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} before must be >= 0`);
+    if (!(reqNum(shot, sg.after, `breakdown segment ${i} after`) >= 0)) throw new LimitError(`${shot.shot_id}: breakdown segment ${i} after must be >= 0`);
+    assertValueText(shot, sg.before, sg.beforeText, `breakdown segment ${i} before`);
+    assertValueText(shot, sg.after, sg.afterText, `breakdown segment ${i} after`);
+    sumB += sg.before;
+    sumA += sg.after;
+  }
+  // TOTALS INVARIANT, per side: each stacked bar must BE its declared
+  // whole — the same Sankey discipline applied to compositions.
+  if (Math.abs(sumB - c.beforeTotal) > L.totals_tolerance_frac * Math.abs(c.beforeTotal)) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown2 totals invariant — before segments sum ${sumB} != beforeTotal ${c.beforeTotal}`);
+  }
+  if (Math.abs(sumA - c.afterTotal) > L.totals_tolerance_frac * Math.abs(c.afterTotal)) {
+    throw new LimitError(`${shot.shot_id}: TimeBreakdown2 totals invariant — after segments sum ${sumA} != afterTotal ${c.afterTotal}`);
+  }
+  const segWins = segs.map((sg, i) => {
+    const b = mechBindingOf(shot, sg, `TimeBreakdown2 element ${i} (segment)`);
+    return b ? frames(ctx.fps, b.reveal[0], b.reveal[1]) : null;
+  });
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  const headW = Math.max(
+    measureText(c.beforeLabel, 'garamond700', labelSize),
+    measureText(c.afterLabel, 'garamond700', labelSize),
+  );
+  const barX = plot.x + headW + 16 * s;
+  const barW = plot.w - headW - 16 * s;
+  const barH = Math.min(58 * s, plot.h * 0.17);
+  const y1 = plot.y + plot.h * 0.16;
+  const y2 = y1 + barH + plot.h * 0.17;
+  const rows = [];
+  for (const [ri, key] of ['before', 'after'].entries()) {
+    const tot = key === 'before' ? c.beforeTotal : c.afterTotal;
+    let x = barX;
+    let prevRect = null;
+    const rects = segs.map((sg, i) => {
+      const w = (sg[key] / tot) * barW;
+      // A5 pixel floor (fix-design v2): a nonzero segment that
+      // paints narrower than MIN_PAINT_PX at 540p reads as
+      // absence — refused here, where layout owns the floor
+      // (the 0.4-in-1000 specimen painted ~0.56px and carried
+      // no marker). A true zero keeps its zero-width rect on
+      // this name; the absence MARKER is successor paint.
+      if (sg[key] > 0 && (w / s) * 0.5 < MECH.MIN_PAINT_PX_540) {
+        throw new LimitError(`${shot.shot_id}: TimeBreakdown2 segment ${i} (${key}) value ${sg[key]} paints ${((w / s) * 0.5).toFixed(2)}px at 540p, under the ${MECH.MIN_PAINT_PX_540}px floor — too small to draw honestly; merge it or change the encoding (fix-design v2 A5)`);
+      }
+      // §H (A2 + Hark's dust medium): neighbours share ONE
+      // edge exactly — each rect's x derives from the
+      // previous rect's ROUNDED x + w, never from rounding
+      // the accumulated x and the width independently
+      // (the independent rounding left sub-0.01px gaps and
+      // overlaps that the dust guard then threw on for
+      // valid splits: 24 of 4,851 in Hark's measurement).
+      const rx = prevRect ? round2(prevRect.x + prevRect.w) : round2(x);
+      const r = { x: rx, y: round2(ri === 0 ? y1 : y2), w: round2(w), h: round2(barH), color: CH.segCycle[i % CH.segCycle.length], win: segWins[i] };
+      prevRect = r;
+      x += w;
+      return r;
+    });
+    rows.push({ rects, head: key === 'before' ? c.beforeLabel : c.afterLabel, y: ri === 0 ? y1 : y2 });
+    // A11 (fix-design v2): near-equal segments in one row —
+    // the legend carries both value texts, so the gate is the
+    // refusal net for any future label-less form.
+    assertDistinguishable(shot, `TimeBreakdown2 ${key} segment`, segs.map((sg, i) => ({
+      label: sg.label, value: sg[key], extentPx: rects[i].w, hasLabel: true,
+    })), s);
+  }
+  // M16 (fix-design v2): a segment that is zero in a row is
+  // a FINDING (a class abolished, a channel closed), not an
+  // absence: the successor marks it — an outline stub at the
+  // segment's stack position with its value label above it.
+  // Marker labels that collide fail the build.
+  const markerLabels = [];
+  const rowMarkers = rows.map((row, ri) => {
+    const key = ri === 0 ? 'before' : 'after';
+    const markers = [];
+    segs.forEach((sg, i) => {
+      if (sg[key] !== 0) return;
+      const stubW = 14 * s;
+      const marker = {
+        x: round2(row.rects[i].x - stubW / 2), y: round2(row.y),
+        w: round2(stubW), h: round2(barH),
+        color: CH.segCycle[i % CH.segCycle.length],
+      };
+      const txt = key === 'before' ? sg.beforeText : sg.afterText;
+      const tw = measureText(txt, 'garamond700', labelSize);
+      const lab = chartLabel(txt, round2(marker.x + stubW / 2 - tw / 2), round2(row.y - lh - 3 * s), tw, 'garamond700', labelSize, CH.gold, 'left', 'marker-label');
+      for (const prev of markerLabels) {
+        if (prev.y < lab.y + lab.h && lab.y < prev.y + prev.h && prev.x < lab.x + lab.w && lab.x < prev.x + prev.w) {
+          throw new LimitError(`${shot.shot_id}: TimeBreakdown2 zero markers collide in the ${key} row — the zeros cannot be told apart`);
+        }
+      }
+      markerLabels.push(lab);
+      markers.push(marker);
+    });
+    return markers;
+  });
+  const labels = [];
+  for (const row of rows) {
+    labels.push(chartLabel(row.head, plot.x, row.y + barH / 2 - lh / 2, headW, 'garamond700', labelSize, CH.ink, 'right', 'axis-label'));
+  }
+  const legendItems = segs.map((sg) => ({ label: sg.label, valueText: `${sg.beforeText} » ${sg.afterText}`, color: '' }));
+  const legend = donutLegend(shot, plot, legendItems, labelSize, s);
+  if (legend.w > plot.w) throw new LimitError(`${shot.shot_id}: TimeBreakdown2 legend does not fit`);
+  const legendRows = [];
+  let ly = y2 + barH + 22 * s;
+  for (const [i, sg] of segs.entries()) {
+    if (ly + legend.lh > plot.y + plot.h) throw new LimitError(`${shot.shot_id}: TimeBreakdown2 legend overflows the plot`);
+    legendRows.push({ x: round2(plot.x), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
+    labels.push(chartLabel(sg.label, plot.x + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left', 'legend-label'));
+    const vt = `${sg.beforeText} » ${sg.afterText}`;
+    labels.push(chartLabel(vt, plot.x + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, measureText(vt, 'garamond700', labelSize), 'garamond700', labelSize, CH.gold, 'left', 'legend-label'));
+    ly += legend.lh + 10 * s;
+  }
+  return { rows: rows.map((r, ri) => ({ rects: r.rects, markers: rowMarkers[ri] })), labels: [...labels, ...markerLabels], legendRows };
+}
+
 function buildUnitGrid(shot, ctx, plot, L) {
   const { s } = ctx;
   const c = shot.props.chart;
@@ -4815,6 +4988,20 @@ export function layoutShot(shot, env) {
     case 'TimeBreakdown': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'TimeBreakdown', plot, win, buildTimeBreakdown(shot, ctx, plot, L));
+      break;
+    }
+    case 'TimeBreakdown2': {
+      // A13 plate fit (successor-scoped): extent = both rows'
+      // rects + zero markers + every label + legend chips.
+      const marks = (shot.props.chart.segments ?? []).length;
+      const { plot, win, geometry } = buildFittedChart(shot, ctx, elements, credit, allFrames,
+        { chartProp: 'chart' }, buildTimeBreakdown2,
+        (g) => unionExtent([
+          ...g.rows.flatMap((r) => [...r.rects, ...(r.markers ?? [])]),
+          ...g.labels,
+          ...g.legendRows.map((r) => ({ x: r.x, y: round2(r.y - r.chip / 2), w: r.chip, h: r.chip })),
+        ]), marks, 'TimeBreakdown2');
+      pushChart(shot, ctx, elements, 'TimeBreakdown2', plot, win, geometry);
       break;
     }
     case 'UnitGrid': {
