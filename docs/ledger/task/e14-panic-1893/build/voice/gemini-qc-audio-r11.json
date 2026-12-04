@@ -1,0 +1,205 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e14-panic-1893",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 5,
+    "used_requests": 1
+  },
+  "passes": [
+    {
+      "name": "audio",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "requests": 1,
+      "findings": [
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…on february num<8>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<62315400>' is heard as 'num<62315000>' (after '…private bankers the government would sell')",
+          "evidence": "script: 'num<62315400>' | heard: 'num<62315000>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<41340181>' is heard as 'num<41.34> num<181>' (after '…government's paper money was down to')",
+          "evidence": "script: 'num<41340181>' | heard: 'num<41.34> num<181>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<155931002>' is heard as 'num<1559312>' (after '…fine ounces of silver and issued')",
+          "evidence": "script: 'num<155931002>' | heard: 'num<1559312>'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'st' (after '…notes against it between may num<1>')",
+          "evidence": "script: '' | heard: 'st'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…may num<1> num<1892> and july num<15>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'hundred million' is heard as 'num<100000000>' (after '…in april it fell below the')",
+          "evidence": "script: 'hundred million' | heard: 'num<100000000>'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…num<1893> about num<93000000> by september num<30>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…american paper then on february num<20>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'reading' is heard as 'redding' (after '…february num<20> num<1893> the philadelphia and')",
+          "evidence": "script: 'reading' | heard: 'redding'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…stock market broke on may num<5>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'st' (after '…for the year ending october num<31>')",
+          "evidence": "script: '' | heard: 'st'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<83042347>' is heard as 'num<8342347>' (after '…national banks suspended with liabilities of')",
+          "evidence": "script: 'num<83042347>' | heard: 'num<8342347>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'york is clearing house' is heard as 'york's clearinghouse' (after '…improvised on june num<17> num<1893> new')",
+          "evidence": "script: 'york is clearing house' | heard: 'york's clearinghouse'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<64873024.06>' is heard as 'num<64873024.6>' (after '…january num<1894> num<74108149> july num<1> num<1894>')",
+          "evidence": "script: 'num<64873024.06>' | heard: 'num<64873024.6>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'the' is heard as 'then' (after '…num<1894> num<64873024.06> february num<8> num<1895> num<41340181>')",
+          "evidence": "script: 'the' | heard: 'then'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'num<62315400> of num<4> percent' is heard as 'num<62315404>' (after '…num<24> num<1895> the treasury paid with')",
+          "evidence": "script: 'num<62315400> of num<4> percent' | heard: 'num<62315404>'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'record it' is heard as 'recorded' (after '…who profited the syndicate's own books')",
+          "evidence": "script: 'record it' | heard: 'recorded'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'a count' is heard as 'an account' (after '…later estimate an estimate and not')",
+          "evidence": "script: 'a count' | heard: 'an account'"
+        },
+        {
+          "type": "added_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Narration adds words not in the script: 'th' (after '…deliveries were completed by july num<8>')",
+          "evidence": "script: '' | heard: 'th'"
+        },
+        {
+          "type": "substituted_words",
+          "severity": "minor",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Script 'day' is heard as 'date' (after '…a promise is worth on the')",
+          "evidence": "script: 'day' | heard: 'date'"
+        },
+        {
+          "type": "number_mismatch",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Number values differ — script ['num<100000000>', 'num<100>', 'num<101000000>', 'num<107571230>', 'num<125000000>', 'num<147000000>', 'num<150000000>', 'num<1534516.72>', 'num<155931002>', 'num<158>', 'num<15>', 'num<168674682.53>', 'num<17>', 'num<18.4>', 'num<1879>', 'num<1890>', 'num<1892>', 'num<1893>', 'num<1894>', 'num<1895>', 'num<1897>', 'num<1900>', 'num<1>', 'num<20>', 'num<24>', 'num<2>', 'num<30>', 'num<31907221>', 'num<31>', 'num<3500000>', 'num<38300000>', 'num<3>', 'num<41340181>', 'num<41500000>', 'num<4500000>', 'num<45117738>', 'num<49000000>', 'num<4>', 'num<500>', 'num<503>', 'num<54000000>', 'num<58538500>', 'num<58633295.71>', 'num<5>', 'num<62315400>', 'num<64873024.06>', 'num<65116244.62>', 'num<65>', 'num<74108149>', 'num<7>', 'num<83042347>', 'num<86>', 'num<8>', 'num<93000000>', 'num<96000000>', 'num<97011330>'] vs heard ['num<100000000>', 'num<100>', 'num<101000000>', 'num<107571230>', 'num<125000000>', 'num<147000000>', 'num<150000000>', 'num<1534516.72>', 'num<1559312>', 'num<158>', 'num<15>', 'num<168674682.53>', 'num<17>', 'num<18.4>', 'num<181>', 'num<1879>', 'num<1890>', 'num<1892>', 'num<1893>', 'num<1894>', 'num<1895>', 'num<1897>', 'num<1900>', 'num<1>', 'num<20>', 'num<24>', 'num<2>', 'num<30>', 'num<31907221>', 'num<31>', 'num<3500000>', 'num<38300000>', 'num<3>', 'num<41.34>', 'num<41340181>', 'num<41500000>', 'num<4500000>', 'num<45117738>', 'num<49000000>', 'num<4>', 'num<500>', 'num<503>', 'num<54000000>', 'num<58538500>', 'num<58633295.71>', 'num<5>', 'num<62315000>', 'num<62315404>', 'num<64873024.6>', 'num<65116244.62>', 'num<65>', 'num<74108149>', 'num<7>', 'num<8342347>', 'num<86>', 'num<8>', 'num<93000000>', 'num<96000000>', 'num<97011330>']",
+          "evidence": "script numbers: ['num<100000000>', 'num<100>', 'num<101000000>', 'num<107571230>', 'num<125000000>', 'num<147000000>', 'num<150000000>', 'num<1534516.72>', 'num<155931002>', 'num<158>', 'num<15>', 'num<168674682.53>', 'num<17>', 'num<18.4>', 'num<1879>', 'num<1890>', 'num<1890>', 'num<1890>', 'num<1892>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1897>', 'num<1900>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<20>', 'num<20>', 'num<24>', 'num<2>', 'num<30>', 'num<31907221>', 'num<31>', 'num<3500000>', 'num<38300000>', 'num<3>', 'num<41340181>', 'num<41340181>', 'num<41500000>', 'num<4500000>', 'num<45117738>', 'num<49000000>', 'num<4>', 'num<4>', 'num<500>', 'num<503>', 'num<54000000>', 'num<58538500>', 'num<58633295.71>', 'num<5>', 'num<62315400>', 'num<62315400>', 'num<64873024.06>', 'num<65116244.62>', 'num<65>', 'num<74108149>', 'num<7>', 'num<83042347>', 'num<86>', 'num<8>', 'num<8>', 'num<8>', 'num<93000000>', 'num<96000000>', 'num<97011330>'] | heard: ['num<100000000>', 'num<100000000>', 'num<100>', 'num<101000000>', 'num<107571230>', 'num<125000000>', 'num<147000000>', 'num<150000000>', 'num<1534516.72>', 'num<1559312>', 'num<158>', 'num<15>', 'num<168674682.53>', 'num<17>', 'num<18.4>', 'num<181>', 'num<1879>', 'num<1890>', 'num<1890>', 'num<1890>', 'num<1892>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1893>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1894>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1895>', 'num<1897>', 'num<1900>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<1>', 'num<20>', 'num<20>', 'num<24>', 'num<2>', 'num<30>', 'num<31907221>', 'num<31>', 'num<3500000>', 'num<38300000>', 'num<3>', 'num<41.34>', 'num<41340181>', 'num<41500000>', 'num<4500000>', 'num<45117738>', 'num<49000000>', 'num<4>', 'num<500>', 'num<503>', 'num<54000000>', 'num<58538500>', 'num<58633295.71>', 'num<5>', 'num<62315000>', 'num<62315404>', 'num<64873024.6>', 'num<65116244.62>', 'num<65>', 'num<74108149>', 'num<7>', 'num<8342347>', 'num<86>', 'num<8>', 'num<8>', 'num<8>', 'num<93000000>', 'num<96000000>', 'num<97011330>']"
+        },
+        {
+          "type": "currency_mismatch",
+          "severity": "major",
+          "timestamp": "",
+          "location": "audio",
+          "description": "Currency units differ — script {'dollars': 27} vs heard {'dollars': 28}; a swapped unit changes the claim",
+          "evidence": "script units: {'dollars': 27} | heard: {'dollars': 28}"
+        }
+      ],
+      "summary": "Model transcript: 1549 tokens vs script 1531 tokens; local diff produced 23 finding(s)."
+    }
+  ],
+  "verdict": "FAIL"
+}

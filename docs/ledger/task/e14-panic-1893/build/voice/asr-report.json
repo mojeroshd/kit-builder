@@ -1,0 +1,694 @@
+{
+ "audio_duration": 645.05,
+ "locked_tokens": 1528,
+ "heard_tokens": 1517,
+ "strict_matched": 1451,
+ "k26_exclusions": [],
+ "deviations": [
+  {
+   "op": "replace",
+   "locked": [
+    "sell",
+    "$62,315,400"
+   ],
+   "heard": [
+    "sell$62,315,400"
+   ],
+   "t": 8.06,
+   "ctx": "private bankers. The government would sell $62,315,400 of its own bonds, not"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "3,500,000"
+   ],
+   "heard": [
+    "3.5",
+    "million"
+   ],
+   "t": 18.28,
+   "ctx": "return, the bankers would deliver 3.5 million ounces of gold coin, at"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "to",
+    "$41,340,181"
+   ],
+   "heard": [
+    "to$41,340,181"
+   ],
+   "t": 27.94,
+   "ctx": "government's paper money, was down to $41,340,181. This is the story of"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "that"
+   ],
+   "t": 44.44,
+   "ctx": "gold reserve would fall so that low the President of the"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "that"
+   ],
+   "heard": [],
+   "t": 45.3,
+   "ctx": "would fall so that low the President of the United"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "$100,000,000"
+   ],
+   "heard": [
+    "$100",
+    "million"
+   ],
+   "t": 96.01,
+   "ctx": "the custom into one sentence. $100 million has been regarded as an"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "4,500,000"
+   ],
+   "heard": [
+    "4.5",
+    "million"
+   ],
+   "t": 114.23,
+   "ctx": "the Treasury to buy silver, 4.5 million ounces of it, every month,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "with"
+   ],
+   "t": 132.33,
+   "ctx": "the silver and pays the with sellers the new notes. The"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "with"
+   ],
+   "heard": [],
+   "t": 132.95,
+   "ctx": "and pays the with sellers the new notes. The notes"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "at"
+   ],
+   "t": 139.27,
+   "ctx": "promise, and its holder can at present it the treasury and"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "at"
+   ],
+   "heard": [],
+   "t": 139.89,
+   "ctx": "holder can at present it the treasury and demand coin."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "special"
+   ],
+   "t": 158.28,
+   "ctx": "himself in his message to special the session in August 1893."
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "special"
+   ],
+   "heard": [],
+   "t": 158.84,
+   "ctx": "his message to special the session in August 1893. A"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "again"
+   ],
+   "heard": [
+    "a",
+    "den"
+   ],
+   "t": 165.12,
+   "ctx": "presented for gold, sent out a den, an endless chain. The purchases"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "$155,931,002"
+   ],
+   "heard": [
+    "155,931,002"
+   ],
+   "t": 190.76,
+   "ctx": "ounces of silver and issued 155,931,002 in notes against it. Between"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "than",
+    "$54,000,000"
+   ],
+   "heard": [
+    "than$54"
+   ],
+   "t": 202.0,
+   "ctx": "1893 alone, a little more than $54 of million the notes went"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "million"
+   ],
+   "t": 202.78,
+   "ctx": "a little more than $54 of million the notes went out, and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "$49,000,000"
+   ],
+   "heard": [
+    "about$49",
+    "million"
+   ],
+   "t": 205.1,
+   "ctx": "the notes went out, and about $49 million came back out of the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "than",
+    "$147,000,000"
+   ],
+   "heard": [
+    "than$147",
+    "million"
+   ],
+   "t": 213.86,
+   "ctx": "the act stood at more than $147 million in total. The silver stayed"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "$101,000,000"
+   ],
+   "heard": [
+    "about$101",
+    "million"
+   ],
+   "t": 229.12,
+   "ctx": "March 1893, it stood at about $101 million. In April, it fell below"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "the",
+    "hundredmillion"
+   ],
+   "heard": [
+    "the$100",
+    "million"
+   ],
+   "t": 232.96,
+   "ctx": "In April, it fell below the $100 million line for the first time"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "$96,000,000"
+   ],
+   "heard": [
+    "about$96",
+    "million"
+   ],
+   "t": 243.46,
+   "ctx": "while Congress debated the repeal, about $96 million in August 1893, about $93 million"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "$93,000,000"
+   ],
+   "heard": [
+    "about$93",
+    "million"
+   ],
+   "t": 246.68,
+   "ctx": "about $96 million in August 1893, about $93 million by September 30th. Cleveland wrote"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "30"
+   ],
+   "heard": [
+    "30th"
+   ],
+   "t": 248.38,
+   "ctx": "1893, about $93 million by September 30th. Cleveland wrote that the decline"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "than",
+    "$125,000,000"
+   ],
+   "heard": [
+    "than$125",
+    "million"
+   ],
+   "t": 300.67,
+   "ctx": "carrying a debt of more than $125 million, could not pay its debts"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "5"
+   ],
+   "heard": [
+    "5th"
+   ],
+   "t": 335.49,
+   "ctx": "stock market broke. On May 5th, the National Cordage Company, the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "of",
+    "$83,042,347"
+   ],
+   "heard": [
+    "of$83,042,347"
+   ],
+   "t": 367.03,
+   "ctx": "national banks suspended, with liabilities of $83,042,347. 86 of them resumed business."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "7"
+   ],
+   "heard": [
+    "seven"
+   ],
+   "t": 377.55,
+   "ctx": "and went into receivers' hands. Seven were still in examiners' hands"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "this"
+   ],
+   "heard": [
+    "the"
+   ],
+   "t": 382.05,
+   "ctx": "was made. Most tellings of the story will tell you that"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "collapse"
+   ],
+   "t": 400.13,
+   "ctx": "way worse. The system did collapse. not It froze. And so"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "collapse"
+   ],
+   "heard": [],
+   "t": 401.59,
+   "ctx": "The system did collapse. not It froze. And so the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "clearing",
+    "house"
+   ],
+   "heard": [
+    "clearinghouse"
+   ],
+   "t": 408.21,
+   "ctx": "June 17, 1893, New York's clearinghouse began issuing emergency paper of"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "when"
+   ],
+   "t": 413.89,
+   "ctx": "banks would accept from one when another nothing else would serve. $41,500,000"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "when"
+   ],
+   "heard": [],
+   "t": 414.97,
+   "ctx": "accept from one when another nothing else would serve. $41,500,000 were"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "serve",
+    "$41,500,000"
+   ],
+   "heard": [
+    "serve$41,500,000"
+   ],
+   "t": 415.81,
+   "ctx": "when another nothing else would serve. $41,500,000 were issued in all. $38,300,000 were"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "all",
+    "$38,300,000"
+   ],
+   "heard": [
+    "all$38,300,000"
+   ],
+   "t": 419.87,
+   "ctx": "would serve. $41,500,000 were issued in all. $38,300,000 were outstanding at the peak."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "1"
+   ],
+   "heard": [
+    "1st"
+   ],
+   "t": 426.27,
+   "ctx": "dollar was redeemed by November 1st. America had no central bank."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "of"
+   ],
+   "t": 429.53,
+   "ctx": "had no central bank. In of the summer 1893, it had"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "of"
+   ],
+   "heard": [],
+   "t": 430.07,
+   "ctx": "bank. In of the summer 1893, it had a fund,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "it"
+   ],
+   "t": 444.3,
+   "ctx": "Congress into special session to it, demand and on November 1,"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "it"
+   ],
+   "heard": [],
+   "t": 445.32,
+   "ctx": "special session to it, demand and on November 1, 1893,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "silverpurchase"
+   ],
+   "heard": [
+    "silver",
+    "purchase"
+   ],
+   "t": 447.32,
+   "ctx": "on November 1, 1893, the Silver Purchase Clause was struck from the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "stopped"
+   ],
+   "t": 450.08,
+   "ctx": "struck from the law, and stopped the machine buying. The Depression"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "stopped"
+   ],
+   "heard": [],
+   "t": 451.02,
+   "ctx": "law, and stopped the machine buying. The Depression did not"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "notes"
+   ],
+   "t": 457.22,
+   "ctx": "1897. Nor had repeal canceled notes the already out. The notes"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "notes"
+   ],
+   "heard": [],
+   "t": 457.64,
+   "ctx": "had repeal canceled notes the already out. The notes the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "and",
+    "$58,538,500"
+   ],
+   "heard": [
+    "and$58,538,500"
+   ],
+   "t": 474.86,
+   "ctx": "the fund, $58,633,295.71 in February and $58,538,500 in November. Watch the fund"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "1",
+    "1894",
+    "$64,873,024.06"
+   ],
+   "heard": [
+    "1st",
+    "1894$64,873,024.06"
+   ],
+   "t": 487.48,
+   "ctx": "anyway. January 1894, $74,108,149. July 1st, 1894, $64,873,024.06. February 8th, 1895, $41,340,181. The withdrawals"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "8",
+    "1895",
+    "$41,340,181"
+   ],
+   "heard": [
+    "8th",
+    "1895$41,340,181"
+   ],
+   "t": 494.0,
+   "ctx": "$74,108,149. July 1st, 1894, $64,873,024.06. February 8th, 1895, $41,340,181. The withdrawals were accelerating. $31,907,221 went"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "accelerating",
+    "$31,907,221"
+   ],
+   "heard": [
+    "accelerating$31,907,221"
+   ],
+   "t": 501.22,
+   "ctx": "8th, 1895, $41,340,181. The withdrawals were accelerating. $31,907,221 went out in December 1894,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "and",
+    "$45,117,738"
+   ],
+   "heard": [
+    "and$45,117,738"
+   ],
+   "t": 506.82,
+   "ctx": "went out in December 1894, and $45,117,738 in January 1895. The bond"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "contract"
+   ],
+   "t": 518.72,
+   "ctx": "safety. So the Treasury signed contract the this episode opened with."
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "contract"
+   ],
+   "heard": [],
+   "t": 519.56,
+   "ctx": "the Treasury signed contract the this episode opened with. The"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "european"
+   ],
+   "t": 524.18,
+   "ctx": "in New York, Belmont, and European their partners delivered gold coin"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "european"
+   ],
+   "heard": [],
+   "t": 524.86,
+   "ctx": "York, Belmont, and European their partners delivered gold coin and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "of",
+    "$65,116,244.62"
+   ],
+   "heard": [
+    "of$65,116,244.62"
+   ],
+   "t": 527.74,
+   "ctx": "and bullion to the value of $65,116,244.62. The last deposit landed on"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "with",
+    "$62,315,400"
+   ],
+   "heard": [
+    "with$62,315,400"
+   ],
+   "t": 538.46,
+   "ctx": "24, 1895. The Treasury paid with $62,315,400 of 4% bonds. Who profited?"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "4",
+    "percent"
+   ],
+   "heard": [
+    "4%"
+   ],
+   "t": 542.06,
+   "ctx": "The Treasury paid with $62,315,400 of 4% bonds. Who profited? The syndicate's"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "record"
+   ],
+   "heard": [
+    "recorded"
+   ],
+   "t": 545.98,
+   "ctx": "profited? The syndicate's own books recorded it for the American account,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "of",
+    "$1,534,516.72"
+   ],
+   "heard": [
+    "of$1,534,516.72"
+   ],
+   "t": 548.3,
+   "ctx": "the American account, a profit of $1,534,516.72 plus interest, divided on September"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "lebergotts"
+   ],
+   "heard": [
+    "levergats"
+   ],
+   "t": 573.62,
+   "ctx": "official count of its unemployed. Levergat's later estimate, an estimate and"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "at",
+    "$107,571,230"
+   ],
+   "heard": [
+    "at$107,571,230"
+   ],
+   "t": 598.16,
+   "ctx": "8, 1895, the reserve stood at $107,571,230, above the old line again."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "statute",
+    "$150,000,000"
+   ],
+   "heard": [
+    "statute$150",
+    "million"
+   ],
+   "t": 625.44,
+   "ctx": "set a gold reserve in statute, $150 million in gold coin and bullion."
+  }
+ ]
+}
