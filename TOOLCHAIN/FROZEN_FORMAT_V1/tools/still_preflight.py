@@ -581,6 +581,126 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
     return face_check
 
 
+def face_stage_disposition(faces):
+    """A6 disposition for one backing's enumerated faces
+    (pure — the detector's output is the only input). The
+    chart plate's candidate zone at this stage is the frame's
+    safe area over a full-frame backing: if the UNION of the
+    recorded face boxes covers essentially the whole image,
+    no plate position exists that does not cover a face, and
+    the shot's disposition is NO_LEGAL_PLACEMENT — recorded
+    here, before layout, instead of rediscovered as a
+    preflight throw (fix-design v2 A6). Returns None when a
+    legal placement is not excluded by the union test."""
+    if not faces:
+        return None
+    # Union coverage on a 200x200 grid (image-relative boxes).
+    grid = 200
+    covered = [[False] * grid for _ in range(grid)]
+    n = 0
+    for f in faces:
+        x0 = max(0, int(f["x0"] * grid)); x1 = min(grid, int(f["x1"] * grid + 0.999))
+        y0 = max(0, int(f["y0"] * grid)); y1 = min(grid, int(f["y1"] * grid + 0.999))
+        for gy in range(y0, y1):
+            row = covered[gy]
+            for gx in range(x0, x1):
+                if not row[gx]:
+                    row[gx] = True
+                    n += 1
+    frac = n / (grid * grid)
+    if frac >= 0.98:
+        return {"verdict": "NO_LEGAL_PLACEMENT",
+                "union_coverage": round(frac, 4),
+                "attempts": [{"zone": "safe-area plate",
+                              "result": "blocked — face union "
+                                        "covers the image"}],
+                "routes": ["another pool asset",
+                           "a non-chart template for the shot",
+                           "a registered episode-scoped exception"]}
+    return None
+
+
+def run_face_stage(shotlist, pool_doc, assets_dir):
+    """A6 — the PRE-LAYOUT face stage (fix-design v2): face
+    enumeration moves BEFORE layout. (It used to run inside
+    still_preflight's face layer, after layout — v1's
+    build-time consumption had no producer.) For every
+    distinct backing asset the shotlist uses, enumerate faces
+    on the RAW asset with the face layer's own enumerator and
+    emit a record bound to the asset's sha256 + the detector
+    identity: a provenance mismatch later means NO
+    measurement, and a chart-over-photo shot with no record
+    fails closed. Returns (records, dispositions) where
+    records maps file name -> record and dispositions is a
+    list of NO_LEGAL_PLACEMENT verdicts for chart shots.
+    Raises fo.FaceCheckUnavailable when the detector cannot
+    run — the stage is then INCOMPLETE, never a pass."""
+    pool_by_file = {}
+    for entry in (pool_doc.get("assets") or {}).values():
+        if isinstance(entry, dict) and entry.get("file"):
+            pool_by_file[entry["file"]] = entry
+    files = []
+    chart_files = set()
+    for shot in shotlist.get("shots", []):
+        f = (shot.get("asset") or {}).get("file")
+        if f and f not in files:
+            files.append(f)
+        if f and shot.get("template") in (
+                "MoneyFlow", "BarChart", "LineChart", "DualLineChart",
+                "WaterfallChart", "SlopeChart", "AreaCompare",
+                "ShareDonut", "TimeBreakdown", "UnitGrid",
+                "TimelineChart", "AnimatedLineChart",
+                "MoneyFlow2", "DualLineChart2", "TimelineChart2",
+                "ShareDonut2", "UnitGrid2", "SlopeChart2",
+                "TimeBreakdown2", "WaterfallChart2"):
+            chart_files.add(f)
+    records = {}
+    dispositions = []
+    for f in files:
+        path = Path(assets_dir) / f
+        if not path.is_file():
+            raise fo.FaceCheckUnavailable(
+                f"face stage: backing asset {f} is not in the "
+                f"assets dir — no face record can be produced "
+                f"(fix-design v2 A6: no record = refusal)")
+        raw = path.read_bytes()
+        enum = fo.enumerate_backing(str(path))
+        # enumerate_backing returns image-pixel boxes via its
+        # classification records; normalize through the image
+        # size the detector read.
+        from PIL import Image, ImageOps
+        with Image.open(path) as im:
+            iw, ih = ImageOps.exif_transpose(im).size
+        faces = []
+        for d in enum.get("faces", []):
+            faces.append({
+                "x0": round(d["x"] / iw, 5), "y0": round(d["y"] / ih, 5),
+                "x1": round((d["x"] + d["w"]) / iw, 5),
+                "y1": round((d["y"] + d["h"]) / ih, 5),
+                "score": round(float(d.get("score", 0)), 4),
+            })
+        rec = {
+            "file": f,
+            "asset_sha256": sha256_bytes(raw),
+            "detector": fo.TOOL_ID,
+            "model_sha256": (sha256_bytes(fo.MODEL_PATH.read_bytes())
+                             if fo.MODEL_PATH.is_file() else None),
+            "faces": faces,
+            "review_band": len(enum.get("review_band", [])),
+            "pool_face_record": (
+                "face" if (pool_by_file.get(f) or {}).get("face")
+                else "face_none" if (pool_by_file.get(f) or {}).get("face_none")
+                else None),
+        }
+        records[f] = rec
+        if f in chart_files:
+            disp = face_stage_disposition(faces)
+            if disp:
+                disp = dict(disp, file=f)
+                dispositions.append(disp)
+    return records, dispositions
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist")
@@ -678,6 +798,64 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+
+    # --- face stage (fix-design v2 A6): face enumeration runs
+    # BEFORE layout — the records the placement machinery and
+    # the face gate consume are produced here, bound to each
+    # asset's sha256 + the detector identity, and written to
+    # face-records.json in the work dir. A detector that
+    # cannot run makes the preflight INCOMPLETE (never a
+    # pass); a NO_LEGAL_PLACEMENT disposition is a recorded
+    # FAIL with its routes named — one of the three routes
+    # must be recorded before the shot proceeds.
+    try:
+        _fs_shotlist = json.loads(shotlist_p.read_bytes())
+        _fs_pool = json.loads(Path(a.pool).read_bytes())
+    except (OSError, ValueError):
+        _fs_shotlist, _fs_pool = None, None
+    face_stage = None
+    if _fs_shotlist is not None:
+        try:
+            _fs_records, _fs_dispositions = run_face_stage(
+                _fs_shotlist, _fs_pool, a.assets_dir)
+        except fo.FaceCheckUnavailable as exc:
+            print(f"PREFLIGHT INCOMPLETE at face stage: {exc} "
+                  f"— the detector cannot run, so no face "
+                  f"record exists; a chart-over-photo shot "
+                  f"with no record fails closed (fix-design "
+                  f"v2 A6)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return cr.EXIT_INCOMPLETE
+        _fs_path = work / "face-records.json"
+        _fs_raw = (json.dumps(
+            {"records": _fs_records,
+             "dispositions": _fs_dispositions},
+            indent=1, sort_keys=True) + "\n").encode("utf-8")
+        _fs_path.write_bytes(_fs_raw)
+        face_stage = {
+            "records_sha256": sha256_bytes(_fs_raw),
+            "assets": sorted(_fs_records),
+            "faces": {f: len(r["faces"])
+                      for f, r in _fs_records.items()},
+            "dispositions": _fs_dispositions,
+        }
+        if _fs_dispositions:
+            print("PREFLIGHT FAIL at face stage: "
+                  "NO_LEGAL_PLACEMENT recorded for:")
+            for d in _fs_dispositions:
+                print(f"  - {d['file']}: face union covers "
+                      f"{d['union_coverage']:.2f} of the image "
+                      f"— route to one of: "
+                      f"{'; '.join(d['routes'])} "
+                      f"(fix-design v2 A6)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
+        print(f"preflight: face stage enumerated "
+              f"{len(_fs_records)} backing asset(s) before "
+              f"layout ({sum(len(r['faces']) for r in _fs_records.values())} "
+              f"face(s) recorded)")
 
     vcmd = [sys.executable, VALIDATOR, "--shotlist", shotlist_p,
             "--pool", a.pool, "--cues", a.cues,
@@ -1207,7 +1385,9 @@ def main() -> int:
                    "geometry": "PASS", "word_sync": "PASS",
                    "assembly": "PASS",
                    "window_gates": "PASS", "stills_pack": "PASS",
-                   "band_fit": "PASS", "face_overlap": "PASS"},
+                   "band_fit": "PASS", "face_overlap": "PASS",
+                   "face_stage": "PASS"},
+        "face_stage": face_stage,
         "probes": probes,
         "band_fit": band_fit,
         "face_check": face_check,

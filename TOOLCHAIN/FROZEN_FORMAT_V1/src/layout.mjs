@@ -475,8 +475,269 @@ function chartWindow(shot, chart, label) {
   return { rs, re, out };
 }
 
-function chartLabel(text, x, y, w, fontKey, size, color, align = 'left', role = null) {
-  // v2.11 Batch 5 (M3-b): every label/callout record carries
+// ----------------------------------------------------------------
+// Lab template-fix programme (fix-design v2, adopted 2026-12-03;
+// owner C35 freeze exception for Route A recorded in
+// docs/DECISIONS.md 2026-12-03) — the cue/anchor mechanism's
+// layout half. The disease (v2 §0.2): paint stagger is
+// index-derived and not bound to cues, and labels ride one
+// global fade. A payload element that carries a mechanism
+// binding (cue + anchor + anchor_onset_s + reveal, resolved by
+// the shotlist builder from the sealed alignment) gets a
+// per-element record on the chart element (el.mech), consumed
+// by tools/check_render.py (A8/A12 proofs, A1 magnitude probe)
+// and by successor-template paint (Stage 2). Payloads carrying
+// NO binding emit NO record and are byte-identical to the
+// pre-mechanism output — that identity is the Route A proof
+// obligation (v2 §0.5), re-proven on the golden set.
+//
+// A15 sequencing: the mechanism constants are NAMED CODE
+// CONSTANTS here (single-sourced on the JS side beside the
+// word-sync tolerances the validator reads from
+// deliverable-spec.json); they are promoted into limits.json
+// at the E14 episode boundary. No gated value changes here.
+export const MECH = {
+  EARLY_TOL_S: 0.25, // v1 §2.3.3 — element may precede its anchor onset by at most this
+  LABEL_LATE_TOL_S: 0.2, // == deliverable-spec word_sync.late_tolerance_s (A2: label fully present by anchor onset + this)
+  DRAW_CAP_S: 2.5, // A2 — no element draw may outrun this
+  MIN_REVEAL_S: 0.35, // A12 — minimum draw duration per element (group exception: one cue = one proof group)
+  TAIL_MAX_S: 3.0, // A12 — narration span after the last element with no visual beat
+  FREEZE_MAX_S: 3.0, // A12 — narration span at any point with no element transition
+  SHOT_LATENESS_BUDGET_S: 1.0, // A2 backstop — summed element lateness past cue ends, per shot
+  ELEMENTS_PER_CUE_CAP: 4, // A12 — bound elements one cue may carry as a group
+  MIN_PAINT_PX_540: 3, // A5 — a segment painting narrower than this at 540p is refused (layout owns the floor)
+  DISTINGUISH_MIN_PX: 4, // A11 — rendered extent difference (at 1080p scale) that lets an encoding carry a <10% comparison
+  PLATE_MIN_OCCUPANCY: 0.6, // A13 — successor-scoped plate economy (Stage 2 consumes it)
+};
+
+const MECH_BINDING_FIELDS = ['cue', 'anchor', 'anchor_onset_s', 'reveal'];
+
+// Returns the binding object when an element carries the full
+// binding, null when it carries none, and 'partial' when it
+// carries some — a partial binding is a build error (the
+// validator mirrors this; layout fails closed first).
+function mechBindingOf(shot, el, label) {
+  const present = MECH_BINDING_FIELDS.filter((k) => el && el[k] !== undefined);
+  if (present.length === 0) return null;
+  if (present.length !== MECH_BINDING_FIELDS.length) {
+    throw new LimitError(`${shot.shot_id}: ${label} carries a partial mechanism binding (${present.join(', ')}) — a payload element declares cue + anchor + anchor_onset_s + reveal together, or none (fix-design v2 A1)`);
+  }
+  const [rs, re] = el.reveal ?? [];
+  if (!(rs >= 0 && re > rs && re <= shot.duration_s + 1e-6)) {
+    throw new LimitError(`${shot.shot_id}: ${label} mechanism reveal ${JSON.stringify(el.reveal)} outside the shot`);
+  }
+  if (re - rs > MECH.DRAW_CAP_S + 1e-6) {
+    throw new LimitError(`${shot.shot_id}: ${label} draw ${(re - rs).toFixed(2)}s exceeds the mechanism draw cap ${MECH.DRAW_CAP_S}s (fix-design v2 A2)`);
+  }
+  return el;
+}
+
+function unionBox(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  const x = Math.min(a.x, b.x);
+  const y = Math.min(a.y, b.y);
+  return {
+    x: round2(x), y: round2(y),
+    w: round2(Math.max(a.x + a.w, b.x + b.w) - x),
+    h: round2(Math.max(a.y + a.h, b.y + b.h) - y),
+  };
+}
+
+// The payload-element inventory per chart kind (v2 A1's
+// builder-side test: an element is payload iff it consumes a
+// payload field — these are the payload arrays; title, caption,
+// axes and legend frame are furniture and never appear here).
+// Each entry: { el (prop object), role, label (for messages),
+// box (geometry-derived final painted bounds or null),
+// value, axis }.
+function mechCandidates(shot, chartKind, plot, geometry) {
+  const c = chartKind === 'MoneyFlow' ? shot.props.flow : shot.props.chart;
+  if (!c) return [];
+  const out = [];
+  const push = (el, role, i, extra) => out.push({ el, role, i, label: `${chartKind} element ${i} (${role})`, ...extra });
+  switch (chartKind) {
+    case 'MoneyFlow': {
+      const tgtNode = geometry.nodes[geometry.nodes.length - 1];
+      const axis = tgtNode ? {
+        min: 0, max: shot.props.flow.target.value,
+        px_from: round2(tgtNode.y + tgtNode.h), px_to: round2(tgtNode.y), orientation: 'y',
+      } : null;
+      shot.props.flow.sources.forEach((el, i) => {
+        push(el, 'source', i, {
+          box: unionBox(geometry.nodes[i], geometry.bands[i] ? regExtent(geometry.bands[i].pts, REGISTRATION_STROKE_PAD_PX) : null),
+          value: el.value, axis,
+        });
+      });
+      push(shot.props.flow.target, 'target', shot.props.flow.sources.length, {
+        box: tgtNode ?? null, value: shot.props.flow.target.value, axis,
+      });
+      break;
+    }
+    case 'DualLineChart':
+      (c.series ?? []).forEach((el, i) => push(el, 'series', i, {
+        box: geometry.series[i] ? regExtent(geometry.series[i].line, REGISTRATION_STROKE_PAD_PX) : null,
+        value: null, axis: null,
+      }));
+      break;
+    case 'WaterfallChart': {
+      const cols = [c.start, ...(c.steps ?? []), ...(c.total ? [c.total] : [])];
+      cols.forEach((el, i) => push(el, i === 0 ? 'start' : (c.total && i === cols.length - 1 ? 'total' : 'step'), i, {
+        box: geometry.rects[i] ?? null, value: el.value, axis: null,
+      }));
+      break;
+    }
+    case 'SlopeChart':
+      (c.lines ?? []).forEach((el, i) => {
+        const g = geometry.lines[i];
+        push(el, 'line', i, {
+          box: g ? { x: round2(Math.min(g.x1, g.x2)), y: round2(Math.min(g.y1, g.y2)), w: round2(Math.abs(g.x2 - g.x1)), h: round2(Math.abs(g.y2 - g.y1)) } : null,
+          value: null, axis: null,
+        });
+      });
+      break;
+    case 'ShareDonut':
+      // Donut segment bounds are not derivable from the record
+      // (the standing registration residual): segments are
+      // proven as their minimal separable group — the ring.
+      (c.segments ?? []).forEach((el, i) => push(el, 'segment', i, {
+        box: null, group: 'donut', value: el.value, axis: null,
+      }));
+      break;
+    case 'TimeBreakdown':
+      (c.segments ?? []).forEach((el, i) => {
+        const b0 = geometry.rows[0]?.rects[i];
+        const b1 = geometry.rows[1]?.rects[i];
+        push(el, 'segment', i, {
+          box: unionBox(b0 ?? null, b1 ?? null), value: el.after, axis: null,
+        });
+      });
+      break;
+    case 'UnitGrid':
+      // The single-state form is legacy authoring; mechanism
+      // elements are the successor's declared states.
+      (c.states ?? []).forEach((el, i) => push(el, 'state', i, {
+        box: plot, value: el.highlighted ?? null, axis: null,
+      }));
+      break;
+    case 'TimelineChart': {
+      const a0 = monthIndex(c.axis?.from, `${shot.shot_id} axis.from`);
+      const a1 = monthIndex(c.axis?.to, `${shot.shot_id} axis.to`);
+      const axis = { min: 0, max: a1 - a0, px_from: round2(plot.x), px_to: round2(plot.x + plot.w), orientation: 'x' };
+      (c.events ?? []).forEach((el, i) => push(el, 'event', i, {
+        box: geometry.bars[i] ?? null,
+        value: monthIndex(el.to, `${shot.shot_id} event ${i} to`) - monthIndex(el.from, `${shot.shot_id} event ${i} from`),
+        axis,
+      }));
+      (c.milestones ?? []).forEach((el, i) => {
+        const at = monthIndex(el.at, `${shot.shot_id} milestone ${i} at`);
+        const gx = plot.x + ((at - a0) / (a1 - a0)) * plot.w;
+        const m = geometry.milestones.find((mm) => Math.abs(mm.x - gx) < 1.5);
+        push(el, 'milestone', i, {
+          box: m ? { x: round2(m.x - 6), y: round2(m.y - 6), w: 12, h: 12 } : null,
+          value: null, axis: null,
+        });
+      });
+      break;
+    }
+    default:
+      return [];
+  }
+  return out;
+}
+
+// Builds the el.mech record for a chart whose payload elements
+// carry bindings; returns null when none do (the legacy path —
+// output stays byte-identical). Binding is PER ELEMENT: a shot
+// binds the elements its narration quantifies and may leave
+// the rest unbound — the validator's A1 check refuses a
+// quantified element left unbound. All-or-nothing applies
+// WITHIN one element (mechBindingOf refuses partial fields).
+function mechRecord(shot, ctx, chartKind, plot, geometry) {
+  const candidates = mechCandidates(shot, chartKind, plot, geometry);
+  if (!candidates.length) return null;
+  const bound = candidates.map((cand) => ({ cand, binding: mechBindingOf(shot, cand.el, cand.label) }))
+    .filter((b) => b.binding);
+  if (!bound.length) return null;
+  const claimedLabels = new Set();
+  const elements = bound.map(({ cand, binding }) => {
+    const drawFrames = frames(ctx.fps, binding.reveal[0], binding.reveal[1]);
+    const labelEnd = Math.max(
+      Math.min(binding.anchor_onset_s + MECH.LABEL_LATE_TOL_S, binding.reveal[1]),
+      binding.reveal[0],
+    );
+    const labelFrames = frames(ctx.fps, binding.reveal[0], labelEnd);
+    let labelBox = null;
+    let leader = false;
+    for (const lab of geometry.labels ?? []) {
+      if (claimedLabels.has(lab)) continue;
+      if (lab.text !== cand.el.label && lab.text !== cand.el.valueText && lab.text !== cand.el.countText) continue;
+      claimedLabels.add(lab);
+      labelBox = { x: lab.x, y: lab.y, w: lab.w, h: lab.h };
+      leader = lab.leader === true;
+      lab.mechWin = { from: labelFrames.from, to: labelFrames.to };
+      break;
+    }
+    return {
+      key: `${chartKind}:${cand.role}:${cand.i}`,
+      role: cand.role,
+      cue: binding.cue,
+      anchor: binding.anchor,
+      anchor_onset_s: round2(binding.anchor_onset_s),
+      reveal: [round2(binding.reveal[0]), round2(binding.reveal[1])],
+      draw_frames: [drawFrames.from, drawFrames.to],
+      bbox: cand.box ?? plot,
+      ...(cand.group ? { group: cand.group } : {}),
+      value: cand.value ?? null,
+      axis: cand.axis ?? null,
+      label_bbox: labelBox,
+      label_frames: labelBox ? [labelFrames.from, labelFrames.to] : null,
+      leader,
+    };
+  });
+  // §0.5: the cue-span manifest is pinned into the record —
+  // mechanism goldens are reproducible only against the spans
+  // they were rendered with.
+  const spans = new Map();
+  for (const r of elements) {
+    if (!spans.has(r.cue)) spans.set(r.cue, { cue: r.cue, span: null, anchor_onset_s: r.anchor_onset_s });
+  }
+  if (Array.isArray(shot.narration?.cue_spans)) {
+    for (const cs of shot.narration.cue_spans) {
+      if (spans.has(cs.id)) {
+        spans.get(cs.id).span = [round2(cs.start - shot.start), round2(cs.end - shot.start)];
+      }
+    }
+  }
+  for (const e of spans.values()) {
+    if (!e.span) e.span = [e.anchor_onset_s, e.anchor_onset_s];
+  }
+  return { elements, cue_span_manifest: [...spans.values()] };
+}
+
+// A11 — near-equal distinguishability (fix-design v2): for any
+// pair of marks a chart compares, a relative value difference
+// under 10% may not be carried by the encoding alone — either
+// the rendered extents differ by at least DISTINGUISH_MIN_PX,
+// or both marks carry direct value labels. A refusal: it
+// changes no legal output. marks: [{label, value, extentPx,
+// hasLabel}].
+export function assertDistinguishable(shot, kindLabel, marks, s) {
+  for (let i = 0; i < marks.length; i++) {
+    for (let j = i + 1; j < marks.length; j++) {
+      const a = marks[i];
+      const b = marks[j];
+      const denom = Math.max(Math.abs(a.value), Math.abs(b.value));
+      if (!(denom > 0)) continue;
+      if (Math.abs(a.value - b.value) / denom >= 0.10) continue;
+      if (Math.abs(a.extentPx - b.extentPx) >= MECH.DISTINGUISH_MIN_PX * s) continue;
+      if (a.hasLabel && b.hasLabel) continue;
+      throw new LimitError(`${shot.shot_id}: ${kindLabel} marks ${JSON.stringify(a.label)} (${a.value}) and ${JSON.stringify(b.label)} (${b.value}) differ by under 10% with no distinguishable extent and no direct value labels — the comparison is not carried; change the encoding or label both values (fix-design v2 A11)`);
+    }
+  }
+}
+
+function chartLabel(text, x, y, w, fontKey, size, color, align = 'left', role = null) {  // v2.11 Batch 5 (M3-b): every label/callout record carries
   // its ROLE, assigned by the builder at the push site (the
   // only place that knows whether a label is an axis label,
   // a value, a series name...). The registration extractor
@@ -593,12 +854,20 @@ function pushChart(shot, ctx, elements, chartKind, plot, win, geometry) {
   // the 0.3 s allowance; the draw END (win.re) is the data's
   // recorded completion and does not move.
   const drawFrom = Math.min(win.rs, 0.15);
-  elements.push({
+  const el = {
     id: `${shot.shot_id}:chart`, shot_id: shot.shot_id, kind: 'chart', chartKind,
     bbox: plot, frames: frames(ctx.fps, 0, win.out),
     drawFrames: frames(ctx.fps, drawFrom, win.re),
     geometry,
-  });
+  };
+  // Lab template-fix mechanism (fix-design v2 A1/A2): when the
+  // chart's payload elements carry cue/anchor bindings, the
+  // per-element record rides on the chart element. Unbound
+  // payloads take the legacy path untouched — no record, no
+  // geometry change (the Route A golden proof, v2 §0.5).
+  const mech = mechRecord(shot, ctx, chartKind, plot, geometry);
+  if (mech) el.mech = mech;
+  elements.push(el);
 }
 
 // ----------------------------------------------------------------
@@ -1068,6 +1337,13 @@ function buildMoneyFlow(shot, ctx, plot, L) {
     ty += h;
   }
   nodes.push({ x: round2(bandX1), y: round2(plot.y + plot.h / 2 - tgtH / 2), w: round2(barW), h: round2(tgtH), color: CH.gold });
+  // A11 (fix-design v2): near-equal sources must read as
+  // near-equal-or-labelled — every source carries a direct
+  // value label here, so the gate is the refusal net for any
+  // future label-less form.
+  assertDistinguishable(shot, 'MoneyFlow source', srcs.map((x, i) => ({
+    label: x.label, value: x.value, extentPx: nodes[i].h, hasLabel: true,
+  })), s);
   const totalH = totalSize * FONT_METRICS.playfair900.line_height;
   const tgtLabelH = labelSize * FONT_METRICS.garamond700.line_height;
   const blockH = totalH + 8 * s + tgtLabelH;
@@ -1634,6 +1910,12 @@ function buildWaterfall(shot, ctx, plot, L) {
     if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
     labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   }
+  // A11 (fix-design v2): near-equal columns — every column
+  // carries a direct value label, so the gate is the refusal
+  // net for any future label-less form.
+  assertDistinguishable(shot, 'WaterfallChart column', cols.map((col, i) => ({
+    label: col.label, value: col.to - col.from, extentPx: rects[i].h, hasLabel: true,
+  })), s);
   return { rects, connectors, labels, zeroY: round2(y(0)) };
 }
 
@@ -1717,6 +1999,16 @@ function buildSlope(shot, ctx, plot, L) {
     color: ln.label === hl ? CH.gold : ln.after > ln.before ? CH.teal : ln.after < ln.before ? CH.rust : CH.muted,
     w: round2((ln.label === hl ? 4.5 : 2.5) * s),
   }));
+  // A11 (fix-design v2): near-equal endpoints on one side —
+  // every endpoint carries its value label, so the gate is
+  // the refusal net for any future label-less form. Extent
+  // here is the endpoint's y position: the pair's separation
+  // is the difference of positions.
+  for (const side of ['before', 'after']) {
+    assertDistinguishable(shot, `SlopeChart ${side} endpoint`, lines.map((ln) => ({
+      label: ln.label, value: ln[side], extentPx: y(ln[side]), hasLabel: true,
+    })), s);
+  }
   const labels = [];
   for (const [i, ln] of lines.entries()) {
     labels.push(chartLabel(leftText(ln), plot.x, beforeLabelY[i] - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right', 'value-label'));
@@ -1854,6 +2146,12 @@ function buildShareDonut(shot, ctx, plot, L) {
     });
     a += sweep;
   }
+  // A11 (fix-design v2): near-equal shares — the legend
+  // carries every segment's value, so the gate is the refusal
+  // net for any future label-less form.
+  assertDistinguishable(shot, 'ShareDonut segment', segs.map((sg) => ({
+    label: sg.label, value: sg.value, extentPx: (sg.value / total.value) * 2 * Math.PI * R, hasLabel: true,
+  })), s);
   const labels = [];
   const totalSize = L.total_font_px_at_1080 * s;
   const totalH = totalSize * FONT_METRICS.playfair900.line_height;
@@ -1925,6 +2223,15 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
     let prevRect = null;
     const rects = segs.map((sg, i) => {
       const w = (sg[key] / tot) * barW;
+      // A5 pixel floor (fix-design v2): a nonzero segment that
+      // paints narrower than MIN_PAINT_PX at 540p reads as
+      // absence — refused here, where layout owns the floor
+      // (the 0.4-in-1000 specimen painted ~0.56px and carried
+      // no marker). A true zero keeps its zero-width rect on
+      // this name; the absence MARKER is successor paint.
+      if (sg[key] > 0 && (w / s) * 0.5 < MECH.MIN_PAINT_PX_540) {
+        throw new LimitError(`${shot.shot_id}: TimeBreakdown segment ${i} (${key}) value ${sg[key]} paints ${((w / s) * 0.5).toFixed(2)}px at 540p, under the ${MECH.MIN_PAINT_PX_540}px floor — too small to draw honestly; merge it or change the encoding (fix-design v2 A5)`);
+      }
       // §H (A2 + Hark's dust medium): neighbours share ONE
       // edge exactly — each rect's x derives from the
       // previous rect's ROUNDED x + w, never from rounding
@@ -1939,6 +2246,12 @@ function buildTimeBreakdown(shot, ctx, plot, L) {
       return r;
     });
     rows.push({ rects, head: key === 'before' ? c.beforeLabel : c.afterLabel, y: ri === 0 ? y1 : y2 });
+    // A11 (fix-design v2): near-equal segments in one row —
+    // the legend carries both value texts, so the gate is the
+    // refusal net for any future label-less form.
+    assertDistinguishable(shot, `TimeBreakdown ${key} segment`, segs.map((sg, i) => ({
+      label: sg.label, value: sg[key], extentPx: rects[i].w, hasLabel: true,
+    })), s);
   }
   const labels = [];
   for (const row of rows) {

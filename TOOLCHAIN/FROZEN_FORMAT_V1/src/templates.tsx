@@ -1129,6 +1129,17 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
         if (alcFront && l.role === 'value-callout') {
           op = alcFront.visibleCallouts.includes(l.point) ? baseO : 0;
         }
+        // Lab template-fix mechanism (fix-design v2 A2): a
+        // label the layout stamped with a mechanism window
+        // (mechWin, frames) is a child of its element — it
+        // fades in over its own anchor-bound window and the
+        // shared 0.55 fade does not apply to it. Unstamped
+        // labels keep the legacy fade exactly (golden proof).
+        if (l.mechWin) {
+          const w = l.mechWin;
+          const p = w.to > w.from ? Math.min(1, Math.max(0, (frame - w.from) / (w.to - w.from))) : (frame >= w.from ? 1 : 0);
+          op = p * baseO;
+        }
         return (
           <div key={i} style={{ opacity: op }}><ChartLabel l={l} /></div>
         );

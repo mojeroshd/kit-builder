@@ -109,6 +109,27 @@ Two layers, both fail-closed:
      (the chart scaffold's data-panel plate is excluded by id);
      the MapShot glue record — a path element must carry
      map-space points and the map element a camera record.
+  K) Mech proofs (lab template-fix programme, fix-design v2
+     A8/A12/A1/A2): for every sampled chart element carrying a
+     "mech" record, the element's registered bbox region must
+     move from not-final to final between the last frame before
+     its draw window and the first frame at/after its end
+     (labels included), judged against a settled frame; an
+     element opening at the shot's first frame, and an element
+     whose final state is pixel-identical to its pre-state,
+     discharge as named PROOF-BY-RECORD outcomes, never silent
+     passes; non-separable elements are proven as their minimal
+     overlapping group. An intermediate frame inside the window
+     (one at anchor onset + 0.15 s when that falls inside) must
+     show a strict intermediate state — an element already
+     final there is a state dump and FAILs. The painted extent
+     at the settled frame, converted through the axis scale,
+     must match the recorded value (magnitude probe), and a
+     label displaced from its element must carry a leader /
+     colour match with no rival element inside the association
+     tolerance. A proof whose frames cannot be sampled is
+     INCOMPLETE, never a pass. Shots without mech records are
+     untouched.
   E) Photo motion floor (iteration -05): for every sampled
      PhotoFull/PhotoCard shot, the photo element's recorded camera
      path must clear gates.photo_min_camera_path with at least
@@ -286,6 +307,14 @@ def derive_check_id(line):
         return f"G:{shot}:docpage_content_floor"
     if "text completeness" in low:
         return f"J:{shot}:text_completeness"
+    if "mech region proof" in low:
+        return f"K:{shot}:mech_region"
+    if "mech progression proof" in low:
+        return f"K:{shot}:mech_progression"
+    if "mech magnitude probe" in low:
+        return f"K:{shot}:mech_magnitude"
+    if "mech label association" in low:
+        return f"K:{shot}:mech_label_association"
     if "centre-content gate" in low:
         return f"H:{shot}:centre_content"
     if low.startswith("probe "):
@@ -328,6 +357,515 @@ def overlap(a, b):
     x = max(0.0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
     y = max(0.0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
     return x * y
+
+
+# ---- K) mech proofs (lab template-fix programme, fix-design v2
+# A8/A12/A1/A2) ----
+# A chart element may carry a "mech" record (see build_manifest):
+# per-element cue/anchor binding, draw window, final bbox, value +
+# axis scale, and label placement. Section K proves on RENDERED
+# PIXELS what the record claims: the element's region moves from
+# not-final to final (A8), passes through a strict intermediate
+# state (A12), paints an extent matching its value through the
+# axis scale (A1 magnitude probe), and keeps any displaced label
+# verifiably associated (A2). Records absent -> the section is a
+# clean no-op, so pre-mechanism renders are unaffected.
+#
+# Threshold calibration (grayscale 0-255 mean-abs-diff over the
+# element's bbox region): the spec's own pixel deltas are the
+# band proof's highlight_min_warmth_delta = 6.0 (a real painted
+# change must clear it) and section J's per-pixel ink threshold
+# 22.0. A settled region re-extracted from the same encoded
+# render differs by ~0 (identical frame) to ~1 (neighbouring
+# encoded frame of a static state), so the settled ceiling sits
+# well under the spec's 6.0 change floor; the arrived floor IS
+# that 6.0 — a region change smaller than the smallest delta the
+# spec elsewhere calls a painted change is not an arrival.
+MECH_REGION_SETTLED_MAD = 2.0
+MECH_REGION_ARRIVED_MAD = 6.0
+MECH_MAGNITUDE_RTOL = 0.02   # of the axis range (A1)
+MECH_INK_THRESHOLD = 22.0    # per-pixel |value - background| (section J's ink delta)
+MECH_LABEL_ASSOC_TOL_PX = 24  # A2 association tolerance
+MECH_LABEL_TOUCH_GAP_PX = 2   # gap at or under this still reads as touching
+MECH_GROUP_OVERLAP_FRAC = 0.5  # of the smaller bbox area (A8 grouping)
+
+
+def _bbox_gap(a, b):
+    """Chebyshev gap between two bboxes in px: 0 when they
+    intersect or touch."""
+    dx = max(0.0, max(a["x"] - (b["x"] + b["w"]),
+                      b["x"] - (a["x"] + a["w"])))
+    dy = max(0.0, max(a["y"] - (b["y"] + b["h"]),
+                      b["y"] - (a["y"] + a["h"])))
+    return max(dx, dy)
+
+
+def _union_bbox(boxes):
+    x0 = min(b["x"] for b in boxes)
+    y0 = min(b["y"] for b in boxes)
+    x1 = max(b["x"] + b["w"] for b in boxes)
+    y1 = max(b["y"] + b["h"] for b in boxes)
+    return {"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0}
+
+
+def mech_groups(elements):
+    """A8 grouping: elements whose bboxes overlap another mech
+    element's bbox by > MECH_GROUP_OVERLAP_FRAC of the smaller
+    area are not separable on pixels and are proven as their
+    minimal separable GROUP. Returns a list of element lists
+    (singletons for separable elements), in input order."""
+    n = len(elements)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = elements[i]["bbox"], elements[j]["bbox"]
+            smaller = min(a["w"] * a["h"], b["w"] * b["h"])
+            if smaller > 0 and overlap(a, b) > MECH_GROUP_OVERLAP_FRAC * smaller:
+                ri, rj = find(i), find(j)
+                if ri != rj:
+                    parent[ri] = rj
+    groups, order = {}, []
+    for i in range(n):
+        r = find(i)
+        if r not in groups:
+            groups[r] = []
+            order.append(r)
+        groups[r].append(elements[i])
+    return [groups[r] for r in order]
+
+
+def _region_crop(frame, bbox, env_w, env_h):
+    """The bbox region of a frame (2D array), scaling manifest
+    env pixels to the frame's own size as sections B-J do."""
+    ih, iw = frame.shape[:2]
+    kx, ky = iw / env_w, ih / env_h
+    x0, y0 = int(bbox["x"] * kx), int(bbox["y"] * ky)
+    x1 = max(x0 + 1, int((bbox["x"] + bbox["w"]) * kx))
+    y1 = max(y0 + 1, int((bbox["y"] + bbox["h"]) * ky))
+    x0, y0 = max(0, x0), max(0, y0)
+    x1, y1 = min(iw, x1), min(ih, y1)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return frame[y0:y1, x0:x1]
+
+
+def region_mad(frame_a, frame_b, bbox, env_w, env_h):
+    """Mean abs pixel difference between two frames inside a
+    bbox region, or None when either frame/region is unusable."""
+    if frame_a is None or frame_b is None:
+        return None
+    ra = _region_crop(frame_a, bbox, env_w, env_h)
+    rb = _region_crop(frame_b, bbox, env_w, env_h)
+    if ra is None or rb is None or ra.shape != rb.shape:
+        return None
+    return float(np.mean(np.abs(ra - rb)))
+
+
+def mech_region_verdict(pre_post_mad, post_settled_mad,
+                        delta_free_by_construction=False):
+    """A8's region decision from the two measured MADs:
+    'pass' (arrived and settled), 'no_delta', 'fail', or
+    'incomplete' (a delta too small to call an arrival yet too
+    large to call settled — the proof cannot judge it).
+    A static region (pre == post == settled on pixels) is
+    observably ONE thing with two opposite meanings: an element
+    already final at its pre-sample (or one that never arrives)
+    must FAIL, while an element whose final state is
+    pixel-identical to its pre-state BY CONSTRUCTION must
+    discharge by record (A8). Pixels cannot separate them, so
+    the record must: delta-free construction is declared when
+    every element of the group is in the A5 marker class
+    (value == 0 — the absence marker, whose painted state does
+    not change with its window) or carries a zero-length draw
+    window (from == to — no draw animation exists). Any other
+    static region FAILs."""
+    if pre_post_mad is None or post_settled_mad is None:
+        return "incomplete"
+    if pre_post_mad <= MECH_REGION_SETTLED_MAD \
+            and post_settled_mad <= MECH_REGION_SETTLED_MAD:
+        return "no_delta" if delta_free_by_construction else "fail"
+    if pre_post_mad >= MECH_REGION_ARRIVED_MAD:
+        return "pass" if post_settled_mad <= MECH_REGION_SETTLED_MAD \
+            else "fail"
+    return "incomplete"
+
+
+def mech_progression_verdict(mid_pre_mad, mid_post_mad):
+    """A12: an intermediate frame is a strict intermediate state
+    when it differs from BOTH the pre frame and the post frame
+    by more than the settled threshold. mid_pre_mad may be None
+    (shot-boundary start: no pre frame exists) — the post side
+    alone then carries the judgement."""
+    if mid_post_mad is None:
+        return "incomplete"
+    if mid_post_mad <= MECH_REGION_SETTLED_MAD:
+        return "fail"  # already final inside the window: state dump
+    if mid_pre_mad is not None \
+            and mid_pre_mad <= MECH_REGION_SETTLED_MAD:
+        return "fail"  # still absent inside the window
+    return "pass"
+
+
+def mech_magnitude_estimate(frame, bbox, axis, env_w, env_h):
+    """A1 magnitude probe: (value_est, None) or (None, reason).
+    The painted extent along the axis orientation inside the
+    bbox — the span between the first and last ink rows/columns
+    (ink = pixel differing from the region's border/background
+    sample by > MECH_INK_THRESHOLD) — converted through the
+    axis scale exactly as the design prescribes:
+    value_est = min + (ink_span_px / (px_to - px_from)) *
+    (max - min), with ink_span_px in manifest env pixels."""
+    if frame is None or axis is None:
+        return None, "no settled frame to measure"
+    region = _region_crop(frame, bbox, env_w, env_h)
+    if region is None:
+        return None, "element bbox crops to no pixels"
+    # Background sample: the ring of frame pixels just OUTSIDE
+    # the bbox (the plate the element paints onto). A border
+    # sample inside the bbox is unusable — a bar that touches
+    # its bbox edge (the normal case) makes the border mostly
+    # ink, and the "background" becomes the bar itself.
+    ih_f, iw_f = frame.shape[:2]
+    kx_f, ky_f = iw_f / env_w, ih_f / env_h
+    rx0, ry0 = int(bbox["x"] * kx_f), int(bbox["y"] * ky_f)
+    rx1 = max(rx0 + 1, int((bbox["x"] + bbox["w"]) * kx_f))
+    ry1 = max(ry0 + 1, int((bbox["y"] + bbox["h"]) * ky_f))
+    pad = 4
+    ox0, oy0 = max(0, rx0 - pad), max(0, ry0 - pad)
+    ox1, oy1 = min(iw_f, rx1 + pad), min(ih_f, ry1 + pad)
+    outer = frame[oy0:oy1, ox0:ox1]
+    ring_mask = np.ones(outer.shape, dtype=bool)
+    ring_mask[ry0 - oy0:ry1 - oy0, rx0 - ox0:rx1 - ox0] = False
+    if ring_mask.any():
+        bg = float(np.median(outer[ring_mask]))
+    else:
+        border = np.concatenate([region[0, :], region[-1, :],
+                                 region[:, 0], region[:, -1]])
+        bg = float(np.median(border))
+    ink = np.abs(region - bg) > MECH_INK_THRESHOLD
+    if not ink.any():
+        return None, "no ink found inside the element bbox"
+    if float(ink.mean()) >= 0.99:
+        return None, ("the bbox is inked edge-to-edge (solid fill) "
+                      "— the ink span cannot encode a value")
+    ih, iw = frame.shape[:2]
+    if axis.get("orientation") == "y":
+        rows = np.nonzero(ink.any(axis=1))[0]
+        span_px = float(rows[-1] - rows[0] + 1) / (ih / env_h)
+    else:
+        cols = np.nonzero(ink.any(axis=0))[0]
+        span_px = float(cols[-1] - cols[0] + 1) / (iw / env_w)
+    scale_px = float(axis["px_to"]) - float(axis["px_from"])
+    if scale_px == 0:
+        return None, "axis pixel scale is degenerate (px_to == px_from)"
+    est = float(axis["min"]) + (span_px / scale_px) * \
+        (float(axis["max"]) - float(axis["min"]))
+    return est, None
+
+
+def mech_label_association(el, elements):
+    """A2 displaced-label association: (status, reason) with
+    status 'attached' (label touches its element — not
+    displaced), 'pass' (displaced but leader-associated and
+    unambiguous), or 'fail'."""
+    lb = el.get("label_bbox")
+    if not lb:
+        return "attached", "no label recorded"
+    if _bbox_gap(el["bbox"], lb) <= MECH_LABEL_TOUCH_GAP_PX:
+        return "attached", "label touches its element"
+    if not el.get("leader"):
+        return "fail", ("label is displaced from its element and "
+                        "carries no leader line / colour match")
+    for other in elements:
+        if other is el:
+            continue
+        if _bbox_gap(other["bbox"], lb) <= MECH_LABEL_ASSOC_TOL_PX:
+            return "fail", (f"label is displaced and ambiguous: "
+                            f"element {other.get('key')!r} lies within "
+                            f"the {MECH_LABEL_ASSOC_TOL_PX}px association "
+                            f"tolerance of the label")
+    return "pass", "displaced label has a leader and no rival element"
+
+
+def _mech_window(el):
+    """(start_frame, end_frame) shot-relative: the draw window,
+    extended to the label's last frame when the label lands
+    later (A8: post-sample is at/after the element's end,
+    labels included)."""
+    df = el.get("draw_frames") or [0, 0]
+    start, end = int(df[0]), int(df[1])
+    lf = el.get("label_frames")
+    if lf:
+        end = max(end, int(lf[1]))
+    return start, end
+
+
+def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
+                       shot_last_frame, env_w, env_h):
+    """All section-K proofs for one shot. `frame_provider`
+    maps a shot-relative frame index to a 2D float array (or
+    None when the frame cannot be sampled). Returns outcome
+    dicts {check, status, key, line} with status in PASS /
+    FAIL / INCOMPLETE / PROOF-BY-RECORD / EXEMPT. Pure over
+    the provider, so the negative tests drive it with fake
+    frames."""
+    outcomes = []
+
+    def emit(check, status, key, line):
+        outcomes.append({"check": check, "status": status,
+                         "key": key, "line": line})
+
+    elements = list((mech or {}).get("elements") or [])
+    if not elements:
+        return outcomes
+    for group in mech_groups(elements):
+        keys = "+".join(str(e.get("key")) for e in group)
+        grouped = len(group) > 1
+        gname = f"group [{keys}]" if grouped else f"element {keys}"
+        bbox = _union_bbox([e["bbox"] for e in group]) if grouped \
+            else group[0]["bbox"]
+        start = min(_mech_window(e)[0] for e in group)
+        end = max(_mech_window(e)[1] for e in group)
+        base = f"K:{shot_id}:{keys}"
+        # ---- A8 region proof ----
+        region_state = None  # 'framed' | 'record' | 'no_delta'
+        pre_f = post_f = settled_f = None
+        pre_fr = post_fr = settled_fr = None
+        if start <= 0:
+            # Shot-boundary case (A8): no in-shot pre-frame
+            # exists; the manifest record itself discharges the
+            # pre-state (the element's draw window opens at the
+            # shot's first frame, so it is absent before its
+            # window by construction).
+            emit("region", "PROOF-BY-RECORD", keys,
+                 f"mech region proof {shot_id} {gname}: "
+                 f"PROOF-BY-RECORD (shot-boundary start: draw "
+                 f"window opens at frame {start}, the shot's first "
+                 f"frame — absent before its window by manifest "
+                 f"construction) [{base}]")
+            region_state = "record"
+        else:
+            pre_f = start - 1
+            post_f = end
+            if post_f > shot_last_frame:
+                emit("region", "INCOMPLETE", keys,
+                     f"mech region proof {shot_id} {gname}: "
+                     f"INCOMPLETE — post frame {post_f} is beyond "
+                     f"the shot's last frame {shot_last_frame}; no "
+                     f"samplable post frame [{base}]")
+                region_state = "incomplete"
+            else:
+                settled_f = min(shot_last_frame,
+                                post_f + int(round(fps)))
+                if settled_f <= post_f:
+                    settled_f = shot_last_frame \
+                        if shot_last_frame > post_f else None
+                pre_fr = frame_provider(pre_f)
+                post_fr = frame_provider(post_f)
+                settled_fr = frame_provider(settled_f) \
+                    if settled_f is not None else None
+                if pre_fr is None or post_fr is None \
+                        or settled_fr is None:
+                    emit("region", "INCOMPLETE", keys,
+                         f"mech region proof {shot_id} {gname}: "
+                         f"INCOMPLETE — a required frame "
+                         f"(pre {pre_f} / post {post_f} / settled "
+                         f"{settled_f}) could not be sampled "
+                         f"[{base}]")
+                    region_state = "incomplete"
+                else:
+                    mad_pp = region_mad(pre_fr, post_fr, bbox,
+                                        env_w, env_h)
+                    mad_ps = region_mad(post_fr, settled_fr, bbox,
+                                        env_w, env_h)
+                    delta_free = all(
+                        e.get("value") == 0
+                        or _mech_window(e)[0] == _mech_window(e)[1]
+                        for e in group)
+                    verdict = mech_region_verdict(mad_pp, mad_ps,
+                                                  delta_free)
+                    region_state = {"pass": "framed", "fail": "framed",
+                                    "no_delta": "no_delta",
+                                    "incomplete": "incomplete"}[verdict]
+                    if verdict == "pass":
+                        emit("region", "PASS", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"PASS pre->post MAD={mad_pp:.1f} "
+                             f"(>= {MECH_REGION_ARRIVED_MAD}), "
+                             f"post->settled MAD={mad_ps:.1f} "
+                             f"(<= {MECH_REGION_SETTLED_MAD}) "
+                             f"@frames {pre_f}/{post_f}/{settled_f} "
+                             f"[{base}]")
+                    elif verdict == "no_delta":
+                        emit("region", "PROOF-BY-RECORD", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"PROOF-BY-RECORD (no-delta element: "
+                             f"pre->post MAD={mad_pp:.1f} and "
+                             f"post->settled MAD={mad_ps:.1f} — the "
+                             f"final state is pixel-identical to "
+                             f"the pre-state by construction; "
+                             f"discharged via the geometry record, "
+                             f"final bbox in the manifest) [{base}]")
+                    elif verdict == "fail":
+                        why = ("region is static across its draw "
+                               "window (already final at the "
+                               "pre-sample, or never arrives)"
+                               if mad_pp < MECH_REGION_ARRIVED_MAD
+                               else "region arrived but is not "
+                                    "settled at the post frame")
+                        emit("region", "FAIL", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"FAIL — {why} (pre->post "
+                             f"MAD={mad_pp:.1f}, post->settled "
+                             f"MAD={mad_ps:.1f}) [{base}]")
+                    else:
+                        emit("region", "INCOMPLETE", keys,
+                             f"mech region proof {shot_id} {gname}: "
+                             f"INCOMPLETE — pre->post MAD={mad_pp:.1f} "
+                             f"is between the settled ceiling "
+                             f"({MECH_REGION_SETTLED_MAD}) and the "
+                             f"arrived floor "
+                             f"({MECH_REGION_ARRIVED_MAD}); the proof "
+                             f"cannot judge it [{base}]")
+        # ---- A12 progression proof ----
+        win = end - start
+        if region_state == "no_delta":
+            emit("progression", "PROOF-BY-RECORD", keys,
+                 f"mech progression proof {shot_id} {gname}: "
+                 f"PROOF-BY-RECORD (no-delta element: no "
+                 f"intermediate state exists by construction) "
+                 f"[{base}]")
+        elif win < 3:
+            emit("progression", "EXEMPT", keys,
+                 f"mech progression proof {shot_id} {gname}: "
+                 f"EXEMPT — draw window is {win} frame(s) (< 3); "
+                 f"no intermediate frame exists to sample "
+                 f"(MIN_REVEAL is the validator's gate) [{base}]")
+        elif region_state != "incomplete":
+            samples = []
+            onsets = [e.get("anchor_onset_s") for e in group
+                      if isinstance(e.get("anchor_onset_s"),
+                                    (int, float))]
+            if onsets:
+                af = int(round((min(onsets) + 0.15) * fps))
+                if start < af < end:
+                    samples.append(af)
+            mid = (start + end) // 2
+            if start < mid < end and mid not in samples:
+                samples.append(mid)
+            if not samples:
+                emit("progression", "INCOMPLETE", keys,
+                     f"mech progression proof {shot_id} {gname}: "
+                     f"INCOMPLETE — no samplable intermediate "
+                     f"frame inside window [{start}, {end}] "
+                     f"[{base}]")
+            else:
+                prog_fail = prog_inc = None
+                for sf in samples:
+                    mid_fr = frame_provider(sf)
+                    if mid_fr is None:
+                        prog_inc = sf
+                        continue
+                    if region_state == "record":
+                        # No pre frame: judge against post only,
+                        # on frames fetched for this sample.
+                        pf = frame_provider(end) \
+                            if end <= shot_last_frame else None
+                        m_post = region_mad(mid_fr, pf, bbox,
+                                            env_w, env_h) \
+                            if pf is not None else None
+                        v = mech_progression_verdict(None, m_post)
+                        m_pre = None
+                    else:
+                        m_pre = region_mad(mid_fr, pre_fr, bbox,
+                                           env_w, env_h)
+                        m_post = region_mad(mid_fr, post_fr, bbox,
+                                            env_w, env_h)
+                        v = mech_progression_verdict(m_pre, m_post)
+                    if v == "fail":
+                        prog_fail = (sf, m_pre, m_post)
+                        break
+                    if v == "incomplete":
+                        prog_inc = sf
+                if prog_fail:
+                    sf, m_pre, m_post = prog_fail
+                    emit("progression", "FAIL", keys,
+                         f"mech progression proof {shot_id} {gname}: "
+                         f"FAIL — state dump / no progression at "
+                         f"intermediate frame {sf}: diff vs pre="
+                         f"{m_pre if m_pre is not None else 'n/a'} "
+                         f"vs post={m_post:.1f} (both must exceed "
+                         f"{MECH_REGION_SETTLED_MAD}) [{base}]")
+                elif prog_inc is not None:
+                    emit("progression", "INCOMPLETE", keys,
+                         f"mech progression proof {shot_id} {gname}: "
+                         f"INCOMPLETE — intermediate frame "
+                         f"{prog_inc} could not be sampled "
+                         f"[{base}]")
+                else:
+                    emit("progression", "PASS", keys,
+                         f"mech progression proof {shot_id} {gname}: "
+                         f"PASS strict intermediate state at "
+                         f"frame(s) {samples} [{base}]")
+    # ---- A1 magnitude probe + A2 label association (per element) ----
+    for el in elements:
+        key = str(el.get("key"))
+        base = f"K:{shot_id}:{key}"
+        if el.get("value") is not None and el.get("axis"):
+            axis = el["axis"]
+            _, e_end = _mech_window(el)
+            s_f = min(shot_last_frame, e_end + int(round(fps))) \
+                if e_end + int(round(fps)) > e_end else shot_last_frame
+            if e_end > shot_last_frame:
+                emit("magnitude", "INCOMPLETE", key,
+                     f"mech magnitude probe {shot_id} element "
+                     f"{key}: INCOMPLETE — element end frame "
+                     f"{e_end} is beyond the shot's last frame "
+                     f"{shot_last_frame} [{base}]")
+            else:
+                fr = frame_provider(s_f)
+                est, why = mech_magnitude_estimate(
+                    fr, el["bbox"], axis, env_w, env_h)
+                if est is None:
+                    emit("magnitude", "INCOMPLETE", key,
+                         f"mech magnitude probe {shot_id} element "
+                         f"{key}: INCOMPLETE — {why} [{base}]")
+                else:
+                    tol = MECH_MAGNITUDE_RTOL * abs(
+                        float(axis["max"]) - float(axis["min"]))
+                    if abs(est - float(el["value"])) > tol:
+                        emit("magnitude", "FAIL", key,
+                             f"mech magnitude probe {shot_id} "
+                             f"element {key}: FAIL — painted "
+                             f"extent converts to {est:.2f} but "
+                             f"the recorded value is "
+                             f"{el['value']} (tolerance {tol:.2f} "
+                             f"= {MECH_MAGNITUDE_RTOL} of axis "
+                             f"range) [{base}]")
+                    else:
+                        emit("magnitude", "PASS", key,
+                             f"mech magnitude probe {shot_id} "
+                             f"element {key}: PASS painted extent "
+                             f"converts to {est:.2f}, recorded "
+                             f"value {el['value']} [{base}]")
+        if el.get("label_bbox"):
+            status, why = mech_label_association(el, elements)
+            if status == "fail":
+                emit("label", "FAIL", key,
+                     f"mech label association {shot_id} element "
+                     f"{key}: FAIL — {why} [{base}]")
+            else:
+                emit("label", "PASS", key,
+                     f"mech label association {shot_id} element "
+                     f"{key}: PASS ({status}: {why}) [{base}]")
+    return outcomes
 
 
 # ---- adjudication pre-registration proof (v2.6, red-team B2) ----
@@ -569,7 +1107,7 @@ def resolve_outcomes(adjudicated, unadjudicated, *,
     defect; it could not judge, and the run escalates
     instead of passing or failing the film."""
     sections = {}
-    for sec in "ABCDEFGHIJ":
+    for sec in "ABCDEFGHIJK":
         sec_fails = [r for r in unadjudicated
                      if r["check_id"].startswith(sec + ":")]
         sec_adj = [r for r in adjudicated
@@ -682,7 +1220,7 @@ def _run(args) -> int:
         _segs = json.loads(Path(args.segments).read_text())
         _missing = [sg["video"] for sg in _segs if not Path(sg["video"]).exists()]
         if _missing:
-            blocked_sections = list("BCDEFGHIJ")
+            blocked_sections = list("BCDEFGHIJK")
             print(f"BLOCKED: segment video(s) missing, pixel sections "
                   f"B-J cannot run: {_missing}")
             args.segments = None
@@ -2520,6 +3058,79 @@ def _run(args) -> int:
               f"checked on rendered files"
               + (f"; {unjudged_j} UNJUDGEABLE (failed closed)"
                  if unjudged_j else ""))
+
+    # ---- K) mech proofs (fix-design v2 A8/A12/A1/A2) ----
+    # No-op cleanly when no chart element carries a mech record.
+    if args.segments:
+        sections_run.add("K")
+        segments = json.loads(Path(args.segments).read_text())
+        shotlist_by_id_k = {s_["shot_id"]: s_
+                            for s_ in shotlist["shots"]}
+        mech_checked = 0
+        with tempfile.TemporaryDirectory() as td:
+            for seg in segments:
+                video = seg["video"]
+                fps_k = seg.get("fps", 30)
+                starts = {sh["shot_id"]: sh["start_frame"]
+                          for sh in seg["shots"]}
+                frame_cache = {}
+
+                def _frame_at(sid, local, _video=video,
+                                _starts=starts, _cache=frame_cache,
+                                _td=td, _fps=fps_k):
+                    if local < 0:
+                        return None
+                    gframe = _starts[sid] + local
+                    if gframe not in _cache:
+                        png = Path(_td) / f"mech-{sid}-{local}.png"
+                        r = subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-i",
+                             _video, "-vf",
+                             f"select=eq(n\\,{gframe})", "-vsync",
+                             "0", "-frames:v", "1", str(png)],
+                            capture_output=True,
+                            stdin=subprocess.DEVNULL)
+                        if r.returncode != 0 or not png.exists():
+                            _cache[gframe] = None
+                        else:
+                            _cache[gframe] = np.asarray(
+                                Image.open(png).convert("L"),
+                                dtype=np.float64)
+                    return _cache[gframe]
+
+                for sh in seg["shots"]:
+                    sid = sh["shot_id"]
+                    mshot = man_shots.get(sid)
+                    if not mshot:
+                        continue
+                    mechs = [e.get("mech") for e in mshot["elements"]
+                             if e.get("kind") == "chart"
+                             and isinstance(e.get("mech"), dict)]
+                    if not mechs:
+                        continue
+                    srec = shotlist_by_id_k.get(sid) or {}
+                    if srec.get("duration_s"):
+                        shot_last = int(round(
+                            srec["duration_s"] * fps_k)) - 1
+                    else:
+                        shot_last = max(
+                            (e["frames"]["to"] for e in mshot["elements"]),
+                            default=0)
+                    for mech in mechs:
+                        mech_checked += 1
+                        for oc in evaluate_mech_shot(
+                                sid, mech,
+                                lambda local, _sid=sid:
+                                    _frame_at(_sid, local),
+                                fps=fps_k, shot_last_frame=shot_last,
+                                env_w=W, env_h=H):
+                            print(oc["line"])
+                            if oc["status"] == "FAIL":
+                                F(oc["line"])
+                            elif oc["status"] == "INCOMPLETE":
+                                INC(oc["line"])
+        print(f"mech proofs: {mech_checked} chart mech record(s) "
+              f"checked on rendered files")
 
     # ---- outcome resolution (post-E8 fix build, synthesis dec. 2) ----
     # Artifact binding: with segments, the file under check for a

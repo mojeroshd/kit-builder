@@ -838,6 +838,814 @@ def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limi
 
 
 # ------------------------------------------------------------------
+# Lab template-fix programme, Stage 1 — VALIDATOR side
+# (fix-design v2, amendments A1/A2/A3/A4/A7/A10/A12 + the S6 gate;
+# docs/ledger/task/lab-screen-2026-12/build/fix-design-v2.md).
+#
+# Mechanism constants are NAMED CODE CONSTANTS here, per A15's
+# sequencing: limits.json is hash-gated and changes only at
+# episode boundaries, so these values ship in code under the
+# owner's Route A exception and are promoted into limits.json at
+# the E14 boundary. The word-sync late tolerance is NOT one of
+# them — it is read from the loaded deliverable spec
+# (_spec["word_sync"]["late_tolerance_s"]) and passed in.
+#
+# Data model (coordinator-fixed): a chart payload element may
+# carry a MECHANISM BINDING — cue (str), anchor (str, a verbatim
+# word span inside that cue's text), anchor_onset_s (float,
+# shot-relative seconds, builder-resolved from the sealed
+# alignment), reveal ([startS, endS], shot-relative). An element
+# carrying ANY of the four fields is a bound element and must
+# carry ALL of them. Elements carrying none are legacy and are
+# untouched by the mechanism checks (A3/A4/A7/S6 bind by their
+# own rules).
+# ------------------------------------------------------------------
+import hashlib as _hashlib
+import shutil as _shutil
+import subprocess as _subprocess
+import tempfile as _tempfile
+from decimal import Decimal as _Decimal
+
+import number_normalizer as _nn
+
+MECH_EARLY_TOL_S = 0.25
+MECH_DRAW_CAP_S = 2.5
+MECH_MIN_REVEAL_S = 0.35
+MECH_TAIL_MAX_S = 3.0
+MECH_FREEZE_MAX_S = 3.0
+MECH_SHOT_LATENESS_BUDGET_S = 1.0
+MECH_ELEMENTS_PER_CUE_CAP = 4
+
+_BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
+
+# A3: superseded-name table — original name -> (successor name,
+# from_episode). Initially EMPTY: Stage 2 populates it as each
+# successor is admitted. Sealed packets below the from-episode
+# replay untouched (the E13+ BarChart ban pattern).
+SUPERSEDED_TEMPLATES = {}
+
+SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
+                       "TimelineChart2", "ShareDonut2",
+                       "UnitGrid2", "SlopeChart2",
+                       "TimeBreakdown2", "WaterfallChart2"}
+
+# Templates whose layout dispatch calls chartScaffold with
+# caption: true (src/layout.mjs: AreaCompare and UnitGrid) —
+# the A7 dual-resolution envelope protects this caption path.
+CAPTION_SCAFFOLD_TEMPLATES = {"UnitGrid", "AreaCompare"}
+
+_DIRECTION_POS = {"rose", "grew", "increased", "climbed", "gained"}
+_DIRECTION_NEG = {"fell", "shrank", "decreased", "dropped", "lost"}
+_DEICTIC_WORDS = {"this", "that", "these", "those", "one",
+                  "other", "it"}
+
+_TOTALS_FAMILY = {"MoneyFlow", "ShareDonut", "TimeBreakdown",
+                  "WaterfallChart"}
+
+
+def _shot_cue_ids(shot):
+    nar = shot.get("narration") or {}
+    return nar.get("cue_ids") or \
+        ([nar["cue_id"]] if nar.get("cue_id") else [])
+
+
+def _chart_prop(shot):
+    """The shot's chart/flow prop dict (or None)."""
+    props = shot.get("props") or {}
+    if shot.get("template") in ("MoneyFlow", "MoneyFlow2"):
+        prop = props.get("flow")
+    else:
+        prop = props.get("chart")
+    return prop if isinstance(prop, dict) else None
+
+
+def _payload_elements(prop):
+    """Every payload element under a chart/flow prop, as
+    (path, element) pairs. The prop root itself is never an
+    element (it carries the chart's own reveal/out window);
+    any nested dict is a candidate element."""
+    out = []
+
+    def walk(node, path, is_root):
+        if isinstance(node, dict):
+            if not is_root:
+                out.append((path, node))
+            for k, val in node.items():
+                walk(val, f"{path}.{k}" if path else k, False)
+        elif isinstance(node, list):
+            for i, val in enumerate(node):
+                walk(val, f"{path}[{i}]", False)
+
+    if isinstance(prop, dict):
+        walk(prop, "", True)
+    return out
+
+
+def _bound_elements(prop):
+    """The bound elements of a chart/flow prop: payload dicts
+    carrying at least one mechanism-binding field."""
+    return [(p, e) for p, e in _payload_elements(prop)
+            if any(f in e for f in _BINDING_FIELDS)]
+
+
+def _canon_stream(text):
+    """The canonical spoken-form token stream of a text, via
+    the file's existing _canon machinery (the same expansion
+    check_text_fidelity aligns statements with)."""
+    out = []
+    for tok in str(text or "").split():
+        out.extend(_canon(tok))
+    return out
+
+
+def _is_subsequence(needle, hay):
+    if not needle:
+        return False
+    n = len(needle)
+    return any(hay[i:i + n] == needle
+               for i in range(len(hay) - n + 1))
+
+
+def _anchor_numbers(anchor):
+    """Every numeric value the anchor names, via
+    tools/number_normalizer.py's canonical tokens (digit forms
+    and number-words alike, scales folded), plus the raw digit
+    tokens themselves."""
+    vals = []
+    try:
+        res = _nn.canonical_tokens(str(anchor or ""))
+        for tok in res.tokens:
+            if tok.startswith("num<") and tok.endswith(">"):
+                try:
+                    vals.append(float(_Decimal(tok[4:-1])))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    for m in _re.finditer(r"\$?\d[\d,]*(?:\.\d+)?",
+                          str(anchor or "")):
+        try:
+            vals.append(float(m.group(0).lstrip("$")
+                              .replace(",", "")))
+        except ValueError:
+            pass
+    return vals
+
+
+def _value_text_decimals(text):
+    p = parse_declared_text(text) if isinstance(text, str) \
+        else None
+    if p is None:
+        return 0
+    dm = _re.search(r"\.(\d+)", p[1])
+    return len(dm.group(1)) if dm else 0
+
+
+def _numeric_anchor_match(value, value_text, anchor_vals):
+    """The anchor must name the element's value: some anchor
+    number must equal the value at some power-of-1000 scale
+    (the value↔valueText binding's own scale family), within
+    the display precision the element's valueText implies."""
+    if not isinstance(value, (int, float)) \
+            or isinstance(value, bool):
+        return False
+    dec = _value_text_decimals(value_text)
+    for av in anchor_vals:
+        for e in (0, 3, 6, 9, 12, -3, -6, -9, -12):
+            scaled = value * (10 ** e)
+            tol = 0.51 * (10 ** (-dec)) * (10 ** e) + 1e-9
+            if abs(av - scaled) <= tol:
+                return True
+    return False
+
+
+def check_mechanism_bindings(v, shot, cues, late_tol,
+                             seen_anchors=None):
+    """A1/A2/A12: mechanism bindings on one shot's chart/flow
+    payload elements. `seen_anchors` is the shotlist-wide
+    exclusivity map {(cue_id, anchor token tuple): (sid, path)}
+    shared across shots by the caller; a per-shot call without
+    one still enforces exclusivity within the shot."""
+    sid = shot.get("shot_id")
+    tpl = shot.get("template")
+    if tpl not in CHART_TEMPLATES and tpl not in SUCCESSOR_TEMPLATES:
+        return
+    prop = _chart_prop(shot)
+    if prop is None:
+        return
+    if seen_anchors is None:
+        seen_anchors = {}
+    shot_cues = _shot_cue_ids(shot)
+    shot_start = shot.get("start") or 0.0
+    duration = shot.get("duration_s") or 0.0
+    bound = _bound_elements(prop)
+    valid = []  # (element, cue_id, cue, onset, r_start, r_end)
+    per_cue = {}
+    for path, el in bound:
+        label = f"{sid}: element {path}"
+        present = [f for f in _BINDING_FIELDS if f in el]
+        if len(present) != len(_BINDING_FIELDS):
+            v.add(f"{label}: LABFIX-A1 incomplete-binding: a bound "
+                  f"element must carry ALL of cue/anchor/"
+                  f"anchor_onset_s/reveal — it carries only "
+                  f"{present} (fix-design v2, A1)")
+            continue
+        cue_id, anchor = el.get("cue"), el.get("anchor")
+        onset, reveal = el.get("anchor_onset_s"), el.get("reveal")
+        if not isinstance(cue_id, str) \
+                or not isinstance(anchor, str) \
+                or not isinstance(onset, (int, float)) \
+                or isinstance(onset, bool) \
+                or not (isinstance(reveal, (list, tuple))
+                        and len(reveal) == 2
+                        and all(isinstance(x, (int, float))
+                                and not isinstance(x, bool)
+                                for x in reveal)) \
+                or not float(reveal[1]) > float(reveal[0]):
+            v.add(f"{label}: LABFIX-A1 incomplete-binding: binding "
+                  f"fields have the wrong shape — cue/anchor must "
+                  f"be strings, anchor_onset_s a number, reveal a "
+                  f"[start, end] pair with end > start "
+                  f"(fix-design v2, A1)")
+            continue
+        onset = float(onset)
+        r_start, r_end = float(reveal[0]), float(reveal[1])
+        if cue_id not in shot_cues or cue_id not in cues:
+            v.add(f"{label}: LABFIX-A1 unknown-cue: binding names "
+                  f"cue {cue_id!r}, which is not one of this "
+                  f"shot's narration cues {shot_cues} with a "
+                  f"recorded span (fix-design v2, A1)")
+            continue
+        cue = cues[cue_id]
+        # A1 deictic rejection: an anchor with no non-deictic
+        # content word names nothing and cannot bind.
+        anchor_alpha = _re.findall(r"[a-z']+",
+                                   anchor.lower())
+        content = _content_words(anchor) - _DEICTIC_WORDS
+        if not content and any(t in _DEICTIC_WORDS
+                               for t in anchor_alpha):
+            v.add(f"{label}: LABFIX-A1 anchor-deictic: anchor "
+                  f"{anchor!r} is deictic only — narration for a "
+                  f"mechanism element must name what it shows; a "
+                  f"deictic span is unanchorable (fix-design v2, "
+                  f"A1/ND-27)")
+            continue
+        # A1 anchor subsequence: the anchor's canonical tokens
+        # must appear, in order and contiguously, inside the
+        # cue's canonical token stream.
+        a_stream = _canon_stream(anchor)
+        c_stream = _canon_stream(cue.get("text") or "")
+        if not _is_subsequence(a_stream, c_stream):
+            v.add(f"{label}: LABFIX-A1 anchor-not-in-cue: anchor "
+                  f"{anchor!r} is not a word span of cue "
+                  f"{cue_id}'s locked text (fix-design v2, A1)")
+            continue
+        # A1 exclusivity: one (cue, anchor) keys ONE element in
+        # the whole shotlist.
+        key = (cue_id, tuple(a_stream))
+        if key in seen_anchors:
+            prev_sid, prev_path = seen_anchors[key]
+            v.add(f"{label}: LABFIX-A1 anchor-not-exclusive: "
+                  f"anchor {anchor!r} on cue {cue_id} already "
+                  f"keys the element at {prev_sid} {prev_path} — "
+                  f"an anchor span may key exactly one element "
+                  f"in the shotlist (fix-design v2, A1/ND-21)")
+        else:
+            seen_anchors[key] = (sid, path)
+        # A1 numeric / label correspondence.
+        value = el.get("value")
+        if isinstance(value, (int, float)) \
+                and not isinstance(value, bool):
+            if not _numeric_anchor_match(
+                    value, el.get("valueText"),
+                    _anchor_numbers(anchor)):
+                v.add(f"{label}: LABFIX-A1 anchor-numeric-mismatch: "
+                      f"anchor {anchor!r} names no number that "
+                      f"normalizes to the element's value "
+                      f"{value} (tools/number_normalizer.py) — "
+                      f"the element is bound to the wrong words "
+                      f"(fix-design v2, A1)")
+        else:
+            el_label = el.get("label") or el.get("name") \
+                or el.get("text") or ""
+            shared = _content_words(anchor) \
+                & _content_words(str(el_label))
+            if len(shared) < 2:
+                v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
+                      f"anchor {anchor!r} shares fewer than 2 "
+                      f"content words with the element's label "
+                      f"{el_label!r} (fix-design v2, A1)")
+        # A1 direction/sign: a direction word in the anchor and
+        # a declared delta must agree in sign.
+        delta = el.get("delta")
+        if isinstance(delta, (int, float)) \
+                and not isinstance(delta, bool):
+            words_in_anchor = set(anchor_alpha)
+            pos = words_in_anchor & _DIRECTION_POS
+            neg = words_in_anchor & _DIRECTION_NEG
+            if (pos and delta <= 0) or (neg and delta >= 0):
+                v.add(f"{label}: LABFIX-A1 anchor-sign-mismatch: "
+                      f"anchor {anchor!r} carries a direction "
+                      f"word but the element's delta is {delta} "
+                      f"(fix-design v2, A1/ND-23)")
+        valid.append((el, cue_id, cue, onset, r_start, r_end))
+        per_cue.setdefault(cue_id, []).append(
+            (r_start, r_end))
+    # A12 elements-per-cue cap.
+    for cue_id, spans in per_cue.items():
+        if len(spans) > MECH_ELEMENTS_PER_CUE_CAP:
+            v.add(f"{sid}: LABFIX-A12 elements-per-cue-cap: cue "
+                  f"{cue_id} carries {len(spans)} bound elements "
+                  f"> the cap of {MECH_ELEMENTS_PER_CUE_CAP} "
+                  f"(fix-design v2, A12)")
+    # A2 per-element timing + the group min-reveal.
+    for el, cue_id, cue, onset, r_start, r_end in valid:
+        cue_rel_start = cue["span_start"] - shot_start
+        cue_rel_end = cue["span_end"] - shot_start
+        if onset < cue_rel_start - 0.02 \
+                or onset > cue_rel_end + 0.02:
+            v.add(f"{sid}: LABFIX-A2 anchor-onset-outside-cue: "
+                  f"element bound to cue {cue_id} declares "
+                  f"anchor_onset_s {onset:.2f}s, outside the "
+                  f"cue's shot-relative window "
+                  f"[{cue_rel_start:.2f}, {cue_rel_end:.2f}] "
+                  f"(fix-design v2, A2)")
+        if r_start < onset - MECH_EARLY_TOL_S - 1e-9:
+            v.add(f"{sid}: LABFIX-A2 reveal-early: element bound "
+                  f"to cue {cue_id} starts at {r_start:.2f}s, "
+                  f"more than MECH_EARLY_TOL_S "
+                  f"({MECH_EARLY_TOL_S}s) before its anchor "
+                  f"onset {onset:.2f}s (fix-design v2, A2)")
+        if r_start > onset + late_tol + 1e-9:
+            v.add(f"{sid}: LABFIX-A2 reveal-late: element bound "
+                  f"to cue {cue_id} starts at {r_start:.2f}s, "
+                  f"later than its anchor onset {onset:.2f}s + "
+                  f"the word-sync late tolerance {late_tol}s — "
+                  f"an element may not start at its cue's end "
+                  f"(fix-design v2, A2)")
+        if r_end - r_start > MECH_DRAW_CAP_S + 1e-9:
+            v.add(f"{sid}: LABFIX-A2 draw-over-cap: element "
+                  f"bound to cue {cue_id} draws over "
+                  f"{r_end - r_start:.2f}s > MECH_DRAW_CAP_S "
+                  f"({MECH_DRAW_CAP_S}s) (fix-design v2, A2)")
+    for cue_id, spans in per_cue.items():
+        if len(spans) == 1:
+            draw = spans[0][1] - spans[0][0]
+            if draw < MECH_MIN_REVEAL_S - 1e-9:
+                v.add(f"{sid}: LABFIX-A12 draw-too-short: the "
+                      f"element bound to cue {cue_id} draws in "
+                      f"{draw:.2f}s < MECH_MIN_REVEAL_S "
+                      f"({MECH_MIN_REVEAL_S}s) (fix-design v2, "
+                      f"A12)")
+        else:
+            span = max(e for _, e in spans) \
+                - min(s for s, _ in spans)
+            if span < MECH_MIN_REVEAL_S - 1e-9:
+                v.add(f"{sid}: LABFIX-A12 draw-too-short: the "
+                      f"group of elements sharing cue {cue_id} "
+                      f"spans {span:.2f}s < MECH_MIN_REVEAL_S "
+                      f"({MECH_MIN_REVEAL_S}s) — the group is "
+                      f"checked as one proof group (fix-design "
+                      f"v2, A12)")
+    # A2 per-shot lateness budget over element completion:
+    # sum of max(0, reveal_end - cue_end) across bound elements.
+    lateness = 0.0
+    for el, cue_id, cue, onset, r_start, r_end in valid:
+        lateness += max(0.0, r_end - (cue["span_end"]
+                                      - shot_start))
+    if lateness > MECH_SHOT_LATENESS_BUDGET_S + 1e-9:
+        v.add(f"{sid}: LABFIX-A2 lateness-budget: bound elements "
+              f"complete {lateness:.2f}s past their cue ends in "
+              f"total > MECH_SHOT_LATENESS_BUDGET_S "
+              f"({MECH_SHOT_LATENESS_BUDGET_S}s) (fix-design v2, "
+              f"A2)")
+    # A12 freeze / tail bounds (bound elements only).
+    if valid:
+        ordered = sorted(valid, key=lambda t: t[4])
+        cue_spans_rel = [(cues[c]["span_start"] - shot_start,
+                          cues[c]["span_end"] - shot_start)
+                         for c in shot_cues if c in cues]
+        for i in range(len(ordered) - 1):
+            gap_start = ordered[i][5]
+            gap_end = ordered[i + 1][4]
+            gap = gap_end - gap_start
+            if gap > MECH_FREEZE_MAX_S + 1e-9 and any(
+                    min(gap_end, ce) - max(gap_start, cs) > 0
+                    for cs, ce in cue_spans_rel):
+                v.add(f"{sid}: LABFIX-A12 freeze-gap: a "
+                      f"{gap:.2f}s interval with no element "
+                      f"transition runs from {gap_start:.2f}s "
+                      f"to {gap_end:.2f}s while narration is "
+                      f"being spoken > MECH_FREEZE_MAX_S "
+                      f"({MECH_FREEZE_MAX_S}s) (fix-design v2, "
+                      f"A12/ND-28)")
+        last_end = max(t[5] for t in valid)
+        if duration - last_end > MECH_TAIL_MAX_S + 1e-9 and any(
+                ce > last_end + MECH_TAIL_MAX_S
+                for _, ce in cue_spans_rel):
+            v.add(f"{sid}: LABFIX-A12 tail-freeze: the last "
+                  f"bound element completes at {last_end:.2f}s "
+                  f"and narration continues "
+                  f"{duration - last_end:.2f}s beyond it with "
+                  f"no later visual beat > MECH_TAIL_MAX_S "
+                  f"({MECH_TAIL_MAX_S}s) (fix-design v2, A12)")
+
+
+def check_superseded(v, shots, ep_num, table):
+    """A3: a superseded original name is REFUSED for any
+    shotlist whose episode number is at/after the successor's
+    admission episode — the E13+ BarChart ban pattern, factored
+    so tests can drive it with a synthetic table."""
+    if ep_num is None or not table:
+        return
+    for s in shots:
+        tpl = s.get("template")
+        if tpl in table:
+            successor, from_ep = table[tpl]
+            if ep_num >= from_ep:
+                v.add(f"{s.get('shot_id')}: LABFIX-A3 superseded: "
+                      f"{tpl} is superseded by {successor} from "
+                      f"episode {from_ep} — this shotlist is "
+                      f"episode {ep_num}; use {successor} "
+                      f"(fix-design v2, A3)")
+
+
+def _parse_value_text(text):
+    """(numeric core, unit suffix, decimals) of a valueText, or
+    None. The unit is the scale suffix (M/B/K or % or x); a
+    $-prefix is currency, not a unit."""
+    if not isinstance(text, str):
+        return None
+    p = parse_declared_text(text)
+    if p is None:
+        return None
+    _prefix, numeric, suffix = p
+    try:
+        core = float(numeric.replace(",", ""))
+    except ValueError:
+        return None
+    if "-" in _prefix:
+        core = -abs(core)
+    unit = (suffix or "").strip().upper()
+    return core, unit, _value_text_decimals(text)
+
+
+def _display_core(value, value_text):
+    """The number a component DISPLAYS: its valueText's core
+    when it carries one, else its value."""
+    parsed = _parse_value_text(value_text)
+    if parsed is not None:
+        return parsed[0]
+    if isinstance(value, (int, float)) \
+            and not isinstance(value, bool):
+        return float(value)
+    return None
+
+
+def check_display_precision(v, shot):
+    """A4: display precision + residual + unit rule for the
+    totals family (MoneyFlow, ShareDonut, TimeBreakdown,
+    WaterfallChart), on EVERY name, bound or not. The claim's
+    precision wins; a nonzero residual is SHOWN as a declared
+    residual element, never redistributed; units never mix."""
+    sid = shot.get("shot_id")
+    tpl = shot.get("template")
+    base = (tpl or "").rstrip("2") \
+        if tpl in SUCCESSOR_TEMPLATES else tpl
+    if base not in _TOTALS_FAMILY:
+        return
+    prop = _chart_prop(shot)
+    if prop is None:
+        return
+    # Rows, uniformly: ([(value, valueText), ...] components,
+    # total value, total valueText). TimeBreakdown carries two
+    # rows and its total texts are optional in the legacy shape.
+    def pairs(dicts):
+        return [(c.get("value"), c.get("valueText"))
+                for c in dicts if isinstance(c, dict)]
+
+    rows = []
+    if base == "MoneyFlow":
+        tgt = prop.get("target") or {}
+        rows.append((pairs(prop.get("sources") or []),
+                     tgt.get("value"), tgt.get("valueText")))
+    elif base == "ShareDonut":
+        tot = prop.get("total") or {}
+        rows.append((pairs(prop.get("segments") or []),
+                     tot.get("value"), tot.get("valueText")))
+    elif base == "WaterfallChart":
+        comps = ([prop.get("start")] if isinstance(
+            prop.get("start"), dict) else []) \
+            + list(prop.get("steps") or [])
+        tot = prop.get("total") or {}
+        rows.append((pairs(comps),
+                     tot.get("value"), tot.get("valueText")))
+    elif base == "TimeBreakdown":
+        segs = [sg for sg in (prop.get("segments") or [])
+                if isinstance(sg, dict)]
+        for side in ("before", "after"):
+            rows.append((
+                [(sg.get(side), sg.get(f"{side}Text"))
+                 for sg in segs],
+                prop.get(f"{side}Total"),
+                prop.get(f"{side}TotalText")))
+    # (a) unit rule: every valueText in the chart (components,
+    # totals, and TimeBreakdown's before/after texts) must
+    # carry the same unit suffix.
+    all_texts = []
+
+    def collect(node):
+        if isinstance(node, dict):
+            for k, val in node.items():
+                if k in ("valueText", "beforeText", "afterText") \
+                        and isinstance(val, str):
+                    all_texts.append(val)
+                else:
+                    collect(val)
+        elif isinstance(node, list):
+            for val in node:
+                collect(val)
+
+    collect(prop)
+    units = set()
+    for t in all_texts:
+        parsed = _parse_value_text(t)
+        if parsed is not None:
+            units.add(parsed[1])
+    if len(units) > 1:
+        v.add(f"{sid}: LABFIX-A4 mixed-units: {tpl} valueTexts "
+              f"mix unit suffixes {sorted(units)} — a chart "
+              f"renders at one common precision or splits into "
+              f"two shots; it never mixes units (fix-design v2, "
+              f"A4/ND-29)")
+    for comp_pairs, total_value, total_text in rows:
+        if not isinstance(total_text, str):
+            continue  # (b) skipped silently: no precision
+            # authority exists yet; (a) already applied.
+        parsed_total = _parse_value_text(total_text)
+        if parsed_total is None:
+            continue
+        total_core, _unit, prec = parsed_total
+        # Display cores in DIFFERENT units are not summable:
+        # the mixed-units violation above already names that
+        # defect, and a residual computed across units would
+        # be a second, meaningless number.
+        row_units = {_unit}
+        for _cv, _ct in comp_pairs:
+            _pc = _parse_value_text(_ct)
+            if _pc is not None:
+                row_units.add(_pc[1])
+        if len(row_units) > 1:
+            continue
+        shown = 0.0
+        ok = True
+        for cval, ctxt in comp_pairs:
+            if isinstance(ctxt, str):
+                pc = _parse_value_text(ctxt)
+                if pc is not None and pc[2] > prec:
+                    v.add(f"{sid}: LABFIX-A4 component-precision: "
+                          f"component valueText {ctxt!r} shows "
+                          f"{pc[2]} decimals, finer than the "
+                          f"total's claim precision of {prec} "
+                          f"decimals ({total_text!r}) — "
+                          f"components are shown at the claim's "
+                          f"precision (fix-design v2, A4)")
+            core = _display_core(cval, ctxt)
+            if core is None:
+                ok = False
+                break
+            shown += round(core, prec)
+        if not ok:
+            continue
+        residual = round(total_core - shown, prec)
+        if residual != 0:
+            decl = prop.get("residual")
+            decl_core = None
+            if isinstance(decl, dict):
+                pd = _parse_value_text(decl.get("valueText"))
+                if pd is not None:
+                    decl_core = round(pd[0], prec)
+            if decl_core != residual:
+                v.add(f"{sid}: LABFIX-A4 residual-unshown: "
+                      f"displayed components sum to "
+                      f"{round(shown, prec)} at the claim "
+                      f"precision of {prec} decimals but the "
+                      f"displayed total is {total_core} — the "
+                      f"residual {residual} must be SHOWN as a "
+                      f"declared residual element "
+                      f"({{'valueText': ...}} on the chart/flow "
+                      f"prop), never redistributed into "
+                      f"components (fix-design v2, A4)")
+
+
+def check_mandatory_by_condition(v, shot, cues):
+    """A10 mandatory-by-condition (successor names only) + the
+    S6 gate (every chart name)."""
+    sid = shot.get("shot_id")
+    tpl = shot.get("template")
+    prop = _chart_prop(shot)
+    if tpl == "UnitGrid2" and prop is not None:
+        bound_cues = {e.get("cue") for _, e in
+                      _bound_elements(prop)
+                      if isinstance(e.get("cue"), str)}
+        states = prop.get("states")
+        if len(bound_cues) >= 2 and not (
+                isinstance(states, list) and len(states) >= 2):
+            v.add(f"{sid}: LABFIX-A10 unitgrid-states: the "
+                  f"shot's bound elements span "
+                  f"{len(bound_cues)} cues (a second highlight "
+                  f"beat is narrated) but the chart prop carries "
+                  f"no 'states' list with >= 2 entries — the "
+                  f"second state is mandatory when the narration "
+                  f"carries the beat (fix-design v2, A10/M13)")
+    if tpl == "ShareDonut2" and prop is not None:
+        segs = [sg for sg in (prop.get("segments") or [])
+                if isinstance(sg, dict)
+                and isinstance(sg.get("value"), (int, float))]
+        vals = [float(sg["value"]) for sg in segs]
+        proper_sums = set()
+        n = len(vals)
+        for mask in range(1, (1 << n) - 1):
+            if bin(mask).count("1") < 2:
+                continue  # a single segment is not a group
+            proper_sums.add(round(sum(
+                vals[i] for i in range(n) if mask & (1 << i)), 9))
+        if proper_sums and "callout" not in prop:
+            bound_cues = []
+            for _, e in _bound_elements(prop):
+                if isinstance(e.get("cue"), str) \
+                        and e["cue"] not in bound_cues:
+                    bound_cues.append(e["cue"])
+            hit = None
+            for cue_id in bound_cues:
+                cue = cues.get(cue_id) or {}
+                for av in _anchor_numbers(cue.get("text") or ""):
+                    for e in (0, 3, 6, 9, -3, -6, -9):
+                        if round(av / (10 ** e), 9) in proper_sums:
+                            hit = (cue_id, av)
+                            break
+                    if hit:
+                        break
+                if hit:
+                    break
+            if hit:
+                v.add(f"{sid}: LABFIX-A10 donut-callout: cue "
+                      f"{hit[0]} names {hit[1]}, a sum of a "
+                      f"proper subset of the donut's segments — "
+                      f"the punchline figure is narrated but the "
+                      f"chart prop carries no 'callout' to "
+                      f"display it (fix-design v2, A10/M10)")
+
+
+def check_s6_gate(v, shot, pool):
+    """S6 gate (A10): a chart shot whose backing's pool record
+    shows numeric content in its text block is refused unless
+    the chart/flow prop declares plate_treatment
+    'covers_data_area'."""
+    sid = shot.get("shot_id")
+    tpl = shot.get("template")
+    if tpl not in CHART_TEMPLATES \
+            and tpl not in SUCCESSOR_TEMPLATES:
+        return
+    asset_id = shot.get("asset_id")
+    if not asset_id:
+        return
+    entry = (pool.get("assets") or {}).get(asset_id) or {}
+    tb = entry.get("text_block")
+    if not isinstance(tb, dict):
+        return
+    numeric = tb.get("numeric") is True
+    if not numeric:
+        for key in ("text", "content", "ocr_text", "transcript"):
+            val = tb.get(key)
+            if isinstance(val, str) and _re.search(r"\d", val):
+                numeric = True
+                break
+    if not numeric:
+        return
+    prop = _chart_prop(shot) or {}
+    props = shot.get("props") or {}
+    if prop.get("plate_treatment") == "covers_data_area" \
+            or props.get("plate_treatment") == "covers_data_area":
+        return
+    v.add(f"{sid}: LABFIX-S6 plate-over-numeric: backing "
+          f"{asset_id}'s pool record shows numeric content in "
+          f"its text block, under the chart plate's data area — "
+          f"declare plate_treatment 'covers_data_area' on the "
+          f"chart/flow prop or choose another backing "
+          f"(fix-design v2, A10/S6)")
+
+
+def derivation_tuple():
+    """A7: the derivation tuple bound into the preflight
+    receipt by still_preflight — both resolutions, the
+    font-metrics hash, and the layout (kit) version."""
+    src_dir = Path(__file__).resolve().parent.parent / "src"
+    fm = src_dir / "font-metrics.json"
+    digest = None
+    if fm.exists():
+        digest = _hashlib.sha256(fm.read_bytes()).hexdigest()
+    version = None
+    try:
+        repo = Path(__file__).resolve().parent.parent.parent.parent
+        r = _subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=10)
+        if r.returncode == 0:
+            version = r.stdout.strip() or None
+    except Exception:
+        version = None
+    return {"resolutions": [[1920, 1080], [960, 540]],
+            "font_metrics_sha256": digest,
+            "layout_version": version}
+
+
+LABFIX_DERIVATION_TUPLE = None
+
+
+def check_dual_resolution(v, shotlist_path, shots):
+    """A7: for every caption-scaffold chart shot (UnitGrid /
+    AreaCompare) carrying caption or title text, run the
+    layout's own manifest build for THAT SHOT at BOTH
+    resolutions. A text field is legal only if it fits at
+    both. Per-shot builds keep the verdict scoped to the
+    shots A7 governs: a failure in an unrelated shot never
+    surfaces as a caption violation, and the failing shot is
+    always named. Missing node / missing script is an
+    INCOMPLETE, never a pass."""
+    global LABFIX_DERIVATION_TUPLE
+    targets = []
+    for s in shots:
+        if s.get("template") not in CAPTION_SCAFFOLD_TEMPLATES:
+            continue
+        props = s.get("props") or {}
+        texts = []
+        for key in ("caption", "title"):
+            node_ = props.get(key)
+            if isinstance(node_, dict) \
+                    and isinstance(node_.get("text"), str) \
+                    and node_["text"].strip():
+                texts.append(node_["text"])
+        if texts:
+            targets.append(s)
+    if not targets:
+        return
+    LABFIX_DERIVATION_TUPLE = derivation_tuple()
+    node_bin = _shutil.which("node")
+    script = Path(__file__).resolve().parent / "build_manifest.mjs"
+    if not node_bin or not script.exists():
+        v.add_incomplete(
+            "LABFIX-A7 dual-resolution envelope did not run: "
+            f"node={'found' if node_bin else 'MISSING'}, "
+            f"build_manifest.mjs="
+            f"{'found' if script.exists() else 'MISSING'} — a "
+            f"caption-carrying chart shot cannot be cleared "
+            f"without the layout's own fit at both resolutions "
+            f"(fix-design v2, A7)")
+        return
+    try:
+        doc = json.loads(Path(shotlist_path).read_text())
+    except Exception as exc:
+        v.add_incomplete(
+            f"LABFIX-A7 dual-resolution envelope did not run: "
+            f"the shotlist could not be re-read for per-shot "
+            f"builds ({type(exc).__name__}: {exc}) "
+            f"(fix-design v2, A7)")
+        return
+    for s in targets:
+        sid = s.get("shot_id")
+        one = dict(doc)
+        one["shots"] = [s]
+        for (w, h) in ((1920, 1080), (960, 540)):
+            try:
+                with _tempfile.TemporaryDirectory() as td:
+                    one_path = str(Path(td) / "shot.json")
+                    Path(one_path).write_text(json.dumps(one))
+                    out_path = str(Path(td) / "manifest.json")
+                    r = _subprocess.run(
+                        [node_bin, str(script), one_path,
+                         out_path, str(w), str(h), "30"],
+                        capture_output=True, text=True, timeout=300)
+            except Exception as exc:
+                v.add_incomplete(
+                    f"LABFIX-A7 dual-resolution envelope did "
+                    f"not run for {sid} at {w}x{h}: "
+                    f"{type(exc).__name__}: {exc} "
+                    f"(fix-design v2, A7)")
+                continue
+            if r.returncode == 0:
+                continue
+            output = ((r.stdout or "") + (r.stderr or "")).strip()
+            first = output.splitlines()[0] if output else "manifest failed"
+            v.add(f"{sid}: LABFIX-A7 dual-resolution: the "
+                  f"layout's own fit rejects this "
+                  f"caption-scaffold shot at {w}x{h} — a "
+                  f"caption-path text field must fit at BOTH "
+                  f"1920x1080 and 960x540 ({first}) "
+                  f"(fix-design v2, A7)")
+
+
+# ------------------------------------------------------------------
 # v2.7 Group A3 — build-time text fidelity gate (owner directive
 # 2026-11-25: spelling/grammar/text-fidelity errors are caught at
 # SHOTLIST BUILD, on data, before a single frame renders — E9's
@@ -1784,6 +2592,25 @@ def _main_inner(v: Violations) -> int:
                       f"(this shotlist declares episode {_ep_raw!r}) — the frozen "
                       f"BarChart's flat slabs carry no comparison; use AnimatedLineChart, "
                       f"the documents themselves, or number cards (v2.12)")
+
+    # ---- Lab template-fix programme, Stage 1 (fix-design v2):
+    # A3 superseded refusals (beside the BarChart ban, same
+    # episode scoping), A1/A2/A12 mechanism bindings, A4 display
+    # precision, A10 mandatory-by-condition, the S6 gate, and
+    # the A7 dual-resolution envelope. The word-sync late
+    # tolerance comes from the loaded deliverable spec — the
+    # ONE tolerance the word-sync machinery already uses.
+    check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
+    _late_tol = (_spec.get("word_sync") or {}).get(
+        "late_tolerance_s", 0.2)
+    _seen_anchors = {}
+    for s in shots:
+        check_mechanism_bindings(v, s, cues, _late_tol,
+                                 _seen_anchors)
+        check_display_precision(v, s)
+        check_mandatory_by_condition(v, s, cues)
+        check_s6_gate(v, s, pool)
+    check_dual_resolution(v, args.shotlist, shots)
 
     # Stability build: the contract set must cover every template
     # the format knows — a template added to limits.json without
