@@ -67,6 +67,14 @@ still of every shot into the record:
                 (tools/endcard_check.py, record:
                 docs/series-catalogue.json);
                 layers.endcard carries its verdict
+      audio_denylist: {...} <- root-fix batch 2, item 6:
+                the banned horn sting refused by content
+                hash over the episode's audio assets (the
+                packet directory's audio files plus any
+                --audio-file assets; tools/
+                audio_denylist.py); layers.audio_denylist
+                carries PASS, or NO_AUDIO when the episode
+                presented no audio file to hash
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
                 the held end state the key still shows, and
@@ -137,6 +145,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
+import audio_denylist as ad  # noqa: E402  (root-fix batch 2, item 6)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
@@ -1007,6 +1016,15 @@ def main() -> int:
                          "(root-fix batch 2, item 2); default: "
                          "the banned-claims.json beside the "
                          "shotlist, when one exists")
+    ap.add_argument("--audio-file", action="append",
+                    default=None,
+                    help="an audio asset (file or directory) "
+                         "for the audio-denylist layer "
+                         "(root-fix batch 2, item 6); "
+                         "repeatable. The packet directory's "
+                         "audio files are always scanned; "
+                         "these add assets held elsewhere "
+                         "(music bank, narration takes)")
     ap.add_argument("--face-adjudications", default=None,
                     help="episode face-adjudication record (JSON "
                          "rows) for the face-overlap layer's "
@@ -1744,6 +1762,30 @@ def main() -> int:
           f"(state {endcard['state']}, "
           f"{len(endcard['cards'])} titled card(s))")
 
+    # --- Audio-denylist layer (root-fix batch 2, item 6):
+    # the banned horn sting, refused by content hash over
+    # the episode's audio assets — the packet directory's
+    # audio files plus any --audio-file assets. A rename
+    # does not evade a content hash.
+    _audio_targets = [Path(a.shotlist).resolve().parent]
+    if a.audio_file:
+        _audio_targets += [Path(x) for x in a.audio_file]
+    audio_deny = ad.scan_paths(_audio_targets)
+    audio_deny["tool"] = "audio_denylist"
+    if audio_deny["state"] == "FAIL":
+        print("PREFLIGHT FAIL at audio-denylist:")
+        for h in audio_deny["hits"]:
+            print(f"  - {h['file']}: SHA-256 {h['sha256'][:12]}"
+                  f"… is {h['banned']} (root-fix batch 2, "
+                  f"item 6)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    print(f"preflight: audio-denylist "
+          f"{audio_deny['state']} "
+          f"({len(audio_deny['scanned'])} audio file(s) "
+          f"hashed, 0 banned)")
+
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
     # the resolved gate config (limits.json), the git state of
@@ -1769,7 +1811,11 @@ def main() -> int:
                  # carries them, so pre-fix receipts are not
                  # blocked for lacking them.
                  "zoom_framing_check.py",
-                 "endcard_check.py"):
+                 "endcard_check.py",
+                 # Root-fix batch 2, item 6 (H9 pattern): the
+                 # audio-denylist module joins the receipt
+                 # the same way — compared only when carried.
+                 "audio_denylist.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -1837,9 +1883,11 @@ def main() -> int:
                    "window_gates": "PASS", "stills_pack": "PASS",
                    "band_fit": "PASS", "face_overlap": "PASS",
                    "face_stage": "PASS",
-                   "zoom_framing": "PASS", "endcard": "PASS"},
+                   "zoom_framing": "PASS", "endcard": "PASS",
+                   "audio_denylist": audio_deny["state"]},
         "zoom_framing": zoom_check,
         "endcard": endcard,
+        "audio_denylist": audio_deny,
         "face_stage": face_stage,
         "probes": probes,
         "band_fit": band_fit,
