@@ -4252,6 +4252,99 @@ class RootFixBindings(unittest.TestCase):
         self.assertIn('zoom_framing', blocked[0][1])
 
 
+class RootFixEraBindings(unittest.TestCase):
+    """Gate repair E6/E3 + supplement S1 (2026-12-04):
+    _d6_rootfix_era_errors makes the root-fix bindings
+    MANDATORY for scene_sample entries dated on/after
+    ROOTFIX_BINDING_FROM — the present-only check passed
+    a record with both halves stripped, so neither gate
+    was ever mandatory at seal time. Pre-effective
+    entries keep the present-only behaviour."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.tools = Path(self.tmp.name)
+        self.hashes = {}
+        for _, name in E.ROOTFIX_LAYER_TOOLS:
+            data = (name + ' gate bytes').encode()
+            (self.tools / name).write_bytes(data)
+            self.hashes[name] = hashlib.sha256(data).hexdigest()
+        cat = b'{"published": [], "queue": []}'
+        self.catalogue = Path(self.tmp.name) / 'catalogue.json'
+        self.catalogue.write_bytes(cat)
+        self.cat_hash = hashlib.sha256(cat).hexdigest()
+
+    def _entry(self, date):
+        return {'date': date}
+
+    def _full(self, verdict='PASS', cat_hash=None):
+        layers = {ln: verdict for ln, _ in E.ROOTFIX_LAYER_TOOLS}
+        return {'layers': layers,
+                'endcard': {'catalogue_sha256':
+                            self.cat_hash if cat_hash is None
+                            else cat_hash}}
+
+    def _era(self, entry, pf, tools):
+        return E._d6_rootfix_era_errors(
+            entry, pf, tools, self.tools,
+            catalogue_path=self.catalogue)
+
+    def test_post_effective_stripped_record_refused(self):
+        # S1's exact attack: both layer verdicts AND both
+        # receipt tools absent (and no catalogue binding).
+        blocked, fails = self._era(
+            self._entry('2026-12-06'),
+            {'layers': {}}, {})
+        self.assertEqual(fails, [])
+        keys = [k for k, _ in blocked]
+        self.assertEqual(keys.count('rootfix_binding'), 5)
+
+    def test_pre_effective_stripped_record_untouched(self):
+        blocked, fails = self._era(
+            self._entry('2026-12-04'),
+            {'layers': {}}, {})
+        self.assertEqual((blocked, fails), ([], []))
+
+    def test_post_effective_full_binding_clean(self):
+        blocked, fails = self._era(
+            self._entry('2026-12-06'), self._full(),
+            dict(self.hashes))
+        self.assertEqual((blocked, fails), ([], []))
+
+    def test_post_effective_recorded_fail_still_fails(self):
+        blocked, fails = self._era(
+            self._entry('2026-12-06'),
+            self._full(verdict='FAIL'), dict(self.hashes))
+        self.assertEqual(blocked, [])
+        self.assertEqual(len(fails), 2)
+
+    def test_post_effective_stale_tool_blocked(self):
+        tools = dict(self.hashes)
+        tools['endcard_check.py'] = '0' * 64
+        blocked, _ = self._era(
+            self._entry('2026-12-06'), self._full(), tools)
+        self.assertEqual(len(blocked), 1)
+        self.assertEqual(blocked[0][0], 'stale_tool')
+
+    def test_post_effective_wrong_catalogue_blocked(self):
+        # E3 at seal time: the preflight read a catalogue
+        # that is not the canonical one.
+        blocked, _ = self._era(
+            self._entry('2026-12-06'),
+            self._full(cat_hash='0' * 64), dict(self.hashes))
+        self.assertEqual(len(blocked), 1)
+        self.assertEqual(blocked[0][0], 'stale_catalogue')
+
+    def test_post_effective_missing_catalogue_hash_blocked(self):
+        pf = self._full()
+        pf['endcard'] = {}
+        blocked, _ = self._era(
+            self._entry('2026-12-06'), pf, dict(self.hashes))
+        self.assertEqual(len(blocked), 1)
+        self.assertEqual(blocked[0][0], 'rootfix_binding')
+
+
 class RealRecordFixtures(unittest.TestCase):
     """R5-#13: the E7 and E8 records are test fixtures; under
     the grandfathering rules they verify clean (E8's text_lock

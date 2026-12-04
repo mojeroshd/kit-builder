@@ -396,6 +396,19 @@ COLD_REVIEW_ROUTE = 'gemini-web'
 # seals under D13 alone, and every later entry — E7's full_render
 # included — carries the stills record.
 STILLS_REVIEW_CUTOFF = '2026-11-24'
+
+# The zoom-framing / EndCard root-fix bindings (gate repair
+# E6, 2026-12-04): _d6_rootfix_errors compares the two layer
+# verdicts and their receipt-tool hashes only when present,
+# so a record with both halves stripped passed the seal
+# untouched. For scene_sample entries whose applicability
+# date falls on/after this date the bindings are MANDATORY:
+# both layer verdicts present and PASS, both tool hashes
+# present and current, and the endcard section's
+# catalogue_sha256 equal to the canonical catalogue's
+# (E3). Earlier entries keep the present-only behaviour —
+# nothing retro-blocks a sealed record.
+ROOTFIX_BINDING_FROM = '2026-12-05'
 STILLS_REVIEW_STAGES = ('scene_sample', 'full_render')
 STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
 STILLS_REVIEW_ROUTE = 'gemini-web'
@@ -2964,6 +2977,121 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
     return blocked, fails
 
 
+def _canonical_catalogue_path():
+    """The series catalogue the seal trusts:
+    docs/series-catalogue.json at the repository root
+    (this file lives at TOOLCHAIN/SYSTEM/scripts/
+    python/)."""
+    return Path(__file__).resolve().parents[4] / 'docs' / \
+        'series-catalogue.json'
+
+
+def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
+                           tools_dir, catalogue_path=None):
+    """Gate repair E6/E3 (2026-12-04): the MANDATORY form
+    of the root-fix bindings for scene_sample entries
+    whose applicability date is on/after
+    ROOTFIX_BINDING_FROM. _d6_rootfix_errors above is
+    present-only, so a record with BOTH layer verdicts
+    and BOTH receipt-tool hashes stripped passed the
+    seal untouched — neither gate was ever mandatory at
+    seal time. For post-effective entries both halves
+    are required present: the layer verdicts (present,
+    and PASS — a recorded FAIL still fails), the
+    receipt-tool hashes (present, and equal to the files
+    on disk NOW), and the endcard section's
+    catalogue_sha256, equal to the canonical catalogue's
+    hash (E3: a stale or substituted catalogue read at
+    preflight time cannot stand in for the record).
+    Pre-effective entries return nothing here — the
+    present-only behaviour stands for them and nothing
+    retro-blocks a sealed record. An entry whose date
+    cannot be parsed is treated as post-effective (fail
+    closed). Returns (blocked, fails)."""
+    entry_date = _applicability_date(entry)
+    if entry_date is not None and entry_date < \
+            _parse_date(ROOTFIX_BINDING_FROM):
+        return [], []
+    blocked, fails = [], []
+    P = "stage 'scene_sample' D6"
+    layers = preflight.get('layers')
+    layers = layers if isinstance(layers, dict) else {}
+    for layer_name, tool_name in ROOTFIX_LAYER_TOOLS:
+        if layer_name not in layers:
+            blocked.append(
+                ('rootfix_binding', P + ' is BLOCKED: the '
+                 'preflight record carries no ' + layer_name
+                 + ' layer verdict — for scene_sample '
+                 'entries dated on/after '
+                 + ROOTFIX_BINDING_FROM + ' the zoom-framing '
+                 '/ EndCard bindings are mandatory, not '
+                 'present-only (gate repair E6); re-run '
+                 'the preflight with the current toolchain'))
+        elif str(layers[layer_name]).upper() != 'PASS':
+            fails.append(P + ': the preflight layer '
+                         + layer_name + ' reports '
+                         + str(layers[layer_name]) + ', not '
+                         'PASS — layer verdicts are read at '
+                         'seal time (2026-12-04 root fix)')
+        tool_p = tools_dir / tool_name
+        tool_now = (_digest(tool_p.read_bytes())
+                    if tool_p.is_file() else None)
+        if tool_name not in recorded_tools:
+            blocked.append(
+                ('rootfix_binding', P + ' is BLOCKED: the '
+                 'preflight receipt does not bind '
+                 + tool_name + ' — for scene_sample entries '
+                 'dated on/after ' + ROOTFIX_BINDING_FROM
+                 + ' the binding is mandatory (gate repair '
+                 'E6); re-run the preflight with the '
+                 'current toolchain'))
+        elif recorded_tools.get(tool_name) != tool_now:
+            blocked.append(('stale_tool', P + ' is BLOCKED: '
+                            'gate code changed since the '
+                            'preflight ran (' + tool_name
+                            + ') — the receipt is stale; '
+                            're-run the preflight '
+                            '(gate repair E6)'))
+    endcard_sec = preflight.get('endcard')
+    recorded_cat = (endcard_sec.get('catalogue_sha256')
+                    if isinstance(endcard_sec, dict)
+                    else None)
+    if not isinstance(recorded_cat, str) or not recorded_cat:
+        blocked.append(
+            ('rootfix_binding', P + ' is BLOCKED: the '
+             'preflight record\'s endcard section carries '
+             'no catalogue_sha256 — for scene_sample '
+             'entries dated on/after '
+             + ROOTFIX_BINDING_FROM + ' the catalogue '
+             'binding is mandatory (gate repair E3); '
+             're-run the preflight with the current '
+             'toolchain'))
+    else:
+        canonical = (Path(catalogue_path)
+                     if catalogue_path is not None
+                     else _canonical_catalogue_path())
+        cat_now = (_digest(canonical.read_bytes())
+                   if canonical.is_file() else None)
+        if cat_now is None:
+            blocked.append(
+                ('stale_catalogue', P + ' is BLOCKED: the '
+                 'canonical series catalogue is not '
+                 'readable at ' + str(canonical) + ' — the '
+                 'EndCard catalogue binding cannot be '
+                 'verified (gate repair E3)'))
+        elif recorded_cat != cat_now:
+            blocked.append(
+                ('stale_catalogue', P + ' is BLOCKED: the '
+                 'preflight read a series catalogue whose '
+                 'SHA-256 does not match the canonical '
+                 'catalogue (' + str(canonical) + ') — a '
+                 'stale or substituted catalogue cannot '
+                 'stand in for the record (gate repair E3); '
+                 're-run the preflight against the '
+                 'canonical catalogue'))
+    return blocked, fails
+
+
 def _d6_trust_errors(entry, base, preflight,
                      narration_sha256=None, record_path=None,
                      episode=None):
@@ -3253,6 +3381,23 @@ def _d6_trust_errors(entry, base, preflight,
             preflight, recorded_tools, tools_dir)
         blocked.extend(rf_blocked)
         fails.extend(rf_fails)
+    # Gate repair E6/E3 (2026-12-04): the MANDATORY form
+    # of the root-fix bindings runs OUTSIDE the receipt
+    # branch, like the C3 re-derivation below — a record
+    # stripped of its whole receipt must still face it.
+    # Era-gated on the entry's applicability date
+    # (ROOTFIX_BINDING_FROM); pre-effective entries are
+    # untouched. recorded_tools is re-derived here so a
+    # missing receipt reads as an empty binding, which
+    # the era check refuses for post-effective entries.
+    era_tools = receipt.get('tools') \
+        if isinstance(receipt, dict) else None
+    era_tools = era_tools if isinstance(era_tools, dict) \
+        else {}
+    re_blocked, re_fails = _d6_rootfix_era_errors(
+        entry, preflight, era_tools, _frozen_tools_dir())
+    blocked.extend(re_blocked)
+    fails.extend(re_fails)
     # C3 (Batch 15): window-gate RE-DERIVATION runs
     # whenever the record is receipt-era and its inputs
     # are bound — receipt or no receipt. It used to sit
