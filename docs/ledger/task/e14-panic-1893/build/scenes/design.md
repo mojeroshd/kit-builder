@@ -289,10 +289,18 @@ machine's loop is carried by the note assets themselves
 - S75 PhotoCard 118 — photo-cash-room (the Treasury Cash Room vault — see sourcing-F.json; the GAP exterior was replaced by this verified interior). Title "A
   PROMISE WITH A NUMBER ON IT", subline "THE PANIC OF
   1893" (E13 S55 closing-card precedent).
-- S76 EndCard — asset-less. D9 plant: NEXT — "THE PANIC
-  OF 1907" / "No central bank. One man." (the story this
-  episode's last line sets up: the improvisation of 1893
-  becomes one man's rescue in 1907).
+- S76 EndCard — asset-less. D9 plant: NEXT — "THE BANK
+  HOLIDAY" / "The week America closed every bank."
+  CORRECTION 2026-12-04 (post-seal, owner-caught): the card
+  first shipped as NEXT — "THE PANIC OF 1907" / "No central
+  bank. One man." — wrong twice: the Panic of 1907 is
+  already published as E3, and the next production in the
+  recorded backlog (runtime/growth/topic-backlog.md, item
+  #3) is The Bank Holiday, 1933. E11's EndCard made the
+  same 1907 error and E12's topic-prep flagged it in
+  writing with a standing instruction not to repeat it;
+  this design repeated it anyway. The corrected card
+  carries the backlog's own hook for item #3.
 
 Cue coverage: 118/118, each cue exactly once (shot segments
 may split a cue only at the recorded split points: 078 at

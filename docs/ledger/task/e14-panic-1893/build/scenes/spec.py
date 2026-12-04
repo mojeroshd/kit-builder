@@ -459,8 +459,8 @@ def build_spec(H):
     S["S76"] = lambda s, e: {
         "template": "EndCard", "asset": None,
         "props": {"card": {"kicker": "NEXT",
-                           "title": "THE PANIC OF 1907",
-                           "subline": "No central bank. One man.",
+                           "title": "THE BANK HOLIDAY",
+                           "subline": "The week America closed every bank.",
                            "reveal": [0.05, 0.16],
                            "out": round(e - s, 3)}}}
     return S
