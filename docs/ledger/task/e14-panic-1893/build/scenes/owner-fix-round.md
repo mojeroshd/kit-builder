@@ -176,3 +176,14 @@ the record of the earlier round; this section supersedes its
 E14_61 row. E14_61 (episode 513.955–521.318) lies in NONE of
 the three sample windows (0–20 / 315.112–335.178 /
 631.545–651.545), so the cure changes no sample frame.
+
+Amended deliverable (cure): the samples were rebuilt from the
+final renders with the corrected builder and its delivered-file
+verification passed; the file is BYTE-IDENTICAL to the fix
+round's (sha256 01f10f43f911de7b2ce7e44eaaa41ee459f3fc38de8f5bdc1aa8b30606eab677,
+14,325,682 bytes, 1802 frames, 60.067 s), so the CRF-28 review
+encode and the GitHub release asset (tag e14-samples-20261204)
+stand unchanged. The stills pack was regenerated from the final
+stills: pack_sha256 c331759e5e1c2b71e6760859959f4490acedb57987c25e5a691c752bc087a15f
+(26 sheets, runtime/e14/stills-pack/), bound in the new
+preflight record; it awaits a fresh gemini-web stills route.
