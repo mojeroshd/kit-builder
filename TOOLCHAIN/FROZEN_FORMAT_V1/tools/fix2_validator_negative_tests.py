@@ -366,6 +366,20 @@ items, _ = fidelity(
 expect("fix2 A-F2 quote keeping negation passes",
        items == [], str(items)[:160])
 
+# X7-A3 narrowing (v2.12): a negation in ANOTHER clause of
+# the sentence does not govern the quote — the E10
+# "administrative problems" shape, adjudicated a checker
+# false positive in the 2026-12-02 verification round (the
+# "not" belongs to the main clause; the quote sits in a
+# subordinate reason phrase the comma closes).
+items, _ = fidelity(
+    [quote_shot("administrative problems")],
+    cue("The Treasury said that, because of \"administrative "
+        "problems,\" it could not meet the call within "
+        "twenty-four hours."))
+expect("fix2 A-F2 other-clause negation passes (X7-A3)",
+       items == [], str(items)[:160])
+
 # divergence message quotes the shot's OWN cue (audit-4 F10):
 # two cues in scope; the shot's own cue is the SECOND one.
 cues2 = {

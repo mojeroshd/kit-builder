@@ -6632,8 +6632,9 @@ def _quote_plan_errors(base, entry):
     quotation against the bound narration HERE, at text
     lock: it must align as a contiguous passage under A3's
     own alignment (validate_shotlist._align_passage) and
-    must not drop its sentence's negation (A3's coverage
-    rule).
+    must not drop a negation that governs it (A3's coverage
+    rule, narrowed at v2.12 — X7-A3: clause-local, via
+    validate_shotlist._dropped_negation).
 
     v2.11 (Class C, item 13): the plan binding is required
     text_lock data, with no attestation-date trigger and
@@ -6693,28 +6694,19 @@ def _quote_plan_errors(base, entry):
             continue
         j0, groups = found
         span = max((g[1][-1] for g in groups), default=-1) + 1
-        ss = j0
-        while ss > 0 and not module._SENT_END.search(
-                locked_toks[ss - 1]):
-            ss -= 1
-        se = j0 + span
-        while se < len(locked_toks) and not module._SENT_END \
-                .search(locked_toks[se - 1]):
-            se += 1
-        for t in range(ss, se):
-            if j0 <= t < j0 + span:
-                continue
-            core = locked_toks[t].strip(module._EDGE_MARKS) \
-                .rstrip('.,;:!?').lower()
-            if core in module._NEGATIONS \
-                    or core.endswith("n't"):
-                errors.append(
-                    P + ': planned quote drops the negation '
-                    + repr(locked_toks[t]) + ' of its locked '
-                    'sentence — a quotation may not reverse '
-                    'the sentence\'s meaning (v2.10, X7; A3 '
-                    'negation coverage)')
-                break
+        # v2.12 (X7-A3 narrowing): the negation scan is the
+        # validator's own _dropped_negation — one
+        # implementation for both carriers of the heuristic;
+        # only a negation in the quote's own clause segment
+        # governs it.
+        bad = module._dropped_negation(locked_toks, j0, span)
+        if bad is not None:
+            errors.append(
+                P + ': planned quote drops the negation '
+                + repr(bad) + ' of its locked '
+                'sentence — a quotation may not reverse '
+                'the sentence\'s meaning (v2.10, X7; A3 '
+                'negation coverage)')
     return errors
 
 
