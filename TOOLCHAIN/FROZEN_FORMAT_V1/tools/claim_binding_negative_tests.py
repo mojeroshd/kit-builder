@@ -28,8 +28,11 @@ Proofs:
   END-TO-END (the real validator, gold-price ALC fixture):
     correct values + the fixture ledger -> PASS;
     one point's value altered by one digit -> FAIL naming
-    item 1; a nonexistent claim id -> FAIL; bindings with
-    no --claims supplied -> INCOMPLETE, never a pass.
+    item 1; a nonexistent claim id -> FAIL; an EPISODE
+    shotlist's bindings with no --claims supplied ->
+    INCOMPLETE, never a pass; the same bindings in an
+    episode-less fixture (the edge-grid shape) do not
+    raise the incomplete.
 
 Usage: python3 tools/claim_binding_negative_tests.py
 Exit 0 when every expectation holds.
@@ -215,11 +218,21 @@ with tempfile.TemporaryDirectory() as td:
     expect("end-to-end: nonexistent claim id FAILs",
            rc != 0 and "does not resolve" in out, out[-400:])
 
+    ep_shotlist = alc_shotlist(POINTS)
+    ep_shotlist["episode"] = "e99-fixture"
+    rc, out = run_validator(td, ep_shotlist,
+                            with_claims=False)
+    expect("end-to-end: an EPISODE shotlist's bindings "
+           "without --claims are INCOMPLETE, never a pass",
+           rc != 0 and "INCOMPLETE" in out, out[-400:])
+
     rc, out = run_validator(td, alc_shotlist(POINTS),
                             with_claims=False)
-    expect("end-to-end: bindings without --claims are "
-           "INCOMPLETE, never a pass",
-           rc != 0 and "INCOMPLETE" in out, out[-400:])
+    expect("end-to-end: an episode-less fixture's bindings "
+           "without --claims do not raise the incomplete "
+           "(the edge-grid shape: claim ids as grammar "
+           "data, no ledger in existence)",
+           "claims-value binding" not in out, out[-400:])
 
 print()
 if FAILURES:

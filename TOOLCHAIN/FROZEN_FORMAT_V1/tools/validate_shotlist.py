@@ -1477,10 +1477,15 @@ def check_claim_bindings(v, shot, ledger):
     narration prose) are NOT machine-bound by this check:
     they remain covered by the X3 attestation and the
     fresh-eyes factual viewer pass, which reads the rendered
-    values against the ledger. A shotlist whose elements
-    carry claim ids but for which no ledger was supplied
+    values against the ledger. An EPISODE shotlist (one
+    declaring its episode identity) whose elements carry
+    claim ids but for which no ledger was supplied
     (--claims) is INCOMPLETE, never a pass (the A-F4/F-31
-    discipline). Returns the number of bindings found."""
+    discipline); episode-less lab/grid/fixture shotlists
+    carry claim ids as template-grammar data with no ledger
+    in existence, and for them the binding engages only
+    when a ledger is supplied. Returns the number of
+    bindings found."""
     sid = shot.get("shot_id")
     bound = _claim_bound_elements(shot)
     for path, el in bound:
@@ -3108,11 +3113,7 @@ def _main_inner(v: Violations) -> int:
     # only: 'AnimatedLineChart' is a different template and is
     # never caught by this ban.
     _ep_raw = shotlist.get("episode")
-    _ep_num = None
-    if isinstance(_ep_raw, str):
-        _ep_m = re.match(r"^e(\d+)", _ep_raw.strip().lower())
-        if _ep_m:
-            _ep_num = int(_ep_m.group(1))
+    _ep_num = _episode_number(shotlist)
     if _ep_num is not None and _ep_num >= 13:
         for s in shots:
             if s.get("template") == "BarChart":
@@ -3141,11 +3142,21 @@ def _main_inner(v: Violations) -> int:
         check_s6_gate(v, s, pool)
         _n_claim_bound += check_claim_bindings(
             v, s, _claims_ledger)
-    if _claims_ledger is None and _n_claim_bound:
-        # The A-F4/F-31 discipline, applied to claim bindings:
-        # elements carry claim ids and the check that binds
-        # them to the ledger did not run — INCOMPLETE, never
-        # a pass.
+    if _claims_ledger is None and _n_claim_bound \
+            and _ep_num is not None:
+        # The A-F4/F-31 discipline, applied to claim bindings
+        # on EPISODE data: elements carry claim ids and the
+        # check that binds them to the ledger did not run —
+        # INCOMPLETE, never a pass. Scoped to shotlists that
+        # declare an episode identity (the BarChart-ban
+        # scoping): the edge grid's and the lab's fixture
+        # shotlists carry claim ids as GRAMMAR data for the
+        # template envelope, with no episode ledger in
+        # existence to bind against — the first landing's
+        # unscoped INCOMPLETE failed every AnimatedLineChart
+        # grid case in CI (post-mortem in the fix commit).
+        # Whenever a ledger IS supplied, the binding itself
+        # runs on every shotlist, episode or not.
         v.add_incomplete(
             f"claims-value binding (root-fix batch 2, item 1) "
             f"did not run: {_n_claim_bound} element(s) carry "
