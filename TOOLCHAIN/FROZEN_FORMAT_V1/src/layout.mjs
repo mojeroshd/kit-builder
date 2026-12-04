@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2', 'TimeBreakdown2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2', 'TimeBreakdown2', 'WaterfallChart2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart', TimeBreakdown2: 'TimeBreakdown' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart', TimeBreakdown2: 'TimeBreakdown', WaterfallChart2: 'WaterfallChart' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -522,6 +522,7 @@ export const MECH = {
   MIN_PAINT_PX_540: 3, // A5 — a segment painting narrower than this at 540p is refused (layout owns the floor)
   DISTINGUISH_MIN_PX: 4, // A11 — rendered extent difference (at 1080p scale) that lets an encoding carry a <10% comparison
   PLATE_MIN_OCCUPANCY: 0.6, // A13 — successor-scoped plate economy (Stage 2 consumes it)
+  WATERFALL_COL_MAX_PX: 260, // S4 — WaterfallChart2 column-width cap at 1080p scale (Stage 2)
 };
 
 const MECH_BINDING_FIELDS = ['cue', 'anchor', 'anchor_onset_s', 'reveal'];
@@ -596,7 +597,8 @@ function mechCandidates(shot, chartKind, plot, geometry) {
         value: null, axis: null,
       }));
       break;
-    case 'WaterfallChart': {
+    case 'WaterfallChart':
+    case 'WaterfallChart2': {
       const cols = [c.start, ...(c.steps ?? []), ...(c.total ? [c.total] : [])];
       cols.forEach((el, i) => push(el, i === 0 ? 'start' : (c.total && i === cols.length - 1 ? 'total' : 'step'), i, {
         box: geometry.rects[i] ?? null, value: el.value, axis: null,
@@ -1156,7 +1158,8 @@ export function chartRegistration(shot, chartEl) {
       for (const n of g.notes) add('chart-callout', 'chart-note', regBox(n), 'exact');
       break;
     }
-    case 'WaterfallChart': {
+    case 'WaterfallChart':
+    case 'WaterfallChart2': {
       for (const r of g.rects) add('chart-bar', 'bar', regBox(r), 'exact');
       for (const c of g.connectors) add('chart-connector', 'connector', regExtent([[c.x0, c.y0], [c.x1, c.y1]], pad), 'padded-extent');
       const x0 = Math.min(...g.rects.map((r) => r.x));
@@ -2562,6 +2565,103 @@ function buildWaterfall(shot, ctx, plot, L) {
   // carries a direct value label, so the gate is the refusal
   // net for any future label-less form.
   assertDistinguishable(shot, 'WaterfallChart column', cols.map((col, i) => ({
+    label: col.label, value: col.to - col.from, extentPx: rects[i].h, hasLabel: true,
+  })), s);
+  return { rects, connectors, labels, zeroY: round2(y(0)) };
+}
+
+function buildWaterfall2(shot, ctx, plot, L) {
+  // WaterfallChart2 (fix-design v2 §3): buildWaterfall's
+  // geometry and bridge invariant verbatim plus the S4
+  // column discipline below; connectors carry the index
+  // of the column they lead into (the painter ties each
+  // bridge to its own column's growth).
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const start = c.start ?? {};
+  reqStr(shot, start.label, L.label_max_chars, 'waterfall start label');
+  reqStr(shot, start.valueText, L.value_max_chars, 'waterfall start valueText');
+  reqNum(shot, start.value, 'waterfall start value');
+  assertValueText(shot, start.value, start.valueText, 'waterfall start');
+  const steps = c.steps;
+  if (!Array.isArray(steps) || steps.length < 1 || steps.length > L.max_steps) {
+    throw new LimitError(`${shot.shot_id}: WaterfallChart2 needs 1..${L.max_steps} steps`);
+  }
+  for (const [i, st] of steps.entries()) {
+    reqStr(shot, st.label, L.label_max_chars, `waterfall step ${i} label`);
+    reqStr(shot, st.valueText, L.value_max_chars, `waterfall step ${i} valueText`);
+    reqNum(shot, st.value, `waterfall step ${i} value`);
+    assertValueText(shot, st.value, st.valueText, `waterfall step ${i}`);
+  }
+  let end = start.value + steps.reduce((a, st) => a + st.value, 0);
+  let total = null;
+  if (c.total) {
+    reqStr(shot, c.total.label, L.label_max_chars, 'waterfall total label');
+    reqStr(shot, c.total.valueText, L.value_max_chars, 'waterfall total valueText');
+    reqNum(shot, c.total.value, 'waterfall total value');
+    assertValueText(shot, c.total.value, c.total.valueText, 'waterfall total');
+    // BRIDGE INVARIANT: start + steps must land exactly on the
+    // declared total — a bridge that does not close is a false chart.
+    const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(c.total.value));
+    if (Math.abs(end - c.total.value) > tol) {
+      throw new LimitError(`${shot.shot_id}: WaterfallChart2 bridge does not close — start + steps = ${end}, total says ${c.total.value}`);
+    }
+    total = c.total;
+    end = c.total.value;
+  }
+  const cols = [
+    { label: start.label, valueText: start.valueText, from: 0, to: start.value, color: CH.gold },
+    ...steps.map((st, i) => {
+      const from = start.value + steps.slice(0, i).reduce((a, x) => a + x.value, 0);
+      return { label: st.label, valueText: st.valueText, from, to: from + st.value, color: st.value >= 0 ? CH.teal : CH.rust };
+    }),
+    ...(total ? [{ label: total.label, valueText: total.valueText, from: 0, to: total.value, color: CH.gold }] : []),
+  ];
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const baseBottom = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 12 * s;
+  let lo = 0;
+  let hi = 0;
+  for (const col of cols) { lo = Math.min(lo, col.from, col.to); hi = Math.max(hi, col.from, col.to); }
+  const span = (hi - lo) || 1;
+  lo -= span * 0.06;
+  hi += span * 0.06;
+  const y = (v) => baseBottom - ((v - lo) / (hi - lo)) * (baseBottom - topY);
+  const gap = 16 * s;
+  // S4 (fix-design v2): a few-column bridge on a wide plot
+  // painted slabs (LAB_09). The successor caps the column
+  // width and centres the capped group in the plot; the
+  // uncapped case is the original's arithmetic exactly.
+  const uncappedW = (plot.w - gap * (cols.length + 1)) / cols.length;
+  const colW = Math.min(uncappedW, MECH.WATERFALL_COL_MAX_PX * s);
+  if (colW < 30 * s) throw new LimitError(`${shot.shot_id}: WaterfallChart2 columns too narrow`);
+  const usedW = cols.length * colW + gap * (cols.length + 1);
+  const xBase = colW < uncappedW ? plot.x + (plot.w - usedW) / 2 : plot.x;
+  const rects = [];
+  const connectors = [];
+  const labels = [];
+  for (const [i, col] of cols.entries()) {
+    const x = xBase + gap + i * (colW + gap);
+    const yTop = y(Math.max(col.from, col.to));
+    const yBot = y(Math.min(col.from, col.to));
+    rects.push({ x: round2(x), y: round2(yTop), w: round2(colW), h: round2(Math.max(2 * s, yBot - yTop)), color: col.color });
+    if (i > 0) {
+      connectors.push({ x0: round2(x - gap), y0: round2(y(cols[i - 1].to)), x1: round2(x), y1: round2(y(cols[i - 1].to)), col: i });
+    }
+    const vw = measureText(col.valueText, 'garamond700', valueSize);
+    if (vw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} valueText does not fit its slot`);
+    labels.push(chartLabel(col.valueText, x + colW / 2 - vw / 2, yTop - valueH - 4 * s, vw, 'garamond700', valueSize, CH.ink, 'left', 'value-label'));
+    const lw = measureText(col.label, 'garamond400', labelSize);
+    if (lw > colW + gap) throw new LimitError(`${shot.shot_id}: waterfall column ${i} label does not fit its slot`);
+    labels.push(chartLabel(col.label, x + colW / 2 - lw / 2, baseBottom + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+  }
+  // A11 (fix-design v2): near-equal columns — every column
+  // carries a direct value label, so the gate is the refusal
+  // net for any future label-less form.
+  assertDistinguishable(shot, 'WaterfallChart2 column', cols.map((col, i) => ({
     label: col.label, value: col.to - col.from, extentPx: rects[i].h, hasLabel: true,
   })), s);
   return { rects, connectors, labels, zeroY: round2(y(0)) };
@@ -4946,6 +5046,23 @@ export function layoutShot(shot, env) {
     case 'WaterfallChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'WaterfallChart', plot, win, buildWaterfall(shot, ctx, plot, L));
+      break;
+    }
+    case 'WaterfallChart2': {
+      // A13 plate fit (successor-scoped): extent = columns +
+      // labels + connectors; marks = the column count.
+      const c = shot.props.chart;
+      const marks = 1 + (c.steps ?? []).length + (c.total ? 1 : 0);
+      const { plot, win, geometry } = buildFittedChart(shot, ctx, elements, credit, allFrames,
+        { chartProp: 'chart' }, buildWaterfall2,
+        (g) => unionExtent([
+          ...g.rects, ...g.labels,
+          ...g.connectors.map((cn) => ({
+            x: Math.min(cn.x0, cn.x1), y: cn.y0 - 1,
+            w: Math.abs(cn.x1 - cn.x0), h: 2,
+          })),
+        ]), marks, 'WaterfallChart2');
+      pushChart(shot, ctx, elements, 'WaterfallChart2', plot, win, geometry);
       break;
     }
     case 'SlopeChart': {

@@ -1109,6 +1109,26 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'WaterfallChart2': {
+      // WaterfallChart2 (fix-design v2 S4): each connector's
+      // opacity is its OWN column's growth progress — a
+      // bridge never stands complete in front of a column
+      // that has not grown (the original faded every bridge
+      // in on the global window).
+      svg = (
+        <g>
+          <line x1={el.bbox.x} y1={g.zeroY} x2={el.bbox.x + el.bbox.w} y2={g.zeroY} stroke="rgba(184,176,160,0.4)" strokeWidth={2} />
+          {g.connectors.map((c: any, i: number) => (
+            <line key={i} x1={c.x0} y1={c.y0} x2={c.x1} y2={c.y1} stroke="rgba(184,176,160,0.55)" strokeWidth={1.6} strokeDasharray="5 5" opacity={springProgress(stag(c.col ?? i + 1, 0.05))} />
+          ))}
+          {g.rects.map((r: any, i: number) => {
+            const p = springProgress(stag(i, 0.05));
+            return <rect key={i} x={r.x} y={g.zeroY + (r.y - g.zeroY) * p} width={r.w} height={r.h * p} fill={r.color} />;
+          })}
+        </g>
+      );
+      break;
+    }
     case 'SlopeChart': {
       svg = (
         <g>
@@ -1407,6 +1427,7 @@ export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AnimatedLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const WaterfallChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1421,7 +1442,7 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, SlopeChart2, AreaCompare,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
 };
 
