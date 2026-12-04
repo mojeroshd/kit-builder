@@ -246,7 +246,7 @@ class _StubFaces:
         self.orig = sp.fo.enumerate_backing
         by_file = self.by_file
 
-        def fake(path):
+        def fake(path, max_magnification=1.0):
             return {"faces": [dict(f) for f in
                               by_file.get(Path(path).name,
                                           [])]}
@@ -631,6 +631,263 @@ expect("E5: the layer converts a malformed catalogue "
        "to INCOMPLETE (no crash)",
        layer["status"] == "INCOMPLETE",
        f"{layer.get('state')}")
+
+# ============================================================
+# SUPPLEMENT 2 (fifth red-team report, 2026-12-04 — the
+# deepest round; every verdict executed at 22dd2ba). S1
+# (seal-level bypass of the present-only bindings) is
+# pinned on the seal side by RootFixEraBindings in
+# scripts/test_episode_state.py. The cases below are this
+# report's, verbatim where it gave inputs.
+# ============================================================
+
+# --- S2: prong (a) must see through the year a card
+# title drops ("Jekyll Island, 1910" -> "JEKYLL ISLAND")
+# and through the short-title alias a topic is known by.
+for planted in ("JEKYLL ISLAND", "EXECUTIVE ORDER 6102",
+                "THE 1907 PANIC"):
+    layer, _p = _endcard_layer(
+        [_card_shot("EndCard", {"title": planted})], CAT_NOW)
+    expect(f"S2: {planted!r} FAILs prong (a) against the "
+           f"real catalogue",
+           layer["status"] == "FAIL"
+           and "ALREADY_PUBLISHED" in
+           layer["cards"][0]["violations"],
+           f"{layer['cards']}")
+# S2/E15: the Bank Holiday published (E15) while the
+# queue head still holds it — the card that was correct
+# yesterday must FAIL today (year-strip closes it).
+CAT_E15 = copy.deepcopy(CAT_NOW)
+CAT_E15["published"].append(
+    {"n": 14, "topic": "The Bank Holiday, 1933",
+     "aliases": []})
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "THE BANK HOLIDAY"})],
+    CAT_E15)
+expect("S2: once the Bank Holiday is published, its own "
+       "NEXT card FAILs prong (a) (year stripped)",
+       layer["status"] == "FAIL"
+       and layer["cards"][0]["violations"]
+       == ["ALREADY_PUBLISHED"],
+       f"{layer['cards']}")
+
+# --- S3: a STATIC camera (scaleFrom == scaleTo) whose
+# single framing crops is judged on that framing — the
+# report's case is E14_01's asset at 1.4 == 1.4, focal
+# y 0.48: end fill 1.29, the neck framing, PASS before.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    man = copy.deepcopy(_shots(E14_MANIFEST, {"E14_01"}))
+    el = next(e for e in man["shots"][0]["elements"]
+              if e["kind"] == "photo")
+    el["focal"] = {"x": 0.42, "y": 0.48}
+    el["camera"] = {"scaleFrom": 1.4, "scaleTo": 1.4,
+                    "txFrom": 0, "txTo": 0}
+    with _StubFaces({"photo-cleveland.jpg": [CLEVELAND]}):
+        layer = _zoom(_shots(E14_SHOTLIST, {"E14_01"}), man,
+                      td)
+    rec = _rec(layer, "E14_01")
+    expect("S3 adapter: a static 1.4 camera on E14_01's "
+           "asset is judged and FAILs (not OUT_OF_SCOPE)",
+           rec["state"] == "FAIL"
+           and layer["status"] == "FAIL",
+           f"state={rec['state']}")
+
+# --- S4: START_HIDES_BODY's ANY-side reading — the
+# report's verbatim input (start fill 1.0329) PASSED
+# before the repair; the Z4 start-fill cap is the fix
+# (a framing that opens on a face fill is refused
+# outright, whatever the window shows).
+out = zf.assess_shot(2000, 3000,
+                     [{"x": 650, "y": 500, "w": 650,
+                       "h": 830, "landmarks": None}],
+                     {"x": 0.5, "y": 0.1238},
+                     {"scaleFrom": 1.4, "scaleTo": 1.0,
+                      "txFrom": 0, "txTo": 0},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("S4: the report's start-fill 1.0329 input FAILs "
+       "START_FACE_FILL",
+       out["state"] == "FAIL"
+       and "START_FACE_FILL" in a["violations"]
+       and abs(a["start_h_frac"] - 1.0329) < 0.001,
+       f"start_h={a.get('start_h_frac')}")
+
+# --- S5: the zoom layer must enumerate with the chain's
+# magnification (the face layer passes chain.max_scale();
+# the zoom layer passed nothing, so a face only the
+# on-screen-tiles pass can find was missed -> NO_FACE ->
+# PASS before the repair).
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "mag.jpg", 2400, 1200)
+    sl = {"shots": [{"shot_id": "S5", "duration_s": 6,
+                     "asset": {"file": "mag.jpg"}}]}
+    man = {"shots": [{"shot_id": "S5", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.0, "scaleTo": 1.8,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    mag_face = {"x": 800, "y": 100, "w": 300, "h": 300,
+                "landmarks": None}
+    orig_enum = sp.fo.enumerate_backing
+
+    def mag_enum(path, max_magnification=1.0):
+        if max_magnification > 1.5:
+            return {"faces": [dict(mag_face)]}
+        return {"faces": []}
+
+    sp.fo.enumerate_backing = mag_enum
+    try:
+        layer = _zoom(sl, man, td)
+    finally:
+        sp.fo.enumerate_backing = orig_enum
+    expect("S5 adapter: a magnification-only face is "
+           "found and judged (FAIL EYE_TARGET)",
+           layer["status"] == "FAIL"
+           and _rec(layer, "S5")["state"] == "FAIL",
+           f"status={layer['status']}")
+
+# --- S6: DocPage carriers are in scope when a portrait
+# on the page engages; depiction / false_face faces are
+# recorded, never judged as the subject.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "page.jpg", 1200, 1600)
+    sl = {"shots": [{"shot_id": "S6D", "duration_s": 6,
+                     "asset": {"file": "page.jpg"}}]}
+    doc_el = {"kind": "doc",
+              "bbox": {"x": 480, "y": 90, "w": 960,
+                       "h": 900},
+              "cam": {"from": {"z": 1, "cx": 960,
+                               "cy": 540},
+                      "to": {"z": 2, "cx": 960, "cy": 540},
+                      "land_s": 6.0}}
+    man = {"shots": [{"shot_id": "S6D",
+                      "elements": [doc_el]}]}
+    portrait = {"x": 500, "y": 600, "w": 200, "h": 260,
+                "landmarks": None}
+    with _StubFaces({"page.jpg": [portrait]}):
+        layer = _zoom(sl, man, td)
+    recs = [s for s in layer["shots"]
+            if s["shot_id"] == "S6D"]
+    expect("S6 adapter: an engaged portrait on a DocPage "
+           "is judged (FAIL EYE_TARGET)",
+           bool(recs) and recs[0]["state"] == "FAIL"
+           and any(v["rule"] == "EYE_TARGET"
+                   for v in layer["violations"]),
+           f"{recs}")
+    tiny_portrait = {"x": 100, "y": 100, "w": 40, "h": 50,
+                     "landmarks": None}
+    with _StubFaces({"page.jpg": [tiny_portrait]}):
+        layer = _zoom(sl, man, td)
+    recs = [s for s in layer["shots"]
+            if s["shot_id"] == "S6D"]
+    expect("S6 adapter: a portrait that never engages "
+           "leaves the DocPage OUT_OF_SCOPE",
+           bool(recs)
+           and recs[0]["state"] == "OUT_OF_SCOPE",
+           f"{recs}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "paper.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "S6X", "duration_s": 6,
+                     "asset": {"file": "paper.jpg"}}]}
+    man = {"shots": [{"shot_id": "S6X", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    subject = {"x": 100, "y": 600, "w": 200, "h": 180,
+               "landmarks": None}
+    printed = {"x": 520, "y": 900, "w": 110, "h": 150,
+               "landmarks": None}
+    for kind in ("depiction", "false_face"):
+        rows = [{"shot_id": "S6X", "kind": kind,
+                 "face": [520, 900, 110, 150],
+                 "note": "a face printed in the scene"}]
+        with _StubFaces({"paper.jpg": [subject, printed]}):
+            layer = _zoom(sl, man, td, rows)
+        rec = _rec(layer, "S6X")
+        excluded = [f for f in rec["faces"]
+                    if f.get("excluded") == kind]
+        expect(f"S6 adapter: a {kind} face is recorded, "
+               f"not judged — the subject's PASS stands",
+               layer["status"] == "PASS"
+               and rec["state"] == "PASS"
+               and len(excluded) == 1,
+               f"status={layer['status']} faces={rec['faces']}")
+
+# --- S7: EYE_TARGET judges Y only — within the
+# validator's legal tx bounds (txTo = 10, the maximum) a
+# face can still be panned fully off-screen horizontally.
+# The end state must keep the judged face substantially
+# inside the frame horizontally (EYE_TARGET_X).
+out = zf.assess_shot(2400, 1200,
+                     [{"x": 2100, "y": 450, "w": 200,
+                       "h": 300, "landmarks": None}],
+                     {"x": 0.5, "y": 0.5},
+                     {"scaleFrom": 1.0, "scaleTo": 1.8,
+                      "txFrom": 0, "txTo": 10},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("S7: a legal-bounds pan off-screen FAILs "
+       "EYE_TARGET_X (and only that prong)",
+       out["state"] == "FAIL"
+       and a["violations"] == ["EYE_TARGET_X"],
+       f"violations={a['violations']}")
+
+# --- S8: a punctuation-dirty RAW title must not launder
+# through normalise into a queue match.
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "!!! THE BANK "
+                                     "HOLIDAY ???"})],
+    CAT_NOW)
+expect("S8: '!!! THE BANK HOLIDAY ???' is INCOMPLETE "
+       "(raw title not clean), never a match",
+       layer["status"] == "INCOMPLETE",
+       f"{layer['cards']}")
+
+# --- S9: malformed shapes are refused, never crashes --
+try:
+    ec.load_catalogue(_endcard_layer(
+        [], raw=b'{"published": ["Panic of 1907"], '
+                 b'"queue": [{"topic": "X", '
+                 b'"card_title": "X"}]}')[1])
+    expect("S9: a string published entry is a "
+           "CatalogueError", False)
+except ec.CatalogueError:
+    expect("S9: a string published entry is a "
+           "CatalogueError", True)
+layer, _p = _endcard_layer(
+    [{"shot_id": "S9", "template": "EndCard",
+      "props": {"card": "THE PANIC OF 1907"}}], CAT_NOW)
+expect("S9: a card carried as a bare string is no card "
+       "(NO_CARD, no crash)",
+       layer["state"] == "NO_CARD",
+       f"{layer.get('state')}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "bad-cam.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "S9Z", "duration_s": 6,
+                     "asset": {"file": "bad-cam.jpg"}}]}
+    some_face = {"x": 100, "y": 100, "w": 200, "h": 200,
+                 "landmarks": None}
+    for cam, label in (
+            ({"scaleFrom": 0, "scaleTo": 1.0,
+              "txFrom": 0, "txTo": 0}, "scaleFrom 0"),
+            ({"scaleFrom": 1.04}, "missing camera keys")):
+        man = {"shots": [{"shot_id": "S9Z", "elements": [
+            {"kind": "photo",
+             "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+             "camera": cam,
+             "focal": {"x": 0.5, "y": 0.5}}]}]}
+        with _StubFaces({"bad-cam.jpg": [some_face]}):
+            layer = _zoom(sl, man, td)
+        expect(f"S9 adapter: a degenerate camera "
+               f"({label}) is INCOMPLETE, never a crash",
+               layer["status"] == "INCOMPLETE"
+               and _rec(layer, "S9Z")["state"]
+               == "INCOMPLETE",
+               f"status={layer['status']}")
 
 print()
 if FAILURES:
