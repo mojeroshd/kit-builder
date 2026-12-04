@@ -3338,6 +3338,19 @@ class VoiceRelocation(EpisodeStateFixture):
         self.assertTrue(any('tts_journal' in x and 'escapes' in x
                             for x in errs), errs)
 
+    def test_duplicate_field_binding_gets_no_exception(self):
+        # H1 (migration step 4): the row's bindings list is
+        # a binding list — a row naming the same field twice
+        # is malformed and confers no exception, even when
+        # the duplicate is byte-identical (pre-fix the first
+        # matching entry won and the exception stood).
+        row = self.relocation_row()
+        row['bindings'].append(dict(row['bindings'][0]))
+        self.write_register([self.bf_row(), row])
+        errs = self.errors(self.entry())
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
 
 class D6StalenessWaiver(unittest.TestCase):
     """W7 (v2.12 chart re-landing; شورا ruling 2026-12-03,
@@ -3608,6 +3621,108 @@ class D6StalenessWaiver(unittest.TestCase):
         kept, note = self.waive_blocked(self.blocked_pairs())
         self.assertEqual(kept, self.blocked_pairs())
         self.assertIsNone(note)
+
+
+class BindingListHardening(D6StalenessWaiver):
+    """Migration step 4 (architecture-audit synthesis §2
+    and §10 step 4; شورا decision 2026-12-03): hardenings
+    H1/H2 as PERMANENT regression tests, generalised
+    beyond the D6 waiver surface to every binding list
+    episode_state.py maintains. H1: a binding list rejects
+    duplicate path entries — the list is never collapsed
+    through a set/dict that silently keeps one of two
+    contradictory entries. H2: waiver validation and the
+    trust loop resolve every bound tool through ONE
+    canonical resolver (tools-dir-first); a resolved path
+    that differs from the registered path BLOCKS. Both
+    constructions are the Codex attack-check's, reproduced
+    against the pre-fix code (the constructions WAIVED
+    there): runtime/lab-fix-2026-12/d6-codex-answer.md."""
+
+    # -- H1: the duplicate-path construction ----------------
+    def test_duplicate_file_entry_with_wrong_hash_is_inert(self):
+        # Codex construction 1: prepend a duplicate of a
+        # bound file carrying after_sha256 = '0'*64, leaving
+        # the correct entry later. Pre-fix, the binding
+        # validator's set and the surface check's dict each
+        # kept only the correct entry and the row waived.
+        row = self.row()
+        dup = dict(row['d6_staleness']['files'][0])
+        dup['after_sha256'] = '0' * 64
+        row['d6_staleness']['files'] = \
+            [dup] + row['d6_staleness']['files']
+        self.assertIsNone(E._d6_staleness_binding(row))
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, self.blocked_pairs())
+        self.assertIsNone(note)
+
+    def test_duplicate_file_entry_identical_is_inert(self):
+        # Even a byte-identical duplicate is rejected: the
+        # binding list names each bound path exactly once.
+        row = self.row()
+        row['d6_staleness']['files'].append(
+            dict(row['d6_staleness']['files'][0]))
+        self.assertIsNone(E._d6_staleness_binding(row))
+
+    def test_duplicate_record_entry_is_inert(self):
+        row = self.row()
+        row['d6_staleness']['records'].append(
+            dict(row['d6_staleness']['records'][0]))
+        self.assertIsNone(E._d6_staleness_binding(row))
+        self.write_register([row])
+        self.assertIsNone(self.waive())
+
+    def test_duplicate_register_id_fails_closed(self):
+        # The register's own binding list (rows by id) has
+        # always rejected duplicates structurally; pin it —
+        # a duplicated id is an error and waives nothing.
+        self.write_register([self.row(), self.row()])
+        _by_id, errors = E._load_register()
+        self.assertTrue(any('duplicated' in e for e in errors),
+                        errors)
+        self.assertIsNone(self.waive())
+
+    # -- H2: the shadow-file construction -------------------
+    def test_tools_shadow_of_bound_src_tool_no_waive(self):
+        # Codex construction 2: plant tools/layout.mjs. The
+        # trust loop resolves tools-dir-first and hashes the
+        # shadow; pre-fix the surface check hashed the
+        # registered src/layout.mjs and skipped the name in
+        # its every-other-tool loop, so the shadow escaped
+        # and the row waived. Post-fix the surface check
+        # resolves the bound name canonically and requires
+        # the resolved path to BE the registered path.
+        shadow = (self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1'
+                  / 'tools' / 'layout.mjs')
+        shadow.write_bytes(b'layout.mjs shadow')
+        self.assertIsNone(self.waive())
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, self.blocked_pairs())
+        self.assertIsNone(note)
+
+    def test_canonical_resolver_prefers_tools_dir(self):
+        tools = self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
+        src = self.root / 'TOOLCHAIN/FROZEN_FORMAT_V1/src'
+        # The fixture tree: validate_shotlist.py only in
+        # tools/, layout.mjs only in src/.
+        self.assertEqual(
+            E._resolve_receipt_tool(tools, src,
+                                    'validate_shotlist.py'),
+            tools / 'validate_shotlist.py')
+        self.assertEqual(
+            E._resolve_receipt_tool(tools, src, 'layout.mjs'),
+            src / 'layout.mjs')
+        # A planted shadow wins the resolution — for EVERY
+        # consumer, which is exactly why the surface check
+        # can require resolved == registered.
+        (tools / 'layout.mjs').write_bytes(b'shadow')
+        self.assertEqual(
+            E._resolve_receipt_tool(tools, src, 'layout.mjs'),
+            tools / 'layout.mjs')
+        self.assertIsNone(E._resolve_receipt_tool(
+            tools, src, 'no_such_tool.py'))
 
 
 class RepairLogBinding(EpisodeStateFixture):

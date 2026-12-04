@@ -1958,6 +1958,28 @@ def _frozen_src_dir():
             / 'FROZEN_FORMAT_V1' / 'src')
 
 
+def _resolve_receipt_tool(tools_dir, src_dir, name):
+    """THE canonical receipt-tool resolution (migration
+    step 4, hardening H2): a receipt-bound tool name
+    resolves tools-dir-first, falling back to the src dir —
+    the rule the D6 trust loop has always applied. Every
+    consumer that hashes or compares a receipt-bound tool
+    (the trust loop, the staleness surface check, any
+    future binding check) resolves through THIS function,
+    so two checks can never disagree about which file a
+    name means. A planted tools/<name> shadow is therefore
+    the file EVERY check sees — it can never hide behind a
+    src/ path another check preferred. Returns the resolved
+    Path, or None when the name exists in neither dir."""
+    p = tools_dir / name
+    if p.is_file():
+        return p
+    p = src_dir / name
+    if p.is_file():
+        return p
+    return None
+
+
 _SEAL_KEY = None
 
 
@@ -3025,9 +3047,8 @@ def _d6_trust_errors(entry, base, preflight,
         recorded_tools = receipt.get('tools') \
             if isinstance(receipt.get('tools'), dict) else {}
         for name in D6_GATE_MANIFEST['receipt_tools']:
-            p = (tools_dir / name) if (tools_dir / name).is_file() \
-                else (src_dir / name)
-            now = _digest(p.read_bytes()) if p.is_file() else None
+            p = _resolve_receipt_tool(tools_dir, src_dir, name)
+            now = _digest(p.read_bytes()) if p is not None else None
             if recorded_tools.get(name) != now:
                 blocked.append(('stale_tool', P + ' is BLOCKED: '
                                 'gate code changed since the '
@@ -3555,7 +3576,15 @@ def _d6_staleness_binding(row):
     commits, ALL FOUR bound files with before/after SHA-256,
     and the evidence bundle's path + content digest. A row
     whose files list binds only a subset of the four (or any
-    other path) does not carry the full set and is inert."""
+    other path) does not carry the full set and is inert.
+    A DUPLICATED entry in either binding list — the same
+    file path twice in ``files``, the same state record
+    twice in ``records`` — is likewise inert (migration
+    step 4, hardening H1): the lists are never collapsed
+    through a set or dict that could silently keep one of
+    two contradictory entries (the Codex construction: a
+    prepended duplicate carrying a wrong hash waived
+    because the set/dict kept only the correct one)."""
     if not isinstance(row, dict):
         return None
     b = row.get('d6_staleness')
@@ -3564,6 +3593,7 @@ def _d6_staleness_binding(row):
     records = b.get('records')
     if not isinstance(records, list) or not records:
         return None
+    seen_records = set()
     for item in records:
         if not isinstance(item, dict):
             return None
@@ -3578,6 +3608,9 @@ def _d6_staleness_binding(row):
         if not _HEX64.match(str(item.get('preflight_sha256')
                                 or '')):
             return None
+        if item['state_record'] in seen_records:
+            return None
+        seen_records.add(item['state_record'])
     commits = b.get('causing_commits')
     if not isinstance(commits, list) or not commits:
         return None
@@ -3595,6 +3628,8 @@ def _d6_staleness_binding(row):
         if not _HEX64.match(str(f.get('before_sha256') or '')) \
                 or not _HEX64.match(str(f.get('after_sha256')
                                        or '')):
+            return None
+        if f['path'] in paths:
             return None
         paths.add(f['path'])
     if paths != D6_STALENESS_FILE_PATHS:
@@ -3617,7 +3652,17 @@ def _d6_staleness_surface_ok(binding, receipt, root):
     this waiver does not reach it. A record whose staleness
     extends beyond the bound set is NOT waived, and neither
     is a record whose bound files are not all stale in
-    exactly the bound way."""
+    exactly the bound way. The binding's file list is
+    duplicate-free by construction (the binding validator
+    rejects duplicates, hardening H1), so the dict below
+    collapses nothing. Every bound TOOL is additionally
+    resolved through the ONE canonical resolver the trust
+    loop uses (hardening H2, migration step 4): the file
+    the resolver selects for the bound name must BE the
+    registered bound path — a planted tools/<name> shadow
+    (which the trust loop, resolving tools-dir-first, would
+    hash instead of the src/ file) makes the surface check
+    fail, never waives."""
     files = {f['path']: f for f in binding['files']}
     recorded_tools = receipt.get('tools') \
         if isinstance(receipt.get('tools'), dict) else {}
@@ -3626,8 +3671,15 @@ def _d6_staleness_surface_ok(binding, receipt, root):
         p = root / rel
         return _digest(p.read_bytes()) if p.is_file() else None
 
+    tools_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+    src_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'src'
     for path, name in D6_STALENESS_TOOL_NAMES.items():
         bound = files[path]
+        resolved = _resolve_receipt_tool(tools_dir, src_dir,
+                                         name)
+        if resolved is None \
+                or resolved.relative_to(root).as_posix() != path:
+            return False
         if recorded_tools.get(name) != bound['before_sha256']:
             return False
         if _now(path) != bound['after_sha256']:
@@ -3637,15 +3689,12 @@ def _d6_staleness_surface_ok(binding, receipt, root):
         return False
     if _now(D6_STALENESS_CONFIG_PATH) != conf_b['after_sha256']:
         return False
-    tools_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
-    src_dir = root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'src'
     bound_names = set(D6_STALENESS_TOOL_NAMES.values())
     for name in D6_GATE_MANIFEST['receipt_tools']:
         if name in bound_names:
             continue
-        p = (tools_dir / name) if (tools_dir / name).is_file() \
-            else (src_dir / name)
-        now = _digest(p.read_bytes()) if p.is_file() else None
+        p = _resolve_receipt_tool(tools_dir, src_dir, name)
+        now = _digest(p.read_bytes()) if p is not None else None
         if recorded_tools.get(name) != now:
             return False
     if 'deliverable_spec.py' in recorded_tools:
@@ -5520,6 +5569,16 @@ def _relocation_binding(record, entry, base, record_path,
             continue
         bindings = row.get('bindings')
         if not isinstance(bindings, list):
+            continue
+        named = [item.get('field') for item in bindings
+                 if isinstance(item, dict)
+                 and isinstance(item.get('field'), str)]
+        if len(set(named)) != len(named):
+            # H1 (migration step 4): one field, one binding —
+            # a row naming the same field twice is malformed
+            # and confers no exception; the list is never
+            # collapsed first-match-wins over contradictory
+            # entries.
             continue
         for item in bindings:
             if not isinstance(item, dict) \
