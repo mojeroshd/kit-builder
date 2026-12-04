@@ -74,10 +74,24 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const CALM_CAM = { scaleFrom: 1.04, scaleTo: 1.10, txFrom: -1.2, txTo: 1.2 };
 
 const cases = [];
+// Successors (fix-design v2, lib-2.12) accept their
+// original's props verbatim — that is the successor
+// contract — so a successor's grid base is its original's
+// golden shot with the template renamed. The goldens
+// themselves stay the protected originals-only registry.
+const SUCCESSOR_BASE = {
+  MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart',
+  TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut',
+  UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart',
+  TimeBreakdown2: 'TimeBreakdown',
+  WaterfallChart2: 'WaterfallChart',
+};
 function add(template, suffix, dimension, mutate, aspect = 1.6, expect = 'pass', dur = 6.0) {
-  const base = baseByTemplate.get(template);
+  const base = baseByTemplate.get(template)
+    ?? baseByTemplate.get(SUCCESSOR_BASE[template]);
   if (!base) throw new Error(`no golden base for ${template}`);
   const shot = clone(base);
+  shot.template = template;
   delete shot.start; delete shot.end; delete shot.narration;
   delete shot.asset_id;
   const caseId = `EG-${template}-${suffix}`;
@@ -188,6 +202,38 @@ add('UnitGrid', 'highlight-max', 'highlighted at total - 1', (p) => { p.chart.hi
 add('TimelineChart', 'base', 'golden base, unmutated', () => {});
 add('TimelineChart', 'events-max', 'events at max_events inside the axis', (p) => { p.chart.events = [['1837-01', '1837-04', 'EVENT ONE'], ['1837-05', '1837-09', 'EVENT TWO'], ['1837-10', '1838-03', 'EVENT THREE'], ['1838-04', '1838-09', 'EVENT FOUR'], ['1838-10', '1839-03', 'EVENT FIVE'], ['1839-04', '1839-10', 'EVENT SIX']].map(([from, to, label]) => ({ from, to, label })); });
 add('TimelineChart', 'milestones-max', 'milestones at max_milestones inside the axis', (p) => { p.chart.milestones = [['1837-03', 'ACT PASSES'], ['1838-01', 'FIRST FAILURE'], ['1838-09', 'SECOND FAILURE'], ['1839-06', 'THE INQUIRY']].map(([at, label]) => ({ at, label })); });
+
+// --- successors (lib-2.12): the original's envelope cases
+// run against the successor builder on the original's golden
+// base — the props dialect is shared by design, so every
+// edge the original is held to is an edge the successor is
+// held to. (Coverage was missing at the Stage-2 landings;
+// CI's edge-grid job caught it, 2026-12-03.)
+add('MoneyFlow2', 'base', 'golden base, unmutated', () => {});
+add('MoneyFlow2', 'sources-min', 'sources at min_sources', (p) => { p.flow.sources = [{ label: 'LOCAL DEPOSITS', value: 500, valueText: '$500k' }, { label: 'BORROWED COIN', value: 276, valueText: '$276k' }]; });
+add('MoneyFlow2', 'sources-max', 'sources at max_sources', (p) => { p.flow.sources = [200, 180, 150, 120, 80, 46].map((v, i) => ({ label: `SOURCE ${i + 1}`, value: v, valueText: `$${v}k` })); });
+add('DualLineChart2', 'base', 'golden base, unmutated', () => {});
+add('DualLineChart2', 'points-min', 'both series at min_points', (p) => { for (const ser of p.chart.series) { ser.points = ser.points.slice(0, 2); ser.points[1].valueText = ser.points[1].valueText || `${ser.points[1].value}`; } });
+add('DualLineChart2', 'points-max', 'both series at max_points', (p) => { for (const [si, ser] of p.chart.series.entries()) ser.points = Array.from({ length: L('DualLineChart').max_points }, (_, i) => { const v = 90 + ((i * 37 + si * 11) % 60); return { label: `P${i + 1}`, value: v, valueText: `${v}` }; }); });
+add('DualLineChart2', 'crossing', 'the two series cross mid-chart and end close — callouts and end names must stay clear of each other', (p) => { p.chart.series[0].points = [{ label: '1958', value: 30, valueText: '30' }, { label: '1962', value: 55 }, { label: '1966', value: 80, valueText: '80' }, { label: '1971', value: 52, valueText: '52' }]; p.chart.series[1].points = [{ label: '1958', value: 78, valueText: '78' }, { label: '1962', value: 60 }, { label: '1966', value: 35, valueText: '35' }, { label: '1971', value: 50, valueText: '50' }]; });
+add('TimelineChart2', 'base', 'golden base, unmutated', () => {});
+add('TimelineChart2', 'events-max', 'events at max_events inside the axis', (p) => { p.chart.events = [['1837-01', '1837-04', 'EVENT ONE'], ['1837-05', '1837-09', 'EVENT TWO'], ['1837-10', '1838-03', 'EVENT THREE'], ['1838-04', '1838-09', 'EVENT FOUR'], ['1838-10', '1839-03', 'EVENT FIVE'], ['1839-04', '1839-10', 'EVENT SIX']].map(([from, to, label]) => ({ from, to, label })); });
+add('TimelineChart2', 'milestones-max', 'milestones at max_milestones inside the axis', (p) => { p.chart.milestones = [['1837-03', 'ACT PASSES'], ['1838-01', 'FIRST FAILURE'], ['1838-09', 'SECOND FAILURE'], ['1839-06', 'THE INQUIRY']].map(([at, label]) => ({ at, label })); });
+add('ShareDonut2', 'base', 'golden base, unmutated', () => {});
+add('ShareDonut2', 'segments-min', 'segments at min_segments', (p) => { p.chart.segments = [{ label: 'REAL COIN', value: 30, valueText: '30%' }, { label: 'PAPER', value: 70, valueText: '70%' }]; p.chart.highlight = 'PAPER'; });
+add('ShareDonut2', 'segments-max', 'segments at max_segments', (p) => { p.chart.segments = [40, 25, 15, 10, 6, 4].map((v, i) => ({ label: `PART ${i + 1}`, value: v, valueText: `${v}%` })); p.chart.highlight = 'PART 1'; });
+add('UnitGrid2', 'base', 'golden base, unmutated', () => {});
+add('UnitGrid2', 'highlight-min', 'highlighted at 1', (p) => { p.chart.highlighted = 1; p.chart.countText = '1 OF 100'; });
+add('UnitGrid2', 'highlight-max', 'highlighted at total - 1', (p) => { p.chart.highlighted = 99; p.chart.countText = '99 OF 100'; });
+add('SlopeChart2', 'base', 'golden base, unmutated', () => {});
+add('SlopeChart2', 'lines-min', 'lines at min_lines', (p) => { p.chart.lines = p.chart.lines.slice(0, 2); p.chart.highlight = 'MICHIGAN'; });
+add('SlopeChart2', 'lines-max', 'lines at max_lines, values spread so no labels collide', (p) => { p.chart.lines = [5, 23, 41, 59, 77, 95].map((b, i) => ({ label: `LINE ${i + 1}`, before: b, beforeText: `${b}`, after: 95 - b, afterText: `${95 - b}` })); p.chart.highlight = 'LINE 1'; });
+add('TimeBreakdown2', 'base', 'golden base, unmutated', () => {});
+add('TimeBreakdown2', 'segments-min', 'segments at min_segments, both sides summing to their totals', (p) => { p.chart.segments = [{ label: 'SPECIE', before: 60, beforeText: '60%', after: 30, afterText: '30%' }, { label: 'PAPER', before: 40, beforeText: '40%', after: 70, afterText: '70%' }]; });
+add('TimeBreakdown2', 'segments-max', 'segments at max_segments, both sides summing to their totals', (p) => { p.chart.segments = [[40, 10], [25, 20], [15, 30], [12, 25], [8, 15]].map(([b, a], i) => ({ label: `PART ${i + 1}`, before: b, beforeText: `${b}%`, after: a, afterText: `${a}%` })); });
+add('WaterfallChart2', 'base', 'golden base, unmutated', () => {});
+add('WaterfallChart2', 'steps-max', 'steps at max_steps, still closing on the total', (p) => { p.chart.start.label = 'SPECIE'; p.chart.steps = [{ label: 'LOANS', value: -38, valueText: '-$38k' }, { label: 'REDEEMED', value: -27, valueText: '-$27k' }, { label: 'DEPOSITS', value: 19, valueText: '+$19k' }, { label: 'BORROWED', value: 12, valueText: '+$12k' }, { label: 'FEES', value: -6, valueText: '-$6k' }, { label: 'REBATED', value: 6, valueText: '+$6k' }]; });
+add('WaterfallChart2', 'labels-max', 'step labels at max_chars in spaced widest glyphs — the column slot is the binding width: expect a clean fail-closed layout rejection', (p) => { p.chart.steps = p.chart.steps.map((s) => ({ ...s, label: wspaced(L('WaterfallChart').label_max_chars) })); }, 1.6, 'reject-clean');
 
 const missing = Object.keys(contracts.templates).filter((t) => !cases.some((c) => c.template === t));
 if (missing.length) throw new Error(`grid does not cover templates: ${missing.join(', ')}`);
