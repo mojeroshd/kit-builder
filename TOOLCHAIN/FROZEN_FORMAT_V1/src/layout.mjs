@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart', TimeBreakdown2: 'TimeBreakdown', WaterfallChart2: 'WaterfallChart' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart', TimeBreakdown2: 'TimeBreakdown', WaterfallChart2: 'WaterfallChart', NumberCard2: 'NumberCard' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -4397,7 +4397,8 @@ export function layoutShot(shot, env) {
       }
       break;
     }
-    case 'NumberCard': {
+    case 'NumberCard':
+    case 'NumberCard2': {
       // Pilot iteration -02 (owner ruling): a NumberCard carries a REAL
       // photo backing like every other shot — the -01 card floated on a
       // near-black matte and read as a black screen, and its empty 3.4 s
@@ -4508,10 +4509,71 @@ export function layoutShot(shot, env) {
           throw new LimitError(`${shot.shot_id}: final value holds ${round2(v.out - countEnd)}s to its fade < required ${round2(holdNeed)}s (final-value hold)`);
         }
       }
-      const fit = fitText(v.text, {
+      // The count's frame strings, enumerated ONCE here and shared
+      // by the NumberCard2 fit below and the R8-F4 worst-case fit
+      // gate further down — the renderer draws only at frame
+      // instants, so this enumeration (through src/format.mjs, the
+      // same functions the renderer draws with) is EVERY string
+      // the count can ever render.
+      const enumerateCountStrings = (parsed) => {
+        const strs = [];
+        if (anchors) {
+          const f0 = Math.floor(anchors[0].at * env.fps);
+          const f1 = Math.ceil(anchors[anchors.length - 1].at * env.fps);
+          for (let f = f0; f <= f1; f++) {
+            strs.push(formatDeclaredCount(parsed.prefix,
+              anchoredCountValue(anchors, f / env.fps),
+              parsed.suffix, parsed.numericText));
+          }
+        } else if (v.count) {
+          const target = parseFloat(parsed.numericText.replace(/,/g, ''));
+          const spanF = Math.round((v.reveal[1] - v.reveal[0]) * env.fps);
+          for (let f = 0; f <= spanF; f++) {
+            const prog = cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE);
+            strs.push(formatDeclaredCount(parsed.prefix, target * prog,
+              parsed.suffix, parsed.numericText));
+          }
+        }
+        return strs;
+      };
+      const valueFitOpts = {
         fontKey: 'playfair900', startSize: L.value_font_px_at_1080 * s, minSize: L.value_min_font_px_at_1080 * s,
         maxWidth: safe.w * 0.92, maxLines: 1,
-      });
+      };
+      let fit;
+      if (shot.template === 'NumberCard2' && (anchors || v.count)) {
+        // NumberCard2 (R8-F4 ROOT FIX, DECISIONS 2026-12-04): the
+        // frozen NumberCard sizes the value box — and with it the
+        // plate — from the DECLARED final string, so a count whose
+        // widest intermediate outgrows that box is refused by the
+        // R8-F4 gate and the card can only ship static (E14
+        // amendment 15: four cards). NumberCard2 fits the box to
+        // the count's WIDEST ENUMERATED string instead: the plate
+        // (box + the same padding) then holds every frame the
+        // count can draw BY CONSTRUCTION, and the gate below
+        // verifies the construction. measureText is linear in
+        // font size, so the widest string at one size is the
+        // widest at every size. If the widest string cannot fit
+        // the max width even at the minimum font, fitText throws
+        // and the layout fails closed at design time — there is
+        // no static fallback in this path.
+        const parsed0 = parseDeclaredText(v.text);
+        let widestStr = v.text;
+        if (parsed0) {
+          let widestRef = measureText(v.text, 'playfair900', 1);
+          for (const str of enumerateCountStrings(parsed0)) {
+            const w = measureText(str, 'playfair900', 1);
+            if (w > widestRef) { widestRef = w; widestStr = str; }
+          }
+        }
+        try {
+          fit = fitText(widestStr, valueFitOpts);
+        } catch (e) {
+          throw new LimitError(`${shot.shot_id}: widest count string ${JSON.stringify(widestStr)} cannot fit the value plate at the minimum font — the count is refused at design time (NumberCard2 worst-case fit, R8-F4 root fix): ${e.message}`);
+        }
+      } else {
+        fit = fitText(v.text, valueFitOpts);
+      }
       const vx = (W - fit.width) / 2;
       const vy = H * 0.44 - fit.height / 2;
       let labelFit = null;
@@ -4531,9 +4593,9 @@ export function layoutShot(shot, env) {
       const padX = 24 * s;
       const padY = 14 * s;
       // WORST-CASE FIT (R8-F4; post-E8 fix build, shora synthesis
-      // decision 4 — Duck's method): the value element and its
-      // plate are sized from the DECLARED final text, but the
-      // renderer interpolates the count CONTINUOUSLY through its
+      // decision 4 — Duck's method): under NumberCard the value
+      // element and its plate are sized from the DECLARED final
+      // text, but the renderer interpolates the count CONTINUOUSLY through its
       // anchors (smoothstep legs) or its reveal window (bezier
       // easeOut), so a mid-count string can be wider than the
       // final one — the audit PoC re-anchored a real card through
@@ -4546,6 +4608,11 @@ export function layoutShot(shot, env) {
       // count can ever render: the widest of them must fit the
       // value element's PLATE box (value box + the plate padding
       // this layout assigns it), or layout fails closed.
+      // NumberCard2 (R8-F4 root fix, DECISIONS 2026-12-04) sizes
+      // the value box from that widest string in the first place,
+      // so for the successor this gate verifies a construction
+      // that already holds; for the original it remains the
+      // refusal it was built as.
       // The fit target is the plate, not the value box (coordinator
       // ruling, post-E8 fix build A1-fix): the R8-F4 defect class
       // is a rendered string overflowing its PLATE onto the page —
@@ -4561,23 +4628,11 @@ export function layoutShot(shot, env) {
             const w = measureText(str, 'playfair900', fit.size);
             if (w > widestW) { widestW = w; widest = str; }
           };
-          if (anchors) {
-            const f0 = Math.floor(anchors[0].at * env.fps);
-            const f1 = Math.ceil(anchors[anchors.length - 1].at * env.fps);
-            for (let f = f0; f <= f1; f++) {
-              consider(formatDeclaredCount(parsed.prefix,
-                anchoredCountValue(anchors, f / env.fps),
-                parsed.suffix, parsed.numericText));
-            }
-          } else {
-            const target = parseFloat(parsed.numericText.replace(/,/g, ''));
-            const spanF = Math.round((v.reveal[1] - v.reveal[0]) * env.fps);
-            for (let f = 0; f <= spanF; f++) {
-              const prog = cubicBezierEase(spanF <= 0 ? 1 : f / spanF, ...FREE_COUNT_EASE);
-              consider(formatDeclaredCount(parsed.prefix, target * prog,
-                parsed.suffix, parsed.numericText));
-            }
-          }
+          // The enumeration is the shared one declared above
+          // (enumerateCountStrings) — the same strings the
+          // NumberCard2 fit is priced from, so the fit and this
+          // gate can never enumerate different counts.
+          for (const str of enumerateCountStrings(parsed)) consider(str);
           // The plate this layout assigns the value element: the
           // value box plus its plate padding (padX, declared above —
           // the same padding the value plate's bbox below is built
