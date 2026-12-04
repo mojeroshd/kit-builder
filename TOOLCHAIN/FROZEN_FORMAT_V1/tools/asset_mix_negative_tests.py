@@ -248,6 +248,16 @@ def main() -> int:
             stills.mkdir()
             for f in (RUNTIME_E8 / "stills").glob("E8_55*"):
                 shutil.copy(f, stills / f.name)
+            # Gate repair Z3 (2026-12-04): E8_55's backing
+            # is a text page — under the repaired zoom
+            # layer, detector silence on an in-scope
+            # carrier is INCOMPLETE unless a no_face
+            # adjudication attests the absence.
+            face_adj55 = td / "face-adjudications55.json"
+            face_adj55.write_text(json.dumps(
+                [{"shot_id": "E8_55", "kind": "no_face",
+                  "basis": "the E8_55 backing is a text "
+                           "page; no face is present"}]))
             rec_p = td / "record55.json"
             r = run([sys.executable, PREFLIGHT,
                      "--shotlist", td / "sl55.json",
@@ -256,6 +266,7 @@ def main() -> int:
                      "--assets-dir", RUNTIME_E8 / "pool-src-files",
                      "--stills-dir", stills,
                      "--asr-words", td / "asr55.json",
+                     "--face-adjudications", face_adj55,
                      "--alignment", td / "narration-alignment.json",
                      # v2.11 (CE-4, F-39): the sealed E8
                      # narration from the repo packet — no
