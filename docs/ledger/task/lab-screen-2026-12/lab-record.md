@@ -670,3 +670,93 @@ face pairings remain refused, as designed.
 - Bind densely or not at all (finding 5).
 - Episodes pin `library_version: lib-2.12` at record
   creation via the pin machinery (92bf9db).
+
+# LAB-3 SCREEN (2026-12-04) — NumberCard2, the R8-F4 root fix
+
+A single-template screen under the standing lab rules (one
+template at a time, demand-pulled): the demand is E14's four
+static NumberCards (design amendment 15) and the owner's
+order restoring their count animation. The design authority
+is docs/DECISIONS.md, "R8-F4 root fix: NumberCard2"
+(2026-12-04). Pass bar (lab-2 §6 pattern): zero accepted
+template-level findings.
+
+## Binding
+
+- Kit commit: **cd883ce** (branch `task/numbercard2-rootfix`,
+  off origin/main df4d30c). The screen's verdicts are bound
+  to this commit and these gate versions; they are void
+  when either changes.
+- Gate tools (sha256, first 16): validate_shotlist.py
+  ec6913a25b07e3d5 · still_preflight.py e3f54478be9e000c ·
+  layout.mjs df1a2c8543146f8d.
+- Baseline snapshot on the pre-fix tree (df4d30c): edge
+  grid 105/105 PASS with self-test red→green;
+  labfix_validator_negative_tests ALL PASS;
+  contracts_negative_tests PASS; negative_tests PASS.
+
+## The change under screen
+
+NumberCard2 (additive successor; the frozen NumberCard is
+not modified): a counting card's value box is fitted to the
+count's widest enumerated string — the R8-F4 gate's own
+enumeration, now shared by the fit and the gate — so the
+plate holds every frame the count can draw by
+construction. A widest string that cannot fit at the
+minimum font fails closed at design time. Static cards are
+unchanged. NumberCard is not superseded (DECISIONS entry).
+
+## Layers run
+
+- **Successor suite** (tools/
+  labfix_successor_numbercard2_tests.py): **ALL PASS.**
+  The four E14 figures ($62,315,400 / $41,340,181 /
+  $155,931,002 / $107,571,230) lay out under NumberCard2
+  as free counts AND as anchored counts; a node probe
+  re-enumerates every frame string of each count through
+  the shared formatter and finds every one inside the
+  value element's box (the manifest's 2dp rounding bound
+  is the only tolerance); each plate measures exactly
+  value box + 48px padding. Under the original NumberCard
+  the three figures whose widest outgrows the plate are
+  still refused by the R8-F4 gate, and the fourth is still
+  admitted — the original's behaviour is unchanged. The
+  unfittable sweep (anchored through 1e24) fails closed
+  at design time with no manifest. A static card's
+  manifest is element-for-element identical under both
+  names.
+- **Edge grid** (tier 1 + self-test): **113/113 cases
+  pass validator + layout + geometry** (105 at baseline +
+  8 NumberCard2 cases: the original's six envelope cases,
+  with value-max's expectation flipped to pass — the
+  count the original refuses fits by construction — plus
+  the new count-unfittable fail-closed case). Self-test
+  red→green holds.
+- **Golden identity**: all 26 golden shots' manifests are
+  BYTE-IDENTICAL before and after the change at
+  1920×1080 (the frozen originals' behaviour is
+  untouched). At 960×540 the full goldens doc fails
+  identically on both trees (one AnimatedLineChart golden
+  note) — a pre-existing property of the doc, not drift.
+- **Regression suites**: labfix_validator_negative_tests
+  ALL PASS; contracts_negative_tests PASS;
+  negative_tests PASS; edge_grid_negative_tests PASS;
+  all eight Stage-2 successor suites ALL PASS; unit
+  suites (scripts.test_episode_state +
+  scripts.test_youtube_upload) 372 tests OK.
+- **Not run** (named, not passed over): no joined film,
+  no box render, no cold review — a single-template
+  layout-construction screen's executable core is the
+  successor suite + the grid, as in lab-2. The stills
+  layer for this successor runs on the real E14 packet at
+  adoption (the four real cards on their real backings
+  under the episode's full still_preflight, with a
+  mid-count frame verification); it is recorded in the
+  E14 fix-round record's addendum, and this screen's
+  verdict is conditional on it passing there.
+
+## Verdict
+
+| Successor | Verdict |
+|---|---|
+| NumberCard2 | SCREENED-CLEAN (conditional on the E14 adoption preflight + mid-count frame verification, recorded in the E14 fix-round record) |
