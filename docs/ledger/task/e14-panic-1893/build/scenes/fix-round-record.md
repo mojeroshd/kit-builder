@@ -327,3 +327,92 @@ duplication defects) and the painting (medium change).
   (3) a one-month event bar at a timeline's right edge cannot
   carry its label inside or beside — span events by their
   true life (signing → completion), not their instant.
+
+## Addendum (2026-12-04) — B1 discharged: the four cards animate under NumberCard2 (lib-2.14)
+
+The library root fix for R8-F4 landed on kit main and was
+adopted here. The design authority is docs/DECISIONS.md on
+main, "R8-F4 root fix: NumberCard2" (2026-12-04) plus its
+same-day correction entry.
+
+- **Mechanism**: NumberCard2 fits the value box to the
+  count's widest enumerated string — the R8-F4 gate's own
+  enumeration, now shared by the fit and the gate — so
+  every frame the count can draw fits its plate by
+  construction; a widest string that cannot fit at the
+  minimum font fails closed at design time. The frozen
+  NumberCard is untouched and NOT superseded (E14_33 and
+  E14_54 keep counting under it legitimately).
+- **Landing**: implementation main cd883ce, tagged
+  lib-2.13, CI run 47438498541 green. The adoption stills
+  then caught a defect no layout-level proof could see:
+  lib-2.13's templates.tsx declared the NumberCard2 alias
+  AFTER the TEMPLATES map that references it (temporal
+  dead zone — "Cannot access 'NumberCard2' before
+  initialization" at render). Repaired on main at d8908df,
+  tagged **lib-2.14**, CI run 47440299716 green; the
+  successor suite now carries a standing source-order
+  proof for the whole TEMPLATES map. Lab-3 screen:
+  SCREENED-CLEAN (lab-record.md, conditional on this
+  adoption's preflight + mid-count verification — both
+  discharged below, with one named exception).
+- **Adoption on this branch**: cherry-picks 8c946bf
+  (library) + fe2dcce (the TDZ repair); shots commit
+  ae4e65d. E14_02 / E14_04 / E14_31 / E14_70 only:
+  template NumberCard → NumberCard2, static values
+  replaced by the original design's ASR-anchored counts
+  (final_onset pattern, re-derived through the harness's
+  anchors_for from the sealed ASR; the pre-amendment
+  arguments were never committed, so they were re-derived,
+  not restored verbatim): counts run 0 → final completing
+  at the figure's spoken onset at 2.16s / 6.07s / 13.38s /
+  5.31s shot-relative. Shotlist diff vs 03d5a63: exactly
+  these four shots; the pool reproduced byte-identical.
+  New shotlist sha256
+  350273e6dc174eec27c32fd8e6b8a7124b6c05da6b19f27499ee12f88dc58fd8;
+  pool sha256
+  10a29074395ab77e4fef6e296b7bf3f742381434f0f8143351ceff9e623fbbdb
+  (the Bell-swap pool, unchanged by this adoption).
+- **Pin**: the episode-state record stays pinned to
+  lib-2.12 — the machinery refuses mid-episode re-pins.
+  The four cards render under lib-2.14 by cherry-pick, as
+  recorded here; Gate 5's full_render record binds this
+  addendum's shotlist.
+- **Frame verification (mid-count)**: E14_31 rendered at
+  shot-relative 4.0s shows $2,616,007 and at 8.0s
+  $71,067,137 — true intermediates (the component's
+  smoothstep at those times), both fully inside the
+  widened plate; the final still shows $155,931,002
+  inside its plate. The count animates; no frame can
+  overflow by construction, and the R8-F4 gate verified
+  the construction in the preflight's layout layers.
+- **Collision note**: the B2 Bell-swap commit 03d5a63
+  landed on this branch mid-adoption (same worktree) and
+  its rebuild overwrote the adoption's first, uncommitted
+  spec edits; the adoption was re-applied on top of
+  03d5a63 and the shotlist diff above is measured against
+  it. E14_01's stills were re-rendered to match 03d5a63's
+  design before the preflight.
+- **Preflight (2026-12-04, clean tree at ae4e65d)**:
+  PASS on asr-binding, validator, layout (both
+  resolutions), geometry, word-sync, assembly,
+  window-gates (count_window=pass), stills-pack and the
+  remaining layers — **except face-overlap, which FAILs
+  on E14_01 alone**: "unregistered-face at frame 12 — a
+  face on the composited stills matches no face derived
+  from a registered backing asset". This failure is
+  PRE-EXISTING and not the adoption's: the Bell-swap
+  workstream's own preflight log
+  (runtime/e14/scenes/preflight-bell-swap.log, run on the
+  pre-adoption state) records the identical failure line.
+  No adopted card is named in any failing layer. Because
+  the preflight fails closed, **no new preflight record
+  was written**; the packet's standing record remains the
+  fix-round one (9b9bf488…). Gate 5 must not start until
+  the Bell-swap workstream registers the swapped asset's
+  face and a full preflight passes on the combined state;
+  that fix belongs to that workstream (this adoption's
+  brief changed no other shot, E14_01 included).
+- Per the owner order: no new sample cut, no release-asset
+  replacement, no seal amendment. B1 is discharged; B2 was
+  resolved separately by 03d5a63.
