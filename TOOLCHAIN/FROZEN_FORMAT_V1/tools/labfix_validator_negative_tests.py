@@ -302,6 +302,16 @@ expect("A3 shipped table carries exactly the landed successors",
                                    "SlopeChart": ("SlopeChart2", 14),
                                    "TimeBreakdown": ("TimeBreakdown2", 14),
                                    "WaterfallChart": ("WaterfallChart2", 14)})
+_missing_succ = sorted(vs.SUCCESSOR_TEMPLATES
+                       - vs.REAL_IMAGE_TEMPLATES)
+expect("first-reveal rule: every successor is a real-image "
+       "template (lab-2 screen finding)",
+       not _missing_succ, f"missing={_missing_succ}")
+_missing_chart = sorted(vs.CHART_TEMPLATES
+                        - vs.REAL_IMAGE_TEMPLATES)
+expect("first-reveal rule: every chart template is a "
+       "real-image template",
+       not _missing_chart, f"missing={_missing_chart}")
 tup = vs.derivation_tuple()
 expect("A7 derivation tuple carries both resolutions + hash",
        tup["resolutions"] == [[1920, 1080], [960, 540]]

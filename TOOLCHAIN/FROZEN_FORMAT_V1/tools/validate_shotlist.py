@@ -909,6 +909,24 @@ SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",
                        "UnitGrid2", "SlopeChart2",
                        "TimeBreakdown2", "WaterfallChart2"}
+# Templates whose asset is a real-image backing for the
+# first-reveal rule (a shot on a real image is never empty).
+# Every chart name belongs here, successors included — the
+# Stage-2 landings initially missed the six new names in
+# this list (found at the lab-2 screen, 2026-12-03: their
+# shots were refused as matte-backed empty shots). The
+# validator negative tests pin SUCCESSOR_TEMPLATES as a
+# subset of this set.
+REAL_IMAGE_TEMPLATES = {
+    "PhotoFull", "PhotoCard", "DocPage", "MapShot",
+    "NumberCard", "KineticStatement", "QuoteCard",
+    "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart",
+    "DualLineChart", "DualLineChart2", "WaterfallChart",
+    "WaterfallChart2", "SlopeChart", "SlopeChart2",
+    "AreaCompare", "ShareDonut", "ShareDonut2",
+    "TimeBreakdown", "TimeBreakdown2", "UnitGrid",
+    "UnitGrid2", "TimelineChart", "TimelineChart2",
+    "AnimatedLineChart"}
 
 # Templates whose layout dispatch calls chartScaffold with
 # caption: true (src/layout.mjs: AreaCompare and UnitGrid) —
@@ -1135,10 +1153,23 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             seen_anchors[key] = (sid, path)
         # A1 numeric / label correspondence.
         value = el.get("value")
+        value_text = el.get("valueText")
+        if value is None \
+                and isinstance(el.get("highlighted"), (int, float)) \
+                and not isinstance(el.get("highlighted"), bool) \
+                and isinstance(el.get("countText"), str):
+            # UnitGrid state shape: the state's number is its
+            # highlighted count and its displayed text is its
+            # countText — a numeric element in every respect
+            # except the field names. Without this, no bound
+            # UnitGrid2 state could ever pass correspondence
+            # (found at the lab-2 authoring desk, 2026-12-03).
+            value = el.get("highlighted")
+            value_text = el.get("countText")
         if isinstance(value, (int, float)) \
                 and not isinstance(value, bool):
             if not _numeric_anchor_match(
-                    value, el.get("valueText"),
+                    value, value_text,
                     _anchor_numbers(anchor)):
                 v.add(f"{label}: LABFIX-A1 anchor-numeric-mismatch: "
                       f"anchor {anchor!r} names no number that "
@@ -3630,10 +3661,8 @@ def _main_inner(v: Violations) -> int:
         # so check_render.py adds a per-shot pixel gate as backstop).
         gates = limits.get("gates") or {}
         is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
-        has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
-            "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
-            "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
-            "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "AnimatedLineChart")
+        has_real_image = bool(asset_id) and not is_matte_backing \
+            and tpl in REAL_IMAGE_TEMPLATES
         if not has_real_image:
             firsts = []
             for key in ("caption", "label", "quote", "attribution"):

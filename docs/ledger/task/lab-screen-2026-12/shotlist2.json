@@ -1,0 +1,668 @@
+{
+ "episode": "e14-lab-screen-2026-12",
+ "fps": 30,
+ "master_sha256": "5c54e7c39e696910928f8da87b278e02bfb046c6c52beb3f7a203a6c2bf6ad07",
+ "shots": [
+  {
+   "shot_id": "LAB_01",
+   "start": 0.0,
+   "end": 20.14,
+   "duration_s": 20.14,
+   "narration": {
+    "cue_ids": [
+     "LAB_001",
+     "LAB_002",
+     "LAB_003"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.458,
+     "y": 0.366
+    },
+    "caption": {
+     "text": "J. P. MORGAN — 1901",
+     "reveal": [
+      0.4,
+      1.2
+     ],
+     "out": 20.14
+    }
+   },
+   "asset_id": "photo-morgan",
+   "asset": {
+    "file": "photo-morgan.jpg"
+   },
+   "credit": "Library of Congress · No known restrictions"
+  },
+  {
+   "shot_id": "LAB_02",
+   "start": 20.14,
+   "end": 45.34,
+   "duration_s": 25.2,
+   "narration": {
+    "cue_ids": [
+     "LAB_004",
+     "LAB_005",
+     "LAB_006"
+    ]
+   },
+   "template": "MoneyFlow2",
+   "props": {
+    "flow": {
+     "sources": [
+      {
+       "label": "1894 ISSUE NO. 1",
+       "value": 58.63,
+       "valueText": "$58.6M"
+      },
+      {
+       "label": "1894 ISSUE NO. 2",
+       "value": 58.54,
+       "valueText": "$58.5M"
+      },
+      {
+       "label": "THE CONTRACT'S GOLD",
+       "value": 65.12,
+       "valueText": "$65.1M"
+      }
+     ],
+     "target": {
+      "label": "TAKEN IN, 1894–95",
+      "value": 182.29,
+      "valueText": "$182.3M"
+     },
+     "reveal": [
+      1.008,
+      23.184
+     ],
+     "out": 25.2,
+     "residual": {
+      "valueText": "$0.1M"
+     }
+    },
+    "source": "U.S. Treasury Annual Report 1895; United States Bonds and Currency (1915)",
+    "title": {
+     "text": "THREE OPERATIONS CARRIED THE RESCUE",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 25.2
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-055",
+   "asset": {
+    "file": "doc-book-055.png"
+   }
+  },
+  {
+   "shot_id": "LAB_03",
+   "start": 45.34,
+   "end": 69.3,
+   "duration_s": 23.96,
+   "narration": {
+    "cue_ids": [
+     "LAB_007",
+     "LAB_008",
+     "LAB_009",
+     "LAB_010",
+     "LAB_011"
+    ]
+   },
+   "template": "DualLineChart2",
+   "props": {
+    "chart": {
+     "series": [
+      {
+       "name": "RESERVE",
+       "points": [
+        {
+         "label": "JUL 1894",
+         "value": 64.9,
+         "valueText": "$64.9M"
+        },
+        {
+         "label": "FEB 1895",
+         "value": 41.3
+        },
+        {
+         "label": "JUL 1895",
+         "value": 107.6,
+         "valueText": "$107.6M"
+        },
+        {
+         "label": "DEC 1895",
+         "value": 79.3,
+         "valueText": "$79.3M"
+        }
+       ]
+      },
+      {
+       "name": "FULL FUND",
+       "points": [
+        {
+         "label": "JUL 1894",
+         "value": 100,
+         "valueText": "$100M"
+        },
+        {
+         "label": "FEB 1895",
+         "value": 100
+        },
+        {
+         "label": "JUL 1895",
+         "value": 100
+        },
+        {
+         "label": "DEC 1895",
+         "value": 100,
+         "valueText": "$100M"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.958,
+      22.043
+     ],
+     "out": 23.96
+    },
+    "source": "Treasury Annual Report 1895; President Cleveland's messages",
+    "title": {
+     "text": "THE RESERVE AGAINST ITS OWN FUND",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 23.96
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-gold-crop",
+   "asset": {
+    "file": "doc-ar1895-gold-crop.png"
+   }
+  },
+  {
+   "shot_id": "LAB_04",
+   "start": 69.3,
+   "end": 90.26,
+   "duration_s": 20.96,
+   "narration": {
+    "cue_ids": [
+     "LAB_012",
+     "LAB_013",
+     "LAB_014",
+     "LAB_015"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1894-07",
+      "to": "1896-01"
+     },
+     "events": [
+      {
+       "label": "THE DRAIN",
+       "from": "1894-07",
+       "to": "1895-02"
+      },
+      {
+       "label": "THE CONTRACT",
+       "from": "1895-02",
+       "to": "1895-06"
+      },
+      {
+       "label": "THE ACCOUNT OPEN",
+       "from": "1895-02",
+       "to": "1895-09"
+      },
+      {
+       "label": "THE RELAPSE",
+       "from": "1895-07",
+       "to": "1895-12"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1894-07",
+       "label": "RESERVE: $64.9M"
+      },
+      {
+       "at": "1895-02",
+       "label": "CONTRACT SIGNED"
+      },
+      {
+       "at": "1895-06",
+       "label": "LAST GOLD IN"
+      },
+      {
+       "at": "1896-01",
+       "label": "PUBLIC ISSUE"
+      }
+     ],
+     "reveal": [
+      0.838,
+      19.283
+     ],
+     "out": 20.96
+    },
+    "source": "House Report 53-1824; Treasury Annual Report 1895; the syndicate's own book",
+    "title": {
+     "text": "EIGHTEEN MONTHS OF THE RESCUE",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 20.96
+    }
+   },
+   "asset_id": "photo-treasury-bldg",
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   }
+  },
+  {
+   "shot_id": "LAB_05",
+   "start": 90.26,
+   "end": 112.18,
+   "duration_s": 21.92,
+   "narration": {
+    "cue_ids": [
+     "LAB_016",
+     "LAB_017",
+     "LAB_018",
+     "LAB_019",
+     "LAB_020",
+     "LAB_021"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "EX OFFICIO",
+       "value": 6,
+       "valueText": "6",
+       "cue": "LAB_018",
+       "anchor": "six belonged to the government itself",
+       "anchor_onset_s": 7.22,
+       "reveal": [
+        7.17,
+        8.57
+       ]
+      },
+      {
+       "label": "BRANCH-ELECTED",
+       "value": 15,
+       "valueText": "15",
+       "cue": "LAB_019",
+       "anchor": "fifteen were elected by the local branches",
+       "anchor_onset_s": 9.36,
+       "reveal": [
+        9.31,
+        10.71
+       ]
+      },
+      {
+       "label": "SHARE-WEIGHTED",
+       "value": 12,
+       "valueText": "12",
+       "cue": "LAB_020",
+       "anchor": "twelve were weighted by the size",
+       "anchor_onset_s": 11.72,
+       "reveal": [
+        11.67,
+        13.07
+       ]
+      },
+      {
+       "label": "CO-OPTED",
+       "value": 12,
+       "valueText": "12",
+       "cue": "LAB_020",
+       "anchor": "twelve were co-opted from outside the banks",
+       "anchor_onset_s": 14.94,
+       "reveal": [
+        14.89,
+        16.29
+       ]
+      }
+     ],
+     "total": {
+      "label": "THE FULL BOARD",
+      "value": 45,
+      "valueText": "45",
+      "cue": "LAB_017",
+      "anchor": "forty-five seats",
+      "anchor_onset_s": 5.54,
+      "reveal": [
+       5.49,
+       6.89
+      ]
+     },
+     "highlight": "SHARE-WEIGHTED",
+     "reveal": [
+      0.877,
+      20.166
+     ],
+     "out": 21.92,
+     "callout": {
+      "label": "BANKS CHOSE",
+      "value": 27,
+      "valueText": "27",
+      "segments": [
+       "BRANCH-ELECTED",
+       "SHARE-WEIGHTED"
+      ],
+      "cue": "LAB_021",
+      "anchor": "the banks chose twenty-seven of the forty-five",
+      "anchor_onset_s": 19.2,
+      "reveal": [
+       19.15,
+       20.55
+      ]
+     }
+    },
+    "source": "The Aldrich Plan, revised edition, §§14–17",
+    "title": {
+     "text": "FORTY-FIVE SEATS, FOUR MASTERS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 21.92
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-board",
+   "asset": {
+    "file": "doc-plan-board.png"
+   }
+  },
+  {
+   "shot_id": "LAB_06",
+   "start": 112.18,
+   "end": 127.72,
+   "duration_s": 15.54,
+   "narration": {
+    "cue_ids": [
+     "LAB_022",
+     "LAB_023",
+     "LAB_024",
+     "LAB_025"
+    ]
+   },
+   "template": "UnitGrid2",
+   "props": {
+    "chart": {
+     "total": 25,
+     "reveal": [
+      0.622,
+      14.297
+     ],
+     "out": 15.54,
+     "states": [
+      {
+       "highlighted": 5,
+       "countText": "5 OF 25"
+      }
+     ]
+    },
+    "caption": {
+     "text": "FIVE OF EVERY TWENTY-FIVE SQUARES",
+     "reveal": [
+      3.73,
+      5.284
+     ],
+     "out": 15.54
+    },
+    "source": "The Aldrich Plan, revised edition, §§1–3",
+    "title": {
+     "text": "ONE FIFTH OF EVERY BANK",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 15.54
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-plan-capital",
+   "asset": {
+    "file": "doc-plan-capital.png"
+   }
+  },
+  {
+   "shot_id": "LAB_07",
+   "start": 127.72,
+   "end": 147.4,
+   "duration_s": 19.68,
+   "narration": {
+    "cue_ids": [
+     "LAB_026",
+     "LAB_027",
+     "LAB_028",
+     "LAB_029"
+    ]
+   },
+   "template": "SlopeChart2",
+   "props": {
+    "chart": {
+     "beforeLabel": "ALDRICH 1911",
+     "afterLabel": "ACT OF 1913",
+     "lines": [
+      {
+       "label": "DIVIDEND",
+       "before": 4,
+       "beforeText": "4%",
+       "after": 6,
+       "afterText": "6%"
+      },
+      {
+       "label": "SUBSCRIPTION",
+       "before": 20,
+       "beforeText": "20%",
+       "after": 6,
+       "afterText": "6%"
+      },
+      {
+       "label": "SURPLUS CAP",
+       "before": 20,
+       "beforeText": "20%",
+       "after": 40,
+       "afterText": "40%"
+      },
+      {
+       "label": "GOLD RESERVE",
+       "before": 50,
+       "beforeText": "50%",
+       "after": 40,
+       "afterText": "40%",
+       "cue": "LAB_029",
+       "anchor": "the gold held in reserve fell",
+       "anchor_onset_s": 15.86,
+       "reveal": [
+        15.81,
+        17.21
+       ]
+      }
+     ],
+     "highlight": "SUBSCRIPTION",
+     "reveal": [
+      0.787,
+      18.106
+     ],
+     "out": 19.68
+    },
+    "source": "The Aldrich Plan (1911); the Federal Reserve Act (1913)",
+    "title": {
+     "text": "THE PLAN, THEN THE ACT",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 19.68
+    }
+   },
+   "asset_id": "photo-wilson",
+   "asset": {
+    "file": "photo-wilson.jpg"
+   }
+  },
+  {
+   "shot_id": "LAB_08",
+   "start": 147.4,
+   "end": 165.44,
+   "duration_s": 18.04,
+   "narration": {
+    "cue_ids": [
+     "LAB_030",
+     "LAB_031",
+     "LAB_032"
+    ]
+   },
+   "template": "TimeBreakdown2",
+   "props": {
+    "chart": {
+     "beforeLabel": "1911",
+     "afterLabel": "1913",
+     "beforeTotal": 45,
+     "afterTotal": 7,
+     "segments": [
+      {
+       "label": "GOVERNMENT",
+       "before": 6,
+       "beforeText": "6",
+       "after": 2,
+       "afterText": "2"
+      },
+      {
+       "label": "BANK-ELECTED",
+       "before": 27,
+       "beforeText": "27",
+       "after": 0,
+       "afterText": "0",
+       "cue": "LAB_032",
+       "anchor": "not one seat elected by a bank",
+       "anchor_onset_s": 15.96,
+       "reveal": [
+        15.91,
+        17.31
+       ]
+      },
+      {
+       "label": "OUTSIDERS",
+       "before": 12,
+       "beforeText": "12",
+       "after": 5,
+       "afterText": "5"
+      }
+     ],
+     "reveal": [
+      0.722,
+      16.597
+     ],
+     "out": 18.04
+    },
+    "source": "The Aldrich Plan, §§14–17; the Federal Reserve Act, §10",
+    "title": {
+     "text": "WHO HELD THE SEATS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 18.04
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-fedact-board",
+   "asset": {
+    "file": "doc-fedact-board.jpg"
+   }
+  },
+  {
+   "shot_id": "LAB_09",
+   "start": 165.44,
+   "end": 186.68,
+   "duration_s": 21.24,
+   "narration": {
+    "cue_ids": [
+     "LAB_033",
+     "LAB_034",
+     "LAB_035",
+     "LAB_036",
+     "LAB_037"
+    ]
+   },
+   "template": "WaterfallChart2",
+   "props": {
+    "chart": {
+     "start": {
+      "label": "THE WRITE-UP",
+      "value": 2805,
+      "valueText": "$2,805M"
+     },
+     "steps": [
+      {
+       "label": "TO THE FUND",
+       "value": -2000,
+       "valueText": "-$2,000M"
+      }
+     ],
+     "total": {
+      "label": "GENERAL FUND",
+      "value": 805,
+      "valueText": "$805M"
+     },
+     "reveal": [
+      0.85,
+      19.541
+     ],
+     "out": 21.24
+    },
+    "source": "FRBNY Twentieth Annual Report (1934); White House statement on Proclamation 2072",
+    "title": {
+     "text": "THE PAPER PROFIT, SPLIT",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 21.24
+    }
+   },
+   "asset_id": "photo-gold-escort",
+   "asset": {
+    "file": "photo-gold-escort.jpg"
+   }
+  },
+  {
+   "shot_id": "LAB_10",
+   "start": 186.68,
+   "end": 193.18,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PANIC OF 1893",
+     "subline": "America's gold reserve runs dry.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}
