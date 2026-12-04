@@ -254,6 +254,24 @@ machine's loop is carried by the note assets themselves
   opening window.)
 - S61 KSG 093+094+095 — photo-morgan (so the Treasury
   signed the contract — Morgan).
+
+  NATURAL-FRAMING ROUND (2026-12-04, owner correction; full
+  record: build/scenes/natural-framing-round.md): the eight
+  dominant-face shots (S1 Cleveland, S12 Sherman, S17/S18
+  Cleveland-2, S21 Carlisle, S27 gold eagle, S61 Morgan, S68
+  Morgan-2, S71 Bryan) were reframed from the fix round's
+  face-centred cures to each photo's natural composition —
+  widest start, camera travelling toward the eyes, end
+  head-and-shoulders. S61 keeps its cure crop and proven pair:
+  both wider pools (the uncropped LOC portrait; a full-height
+  crop) were proven impossible under the frozen face gate
+  (plate-wall pincer; cravat-pattern phantom sub-faces), so
+  its zoom-gate residuals (end fill 1.154, asset share 0.808)
+  stand recorded in the round record. S1's residual is its
+  end fill 1.052 (asset limit: the head alone is 0.92 of the
+  frame at minimum cover); S12/S17/S68/S71 carry the
+  floor-bound eye-target residuals the zoom gate's DECISIONS
+  entry records for this episode.
 - S62 KS 096 — doc-ar1895-syndicate (the syndicate's
   deliveries, in the Treasury's report).
 - S63 KS 097 — photo-bond-1895 (paid with $62,315,400 of
