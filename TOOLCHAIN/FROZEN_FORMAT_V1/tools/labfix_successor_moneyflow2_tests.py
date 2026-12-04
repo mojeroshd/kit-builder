@@ -182,6 +182,36 @@ with tempfile.TemporaryDirectory() as td:
     expect("A4: residual discipline applies to MoneyFlow2",
            rc == 0 or "LABFIX-A4" in out, out[-300:])
 
+# ---- A4: the declared residual is PAINTED (lab-2 screen
+# finding, 2026-12-03: the declaration passed the validator
+# but no label carried it, so the viewer could not check
+# the arithmetic the design promises) ----
+_res = flow_shot("MoneyFlow2", episode="e14-x")
+_res["shots"][0]["props"]["flow"]["sources"][1]["value"] = 40.4
+_res["shots"][0]["props"]["flow"]["sources"][1]["valueText"] = \
+    "$40.4M"
+_res["shots"][0]["props"]["flow"]["residual"] = \
+    {"valueText": "$0.1M"}
+ok_r, man_r = manifest(_res)
+_texts_r = []
+if ok_r:
+    for el in man_r["shots"][0]["elements"]:
+        for lab in (el.get("geometry") or {}).get("labels") or []:
+            _texts_r.append(lab.get("text", ""))
+expect("A4: a declared residual is painted under the total",
+       ok_r and any("$0.1M" in t and "RESIDUAL" in t
+                    for t in _texts_r),
+       f"ok={ok_r} labels={_texts_r}")
+ok_n, man_n = manifest(flow_shot("MoneyFlow2", episode="e14-x"))
+_texts_n = []
+if ok_n:
+    for el in man_n["shots"][0]["elements"]:
+        for lab in (el.get("geometry") or {}).get("labels") or []:
+            _texts_n.append(lab.get("text", ""))
+expect("A4: no residual declared -> no residual painted",
+       ok_n and not any("RESIDUAL" in t for t in _texts_n),
+       f"ok={ok_n} labels={_texts_n}")
+
 expect("A3 table: MoneyFlow -> (MoneyFlow2, 14)",
        vs.SUPERSEDED_TEMPLATES.get("MoneyFlow") == ("MoneyFlow2", 14))
 expect("limits alias: MoneyFlow2 resolves to MoneyFlow",

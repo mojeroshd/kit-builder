@@ -1615,10 +1615,27 @@ function buildMoneyFlow2(shot, ctx, plot, L) {
   })), s);
   const totalH = totalSize * FONT_METRICS.playfair900.line_height;
   const tgtLabelH = labelSize * FONT_METRICS.garamond700.line_height;
-  const blockH = totalH + 8 * s + tgtLabelH;
+  // A4 (fix-design v2): a declared residual is SHOWN on
+  // screen under the total — the viewer can check the
+  // arithmetic. It joins the total's label block (entering
+  // with it); chartLabel's own fit throws when the plate
+  // has no room, which is the design's layout failure for
+  // a residual that cannot be shown. (Found at the lab-2
+  // screen, 2026-12-03: the declaration passed the
+  // validator but nothing painted it.)
+  const resid = flow.residual;
+  let residH = 0;
+  if (resid !== undefined && resid !== null) {
+    reqStr(shot, resid.valueText, L.value_max_chars, 'flow residual valueText');
+    residH = 10 * s + tgtLabelH;
+  }
+  const blockH = totalH + 8 * s + tgtLabelH + residH;
   const by = plot.y + plot.h / 2 - blockH / 2;
   labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left', 'value-label'));
   labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left', 'node-label'));
+  if (residH) {
+    labels.push(chartLabel(`${resid.valueText} RESIDUAL`, bandX1 + barW + 18 * s, by + totalH + 8 * s + tgtLabelH + 10 * s, rightW, 'garamond700', labelSize, CH.gold, 'left', 'value-label'));
+  }
   return { nodes, bands, termini, connectors, labels };
 }
 
