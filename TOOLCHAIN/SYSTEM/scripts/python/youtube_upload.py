@@ -247,8 +247,10 @@ def verify_channel(token, http=None):
     return EXPECTED_CHANNEL_ID
 
 
-def _scheduled_publish_ats(token, http=None):
-    """Every publishAt instant currently held on the channel."""
+def _channel_upload_ids(token, http=None):
+    """Every video id in the channel's uploads playlist
+    (the read-back route the catalogue verification rides
+    on, root-fix batch 2, item 4)."""
     http = http or http_request
     data = _api_get(token, "/channels?part=contentDetails&mine=true", http)
     items = data.get("items", [])
@@ -268,6 +270,13 @@ def _scheduled_publish_ats(token, http=None):
         page = data.get("nextPageToken") or ""
         if not page:
             break
+    return video_ids
+
+
+def _scheduled_publish_ats(token, http=None):
+    """Every publishAt instant currently held on the channel."""
+    http = http or http_request
+    video_ids = _channel_upload_ids(token, http)
     found = []
     for i in range(0, len(video_ids), 50):
         chunk = ",".join(video_ids[i:i + 50])
@@ -1684,6 +1693,65 @@ def cmd_upload(args):
     return 0
 
 
+def _catalogue_step(args, token):
+    """Root-fix batch 2, item 4: the publication step
+    maintains and verifies docs/series-catalogue.json
+    mechanically (closing the T5 attestation hole as far
+    as the API allows). Opt-in via --catalogue +
+    --catalogue-topic; inert otherwise, so every existing
+    caller and test is untouched.
+
+    The step appends the just-published episode to the
+    catalogue's `published` list (bound to its video_id),
+    writes the catalogue back, then compares the
+    catalogue against the channel's ACTUAL uploads (the
+    uploads-playlist read-back) and returns the verdict
+    for the visibility record. A mismatch is FLAGGED in
+    the record, never hidden and never fatal — the video
+    is already public/scheduled when this runs, so the
+    honest act is to record the discrepancy loudly.
+    Legacy catalogue entries carry no video_id (they
+    predate the binding); the comparison reports them as
+    entries_without_id instead of guessing a match, and
+    channel uploads with no catalogue entry (private
+    drafts, unrecorded uploads) are flagged as
+    unclaimed_uploads."""
+    import importlib.util
+    tools_dir = Path(__file__).resolve().parents[3] \
+        / "FROZEN_FORMAT_V1" / "tools"
+    spec = importlib.util.spec_from_file_location(
+        "catalogue_check", tools_dir / "catalogue_check.py")
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+    catalogue_path = Path(args.catalogue)
+    verdict = {"catalogue": str(catalogue_path),
+               "topic": args.catalogue_topic,
+               "video_id": args.video_id}
+    try:
+        catalogue = json.loads(
+            catalogue_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        verdict["error"] = f"catalogue unreadable: {exc}"
+        return verdict
+    try:
+        catalogue = cc.append_published(
+            catalogue, args.catalogue_topic, args.video_id)
+        catalogue_path.write_text(
+            json.dumps(catalogue, indent=1,
+                       ensure_ascii=False) + "\n",
+            encoding="utf-8")
+        verdict["appended"] = True
+    except ValueError as exc:
+        verdict["appended"] = False
+        verdict["append_error"] = str(exc)
+    uploaded_ids = _channel_upload_ids(token, http_request)
+    verdict["comparison"] = cc.compare_catalogue(
+        catalogue, uploaded_ids)
+    verdict["ok"] = bool(verdict.get("appended")) \
+        and verdict["comparison"]["ok"]
+    return verdict
+
+
 def cmd_set_visibility(args):
     """The Gate-5 visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
@@ -1702,6 +1770,12 @@ def cmd_set_visibility(args):
     pattern), the approval is a Gate-5 ruling record in
     place of the sealed final_package; the ruling's own
     SHA-256 is bound into the visibility record."""
+    if getattr(args, "catalogue", None) \
+            and not getattr(args, "catalogue_topic", None):
+        raise UploadError(
+            "refusing: --catalogue requires --catalogue-topic "
+            "(the episode's topic for the catalogue's "
+            "published list) — root-fix batch 2, item 4")
     ruling = getattr(args, "ruling", None)
     if ruling:
         report = verify_state_record(args.state, args.video,
@@ -1842,6 +1916,21 @@ def cmd_set_visibility(args):
         "final_package_sha256": report["final_package_sha256"],
         "status": status_sent,
     }
+    if getattr(args, "catalogue", None):
+        # Root-fix batch 2, item 4: maintain + verify the
+        # series catalogue as part of this recorded step.
+        cat = _catalogue_step(args, token)
+        record["catalogue_verification"] = cat
+        if cat.get("ok"):
+            print(f"catalogue verified: {cat['topic']!r} "
+                  f"appended as published ({args.video_id}) "
+                  f"and the catalogue matches the channel's "
+                  f"uploads")
+        else:
+            print(f"CATALOGUE WARNING: the catalogue step "
+                  f"did not verify clean — see "
+                  f"catalogue_verification in the visibility "
+                  f"record: {json.dumps(cat, ensure_ascii=False)}")
     print("VISIBILITY_RECORD " + json.dumps(record, ensure_ascii=False))
     return 0
 
@@ -1933,6 +2022,16 @@ def main(argv=None):
                                     "plus a ruling block {owner, basis} and replaces the sealed "
                                     "final_package stage; its SHA-256 is bound into the "
                                     "visibility record")
+    p.add_argument("--catalogue", help="the series catalogue JSON "
+                                       "(docs/series-catalogue.json): at publication, append "
+                                       "this episode to its published list bound to "
+                                       "--video-id and verify the catalogue against the "
+                                       "channel's actual uploads, flagging any mismatch "
+                                       "in the visibility record (root-fix batch 2, "
+                                       "item 4). Requires --catalogue-topic")
+    p.add_argument("--catalogue-topic", help="the episode's topic exactly as it should "
+                                              "appear in the catalogue's published list "
+                                              "(required with --catalogue)")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     group = p.add_mutually_exclusive_group(required=True)
