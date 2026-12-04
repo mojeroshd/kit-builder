@@ -8,11 +8,15 @@ was an attestation: the pool recorded a license string
 per asset and nothing compared it to the allowlist, so a
 non-commercial 'CC BY-NC' asset passed every gate. The
 validator now checks EVERY pool asset
-(check_license_allowlist). Proofs: CC BY-NC -> FAIL;
-a missing license -> FAIL; PD / CC0 / CC BY 2.0 /
-CC BY-SA 4.0 / the generated in-house special case ->
-PASS; E12's real pool (Public domain x76, CC BY 2.0 x1)
--> PASS.
+(check_license_allowlist). Proofs: CC BY-NC -> FAIL in
+any era (a recorded disallowed license is a positive
+defect); a missing license -> FAIL from episode 14 on
+(the completeness era — E14's pool is 74/74) and NOT
+retro-failed for sealed earlier episodes (E8's pool
+carries licenses on 4 of 61 assets); PD / CC0 /
+CC BY 2.0 / CC BY-SA 4.0 / the generated in-house
+special case -> PASS; E12's real pool (Public domain
+x76, CC BY 2.0 x1) -> PASS.
 
 (b) TITLED CARD. The EndCard gate recorded an untitled
 card as NO_CARD — a pass shape — so a real episode could
@@ -71,9 +75,34 @@ expect("planted 'CC BY-NC 4.0' asset FAILs",
        "; ".join(v.items))
 
 v = V()
-vs.check_license_allowlist(v, pool_with(None))
-expect("asset with no recorded license FAILs",
+gap_pool = {"assets": {
+    "A1": {"file": "a.jpg", "license": "Public domain"},
+    "A2": {"file": "b.jpg"}}}
+vs.check_license_allowlist(v, gap_pool,
+                           {"episode": "e14-panic-1893"})
+expect("a missing license FAILs from episode 14 on "
+       "(the completeness era)",
+       len(v.items) == 1 and "A2" in v.items[0],
+       "; ".join(v.items))
+
+v = V()
+vs.check_license_allowlist(v, gap_pool,
+                           {"episode": "e8-panic-1792"})
+expect("the same gap in a sealed earlier episode is "
+       "not retro-failed (era discipline)",
+       not v.items, "; ".join(v.items))
+
+v = V()
+vs.check_license_allowlist(v, pool_with("CC BY-NC 4.0"),
+                           {"episode": "e8-panic-1792"})
+expect("a recorded 'CC BY-NC' FAILs in any era",
        len(v.items) == 1, "; ".join(v.items))
+
+v = V()
+vs.check_license_allowlist(v, pool_with(None))
+expect("a fixture pool with no episode identity and no "
+       "license is outside the completeness half",
+       not v.items, "; ".join(v.items))
 
 v = V()
 good = {"assets": {
@@ -92,6 +121,18 @@ e12_pool = json.loads(
 v = V()
 vs.check_license_allowlist(v, e12_pool)
 expect("E12's real pool PASSes the allowlist",
+       not v.items, "; ".join(v.items[:3]))
+
+e8_pool = json.loads(
+    (ROOT / "docs/ledger/task/e8-panic-1792/pool.json")
+    .read_text())
+e8_shotlist = json.loads(
+    (ROOT / "docs/ledger/task/e8-panic-1792/shotlist.json")
+    .read_text())
+v = V()
+vs.check_license_allowlist(v, e8_pool, e8_shotlist)
+expect("E8's sealed pool (licenses on 4 of 61 assets) "
+       "is not retro-failed by the completeness era",
        not v.items, "; ".join(v.items[:3]))
 
 # --- (b) titled card -----------------------------------------

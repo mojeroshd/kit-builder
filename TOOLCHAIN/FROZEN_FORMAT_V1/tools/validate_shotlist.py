@@ -1638,7 +1638,31 @@ _LICENSE_ALLOWLIST = {"PD", "CC0", "CC BY", "CC BY-SA",
                       "generated in-house"}
 
 
-def check_license_allowlist(v, pool):
+#: The episode from which a pool must carry a license on
+#: EVERY asset (root-fix batch 2, item 5). E14 is the first
+#: episode produced wholly after the allowlist check
+#: existed; its pool carries a license on all 74 assets
+#: (verified). Earlier pools are sealed history — E8's
+#: carries licenses on 4 of 61 assets — and the
+#: closed-packet ruling reserves sealed packets to
+#: hash-only verdicts, so completeness is era-keyed on the
+#: shotlist's declared episode number, never retro-applied.
+LICENSE_COMPLETENESS_FROM_EPISODE = 14
+
+
+def _episode_number(shotlist):
+    """The declared episode number from the shotlist's
+    episode slug ('e14-panic-1893' -> 14), or None when the
+    shotlist declares no parseable episode identity (lab
+    and fixture shotlists)."""
+    ep = (shotlist or {}).get("episode")
+    if not isinstance(ep, str):
+        return None
+    m = re.match(r"e(\d+)\b", ep.strip().lower())
+    return int(m.group(1)) if m else None
+
+
+def check_license_allowlist(v, pool, shotlist=None):
     """ROOT-FIX BATCH 2, ITEM 5 — the D4 license allowlist.
 
     STAGE_RULES D4 limits episode imagery to licensed
@@ -1650,12 +1674,37 @@ def check_license_allowlist(v, pool):
     asset's recorded license must now resolve to an
     allowlist family (the pre-existing 'generated in-house'
     special case rides along: channel-made mattes carry no
-    third-party rights). A missing license is a violation,
-    not a pass: D4's set is the whole of what may be used,
-    and an unrecorded license is unproven rights."""
+    third-party rights).
+
+    Two halves, two scopes:
+      - A PRESENT license outside the allowlist fails in
+        every pool, whenever the data is judged — a
+        recorded NC/ND string is a positive rights defect,
+        not an era artefact.
+      - A MISSING license (completeness) is enforced from
+        episode 14 on (LICENSE_COMPLETENESS_FROM_EPISODE):
+        E14's pool is complete (74/74), while sealed pools
+        predate license discipline (E8: 4/61) and are never
+        retro-failed — the era discipline every other
+        machine rule in this system follows. Lab/fixture
+        shotlists declare no episode number and are outside
+        the completeness half for the same reason."""
     assets = (pool or {}).get("assets") or {}
+    ep_num = _episode_number(shotlist)
+    completeness = ep_num is not None and \
+        ep_num >= LICENSE_COMPLETENESS_FROM_EPISODE
     for aid, entry in assets.items():
         lic = (entry or {}).get("license")
+        if not str(lic or "").strip():
+            if completeness:
+                v.add(f"pool asset {aid}: license is "
+                      f"missing — from episode "
+                      f"{LICENSE_COMPLETENESS_FROM_EPISODE} "
+                      f"on, every pool asset must carry its "
+                      f"D4 license (unproven rights may not "
+                      f"reach the screen; root-fix batch 2, "
+                      f"item 5)")
+            continue
         fam = _license_family(lic)
         if fam is None or fam not in _LICENSE_ALLOWLIST:
             v.add(f"pool asset {aid}: license {lic!r} is "
@@ -2898,7 +2947,7 @@ def _main_inner(v: Violations) -> int:
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
-    check_license_allowlist(v, pool)
+    check_license_allowlist(v, pool, shotlist)
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
     # A15 promotion: the mechanism constants follow the limits
