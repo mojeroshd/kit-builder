@@ -118,7 +118,7 @@ import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
                   "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
-                  "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "TimelineChart", "TimelineChart2",
+                  "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                   "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
@@ -130,7 +130,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
 CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
-                   "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "TimelineChart", "TimelineChart2",
+                   "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
                    "AnimatedLineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
@@ -885,7 +885,8 @@ _BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
 SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
                         "DualLineChart": ("DualLineChart2", 14),
                         "TimelineChart": ("TimelineChart2", 14),
-                        "ShareDonut": ("ShareDonut2", 14)}
+                        "ShareDonut": ("ShareDonut2", 14),
+                        "UnitGrid": ("UnitGrid2", 14)}
 
 # Successor -> original, for the limits aliasing below: a
 # successor resolves its limits from its original's entry
@@ -895,7 +896,8 @@ SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
 SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow",
                   "DualLineChart2": "DualLineChart",
                   "TimelineChart2": "TimelineChart",
-                  "ShareDonut2": "ShareDonut"}
+                  "ShareDonut2": "ShareDonut",
+                  "UnitGrid2": "UnitGrid"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",
@@ -905,7 +907,7 @@ SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
 # Templates whose layout dispatch calls chartScaffold with
 # caption: true (src/layout.mjs: AreaCompare and UnitGrid) —
 # the A7 dual-resolution envelope protects this caption path.
-CAPTION_SCAFFOLD_TEMPLATES = {"UnitGrid", "AreaCompare"}
+CAPTION_SCAFFOLD_TEMPLATES = {"UnitGrid", "UnitGrid2", "AreaCompare"}
 
 _DIRECTION_POS = {"rose", "grew", "increased", "climbed", "gained"}
 _DIRECTION_NEG = {"fell", "shrank", "decreased", "dropped", "lost"}

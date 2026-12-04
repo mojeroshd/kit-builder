@@ -868,6 +868,10 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
   // case below and read by the label painter (a value callout
   // appears when the draw front passes its point — never before).
   let alcFront: any = null;
+  // UnitGrid2 (fix-design v2 M13): the active state index,
+  // computed in its case below and read by the label painter
+  // (exactly one state's count label is visible at a time).
+  let ug2Active = -1;
   switch (anyEl.chartKind) {
     case 'MoneyFlow': {
       const clipW = el.bbox.x + u * el.bbox.w;
@@ -1187,6 +1191,44 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'UnitGrid2': {
+      // UnitGrid2 (fix-design v2 M13): the grid's lit count
+      // walks state to state. Each state lights (or unlights)
+      // toward its own highlighted count across its own
+      // window; between windows the last reached state holds.
+      // The legacy single state (win: null) keeps the
+      // original's sequential lighting over the chart window.
+      const states = g.states ?? [];
+      const legacy = states.length === 1 && !states[0].win;
+      let litCount = 0;
+      if (legacy) {
+        ug2Active = 0;
+        litCount = states[0].highlighted;
+      } else {
+        states.forEach((st: any, i: number) => {
+          if (st.win && frame >= st.win.from) {
+            ug2Active = i;
+            const p = Math.min(1, Math.max(0, (frame - st.win.from) / Math.max(1, st.win.to - st.win.from)));
+            const prev = i === 0 ? 0 : states[i - 1].highlighted;
+            litCount = Math.round(prev + (st.highlighted - prev) * p);
+          }
+        });
+      }
+      const totalCells = g.cells.length;
+      svg = (
+        <g>
+          {g.cells.map((c: any, i: number) => {
+            const lit = legacy ? (u >= ((i + 1) / totalCells) * 0.85 && i < litCount) : i < litCount;
+            return (
+              <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} rx={2}
+                fill={lit ? GOLD : 'rgba(201,170,115,0.10)'}
+                stroke="rgba(184,176,160,0.45)" strokeWidth={1} />
+            );
+          })}
+        </g>
+      );
+      break;
+    }
     case 'TimelineChart':
     case 'TimelineChart2': {
       svg = (
@@ -1244,6 +1286,13 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           const prog = w ? Math.min(1, Math.max(0, (frame - w.from) / Math.max(1, w.to - w.from))) : u;
           op = baseO * Math.min(1, Math.max(0, (prog - l.dl2.frontFrac) / 0.05));
         }
+        // UnitGrid2 (fix-design v2 M13): exactly one state's
+        // count label is visible — the active state's. The
+        // state's own mechWin fade (when bound) still applies
+        // on top of the gate.
+        if (anyEl.chartKind === 'UnitGrid2' && l.stateIdx !== undefined) {
+          op = l.stateIdx === ug2Active ? op : 0;
+        }
         return (
           <div key={i} style={{ opacity: op }}><ChartLabel l={l} /></div>
         );
@@ -1294,13 +1343,14 @@ export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
 export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
+export const UnitGrid2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
-  ShareDonut, ShareDonut2, TimeBreakdown, UnitGrid, TimelineChart, TimelineChart2,
+  ShareDonut, ShareDonut2, TimeBreakdown, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

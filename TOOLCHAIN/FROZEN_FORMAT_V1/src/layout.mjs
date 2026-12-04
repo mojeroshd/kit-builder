@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -647,6 +647,7 @@ function mechCandidates(shot, chartKind, plot, geometry) {
       });
       break;
     case 'UnitGrid':
+    case 'UnitGrid2':
       // The single-state form is legacy authoring; mechanism
       // elements are the successor's declared states.
       (c.states ?? []).forEach((el, i) => push(el, 'state', i, {
@@ -1053,6 +1054,13 @@ export function chartRegistration(shot, chartEl) {
   };
   const labelRecords = (list, kind, fallbackRole) => {
     for (const lab of list ?? []) {
+      // Time-multiplexed alternatives (UnitGrid2's non-settled
+      // state count labels): never painted simultaneously with
+      // the settled label that does register, so they are not
+      // simultaneous drawables. No pre-successor geometry
+      // carries `alt` — this skip is inert for every existing
+      // chart kind.
+      if (lab.alt === true) continue;
       add(kind, lab.role ?? fallbackRole, regBox(lab), 'exact');
     }
   };
@@ -1188,7 +1196,8 @@ export function chartRegistration(shot, chartEl) {
       }
       break;
     }
-    case 'UnitGrid': {
+    case 'UnitGrid':
+    case 'UnitGrid2': {
       for (const c of g.cells) add('chart-cell', 'cell', regBox(c), 'exact');
       break;
     }
@@ -3053,6 +3062,89 @@ function buildUnitGrid(shot, ctx, plot, L) {
   return { cells, labels };
 }
 
+function buildUnitGrid2(shot, ctx, plot, L) {
+  // UnitGrid2 (fix-design v2 §3): M13 — the `states` prop.
+  // The original can show exactly ONE highlight count, so a
+  // second narration beat ("five of twenty-five… then, after
+  // the merger, nine") had no visual counterpart (LAB_06).
+  // The successor carries a list of states; each state is a
+  // payload element (highlighted + countText) with its own
+  // window — a mechanism binding when the narration binds it,
+  // an author reveal, or an equal slice of the chart window.
+  // The validator makes >= 2 states mandatory when the shot's
+  // bound elements span >= 2 cues (A10). Without `states`,
+  // the successor is the original's single state exactly.
+  // M12 plate fit is the dispatch's (A13).
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqNum(shot, c.total, 'unit grid total');
+  const n = Math.sqrt(c.total);
+  if (!Number.isInteger(n) || c.total < 16 || c.total > 100) {
+    throw new LimitError(`${shot.shot_id}: UnitGrid2 total must be a perfect square 16..100 (got ${c.total})`);
+  }
+  let states = c.states;
+  if (states === undefined) {
+    reqNum(shot, c.highlighted, 'unit grid highlighted');
+    reqStr(shot, c.countText, L.count_max_chars, 'unit grid countText');
+    states = [{ highlighted: c.highlighted, countText: c.countText }];
+  }
+  if (!Array.isArray(states) || states.length < 1 || states.length > 6) {
+    throw new LimitError(`${shot.shot_id}: UnitGrid2 states must be a list of 1..6`);
+  }
+  for (const [i, st] of states.entries()) {
+    if (!Number.isInteger(st.highlighted) || st.highlighted < 0 || st.highlighted > c.total) {
+      throw new LimitError(`${shot.shot_id}: UnitGrid2 state ${i} highlighted must be an integer 0..total`);
+    }
+    reqStr(shot, st.countText, L.count_max_chars, `unit grid state ${i} countText`);
+  }
+  // Windows: binding first, then the state's own reveal, then
+  // an equal slice of the chart window (the legacy single-
+  // state form keeps win null = the chart window itself).
+  const chartWin = c.reveal ?? [0, shot.duration_s];
+  const stateWins = states.map((st, i) => {
+    const b = mechBindingOf(shot, st, `UnitGrid2 element ${i} (state)`);
+    if (b) return frames(ctx.fps, b.reveal[0], b.reveal[1]);
+    if (Array.isArray(st.reveal)) return frames(ctx.fps, st.reveal[0], st.reveal[1]);
+    if (states.length === 1) return null;
+    const span = (chartWin[1] - chartWin[0]) / states.length;
+    return frames(ctx.fps, chartWin[0] + i * span, chartWin[0] + (i + 1) * span);
+  });
+  const side = Math.min(plot.h, plot.w * 0.56);
+  const cell = side / n;
+  const gap = Math.max(2 * s, cell * 0.1);
+  const gx = plot.x;
+  const gy = plot.y + (plot.h - side) / 2;
+  const settled = states[states.length - 1];
+  const cells = [];
+  for (let i = 0; i < c.total; i++) {
+    const cx = gx + (i % n) * cell;
+    const cyy = gy + Math.floor(i / n) * cell;
+    cells.push({
+      x: round2(cx + gap / 2), y: round2(cyy + gap / 2),
+      w: round2(cell - gap), h: round2(cell - gap),
+      on: i < settled.highlighted,
+    });
+  }
+  const countSize = L.count_font_px_at_1080 * s;
+  const countH = countSize * FONT_METRICS.playfair900.line_height;
+  const rx = gx + side + 42 * s;
+  const labels = [];
+  const stateGeos = states.map((st, i) => {
+    const countW = measureText(st.countText, 'playfair900', countSize);
+    if (rx + countW > plot.x + plot.w) throw new LimitError(`${shot.shot_id}: UnitGrid2 state ${i} count readout does not fit beside the grid`);
+    const lab = chartLabel(st.countText, rx, plot.y + plot.h / 2 - countH / 2, countW, 'playfair900', countSize, CH.gold, 'left', 'value-label');
+    // The painter shows exactly one state's count at a time
+    // (stateIdx); time-multiplexed alternatives are not
+    // simultaneous drawables, so only the settled (last)
+    // state's label registers (chartRegistration skips `alt`).
+    lab.stateIdx = i;
+    if (i < states.length - 1) lab.alt = true;
+    labels.push(lab);
+    return { win: stateWins[i], highlighted: st.highlighted, countText: st.countText };
+  });
+  return { cells, labels, states: stateGeos };
+}
+
 function buildTimeline(shot, ctx, plot, L) {
   const { s } = ctx;
   const c = shot.props.chart;
@@ -4571,6 +4663,17 @@ export function layoutShot(shot, env) {
     case 'UnitGrid': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart', caption: true });
       pushChart(shot, ctx, elements, 'UnitGrid', plot, win, buildUnitGrid(shot, ctx, plot, L));
+      break;
+    }
+    case 'UnitGrid2': {
+      // A13 plate fit (successor-scoped): extent = the grid +
+      // the count readout; marks = grid + readout (sparse by
+      // count, so the fit applies without the occupancy
+      // refusal — A13's sparse exemption).
+      const { plot, win, geometry } = buildFittedChart(shot, ctx, elements, credit, allFrames,
+        { chartProp: 'chart', caption: true }, buildUnitGrid2,
+        (g) => unionExtent([...g.cells, ...g.labels]), 2, 'UnitGrid2');
+      pushChart(shot, ctx, elements, 'UnitGrid2', plot, win, geometry);
       break;
     }
     case 'TimelineChart': {
