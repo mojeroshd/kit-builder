@@ -170,6 +170,17 @@ export const CONTRACTS = {
     "value"
    ]
   },
+  "NumberCard2": {
+   "asset": {
+    "aspect_max": 3.4,
+    "aspect_min": 0.35,
+    "focal_required": true,
+    "required": true
+   },
+   "required_props": [
+    "value"
+   ]
+  },
   "PhotoCard": {
    "asset": {
     "aspect_max": 3.4,

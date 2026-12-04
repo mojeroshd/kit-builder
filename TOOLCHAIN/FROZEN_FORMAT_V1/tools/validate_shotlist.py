@@ -919,12 +919,14 @@ SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow",
                   "UnitGrid2": "UnitGrid",
                   "SlopeChart2": "SlopeChart",
                   "TimeBreakdown2": "TimeBreakdown",
-                  "WaterfallChart2": "WaterfallChart"}
+                  "WaterfallChart2": "WaterfallChart",
+                  "NumberCard2": "NumberCard"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",
                        "UnitGrid2", "SlopeChart2",
-                       "TimeBreakdown2", "WaterfallChart2"}
+                       "TimeBreakdown2", "WaterfallChart2",
+                       "NumberCard2"}
 # Templates whose asset is a real-image backing for the
 # first-reveal rule (a shot on a real image is never empty).
 # Every chart name belongs here, successors included — the
@@ -935,7 +937,7 @@ SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
 # subset of this set.
 REAL_IMAGE_TEMPLATES = {
     "PhotoFull", "PhotoCard", "DocPage", "MapShot",
-    "NumberCard", "KineticStatement", "QuoteCard",
+    "NumberCard", "NumberCard2", "KineticStatement", "QuoteCard",
     "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart",
     "DualLineChart", "DualLineChart2", "WaterfallChart",
     "WaterfallChart2", "SlopeChart", "SlopeChart2",

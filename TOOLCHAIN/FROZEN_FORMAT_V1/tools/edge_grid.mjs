@@ -85,6 +85,7 @@ const SUCCESSOR_BASE = {
   UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart',
   TimeBreakdown2: 'TimeBreakdown',
   WaterfallChart2: 'WaterfallChart',
+  NumberCard2: 'NumberCard',
 };
 function add(template, suffix, dimension, mutate, aspect = 1.6, expect = 'pass', dur = 6.0) {
   const base = baseByTemplate.get(template)
@@ -234,6 +235,21 @@ add('TimeBreakdown2', 'segments-max', 'segments at max_segments, both sides summ
 add('WaterfallChart2', 'base', 'golden base, unmutated', () => {});
 add('WaterfallChart2', 'steps-max', 'steps at max_steps, still closing on the total', (p) => { p.chart.start.label = 'SPECIE'; p.chart.steps = [{ label: 'LOANS', value: -38, valueText: '-$38k' }, { label: 'REDEEMED', value: -27, valueText: '-$27k' }, { label: 'DEPOSITS', value: 19, valueText: '+$19k' }, { label: 'BORROWED', value: 12, valueText: '+$12k' }, { label: 'FEES', value: -6, valueText: '-$6k' }, { label: 'REBATED', value: 6, valueText: '+$6k' }]; });
 add('WaterfallChart2', 'labels-max', 'step labels at max_chars in spaced widest glyphs — the column slot is the binding width: expect a clean fail-closed layout rejection', (p) => { p.chart.steps = p.chart.steps.map((s) => ({ ...s, label: wspaced(L('WaterfallChart').label_max_chars) })); }, 1.6, 'reject-clean');
+// --- NumberCard2 (R8-F4 root fix, 2026-12-04): the original's
+// envelope cases run against the successor; the value-max
+// expectation FLIPS — the count the original refuses (widest
+// intermediate wider than the final-string plate) fits by
+// construction under the successor, whose plate is sized to
+// the widest enumerated string. The new count-unfittable case
+// carries the successor's own fail-closed boundary.
+add('NumberCard2', 'base', 'golden base, unmutated', () => {});
+add('NumberCard2', 'short-153', 'the E7_32 case: a 3-char value with <=4 unique chars (font-load measurement class)', (p) => { p.value = { text: '153', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard2', 'short-6pct', 'a 2-char value (percent)', (p) => { p.value = { text: '6%', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard2', 'value-max', 'value at max_chars, counted to the widest formatted number — under NumberCard2 the plate is sized to the widest enumerated string (104,000,000, 980px), so the count the original refuses FITS by construction: expect a pass (worst-case fit by construction, R8-F4 root fix)', (p) => { p.value = { text: '999,999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard2', 'count-widths', 'count-up whose intermediate strings span 1..6 digits', (p) => { p.value = { text: '999,999', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 999999 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard2', 'decimal-count', 'the E8_09 case (library v2.3): a free count whose declared text carries a decimal — the held string must equal the declared text', (p) => { p.value = { text: '$64.5M', count: true, reveal: [0.4, 2.2], out: 5.8 }; });
+add('NumberCard2', 'decimal-anchored', 'the anchored twin of decimal-count (library v2.3): anchors landing on a decimal the declared text carries', (p) => { p.value = { text: '$64.5M', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 2.4, value: 64.5 }], reveal: [0.4, 2.4], out: 5.8 }; });
+add('NumberCard2', 'count-unfittable', 'an anchored count swept through an intermediate so wide (1e24) that its widest enumerated string cannot fit the max width even at the minimum font — expect a clean fail-closed layout rejection at design time, never a static card (NumberCard2 worst-case fit, R8-F4 root fix)', (p) => { p.value = { text: '$1,000,000', count: true, anchors: [{ at: 0.4, value: 0 }, { at: 1.4, value: 1e24 }, { at: 2.4, value: 1000000 }], reveal: [0.4, 2.4], out: 5.8 }; }, 1.6, 'reject-clean');
 
 const missing = Object.keys(contracts.templates).filter((t) => !cases.some((c) => c.template === t));
 if (missing.length) throw new Error(`grid does not cover templates: ${missing.join(', ')}`);
