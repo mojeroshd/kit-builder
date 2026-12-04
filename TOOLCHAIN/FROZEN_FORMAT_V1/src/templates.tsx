@@ -1440,19 +1440,24 @@ export const UnitGrid2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 
-export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
-  PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
-  ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
-};
-
 // NumberCard2 (R8-F4 root fix, DECISIONS 2026-12-04): the
 // successor differs from NumberCard only in how the layout
 // sizes the value box (to the count's widest enumerated
 // string); the render is the same component — it draws the
 // count's current string centred in whatever box the layout
-// emitted.
+// emitted. Declared here, with the other successor aliases,
+// BEFORE the TEMPLATES map that references it (a const
+// referenced by the map must not sit in its temporal dead
+// zone — the first placement after the map threw
+// "Cannot access 'NumberCard2' before initialization" at
+// render time; the successor suite now checks the order).
 export const NumberCard2: React.FC<{ shot: ShotData }> = NumberCard;
+
+export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
+  PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, NumberCard2, QuoteCard, KineticStatement, EndCard,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, WaterfallChart2, SlopeChart, SlopeChart2, AreaCompare,
+  ShareDonut, ShareDonut2, TimeBreakdown, TimeBreakdown2, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
+};
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
   useFontsReady();
