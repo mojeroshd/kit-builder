@@ -1,8 +1,8 @@
 {
  "tool": "build_stills_pack.py",
  "inputs": {
-  "manifest_sha256": "3e6c6ed9bfc6d17ce5c28ae155695b8dd83da6c8fb48856228016c3a22f41342",
-  "shotlist_sha256": "47e0578a564323186010bcf7acaefde621377b37bf8f4f52efdeb069588e02e2"
+  "manifest_sha256": "84f3e317a1df3bc777bd4db9756d98b97b3308cc3764becd637d98abb582ad65",
+  "shotlist_sha256": "00188478092d8f6b229243117f0f1ffd5af3ab705da7e0ce7efd75330d9cc547"
  },
  "shots": 76,
  "shots_detail": [
@@ -846,7 +846,7 @@
  "sheets": [
   {
    "file": "sheet-00.jpg",
-   "sha256": "322cccda04c5c47a76f20c782dfcecdf932f863686994dfc58b2f8b108e2121f"
+   "sha256": "b337789cb55ac5a3f2fc84ac21817b69f6531202db879d68352089af113f9855"
   },
   {
    "file": "sheet-01.jpg",
@@ -858,7 +858,7 @@
   },
   {
    "file": "sheet-03.jpg",
-   "sha256": "1a1aa306f7d7a817b128858ef1bd8568a2063318c24225545f2c5717ca4c793e"
+   "sha256": "35db0c2d1286caa9695a3d0db7ba1f90ec35e0bcc223164874dae24d63b51f2f"
   },
   {
    "file": "sheet-04.jpg",
@@ -866,11 +866,11 @@
   },
   {
    "file": "sheet-05.jpg",
-   "sha256": "d51a049a9c91f76851d046dd91b6496e6d37dd9d3774df2836ebc8a304d5df19"
+   "sha256": "905d1d7af317b9c9392b20c76c5ff98fe73cd98536a32714f8f84fd44f7b1c0e"
   },
   {
    "file": "sheet-06.jpg",
-   "sha256": "dc40fc0c09c83f73b2852f0b7aed4553a2eb0a65ffda0bb60b7bb79420e0521f"
+   "sha256": "2ffba6d5bc653e4d2acc69eaa847ed7838d9d25be8b6fa2d517c4f3118a24e85"
   },
   {
    "file": "sheet-07.jpg",
@@ -878,7 +878,7 @@
   },
   {
    "file": "sheet-08.jpg",
-   "sha256": "a939a5ac02296ac029ac3c3e85f223ea5c8ced2de50053a0fc4e939304be48d4"
+   "sha256": "ef50347ba0395fb62cd5f1612d9c1fef7bb01ef005c689222fa9211a70b3d638"
   },
   {
    "file": "sheet-09.jpg",
@@ -926,7 +926,7 @@
   },
   {
    "file": "sheet-20.jpg",
-   "sha256": "a64c3d2fe93b5c09ca17b0f3ada44ec3f2b13c5238b6debdcbddade2afb13a70"
+   "sha256": "f000097b79ad54c254333451af8e1c164bce1ff63d7ac4ce3f77ecffbcb71113"
   },
   {
    "file": "sheet-21.jpg",
@@ -934,11 +934,11 @@
   },
   {
    "file": "sheet-22.jpg",
-   "sha256": "4020c791d2c9169e7c602ab3178de7f2216fb541bfc4ce39411bec4fbded3071"
+   "sha256": "d020f9cd1ae319ced3e34fa7ae7210a3e0cf933623fb21715614e42805fc54d9"
   },
   {
    "file": "sheet-23.jpg",
-   "sha256": "0a91bc5a1081aa0f28891415a6203d0597ebbfc0c54c3692f2ad037f8b08ec06"
+   "sha256": "79ac13af95b9e0e79e8ade417e0dc1bd719b09d56647343b89a949dacb688597"
   },
   {
    "file": "sheet-24.jpg",
