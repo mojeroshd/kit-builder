@@ -528,6 +528,7 @@ def b17_11():
              "--assets-dir", str(assets),
              "--stills-dir", str(stills),
              "--asr-words", str(pkt / "asr-words.json"),
+             "--alignment", str(pkt / "narration-alignment.json"),
              "--narration", str(narr),
              "--spec", str(pkt / "custom-spec.json"),
              "--out", str(pkt / "preflight-record.json")],

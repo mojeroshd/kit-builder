@@ -335,6 +335,13 @@ def preflight_episode(td):
                             "reveal": [0.3, 0.9], "out": 5.8}}}]}
     (td / "shotlist.json").write_text(json.dumps(shotlist))
     (td / "asr-words.json").write_text(json.dumps({"words": []}))
+    # v2.12 item 9: the fixture's sealed alignment binds its
+    # own ASR stream, so the preflight's asr-binding layer
+    # chains (master mode).
+    (td / "narration-alignment.json").write_text(json.dumps(
+        {"schema": "narration-alignment.fixture",
+         "asr_sha256": hashlib.sha256(
+             (td / "asr-words.json").read_bytes()).hexdigest()}))
     stills = td / "stills"
     stills.mkdir()
     Image.new("RGB", (640, 360), (200, 40, 40)).save(
@@ -354,6 +361,7 @@ def run_preflight(td, narration=None, shotlist=None):
            "--pool", td / "pool.json", "--cues", td / "cues.json",
            "--assets-dir", assets, "--stills-dir", stills,
            "--asr-words", td / "asr-words.json",
+           "--alignment", td / "narration-alignment.json",
            "--out", td / "preflight-record.json"]
     if narration is not None:
         cmd += ["--narration", narration]

@@ -71,6 +71,19 @@ still of every shot into the record:
                                from here
       asr_words_sha256      <- the ASR word timings the
                                word-sync layer audited against
+      asr_master_sha256,    <- the v2.12 item-9 binding:
+      asr_binding,             the sealed alignment's master
+      asr_correction_log_      stream hash, whether the
+        sha256                   consumed stream IS that
+                               master ("master") or a corrected
+                               derivative chained to it through
+                               its derivation log ("derivative"),
+                               and that log's hash (null in
+                               master mode). The binding is
+                               verified before any layer runs;
+                               an unbound stream fails the
+                               preflight and a missing
+                               --alignment makes it INCOMPLETE
       stills: {dir, count, fingerprint, files: [{name,
                 sha256}]}   <- provenance (R5-#15 half): the
                 fingerprint is a hash over the sorted
@@ -130,6 +143,58 @@ DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def verify_asr_binding(asr_raw, alignment_doc, log_doc):
+    """v2.12 item 9 — bind the ASR stream the word-sync layer is
+    about to audit to the episode's sealed narration alignment.
+
+    The sealed alignment binds ONE master stream by hash
+    (narration-alignment.json's asr_sha256 — the voice stage's
+    raw ASR). The preflight may consume that master itself, or
+    a corrected derivative of it; a derivative binds only
+    through its derivation log, which must name the SAME master
+    as both its raw source and its sealed-alignment cross-check
+    (the episode correctors' recorded shape: raw_asr_sha256,
+    sealed_alignment_asr_sha256, item9_crosscheck == "PASS").
+
+    Returns (mode, master_sha256, derivative_sha256) with mode
+    "master" or "derivative". Raises ValueError on any broken
+    link — a stream that cannot chain to the sealed master is
+    not a stream this preflight may pass on (the E11/E12 defect
+    class: a scene-side stream silently differing from the
+    sealed one)."""
+    derivative_sha = sha256_bytes(asr_raw)
+    master_sha = (alignment_doc.get("asr_sha256")
+                  if isinstance(alignment_doc, dict) else None)
+    if not (isinstance(master_sha, str) and len(master_sha) == 64
+            and set(master_sha) <= set("0123456789abcdef")):
+        raise ValueError(
+            "the sealed alignment carries no usable asr_sha256 "
+            "— there is no sealed master stream to bind to")
+    if derivative_sha == master_sha:
+        return ("master", master_sha, derivative_sha)
+    if log_doc is None:
+        raise ValueError(
+            "the consumed ASR stream is not the sealed master "
+            f"(its sha256 {derivative_sha[:12]}… != the sealed "
+            f"asr_sha256 {master_sha[:12]}…) and no derivation "
+            "log binds it to that master — a corrected stream "
+            "must carry its corrector's log (v2.12 item 9)")
+    if not isinstance(log_doc, dict) \
+            or log_doc.get("raw_asr_sha256") != master_sha:
+        raise ValueError(
+            "the derivation log's raw_asr_sha256 does not name "
+            "the sealed master — this derivative descends from "
+            "a different stream than the voice stage sealed "
+            "(v2.12 item 9)")
+    if log_doc.get("sealed_alignment_asr_sha256") != master_sha \
+            or log_doc.get("item9_crosscheck") != "PASS":
+        raise ValueError(
+            "the derivation log carries no PASS item-9 "
+            "cross-check against the sealed alignment "
+            "(v2.12 item 9)")
+    return ("derivative", master_sha, derivative_sha)
 
 
 def _canonical(record) -> bytes:
@@ -709,6 +774,22 @@ def main() -> int:
     ap.add_argument("--assets-dir")
     ap.add_argument("--stills-dir")
     ap.add_argument("--asr-words", default=None)
+    ap.add_argument("--alignment", default=None,
+                    help="the sealed narration-alignment.json; "
+                         "the consumed ASR stream is bound to "
+                         "its asr_sha256 before any layer runs "
+                         "(v2.12 item 9): without it the "
+                         "preflight is INCOMPLETE, and a stream "
+                         "that does not chain to the sealed "
+                         "master FAILs")
+    ap.add_argument("--asr-log", default=None,
+                    help="the corrected-ASR derivation log "
+                         "(default: the '<asr-words stem>"
+                         "-log.json' sibling of --asr-words); "
+                         "required when the consumed stream is "
+                         "a corrected derivative rather than "
+                         "the sealed master itself (v2.12 "
+                         "item 9)")
     ap.add_argument("--narration", default=None,
                     help="the locked narration text file; when "
                          "given, the validator binds every cue "
@@ -774,6 +855,15 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE
+    if a.alignment is None:
+        print("PREFLIGHT INCOMPLETE: --alignment was not "
+              "supplied, so the ASR stream the word-sync layer "
+              "would audit cannot be bound to the sealed "
+              "narration alignment — the layer would run on an "
+              "unverified stream (v2.12 item 9)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
     try:
         _early_shots = json.loads(
             Path(a.shotlist).read_bytes()).get("shots")
@@ -786,6 +876,61 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE
+
+    # --- ASR-stream binding (v2.12 item 9): the stream the
+    # word-sync layer will audit is verified against the
+    # sealed narration alignment BEFORE any layer consumes
+    # it, and the SAME bytes are reused by the word-sync
+    # layer below (one read: executed == stamped, INV-2).
+    # A stream that does not chain to the sealed master
+    # fails here — cheaply, before layout or geometry burn
+    # any work on timings no seal covers. (When --asr-words
+    # is absent the word-sync layer's own fail-closed check
+    # below still fires; there is nothing to bind.)
+    asr_raw = None
+    asr_binding = None
+    if a.asr_words:
+        asr_raw = Path(a.asr_words).read_bytes()
+        try:
+            alignment_doc = json.loads(
+                Path(a.alignment).read_bytes())
+        except (OSError, ValueError) as exc:
+            print("PREFLIGHT FAIL at asr-binding: the sealed "
+                  f"alignment cannot be read ({exc}) — no "
+                  "binding can be verified (v2.12 item 9)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
+        log_doc = None
+        log_sha = None
+        log_p = (Path(a.asr_log) if a.asr_log else
+                 Path(a.asr_words).with_name(
+                     Path(a.asr_words).stem + "-log.json"))
+        if log_p.exists():
+            try:
+                log_raw = log_p.read_bytes()
+                log_doc = json.loads(log_raw)
+                log_sha = sha256_bytes(log_raw)
+            except (OSError, ValueError):
+                log_doc = {}  # an unreadable log binds nothing
+        try:
+            _mode, _master_sha, _deriv_sha = verify_asr_binding(
+                asr_raw, alignment_doc, log_doc)
+        except ValueError as exc:
+            print(f"PREFLIGHT FAIL at asr-binding: {exc}")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return 1
+        asr_binding = {
+            "mode": _mode,
+            "master_sha256": _master_sha,
+            "derivative_sha256": _deriv_sha,
+            "correction_log_sha256":
+                log_sha if _mode == "derivative" else None,
+        }
+        print(f"preflight: asr-binding PASS ({_mode}: the "
+              f"consumed stream chains to the sealed master "
+              f"{_master_sha[:12]}…)")
 
     shotlist_p = Path(a.shotlist)
     out_p = Path(a.out)
@@ -943,7 +1088,10 @@ def main() -> int:
     _spec_ws, spec_raw, _spec_sha = \
         deliverable_spec.resolve_spec(a.spec)
     gates_l = limits.get("gates") or {}
-    asr_raw = Path(a.asr_words).read_bytes()
+    # asr_raw was read ONCE by the asr-binding layer above
+    # (v2.12 item 9) and is reused here — the bytes the
+    # binding verified are the bytes this layer audits and
+    # the record stamps (INV-2).
     asr_doc = json.loads(asr_raw)
     asr_words = asr_doc["words"] if isinstance(asr_doc, dict) \
         else asr_doc
@@ -1395,6 +1543,10 @@ def main() -> int:
         "window_gates": wg["window_gates"],
         "asset_mix": mix,
         "asr_words_sha256": sha256_bytes(asr_raw),
+        "asr_master_sha256": asr_binding["master_sha256"],
+        "asr_binding": asr_binding["mode"],
+        "asr_correction_log_sha256":
+            asr_binding["correction_log_sha256"],
         "narration_sha256": (sha256_bytes(
             Path(a.narration).read_bytes()) if a.narration
             else None),

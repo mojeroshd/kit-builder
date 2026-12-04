@@ -17,6 +17,7 @@ shora #4 items 3 and 5).
 Usage: python3 tools/preflight_negative_tests.py
 Exit 0 when every expectation holds.
 """
+import hashlib
 import json
 import subprocess
 import sys
@@ -107,6 +108,13 @@ def make_episode(td: Path):
     # No words-mode shots in this fixture: an empty ASR word
     # list satisfies the (post-E8) word-sync layer.
     (td / "asr-words.json").write_text(json.dumps({"words": []}))
+    # v2.12 item 9: the fixture's sealed alignment binds its
+    # own ASR stream (master mode for the preflight's
+    # asr-binding layer).
+    (td / "narration-alignment.json").write_text(json.dumps(
+        {"schema": "narration-alignment.fixture",
+         "asr_sha256": hashlib.sha256(
+             (td / "asr-words.json").read_bytes()).hexdigest()}))
     stills = td / "stills"
     stills.mkdir()
     Image.new("RGB", (640, 360), (200, 40, 40)).save(
@@ -136,6 +144,7 @@ def main() -> int:
                  "--assets-dir", assets,
                  "--stills-dir", stills,
                  "--asr-words", td / "asr-words.json",
+                 "--alignment", td / "narration-alignment.json",
                  "--narration", td / "narration.txt",
                  "--out", record])
         expect("GOOD preflight writes a record binding every "

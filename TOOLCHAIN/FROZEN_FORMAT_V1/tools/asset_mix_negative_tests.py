@@ -29,6 +29,7 @@ with a note when it is absent.
 Usage: python3 tools/asset_mix_negative_tests.py
 Exit 0 when every expectation holds.
 """
+import hashlib
 import json
 import shutil
 import subprocess
@@ -234,6 +235,14 @@ def main() -> int:
                          if c["id"] == shot55["narration"]["cue_id"]]}
             (td / "cues55.json").write_text(json.dumps(sub))
             (td / "asr55.json").write_text(json.dumps({"words": asr}))
+            # v2.12 item 9: the fixture's sealed alignment
+            # binds this stream (master mode).
+            (td / "narration-alignment.json").write_text(
+                json.dumps(
+                    {"schema": "narration-alignment.fixture",
+                     "asr_sha256": hashlib.sha256(
+                         (td / "asr55.json").read_bytes()
+                     ).hexdigest()}))
             (td / "sl55.json").write_text(json.dumps({"shots": [shot55]}))
             stills = td / "stills55"
             stills.mkdir()
@@ -247,6 +256,7 @@ def main() -> int:
                      "--assets-dir", RUNTIME_E8 / "pool-src-files",
                      "--stills-dir", stills,
                      "--asr-words", td / "asr55.json",
+                     "--alignment", td / "narration-alignment.json",
                      # v2.11 (CE-4, F-39): the sealed E8
                      # narration from the repo packet — no
                      # record is written without it.
