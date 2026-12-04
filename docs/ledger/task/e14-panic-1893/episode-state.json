@@ -26,6 +26,65 @@
       "sealed_on": "2026-12-04T09:51:47+00:00",
       "sha256": "bbb01512460c582ebb610640b8186c7109ee0243253983cc59e65c87d581932d"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "66112d044282304308d49c549bc71e54fc7607e8933c2786e9306d26e335a423"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "ce423c07e3c584696f44fda505fdd3a55d58cb284921aa4696ca6872cdc86f84"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "cd1d30337392d3b014be1f1e64fd21a3d8521f60502c3e36d8a8ac6a7d15b171"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "091fafecfbfc68864a08e0d466f6f3d30a9eef0aa87eea34cf670308b46d4d17"
+          }
+        },
+        "reviewer": "Independent X1 story-craft sheet (x1-review.md) built from two parallel pre-lock red-team rounds — Xingchi Sol via Codex (25 findings) and a fresh-context independent reader (19 findings), both FIX-THEN-LOCK; adjudication against claim-ledger.csv and gate1-verification.md in build/redteam-adjudication.md (two material errors caught by both rounds: the contract quantity first drafted as 3,570,000 oz against the record's 3,500,000, and Cleveland's $147M issuance total first drafted as a gold-redemption total); the rewritten text was delta-rechecked by Xingchi Sol (banned list B1-B9 CLEAN, numerical claim trace clean, five wording items closed by adopting the reviewer's prescribed remedies), 2026-12-04"
+      },
+      "prev_digest": "338d91760da268d339dd18b984eeaecdd54d1b953064547043f330f4dcbb0aee",
+      "recorded_by": "Agent (E14 text lock, 2026-12-04)",
+      "sealed_on": "2026-12-04T10:08:46+00:00",
+      "sha256": "a9e6ceae44befbd67d789bff8672e89eae4179373df641a7b2c9ed3cfcd1d192"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "attestations": [
@@ -53,5 +112,5 @@
       "sha256": "d1df59280a4e10c45f56682f29d512562a1518b492e5ab29506dda3d00f71c17"
     }
   },
-  "state_sha256": "408c04b2982b982ad22de33df297ea452be5c3d7b13739bd5c619cada2828954"
+  "state_sha256": "d4c74293f8e83b7670c60794b03e917ab919db5bbcdc8509934fa28f9d1c1d89"
 }

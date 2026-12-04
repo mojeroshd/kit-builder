@@ -1,0 +1,17 @@
+1. **CLAIM TRACE — BLOCKER: “never cancelled” exceeds C04.** C04 establishes that the **1893 repeal** did not cancel outstanding notes. The Echo turns this into an unlimited claim: “never cancelled, they stayed in circulation, each one still entitled to coin on demand.” Replace with: “Repeal had left the existing notes redeemable in coin.” The Ledger’s “every note … stayed redeemable” likewise needs that temporal limit.
+
+2. **CLAIM TRACE — SHOULD-FIX: the 1879 trace remains incomplete.** The verification record establishes a reserve level on January 1, 1879; that alone does not establish the full proposition that the Treasury had since redeemed “its paper money” in gold on demand. Add direct evidence identifying the notes covered and the redemption practice, or narrow the sentence. This is a coverage gap, not a finding that the resumption date is wrong.
+
+3. **CLAIM TRACE — NOTE: the revised numerical claims otherwise trace successfully.** C01, C04–C15, C17–C22, and C24–C26 support the relevant narration, supplemented by gate1-verification’s contract details, withdrawal flows, and confirmed reserve spine. The Cleveland quotation matches the verification record. The 158-bank breakdown sums correctly: 86 + 65 + 7. None of C16’s four unresolved observations, C23, or dropped C27 appears.
+
+4. **BANNED LIST B1–B9 — CLEAN.** The “500 banks failed” wording is explicitly corrected, not asserted. Unemployment is named and labelled as Lebergott’s estimate. The Europe provision remains a contractual term. The Warning expressly distinguishes the reserve mechanism from the panic’s multiple causes. The other prohibited formulations are absent.
+
+5. **STORY CRAFT — BLOCKER: the opening still overstates the gold entitlement.** “Every Treasury note … rested on one assurance: the gold is there,” followed by a reserve existing so “any holder of the government’s paper could be paid in gold,” suggests a universal gold promise. C01/C24 establish the Secretary’s discretion for Sherman notes, which the later explanation correctly acknowledges. Use consistent language: “The Treasury’s practice of paying gold made confidence in the reserve crucial.”
+
+6. **STORY CRAFT — SHOULD-FIX: the syndicate conclusion exceeds the documented accounting.** “The bankers’ account is the one that closed in their favour” implies an exclusive winner despite the explicitly unknown European profit and the absence of comprehensive accounts for other participants. “Walked away clean” also suggests more than the recorded commercial outcome. Prefer: “The American syndicate recorded a profit. The European account’s profit is not stated in this volume.”
+
+7. **STORY CRAFT — SHOULD-FIX: “The contract held” implies complete contractual compliance.** The verification record expressly says performance departed from the Europe provision with Treasury acquiescence. Completed gold receipts support “The gold deliveries were completed,” without implying every original term was fulfilled.
+
+8. **STORY CRAFT — NOTE: the narrative structure works.** The thesis is restateable: silver purchases issued reusable notes whose gold redemption drained a confidence-sensitive reserve amid wider financial weaknesses. The backward transition is signposted, repeal exposes the mechanism’s persistence, and the ending earns its promise-and-number callback. The Ledger identifies payment, documented profit, social costs, and an accounting unknown. Exact-number density remains demanding for the ear, particularly in Machine and Ledger.
+
+FIX-THEN-LOCK
