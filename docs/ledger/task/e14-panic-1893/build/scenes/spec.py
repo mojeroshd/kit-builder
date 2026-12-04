@@ -131,7 +131,7 @@ def focal_for(asset):
 # crop and takes the widest start with the drift carrying the
 # face further left, off the plates.
 CAMERA = {
-    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.12,
+    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.16,
                         "txFrom": -10.0, "txTo": -8.0},
     "photo-sherman": {"scaleFrom": 1.00, "scaleTo": 1.14,
                       "txFrom": -1.2, "txTo": 1.2},

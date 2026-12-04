@@ -90,7 +90,7 @@
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.12,
+     "scaleTo": 1.16,
      "txFrom": -10.0,
      "txTo": -8.0
     }
