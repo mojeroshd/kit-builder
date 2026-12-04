@@ -193,7 +193,16 @@ for aid, nums in ASSET_CUES.items():
         f = max(fl, key=lambda b: (b["box_rel"][2] - b["box_rel"][0])
                 * (b["box_rel"][3] - b["box_rel"][1]))
         b = f["box_rel"]
-        rec["face"] = {"x0": b[0], "y0": b[1], "x1": b[2], "y1": b[3]}
+        # The detector's merged box can spill past an image edge
+        # (photo-morgan's re-crop: y1 1.08 — the face reaches the
+        # crop's bottom edge). The pool mandate records a valid
+        # image-relative rect, so the box is clipped to the image:
+        # the honest statement is that the face extends to the
+        # edge it crosses.
+        rec["face"] = {"x0": min(max(b[0], 0.0), 1.0),
+                       "y0": min(max(b[1], 0.0), 1.0),
+                       "x1": min(max(b[2], 0.0), 1.0),
+                       "y1": min(max(b[3], 0.0), 1.0)}
     elif not aid.startswith("doc-"):
         rec["face_none"] = {
             "checked_by": ("coordinator pool audit — the image was "
