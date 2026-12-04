@@ -816,16 +816,16 @@
    "file": "photo-morgan.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Portrait orientation, black-and-white photograph (LOC LCCN92517707, 1902): J. P. Morgan half-length facing the camera against a black backdrop, centre frame; bald with white side hair, white moustache, patterned cravat, pince-nez hanging on a cord over his waistcoat, watch chain at bottom. 'No.1' handwritten at lower left. One face, upper centre. Pooled as the wider re-crop (owner-fix cure, 2026-12-04): the frame as pooled shows the head and shoulders only, the face left-of-centre against the black backdrop, the collar and shoulder line at the bottom edge; the patterned cravat, pince-nez and watch chain of the full portrait fall outside this crop, as does the 'No.1' inscription at its lower left.",
+   "identity_as_read": "Portrait orientation, black-and-white photograph (LOC LCCN92517707, 1902): J. P. Morgan half-length facing the camera against a black backdrop, centre frame; bald with white side hair, white moustache, patterned cravat, pince-nez hanging on a cord over his waistcoat, watch chain at bottom. 'No.1' handwritten at lower left. One face, upper centre. Pooled as the FULL portrait, uncropped (natural-framing round, 2026-12-04): the frame as pooled shows Morgan head-and-torso to the waist against the black backdrop \u2014 suit and waistcoat, the patterned cravat, the pince-nez on its cord and the watch chain all inside the frame, and the 'No.1' inscription at the lower left. (The 822x590 re-crop pooled earlier the same day measured as a face crop under the zoom-framing gate \u2014 recorded face 0.808 of its height \u2014 and was replaced by the whole portrait.)",
    "narration_line": "E14_093\u2013095 \u2014 The bond sales had bought months. They had not bought safety. So the Treasury signed the contract this episode opened with.",
    "credit": "J. P. Morgan \u00b7 Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
    "face": {
-    "x0": 0.1131,
-    "y0": 0.1803,
-    "x1": 0.5902,
-    "y1": 1.0
+    "x0": 0.3158,
+    "y0": 0.1893,
+    "x1": 0.6454,
+    "y1": 0.4838
    }
   },
   "doc-ar1895-syndicate": {

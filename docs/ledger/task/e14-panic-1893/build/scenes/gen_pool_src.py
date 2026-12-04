@@ -109,13 +109,16 @@ for aid, (parent, note) in DERIVED.items():
 # actually shows, viewed after cropping.
 RECROP = {
     "photo-morgan": (
-        "Pooled as the wider re-crop (owner-fix cure, 2026-12-04): "
-        "the frame as pooled shows the head and shoulders only, "
-        "the face left-of-centre against the black backdrop, the "
-        "collar and shoulder line at the bottom edge; the "
-        "patterned cravat, pince-nez and watch chain of the full "
-        "portrait fall outside this crop, as does the 'No.1' "
-        "inscription at its lower left."),
+        "Pooled as the FULL portrait, uncropped (natural-framing "
+        "round, 2026-12-04): the frame as pooled shows Morgan "
+        "head-and-torso to the waist against the black backdrop — "
+        "suit and waistcoat, the patterned cravat, the pince-nez "
+        "on its cord and the watch chain all inside the frame, "
+        "and the 'No.1' inscription at the lower left. (The "
+        "822x590 re-crop pooled earlier the same day measured as "
+        "a face crop under the zoom-framing gate — recorded face "
+        "0.808 of its height — and was replaced by the whole "
+        "portrait.)"),
 }
 for aid, note in RECROP.items():
     entries[aid] = dict(

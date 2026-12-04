@@ -78,10 +78,10 @@ FOCAL = {
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
     "photo-sherman": {"x": 0.53, "y": 0.07},
     "photo-carlisle": {"x": 0.47, "y": 0.3872},
-    "photo-morgan": {"x": 0.3515, "y": 0.32},
+    "photo-morgan": {"x": 0.44, "y": 0.19},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
     "photo-bryan": {"x": 0.41, "y": 0.1684},
-    "photo-gold-eagle": {"x": 0.44, "y": 0.2327},
+    "photo-gold-eagle": {"x": 0.44, "y": 0.206},
     "photo-cash-room": {"x": 0.62, "y": 0.47},
     # validator round 1: focals set on the pool's recorded face
     # boxes (focal/face audit) — the engraved note portraits, the
@@ -130,8 +130,30 @@ def focal_for(asset):
 # shoulders portrait (head 0.86 of crop height); it keeps that
 # crop and takes the widest start with the drift carrying the
 # face further left, off the plates.
+# GATE-MEASURED PASS (same day, after the zoom-framing gate
+# landed on main): every pair above was also measured with the
+# gate's own assessor (zoom_framing_check: (a) end centre vs
+# eye height <= 0.25 face heights; (b1) end face height
+# <= 0.75; (b2) start window reaches past the face box where
+# the asset holds more; (b3) recorded face < 0.60 of the asset
+# height). Two values moved for the gate: the gold eagle's
+# focal Y 0.2327 -> 0.206 (dy +0.340 -> +0.243, PASS) and
+# photo-morgan was re-pooled as the FULL LOC portrait,
+# uncropped (the 822x590 cure crop failed (b3) at 0.808 and
+# (b1) at 1.154; the full portrait measures (b3) 0.294, dy
+# +0.031, start shows both sides) with focal (0.44, 0.19) and
+# the minimum legal push 1.00 -> 1.10. The residuals that no
+# legal authoring value can clear are recorded per shot in
+# build/scenes/natural-framing-round.md: Cleveland (b1) 1.07
+# (its head alone is 0.92 of the frame at minimum cover) and
+# Morgan (b1) 0.865 (a width-bound asset: cover scale 1.879
+# amplifies the face; 0.786 is its floor at scale 1.00 before
+# the mandatory 0.10 scale travel), and the (a) residuals of
+# Sherman / Cleveland-2 / Morgan-2 / Bryan, whose focals sit
+# at the validator's proximity floor — the exact floor-bound
+# class the gate's DECISIONS entry records as sealed history.
 CAMERA = {
-    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.16,
+    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.14,
                         "txFrom": -10.0, "txTo": -8.0},
     "photo-sherman": {"scaleFrom": 1.00, "scaleTo": 1.14,
                       "txFrom": -1.2, "txTo": 1.2},
@@ -141,8 +163,8 @@ CAMERA = {
                        "txFrom": -1.2, "txTo": 1.2},
     "photo-gold-eagle": {"scaleFrom": 1.00, "scaleTo": 1.14,
                          "txFrom": -1.2, "txTo": 1.2},
-    "photo-morgan": {"scaleFrom": 1.00, "scaleTo": 1.12,
-                     "txFrom": -8.0, "txTo": -10.0},
+    "photo-morgan": {"scaleFrom": 1.00, "scaleTo": 1.10,
+                     "txFrom": -6.0, "txTo": -10.0},
     "photo-morgan-2": {"scaleFrom": 1.00, "scaleTo": 1.14,
                        "txFrom": 1.2, "txTo": -1.2},
     "photo-bryan": {"scaleFrom": 1.00, "scaleTo": 1.30,
