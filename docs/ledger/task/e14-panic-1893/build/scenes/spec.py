@@ -40,13 +40,27 @@ amendments 1-12, which govern where they conflict).
 """
 
 FOCAL = {
-    "photo-cleveland": {"x": 0.42, "y": 0.48},
-    "photo-cleveland-2": {"x": 0.48, "y": 0.28},
-    "photo-sherman": {"x": 0.53, "y": 0.18},
-    "photo-carlisle": {"x": 0.47, "y": 0.41},
-    "photo-morgan": {"x": 0.48, "y": 0.42},
-    "photo-morgan-2": {"x": 0.45, "y": 0.22},
-    "photo-bryan": {"x": 0.41, "y": 0.26},
+    # Owner fix round (2026-12-04, build/scenes/owner-fix-round.md):
+    # focal Y re-aimed so each dominant-face shot's zoom point sits
+    # in the eye band, measured through the face gate's own chain
+    # (photo_chain at the final probe frame). Cleveland, Morgan and
+    # Carlisle take the exact solved value (zoom point on the eye
+    # band, delta 0.00 face heights). Sherman, Cleveland-2,
+    # Morgan-2, Bryan and the gold eagle take the closest value the
+    # validator's focal-face proximity floor allows (face box
+    # expanded by 0.25 of its size): cover-fit cannot centre a
+    # small face in a tall frame, so a measured residual stands
+    # there — the eyes leave the frame edge for the upper-middle
+    # in every case. X values unchanged (authored on the faces;
+    # the defect was vertical).
+    "photo-cleveland": {"x": 0.42, "y": 0.2275},
+    "photo-cleveland-2": {"x": 0.48, "y": 0.095},
+    "photo-sherman": {"x": 0.53, "y": 0.0495},
+    "photo-carlisle": {"x": 0.47, "y": 0.2892},
+    "photo-morgan": {"x": 0.48, "y": 0.1752},
+    "photo-morgan-2": {"x": 0.45, "y": 0.0628},
+    "photo-bryan": {"x": 0.41, "y": 0.1685},
+    "photo-gold-eagle": {"x": 0.44, "y": 0.2028},
     "photo-cash-room": {"x": 0.62, "y": 0.47},
     # validator round 1: focals set on the pool's recorded face
     # boxes (focal/face audit) — the engraved note portraits, the
