@@ -1750,6 +1750,61 @@ _SENT_END = _re.compile(r"[.!?…]['\"”’)\]]*$")
 _NEGATIONS = {"not", "no", "never", "none", "cannot", "nor",
               "neither", "nothing", "nowhere", "nobody"}
 
+# v2.12 (X7-A3 narrowing, DECISIONS 2026-12-02 verification
+# round): a negation reverses a quotation only when it
+# GOVERNS the quoted span. The v2.9 rule flagged any negation
+# in the locked sentence outside the run — clause-blind, as
+# the E10 adjudication proved: in "…because of
+# 'administrative problems,' it could not meet the call…"
+# the "not" belongs to the main clause while the quote sits
+# in a subordinate reason phrase the comma closes. The
+# narrowing operationalises governance as clause locality:
+# the sentence is split into clause segments (a segment ends
+# after a token carrying , ; or : punctuation, or at a
+# standalone dash token), and only a negation inside one of
+# the segments the run itself touches can be dropped by the
+# run. One implementation, two callers: check_text_fidelity
+# below and episode_state's X7 quote-plan check, which
+# imports this module.
+_CLAUSE_END = _re.compile(r"[,;:]['\"”’)\]]*$")
+_DASH_TOKENS = {"—", "–", "--"}
+
+
+def _clause_of(toks, ss, se):
+    """Clause-segment id per token index in [ss, se)."""
+    seg = {}
+    cur = 0
+    for t in range(ss, se):
+        seg[t] = cur
+        tok = toks[t].strip(_EDGE_MARKS)
+        if tok in _DASH_TOKENS or _CLAUSE_END.search(tok):
+            cur += 1
+    return seg
+
+
+def _dropped_negation(toks, j0, span):
+    """The first negation token of the locked sentence that
+    the run [j0, j0+span) drops AND that governs the run
+    (same clause segment as some run token) — or None. The
+    run is expanded to its sentence bounds exactly as the
+    pre-narrowing check did."""
+    ss = j0
+    while ss > 0 and not _SENT_END.search(toks[ss - 1]):
+        ss -= 1
+    se = j0 + span
+    while se < len(toks) and not _SENT_END.search(toks[se - 1]):
+        se += 1
+    seg = _clause_of(toks, ss, se)
+    span_segs = {seg[t] for t in range(j0, j0 + span)}
+    for t in range(ss, se):
+        if j0 <= t < j0 + span or seg[t] not in span_segs:
+            continue
+        core = toks[t].strip(_EDGE_MARKS) \
+            .rstrip(".,;:!?").lower()
+        if core in _NEGATIONS or core.endswith("n't"):
+            return toks[t]
+    return None
+
 
 def _strip_num_and(forms):
     """Drop 'and' where it sits between number words — the
@@ -2040,34 +2095,20 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                       f"shape; v2.9, harvest-7 audit-2 F1)")
 
         def negation_check(j0, span, label):
-            # A quote must not drop its sentence's negation
-            # (v2.9, item 3): expand the aligned run to its
-            # sentence bounds in the locked text; every
-            # negation of that sentence must be inside the
-            # run. (The E8_59 attack shape: the locked
-            # sentence "not one American bank failed." shown
-            # as "one American bank failed.")
-            ss = j0
-            while ss > 0 and not _SENT_END.search(
-                    locked_toks[ss - 1]):
-                ss -= 1
-            se = j0 + span
-            while se < len(locked_toks) and not _SENT_END.search(
-                    locked_toks[se - 1]):
-                se += 1
-            for t in range(ss, se):
-                if j0 <= t < j0 + span:
-                    continue
-                core = locked_toks[t].strip(_EDGE_MARKS) \
-                    .rstrip(".,;:!?").lower()
-                if core in _NEGATIONS or core.endswith("n't"):
-                    v.add(f"{sid}: text fidelity — the {label} "
-                          f"drops the negation "
-                          f"{locked_toks[t]!r} of its locked "
-                          f"sentence; a quotation may not "
-                          f"reverse the sentence's meaning "
-                          f"(v2.9, harvest-7 audit-2 F1 class)")
-                    return
+            # A quote must not drop a negation that governs
+            # it (v2.9, item 3; narrowed v2.12, X7-A3 — see
+            # _dropped_negation). (The E8_59 attack shape:
+            # the locked sentence "not one American bank
+            # failed." shown as "one American bank failed.")
+            bad = _dropped_negation(locked_toks, j0, span)
+            if bad is not None:
+                v.add(f"{sid}: text fidelity — the {label} "
+                      f"drops the negation "
+                      f"{bad!r} of its locked "
+                      f"sentence; a quotation may not "
+                      f"reverse the sentence's meaning "
+                      f"(v2.9, harvest-7 audit-2 F1 class)")
+
         def report_diffs(shown_toks, sub_l, groups, label):
             excused_at = set()
             for i, stok, ltok, kind in _surface_diffs(

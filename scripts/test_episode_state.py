@@ -2929,10 +2929,12 @@ class QuotePlanWiring(EpisodeStateFixture):
                  'report. Not one American bank failed that '
                  'year. The window stayed shut.\\n')
 
-    def packet(self, plan, date='2026-11-27', raw=None):
+    def packet(self, plan, date='2026-11-27', raw=None,
+               narration=None):
         import json as _json
-        (self.dir / 'narration.md').write_text(self.NARRATION,
-                                              encoding='utf-8')
+        (self.dir / 'narration.md').write_text(
+            self.NARRATION if narration is None else narration,
+            encoding='utf-8')
         (self.dir / 'quotes-plan.json').write_text(
             raw if raw is not None else _json.dumps(plan),
             encoding='utf-8')
@@ -2966,6 +2968,24 @@ class QuotePlanWiring(EpisodeStateFixture):
         errs = E._quote_plan_errors(self.dir, entry)
         self.assertTrue(
             any('negation' in e for e in errs), errs)
+
+    def test_other_clause_negation_passes(self):
+        # v2.12 (X7-A3 narrowing): the E10 shape — the
+        # negation belongs to the main clause, the planned
+        # quote sits in a subordinate reason phrase the
+        # comma closes, so the negation does not govern the
+        # quote (adjudicated a checker false positive in the
+        # 2026-12-02 verification round, DECISIONS).
+        narration = ('The Treasury said that, because of '
+                     '"administrative problems," it could not '
+                     'meet the call within twenty-four hours. '
+                     'The window stayed shut.\n')
+        entry = self.packet([{
+            'text': 'administrative problems',
+            'source': 'committee report'}],
+            narration=narration)
+        self.assertEqual(E._quote_plan_errors(self.dir, entry),
+                         [])
 
     def test_malformed_plan_fails_closed(self):
         entry = self.packet(None, raw='{"not": "a list"}')
