@@ -1,0 +1,69 @@
+{
+ "music": {
+  "track": "Density & Time \u2014 EBB (runtime/e3/bank/EBB-Density-and-Time.mp3)",
+  "offset_s": 0.8,
+  "recipe": "bed self-leveling (bed alone, whole episode, 15 s windows, +/-4 dB clamp) + one constant gain, closed-loop solved on the full-episode mix; one-bus loudnorm (E13 Gate 5 recipe, unchanged); the three windows are sliced from the mastered episode mix",
+  "leveling": {
+   "window_s": 15.0,
+   "clamp_db": 4.0,
+   "correction_min_db": -4.0,
+   "correction_max_db": 4.0
+  },
+  "approved_rel_db": -13.83,
+  "gain_iterations": [
+   {
+    "iter": 1,
+    "gain_db": -13.75,
+    "rel_on_mastered_wav": -7.23,
+    "lufs": -14.72,
+    "tp": -1.65
+   },
+   {
+    "iter": 2,
+    "gain_db": -20.36,
+    "rel_on_mastered_wav": -13.28,
+    "lufs": -14.72,
+    "tp": -1.8
+   },
+   {
+    "iter": 3,
+    "gain_db": -20.91,
+    "rel_on_mastered_wav": -13.64,
+    "lufs": -14.72,
+    "tp": -1.8
+   }
+  ],
+  "solved_gain_db": -20.91
+ },
+ "mastered_episode_mix_wav": {
+  "rel_db": -13.64,
+  "lufs": -14.72,
+  "tp_dbtp": -1.8
+ },
+ "delivered_file": {
+  "file": "e14-samples.mp4",
+  "sha256": "01f10f43f911de7b2ce7e44eaaa41ee459f3fc38de8f5bdc1aa8b30606eab677",
+  "size_bytes": 14325682,
+  "rel_db_on_decoded_audio": -8.18,
+  "rel_db_on_master_slices": -8.19,
+  "window_rms_master_vs_decoded": [
+   {
+    "window": "beginning",
+    "master_rms_db": -14.55,
+    "decoded_rms_db": -14.56
+   },
+   {
+    "window": "middle",
+    "master_rms_db": -15.44,
+    "decoded_rms_db": -15.47
+   },
+   {
+    "window": "end",
+    "master_rms_db": -16.5,
+    "decoded_rms_db": -16.52
+   }
+  ],
+  "lufs_excerpt_measured": -15.46,
+  "tp_dbtp": -1.21
+ }
+}

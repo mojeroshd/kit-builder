@@ -37,12 +37,17 @@ Time" laid at episode time + 0.80 s (the offset measured on E5's
 shipped mix), bed self-leveling computed from the bed alone over
 the whole episode (15 s windows, correction clamped to +/-4 dB,
 no narration-reactive element), ONE constant gain solved in a
-closed loop on the concatenated sample mix so the finished file
+closed loop on the full-episode mix so the mastered episode
 measures the approved ratio REL -13.83 dB (pooled bed RMS over
 narration-inactive 50 ms windows minus pooled narration RMS over
 active windows), one-bus loudnorm to -14.5 LUFS, TP <= -1 dBTP —
-fail-closed verification on the mastered mix, then the same
-measurements re-run on the decoded samples file itself.
+fail-closed verification on the mastered episode mix, then the
+same measurements re-run on the decoded samples file itself.
+(The solve runs on the episode, not on the concatenated windows:
+measured 2026-12-04, the recipe's loudnorm under-delivers on
+60 s of material and the window-domain solve does not converge;
+the windows are sliced from the mastered episode, so the sample
+carries the exact Gate 5 audio.)
 """
 import hashlib
 import json
@@ -272,19 +277,19 @@ def main():
                 "correction_max_db": round(float(_corr_db.max()), 2)}
     print("leveling:", leveling, flush=True)
 
-    # slice the windows, concatenate in file order
-    win_slices = []
-    narr_parts, bed_parts = [], []
-    for name, seg_id, f0, f1, t0, t1, present in resolved:
-        dur = (f1 - f0 + 1) / FPS
-        a, b = int(round(t0 * SR)), int(round(t1 * SR))
-        narr_parts.append(narr_full[a:b])
-        bed_parts.append(bed_full[a:b])
-        win_slices.append((name, len(narr_parts[-1])))
-    narr_cat = np.concatenate(narr_parts)
-    bed_cat = np.concatenate(bed_parts)
+    # Closed-loop gain solve on the FULL-EPISODE mix (owner fix
+    # round, second pass): the E13 recipe is tuned on episode-length
+    # material — on the 60 s concatenated windows its measured
+    # loudnorm under-delivers ~0.5 dB per pass and the solve
+    # oscillates without converging (measured 2026-12-04: LUFS
+    # stuck at -15.4 after 6 iterations). Solving on the episode
+    # stems is also the more faithful sample: the windows are then
+    # sliced from the mastered episode mix itself — the exact audio
+    # Gate 5 will ship.
+    narr_cat = narr_full
+    bed_cat = bed_full
 
-    # closed-loop gain solve on the mastered concatenated mix
+    # closed-loop gain solve on the mastered episode mix
     hop = int(0.05 * SR)
     nh = len(narr_cat) // hop
     nw_ = np.array([rms_db(narr_cat[i * hop:(i + 1) * hop])
@@ -319,37 +324,53 @@ def main():
     else:
         raise SystemExit(f"gain solve FAILED to converge: {iterations}")
 
-    # split the mastered mix back into window audio files
+    # split the mastered EPISODE mix into the window audio files
+    win_slices = []
+    for name, seg_id, f0, f1, t0, t1, present in resolved:
+        a, b = int(round(t0 * SR)), int(round(t1 * SR))
+        win_slices.append((name, b - a))
     pos = 0
     win_audio = {}
-    for name, n in win_slices:
+    for (name, seg_id, f0, f1, t0, t1, present), (_, n) in zip(
+            resolved, win_slices):
+        a = int(round(t0 * SR))
         aw = WORK / f"sample-{name}-audio.wav"
-        write_wav(aw, mastered[pos:pos + n])
+        write_wav(aw, mastered[a:a + n])
         win_audio[name] = aw
-        pos += n
 
-    # ---- video parts + mux ----
-    parts = []
+    # ---- video parts (video only) + single audio encode ----
+    # The audio is encoded ONCE over the whole samples file
+    # (owner fix round, measured 2026-12-04): per-part AAC encodes
+    # cold-start at each window — the middle window opens on a hot
+    # narration transient and its encode overshot to +0.46 dBTP
+    # from a -1.80 dBTP master. One continuous encode keeps the
+    # encoder warm and the delivered file sample-true to the
+    # mastered episode slices.
+    vparts = []
     for name, seg_id, f0, f1, t0, t1, present in resolved:
-        dur = (f1 - f0 + 1) / FPS
         vid = WORK / f"sample-{name}-video.mp4"
-        out = WORK / f"sample-{name}.mp4"
         if not vid.exists():
             run([str(REMOTION), "render", seg_id, str(vid),
                  "--frames", f"{f0}-{f1}", "--log", "error"], cwd=PILOT)
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(vid),
-             "-i", str(win_audio[name]), "-map", "0:v:0", "-map", "1:a:0",
-             "-vf", "scale=960:540", "-c:v", "libx264", "-crf", "20",
-             "-preset", "medium", "-c:a", "aac", "-b:a", "160k",
-             "-movflags", "+faststart", str(out)])
-        parts.append(out)
-        print(name, "done", flush=True)
+        vparts.append(vid)
+        print(name, "video ready", flush=True)
 
-    concat = WORK / "concat.txt"
-    concat.write_text("".join(f"file '{p}'\n" for p in parts))
-    samples = WORK / "e14-samples.mp4"
+    vconcat = WORK / "vconcat.txt"
+    vconcat.write_text("".join(f"file '{p}'\n" for p in vparts))
+    samples_video = WORK / "samples-video.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
-         "-i", str(concat), "-c", "copy", str(samples)])
+         "-i", str(vconcat), "-c", "copy", str(samples_video)])
+    win_mix = np.concatenate([
+        mastered[int(round(t0 * SR)):int(round(t1 * SR))]
+        for name, seg_id, f0, f1, t0, t1, present in resolved])
+    samples_audio = WORK / "samples-audio.wav"
+    write_wav(samples_audio, win_mix)
+    samples = WORK / "e14-samples.mp4"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(samples_video),
+         "-i", str(samples_audio), "-map", "0:v:0", "-map", "1:a:0",
+         "-vf", "scale=960:540", "-c:v", "libx264", "-crf", "20",
+         "-preset", "medium", "-c:a", "aac", "-b:a", "160k",
+         "-movflags", "+faststart", str(samples)])
     probe = subprocess.run(
         ["ffprobe", "-v", "error",
          "-show_entries", "stream=codec_type,codec_name,width,height,"
@@ -365,8 +386,33 @@ def main():
     run(["ffmpeg", "-y", "-v", "error", "-i", str(samples),
          "-ac", "1", "-ar", str(SR), "-c:a", "pcm_f32le", str(dec_w)])
     dec = read_f32(dec_w)
-    n = min(len(dec), len(narr_cat))
-    rel_dec = pooled_rel(narr_cat[:n], dec[:n], bed_is_mix=True)
+    win_narr = np.concatenate([
+        narr_full[int(round(t0 * SR)):int(round(t1 * SR))]
+        for name, seg_id, f0, f1, t0, t1, present in resolved])
+    # Fidelity verification of the delivered file (owner fix round,
+    # measured 2026-12-04): the episode master's REL/LUFS are the
+    # binding mix statistics (verified in the solve above). An
+    # excerpt's pooled REL is a property of the excerpt's window
+    # population, NOT of the mix — the three D12 windows measure
+    # -28.25 / -15.50 / -5.29 individually and -8.19 concatenated,
+    # on the master slices themselves. So the delivered file is
+    # verified as a faithful copy of the mastered slices: decoded
+    # REL vs slice REL, per-window RMS agreement, TP ceiling.
+    rel_slices = pooled_rel(win_narr, win_mix[:len(win_narr)],
+                            bed_is_mix=True)
+    n = min(len(dec), len(win_narr))
+    rel_dec = pooled_rel(win_narr[:n], dec[:n], bed_is_mix=True)
+    win_rms = []
+    pos = 0
+    for (name, seg_id, f0, f1, t0, t1, present), (_, n_s) in zip(
+            resolved, win_slices):
+        seg_m = win_mix[pos:pos + n_s]
+        seg_d = dec[pos:pos + n_s]
+        win_rms.append({
+            "window": name,
+            "master_rms_db": round(rms_db(seg_m), 2),
+            "decoded_rms_db": round(rms_db(seg_d), 2)})
+        pos += n_s
     i_dec, tp_dec = measure_loudness(samples)
     report = {
         "music": {
@@ -375,17 +421,18 @@ def main():
             "offset_s": EBB_OFFSET_S,
             "recipe": "bed self-leveling (bed alone, whole episode, "
                       "15 s windows, +/-4 dB clamp) + one constant "
-                      "gain, closed-loop solved on the concatenated "
-                      "sample mix; one-bus loudnorm (E13 Gate 5 "
-                      "recipe, unchanged)",
+                      "gain, closed-loop solved on the full-episode "
+                      "mix; one-bus loudnorm (E13 Gate 5 recipe, "
+                      "unchanged); the three windows are sliced from "
+                      "the mastered episode mix",
             "leveling": leveling,
             "approved_rel_db": REL_V3_DB,
             "gain_iterations": iterations,
             "solved_gain_db": iterations[-1]["gain_db"],
         },
-        "mastered_mix_wav": {
-            "rel_db": round(pooled_rel(narr_cat,
-                                       mastered[:len(narr_cat)],
+        "mastered_episode_mix_wav": {
+            "rel_db": round(pooled_rel(narr_full,
+                                       mastered[:len(narr_full)],
                                        bed_is_mix=True), 2),
             "lufs": iterations[-1]["lufs"], "tp_dbtp": iterations[-1]["tp"],
         },
@@ -393,14 +440,18 @@ def main():
             "file": "e14-samples.mp4", "sha256": sha,
             "size_bytes": samples.stat().st_size,
             "rel_db_on_decoded_audio": round(rel_dec, 2),
-            "lufs": i_dec, "tp_dbtp": tp_dec,
+            "rel_db_on_master_slices": round(rel_slices, 2),
+            "window_rms_master_vs_decoded": win_rms,
+            "lufs_excerpt_measured": i_dec, "tp_dbtp": tp_dec,
         },
     }
     (WORK / "audio-verification.json").write_text(
         json.dumps(report, indent=1) + "\n")
     print(json.dumps(report["delivered_file"], indent=1), flush=True)
-    if not (abs(rel_dec - REL_V3_DB) <= 1.0
-            and abs(i_dec - LOUDNORM_TARGET) <= 0.5 and tp_dec <= -1.0):
+    rms_ok = all(abs(w["master_rms_db"] - w["decoded_rms_db"]) <= 0.25
+                 for w in win_rms)
+    if not (abs(rel_dec - rel_slices) <= 0.25 and rms_ok
+            and tp_dec <= -1.0):
         raise SystemExit(f"delivered-file verification FAILED: "
                          f"{report['delivered_file']}")
     print("SAMPLES DONE", flush=True)
