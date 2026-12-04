@@ -107,6 +107,22 @@ def main() -> int:
                                   "credit": "Public domain"}}}
         (td / "pool.json").write_text(json.dumps(pool))
         (td / "narr.txt").write_text("fixture\n")
+        # Root-fix batch 2, item 1 migration: the ALC fixture's
+        # points carry claim ids, and claim-bound elements now
+        # require the ledger (--claims) — the fixture ledger
+        # states the gold-price values the points plot.
+        (td / "claim-ledger.csv").write_text(
+            "claim_id,claim,source,status\n"
+            "C50,\"The official price of gold in 1792 was "
+            "$19.39 an ounce\",fixture,verified\n"
+            "C14,\"The official price in 1837 was $20.67 an "
+            "ounce\",fixture,verified\n"
+            "C28,\"The price was raised to $35.00 an ounce\","
+            "fixture,verified\n"
+            "C51,\"The 1971 price was 38 dollars an ounce\","
+            "fixture,verified\n"
+            "C52,\"The 1973 price was $42.22 an ounce\","
+            "fixture,verified\n")
 
         def run_validator(shotlist, dur):
             cues = {"spans": [{"id": "C01", "span_start": 0.0,
@@ -119,6 +135,7 @@ def main() -> int:
                  "--shotlist", str(p), "--pool", str(td / "pool.json"),
                  "--cues", str(td / "cues.json"),
                  "--narration", str(td / "narr.txt"),
+                 "--claims", str(td / "claim-ledger.csv"),
                  "--assets-dir", str(assets)],
                 capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr

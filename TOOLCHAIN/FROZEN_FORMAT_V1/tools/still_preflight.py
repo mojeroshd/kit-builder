@@ -976,6 +976,19 @@ def main() -> int:
                     help="series catalogue for the EndCard layer "
                          "(default: docs/series-catalogue.json "
                          "at the repo root)")
+    ap.add_argument("--claims", default=None,
+                    help="the episode's claim ledger "
+                         "(claim-ledger.csv) for the validator's "
+                         "claims-value binding (root-fix batch 2, "
+                         "item 1); default: the claim-ledger.csv "
+                         "beside the shotlist, when one exists")
+    ap.add_argument("--banned", default=None,
+                    help="the episode's banned-claims file "
+                         "(banned-claims.json) for the "
+                         "validator's banned-claims scan "
+                         "(root-fix batch 2, item 2); default: "
+                         "the banned-claims.json beside the "
+                         "shotlist, when one exists")
     ap.add_argument("--face-adjudications", default=None,
                     help="episode face-adjudication record (JSON "
                          "rows) for the face-overlap layer's "
@@ -1184,6 +1197,22 @@ def main() -> int:
             "--assets-dir", a.assets_dir]
     if a.narration:
         vcmd += ["--narration", a.narration]
+    # Root-fix batch 2, item 1: bind claim-carrying elements to
+    # the episode's claim ledger. The packet carries the ledger
+    # beside its shotlist; an explicit --claims wins. When the
+    # packet has no ledger file the validator still fails
+    # closed (INCOMPLETE) on any claim-bound element.
+    _claims_p = a.claims or str(
+        Path(shotlist_p).resolve().parent / "claim-ledger.csv")
+    if Path(_claims_p).is_file():
+        vcmd += ["--claims", _claims_p]
+    # Root-fix batch 2, item 2: the banned-claims scan, same
+    # derivation — the packet's banned-claims.json beside its
+    # shotlist, an explicit --banned wins.
+    _banned_p = a.banned or str(
+        Path(shotlist_p).resolve().parent / "banned-claims.json")
+    if Path(_banned_p).is_file():
+        vcmd += ["--banned", _banned_p]
     r = run(vcmd)
     if r.returncode != 0:
         # v2.11 (Class M1): a validator run that is INCOMPLETE
