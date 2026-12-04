@@ -1,13 +1,13 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-04T14:09:40.687192+00:00",
- "shotlist_sha256": "293e72b4341acb33a85112830ca3354a4aad592a547c5680dd99823d953a0818",
- "data_sha256": null,
+ "created": "2026-12-04T15:59:28.331106+00:00",
+ "shotlist_sha256": "cb82e6b8c38434dd05ff10543ded7c1d2a2b3166dee6dcfce259154406020fe4",
+ "data_sha256": "42bccf42cb7a8ef8ea3f5cba5979280a510035646aca91da136fa6ab646c57c0",
  "pool_sha256": "2af5daa15a3a4223771bd4c8b0ac128d10202504f593bc52cf583a31b84822bd",
  "cues_sha256": "9c14b40510ba6db17c353c992808c9e3549cf0cd2520acebcd097d646b0e73ee",
- "manifest_sha256": "a253d8e591159aa0b36b9178e6fa1910aea735bc24894d2c00bc4541a222c96f",
- "manifest_540p_sha256": "ba7fabc9031bb862c3b6751eb76dc2cfa9664c5adb04b85da3c88e429ad4ff6e",
- "pack_sha256": "766e2f9d717fcf9af6b7a22cd24da4eb6435074a9df8981277ca337f74d560d5",
+ "manifest_sha256": "98e4184ca61ffa6c8161e8f2c5997f181509c956e436bd291b87a9ded43ecc32",
+ "manifest_540p_sha256": "fb325b882d94472785a0135c68c1dffb162d4665d46c792d37f563222c628339",
+ "pack_sha256": "319e0dfac9083d814e22112af426b668ba0588416cf9908379302ebc6ef575ba",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
  "fps": 30,
@@ -183,7 +183,7 @@
   {
    "shot_id": "E14_01",
    "key_still": "E14_01__final.png",
-   "key_still_sha256": "d8d4a80bf42122163a29ed1706970b7e42580adc50d8df57efdec76ffc95c383",
+   "key_still_sha256": "edfa2f1dbcabd03da700a0e759c9d2e04e6d214a63c2dbd64cfbcb7d954c1530",
    "frame_in_shot": 222,
    "fps": 30
   },
@@ -260,7 +260,7 @@
   {
    "shot_id": "E14_12",
    "key_still": "E14_12__final.png",
-   "key_still_sha256": "6ffe87d62f998f56cf1f2e46c63c7a399e7401a7010628960a7cc886fcb28a66",
+   "key_still_sha256": "9eef0873b8466cad0acde901a8d29cae727bb205bf8cf2f88b0567ab357d3eef",
    "frame_in_shot": 114,
    "fps": 30
   },
@@ -302,7 +302,7 @@
   {
    "shot_id": "E14_18",
    "key_still": "E14_18__final.png",
-   "key_still_sha256": "c9dcd97b7ed8c2cd8d2f52049c7890265d8dc957116f2f10a813739b2f07ca46",
+   "key_still_sha256": "6231ea154a83661089ed444381da533b96687263abb595a17d8fdb19e6bf1e05",
    "frame_in_shot": 168,
    "fps": 30
   },
@@ -323,7 +323,7 @@
   {
    "shot_id": "E14_21",
    "key_still": "E14_21__final.png",
-   "key_still_sha256": "5a29123a602bcc81beee60b107afba372c204eb350786d17b36e1a7e02df023b",
+   "key_still_sha256": "3d71eb9195c474310afa25374ccc1de8e870266c8d56ada683ab399d079a1b59",
    "frame_in_shot": 202,
    "fps": 30
   },
@@ -365,7 +365,7 @@
   {
    "shot_id": "E14_27",
    "key_still": "E14_27__final.png",
-   "key_still_sha256": "bc89e7b8608808e76557e2f4fd62ed6269d5ad2f744e9dbb58a2f21fd4a9ed80",
+   "key_still_sha256": "ae2169d8ae847301c3cc1367c8784ffe508bed5a8fad459fee075971c30d0e70",
    "frame_in_shot": 167,
    "fps": 30
   },
@@ -652,7 +652,7 @@
   {
    "shot_id": "E14_68",
    "key_still": "E14_68__final.png",
-   "key_still_sha256": "09837099815459f97b3a7877a22ef20e0d57833beaa7016983d6d0b41b3f0b0f",
+   "key_still_sha256": "8312aa0069d9a145db1f390d026b53bb270c7c914db2b432d4e6710cc607166e",
    "frame_in_shot": 336,
    "fps": 30
   },
@@ -673,7 +673,7 @@
   {
    "shot_id": "E14_71",
    "key_still": "E14_71__final.png",
-   "key_still_sha256": "e5fa76ef0855a6ce2b3134564847e4555716cef2e464a37ac27fe22ee9794a82",
+   "key_still_sha256": "920a9f07528a69099877c5348ea5ff3f480a68595ca74993dc28e38f9ac4d990",
    "frame_in_shot": 270,
    "fps": 30
   },
@@ -753,7 +753,7 @@
        "cover_scale": 0.8759124087591241,
        "focal": [
         0.42,
-        0.48
+        0.185
        ]
       },
       "protected": true,
@@ -761,55 +761,55 @@
       "derived_at": {
        "0": {
         "x": 161.62,
-        "y": -303.45,
+        "y": 222.46,
         "w": 890.85,
         "h": 1036.16
        },
        "30": {
         "x": 150.77,
-        "y": -329.11,
+        "y": 212.8,
         "w": 917.95,
         "h": 1067.68
        },
        "60": {
         "x": 134.78,
-        "y": -366.92,
+        "y": 198.56,
         "w": 957.88,
         "h": 1114.13
        },
        "90": {
         "x": 122.68,
-        "y": -395.51,
+        "y": 187.8,
         "w": 988.08,
         "h": 1149.26
        },
        "120": {
         "x": 115.08,
-        "y": -413.48,
+        "y": 181.03,
         "w": 1007.07,
         "h": 1171.34
        },
        "150": {
         "x": 110.71,
-        "y": -423.82,
+        "y": 177.14,
         "w": 1017.98,
         "h": 1184.04
        },
        "180": {
         "x": 108.32,
-        "y": -429.46,
+        "y": 175.01,
         "w": 1023.95,
         "h": 1190.97
        },
        "210": {
         "x": 107.06,
-        "y": -432.44,
+        "y": 173.89,
         "w": 1027.09,
         "h": 1194.63
        },
        "223": {
         "x": 106.74,
-        "y": -433.21,
+        "y": 173.6,
         "w": 1027.9,
         "h": 1195.57
        }
@@ -817,7 +817,7 @@
       "max_width_px": 1027.9,
       "max_width_frac": 0.53537,
       "max_width_frame": 223,
-      "max_coverage": 0.1055
+      "max_coverage": 0.1132
      },
      {
       "carrier": 0,
@@ -836,7 +836,7 @@
        "cover_scale": 0.8759124087591241,
        "focal": [
         0.42,
-        0.48
+        0.185
        ]
       },
       "protected": true,
@@ -844,55 +844,55 @@
       "derived_at": {
        "0": {
         "x": 207.95,
-        "y": -120.08,
+        "y": 405.83,
         "w": 438.78,
         "h": 512.6
        },
        "30": {
         "x": 198.5,
-        "y": -140.16,
+        "y": 401.75,
         "w": 452.13,
         "h": 528.19
        },
        "60": {
         "x": 184.59,
-        "y": -169.75,
+        "y": 395.73,
         "w": 471.79,
         "h": 551.17
        },
        "90": {
         "x": 174.06,
-        "y": -192.12,
+        "y": 391.18,
         "w": 486.67,
         "h": 568.55
        },
        "120": {
         "x": 167.45,
-        "y": -206.19,
+        "y": 388.32,
         "w": 496.02,
         "h": 579.47
        },
        "150": {
         "x": 163.64,
-        "y": -214.28,
+        "y": 386.68,
         "w": 501.4,
         "h": 585.75
        },
        "180": {
         "x": 161.56,
-        "y": -218.7,
+        "y": 385.78,
         "w": 504.33,
         "h": 589.18
        },
        "210": {
         "x": 160.47,
-        "y": -221.02,
+        "y": 385.31,
         "w": 505.88,
         "h": 590.99
        },
        "223": {
         "x": 160.19,
-        "y": -221.63,
+        "y": 385.19,
         "w": 506.28,
         "h": 591.46
        }
@@ -1825,7 +1825,7 @@
        "cover_scale": 0.75,
        "focal": [
         0.53,
-        0.18
+        0.086
        ]
       },
       "protected": true,
@@ -1833,31 +1833,31 @@
       "derived_at": {
        "0": {
         "x": 873.28,
-        "y": -0.84,
+        "y": 89.56,
         "w": 272.95,
         "h": 363.27
        },
        "30": {
         "x": 890.37,
-        "y": -40.04,
+        "y": 56.92,
         "w": 292.73,
         "h": 389.6
        },
        "60": {
         "x": 903.52,
-        "y": -70.17,
+        "y": 31.82,
         "w": 307.94,
         "h": 409.84
        },
        "90": {
         "x": 908.27,
-        "y": -81.08,
+        "y": 22.73,
         "w": 313.45,
         "h": 417.17
        },
        "115": {
         "x": 909.56,
-        "y": -84.03,
+        "y": 20.28,
         "w": 314.94,
         "h": 419.15
        }
@@ -1884,7 +1884,7 @@
        "cover_scale": 0.75,
        "focal": [
         0.53,
-        0.18
+        0.086
        ]
       },
       "protected": true,
@@ -1892,31 +1892,31 @@
       "derived_at": {
        "0": {
         "x": 1028.72,
-        "y": 1515.13,
+        "y": 1605.54,
         "w": 254.04,
         "h": 324.96
        },
        "30": {
         "x": 1057.07,
-        "y": 1585.8,
+        "y": 1682.75,
         "w": 272.45,
         "h": 348.51
        },
        "60": {
         "x": 1078.87,
-        "y": 1640.13,
+        "y": 1742.13,
         "w": 286.61,
         "h": 366.62
        },
        "90": {
         "x": 1086.77,
-        "y": 1659.81,
+        "y": 1763.62,
         "w": 291.73,
         "h": 373.17
        },
        "115": {
         "x": 1088.9,
-        "y": 1665.13,
+        "y": 1769.44,
         "w": 293.12,
         "h": 374.95
        }
@@ -2336,7 +2336,7 @@
        "cover_scale": 1.25,
        "focal": [
         0.48,
-        0.28
+        0.095
        ]
       },
       "protected": true,
@@ -2344,43 +2344,43 @@
       "derived_at": {
        "0": {
         "x": 753.61,
-        "y": 111.47,
+        "y": 182.18,
         "w": 291.3,
         "h": 384.79
        },
        "30": {
         "x": 758.86,
-        "y": 92.08,
+        "y": 165.98,
         "w": 304.48,
         "h": 402.21
        },
        "60": {
         "x": 765.05,
-        "y": 69.25,
+        "y": 146.92,
         "w": 320.0,
         "h": 422.71
        },
        "90": {
         "x": 768.69,
-        "y": 55.84,
+        "y": 135.73,
         "w": 329.11,
         "h": 434.75
        },
        "120": {
         "x": 770.45,
-        "y": 49.32,
+        "y": 130.28,
         "w": 333.54,
         "h": 440.6
        },
        "150": {
         "x": 771.24,
-        "y": 46.42,
+        "y": 127.86,
         "w": 335.51,
         "h": 443.2
        },
        "169": {
         "x": 771.48,
-        "y": 45.54,
+        "y": 127.13,
         "w": 336.11,
         "h": 443.99
        }
@@ -2614,7 +2614,7 @@
        "cover_scale": 0.75,
        "focal": [
         0.47,
-        0.41
+        0.2892
        ]
       },
       "protected": true,
@@ -2622,49 +2622,49 @@
       "derived_at": {
        "0": {
         "x": 661.64,
-        "y": 157.81,
+        "y": 332.5,
         "w": 498.74,
         "h": 584.45
        },
        "30": {
         "x": 662.48,
-        "y": 144.47,
+        "y": 325.25,
         "w": 516.15,
         "h": 604.85
        },
        "60": {
         "x": 663.64,
-        "y": 126.11,
+        "y": 315.29,
         "w": 540.11,
         "h": 632.92
        },
        "90": {
         "x": 664.46,
-        "y": 113.26,
+        "y": 308.31,
         "w": 556.88,
         "h": 652.57
        },
        "120": {
         "x": 664.93,
-        "y": 105.79,
+        "y": 304.26,
         "w": 566.63,
         "h": 664.0
        },
        "150": {
         "x": 665.18,
-        "y": 101.82,
+        "y": 302.1,
         "w": 571.81,
         "h": 670.07
        },
        "180": {
         "x": 665.31,
-        "y": 99.81,
+        "y": 301.01,
         "w": 574.42,
         "h": 673.14
        },
        "203": {
         "x": 665.36,
-        "y": 99.01,
+        "y": 300.58,
         "w": 575.47,
         "h": 674.36
        }
@@ -2672,7 +2672,7 @@
       "max_width_px": 575.47,
       "max_width_frac": 0.29973,
       "max_width_frame": 203,
-      "max_coverage": 0.2511
+      "max_coverage": 0.4573
      }
     ],
     "violations": [],
@@ -2687,7 +2687,23 @@
        "h": 749.29,
        "score": 0.8308
       },
-      "coverage": 0.2511,
+      "coverage": null,
+      "rule": "landmark-eye",
+      "note": "The detected face is the Bureau of Engraving and Printing engraved bust of John G. Carlisle (photo-carlisle) \u2014 the asset is an engraving, not a photograph (its identity audit records the photographic Harris & Ewing alternative was rejected for a photo of a framed painting). The statement plate crosses the engraving's lower portion; no person's photograph is covered.",
+      "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
+      "expires": "2027-03-04"
+     },
+     {
+      "shot_id": "E14_21",
+      "kind": "depiction",
+      "face": {
+       "x": 927.02,
+       "y": 990.15,
+       "w": 639.41,
+       "h": 749.29,
+       "score": 0.8308
+      },
+      "coverage": 0.4573,
       "rule": "area",
       "note": "The detected face is the Bureau of Engraving and Printing engraved bust of John G. Carlisle (photo-carlisle) \u2014 the asset is an engraving, not a photograph (its identity audit records the photographic Harris & Ewing alternative was rejected for a photo of a framed painting). The statement plate crosses the engraving's lower portion; no person's photograph is covered.",
       "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
@@ -3231,8 +3247,8 @@
        "chain": "photo",
        "cover_scale": 1.279147235176549,
        "focal": [
-        0.5,
-        0.4
+        0.44,
+        0.28
        ]
       },
       "protected": true,
@@ -3240,43 +3256,43 @@
       "derived_at": {
        "0": {
         "x": 676.6,
-        "y": -1.55,
+        "y": 176.4,
         "w": 283.22,
         "h": 409.25
        },
        "30": {
         "x": 678.37,
-        "y": -26.1,
+        "y": 159.92,
         "w": 296.06,
         "h": 427.8
        },
        "60": {
         "x": 680.46,
-        "y": -54.96,
+        "y": 140.54,
         "w": 311.16,
         "h": 449.62
        },
        "90": {
         "x": 681.68,
-        "y": -71.89,
+        "y": 129.17,
         "w": 320.01,
         "h": 462.41
        },
        "120": {
         "x": 682.28,
-        "y": -80.11,
+        "y": 123.65,
         "w": 324.31,
         "h": 468.62
        },
        "150": {
         "x": 682.54,
-        "y": -83.76,
+        "y": 121.2,
         "w": 326.22,
         "h": 471.38
        },
        "168": {
         "x": 682.62,
-        "y": -84.84,
+        "y": 120.47,
         "w": 326.78,
         "h": 472.2
        }
@@ -3302,8 +3318,8 @@
        "chain": "photo",
        "cover_scale": 1.279147235176549,
        "focal": [
-        0.5,
-        0.4
+        0.44,
+        0.28
        ]
       },
       "protected": true,
@@ -3311,43 +3327,43 @@
       "derived_at": {
        "0": {
         "x": 1136.2,
-        "y": 76.47,
+        "y": 254.41,
         "w": 254.17,
         "h": 287.38
        },
        "30": {
         "x": 1158.81,
-        "y": 55.45,
+        "y": 241.47,
         "w": 265.7,
         "h": 300.41
        },
        "60": {
         "x": 1185.39,
-        "y": 30.75,
+        "y": 226.24,
         "w": 279.25,
         "h": 315.73
        },
        "90": {
         "x": 1200.98,
-        "y": 16.26,
+        "y": 217.32,
         "w": 287.19,
         "h": 324.71
        },
        "120": {
         "x": 1208.56,
-        "y": 9.22,
+        "y": 212.98,
         "w": 291.05,
         "h": 329.07
        },
        "150": {
         "x": 1211.92,
-        "y": 6.1,
+        "y": 211.06,
         "w": 292.76,
         "h": 331.01
        },
        "168": {
         "x": 1212.91,
-        "y": 5.17,
+        "y": 210.49,
         "w": 293.27,
         "h": 331.58
        }
@@ -3373,8 +3389,8 @@
        "chain": "photo",
        "cover_scale": 1.279147235176549,
        "focal": [
-        0.5,
-        0.4
+        0.44,
+        0.28
        ]
       },
       "protected": true,
@@ -3382,43 +3398,43 @@
       "derived_at": {
        "0": {
         "x": 460.78,
-        "y": -119.86,
+        "y": 58.08,
         "w": 297.4,
         "h": 405.13
        },
        "30": {
         "x": 452.77,
-        "y": -149.78,
+        "y": 36.23,
         "w": 310.89,
         "h": 423.5
        },
        "60": {
         "x": 443.35,
-        "y": -184.95,
+        "y": 10.55,
         "w": 326.74,
         "h": 445.09
        },
        "90": {
         "x": 437.83,
-        "y": -205.58,
+        "y": -4.52,
         "w": 336.04,
         "h": 457.76
        },
        "120": {
         "x": 435.15,
-        "y": -215.6,
+        "y": -11.83,
         "w": 340.55,
         "h": 463.91
        },
        "150": {
         "x": 433.96,
-        "y": -220.04,
+        "y": -15.08,
         "w": 342.56,
         "h": 466.64
        },
        "168": {
         "x": 433.61,
-        "y": -221.36,
+        "y": -16.04,
         "w": 343.15,
         "h": 467.45
        }
@@ -11770,7 +11786,7 @@
        "cover_scale": 1.229193341869398,
        "focal": [
         0.45,
-        0.22
+        0.086
        ]
       },
       "protected": true,
@@ -11778,79 +11794,79 @@
       "derived_at": {
        "0": {
         "x": 636.09,
-        "y": -133.19,
+        "y": 88.46,
         "w": 458.74,
         "h": 605.71
        },
        "30": {
         "x": 636.11,
-        "y": -124.0,
+        "y": 94.62,
         "w": 452.48,
         "h": 597.45
        },
        "60": {
         "x": 636.15,
-        "y": -106.79,
+        "y": 106.16,
         "w": 440.75,
         "h": 581.96
        },
        "90": {
         "x": 636.18,
-        "y": -89.76,
+        "y": 117.58,
         "w": 429.15,
         "h": 566.64
        },
        "120": {
         "x": 636.21,
-        "y": -75.71,
+        "y": 127.01,
         "w": 419.57,
         "h": 554.0
        },
        "150": {
         "x": 636.23,
-        "y": -65.09,
+        "y": 134.13,
         "w": 412.33,
         "h": 544.44
        },
        "180": {
         "x": 636.24,
-        "y": -57.46,
+        "y": 139.25,
         "w": 407.13,
         "h": 537.57
        },
        "210": {
         "x": 636.25,
-        "y": -52.17,
+        "y": 142.8,
         "w": 403.52,
         "h": 532.81
        },
        "240": {
         "x": 636.26,
-        "y": -48.58,
+        "y": 145.21,
         "w": 401.08,
         "h": 529.58
        },
        "270": {
         "x": 636.27,
-        "y": -46.19,
+        "y": 146.81,
         "w": 399.45,
         "h": 527.44
        },
        "300": {
         "x": 636.27,
-        "y": -44.63,
+        "y": 147.86,
         "w": 398.39,
         "h": 526.03
        },
        "330": {
         "x": 636.27,
-        "y": -43.62,
+        "y": 148.54,
         "w": 397.7,
         "h": 525.12
        },
        "337": {
         "x": 636.27,
-        "y": -43.44,
+        "y": 148.66,
         "w": 397.58,
         "h": 524.96
        }
@@ -11858,7 +11874,7 @@
       "max_width_px": 458.74,
       "max_width_frac": 0.23892,
       "max_width_frame": 0,
-      "max_coverage": 0.0
+      "max_coverage": 0.1488
      }
     ],
     "violations": [],
@@ -12302,7 +12318,7 @@
        "cover_scale": 0.75,
        "focal": [
         0.41,
-        0.26
+        0.1685
        ]
       },
       "protected": true,
@@ -12310,67 +12326,67 @@
       "derived_at": {
        "0": {
         "x": 671.62,
-        "y": 45.96,
+        "y": 193.12,
         "w": 246.59,
         "h": 336.94
        },
        "30": {
         "x": 670.95,
-        "y": 55.6,
+        "y": 199.89,
         "w": 241.77,
         "h": 330.37
        },
        "60": {
         "x": 669.84,
-        "y": 71.7,
+        "y": 211.19,
         "w": 233.74,
         "h": 319.39
        },
        "90": {
         "x": 668.87,
-        "y": 85.7,
+        "y": 221.02,
         "w": 226.75,
         "h": 309.84
        },
        "120": {
         "x": 668.17,
-        "y": 95.85,
+        "y": 228.15,
         "w": 221.69,
         "h": 302.92
        },
        "150": {
         "x": 667.7,
-        "y": 102.58,
+        "y": 232.87,
         "w": 218.33,
         "h": 298.33
        },
        "180": {
         "x": 667.41,
-        "y": 106.81,
+        "y": 235.85,
         "w": 216.21,
         "h": 295.44
        },
        "210": {
         "x": 667.23,
-        "y": 109.39,
+        "y": 237.66,
         "w": 214.93,
         "h": 293.68
        },
        "240": {
         "x": 667.12,
-        "y": 110.93,
+        "y": 238.74,
         "w": 214.16,
         "h": 292.63
        },
        "270": {
         "x": 667.06,
-        "y": 111.82,
+        "y": 239.36,
         "w": 213.71,
         "h": 292.02
        },
        "271": {
         "x": 667.06,
-        "y": 111.83,
+        "y": 239.37,
         "w": 213.71,
         "h": 292.01
        }
@@ -13620,7 +13636,23 @@
      "h": 749.29,
      "score": 0.8308
     },
-    "coverage": 0.2511,
+    "coverage": null,
+    "rule": "landmark-eye",
+    "note": "The detected face is the Bureau of Engraving and Printing engraved bust of John G. Carlisle (photo-carlisle) \u2014 the asset is an engraving, not a photograph (its identity audit records the photographic Harris & Ewing alternative was rejected for a photo of a framed painting). The statement plate crosses the engraving's lower portion; no person's photograph is covered.",
+    "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
+    "expires": "2027-03-04"
+   },
+   {
+    "shot_id": "E14_21",
+    "kind": "depiction",
+    "face": {
+     "x": 927.02,
+     "y": 990.15,
+     "w": 639.41,
+     "h": 749.29,
+     "score": 0.8308
+    },
+    "coverage": 0.4573,
     "rule": "area",
     "note": "The detected face is the Bureau of Engraving and Printing engraved bust of John G. Carlisle (photo-carlisle) \u2014 the asset is an engraving, not a photograph (its identity audit records the photographic Harris & Ewing alternative was rejected for a photo of a framed painting). The statement plate crosses the engraving's lower portion; no person's photograph is covered.",
     "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
@@ -19025,19 +19057,19 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 228,
-  "fingerprint": "575728a7ed4624498e8c385fe1fcc34fa72d8e33f8c203693c53e95c104459e2",
+  "fingerprint": "670b51a2620aabef0fd47b8ac14bb4d057a102efcb082c929cc1018179e898ba",
   "files": [
    {
     "name": "E14_01__final.png",
-    "sha256": "d8d4a80bf42122163a29ed1706970b7e42580adc50d8df57efdec76ffc95c383"
+    "sha256": "edfa2f1dbcabd03da700a0e759c9d2e04e6d214a63c2dbd64cfbcb7d954c1530"
    },
    {
     "name": "E14_01__mid.png",
-    "sha256": "45753eb738c332e2eaddfe5f9b983d4512a05e417e4d2fef8463f8d1409bc3d9"
+    "sha256": "9325fbc812cb06461c54ed466db4b86330a66af3e698591c9c4acdaa4b7d8957"
    },
    {
     "name": "E14_01__start.png",
-    "sha256": "dcda1b053b7f5e687fecf907e4cce74434131393feb87d9caeafbf6e1eb9d98b"
+    "sha256": "ad2ca51ca43a178b501465dbf0a58a8ef664d8dea34606decf9c70773cafc753"
    },
    {
     "name": "E14_02__final.png",
@@ -19161,15 +19193,15 @@
    },
    {
     "name": "E14_12__final.png",
-    "sha256": "6ffe87d62f998f56cf1f2e46c63c7a399e7401a7010628960a7cc886fcb28a66"
+    "sha256": "9eef0873b8466cad0acde901a8d29cae727bb205bf8cf2f88b0567ab357d3eef"
    },
    {
     "name": "E14_12__mid.png",
-    "sha256": "224cfe6f432b941ab1097b1c1476540caa062beb732874b5d461869a15dfe7df"
+    "sha256": "1bdfcf53e1fd4ec889d680139493fa16f38a145dd0d787b9dcbfdab039f4130b"
    },
    {
     "name": "E14_12__start.png",
-    "sha256": "c07a8e761d81cdf334be3906913a4253f86adba07718535eb0ccbe1ecff12650"
+    "sha256": "5217eefaf62dfcf6399124902be8280ec7272a0657fa30504f76aec0ced1dad0"
    },
    {
     "name": "E14_13__final.png",
@@ -19233,15 +19265,15 @@
    },
    {
     "name": "E14_18__final.png",
-    "sha256": "c9dcd97b7ed8c2cd8d2f52049c7890265d8dc957116f2f10a813739b2f07ca46"
+    "sha256": "6231ea154a83661089ed444381da533b96687263abb595a17d8fdb19e6bf1e05"
    },
    {
     "name": "E14_18__mid.png",
-    "sha256": "94d3643f074b7629cbea17d7ef860e538d270324f610a755cdbce644fefd5516"
+    "sha256": "3dc398e14464a1afd98e261f0b384dd36fe2b4e810301631cc036fde5b0d2a91"
    },
    {
     "name": "E14_18__start.png",
-    "sha256": "eeefbe0a7d9b5f2c32cc4a9326e40166a161d008a113654f0c42af512800cf5e"
+    "sha256": "29f05286538cd03f8de4ef06d6c56ac6401277a5dd03fb80e0471b7e25d4d627"
    },
    {
     "name": "E14_19__final.png",
@@ -19269,15 +19301,15 @@
    },
    {
     "name": "E14_21__final.png",
-    "sha256": "5a29123a602bcc81beee60b107afba372c204eb350786d17b36e1a7e02df023b"
+    "sha256": "3d71eb9195c474310afa25374ccc1de8e870266c8d56ada683ab399d079a1b59"
    },
    {
     "name": "E14_21__mid.png",
-    "sha256": "194ab5692a56d122c785e19df48daedd9987283be5b13011f9f9ee117b2c067b"
+    "sha256": "fca59e0dc1d3d621c49a03eb612e9ab9e313e12907a98223940a06108c809eaf"
    },
    {
     "name": "E14_21__start.png",
-    "sha256": "dff511aff6893ee16ffa0eb4bc10a0a97da7fa79c1bafcfae5d34806d1095502"
+    "sha256": "6b513d59041926ee8ab24efb79a66045cfe04ff254185a2cb8755d2fc9e7245e"
    },
    {
     "name": "E14_22__final.png",
@@ -19341,15 +19373,15 @@
    },
    {
     "name": "E14_27__final.png",
-    "sha256": "bc89e7b8608808e76557e2f4fd62ed6269d5ad2f744e9dbb58a2f21fd4a9ed80"
+    "sha256": "ae2169d8ae847301c3cc1367c8784ffe508bed5a8fad459fee075971c30d0e70"
    },
    {
     "name": "E14_27__mid.png",
-    "sha256": "c97c7a3e0327d298e64f5d097659d995c03e3ca77c8186abfb00fcb923bbd9db"
+    "sha256": "0272d0655d16ff69ee33b46999289468598f9de3b6ed17f6f4c23115e99f5a43"
    },
    {
     "name": "E14_27__start.png",
-    "sha256": "e407123e38ed035c0a9e5af51c9870e1a9825c8238fa6fc4a07debef5f7f4b14"
+    "sha256": "adab1b2c054d0a2e49bf53b84067c6b7b28371660894f7c52a0a8ad1bdf0f5a8"
    },
    {
     "name": "E14_28__final.png",
@@ -19833,15 +19865,15 @@
    },
    {
     "name": "E14_68__final.png",
-    "sha256": "09837099815459f97b3a7877a22ef20e0d57833beaa7016983d6d0b41b3f0b0f"
+    "sha256": "8312aa0069d9a145db1f390d026b53bb270c7c914db2b432d4e6710cc607166e"
    },
    {
     "name": "E14_68__mid.png",
-    "sha256": "25831180da98f72766483efdd8dbbd184ea61765f36ad6cb5bad6c7ce2183aec"
+    "sha256": "10ec10fa9b9359e1e1e1f1284e68f9e3e23a871debd755fd84ceb5f4cc57f861"
    },
    {
     "name": "E14_68__start.png",
-    "sha256": "1e2b5fdada319ccd20be3a3244cbf09ad14eaab6b68e5f6378315dbfe3cf4aa4"
+    "sha256": "2fc054624524b33c8f47f1d76677f3d8adcb73895f2f29e8ba0d7f7fbd820937"
    },
    {
     "name": "E14_69__final.png",
@@ -19869,15 +19901,15 @@
    },
    {
     "name": "E14_71__final.png",
-    "sha256": "e5fa76ef0855a6ce2b3134564847e4555716cef2e464a37ac27fe22ee9794a82"
+    "sha256": "920a9f07528a69099877c5348ea5ff3f480a68595ca74993dc28e38f9ac4d990"
    },
    {
     "name": "E14_71__mid.png",
-    "sha256": "e7700aa43d8337c652a16e3aea27c02779e8cb4d391cb95cc375c6095e5fabbf"
+    "sha256": "2c8247224785f6d552e79cec0a465dbc707be8e34a4d849a8a46849ee1a908bd"
    },
    {
     "name": "E14_71__start.png",
-    "sha256": "0d3f8f1fdabd37ef6397504c8c697932b9a289ebcbbbc575abdad4611a91c43d"
+    "sha256": "2e5dfb82d513848b3b9a03686cc1df4173c0a6fa6d2752db506042e9f62a1780"
    },
    {
     "name": "E14_72__final.png",
@@ -19942,7 +19974,7 @@
   ]
  },
  "receipt": {
-  "run_id": "c39d0b6aa1fb2f9e",
+  "run_id": "6e644bf58167e692",
   "tools": {
    "still_preflight.py": "675f7054862987d3860d18cf8e90806eb159ab5f3339b80b12ffbec9e018a582",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -19960,10 +19992,10 @@
   "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "c45a6741f85b53633e099a1c3522fe99c94034c4",
+   "commit": "75d18c50ec61de98d91b796af05d0c3404817008",
    "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "49135cf41721f906fc10cdf861c1d2d5c8b456f9315d9e1e4646b85b4784cba4"
+ "record_sha256": "49fea197ee346aca993ffd09c68343037c1156d440cf09baa659f73f472d51be"
 }
