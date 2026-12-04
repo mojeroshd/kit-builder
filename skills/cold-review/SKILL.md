@@ -105,6 +105,36 @@ different limits; none substitutes for another.
 - **Budget-capped per episode: 4 requests, hard cap 5, enforced by the tool.**
   The cap is not this skill's to raise; an exhausted budget is a route failure
   to report.
+- **Fallback when the API route is down (owner ruling, 2026-11-25):** if the
+  API route fails on the provider's side, run the same Gemini review through
+  **Google AI Studio** (aistudio.google.com, signed in with the same Google
+  account as the Gemini web route): attach the sample, pick the strongest
+  Gemini model that accepts video, and use the same cold prompt verbatim.
+  Record the route as `gemini-aistudio` in the stage record, distinct from
+  `gemini-api`.
+- **File slicing (Google, announced 2026-11-23; verified from Google's own
+  blog):** the Gemini API and AI Studio can inspect only a slice of an
+  uploaded file — for video/audio a time range (`start_offset`/`end_offset`),
+  plus fps, resolution, and content layers (transcript / frames / audio).
+  Use it for focused re-reviews: send only the changed windows of a fixed
+  film instead of the whole file. Wiring it into `gemini_qc.py` is pending
+  work, to land with the tool's next update.
+
+### 4. Qwen web — sound + vision, short clips only
+
+- Route: chat.qwen.ai, account QwenUser8466 (job14s@atomicmail.io, email-code
+  sign-up, 2026-11-25). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
+  the fallback).
+- Verified 2026-11-25 on a 90-second clip of E9: it genuinely processes BOTH
+  the picture and the soundtrack — it read on-screen texts exactly and
+  paraphrased the narration's actual topics. Its specific sound complaints
+  that day (a constant hiss, music swelling over the voice) did NOT match the
+  measured mix or the Gemini web hearing — triage its findings like any
+  other route's, frame-verify before accepting.
+- **Upload limit in practice:** the full review encode (~31 MB) failed five
+  times with Qwen's own "Upload failed" error; a 90-second 1.8 MB clip
+  uploaded at once. Use Qwen for scene samples and short windows, not whole
+  episodes. An age-confirmation dialog (birth year) gates the first send.
 
 ### What leaves the house
 
@@ -112,6 +142,44 @@ different limits; none substitutes for another.
   the cold prompt (web routes) or the tool's fixed prompt (API route).
 - **No keys, accounts, or internal data in any prompt** — no credentials, no
   session context, no stage records, no complaint list.
+
+## The fresh-eyes factual viewer pass (Gate 4 sub-step, required)
+
+Born 2026-12-04, from the owner's two E14 catches. The cold review judges
+how the sample *feels*; nothing in it verifies what the sample *says*. This
+pass is the factual complement, and it is **not** a cold route: the
+reviewer is fresh, not blind — facts can only be checked against records.
+
+- **Who:** an agent that did **not** build the episode (a subagent, or an
+  external route with vision). The builder never runs this pass on their
+  own episode — fresh eyes are the mechanism, not a courtesy.
+- **Inputs — only these:** the finished sample file, and the intent
+  records: the locked narration text, the claim ledger, and the series
+  catalogue + production queue (`docs/series-catalogue.json`). No design
+  notes, no stage reasoning, no triage history, no complaint list.
+- **The factual checklist (facts only):** read **every** on-screen date,
+  figure, name and title in the sample, and verify each against its
+  record — dates, figures and names against the claim ledger and the
+  locked text; chart and card values against the ledger; spoken figures
+  against the locked text where the sample carries sound; and the
+  EndCard promise against the catalogue and the queue (the card must
+  name the queue's head and no already-published episode).
+- **Output: mismatches only.** Each mismatch is reported as: timestamp /
+  shot, what the screen shows, what the record says, and which record.
+  No aesthetic judgement, no suggestions, no praise — aesthetics stay
+  with the cold review. "No mismatches" is a complete report.
+- **Triage:** every reported mismatch is frame-verified by the
+  coordinator on the delivered file before it is acted on — the factual
+  pass can misread too (E14: a reviewer's "May 1803" was a storyboard
+  misread; the production frame read 1893). A mismatch the frames do not
+  confirm is not a defect.
+- **Placement:** runs on the finished Gate 4 sample, before the owner
+  sees it; the report is recorded with the cold-review triage in the
+  scene_sample review evidence. The machine EndCard gate
+  (`endcard_check`, in still_preflight) proves the card at preflight —
+  this pass is the eyes-on-the-delivered-file backstop, and the only
+  check that reads figures off the rendered charts and cards against
+  the ledger.
 
 ## The fixed obvious-things checklist
 
@@ -139,6 +207,9 @@ below has been checked on the file itself:
       vanishes at its final value instead of holding it to be read.
 - [ ] **Documents:** no document that starts unreadably small, and no document cut
       before it can be read.
+- [ ] **Fresh-eyes factual pass:** the fresh-eyes factual viewer pass (above)
+      has run on this file by an agent that did not build the episode, and
+      every mismatch it reported is triaged.
 
 ## Triage rules
 
@@ -149,6 +220,15 @@ acting on it:
   frame-verified on the delivered file before it is accepted. The web reviewers
   sample ~1 frame per second and misread fast motion and crossfade instants; a
   finding that the frames do not confirm is not a defect.
+- **Excerpt map first (joined samples).** Before reading any review of a
+  joined samples file, build the excerpt map: file time → episode time → the
+  shots actually present, from the sealed shotlist. A timed finding that names
+  content absent from the map is rejected as not describing the delivered
+  file, without further work. (E11, 2026-11-29: the Gemini web route invented
+  a full running order for the joined samples — charts and cards at
+  timestamps where the file holds other shots; the Qwen route's descriptions
+  mapped onto the file excerpt by excerpt. The map is what tells the two
+  apart.)
 - **The owner's eyes govern motion.** Where the owner and a reviewer disagree on
   motion (a counter reading as stepped, a zoom reading as a pan), the owner's
   eyes govern.
