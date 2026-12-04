@@ -395,6 +395,34 @@ def sealed_deliverable_sha256(state_path, record):
     return values.pop()
 
 
+def checked_deliverable_sha256(state_path):
+    """The recorded hash of the checked file (architecture
+    migration step 5 — the upload-hash binding): the
+    deliverable hash the episode's sealed full_render entry
+    resolves to, read through the one resolver
+    (sealed_deliverable_sha256). This is IDENTITY, not
+    approval: the full_render stage verifies and the hash
+    is read out of its sealed record document; no
+    final_package, QC or ruling judgement happens here.
+    Refuses when the state record does not verify, when
+    the full_render entry names no readable record, or
+    when that record carries no deliverable hash — a
+    missing recorded hash is a refusal, never a pass
+    (INV-1)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    state_path = Path(state_path)
+    try:
+        state_mod.verify_stage(state_path, "full_render")
+        record = state_mod.load(state_path)
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the episode state record does not "
+            f"verify its full_render stage, so no checked "
+            f"file hash can be read from it: {exc}") from exc
+    return sealed_deliverable_sha256(state_path, record)
+
+
 def _verify_package_contents(package, digest, stages, *,
                                doc_label):
     """The approval document's content contract (R4-D and
@@ -641,6 +669,7 @@ def verify_state_record(state_path, video_path, ruling_path=None):
     qc_status, repairs = _verify_package_contents(
         package, digest, stages, doc_label=doc_label)
     return {"video_sha256": digest,
+            "checked_sha256": sealed_digest,
             "approval_route": "ruling" if ruling
             else "sealed_final_package",
             "ruling_sha256": ruling_sha256,
@@ -1545,9 +1574,36 @@ def cmd_upload(args):
     belong to Time And Ledger — a safety invariant about where the
     video lands, not an approval). The emitted record states on its
     face that viewing is not Gate-5 approval; visibility changes
-    live in cmd_set_visibility."""
+    live in cmd_set_visibility.
+
+    One identity check DOES ride on this command (architecture
+    migration step 5; audit-6 attack #1): when --state names the
+    episode's state record, the file about to be uploaded must be
+    the checked file — the deliverable the sealed full_render
+    record binds — verified by SHA-256 before any network traffic.
+    That is identity, not approval (no final_package or ruling is
+    read here); without --state the upload is unbound, its record
+    says so (checked_sha256: null), and set-visibility will refuse
+    to schedule it."""
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
     body = build_video_body(metadata, args.category_id)
+    checked_sha256 = None
+    upload_sha256 = _sha256_file(args.video)
+    if getattr(args, "state", None):
+        checked_sha256 = checked_deliverable_sha256(args.state)
+        if upload_sha256 != checked_sha256:
+            raise UploadError(
+                "refusing: the file about to be uploaded "
+                f"(SHA-256 {upload_sha256}) is not the "
+                "checked file the episode's sealed "
+                "full_render record binds (SHA-256 "
+                f"{checked_sha256}) — a swapped, stale or "
+                "re-rendered file is never uploaded under "
+                "the checked file's identity (migration "
+                "step 5)")
+        print("upload bound to the checked file: the file's "
+              "SHA-256 equals the sealed full_render "
+              "deliverable hash.")
     caption_binding = None
     if args.captions:
         # Class U: the caption checks run BEFORE any
@@ -1604,7 +1660,8 @@ def cmd_upload(args):
                 "episode's sealed final_package record bound to "
                 "this file's SHA-256.",
         "video_id": video_id,
-        "video_sha256": _sha256_file(args.video),
+        "video_sha256": upload_sha256,
+        "checked_sha256": checked_sha256,
         "privacyStatus": PRIVACY_STATUS,
     }
     if caption_binding is not None:
@@ -1680,6 +1737,31 @@ def cmd_set_visibility(args):
             "does not equal the sealed deliverable "
             "hash — the record does not describe this "
             "file (B17-3)")
+    bound_checked = up_rec.get("checked_sha256")
+    if not (isinstance(bound_checked, str)
+            and bound_checked.strip()):
+        raise UploadError(
+            "refusing: the upload record carries no "
+            "checked-file hash (checked_sha256) — the "
+            "upload was never bound to the checked file, "
+            "so nothing proves the bytes on YouTube are "
+            "the checked bytes; re-upload with --state "
+            "so the binding is recorded (migration "
+            "step 5)")
+    if bound_checked != report["checked_sha256"]:
+        raise UploadError(
+            "refusing: the upload record's checked-file "
+            "hash does not equal the sealed deliverable "
+            "hash — the upload was bound to a different "
+            "checked file than this episode's seal "
+            "names (migration step 5)")
+    if up_rec.get("video_sha256") != bound_checked:
+        raise UploadError(
+            "refusing: the upload record's own hashes "
+            "disagree — its uploaded-file hash "
+            "(video_sha256) is not the checked-file "
+            "hash (checked_sha256) the upload was bound "
+            "to (migration step 5)")
     bound = _bound_caption_sha(
         _approval_doc(args.state, ruling))
     captions_bound = bound is not None \
@@ -1753,6 +1835,8 @@ def cmd_set_visibility(args):
         "kind": "youtube_visibility_record",
         "video_id": args.video_id,
         "video_sha256": report["video_sha256"],
+        "checked_sha256": report["checked_sha256"],
+        "uploaded_sha256": up_rec["video_sha256"],
         "approval_route": report.get("approval_route"),
         "ruling_sha256": report.get("ruling_sha256"),
         "final_package_sha256": report["final_package_sha256"],
@@ -1807,8 +1891,10 @@ def main(argv=None):
     p.add_argument("--package", required=True)
     p.add_argument("--video", required=True)
     p.add_argument("--captions")
-    p.add_argument("--state", help="the episode's episode-state.json — required with "
-                                    "--captions: captions upload only as the sealed "
+    p.add_argument("--state", help="the episode's episode-state.json — binds the upload to the "
+                                    "checked file (the sealed full_render deliverable; a mismatch "
+                                    "refuses before any network call, migration step 5) and is "
+                                    "required with --captions: captions upload only as the sealed "
                                     "final_package record binds them (Batch 16, Class U)")
     p.add_argument("--alignment", help="the sealed narration alignment JSON "
                                        "(narration-alignment/1, hash-bound by the sealed voice "
@@ -1835,7 +1921,8 @@ def main(argv=None):
                                        "(narration-alignment/1) — required with --captions")
     p.add_argument("--upload-record", required=True,
                    help="the youtube_upload_record JSON written at upload — always required: "
-                        "its video_id and video hash must match this publication (B17-3)")
+                        "its video_id and video hash must match this publication (B17-3) and it "
+                        "must carry the checked-file hash the upload was bound to (step 5)")
     p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
                                                   "approval record; its final_package stage must "
                                                   "verify against the seal (or its full_render stage, "

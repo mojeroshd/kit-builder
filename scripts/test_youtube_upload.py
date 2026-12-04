@@ -882,12 +882,16 @@ class BoundaryTests(unittest.TestCase):
 class UploadOrderingTests(unittest.TestCase):
     """cmd_upload's composition after the v2.11 Batch 10 split
     (CE-B10-2): the viewing upload is channel binding, then the
-    resumable upload — there is NO state verification and NO
-    approval on this path (approval gates only the visibility
-    change). The args namespace carries exactly the new fields, so
-    a read of a removed field (approved / state / publish_at)
-    errors instead of passing silently. A channel failure must
-    mean the upload callable was never invoked."""
+    resumable upload — there is NO approval verification on this
+    path (verify_state_record gates only the visibility change).
+    Since migration step 5 the upload DOES carry an identity
+    binding when --state is named (the file must be the sealed
+    full_render deliverable — UploadBindingTests); these args
+    pass no state, so that leg is inert here. The args namespace
+    carries exactly the current fields, so a read of a removed
+    field (approved / publish_at) errors instead of passing
+    silently. A channel failure must mean the upload callable
+    was never invoked."""
 
     def run_upload(self, fail_at=None):
         """Drive cmd_upload with recording doubles; returns
@@ -914,6 +918,7 @@ class UploadOrderingTests(unittest.TestCase):
             args = types.SimpleNamespace(
                 package=str(package), video=str(video),
                 captions=None, thumbnail=None, title=None,
+                state=None, alignment=None,
                 category_id=up.DEFAULT_CATEGORY_ID,
                 client="client.json", token="token.json",
                 record_out=None)
@@ -959,7 +964,7 @@ class VisibilityOrderingTests(unittest.TestCase):
     any step must mean every later callable was never invoked."""
 
     def run_visibility(self, fail_at=None, up_rec_video_id="VID",
-                       up_rec_sha="a" * 64):
+                       up_rec_sha="a" * 64, up_rec_checked="a" * 64):
         import contextlib
         import io
         import types
@@ -977,11 +982,14 @@ class VisibilityOrderingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             video = Path(tmp) / "v.mp4"
             video.write_bytes(b"x" * 10)
-            up_rec = Path(tmp) / "upload-record.json"
-            up_rec.write_text(json.dumps({
+            up_rec_doc = {
                 "kind": "youtube_upload_record",
                 "video_id": up_rec_video_id,
-                "video_sha256": up_rec_sha}))
+                "video_sha256": up_rec_sha}
+            if up_rec_checked is not None:
+                up_rec_doc["checked_sha256"] = up_rec_checked
+            up_rec = Path(tmp) / "upload-record.json"
+            up_rec.write_text(json.dumps(up_rec_doc))
             args = types.SimpleNamespace(
                 video_id="VID", video=str(video), state="state.json",
                 upload_record=str(up_rec),
@@ -1000,6 +1008,7 @@ class VisibilityOrderingTests(unittest.TestCase):
                         side_effect=recorder(
                             "verify_state_record",
                             {"repair_requests": 3, "video_sha256": "a" * 64,
+                             "checked_sha256": "a" * 64,
                              "qc_status": "ok",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
@@ -1038,6 +1047,28 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, ["verify_state_record"])
         self.assertNotIn("update_video_status", calls)
 
+    def test_upload_record_without_checked_hash_means_no_update(self):
+        # Migration step 5: an upload record that was never
+        # bound to a checked file (no checked_sha256) cannot
+        # be scheduled — absence is a refusal, not a pass.
+        calls, error = self.run_visibility(up_rec_checked=None)
+        self.assertIsNotNone(error)
+        self.assertIn("checked_sha256", str(error))
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("update_video_status", calls)
+
+    def test_upload_record_bound_to_other_file_means_no_update(self):
+        # The upload record's video hash matches the seal,
+        # but the checked file it was bound to at upload
+        # time is a different file: refused before any
+        # channel call (migration step 5).
+        calls, error = self.run_visibility(
+            up_rec_checked="d" * 64)
+        self.assertIsNotNone(error)
+        self.assertIn("checked-file", str(error))
+        self.assertEqual(calls, ["verify_state_record"])
+        self.assertNotIn("update_video_status", calls)
+
     def test_channel_failure_stops_before_update(self):
         calls, error = self.run_visibility(fail_at="verify_channel")
         self.assertIsNotNone(error)
@@ -1051,6 +1082,183 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, ["verify_state_record",
                                  "verify_channel",
                                  "update_video_status"])
+
+
+class UploadBindingTests(unittest.TestCase):
+    """Migration step 5 (audit-6 attack #1): the upload-hash
+    binding, end to end against REAL sealed records (the
+    BoundaryTests fixture builder). The planted defect is a
+    file swapped between the final check and the upload:
+    cmd_upload with --state must refuse it before any network
+    callable runs; the honest file uploads and its record
+    carries BOTH hashes, equal; set-visibility shows both
+    hashes in the visibility record and refuses an upload
+    record that was never bound."""
+
+    def _fixture(self, tmp):
+        helper = BoundaryTests("test_state_record_happy_path")
+        helper.setUp()
+        self.addCleanup(helper._restore_env)
+        return helper.build_record(
+            tmp, package=helper.valid_package())
+
+    def _run_upload(self, tmp, state, video):
+        import contextlib
+        import io
+        import types
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                return result
+            return _fn
+
+        package = Path(tmp) / "package.md"
+        package.write_text(PACKAGE, encoding="utf-8")
+        record_out = Path(tmp) / "upload-record.json"
+        args = types.SimpleNamespace(
+            package=str(package), video=str(video),
+            captions=None, thumbnail=None, title=None,
+            state=str(state) if state else None,
+            alignment=None,
+            category_id=up.DEFAULT_CATEGORY_ID,
+            client="client.json", token="token.json",
+            record_out=str(record_out))
+        error = None
+        with mock.patch.object(up, "load_client", return_value={}), \
+                mock.patch.object(up, "access_token",
+                                  return_value="tok"), \
+                mock.patch.object(
+                    up, "verify_channel",
+                    side_effect=recorder("verify_channel")), \
+                mock.patch.object(
+                    up, "resumable_upload",
+                    side_effect=recorder("resumable_upload",
+                                         "VID")):
+            with contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    up.cmd_upload(args)
+                except up.UploadError as exc:
+                    error = exc
+        record = None
+        if record_out.is_file():
+            record = json.loads(
+                record_out.read_text(encoding="utf-8"))
+        return calls, error, record
+
+    def test_upload_with_state_binds_both_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self._fixture(tmp)
+            calls, error, record = self._run_upload(
+                tmp, state, video)
+            self.assertIsNone(error)
+            self.assertEqual(
+                calls, ["verify_channel", "resumable_upload"])
+            self.assertIsNotNone(record)
+            self.assertEqual(record["checked_sha256"],
+                             BoundaryTests.VIDEO_SHA256)
+            self.assertEqual(record["video_sha256"],
+                             BoundaryTests.VIDEO_SHA256)
+
+    def test_upload_swapped_file_refused_before_network(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, _video = self._fixture(tmp)
+            swapped = Path(tmp) / "swapped.mp4"
+            swapped.write_bytes(b"a different, unchecked render")
+            calls, error, record = self._run_upload(
+                tmp, state, swapped)
+            self.assertIsNotNone(error)
+            self.assertIn("not the checked file", str(error))
+            self.assertEqual(calls, [])
+            self.assertIsNone(record)
+
+    def test_upload_missing_state_record_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _state, video = self._fixture(tmp)
+            calls, error, record = self._run_upload(
+                tmp, Path(tmp) / "no-such-state.json", video)
+            self.assertIsNotNone(error)
+            self.assertIn("no checked file hash", str(error))
+            self.assertEqual(calls, [])
+            self.assertIsNone(record)
+
+    def _run_visibility(self, tmp, state, video, up_rec_doc):
+        import contextlib
+        import io
+        import types
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                return result
+            return _fn
+
+        up_rec = Path(tmp) / "upload-record.json"
+        up_rec.write_text(json.dumps(up_rec_doc))
+        args = types.SimpleNamespace(
+            video_id="VID", video=str(video),
+            state=str(state), upload_record=str(up_rec),
+            captions=None, alignment=None, ruling=None,
+            publish=True, publish_at=None,
+            client="client.json", token="token.json")
+        error = None
+        out = io.StringIO()
+        with mock.patch.object(up, "load_client", return_value={}), \
+                mock.patch.object(up, "access_token",
+                                  return_value="tok"), \
+                mock.patch.object(
+                    up, "verify_channel",
+                    side_effect=recorder("verify_channel")), \
+                mock.patch.object(
+                    up, "update_video_status",
+                    side_effect=recorder(
+                        "update_video_status",
+                        {"id": "VID", "status": {
+                            "privacyStatus": "public",
+                            "selfDeclaredMadeForKids": False}})):
+            with contextlib.redirect_stdout(out):
+                try:
+                    up.cmd_set_visibility(args)
+                except up.UploadError as exc:
+                    error = exc
+        record = None
+        for line in out.getvalue().splitlines():
+            if line.startswith("VISIBILITY_RECORD "):
+                record = json.loads(
+                    line[len("VISIBILITY_RECORD "):])
+        return calls, error, record
+
+    def test_visibility_record_shows_both_hashes_equal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self._fixture(tmp)
+            digest = BoundaryTests.VIDEO_SHA256
+            calls, error, record = self._run_visibility(
+                tmp, state, video,
+                {"kind": "youtube_upload_record",
+                 "video_id": "VID",
+                 "video_sha256": digest,
+                 "checked_sha256": digest})
+            self.assertIsNone(error)
+            self.assertIn("update_video_status", calls)
+            self.assertIsNotNone(record)
+            self.assertEqual(record["checked_sha256"], digest)
+            self.assertEqual(record["uploaded_sha256"], digest)
+
+    def test_visibility_unbound_upload_record_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self._fixture(tmp)
+            digest = BoundaryTests.VIDEO_SHA256
+            calls, error, record = self._run_visibility(
+                tmp, state, video,
+                {"kind": "youtube_upload_record",
+                 "video_id": "VID",
+                 "video_sha256": digest})
+            self.assertIsNotNone(error)
+            self.assertIn("checked_sha256", str(error))
+            self.assertNotIn("update_video_status", calls)
+            self.assertIsNone(record)
 
 
 class RulingRouteTests(unittest.TestCase):
