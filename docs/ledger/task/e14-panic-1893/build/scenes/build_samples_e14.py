@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
 """E14 Gate 4 samples — the D12 MEASURED deliverable (stage entries
-dated >= 2026-12-04): three 20-second excerpts (beginning, middle,
-end) at 960x540, 30 fps, 60 s total, muxed with the sealed
+dated >= 2026-12-04): three ~20-second excerpts (beginning, middle,
+end) at 960x540, 30 fps, ~60 s total, muxed with the sealed
 narration master's matching windows. The scene_sample record
 declares the file by SHA-256 with its resolution/fps/frames/
 duration/episode duration and the three excerpt windows; the gate
 probes the file against the declaration.
 
-Windows (episode time):
-  beginning  0.00-20.00        SegA frames 0-599
-  middle     centred on CHART A (S34 DualLineChart2, ep
-             221.905-250.117): a 600-frame window centred on the
-             shot's segment placement
-  end        the last 600 content frames, ending at S75's end
-             (ep 645.05; the EndCard is not sampled)
+Windows (episode time) — RE-CUT 2026-12-04 (D12 cure; the first
+cut's seal was refused: its middle window 226.012-246.012 did not
+cover the episode midpoint and its end window ended at 645.045,
+not at the episode end):
+  beginning  ep 0.000-20.000      SegA frames 0-599 (as first cut)
+  middle     ep 315.112-335.178   SegB frames 2936-3537 (602 fr):
+             both edges snapped to cue boundaries — the start is
+             E14_43's first frame = cue E14_059's start, the end
+             is E14_45's last frame = cue E14_062's end — and the
+             window covers the episode midpoint (325.775 s of
+             651.55). No sentence is cut at either seam.
+  end        ep 631.545-651.545   SegC frames 5884-6483 (600 fr):
+             the segment's last 600 frames, ending at the episode
+             end and including the silent EndCard (E14_76). No cue
+             boundary falls inside the start range D12 leaves for
+             this window (cue E14_116 spans 630.101-632.421), so
+             the start edge is the frame-exact 631.545; the map
+             below names the partial cue honestly. The narration
+             master ends at 645.05; the window's remaining audio
+             is silence (the EndCard is silent), padded in the cut.
 
 The excerpt map is written BEFORE any review is read (the
 joined-sample triage rule). Audio: narration ONLY — the music bed
@@ -32,9 +45,14 @@ WORK.mkdir(parents=True, exist_ok=True)
 REMOTION = PILOT / "node_modules/.bin/remotion"
 NARRATION = ROOT / "runtime/e14/voice/narration_master.wav"
 SHOTLIST = ROOT / "kit-wt-e14/docs/ledger/task/e14-panic-1893/shotlist.json"
+CUES = ROOT / "runtime/e14/scenes/cues.json"
 DATA = PILOT / "src/data.json"
 FPS = 30
-WIN = 600  # frames per excerpt
+
+# (label, segment, first frame, last frame) — see docstring.
+PLAN = [("beginning", "SegA", 0, 599),
+        ("middle", "SegB", 2936, 3537),
+        ("end", "SegC", 5884, 6483)]
 
 
 def run(cmd, **kw):
@@ -49,59 +67,64 @@ def main():
         raise SystemExit(f"narration master sha mismatch: {digest} != "
                          f"{shotlist['master_sha256']}")
     data = json.loads(DATA.read_text())
+    segs = {s["id"]: s for s in data["segments"]}
+    cues = json.loads(CUES.read_text())["spans"]
     shots = {s["shot_id"]: s for s in shotlist["shots"]}
-    place = {}   # shot_id -> (seg_id, seg_start, from, durFrames)
-    for seg in data["segments"]:
+
+    resolved = []
+    for name, seg_id, f0, f1 in PLAN:
+        seg = segs[seg_id]
+        t0 = seg["start"] + f0 / FPS
+        t1 = seg["start"] + (f1 + 1) / FPS
+        present = []
         for w in seg["shots"]:
-            place[w["shot"]["shot_id"]] = (seg["id"], seg["start"],
-                                            w["from"], w["durFrames"])
-
-    def window_for(shot_id, mode):
-        seg_id, seg_start, frm, dur = place[shot_id]
-        if mode == "centre":
-            f0 = frm + max(0, (dur - WIN) // 2)
-        elif mode == "end":
-            f0 = frm + dur - WIN
-        else:
-            raise ValueError(mode)
-        return seg_id, seg_start, f0, f0 + WIN - 1
-
-    plan = [("beginning", "SegA", 0.0, 0, WIN - 1)]
-    seg_id, seg_start, f0, f1 = window_for("E14_35", "centre")
-    plan.append(("middle", seg_id, seg_start, f0, f1))
-    seg_id, seg_start, f0, f1 = window_for("E14_75", "end")
-    plan.append(("end", seg_id, seg_start, f0, f1))
+            if w["from"] <= f1 and w["from"] + w["durFrames"] - 1 >= f0:
+                present.append(w["shot"]["shot_id"])
+        resolved.append((name, seg_id, f0, f1, t0, t1, present))
 
     # ---- excerpt map first (before any review exists) ----
     lines = ["# E14 samples — excerpt map (built from the sealed "
              "shotlist BEFORE any video review)",
              "",
-             "Sample file: e14-samples.mp4 = three 20 s excerpts "
-             "(beginning, middle, end) at 960x540, 30 fps, 60 s "
-             "total, narration only (the music bed is mixed at "
-             "Gate 5). A timed cold-review finding naming content "
-             "absent from this map is rejected outright.", ""]
+             "Sample file: e14-samples.mp4 = three excerpts "
+             "(beginning, middle, end) at 960x540, 30 fps, "
+             "narration only (the music bed is mixed at Gate 5). "
+             "A timed cold-review finding naming content absent "
+             "from this map is rejected outright.", ""]
     offset = 0.0
-    resolved = []
-    for name, seg_id, seg_start, f0, f1 in plan:
-        t0 = seg_start + f0 / FPS
-        t1 = seg_start + (f1 + 1) / FPS
-        present = [s for s in shotlist["shots"]
-                   if s["start"] < t1 - 1e-9 and s["end"] > t0 + 1e-9]
-        lines.append(f"## {name}: sample {offset:.2f}-{offset + 20:.2f}s "
+    for name, seg_id, f0, f1, t0, t1, present in resolved:
+        dur = (f1 - f0 + 1) / FPS
+        lines.append(f"## {name}: sample {offset:.2f}-{offset + dur:.2f}s "
                      f"= episode {t0:.3f}-{t1:.3f}s ({seg_id} frames "
                      f"{f0}-{f1})")
-        for s in present:
-            lines.append(f"- {s['shot_id']} ({s['template']}) episode "
+        for sid in present:
+            s = shots[sid]
+            lines.append(f"- {sid} ({s['template']}) episode "
                          f"{s['start']:.2f}-{s['end']:.2f}s")
+        for c in cues:
+            if c["span_start"] < t1 - 1e-9 and c["span_end"] > t0 + 1e-9:
+                whole = c["span_start"] >= t0 - 1 / FPS \
+                    and c["span_end"] <= t1 + 1 / FPS
+                overlap = min(c["span_end"], t1) \
+                    - max(c["span_start"], t0)
+                if whole:
+                    tag = ""
+                elif overlap < 1 / FPS:
+                    tag = " (sub-frame edge touch only)"
+                else:
+                    tag = " (partial)"
+                lines.append(f"  - cue {c['id']} episode "
+                             f"{c['span_start']:.3f}-{c['span_end']:.3f}s"
+                             + tag
+                             + f": {c['text']}")
         lines.append("")
-        resolved.append((name, seg_id, t0, f0, f1))
-        offset += 20.0
+        offset += dur
     (WORK / "excerpt-map.md").write_text("\n".join(lines))
     print("excerpt map written", flush=True)
 
     parts = []
-    for name, seg_id, t0, f0, f1 in resolved:
+    for name, seg_id, f0, f1, t0, t1, present in resolved:
+        dur = (f1 - f0 + 1) / FPS
         vid = WORK / f"sample-{name}-video.mp4"
         aud = WORK / f"sample-{name}-audio.wav"
         out = WORK / f"sample-{name}.mp4"
@@ -109,8 +132,10 @@ def main():
             run([str(REMOTION), "render", seg_id, str(vid),
                  "--frames", f"{f0}-{f1}", "--log", "error"], cwd=PILOT)
         run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t0:.3f}",
-             "-t", "20.0", "-i", str(NARRATION), "-ac", "1",
-             "-ar", "48000", "-c:a", "pcm_s16le", str(aud)])
+             "-i", str(NARRATION), "-af",
+             f"apad=whole_dur={dur:.3f}", "-t", f"{dur:.3f}",
+             "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le",
+             str(aud)])
         run(["ffmpeg", "-y", "-v", "error", "-i", str(vid),
              "-i", str(aud), "-map", "0:v:0", "-map", "1:a:0",
              "-vf", "scale=960:540", "-c:v", "libx264", "-crf", "20",
