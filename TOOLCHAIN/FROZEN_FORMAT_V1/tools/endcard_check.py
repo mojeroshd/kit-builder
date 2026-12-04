@@ -210,6 +210,52 @@ def _mentions(field_norm, name_norm):
         or f" {name_norm} " in f" {field_norm} ")
 
 
+def _name_forms(name):
+    """The normalised forms a catalogue name is compared
+    under (supplement S2): the name itself, and — when
+    the year is an APPOSITIVE suffix ("Jekyll Island,
+    1910") — the name with that year dropped. Published
+    topics carry their year; card titles drop it
+    ("JEKYLL ISLAND") — before this repair prong (a)
+    matched nothing and only the queue prong ever fired.
+    The stripped form also closes the day-after case:
+    once the promised episode is itself published, its
+    own NEXT card names a published topic under the
+    stripped form. The strip is deliberately narrow: a
+    year woven INTO the name ("Panic of 1907") is the
+    name's identity, and stripping it would leave the
+    fragment "PANIC OF", which mention-matches every
+    other panic — the repair's own control (E14_75's
+    subline, "THE PANIC OF 1893") caught exactly that.
+    A topic whose short title reorders the year
+    ("1907 Panic") carries it as a recorded alias in
+    the catalogue instead, and flows through the same
+    comparison."""
+    forms = [normalise(name)]
+    tail = str(name).rstrip()
+    head, sep, year = tail.rpartition(",")
+    if sep and year.strip().isdigit() \
+            and len(year.strip()) == 4:
+        stripped = normalise(head)
+        if stripped and stripped not in forms:
+            forms.append(stripped)
+    return forms
+
+
+def _raw_clean(text):
+    """Supplement S8: the RAW text is clean — letters,
+    digits and spaces only, once trimmed. Normalise
+    strips punctuation, so "!!! THE BANK HOLIDAY ???"
+    laundered into a queue match before this repair;
+    a card (or queue head) whose printed text carries
+    anything else is not readable exactly as printed
+    and the check is INCOMPLETE."""
+    trimmed = str(text).strip()
+    return bool(trimmed) and all(
+        ch.isascii() and (ch.isalnum() or ch == " ")
+        for ch in trimmed)
+
+
 def assess_card(card, catalogue):
     """Judge one card against the catalogue. `card` is
     {kicker, title, subline, is_next} — find_cards builds
@@ -241,13 +287,16 @@ def assess_card(card, catalogue):
                               f"read it cleanly"}
     # (a) ALREADY_PUBLISHED — every field of every card,
     # matched as a mention (a topic named inside a
-    # subline's sentence counts, not only an exact title).
+    # subline's sentence counts, not only an exact title),
+    # under every form of the published name (the year-
+    # stripped form included, supplement S2).
     for name, text in fields:
         want = normalise(text)
         if not want:
             continue
         for entry, names in _published_names(catalogue):
-            if any(n and _mentions(want, normalise(n))
+            if any(n and any(_mentions(want, form)
+                             for form in _name_forms(n))
                    for n in names):
                 matched = entry.get("n")
                 matched_field = name
@@ -269,9 +318,10 @@ def assess_card(card, catalogue):
     if any(own_names):
         for _name, text in fields:
             want = normalise(text)
-            if want and any(n and _mentions(want,
-                                            normalise(n))
-                            for n in own_names):
+            if want and any(
+                    n and any(_mentions(want, form)
+                              for form in _name_forms(n))
+                    for n in own_names):
                 violations.append("SELF_TEASE")
                 break
     # A NEXT card whose title normalises to nothing (or
@@ -291,6 +341,25 @@ def assess_card(card, catalogue):
                 "the NEXT card carries no readable title — "
                 "its promise cannot be checked against "
                 "the queue"}
+    # Supplement S8: the RAW title must be clean printed
+    # text. Normalise strips punctuation, so a dirty
+    # title laundered into a queue match; a title that
+    # is not letters/digits/spaces exactly as printed
+    # cannot be certified as the promise the viewer
+    # reads — INCOMPLETE. (Prong (a) has already run: a
+    # published name on a dirty card still FAILs above.)
+    if not _raw_clean(title):
+        return {"state": "FAIL" if violations
+                else "INCOMPLETE",
+                "violations": violations,
+                "matched_published": matched,
+                "matched_field": matched_field,
+                "expected_title": None,
+                "reason": None if violations else
+                "the NEXT card's raw title carries "
+                "characters beyond letters, digits and "
+                "spaces — the promise must be checkable "
+                "exactly as printed"}
     queue = catalogue["queue"]
     if not queue:
         return {"state": "INCOMPLETE",
@@ -310,15 +379,18 @@ def assess_card(card, catalogue):
                 "expected_title": expected,
                 "reason": "queue head carries no card_title — "
                           "the catalogue is incomplete"}
-    if not _clean(expected) or not normalise(expected):
+    if not _clean(expected) or not normalise(expected) \
+            or not _raw_clean(expected):
         return {"state": "INCOMPLETE",
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
                 "expected_title": expected,
                 "reason": "queue head card_title cannot be "
-                          "read cleanly (unresolvable letters "
-                          "or punctuation only) — an empty "
+                          "read cleanly (unresolvable letters, "
+                          "punctuation only, or characters "
+                          "beyond letters/digits/spaces as "
+                          "printed) — an empty or laundered "
                           "normalisation is never a match"}
     if normalise(expected) != normalise(title):
         violations.append("NOT_NEXT_IN_QUEUE")
