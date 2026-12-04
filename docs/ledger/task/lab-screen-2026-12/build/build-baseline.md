@@ -19,6 +19,15 @@ untouched tree before any Stage 1 edit.
 | `TOOLCHAIN/tests/test_rules_docs.py` | PASS — 12 tests, 645 s |
 | Acceptance `TOOLCHAIN/run.py test` | NOT RUNNABLE in this VM's environment: the run stops at Phase 1 setup with `ValueError: Phase 1 dependency version mismatch: Pillow` — the repo lock (`TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock`) pins `Pillow==11.3.0` while the VM sandbox carries Pillow 13.0.0. Environment divergence, not a code verdict; CI installs the pinned lock and is the binding acceptance proof (CI on main was green at the programme's start: 59 checks, 0 failures). An isolated-venv retry with the pinned lock is recorded separately when it completes. |
 
+Retry record (2026-12-03, post-mortem): an isolated venv was
+built with the pinned lock (pip install RC=0) and
+`TOOLCHAIN/run.py test` was started in it; the process sat at
+0% CPU with no output for over 10 minutes and was killed as
+hung (RC=143). Local acceptance therefore remains
+not-runnable on this VM for two independent environment
+reasons; CI on main is the acceptance proof for every stage
+of this programme.
+
 ## Pre-existing manifest facts (base tree, measured during the Stage 1 identity proofs)
 
 Per-shot `build_manifest.mjs` runs at 1920×1080 and 960×540 on
