@@ -56,16 +56,20 @@ still of every shot into the record:
                 carries its verdict, face_adjudications_
                 sha256 binds the episode's face adjudications
                 (depiction / false_face / manual_face rows)
-      zoom_framing: {...}   <- 2026-12-04 root fix: the
-                camera's end target vs the recorded eye band
-                plus the natural-framing band, on the raw
-                backings (tools/zoom_framing_check.py);
+      zoom_framing: {...}   <- 2026-12-04 root fix; gate
+                repair 2026-12-04: the camera's end target
+                vs the recorded eye band plus the natural-
+                framing band, every recorded face judged,
+                on the raw backings
+                (tools/zoom_framing_check.py);
                 layers.zoom_framing carries its verdict
-      endcard: {...}        <- 2026-12-04 root fix: the
-                closing NEXT card vs the series catalogue
-                and the production queue
+      endcard: {...}        <- 2026-12-04 root fix; gate
+                repair 2026-12-04: every card (any
+                template, all fields) vs the series
+                catalogue and the production queue
                 (tools/endcard_check.py, record:
-                docs/series-catalogue.json);
+                docs/series-catalogue.json), the
+                catalogue's SHA-256 bound in the section;
                 layers.endcard carries its verdict
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
@@ -781,16 +785,24 @@ def run_face_stage(shotlist, pool_doc, assets_dir):
 
 def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                    adjudication_rows, env, fps):
-    """The zoom-framing layer (2026-12-04 root fix; tools/
-    zoom_framing_check.py): for every full-bleed photo/map
-    carrier whose camera moves, the camera's end target and
-    the framing it lands in are judged against the faces
-    enumerated on the RAW backing asset — prong (a) the end
-    centre vs the eye band, prong (b) the natural-framing
-    band (no face fill, no hidden body, no face-crop asset).
-    Out-of-scope carriers are recorded with their reason,
-    never silently skipped; a missing asset or a detector
-    that cannot run makes the shot INCOMPLETE (fail closed).
+    """The zoom-framing layer (2026-12-04 root fix; gate
+    repair 2026-12-04; tools/zoom_framing_check.py): for
+    every full-bleed photo/map carrier in scope, the
+    camera's end target and the framing it lands in are
+    judged against the faces enumerated on the RAW backing
+    asset — prong (a) the end centre vs the eye band,
+    prong (b) the natural-framing band (no face fill at
+    either state, no hidden body, no face-crop asset).
+    EVERY recorded face is judged (detector faces plus
+    manual_face adjudication rows — a manual row may add
+    scrutiny, never displace it). Out-of-scope carriers
+    are recorded with their proven reason, never silently
+    skipped; an in-scope carrier whose faces none engage,
+    or on which the detector finds no face, is INCOMPLETE
+    (fail closed — absence is never a pass) unless a
+    no_face adjudication row attests the backing carries
+    no face; a missing asset or a detector that cannot
+    run is likewise INCOMPLETE.
     """
     width = env.get("width") or 1920
     height = env.get("height") or 1080
@@ -799,9 +811,12 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
     layer = {"tool": "zoom_framing_check",
              "basis": {"tol_dy": zf.TOL_DY,
                        "end_face_max_frac": zf.END_FACE_MAX_FRAC,
+                       "start_face_max_frac":
+                           zf.END_FACE_MAX_FRAC,
                        "asset_face_max_share":
                            zf.ASSET_FACE_MAX_SHARE,
-                       "engage_frac": zf.ENGAGE_FRAC},
+                       "engage_frac": zf.ENGAGE_FRAC,
+                       "end_state": "last rendered frame"},
              "shots": [], "shots_engaged": 0,
              "violations": [], "status": "PASS"}
     enum_cache = {}
@@ -825,27 +840,42 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                   and r.get("shot_id") == sid
                   and isinstance(r.get("face"), (list, tuple))
                   and len(r["face"]) == 4]
+        no_face_attested = any(
+            r.get("kind") == "no_face"
+            and r.get("shot_id") == sid
+            for r in adjudication_rows)
         for el in mshot.get("elements", []):
             if el.get("kind") not in ("photo", "map"):
                 continue
             rec = {"shot_id": sid, "state": None,
                    "asset": shot_asset, "faces": [],
                    "scope_reason": None}
-            if el.get("bbox"):
+            # Gate repair Z1: a bbox marks a REGION carrier
+            # only when it is smaller than the frame —
+            # layout gives every full-bleed element a
+            # full-frame bbox, and the old presence test
+            # swallowed all of E14's carriers unjudged.
+            if el.get("bbox") and zf.is_region_carrier(
+                    el.get("bbox"), width, height):
                 rec["state"] = "OUT_OF_SCOPE"
                 rec["scope_reason"] = "region carrier (bbox) — " \
                     "judged by the face layer's region derivation"
                 layer["shots"].append(rec)
                 continue
             camera = el.get("camera")
-            if not zf.camera_moves(camera):
-                rec["state"] = "OUT_OF_SCOPE"
-                rec["scope_reason"] = "static camera"
-                layer["shots"].append(rec)
-                continue
             path = Path(assets_dir) / shot_asset \
                 if shot_asset else None
             if path is None or not path.is_file():
+                # Scope by the chain needs the asset's real
+                # dimensions; a carrier whose camera is
+                # static is out of scope whatever its asset,
+                # but a moving carrier with no backing to
+                # measure cannot be certified.
+                if not zf.camera_moves(camera):
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = "static camera"
+                    layer["shots"].append(rec)
+                    continue
                 rec["state"] = "INCOMPLETE"
                 rec["scope_reason"] = "no_raw_backing"
                 layer["shots"].append(rec)
@@ -853,10 +883,16 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
             from PIL import Image, ImageOps
             with Image.open(path) as im:
                 iw, ih = ImageOps.exif_transpose(im).size
-            if zf.vertical_overflow(iw, ih, width, height) <= 0:
+            # Gate repair Z5: scope is a property of the
+            # whole cover chain (a landscape asset a zoom
+            # still crops is judged); only the proven-inert
+            # class — the whole asset height visible at
+            # every instant — stays out.
+            in_scope, scope_reason = zf.carrier_scope(
+                iw, ih, camera, width, height)
+            if not in_scope:
                 rec["state"] = "OUT_OF_SCOPE"
-                rec["scope_reason"] = "focal-y no-op: cover-fit " \
-                    "does not overflow vertically"
+                rec["scope_reason"] = scope_reason
                 layer["shots"].append(rec)
                 continue
             try:
@@ -871,14 +907,43 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
             out = zf.assess_shot(iw, ih, faces, el.get("focal"),
                                  camera, width, height,
                                  shot.get("duration_s") or 0)
-            rec["state"] = out["state"]
+            if out["state"] == "NO_DOMINANT_FACE":
+                # Gate repair Z3: faces are recorded on the
+                # backing but none engaged — a face on
+                # screen the gate did not judge is not a
+                # pass.
+                rec["state"] = "INCOMPLETE"
+                rec["scope_reason"] = "faces recorded on " \
+                    "the backing but none engaged — a face " \
+                    "the gate did not judge (fail closed)"
+            elif out["state"] == "NO_FACE":
+                # Gate repair Z3: detector silence on an
+                # in-scope carrier is not a pass either; a
+                # recorded no_face adjudication is the only
+                # standing attestation of absence.
+                if no_face_attested:
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = "no face on the " \
+                        "backing — attested by a no_face " \
+                        "adjudication row"
+                else:
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = "detector found " \
+                        "no face on an in-scope carrier — " \
+                        "absence is not a pass (record a " \
+                        "no_face adjudication if the backing " \
+                        "carries none)"
+            else:
+                rec["state"] = out["state"]
             for a_ in out["assessments"]:
-                dom = out["dominant"]
+                f_ = a_["face"]
                 rec["faces"].append({
-                    "box": [dom["x"], dom["y"], dom["w"],
-                            dom["h"]] if dom else None,
+                    "box": [f_["x"], f_["y"], f_["w"],
+                            f_["h"]],
+                    "source": a_["source"],
                     "dy": a_["dy"],
                     "end_h_frac": a_["end_h_frac"],
+                    "start_h_frac": a_["start_h_frac"],
                     "asset_share": a_["asset_share"],
                     "start_shows": a_["start_shows"],
                     "violations": a_["violations"]})
@@ -888,7 +953,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                          "dy": a_["dy"],
                          "end_h_frac": a_["end_h_frac"],
                          "asset_share": a_["asset_share"]})
-            if out["state"] in ("PASS", "FAIL"):
+            if rec["state"] in ("PASS", "FAIL"):
                 layer["shots_engaged"] += 1
             layer["shots"].append(rec)
     states = [s["state"] for s in layer["shots"]]
@@ -900,20 +965,33 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
 
 
 def run_endcard_layer(shotlist, catalogue_path):
-    """The EndCard layer (2026-12-04 root fix; tools/
-    endcard_check.py): every titled EndCard in the shotlist
-    is judged against docs/series-catalogue.json — a record
-    the episode did not write. (a) the title must not name
-    an already-published episode; (b) it must equal the
-    production queue head's card_title. A titled card with
-    no readable catalogue is INCOMPLETE (fail closed); an
-    episode with no titled card records NO_CARD."""
-    titled, untitled = ec.find_endcards(shotlist)
+    """The EndCard layer (2026-12-04 root fix; gate repair
+    2026-12-04; tools/endcard_check.py): every card in the
+    shotlist — any template (gate repair E2) — is judged
+    against docs/series-catalogue.json, a record the
+    episode did not write. NEXT cards (EndCard template or
+    a NEXT kicker) are judged in full: (a) no field —
+    kicker, title or subline (gate repair E1) — may name
+    an already-published episode; (b) the title must equal
+    the production queue head's card_title; (c) no field
+    may name the in-production episode's own topic
+    (SELF_TEASE). Other cards take prong (a) only. The
+    catalogue's SHA-256 is bound into the layer
+    (catalogue_sha256) so the seal can verify the record
+    read the canonical catalogue (gate repair E3). A card
+    with no readable catalogue is INCOMPLETE (fail
+    closed); an episode with no card records NO_CARD."""
+    cards, untitled = ec.find_cards(shotlist)
     layer = {"tool": "endcard_check", "state": None,
              "status": "PASS", "cards": [],
              "untitled_endcards": untitled,
-             "catalogue": str(catalogue_path)}
-    if not titled:
+             "catalogue": str(catalogue_path),
+             "catalogue_sha256": None}
+    cat_bytes = None
+    if Path(catalogue_path).is_file():
+        cat_bytes = Path(catalogue_path).read_bytes()
+        layer["catalogue_sha256"] = sha256_bytes(cat_bytes)
+    if not cards:
         layer["state"] = "NO_CARD"
         return layer
     try:
@@ -923,13 +1001,19 @@ def run_endcard_layer(shotlist, catalogue_path):
         layer["status"] = "INCOMPLETE"
         layer["reason"] = str(exc)
         return layer
-    for card in titled:
-        out = ec.assess_card(card["title"], catalogue)
+    for card in cards:
+        out = ec.assess_card(card, catalogue)
         layer["cards"].append(
-            {"shot_id": card["shot_id"], "title": card["title"],
+            {"shot_id": card["shot_id"],
+             "template": card["template"],
+             "is_next": card["is_next"],
+             "kicker": card["kicker"],
+             "title": card["title"],
+             "subline": card["subline"],
              "state": out["state"],
              "violations": out["violations"],
              "matched_published": out["matched_published"],
+             "matched_field": out["matched_field"],
              "expected_title": out["expected_title"],
              "reason": out["reason"]})
     states = [c["state"] for c in layer["cards"]]
