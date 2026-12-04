@@ -4,16 +4,16 @@
    "file": "photo-cleveland.jpg",
    "verdict": "PASS",
    "audit_verdict": "PASS",
-   "identity_as_read": "Portrait orientation, sepia photograph (Charles Milton Bell, c.1888): Grover Cleveland head-and-shoulders, centre frame, heavy moustache, face turned to his right (viewer's left), dark double-breasted coat and bow tie, plain light backdrop. One face only.",
+   "identity_as_read": "Portrait orientation, sepia albumen photograph on its cabinet card mount (Charles Milton Bell, Washington, D.C., c.1888; Library of Congress LCCN 2001696910, reproduction LC-USZC2-6237): the full card, Grover Cleveland head-and-shoulders with shoulders, chest and torso visible, heavy moustache, face turned to his right (viewer's left), dark double-breasted coat and bow tie, plain light backdrop; the mount's lower margin carries the photographer's imprint and the card's right edge is hand-lettered 'CLEVELAND - PHOTO - BUST'. One face only.",
    "narration_line": "E14_001 \u2014 On February 8, 1895, the Treasury of the United States signed a contract with private bankers.",
    "credit": "Grover Cleveland \u00b7 Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
    "face": {
-    "x0": 0.1997,
-    "y0": 0.1881,
-    "x1": 0.6295,
-    "y1": 0.5384
+    "x0": 0.2519,
+    "y0": 0.2295,
+    "x1": 0.5847,
+    "y1": 0.5073
    }
   },
   "doc-ar1895-contract": {

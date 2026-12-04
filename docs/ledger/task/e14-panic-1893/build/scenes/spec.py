@@ -74,7 +74,7 @@ FOCAL = {
     # cameras; Cleveland's focal Y stands (its window is pinned
     # by the plates, see the CAMERA note) and its cure now comes
     # from the wider start and gentler push.
-    "photo-cleveland": {"x": 0.42, "y": 0.185},
+    "photo-cleveland": {"x": 0.38, "y": 0.22},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
     "photo-sherman": {"x": 0.53, "y": 0.07},
     "photo-carlisle": {"x": 0.47, "y": 0.3872},
@@ -156,8 +156,27 @@ def focal_for(asset):
 # Sherman / Cleveland-2 / Morgan-2 / Bryan, whose focals sit
 # at the validator's proximity floor — the exact floor-bound
 # class the gate's DECISIONS entry records as sealed history.
+# BELL CABINET-ORIGINAL SWAP (fix round, same day): the owner,
+# viewing the sample, ordered the first character shot to start
+# from the full picture with the torso visible. photo-cleveland
+# is now the Bell cabinet-card original itself (LCCN
+# 2001696910, 2759x4096, the full card: head, shoulders, chest
+# and torso), replacing the restored tight crop. On this asset
+# the assessor passes every natural-framing prong (start fill
+# 0.702, share 0.266, start shows top+bottom, dy -0.045) — but
+# the frozen motion floor (scale travel >= 0.10) forces an end
+# fill of 0.772 on the gate's enumeration (0.806 on the
+# recorded face box) against the 0.75 cap: the two frozen
+# constants collide and no legal authoring value closes the
+# gap. Per the coordinator's recorded ruling (the owner's order
+# resolves the collision for this shot; a continuous push to
+# the largest scaleTo keeping end fill <= 0.75 is not a static
+# shot), E14_01 takes scaleTo 1.022 — end fill 0.717 (gate
+# enumeration) / 0.749 (recorded box) — under a ONE-SHOT
+# exception to check_render's photo-motion floor, named in
+# build/scenes/fix-round-record.md. Not a spec change.
 CAMERA = {
-    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.14,
+    "photo-cleveland": {"scaleFrom": 1.00, "scaleTo": 1.022,
                         "txFrom": -10.0, "txTo": -8.0},
     "photo-sherman": {"scaleFrom": 1.00, "scaleTo": 1.14,
                       "txFrom": -1.2, "txTo": 1.2},

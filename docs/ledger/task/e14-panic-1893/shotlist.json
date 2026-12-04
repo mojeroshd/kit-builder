@@ -85,12 +85,12 @@
      "out": 7.42
     },
     "focal": {
-     "x": 0.42,
-     "y": 0.185
+     "x": 0.38,
+     "y": 0.22
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.14,
+     "scaleTo": 1.022,
      "txFrom": -10.0,
      "txTo": -8.0
     }
