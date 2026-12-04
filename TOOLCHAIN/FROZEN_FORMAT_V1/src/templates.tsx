@@ -1049,6 +1049,47 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'DualLineChart2': {
+      // DualLineChart2 (fix-design v2 M5): each series draws
+      // on its OWN binding window when bound (win, frames),
+      // else on the chart window — the two series are no
+      // longer locked to one shared draw.
+      const serU = (ser: any) => (ser.win
+        ? springProgress(Math.min(1, Math.max(0, (frame - ser.win.from) / Math.max(1, ser.win.to - ser.win.from))))
+        : u);
+      svg = (
+        <g>
+          {(g.series as any[]).map((ser: any, si: number) => {
+            const su = serU(ser);
+            const pts = ser.line as number[][];
+            let dot = pts[pts.length - 1];
+            let walked = 0;
+            const target = su * ser.length;
+            for (let i = 1; i < pts.length; i++) {
+              const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+              if (walked + seg >= target) {
+                const t = seg === 0 ? 0 : (target - walked) / seg;
+                dot = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+                break;
+              }
+              walked += seg;
+            }
+            return (
+              <g key={si}>
+                <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={ser.color} strokeWidth={3.5}
+                  strokeDasharray={ser.length} strokeDashoffset={ser.length * (1 - su)} strokeLinejoin="round" strokeLinecap="round" />
+                {pts.map((p, i) => (
+                  <circle key={i} cx={p[0]} cy={p[1]} r={MARKER_GEOMETRY.pointDiscR} fill={ser.color} opacity={su >= i / (pts.length - 1) - 0.02 ? 1 : 0.15} />
+                ))}
+                <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointRingR} fill="none" stroke={ser.color} strokeWidth={MARKER_GEOMETRY.endpointRingStroke} opacity={0.8} />
+                <circle cx={dot[0]} cy={dot[1]} r={MARKER_GEOMETRY.endpointDotR} fill={ser.color} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
     case 'WaterfallChart': {
       svg = (
         <g>
@@ -1178,6 +1219,16 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
           const p = w.to > w.from ? Math.min(1, Math.max(0, (frame - w.from) / (w.to - w.from))) : (frame >= w.from ? 1 : 0);
           op = p * baseO;
         }
+        // DualLineChart2 (fix-design v2 M5): a callout is a
+        // child of its point — it appears as its series' draw
+        // front passes the point's length fraction, on the
+        // series' own binding window when bound.
+        if (anyEl.chartKind === 'DualLineChart2' && l.dl2) {
+          const ser = (g.series ?? [])[l.dl2.si];
+          const w = ser?.win;
+          const prog = w ? Math.min(1, Math.max(0, (frame - w.from) / Math.max(1, w.to - w.from))) : u;
+          op = baseO * Math.min(1, Math.max(0, (prog - l.dl2.frontFrac) / 0.05));
+        }
         return (
           <div key={i} style={{ opacity: op }}><ChartLabel l={l} /></div>
         );
@@ -1219,6 +1270,7 @@ export const MoneyFlow2: React.FC<{ shot: ShotData }> = ChartShot;
 export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const DualLineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AnimatedLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1230,7 +1282,7 @@ export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
   ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 

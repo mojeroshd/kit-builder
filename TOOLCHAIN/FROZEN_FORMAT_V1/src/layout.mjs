@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -590,6 +590,7 @@ function mechCandidates(shot, chartKind, plot, geometry) {
       break;
     }
     case 'DualLineChart':
+    case 'DualLineChart2':
       (c.series ?? []).forEach((el, i) => push(el, 'series', i, {
         box: geometry.series[i] ? regExtent(geometry.series[i].line, REGISTRATION_STROKE_PAD_PX) : null,
         value: null, axis: null,
@@ -1002,7 +1003,8 @@ export function chartRegistration(shot, chartEl) {
       });
       break;
     }
-    case 'DualLineChart': {
+    case 'DualLineChart':
+    case 'DualLineChart2': {
       for (const ser of g.series) {
         add('chart-line', 'series', regExtent(ser.line, pad), 'padded-extent');
         ser.line.forEach(([cx, cy], i) => {
@@ -1956,6 +1958,388 @@ function buildDualLineChart(shot, ctx, plot, L) {
     for (const lab of labels) {
       if (!separated(b.x, b.y, b.w, b.h, lab)) {
         throw new LimitError(`${shot.shot_id}: DualLineChart label ${JSON.stringify(b.text)} ends over axis label ${JSON.stringify(lab.text)} — placement failed its own clearance rule (v2.11, H-2)`);
+      }
+    }
+  }
+  return { series: outSeries, labels, callouts };
+}
+
+function buildDualLineChart2(shot, ctx, plot, L) {
+  // DualLineChart2 (fix-design v2 §3 successor of DualLineChart;
+  // the v2.7 D2 design below is inherited verbatim, with two
+  // successor-only changes: M6 — a series whose painted range
+  // is flat (within one marker's reach) registers its OWN line
+  // as an obstacle for its own name/callouts, so its labels
+  // are placed off-line by the same joint solver; M5 — each
+  // series carries its binding window and each callout its
+  // draw-front fraction, so paint shows a callout when the
+  // draw reaches its point (templates.tsx), never on the
+  // shared late fade.
+  // DualLineChart2 (v2.7 D2): exactly two series over one shared
+  // label axis, on one shared value scale — the comparison IS
+  // the chart. For two-series stories that are not endpoint
+  // crossings (SlopeChart's job). Each series follows the
+  // LineChart callout discipline (first/peak/last valueText,
+  // edge-aware placement clear of its marker), and callouts
+  // additionally clear every previously placed callout, so the
+  // two series' numbers can never print over each other. Each
+  // series is named at its final point (direct labelling, the
+  // format's legend style).
+  const { s } = ctx;
+  const series = shot.props.chart.series;
+  if (!Array.isArray(series) || series.length !== 2) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart2 needs exactly 2 series`);
+  }
+  const SERIES_COLORS = [CH.gold, CH.teal];
+  for (const [si, ser] of series.entries()) {
+    reqStr(shot, ser.name, L.label_max_chars, `series ${si} name`);
+    const ptsIn = ser.points;
+    if (!Array.isArray(ptsIn) || ptsIn.length < L.min_points || ptsIn.length > L.max_points) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart2 series ${si} needs ${L.min_points}..${L.max_points} points`);
+    }
+    for (const [i, p] of ptsIn.entries()) {
+      reqStr(shot, p.label, L.label_max_chars, `series ${si} point ${i} label`);
+      reqNum(shot, p.value, `series ${si} point ${i} value`);
+      if (p.valueText !== undefined) {
+        reqStr(shot, p.valueText, L.value_max_chars, `series ${si} point ${i} valueText`);
+        assertValueText(shot, p.value, p.valueText, `series ${si} point ${i}`);
+      }
+    }
+    const vals = ptsIn.map((p) => p.value);
+    const peakI = vals.indexOf(Math.max(...vals));
+    for (const i of new Set([0, peakI, ptsIn.length - 1])) {
+      if (!ptsIn[i].valueText) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart2 series ${si} point ${i} (first/peak/last) needs a valueText callout`);
+      }
+    }
+  }
+  const labels0 = series[0].points.map((p) => p.label);
+  if (JSON.stringify(labels0) !== JSON.stringify(series[1].points.map((p) => p.label))) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart2 series must share one label axis`);
+  }
+  const allVals = series.flatMap((ser) => ser.points.map((p) => p.value));
+  const minV = Math.min(...allVals);
+  const maxV = Math.max(...allVals);
+  if (maxV === minV) throw new LimitError(`${shot.shot_id}: DualLineChart2 of two flat series says nothing`);
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const labelH = labelSize * FONT_METRICS.garamond400.line_height;
+  const valueH = valueSize * FONT_METRICS.garamond700.line_height;
+  const axisY = plot.y + plot.h - labelH - 8 * s;
+  const topY = plot.y + valueH + 12 * s;
+  const padX = 14 * s;
+  const n = labels0.length;
+  const stepX = (plot.w - 2 * padX) / (n - 1);
+  const lo = minV - (maxV - minV) * 0.08;
+  const hi = maxV + (maxV - minV) * 0.08;
+  const yOf = (v) => axisY - ((v - lo) / (hi - lo)) * (axisY - topY);
+  const labels = [];
+  for (const [i, lab] of labels0.entries()) {
+    const lw = measureText(lab, 'garamond400', labelSize);
+    if (lw > stepX) throw new LimitError(`${shot.shot_id}: point ${i} label does not fit its slot — thin the series`);
+    labels.push(chartLabel(lab, plot.x + padX + i * stepX - lw / 2, axisY + 8 * s, lw, 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+  }
+  // (Placement state lived here until v2.11 Batch 7: the
+  // joint re-search below owns it now — see items/assign.)
+  // Every series' points, computed up front (v2.10, D4):
+  // placement must see ALL point markers, not only the
+  // series being placed — v2.9 tested callouts against
+  // previously placed callout boxes only, so a callout could
+  // be placed over the OTHER series' marker (the lab's S14:
+  // the SPOT start dot painted over the FUTURES start
+  // callout "$46.80", hiding its middle digits).
+  const allPts = series.map((ser) => ser.points.map((p, i) => [
+    round2(plot.x + padX + i * stepX),
+    round2(yOf(p.value)),
+  ]));
+  const discs = allPts.flatMap((pts) => pts.map(([cx, cy], i) => ({
+    x: cx, y: cy, r: markerReach(i === n - 1),
+  })));
+  // Separated = clear by the 4 px convention. Positions are
+  // round2-quantized, so the comparison carries a 0.01
+  // epsilon — a designed exact-4 clearance (a callout above
+  // its own point sits at exactly discR + 4) must not flip
+  // on float dust (347.96000000000004 vs 347.96).
+  // M6 (successor only): a series whose painted vertical
+  // range stays within one marker's reach is FLAT — its own
+  // line becomes an obstacle for its own labels, which the
+  // joint solver then places off-line (above/below) instead
+  // of on the line (the LAB_03 $100M / FULL specimen).
+  const FLAT_PAINTED_RANGE_PX = 24;
+  const ownLineBoxes = series.map((ser, si) => {
+    const vals = ser.points.map((q) => q.value);
+    const rangePx = ((Math.max(...vals) - Math.min(...vals)) / (hi - lo)) * (axisY - topY);
+    if (!(rangePx < FLAT_PAINTED_RANGE_PX * s)) return [];
+    const pts = allPts[si];
+    const boxes = [];
+    for (let i = 1; i < pts.length; i++) {
+      boxes.push({
+        x: Math.min(pts[i - 1][0], pts[i][0]),
+        y: Math.min(pts[i - 1][1], pts[i][1]) - 2 * s,
+        w: Math.abs(pts[i][0] - pts[i - 1][0]),
+        h: Math.abs(pts[i][1] - pts[i - 1][1]) + 4 * s,
+      });
+    }
+    return boxes;
+  });
+  const ownLineHit = (si, x, y, w, h) => (ownLineBoxes[si] || []).some((q) => (
+    x + w + CALLOUT_CLEAR <= q.x + 0.01 || q.x + q.w + CALLOUT_CLEAR <= x + 0.01
+    || y + h + CALLOUT_CLEAR <= q.y + 0.01 || q.y + q.h + CALLOUT_CLEAR <= y + 0.01) === false);
+  const hitsDisc = (x, y, w) => discs.some((d) => !(
+    x + w + 4 <= d.x - d.r + 0.01 || d.x + d.r + 4 <= x + 0.01
+    || y + valueH + 4 <= d.y - d.r + 0.01
+    || d.y + d.r + 4 <= y + 0.01));
+  // JOINT RE-SEARCH (v2.11 Batch 7, singleton 31): names
+  // and callouts are placed by ONE search over all items,
+  // replacing the sequential name-stagger-then-callouts
+  // passes (and the v2.10 name-only stagger) whose verdict
+  // depended on declaration order and on resolution: the
+  // crash/recover repro threw at 1920x1080 in forward
+  // order, built at 960x540, and built in reverse order.
+  // Items are assigned in a CANONICAL order derived from
+  // the data (anchor x, anchor y, text) — never from
+  // series declaration order — and candidates in a
+  // canonical preference order (least movement from the
+  // item's canonical position, then y, then x), so the
+  // same data produces the SAME assignment in any order.
+  // Obstacles: every point disc at the SHARED painted
+  // radii (chart.mjs MARKER_GEOMETRY — item 32: the
+  // endpoint ring reaches 11 px, plain discs 5.5 px,
+  // unscaled, because the paint is unscaled), every axis
+  // label, and every already-assigned item, all under the
+  // 4 px convention (+0.01 dust epsilon). No complete
+  // assignment fails closed.
+  const CALLOUT_CLEAR = 4;
+  const calloutItems = [];
+  const nameItems = [];
+  series.forEach((ser, si) => {
+    const pts = allPts[si];
+    const peakI = ser.points.indexOf(ser.points.reduce((a, b) => (b.value > a.value ? b : a)));
+    for (const i of new Set([0, peakI, n - 1])) {
+      const vt = ser.points[i].valueText;
+      const vw = measureText(vt, 'garamond700', valueSize);
+      const [px, py] = pts[i];
+      const gap = markerReach(i === n - 1) + CALLOUT_CLEAR;
+      const centeredX = Math.max(plot.x, Math.min(plot.x + plot.w - vw, px - vw / 2));
+      const sideX = i === 0 ? px + gap : px - gap - vw;
+      calloutItems.push({
+        kind: 'callout', si, i, text: vt, w: vw, h: valueH,
+        anchorX: px, anchorY: py, cx: centeredX, sideX, py, gap,
+        canonX: centeredX, canonY: py - gap - valueH,
+      });
+    }
+    const nw = measureText(ser.name, 'garamond700', labelSize);
+    const nx = pts[n - 1][0] - 18 * s - nw;
+    nameItems.push({
+      kind: 'name', si, i: n - 1, text: ser.name, w: nw, h: valueH,
+      anchorX: pts[n - 1][0], anchorY: pts[n - 1][1],
+      fixedX: nx, canonX: nx, canonY: pts[n - 1][1] - valueH / 2,
+    });
+  });
+  const canonicalOrder = (a, b) => a.anchorX - b.anchorX
+    || a.anchorY - b.anchorY
+    || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0);
+  calloutItems.sort(canonicalOrder);
+  nameItems.sort(canonicalOrder);
+  const separated = (x, y, w, h, q) => (
+    x + w + CALLOUT_CLEAR <= q.x + 0.01 || q.x + q.w + CALLOUT_CLEAR <= x + 0.01
+    || y + h + CALLOUT_CLEAR <= q.y + 0.01 || q.y + q.h + CALLOUT_CLEAR <= y + 0.01);
+  const hitsAxis = (x, y, w, h) => labels.some((lab) => !separated(x, y, w, h, lab));
+  const insidePlot = (x, y, w, h) => x >= plot.x - 0.01 && y >= plot.y - 0.01
+    && x + w <= plot.x + plot.w + 0.01 && y + h <= plot.y + plot.h + 0.01;
+  const xOverlapSpan = (x, w, ox, ow) => x < ox + ow + CALLOUT_CLEAR
+    && ox < x + w + CALLOUT_CLEAR;
+  // Callout candidates (the brief's set): the three
+  // canonical positions, plus flush above/below every
+  // x-overlapping disc and axis label at the canonical x.
+  // Callouts stay anchored to their point — a callout that
+  // could wander the whole column would make genuinely
+  // cornered data unrefusable, and a value number belongs
+  // next to its point anyway.
+  function candidatesFor(item) {
+    const set = new Map();
+    const add = (x, y) => {
+      const rx = round2(x);
+      const ry = round2(y);
+      set.set(`${rx},${ry}`, { x: rx, y: ry });
+    };
+    add(item.cx, item.py - item.gap - item.h);       // above
+    add(item.cx, item.py + item.gap);                // below
+    add(item.sideX, item.py - item.h / 2);           // beside
+    for (const d of discs) {
+      if (xOverlapSpan(item.cx, item.w, d.x - d.r, 2 * d.r)) {
+        add(item.cx, d.y - d.r - CALLOUT_CLEAR - item.h);
+        add(item.cx, d.y + d.r + CALLOUT_CLEAR);
+      }
+    }
+    for (const lab of labels) {
+      if (xOverlapSpan(item.cx, item.w, lab.x, lab.w)) {
+        add(item.cx, lab.y - CALLOUT_CLEAR - item.h);
+        add(item.cx, lab.y + lab.h + CALLOUT_CLEAR);
+      }
+    }
+    return [...set.values()].sort((a, b) =>
+      (Math.abs(a.x - item.canonX) + Math.abs(a.y - item.canonY))
+        - (Math.abs(b.x - item.canonX) + Math.abs(b.y - item.canonY))
+      || a.y - b.y || a.x - b.x);
+  }
+  const assigned = new Map();
+  const placedBoxes = [];
+  let searchSteps = 0;
+  const SEARCH_BUDGET = 500000;
+  function assign(k) {
+    if (k === calloutItems.length) return true;
+    const item = calloutItems[k];
+    for (const c of candidatesFor(item)) {
+      if (++searchSteps > SEARCH_BUDGET) return false;
+      if (!insidePlot(c.x, c.y, item.w, item.h)) continue;
+      if (hitsDisc(c.x, c.y, item.w)) continue;
+      if (ownLineHit(item.si, c.x, c.y, item.w, item.h)) continue;
+      if (hitsAxis(c.x, c.y, item.w, item.h)) continue;
+      if (placedBoxes.some((q) => !separated(c.x, c.y, item.w, item.h, q))) continue;
+      assigned.set(item, c);
+      placedBoxes.push({ x: c.x, y: c.y, w: item.w, h: item.h });
+      if (assign(k + 1)) return true;
+      assigned.delete(item);
+      placedBoxes.pop();
+    }
+    return false;
+  }
+  if (!assign(0)) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart2 names and callouts cannot be placed jointly clear of the markers, axis labels and each other inside the plot`);
+  }
+  // Name pair search: each name's x is fixed (the existing
+  // rule: right edge 18*s left of the final point), so the
+  // pair is a search over STATIC candidate y's per name —
+  // the centred y, the plot edges, and flush above/below
+  // every x-overlapping disc, axis label and callout
+  // CANDIDATE position. (Flush positions around already
+  // PLACED names are deliberately NOT candidates: each
+  // placed name would mint a new escape slot above itself,
+  // and the corner case this search exists to decide —
+  // both series ending together at the axis floor — could
+  // never refuse. Verified empirically: with dynamic
+  // flushes, 14k+ hunted datasets produced no refusal.)
+  // Feasibility is tested against the placed callouts,
+  // the discs, the axis labels and the sibling's y; the
+  // feasible pair with the least total movement wins
+  // (canonical tie-break), so the verdict and the
+  // geometry are declaration-order free.
+  const calloutCandidateBoxes = calloutItems.flatMap((it) =>
+    candidatesFor(it).map((c) => ({ x: c.x, y: c.y, w: it.w, h: it.h })));
+  function nameCandidates(nm) {
+    const set = new Set();
+    const add = (y) => set.add(round2(Math.max(plot.y,
+      Math.min(plot.y + plot.h - nm.h, y))));
+    add(nm.canonY);
+    add(plot.y);
+    add(plot.y + plot.h - nm.h);
+    for (const d of discs) {
+      if (xOverlapSpan(nm.fixedX, nm.w, d.x - d.r, 2 * d.r)) {
+        add(d.y - d.r - CALLOUT_CLEAR - nm.h);
+        add(d.y + d.r + CALLOUT_CLEAR);
+      }
+    }
+    for (const lab of labels) {
+      if (xOverlapSpan(nm.fixedX, nm.w, lab.x, lab.w)) {
+        add(lab.y - CALLOUT_CLEAR - nm.h);
+        add(lab.y + lab.h + CALLOUT_CLEAR);
+      }
+    }
+    for (const cb of calloutCandidateBoxes) {
+      if (xOverlapSpan(nm.fixedX, nm.w, cb.x, cb.w)) {
+        add(cb.y - CALLOUT_CLEAR - nm.h);
+        add(cb.y + cb.h + CALLOUT_CLEAR);
+      }
+    }
+    return [...set].sort((a, b) =>
+      Math.abs(a - nm.canonY) - Math.abs(b - nm.canonY) || a - b);
+  }
+  function nameFeasible(nm, y, other) {
+    if (!insidePlot(nm.fixedX, y, nm.w, nm.h)) return false;
+    if (hitsDisc(nm.fixedX, y, nm.w)) return false;
+    if (ownLineHit(nm.si, nm.fixedX, y, nm.w, nm.h)) return false;
+    if (hitsAxis(nm.fixedX, y, nm.w, nm.h)) return false;
+    if (placedBoxes.some((q) => !separated(nm.fixedX, y, nm.w, nm.h, q))) return false;
+    if (other && !separated(nm.fixedX, y, nm.w, nm.h,
+        { x: other.nm.fixedX, y: other.y, w: other.nm.w, h: other.nm.h })) return false;
+    return true;
+  }
+  const [nmA, nmB] = nameItems;
+  let bestPair = null;
+  for (const ya of nameCandidates(nmA)) {
+    if (!nameFeasible(nmA, ya, null)) continue;
+    for (const yb of nameCandidates(nmB)) {
+      if (!nameFeasible(nmB, yb, { nm: nmA, y: ya })) continue;
+      const cost = Math.abs(ya - nmA.canonY) + Math.abs(yb - nmB.canonY);
+      if (!bestPair || cost < bestPair.cost - 1e-9
+          || (Math.abs(cost - bestPair.cost) <= 1e-9
+              && (ya < bestPair.ya || (ya === bestPair.ya && yb < bestPair.yb)))) {
+        bestPair = { ya, yb, cost };
+      }
+    }
+  }
+  if (!bestPair) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart2 series names cannot be placed jointly clear of the callouts, markers and axis labels inside the plot`);
+  }
+  assigned.set(nmA, { x: nmA.fixedX, y: bestPair.ya });
+  assigned.set(nmB, { x: nmB.fixedX, y: bestPair.yb });
+  const callouts = [];
+  const outSeries = series.map((ser, si) => {
+    const pts = allPts[si];
+    const mine = [...calloutItems, ...nameItems].filter((it) => it.si === si)
+      .sort((a, b) => (a.kind === b.kind ? a.i - b.i : a.kind === 'callout' ? -1 : 1));
+    for (const it of mine) {
+      const c = assigned.get(it);
+      const lab = chartLabel(it.text, c.x, c.y, it.w,
+        'garamond700', it.kind === 'name' ? labelSize : valueSize,
+        SERIES_COLORS[si], 'left',
+        it.kind === 'name' ? 'series-name' : 'callout');
+      // M5: the callout is a child of its point — paint shows
+      // it when this series' draw front passes the point's
+      // fraction of the series' total length.
+      let acc = 0;
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) {
+        acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        cum.push(acc);
+      }
+      lab.dl2 = { si, i: it.i, kind: it.kind, frontFrac: acc > 0 ? round2(cum[it.i] / acc) : 0 };
+      callouts.push(lab);
+    }
+    let length = 0;
+    for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const serBinding = mechBindingOf(shot, ser, `DualLineChart2 element ${si} (series)`);
+    return { line: pts, length: round2(length), color: SERIES_COLORS[si], name: ser.name, win: serBinding ? frames(ctx.fps, serBinding.reveal[0], serBinding.reveal[1]) : null };
+  });
+  // Final clearance assertion (v2.10, D4; extended v2.11
+  // Batch 7): every callout and name box must clear every
+  // point disc, every other label box, and every axis
+  // label under the same 4 px algebra the search uses.
+  // The search constructs clearance; this assertion is
+  // the fail-closed net behind it — a placement path that
+  // ever lets a label onto a marker or an axis label
+  // fails the build here instead of shipping the overlap
+  // (the lab's S14 shipped exactly that at v2.9).
+  // The net uses the placement algebra verbatim — the
+  // same separated() predicate with its 0.01 dust epsilon
+  // (a designed exact-4 clearance must not flip on float
+  // dust: 460.22 + 36.54 + 4 = 500.75999... < 500.76).
+  for (const b of callouts) {
+    if (b.dl2 && ownLineHit(b.dl2.si, b.x, b.y, b.w, b.h)) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart2 label ${JSON.stringify(b.text)} ends on its own flat series line — placement failed the M6 obstacle rule (fix-design v2)`);
+    }
+    if (hitsDisc(b.x, b.y, b.w)) {
+      throw new LimitError(`${shot.shot_id}: DualLineChart2 label ${JSON.stringify(b.text)} ends on a series marker — placement failed its own clearance rule (v2.10, D4)`);
+    }
+    for (const q of callouts) {
+      if (q !== b && !separated(b.x, b.y, b.w, b.h, q)) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart2 labels ${JSON.stringify(b.text)} and ${JSON.stringify(q.text)} end overlapping — placement failed its own clearance rule (v2.10, D4)`);
+      }
+    }
+    for (const lab of labels) {
+      if (!separated(b.x, b.y, b.w, b.h, lab)) {
+        throw new LimitError(`${shot.shot_id}: DualLineChart2 label ${JSON.stringify(b.text)} ends over axis label ${JSON.stringify(lab.text)} — placement failed its own clearance rule (v2.11, H-2)`);
       }
     }
   }
@@ -3806,6 +4190,11 @@ export function layoutShot(shot, env) {
     case 'DualLineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'DualLineChart', plot, win, buildDualLineChart(shot, ctx, plot, L));
+      break;
+    }
+    case 'DualLineChart2': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'DualLineChart2', plot, win, buildDualLineChart2(shot, ctx, plot, L));
       break;
     }
     case 'AnimatedLineChart': {

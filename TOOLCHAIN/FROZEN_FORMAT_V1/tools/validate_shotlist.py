@@ -117,7 +117,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
-                  "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+                  "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
                   "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
@@ -129,7 +129,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # narration fit binds templates whose photo IS the content
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
-CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
                    "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
                    "AnimatedLineChart"}
 
@@ -882,14 +882,16 @@ _BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
 # from_episode). Initially EMPTY: Stage 2 populates it as each
 # successor is admitted. Sealed packets below the from-episode
 # replay untouched (the E13+ BarChart ban pattern).
-SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14)}
+SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
+                        "DualLineChart": ("DualLineChart2", 14)}
 
 # Successor -> original, for the limits aliasing below: a
 # successor resolves its limits from its original's entry
 # (limits.json is not edited mid-programme; A15 promotion at
 # the E14 boundary). One entry per landed successor, mirroring
 # src/layout.mjs SUCCESSOR_BASE.
-SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow"}
+SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow",
+                  "DualLineChart2": "DualLineChart"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",
@@ -3339,10 +3341,10 @@ def _main_inner(v: Violations) -> int:
                             for i in {0, peak, len(pts) - 1}:
                                 if not pts[i].get("valueText"):
                                     v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout")
-                elif tpl == "DualLineChart":
+                elif tpl in ("DualLineChart", "DualLineChart2"):
                     series = chart.get("series") or []
                     if len(series) != 2:
-                        v.add(f"{sid}: DualLineChart needs exactly 2 series")
+                        v.add(f"{sid}: {tpl} needs exactly 2 series")
                     label_axes = []
                     for si, ser in enumerate(series):
                         _str_check(v, sid, ser.get("name"), L["label_max_chars"], f"series {si} name")
@@ -3360,13 +3362,13 @@ def _main_inner(v: Violations) -> int:
                             peak = vals.index(max(vals))
                             for i in {0, peak, len(pts) - 1}:
                                 if not pts[i].get("valueText"):
-                                    v.add(f"{sid}: DualLineChart series {si} point {i} (first/peak/last) needs a valueText callout")
+                                    v.add(f"{sid}: {tpl} series {si} point {i} (first/peak/last) needs a valueText callout")
                     if len(label_axes) == 2 and label_axes[0] != label_axes[1]:
-                        v.add(f"{sid}: DualLineChart series must share one label axis")
+                        v.add(f"{sid}: {tpl} series must share one label axis")
                     all_vals = [p.get("value") for ser in series for p in (ser.get("points") or [])
                                 if isinstance(p.get("value"), (int, float))]
                     if all_vals and max(all_vals) == min(all_vals):
-                        v.add(f"{sid}: DualLineChart of two flat series says nothing")
+                        v.add(f"{sid}: {tpl} of two flat series says nothing")
                 elif tpl == "AnimatedLineChart":
                     # v2.12 template expansion: the validator mirror
                     # of src/animated-line-chart.mjs — the same
@@ -3618,7 +3620,7 @@ def _main_inner(v: Violations) -> int:
         is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
         has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
             "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
-            "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+            "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
             "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "AnimatedLineChart")
         if not has_real_image:
             firsts = []
