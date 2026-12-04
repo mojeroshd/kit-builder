@@ -760,3 +760,37 @@ unchanged. NumberCard is not superseded (DECISIONS entry).
 | Successor | Verdict |
 |---|---|
 | NumberCard2 | SCREENED-CLEAN (conditional on the E14 adoption preflight + mid-count frame verification, recorded in the E14 fix-round record) |
+
+## LAB-3 CONDITION DISCHARGED (2026-12-04, at the E14 adoption)
+
+The screen's verdict was conditional on the E14 adoption
+preflight + mid-count frame verification. Both ran (episode
+branch commits 8c946bf, fe2dcce, ae4e65d, ad546d4; the full
+record is the E14 fix-round record's addendum):
+
+- The stills layer first FAILED on a defect outside this
+  screen's layout scope: lib-2.13's templates.tsx declared
+  the NumberCard2 alias after the TEMPLATES map that
+  references it (temporal dead zone at render). Repaired
+  on main at d8908df, tagged lib-2.14, CI run 47440299716
+  green; the successor suite gained a standing
+  registration-order proof for the whole map. The screen's
+  conditional wording is what caught it — a layout screen
+  does not discharge a template's render registration.
+- Mid-count verification PASSED: E14_31 at shot-relative
+  4.0s renders $2,616,007 and at 8.0s $71,067,137, both
+  intermediates fully inside the widened plate; the final
+  still shows $155,931,002 inside its plate.
+- The adoption preflight PASSED every layer the successor
+  touches (validator, layout at both resolutions,
+  geometry, word-sync, window-gates incl. count_window).
+  Its single failing layer, face-overlap, fails on
+  E14_01 — a shot outside the adoption — with a
+  pre-existing unregistered-face defect reproduced
+  identically in the Bell-swap workstream's own preflight
+  log on the pre-adoption state. No new preflight record
+  was written (the tool fails closed); Gate 5 waits on
+  that workstream's face registration, not on this
+  successor.
+
+Verdict stands: NumberCard2 SCREENED-CLEAN under lib-2.14.
