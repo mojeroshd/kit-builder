@@ -298,7 +298,8 @@ expect("A3 shipped table carries exactly the landed successors",
                                    "DualLineChart": ("DualLineChart2", 14),
                                    "TimelineChart": ("TimelineChart2", 14),
                                    "ShareDonut": ("ShareDonut2", 14),
-                                   "UnitGrid": ("UnitGrid2", 14)})
+                                   "UnitGrid": ("UnitGrid2", 14),
+                                   "SlopeChart": ("SlopeChart2", 14)})
 tup = vs.derivation_tuple()
 expect("A7 derivation tuple carries both resolutions + hash",
        tup["resolutions"] == [[1920, 1080], [960, 540]]

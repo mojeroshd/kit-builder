@@ -1129,6 +1129,34 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'SlopeChart2': {
+      // SlopeChart2 (fix-design v2 M14): the original's paint
+      // plus leaders from coincident dots to their labels,
+      // fading in with the endpoint labels (u 0.55 -> 1).
+      const leaderOp = Math.min(1, Math.max(0, (u - 0.55) / 0.45));
+      svg = (
+        <g>
+          <line x1={g.axis.x1} y1={g.axis.y0} x2={g.axis.x1} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          <line x1={g.axis.x2} y1={g.axis.y0} x2={g.axis.x2} y2={g.axis.y1} stroke="rgba(184,176,160,0.3)" strokeWidth={1.5} />
+          {(g.leaders ?? []).map((ld: any, i: number) => (
+            <line key={`ld${i}`} x1={ld.x1} y1={ld.y1} x2={ld.x2} y2={ld.y2}
+              stroke="rgba(201,170,115,0.75)" strokeWidth={1.5} opacity={leaderOp} />
+          ))}
+          {g.lines.map((ln: any, i: number) => {
+            const len = Math.hypot(ln.x2 - ln.x1, ln.y2 - ln.y1);
+            return (
+              <g key={i}>
+                <line x1={ln.x1} y1={ln.y1} x2={ln.x2} y2={ln.y2} stroke={ln.color} strokeWidth={ln.w}
+                  strokeDasharray={len} strokeDashoffset={len * (1 - u)} strokeLinecap="round" />
+                <circle cx={ln.x1} cy={ln.y1} r={MARKER_GEOMETRY.slopeDotR} fill={ln.color} opacity={u > 0.05 ? 1 : 0} />
+                <circle cx={ln.x2} cy={ln.y2} r={MARKER_GEOMETRY.slopeDotR} fill={ln.color} opacity={u > 0.9 ? 1 : 0} />
+              </g>
+            );
+          })}
+        </g>
+      );
+      break;
+    }
     case 'AreaCompare': {
       svg = (
         <g>
@@ -1338,6 +1366,7 @@ export const DualLineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AnimatedLineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const SlopeChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut2: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1349,7 +1378,7 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, SlopeChart2, AreaCompare,
   ShareDonut, ShareDonut2, TimeBreakdown, UnitGrid, UnitGrid2, TimelineChart, TimelineChart2,
 };
 

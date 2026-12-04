@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2', 'UnitGrid2', 'SlopeChart2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut', UnitGrid2: 'UnitGrid', SlopeChart2: 'SlopeChart' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -604,6 +604,7 @@ function mechCandidates(shot, chartKind, plot, geometry) {
       break;
     }
     case 'SlopeChart':
+    case 'SlopeChart2':
       (c.lines ?? []).forEach((el, i) => {
         const g = geometry.lines[i];
         push(el, 'line', i, {
@@ -1147,8 +1148,11 @@ export function chartRegistration(shot, chartEl) {
       axisH(x0, x1, g.zeroY);
       break;
     }
-    case 'SlopeChart': {
+    case 'SlopeChart':
+    case 'SlopeChart2': {
       for (const ln of g.lines) add('chart-line', 'series', regExtent([[ln.x1, ln.y1], [ln.x2, ln.y2]], pad), 'padded-extent');
+      // SlopeChart2's M14 leaders (absent on the original).
+      for (const ld of g.leaders ?? []) add('chart-connector', 'leader', regExtent([[ld.x1, ld.y1], [ld.x2, ld.y2]], pad), 'padded-extent');
       for (const ln of g.lines) {
         for (const [cx, cy] of [[ln.x1, ln.y1], [ln.x2, ln.y2]]) {
           const reach = MARKER_GEOMETRY.slopeDotR;
@@ -2626,6 +2630,154 @@ function buildSlope(shot, ctx, plot, L) {
   labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
   return { lines: geoLines, labels, axis: { x1: round2(x1), x2: round2(x2), y0: round2(topY - 4 * s), y1: round2(botY + 4 * s) } };
+}
+
+function buildSlope2(shot, ctx, plot, L) {
+  // SlopeChart2 (fix-design v2 §3): buildSlope's geometry
+  // verbatim (labels stagger, lines keep true endpoints)
+  // plus the M14 coincident-group treatment below.
+  const { s } = ctx;
+  const c = shot.props.chart;
+  reqStr(shot, c.beforeLabel, L.head_max_chars, 'slope beforeLabel');
+  reqStr(shot, c.afterLabel, L.head_max_chars, 'slope afterLabel');
+  const lines = c.lines;
+  if (!Array.isArray(lines) || lines.length < L.min_lines || lines.length > L.max_lines) {
+    throw new LimitError(`${shot.shot_id}: SlopeChart2 needs ${L.min_lines}..${L.max_lines} lines`);
+  }
+  for (const [i, ln] of lines.entries()) {
+    reqStr(shot, ln.label, L.label_max_chars, `slope line ${i} label`);
+    reqStr(shot, ln.beforeText, L.value_max_chars, `slope line ${i} beforeText`);
+    reqStr(shot, ln.afterText, L.value_max_chars, `slope line ${i} afterText`);
+    reqNum(shot, ln.before, `slope line ${i} before`);
+    reqNum(shot, ln.after, `slope line ${i} after`);
+    assertValueText(shot, ln.before, ln.beforeText, `slope line ${i} before`);
+    assertValueText(shot, ln.after, ln.afterText, `slope line ${i} after`);
+  }
+  const hl = c.highlight;
+  if (hl !== undefined && !lines.some((ln) => ln.label === hl)) {
+    throw new LimitError(`${shot.shot_id}: SlopeChart2 highlight ${JSON.stringify(hl)} is not a line label`);
+  }
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond700.line_height;
+  const leftText = (ln) => `${ln.label} ${ln.beforeText}`;
+  const rightText = (ln) => `${ln.label} ${ln.afterText}`;
+  const leftW = Math.max(...lines.map((ln) => measureText(leftText(ln), 'garamond700', labelSize)));
+  const rightW = Math.max(...lines.map((ln) => measureText(rightText(ln), 'garamond700', labelSize)));
+  const x1 = plot.x + leftW + 16 * s;
+  const x2 = plot.x + plot.w - rightW - 16 * s;
+  if (x2 - x1 < plot.w * 0.3) throw new LimitError(`${shot.shot_id}: SlopeChart2 labels leave no room for the slopes`);
+  const headH = lh + 12 * s;
+  const topY = plot.y + headH + 8 * s;
+  const botY = plot.y + plot.h - 6 * s;
+  const all = lines.flatMap((ln) => [ln.before, ln.after]);
+  let lo = Math.min(...all);
+  let hi = Math.max(...all);
+  const span = (hi - lo) || 1;
+  lo -= span * 0.08;
+  hi += span * 0.08;
+  const y = (v) => botY - ((v - lo) / (hi - lo)) * (botY - topY);
+  // Endpoint labels (v2.7 D1): endpoints closer than a label
+  // height used to fail the layout closed, so a crossing chart
+  // could not show its true endpoints (E9_12 dropped Dec 1959's
+  // near-tie: claims $19.4B vs gold $19.5B). Labels now STAGGER:
+  // on each side, labels keep their endpoints' order and are
+  // relaxed to a minimum separation of one label height,
+  // centred on the cluster's true centroid and clamped to the
+  // plot. The LINES keep their true endpoints — only the label
+  // boxes move, by the smallest amount that separates them.
+  // A side whose labels cannot fit the plot even staggered
+  // still fails closed.
+  const stagger = (vals) => {
+    const order = vals.map((v, i) => [y(v), i]).sort((a, b) => a[0] - b[0]);
+    const pos = order.map(([yy]) => yy);
+    const minSep = lh * 1.05;
+    for (let i = 1; i < pos.length; i++) {
+      if (pos[i] - pos[i - 1] < minSep) pos[i] = pos[i - 1] + minSep;
+    }
+    const over = pos[pos.length - 1] - botY;
+    if (over > 0) {
+      for (let i = 0; i < pos.length; i++) pos[i] -= over;
+      for (let i = pos.length - 2; i >= 0; i--) {
+        if (pos[i + 1] - pos[i] < minSep) pos[i] = pos[i + 1] - minSep;
+      }
+    }
+    if (pos[0] < topY) {
+      throw new LimitError(`${shot.shot_id}: SlopeChart2 labels cannot be staggered inside the plot — drop a line`);
+    }
+    const out = new Array(vals.length);
+    order.forEach(([, i], k) => { out[i] = pos[k]; });
+    return out;
+  };
+  const beforeLabelY = stagger(lines.map((ln) => ln.before));
+  const afterLabelY = stagger(lines.map((ln) => ln.after));
+  const geoLines = lines.map((ln) => ({
+    x1: round2(x1), y1: round2(y(ln.before)), x2: round2(x2), y2: round2(y(ln.after)),
+    color: ln.label === hl ? CH.gold : ln.after > ln.before ? CH.teal : ln.after < ln.before ? CH.rust : CH.muted,
+    w: round2((ln.label === hl ? 4.5 : 2.5) * s),
+  }));
+  // A11 (fix-design v2): near-equal endpoints on one side —
+  // every endpoint carries its value label, so the gate is
+  // the refusal net for any future label-less form. Extent
+  // here is the endpoint's y position: the pair's separation
+  // is the difference of positions.
+  for (const side of ['before', 'after']) {
+    assertDistinguishable(shot, `SlopeChart2 ${side} endpoint`, lines.map((ln) => ({
+      label: ln.label, value: ln[side], extentPx: y(ln[side]), hasLabel: true,
+    })), s);
+  }
+  const labels = [];
+  for (const [i, ln] of lines.entries()) {
+    labels.push(chartLabel(leftText(ln), plot.x, beforeLabelY[i] - lh / 2, leftW, 'garamond700', labelSize, CH.ink, 'right', 'value-label'));
+    labels.push(chartLabel(rightText(ln), x2 + 16 * s, afterLabelY[i] - lh / 2, rightW, 'garamond700', labelSize, CH.ink, 'left', 'value-label'));
+  }
+  labels.push(chartLabel(c.beforeLabel, x1 - measureText(c.beforeLabel, 'garamond400', labelSize), plot.y, measureText(c.beforeLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+  labels.push(chartLabel(c.afterLabel, x2, plot.y, measureText(c.afterLabel, 'garamond400', labelSize), 'garamond400', labelSize, CH.muted, 'left', 'axis-label'));
+
+  // M14 (fix-design v2): coincident endpoints. Where two or
+  // more endpoints on one side paint within a dot diameter,
+  // their dots coincide and the staggered labels no longer
+  // say which dot is whose (LAB_07: 6,6 and 40,40). The
+  // successor draws a leader from each group member's dot
+  // to its label's edge, and proves at build time that the
+  // group's labels are pairwise disjoint — an ambiguous
+  // coincident group is unrepresentable.
+  const dotD = 2 * MARKER_GEOMETRY.slopeDotR;
+  const leaders = [];
+  const slopeSides = [
+    { key: 'before', ex: x1, labelIdx: (i) => 2 * i },
+    { key: 'after', ex: x2, labelIdx: (i) => 2 * i + 1 },
+  ];
+  for (const side of slopeSides) {
+    const order = lines.map((ln, i) => ({ i, ey: y(ln[side.key]) }))
+      .sort((a, b) => a.ey - b.ey);
+    let group = [order[0]];
+    const flush = () => {
+      if (group.length < 2) return;
+      const labs = group.map((g) => labels[side.labelIdx(g.i)]);
+      for (let a = 0; a < labs.length; a++) {
+        for (let b = a + 1; b < labs.length; b++) {
+          const A = labs[a]; const B = labs[b];
+          if (A.y < B.y + B.h && B.y < A.y + A.h) {
+            throw new LimitError(`${shot.shot_id}: SlopeChart2 coincident ${side.key} labels overlap — the group is ambiguous`);
+          }
+        }
+      }
+      for (const g of group) {
+        const lab = labels[side.labelIdx(g.i)];
+        const edgeX = side.key === 'before' ? lab.x + lab.w : lab.x;
+        leaders.push({
+          x1: round2(side.ex), y1: round2(g.ey),
+          x2: round2(edgeX), y2: round2(lab.y + lab.h / 2),
+        });
+      }
+    };
+    for (let k = 1; k < order.length; k++) {
+      if (order[k].ey - order[k - 1].ey <= dotD) group.push(order[k]);
+      else { flush(); group = [order[k]]; }
+    }
+    flush();
+  }
+  return { lines: geoLines, labels, leaders, axis: { x1: round2(x1), x2: round2(x2), y0: round2(topY - 4 * s), y1: round2(botY + 4 * s) } };
 }
 
 function buildAreaCompare(shot, ctx, plot, L) {
@@ -4626,6 +4778,11 @@ export function layoutShot(shot, env) {
     case 'SlopeChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'SlopeChart', plot, win, buildSlope(shot, ctx, plot, L));
+      break;
+    }
+    case 'SlopeChart2': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      pushChart(shot, ctx, elements, 'SlopeChart2', plot, win, buildSlope2(shot, ctx, plot, L));
       break;
     }
     case 'AreaCompare': {
