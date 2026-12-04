@@ -1,0 +1,6358 @@
+{
+ "episode": "e14-panic-1893",
+ "fps": 30,
+ "master_sha256": "406d86b17a48acd96e25a80e52dfe22417b195308d65fdb951531cfcb3aa5203",
+ "shots": [
+  {
+   "shot_id": "E14_01",
+   "start": 0.0,
+   "end": 7.42,
+   "duration_s": 7.42,
+   "narration": {
+    "cue_id": "E14_001"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On February 8, 1895, the Treasury of the United States signed a contract with private bankers.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "February",
+       "at": 0.14
+      },
+      {
+       "text": "8,",
+       "at": 0.54
+      },
+      {
+       "text": "1895,",
+       "at": 1.41
+      },
+      {
+       "text": "the",
+       "at": 2.28
+      },
+      {
+       "text": "Treasury",
+       "at": 2.32
+      },
+      {
+       "text": "of",
+       "at": 2.68
+      },
+      {
+       "text": "the",
+       "at": 3.04
+      },
+      {
+       "text": "United",
+       "at": 3.14
+      },
+      {
+       "text": "States",
+       "at": 3.42
+      },
+      {
+       "text": "signed",
+       "at": 3.7
+      },
+      {
+       "text": "a",
+       "at": 4.08
+      },
+      {
+       "text": "contract",
+       "at": 4.22
+      },
+      {
+       "text": "with",
+       "at": 4.6
+      },
+      {
+       "text": "private",
+       "at": 4.96
+      },
+      {
+       "text": "bankers.",
+       "at": 5.38
+      }
+     ],
+     "zone": "right",
+     "out": 7.42
+    },
+    "focal": {
+     "x": 0.42,
+     "y": 0.48
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.2,
+     "txFrom": -10.0,
+     "txTo": -8.0
+    }
+   },
+   "asset_id": "photo-cleveland",
+   "asset": {
+    "file": "photo-cleveland.jpg"
+   },
+   "credit": "Grover Cleveland \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_02",
+   "start": 7.42,
+   "end": 16.48,
+   "duration_s": 9.06,
+   "narration": {
+    "cue_id": "E14_002"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$62,315,400",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 9.06
+    },
+    "label": {
+     "text": "IN BONDS, SOLD TO THE SYNDICATE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 9.06
+    },
+    "kicker": "THE CONTRACT \u00b7 FEBRUARY 8, 1895",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-contract",
+   "asset": {
+    "file": "doc-ar1895-contract.jpg"
+   },
+   "credit": "U.S. Treasury Annual Report 1895"
+  },
+  {
+   "shot_id": "E14_03",
+   "start": 16.48,
+   "end": 23.44,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E14_003"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In return, the bankers would deliver 3,500,000 ounces of gold coin, at least half of it to be drawn from Europe.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "return,",
+       "at": 0.08
+      },
+      {
+       "text": "the",
+       "at": 0.9
+      },
+      {
+       "text": "bankers",
+       "at": 1.0
+      },
+      {
+       "text": "would",
+       "at": 1.3
+      },
+      {
+       "text": "deliver",
+       "at": 1.42
+      },
+      {
+       "text": "3,500,000",
+       "at": 1.8
+      },
+      {
+       "text": "ounces",
+       "at": 2.98
+      },
+      {
+       "text": "of",
+       "at": 3.32
+      },
+      {
+       "text": "gold",
+       "at": 3.54
+      },
+      {
+       "text": "coin,",
+       "at": 3.74
+      },
+      {
+       "text": "at",
+       "at": 4.4
+      },
+      {
+       "text": "least",
+       "at": 4.58
+      },
+      {
+       "text": "half",
+       "at": 4.76
+      },
+      {
+       "text": "of",
+       "at": 5.0
+      },
+      {
+       "text": "it",
+       "at": 5.14
+      },
+      {
+       "text": "to",
+       "at": 5.24
+      },
+      {
+       "text": "be",
+       "at": 5.38
+      },
+      {
+       "text": "drawn",
+       "at": 5.46
+      },
+      {
+       "text": "from",
+       "at": 5.66
+      },
+      {
+       "text": "Europe.",
+       "at": 5.84
+      }
+     ],
+     "zone": "center",
+     "out": 6.96
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle",
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection"
+  },
+  {
+   "shot_id": "E14_04",
+   "start": 23.44,
+   "end": 32.3,
+   "duration_s": 8.86,
+   "narration": {
+    "cue_id": "E14_004"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$41,340,181",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 8.86
+    },
+    "label": {
+     "text": "THE GOLD RESERVE \u00b7 FEBRUARY 8, 1895",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 8.86
+    },
+    "kicker": "AT THE SIGNING",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-reserve",
+   "asset": {
+    "file": "doc-ar1895-reserve.jpg"
+   },
+   "credit": "U.S. Treasury Annual Report 1895"
+  },
+  {
+   "shot_id": "E14_05",
+   "start": 32.3,
+   "end": 35.16,
+   "duration_s": 2.86,
+   "narration": {
+    "cue_id": "E14_005"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This is the story of how it emptied.",
+     "words": [
+      {
+       "text": "This",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.28
+      },
+      {
+       "text": "the",
+       "at": 0.5
+      },
+      {
+       "text": "story",
+       "at": 0.6
+      },
+      {
+       "text": "of",
+       "at": 1.0
+      },
+      {
+       "text": "how",
+       "at": 1.34
+      },
+      {
+       "text": "it",
+       "at": 1.54
+      },
+      {
+       "text": "emptied.",
+       "at": 1.62
+      }
+     ],
+     "zone": "center",
+     "out": 2.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-bldg",
+   "asset": {
+    "file": "photo-treasury-bldg.jpg"
+   },
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_06",
+   "start": 35.16,
+   "end": 38.44,
+   "duration_s": 3.28,
+   "narration": {
+    "cue_ids": [
+     "E14_006",
+     "E14_007"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "No war did this. No foreign enemy did this.",
+     "words": [
+      {
+       "text": "No",
+       "at": 0.0
+      },
+      {
+       "text": "war",
+       "at": 0.14
+      },
+      {
+       "text": "did",
+       "at": 0.36
+      },
+      {
+       "text": "this.",
+       "at": 0.54
+      },
+      {
+       "text": "No",
+       "at": 1.28
+      },
+      {
+       "text": "foreign",
+       "at": 1.44
+      },
+      {
+       "text": "enemy",
+       "at": 1.78
+      },
+      {
+       "text": "did",
+       "at": 2.0
+      },
+      {
+       "text": "this.",
+       "at": 2.18
+      }
+     ],
+     "zone": "center",
+     "out": 3.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol",
+   "asset": {
+    "file": "photo-capitol.jpg"
+   },
+   "credit": "U.S. Capitol \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_07",
+   "start": 38.44,
+   "end": 50.08,
+   "duration_s": 11.64,
+   "narration": {
+    "cue_id": "E14_008"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The United States of 1893 was rich and at peace \u2014 and within two years its gold reserve would fall so low that the President of the United States would end by asking a private syndicate for gold.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "United",
+       "at": 0.14
+      },
+      {
+       "text": "States",
+       "at": 0.52
+      },
+      {
+       "text": "of",
+       "at": 0.74
+      },
+      {
+       "text": "1893",
+       "at": 0.88
+      },
+      {
+       "text": "was",
+       "at": 1.52
+      },
+      {
+       "text": "rich",
+       "at": 1.76
+      },
+      {
+       "text": "and",
+       "at": 2.1
+      },
+      {
+       "text": "at",
+       "at": 2.46
+      },
+      {
+       "text": "peace",
+       "at": 2.86
+      },
+      {
+       "text": "\u2014",
+       "at": 2.86
+      },
+      {
+       "text": "and",
+       "at": 3.84
+      },
+      {
+       "text": "within",
+       "at": 3.98
+      },
+      {
+       "text": "two",
+       "at": 4.14
+      },
+      {
+       "text": "years",
+       "at": 4.36
+      },
+      {
+       "text": "its",
+       "at": 4.7
+      },
+      {
+       "text": "gold",
+       "at": 4.92
+      },
+      {
+       "text": "reserve",
+       "at": 5.16
+      },
+      {
+       "text": "would",
+       "at": 5.48
+      },
+      {
+       "text": "fall",
+       "at": 5.7
+      },
+      {
+       "text": "so",
+       "at": 5.92
+      },
+      {
+       "text": "low",
+       "at": 6.2
+      },
+      {
+       "text": "that",
+       "at": 6.46
+      },
+      {
+       "text": "the",
+       "at": 6.86
+      },
+      {
+       "text": "President",
+       "at": 6.96
+      },
+      {
+       "text": "of",
+       "at": 7.36
+      },
+      {
+       "text": "the",
+       "at": 7.52
+      },
+      {
+       "text": "United",
+       "at": 7.6
+      },
+      {
+       "text": "States",
+       "at": 7.86
+      },
+      {
+       "text": "would",
+       "at": 8.22
+      },
+      {
+       "text": "end",
+       "at": 8.46
+      },
+      {
+       "text": "by",
+       "at": 8.62
+      },
+      {
+       "text": "asking",
+       "at": 8.78
+      },
+      {
+       "text": "a",
+       "at": 9.06
+      },
+      {
+       "text": "private",
+       "at": 9.24
+      },
+      {
+       "text": "syndicate",
+       "at": 9.64
+      },
+      {
+       "text": "for",
+       "at": 9.98
+      },
+      {
+       "text": "gold.",
+       "at": 10.2
+      }
+     ],
+     "zone": "center",
+     "out": 11.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-main-street",
+   "asset": {
+    "file": "photo-main-street.jpg"
+   },
+   "credit": "An American Main Street \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_08",
+   "start": 50.08,
+   "end": 52.98,
+   "duration_s": 2.9,
+   "narration": {
+    "cue_ids": [
+     "E14_009",
+     "E14_010"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Nobody stole the gold. Nobody burned it.",
+     "words": [
+      {
+       "text": "Nobody",
+       "at": 0.0
+      },
+      {
+       "text": "stole",
+       "at": 0.2
+      },
+      {
+       "text": "the",
+       "at": 0.46
+      },
+      {
+       "text": "gold.",
+       "at": 0.56
+      },
+      {
+       "text": "Nobody",
+       "at": 1.48
+      },
+      {
+       "text": "burned",
+       "at": 1.64
+      },
+      {
+       "text": "it.",
+       "at": 1.88
+      }
+     ],
+     "zone": "center",
+     "out": 2.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-vault",
+   "asset": {
+    "file": "photo-gold-vault.jpg"
+   },
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury"
+  },
+  {
+   "shot_id": "E14_09",
+   "start": 52.98,
+   "end": 56.08,
+   "duration_s": 3.1,
+   "narration": {
+    "cue_id": "E14_011"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It left through the front door, lawfully, a note at a time.",
+     "groups": [
+      {
+       "text": "It left through the front door, lawfully, a note at a time.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.1
+    },
+    "focal": {
+     "x": 0.32,
+     "y": 0.36
+    }
+   },
+   "asset_id": "photo-note-1890-1",
+   "asset": {
+    "file": "photo-note-1890-1.jpg"
+   },
+   "credit": "National Numismatic Collection"
+  },
+  {
+   "shot_id": "E14_10",
+   "start": 56.08,
+   "end": 60.72,
+   "duration_s": 4.64,
+   "narration": {
+    "cue_id": "E14_012"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The whole arrangement rested on one public assurance: the gold is there.",
+     "groups": [
+      {
+       "text": "The whole arrangement rested on one public assurance: the gold is there.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-bars",
+   "asset": {
+    "file": "photo-gold-bars.jpg"
+   },
+   "credit": "Gold Bullion \u00b7 U.S. Assay Office"
+  },
+  {
+   "shot_id": "E14_11",
+   "start": 60.72,
+   "end": 66.66,
+   "duration_s": 5.94,
+   "narration": {
+    "cue_id": "E14_013"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "How does a government run out of gold in peacetime, slowly, in public, under its own laws?",
+     "words": [
+      {
+       "text": "How",
+       "at": 0.0
+      },
+      {
+       "text": "does",
+       "at": 1.06
+      },
+      {
+       "text": "a",
+       "at": 1.22
+      },
+      {
+       "text": "government",
+       "at": 1.32
+      },
+      {
+       "text": "run",
+       "at": 1.54
+      },
+      {
+       "text": "out",
+       "at": 1.84
+      },
+      {
+       "text": "of",
+       "at": 2.0
+      },
+      {
+       "text": "gold",
+       "at": 2.1
+      },
+      {
+       "text": "in",
+       "at": 2.4
+      },
+      {
+       "text": "peacetime,",
+       "at": 2.6
+      },
+      {
+       "text": "slowly,",
+       "at": 2.84
+      },
+      {
+       "text": "in",
+       "at": 3.92
+      },
+      {
+       "text": "public,",
+       "at": 4.44
+      },
+      {
+       "text": "under",
+       "at": 4.78
+      },
+      {
+       "text": "its",
+       "at": 4.98
+      },
+      {
+       "text": "own",
+       "at": 5.18
+      },
+      {
+       "text": "laws?",
+       "at": 5.38
+      }
+     ],
+     "zone": "center",
+     "out": 5.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-congress",
+   "asset": {
+    "file": "photo-congress.jpg"
+   },
+   "credit": "U.S. House of Representatives \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_12",
+   "start": 66.66,
+   "end": 70.5,
+   "duration_s": 3.84,
+   "narration": {
+    "cue_id": "E14_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The answer is a machine \u2014 and Congress built it.",
+     "groups": [
+      {
+       "text": "The answer is a machine \u2014 and Congress built it.",
+       "at": 0.0
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.84
+    },
+    "focal": {
+     "x": 0.53,
+     "y": 0.18
+    }
+   },
+   "asset_id": "photo-sherman",
+   "asset": {
+    "file": "photo-sherman.jpg"
+   },
+   "credit": "John Sherman \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_13",
+   "start": 70.5,
+   "end": 74.292,
+   "duration_s": 3.792,
+   "narration": {
+    "cue_id": "E14_015"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Start with the rules, because the rules are the story.",
+     "words": [
+      {
+       "text": "Start",
+       "at": 0.0
+      },
+      {
+       "text": "with",
+       "at": 1.1
+      },
+      {
+       "text": "the",
+       "at": 1.28
+      },
+      {
+       "text": "rules,",
+       "at": 1.38
+      },
+      {
+       "text": "because",
+       "at": 1.64
+      },
+      {
+       "text": "the",
+       "at": 1.8
+      },
+      {
+       "text": "rules",
+       "at": 1.96
+      },
+      {
+       "text": "are",
+       "at": 2.16
+      },
+      {
+       "text": "the",
+       "at": 2.34
+      },
+      {
+       "text": "story.",
+       "at": 2.46
+      }
+     ],
+     "zone": "center",
+     "out": 3.792
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-bldg-2",
+   "asset": {
+    "file": "photo-treasury-bldg-2.jpg"
+   },
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_14",
+   "start": 74.292,
+   "end": 82.252,
+   "duration_s": 7.96,
+   "narration": {
+    "cue_id": "E14_016"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Behind every promise the Treasury made stood a fund \u2014 the gold reserve, maintained since 1879 for the redemption of the government's paper.",
+     "words": [
+      {
+       "text": "Behind",
+       "at": 0.0
+      },
+      {
+       "text": "every",
+       "at": 0.16
+      },
+      {
+       "text": "promise",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "Treasury",
+       "at": 1.02
+      },
+      {
+       "text": "made",
+       "at": 1.28
+      },
+      {
+       "text": "stood",
+       "at": 1.62
+      },
+      {
+       "text": "a",
+       "at": 1.9
+      },
+      {
+       "text": "fund",
+       "at": 2.1
+      },
+      {
+       "text": "\u2014",
+       "at": 2.1
+      },
+      {
+       "text": "the",
+       "at": 2.82
+      },
+      {
+       "text": "gold",
+       "at": 2.92
+      },
+      {
+       "text": "reserve,",
+       "at": 3.16
+      },
+      {
+       "text": "maintained",
+       "at": 4.1
+      },
+      {
+       "text": "since",
+       "at": 4.34
+      },
+      {
+       "text": "1879",
+       "at": 4.72
+      },
+      {
+       "text": "for",
+       "at": 5.28
+      },
+      {
+       "text": "the",
+       "at": 5.86
+      },
+      {
+       "text": "redemption",
+       "at": 5.96
+      },
+      {
+       "text": "of",
+       "at": 6.32
+      },
+      {
+       "text": "the",
+       "at": 6.5
+      },
+      {
+       "text": "government's",
+       "at": 6.62
+      },
+      {
+       "text": "paper.",
+       "at": 7.0
+      }
+     ],
+     "zone": "center",
+     "out": 7.96
+    },
+    "focal": {
+     "x": 0.2,
+     "y": 0.56
+    }
+   },
+   "asset_id": "photo-greenback",
+   "asset": {
+    "file": "photo-greenback.jpg"
+   },
+   "credit": "United States Note (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_15",
+   "start": 82.252,
+   "end": 88.672,
+   "duration_s": 6.42,
+   "narration": {
+    "cue_id": "E14_017"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It existed for one purpose: so that any holder of that paper asking for gold would be paid on the day he asked.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "existed",
+       "at": 0.32
+      },
+      {
+       "text": "for",
+       "at": 0.64
+      },
+      {
+       "text": "one",
+       "at": 0.82
+      },
+      {
+       "text": "purpose:",
+       "at": 1.02
+      },
+      {
+       "text": "so",
+       "at": 1.38
+      },
+      {
+       "text": "that",
+       "at": 2.06
+      },
+      {
+       "text": "any",
+       "at": 2.22
+      },
+      {
+       "text": "holder",
+       "at": 2.48
+      },
+      {
+       "text": "of",
+       "at": 2.56
+      },
+      {
+       "text": "that",
+       "at": 2.96
+      },
+      {
+       "text": "paper",
+       "at": 3.12
+      },
+      {
+       "text": "asking",
+       "at": 3.4
+      },
+      {
+       "text": "for",
+       "at": 3.78
+      },
+      {
+       "text": "gold",
+       "at": 3.96
+      },
+      {
+       "text": "would",
+       "at": 4.18
+      },
+      {
+       "text": "be",
+       "at": 4.34
+      },
+      {
+       "text": "paid",
+       "at": 4.52
+      },
+      {
+       "text": "on",
+       "at": 4.78
+      },
+      {
+       "text": "the",
+       "at": 4.9
+      },
+      {
+       "text": "day",
+       "at": 5.0
+      },
+      {
+       "text": "he",
+       "at": 5.16
+      },
+      {
+       "text": "asked.",
+       "at": 5.28
+      }
+     ],
+     "zone": "center",
+     "out": 6.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle-rev",
+   "asset": {
+    "file": "photo-double-eagle-rev.jpg"
+   },
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection"
+  },
+  {
+   "shot_id": "E14_16",
+   "start": 88.672,
+   "end": 90.872,
+   "duration_s": 2.2,
+   "narration": {
+    "cue_id": "E14_018"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "No statute fixed its size.",
+     "words": [
+      {
+       "text": "No",
+       "at": 0.0
+      },
+      {
+       "text": "statute",
+       "at": 0.2
+      },
+      {
+       "text": "fixed",
+       "at": 0.54
+      },
+      {
+       "text": "its",
+       "at": 0.8
+      },
+      {
+       "text": "size.",
+       "at": 0.98
+      }
+     ],
+     "zone": "center",
+     "out": 2.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1893-reserve-table",
+   "asset": {
+    "file": "doc-ar1893-reserve-table.jpg"
+   },
+   "credit": "Treasury Annual Report \u00b7 1893"
+  },
+  {
+   "shot_id": "E14_17",
+   "start": 90.872,
+   "end": 101.552,
+   "duration_s": 10.68,
+   "narration": {
+    "cue_id": "E14_019"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"$100,000,000 has been regarded as an adequate amount to accomplish its object.\"",
+     "reveal": [
+      0.45,
+      4.21
+     ],
+     "out": 10.68
+    },
+    "attribution": {
+     "text": "PRESIDENT CLEVELAND \u00b7 DECEMBER 1894",
+     "reveal": [
+      5.61,
+      6.21
+     ],
+     "out": 10.68
+    }
+   }
+  },
+  {
+   "shot_id": "E14_18",
+   "start": 101.552,
+   "end": 107.172,
+   "duration_s": 5.62,
+   "narration": {
+    "cue_ids": [
+     "E14_020",
+     "E14_021"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Not required, not enacted \u2014 regarded. A custom was the only lock on the door.",
+     "words": [
+      {
+       "text": "Not",
+       "at": 0.0
+      },
+      {
+       "text": "required,",
+       "at": 0.16
+      },
+      {
+       "text": "not",
+       "at": 0.92
+      },
+      {
+       "text": "enacted",
+       "at": 1.08
+      },
+      {
+       "text": "\u2014",
+       "at": 1.08
+      },
+      {
+       "text": "regarded.",
+       "at": 2.0
+      },
+      {
+       "text": "A",
+       "at": 3.24
+      },
+      {
+       "text": "custom",
+       "at": 3.32
+      },
+      {
+       "text": "was",
+       "at": 3.62
+      },
+      {
+       "text": "the",
+       "at": 3.82
+      },
+      {
+       "text": "only",
+       "at": 3.94
+      },
+      {
+       "text": "lock",
+       "at": 4.16
+      },
+      {
+       "text": "on",
+       "at": 4.38
+      },
+      {
+       "text": "the",
+       "at": 4.48
+      },
+      {
+       "text": "door.",
+       "at": 4.6
+      }
+     ],
+     "zone": "lower",
+     "out": 5.62
+    },
+    "focal": {
+     "x": 0.48,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-cleveland-2",
+   "asset": {
+    "file": "photo-cleveland-2.jpg"
+   },
+   "credit": "Grover Cleveland \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_19",
+   "start": 107.172,
+   "end": 110.832,
+   "duration_s": 3.66,
+   "narration": {
+    "cue_id": "E14_022"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then, in July 1890, Congress added a second rule.",
+     "words": [
+      {
+       "text": "Then,",
+       "at": 0.0
+      },
+      {
+       "text": "in",
+       "at": 0.22
+      },
+      {
+       "text": "July",
+       "at": 0.58
+      },
+      {
+       "text": "1890,",
+       "at": 0.84
+      },
+      {
+       "text": "Congress",
+       "at": 1.6
+      },
+      {
+       "text": "added",
+       "at": 1.84
+      },
+      {
+       "text": "a",
+       "at": 2.1
+      },
+      {
+       "text": "second",
+       "at": 2.3
+      },
+      {
+       "text": "rule.",
+       "at": 2.6
+      }
+     ],
+     "zone": "center",
+     "out": 3.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-senate",
+   "asset": {
+    "file": "photo-senate.jpg"
+   },
+   "credit": "U.S. Senate \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_20",
+   "start": 110.832,
+   "end": 120.412,
+   "duration_s": 9.58,
+   "narration": {
+    "cue_id": "E14_023"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE SHERMAN SILVER PURCHASE ACT \u00b7 1890",
+     "reveal": [
+      5.83,
+      6.63
+     ],
+     "out": 9.58
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7093,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-sherman-act",
+   "asset": {
+    "file": "doc-sherman-act.jpg"
+   },
+   "credit": "Sherman Silver Purchase Act \u00b7 26 Stat. 289"
+  },
+  {
+   "shot_id": "E14_21",
+   "start": 120.412,
+   "end": 127.172,
+   "duration_s": 6.76,
+   "narration": {
+    "cue_ids": [
+     "E14_024",
+     "E14_025"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The law let the Secretary of the Treasury redeem that note in gold or in silver, as he chose. In practice, the Treasury paid gold.",
+     "groups": [
+      {
+       "text": "The law let the Secretary of the Treasury redeem that note in gold or in silver, as he chose.",
+       "at": 0.0
+      },
+      {
+       "text": "In practice, the Treasury paid gold.",
+       "at": 4.08
+      }
+     ],
+     "zone": "lower",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.76
+    },
+    "focal": {
+     "x": 0.47,
+     "y": 0.41
+    }
+   },
+   "asset_id": "photo-carlisle",
+   "asset": {
+    "file": "photo-carlisle.jpg"
+   },
+   "credit": "John G. Carlisle \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_22",
+   "start": 127.172,
+   "end": 129.572,
+   "duration_s": 2.4,
+   "narration": {
+    "cue_id": "E14_026"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now watch the machine run.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "watch",
+       "at": 0.76
+      },
+      {
+       "text": "the",
+       "at": 1.16
+      },
+      {
+       "text": "machine",
+       "at": 1.34
+      },
+      {
+       "text": "run.",
+       "at": 1.74
+      }
+     ],
+     "zone": "right",
+     "out": 2.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-mint",
+   "asset": {
+    "file": "photo-mint.jpg"
+   },
+   "credit": "U.S. Mint \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_23",
+   "start": 129.572,
+   "end": 133.612,
+   "duration_s": 4.04,
+   "narration": {
+    "cue_id": "E14_027"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Treasury buys the silver and pays the sellers with the new notes.",
+     "groups": [
+      {
+       "text": "The Treasury buys the silver and pays the sellers with the new notes.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-silver-vault",
+   "asset": {
+    "file": "photo-silver-vault.jpg"
+   },
+   "credit": "Silver in the Vaults \u00b7 U.S. Treasury"
+  },
+  {
+   "shot_id": "E14_24",
+   "start": 133.612,
+   "end": 135.752,
+   "duration_s": 2.14,
+   "narration": {
+    "cue_id": "E14_028"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The notes go out into the country.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "notes",
+       "at": 0.68
+      },
+      {
+       "text": "go",
+       "at": 0.86
+      },
+      {
+       "text": "out",
+       "at": 1.06
+      },
+      {
+       "text": "into",
+       "at": 1.2
+      },
+      {
+       "text": "the",
+       "at": 1.34
+      },
+      {
+       "text": "country.",
+       "at": 1.44
+      }
+     ],
+     "zone": "center",
+     "out": 2.14
+    },
+    "focal": {
+     "x": 0.25,
+     "y": 0.38
+    }
+   },
+   "asset_id": "photo-note-1890-20",
+   "asset": {
+    "file": "photo-note-1890-20.jpg"
+   },
+   "credit": "National Numismatic Collection"
+  },
+  {
+   "shot_id": "E14_25",
+   "start": 135.752,
+   "end": 141.632,
+   "duration_s": 5.88,
+   "narration": {
+    "cue_id": "E14_029"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But a note is a promise, and its holder can present it at the Treasury and demand coin.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.7
+      },
+      {
+       "text": "note",
+       "at": 0.94
+      },
+      {
+       "text": "is",
+       "at": 1.22
+      },
+      {
+       "text": "a",
+       "at": 1.5
+      },
+      {
+       "text": "promise,",
+       "at": 1.66
+      },
+      {
+       "text": "and",
+       "at": 2.7
+      },
+      {
+       "text": "its",
+       "at": 2.92
+      },
+      {
+       "text": "holder",
+       "at": 3.1
+      },
+      {
+       "text": "can",
+       "at": 3.4
+      },
+      {
+       "text": "present",
+       "at": 3.56
+      },
+      {
+       "text": "it",
+       "at": 3.9
+      },
+      {
+       "text": "at",
+       "at": 4.05
+      },
+      {
+       "text": "the",
+       "at": 4.14
+      },
+      {
+       "text": "Treasury",
+       "at": 4.32
+      },
+      {
+       "text": "and",
+       "at": 4.62
+      },
+      {
+       "text": "demand",
+       "at": 4.88
+      },
+      {
+       "text": "coin.",
+       "at": 5.24
+      }
+     ],
+     "zone": "center",
+     "out": 5.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-subtreasury",
+   "asset": {
+    "file": "photo-subtreasury.jpg"
+   },
+   "credit": "U.S. Subtreasury, New York \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_26",
+   "start": 141.632,
+   "end": 146.012,
+   "duration_s": 4.38,
+   "narration": {
+    "cue_id": "E14_030"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The law left the choice of metal to the Secretary \u2014 gold or silver.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "law",
+       "at": 0.68
+      },
+      {
+       "text": "left",
+       "at": 0.84
+      },
+      {
+       "text": "the",
+       "at": 1.08
+      },
+      {
+       "text": "choice",
+       "at": 1.2
+      },
+      {
+       "text": "of",
+       "at": 1.46
+      },
+      {
+       "text": "metal",
+       "at": 1.62
+      },
+      {
+       "text": "to",
+       "at": 1.88
+      },
+      {
+       "text": "the",
+       "at": 2.04
+      },
+      {
+       "text": "Secretary",
+       "at": 2.16
+      },
+      {
+       "text": "\u2014",
+       "at": 2.16
+      },
+      {
+       "text": "gold",
+       "at": 2.52
+      },
+      {
+       "text": "or",
+       "at": 3.4
+      },
+      {
+       "text": "silver.",
+       "at": 3.74
+      }
+     ],
+     "zone": "center",
+     "out": 4.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-coins",
+   "asset": {
+    "file": "photo-gold-coins.jpg"
+   },
+   "credit": "Gold Coin of the United States (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_27",
+   "start": 146.012,
+   "end": 151.625,
+   "duration_s": 5.613,
+   "narration": {
+    "cue_ids": [
+     "E14_031",
+     "E14_032"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Treasury paid gold. And then the note did not die.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "Treasury",
+       "at": 0.68
+      },
+      {
+       "text": "paid",
+       "at": 1.12
+      },
+      {
+       "text": "gold.",
+       "at": 1.68
+      },
+      {
+       "text": "And",
+       "at": 2.32
+      },
+      {
+       "text": "then",
+       "at": 3.22
+      },
+      {
+       "text": "the",
+       "at": 3.48
+      },
+      {
+       "text": "note",
+       "at": 3.713
+      },
+      {
+       "text": "did",
+       "at": 3.973
+      },
+      {
+       "text": "not",
+       "at": 4.173
+      },
+      {
+       "text": "die.",
+       "at": 4.353
+      }
+     ],
+     "zone": "center",
+     "out": 5.613
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-eagle",
+   "asset": {
+    "file": "photo-gold-eagle.jpg"
+   },
+   "credit": "Gold Eagle \u00b7 $10 (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_28",
+   "start": 151.625,
+   "end": 156.085,
+   "duration_s": 4.46,
+   "narration": {
+    "cue_id": "E14_033"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Redeemed notes were put out again, to be presented again.",
+     "words": [
+      {
+       "text": "Redeemed",
+       "at": 0.0
+      },
+      {
+       "text": "notes",
+       "at": 0.2
+      },
+      {
+       "text": "were",
+       "at": 0.52
+      },
+      {
+       "text": "put",
+       "at": 0.64
+      },
+      {
+       "text": "out",
+       "at": 1.04
+      },
+      {
+       "text": "again,",
+       "at": 1.24
+      },
+      {
+       "text": "to",
+       "at": 1.74
+      },
+      {
+       "text": "be",
+       "at": 2.06
+      },
+      {
+       "text": "presented",
+       "at": 2.22
+      },
+      {
+       "text": "again.",
+       "at": 2.66
+      }
+     ],
+     "zone": "center",
+     "out": 4.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1890-20-rev",
+   "asset": {
+    "file": "photo-note-1890-20-rev.jpg"
+   },
+   "credit": "Treasury Note of 1890 \u00b7 $20, reverse (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_29",
+   "start": 156.085,
+   "end": 167.805,
+   "duration_s": 11.72,
+   "narration": {
+    "cue_id": "E14_034"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "THE PRESIDENT'S MESSAGE \u00b7 AUGUST 1893",
+     "reveal": [
+      8.37,
+      9.17
+     ],
+     "out": 11.72
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6094,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-cleveland-message-1893",
+   "asset": {
+    "file": "doc-cleveland-message-1893.jpg"
+   },
+   "credit": "President Cleveland \u00b7 Message to the Special Session, August 1893"
+  },
+  {
+   "shot_id": "E14_30",
+   "start": 167.805,
+   "end": 177.385,
+   "duration_s": 9.58,
+   "narration": {
+    "cue_ids": [
+     "E14_035",
+     "E14_036"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The purchases did not pause for doubt, either. Month after month, in good times and bad, the order stood: buy the silver, issue the note.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "purchases",
+       "at": 0.42
+      },
+      {
+       "text": "did",
+       "at": 0.82
+      },
+      {
+       "text": "not",
+       "at": 1.02
+      },
+      {
+       "text": "pause",
+       "at": 1.22
+      },
+      {
+       "text": "for",
+       "at": 1.5
+      },
+      {
+       "text": "doubt,",
+       "at": 1.66
+      },
+      {
+       "text": "either.",
+       "at": 2.0
+      },
+      {
+       "text": "Month",
+       "at": 2.98
+      },
+      {
+       "text": "after",
+       "at": 3.2
+      },
+      {
+       "text": "month,",
+       "at": 3.56
+      },
+      {
+       "text": "in",
+       "at": 4.0
+      },
+      {
+       "text": "good",
+       "at": 4.36
+      },
+      {
+       "text": "times",
+       "at": 4.56
+      },
+      {
+       "text": "and",
+       "at": 4.94
+      },
+      {
+       "text": "bad,",
+       "at": 5.1
+      },
+      {
+       "text": "the",
+       "at": 5.82
+      },
+      {
+       "text": "order",
+       "at": 5.9
+      },
+      {
+       "text": "stood:",
+       "at": 6.2
+      },
+      {
+       "text": "buy",
+       "at": 7.28
+      },
+      {
+       "text": "the",
+       "at": 7.32
+      },
+      {
+       "text": "silver,",
+       "at": 7.5
+      },
+      {
+       "text": "issue",
+       "at": 8.44
+      },
+      {
+       "text": "the",
+       "at": 8.58
+      },
+      {
+       "text": "note.",
+       "at": 8.74
+      }
+     ],
+     "zone": "center",
+     "out": 9.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-mint-press",
+   "asset": {
+    "file": "photo-mint-press.jpg"
+   },
+   "credit": "Coining Press \u00b7 United States Mint"
+  },
+  {
+   "shot_id": "E14_31",
+   "start": 177.385,
+   "end": 197.025,
+   "duration_s": 19.64,
+   "narration": {
+    "cue_ids": [
+     "E14_037",
+     "E14_038"
+    ]
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$155,931,002",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 19.64
+    },
+    "label": {
+     "text": "PAID IN TREASURY NOTES FOR SILVER",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 19.64
+    },
+    "kicker": "THE SILVER ACCOUNT \u00b7 1890\u20131893",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1894-silver",
+   "asset": {
+    "file": "doc-ar1894-silver.jpg"
+   },
+   "credit": "U.S. Treasury Annual Report 1894"
+  },
+  {
+   "shot_id": "E14_32",
+   "start": 197.025,
+   "end": 210.745,
+   "duration_s": 13.72,
+   "narration": {
+    "cue_id": "E14_039"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Between May 1, 1892 and July 15, 1893 alone, a little more than $54,000,000 of the notes went out \u2014 and about $49,000,000 came back out of the reserve in gold paid for their redemption.",
+     "words": [
+      {
+       "text": "Between",
+       "at": 0.05
+      },
+      {
+       "text": "May",
+       "at": 0.05
+      },
+      {
+       "text": "1,",
+       "at": 0.3
+      },
+      {
+       "text": "1892",
+       "at": 0.89
+      },
+      {
+       "text": "and",
+       "at": 1.48
+      },
+      {
+       "text": "July",
+       "at": 1.98
+      },
+      {
+       "text": "15,",
+       "at": 2.2
+      },
+      {
+       "text": "1893",
+       "at": 2.85
+      },
+      {
+       "text": "alone,",
+       "at": 3.5
+      },
+      {
+       "text": "a",
+       "at": 4.56
+      },
+      {
+       "text": "little",
+       "at": 4.58
+      },
+      {
+       "text": "more",
+       "at": 4.72
+      },
+      {
+       "text": "than",
+       "at": 4.98
+      },
+      {
+       "text": "$54,000,000",
+       "at": 5.37
+      },
+      {
+       "text": "of",
+       "at": 5.72
+      },
+      {
+       "text": "the",
+       "at": 6.68
+      },
+      {
+       "text": "notes",
+       "at": 6.86
+      },
+      {
+       "text": "went",
+       "at": 7.02
+      },
+      {
+       "text": "out",
+       "at": 7.2
+      },
+      {
+       "text": "\u2014",
+       "at": 7.2
+      },
+      {
+       "text": "and",
+       "at": 7.46
+      },
+      {
+       "text": "about",
+       "at": 8.08
+      },
+      {
+       "text": "$49,000,000",
+       "at": 8.53
+      },
+      {
+       "text": "came",
+       "at": 9.5
+      },
+      {
+       "text": "back",
+       "at": 9.88
+      },
+      {
+       "text": "out",
+       "at": 10.12
+      },
+      {
+       "text": "of",
+       "at": 10.34
+      },
+      {
+       "text": "the",
+       "at": 10.5
+      },
+      {
+       "text": "reserve",
+       "at": 10.6
+      },
+      {
+       "text": "in",
+       "at": 10.8
+      },
+      {
+       "text": "gold",
+       "at": 11.26
+      },
+      {
+       "text": "paid",
+       "at": 11.64
+      },
+      {
+       "text": "for",
+       "at": 12.1
+      },
+      {
+       "text": "their",
+       "at": 12.14
+      },
+      {
+       "text": "redemption.",
+       "at": 12.46
+      }
+     ],
+     "zone": "center",
+     "out": 13.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1893-notes",
+   "asset": {
+    "file": "doc-ar1893-notes.jpg"
+   },
+   "credit": "U.S. Treasury Annual Report 1893"
+  },
+  {
+   "shot_id": "E14_33",
+   "start": 210.745,
+   "end": 217.245,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_id": "E14_040"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$147,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 3.75,
+       "value": 147000000
+      }
+     ],
+     "out": 6.5
+    },
+    "label": {
+     "text": "OF NEW PAPER IN THREE YEARS",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 6.5
+    },
+    "kicker": "TREASURY NOTES OF 1890",
+    "focal": {
+     "x": 0.77,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1890-100",
+   "asset": {
+    "file": "photo-note-1890-100.jpg"
+   },
+   "credit": "Treasury Note of 1890 \u00b7 $100 (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_34",
+   "start": 217.245,
+   "end": 221.905,
+   "duration_s": 4.66,
+   "narration": {
+    "cue_ids": [
+     "E14_041",
+     "E14_042"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The silver stayed in the vaults. The gold walked out the door.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "silver",
+       "at": 0.2
+      },
+      {
+       "text": "stayed",
+       "at": 0.58
+      },
+      {
+       "text": "in",
+       "at": 0.92
+      },
+      {
+       "text": "the",
+       "at": 1.06
+      },
+      {
+       "text": "vaults.",
+       "at": 1.2
+      },
+      {
+       "text": "The",
+       "at": 1.52
+      },
+      {
+       "text": "gold",
+       "at": 2.28
+      },
+      {
+       "text": "walked",
+       "at": 2.64
+      },
+      {
+       "text": "out",
+       "at": 3.18
+      },
+      {
+       "text": "the",
+       "at": 3.32
+      },
+      {
+       "text": "door.",
+       "at": 3.46
+      }
+     ],
+     "zone": "center",
+     "out": 4.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-silver-dollar",
+   "asset": {
+    "file": "photo-silver-dollar.jpg"
+   },
+   "credit": "Morgan Dollar \u00b7 1890s (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_35",
+   "start": 221.905,
+   "end": 250.117,
+   "duration_s": 28.212,
+   "narration": {
+    "cue_ids": [
+     "E14_043",
+     "E14_044",
+     "E14_045",
+     "E14_046"
+    ]
+   },
+   "template": "DualLineChart2",
+   "props": {
+    "chart": {
+     "series": [
+      {
+       "name": "RESERVE",
+       "points": [
+        {
+         "label": "MAR 1893",
+         "value": 100.98,
+         "valueText": "$101.0M"
+        },
+        {
+         "label": "APR 1893",
+         "value": 97.01,
+         "valueText": "$97.0M"
+        },
+        {
+         "label": "AUG 1893",
+         "value": 96.0
+        },
+        {
+         "label": "SEP 1893",
+         "value": 93.0,
+         "valueText": "$93.0M"
+        }
+       ]
+      },
+      {
+       "name": "THE CUSTOM",
+       "points": [
+        {
+         "label": "MAR 1893",
+         "value": 100.0,
+         "valueText": "$100M"
+        },
+        {
+         "label": "APR 1893",
+         "value": 100.0
+        },
+        {
+         "label": "AUG 1893",
+         "value": 100.0
+        },
+        {
+         "label": "SEP 1893",
+         "value": 100.0,
+         "valueText": "$100M"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.4,
+      21.159
+     ],
+     "out": 28.212
+    },
+    "source": "TREASURY ANNUAL REPORTS \u00b7 1893\u20131895",
+    "title": {
+     "text": "THE RESERVE, MONTH BY MONTH",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 28.212
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1894-reserve",
+   "asset": {
+    "file": "doc-ar1894-reserve.jpg"
+   }
+  },
+  {
+   "shot_id": "E14_36",
+   "start": 250.117,
+   "end": 253.617,
+   "duration_s": 3.5,
+   "narration": {
+    "cue_id": "E14_047"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Cleveland wrote that the decline itself was the danger.",
+     "words": [
+      {
+       "text": "Cleveland",
+       "at": 0.0
+      },
+      {
+       "text": "wrote",
+       "at": 0.22
+      },
+      {
+       "text": "that",
+       "at": 0.52
+      },
+      {
+       "text": "the",
+       "at": 0.66
+      },
+      {
+       "text": "decline",
+       "at": 0.78
+      },
+      {
+       "text": "itself",
+       "at": 1.1
+      },
+      {
+       "text": "was",
+       "at": 1.66
+      },
+      {
+       "text": "the",
+       "at": 2.04
+      },
+      {
+       "text": "danger.",
+       "at": 2.2
+      }
+     ],
+     "zone": "center",
+     "out": 3.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-cleveland-message-1894",
+   "asset": {
+    "file": "doc-cleveland-message-1894.jpg"
+   },
+   "credit": "President Cleveland \u00b7 Annual Message, December 1894"
+  },
+  {
+   "shot_id": "E14_37",
+   "start": 253.617,
+   "end": 266.737,
+   "duration_s": 13.12,
+   "narration": {
+    "cue_ids": [
+     "E14_048",
+     "E14_049"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every newspaper reader could watch the fund shrink, and every holder of paper could do the arithmetic of fear: if the gold runs out, the last man in line is paid in silver. Rational men joined the line early.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.0
+      },
+      {
+       "text": "newspaper",
+       "at": 0.14
+      },
+      {
+       "text": "reader",
+       "at": 0.66
+      },
+      {
+       "text": "could",
+       "at": 0.92
+      },
+      {
+       "text": "watch",
+       "at": 1.12
+      },
+      {
+       "text": "the",
+       "at": 1.42
+      },
+      {
+       "text": "fund",
+       "at": 1.6
+      },
+      {
+       "text": "shrink,",
+       "at": 1.8
+      },
+      {
+       "text": "and",
+       "at": 2.6
+      },
+      {
+       "text": "every",
+       "at": 2.7
+      },
+      {
+       "text": "holder",
+       "at": 2.92
+      },
+      {
+       "text": "of",
+       "at": 3.16
+      },
+      {
+       "text": "paper",
+       "at": 3.32
+      },
+      {
+       "text": "could",
+       "at": 3.64
+      },
+      {
+       "text": "do",
+       "at": 3.9
+      },
+      {
+       "text": "the",
+       "at": 4.04
+      },
+      {
+       "text": "arithmetic",
+       "at": 4.2
+      },
+      {
+       "text": "of",
+       "at": 4.56
+      },
+      {
+       "text": "fear:",
+       "at": 4.92
+      },
+      {
+       "text": "if",
+       "at": 6.22
+      },
+      {
+       "text": "the",
+       "at": 6.32
+      },
+      {
+       "text": "gold",
+       "at": 6.46
+      },
+      {
+       "text": "runs",
+       "at": 6.7
+      },
+      {
+       "text": "out,",
+       "at": 6.98
+      },
+      {
+       "text": "the",
+       "at": 7.76
+      },
+      {
+       "text": "last",
+       "at": 7.86
+      },
+      {
+       "text": "man",
+       "at": 8.08
+      },
+      {
+       "text": "in",
+       "at": 8.28
+      },
+      {
+       "text": "line",
+       "at": 8.5
+      },
+      {
+       "text": "is",
+       "at": 8.68
+      },
+      {
+       "text": "paid",
+       "at": 8.9
+      },
+      {
+       "text": "in",
+       "at": 9.16
+      },
+      {
+       "text": "silver.",
+       "at": 9.24
+      },
+      {
+       "text": "Rational",
+       "at": 10.66
+      },
+      {
+       "text": "men",
+       "at": 10.96
+      },
+      {
+       "text": "joined",
+       "at": 11.2
+      },
+      {
+       "text": "the",
+       "at": 11.48
+      },
+      {
+       "text": "line",
+       "at": 11.6
+      },
+      {
+       "text": "early.",
+       "at": 11.82
+      }
+     ],
+     "zone": "center",
+     "out": 13.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-vault-bags",
+   "asset": {
+    "file": "photo-gold-vault-bags.jpg"
+   },
+   "credit": "U.S. Treasury Vault \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_38",
+   "start": 266.737,
+   "end": 272.317,
+   "duration_s": 5.58,
+   "narration": {
+    "cue_ids": [
+     "E14_050",
+     "E14_051"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The machine needed no villain. It needed only its own rules \u2014 and time.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "machine",
+       "at": 0.14
+      },
+      {
+       "text": "needed",
+       "at": 0.36
+      },
+      {
+       "text": "no",
+       "at": 0.68
+      },
+      {
+       "text": "villain.",
+       "at": 0.9
+      },
+      {
+       "text": "It",
+       "at": 2.06
+      },
+      {
+       "text": "needed",
+       "at": 2.14
+      },
+      {
+       "text": "only",
+       "at": 2.38
+      },
+      {
+       "text": "its",
+       "at": 2.68
+      },
+      {
+       "text": "own",
+       "at": 2.86
+      },
+      {
+       "text": "rules",
+       "at": 3.1
+      },
+      {
+       "text": "\u2014",
+       "at": 3.1
+      },
+      {
+       "text": "and",
+       "at": 3.58
+      },
+      {
+       "text": "time.",
+       "at": 4.16
+      }
+     ],
+     "zone": "center",
+     "out": 5.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-vault-crop",
+   "asset": {
+    "file": "photo-gold-vault-crop.jpg"
+   },
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury"
+  },
+  {
+   "shot_id": "E14_39",
+   "start": 272.317,
+   "end": 281.997,
+   "duration_s": 9.68,
+   "narration": {
+    "cue_ids": [
+     "E14_052",
+     "E14_053",
+     "E14_054"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The machine explains how the reserve emptied. It does not explain the whole panic. For that, go back to 1890 \u2014 the reserve was not the only weakness.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "machine",
+       "at": 0.06
+      },
+      {
+       "text": "explains",
+       "at": 0.36
+      },
+      {
+       "text": "how",
+       "at": 0.84
+      },
+      {
+       "text": "the",
+       "at": 0.98
+      },
+      {
+       "text": "reserve",
+       "at": 1.16
+      },
+      {
+       "text": "emptied.",
+       "at": 1.38
+      },
+      {
+       "text": "It",
+       "at": 2.34
+      },
+      {
+       "text": "does",
+       "at": 2.36
+      },
+      {
+       "text": "not",
+       "at": 2.58
+      },
+      {
+       "text": "explain",
+       "at": 2.88
+      },
+      {
+       "text": "the",
+       "at": 3.26
+      },
+      {
+       "text": "whole",
+       "at": 3.42
+      },
+      {
+       "text": "panic.",
+       "at": 3.56
+      },
+      {
+       "text": "For",
+       "at": 4.76
+      },
+      {
+       "text": "that,",
+       "at": 4.78
+      },
+      {
+       "text": "go",
+       "at": 5.4
+      },
+      {
+       "text": "back",
+       "at": 5.5
+      },
+      {
+       "text": "to",
+       "at": 5.74
+      },
+      {
+       "text": "1890",
+       "at": 5.94
+      },
+      {
+       "text": "\u2014",
+       "at": 5.94
+      },
+      {
+       "text": "the",
+       "at": 6.42
+      },
+      {
+       "text": "reserve",
+       "at": 7.44
+      },
+      {
+       "text": "was",
+       "at": 7.64
+      },
+      {
+       "text": "not",
+       "at": 7.98
+      },
+      {
+       "text": "the",
+       "at": 8.14
+      },
+      {
+       "text": "only",
+       "at": 8.3
+      },
+      {
+       "text": "weakness.",
+       "at": 8.36
+      }
+     ],
+     "zone": "center",
+     "out": 9.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-london",
+   "asset": {
+    "file": "photo-london.jpg"
+   },
+   "credit": "London \u00b7 c.1890"
+  },
+  {
+   "shot_id": "E14_40",
+   "start": 281.997,
+   "end": 294.477,
+   "duration_s": 12.48,
+   "narration": {
+    "cue_id": "E14_055"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In November 1890, the great London house of Baring Brothers nearly failed on Argentine loans; a guarantee fund organized by the Bank of England held it up, and European money grew shy of American paper.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "November",
+       "at": 0.1
+      },
+      {
+       "text": "1890,",
+       "at": 0.5
+      },
+      {
+       "text": "the",
+       "at": 1.48
+      },
+      {
+       "text": "great",
+       "at": 1.6
+      },
+      {
+       "text": "London",
+       "at": 1.88
+      },
+      {
+       "text": "house",
+       "at": 2.3
+      },
+      {
+       "text": "of",
+       "at": 2.58
+      },
+      {
+       "text": "Baring",
+       "at": 2.8
+      },
+      {
+       "text": "Brothers",
+       "at": 3.04
+      },
+      {
+       "text": "nearly",
+       "at": 3.36
+      },
+      {
+       "text": "failed",
+       "at": 3.82
+      },
+      {
+       "text": "on",
+       "at": 4.26
+      },
+      {
+       "text": "Argentine",
+       "at": 4.46
+      },
+      {
+       "text": "loans;",
+       "at": 5.04
+      },
+      {
+       "text": "a",
+       "at": 6.22
+      },
+      {
+       "text": "guarantee",
+       "at": 6.32
+      },
+      {
+       "text": "fund",
+       "at": 6.68
+      },
+      {
+       "text": "organized",
+       "at": 7.02
+      },
+      {
+       "text": "by",
+       "at": 7.46
+      },
+      {
+       "text": "the",
+       "at": 7.62
+      },
+      {
+       "text": "Bank",
+       "at": 7.76
+      },
+      {
+       "text": "of",
+       "at": 7.96
+      },
+      {
+       "text": "England",
+       "at": 8.06
+      },
+      {
+       "text": "held",
+       "at": 8.44
+      },
+      {
+       "text": "it",
+       "at": 8.68
+      },
+      {
+       "text": "up,",
+       "at": 8.8
+      },
+      {
+       "text": "and",
+       "at": 9.4
+      },
+      {
+       "text": "European",
+       "at": 9.42
+      },
+      {
+       "text": "money",
+       "at": 9.76
+      },
+      {
+       "text": "grew",
+       "at": 10.2
+      },
+      {
+       "text": "shy",
+       "at": 10.34
+      },
+      {
+       "text": "of",
+       "at": 10.86
+      },
+      {
+       "text": "American",
+       "at": 11.02
+      },
+      {
+       "text": "paper.",
+       "at": 11.42
+      }
+     ],
+     "zone": "center",
+     "out": 12.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-of-england",
+   "asset": {
+    "file": "photo-bank-of-england.jpg"
+   },
+   "credit": "Bank of England \u00b7 London"
+  },
+  {
+   "shot_id": "E14_41",
+   "start": 294.477,
+   "end": 307.029,
+   "duration_s": 12.552,
+   "narration": {
+    "cue_id": "E14_056"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then, on February 20, 1893, the Philadelphia and Reading Railroad \u2014 carrying a debt of more than $125,000,000 \u2014 could not pay its debts and passed into the hands of receivers.",
+     "words": [
+      {
+       "text": "Then,",
+       "at": 0.0
+      },
+      {
+       "text": "on",
+       "at": 0.42
+      },
+      {
+       "text": "February",
+       "at": 0.68
+      },
+      {
+       "text": "20,",
+       "at": 1.04
+      },
+      {
+       "text": "1893,",
+       "at": 2.166
+      },
+      {
+       "text": "the",
+       "at": 3.292
+      },
+      {
+       "text": "Philadelphia",
+       "at": 3.352
+      },
+      {
+       "text": "and",
+       "at": 3.872
+      },
+      {
+       "text": "Reading",
+       "at": 4.232
+      },
+      {
+       "text": "Railroad",
+       "at": 4.512
+      },
+      {
+       "text": "\u2014",
+       "at": 4.512
+      },
+      {
+       "text": "carrying",
+       "at": 5.332
+      },
+      {
+       "text": "a",
+       "at": 5.492
+      },
+      {
+       "text": "debt",
+       "at": 5.692
+      },
+      {
+       "text": "of",
+       "at": 5.872
+      },
+      {
+       "text": "more",
+       "at": 6.032
+      },
+      {
+       "text": "than",
+       "at": 6.192
+      },
+      {
+       "text": "$125,000,000",
+       "at": 6.632
+      },
+      {
+       "text": "\u2014",
+       "at": 6.632
+      },
+      {
+       "text": "could",
+       "at": 8.632
+      },
+      {
+       "text": "not",
+       "at": 8.772
+      },
+      {
+       "text": "pay",
+       "at": 8.992
+      },
+      {
+       "text": "its",
+       "at": 9.192
+      },
+      {
+       "text": "debts",
+       "at": 9.352
+      },
+      {
+       "text": "and",
+       "at": 9.692
+      },
+      {
+       "text": "passed",
+       "at": 10.092
+      },
+      {
+       "text": "into",
+       "at": 10.392
+      },
+      {
+       "text": "the",
+       "at": 10.572
+      },
+      {
+       "text": "hands",
+       "at": 10.732
+      },
+      {
+       "text": "of",
+       "at": 10.992
+      },
+      {
+       "text": "receivers.",
+       "at": 11.192
+      }
+     ],
+     "zone": "center",
+     "out": 12.552
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-reading-rr",
+   "asset": {
+    "file": "photo-reading-rr.jpg"
+   },
+   "credit": "Philadelphia & Reading Railroad"
+  },
+  {
+   "shot_id": "E14_42",
+   "start": 307.029,
+   "end": 315.109,
+   "duration_s": 8.08,
+   "narration": {
+    "cue_ids": [
+     "E14_057",
+     "E14_058"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A failure that size does not stay in one ledger. Every bank that had lent to the road, every town that lived by it, felt the ground move.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "failure",
+       "at": 0.04
+      },
+      {
+       "text": "that",
+       "at": 0.34
+      },
+      {
+       "text": "size",
+       "at": 0.54
+      },
+      {
+       "text": "does",
+       "at": 0.92
+      },
+      {
+       "text": "not",
+       "at": 1.12
+      },
+      {
+       "text": "stay",
+       "at": 1.28
+      },
+      {
+       "text": "in",
+       "at": 1.58
+      },
+      {
+       "text": "one",
+       "at": 1.8
+      },
+      {
+       "text": "ledger.",
+       "at": 1.98
+      },
+      {
+       "text": "Every",
+       "at": 3.12
+      },
+      {
+       "text": "bank",
+       "at": 3.3
+      },
+      {
+       "text": "that",
+       "at": 3.6
+      },
+      {
+       "text": "had",
+       "at": 3.72
+      },
+      {
+       "text": "lent",
+       "at": 3.94
+      },
+      {
+       "text": "to",
+       "at": 4.06
+      },
+      {
+       "text": "the",
+       "at": 4.2
+      },
+      {
+       "text": "road,",
+       "at": 4.36
+      },
+      {
+       "text": "every",
+       "at": 4.82
+      },
+      {
+       "text": "town",
+       "at": 4.98
+      },
+      {
+       "text": "that",
+       "at": 5.36
+      },
+      {
+       "text": "lived",
+       "at": 5.5
+      },
+      {
+       "text": "by",
+       "at": 5.82
+      },
+      {
+       "text": "it,",
+       "at": 6.1
+      },
+      {
+       "text": "felt",
+       "at": 6.26
+      },
+      {
+       "text": "the",
+       "at": 6.48
+      },
+      {
+       "text": "ground",
+       "at": 6.66
+      },
+      {
+       "text": "move.",
+       "at": 6.92
+      }
+     ],
+     "zone": "center",
+     "out": 8.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-reading-news",
+   "asset": {
+    "file": "doc-reading-news.jpg"
+   },
+   "credit": "New-York Tribune \u00b7 February 1893"
+  },
+  {
+   "shot_id": "E14_43",
+   "start": 315.109,
+   "end": 319.489,
+   "duration_s": 4.38,
+   "narration": {
+    "cue_id": "E14_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In the interior, depositors were already drawing out their money and hoarding it.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.12
+      },
+      {
+       "text": "interior,",
+       "at": 0.26
+      },
+      {
+       "text": "depositors",
+       "at": 1.08
+      },
+      {
+       "text": "were",
+       "at": 1.5
+      },
+      {
+       "text": "already",
+       "at": 1.68
+      },
+      {
+       "text": "drawing",
+       "at": 2.04
+      },
+      {
+       "text": "out",
+       "at": 2.4
+      },
+      {
+       "text": "their",
+       "at": 2.56
+      },
+      {
+       "text": "money",
+       "at": 2.7
+      },
+      {
+       "text": "and",
+       "at": 2.94
+      },
+      {
+       "text": "hoarding",
+       "at": 3.1
+      },
+      {
+       "text": "it.",
+       "at": 3.42
+      }
+     ],
+     "zone": "center",
+     "out": 4.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-country-bank",
+   "asset": {
+    "file": "photo-country-bank.jpg"
+   },
+   "credit": "A Bank Interior \u00b7 Detroit Publishing Co."
+  },
+  {
+   "shot_id": "E14_44",
+   "start": 319.489,
+   "end": 330.849,
+   "duration_s": 11.36,
+   "narration": {
+    "cue_ids": [
+     "E14_060",
+     "E14_061"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Until that winter, the shrinking reserve had been Washington's problem \u2014 a number in a Treasury statement. Now it became a question asked at every bank counter in the country: is my money still there?",
+     "words": [
+      {
+       "text": "Until",
+       "at": 0.0
+      },
+      {
+       "text": "that",
+       "at": 0.18
+      },
+      {
+       "text": "winter,",
+       "at": 0.36
+      },
+      {
+       "text": "the",
+       "at": 1.12
+      },
+      {
+       "text": "shrinking",
+       "at": 1.24
+      },
+      {
+       "text": "reserve",
+       "at": 1.5
+      },
+      {
+       "text": "had",
+       "at": 1.84
+      },
+      {
+       "text": "been",
+       "at": 2.1
+      },
+      {
+       "text": "Washington's",
+       "at": 2.24
+      },
+      {
+       "text": "problem",
+       "at": 2.76
+      },
+      {
+       "text": "\u2014",
+       "at": 2.76
+      },
+      {
+       "text": "a",
+       "at": 3.58
+      },
+      {
+       "text": "number",
+       "at": 3.72
+      },
+      {
+       "text": "in",
+       "at": 3.98
+      },
+      {
+       "text": "a",
+       "at": 4.16
+      },
+      {
+       "text": "Treasury",
+       "at": 4.26
+      },
+      {
+       "text": "statement.",
+       "at": 4.58
+      },
+      {
+       "text": "Now",
+       "at": 5.72
+      },
+      {
+       "text": "it",
+       "at": 5.92
+      },
+      {
+       "text": "became",
+       "at": 6.06
+      },
+      {
+       "text": "a",
+       "at": 6.34
+      },
+      {
+       "text": "question",
+       "at": 6.52
+      },
+      {
+       "text": "asked",
+       "at": 6.84
+      },
+      {
+       "text": "at",
+       "at": 7.22
+      },
+      {
+       "text": "every",
+       "at": 7.34
+      },
+      {
+       "text": "bank",
+       "at": 7.62
+      },
+      {
+       "text": "counter",
+       "at": 7.86
+      },
+      {
+       "text": "in",
+       "at": 8.16
+      },
+      {
+       "text": "the",
+       "at": 8.32
+      },
+      {
+       "text": "country:",
+       "at": 8.4
+      },
+      {
+       "text": "is",
+       "at": 9.56
+      },
+      {
+       "text": "my",
+       "at": 9.66
+      },
+      {
+       "text": "money",
+       "at": 9.78
+      },
+      {
+       "text": "still",
+       "at": 10.04
+      },
+      {
+       "text": "there?",
+       "at": 10.26
+      }
+     ],
+     "zone": "lower",
+     "out": 11.36
+    },
+    "focal": {
+     "x": 0.82,
+     "y": 0.41
+    }
+   },
+   "asset_id": "photo-teller",
+   "asset": {
+    "file": "photo-teller.jpg"
+   },
+   "credit": "At the Bank Counter \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_45",
+   "start": 330.849,
+   "end": 335.169,
+   "duration_s": 4.32,
+   "narration": {
+    "cue_id": "E14_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In the first days of May 1893, the stock market broke.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.1
+      },
+      {
+       "text": "first",
+       "at": 0.2
+      },
+      {
+       "text": "days",
+       "at": 0.4
+      },
+      {
+       "text": "of",
+       "at": 0.72
+      },
+      {
+       "text": "May",
+       "at": 0.9
+      },
+      {
+       "text": "1893,",
+       "at": 1.24
+      },
+      {
+       "text": "the",
+       "at": 2.72
+      },
+      {
+       "text": "stock",
+       "at": 2.78
+      },
+      {
+       "text": "market",
+       "at": 3.06
+      },
+      {
+       "text": "broke.",
+       "at": 3.4
+      }
+     ],
+     "zone": "center",
+     "out": 4.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-nyse",
+   "asset": {
+    "file": "photo-nyse.jpg"
+   },
+   "credit": "New York Stock Exchange \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_46",
+   "start": 335.169,
+   "end": 342.149,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_id": "E14_063"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On May 5, the National Cordage Company \u2014 the rope trust, a market favorite \u2014 failed and passed into receivership.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "May",
+       "at": 0.12
+      },
+      {
+       "text": "5,",
+       "at": 0.32
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "National",
+       "at": 0.96
+      },
+      {
+       "text": "Cordage",
+       "at": 1.32
+      },
+      {
+       "text": "Company",
+       "at": 1.7
+      },
+      {
+       "text": "\u2014",
+       "at": 1.7
+      },
+      {
+       "text": "the",
+       "at": 2.34
+      },
+      {
+       "text": "rope",
+       "at": 2.44
+      },
+      {
+       "text": "trust,",
+       "at": 2.64
+      },
+      {
+       "text": "a",
+       "at": 3.18
+      },
+      {
+       "text": "market",
+       "at": 3.26
+      },
+      {
+       "text": "favorite",
+       "at": 3.5
+      },
+      {
+       "text": "\u2014",
+       "at": 3.5
+      },
+      {
+       "text": "failed",
+       "at": 4.38
+      },
+      {
+       "text": "and",
+       "at": 4.64
+      },
+      {
+       "text": "passed",
+       "at": 4.92
+      },
+      {
+       "text": "into",
+       "at": 5.22
+      },
+      {
+       "text": "receivership.",
+       "at": 5.52
+      }
+     ],
+     "zone": "center",
+     "out": 6.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-crash",
+   "asset": {
+    "file": "doc-newspaper-crash.jpg"
+   },
+   "credit": "New-York Tribune \u00b7 May 1893"
+  },
+  {
+   "shot_id": "E14_47",
+   "start": 342.149,
+   "end": 348.869,
+   "duration_s": 6.72,
+   "narration": {
+    "cue_ids": [
+     "E14_064",
+     "E14_065"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Credit, which is only trust with a date on it, vanished. Then the banks began to close their doors.",
+     "words": [
+      {
+       "text": "Credit,",
+       "at": 0.0
+      },
+      {
+       "text": "which",
+       "at": 0.24
+      },
+      {
+       "text": "is",
+       "at": 0.76
+      },
+      {
+       "text": "only",
+       "at": 0.88
+      },
+      {
+       "text": "trust",
+       "at": 1.14
+      },
+      {
+       "text": "with",
+       "at": 1.54
+      },
+      {
+       "text": "a",
+       "at": 1.72
+      },
+      {
+       "text": "date",
+       "at": 1.88
+      },
+      {
+       "text": "on",
+       "at": 2.1
+      },
+      {
+       "text": "it,",
+       "at": 2.32
+      },
+      {
+       "text": "vanished.",
+       "at": 2.8
+      },
+      {
+       "text": "Then",
+       "at": 4.02
+      },
+      {
+       "text": "the",
+       "at": 4.28
+      },
+      {
+       "text": "banks",
+       "at": 4.62
+      },
+      {
+       "text": "began",
+       "at": 4.82
+      },
+      {
+       "text": "to",
+       "at": 5.08
+      },
+      {
+       "text": "close",
+       "at": 5.26
+      },
+      {
+       "text": "their",
+       "at": 5.44
+      },
+      {
+       "text": "doors.",
+       "at": 5.6
+      }
+     ],
+     "zone": "center",
+     "out": 6.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-wall-street",
+   "asset": {
+    "file": "photo-wall-street.jpg"
+   },
+   "credit": "Wall Street \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_48",
+   "start": 348.869,
+   "end": 356.829,
+   "duration_s": 7.96,
+   "narration": {
+    "cue_id": "E14_066"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Across the country, depositors queued for their money; banks suspended cash payments; currency went into hoards and mattresses.",
+     "words": [
+      {
+       "text": "Across",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.24
+      },
+      {
+       "text": "country,",
+       "at": 0.42
+      },
+      {
+       "text": "depositors",
+       "at": 0.92
+      },
+      {
+       "text": "queued",
+       "at": 1.38
+      },
+      {
+       "text": "for",
+       "at": 1.68
+      },
+      {
+       "text": "their",
+       "at": 1.9
+      },
+      {
+       "text": "money;",
+       "at": 2.04
+      },
+      {
+       "text": "banks",
+       "at": 2.88
+      },
+      {
+       "text": "suspended",
+       "at": 3.14
+      },
+      {
+       "text": "cash",
+       "at": 3.74
+      },
+      {
+       "text": "payments;",
+       "at": 4.12
+      },
+      {
+       "text": "currency",
+       "at": 4.54
+      },
+      {
+       "text": "went",
+       "at": 5.26
+      },
+      {
+       "text": "into",
+       "at": 5.62
+      },
+      {
+       "text": "hoards",
+       "at": 5.92
+      },
+      {
+       "text": "and",
+       "at": 6.26
+      },
+      {
+       "text": "mattresses.",
+       "at": 6.56
+      }
+     ],
+     "zone": "center",
+     "out": 7.96
+    },
+    "focal": {
+     "x": 0.49,
+     "y": 0.67
+    }
+   },
+   "asset_id": "photo-bank-run",
+   "asset": {
+    "file": "photo-bank-run.jpg"
+   },
+   "credit": "Run on a Bank \u00b7 c. 1890"
+  },
+  {
+   "shot_id": "E14_49",
+   "start": 356.829,
+   "end": 381.372,
+   "duration_s": 24.543,
+   "narration": {
+    "cue_ids": [
+     "E14_067",
+     "E14_068",
+     "E14_069",
+     "E14_070"
+    ]
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "RESUMED",
+       "value": 86,
+       "valueText": "86",
+       "cue": "E14_068",
+       "anchor": "86 of them resumed business",
+       "anchor_onset_s": 15.02,
+       "reveal": [
+        14.97,
+        16.37
+       ]
+      },
+      {
+       "label": "RECEIVERS",
+       "value": 65,
+       "valueText": "65",
+       "cue": "E14_069",
+       "anchor": "65 were insolvent",
+       "anchor_onset_s": 17.283,
+       "reveal": [
+        17.233,
+        18.633
+       ]
+      },
+      {
+       "label": "EXAMINERS",
+       "value": 7,
+       "valueText": "7",
+       "cue": "E14_070",
+       "anchor": "7 were still in examiners' hands",
+       "anchor_onset_s": 21.033,
+       "reveal": [
+        20.983,
+        22.383
+       ]
+      }
+     ],
+     "total": {
+      "label": "BANKS SUSPENDED",
+      "value": 158,
+      "valueText": "158"
+     },
+     "highlight": "RECEIVERS",
+     "reveal": [
+      0.4,
+      19.634
+     ],
+     "out": 24.543
+    },
+    "source": "REPORT OF THE COMPTROLLER OF THE CURRENCY \u00b7 1893",
+    "title": {
+     "text": "THE COMPTROLLER'S COUNT",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 24.543
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-occ-1893-p3",
+   "asset": {
+    "file": "doc-occ-1893-p3.jpg"
+   }
+  },
+  {
+   "shot_id": "E14_50",
+   "start": 381.372,
+   "end": 386.792,
+   "duration_s": 5.42,
+   "narration": {
+    "cue_ids": [
+     "E14_071",
+     "E14_072"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Most tellings of this story will tell you that 500 banks failed. The record does not say that.",
+     "words": [
+      {
+       "text": "Most",
+       "at": 0.0
+      },
+      {
+       "text": "tellings",
+       "at": 0.2
+      },
+      {
+       "text": "of",
+       "at": 0.54
+      },
+      {
+       "text": "this",
+       "at": 0.68
+      },
+      {
+       "text": "story",
+       "at": 0.78
+      },
+      {
+       "text": "will",
+       "at": 1.12
+      },
+      {
+       "text": "tell",
+       "at": 1.28
+      },
+      {
+       "text": "you",
+       "at": 1.48
+      },
+      {
+       "text": "that",
+       "at": 1.62
+      },
+      {
+       "text": "500",
+       "at": 1.78
+      },
+      {
+       "text": "banks",
+       "at": 2.38
+      },
+      {
+       "text": "failed.",
+       "at": 2.8
+      },
+      {
+       "text": "The",
+       "at": 3.84
+      },
+      {
+       "text": "record",
+       "at": 3.94
+      },
+      {
+       "text": "does",
+       "at": 4.14
+      },
+      {
+       "text": "not",
+       "at": 4.32
+      },
+      {
+       "text": "say",
+       "at": 4.48
+      },
+      {
+       "text": "that.",
+       "at": 4.64
+      }
+     ],
+     "zone": "center",
+     "out": 5.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-occ-1893",
+   "asset": {
+    "file": "doc-occ-1893.jpg"
+   },
+   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893"
+  },
+  {
+   "shot_id": "E14_51",
+   "start": 386.792,
+   "end": 396.732,
+   "duration_s": 9.94,
+   "narration": {
+    "cue_id": "E14_073"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It counts 503 banks of every kind that suspended payments between May and August 1893 \u2014 suspensions, not failures, and most of those banks reopened.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "counts",
+       "at": 0.1
+      },
+      {
+       "text": "503",
+       "at": 0.32
+      },
+      {
+       "text": "banks",
+       "at": 1.16
+      },
+      {
+       "text": "of",
+       "at": 1.48
+      },
+      {
+       "text": "every",
+       "at": 1.68
+      },
+      {
+       "text": "kind",
+       "at": 2.0
+      },
+      {
+       "text": "that",
+       "at": 2.32
+      },
+      {
+       "text": "suspended",
+       "at": 2.5
+      },
+      {
+       "text": "payments",
+       "at": 2.94
+      },
+      {
+       "text": "between",
+       "at": 3.38
+      },
+      {
+       "text": "May",
+       "at": 3.74
+      },
+      {
+       "text": "and",
+       "at": 4.06
+      },
+      {
+       "text": "August",
+       "at": 4.26
+      },
+      {
+       "text": "1893",
+       "at": 4.62
+      },
+      {
+       "text": "\u2014",
+       "at": 4.62
+      },
+      {
+       "text": "suspensions,",
+       "at": 6.3
+      },
+      {
+       "text": "not",
+       "at": 6.86
+      },
+      {
+       "text": "failures,",
+       "at": 6.98
+      },
+      {
+       "text": "and",
+       "at": 7.98
+      },
+      {
+       "text": "most",
+       "at": 8.02
+      },
+      {
+       "text": "of",
+       "at": 8.2
+      },
+      {
+       "text": "those",
+       "at": 8.38
+      },
+      {
+       "text": "banks",
+       "at": 8.52
+      },
+      {
+       "text": "reopened.",
+       "at": 8.76
+      }
+     ],
+     "zone": "center",
+     "out": 9.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-occ-1893-p2",
+   "asset": {
+    "file": "doc-occ-1893-p2.jpg"
+   },
+   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893"
+  },
+  {
+   "shot_id": "E14_52",
+   "start": 396.732,
+   "end": 403.092,
+   "duration_s": 6.36,
+   "narration": {
+    "cue_ids": [
+     "E14_074",
+     "E14_075"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The truth is smaller, and in a way worse: the system did not collapse. It froze.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "truth",
+       "at": 0.04
+      },
+      {
+       "text": "is",
+       "at": 0.3
+      },
+      {
+       "text": "smaller,",
+       "at": 0.5
+      },
+      {
+       "text": "and",
+       "at": 0.9
+      },
+      {
+       "text": "in",
+       "at": 1.18
+      },
+      {
+       "text": "a",
+       "at": 1.46
+      },
+      {
+       "text": "way",
+       "at": 1.62
+      },
+      {
+       "text": "worse:",
+       "at": 1.78
+      },
+      {
+       "text": "the",
+       "at": 2.92
+      },
+      {
+       "text": "system",
+       "at": 2.94
+      },
+      {
+       "text": "did",
+       "at": 3.28
+      },
+      {
+       "text": "not",
+       "at": 3.56
+      },
+      {
+       "text": "collapse.",
+       "at": 3.74
+      },
+      {
+       "text": "It",
+       "at": 4.86
+      },
+      {
+       "text": "froze.",
+       "at": 4.96
+      }
+     ],
+     "zone": "center",
+     "out": 6.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-frozen",
+   "asset": {
+    "file": "photo-frozen.jpg"
+   },
+   "credit": "Winter \u00b7 1893\u201394"
+  },
+  {
+   "shot_id": "E14_53",
+   "start": 403.092,
+   "end": 418.872,
+   "duration_s": 15.78,
+   "narration": {
+    "cue_ids": [
+     "E14_076",
+     "E14_077"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And so the banks improvised. On June 17, 1893, New York's clearing house began issuing emergency paper of its own \u2014 loan certificates the banks would accept from one another when nothing else would serve.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "so",
+       "at": 0.14
+      },
+      {
+       "text": "the",
+       "at": 0.34
+      },
+      {
+       "text": "banks",
+       "at": 0.54
+      },
+      {
+       "text": "improvised.",
+       "at": 0.78
+      },
+      {
+       "text": "On",
+       "at": 2.08
+      },
+      {
+       "text": "June",
+       "at": 2.18
+      },
+      {
+       "text": "17,",
+       "at": 2.36
+      },
+      {
+       "text": "1893,",
+       "at": 3.55
+      },
+      {
+       "text": "New",
+       "at": 4.74
+      },
+      {
+       "text": "York's",
+       "at": 4.82
+      },
+      {
+       "text": "clearing",
+       "at": 5.12
+      },
+      {
+       "text": "house",
+       "at": 5.41
+      },
+      {
+       "text": "began",
+       "at": 5.7
+      },
+      {
+       "text": "issuing",
+       "at": 5.94
+      },
+      {
+       "text": "emergency",
+       "at": 6.5
+      },
+      {
+       "text": "paper",
+       "at": 7.1
+      },
+      {
+       "text": "of",
+       "at": 7.42
+      },
+      {
+       "text": "its",
+       "at": 7.6
+      },
+      {
+       "text": "own",
+       "at": 7.72
+      },
+      {
+       "text": "\u2014",
+       "at": 7.72
+      },
+      {
+       "text": "loan",
+       "at": 9.1
+      },
+      {
+       "text": "certificates",
+       "at": 9.26
+      },
+      {
+       "text": "the",
+       "at": 9.8
+      },
+      {
+       "text": "banks",
+       "at": 9.98
+      },
+      {
+       "text": "would",
+       "at": 10.16
+      },
+      {
+       "text": "accept",
+       "at": 10.3
+      },
+      {
+       "text": "from",
+       "at": 10.58
+      },
+      {
+       "text": "one",
+       "at": 10.8
+      },
+      {
+       "text": "another",
+       "at": 10.96
+      },
+      {
+       "text": "when",
+       "at": 11.28
+      },
+      {
+       "text": "nothing",
+       "at": 11.88
+      },
+      {
+       "text": "else",
+       "at": 12.24
+      },
+      {
+       "text": "would",
+       "at": 12.56
+      },
+      {
+       "text": "serve.",
+       "at": 12.72
+      }
+     ],
+     "zone": "center",
+     "out": 15.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-clearinghouse",
+   "asset": {
+    "file": "photo-clearinghouse.jpg"
+   },
+   "credit": "New York Clearing House"
+  },
+  {
+   "shot_id": "E14_54",
+   "start": 418.872,
+   "end": 427.432,
+   "duration_s": 8.56,
+   "narration": {
+    "cue_id": "E14_078"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$41,500,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.05,
+       "value": 0
+      },
+      {
+       "at": 2.14,
+       "value": 41500000
+      }
+     ],
+     "out": 8.56
+    },
+    "label": {
+     "text": "OF CLEARING-HOUSE CERTIFICATES ISSUED",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 8.56
+    },
+    "kicker": "NEW YORK \u00b7 SUMMER 1893",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-banks",
+   "asset": {
+    "file": "doc-newspaper-banks.jpg"
+   },
+   "credit": "New-York Tribune \u00b7 1893"
+  },
+  {
+   "shot_id": "E14_55",
+   "start": 427.432,
+   "end": 435.412,
+   "duration_s": 7.98,
+   "narration": {
+    "cue_ids": [
+     "E14_079",
+     "E14_080"
+    ]
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "map-us-1893",
+   "asset": {
+    "file": "map-us-1893.jpg"
+   },
+   "credit": "Map of the United States \u00b7 c.1893 (Library of Congress)"
+  },
+  {
+   "shot_id": "E14_56",
+   "start": 435.412,
+   "end": 440.812,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_id": "E14_081"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now the ledger: who paid, who profited, and who bore the cost.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.22
+      },
+      {
+       "text": "ledger:",
+       "at": 0.42
+      },
+      {
+       "text": "who",
+       "at": 0.7
+      },
+      {
+       "text": "paid,",
+       "at": 1.34
+      },
+      {
+       "text": "who",
+       "at": 2.24
+      },
+      {
+       "text": "profited,",
+       "at": 2.36
+      },
+      {
+       "text": "and",
+       "at": 3.02
+      },
+      {
+       "text": "who",
+       "at": 3.24
+      },
+      {
+       "text": "bore",
+       "at": 3.4
+      },
+      {
+       "text": "the",
+       "at": 3.56
+      },
+      {
+       "text": "cost.",
+       "at": 3.7
+      }
+     ],
+     "zone": "center",
+     "out": 5.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ledger-book",
+   "asset": {
+    "file": "photo-ledger-book.jpg"
+   },
+   "credit": "A Banker's Ledger \u00b7 1890s"
+  },
+  {
+   "shot_id": "E14_57",
+   "start": 440.812,
+   "end": 451.555,
+   "duration_s": 10.743,
+   "narration": {
+    "cue_ids": [
+     "E14_082",
+     "E14_083"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "THE REPEAL \u00b7 NOVEMBER 1, 1893",
+     "reveal": [
+      7.393,
+      8.193
+     ],
+     "out": 10.743
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6803,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-repeal",
+   "asset": {
+    "file": "doc-repeal.jpg"
+   },
+   "credit": "Repeal Act \u00b7 November 1, 1893"
+  },
+  {
+   "shot_id": "E14_58",
+   "start": 451.555,
+   "end": 456.055,
+   "duration_s": 4.5,
+   "narration": {
+    "cue_ids": [
+     "E14_084",
+     "E14_085"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The depression did not stop. It ran on toward 1897.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "depression",
+       "at": 0.58
+      },
+      {
+       "text": "did",
+       "at": 0.9
+      },
+      {
+       "text": "not",
+       "at": 1.06
+      },
+      {
+       "text": "stop.",
+       "at": 1.24
+      },
+      {
+       "text": "It",
+       "at": 2.08
+      },
+      {
+       "text": "ran",
+       "at": 2.2
+      },
+      {
+       "text": "on",
+       "at": 2.38
+      },
+      {
+       "text": "toward",
+       "at": 2.64
+      },
+      {
+       "text": "1897.",
+       "at": 2.9
+      }
+     ],
+     "zone": "center",
+     "out": 4.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-depression",
+   "asset": {
+    "file": "photo-depression.jpg"
+   },
+   "credit": "The Depression Years \u00b7 1893\u201394"
+  },
+  {
+   "shot_id": "E14_59",
+   "start": 456.055,
+   "end": 465.995,
+   "duration_s": 9.94,
+   "narration": {
+    "cue_id": "E14_086"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Nor had repeal canceled the notes already out: the notes the machine had issued stayed redeemable in coin, and a frightened country went on demanding gold.",
+     "words": [
+      {
+       "text": "Nor",
+       "at": 0.0
+      },
+      {
+       "text": "had",
+       "at": 0.28
+      },
+      {
+       "text": "repeal",
+       "at": 0.44
+      },
+      {
+       "text": "canceled",
+       "at": 0.82
+      },
+      {
+       "text": "the",
+       "at": 1.22
+      },
+      {
+       "text": "notes",
+       "at": 1.38
+      },
+      {
+       "text": "already",
+       "at": 1.58
+      },
+      {
+       "text": "out:",
+       "at": 1.9
+      },
+      {
+       "text": "the",
+       "at": 2.58
+      },
+      {
+       "text": "notes",
+       "at": 3.14
+      },
+      {
+       "text": "the",
+       "at": 3.36
+      },
+      {
+       "text": "machine",
+       "at": 3.52
+      },
+      {
+       "text": "had",
+       "at": 3.82
+      },
+      {
+       "text": "issued",
+       "at": 4.0
+      },
+      {
+       "text": "stayed",
+       "at": 4.36
+      },
+      {
+       "text": "redeemable",
+       "at": 4.86
+      },
+      {
+       "text": "in",
+       "at": 5.58
+      },
+      {
+       "text": "coin,",
+       "at": 5.82
+      },
+      {
+       "text": "and",
+       "at": 6.14
+      },
+      {
+       "text": "a",
+       "at": 6.7
+      },
+      {
+       "text": "frightened",
+       "at": 6.8
+      },
+      {
+       "text": "country",
+       "at": 7.1
+      },
+      {
+       "text": "went",
+       "at": 7.5
+      },
+      {
+       "text": "on",
+       "at": 7.68
+      },
+      {
+       "text": "demanding",
+       "at": 7.8
+      },
+      {
+       "text": "gold.",
+       "at": 8.24
+      }
+     ],
+     "zone": "center",
+     "out": 9.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1890-1000-rev",
+   "asset": {
+    "file": "photo-note-1890-1000-rev.jpg"
+   },
+   "credit": "Treasury Note of 1890 \u00b7 $1,000, reverse (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_60",
+   "start": 465.995,
+   "end": 513.955,
+   "duration_s": 47.96,
+   "narration": {
+    "cue_ids": [
+     "E14_087",
+     "E14_088",
+     "E14_089",
+     "E14_090",
+     "E14_091",
+     "E14_092"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1894-01",
+      "to": "1895-03"
+     },
+     "events": [
+      {
+       "label": "BONDS SOLD \u2014 FEBRUARY",
+       "from": "1894-02",
+       "to": "1894-03"
+      },
+      {
+       "label": "BONDS SOLD \u2014 NOVEMBER",
+       "from": "1894-11",
+       "to": "1894-12"
+      },
+      {
+       "label": "THE CONTRACT",
+       "from": "1895-01",
+       "to": "1895-03"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1894-01",
+       "label": "$74.1M \u00b7 JAN 1894"
+      },
+      {
+       "at": "1894-07",
+       "label": "$64.9M \u00b7 JUL 1894"
+      },
+      {
+       "at": "1894-11",
+       "label": "SECOND ISSUE \u00b7 NOV 1894"
+      },
+      {
+       "at": "1895-02",
+       "label": "$41.3M \u00b7 FEB 1895"
+      }
+     ],
+     "reveal": [
+      0.4,
+      38.368
+     ],
+     "out": 47.96
+    },
+    "source": "TREASURY ANNUAL REPORT \u00b7 1895",
+    "title": {
+     "text": "THE FUND, AFTER THE REPEAL",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 47.96
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-table",
+   "asset": {
+    "file": "doc-ar1895-table.jpg"
+   }
+  },
+  {
+   "shot_id": "E14_61",
+   "start": 513.955,
+   "end": 521.318,
+   "duration_s": 7.363,
+   "narration": {
+    "cue_ids": [
+     "E14_093",
+     "E14_094",
+     "E14_095"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The bond sales had bought months. They had not bought safety. So the Treasury signed the contract this episode opened with.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "bond",
+       "at": 0.02
+      },
+      {
+       "text": "sales",
+       "at": 0.2
+      },
+      {
+       "text": "had",
+       "at": 0.46
+      },
+      {
+       "text": "bought",
+       "at": 0.72
+      },
+      {
+       "text": "months.",
+       "at": 0.9
+      },
+      {
+       "text": "They",
+       "at": 1.92
+      },
+      {
+       "text": "had",
+       "at": 1.96
+      },
+      {
+       "text": "not",
+       "at": 2.14
+      },
+      {
+       "text": "bought",
+       "at": 2.44
+      },
+      {
+       "text": "safety.",
+       "at": 2.82
+      },
+      {
+       "text": "So",
+       "at": 4.063
+      },
+      {
+       "text": "the",
+       "at": 4.163
+      },
+      {
+       "text": "Treasury",
+       "at": 4.303
+      },
+      {
+       "text": "signed",
+       "at": 4.583
+      },
+      {
+       "text": "the",
+       "at": 4.963
+      },
+      {
+       "text": "contract",
+       "at": 5.103
+      },
+      {
+       "text": "this",
+       "at": 5.603
+      },
+      {
+       "text": "episode",
+       "at": 5.823
+      },
+      {
+       "text": "opened",
+       "at": 6.223
+      },
+      {
+       "text": "with.",
+       "at": 6.583
+      }
+     ],
+     "zone": "right",
+     "out": 7.363
+    },
+    "focal": {
+     "x": 0.48,
+     "y": 0.42
+    },
+    "camera": {
+     "scaleFrom": 1.04,
+     "scaleTo": 1.2,
+     "txFrom": -10.0,
+     "txTo": -8.0
+    }
+   },
+   "asset_id": "photo-morgan",
+   "asset": {
+    "file": "photo-morgan.jpg"
+   },
+   "credit": "J. P. Morgan \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_62",
+   "start": 521.318,
+   "end": 537.698,
+   "duration_s": 16.38,
+   "narration": {
+    "cue_id": "E14_096"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The syndicate \u2014 Morgan's house in New York, Belmont, and their European partners \u2014 delivered gold coin and bullion to the value of $65,116,244.62; the last deposit landed on June 24, 1895.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "syndicate",
+       "at": 0.16
+      },
+      {
+       "text": "\u2014",
+       "at": 0.16
+      },
+      {
+       "text": "Morgan's",
+       "at": 0.88
+      },
+      {
+       "text": "house",
+       "at": 1.26
+      },
+      {
+       "text": "in",
+       "at": 1.4
+      },
+      {
+       "text": "New",
+       "at": 1.52
+      },
+      {
+       "text": "York,",
+       "at": 1.66
+      },
+      {
+       "text": "Belmont,",
+       "at": 2.28
+      },
+      {
+       "text": "and",
+       "at": 2.48
+      },
+      {
+       "text": "their",
+       "at": 2.92
+      },
+      {
+       "text": "European",
+       "at": 3.04
+      },
+      {
+       "text": "partners",
+       "at": 3.54
+      },
+      {
+       "text": "\u2014",
+       "at": 3.54
+      },
+      {
+       "text": "delivered",
+       "at": 4.06
+      },
+      {
+       "text": "gold",
+       "at": 4.68
+      },
+      {
+       "text": "coin",
+       "at": 4.96
+      },
+      {
+       "text": "and",
+       "at": 5.3
+      },
+      {
+       "text": "bullion",
+       "at": 5.58
+      },
+      {
+       "text": "to",
+       "at": 5.86
+      },
+      {
+       "text": "the",
+       "at": 6.0
+      },
+      {
+       "text": "value",
+       "at": 6.08
+      },
+      {
+       "text": "of",
+       "at": 6.42
+      },
+      {
+       "text": "$65,116,244.62;",
+       "at": 9.15
+      },
+      {
+       "text": "the",
+       "at": 11.88
+      },
+      {
+       "text": "last",
+       "at": 12.48
+      },
+      {
+       "text": "deposit",
+       "at": 12.78
+      },
+      {
+       "text": "landed",
+       "at": 13.12
+      },
+      {
+       "text": "on",
+       "at": 13.46
+      },
+      {
+       "text": "June",
+       "at": 13.68
+      },
+      {
+       "text": "24,",
+       "at": 13.9
+      },
+      {
+       "text": "1895.",
+       "at": 15.14
+      }
+     ],
+     "zone": "center",
+     "out": 16.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-syndicate",
+   "asset": {
+    "file": "doc-ar1895-syndicate.jpg"
+   },
+   "credit": "U.S. Treasury Annual Report 1895"
+  },
+  {
+   "shot_id": "E14_63",
+   "start": 537.698,
+   "end": 542.998,
+   "duration_s": 5.3,
+   "narration": {
+    "cue_id": "E14_097"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Treasury paid with $62,315,400 of 4 percent bonds.",
+     "groups": [
+      {
+       "text": "The Treasury paid with $62,315,400 of 4 percent bonds.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-f21",
+   "asset": {
+    "file": "doc-book-f21.jpg"
+   },
+   "credit": "The Syndicate's Own Book \u00b7 Folio 21"
+  },
+  {
+   "shot_id": "E14_64",
+   "start": 542.998,
+   "end": 557.218,
+   "duration_s": 14.22,
+   "narration": {
+    "cue_ids": [
+     "E14_098",
+     "E14_099"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who profited? The syndicate's own books record it for the American account: a profit of $1,534,516.72, plus interest, divided on September 20, 1895.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "profited?",
+       "at": 0.84
+      },
+      {
+       "text": "The",
+       "at": 2.08
+      },
+      {
+       "text": "syndicate's",
+       "at": 2.3
+      },
+      {
+       "text": "own",
+       "at": 2.62
+      },
+      {
+       "text": "books",
+       "at": 2.78
+      },
+      {
+       "text": "record",
+       "at": 2.98
+      },
+      {
+       "text": "it",
+       "at": 3.42
+      },
+      {
+       "text": "for",
+       "at": 3.58
+      },
+      {
+       "text": "the",
+       "at": 3.7
+      },
+      {
+       "text": "American",
+       "at": 3.82
+      },
+      {
+       "text": "account:",
+       "at": 4.2
+      },
+      {
+       "text": "a",
+       "at": 4.42
+      },
+      {
+       "text": "profit",
+       "at": 4.98
+      },
+      {
+       "text": "of",
+       "at": 5.3
+      },
+      {
+       "text": "$1,534,516.72,",
+       "at": 7.27
+      },
+      {
+       "text": "plus",
+       "at": 9.2
+      },
+      {
+       "text": "interest,",
+       "at": 10.24
+      },
+      {
+       "text": "divided",
+       "at": 11.14
+      },
+      {
+       "text": "on",
+       "at": 11.42
+      },
+      {
+       "text": "September",
+       "at": 11.62
+      },
+      {
+       "text": "20,",
+       "at": 12.0
+      },
+      {
+       "text": "1895.",
+       "at": 13.11
+      }
+     ],
+     "zone": "center",
+     "out": 14.22
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-book-088",
+   "asset": {
+    "file": "doc-book-088.jpg"
+   },
+   "credit": "The Syndicate's Own Book \u00b7 Folio 24"
+  },
+  {
+   "shot_id": "E14_65",
+   "start": 557.218,
+   "end": 562.378,
+   "duration_s": 5.16,
+   "narration": {
+    "cue_ids": [
+     "E14_100",
+     "E14_101"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What the European account earned, the books do not state. That figure is unknown.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.16
+      },
+      {
+       "text": "European",
+       "at": 0.26
+      },
+      {
+       "text": "account",
+       "at": 0.72
+      },
+      {
+       "text": "earned,",
+       "at": 0.98
+      },
+      {
+       "text": "the",
+       "at": 1.7
+      },
+      {
+       "text": "books",
+       "at": 1.78
+      },
+      {
+       "text": "do",
+       "at": 1.92
+      },
+      {
+       "text": "not",
+       "at": 2.1
+      },
+      {
+       "text": "state.",
+       "at": 2.3
+      },
+      {
+       "text": "That",
+       "at": 3.12
+      },
+      {
+       "text": "figure",
+       "at": 3.22
+      },
+      {
+       "text": "is",
+       "at": 3.5
+      },
+      {
+       "text": "unknown.",
+       "at": 3.84
+      }
+     ],
+     "zone": "center",
+     "out": 5.16
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-steamer",
+   "asset": {
+    "file": "photo-steamer.jpg"
+   },
+   "credit": "An Atlantic Steamer \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_66",
+   "start": 562.378,
+   "end": 567.598,
+   "duration_s": 5.22,
+   "narration": {
+    "cue_ids": [
+     "E14_102",
+     "E14_103",
+     "E14_104"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who bore the cost? The depositors who queued. The borrowers who were called.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "bore",
+       "at": 0.08
+      },
+      {
+       "text": "the",
+       "at": 0.26
+      },
+      {
+       "text": "cost?",
+       "at": 0.38
+      },
+      {
+       "text": "The",
+       "at": 1.3
+      },
+      {
+       "text": "depositors",
+       "at": 1.74
+      },
+      {
+       "text": "who",
+       "at": 2.26
+      },
+      {
+       "text": "queued.",
+       "at": 2.42
+      },
+      {
+       "text": "The",
+       "at": 3.56
+      },
+      {
+       "text": "borrowers",
+       "at": 3.68
+      },
+      {
+       "text": "who",
+       "at": 4.18
+      },
+      {
+       "text": "were",
+       "at": 4.34
+      },
+      {
+       "text": "called.",
+       "at": 4.48
+      }
+     ],
+     "zone": "lower",
+     "out": 5.22
+    },
+    "focal": {
+     "x": 0.86,
+     "y": 0.57
+    }
+   },
+   "asset_id": "photo-unemployed",
+   "asset": {
+    "file": "photo-unemployed.jpg"
+   },
+   "credit": "Out of Work \u00b7 1894"
+  },
+  {
+   "shot_id": "E14_67",
+   "start": 567.598,
+   "end": 582.498,
+   "duration_s": 14.9,
+   "narration": {
+    "cue_id": "E14_105"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The workers of a four-year depression in a country that kept no official count of its unemployed \u2014 Lebergott's later estimate, an estimate and not a count, puts 1894 at 18.4 in every 100 workers out of work.",
+     "groups": [
+      {
+       "text": "The workers of a four-year depression in a country that kept no official count of its unemployed \u2014 Lebergott's later estimate, an estimate and not a count, puts 1894 at 18.4 in every 100 workers out of work.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 14.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-main-street-bank",
+   "asset": {
+    "file": "photo-main-street-bank.jpg"
+   },
+   "credit": "An American Main Street \u00b7 c.1893"
+  },
+  {
+   "shot_id": "E14_68",
+   "start": 582.498,
+   "end": 593.741,
+   "duration_s": 11.243,
+   "narration": {
+    "cue_ids": [
+     "E14_106",
+     "E14_107",
+     "E14_108"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And who walked away clean? The syndicate. It promised gold, it delivered gold, it was paid in full \u2014 and its American account closed with a booked profit.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "who",
+       "at": 0.8
+      },
+      {
+       "text": "walked",
+       "at": 0.98
+      },
+      {
+       "text": "away",
+       "at": 1.28
+      },
+      {
+       "text": "clean?",
+       "at": 1.46
+      },
+      {
+       "text": "The",
+       "at": 2.52
+      },
+      {
+       "text": "syndicate.",
+       "at": 2.6
+      },
+      {
+       "text": "It",
+       "at": 3.74
+      },
+      {
+       "text": "promised",
+       "at": 3.78
+      },
+      {
+       "text": "gold,",
+       "at": 4.2
+      },
+      {
+       "text": "it",
+       "at": 5.0
+      },
+      {
+       "text": "delivered",
+       "at": 5.08
+      },
+      {
+       "text": "gold,",
+       "at": 5.38
+      },
+      {
+       "text": "it",
+       "at": 6.1
+      },
+      {
+       "text": "was",
+       "at": 6.2
+      },
+      {
+       "text": "paid",
+       "at": 6.34
+      },
+      {
+       "text": "in",
+       "at": 6.56
+      },
+      {
+       "text": "full",
+       "at": 6.68
+      },
+      {
+       "text": "\u2014",
+       "at": 6.68
+      },
+      {
+       "text": "and",
+       "at": 7.703
+      },
+      {
+       "text": "its",
+       "at": 7.823
+      },
+      {
+       "text": "American",
+       "at": 7.943
+      },
+      {
+       "text": "account",
+       "at": 8.283
+      },
+      {
+       "text": "closed",
+       "at": 8.643
+      },
+      {
+       "text": "with",
+       "at": 9.023
+      },
+      {
+       "text": "a",
+       "at": 9.343
+      },
+      {
+       "text": "booked",
+       "at": 9.463
+      },
+      {
+       "text": "profit.",
+       "at": 9.723
+      }
+     ],
+     "zone": "lower",
+     "out": 11.243
+    },
+    "focal": {
+     "x": 0.45,
+     "y": 0.22
+    }
+   },
+   "asset_id": "photo-morgan-2",
+   "asset": {
+    "file": "photo-morgan-2.jpg"
+   },
+   "credit": "J. P. Morgan \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_69",
+   "start": 593.741,
+   "end": 595.481,
+   "duration_s": 1.74,
+   "narration": {
+    "cue_id": "E14_109"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The deliveries were completed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "deliveries",
+       "at": 0.1
+      },
+      {
+       "text": "were",
+       "at": 0.44
+      },
+      {
+       "text": "completed.",
+       "at": 0.66
+      }
+     ],
+     "zone": "center",
+     "out": 1.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1895-text3",
+   "asset": {
+    "file": "doc-ar1895-text3.jpg"
+   },
+   "credit": "Treasury Report \u00b7 1895"
+  },
+  {
+   "shot_id": "E14_70",
+   "start": 595.481,
+   "end": 605.061,
+   "duration_s": 9.58,
+   "narration": {
+    "cue_id": "E14_110"
+   },
+   "template": "NumberCard",
+   "props": {
+    "value": {
+     "text": "$107,571,230",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 9.58
+    },
+    "label": {
+     "text": "THE GOLD RESERVE \u00b7 JULY 8, 1895",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 9.58
+    },
+    "kicker": "ABOVE THE OLD LINE AGAIN",
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-delivery",
+   "asset": {
+    "file": "photo-gold-delivery.jpg"
+   },
+   "credit": "Gold Delivered \u00b7 U.S. Treasury"
+  },
+  {
+   "shot_id": "E14_71",
+   "start": 605.061,
+   "end": 614.081,
+   "duration_s": 9.02,
+   "narration": {
+    "cue_ids": [
+     "E14_111",
+     "E14_112"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The fund had recovered. The argument had not: the silver question outlived the crisis, and the depression outlasted the repeal.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "fund",
+       "at": 0.18
+      },
+      {
+       "text": "had",
+       "at": 0.52
+      },
+      {
+       "text": "recovered.",
+       "at": 0.84
+      },
+      {
+       "text": "The",
+       "at": 2.08
+      },
+      {
+       "text": "argument",
+       "at": 2.22
+      },
+      {
+       "text": "had",
+       "at": 2.72
+      },
+      {
+       "text": "not:",
+       "at": 3.12
+      },
+      {
+       "text": "the",
+       "at": 4.26
+      },
+      {
+       "text": "silver",
+       "at": 4.44
+      },
+      {
+       "text": "question",
+       "at": 4.64
+      },
+      {
+       "text": "outlived",
+       "at": 5.04
+      },
+      {
+       "text": "the",
+       "at": 5.4
+      },
+      {
+       "text": "crisis,",
+       "at": 5.54
+      },
+      {
+       "text": "and",
+       "at": 6.36
+      },
+      {
+       "text": "the",
+       "at": 6.4
+      },
+      {
+       "text": "depression",
+       "at": 6.58
+      },
+      {
+       "text": "outlasted",
+       "at": 6.96
+      },
+      {
+       "text": "the",
+       "at": 7.72
+      },
+      {
+       "text": "repeal.",
+       "at": 7.88
+      }
+     ],
+     "zone": "lower",
+     "out": 9.02
+    },
+    "focal": {
+     "x": 0.41,
+     "y": 0.26
+    }
+   },
+   "asset_id": "photo-bryan",
+   "asset": {
+    "file": "photo-bryan.jpg"
+   },
+   "credit": "William Jennings Bryan \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E14_72",
+   "start": 614.081,
+   "end": 618.461,
+   "duration_s": 4.38,
+   "narration": {
+    "cue_id": "E14_113"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Repeal had left the machine's notes in circulation, redeemable in coin.",
+     "words": [
+      {
+       "text": "Repeal",
+       "at": 0.0
+      },
+      {
+       "text": "had",
+       "at": 0.26
+      },
+      {
+       "text": "left",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 0.66
+      },
+      {
+       "text": "machine's",
+       "at": 0.84
+      },
+      {
+       "text": "notes",
+       "at": 1.2
+      },
+      {
+       "text": "in",
+       "at": 1.4
+      },
+      {
+       "text": "circulation,",
+       "at": 1.54
+      },
+      {
+       "text": "redeemable",
+       "at": 2.6
+      },
+      {
+       "text": "in",
+       "at": 3.02
+      },
+      {
+       "text": "coin.",
+       "at": 3.18
+      }
+     ],
+     "zone": "center",
+     "out": 4.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1890-5",
+   "asset": {
+    "file": "photo-note-1890-5.jpg"
+   },
+   "credit": "Treasury Note of 1890 \u00b7 $5 (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_73",
+   "start": 618.461,
+   "end": 630.101,
+   "duration_s": 11.64,
+   "narration": {
+    "cue_ids": [
+     "E14_114",
+     "E14_115"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE GOLD STANDARD ACT \u00b7 1900",
+     "reveal": [
+      8.29,
+      9.09
+     ],
+     "out": 11.64
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6743,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-gold-standard-act",
+   "asset": {
+    "file": "doc-gold-standard-act.jpg"
+   },
+   "credit": "Gold Standard Act \u00b7 31 Stat. 45"
+  },
+  {
+   "shot_id": "E14_74",
+   "start": 630.101,
+   "end": 634.721,
+   "duration_s": 4.62,
+   "narration": {
+    "cue_ids": [
+     "E14_116",
+     "E14_117"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But begin where the paper begins. A reserve is a promise with a number on it.",
+     "groups": [
+      {
+       "text": "But begin where the paper begins.",
+       "at": 0.0
+      },
+      {
+       "text": "A reserve is a promise with a number on it.",
+       "at": 2.32
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.62
+    },
+    "focal": {
+     "x": 0.2,
+     "y": 0.42
+    }
+   },
+   "asset_id": "photo-greenback-2",
+   "asset": {
+    "file": "photo-greenback-2.jpg"
+   },
+   "credit": "United States Note (National Numismatic Collection)"
+  },
+  {
+   "shot_id": "E14_75",
+   "start": 634.721,
+   "end": 645.05,
+   "duration_s": 10.329,
+   "narration": {
+    "cue_id": "E14_118"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "A PROMISE WITH A NUMBER ON IT",
+     "reveal": [
+      0.35,
+      1.0499999999999998
+     ],
+     "out": 10.329,
+     "subline": "THE PANIC OF 1893",
+     "anchor": "top"
+    },
+    "focal": {
+     "x": 0.62,
+     "y": 0.47
+    }
+   },
+   "asset_id": "photo-cash-room",
+   "asset": {
+    "file": "photo-cash-room.jpg"
+   },
+   "credit": "U.S. Treasury Cash Room"
+  },
+  {
+   "shot_id": "E14_76",
+   "start": 645.05,
+   "end": 651.55,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PANIC OF 1907",
+     "subline": "No central bank. One man.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

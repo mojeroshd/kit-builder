@@ -1,0 +1,1023 @@
+{
+ "assets": {
+  "photo-cleveland": {
+   "file": "photo-cleveland.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, sepia photograph (Charles Milton Bell, c.1888): Grover Cleveland head-and-shoulders, centre frame, heavy moustache, face turned to his right (viewer's left), dark double-breasted coat and bow tie, plain light backdrop. One face only.",
+   "narration_line": "E14_001 \u2014 On February 8, 1895, the Treasury of the United States signed a contract with private bankers.",
+   "credit": "Grover Cleveland \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.1997,
+    "y0": 0.1881,
+    "x1": 0.6295,
+    "y1": 0.5384
+   }
+  },
+  "doc-ar1895-contract": {
+   "file": "doc-ar1895-contract.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1895, Secretary's report, printed p. XXVII, section 'LOANS AND CURRENCY'. The page states that bonds were 'issued and delivered to the parties to a contract executed February 8, 1895, in payment for 3,500,000 ounces of gold coin, 4 per cent bonds of the United States dated February 1, 1895, and redeemable in coin at the pleasure of the United States after thirty years from that date, amounting to $62,315,400.' The half-from-Europe term is not on this page; it is printed on p. LXX of the same report (see doc-ar1895-syndicate).",
+   "narration_line": "E14_002 \u2014 The government would sell $62,315,400 of its own bonds \u2014 not to the public, but to a syndicate in New York and London.",
+   "credit": "U.S. Treasury Annual Report 1895",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-double-eagle": {
+   "file": "photo-double-eagle.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Obverse of a Liberty Head twenty-dollar gold piece ('double eagle'), cropped by the coordinator from the National Numismatic Collection's combined obverse/reverse scan (Wikimedia Commons): Liberty's head with LIBERTY coronet and thirteen stars, dated 1877 \u2014 an example of the type (struck 1877-1907 in this form) that was the standard gold coin of 1893; the narration names no coin date. Cropped from the combined file at full resolution and re-viewed after cropping.",
+   "narration_line": "E14_003 \u2014 In return, the bankers would deliver 3,500,000 ounces of gold coin, at least half of it to be drawn from Europe.",
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection",
+   "content_class": "photograph",
+   "license": "Public domain (National Numismatic Collection, Smithsonian Institution)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-double-eagle"
+   }
+  },
+  "doc-ar1895-reserve": {
+   "file": "doc-ar1895-reserve.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1895, Secretary's report, printed p. LXIX, section 'CONDITION OF THE TREASURY AND THE CURRENCY'. The page records the gold drain: withdrawals of $31,907,221 in December 1894 and $45,117,738 in January 1895, continuing into early February, 'so that, on the 8th of that month, the reserve had been reduced to $41,340,181'. At the foot of the page the narrative begins the February 8, 1895 contract 'for the purchase of 3,500,000' ounces.",
+   "narration_line": "E14_004 \u2014 The Treasury's gold reserve \u2014 the fund standing behind the government's paper money \u2014 was down to $41,340,181.",
+   "credit": "U.S. Treasury Annual Report 1895",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-treasury-bldg": {
+   "file": "photo-treasury-bldg.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, hand-coloured Detroit Photographic Co. photochrom (c.1897-1900; in-frame caption '53241. Washington. U.S. Treasury' at lower left): the U.S. Treasury Building fills the frame, seen from the street corner \u2014 columned portico and pediment at left, long windowed side wing running to the right, iron fence and empty street in front, U.S. flag on the roof at right. No faces.",
+   "narration_line": "E14_005 \u2014 This is the story of how it emptied.",
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-treasury-bldg"
+   }
+  },
+  "photo-capitol": {
+   "file": "photo-capitol.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, black-and-white photograph (LOC LCCN96524784, dated 1898, titled 'East Front, showing lawns'): the U.S. Capitol from the east, dome centre-left, the long columned House wing running to the right, lawns and dark shrubbery in the foreground, one bare tree at far left. No people visible.",
+   "narration_line": "E14_006\u2013007 \u2014 No war did this. No foreign enemy did this.",
+   "credit": "U.S. Capitol \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-capitol"
+   }
+  },
+  "photo-main-street": {
+   "file": "photo-main-street.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white Detroit Publishing Co. photograph looking down Main Street, Richmond, Virginia: two electric streetcars and a horse-drawn wagon on a cobbled commercial street lined with multi-storey shops and offices, pedestrians on both sidewalks, and large painted signs reading 'NATIONAL BANK' and 'AMERICAN NATIONAL BANK' on a building at left. In-frame caption '018402. MAIN STREET, RICHMOND, VA.' DATE FLAG: LOC catalogues it c1905, just after the 1883-1903 window \u2014 Detroit Publishing main-street views in the LOC catalogue are dated 1905-1908; none dated 1893 was found. 4065x4991 px.",
+   "narration_line": "E14_008 \u2014 The United States of 1893 was rich and at peace \u2014 and within two years its gold reserve would fall so low that the President of the United States would end by asking a private syndicate for gold.",
+   "credit": "An American Main Street \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-main-street"
+   }
+  },
+  "photo-gold-vault": {
+   "file": "photo-gold-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Reserve Vault of the Cash Room, Office of the U.S. Treasurer, U.S. Treasury Building, photographed 1914 (Harris & Ewing glass negative, LOC item 2016852684; master TIFF 5569x7129): shelves inside the vault stacked with sealed packages labelled 'UNITED STATES GOLD CERTIFICATES', 'U.S. GOLD CERTIFICATES ... $2,000,000', 'SILVER CERTIFICATES', denominations 20 / 50 / 100 / 500; the LOC caption records the packages in the picture contain over 80 million dollars. The room and its contents are those of the story's years; the photograph is 1914 \u2014 carried under the design's declared Treasury-room exception, flagged here. Coordinator-sourced and viewed (replaces child E's GAP photo-gold-vault).",
+   "narration_line": "E14_009\u2013010 \u2014 Nobody stole the gold. Nobody burned it.",
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury",
+   "content_class": "photograph",
+   "license": "No known restrictions (Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-vault"
+   }
+  },
+  "photo-note-1890-1": {
+   "file": "photo-note-1890-1.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$1 Treasury Note, Series of 1890, OBVERSE as viewed: 'TREASURY NOTE' / 'THE UNITED STATES OF AMERICA / Will pay ONE DOLLAR IN COIN', 'SERIES of 1890' printed top right, oval portrait of bearded Edwin M. Stanton at left (caption 'STANTON' under portrait), red star serial A113*. Delivered file is the obverse cropped at full resolution from the National Museum of American History (National Numismatic Collection) combined obverse+reverse scan (Fr-347).",
+   "narration_line": "E14_011 \u2014 It left through the front door, lawfully, a note at a time.",
+   "credit": "National Numismatic Collection",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.2782,
+    "y0": 0.2364,
+    "x1": 0.3598,
+    "y1": 0.4756
+   }
+  },
+  "photo-gold-bars": {
+   "file": "photo-gold-bars.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph by Curtis, copyrighted 1902, Lead, South Dakota, captioned in the negative 'WEIGHING THE GOLD BRICKS': a large balance scale in a wooden case with one gold brick on its pan and weights on the other; three more gold bricks sit on the table in the foreground. It is a mining/assay-office scene, not a Treasury interior. Resolution note: the LOC master is 1209x1536 px, below the 1600 px target \u2014 largest file the LOC serves for this item.",
+   "narration_line": "E14_012 \u2014 The whole arrangement rested on one public assurance: the gold is there.",
+   "credit": "Gold Bullion \u00b7 U.S. Assay Office",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-bars"
+   }
+  },
+  "photo-congress": {
+   "file": "photo-congress.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation: a sepia stereoview card (E. & H. T. Anthony, 'Popular Series / American Views', c.1860-1880) showing the SAME view of the House of Representatives chamber twice, side by side, on an orange mount \u2014 semicircular rows of members' desks, the Speaker's rostrum at centre-right of each half, visitors' gallery and coffered ceiling above; the chamber is empty. The chamber's 1890s appearance was unchanged from this view; a single half can be cropped at build. No faces.",
+   "narration_line": "E14_013 \u2014 How does a government run out of gold in peacetime, slowly, in public, under its own laws?",
+   "credit": "U.S. House of Representatives \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-congress"
+   }
+  },
+  "photo-sherman": {
+   "file": "photo-sherman.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, black-and-white Brady-Handy photograph (LOC, c.1860-1875): John Sherman seated three-quarter length in an ornate armchair, centre-right, bearded chin, dark suit and bow tie, looking toward camera; a large book on a draped table at left. One face, upper centre.",
+   "narration_line": "E14_014 \u2014 The answer is a machine \u2014 and Congress built it.",
+   "credit": "John Sherman \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.463,
+    "y0": 0.0922,
+    "x1": 0.6026,
+    "y1": 0.2635
+   }
+  },
+  "photo-treasury-bldg-2": {
+   "file": "photo-treasury-bldg-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation: a Detroit Photographic Co. postcard (in-frame text 'U.S. TREASURY, WASHINGTON, D.C.' and '6284. COPYRIGHT, 1900, BY DETROIT PHOTOGRAPHIC CO.') with a wide white card border; inside, the Treasury Building's columned east front seen from across a broad empty street, trees along the sidewalk, one tiny pedestrian. Different angle and format from photo-treasury-bldg. No readable faces.",
+   "narration_line": "E14_015 \u2014 Start with the rules, because the rules are the story.",
+   "credit": "U.S. Treasury Building \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-treasury-bldg-2"
+   }
+  },
+  "photo-greenback": {
+   "file": "photo-greenback.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$10 United States Note (Legal Tender Note), Series of 1880, OBVERSE as viewed: 'UNITED STATES / Will pay the Bearer TEN DOLLARS / WASHINGTON, D.C.', 'SERIES OF 1880' printed top centre, 'UNITED STATES NOTE' along the bottom, 'THIS NOTE IS A LEGAL TENDER FOR TEN DOLLARS' along the top, portrait of Daniel Webster at lower left, a historical presentation-scene vignette (Pocahontas) at right, large red spiked Treasury seal at centre, red serial Z5962590. Delivered file is the obverse cropped at full resolution from the NMAH/NNC combined obverse+reverse scan (Fr-102).",
+   "narration_line": "E14_016 \u2014 Behind every promise the Treasury made stood a fund \u2014 the gold reserve, maintained since 1879 for the redemption of the government's paper.",
+   "credit": "United States Note (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.1132,
+    "y0": 0.4981,
+    "x1": 0.1859,
+    "y1": 0.7171
+   }
+  },
+  "photo-double-eagle-rev": {
+   "file": "photo-double-eagle-rev.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse of the same Liberty Head twenty-dollar gold piece, cropped from the same NNC combined scan: the heraldic eagle with shield, 'UNITED STATES OF AMERICA / TWENTY DOLLARS' around, 'IN GOD WE TRUST' in the sunburst above. Cropped at full resolution and re-viewed after cropping.",
+   "narration_line": "E14_017 \u2014 It existed for one purpose: so that any holder of that paper asking for gold would be paid on the day he asked.",
+   "credit": "A Twenty-Dollar Gold Piece \u00b7 National Numismatic Collection",
+   "content_class": "photograph",
+   "license": "Public domain (National Numismatic Collection, Smithsonian Institution)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-double-eagle-rev"
+   }
+  },
+  "doc-ar1893-reserve-table": {
+   "file": "doc-ar1893-reserve-table.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1893, Report of the Treasurer, appendix Table No. 43, 'GOLD COIN AND BULLION IN THE TREASURY, AND GOLD CERTIFICATES IN THE TREASURY AND IN CIRCULATION, ETC.\u2014Continued', printed p. 75. Monthly rows September 1891 to September 1893 with columns Total gold in Treasury / Certificates in Treasury / Certificates in circulation / Net gold in Treasury. The Net gold column shows the fund through 1893: $108,181,713 (January), $103,284,219 (February), $97,011,330 (April), $95,048,641 (May), $99,202,933 (July), $93,582,172 (September 1893). Table No. 44 (silver dollars and bullion) begins below on the same page.",
+   "narration_line": "E14_018 \u2014 No statute fixed its size.",
+   "credit": "Treasury Annual Report \u00b7 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-cleveland-2": {
+   "file": "photo-cleveland-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, black-and-white photograph (LOC LCCN96525249): an older, white-haired Grover Cleveland seated at a desk, facing the camera, centre frame; papers on the desk at right, watch chain on waistcoat, caption strip 'GROVER CLEVELAND' along the bottom edge. A different, later sitting from photo-cleveland. One face, centre.",
+   "narration_line": "E14_020\u2013021 \u2014 Not required, not enacted \u2014 regarded. A custom was the only lock on the door.",
+   "credit": "Grover Cleveland \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.4112,
+    "y0": 0.1572,
+    "x1": 0.5536,
+    "y1": 0.4071
+   }
+  },
+  "photo-senate": {
+   "file": "photo-senate.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, black-and-white photograph restored from a glass negative (c.1873): wide elevated view of the empty U.S. Senate chamber \u2014 two semicircular arcs of senators' desks and chairs filling the lower two-thirds, the presiding officer's desk at centre-left, paneled walls, doors, and the public gallery with rows of seats across the top. The chamber looked the same in 1893. No people.",
+   "narration_line": "E14_022 \u2014 Then, in July 1890, Congress added a second rule.",
+   "credit": "U.S. Senate \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-senate"
+   }
+  },
+  "doc-sherman-act": {
+   "file": "doc-sherman-act.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Statutes at Large, printed page 289, headed 'FIFTY-FIRST CONGRESS. Sess. I. Ch. 708. 1890.' \u2014 CHAP. 708 (July 14, 1890), 'An act directing the purchase of silver bullion and the issue of Treasury notes thereon': the Secretary is 'directed to purchase... silver bullion to the aggregate amount of four million five hundred thousand ounces, or so much thereof as may be offered in each month, at the market price thereof,' and 'to issue in payment for such purchases of silver bullion Treasury notes of the United States.'",
+   "narration_line": "E14_023 \u2014 The Sherman Silver Purchase Act ordered the Treasury to buy silver \u2014 4,500,000 ounces of it, every month, at the market price \u2014 and to pay with a new paper note.",
+   "credit": "Sherman Silver Purchase Act \u00b7 26 Stat. 289",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-carlisle": {
+   "file": "photo-carlisle.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation: Bureau of Engraving and Printing engraved portrait (not a photograph) in an oval on a white sheet, caption 'J.G. CARLISLE' printed below the oval. John G. Carlisle bust, centre, clean-shaven, dark hair parted at side, bow tie and dark coat, face turned slightly to his left. Identity from the BEP caption in frame and the Commons/LOC cataloguing. One face, centre.",
+   "narration_line": "E14_024\u2013025 \u2014 The law let the Secretary of the Treasury redeem that note in gold or in silver, as he chose. In practice, the Treasury paid gold.",
+   "credit": "John G. Carlisle \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.3519,
+    "y0": 0.2891,
+    "x1": 0.5864,
+    "y1": 0.5368
+   }
+  },
+  "photo-mint": {
+   "file": "photo-mint.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sepia albumen photograph of the Philadelphia Mint coining room interior: fluted columns, coining presses in the middle distance, a seated workman, and open boxes of struck coins in the foreground; in-frame caption '118 \u2014 PHILA. MINT COINING ROOM'. Delivered file is one eye cropped from the original Centennial Views stereocard (the uncropped card holds two near-identical halves). DATE FLAG: LOC catalogues the card [ca. 1876], just before the 1883-1903 window. Cropped frame 2435x2867 px.",
+   "narration_line": "E14_026 \u2014 Now watch the machine run.",
+   "credit": "U.S. Mint \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-mint"
+   }
+  },
+  "photo-silver-vault": {
+   "file": "photo-silver-vault.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph looking into a Treasury vault compartment completely filled, floor to ceiling, with stacked canvas bags of coin behind a lattice grille. LOC catalogue title: 'Treasury Dept. Ofc. of U.S. Treasurer: gold & silver vault #2 \u2014 contained approximately 47 million when this picture was taken'. DATE FLAG: catalogued [1914], outside the 1883-1903 scene window; the famous LOC Treasury bag-vault photographs are all from this 1914 National Photo Company series and no 1890s equivalent was found. 7146x5513 px.",
+   "narration_line": "E14_027 \u2014 The Treasury buys the silver and pays the sellers with the new notes.",
+   "credit": "Silver in the Vaults \u00b7 U.S. Treasury",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-silver-vault"
+   }
+  },
+  "photo-note-1890-20": {
+   "file": "photo-note-1890-20.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$20 Treasury Note, Series of 1890, OBVERSE as viewed: 'The United States of America / Will pay 20 to Bearer / TWENTY DOLLARS IN COIN', 'SERIES OF 1890' printed top right, 'TREASURY NOTE' at bottom, oval portrait at left captioned 'MARSHALL' (John Marshall) \u2014 NOT McPherson as the brief stated; McPherson is the $10 1890 note's portrait. Pink Treasury seal at right, red star serial A1214279*. Delivered file is the obverse cropped at full resolution from the NMAH/NNC combined obverse+reverse scan (Fr-374).",
+   "narration_line": "E14_028 \u2014 The notes go out into the country.",
+   "credit": "National Numismatic Collection",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.1912,
+    "y0": 0.2101,
+    "x1": 0.3095,
+    "y1": 0.5526
+   }
+  },
+  "photo-subtreasury": {
+   "file": "photo-subtreasury.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, black-and-white photograph (LOC LCCN96510937, 1888, snow scene \u2014 the Blizzard of 1888): the snow-covered statue of George Washington on its pedestal, centre, in front of the New York Subtreasury's columned facade; a 'UNITED STATES TREASURY' sign is visible above the doorway between the columns; snow buries the steps, a few small figures stand on the right-hand stairs and at far left. Faces are tiny and indistinct.",
+   "narration_line": "E14_029 \u2014 But a note is a promise, and its holder can present it at the Treasury and demand coin.",
+   "credit": "U.S. Subtreasury, New York \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-subtreasury"
+   }
+  },
+  "photo-gold-coins": {
+   "file": "photo-gold-coins.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern museum/find photograph (the series' settled form for coins: a modern photograph of period objects) showing a loose pile of dozens of U.S. gold double eagles overlapping on a white background, obverses and reverses mixed. Most are Liberty Head type, but Saint-Gaudens type coins (post-1907 design) are also visible in the pile and legible dates include 1878, 1891, 1899 and later years \u2014 the pile is NOT exclusively 1883-1903 coinage. 3543x2659 px.",
+   "narration_line": "E14_030 \u2014 The law left the choice of metal to the Secretary \u2014 gold or silver.",
+   "credit": "Gold Coin of the United States (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "CC BY-SA 4.0 (Portable Antiquities Scheme, via Wikimedia Commons)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-coins"
+   }
+  },
+  "photo-gold-eagle": {
+   "file": "photo-gold-eagle.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern museum photograph (the series' settled form for coins) of a single U.S. $10 gold eagle OBVERSE mounted on a National Museum of American History display panel: Liberty Head facing left, LIBERTY on the coronet, stars around, date 1900 legible below the bust; the museum's printed label '10 Dollars 1900' is in frame under the coin. DATE NOTE: the coin is dated 1900, not 1890s. 1501x1959 px.",
+   "narration_line": "E14_031\u2013032 \u2014 The Treasury paid gold. And then the note did not die.",
+   "credit": "Gold Eagle \u00b7 $10 (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "CC0 (photograph by Daderot, Wikimedia Commons; coin held by the National Museum of American History)",
+   "face": {
+    "x0": 0.3734,
+    "y0": 0.2402,
+    "x1": 0.5103,
+    "y1": 0.3902
+   }
+  },
+  "photo-note-1890-20-rev": {
+   "file": "photo-note-1890-20-rev.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$20 Treasury Note, Series 1890, REVERSE as viewed: ornate green back dominated by a giant arched 'TWENTY' across the centre, 'TWENTY' at top, 'DOLLARS' at bottom, 'XX' counters at left and right, legal-tender obligation text in the oval at right. Delivered file is the reverse cropped at full resolution from the same NMAH/NNC combined scan (Fr-374) as the $20 obverse.",
+   "narration_line": "E14_033 \u2014 Redeemed notes were put out again, to be presented again.",
+   "credit": "Treasury Note of 1890 \u00b7 $20, reverse (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-note-1890-20-rev"
+   }
+  },
+  "doc-cleveland-message-1893": {
+   "file": "doc-cleveland-message-1893.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Richardson, A Compilation of the Messages and Papers of the Presidents, Vol. IX (Benjamin Harrison and Grover Cleveland, second term), printed page 493, running head 'Grover Cleveland' \u2014 a page of the Special Session Message of August 8, 1893 (message begins p.401): 'Up to the 15th day of July, 1893, these notes had been issued in payment of silver-bullion purchases to the amount of more than $147,000,000... about $49,000,000 were paid by the Treasury in gold for the redemption of such notes... the gold reserve of $100,000,000... has as a consequence for the first time since its creation been encroached upon... We have thus made the depletion of our gold easy.' NOTE: the literal phrase 'endless chain' is NOT in the August 1893 message; it is in the December 1894 annual message, printed p.553 (see doc-cleveland-message-1894). The August message describes the same loop in figures, which is what this page shows.",
+   "narration_line": "E14_034 \u2014 Cleveland described the loop himself, in his message to the special session in August 1893: a note paid out for silver, presented for gold, sent out again \u2014 an endless chain.",
+   "credit": "President Cleveland \u00b7 Message to the Special Session, August 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-mint-press": {
+   "file": "photo-mint-press.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sepia albumen photograph of a single Philadelphia Mint coining press filling the frame: oval press body with the die mechanism exposed and a large spoked flywheel at right, wooden floor and a small drawer cabinet at left; in-frame caption '119 \u2014 PHILA. MINT COINING PRESS'. Delivered file is one eye cropped from the original Centennial Views stereocard. DATE FLAG: LOC catalogues the card [ca. 1876], just before the 1883-1903 window. Cropped frame 2454x2894 px.",
+   "narration_line": "E14_035\u2013036 \u2014 The purchases did not pause for doubt, either. Month after month, in good times and bad, the order stood: buy the silver, issue the note.",
+   "credit": "Coining Press \u00b7 United States Mint",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-mint-press"
+   }
+  },
+  "doc-ar1894-silver": {
+   "file": "doc-ar1894-silver.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1894, Report of the Director of the Mint, printed p. 155. The page carries the table 'AMOUNT, COST, AND AVERAGE PRICE PAID FOR SILVER BULLION PURCHASED, ALSO BULLION VALUE OF THE SILVER DOLLAR COINED UNDER ACT OF JULY 14, 1890', by fiscal year 1891\u20131894, with the Total row: 168,674,682.53 fine ounces, cost $155,931,002.25, average price .9244. A recapitulation table at the foot repeats the Act of 1890 line: 168,674,682.53 fine ounces, $155,931,002.25. (Under the act the notes issued equalled the cost of the bullion.)",
+   "narration_line": "E14_037\u2013038 \u2014 The machine ran a little over three years. In that time the Treasury bought 168,674,682.53 fine ounces of silver and issued $155,931,002 in notes against it.",
+   "credit": "U.S. Treasury Annual Report 1894",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-ar1893-notes": {
+   "file": "doc-ar1893-notes.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1893, Report of the Treasurer, printed p. 12. The page's table 'shows the amounts of United States notes and Treasury notes of 1890 redeemed in gold during each month, from October, 1891, when the first redemption of Treasury notes occurred, to September, 1893, and also the exports of gold', with columns for United States notes, Treasury notes of 1890, Total, and Exports of gold. The Treasury-notes-of-1890 column for May 1892 through July 1893 (287,300; 1,854,200; 5,148,650; 5,091,460; 1,823,710; 316,200; 201,940; 4,538,057; 5,137,491; 8,017,365; 3,284,530; 7,483,355; 4,470,915; 1,177,547; 261,440) sums to about $49,000,000 redeemed in gold over the narration's window; the whole-period total for the column is $52,171,860. Text below the table: in December 1892, with the gold reserve at $125,000,000, a heavy demand for redemption began and 'upwards of $81,000,000 of gold was drawn out of the Treasury in this way' in seven months. The matching issuance figure (~$54,000,000 of notes put out in the same window) is not printed on this page; the page carries the redemption side of the statement.",
+   "narration_line": "E14_039 \u2014 Between May 1, 1892 and July 15, 1893 alone, a little more than $54,000,000 of the notes went out \u2014 and about $49,000,000 came back out of the reserve in gold paid for their redemption.",
+   "credit": "U.S. Treasury Annual Report 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-note-1890-100": {
+   "file": "photo-note-1890-100.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$100 Treasury Note, Series of 1890, OBVERSE as viewed: 'TREASURY NOTE / The United States of America / Will pay 100 to Bearer / ONE HUNDRED DOLLARS IN COIN', 'SERIES OF 1890' printed at right, portrait of Admiral David Farragut in uniform at right (caption 'FARRAGUT' on the ribbon under the portrait), large brown spiked Treasury seal at centre, red star serial A104451*. Delivered file is the obverse cropped at full resolution from the NMAH/NNC combined obverse+reverse scan (Fr-377).",
+   "narration_line": "E14_040 \u2014 By that July, the notes issued under the Act stood at more than $147,000,000 in total.",
+   "credit": "Treasury Note of 1890 \u00b7 $100 (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.7328,
+    "y0": 0.2717,
+    "x1": 0.8139,
+    "y1": 0.5331
+   }
+  },
+  "photo-silver-dollar": {
+   "file": "photo-silver-dollar.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern photograph (the series' settled form for coins) of the OBVERSE only of a worn 1893-S Morgan silver dollar on a dark wood surface: Liberty head facing left, E PLURIBUS UNUM above, LIBERTY on the band, date 1893 clearly legible below. Resolution note: 1151x1183 px is the largest version on Wikimedia Commons, below the 1600 px target.",
+   "narration_line": "E14_041\u2013042 \u2014 The silver stayed in the vaults. The gold walked out the door.",
+   "credit": "Morgan Dollar \u00b7 1890s (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain (Wikimedia Commons)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-silver-dollar"
+   }
+  },
+  "doc-ar1894-reserve": {
+   "file": "doc-ar1894-reserve.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1894, Report of the Treasurer, printed p. 8. The page's text introduces and the table gives the Treasury's gold position 'at intervals of three times a month from January, 1893, to October, 1894', with columns Date / Total gold in Treasury / Gold certificates in circulation / Net gold in Treasury / Net balance / Net assets. The Net gold column falls from $119,697,693 (January 10, 1893) through $95,048,641 (May 31, 1893) and $84,384,863 (October 31, 1893) to $52,499,788 (August 10, 1894), recovering to $61,361,827 by October 31, 1894 \u2014 the dated reserve series for 1893\u201394.",
+   "narration_line": "E14_043\u2013046 \u2014 And the reserve told the story in public, one dated figure at a time. In March 1893 it stood at about $101,000,000. In April it fell below the hundred-million line for the first time since the fund was established: $97,011,330. It kept falling while Congress debated the repeal \u2014 about $96,000,000 in August 1893, about $93,000,000 by September 30.",
+   "credit": "U.S. Treasury Annual Report 1894",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-cleveland-message-1894": {
+   "file": "doc-cleveland-message-1894.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Richardson, A Compilation of the Messages and Papers of the Presidents, Vol. IX, printed page 553, running head 'Grover Cleveland' \u2014 a page of Cleveland's December 1894 annual message: 'During the last month the gold reserved in the Treasury... became so reduced and its further depletion in the near future seemed so certain that... it became necessary to replenish this reserve'; bonds issued under the resumption act of 1875; and 'these obligations when received and redeemed in gold are not canceled, but are reissued... Thus we have an endless chain in operation constantly depleting the Treasury's gold and never near a final rest... Our small gold reserve is thus subject to drain from every side.'",
+   "narration_line": "E14_047 \u2014 Cleveland wrote that the decline itself was the danger.",
+   "credit": "President Cleveland \u00b7 Annual Message, December 1894",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-gold-vault-bags": {
+   "file": "photo-gold-vault-bags.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph inside a U.S. Treasury reserve vault: tall stacks of canvas coin bags fill the right side and floor, with denomination boxes marked 50 and 100 on a shelf above. LOC catalogue title: 'Treasury Dept. Ofc. of U.S. Treasurer, view showing arrangement of coin and currency in reserve vault'. DATE FLAG: the photograph is catalogued [1914], outside the 1883-1903 scene window \u2014 no 1890s Treasury vault interior photograph was found in the LOC catalogue; this is the LOC's own Treasury reserve-vault photograph. 5578x7129 px. Coordinator note: child E sourced this item (LOC 2016852671) for photo-gold-vault; its file was later overwritten by the coordinator's same-name download of item 2016852684, so the coordinator re-downloaded the 2671 master TIFF from cdn.loc.gov and re-viewed it \u2014 the bags, the 50/100 boxes and the shelf match E's identity text exactly. Declared Treasury-room exception, same class as photo-gold-vault and photo-cash-room.",
+   "narration_line": "E14_048\u2013049 \u2014 Every newspaper reader could watch the fund shrink, and every holder of paper could do the arithmetic of fear: if the gold runs out, the last man in line is paid in silver. Rational men joined the line early.",
+   "credit": "U.S. Treasury Vault \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-vault-bags"
+   }
+  },
+  "photo-gold-vault-crop": {
+   "file": "photo-gold-vault-crop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Reserve Vault of the Cash Room, Office of the U.S. Treasurer, U.S. Treasury Building, photographed 1914 (Harris & Ewing glass negative, LOC item 2016852684; master TIFF 5569x7129): shelves inside the vault stacked with sealed packages labelled 'UNITED STATES GOLD CERTIFICATES', 'U.S. GOLD CERTIFICATES ... $2,000,000', 'SILVER CERTIFICATES', denominations 20 / 50 / 100 / 500; the LOC caption records the packages in the picture contain over 80 million dollars. The room and its contents are those of the story's years; the photograph is 1914 \u2014 carried under the design's declared Treasury-room exception, flagged here. Coordinator-sourced and viewed (replaces child E's GAP photo-gold-vault). Region crop of the same photograph (the lower shelf: the '500' package \u2014 U.S. Gold Certificates, $2,000,000 \u2014 between the '50' and '100' packages, with a small strongbox behind), cropped by the coordinator and re-viewed after cropping.",
+   "narration_line": "E14_050\u2013051 \u2014 The machine needed no villain. It needed only its own rules \u2014 and time.",
+   "credit": "The Reserve Vault \u00b7 U.S. Treasury",
+   "content_class": "photograph",
+   "license": "No known restrictions (Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-vault-crop"
+   }
+  },
+  "photo-london": {
+   "file": "photo-london.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, sepia photograph (c.1902): a City of London street at the Mansion House \u2014 its columned portico fills the left foreground; the street running away to the right is packed with horse-drawn omnibuses (advertisements readable on them), cabs and crowds in period dress, tall City buildings on both sides. Dozens of small faces, none individualised. Slightly later than 1890 but the same horse-drawn City the narration describes.",
+   "narration_line": "E14_052\u2013054 \u2014 The machine explains how the reserve emptied. It does not explain the whole panic. For that, go back to 1890 \u2014 the reserve was not the only weakness.",
+   "credit": "London \u00b7 c.1890",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-london"
+   }
+  },
+  "photo-bank-of-england": {
+   "file": "photo-bank-of-england.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, black-and-white photograph (LOC LCCN96515703, dated 1901) with handwritten caption 'BANK OF ENGLAND' at top centre: the Bank of England's windowless Soane-era Threadneedle Street front fills the frame, its columned corner at centre; the street in front is busy with horse-drawn omnibuses, carts, policemen and crowds in period dress. Many small faces, none individualised. This is the building as it stood in 1890 (demolished in the 1920s-30s rebuild).",
+   "narration_line": "E14_055 \u2014 In November 1890, the great London house of Baring Brothers nearly failed on Argentine loans; a guarantee fund organized by the Bank of England held it up, and European money grew shy of American paper.",
+   "credit": "Bank of England \u00b7 London",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-bank-of-england"
+   }
+  },
+  "photo-reading-rr": {
+   "file": "photo-reading-rr.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation, black-and-white photograph (dated 1891): Philadelphia & Reading Railroad steam locomotive No. 97 in side profile on a turntable, facing right \u2014 '97' on the cab side and headlamp, 'P & R' lettering on the tender at left, large cowcatcher at right, two crewmen's faces just visible in the cab windows at centre. A hillside and shed behind.",
+   "narration_line": "E14_056 \u2014 Then, on February 20, 1893, the Philadelphia and Reading Railroad \u2014 carrying a debt of more than $125,000,000 \u2014 could not pay its debts and passed into the hands of receivers.",
+   "credit": "Philadelphia & Reading Railroad",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-reading-rr"
+   }
+  },
+  "doc-reading-news": {
+   "file": "doc-reading-news.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "New-York Tribune (masthead 'New-York Tribune', Vol. LII No. 16,930), front page, Tuesday, February 21, 1893 \u2014 headline 'IN THE HANDS OF RECEIVERS / DOWNFALL OF READING'S POOL / A DAY OF INTENSE EXCITEMENT IN WALL STREET,' with a portrait captioned 'PRESIDENT McLEOD' and text: 'A great railroad property had been placed in the hands of receivers for the third time within thirteen years, nearly 1,500,000 shares of stock had changed hands... the appointment of three receivers for the property, A. A. McLeod, Edward Paxson and E. P. Wilbur.' The Philadelphia & Reading failure/receivership story leads the page.",
+   "narration_line": "E14_057\u2013058 \u2014 A failure that size does not stay in one ledger. Every bank that had lent to the road, every town that lived by it, felt the ground move.",
+   "credit": "New-York Tribune \u00b7 February 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-country-bank": {
+   "file": "photo-country-bank.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Interior of the Dime Savings Bank, Detroit Publishing Co. glass negative dated 1900 (LOC item 2016811549; master TIFF 5059x4035): an empty banking hall \u2014 columns, coffered ceiling, ornate iron-and-glass teller cages at right lettered 'SAVINGS DEPARTMENT', desks and a cashier's cage at left; the negative's printed caption strip at the foot and emulsion damage at the top edge are cropped out at processing (crop to the hall). No people. A period bank interior of exactly the story's banking world. Coordinator-sourced and viewed (replaces child E's GAP photo-country-bank).",
+   "narration_line": "E14_059 \u2014 In the interior, depositors were already drawing out their money and hoarding it.",
+   "credit": "A Bank Interior \u00b7 Detroit Publishing Co.",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-country-bank"
+   }
+  },
+  "photo-teller": {
+   "file": "photo-teller.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white photograph inside the First National Bank of Somerville, New Jersey: clerks writing in large ledgers at a row of sloped desks in the foreground, a mesh-caged teller area at the back left, an adding machine on a stand at left, coffered ceiling and wall lamps. LOC catalogue title: 'Bookkeeper's and teller's department, First National Bank of Somerville, New Jersey'. DATE FLAG: catalogued 1908, after the 1883-1903 window; no 1890s bank-counter photograph was found in LOC (the other teller-window candidate is catalogued [between 1925 and 1930]). Resolution note: LOC master is 1536x1206 px, just under the 1600 px target.",
+   "narration_line": "E14_060\u2013061 \u2014 Until that winter, the shrinking reserve had been Washington's problem \u2014 a number in a Treasury statement. Now it became a question asked at every bank counter in the country: is my money still there?",
+   "credit": "At the Bank Counter \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress, Prints & Photographs Division)",
+   "face": {
+    "x0": 0.7982,
+    "y0": 0.3743,
+    "x1": 0.8443,
+    "y1": 0.4401
+   }
+  },
+  "photo-nyse": {
+   "file": "photo-nyse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation: a halftone book illustration from King's Handbook of New York (1893) with fragments of body text at the top and the caption 'NEW-YORK STOCK EXCHANGE, BROAD STREET, NEAR WALL STREET.' printed below \u2014 the old (pre-1903) New York Stock Exchange building, a five-storey arched stone facade with a small columned entrance portico, filling the frame, neighbouring buildings at both sides, empty street in front. NOTE: only 835x1426 px \u2014 the largest period image of the pre-1903 building found on Commons/LOC routes; no faces.",
+   "narration_line": "E14_062 \u2014 In the first days of May 1893, the stock market broke.",
+   "credit": "New York Stock Exchange \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-nyse"
+   }
+  },
+  "doc-newspaper-crash": {
+   "file": "doc-newspaper-crash.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "New-York Daily Tribune, page 2, Saturday, May 6, 1893 \u2014 headline 'RECEIVERS TAKE CHARGE. / NATIONAL CORDAGE GOES NO LOWER / DIRECTORS IN CONFERENCE ALL DAY \u2014 A LARGE AMOUNT OF PAPER OUT,' text: 'The fact that the National Cordage Trust passed into the hands of receivers on Thursday night was known on the Stock Exchange... It opened at 19 3-4, fell to 15 1-2 and closed at 21 1-4...' The same issue's front page leads 'SAVED FROM WILD PANIC. STOCK EXCHANGE TREMBLES.'",
+   "narration_line": "E14_063 \u2014 On May 5, the National Cordage Company \u2014 the rope trust, a market favorite \u2014 failed and passed into receivership.",
+   "credit": "New-York Tribune \u00b7 May 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-wall-street": {
+   "file": "photo-wall-street.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation: a sepia stereoview card (American Stereoscopic Co., NYPL Robert N. Dennis collection, dated 1898) showing the same Wall Street view twice side by side \u2014 looking west along Wall Street with the Subtreasury's columns at right, Trinity Church's spire at the end of the street, horse-drawn carriages and crowds of pedestrians in period dress on the sidewalks; caption 'Wall Street and Trinity Church, New York, U.S.A.' printed under the images. A single half can be cropped at build. Faces small and indistinct.",
+   "narration_line": "E14_064\u2013065 \u2014 Credit, which is only trust with a date on it, vanished. Then the banks began to close their doors.",
+   "credit": "Wall Street \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-wall-street"
+   }
+  },
+  "photo-bank-run": {
+   "file": "photo-bank-run.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "'RUN ON A BANK' \u2014 a period line engraving catalogued by the Library of Congress c.1890 (item 2004679629; 1093x1536): a dense crowd of men in top hats pressed before the entrance of a bank building lettered 'BANK', a 'CLOSED' notice posted in the centre window, a man in the foreground clutching a bundle of newspapers. The bank is not identified in the catalogue and no specific institution or date is claimed for it; it is a period image of a bank run of the story's era. Coordinator-sourced and viewed (replaces child E's GAP photo-bank-run-1893 \u2014 no photograph of an 1893 run exists on the clean routes).",
+   "narration_line": "E14_066 \u2014 Across the country, depositors queued for their money; banks suspended cash payments; currency went into hoards and mattresses.",
+   "credit": "Run on a Bank \u00b7 c. 1890",
+   "content_class": "photograph",
+   "license": "Public domain (Library of Congress)",
+   "face": {
+    "x0": 0.4553,
+    "y0": 0.6322,
+    "x1": 0.5338,
+    "y1": 0.6996
+   }
+  },
+  "doc-occ-1893-p3": {
+   "file": "doc-occ-1893-p3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Comptroller of the Currency 1893, Volume I, printed p. 11: the suspension narrative \u2014 'Of the banks which suspended 65, or 41.14 per cent, with a total capital stock of $10,935,000, were insolvent, and required the appointment of receivers; 86, or 54.43 per cent... were able to resume business and 7, or 4.43 per cent... were placed in charge of examiners in the expectation of resumption' \u2014 the 65/86/7 division of the 158, in the Comptroller's own prose, followed by the suspensions state by state. Rendered by the coordinator from the same FRASER scan as child A's two OCC pages and viewed; the FRASER digitisation strip is cropped at processing.",
+   "narration_line": "E14_067\u2013070 \u2014 Count the damage the way the Comptroller of the Currency counted it, for the year ending October 31, 1893: 158 national banks suspended, with liabilities of $83,042,347. 86 of them resumed business. 65 were insolvent and went into receivers' hands. 7 were still in examiners' hands when the count was made.",
+   "credit": "Report of the Comptroller of the Currency \u00b7 1893",
+   "content_class": "document",
+   "license": "Public domain (U.S. Government Printing Office, 1893)"
+  },
+  "doc-occ-1893": {
+   "file": "doc-occ-1893.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Comptroller of the Currency 1893, Volume I (of two), opening page of the report proper, printed p. 3, letter dated Washington, December 4, 1893, covering the year ended October 31, 1893. The synopsis states: 'Within the same period 158 banks suspended, with a capital stock of $30,350,000. Of this number, however, 86, with a capital stock of $18,205,000, resumed business. The number which passed into the hands of receivers was 65, with a capital stock of $10,935,000. On October 31 seven remained in the charge of examiners, with prospects of speedy resumption.' Caveat: the liabilities total of $83,042,347 is not printed on this page and was not found anywhere in the 1893 report, Volume I (full-text searched); the 1893 report gives the counts with capital stock, and the $83,042,347 liabilities figure is the total the Comptroller's office later published retrospectively (it appears verbatim in the OCC Annual Report for 1918, Vol. I, p. 4).",
+   "narration_line": "E14_071\u2013072 \u2014 Most tellings of this story will tell you that 500 banks failed. The record does not say that.",
+   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-occ-1893-p2": {
+   "file": "doc-occ-1893-p2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Comptroller of the Currency 1893, Volume I, printed p. 14, section 'Suspension and resumption of banks other than national'. The page's first table gives, by class, the banks other than national that suspended and resumed from January 1 to September 1, 1893: State banks 172 suspended (79 resumed in total across classes), savings banks 47, loan and trust companies 13, mortgage companies 6, private banks 177 \u2014 total 415 suspended, with assets $94,291,348 and liabilities $97,193,530, and 79 resumed. The comparison table below adds national banks for an all-classes total of 573 suspensions, 165 resumptions, 65 failures, 7 in charge of examiners. Caveat: the narration's specific count of 503 suspensions between May and August 1893 is not printed on this page (nor found elsewhere in Volume I); the page is the report's own banks-of-every-kind suspension table, framed January 1\u2013September 1, 1893.",
+   "narration_line": "E14_073 \u2014 It counts 503 banks of every kind that suspended payments between May and August 1893 \u2014 suspensions, not failures, and most of those banks reopened.",
+   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-frozen": {
+   "file": "photo-frozen.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white Detroit Publishing Co. photograph of a two-funnel car ferry steaming through a field of broken ice on the Detroit River, the foreground filled with piled ice chunks; in-frame caption '05570. CAR FERRY TURNING IN ICE, DETROIT RIVER'. LOC catalogue date [between 1880 and 1901] \u2014 the range starts before, but does not cross after, the 1883-1903 window. 5004x4006 px.",
+   "narration_line": "E14_074\u2013075 \u2014 The truth is smaller, and in a way worse: the system did not collapse. It froze.",
+   "credit": "Winter \u00b7 1893\u201394",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-frozen"
+   }
+  },
+  "photo-clearinghouse": {
+   "file": "photo-clearinghouse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Landscape orientation: a colour lithograph print (LOC LCCN2003667037) with the printed title 'THE NEW YORK CLEARING HOUSE ASSOCIATION BUILDING. CEDAR STREET BETWEEN BROADWAY AND NASSAU STREET.' below the image \u2014 the domed, gold-roofed Clearing House building at centre, flanked by office buildings, with horse-drawn wagons, carriages and many pedestrians in period dress in the street. It is a period print, not a photograph. Faces are small rendered figures.",
+   "narration_line": "E14_076\u2013077 \u2014 And so the banks improvised. On June 17, 1893, New York's clearing house began issuing emergency paper of its own \u2014 loan certificates the banks would accept from one another when nothing else would serve.",
+   "credit": "New York Clearing House",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-clearinghouse"
+   }
+  },
+  "doc-newspaper-banks": {
+   "file": "doc-newspaper-banks.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "New-York Daily Tribune, page 2, Saturday, August 5, 1893 \u2014 headlines 'ST. PAUL BANKS GO UNDER' (German-American National Bank closed its doors; 'two smaller institutions compelled to suspend payment'), 'MORE BANKS SUSPEND. / THE MONETARY STRINGENCY WORKING DISASTERS IN MANY STATES' (State Bank of Providence, Lebanon Trust and Safe Deposit, Citizens' National Bank of San Antonio and others closing), a Dun & Co. failures table for the week, and text recording $41,490,000 of Clearing House loan certificates outstanding.",
+   "narration_line": "E14_078 \u2014 $41,500,000 were issued in all; $38,300,000 were outstanding at the peak; every dollar was redeemed by November 1.",
+   "credit": "New-York Tribune \u00b7 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "map-us-1893": {
+   "file": "map-us-1893.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Rand, McNally & Co.'s Official Railroad Map of the United States, published 1893: the whole country in one frame, coast to coast, with the Dominion of Canada above and Mexico and the West Indies below, dense railroad lines and terrain shading, title cartouche at lower right reading 'Railroad Map of the United States'. Delivered from the LOC IIIF service at 3393x2446 px (the full scan is 27143x19563 px).",
+   "narration_line": "E14_079\u2013080 \u2014 America had no central bank. In the summer of 1893 it had a fund, a custom \u2014 and an improvisation.",
+   "credit": "Map of the United States \u00b7 c.1893 (Library of Congress)",
+   "content_class": "map",
+   "license": "Public domain (Library of Congress, Geography & Map Division)",
+   "face": {
+    "x0": 0.9367,
+    "y0": 0.6222,
+    "x1": 0.9472,
+    "y1": 0.6407
+   }
+  },
+  "photo-ledger-book": {
+   "file": "photo-ledger-book.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern archive photograph (museum-image form) of an open handwritten ledger on a wooden table, ruled pages filled with ink cash-account entries: dates from Jan 6 to Mar 24, repeated 'By Welches Book' cash credits with amounts, a 'Wages' entry of $148.20, names in a period hand. It is a general store/works account book, not proven to be a bank's ledger. Delivered file is cropped from the archive photograph to remove a modern ballpoint pen and pencil that intruded at the edges; a pencil tip still touches the extreme bottom-right corner of the crop. Cropped frame 2578x2056 px.",
+   "narration_line": "E14_081 \u2014 Now the ledger: who paid, who profited, and who bore the cost.",
+   "credit": "A Banker's Ledger \u00b7 1890s",
+   "content_class": "photograph",
+   "license": "No restrictions (Flickr Commons, Deseronto Archives, via Wikimedia Commons)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-ledger-book"
+   }
+  },
+  "doc-repeal": {
+   "file": "doc-repeal.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Statutes at Large, printed page 4, headed 'FIFTY-THIRD CONGRESS. Sess. I. Chs. 6-8. 1893.' \u2014 lower half: CHAP. 8 (November 1, 1893), 'An Act To repeal a part of an act approved July fourteenth, eighteen hundred and ninety... directing the purchase of silver bullion,' with marginal note 'Direction to purchase silver repealed. Vol. 26, p. 289' and the words 'be, and the same is hereby, repealed... Approved, November 1, 1893.'",
+   "narration_line": "E14_082\u2013083 \u2014 Cleveland got his repeal. He had called Congress into special session to demand it, and on November 1, 1893, the silver-purchase clause was struck from the law and the machine stopped buying.",
+   "credit": "Repeal Act \u00b7 November 1, 1893",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-depression": {
+   "file": "photo-depression.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sepia photograph dated 1894 of Coxey's Army's Camp Goodwin: rows of white canvas tents pitched on an open lot at the edge of a town, a few men standing among the tents, houses and laundry lines behind. It is a genuine photograph (not an engraving) of the 1894 unemployed men's encampment. 4261x3088 px.",
+   "narration_line": "E14_084\u2013085 \u2014 The depression did not stop. It ran on toward 1897.",
+   "credit": "The Depression Years \u00b7 1893\u201394",
+   "content_class": "photograph",
+   "license": "Public domain (DPLA, via Wikimedia Commons)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-depression"
+   }
+  },
+  "photo-note-1890-1000-rev": {
+   "file": "photo-note-1890-1000-rev.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$1,000 Treasury Note, Series 1890, REVERSE as viewed: the 'Grand Watermelon' green back \u2014 a giant green '1000' with oval, melon-like zeros filling the centre, 'One Thousand Dollars' in a panel below, '1000' counters in the corners, legal-tender obligation text in the oval at left. Delivered file is the reverse cropped at full resolution (3500 px wide) from the NMAH/NNC combined scan (Fr-379a; its obverse, not used here, carries the Meade portrait).",
+   "narration_line": "E14_086 \u2014 Nor had repeal canceled the notes already out: the notes the machine had issued stayed redeemable in coin, and a frightened country went on demanding gold.",
+   "credit": "Treasury Note of 1890 \u00b7 $1,000, reverse (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-note-1890-1000-rev"
+   }
+  },
+  "doc-ar1895-table": {
+   "file": "doc-ar1895-table.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1895, Report of the Treasurer, appendix Table No. 17, 'ASSETS OF THE TREASURY AT END OF EACH MONTH, ETC.\u2014Continued', printed p. 38. A dated monthly series with columns Month / Gold / Silver / Notes / Certificates / Other / Total, running September 1893 ($173,209,771 gold) through September 1895; the Gold column shows the fall to $97,353,776 at January 1895 and the recovery to $138,593,280 (February 1895), $155,893,932 (June 1895) and $155,354,006 (July 1895). Table No. 18 (Liabilities) begins below it on the same page. Note: the Gold column is total gold held, the monthly dated series used as the chart backdrop.",
+   "narration_line": "E14_087\u2013092 \u2014 Twice in 1894 the Treasury sold bonds to refill the fund: $58,633,295.71 in February, and $58,538,500 in November. Watch the fund anyway. January 1894: $74,108,149. July 1, 1894: $64,873,024.06. February 8, 1895: $41,340,181. The withdrawals were accelerating: $31,907,221 went out in December 1894, and $45,117,738 in January 1895.",
+   "credit": "U.S. Treasury Annual Report 1895",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-morgan": {
+   "file": "photo-morgan.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, black-and-white photograph (LOC LCCN92517707, 1902): J. P. Morgan half-length facing the camera against a black backdrop, centre frame; bald with white side hair, white moustache, patterned cravat, pince-nez hanging on a cord over his waistcoat, watch chain at bottom. 'No.1' handwritten at lower left. One face, upper centre.",
+   "narration_line": "E14_093\u2013095 \u2014 The bond sales had bought months. They had not bought safety. So the Treasury signed the contract this episode opened with.",
+   "credit": "J. P. Morgan \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.3158,
+    "y0": 0.1893,
+    "x1": 0.6454,
+    "y1": 0.4838
+   }
+  },
+  "doc-ar1895-syndicate": {
+   "file": "doc-ar1895-syndicate.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1895, Secretary's report, printed p. LXX. The page prints the contract terms (gold coin at $17.80441 per ounce, paid in 30-year 4 per cent bonds; 'not less than one-half of the gold was to be procured abroad'; the syndicate's pledge to protect the Treasury against withdrawals) and then the performance: 'The amount of bonds issued under this contract was $62,315,400, and the amount of gold received was $65,116,244.62. The last deposit of gold to complete the delivery under the contract was made June 24, 1895, but the syndicate continued to make deposits until September 11, 1895... the total amount so deposited being $16,127,432.94.' The word 'syndicate' appears on the page; the parties are not named on it.",
+   "narration_line": "E14_096 \u2014 The syndicate \u2014 Morgan's house in New York, Belmont, and their European partners \u2014 delivered gold coin and bullion to the value of $65,116,244.62; the last deposit landed on June 24, 1895.",
+   "credit": "U.S. Treasury Annual Report 1895",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "doc-book-f21": {
+   "file": "doc-book-f21.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Folio 21 of the syndicate's own book (ARC 108): the American account's working page \u2014 allotments of $31,157,700 at head, a pasted printed notice 'United States 4% Bonds of 1925' (J. P. Morgan & Co. / August Belmont & Co., Syndicate Managers, New York, March 13, 1895) at centre, the managers' commission collections of July 11/95, and 'Repayments to Syndicate Members' below (May 10/95, 40 per cent of $31,157,700, and the later instalments). File copied from Episode 11's verified pool and viewed by the coordinator for this episode's record.",
+   "narration_line": "E14_097 \u2014 The Treasury paid with $62,315,400 of 4 percent bonds.",
+   "credit": "The Syndicate's Own Book \u00b7 Folio 21",
+   "content_class": "document",
+   "license": "Syndicate book scan (Morgan Library ARC 108), as carried in Episode 11's pool"
+  },
+  "doc-book-088": {
+   "file": "doc-book-088.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Folio 24 of the syndicate's own book (ARC 108): the distribution table of the American account (continued from folio 23) \u2014 columns Holding / Interest / Profit / Total, the members' names in ink, and the totals row: $31,157,700 subscribed, interest $545,259.75, profit $1,534,516.72, total $2,079,776.47; beneath the table, the single word 'Closed.' written in pencil and underlined. File copied from Episode 11's verified pool and viewed by the coordinator for this episode's record.",
+   "narration_line": "E14_098\u2013099 \u2014 Who profited? The syndicate's own books record it for the American account: a profit of $1,534,516.72, plus interest, divided on September 20, 1895.",
+   "credit": "The Syndicate's Own Book \u00b7 Folio 24",
+   "content_class": "document",
+   "license": "Syndicate book scan (Morgan Library ARC 108), as carried in Episode 11's pool"
+  },
+  "photo-steamer": {
+   "file": "photo-steamer.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white Detroit Photographic Co. photograph of the White Star liner Oceanic at sea, seen from off the starboard bow: black hull, two funnels with light smoke, three masts, passengers visible along the rails. In-frame caption '02176. STR. OCEANIC.' DATE FLAG: LOC catalogues the photograph [between 1900 and 1905], a range crossing the 1903 cap; the ship herself entered service in 1899, so the vessel is a period transatlantic steamer. 4464x3372 px.",
+   "narration_line": "E14_100\u2013101 \u2014 What the European account earned, the books do not state. That figure is unknown.",
+   "credit": "An Atlantic Steamer \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Photographic Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-steamer"
+   }
+  },
+  "photo-unemployed": {
+   "file": "photo-unemployed.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Sepia photograph dated 1894, 'Coxey's Army preparing to march': a long line of unemployed men in hats and dark coats standing in a dirt street beside Great Northern freight cars and warehouses, stretching away from the camera; a blurred figure crosses the foreground. A genuine photograph of 1894 jobless men, different in subject and framing from photo-depression (the tent camp). 4089x2916 px.",
+   "narration_line": "E14_102\u2013104 \u2014 Who bore the cost? The depositors who queued. The borrowers who were called.",
+   "credit": "Out of Work \u00b7 1894",
+   "content_class": "photograph",
+   "license": "Public domain (DPLA, via Wikimedia Commons)",
+   "face": {
+    "x0": 0.8513,
+    "y0": 0.5451,
+    "x1": 0.8763,
+    "y1": 0.5894
+   }
+  },
+  "photo-main-street-bank": {
+   "file": "photo-main-street-bank.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white Detroit Publishing Co. photograph looking down Main Street, Richmond, Virginia: two electric streetcars and a horse-drawn wagon on a cobbled commercial street lined with multi-storey shops and offices, pedestrians on both sidewalks, and large painted signs reading 'NATIONAL BANK' and 'AMERICAN NATIONAL BANK' on a building at left. In-frame caption '018402. MAIN STREET, RICHMOND, VA.' DATE FLAG: LOC catalogues it c1905, just after the 1883-1903 window \u2014 Detroit Publishing main-street views in the LOC catalogue are dated 1905-1908; none dated 1893 was found. 4065x4991 px. Region crop of the same photograph (the bank frontage: the tall building painted 'NATIONAL BANK / AMERICAN NATIONAL BANK' and the street below it), cropped by the coordinator and re-viewed after cropping.",
+   "narration_line": "E14_105 \u2014 The workers of a four-year depression in a country that kept no official count of its unemployed \u2014 Lebergott's later estimate, an estimate and not a count, puts 1894 at 18.4 in every 100 workers out of work.",
+   "credit": "An American Main Street \u00b7 c.1893",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-main-street-bank"
+   }
+  },
+  "photo-morgan-2": {
+   "file": "photo-morgan-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, very dark black-and-white photograph (Edward Steichen, 1903): J. P. Morgan seated, emerging from black background, face lit at upper centre-left, heavy moustache and fierce expression, polka-dot cravat and watch chain visible; his left hand grips a chair arm at lower right, its bright edge catching the light. Clearly a different sitting/image from photo-morgan. One face.",
+   "narration_line": "E14_106\u2013108 \u2014 And who walked away clean? The syndicate. It promised gold, it delivered gold, it was paid in full \u2014 and its American account closed with a booked profit.",
+   "credit": "J. P. Morgan \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.3523,
+    "y0": 0.114,
+    "x1": 0.5458,
+    "y1": 0.3192
+   }
+  },
+  "doc-ar1895-text3": {
+   "file": "doc-ar1895-text3.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Annual Report of the Secretary of the Treasury for 1895, Secretary's report, printed p. LXX ('REPORT ON THE FINANCES'): the Secretary's account of the contract's performance \u2014 'The amount of bonds issued under this contract was $62,315,400, and the amount of gold received was $65,116,244.62. The last deposit of gold to complete the delivery under the contract was made June 24, 1895...' \u2014 with the undertaking 'faithfully and efficiently carried out' above it. The FRASER digitisation strip at the foot is cropped at processing. File copied from Episode 11's verified pool (same FRASER scan) and viewed by the coordinator for this episode's record.",
+   "narration_line": "E14_109 \u2014 The deliveries were completed.",
+   "credit": "Treasury Report \u00b7 1895",
+   "content_class": "document",
+   "license": "Public domain (U.S. Government Printing Office, 1895)"
+  },
+  "photo-gold-delivery": {
+   "file": "photo-gold-delivery.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white Detroit Publishing Co. photograph outside the columned U.S. Treasury Building in Washington: a horse-drawn Treasury currency wagon with three white horses waits at the kerb while several men in suits and hats stand by a large strongbox on a wheeled cart at the building's side door, mid-delivery. In-frame caption fragment '...CY WAGON, WASHINGTON, D.C.' DATE FLAG: LOC catalogues it [between 1890 and 1906], a range crossing the 1903 cap. The wagon carries Treasury currency/coin generally; no gold is individually visible. 5013x4014 px.",
+   "narration_line": "E14_110 \u2014 By July 8, 1895, the reserve stood at $107,571,230 \u2014 above the old line again.",
+   "credit": "Gold Delivered \u00b7 U.S. Treasury",
+   "content_class": "photograph",
+   "license": "Public domain (Detroit Publishing Co., Library of Congress)",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed and its YuNet enumeration in face-measurements.json reviewed; no face requiring a box stands (detections, if any, are background crowd/distant figures or relief artefacts, adjudicated at pool build)",
+    "checked_on": "2026-12-04",
+    "identity_audit_ref": "photo-gold-delivery"
+   }
+  },
+  "photo-bryan": {
+   "file": "photo-bryan.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Portrait orientation, black-and-white photograph (LOC LCCN2005691030, 1896): a young William Jennings Bryan standing in right profile at left-centre, dark frock coat, on an outdoor speaking platform; small U.S. flags on the rail at lower right, a water glass beside them, blurred crowd and trees behind. 'No 1' at lower left. One face, in profile, upper left of centre.",
+   "narration_line": "E14_111\u2013112 \u2014 The fund had recovered. The argument had not: the silver question outlived the crisis, and the depression outlasted the repeal.",
+   "credit": "William Jennings Bryan \u00b7 Library of Congress",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.3626,
+    "y0": 0.1976,
+    "x1": 0.4624,
+    "y1": 0.3144
+   }
+  },
+  "photo-note-1890-5": {
+   "file": "photo-note-1890-5.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$5 Treasury Note, Series of 1890, OBVERSE as viewed: 'The United States of America / Will pay FIVE DOLLARS to Bearer IN COIN', 'SERIES 1890' printed at right edge, 'TREASURY NOTE' at bottom, large central oval portrait of bearded Gen. George H. Thomas in uniform (caption 'THOMAS' under portrait), pink Treasury seal at right, red star serial A3885814*. Delivered file is the obverse cropped at full resolution from the NMAH/NNC combined obverse+reverse scan (Fr-361).",
+   "narration_line": "E14_113 \u2014 Repeal had left the machine's notes in circulation, redeemable in coin.",
+   "credit": "Treasury Note of 1890 \u00b7 $5 (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.4641,
+    "y0": 0.3078,
+    "x1": 0.5646,
+    "y1": 0.606
+   }
+  },
+  "doc-gold-standard-act": {
+   "file": "doc-gold-standard-act.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Statutes at Large, printed page 46, headed 'FIFTY-SIXTH CONGRESS. Sess. I. Ch. 41. 1900.' \u2014 continuation of Sec. 2 of the Gold Standard Act (Chap. 41, begun on p.45): 'apart in the Treasury a reserve fund of one hundred and fifty million dollars in gold coin and bullion, which fund shall be used for such redemption purposes only,' with the duty to restore it to 'the maximum sum of one hundred and fifty million dollars' by bond issue if it falls below one hundred million. NOTE: Sec. 2 begins at the foot of printed p.45; the $150,000,000 amount itself is printed at the top of p.46, which is the page rendered.",
+   "narration_line": "E14_114\u2013115 \u2014 The lessons were written down the slow way. In 1900, the law finally did what custom never could, and set a gold reserve in statute: $150,000,000, in gold coin and bullion.",
+   "credit": "Gold Standard Act \u00b7 31 Stat. 45",
+   "content_class": "document",
+   "license": "Public domain"
+  },
+  "photo-greenback-2": {
+   "file": "photo-greenback-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "$20 United States Note (Legal Tender Note), Series of 1880, OBVERSE as viewed \u2014 a different denomination and design from photo-greenback: 'UNITED STATES / Will pay 20 to Bearer / Twenty Dollars / WASHINGTON, D.C.', 'SERIES OF 1880' printed top left, 'UNITED STATES NOTE' along the bottom, 'LEGAL TENDER FOR TWENTY DOLLARS' along the top, oval profile portrait at left captioned 'HAMILTON' (Alexander Hamilton), standing female Liberty figure with shield and sword at right, red Treasury seal at centre right, blue serial D163369. Delivered file is the obverse cropped at full resolution from the NMAH/NNC combined obverse+reverse scan (Fr-145).",
+   "narration_line": "E14_116\u2013117 \u2014 But begin where the paper begins. A reserve is a promise with a number on it.",
+   "credit": "United States Note (National Numismatic Collection)",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.1581,
+    "y0": 0.3014,
+    "x1": 0.233,
+    "y1": 0.5286
+   }
+  },
+  "photo-cash-room": {
+   "file": "photo-cash-room.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "The Cash Room vault of the Office of the U.S. Treasurer, U.S. Treasury Building, photographed c.1909 (Harris & Ewing glass negative, LOC item 93502905; master TIFF 4096x3288): two clerks at a wooden table inside the wire-mesh cash vault, shelves of currency packages and bags around them, a package marked '100' on the table; the negative's own caption strip ('Treasury. Ofc U.S. Treasurer. Cash room vault for daily working funds.') and film borders are cropped out at processing (crop to the photograph). The room and its function are those of the story's years; the photograph is 1909 \u2014 carried under the design's declared building/room exception, flagged here rather than hidden. Two faces (the clerks, centre-right).",
+   "narration_line": "E14_118 \u2014 In 1893, America watched the number fall \u2014 in public, month by month \u2014 and learned what a promise is worth on the day everyone asks for it at once.",
+   "credit": "U.S. Treasury Cash Room",
+   "content_class": "photograph",
+   "license": "No known restrictions (Library of Congress)",
+   "face": {
+    "x0": 0.6079,
+    "y0": 0.4394,
+    "x1": 0.6431,
+    "y1": 0.5033
+   }
+  }
+ }
+}

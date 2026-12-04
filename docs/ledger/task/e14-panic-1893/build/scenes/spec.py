@@ -1,0 +1,528 @@
+#!/usr/bin/env python3
+"""E14 shot spec — The Panic of 1893.
+
+Design authority: packet build/scenes/design.md (with its sourcing
+amendments 1-12, which govern where they conflict).
+
+- Quotes: exactly ONE verbatim quotation in the episode — Cleveland's
+  "$100,000,000 has been regarded as an adequate amount to
+  accomplish its object." (quotes-plan C13, cue E14_019), carried by
+  the single asset-less QuoteCard at S16 (E12 S42 / E13 S31 ruling:
+  the QuoteCard plate cannot clear a photographic face, so the bare
+  card rides the designed backdrop). The card's text is the plan's
+  text verbatim, quotation marks included — the exact substring of
+  the locked sentence.
+- Successors only: DualLineChart2 (S34), ShareDonut2 (S48),
+  TimelineChart2 (S60) — first production use of lib-2.12. The old
+  chart names are refused by the validator from episode 14.
+- CHART A binds no points (the screened-clean LAB_03 pattern: the
+  chart's reveal carries the fall; A12 binds densely or not at all).
+  Its two unlabelled mid points (AUG/SEP 1893, ~96/~93) are the
+  Annual Reports' monthly readings as recorded at Gate 1 — drawn,
+  not labelled with figures. CHART B binds its total and all three
+  segments (LAB_05 pattern — its beats are dense). CHART C binds
+  NOTHING (amendment 13): its spoken beats sit 3.6–8.1 s apart, so
+  A12's dense-or-nothing rule forbids the sparse binding the first
+  build attempted; it ships on the LAB_04 unbound pattern.
+- Bands: none. The frozen measurer refused or failed all four
+  DocPage scans (bands-plan.md records the verdicts); the four
+  DocPages ship framed with BAND_NONE_MEASURER. DocPage moves never
+  repeat adjacently: push-in, pan-v, pan-v, push-in (amendment 17:
+  the pan-zoom is unrepresentable on an unbanded page).
+- Heroes (D1): S34 (the reserve chart), S60 (the timeline chart),
+  S5 (the Treasury building). Motif: the period map once, S55.
+- No split cues: every shot takes whole cues; S30's NumberCard
+  declares cues 037+038 and anchors on 038's figure; S53's
+  NumberCard takes cue 078 whole (the peak rides as narration —
+  design amendment 12).
+- Statement text is always the locked tokens (words mode), so no
+  authored group text can drift from the lock.
+"""
+
+FOCAL = {
+    "photo-cleveland": {"x": 0.42, "y": 0.48},
+    "photo-cleveland-2": {"x": 0.48, "y": 0.28},
+    "photo-sherman": {"x": 0.53, "y": 0.18},
+    "photo-carlisle": {"x": 0.47, "y": 0.41},
+    "photo-morgan": {"x": 0.48, "y": 0.42},
+    "photo-morgan-2": {"x": 0.45, "y": 0.22},
+    "photo-bryan": {"x": 0.41, "y": 0.26},
+    "photo-cash-room": {"x": 0.62, "y": 0.47},
+    # validator round 1: focals set on the pool's recorded face
+    # boxes (focal/face audit) — the engraved note portraits, the
+    # Somerville clerk, the bank-run crowd's principal face, the
+    # Coxey line's nearest man, Hamilton on the 1880 $20.
+    "photo-note-1890-1": {"x": 0.32, "y": 0.36},
+    "photo-greenback": {"x": 0.20, "y": 0.56},
+    "photo-note-1890-20": {"x": 0.25, "y": 0.38},
+    "photo-note-1890-100": {"x": 0.77, "y": 0.40},
+    "photo-teller": {"x": 0.82, "y": 0.41},
+    "photo-bank-run": {"x": 0.49, "y": 0.67},
+    "photo-unemployed": {"x": 0.86, "y": 0.57},
+    "photo-greenback-2": {"x": 0.20, "y": 0.42},
+}
+PAGE_FOCAL = {"x": 0.50, "y": 0.40}
+
+
+def focal_for(asset):
+    return FOCAL.get(asset, PAGE_FOCAL)
+
+
+def docpage(asset, caption, start, end, band_none=None,
+            zoom=1.7, camera_move="push-in", cap_reveal=None,
+            focus_center=None, focus_size=None, passage=None):
+    dur = round(end - start, 3)
+    props = {"camera_move": camera_move}
+    if caption:
+        cap_words = len(caption.split())
+        need = max(1.2, cap_words / 2.5)
+        cap_end = round(dur - need - 0.15, 3)
+        if cap_reveal is None:
+            cap_reveal = [round(cap_end - 0.8, 3), cap_end]
+        props["caption"] = {"text": caption, "reveal": cap_reveal,
+                            "out": dur}
+    w = round(focus_size if focus_size is not None else 1.0 / zoom, 4)
+    cx, cy = focus_center if focus_center is not None else (0.5, 0.5)
+    props["focus"] = {"x0": round(cx - w / 2, 4),
+                      "y0": round(cy - w / 2, 4),
+                      "x1": round(cx + w / 2, 4),
+                      "y1": round(cy + w / 2, 4)}
+    out = {"template": "DocPage", "asset": asset, "props": props}
+    if band_none:
+        out["props_extra_band_none"] = band_none
+    if passage:
+        out["props_extra_passage"] = {"lines": [int(passage[0]),
+                                                int(passage[1])]}
+    return out
+
+
+# The four DocPages ship framed and unbanded: the frozen line
+# measurer refused both Statutes pages outright, declared the
+# Richardson page's block PARTIAL, and returned a title-block-only
+# inventory for the repeal page (bands-plan.md records the
+# verdicts).
+BAND_NONE_MEASURER = (
+    "the spoken passage is carried by this framed page itself; "
+    "the frozen line measurer cannot ground a derived band on "
+    "this scan (bands-plan.md records the measurement verdict), "
+    "so the page ships unbanded")
+
+
+def build_spec(H):
+    ks_words, ks_words2 = H.ks_words, H.ks_words2
+    nc, qc, chart = H.nc, H.qc, H.chart
+    A, W_at = H.anchors_for, H.W_at
+
+    def KSW(cues, asset, zone="center"):
+        def f(s, e):
+            b = (ks_words(cues[0], asset, s, e, zone) if len(cues) == 1
+                 else ks_words2(cues, asset, s, e, zone))
+            b["props"]["focal"] = focal_for(asset)
+            return b
+        return f
+
+    def KSG(cue_list, asset, zone="center"):
+        # Groups mode (one group per cue): for shots whose last
+        # word lands <0.55 s before the window end, words mode
+        # cannot satisfy the tail rule — the group onset carries
+        # the completion instead (E13's S9/S14 pattern).
+        def f(s, e):
+            groups = []
+            for c in cue_list:
+                t = H.cue_text(c)
+                groups.append((t, c, t.split()[0]))
+            text = " ".join(g[0] for g in groups)
+            b = H.ks_groups(text, groups, asset, s, e, zone)
+            b["props"]["focal"] = focal_for(asset)
+            return b
+        return f
+
+    def NCF(fn):
+        def f(s, e):
+            b = fn(s, e)
+            if "focal" not in b["props"]:
+                b["props"]["focal"] = focal_for(b["asset"])
+            return b
+        return f
+
+    def DP(asset, caption, band_none=None, zoom=None, move="push-in"):
+        if zoom is None:
+            zoom = 1.3 if move in ("pan-v", "pan-zoom") else 1.7
+        def f(s, e):
+            return docpage(asset, caption, s, e, band_none=band_none,
+                           zoom=zoom, camera_move=move)
+        return f
+
+    def MS(asset):
+        # No props.path (E13 S17 precedent, cold-review ruling): the
+        # period map itself carries the shot on its camera drift.
+        def f(s, e):
+            return {"template": "MapShot", "asset": asset,
+                    "props": {"focal": focal_for(asset)}}
+        return f
+
+    def bound(cue, anchor_text, s):
+        """The four binding fields for one spoken chart element."""
+        onset = W_at(cue, anchor_text.split()[0], s)
+        return {"cue": cue, "anchor": anchor_text,
+                "anchor_onset_s": onset,
+                "reveal": [round(max(0.0, onset - 0.05), 3),
+                           round(onset + 1.35, 3)]}
+
+    S = {}
+    # ---- Exhibit ----
+    # S1/S61 camera: a slow leftward drift (tx -10 -> -8 with the
+    # standard 1.04 -> 1.20 push) carries the portrait left, off
+    # the right-zone statement plates — the face layer's eye/area
+    # rules measured the seed path's plates over both faces
+    # (preflight rounds 1-3). The drift is the shot's camera
+    # move, recorded in props like every other camera.
+    DRIFT_LEFT = {"scaleFrom": 1.04, "scaleTo": 1.20,
+                  "txFrom": -10.0, "txTo": -8.0}
+
+    def KSW_CAM(cues, asset, zone="center"):
+        base = KSW(cues, asset, zone)
+        def f(s, e):
+            b = base(s, e)
+            b["props"]["camera"] = dict(DRIFT_LEFT)
+            return b
+        return f
+
+    S["S1"] = KSW_CAM(["E14_001"], "photo-cleveland", zone="right")
+    S["S2"] = NCF(lambda s, e: nc(
+        "doc-ar1895-contract", 62315400, 0,
+        "IN BONDS, SOLD TO THE SYNDICATE",
+        None,  # static value (amendment 15: R8-F4 count fit)
+        s, e, kicker="THE CONTRACT · FEBRUARY 8, 1895", prefix="$"))
+    S["S3"] = KSW(["E14_003"], "photo-double-eagle")
+    S["S4"] = NCF(lambda s, e: nc(
+        "doc-ar1895-reserve", 41340181, 0,
+        "THE GOLD RESERVE · FEBRUARY 8, 1895",
+        None,  # static value (amendment 15: R8-F4 count fit)
+        s, e, kicker="AT THE SIGNING", prefix="$"))
+    S["S5"] = KSW(["E14_005"], "photo-treasury-bldg")
+    # ---- Question ----
+    S["S6"] = KSW(["E14_006", "E14_007"], "photo-capitol")
+    S["S7"] = KSW(["E14_008"], "photo-main-street")
+    S["S8"] = KSW(["E14_009", "E14_010"], "photo-gold-vault")
+    S["S9"] = KSG(["E14_011"], "photo-note-1890-1")
+    S["S10"] = KSG(["E14_012"], "photo-gold-bars")
+    S["S11"] = KSW(["E14_013"], "photo-congress")
+    S["S12"] = KSG(["E14_014"], "photo-sherman", zone="lower")
+    # ---- Rules ----
+    S["S13"] = KSW(["E14_015"], "photo-treasury-bldg-2")
+    S["S14"] = KSW(["E14_016"], "photo-greenback")
+    S["S14b"] = KSW(["E14_017"], "photo-double-eagle-rev")
+    S["S15"] = KSW(["E14_018"], "doc-ar1893-reserve-table")
+    # S16: the episode's only QuoteCard — asset-less (see header).
+    def _s16(s, e):
+        dur = round(e - s, 3)
+        onset = W_at("E14_019", "$100,000,000", s)
+        reveal_start = max(0.3, min(onset - 1.75, 0.45))
+        return {"template": "QuoteCard", "asset": None,
+                "props": {
+                    "quote": {"text": "\"$100,000,000 has been "
+                                      "regarded as an adequate "
+                                      "amount to accomplish its "
+                                      "object.\"",
+                              "reveal": [round(reveal_start, 3),
+                                         round(onset - 0.55, 3)],
+                              "out": dur},
+                    "attribution": {
+                        "text": "PRESIDENT CLEVELAND · DECEMBER 1894",
+                        "reveal": [round(onset + 0.85, 3),
+                                   round(onset + 1.45, 3)],
+                        "out": dur}}}
+    S["S16"] = _s16
+    S["S17"] = KSW(["E14_020", "E14_021"], "photo-cleveland-2",
+                   zone="lower")
+    S["S18"] = KSW(["E14_022"], "photo-senate")
+    S["S19"] = DP("doc-sherman-act",
+                  "THE SHERMAN SILVER PURCHASE ACT · 1890",
+                  band_none=BAND_NONE_MEASURER, move="push-in")
+    S["S20"] = KSG(["E14_024", "E14_025"], "photo-carlisle",
+                   zone="lower")
+    # ---- Machine ----
+    S["S21"] = KSW(["E14_026"], "photo-mint", zone="right")
+    S["S22"] = KSG(["E14_027"], "photo-silver-vault")
+    S["S23"] = KSW(["E14_028"], "photo-note-1890-20")
+    S["S24"] = KSW(["E14_029"], "photo-subtreasury")
+    S["S25"] = KSW(["E14_030"], "photo-gold-coins")
+    S["S26"] = KSW(["E14_031", "E14_032"], "photo-gold-eagle")
+    S["S27"] = KSW(["E14_033"], "photo-note-1890-20-rev")
+    S["S28"] = DP("doc-cleveland-message-1893",
+                  "THE PRESIDENT'S MESSAGE · AUGUST 1893",
+                  band_none=BAND_NONE_MEASURER, move="pan-v")
+    S["S29"] = KSW(["E14_035", "E14_036"], "photo-mint-press")
+    S["S30"] = NCF(lambda s, e: nc(
+        "doc-ar1894-silver", 155931002, 0,
+        "PAID IN TREASURY NOTES FOR SILVER",
+        None,  # static value (amendment 15: R8-F4 count fit)
+        s, e, kicker="THE SILVER ACCOUNT · 1890–1893", prefix="$"))
+    S["S31"] = KSW(["E14_039"], "doc-ar1893-notes")
+    S["S32"] = NCF(lambda s, e: nc(
+        "photo-note-1890-100", 147000000, 0,
+        "OF NEW PAPER IN THREE YEARS",
+        A("E14_040", "By", "$147,000,000", 0, 147000000, s,
+          final_onset=True),
+        s, e, kicker="TREASURY NOTES OF 1890", prefix="$"))
+    S["S33"] = KSW(["E14_041", "E14_042"], "photo-silver-dollar")
+    # S34 — CHART A (DualLineChart2): the reserve against the custom.
+    def _s34(s, e):
+        dur = round(e - s, 3)
+        pts = [("MAR 1893", 100.98, "$101.0M"),
+               ("APR 1893", 97.01, "$97.0M"),
+               ("AUG 1893", 96.0, None),
+               ("SEP 1893", 93.0, "$93.0M")]
+        mk = lambda rows: [{"label": l, "value": v,
+                            **({"valueText": t} if t else {})}
+                           for l, v, t in rows]
+        return chart("DualLineChart2", "doc-ar1894-reserve",
+                     {"chart": {
+                         "series": [
+                             {"name": "RESERVE", "points": mk(pts)},
+                             {"name": "THE CUSTOM",
+                              "points": mk([(l, 100.0,
+                                             "$100M" if i in (0, 3)
+                                             else None)
+                                            for i, (l, v, t)
+                                            in enumerate(pts)])}],
+                         "reveal": [0.4, round(dur * 0.75, 3)],
+                         "out": dur}},
+                     "THE RESERVE, MONTH BY MONTH",
+                     "TREASURY ANNUAL REPORTS · 1893–1895", s, e)
+    S["S34"] = _s34
+    S["S35"] = KSW(["E14_047"], "doc-cleveland-message-1894")
+    # S36/S37 un-merged (amendment 13): the merged four-cue
+    # statement broke the 40-word cap in every mode; S36 takes the
+    # restored coin-bags vault photograph (LOC 2016852671).
+    S["S36"] = KSW(["E14_048", "E14_049"], "photo-gold-vault-bags")
+    S["S37"] = KSW(["E14_050", "E14_051"], "photo-gold-vault-crop")
+    # ---- Warning ----
+    S["S38"] = KSW(["E14_052", "E14_053", "E14_054"], "photo-london")
+    S["S39"] = KSW(["E14_055"], "photo-bank-of-england")
+    S["S40"] = KSW(["E14_056"], "photo-reading-rr")
+    S["S41"] = KSW(["E14_057", "E14_058"], "doc-reading-news")
+    S["S42"] = KSW(["E14_059"], "photo-country-bank")
+    S["S43"] = KSW(["E14_060", "E14_061"], "photo-teller",
+                   zone="lower")
+    # ---- Break ----
+    S["S44"] = KSW(["E14_062"], "photo-nyse")
+    S["S45"] = KSW(["E14_063"], "doc-newspaper-crash")
+    S["S46"] = KSW(["E14_064", "E14_065"], "photo-wall-street")
+    S["S47"] = KSW(["E14_066"], "photo-bank-run")
+    # S48 — CHART B (ShareDonut2): the Comptroller's count.
+    def _s48(s, e):
+        dur = round(e - s, 3)
+        # The total ships UNBOUND (amendment 14): its anchor sits
+        # at 6.55 s, the first segment's at 14.97 s — binding it
+        # leaves a 7.07 s A12 freeze-gap across cue 067's
+        # liabilities clause, and no donut element corresponds to
+        # that clause. The three segments stay bound (dense).
+        # Its label is capped at 16 chars by the layout (the
+        # narration and the chart's source line carry "national").
+        total = {"label": "BANKS SUSPENDED", "value": 158,
+                 "valueText": "158"}
+        segs = [
+            {"label": "RESUMED", "value": 86, "valueText": "86",
+             **bound("E14_068", "86 of them resumed business", s)},
+            {"label": "RECEIVERS", "value": 65, "valueText": "65",
+             **bound("E14_069", "65 were insolvent", s)},
+            {"label": "EXAMINERS", "value": 7, "valueText": "7",
+             **bound("E14_070", "7 were still in examiners' hands",
+                     s)}]
+        return chart("ShareDonut2", "doc-occ-1893-p3",
+                     {"chart": {"segments": segs, "total": total,
+                                "highlight": "RECEIVERS",
+                                "reveal": [0.4, round(dur * 0.8, 3)],
+                                "out": dur}},
+                     "THE COMPTROLLER'S COUNT",
+                     "REPORT OF THE COMPTROLLER OF THE CURRENCY · 1893",
+                     s, e)
+    S["S48"] = _s48
+    S["S49"] = KSW(["E14_071", "E14_072"], "doc-occ-1893")
+    S["S50"] = KSW(["E14_073"], "doc-occ-1893-p2")
+    S["S51"] = KSW(["E14_074", "E14_075"], "photo-frozen")
+    S["S52"] = KSW(["E14_076", "E14_077"], "photo-clearinghouse")
+    S["S53"] = NCF(lambda s, e: nc(
+        "doc-newspaper-banks", 41500000, 0,
+        "OF CLEARING-HOUSE CERTIFICATES ISSUED",
+        A("E14_078", "$41,500,000", "all;", 0, 41500000, s),
+        s, e, kicker="NEW YORK · SUMMER 1893", prefix="$"))
+    S["S55"] = MS("map-us-1893")
+    # ---- Ledger ----
+    S["S56"] = KSW(["E14_081"], "photo-ledger-book")
+    S["S57"] = DP("doc-repeal", "THE REPEAL · NOVEMBER 1, 1893",
+                  band_none=BAND_NONE_MEASURER, move="pan-v")
+    S["S58"] = KSW(["E14_084", "E14_085"], "photo-depression")
+    S["S59"] = KSW(["E14_086"], "photo-note-1890-1000-rev")
+    # S60 — CHART C (TimelineChart2): the fund after the repeal.
+    def _s60(s, e):
+        dur = round(e - s, 3)
+        # Unbound (amendment 13, the LAB_04 pattern): the spoken
+        # beats are 3.6–8.1 s apart, so binding them trips A12's
+        # freeze-gap rule — bind densely or not at all.
+        # Amendment 16: the layout caps TimelineChart milestones
+        # at FOUR (the base template's limits, inherited by the
+        # successor) and milestone labels at 24 chars — the eight
+        # designed milestones were unrepresentable. The four that
+        # carry the spine: the three dated reserve levels (in the
+        # LAB_04 specimen's own $M label form; the exact figures
+        # are spoken and stand on S4's card and the AR pages) and
+        # the second bond issue. The first issue and the two
+        # withdrawals remain in the event bars and the narration.
+        ms = [
+            {"at": "1894-01", "label": "$74.1M · JAN 1894"},
+            {"at": "1894-07", "label": "$64.9M · JUL 1894"},
+            {"at": "1894-11", "label": "SECOND ISSUE · NOV 1894"},
+            {"at": "1895-02", "label": "$41.3M · FEB 1895"}]
+        return chart("TimelineChart2", "doc-ar1895-table",
+                     {"chart": {
+                         "axis": {"from": "1894-01", "to": "1895-03"},
+                         "events": [
+                             {"label": "BONDS SOLD — FEBRUARY",
+                              "from": "1894-02", "to": "1894-03"},
+                             {"label": "BONDS SOLD — NOVEMBER",
+                              "from": "1894-11", "to": "1894-12"},
+                             {"label": "THE CONTRACT",
+                              "from": "1895-01", "to": "1895-03"}],
+                         "milestones": ms,
+                         "reveal": [0.4, round(dur * 0.8, 3)],
+                         "out": dur}},
+                     "THE FUND, AFTER THE REPEAL",
+                     "TREASURY ANNUAL REPORT · 1895", s, e)
+    S["S60"] = _s60
+    S["S61"] = KSW_CAM(["E14_093", "E14_094", "E14_095"],
+                       "photo-morgan", zone="right")
+    S["S62"] = KSW(["E14_096"], "doc-ar1895-syndicate")
+    S["S63"] = KSG(["E14_097"], "doc-book-f21")
+    S["S64"] = KSW(["E14_098", "E14_099"], "doc-book-088")
+    S["S65"] = KSW(["E14_100", "E14_101"], "photo-steamer")
+    S["S66"] = KSW(["E14_102", "E14_103", "E14_104"],
+                   "photo-unemployed", zone="lower")
+    S["S67"] = KSG(["E14_105"], "photo-main-street-bank")
+    S["S68"] = KSW(["E14_106", "E14_107", "E14_108"], "photo-morgan-2",
+                   zone="lower")
+    # ---- Echo ----
+    S["S69"] = KSW(["E14_109"], "doc-ar1895-text3")
+    S["S70"] = NCF(lambda s, e: nc(
+        "photo-gold-delivery", 107571230, 0,
+        "THE GOLD RESERVE · JULY 8, 1895",
+        None,  # static value (amendment 15: R8-F4 count fit)
+        s, e, kicker="ABOVE THE OLD LINE AGAIN", prefix="$"))
+    S["S71"] = KSW(["E14_111", "E14_112"], "photo-bryan",
+                   zone="lower")
+    S["S72"] = KSW(["E14_113"], "photo-note-1890-5")
+    S["S73"] = DP("doc-gold-standard-act",
+                  "THE GOLD STANDARD ACT · 1900",
+                  band_none=BAND_NONE_MEASURER, move="push-in")
+    S["S74"] = KSG(["E14_116", "E14_117"], "photo-greenback-2")
+    def _s75(s, e):
+        b = H.pc("photo-cash-room", "A PROMISE WITH A NUMBER ON IT",
+                 "THE PANIC OF 1893", s, e)
+        b["props"]["focal"] = focal_for("photo-cash-room")
+        # Top-anchored card: the bottom-anchored card's plate
+        # crosses the vault's lower frame (a detector false
+        # positive on the coin-bag folds stands there in the face
+        # layer; the card also reads better over the shelf line).
+        b["props"]["card"]["anchor"] = "top"
+        return b
+    S["S75"] = _s75
+    S["S76"] = lambda s, e: {
+        "template": "EndCard", "asset": None,
+        "props": {"card": {"kicker": "NEXT",
+                           "title": "THE PANIC OF 1907",
+                           "subline": "No central bank. One man.",
+                           "reveal": [0.05, 0.16],
+                           "out": round(e - s, 3)}}}
+    return S
+
+
+# shot key -> [(cue, mode, split_word)]; E14 splits no cue — every
+# shot takes whole cues (builder semantics, E13 pattern).
+DESIGN = [
+    ("S1", [("E14_001", None, None)]),
+    ("S2", [("E14_002", None, None)]),
+    ("S3", [("E14_003", None, None)]),
+    ("S4", [("E14_004", None, None)]),
+    ("S5", [("E14_005", None, None)]),
+    ("S6", [("E14_006", None, None), ("E14_007", None, None)]),
+    ("S7", [("E14_008", None, None)]),
+    ("S8", [("E14_009", None, None), ("E14_010", None, None)]),
+    ("S9", [("E14_011", None, None)]),
+    ("S10", [("E14_012", None, None)]),
+    ("S11", [("E14_013", None, None)]),
+    ("S12", [("E14_014", None, None)]),
+    ("S13", [("E14_015", None, None)]),
+    ("S14", [("E14_016", None, None)]),
+    ("S14b", [("E14_017", None, None)]),
+    ("S15", [("E14_018", None, None)]),
+    ("S16", [("E14_019", None, None)]),
+    ("S17", [("E14_020", None, None), ("E14_021", None, None)]),
+    ("S18", [("E14_022", None, None)]),
+    ("S19", [("E14_023", None, None)]),
+    ("S20", [("E14_024", None, None), ("E14_025", None, None)]),
+    ("S21", [("E14_026", None, None)]),
+    ("S22", [("E14_027", None, None)]),
+    ("S23", [("E14_028", None, None)]),
+    ("S24", [("E14_029", None, None)]),
+    ("S25", [("E14_030", None, None)]),
+    ("S26", [("E14_031", None, None), ("E14_032", None, None)]),
+    ("S27", [("E14_033", None, None)]),
+    ("S28", [("E14_034", None, None)]),
+    ("S29", [("E14_035", None, None), ("E14_036", None, None)]),
+    ("S30", [("E14_037", None, None), ("E14_038", None, None)]),
+    ("S31", [("E14_039", None, None)]),
+    ("S32", [("E14_040", None, None)]),
+    ("S33", [("E14_041", None, None), ("E14_042", None, None)]),
+    ("S34", [("E14_043", None, None), ("E14_044", None, None),
+             ("E14_045", None, None), ("E14_046", None, None)]),
+    ("S35", [("E14_047", None, None)]),
+    ("S36", [("E14_048", None, None), ("E14_049", None, None)]),
+    ("S37", [("E14_050", None, None), ("E14_051", None, None)]),
+    ("S38", [("E14_052", None, None), ("E14_053", None, None),
+             ("E14_054", None, None)]),
+    ("S39", [("E14_055", None, None)]),
+    ("S40", [("E14_056", None, None)]),
+    ("S41", [("E14_057", None, None), ("E14_058", None, None)]),
+    ("S42", [("E14_059", None, None)]),
+    ("S43", [("E14_060", None, None), ("E14_061", None, None)]),
+    ("S44", [("E14_062", None, None)]),
+    ("S45", [("E14_063", None, None)]),
+    ("S46", [("E14_064", None, None), ("E14_065", None, None)]),
+    ("S47", [("E14_066", None, None)]),
+    ("S48", [("E14_067", None, None), ("E14_068", None, None),
+             ("E14_069", None, None), ("E14_070", None, None)]),
+    ("S49", [("E14_071", None, None), ("E14_072", None, None)]),
+    ("S50", [("E14_073", None, None)]),
+    ("S51", [("E14_074", None, None), ("E14_075", None, None)]),
+    ("S52", [("E14_076", None, None), ("E14_077", None, None)]),
+    ("S53", [("E14_078", None, None)]),
+    ("S55", [("E14_079", None, None), ("E14_080", None, None)]),
+    ("S56", [("E14_081", None, None)]),
+    ("S57", [("E14_082", None, None), ("E14_083", None, None)]),
+    ("S58", [("E14_084", None, None), ("E14_085", None, None)]),
+    ("S59", [("E14_086", None, None)]),
+    ("S60", [("E14_087", None, None), ("E14_088", None, None),
+             ("E14_089", None, None), ("E14_090", None, None),
+             ("E14_091", None, None), ("E14_092", None, None)]),
+    ("S61", [("E14_093", None, None), ("E14_094", None, None),
+             ("E14_095", None, None)]),
+    ("S62", [("E14_096", None, None)]),
+    ("S63", [("E14_097", None, None)]),
+    ("S64", [("E14_098", None, None), ("E14_099", None, None)]),
+    ("S65", [("E14_100", None, None), ("E14_101", None, None)]),
+    ("S66", [("E14_102", None, None), ("E14_103", None, None),
+             ("E14_104", None, None)]),
+    ("S67", [("E14_105", None, None)]),
+    ("S68", [("E14_106", None, None), ("E14_107", None, None),
+             ("E14_108", None, None)]),
+    ("S69", [("E14_109", None, None)]),
+    ("S70", [("E14_110", None, None)]),
+    ("S71", [("E14_111", None, None), ("E14_112", None, None)]),
+    ("S72", [("E14_113", None, None)]),
+    ("S73", [("E14_114", None, None), ("E14_115", None, None)]),
+    ("S74", [("E14_116", None, None), ("E14_117", None, None)]),
+    ("S75", [("E14_118", None, None)]),
+    ("S76", []),
+]
