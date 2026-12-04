@@ -46,19 +46,22 @@ FOCAL = {
     # (photo_chain at the final probe frame). Cleveland, Morgan and
     # Carlisle take the exact solved value (zoom point on the eye
     # band, delta 0.00 face heights). Sherman, Cleveland-2,
-    # Morgan-2, Bryan and the gold eagle take the closest value the
-    # validator's focal-face proximity floor allows (face box
-    # expanded by 0.25 of its size): cover-fit cannot centre a
-    # small face in a tall frame, so a measured residual stands
-    # there — the eyes leave the frame edge for the upper-middle
-    # in every case. X values unchanged (authored on the faces;
-    # the defect was vertical).
+    # Morgan-2, Bryan and the gold eagle take the closest value
+    # the authoring bounds allow — the validator's focal-face
+    # proximity floor (face box expanded by 0.25 of its size) and,
+    # for Sherman and Morgan-2, the geometry floor (the focal
+    # point itself must stay in frame at scale 1.2: focal y >=
+    # 0.0833): cover-fit cannot centre a small face in a tall
+    # frame, so a measured residual stands there — the eyes
+    # leave the frame edge for the upper-middle in every case.
+    # X values unchanged (authored on the faces; the defect was
+    # vertical).
     "photo-cleveland": {"x": 0.42, "y": 0.2275},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
-    "photo-sherman": {"x": 0.53, "y": 0.0495},
+    "photo-sherman": {"x": 0.53, "y": 0.086},
     "photo-carlisle": {"x": 0.47, "y": 0.2892},
     "photo-morgan": {"x": 0.48, "y": 0.1752},
-    "photo-morgan-2": {"x": 0.45, "y": 0.0628},
+    "photo-morgan-2": {"x": 0.45, "y": 0.086},
     "photo-bryan": {"x": 0.41, "y": 0.1685},
     "photo-gold-eagle": {"x": 0.44, "y": 0.2028},
     "photo-cash-room": {"x": 0.62, "y": 0.47},
