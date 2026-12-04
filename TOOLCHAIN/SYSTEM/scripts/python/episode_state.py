@@ -1014,6 +1014,87 @@ def _record_relpath(record_path):
         return None
 
 
+# ------------------------------------------------------------------
+# Closed packets (architecture-audit synthesis, 2026-12-03;
+# migration step 2; docs/DECISIONS.md). A published episode's
+# packet is CLOSED: its stages are verified against their
+# recorded artifact hashes ONLY — never re-judged against the
+# gate code on disk today. Before this change, any edit to a
+# gate tool re-opened every sealed packet (the D6 staleness
+# wall: E11/E12 scene_sample BLOCKED after the lab-fix Stage 1
+# edit to still_preflight.py — CI red with no defect in either
+# film), and each such edit demanded a new waiver row to keep
+# history true (the register's W5/W7 staleness rows, retired
+# with this change). Tool evolution now triggers regression
+# tests for current production, not waivers for closed
+# packets.
+#
+# The closed set is named in docs/ledger/closed-packets.json:
+# a plain list of repository-relative record paths, extended
+# when a packet closes. A record not listed is OPEN and keeps
+# the full check set. Absence of the list means nothing is
+# closed (the pre-migration behaviour); a malformed list is a
+# structural error that fails every check loudly rather than
+# silently changing any verdict.
+# ------------------------------------------------------------------
+
+CLOSED_PACKETS_ENV = 'EPISODE_STATE_CLOSED_PACKETS'
+
+
+def _closed_packets_path():
+    # Same override discipline as the exceptions register
+    # (v2.9, C-F7): the environment override is honoured ONLY
+    # with the test sentinel set, so a stray variable can
+    # never re-scope which packets are closed in production.
+    override = os.environ.get(CLOSED_PACKETS_ENV)
+    if override and os.environ.get(TEST_SENTINEL_ENV):
+        return Path(override)
+    return (Path(__file__).resolve().parents[4] / 'docs'
+            / 'ledger' / 'closed-packets.json')
+
+
+def _closed_packet_paths():
+    """The closed-packet set: (frozenset of repository-relative
+    record paths, errors). A missing list is the empty set with
+    no error — nothing is closed until a packet is listed."""
+    path = _closed_packets_path()
+    if not path.is_file():
+        return frozenset(), []
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        return None, ['the closed-packets list is unreadable: ' +
+                      str(path) + ': ' + str(exc)]
+    rows = data.get('closed') if isinstance(data, dict) else None
+    if not isinstance(rows, list) \
+            or not all(isinstance(r, str) and r.strip()
+                       for r in rows):
+        return None, ['the closed-packets list holds no valid '
+                      '"closed" path list: ' + str(path)]
+    if len(set(rows)) != len(rows):
+        return None, ['the closed-packets list names a record '
+                      'path twice: ' + str(path)]
+    return frozenset(rows), []
+
+
+def _is_closed_packet(record_path):
+    """Whether the record at `record_path` is a closed packet.
+
+    Identity is the record's repository-relative path (the
+    _record_relpath anchoring the register uses). A record
+    outside the repository, an absent record path, or an
+    unreadable list all answer False — fail toward the full
+    check set, never away from it.
+    """
+    rel = _record_relpath(record_path)
+    if rel is None:
+        return False
+    closed, errors = _closed_packet_paths()
+    if errors or closed is None:
+        return False
+    return rel in closed
+
+
 def _row_path_stage(raw):
     """Split a register row's path field into (path, stage).
 
@@ -6672,7 +6753,25 @@ def stage_check_errors(record, stage, entry, base=None,
                        record_path=None):
     """The shared complete per-stage check set — the ONLY
     assembly the record, transition and verify paths run
-    (v2.11, Class M2, item 10)."""
+    (v2.11, Class M2, item 10).
+
+    Closed packets (docs/ledger/closed-packets.json) are the
+    one carve-out, and it is total: for a closed record this
+    set is empty — no rule is re-derived, no receipt is
+    re-judged against today's gate code, no register row is
+    consulted. The verdict for a closed stage is carried by
+    verify_stage's hash family instead (the stage artifact's
+    recorded SHA-256, _all_artifacts_errors over every
+    recorded stage, _chain_errors, _date_errors,
+    _receipt_chain_errors) — every one of which compares the
+    record against its own recorded hashes and the bytes on
+    disk, and none of which reads today's gate code.
+    """
+    closed, closed_errors = _closed_packet_paths()
+    if closed_errors:
+        return list(closed_errors)
+    if closed and _is_closed_packet(record_path):
+        return []
     errors = []
     for check in STAGE_CHECKS:
         errors.extend(check(record, stage, entry, base,
@@ -7125,6 +7224,13 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 ' carries an absolute binding path (' +
                 '; '.join(absolute) + ') — bindings are '
                 'recorded packet-relative (v2.12 item 6)')
+    if _is_closed_packet(path):
+        raise ValueError(
+            "Cannot record stage '" + stage + "': the packet at " +
+            str(path) + ' is closed (docs/ledger/closed-packets.json) '
+            '— a closed packet is verified by its recorded artifact '
+            'hashes only and is never rewritten (architecture-audit '
+            'synthesis, 2026-12-03, migration step 2)')
     if rules_bound(record):
         errors = stage_check_errors(record, stage, entry,
                                     base=base, record_path=path)

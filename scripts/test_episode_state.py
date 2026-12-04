@@ -1222,6 +1222,106 @@ class ExceptionsRegisterDocs(unittest.TestCase):
         self.assertEqual(sorted(rows), sorted(from_json))
 
 
+class ClosedPacketsHashOnly(EpisodeStateFixture):
+    """Closed packets (architecture-audit synthesis, 2026-12-03;
+    migration step 2): a published episode's packet is verified
+    by its recorded artifact hashes ONLY — never re-judged
+    against the gate code on disk today. These tests are the
+    standing form of the D6 attack that broke CI: edit a gate
+    tool and every sealed packet re-opens. Against a closed
+    packet that attack must change nothing."""
+
+    def setUp(self):
+        super().setUp()
+        # Judged against the REAL closed list and the REAL
+        # register anchoring (the record paths are
+        # repository-relative; a fixture register would
+        # re-anchor them out of the repository).
+        self._restore_register_env()
+        old = os.environ.pop(E.CLOSED_PACKETS_ENV, None)
+        if old is not None:
+            self.addCleanup(
+                lambda: os.environ.__setitem__(
+                    E.CLOSED_PACKETS_ENV, old))
+
+    def test_closed_list_names_real_records(self):
+        # Absence is never a pass: the list must be non-empty,
+        # structurally clean, and every path it names must be
+        # a real record in this tree.
+        closed, errors = E._closed_packet_paths()
+        self.assertEqual(errors, [])
+        self.assertTrue(closed)
+        for rel in sorted(closed):
+            self.assertTrue((ROOT / rel).is_file(), rel)
+            self.assertTrue(E._is_closed_packet(ROOT / rel), rel)
+
+    def test_every_closed_packet_verifies_hash_only(self):
+        closed, errors = E._closed_packet_paths()
+        self.assertEqual(errors, [])
+        for rel in sorted(closed):
+            state = ROOT / rel
+            record = E.load(state)
+            for stage in record.get('stages', {}):
+                self.assertEqual(
+                    E.verify_stage(state, stage), stage,
+                    (rel, stage))
+
+    def test_closed_verdict_never_consults_the_rule_set(self):
+        # The planted attack, in standing form: with the rule
+        # re-derivation rigged to explode, a closed packet's
+        # verdict must still pass — the verdict path may not
+        # consult today's gate code at all. (The branch
+        # experiment behind this test — a comment edited into
+        # tools/still_preflight.py, the ledger self-check
+        # re-run, no closed packet changing state — is
+        # recorded in docs/DECISIONS.md, 2026-12-03.)
+        def boom(*args, **kwargs):
+            raise AssertionError(
+                'gate code consulted for a closed packet')
+        original = E.stage_rule_errors
+        E.stage_rule_errors = boom
+        self.addCleanup(setattr, E, 'stage_rule_errors', original)
+        e11 = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
+               / 'episode-state.json')
+        e12 = (ROOT / 'docs/ledger/task/e12-jekyll-island'
+               / 'episode-state.json')
+        self.assertEqual(
+            E.verify_stage(e11, 'scene_sample'), 'scene_sample')
+        self.assertEqual(E.verify_stage(e12, 'voice'), 'voice')
+
+    def test_hash_only_still_catches_tampering(self):
+        # Hash-only is not no-checking: a changed artifact
+        # hash and a broken seal chain are both caught by the
+        # hash family verify_stage composes.
+        state = (ROOT / 'docs/ledger/task/e12-jekyll-island'
+                 / 'episode-state.json')
+        record = E.load(state)
+        record['stages']['voice']['sha256'] = '0' * 64
+        errors = E._all_artifacts_errors(record, state.parent)
+        self.assertTrue(
+            any("stage 'voice'" in e and 'changed' in e
+                for e in errors), errors)
+        self.assertTrue(E._chain_errors(record))
+
+    def test_recording_into_a_closed_packet_is_refused(self):
+        state = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
+                 / 'episode-state.json')
+        before = state.read_bytes()
+        record = E.load(state)
+        artifact = record['stages']['scene_sample']['artifact']
+        with self.assertRaisesRegex(ValueError, 'is closed'):
+            E.record_stage(state, 'full_render', artifact,
+                           'test', '2026-12-03')
+        self.assertEqual(state.read_bytes(), before)
+
+    def test_fixture_records_are_never_closed(self):
+        # The carve-out is keyed to the listed repository
+        # paths only: an unlisted record (every fixture, every
+        # open packet) keeps the full check set.
+        self.assertFalse(E._is_closed_packet(self.state))
+        self.assertFalse(E._is_closed_packet(None))
+
+
 class RealRecordsUnchanged(EpisodeStateFixture):
     """Existing sealed records verify exactly as before the waiver
     mechanics landed (baseline captured 2026-11-22, pre-change)."""
@@ -3645,14 +3745,21 @@ class RepairLogBinding(EpisodeStateFixture):
                                 record_path=state), [])
 
     def test_e12_real_record_passes_on_count_only(self):
+        # Migrated 2026-12-03 (architecture-audit synthesis,
+        # migration step 2): this test used to assert the raw
+        # rule set passed E12's voice entry — true only on the
+        # W5 RELOCATION register row, which stood in for the
+        # absolute binding paths sealed into the entry. W5 is
+        # retired and E12's packet is CLOSED
+        # (docs/ledger/closed-packets.json): its verdict path
+        # is verify_stage, hash-only — no rule re-derivation,
+        # no register row. The count property this class guards
+        # stays exercised on the open route by the fixture
+        # tests above and by E11's real record (previous test).
         self._restore_register_env()
         state = (ROOT / 'docs/ledger/task/e12-jekyll-island'
                  / 'episode-state.json')
-        record = E.load(state)
-        self.assertEqual(
-            E.stage_rule_errors(record, 'voice',
-                                base=state.parent,
-                                record_path=state), [])
+        self.assertEqual(E.verify_stage(state, 'voice'), 'voice')
 
 
 class StillsPackContainment(EpisodeStateFixture):
