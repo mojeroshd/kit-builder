@@ -145,6 +145,17 @@ def main() -> int:
             {"published": [],
              "queue": [{"topic": "The Ledger",
                         "card_title": "THE LEDGER"}]}))
+        # Gate repair Z3 (2026-12-04): the fixture's
+        # T-PHOTO backing is a solid colour field — under
+        # the repaired zoom layer, detector silence on an
+        # in-scope carrier is INCOMPLETE unless a no_face
+        # adjudication attests the absence. The fixture
+        # attests it, as a real episode now must.
+        face_adj = td / "face-adjudications.json"
+        face_adj.write_text(json.dumps(
+            [{"shot_id": "T-PHOTO", "kind": "no_face",
+              "basis": "fixture backing is a solid colour "
+                       "field; no face is present"}]))
         record = td / "preflight-record.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
@@ -156,6 +167,7 @@ def main() -> int:
                  "--alignment", td / "narration-alignment.json",
                  "--narration", td / "narration.txt",
                  "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
                  "--out", record])
         expect("GOOD preflight writes a record binding every "
                "shot's key still",
@@ -182,6 +194,7 @@ def main() -> int:
                  "--alignment", td / "narration-alignment.json",
                  "--narration", td / "narration.txt",
                  "--series-catalogue", wrong,
+                 "--face-adjudications", face_adj,
                  "--out", record2])
         expect("BAD preflight fails at endcard when the card "
                "is not the queue head (2026-12-04 root fix)",

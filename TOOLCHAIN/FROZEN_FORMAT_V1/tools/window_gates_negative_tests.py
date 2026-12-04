@@ -307,6 +307,19 @@ def main() -> int:
             for f in (RUNTIME_E8 / "stills").glob("E8_55*"):
                 shutil.copy(f, stills / f.name)
 
+            # Gate repair Z3 (2026-12-04): E8_55's backing
+            # carries no face (the face layer reports 0
+            # protected faces on it) — under the repaired
+            # zoom layer that absence must be attested by a
+            # no_face adjudication row, as a real episode
+            # now records it.
+            face_adj55 = td / "face-adjudications55.json"
+            face_adj55.write_text(json.dumps(
+                [{"shot_id": "E8_55", "kind": "no_face",
+                  "basis": "the E8_55 backing carries no "
+                           "face (face layer: 0 protected "
+                           "faces)"}]))
+
             def preflight(shot, name):
                 sl_p = td / f"sl-{name}.json"
                 sl_p.write_text(json.dumps({"shots": [shot]}))
@@ -319,6 +332,7 @@ def main() -> int:
                          RUNTIME_E8 / "pool-src-files",
                          "--stills-dir", stills,
                          "--asr-words", td / "asr55.json",
+                         "--face-adjudications", face_adj55,
                          "--alignment",
                          td / "narration-alignment.json",
                          # v2.11 (CE-4, F-39): the sealed E8
