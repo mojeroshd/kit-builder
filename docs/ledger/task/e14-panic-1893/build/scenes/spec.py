@@ -43,27 +43,34 @@ FOCAL = {
     # Owner fix round (2026-12-04, build/scenes/owner-fix-round.md):
     # focal Y re-aimed so each dominant-face shot's zoom point sits
     # in the eye band, measured through the face gate's own chain
-    # (photo_chain at the final probe frame). Cleveland, Morgan and
-    # Carlisle take the exact solved value (zoom point on the eye
-    # band, delta 0.00 face heights). Sherman, Cleveland-2,
-    # Morgan-2, Bryan and the gold eagle take the closest value
-    # the authoring bounds allow — the validator's focal-face
-    # proximity floor (face box expanded by 0.25 of its size) and,
-    # for Sherman and Morgan-2, the geometry floor (the focal
-    # point itself must stay in frame at scale 1.2: focal y >=
-    # 0.0833): cover-fit cannot centre a small face in a tall
-    # frame, so a measured residual stands there — the eyes
-    # leave the frame edge for the upper-middle in every case.
-    # X values unchanged (authored on the faces; the defect was
-    # vertical).
-    "photo-cleveland": {"x": 0.42, "y": 0.2275},
+    # (photo_chain at the final probe frame), subject to the frozen
+    # face gate (no plate may cover an eye) and the authoring
+    # bounds (validator proximity floor; geometry floor: the focal
+    # point itself must stay in frame at scale 1.2, focal y >=
+    # 0.0833). Carlisle takes the exact solved value (delta 0.00).
+    # Cleveland takes 0.185 (band solve 0.2275 pulled down until a
+    # member sub-detection's landmark clears plate-2). Sherman,
+    # Cleveland-2, Morgan-2 and Bryan take their binding floor
+    # (geometry 0.086 for Sherman/Morgan-2; proximity 0.095 /
+    # 0.1685 for Cleveland-2/Bryan) with a measured residual. The
+    # gold eagle takes 0.28 with its statement moved to the lower
+    # zone (the centre plate crossed the head's eye line at every
+    # legal focal). Morgan (E14_61) is the documented exception:
+    # the band solve is 0.1752, but NO focal/camera/zone in the
+    # authoring space satisfies the face gate with the eyes off
+    # the frame edge (oracle-searched; the plate band is taller
+    # than the eye-to-nose distance at render scale) — the sealed
+    # 0.42 stands and the proof is recorded in owner-fix-round.md.
+    # In every cured shot the eyes leave the frame edge for the
+    # upper-middle. X values unchanged (the defect was vertical).
+    "photo-cleveland": {"x": 0.42, "y": 0.185},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
     "photo-sherman": {"x": 0.53, "y": 0.086},
     "photo-carlisle": {"x": 0.47, "y": 0.2892},
-    "photo-morgan": {"x": 0.48, "y": 0.1752},
+    "photo-morgan": {"x": 0.48, "y": 0.42},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
     "photo-bryan": {"x": 0.41, "y": 0.1685},
-    "photo-gold-eagle": {"x": 0.44, "y": 0.2028},
+    "photo-gold-eagle": {"x": 0.44, "y": 0.28},
     "photo-cash-room": {"x": 0.62, "y": 0.47},
     # validator round 1: focals set on the pool's recorded face
     # boxes (focal/face audit) — the engraved note portraits, the
@@ -265,7 +272,8 @@ def build_spec(H):
     S["S23"] = KSW(["E14_028"], "photo-note-1890-20")
     S["S24"] = KSW(["E14_029"], "photo-subtreasury")
     S["S25"] = KSW(["E14_030"], "photo-gold-coins")
-    S["S26"] = KSW(["E14_031", "E14_032"], "photo-gold-eagle")
+    S["S26"] = KSW(["E14_031", "E14_032"], "photo-gold-eagle",
+                   zone="lower")
     S["S27"] = KSW(["E14_033"], "photo-note-1890-20-rev")
     S["S28"] = DP("doc-cleveland-message-1893",
                   "THE PRESIDENT'S MESSAGE · AUGUST 1893",

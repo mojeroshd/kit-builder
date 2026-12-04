@@ -86,7 +86,7 @@
     },
     "focal": {
      "x": 0.42,
-     "y": 0.2275
+     "y": 0.185
     },
     "camera": {
      "scaleFrom": 1.04,
@@ -1863,12 +1863,12 @@
        "at": 4.353
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 5.613
     },
     "focal": {
      "x": 0.44,
-     "y": 0.2028
+     "y": 0.28
     }
    },
    "asset_id": "photo-gold-eagle",
@@ -5271,7 +5271,7 @@
     },
     "focal": {
      "x": 0.48,
-     "y": 0.1752
+     "y": 0.42
     },
     "camera": {
      "scaleFrom": 1.04,
