@@ -1173,7 +1173,8 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
-    case 'TimelineChart': {
+    case 'TimelineChart':
+    case 'TimelineChart2': {
       svg = (
         <g>
           <line x1={g.axis.x0} y1={g.axis.y} x2={g.axis.x1} y2={g.axis.y} stroke="rgba(184,176,160,0.5)" strokeWidth={2} />
@@ -1279,11 +1280,12 @@ export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
 export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
+export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
-  ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
+  ShareDonut, TimeBreakdown, UnitGrid, TimelineChart, TimelineChart2,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

@@ -118,7 +118,7 @@ import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
                   "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
-                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
+                  "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "TimelineChart2",
                   "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
@@ -130,7 +130,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
 CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "SlopeChart",
-                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
+                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "TimelineChart2",
                    "AnimatedLineChart"}
 
 # Templates whose full-frame backing must be a REAL image (photo or
@@ -883,7 +883,8 @@ _BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
 # successor is admitted. Sealed packets below the from-episode
 # replay untouched (the E13+ BarChart ban pattern).
 SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
-                        "DualLineChart": ("DualLineChart2", 14)}
+                        "DualLineChart": ("DualLineChart2", 14),
+                        "TimelineChart": ("TimelineChart2", 14)}
 
 # Successor -> original, for the limits aliasing below: a
 # successor resolves its limits from its original's entry
@@ -891,7 +892,8 @@ SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14),
 # the E14 boundary). One entry per landed successor, mirroring
 # src/layout.mjs SUCCESSOR_BASE.
 SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow",
-                  "DualLineChart2": "DualLineChart"}
+                  "DualLineChart2": "DualLineChart",
+                  "TimelineChart2": "TimelineChart"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",

@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -636,7 +636,8 @@ function mechCandidates(shot, chartKind, plot, geometry) {
         box: plot, value: el.highlighted ?? null, axis: null,
       }));
       break;
-    case 'TimelineChart': {
+    case 'TimelineChart':
+    case 'TimelineChart2': {
       const a0 = monthIndex(c.axis?.from, `${shot.shot_id} axis.from`);
       const a1 = monthIndex(c.axis?.to, `${shot.shot_id} axis.to`);
       const axis = { min: 0, max: a1 - a0, px_from: round2(plot.x), px_to: round2(plot.x + plot.w), orientation: 'x' };
@@ -786,7 +787,13 @@ function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
   const chartProp = shot.props[opts.chartProp];
   const win = chartWindow(shot, chartProp, `props.${opts.chartProp}`);
-  const plateBox = { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
+  // opts.plateBox is the A13 plate-fit override (successor
+  // names only, via buildFittedChart): every other caller takes
+  // the full safe-area plate exactly as before — the override
+  // changes no existing output (golden proof, v2 §0.5).
+  const plateBox = opts.plateBox
+    ? { x: opts.plateBox.x, y: opts.plateBox.y, w: opts.plateBox.w, h: opts.plateBox.h }
+    : { x: safe.x, y: safe.y, w: safe.w, h: safe.h };
   // COMPOSED ENTRANCE (library fix, 2026-11-23; owner-found "background
   // flash" on E7_48): the photo backing used to sit on screen ALONE
   // from frame 0 while the plate and chart entered at the data's
@@ -884,6 +891,68 @@ function pushChart(shot, ctx, elements, chartKind, plot, win, geometry) {
   const mech = mechRecord(shot, ctx, chartKind, plot, geometry);
   if (mech) el.mech = mech;
   elements.push(el);
+}
+
+// ----------------------------------------------------------------
+// A13 plate fit (fix-design v2) — SUCCESSOR NAMES ONLY. The
+// scaffold's plate is the full safe area regardless of payload
+// (the S1/S5/M12 slab family: a near-empty plate reads as an
+// unfinished frame). A fitted successor builds TWICE: first on
+// the full plate, where the payload's painted extent is
+// measured from the built geometry; when that extent covers
+// less than PLATE_MIN_OCCUPANCY of the plate, the plate is
+// refitted to the extent plus the scaffold's own insets,
+// centred on the payload inside the safe area, and the shot
+// rebuilds on the fitted plate. Payloads that already fill the
+// plate keep the full plate — byte-identical to today.
+// A sparse payload (<= 2 marks, machine-counted by the caller)
+// is exempt from the occupancy REFUSAL but still gets the
+// fitted plate (A13). A non-sparse payload that still cannot
+// reach the floor on its fitted plate fails the build: the
+// padding would dominate the payload, which is the slab defect
+// in miniature. Gate precedence (A16): this is the occupancy
+// gate — it runs last and yields to face-safety and legibility
+// refusals raised inside the builders themselves.
+function unionExtent(boxes) {
+  let ext = null;
+  for (const b of boxes) {
+    if (!b) continue;
+    ext = unionBox(ext, b);
+  }
+  return ext;
+}
+
+function buildFittedChart(shot, ctx, elements, credit, allFrames, opts, buildFn, extentOf, marks, kindLabel) {
+  const base = elements.length;
+  const first = chartScaffold(shot, ctx, elements, credit, allFrames, opts);
+  let geometry = buildFn(shot, ctx, first.plot, first.L);
+  const plate1 = elements[base + 1].bbox; // photo at base, plate at base+1
+  const ext = extentOf(geometry, first.plot);
+  if (!ext) return { plot: first.plot, win: first.win, L: first.L, geometry };
+  const occ = (ext.w * ext.h) / (plate1.w * plate1.h);
+  if (occ >= MECH.PLATE_MIN_OCCUPANCY) {
+    return { plot: first.plot, win: first.win, L: first.L, geometry };
+  }
+  const insetL = first.plot.x - plate1.x;
+  const insetR = (plate1.x + plate1.w) - (first.plot.x + first.plot.w);
+  const insetT = first.plot.y - plate1.y;
+  const insetB = (plate1.y + plate1.h) - (first.plot.y + first.plot.h);
+  const fw = ext.w + insetL + insetR;
+  const fh = ext.h + insetT + insetB;
+  const { safe } = ctx;
+  const fx = round2(Math.min(Math.max(ext.x + ext.w / 2 - fw / 2, safe.x), safe.x + safe.w - fw));
+  const fy = round2(Math.min(Math.max(ext.y + ext.h / 2 - fh / 2, safe.y), safe.y + safe.h - fh));
+  elements.length = base;
+  const second = chartScaffold(shot, ctx, elements, credit, allFrames,
+    { ...opts, plateBox: { x: fx, y: fy, w: round2(fw), h: round2(fh) } });
+  geometry = buildFn(shot, ctx, second.plot, second.L);
+  const plate2 = elements[base + 1].bbox;
+  const ext2 = extentOf(geometry, second.plot);
+  const occ2 = ext2 ? (ext2.w * ext2.h) / (plate2.w * plate2.h) : 0;
+  if (marks > 2 && occ2 < MECH.PLATE_MIN_OCCUPANCY) {
+    throw new LimitError(`${shot.shot_id}: ${kindLabel} payload covers ${Math.round(occ2 * 100)}% of its fitted plate, under the ${Math.round(MECH.PLATE_MIN_OCCUPANCY * 100)}% occupancy floor — the payload is too sparse for a plate; change the encoding or the shot (fix-design v2 A13)`);
+  }
+  return { plot: second.plot, win: second.win, L: second.L, geometry };
 }
 
 // ----------------------------------------------------------------
@@ -1105,7 +1174,8 @@ export function chartRegistration(shot, chartEl) {
       for (const c of g.cells) add('chart-cell', 'cell', regBox(c), 'exact');
       break;
     }
-    case 'TimelineChart': {
+    case 'TimelineChart':
+    case 'TimelineChart2': {
       axisH(g.axis.x0, g.axis.x1, g.axis.y);
       for (const t of g.ticks) {
         add('chart-tick', 'tick', {
@@ -2894,6 +2964,99 @@ function buildTimeline(shot, ctx, plot, L) {
   return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
 }
 
+function buildTimeline2(shot, ctx, plot, L) {
+  // TimelineChart2 (fix-design v2 §3): S1 plate fit is the
+  // dispatch's (A13, buildFittedChart); the successor's own
+  // change is M8 — milestone labels are CLAMPED inside the
+  // plot by construction. On the original, a milestone at an
+  // axis extreme centres its label on the point and the text
+  // runs off the plate ("ESERVE" for "RESERVE: $64.9M" at the
+  // axis start in the LAB_04 specimen). Here the label box is
+  // clamped into the plot; if clamping would make two labels
+  // touch, the build fails — a clipped or colliding label is
+  // unrepresentable, never silently shipped.
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const a0 = monthIndex(c.axis?.from, `${shot.shot_id} axis.from`);
+  const a1 = monthIndex(c.axis?.to, `${shot.shot_id} axis.to`);
+  if (!(a1 > a0)) throw new LimitError(`${shot.shot_id}: TimelineChart2 axis is empty`);
+  const events = c.events;
+  if (!Array.isArray(events) || events.length < 1 || events.length > L.max_events) {
+    throw new LimitError(`${shot.shot_id}: TimelineChart2 needs 1..${L.max_events} events`);
+  }
+  const evT = events.map((ev, i) => {
+    reqStr(shot, ev.label, L.label_max_chars, `timeline event ${i} label`);
+    const f = monthIndex(ev.from, `${shot.shot_id} event ${i} from`);
+    const t = monthIndex(ev.to, `${shot.shot_id} event ${i} to`);
+    if (!(t > f)) throw new LimitError(`${shot.shot_id}: timeline event ${i} ends before it starts`);
+    if (f < a0 || t > a1 + 1) throw new LimitError(`${shot.shot_id}: timeline event ${i} lies outside the axis`);
+    return { f, t };
+  });
+  const miles = c.milestones ?? [];
+  if (miles.length > L.max_milestones) throw new LimitError(`${shot.shot_id}: TimelineChart2 allows at most ${L.max_milestones} milestones`);
+  const miT = miles.map((m, i) => {
+    reqStr(shot, m.label, L.milestone_max_chars, `timeline milestone ${i} label`);
+    const at = monthIndex(m.at, `${shot.shot_id} milestone ${i} at`);
+    if (at < a0 || at > a1) throw new LimitError(`${shot.shot_id}: timeline milestone ${i} lies outside the axis`);
+    return at;
+  });
+  const labelSize = L.label_font_px_at_1080 * s;
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  const x = (m) => plot.x + ((m - a0) / (a1 - a0)) * plot.w;
+  const axisY = plot.y + lh + 16 * s;
+  const labels = [];
+  // Milestone labels above the axis, clamped into the plot
+  // (M8); adjacent labels may not touch, before or after the
+  // clamp.
+  const sorted = miles.map((m, i) => ({ m, at: miT[i] })).sort((p, q) => p.at - q.at);
+  let prevRight = -Infinity;
+  const mileGeo = [];
+  for (const { m, at } of sorted) {
+    const w = measureText(m.label, 'garamond700', labelSize);
+    const cx = x(at);
+    const lx = Math.min(Math.max(cx - w / 2, plot.x), plot.x + plot.w - w);
+    if (lx < prevRight + 6 * s) {
+      throw new LimitError(`${shot.shot_id}: TimelineChart2 milestone labels collide — spread them or drop one`);
+    }
+    prevRight = lx + w;
+    mileGeo.push({ x: round2(cx), y: round2(axisY) });
+    labels.push(chartLabel(m.label, lx, plot.y, w, 'garamond700', labelSize, CH.gold, 'left', 'milestone-label'));
+  }
+  // Year ticks under the axis line.
+  const ticks = [];
+  for (let yr = Math.ceil(a0 / 12) * 12; yr <= a1; yr += 12) {
+    ticks.push({ x: round2(x(yr)), text: String(yr / 12) });
+    labels.push(chartLabel(String(yr / 12), x(yr) - 24 * s, axisY + 6 * s, 48 * s, 'garamond400', 20 * s, CH.muted, 'center', 'axis-label'));
+  }
+  const rowTop = axisY + 34 * s;
+  // S1 (successor geometry): rows are PACKED — a row is its
+  // bar plus a fixed breathing gap, not an equal share of the
+  // whole plot height. On the original, four events spread
+  // over the full plot and the plate read near-empty between
+  // thin bars; here the payload occupies a compact band and
+  // the A13 fit hugs the plate to it. When the events are
+  // many, the packed height exceeds the plot and the rows
+  // take the available share exactly as the original's do.
+  const rowAvail = (plot.y + plot.h - rowTop) / events.length;
+  const barH = Math.min(30 * s, rowAvail * 0.52);
+  const rowH = Math.min(rowAvail, barH + 36 * s);
+  const bars = [];
+  for (const [i, ev] of events.entries()) {
+    const bx = x(evT[i].f);
+    const bw = Math.max(4 * s, x(evT[i].t) - bx);
+    const by = rowTop + i * rowH + (rowH - barH) / 2;
+    bars.push({ x: round2(bx), y: round2(by), w: round2(bw), h: round2(barH), color: CH.goldWash, stroke: CH.gold });
+    const lw = measureText(ev.label, 'garamond400', labelSize);
+    const inside = lw + 16 * s <= bw;
+    const lx = inside ? bx + 10 * s : bx + bw + 10 * s;
+    if (!inside && lx + lw > plot.x + plot.w) {
+      throw new LimitError(`${shot.shot_id}: timeline event ${i} label fits neither inside nor beside its bar`);
+    }
+    labels.push(chartLabel(ev.label, lx, by + barH / 2 - lh / 2, lw, 'garamond400', labelSize, CH.ink, 'left', 'event-label'));
+  }
+  return { axis: { x0: round2(plot.x), x1: round2(plot.x + plot.w), y: round2(axisY) }, ticks, milestones: mileGeo, bars, labels };
+}
+
 export function layoutShot(shot, env) {
   const ctx = { ...baseEnv(env), fps: env.fps };
   const { W, H, s, safe } = ctx;
@@ -4235,6 +4398,22 @@ export function layoutShot(shot, env) {
     case 'TimelineChart': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'TimelineChart', plot, win, buildTimeline(shot, ctx, plot, L));
+      break;
+    }
+    case 'TimelineChart2': {
+      // A13 plate fit (successor-scoped): the payload extent is
+      // the bars, milestone diamonds and every label the builder
+      // placed; marks = events + milestones.
+      const c = shot.props.chart ?? {};
+      const marks = (c.events?.length ?? 0) + (c.milestones?.length ?? 0);
+      const { plot, win, geometry } = buildFittedChart(shot, ctx, elements, credit, allFrames,
+        { chartProp: 'chart' }, buildTimeline2,
+        (g) => unionExtent([
+          ...g.bars,
+          ...g.milestones.map((m) => ({ x: m.x - 10, y: m.y - 10, w: 20, h: 20 })),
+          ...g.labels,
+        ]), marks, 'TimelineChart2');
+      pushChart(shot, ctx, elements, 'TimelineChart2', plot, win, geometry);
       break;
     }
     default:
