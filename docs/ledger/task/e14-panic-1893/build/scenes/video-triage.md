@@ -261,3 +261,206 @@ and splice into the next window's mid-word opening.
 This file is the video half of the cold_review evidence for
 the scene_sample record (triage_ref); the stills half is
 build/scenes/stills-triage.md.
+
+---
+
+# Addenda at Gate 4 close (2026-12-04)
+
+## G — disposition: ACCEPTED-AND-LOGGED (accept-and-log; no design-level remedy exists)
+
+Item G's disposition, deferred to the parent in the section
+above, is settled here as accept-and-log, on evidence gathered
+at the close:
+
+**(1) The 0.97 remedy is not available at design level.**
+frontFrac is not an authoring input. layout.mjs (the
+DualLineChart2 layout builder) computes it at line 2469 as
+`round2(cum[i] / acc)` — the point's cumulative arc-length
+fraction along its own series; for the last point cum[n−1]
+is identically acc, so frontFrac is identically 1, whatever
+the geometry. The point grammar the builder reads carries
+only label / value / valueText (callout construction over
+indices {0, peak, n−1}); no frontFrac, callout-timing or
+reveal field exists in the shotlist, the scene spec or the
+shotlist builder (grep-negative across shotlist.json,
+build/scenes/spec.py, build/scenes/build_shotlist.py).
+Setting a reachable fraction would require editing the
+frozen library (barred mid-episode; the root fix is already
+queued in the programme via the friction log) or adding a
+fabricated trailing data point so SEP is no longer last
+(barred by the verified record: the chart's window ends at
+SEP 1893 and the locked narration speaks exactly the four
+recorded points). The binding-window variant changes
+nothing: with a series win, templates.tsx computes prog as
+window progress, still clamped to [0, 1], so a frontFrac-1
+callout's opacity is clamp((prog − 1)/0.05) = 0 at every
+frame either way. E14_35's series carry win = null, so
+prog = u; the conclusion is the same.
+
+**(2) No adjacent treatment already carries the value.**
+A shotlist-wide search for the SEP figure as display text
+finds exactly one occurrence: E14_35's own valueText
+("$93.0M"). Cue 046 — the cue that speaks "about $93,000,000
+by September 30" — plays inside E14_35 itself, over the bare
+SEP points (final-still proof in section G). The following
+shot, E14_36 (cue 047, KineticStatement: "Cleveland wrote
+that the decline itself was the danger."), carries no
+figure, and no NumberCard anywhere in the episode displays
+the SEP value. The honest-carrier test fails.
+
+**(3) Accept-and-log.** The narration states both SEP
+values at their bound onsets (cue 046 for the reserve's
+≈$93,000,000; THE CUSTOM's $100M is the flat line anchored
+by its painted first-point callout "$100M"); the chart's
+title, both series and both first-point callouts paint; the
+end callouts and both series names are blocked by the named
+library defect (DualLineChart2 M5: a frontFrac-1 callout can
+never reach opacity), whose root fix belongs to a future
+library version through lab screening (friction log,
+2026-12-04). The design record's promise (amendment 16) is
+therefore met in speech and in the chart's anchors, and
+unmet only in the two end labels the mechanism cannot
+paint; the episode's evidence chain is unaffected. No frame
+was re-rendered for item G, so the samples file is
+byte-identical to the file both cold-review routes reviewed
+(sha256 aad265de…), and the reviews stand as reviewed.
+
+## ChatGPT route — video cold review of the same file (second route)
+
+Review: ChatGPT web (visual only) on e14-samples.mp4
+(sha256 aad265de…), the same three windows against the same
+excerpt map. Frame-verified at Gate 4 close (frames extracted
+from the samples file at the cited times; blackdetect re-run
+at the most sensitive setting, d=0.1, pix_th=0.10). Outcome:
+no finding survives as a new Gate 4 defect; the one point of
+substance (the chart's unexplained series) is item G, already
+confirmed and dispositioned above.
+
+### CG-1. Opening ~1 s "essentially black" — REJECTED on the frames
+
+blackdetect over the whole file at d=0.1 finds exactly one
+black stretch: 0.021–0.121 s (0.1 s — the fade head). Frames
+at file 0.2 / 0.5 / 1.0 s show the Cleveland portrait present
+from the fade (dim at 0.2 s, full at 0.5 s, credit line in
+frame) and the statement already revealing word by word
+("On February 8," at 1.0 s). There is no ~1 s black opening;
+the claim is disproven by the frames and the detector.
+
+### CG-2. Text reveal "feels mechanical" — NOTED-AND-REJECTED
+
+The word-by-word reveal is the frozen KineticStatement
+grammar, timed to the spoken words (the preflight word-sync
+layer PASSes on every statement shot). "Mechanical" is a
+taste description of the series' settled typography, not a
+defect claim with evidence.
+
+### CG-3. $62,315,400 plate covers much of the document; holds ~9 s — NOTED-AND-REJECTED
+
+Frame at file 10.0 s: E14_02's NumberCard plate sits centre
+over the AR 1895 page; the page's text remains framed and
+legible around the plate and the credit line is in frame.
+The plate is the shot's content — cue E14_002 states the
+figure and the card is its Exhibit treatment (the Gemini
+route recorded this same treatment as a positive). The
+~9 s is exactly the cue's own span (episode 7.42–16.48 =
+9.06 s): the hold is the narration's duration, not a stall.
+The card is one of the four static NumberCards of design
+amendment 15 — known/recorded in the stills triage (class
+8), not a new finding.
+
+### CG-4. Coin sentence "feels incomplete" at the window edge — REJECTED (window artefact)
+
+The beginning window ends at episode 20.000, mid-sentence:
+cue E14_003 runs episode 16.48–23.44 and its sentence
+completes at 23.44 in the episode and in the sealed take
+(the voice audit covers the locus; see Finding A for the
+same seam). A sample window's edge is not an episode cut.
+
+### CG-5. CHART section — length, label size, unexplained series, busy background — NOTED-AND-REJECTED, with the series point ACCEPTED as item G
+
+- Length: the window shows 20 s of one whole shot (E14_35,
+  episode 221.905–250.117, 28.21 s, four bound cues
+  043–046). A window's length is not episode pacing.
+- Label size: judged on the 960×540 sample encode. The
+  production stills at 1920×1080 were verified crisp at
+  native resolution (section B); readability is judged on
+  the 1080p stills (D14), the samples being 540p by rule
+  (D12).
+- Unexplained series: the one substantive point — it is
+  item G. The series names RESERVE / THE CUSTOM are among
+  the frontFrac-1 labels that never paint; the narration
+  names the reserve at cue 043 and the custom is the
+  regarded $100,000,000 line of the text. Confirmed,
+  dispositioned at item G above; no new defect.
+- Busy table background: the backing is doc-ar1894-reserve
+  — the Treasury reserve table itself — used as texture
+  under the frosted chart plate by recorded design
+  (design.md §CHART A; the shot's band_none entry; the
+  manifest's chart-plate, plate: true). The chart geometry
+  sits on the frosted plate, not on raw table text.
+
+### CG-6. Gold Standard Act page "static, with black side space" — NOTED-AND-REJECTED
+
+The same shot as Finding D (E14_73). Frames at file 41.5 /
+43.0 s: the statute page is framed on the series' dark
+ground, the credit line ("Gold Standard Act · 31 Stat. 45")
+occupying the left band, and the caption plate ("THE GOLD
+STANDARD ACT · 1900") arrives inside the window — the shot
+carries the recorded push-in (Finding D's frame
+verification across the full shot). The side space is the
+credited ground of the DocPage framing, not an error; a
+DocPage is evidence framing, not a full-bleed photograph.
+
+### CG-7. Bill plate covers the central design — REJECTED on the frames
+
+The same class as Finding E (E14_74). Frames at file 45.5 /
+48.5 s: the statement plate crosses the $20 note's central
+medallion — the designed statement treatment, the statement
+being the shot's content — while "Twenty Dollars", "LEGAL
+TENDER FOR TWENTY DOLLARS", "SERIES OF 1880" and the
+Hamilton portrait all sit clear and legible. The
+load-bearing claim (the design/denomination obscured) is
+disproven by the frames.
+
+### CG-8. Cash Room — "static"; heading repeats the spoken promise line; plate area empty at 0:50 — REJECTED / NOTED-AND-REJECTED
+
+- Static: REJECTED. The framing at file 49.9 vs 50.6 s
+  already differs, and Finding F's frames (50.5 / 55 / 59 s)
+  show the recorded camera move across the shot's focal
+  (0.62, 0.47) — the later frame is pushed in and shifted.
+- Heading repeats the promise line: NOTED-AND-REJECTED.
+  The card "A PROMISE WITH A NUMBER ON IT / THE PANIC OF
+  1893" is the Echo closing title card — the episode's own
+  title card arriving with the final cue (Finding F). An
+  end card carrying the episode's title is the format, not
+  a redundancy defect.
+- Plate area empty at 0:50: REJECTED as a defect. The
+  card's recorded reveal is shot-relative [0.35, 1.05] s and
+  the shot begins at file 49.67 s: at file 49.9 s the
+  photograph plays clean (its credit fading in) and by file
+  50.6 s the card is fully present. The ~0.7 s of clean
+  photograph is the reveal timing working as recorded;
+  before the card there is no plate waiting for content —
+  the photograph is the content.
+
+### CG-9. Printed source URLs (civilwaref.blogspot.com, picryl.com, …) — REJECTED (reviewer fabrication)
+
+No such URL appears anywhere in the packet, the pool or the
+on-screen credits. The episode's sources are the recorded
+pool assets with their credits in frame (Library of
+Congress; U.S. Treasury Annual Reports; National
+Numismatic Collection; 31 Stat. 45). Provenance invented by
+the reviewer is a reviewer defect; the production cites
+none of it.
+
+## Fixes applied at Gate 4 close
+
+None. No ChatGPT finding survived verification as a Gate 4
+defect, and item G's remedy does not exist at design level
+(disposition above), so no frame was re-rendered, the
+samples file stands byte-identical to the reviewed file
+(sha256 aad265de…), and the still_preflight PASS
+(build/scenes/preflight-record.json, pack_sha256 766e2f9d…)
+remains the standing verdict. This file, with both routes
+triaged, is the cold_review evidence for the scene_sample
+record.

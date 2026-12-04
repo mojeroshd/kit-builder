@@ -1,0 +1,955 @@
+{
+ "tool": "build_stills_pack.py",
+ "inputs": {
+  "manifest_sha256": "a253d8e591159aa0b36b9178e6fa1910aea735bc24894d2c00bc4541a222c96f",
+  "shotlist_sha256": "293e72b4341acb33a85112830ca3354a4aad592a547c5680dd99823d953a0818"
+ },
+ "shots": 76,
+ "shots_detail": [
+  {
+   "shot_id": "E14_01",
+   "template": "KineticStatement",
+   "span": "0.0s\u20137.4s",
+   "says": "On February 8, 1895, the Treasury of the United States signed a contract with private bankers.",
+   "stills": [
+    "E14_01__start.png",
+    "E14_01__mid.png",
+    "E14_01__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_02",
+   "template": "NumberCard",
+   "span": "7.4s\u201316.5s",
+   "says": "The government would sell $62,315,400 of its own bonds \u2014 not to the public, but to a syndicate in New York and London.",
+   "stills": [
+    "E14_02__start.png",
+    "E14_02__mid.png",
+    "E14_02__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_03",
+   "template": "KineticStatement",
+   "span": "16.5s\u201323.4s",
+   "says": "In return, the bankers would deliver 3,500,000 ounces of gold coin, at least half of it to be drawn from Europe.",
+   "stills": [
+    "E14_03__start.png",
+    "E14_03__mid.png",
+    "E14_03__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_04",
+   "template": "NumberCard",
+   "span": "23.4s\u201332.3s",
+   "says": "The Treasury's gold reserve \u2014 the fund standing behind the government's paper money \u2014 was down to $41,340,181.",
+   "stills": [
+    "E14_04__start.png",
+    "E14_04__mid.png",
+    "E14_04__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_05",
+   "template": "KineticStatement",
+   "span": "32.3s\u201335.2s",
+   "says": "This is the story of how it emptied.",
+   "stills": [
+    "E14_05__start.png",
+    "E14_05__mid.png",
+    "E14_05__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_06",
+   "template": "KineticStatement",
+   "span": "35.2s\u201338.4s",
+   "says": "No war did this. No foreign enemy did this.",
+   "stills": [
+    "E14_06__start.png",
+    "E14_06__mid.png",
+    "E14_06__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_07",
+   "template": "KineticStatement",
+   "span": "38.4s\u201350.1s",
+   "says": "The United States of 1893 was rich and at peace \u2014 and within two years its gold reserve would fall so low that the President of the United States would end by asking a private syndicate for gold.",
+   "stills": [
+    "E14_07__start.png",
+    "E14_07__mid.png",
+    "E14_07__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_08",
+   "template": "KineticStatement",
+   "span": "50.1s\u201353.0s",
+   "says": "Nobody stole the gold. Nobody burned it.",
+   "stills": [
+    "E14_08__start.png",
+    "E14_08__mid.png",
+    "E14_08__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_09",
+   "template": "KineticStatement",
+   "span": "53.0s\u201356.1s",
+   "says": "It left through the front door, lawfully, a note at a time.",
+   "stills": [
+    "E14_09__start.png",
+    "E14_09__mid.png",
+    "E14_09__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_10",
+   "template": "KineticStatement",
+   "span": "56.1s\u201360.7s",
+   "says": "The whole arrangement rested on one public assurance: the gold is there.",
+   "stills": [
+    "E14_10__start.png",
+    "E14_10__mid.png",
+    "E14_10__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_11",
+   "template": "KineticStatement",
+   "span": "60.7s\u201366.7s",
+   "says": "How does a government run out of gold in peacetime, slowly, in public, under its own laws?",
+   "stills": [
+    "E14_11__start.png",
+    "E14_11__mid.png",
+    "E14_11__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_12",
+   "template": "KineticStatement",
+   "span": "66.7s\u201370.5s",
+   "says": "The answer is a machine \u2014 and Congress built it.",
+   "stills": [
+    "E14_12__start.png",
+    "E14_12__mid.png",
+    "E14_12__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_13",
+   "template": "KineticStatement",
+   "span": "70.5s\u201374.3s",
+   "says": "Start with the rules, because the rules are the story.",
+   "stills": [
+    "E14_13__start.png",
+    "E14_13__mid.png",
+    "E14_13__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_14",
+   "template": "KineticStatement",
+   "span": "74.3s\u201382.3s",
+   "says": "Behind every promise the Treasury made stood a fund \u2014 the gold reserve, maintained since 1879 for the redemption of the government's paper.",
+   "stills": [
+    "E14_14__start.png",
+    "E14_14__mid.png",
+    "E14_14__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_15",
+   "template": "KineticStatement",
+   "span": "82.3s\u201388.7s",
+   "says": "It existed for one purpose: so that any holder of that paper asking for gold would be paid on the day he asked.",
+   "stills": [
+    "E14_15__start.png",
+    "E14_15__mid.png",
+    "E14_15__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_16",
+   "template": "KineticStatement",
+   "span": "88.7s\u201390.9s",
+   "says": "No statute fixed its size.",
+   "stills": [
+    "E14_16__start.png",
+    "E14_16__mid.png",
+    "E14_16__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_17",
+   "template": "QuoteCard",
+   "span": "90.9s\u2013101.6s",
+   "says": "President Cleveland, in his annual message of December 1894, put the custom into one sentence: \"$100,000,000 has been regarded as an adequate amount to accomplish its object.\" Regarded.",
+   "stills": [
+    "E14_17__start.png",
+    "E14_17__mid.png",
+    "E14_17__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_18",
+   "template": "KineticStatement",
+   "span": "101.6s\u2013107.2s",
+   "says": "Not required, not enacted \u2014 regarded. A custom was the only lock on the door.",
+   "stills": [
+    "E14_18__start.png",
+    "E14_18__mid.png",
+    "E14_18__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_19",
+   "template": "KineticStatement",
+   "span": "107.2s\u2013110.8s",
+   "says": "Then, in July 1890, Congress added a second rule.",
+   "stills": [
+    "E14_19__start.png",
+    "E14_19__mid.png",
+    "E14_19__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_20",
+   "template": "DocPage",
+   "span": "110.8s\u2013120.4s",
+   "says": "The Sherman Silver Purchase Act ordered the Treasury to buy silver \u2014 4,500,000 ounces of it, every month, at the market price \u2014 and to pay with a new paper note.",
+   "stills": [
+    "E14_20__start.png",
+    "E14_20__mid.png",
+    "E14_20__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_21",
+   "template": "KineticStatement",
+   "span": "120.4s\u2013127.2s",
+   "says": "The law let the Secretary of the Treasury redeem that note in gold or in silver, as he chose. In practice, the Treasury paid gold.",
+   "stills": [
+    "E14_21__start.png",
+    "E14_21__mid.png",
+    "E14_21__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_22",
+   "template": "KineticStatement",
+   "span": "127.2s\u2013129.6s",
+   "says": "Now watch the machine run.",
+   "stills": [
+    "E14_22__start.png",
+    "E14_22__mid.png",
+    "E14_22__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_23",
+   "template": "KineticStatement",
+   "span": "129.6s\u2013133.6s",
+   "says": "The Treasury buys the silver and pays the sellers with the new notes.",
+   "stills": [
+    "E14_23__start.png",
+    "E14_23__mid.png",
+    "E14_23__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_24",
+   "template": "KineticStatement",
+   "span": "133.6s\u2013135.8s",
+   "says": "The notes go out into the country.",
+   "stills": [
+    "E14_24__start.png",
+    "E14_24__mid.png",
+    "E14_24__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_25",
+   "template": "KineticStatement",
+   "span": "135.8s\u2013141.6s",
+   "says": "But a note is a promise, and its holder can present it at the Treasury and demand coin.",
+   "stills": [
+    "E14_25__start.png",
+    "E14_25__mid.png",
+    "E14_25__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_26",
+   "template": "KineticStatement",
+   "span": "141.6s\u2013146.0s",
+   "says": "The law left the choice of metal to the Secretary \u2014 gold or silver.",
+   "stills": [
+    "E14_26__start.png",
+    "E14_26__mid.png",
+    "E14_26__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_27",
+   "template": "KineticStatement",
+   "span": "146.0s\u2013151.6s",
+   "says": "The Treasury paid gold. And then the note did not die.",
+   "stills": [
+    "E14_27__start.png",
+    "E14_27__mid.png",
+    "E14_27__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_28",
+   "template": "KineticStatement",
+   "span": "151.6s\u2013156.1s",
+   "says": "Redeemed notes were put out again, to be presented again.",
+   "stills": [
+    "E14_28__start.png",
+    "E14_28__mid.png",
+    "E14_28__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_29",
+   "template": "DocPage",
+   "span": "156.1s\u2013167.8s",
+   "says": "Cleveland described the loop himself, in his message to the special session in August 1893: a note paid out for silver, presented for gold, sent out again \u2014 an endless chain.",
+   "stills": [
+    "E14_29__start.png",
+    "E14_29__mid.png",
+    "E14_29__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_30",
+   "template": "KineticStatement",
+   "span": "167.8s\u2013177.4s",
+   "says": "The purchases did not pause for doubt, either. Month after month, in good times and bad, the order stood: buy the silver, issue the note.",
+   "stills": [
+    "E14_30__start.png",
+    "E14_30__mid.png",
+    "E14_30__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_31",
+   "template": "NumberCard",
+   "span": "177.4s\u2013197.0s",
+   "says": "The machine ran a little over three years. In that time the Treasury bought 168,674,682.53 fine ounces of silver and issued $155,931,002 in notes against it.",
+   "stills": [
+    "E14_31__start.png",
+    "E14_31__mid.png",
+    "E14_31__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_32",
+   "template": "KineticStatement",
+   "span": "197.0s\u2013210.7s",
+   "says": "Between May 1, 1892 and July 15, 1893 alone, a little more than $54,000,000 of the notes went out \u2014 and about $49,000,000 came back out of the reserve in gold paid for their redemption.",
+   "stills": [
+    "E14_32__start.png",
+    "E14_32__mid.png",
+    "E14_32__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_33",
+   "template": "NumberCard",
+   "span": "210.7s\u2013217.2s",
+   "says": "By that July, the notes issued under the Act stood at more than $147,000,000 in total.",
+   "stills": [
+    "E14_33__start.png",
+    "E14_33__mid.png",
+    "E14_33__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_34",
+   "template": "KineticStatement",
+   "span": "217.2s\u2013221.9s",
+   "says": "The silver stayed in the vaults. The gold walked out the door.",
+   "stills": [
+    "E14_34__start.png",
+    "E14_34__mid.png",
+    "E14_34__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_35",
+   "template": "DualLineChart2",
+   "span": "221.9s\u2013250.1s",
+   "says": "And the reserve told the story in public, one dated figure at a time. In March 1893 it stood at about $101,000,000. In April it fell below the hundred-million line for the first time since the fund was established: $97,011,330. It kept falling while Congress debated the repeal \u2014 about $96,000,000 in August 1893, about $93,000,000 by September 30.",
+   "stills": [
+    "E14_35__start.png",
+    "E14_35__mid.png",
+    "E14_35__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_36",
+   "template": "KineticStatement",
+   "span": "250.1s\u2013253.6s",
+   "says": "Cleveland wrote that the decline itself was the danger.",
+   "stills": [
+    "E14_36__start.png",
+    "E14_36__mid.png",
+    "E14_36__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_37",
+   "template": "KineticStatement",
+   "span": "253.6s\u2013266.7s",
+   "says": "Every newspaper reader could watch the fund shrink, and every holder of paper could do the arithmetic of fear: if the gold runs out, the last man in line is paid in silver. Rational men joined the line early.",
+   "stills": [
+    "E14_37__start.png",
+    "E14_37__mid.png",
+    "E14_37__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_38",
+   "template": "KineticStatement",
+   "span": "266.7s\u2013272.3s",
+   "says": "The machine needed no villain. It needed only its own rules \u2014 and time.",
+   "stills": [
+    "E14_38__start.png",
+    "E14_38__mid.png",
+    "E14_38__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_39",
+   "template": "KineticStatement",
+   "span": "272.3s\u2013282.0s",
+   "says": "The machine explains how the reserve emptied. It does not explain the whole panic. For that, go back to 1890 \u2014 the reserve was not the only weakness.",
+   "stills": [
+    "E14_39__start.png",
+    "E14_39__mid.png",
+    "E14_39__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_40",
+   "template": "KineticStatement",
+   "span": "282.0s\u2013294.5s",
+   "says": "In November 1890, the great London house of Baring Brothers nearly failed on Argentine loans; a guarantee fund organized by the Bank of England held it up, and European money grew shy of American paper.",
+   "stills": [
+    "E14_40__start.png",
+    "E14_40__mid.png",
+    "E14_40__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_41",
+   "template": "KineticStatement",
+   "span": "294.5s\u2013307.0s",
+   "says": "Then, on February 20, 1893, the Philadelphia and Reading Railroad \u2014 carrying a debt of more than $125,000,000 \u2014 could not pay its debts and passed into the hands of receivers.",
+   "stills": [
+    "E14_41__start.png",
+    "E14_41__mid.png",
+    "E14_41__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_42",
+   "template": "KineticStatement",
+   "span": "307.0s\u2013315.1s",
+   "says": "A failure that size does not stay in one ledger. Every bank that had lent to the road, every town that lived by it, felt the ground move.",
+   "stills": [
+    "E14_42__start.png",
+    "E14_42__mid.png",
+    "E14_42__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_43",
+   "template": "KineticStatement",
+   "span": "315.1s\u2013319.5s",
+   "says": "In the interior, depositors were already drawing out their money and hoarding it.",
+   "stills": [
+    "E14_43__start.png",
+    "E14_43__mid.png",
+    "E14_43__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_44",
+   "template": "KineticStatement",
+   "span": "319.5s\u2013330.8s",
+   "says": "Until that winter, the shrinking reserve had been Washington's problem \u2014 a number in a Treasury statement. Now it became a question asked at every bank counter in the country: is my money still there?",
+   "stills": [
+    "E14_44__start.png",
+    "E14_44__mid.png",
+    "E14_44__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_45",
+   "template": "KineticStatement",
+   "span": "330.8s\u2013335.2s",
+   "says": "In the first days of May 1893, the stock market broke.",
+   "stills": [
+    "E14_45__start.png",
+    "E14_45__mid.png",
+    "E14_45__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_46",
+   "template": "KineticStatement",
+   "span": "335.2s\u2013342.1s",
+   "says": "On May 5, the National Cordage Company \u2014 the rope trust, a market favorite \u2014 failed and passed into receivership.",
+   "stills": [
+    "E14_46__start.png",
+    "E14_46__mid.png",
+    "E14_46__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_47",
+   "template": "KineticStatement",
+   "span": "342.1s\u2013348.9s",
+   "says": "Credit, which is only trust with a date on it, vanished. Then the banks began to close their doors.",
+   "stills": [
+    "E14_47__start.png",
+    "E14_47__mid.png",
+    "E14_47__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_48",
+   "template": "KineticStatement",
+   "span": "348.9s\u2013356.8s",
+   "says": "Across the country, depositors queued for their money; banks suspended cash payments; currency went into hoards and mattresses.",
+   "stills": [
+    "E14_48__start.png",
+    "E14_48__mid.png",
+    "E14_48__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_49",
+   "template": "ShareDonut2",
+   "span": "356.8s\u2013381.4s",
+   "says": "Count the damage the way the Comptroller of the Currency counted it, for the year ending October 31, 1893: 158 national banks suspended, with liabilities of $83,042,347. 86 of them resumed business. 65 were insolvent and went into receivers' hands. 7 were still in examiners' hands when the count was made.",
+   "stills": [
+    "E14_49__start.png",
+    "E14_49__mid.png",
+    "E14_49__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_50",
+   "template": "KineticStatement",
+   "span": "381.4s\u2013386.8s",
+   "says": "Most tellings of this story will tell you that 500 banks failed. The record does not say that.",
+   "stills": [
+    "E14_50__start.png",
+    "E14_50__mid.png",
+    "E14_50__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_51",
+   "template": "KineticStatement",
+   "span": "386.8s\u2013396.7s",
+   "says": "It counts 503 banks of every kind that suspended payments between May and August 1893 \u2014 suspensions, not failures, and most of those banks reopened.",
+   "stills": [
+    "E14_51__start.png",
+    "E14_51__mid.png",
+    "E14_51__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_52",
+   "template": "KineticStatement",
+   "span": "396.7s\u2013403.1s",
+   "says": "The truth is smaller, and in a way worse: the system did not collapse. It froze.",
+   "stills": [
+    "E14_52__start.png",
+    "E14_52__mid.png",
+    "E14_52__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_53",
+   "template": "KineticStatement",
+   "span": "403.1s\u2013418.9s",
+   "says": "And so the banks improvised. On June 17, 1893, New York's clearing house began issuing emergency paper of its own \u2014 loan certificates the banks would accept from one another when nothing else would serve.",
+   "stills": [
+    "E14_53__start.png",
+    "E14_53__mid.png",
+    "E14_53__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_54",
+   "template": "NumberCard",
+   "span": "418.9s\u2013427.4s",
+   "says": "$41,500,000 were issued in all; $38,300,000 were outstanding at the peak; every dollar was redeemed by November 1.",
+   "stills": [
+    "E14_54__start.png",
+    "E14_54__mid.png",
+    "E14_54__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_55",
+   "template": "MapShot",
+   "span": "427.4s\u2013435.4s",
+   "says": "America had no central bank. In the summer of 1893 it had a fund, a custom \u2014 and an improvisation.",
+   "stills": [
+    "E14_55__start.png",
+    "E14_55__mid.png",
+    "E14_55__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_56",
+   "template": "KineticStatement",
+   "span": "435.4s\u2013440.8s",
+   "says": "Now the ledger: who paid, who profited, and who bore the cost.",
+   "stills": [
+    "E14_56__start.png",
+    "E14_56__mid.png",
+    "E14_56__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_57",
+   "template": "DocPage",
+   "span": "440.8s\u2013451.6s",
+   "says": "Cleveland got his repeal. He had called Congress into special session to demand it, and on November 1, 1893, the silver-purchase clause was struck from the law and the machine stopped buying.",
+   "stills": [
+    "E14_57__start.png",
+    "E14_57__mid.png",
+    "E14_57__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_58",
+   "template": "KineticStatement",
+   "span": "451.6s\u2013456.1s",
+   "says": "The depression did not stop. It ran on toward 1897.",
+   "stills": [
+    "E14_58__start.png",
+    "E14_58__mid.png",
+    "E14_58__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_59",
+   "template": "KineticStatement",
+   "span": "456.1s\u2013466.0s",
+   "says": "Nor had repeal canceled the notes already out: the notes the machine had issued stayed redeemable in coin, and a frightened country went on demanding gold.",
+   "stills": [
+    "E14_59__start.png",
+    "E14_59__mid.png",
+    "E14_59__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_60",
+   "template": "TimelineChart2",
+   "span": "466.0s\u2013514.0s",
+   "says": "Twice in 1894 the Treasury sold bonds to refill the fund: $58,633,295.71 in February, and $58,538,500 in November. Watch the fund anyway. January 1894: $74,108,149. July 1, 1894: $64,873,024.06. February 8, 1895: $41,340,181. The withdrawals were accelerating: $31,907,221 went out in December 1894, and $45,117,738 in January 1895.",
+   "stills": [
+    "E14_60__start.png",
+    "E14_60__mid.png",
+    "E14_60__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_61",
+   "template": "KineticStatement",
+   "span": "514.0s\u2013521.3s",
+   "says": "The bond sales had bought months. They had not bought safety. So the Treasury signed the contract this episode opened with.",
+   "stills": [
+    "E14_61__start.png",
+    "E14_61__mid.png",
+    "E14_61__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_62",
+   "template": "KineticStatement",
+   "span": "521.3s\u2013537.7s",
+   "says": "The syndicate \u2014 Morgan's house in New York, Belmont, and their European partners \u2014 delivered gold coin and bullion to the value of $65,116,244.62; the last deposit landed on June 24, 1895.",
+   "stills": [
+    "E14_62__start.png",
+    "E14_62__mid.png",
+    "E14_62__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_63",
+   "template": "KineticStatement",
+   "span": "537.7s\u2013543.0s",
+   "says": "The Treasury paid with $62,315,400 of 4 percent bonds.",
+   "stills": [
+    "E14_63__start.png",
+    "E14_63__mid.png",
+    "E14_63__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_64",
+   "template": "KineticStatement",
+   "span": "543.0s\u2013557.2s",
+   "says": "Who profited? The syndicate's own books record it for the American account: a profit of $1,534,516.72, plus interest, divided on September 20, 1895.",
+   "stills": [
+    "E14_64__start.png",
+    "E14_64__mid.png",
+    "E14_64__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_65",
+   "template": "KineticStatement",
+   "span": "557.2s\u2013562.4s",
+   "says": "What the European account earned, the books do not state. That figure is unknown.",
+   "stills": [
+    "E14_65__start.png",
+    "E14_65__mid.png",
+    "E14_65__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_66",
+   "template": "KineticStatement",
+   "span": "562.4s\u2013567.6s",
+   "says": "Who bore the cost? The depositors who queued. The borrowers who were called.",
+   "stills": [
+    "E14_66__start.png",
+    "E14_66__mid.png",
+    "E14_66__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_67",
+   "template": "KineticStatement",
+   "span": "567.6s\u2013582.5s",
+   "says": "The workers of a four-year depression in a country that kept no official count of its unemployed \u2014 Lebergott's later estimate, an estimate and not a count, puts 1894 at 18.4 in every 100 workers out of work.",
+   "stills": [
+    "E14_67__start.png",
+    "E14_67__mid.png",
+    "E14_67__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_68",
+   "template": "KineticStatement",
+   "span": "582.5s\u2013593.7s",
+   "says": "And who walked away clean? The syndicate. It promised gold, it delivered gold, it was paid in full \u2014 and its American account closed with a booked profit.",
+   "stills": [
+    "E14_68__start.png",
+    "E14_68__mid.png",
+    "E14_68__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_69",
+   "template": "KineticStatement",
+   "span": "593.7s\u2013595.5s",
+   "says": "The deliveries were completed.",
+   "stills": [
+    "E14_69__start.png",
+    "E14_69__mid.png",
+    "E14_69__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_70",
+   "template": "NumberCard",
+   "span": "595.5s\u2013605.1s",
+   "says": "By July 8, 1895, the reserve stood at $107,571,230 \u2014 above the old line again.",
+   "stills": [
+    "E14_70__start.png",
+    "E14_70__mid.png",
+    "E14_70__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_71",
+   "template": "KineticStatement",
+   "span": "605.1s\u2013614.1s",
+   "says": "The fund had recovered. The argument had not: the silver question outlived the crisis, and the depression outlasted the repeal.",
+   "stills": [
+    "E14_71__start.png",
+    "E14_71__mid.png",
+    "E14_71__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_72",
+   "template": "KineticStatement",
+   "span": "614.1s\u2013618.5s",
+   "says": "Repeal had left the machine's notes in circulation, redeemable in coin.",
+   "stills": [
+    "E14_72__start.png",
+    "E14_72__mid.png",
+    "E14_72__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_73",
+   "template": "DocPage",
+   "span": "618.5s\u2013630.1s",
+   "says": "The lessons were written down the slow way. In 1900, the law finally did what custom never could, and set a gold reserve in statute: $150,000,000, in gold coin and bullion.",
+   "stills": [
+    "E14_73__start.png",
+    "E14_73__mid.png",
+    "E14_73__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_74",
+   "template": "KineticStatement",
+   "span": "630.1s\u2013634.7s",
+   "says": "But begin where the paper begins. A reserve is a promise with a number on it.",
+   "stills": [
+    "E14_74__start.png",
+    "E14_74__mid.png",
+    "E14_74__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_75",
+   "template": "PhotoCard",
+   "span": "634.7s\u2013645.0s",
+   "says": "In 1893, America watched the number fall \u2014 in public, month by month \u2014 and learned what a promise is worth on the day everyone asks for it at once.",
+   "stills": [
+    "E14_75__start.png",
+    "E14_75__mid.png",
+    "E14_75__final.png"
+   ]
+  },
+  {
+   "shot_id": "E14_76",
+   "template": "EndCard",
+   "span": "645.0s\u2013651.5s",
+   "says": "",
+   "stills": [
+    "E14_76__start.png",
+    "E14_76__mid.png",
+    "E14_76__final.png"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "file": "sheet-00.jpg",
+   "sha256": "302d772d477bc94fd06a6add1b1ba6c92b6e276db13ab10eb34f204730365974"
+  },
+  {
+   "file": "sheet-01.jpg",
+   "sha256": "e8ce3f72ce65d61102cdd9e688f09b7baafe07d8ace4d6b31815e6a67195eac5"
+  },
+  {
+   "file": "sheet-02.jpg",
+   "sha256": "0b4ad59509d2ec80bde579f3b05c748a8fda16d38ae6e70f6d8b2ab8ee69a3b7"
+  },
+  {
+   "file": "sheet-03.jpg",
+   "sha256": "02da3d72b48709310f413a7a4a35100a38e7a8eced255765e0117f23e00f09fe"
+  },
+  {
+   "file": "sheet-04.jpg",
+   "sha256": "087e7e8581af83196d2d8e749a3d9c069d6e6889c77949d13a31a9fcd7a10853"
+  },
+  {
+   "file": "sheet-05.jpg",
+   "sha256": "f532f3e2f5dd9398b48bf5d3b2defd4ab1187b2d29e485bb5388d991e70c173e"
+  },
+  {
+   "file": "sheet-06.jpg",
+   "sha256": "d1b480ee19765d6064219305fc53dd91012e0f496a6a2b38b082e9d9010a0d2e"
+  },
+  {
+   "file": "sheet-07.jpg",
+   "sha256": "a9fb2a8d94064a4d8965ce34135f15afbf2ecbf2aed3b4cc83bf7c626cdac8f6"
+  },
+  {
+   "file": "sheet-08.jpg",
+   "sha256": "ef2c96801cdca7eda8490a6f6a5062a241592f87155882f92e11613a79fb3919"
+  },
+  {
+   "file": "sheet-09.jpg",
+   "sha256": "137f2434aaaa3be95efdc22ad650e24a20d5801a110ce4b10e4e3ebf0eafdc1d"
+  },
+  {
+   "file": "sheet-10.jpg",
+   "sha256": "316e9b22ad1eebff5c5f963684e2f8ffca77d5cf728386d4a12d6b03cc7d20dc"
+  },
+  {
+   "file": "sheet-11.jpg",
+   "sha256": "04c275c8d1da9a81adc56e3dc01797e1c5b4897a8d420ce57fa01f64cb13174c"
+  },
+  {
+   "file": "sheet-12.jpg",
+   "sha256": "078a486e4689cd00ac77d97b461a0e987bc47fb6c936f0d97f649fad7c57e16a"
+  },
+  {
+   "file": "sheet-13.jpg",
+   "sha256": "53541efb91756ab9734f169caf5bb8a5248018e33b27ec91ee42a3d7f57f3e63"
+  },
+  {
+   "file": "sheet-14.jpg",
+   "sha256": "3caa86e98f306fca67e90a3d5fe2fa5463c08b02b2ca5d82d4a9818bc75843da"
+  },
+  {
+   "file": "sheet-15.jpg",
+   "sha256": "4aa5384aa849875fa2d39e60c7f15726c99b7a6052868505bded1f8494513842"
+  },
+  {
+   "file": "sheet-16.jpg",
+   "sha256": "7447a8f07ff3cc31ea91518f68a34d2756b4e0a0c8f84b3deee58377cf7b2fb6"
+  },
+  {
+   "file": "sheet-17.jpg",
+   "sha256": "4c1c48698919e33eeec692ca9fc7d82448b6619acd1ecf8d7f01078f63a869fd"
+  },
+  {
+   "file": "sheet-18.jpg",
+   "sha256": "06ad9697ca4b5da810a1924811e51283438b73f049dcb30dec6d382081a56c18"
+  },
+  {
+   "file": "sheet-19.jpg",
+   "sha256": "fcad2604bbf230ca6920b216afb95cab4f07c14db43131c50f609a4b7abe0f41"
+  },
+  {
+   "file": "sheet-20.jpg",
+   "sha256": "a01c3818a6019aed3b936c5bee74a70fdfcae0037d35d500245e4003df6e129b"
+  },
+  {
+   "file": "sheet-21.jpg",
+   "sha256": "d5e62d1f9302065b4f494987c6a61d563c743078b0c7898e7dc95ad5ba77c347"
+  },
+  {
+   "file": "sheet-22.jpg",
+   "sha256": "a70d3594f8fb39c2203f276a708dba05485409268cab55fc920fe8db706fa536"
+  },
+  {
+   "file": "sheet-23.jpg",
+   "sha256": "35c3299dc4922318d1e6a9a2262285af932b3997ef6784d1b77c90be5b6c200f"
+  },
+  {
+   "file": "sheet-24.jpg",
+   "sha256": "4aad9406b7f476f2beaa15fb0ce96c41c3e17e53334ea3b2c502dbda7d40ba3e"
+  },
+  {
+   "file": "sheet-25.jpg",
+   "sha256": "211fdb941759972df80c6198b0b5189d3e43ea18ffb5c63ad25c131ddf680829"
+  }
+ ],
+ "questions_file": "questions.json",
+ "questions_sha256": "1bff12ee5e26c999858bf1e1bc4dc7824bcd70b7bd4e0d32d50896b87c00ea1a",
+ "questions": 7
+}
