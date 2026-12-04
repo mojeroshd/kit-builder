@@ -20,8 +20,12 @@ what this gate encodes:
   framing is head-and-shoulders with the eyes on the eye
   band — never a face-only centre fill.
 
-PRONG (a) EYE TARGET: at the camera's end state (spring
-settled, u = 1), the frame centre, mapped back into raw
+PRONG (a) EYE TARGET: at the camera's end state — the
+LAST RENDERED FRAME (frame round(duration*fps) - 1, whose
+spring progress is the renderer's, not the u = 1 limit;
+gate repair Z6: at the threshold the two readings differ,
+0.749900 vs 0.750020 of frame height, and the gate judges
+what ships) — the frame centre, mapped back into raw
 asset pixels through the shot's own photo chain, must sit
 at the recorded face's eye height within TOL_DY face
 heights. The eye height is the YuNet landmark mean when
@@ -33,13 +37,18 @@ left-of-centre); the owner's defect class is vertical.
 
 PRONG (b) NATURAL FRAMING (anti-gaming): the pass may not
 be achieved by cropping or centring the face.
-  (b1) END FACE FILL: the dominant face's derived height at
-       the end state must be <= END_FACE_MAX_FRAC of the
-       frame height. Band derived from E14's framings: the
-       natural head-and-shoulders ends cluster at 0.27–0.62
-       of frame height; the disputed face-fills measure
-       0.94 (E14_61 pre-cure), 1.11 (E14_01) and 1.24
-       (E14_61 cured).
+  (b1) FACE FILL, BOTH STATES: the face's derived height
+       at the END state (END_FACE_FILL) and at the START
+       state (START_FACE_FILL, gate repair Z4 — a zoom-out
+       could open on a 0.995 face fill while every end
+       prong passed) must each be <= END_FACE_MAX_FRAC of
+       the frame height. One cap for both states: the
+       start of a zoom-out is a framing the viewer sits
+       in exactly as the end of a zoom-in is. Band derived
+       from E14's framings: the natural head-and-shoulders
+       ends cluster at 0.27–0.62 of frame height; the
+       disputed face-fills measure 0.94 (E14_61 pre-cure),
+       1.11 (E14_01) and 1.24 (E14_61 cured).
   (b2) START HIDES THE BODY: when the asset itself extends
        at least ASSET_MARGIN_FRAC face heights beyond the
        face box on the top or the bottom, the start frame's
@@ -54,23 +63,50 @@ be achieved by cropping or centring the face.
        rule whatever the camera does; the routes are a
        wider source crop or a non-zoom treatment.
 
-SCOPE (declared, never silent): photo-chain carriers
-(full-bleed photo / map elements) whose camera record is
-non-identity (a scale or tx move is engaged) and whose
-cover-fit overflows vertically (ih * cover_scale > frame
-height) — where the fit does not overflow, the focal y is
-a physical no-op (the banknote-portrait class: the whole
-asset height is always visible, so no zoom target exists
-to judge) and the shot is recorded OUT_OF_SCOPE with that
-reason. Region carriers (a photo element carrying a bbox)
-are judged by the face layer's region derivation and are
-recorded OUT_OF_SCOPE here. Within scope, the DOMINANT
-face (largest derived height at the end state) is engaged
-iff its end height reaches ENGAGE_FRAC of the frame
-height; a shot whose faces are all smaller is recorded
-NO_DOMINANT_FACE. A required input that is missing — the
-asset file, a runnable detector, a usable face box — is
-INCOMPLETE (fail closed), never a pass.
+EVERY FACE IS JUDGED (gate repair Z2): until the repair
+the gate judged only the DOMINANT face (largest derived
+height), and the adapter merged adjudication manual_face
+rows into the detector's faces before that selection — a
+larger hand-written box displaced the real face and a neck
+zoom passed (dy +0.961 -> PASS dy 0.000). Now every face
+that engages is assessed and a violation on ANY of them
+fails the shot; manual rows may add scrutiny, never
+displace it. (Residual, recorded in DECISIONS: the seal
+traces a manual face to its adjudication row but cannot
+prove a face exists at those coordinates; after this
+repair an injected box can cause a refusal, never a pass.)
+
+SCOPE (declared, never silent; gate repair Z1/Z5):
+photo-chain carriers (full-bleed photo / map elements)
+whose camera record is non-identity (a scale or tx move
+is engaged) and whose cover chain CROPS the asset height
+at some state of the move — carrier_scope(): the chain's
+max scale (cover * max(scaleFrom, scaleTo); the spring is
+monotonic, so the extreme is at an end state) times the
+asset height exceeds the frame height. The old scope test
+(cover-fit overflow alone) excluded landscape assets a
+zoom still crops (2400x1200 at 2x: dy +1.895 unjudged);
+the class that remains out of scope is PROVEN inert: at
+every instant the whole asset height is visible, so the
+focal y cannot select a vertical window at all (the
+banknote-portrait class at cover, tx-only moves). A
+carrier is a REGION carrier only when its manifest bbox
+is smaller than the frame (is_region_carrier) — layout
+gives every full-bleed element a full-frame bbox, and
+before the repair that branch swallowed all 70 of E14's
+photo/map carriers (0 judged, layer PASS). Region
+carriers are judged by the face layer's region derivation
+and are recorded OUT_OF_SCOPE here. Within scope, a face
+is engaged iff its end height reaches ENGAGE_FRAC of the
+frame height (or its start height does — the start fill
+prong's materiality line). A shot whose recorded faces
+are all unengaged, or on which the detector finds no face
+at all, is NOT a pass: the adapter records it INCOMPLETE
+(gate repair Z3 — absence is never a pass) unless a
+no_face adjudication row attests the backing carries no
+face. A required input that is missing — the asset file,
+a runnable detector, a usable face box — is INCOMPLETE
+(fail closed), never a pass.
 
 The pure assessor (assess_shot) takes plain data so the
 planted-defect proofs in root_gates_negative_tests.py run
@@ -104,27 +140,52 @@ def _eye_frac(face):
     return BAND_CENTRE
 
 
+def _last_frame(duration_s, fps=30):
+    """The last RENDERED frame of the shot (gate repair
+    Z6): a shot of duration_s at fps renders
+    round(duration_s * fps) frames, numbered from 0, so
+    the last is that count minus one. The chain's u at
+    that frame is the renderer's spring state; the u = 1
+    limit is a frame that never ships."""
+    total = int(round(max(duration_s, 0.0) * fps))
+    return max(total - 1, 0), total
+
+
 def assess_face(iw, ih, face, focal, camera, width, height,
                 duration_s):
     """Judge ONE recorded face under one shot's camera.
-    Returns a dict: engaged, dy (prong a, face heights),
-    end_h_frac (b1), start_shows (b2), asset_share (b3),
-    violations (rule names). Pure geometry via the face
-    layer's own photo chain — the same transform the
-    renderer and the face layer derive from."""
+    Returns a dict: engaged (end-state engagement), judged
+    (materially present at either state), dy (prong a,
+    face heights), end_h_frac / start_h_frac (b1),
+    start_shows (b2), asset_share (b3), violations (rule
+    names). Pure geometry via the face layer's own photo
+    chain — the same transform the renderer and the face
+    layer derive from — evaluated at frame 0 and at the
+    last rendered frame."""
     fx = float(face["x"]); fy = float(face["y"])
     fw = float(face["w"]); fh = float(face["h"])
     chain = fo.photo_chain(iw, ih, focal, camera, width, height)
     fps = 30
-    end_frame = int(round(max(duration_s, 0.0) * fps))
-    a0, _, bx0, by0 = chain.at(0, end_frame, duration_s, fps)
-    a1, _, bx1, by1 = chain.at(end_frame, end_frame,
+    last_frame, total = _last_frame(duration_s, fps)
+    a0, _, bx0, by0 = chain.at(0, total, duration_s, fps)
+    a1, _, bx1, by1 = chain.at(last_frame, total,
                                duration_s, fps)
     end_h_frac = fh * a1 / height
+    start_h_frac = fh * a0 / height
     engaged = end_h_frac >= ENGAGE_FRAC - _EPS
-    out = {"engaged": engaged, "end_h_frac": end_h_frac,
+    judged = engaged or start_h_frac >= ENGAGE_FRAC - _EPS
+    out = {"face": face, "source": face.get("source"),
+           "engaged": engaged, "judged": judged,
+           "end_h_frac": end_h_frac,
+           "start_h_frac": start_h_frac,
            "asset_share": fh / ih if ih else None,
            "dy": None, "start_shows": [], "violations": []}
+    # prong (b1), start state (gate repair Z4): the fill
+    # cap binds the opening framing as it binds the end —
+    # a face filling the frame is materially present by
+    # definition, so this prong needs no engagement test.
+    if start_h_frac > END_FACE_MAX_FRAC + _EPS:
+        out["violations"].append("START_FACE_FILL")
     if not engaged:
         return out
     # prong (a): frame centre at the end state, in raw px
@@ -162,24 +223,34 @@ def assess_face(iw, ih, face, focal, camera, width, height,
 
 def assess_shot(iw, ih, faces, focal, camera, width, height,
                 duration_s):
-    """Judge a shot's faces: the dominant face (largest
-    derived height at the end state) carries the verdict.
-    Returns {state, dominant, assessments} where state is
-    PASS / FAIL / NO_DOMINANT_FACE."""
+    """Judge EVERY recorded face of a shot (gate repair
+    Z2 — the dominant-only selection let a larger manual
+    box displace the real face). Returns {state,
+    dominant, assessments} where state is PASS / FAIL /
+    NO_DOMINANT_FACE (faces recorded, none judged) /
+    NO_FACE (no faces recorded at all). The adapter maps
+    the last two to INCOMPLETE on an in-scope carrier —
+    they are not verdicts and never a pass. `dominant`
+    (the largest derived height at the end state) is kept
+    as a reporting convenience only; it carries no part
+    of the verdict."""
     if not faces:
-        return {"state": "NO_DOMINANT_FACE", "dominant": None,
+        return {"state": "NO_FACE", "dominant": None,
                 "assessments": []}
     chain = fo.photo_chain(iw, ih, focal, camera, width, height)
     fps = 30
-    end_frame = int(round(max(duration_s, 0.0) * fps))
-    a1 = chain.at(end_frame, end_frame, duration_s, fps)[0]
+    last_frame, total = _last_frame(duration_s, fps)
+    a1 = chain.at(last_frame, total, duration_s, fps)[0]
     dom = max(faces, key=lambda f: float(f["h"]) * a1)
-    assessments = [assess_face(iw, ih, dom, focal, camera,
-                               width, height, duration_s)]
-    state = "PASS" if assessments[0]["engaged"] else \
-        "NO_DOMINANT_FACE"
-    if assessments[0]["violations"]:
+    assessments = [assess_face(iw, ih, f, focal, camera,
+                               width, height, duration_s)
+                   for f in faces]
+    if any(a["violations"] for a in assessments):
         state = "FAIL"
+    elif any(a["judged"] for a in assessments):
+        state = "PASS"
+    else:
+        state = "NO_DOMINANT_FACE"
     return {"state": state, "dominant": dom,
             "assessments": assessments}
 
@@ -202,3 +273,56 @@ def vertical_overflow(iw, ih, width, height):
     cannot move the framing (the no-op class)."""
     cs = max(width / iw, height / ih)
     return ih * cs - height
+
+
+def is_region_carrier(bbox, width, height):
+    """A manifest element is a REGION carrier iff its
+    bbox is smaller than the frame in either dimension
+    (gate repair Z1). layout gives EVERY element a bbox —
+    a full-bleed photo's bbox IS the frame ({0, 0, 1920,
+    1080}) — so the mere presence of a bbox says nothing;
+    before the repair the adapter's bbox branch marked
+    all 70 of E14's full-bleed photo/map carriers
+    OUT_OF_SCOPE and the gate judged nothing."""
+    if not isinstance(bbox, dict):
+        return False
+    try:
+        w = float(bbox.get("w"))
+        h = float(bbox.get("h"))
+    except (TypeError, ValueError):
+        return False
+    return w < width - _EPS or h < height - _EPS
+
+
+def carrier_scope(iw, ih, camera, width, height):
+    """Whether a full-bleed photo/map carrier is in the
+    gate's scope, and if not, the proven reason (gate
+    repair Z5). Returns (in_scope, reason).
+
+    In scope: the camera moves AND the cover chain crops
+    the asset height at some state of the move — the
+    chain's max scale (cover * max(scaleFrom, scaleTo);
+    the critically-damped spring is monotonic in u, so
+    the extreme scale is an end state) times the asset
+    height exceeds the frame height. The old test asked
+    only whether COVER-FIT overflows, which excluded
+    landscape assets a zoom still crops vertically about
+    the centre (2400x1200 at 2x would score dy +1.895).
+
+    Out of scope, proven inert: the camera is static, or
+    at every instant of the move the whole asset height
+    is visible (ih * max_scale <= frame height), so the
+    focal y cannot select a vertical window at all —
+    there is no zoom target to judge. That is the
+    banknote-portrait class, narrowed from an assertion
+    about cover-fit to a property of the whole chain."""
+    if not camera_moves(camera):
+        return False, "static camera"
+    chain = fo.photo_chain(iw, ih, None, camera, width,
+                           height)
+    if ih * chain.max_scale() <= height + _EPS:
+        return False, ("focal-y no-op: the cover chain "
+                       "never crops the asset height — "
+                       "the whole asset height is visible "
+                       "at every instant")
+    return True, None
