@@ -109,21 +109,28 @@
    "narration": {
     "cue_id": "E14_002"
    },
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "props": {
     "value": {
      "text": "$62,315,400",
-     "reveal": [
-      0.5,
-      1.7
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.16,
+       "value": 62315400
+      }
      ],
      "out": 9.06
     },
     "label": {
      "text": "IN BONDS, SOLD TO THE SYNDICATE",
      "reveal": [
-      0.3,
-      1.0
+      0.0,
+      0.7
      ],
      "out": 9.06
     },
@@ -260,21 +267,28 @@
    "narration": {
     "cue_id": "E14_004"
    },
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "props": {
     "value": {
      "text": "$41,340,181",
-     "reveal": [
-      0.5,
-      1.7
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 6.07,
+       "value": 41340181
+      }
      ],
      "out": 8.86
     },
     "label": {
      "text": "THE GOLD RESERVE \u00b7 FEBRUARY 8, 1895",
      "reveal": [
-      0.3,
-      1.0
+      0.0,
+      0.7
      ],
      "out": 8.86
     },
@@ -2145,21 +2159,28 @@
      "E14_038"
     ]
    },
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "props": {
     "value": {
      "text": "$155,931,002",
-     "reveal": [
-      0.5,
-      1.7
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.22,
+       "value": 0
+      },
+      {
+       "at": 13.38,
+       "value": 155931002
+      }
      ],
      "out": 19.64
     },
     "label": {
      "text": "PAID IN TREASURY NOTES FOR SILVER",
      "reveal": [
-      0.3,
-      1.0
+      3.22,
+      3.92
      ],
      "out": 19.64
     },
@@ -6038,21 +6059,28 @@
    "narration": {
     "cue_id": "E14_110"
    },
-   "template": "NumberCard",
+   "template": "NumberCard2",
    "props": {
     "value": {
      "text": "$107,571,230",
-     "reveal": [
-      0.5,
-      1.7
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 5.31,
+       "value": 107571230
+      }
      ],
      "out": 9.58
     },
     "label": {
      "text": "THE GOLD RESERVE \u00b7 JULY 8, 1895",
      "reveal": [
-      0.3,
-      1.0
+      0.0,
+      0.7
      ],
      "out": 9.58
     },

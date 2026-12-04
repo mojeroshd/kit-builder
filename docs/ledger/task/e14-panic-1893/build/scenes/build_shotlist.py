@@ -348,7 +348,7 @@ def pc(asset, title, subline, start, end, title_at=0.35):
 def pf(asset):
     return {"template": "PhotoFull", "asset": asset, "props": {}}
 
-def nc(asset, value, decimals, label, anchors, start, end, kicker=None, prefix="", unit=""):
+def nc(asset, value, decimals, label, anchors, start, end, kicker=None, prefix="", unit="", template="NumberCard"):
     dur = round(end - start, 3)
     if anchors is None:
         vprops = {"text": (prefix + ("{:,." + str(decimals) + "f}").format(value) + unit),
@@ -366,7 +366,7 @@ def nc(asset, value, decimals, label, anchors, start, end, kicker=None, prefix="
              "label": {"text": label, "reveal": label_reveal, "out": dur}}
     if kicker:
         props["kicker"] = kicker
-    return {"template": "NumberCard", "asset": asset, "props": props}
+    return {"template": template, "asset": asset, "props": props}
 
 def anchors_for(cue, w_from, w_to, v_from, v_to, start, final_onset=False):
     a1 = W_at(cue, w_from, start)

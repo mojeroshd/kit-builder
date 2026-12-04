@@ -319,14 +319,21 @@ def build_spec(H):
     S["S2"] = NCF(lambda s, e: nc(
         "doc-ar1895-contract", 62315400, 0,
         "IN BONDS, SOLD TO THE SYNDICATE",
-        None,  # static value (amendment 15: R8-F4 count fit)
-        s, e, kicker="THE CONTRACT · FEBRUARY 8, 1895", prefix="$"))
+        A("E14_002", "The", "$62,315,400", 0, 62315400, s,
+          final_onset=True),  # count restored under NumberCard2
+        # (lib-2.14): amendment 15's static value superseded by
+        # the R8-F4 root fix — see the fix-round addendum
+        s, e, kicker="THE CONTRACT · FEBRUARY 8, 1895", prefix="$",
+        template="NumberCard2"))
     S["S3"] = KSW(["E14_003"], "photo-double-eagle")
     S["S4"] = NCF(lambda s, e: nc(
         "doc-ar1895-reserve", 41340181, 0,
         "THE GOLD RESERVE · FEBRUARY 8, 1895",
-        None,  # static value (amendment 15: R8-F4 count fit)
-        s, e, kicker="AT THE SIGNING", prefix="$"))
+        A("E14_004", "The", "$41,340,181", 0, 41340181, s,
+          final_onset=True),  # count restored under NumberCard2
+        # (lib-2.14) — see the fix-round addendum
+        s, e, kicker="AT THE SIGNING", prefix="$",
+        template="NumberCard2"))
     S["S5"] = KSW(["E14_005"], "photo-treasury-bldg")
     # ---- Question ----
     S["S6"] = KSW(["E14_006", "E14_007"], "photo-capitol")
@@ -385,8 +392,11 @@ def build_spec(H):
     S["S30"] = NCF(lambda s, e: nc(
         "doc-ar1894-silver", 155931002, 0,
         "PAID IN TREASURY NOTES FOR SILVER",
-        None,  # static value (amendment 15: R8-F4 count fit)
-        s, e, kicker="THE SILVER ACCOUNT · 1890–1893", prefix="$"))
+        A("E14_038", "In", "$155,931,002", 0, 155931002, s,
+          final_onset=True),  # count restored under NumberCard2
+        # (lib-2.14) — see the fix-round addendum
+        s, e, kicker="THE SILVER ACCOUNT · 1890–1893", prefix="$",
+        template="NumberCard2"))
     S["S31"] = KSW(["E14_039"], "doc-ar1893-notes")
     S["S32"] = NCF(lambda s, e: nc(
         "photo-note-1890-100", 147000000, 0,
@@ -536,8 +546,11 @@ def build_spec(H):
     S["S70"] = NCF(lambda s, e: nc(
         "photo-gold-delivery", 107571230, 0,
         "THE GOLD RESERVE · JULY 8, 1895",
-        None,  # static value (amendment 15: R8-F4 count fit)
-        s, e, kicker="ABOVE THE OLD LINE AGAIN", prefix="$"))
+        A("E14_110", "By", "$107,571,230", 0, 107571230, s,
+          final_onset=True),  # count restored under NumberCard2
+        # (lib-2.14) — see the fix-round addendum
+        s, e, kicker="ABOVE THE OLD LINE AGAIN", prefix="$",
+        template="NumberCard2"))
     S["S71"] = KSW(["E14_111", "E14_112"], "photo-bryan",
                    zone="lower")
     S["S72"] = KSW(["E14_113"], "photo-note-1890-5")
