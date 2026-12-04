@@ -4180,6 +4180,78 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
                          'final_package')
 
 
+class RootFixBindings(unittest.TestCase):
+    """2026-12-04 root fix: _d6_rootfix_errors enforces the
+    zoom-framing / EndCard bindings present-only (H9
+    pattern). Pre-fix records (neither half of a pair) are
+    tolerated; a stripped half is BLOCKED; a present pair
+    is value-checked (verdict PASS, tool hash current)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.tools = Path(self.tmp.name)
+        self.hashes = {}
+        for _, name in E.ROOTFIX_LAYER_TOOLS:
+            data = (name + ' gate bytes').encode()
+            (self.tools / name).write_bytes(data)
+            self.hashes[name] = hashlib.sha256(data).hexdigest()
+
+    def _preflight(self, layers=None, tools=None):
+        return {'layers': layers or {},
+                'receipt': {'tools': tools or {}}}
+
+    def _full(self, verdict='PASS'):
+        layers = {ln: verdict for ln, _ in E.ROOTFIX_LAYER_TOOLS}
+        return self._preflight(layers, dict(self.hashes))
+
+    def test_pre_fix_shape_tolerated(self):
+        blocked, fails = E._d6_rootfix_errors(
+            self._preflight(), {}, self.tools)
+        self.assertEqual((blocked, fails), ([], []))
+
+    def test_full_binding_clean(self):
+        pf = self._full()
+        blocked, fails = E._d6_rootfix_errors(
+            pf, pf['receipt']['tools'], self.tools)
+        self.assertEqual((blocked, fails), ([], []))
+
+    def test_layer_fail_is_a_fail(self):
+        pf = self._full(verdict='FAIL')
+        blocked, fails = E._d6_rootfix_errors(
+            pf, pf['receipt']['tools'], self.tools)
+        self.assertEqual(blocked, [])
+        self.assertEqual(len(fails), 2)
+
+    def test_stale_tool_blocked(self):
+        pf = self._full()
+        tools = dict(self.hashes)
+        tools['zoom_framing_check.py'] = '0' * 64
+        blocked, fails = E._d6_rootfix_errors(
+            pf, tools, self.tools)
+        self.assertEqual(len(blocked), 1)
+        self.assertEqual(blocked[0][0], 'stale_tool')
+        self.assertIn('zoom_framing_check.py', blocked[0][1])
+
+    def test_stripped_tool_key_blocked(self):
+        pf = self._full()
+        tools = dict(self.hashes)
+        del tools['endcard_check.py']
+        blocked, _ = E._d6_rootfix_errors(pf, tools, self.tools)
+        self.assertEqual(len(blocked), 1)
+        self.assertIn('endcard', blocked[0][1])
+
+    def test_stripped_layer_blocked(self):
+        pf = self._full()
+        layers = dict(pf['layers'])
+        del layers['zoom_framing']
+        pf = self._preflight(layers, dict(self.hashes))
+        blocked, _ = E._d6_rootfix_errors(
+            pf, pf['receipt']['tools'], self.tools)
+        self.assertEqual(len(blocked), 1)
+        self.assertIn('zoom_framing', blocked[0][1])
+
+
 class RealRecordFixtures(unittest.TestCase):
     """R5-#13: the E7 and E8 records are test fixtures; under
     the grandfathering rules they verify clean (E8's text_lock

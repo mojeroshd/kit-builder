@@ -2899,6 +2899,63 @@ def _derived_face_status(preflight, base, entry=None):
     return 'PASS'
 
 
+ROOTFIX_LAYER_TOOLS = (('zoom_framing', 'zoom_framing_check.py'),
+                       ('endcard', 'endcard_check.py'))
+
+
+def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
+    """2026-12-04 root fix (H9 pattern): present-only
+    enforcement of the zoom-framing and EndCard bindings.
+    The writer stamps each layer verdict and its gate
+    module's tool hash together, always; a record carrying
+    exactly one of a pair was stripped of the other —
+    deleting the layer verdict (or the tool key) to make a
+    later gate edit invisible is refused here (the B17-2
+    pair-agreement rule, applied to the new gates). Both
+    absent is the pre-fix shape (every record sealed before
+    this fix, E14's included) and stays tolerated; both
+    present are value-checked: the layer verdict must read
+    PASS and the recorded tool hash must equal the gate
+    file on disk NOW. Returns (blocked, fails)."""
+    blocked, fails = [], []
+    P = "stage 'scene_sample' D6"
+    layers = preflight.get('layers')
+    layers = layers if isinstance(layers, dict) else {}
+    for layer_name, tool_name in ROOTFIX_LAYER_TOOLS:
+        has_layer = layer_name in layers
+        has_tool = tool_name in recorded_tools
+        if has_layer != has_tool:
+            blocked.append(('stale_tool', P + ' is BLOCKED: '
+                            'the preflight record carries '
+                            'only one of the root-fix binding '
+                            'pair (' + layer_name + ' layer '
+                            'verdict, the ' + tool_name
+                            + ' tool hash) — the writer stamps '
+                            'both together, so one was stripped '
+                            'after the run; re-run the '
+                            'preflight (2026-12-04 root fix)'))
+            continue
+        if not has_layer:
+            continue
+        if str(layers[layer_name]).upper() != 'PASS':
+            fails.append(P + ': the preflight layer '
+                         + layer_name + ' reports '
+                         + str(layers[layer_name]) + ', not '
+                         'PASS — layer verdicts are read at '
+                         'seal time (2026-12-04 root fix)')
+        tool_p = tools_dir / tool_name
+        tool_now = (_digest(tool_p.read_bytes())
+                    if tool_p.is_file() else None)
+        if recorded_tools.get(tool_name) != tool_now:
+            blocked.append(('stale_tool', P + ' is BLOCKED: '
+                            'gate code changed since the '
+                            'preflight ran (' + tool_name
+                            + ') — the receipt is stale; '
+                            're-run the preflight '
+                            '(2026-12-04 root fix)'))
+    return blocked, fails
+
+
 def _d6_trust_errors(entry, base, preflight,
                      narration_sha256=None, record_path=None,
                      episode=None):
@@ -3179,6 +3236,15 @@ def _d6_trust_errors(entry, base, preflight,
                                 '(face_overlap.py) — the '
                                 'receipt is stale; re-run the '
                                 'preflight (v2.10, item B)'))
+        # 2026-12-04 root fix (H9 pattern): the zoom-framing
+        # and EndCard bindings, present-only — see
+        # _d6_rootfix_errors. Pre-fix records carry neither
+        # half of either pair and are not blocked for
+        # lacking them.
+        rf_blocked, rf_fails = _d6_rootfix_errors(
+            preflight, recorded_tools, tools_dir)
+        blocked.extend(rf_blocked)
+        fails.extend(rf_fails)
     # C3 (Batch 15): window-gate RE-DERIVATION runs
     # whenever the record is receipt-era and its inputs
     # are bound — receipt or no receipt. It used to sit

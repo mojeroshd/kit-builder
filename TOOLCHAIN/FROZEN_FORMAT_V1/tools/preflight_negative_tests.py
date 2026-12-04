@@ -136,6 +136,15 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         assets, stills = make_episode(td)
+        # 2026-12-04 root fix: the EndCard layer judges the
+        # fixture's card ('THE LEDGER') against a series
+        # catalogue — the fixture supplies its own, whose
+        # queue head is that card.
+        catalogue = td / "series-catalogue.json"
+        catalogue.write_text(json.dumps(
+            {"published": [],
+             "queue": [{"topic": "The Ledger",
+                        "card_title": "THE LEDGER"}]}))
         record = td / "preflight-record.json"
         r = run([sys.executable, PREFLIGHT,
                  "--shotlist", td / "shotlist.json",
@@ -146,11 +155,38 @@ def main() -> int:
                  "--asr-words", td / "asr-words.json",
                  "--alignment", td / "narration-alignment.json",
                  "--narration", td / "narration.txt",
+                 "--series-catalogue", catalogue,
                  "--out", record])
         expect("GOOD preflight writes a record binding every "
                "shot's key still",
                r.returncode == 0 and record.exists()
                and len(json.loads(record.read_text())["probes"]) == 2,
+               r.stdout[-400:] + r.stderr[-400:])
+
+        # 2026-12-04 root fix: the same run against a
+        # catalogue whose queue head is a different topic
+        # fails at the EndCard layer and writes no record.
+        wrong = td / "series-catalogue-wrong.json"
+        wrong.write_text(json.dumps(
+            {"published": [],
+             "queue": [{"topic": "Another Topic",
+                        "card_title": "ANOTHER TOPIC"}]}))
+        record2 = td / "preflight-record-2.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment", td / "narration-alignment.json",
+                 "--narration", td / "narration.txt",
+                 "--series-catalogue", wrong,
+                 "--out", record2])
+        expect("BAD preflight fails at endcard when the card "
+               "is not the queue head (2026-12-04 root fix)",
+               r.returncode == 1 and not record2.exists()
+               and "FAIL at endcard" in r.stdout,
                r.stdout[-400:] + r.stderr[-400:])
 
         r = run([sys.executable, PREFLIGHT,

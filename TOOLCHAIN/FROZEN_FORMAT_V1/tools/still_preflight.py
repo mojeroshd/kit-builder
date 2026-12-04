@@ -56,6 +56,17 @@ still of every shot into the record:
                 carries its verdict, face_adjudications_
                 sha256 binds the episode's face adjudications
                 (depiction / false_face / manual_face rows)
+      zoom_framing: {...}   <- 2026-12-04 root fix: the
+                camera's end target vs the recorded eye band
+                plus the natural-framing band, on the raw
+                backings (tools/zoom_framing_check.py);
+                layers.zoom_framing carries its verdict
+      endcard: {...}        <- 2026-12-04 root fix: the
+                closing NEXT card vs the series catalogue
+                and the production queue
+                (tools/endcard_check.py, record:
+                docs/series-catalogue.json);
+                layers.endcard carries its verdict
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
                 the held end state the key still shows, and
@@ -128,10 +139,12 @@ sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
+import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
+import zoom_framing_check as zf  # noqa: E402  (2026-12-04 root-fix layer)
 
 VALIDATOR = HERE / "validate_shotlist.py"
 MANIFEST = HERE / "build_manifest.mjs"
@@ -766,6 +779,166 @@ def run_face_stage(shotlist, pool_doc, assets_dir):
     return records, dispositions
 
 
+def run_zoom_layer(shotlist, manifest_doc, assets_dir,
+                   adjudication_rows, env, fps):
+    """The zoom-framing layer (2026-12-04 root fix; tools/
+    zoom_framing_check.py): for every full-bleed photo/map
+    carrier whose camera moves, the camera's end target and
+    the framing it lands in are judged against the faces
+    enumerated on the RAW backing asset — prong (a) the end
+    centre vs the eye band, prong (b) the natural-framing
+    band (no face fill, no hidden body, no face-crop asset).
+    Out-of-scope carriers are recorded with their reason,
+    never silently skipped; a missing asset or a detector
+    that cannot run makes the shot INCOMPLETE (fail closed).
+    """
+    width = env.get("width") or 1920
+    height = env.get("height") or 1080
+    man_by_shot = {s["shot_id"]: s
+                   for s in manifest_doc.get("shots", [])}
+    layer = {"tool": "zoom_framing_check",
+             "basis": {"tol_dy": zf.TOL_DY,
+                       "end_face_max_frac": zf.END_FACE_MAX_FRAC,
+                       "asset_face_max_share":
+                           zf.ASSET_FACE_MAX_SHARE,
+                       "engage_frac": zf.ENGAGE_FRAC},
+             "shots": [], "shots_engaged": 0,
+             "violations": [], "status": "PASS"}
+    enum_cache = {}
+
+    def enumerate(path):
+        if path not in enum_cache:
+            enum_cache[path] = fo.enumerate_backing(str(path))
+        return enum_cache[path]
+
+    for shot in shotlist["shots"]:
+        sid = shot["shot_id"]
+        mshot = man_by_shot.get(sid) or {}
+        shot_asset = (shot.get("asset") or {}).get("file")
+        manual = [{"x": float(r["face"][0]),
+                   "y": float(r["face"][1]),
+                   "w": float(r["face"][2]),
+                   "h": float(r["face"][3]),
+                   "landmarks": None, "source": "manual"}
+                  for r in adjudication_rows
+                  if r.get("kind") == "manual_face"
+                  and r.get("shot_id") == sid
+                  and isinstance(r.get("face"), (list, tuple))
+                  and len(r["face"]) == 4]
+        for el in mshot.get("elements", []):
+            if el.get("kind") not in ("photo", "map"):
+                continue
+            rec = {"shot_id": sid, "state": None,
+                   "asset": shot_asset, "faces": [],
+                   "scope_reason": None}
+            if el.get("bbox"):
+                rec["state"] = "OUT_OF_SCOPE"
+                rec["scope_reason"] = "region carrier (bbox) — " \
+                    "judged by the face layer's region derivation"
+                layer["shots"].append(rec)
+                continue
+            camera = el.get("camera")
+            if not zf.camera_moves(camera):
+                rec["state"] = "OUT_OF_SCOPE"
+                rec["scope_reason"] = "static camera"
+                layer["shots"].append(rec)
+                continue
+            path = Path(assets_dir) / shot_asset \
+                if shot_asset else None
+            if path is None or not path.is_file():
+                rec["state"] = "INCOMPLETE"
+                rec["scope_reason"] = "no_raw_backing"
+                layer["shots"].append(rec)
+                continue
+            from PIL import Image, ImageOps
+            with Image.open(path) as im:
+                iw, ih = ImageOps.exif_transpose(im).size
+            if zf.vertical_overflow(iw, ih, width, height) <= 0:
+                rec["state"] = "OUT_OF_SCOPE"
+                rec["scope_reason"] = "focal-y no-op: cover-fit " \
+                    "does not overflow vertically"
+                layer["shots"].append(rec)
+                continue
+            try:
+                enum = enumerate(path)
+            except fo.FaceCheckUnavailable as exc:
+                rec["state"] = "INCOMPLETE"
+                rec["scope_reason"] = f"detector unavailable: {exc}"
+                layer["shots"].append(rec)
+                continue
+            faces = [dict(f) for f in enum.get("faces", [])] \
+                + manual
+            out = zf.assess_shot(iw, ih, faces, el.get("focal"),
+                                 camera, width, height,
+                                 shot.get("duration_s") or 0)
+            rec["state"] = out["state"]
+            for a_ in out["assessments"]:
+                dom = out["dominant"]
+                rec["faces"].append({
+                    "box": [dom["x"], dom["y"], dom["w"],
+                            dom["h"]] if dom else None,
+                    "dy": a_["dy"],
+                    "end_h_frac": a_["end_h_frac"],
+                    "asset_share": a_["asset_share"],
+                    "start_shows": a_["start_shows"],
+                    "violations": a_["violations"]})
+                for rule in a_["violations"]:
+                    layer["violations"].append(
+                        {"shot_id": sid, "rule": rule,
+                         "dy": a_["dy"],
+                         "end_h_frac": a_["end_h_frac"],
+                         "asset_share": a_["asset_share"]})
+            if out["state"] in ("PASS", "FAIL"):
+                layer["shots_engaged"] += 1
+            layer["shots"].append(rec)
+    states = [s["state"] for s in layer["shots"]]
+    if "FAIL" in states:
+        layer["status"] = "FAIL"
+    elif "INCOMPLETE" in states:
+        layer["status"] = "INCOMPLETE"
+    return layer
+
+
+def run_endcard_layer(shotlist, catalogue_path):
+    """The EndCard layer (2026-12-04 root fix; tools/
+    endcard_check.py): every titled EndCard in the shotlist
+    is judged against docs/series-catalogue.json — a record
+    the episode did not write. (a) the title must not name
+    an already-published episode; (b) it must equal the
+    production queue head's card_title. A titled card with
+    no readable catalogue is INCOMPLETE (fail closed); an
+    episode with no titled card records NO_CARD."""
+    titled, untitled = ec.find_endcards(shotlist)
+    layer = {"tool": "endcard_check", "state": None,
+             "status": "PASS", "cards": [],
+             "untitled_endcards": untitled,
+             "catalogue": str(catalogue_path)}
+    if not titled:
+        layer["state"] = "NO_CARD"
+        return layer
+    try:
+        catalogue = ec.load_catalogue(catalogue_path)
+    except ec.CatalogueError as exc:
+        layer["state"] = "INCOMPLETE"
+        layer["status"] = "INCOMPLETE"
+        layer["reason"] = str(exc)
+        return layer
+    for card in titled:
+        out = ec.assess_card(card["title"], catalogue)
+        layer["cards"].append(
+            {"shot_id": card["shot_id"], "title": card["title"],
+             "state": out["state"],
+             "violations": out["violations"],
+             "matched_published": out["matched_published"],
+             "expected_title": out["expected_title"],
+             "reason": out["reason"]})
+    states = [c["state"] for c in layer["cards"]]
+    layer["state"] = "FAIL" if "FAIL" in states else \
+        "INCOMPLETE" if "INCOMPLETE" in states else "PASS"
+    layer["status"] = layer["state"]
+    return layer
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist")
@@ -799,6 +972,10 @@ def main() -> int:
                     help="voice-stage adjudication record (JSON) for "
                          "the word-sync layer's spelling variants; "
                          "its SHA-256 is bound into the record")
+    ap.add_argument("--series-catalogue", default=None,
+                    help="series catalogue for the EndCard layer "
+                         "(default: docs/series-catalogue.json "
+                         "at the repo root)")
     ap.add_argument("--face-adjudications", default=None,
                     help="episode face-adjudication record (JSON "
                          "rows) for the face-overlap layer's "
@@ -1449,6 +1626,77 @@ def main() -> int:
           f"record(s), {len(face_check['glance_faces'])} "
           f"glance record(s))")
 
+    # --- zoom-framing layer (2026-12-04 root fix): the
+    # camera's end target vs the recorded eye band, plus the
+    # natural-framing band — judged on the raw backings
+    # through the same chains the face layer derives from
+    # (tools/zoom_framing_check.py). FAIL and INCOMPLETE
+    # carry the face layer's vocabulary: no record is
+    # written, the full render must not start.
+    zoom_check = run_zoom_layer(shotlist, manifest_doc,
+                                Path(a.assets_dir), face_rows,
+                                env, a.fps)
+    if zoom_check["status"] == "FAIL":
+        print("PREFLIGHT FAIL at zoom-framing:")
+        for v in zoom_check["violations"]:
+            print(f"  - {v['shot_id']}: rule {v['rule']} "
+                  f"(dy={v['dy']}, end_h_frac="
+                  f"{v['end_h_frac']}, asset_share="
+                  f"{v['asset_share']}) (2026-12-04 root fix)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    if zoom_check["status"] == "INCOMPLETE":
+        print("PREFLIGHT INCOMPLETE at zoom-framing:")
+        for s in zoom_check["shots"]:
+            if s["state"] == "INCOMPLETE":
+                print(f"  - {s['shot_id']}: "
+                      f"{s['scope_reason']} — the zoom state "
+                      f"cannot be certified, never a pass")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    print(f"preflight: zoom-framing PASS "
+          f"({zoom_check['shots_engaged']} engaged shot(s), "
+          f"{len(zoom_check['shots'])} photo carrier(s) "
+          f"recorded)")
+
+    # --- EndCard layer (2026-12-04 root fix): the closing
+    # NEXT card vs the series catalogue + production queue
+    # (tools/endcard_check.py) — two sources the episode did
+    # not write. A titled card with no readable catalogue is
+    # INCOMPLETE, never a pass.
+    catalogue_path = Path(a.series_catalogue) \
+        if a.series_catalogue else \
+        HERE.parents[2] / "docs" / "series-catalogue.json"
+    endcard = run_endcard_layer(shotlist, catalogue_path)
+    if endcard["status"] == "FAIL":
+        print("PREFLIGHT FAIL at endcard:")
+        for c in endcard["cards"]:
+            for rule in c["violations"]:
+                print(f"  - {c['shot_id']}: card "
+                      f"{c['title']!r} — rule {rule} "
+                      f"(expected {c['expected_title']!r}, "
+                      f"matched published episode "
+                      f"{c['matched_published']}) "
+                      f"(2026-12-04 root fix)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    if endcard["status"] == "INCOMPLETE":
+        print("PREFLIGHT INCOMPLETE at endcard:")
+        for c in endcard["cards"]:
+            if c["state"] == "INCOMPLETE":
+                print(f"  - {c['shot_id']}: {c['reason']}")
+        if endcard.get("reason"):
+            print(f"  - {endcard['reason']}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    print(f"preflight: endcard PASS "
+          f"(state {endcard['state']}, "
+          f"{len(endcard['cards'])} titled card(s))")
+
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
     # the resolved gate config (limits.json), the git state of
@@ -1467,7 +1715,14 @@ def main() -> int:
                  # receipt — the seal compares it ONLY when
                  # the receipt carries it, so pre-H9
                  # receipts are not blocked for lacking it.
-                 "deliverable_spec.py"):
+                 "deliverable_spec.py",
+                 # 2026-12-04 root fix (H9 pattern): the two
+                 # new gate modules join the receipt — the
+                 # seal compares them ONLY when the receipt
+                 # carries them, so pre-fix receipts are not
+                 # blocked for lacking them.
+                 "zoom_framing_check.py",
+                 "endcard_check.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -1534,7 +1789,10 @@ def main() -> int:
                    "assembly": "PASS",
                    "window_gates": "PASS", "stills_pack": "PASS",
                    "band_fit": "PASS", "face_overlap": "PASS",
-                   "face_stage": "PASS"},
+                   "face_stage": "PASS",
+                   "zoom_framing": "PASS", "endcard": "PASS"},
+        "zoom_framing": zoom_check,
+        "endcard": endcard,
         "face_stage": face_stage,
         "probes": probes,
         "band_fit": band_fit,
