@@ -416,3 +416,102 @@ same-day correction entry.
 - Per the owner order: no new sample cut, no release-asset
   replacement, no seal amendment. B1 is discharged; B2 was
   resolved separately by 03d5a63.
+
+## Addendum — E14_01 Bell cabinet-original swap closed (2026-12-04)
+
+- **The swap** (commit 03d5a63): photo-cleveland is now the
+  Bell cabinet-card original itself — Library of Congress
+  LCCN 2001696910 (reproduction LC-USZC2-6237), the
+  Wikimedia Commons master of the same item, 2759×4096,
+  fetched in full and identity-verified by eye against the
+  superseded asset (same sitting: Cleveland, face turned to
+  his right, heavy moustache, bow tie, dark double-breasted
+  coat). The pooled file is the full card — the photograph
+  on its mount: head, shoulders, chest and torso; the
+  mount's lower margin carries the photographer's imprint
+  and the right edge is hand-lettered 'CLEVELAND - PHOTO -
+  BUST', both disclosed in the pool identity record.
+  Processed asset 2560×3801; every other pooled asset is
+  byte-identical before/after (hash-diffed, 77 files). The
+  superseded restored crop (LC-USZ62-6237) stands preserved
+  under assets-original/ under a distinct name.
+- **Face**: measured with the production enumerator — one
+  face, box (0.2519, 0.2295, 0.5847, 0.5073), score 0.921.
+- **Camera**: focal (0.38, 0.22); scale 1.00 → 1.022;
+  tx −10 → −8 (the shot's established drift direction).
+  Proven with the repaired gate's own assessor
+  (zoom_framing_check): PASS — start fill 0.702, end fill
+  0.717, asset share 0.266, the start window reaches past
+  the face box top and bottom, dy −0.045. On the recorded
+  face box the same path gives start fill 0.733 / end fill
+  0.749 — under the 0.75 cap under both enumerations.
+  Stills frame-verified by eye: start = the widest cover
+  framing the card holds (head whole with backdrop above
+  it, shoulders and collar at the frame's foot — the head
+  alone is 0.353 of the card's height against a 0.379
+  cover slice, so the chest's full depth cannot share the
+  widest window); mid = the push under way, statement
+  plates clear of the eyes; final = head-and-shoulders,
+  eyes on the band, the face not filling the frame.
+- **THE EXCEPTION (exactly one, named)**: check_render §E
+  photo-motion floor (deliverable-spec
+  photo_min_scale_travel 0.10, photo_min_camera_path
+  0.14). This shot's camera path is 0.042 with scale
+  travel 0.022 — below the floor. At the floor's minimum
+  travel (scaleTo 1.10) the end face fill is 0.772 on the
+  gate assessor's enumeration and 0.806 on the recorded
+  face box, against the 0.75 cap: the two frozen constants
+  collide on this asset and no legal authoring value
+  satisfies both. RULING (coordinator, on the owner's
+  explicit order for this shot — start from the full
+  picture with the torso visible, zoom toward the eyes,
+  face not filling the frame): the owner's order resolves
+  the collision for this shot; a continuous push to the
+  largest scaleTo that keeps the end fill ≤ 0.75 is not a
+  static shot, so the floor's premise ('the shot reads as
+  frozen') fails for E14_01. The exception is ONE-SHOT —
+  E14_01, check_render section E, metric photo_motion,
+  this camera only. It is NOT a spec change and waives
+  nothing else. still_preflight carries no travel check,
+  so nothing in the preflight below is waived or
+  adjudicated; the exception binds at Gate 5, where §E
+  runs, and its release goes through the hardened
+  adjudication path (adjudicate_run_record.py) citing
+  this addendum, the ruling, and the measured collision.
+- **The face-overlap failure the adoption addendum left
+  open is discharged**: the corroborated
+  'unregistered-face' event on E14_01 was a detector false
+  positive on the card's hand-lettered edge inscription
+  (event 1502.59, −8.4, 165.75, 258.54, score 0.646;
+  viewed crop build/face-crops/E14_01-event.png, sha256
+  b42b458c8d90aa5b5f51f0bef26744cd04f6a479853be3212372
+  29626d37778c). A false_face adjudication row (F-1b)
+  stands in face-adjudications.json (14 rows, sha256
+  58db4b563ae7…): the gate's own gate-fixed re-detection
+  over the event's raw preimage (2256.33, 508.91, 220.8,
+  344.39) finds no face. Cleveland's registered face is
+  protected; max plate coverage 0.0793.
+- **Preflight (2026-12-04, on the combined state — the
+  swap commits and the NumberCard2 adoption commits)**:
+  PASS on every layer (asr-binding, validator, layout,
+  layout 960×540, geometry, word-sync, assembly,
+  window-gates, stills pack, face-overlap). New record
+  sha256
+  8c9e26f527122737b322e5f520366097cc4c45106434e7d809e63f51a999182a,
+  binding shotlist
+  350273e6dc174eec27c32fd8e6b8a7124b6c05da6b19f27499ee12f88dc58fd8,
+  pool
+  10a29074395ab77e4fef6e296b7bf3f742381434f0f8143351ceff9e623fbbdb,
+  stills pack
+  48fccfaf9ef807e5578d10d788b811aa63158e170b285fe8ef570f6b76782856,
+  data
+  e5b690a110c5ff0dd8fdd7fdce07891f55a67ed91e831d704d54e2b557e67e20.
+  This record supersedes the fix-round record (9b9bf488…)
+  as the packet's standing preflight record; Gate 5's
+  full_render record binds this one.
+- Per the owner order: no new sample cut, no release-asset
+  replacement, no seal amendment. E14_01 sits inside
+  sample window A, so the sample on record still shows
+  the superseded crop; under the owner's Gate 5 order for
+  this episode the full render goes to private YouTube
+  for his whole-film viewing instead of a new sample.

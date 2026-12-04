@@ -1,13 +1,13 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-04T22:10:06.534524+00:00",
- "shotlist_sha256": "641c49887e471b053b875f9151d0b65378921ed7c78698ea35a78905d997d5f9",
- "data_sha256": "4374c2076e08945c2a6e515bb3cee44129a53261b3e9c2480b6f6b51a2477b84",
- "pool_sha256": "c64eea7aba17f579d4f89298972c8a6cb2a3bc0adfca9adb2c5195bf8cff30e4",
+ "created": "2026-12-04T22:59:57.892835+00:00",
+ "shotlist_sha256": "350273e6dc174eec27c32fd8e6b8a7124b6c05da6b19f27499ee12f88dc58fd8",
+ "data_sha256": "e5b690a110c5ff0dd8fdd7fdce07891f55a67ed91e831d704d54e2b557e67e20",
+ "pool_sha256": "10a29074395ab77e4fef6e296b7bf3f742381434f0f8143351ceff9e623fbbdb",
  "cues_sha256": "9c14b40510ba6db17c353c992808c9e3549cf0cd2520acebcd097d646b0e73ee",
- "manifest_sha256": "ba0c6bbd7975abc2cb8d5f81369e9e7765de4dee52875bfe143e004178b52c7d",
- "manifest_540p_sha256": "2acbc382f0df1af81e18e0e13cb07b356ca42ef1642fa617a259bc832f121c84",
- "pack_sha256": "240af8be6181de19b48c3a4ecb5062c3309daea28ad0791f3e9a9b02d5d6c3c1",
+ "manifest_sha256": "312d9d0f58d7e2c89db65b2b600dd98937d0c47ca1ef9d42812d06152613a799",
+ "manifest_540p_sha256": "92db405f39e2feb041ac1cb45540a3e837cbf818336fb28cb6d9b2ccf81e9923",
+ "pack_sha256": "48fccfaf9ef807e5578d10d788b811aa63158e170b285fe8ef570f6b76782856",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
  "fps": 30,
@@ -24,7 +24,7 @@
   "face_stage": "PASS"
  },
  "face_stage": {
-  "records_sha256": "9fc97ca22b6295e625d70e4b6808769807df38ba13c7c0dfad5630b76e9b721c",
+  "records_sha256": "408b2188c337d8afed79fa5128d7712f5c6d92e9ad9c45c3cfeae8c8f0b6b110",
   "assets": [
    "doc-ar1893-notes.jpg",
    "doc-ar1893-reserve-table.jpg",
@@ -183,14 +183,14 @@
   {
    "shot_id": "E14_01",
    "key_still": "E14_01__final.png",
-   "key_still_sha256": "9d1f503ac1b8b2ced839605d0cd197096668b10e62f91a8ef04fb758d27a48df",
+   "key_still_sha256": "bf89df1cdde392ff30a1ec7e26ff44afb013f2660348fe163db7910d180fef9c",
    "frame_in_shot": 222,
    "fps": 30
   },
   {
    "shot_id": "E14_02",
    "key_still": "E14_02__final.png",
-   "key_still_sha256": "a1e59abf42542c7e1fa2a340426766b5cca0d7d322f68f2c19669336cd9da95a",
+   "key_still_sha256": "70abb03f2deb60e49f70b2febb5363c495ef8a3c7dcd73aa79bc12bb529ff936",
    "frame_in_shot": 271,
    "fps": 30
   },
@@ -204,7 +204,7 @@
   {
    "shot_id": "E14_04",
    "key_still": "E14_04__final.png",
-   "key_still_sha256": "146c106a771a99f8813a81d8fde86759d346ba4cbcace68aa3fd31f62958007c",
+   "key_still_sha256": "cbb0bba7df572f40083c3bbec5e94c0053185d88d0248b8e3e1a766365f4f24f",
    "frame_in_shot": 265,
    "fps": 30
   },
@@ -393,7 +393,7 @@
   {
    "shot_id": "E14_31",
    "key_still": "E14_31__final.png",
-   "key_still_sha256": "145c80d884a02284d78ffdd4ca7323c0dc00d34da5a9c7b6907dcce8ef084a44",
+   "key_still_sha256": "69bf77029cd9c95e63e526e6a07ed26ad6d1d2d9d8d4be9fcb6575d11f67390e",
    "frame_in_shot": 588,
    "fps": 30
   },
@@ -666,7 +666,7 @@
   {
    "shot_id": "E14_70",
    "key_still": "E14_70__final.png",
-   "key_still_sha256": "df90f6427fa2166bce1de397efdf475bc4752617c7e71200d6b5e92e568765e0",
+   "key_still_sha256": "c4de78c98cf7dc8de24ee2f143a0c15267045237600828cc15ea560c8a6b58ac",
    "frame_in_shot": 286,
    "fps": 30
   },
@@ -740,158 +740,210 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 430.35,
-       "y": 629.96,
-       "w": 977.94,
-       "h": 1137.45,
-       "score": 0.9154
+       "x": 647.54,
+       "y": 898.37,
+       "w": 822.07,
+       "h": 1010.52,
+       "score": 0.9161
       },
       "review": false,
       "eye_path": "landmarks",
       "derivation": {
        "chain": "photo",
-       "cover_scale": 0.8759124087591241,
+       "cover_scale": 0.75,
        "focal": [
-        0.42,
-        0.185
+        0.38,
+        0.22
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 184.95,
-        "y": 234.67,
-        "w": 856.59,
-        "h": 996.31
+        "x": 293.65,
+        "y": 284.21,
+        "w": 616.55,
+        "h": 757.89
        },
        "30": {
-        "x": 176.4,
-        "y": 226.22,
-        "w": 880.3,
-        "h": 1023.89
+        "x": 299.18,
+        "y": 283.1,
+        "w": 619.24,
+        "h": 761.19
        },
        "60": {
-        "x": 163.8,
-        "y": 213.76,
-        "w": 915.24,
-        "h": 1064.53
+        "x": 307.33,
+        "y": 281.46,
+        "w": 623.19,
+        "h": 766.05
        },
        "90": {
-        "x": 154.28,
-        "y": 204.34,
-        "w": 941.67,
-        "h": 1095.27
+        "x": 313.49,
+        "y": 280.22,
+        "w": 626.18,
+        "h": 769.72
        },
        "120": {
-        "x": 148.29,
-        "y": 198.42,
-        "w": 958.28,
-        "h": 1114.59
+        "x": 317.37,
+        "y": 279.44,
+        "w": 628.06,
+        "h": 772.03
        },
        "150": {
-        "x": 144.85,
-        "y": 195.02,
-        "w": 967.83,
-        "h": 1125.7
+        "x": 319.59,
+        "y": 278.99,
+        "w": 629.14,
+        "h": 773.36
        },
        "180": {
-        "x": 142.97,
-        "y": 193.16,
-        "w": 973.05,
-        "h": 1131.77
+        "x": 320.81,
+        "y": 278.75,
+        "w": 629.73,
+        "h": 774.08
        },
        "210": {
-        "x": 141.98,
-        "y": 192.18,
-        "w": 975.8,
-        "h": 1134.97
+        "x": 321.45,
+        "y": 278.62,
+        "w": 630.04,
+        "h": 774.47
        },
        "223": {
-        "x": 141.72,
-        "y": 191.92,
-        "w": 976.51,
-        "h": 1135.79
+        "x": 321.62,
+        "y": 278.59,
+        "w": 630.12,
+        "h": 774.57
        }
       },
-      "max_width_px": 976.51,
-      "max_width_frac": 0.5086,
+      "max_width_px": 630.12,
+      "max_width_frac": 0.32819,
       "max_width_frame": 223,
-      "max_coverage": 0.1137
+      "max_coverage": 0.0793
      }
     ],
     "violations": [],
-    "adjudicated": [],
+    "adjudicated": [
+     {
+      "shot_id": "E14_01",
+      "kind": "false_face",
+      "shape": "cross_check",
+      "rule": "unregistered-face",
+      "event": {
+       "x": 1502.59,
+       "y": -8.4,
+       "w": 165.75,
+       "h": 258.54
+      },
+      "face": {
+       "x": 1502.5946044921875,
+       "y": -8.400337219238281,
+       "w": 165.7532501220703,
+       "h": 258.5366516113281,
+       "score": 0.6464422345161438
+      },
+      "frame": 12,
+      "stills": 2,
+      "corroborated": true,
+      "carrier": 0,
+      "preimage": {
+       "x": 2256.33,
+       "y": 508.91,
+       "w": 220.8,
+       "h": 344.39
+      },
+      "note": "The corroborated still event is the hand-lettered inscription on the right edge of the Bell cabinet card (photo-cleveland, LCCN 2001696910): the viewed crop of the still at the event (build/face-crops/E14_01-event.png) shows ink letter strokes ('ELAND - P', part of 'CLEVELAND - PHOTO - BUST') on the card mount \u2014 no face, human or depicted. Raw enumeration of the backing finds exactly one face (Cleveland's own); the event is a detector false positive on handwriting, the E14_08 label-texture class.",
+      "by": "Muse (Gate 4 agent), visual inspection of the still crop at the event, 2026-12-04",
+      "expires": "2027-03-04",
+      "redetection": {
+       "params_id": "gate-fixed/1",
+       "outcome": "not_found"
+      },
+      "viewed_crop_sha256": "b42b458c8d90aa5b5f51f0bef26744cd04f6a479853be321237229626d37778c"
+     }
+    ],
     "review_band": [
      {
       "carrier": 0,
       "raw": {
-       "x": 798.69,
-       "y": 1540.96,
-       "w": 979.25,
-       "h": 1155.22,
-       "score": 0.4386
+       "x": 1001.77,
+       "y": 1725.11,
+       "w": 923.43,
+       "h": 1132.24,
+       "score": 0.4669
       }
      },
      {
       "carrier": 0,
       "raw": {
-       "x": 384.93,
-       "y": 2585.06,
-       "w": 539.76,
-       "h": 650.33,
-       "score": 0.4194
+       "x": 420.94,
+       "y": 2473.53,
+       "w": 1015.32,
+       "h": 1036.54,
+       "score": 0.4019
       }
      },
      {
       "carrier": 0,
       "raw": {
-       "x": 533.01,
-       "y": 2129.47,
-       "w": 501.69,
-       "h": 602.05,
-       "score": 0.3683
+       "x": 1703.3,
+       "y": 2668.71,
+       "w": 596.02,
+       "h": 654.74,
+       "score": 0.3864
       }
      },
      {
       "carrier": 0,
       "raw": {
-       "x": 1613.39,
-       "y": 2646.77,
-       "w": 587.57,
-       "h": 643.89,
-       "score": 0.3321
+       "x": 734.2,
+       "y": 2361.29,
+       "w": 598.98,
+       "h": 627.91,
+       "score": 0.3589
       }
      },
      {
       "carrier": 0,
       "raw": {
-       "x": 1122.4,
-       "y": 422.95,
-       "w": 613.53,
-       "h": 648.7,
-       "score": 0.3212
+       "x": 1578.13,
+       "y": 1899.0,
+       "w": 653.05,
+       "h": 667.72,
+       "score": 0.3476
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 501.84,
+       "y": 910.07,
+       "w": 561.18,
+       "h": 645.96,
+       "score": 0.3282
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 1136.06,
+       "y": 1174.0,
+       "w": 550.03,
+       "h": 644.16,
+       "score": 0.3191
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 789.9,
+       "y": 1635.39,
+       "w": 572.25,
+       "h": 586.68,
+       "score": 0.3112
       }
      }
     ],
     "glance": [],
-    "cross_check_review": [
-     {
-      "shot_id": "E14_01",
-      "rule": "unregistered-face",
-      "frame": 111,
-      "face": {
-       "x": 156.64453125,
-       "y": 406.7353515625,
-       "w": 555.423583984375,
-       "h": 616.7908935546875,
-       "score": 0.5746777057647705
-      },
-      "stills": 1,
-      "corroborated": false,
-      "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
-     }
-    ],
+    "cross_check_review": [],
     "incomplete_reasons": []
    },
    {
@@ -13494,6 +13546,43 @@
   "subject_faces": 68,
   "adjudicated": [
    {
+    "shot_id": "E14_01",
+    "kind": "false_face",
+    "shape": "cross_check",
+    "rule": "unregistered-face",
+    "event": {
+     "x": 1502.59,
+     "y": -8.4,
+     "w": 165.75,
+     "h": 258.54
+    },
+    "face": {
+     "x": 1502.5946044921875,
+     "y": -8.400337219238281,
+     "w": 165.7532501220703,
+     "h": 258.5366516113281,
+     "score": 0.6464422345161438
+    },
+    "frame": 12,
+    "stills": 2,
+    "corroborated": true,
+    "carrier": 0,
+    "preimage": {
+     "x": 2256.33,
+     "y": 508.91,
+     "w": 220.8,
+     "h": 344.39
+    },
+    "note": "The corroborated still event is the hand-lettered inscription on the right edge of the Bell cabinet card (photo-cleveland, LCCN 2001696910): the viewed crop of the still at the event (build/face-crops/E14_01-event.png) shows ink letter strokes ('ELAND - P', part of 'CLEVELAND - PHOTO - BUST') on the card mount \u2014 no face, human or depicted. Raw enumeration of the backing finds exactly one face (Cleveland's own); the event is a detector false positive on handwriting, the E14_08 label-texture class.",
+    "by": "Muse (Gate 4 agent), visual inspection of the still crop at the event, 2026-12-04",
+    "expires": "2027-03-04",
+    "redetection": {
+     "params_id": "gate-fixed/1",
+     "outcome": "not_found"
+    },
+    "viewed_crop_sha256": "b42b458c8d90aa5b5f51f0bef26744cd04f6a479853be321237229626d37778c"
+   },
+   {
     "shot_id": "E14_08",
     "kind": "false_face",
     "shape": "cross_check",
@@ -13841,55 +13930,88 @@
     "shot_id": "E14_01",
     "kind": "review_band",
     "face": {
-     "x": 798.69,
-     "y": 1540.96,
-     "w": 979.25,
-     "h": 1155.22,
-     "score": 0.4386
+     "x": 1001.77,
+     "y": 1725.11,
+     "w": 923.43,
+     "h": 1132.24,
+     "score": 0.4669
     }
    },
    {
     "shot_id": "E14_01",
     "kind": "review_band",
     "face": {
-     "x": 384.93,
-     "y": 2585.06,
-     "w": 539.76,
-     "h": 650.33,
-     "score": 0.4194
+     "x": 420.94,
+     "y": 2473.53,
+     "w": 1015.32,
+     "h": 1036.54,
+     "score": 0.4019
     }
    },
    {
     "shot_id": "E14_01",
     "kind": "review_band",
     "face": {
-     "x": 533.01,
-     "y": 2129.47,
-     "w": 501.69,
-     "h": 602.05,
-     "score": 0.3683
+     "x": 1703.3,
+     "y": 2668.71,
+     "w": 596.02,
+     "h": 654.74,
+     "score": 0.3864
     }
    },
    {
     "shot_id": "E14_01",
     "kind": "review_band",
     "face": {
-     "x": 1613.39,
-     "y": 2646.77,
-     "w": 587.57,
-     "h": 643.89,
-     "score": 0.3321
+     "x": 734.2,
+     "y": 2361.29,
+     "w": 598.98,
+     "h": 627.91,
+     "score": 0.3589
     }
    },
    {
     "shot_id": "E14_01",
     "kind": "review_band",
     "face": {
-     "x": 1122.4,
-     "y": 422.95,
-     "w": 613.53,
-     "h": 648.7,
-     "score": 0.3212
+     "x": 1578.13,
+     "y": 1899.0,
+     "w": 653.05,
+     "h": 667.72,
+     "score": 0.3476
+    }
+   },
+   {
+    "shot_id": "E14_01",
+    "kind": "review_band",
+    "face": {
+     "x": 501.84,
+     "y": 910.07,
+     "w": 561.18,
+     "h": 645.96,
+     "score": 0.3282
+    }
+   },
+   {
+    "shot_id": "E14_01",
+    "kind": "review_band",
+    "face": {
+     "x": 1136.06,
+     "y": 1174.0,
+     "w": 550.03,
+     "h": 644.16,
+     "score": 0.3191
+    }
+   },
+   {
+    "shot_id": "E14_01",
+    "kind": "review_band",
+    "face": {
+     "x": 789.9,
+     "y": 1635.39,
+     "w": 572.25,
+     "h": 586.68,
+     "score": 0.3112
     }
    },
    {
@@ -18723,21 +18845,6 @@
   ],
   "cross_check_review": [
    {
-    "shot_id": "E14_01",
-    "rule": "unregistered-face",
-    "frame": 111,
-    "face": {
-     "x": 156.64453125,
-     "y": 406.7353515625,
-     "w": 555.423583984375,
-     "h": 616.7908935546875,
-     "score": 0.5746777057647705
-    },
-    "stills": 1,
-    "corroborated": false,
-    "detail": "a face on ONE probe still matches no face derived from a registered backing asset and is corroborated in no other still \u2014 recorded for review (F-1), not a violation"
-   },
-   {
     "shot_id": "E14_14",
     "rule": "unregistered-face",
     "frame": 12,
@@ -18770,7 +18877,7 @@
   ],
   "status": "PASS"
  },
- "face_adjudications_sha256": "fdb4c4922c80c2ef887f7a551c4e94fbe0353729ca154f4f09dfe23a656079c7",
+ "face_adjudications_sha256": "58db4b563ae77f4cc975897fa7e0657be8485bdc89b8223098e89b4c1bf31787",
  "window_gates": {
   "plate_lead": {
    "status": "pass",
@@ -18788,15 +18895,31 @@
   },
   "text_hold": {
    "status": "pass",
-   "checked": 157,
+   "checked": 153,
    "min_margin_s": 0.003,
    "skipped": [
+    {
+     "id": "E14_02:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E14_04:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E14_31:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
     {
      "id": "E14_33:value",
      "reason": "anchored count \u2014 judged by count_window"
     },
     {
      "id": "E14_54:value",
+     "reason": "anchored count \u2014 judged by count_window"
+    },
+    {
+     "id": "E14_70:value",
      "reason": "anchored count \u2014 judged by count_window"
     }
    ],
@@ -18810,29 +18933,8 @@
   },
   "count_window": {
    "status": "pass",
-   "checked": 2,
-   "skipped": [
-    {
-     "shot_id": "E14_02",
-     "element": "E14_02:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    },
-    {
-     "shot_id": "E14_04",
-     "element": "E14_04:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    },
-    {
-     "shot_id": "E14_31",
-     "element": "E14_31:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    },
-    {
-     "shot_id": "E14_70",
-     "element": "E14_70:value",
-     "reason": "static value with a reveal window but no count \u2014 not a counter, nothing to measure"
-    }
-   ],
+   "checked": 6,
+   "skipped": [],
    "violations": []
   },
   "first_reveal": {
@@ -18888,31 +18990,31 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 228,
-  "fingerprint": "0ece26f10a3192673aa33e36c722d9046f50aae1af03c7a5b60302604bb33ea0",
+  "fingerprint": "c2aea0009a0adb9784592ff2013c1bbed61cce721bf6a9b483be0f4437f0f896",
   "files": [
    {
     "name": "E14_01__final.png",
-    "sha256": "9d1f503ac1b8b2ced839605d0cd197096668b10e62f91a8ef04fb758d27a48df"
+    "sha256": "bf89df1cdde392ff30a1ec7e26ff44afb013f2660348fe163db7910d180fef9c"
    },
    {
     "name": "E14_01__mid.png",
-    "sha256": "f2787874b4ac7ba30298b9c149dfb52139535c8f09cf8d10773c33fa191de34c"
+    "sha256": "49a981d6e9903e7e3404cf2385be723500c505b6f652a7b11a8671354c835857"
    },
    {
     "name": "E14_01__start.png",
-    "sha256": "f07c688d822aa5df270c5d2440c829d421597568ca78ddf44ecc074a500e0e33"
+    "sha256": "7850a60f7959def887bd4a886c02dd1d04ab42a7473fcc03a592d424c88b288d"
    },
    {
     "name": "E14_02__final.png",
-    "sha256": "a1e59abf42542c7e1fa2a340426766b5cca0d7d322f68f2c19669336cd9da95a"
+    "sha256": "70abb03f2deb60e49f70b2febb5363c495ef8a3c7dcd73aa79bc12bb529ff936"
    },
    {
     "name": "E14_02__mid.png",
-    "sha256": "01977d0215f9f1373aa72579f9a53c7bfa22db1bbb2f6eb7cb8a8cfaba4ce88c"
+    "sha256": "7f1746aa8d22588f76f5ed567afc71370c3fc019b2a32819e3d104b82a1c1085"
    },
    {
     "name": "E14_02__start.png",
-    "sha256": "ac9080aa372a2750735f0f34d9bbb98a59c622469b99963df19a4340c8c69dcb"
+    "sha256": "baf8947116514aef146959940d71d4541a2790a714fdb4b48b64acd26d63a315"
    },
    {
     "name": "E14_03__final.png",
@@ -18928,15 +19030,15 @@
    },
    {
     "name": "E14_04__final.png",
-    "sha256": "146c106a771a99f8813a81d8fde86759d346ba4cbcace68aa3fd31f62958007c"
+    "sha256": "cbb0bba7df572f40083c3bbec5e94c0053185d88d0248b8e3e1a766365f4f24f"
    },
    {
     "name": "E14_04__mid.png",
-    "sha256": "f80e95b8dfc52c406ac356557c5693e398f70a8e6a1795a5ab509d5733fde606"
+    "sha256": "26b21c8085ffe8c8e417775704c10db6b611121adc8333f1d53427ba43e4085d"
    },
    {
     "name": "E14_04__start.png",
-    "sha256": "2e7a77ec445821ddad47cd165040f64f8f47e2903e698e5925b23452b12803a1"
+    "sha256": "18f8f66157c88e41d7f41e3190662692940af5093107a4648b8093fcb6f7af42"
    },
    {
     "name": "E14_05__final.png",
@@ -19252,15 +19354,15 @@
    },
    {
     "name": "E14_31__final.png",
-    "sha256": "145c80d884a02284d78ffdd4ca7323c0dc00d34da5a9c7b6907dcce8ef084a44"
+    "sha256": "69bf77029cd9c95e63e526e6a07ed26ad6d1d2d9d8d4be9fcb6575d11f67390e"
    },
    {
     "name": "E14_31__mid.png",
-    "sha256": "fac16fc42623369a713a207456ae264d478a01b39a745221bb1e79730882f00a"
+    "sha256": "df7bcd34ca6aeb1074b784ba415f15f52b6ccdbcea6e1f2761c70f7a26d80b32"
    },
    {
     "name": "E14_31__start.png",
-    "sha256": "49a932db3fcc120646b74b661ed2d4bacfda35c82c713804fc506cf4eeb32b6d"
+    "sha256": "d2f31854adc13b20bbb31d8b5c9a5c6bb8849d15742c2182eb507150d2fa0f48"
    },
    {
     "name": "E14_32__final.png",
@@ -19720,15 +19822,15 @@
    },
    {
     "name": "E14_70__final.png",
-    "sha256": "df90f6427fa2166bce1de397efdf475bc4752617c7e71200d6b5e92e568765e0"
+    "sha256": "c4de78c98cf7dc8de24ee2f143a0c15267045237600828cc15ea560c8a6b58ac"
    },
    {
     "name": "E14_70__mid.png",
-    "sha256": "79fd1a4fc822d1c732a6321d0f3bf20413dd4861e80f52d775e5fc6ccc59fcd6"
+    "sha256": "ee8be79fbe4cb149518e92abffffa92cc6a0ec7f47da15eb49151a13e88e609c"
    },
    {
     "name": "E14_70__start.png",
-    "sha256": "a99e95ac2e86c143fb6bb9aa027191c716cca5a3026079665d08d6ef2bc15e4b"
+    "sha256": "f0f4995886326ffea7f0b067acf58053dc3e44997ae942bd4539b9d8e17ddac4"
    },
    {
     "name": "E14_71__final.png",
@@ -19805,11 +19907,11 @@
   ]
  },
  "receipt": {
-  "run_id": "5aa6c5de4fb19f73",
+  "run_id": "bdcb3c2c7d33e7eb",
   "tools": {
    "still_preflight.py": "675f7054862987d3860d18cf8e90806eb159ab5f3339b80b12ffbec9e018a582",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
-   "validate_shotlist.py": "a10b2cc2d6cef26fcff1d7b67c52bb035d279c2d18ee838e4c13a201d8a7fd63",
+   "validate_shotlist.py": "b8bb03f36590253f3ecf6728d814638f62c702a75829a45979abaf5fbdfa4481",
    "word_sync_audit.py": "24d9a293da5532518fc892b7ec4a57a61b5d539f58b6d52e4738e4d9b2f65d6a",
    "build_stills_pack.py": "ba23570a2a699d9d7412ae786c4f28331cc473d34085742cfcf3ef7d1ff72ac0",
    "measure_text_block.py": "1cc000b2570cc89a91b028476a223a7236801857699ebe6abd631239691da91a",
@@ -19818,15 +19920,15 @@
    "face_overlap.py": "f7c68931d801c72b4832b8d93e7a8b50297c866544e38e2d251cca05707fb871",
    "deliverable_spec.py": "862ca44ea90ed96d8610f78ce0517dd0bdff27f369202054d105ec35c4504fa3",
    "build_manifest.mjs": "3a886d37e5d3c386fef036f400b292013fb3980d5cfff22fb2b9aad9f251f2b7",
-   "layout.mjs": "f6b9b217d11546e7f4fc6a20791ab33008b8f1e4faa5bc7bdedd3275a26fbea4"
+   "layout.mjs": "df1a2c8543146f8d0f44a3bc863d30f7511e013238e9586c6bfb208f6359bf5e"
   },
   "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "6f10a196b98516911611f55b7ab9ab20b25cff6d",
-   "dirty": true
+   "commit": "b680d912cdf6f1e39ea9b00eff3935649b9beeef",
+   "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "9b9bf488d13bc26e27fde90063e59c2d1fea438dc7993793489cf66992900382"
+ "record_sha256": "8c9e26f527122737b322e5f520366097cc4c45106434e7d809e63f51a999182a"
 }
