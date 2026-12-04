@@ -505,24 +505,30 @@ function chartWindow(shot, chart, label) {
 // pre-mechanism output — that identity is the Route A proof
 // obligation (v2 §0.5), re-proven on the golden set.
 //
-// A15 sequencing: the mechanism constants are NAMED CODE
-// CONSTANTS here (single-sourced on the JS side beside the
-// word-sync tolerances the validator reads from
-// deliverable-spec.json); they are promoted into limits.json
-// at the E14 episode boundary. No gated value changes here.
+// A15 sequencing: the mechanism constants shipped as named
+// code constants under the Route A exception and were
+// PROMOTED into limits.json at the E14 episode boundary
+// (2026-12-04, recorded in docs/DECISIONS.md): MECH is now
+// references into LIMITS.mech — limits.json is the single
+// source, and no value changed in the move. A15's "marker
+// threshold" was struck from the promotion list by ruling
+// (it never existed as a constant — A5's third band was
+// never implemented); the zero-marker stub width, formerly
+// an unnamed literal, was promoted with the rest.
 export const MECH = {
-  EARLY_TOL_S: 0.25, // v1 §2.3.3 — element may precede its anchor onset by at most this
-  LABEL_LATE_TOL_S: 0.2, // == deliverable-spec word_sync.late_tolerance_s (A2: label fully present by anchor onset + this)
-  DRAW_CAP_S: 2.5, // A2 — no element draw may outrun this
-  MIN_REVEAL_S: 0.35, // A12 — minimum draw duration per element (group exception: one cue = one proof group)
-  TAIL_MAX_S: 3.0, // A12 — narration span after the last element with no visual beat
-  FREEZE_MAX_S: 3.0, // A12 — narration span at any point with no element transition
-  SHOT_LATENESS_BUDGET_S: 1.0, // A2 backstop — summed element lateness past cue ends, per shot
-  ELEMENTS_PER_CUE_CAP: 4, // A12 — bound elements one cue may carry as a group
-  MIN_PAINT_PX_540: 3, // A5 — a segment painting narrower than this at 540p is refused (layout owns the floor)
-  DISTINGUISH_MIN_PX: 4, // A11 — rendered extent difference (at 1080p scale) that lets an encoding carry a <10% comparison
-  PLATE_MIN_OCCUPANCY: 0.6, // A13 — successor-scoped plate economy (Stage 2 consumes it)
-  WATERFALL_COL_MAX_PX: 260, // S4 — WaterfallChart2 column-width cap at 1080p scale (Stage 2)
+  EARLY_TOL_S: LIMITS.mech.early_tol_s, // v1 §2.3.3 — element may precede its anchor onset by at most this
+  LABEL_LATE_TOL_S: LIMITS.mech.label_late_tol_s, // == deliverable-spec word_sync.late_tolerance_s (A2: label fully present by anchor onset + this)
+  DRAW_CAP_S: LIMITS.mech.draw_cap_s, // A2 — no element draw may outrun this
+  MIN_REVEAL_S: LIMITS.mech.min_reveal_s, // A12 — minimum draw duration per element (group exception: one cue = one proof group)
+  TAIL_MAX_S: LIMITS.mech.tail_max_s, // A12 — narration span after the last element with no visual beat
+  FREEZE_MAX_S: LIMITS.mech.freeze_max_s, // A12 — narration span at any point with no element transition
+  SHOT_LATENESS_BUDGET_S: LIMITS.mech.shot_lateness_budget_s, // A2 backstop — summed element lateness past cue ends, per shot
+  ELEMENTS_PER_CUE_CAP: LIMITS.mech.elements_per_cue_cap, // A12 — bound elements one cue may carry as a group
+  MIN_PAINT_PX_540: LIMITS.mech.min_paint_px_540, // A5 — a segment painting narrower than this at 540p is refused (layout owns the floor)
+  DISTINGUISH_MIN_PX: LIMITS.mech.distinguish_min_px, // A11 — rendered extent difference (at 1080p scale) that lets an encoding carry a <10% comparison
+  PLATE_MIN_OCCUPANCY: LIMITS.mech.plate_min_occupancy, // A13 — successor-scoped plate economy (Stage 2 consumes it)
+  WATERFALL_COL_MAX_PX: LIMITS.mech.waterfall_col_max_px, // S4 — WaterfallChart2 column-width cap at 1080p scale (Stage 2)
+  ZERO_MARKER_STUB_W_PX: LIMITS.mech.zero_marker_stub_w_px_at_1080, // M16 — TimeBreakdown2 zero-marker stub width at 1080p scale (× s at paint)
 };
 
 const MECH_BINDING_FIELDS = ['cue', 'anchor', 'anchor_onset_s', 'reveal'];
@@ -3428,7 +3434,7 @@ function buildTimeBreakdown2(shot, ctx, plot, L) {
     const markers = [];
     segs.forEach((sg, i) => {
       if (sg[key] !== 0) return;
-      const stubW = 14 * s;
+      const stubW = MECH.ZERO_MARKER_STUB_W_PX * s;
       const marker = {
         x: round2(row.rects[i].x - stubW / 2), y: round2(row.y),
         w: round2(stubW), h: round2(barH),

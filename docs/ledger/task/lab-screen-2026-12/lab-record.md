@@ -651,6 +651,22 @@ face pairings remain refused, as designed.
   into limits.json at the E14 boundary; no episode may
   use a successor before that promotion (lab use only
   until then) — unchanged from Stage 1's record.
+  **DISCHARGED 2026-12-04** (docs/DECISIONS.md, the A15
+  promotion entry): the 12 layout MECH constants plus the
+  M16 zero-marker stub width (14, formerly an unnamed
+  literal) now live in limits.json's "mech" section;
+  layout's MECH block and the validator's seven mirrors
+  read from the gated file. Two rulings closed the
+  record defects the promotion stopped on: (1) A15's
+  "the marker threshold" is STRUCK — it never existed as
+  a constant; A5's third band (≥ MIN_PAINT_PX but reading
+  as absence → marker treatment) stands recorded as an
+  unimplemented design note, not a constant. (2) The
+  "MECH_*" phrasing above was shorthand for the layout/
+  validator mechanism constants only: check_render.py's
+  seven MECH_* proof constants stay OUT of limits.json
+  by ruling (the checker's proof thresholds are not the
+  builder's contract).
 - Bind densely or not at all (finding 5).
 - Episodes pin `library_version: lib-2.12` at record
   creation via the pin machinery (92bf9db).

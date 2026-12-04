@@ -842,12 +842,15 @@ def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limi
 # (fix-design v2, amendments A1/A2/A3/A4/A7/A10/A12 + the S6 gate;
 # docs/ledger/task/lab-screen-2026-12/build/fix-design-v2.md).
 #
-# Mechanism constants are NAMED CODE CONSTANTS here, per A15's
-# sequencing: limits.json is hash-gated and changes only at
-# episode boundaries, so these values ship in code under the
-# owner's Route A exception and are promoted into limits.json at
-# the E14 boundary. The word-sync late tolerance is NOT one of
-# them — it is read from the loaded deliverable spec
+# Mechanism constants were NAMED CODE CONSTANTS here under
+# A15's sequencing and were PROMOTED into limits.json (the
+# "mech" section) at the E14 episode boundary (2026-12-04,
+# docs/DECISIONS.md): the names below are loaded from the
+# gated file — the same default path the CLI loads — and
+# main() rebinds them from the --limits file it actually
+# loaded. A limits file without the section is a hard error,
+# never a silent default. The word-sync late tolerance is NOT
+# one of them — it is read from the loaded deliverable spec
 # (_spec["word_sync"]["late_tolerance_s"]) and passed in.
 #
 # Data model (coordinator-fixed): a chart payload element may
@@ -868,13 +871,26 @@ from decimal import Decimal as _Decimal
 
 import number_normalizer as _nn
 
-MECH_EARLY_TOL_S = 0.25
-MECH_DRAW_CAP_S = 2.5
-MECH_MIN_REVEAL_S = 0.35
-MECH_TAIL_MAX_S = 3.0
-MECH_FREEZE_MAX_S = 3.0
-MECH_SHOT_LATENESS_BUDGET_S = 1.0
-MECH_ELEMENTS_PER_CUE_CAP = 4
+def _load_mech_constants(limits_path):
+    doc = json.loads(Path(limits_path).read_text())
+    mech = doc.get("mech")
+    if not isinstance(mech, dict):
+        raise SystemExit(
+            f"validate_shotlist: {limits_path} carries no 'mech' "
+            "section — the A15 mechanism constants are unpromoted "
+            "(fix-design v2, A15)")
+    return mech
+
+
+_MECH = _load_mech_constants(
+    Path(__file__).resolve().parent.parent / "src" / "limits.json")
+MECH_EARLY_TOL_S = _MECH["early_tol_s"]
+MECH_DRAW_CAP_S = _MECH["draw_cap_s"]
+MECH_MIN_REVEAL_S = _MECH["min_reveal_s"]
+MECH_TAIL_MAX_S = _MECH["tail_max_s"]
+MECH_FREEZE_MAX_S = _MECH["freeze_max_s"]
+MECH_SHOT_LATENESS_BUDGET_S = _MECH["shot_lateness_budget_s"]
+MECH_ELEMENTS_PER_CUE_CAP = _MECH["elements_per_cue_cap"]
 
 _BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
 
@@ -2571,6 +2587,26 @@ def _main_inner(v: Violations) -> int:
     pool = json.loads(Path(args.pool).read_text())
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
+    # A15 promotion: the mechanism constants follow the limits
+    # file actually loaded (the module-level names were loaded
+    # from the default path at import). A loaded file without
+    # the section fails the run — never a silent default.
+    global MECH_EARLY_TOL_S, MECH_DRAW_CAP_S, MECH_MIN_REVEAL_S, \
+        MECH_TAIL_MAX_S, MECH_FREEZE_MAX_S, \
+        MECH_SHOT_LATENESS_BUDGET_S, MECH_ELEMENTS_PER_CUE_CAP
+    _mech_doc = limits.get("mech")
+    if not isinstance(_mech_doc, dict):
+        print("validate_shotlist: the loaded limits file carries "
+              "no 'mech' section — the A15 mechanism constants "
+              "are unpromoted (fix-design v2, A15) — failing closed")
+        return 1
+    MECH_EARLY_TOL_S = _mech_doc["early_tol_s"]
+    MECH_DRAW_CAP_S = _mech_doc["draw_cap_s"]
+    MECH_MIN_REVEAL_S = _mech_doc["min_reveal_s"]
+    MECH_TAIL_MAX_S = _mech_doc["tail_max_s"]
+    MECH_FREEZE_MAX_S = _mech_doc["freeze_max_s"]
+    MECH_SHOT_LATENESS_BUDGET_S = _mech_doc["shot_lateness_budget_s"]
+    MECH_ELEMENTS_PER_CUE_CAP = _mech_doc["elements_per_cue_cap"]
     # v2.11 Batch 13 (W5): the first-reveal offset lives in
     # the ONE deliverable spec; hard read, fail closed.
     # Batch 15 (H8(2)): through the SHARED loader — values

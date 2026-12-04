@@ -10,6 +10,21 @@
     "safe_margin_x_frac": 0.033,
     "width_safety_factor": 1.05
   },
+  "mech": {
+    "distinguish_min_px": 4,
+    "draw_cap_s": 2.5,
+    "early_tol_s": 0.25,
+    "elements_per_cue_cap": 4,
+    "freeze_max_s": 3.0,
+    "label_late_tol_s": 0.2,
+    "min_paint_px_540": 3,
+    "min_reveal_s": 0.35,
+    "plate_min_occupancy": 0.6,
+    "shot_lateness_budget_s": 1.0,
+    "tail_max_s": 3.0,
+    "waterfall_col_max_px": 260,
+    "zero_marker_stub_w_px_at_1080": 14
+  },
   "templates": {
     "AnimatedLineChart": {
       "label_font_px_at_1080": 24,
