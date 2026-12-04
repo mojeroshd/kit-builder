@@ -77,6 +77,7 @@ it unblocks.
 - T2 — Open the claim ledger with the brief: give every claim its source quotation, document and page; record unsupported claims as gaps. [attestation] Source: docs/RULES.md [K03].
 - T3 — Label every input's origin honestly (`native_collection`, `owner_supplied`, `gemini_youtube_url`); never present an owner-supplied input as native. [attestation] Source: docs/RULES.md [K04].
 - T4 — Preserve exact source entity names and roles; where sources conflict, record a gap instead of silently choosing. [attestation] Source: docs/RULES.md [K19].
+- T5 — Update the series catalogue (docs/series-catalogue.json) at this stage: when the episode's topic is committed, its topic leaves the queue (a topic committed out of order moves to the queue head, so the head is always the next episode in production); at publication the episode is appended to `published` in order. The still_preflight EndCard layer enforces the record at Gate 4: the closing NEXT card must not name a published topic and must name the queue head's card_title. [machine] Source: docs/DECISIONS.md, 2026-12-04 (root-fix gates); TOOLCHAIN/FROZEN_FORMAT_V1/tools/endcard_check.py.
 
 ## Comparison (state stage: comparison)
 
