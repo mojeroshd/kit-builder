@@ -783,25 +783,83 @@ def run_face_stage(shotlist, pool_doc, assets_dir):
     return records, dispositions
 
 
+def _box_iou(a, b):
+    """Intersection-over-union of two {x, y, w, h} boxes
+    (the adapter's own copy of the face layer's matching
+    measure, so adjudicated-face exclusion below uses
+    the same geometry the face layer adjudicates by)."""
+    ax0, ay0 = float(a["x"]), float(a["y"])
+    ax1, ay1 = ax0 + float(a["w"]), ay0 + float(a["h"])
+    bx0, by0 = float(b["x"]), float(b["y"])
+    bx1, by1 = bx0 + float(b["w"]), by0 + float(b["h"])
+    ix = max(0.0, min(ax1, bx1) - max(ax0, bx0))
+    iy = max(0.0, min(ay1, by1) - max(ay0, by0))
+    inter = ix * iy
+    union = (ax1 - ax0) * (ay1 - ay0) \
+        + (bx1 - bx0) * (by1 - by0) - inter
+    return inter / union if union > 0 else 0.0
+
+
+def _adjudicated_kind(rows, shot_id, face):
+    """The kind of the adjudication row that marks this
+    DETECTOR face as not-the-subject (supplement S6):
+    a depiction (a face inside a depicted scene — a
+    portrait in a painting, a face on a printed page)
+    or a false_face (a face-like pattern the detector
+    fired on), matched on shot + box IoU at the face
+    layer's own adjudication threshold. Such faces are
+    recorded by the zoom layer, never judged as the
+    shot's subject. Returns None for a subject face."""
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("shot_id") != shot_id:
+            continue
+        kind = row.get("kind")
+        if kind not in ("depiction", "false_face"):
+            continue
+        box = row.get("face")
+        if not (isinstance(box, (list, tuple))
+                and len(box) == 4):
+            continue
+        want = {"x": float(box[0]), "y": float(box[1]),
+                "w": float(box[2]), "h": float(box[3])}
+        if _box_iou(face, want) >= fo.ADJUDICATION_IOU:
+            return kind
+    return None
+
+
 def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                    adjudication_rows, env, fps):
     """The zoom-framing layer (2026-12-04 root fix; gate
     repair 2026-12-04; tools/zoom_framing_check.py): for
-    every full-bleed photo/map carrier in scope, the
-    camera's end target and the framing it lands in are
-    judged against the faces enumerated on the RAW backing
-    asset — prong (a) the end centre vs the eye band,
+    every carrier in scope, the camera's end target and
+    the framing it lands in are judged against the faces
+    enumerated on the RAW backing asset — prong (a) the
+    end centre vs the eye band (and the face still
+    substantially inside the frame horizontally),
     prong (b) the natural-framing band (no face fill at
     either state, no hidden body, no face-crop asset).
-    EVERY recorded face is judged (detector faces plus
-    manual_face adjudication rows — a manual row may add
-    scrutiny, never displace it). Out-of-scope carriers
-    are recorded with their proven reason, never silently
-    skipped; an in-scope carrier whose faces none engage,
-    or on which the detector finds no face, is INCOMPLETE
-    (fail closed — absence is never a pass) unless a
-    no_face adjudication row attests the backing carries
-    no face; a missing asset or a detector that cannot
+    EVERY recorded subject face is judged (detector faces
+    plus manual_face adjudication rows — a manual row may
+    add scrutiny, never displace it); detector faces an
+    adjudication row marks depiction / false_face are
+    recorded, never judged (supplement S6). Scope:
+    full-bleed photo/map carriers whose cover chain crops
+    (moving cameras; a STATIC camera whose single framing
+    crops is judged on that framing when a face engages —
+    supplement S3), and DocPage carriers through their
+    doc chain when a portrait on the page engages (S6).
+    Faces are enumerated at the chain's own magnification
+    (S5 — the face layer's tiled pass finds faces only
+    visible at the on-screen scale). Out-of-scope
+    carriers are recorded with their proven reason, never
+    silently skipped; an in-scope photo/map carrier whose
+    faces none engage, or on which the detector finds no
+    face, is INCOMPLETE (fail closed — absence is never
+    a pass) unless a no_face adjudication row attests the
+    backing carries no face; a missing asset, an
+    unusable recorded camera, or a detector that cannot
     run is likewise INCOMPLETE.
     """
     width = env.get("width") or 1920
@@ -813,6 +871,8 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                        "end_face_max_frac": zf.END_FACE_MAX_FRAC,
                        "start_face_max_frac":
                            zf.END_FACE_MAX_FRAC,
+                       "end_face_x_min_visible_frac":
+                           zf.END_FACE_X_MIN_VISIBLE_FRAC,
                        "asset_face_max_share":
                            zf.ASSET_FACE_MAX_SHARE,
                        "engage_frac": zf.ENGAGE_FRAC,
@@ -821,31 +881,145 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
              "violations": [], "status": "PASS"}
     enum_cache = {}
 
-    def enumerate(path):
-        if path not in enum_cache:
-            enum_cache[path] = fo.enumerate_backing(str(path))
-        return enum_cache[path]
+    def enumerate(path, magnification):
+        key = (str(path), round(float(magnification), 4))
+        if key not in enum_cache:
+            enum_cache[key] = fo.enumerate_backing(
+                str(path), max_magnification=magnification)
+        return enum_cache[key]
+
+    def assess_and_record(rec, iw, ih, detector_faces,
+                          focal, camera, duration_s,
+                          chain=None):
+        """Split the detector faces into judged subjects
+        and adjudicated non-subjects (S6), judge every
+        subject (detector + manual rows, Z2), record
+        every face on the carrier's record, aggregate
+        violations into the layer. Returns the assessor
+        output for the judged faces."""
+        sid = rec["shot_id"]
+        judged = []
+        for f in detector_faces:
+            kind = _adjudicated_kind(adjudication_rows,
+                                     sid, f)
+            if kind is None:
+                judged.append(dict(f))
+            else:
+                rec["faces"].append({
+                    "box": [f["x"], f["y"], f["w"],
+                            f["h"]],
+                    "source": f.get("source"),
+                    "excluded": kind,
+                    "dy": None, "end_h_frac": None,
+                    "start_h_frac": None,
+                    "asset_share": None, "start_shows": [],
+                    "violations": []})
+        faces = judged + manual_by_shot.get(sid, [])
+        out = zf.assess_shot(iw, ih, faces, focal, camera,
+                             width, height, duration_s,
+                             chain=chain)
+        for a_ in out["assessments"]:
+            f_ = a_["face"]
+            rec["faces"].append({
+                "box": [f_["x"], f_["y"], f_["w"],
+                        f_["h"]],
+                "source": a_["source"],
+                "dy": a_["dy"],
+                "end_h_frac": a_["end_h_frac"],
+                "start_h_frac": a_["start_h_frac"],
+                "asset_share": a_["asset_share"],
+                "start_shows": a_["start_shows"],
+                "violations": a_["violations"]})
+            for rule in a_["violations"]:
+                layer["violations"].append(
+                    {"shot_id": sid, "rule": rule,
+                     "dy": a_["dy"],
+                     "end_h_frac": a_["end_h_frac"],
+                     "asset_share": a_["asset_share"]})
+        return out
+
+    manual_by_shot = {}
+    for r in adjudication_rows:
+        if r.get("kind") == "manual_face" \
+                and isinstance(r.get("face"), (list, tuple)) \
+                and len(r["face"]) == 4:
+            manual_by_shot.setdefault(
+                r.get("shot_id"), []).append(
+                    {"x": float(r["face"][0]),
+                     "y": float(r["face"][1]),
+                     "w": float(r["face"][2]),
+                     "h": float(r["face"][3]),
+                     "landmarks": None, "source": "manual"})
 
     for shot in shotlist["shots"]:
         sid = shot["shot_id"]
         mshot = man_by_shot.get(sid) or {}
         shot_asset = (shot.get("asset") or {}).get("file")
-        manual = [{"x": float(r["face"][0]),
-                   "y": float(r["face"][1]),
-                   "w": float(r["face"][2]),
-                   "h": float(r["face"][3]),
-                   "landmarks": None, "source": "manual"}
-                  for r in adjudication_rows
-                  if r.get("kind") == "manual_face"
-                  and r.get("shot_id") == sid
-                  and isinstance(r.get("face"), (list, tuple))
-                  and len(r["face"]) == 4]
+        duration_s = shot.get("duration_s") or 0
         no_face_attested = any(
             r.get("kind") == "no_face"
             and r.get("shot_id") == sid
             for r in adjudication_rows)
         for el in mshot.get("elements", []):
-            if el.get("kind") not in ("photo", "map"):
+            kind = el.get("kind")
+            if kind == "doc":
+                # Supplement S6: a DocPage carrier — the
+                # page is the subject, a portrait printed
+                # on it is judged through the doc chain
+                # when it engages; a page with no engaged
+                # portrait is out of scope (documents are
+                # not expected to carry faces, so detector
+                # silence here is normal, not a Z3 case).
+                rec = {"shot_id": sid, "state": None,
+                       "asset": shot_asset, "faces": [],
+                       "scope_reason": None}
+                path = Path(assets_dir) / shot_asset \
+                    if shot_asset else None
+                if path is None or not path.is_file():
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = "no_raw_backing"
+                    layer["shots"].append(rec)
+                    continue
+                from PIL import Image, ImageOps
+                with Image.open(path) as im:
+                    iw, ih = ImageOps.exif_transpose(im).size
+                try:
+                    chain = fo.doc_chain(iw, ih, el, width,
+                                         height)
+                    enum = enumerate(path,
+                                     chain.max_scale())
+                    out = assess_and_record(
+                        rec, iw, ih,
+                        enum.get("faces", []), None, None,
+                        duration_s, chain=chain)
+                except fo.FaceCheckUnavailable as exc:
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = \
+                        f"detector unavailable: {exc}"
+                    layer["shots"].append(rec)
+                    continue
+                except (fo.FaceDataError, ValueError,
+                        ZeroDivisionError) as exc:
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = "recorded doc " \
+                        f"camera unusable: {exc}"
+                    layer["shots"].append(rec)
+                    continue
+                if out["state"] in ("PASS", "FAIL"):
+                    rec["state"] = out["state"]
+                elif out["state"] == "NO_FACE":
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = "document page " \
+                        "carries no recorded portrait"
+                else:
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = "no engaged " \
+                        "portrait on the document page"
+                if rec["state"] in ("PASS", "FAIL"):
+                    layer["shots_engaged"] += 1
+                layer["shots"].append(rec)
+                continue
+            if kind not in ("photo", "map"):
                 continue
             rec = {"shot_id": sid, "state": None,
                    "asset": shot_asset, "faces": [],
@@ -883,31 +1057,65 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
             from PIL import Image, ImageOps
             with Image.open(path) as im:
                 iw, ih = ImageOps.exif_transpose(im).size
-            # Gate repair Z5: scope is a property of the
-            # whole cover chain (a landscape asset a zoom
-            # still crops is judged); only the proven-inert
-            # class — the whole asset height visible at
-            # every instant — stays out.
-            in_scope, scope_reason = zf.carrier_scope(
-                iw, ih, camera, width, height)
-            if not in_scope:
-                rec["state"] = "OUT_OF_SCOPE"
-                rec["scope_reason"] = scope_reason
-                layer["shots"].append(rec)
-                continue
             try:
-                enum = enumerate(path)
+                chain = fo.photo_chain(iw, ih,
+                                       el.get("focal"),
+                                       camera, width, height)
+                # Gate repair Z5: scope is a property of
+                # the whole cover chain (a landscape asset
+                # a zoom still crops is judged); only the
+                # proven-inert class — the whole asset
+                # height visible at every instant — stays
+                # out.
+                in_scope, scope_reason = zf.carrier_scope(
+                    iw, ih, camera, width, height)
+                # Supplement S3: a static camera whose
+                # single framing still crops the asset
+                # height is judged on that framing when a
+                # recorded face engages.
+                static_candidate = (
+                    not in_scope
+                    and scope_reason == "static camera"
+                    and ih * chain.max_scale()
+                    > height + 1e-9)
+                if not in_scope and not static_candidate:
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = scope_reason
+                    layer["shots"].append(rec)
+                    continue
+                # Supplement S5: enumerate at the chain's
+                # own magnification, as the face layer
+                # does — faces only the on-screen-tiles
+                # pass can find are the zoom layer's
+                # subjects too.
+                enum = enumerate(path, chain.max_scale())
+                out = assess_and_record(
+                    rec, iw, ih, enum.get("faces", []),
+                    el.get("focal"), camera, duration_s)
             except fo.FaceCheckUnavailable as exc:
                 rec["state"] = "INCOMPLETE"
                 rec["scope_reason"] = f"detector unavailable: {exc}"
                 layer["shots"].append(rec)
                 continue
-            faces = [dict(f) for f in enum.get("faces", [])] \
-                + manual
-            out = zf.assess_shot(iw, ih, faces, el.get("focal"),
-                                 camera, width, height,
-                                 shot.get("duration_s") or 0)
-            if out["state"] == "NO_DOMINANT_FACE":
+            except (fo.FaceDataError, ValueError,
+                    ZeroDivisionError) as exc:
+                # Supplement S9: a malformed recorded
+                # camera (missing keys, a zero scale) is
+                # a named INCOMPLETE, never a traceback.
+                rec["state"] = "INCOMPLETE"
+                rec["scope_reason"] = "recorded camera " \
+                    f"unusable: {exc}"
+                layer["shots"].append(rec)
+                continue
+            if static_candidate:
+                if out["state"] in ("PASS", "FAIL"):
+                    rec["state"] = out["state"]
+                else:
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_reason"] = "static camera — " \
+                        "the chain crops but no recorded " \
+                        "face engages"
+            elif out["state"] == "NO_DOMINANT_FACE":
                 # Gate repair Z3: faces are recorded on the
                 # backing but none engaged — a face on
                 # screen the gate did not judge is not a
@@ -935,24 +1143,6 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                         "carries none)"
             else:
                 rec["state"] = out["state"]
-            for a_ in out["assessments"]:
-                f_ = a_["face"]
-                rec["faces"].append({
-                    "box": [f_["x"], f_["y"], f_["w"],
-                            f_["h"]],
-                    "source": a_["source"],
-                    "dy": a_["dy"],
-                    "end_h_frac": a_["end_h_frac"],
-                    "start_h_frac": a_["start_h_frac"],
-                    "asset_share": a_["asset_share"],
-                    "start_shows": a_["start_shows"],
-                    "violations": a_["violations"]})
-                for rule in a_["violations"]:
-                    layer["violations"].append(
-                        {"shot_id": sid, "rule": rule,
-                         "dy": a_["dy"],
-                         "end_h_frac": a_["end_h_frac"],
-                         "asset_share": a_["asset_share"]})
             if rec["state"] in ("PASS", "FAIL"):
                 layer["shots_engaged"] += 1
             layer["shots"].append(rec)
