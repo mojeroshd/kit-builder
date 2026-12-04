@@ -37,6 +37,7 @@ Usage: python3 tools/window_gates_negative_tests.py
 Exit 0 when every expectation holds.
 """
 import copy
+import hashlib
 import json
 import shutil
 import subprocess
@@ -293,6 +294,14 @@ def main() -> int:
             (td / "cues55.json").write_text(json.dumps(sub))
             (td / "asr55.json").write_text(json.dumps(
                 {"words": asr}))
+            # v2.12 item 9: the fixture's sealed alignment
+            # binds this stream (master mode).
+            (td / "narration-alignment.json").write_text(
+                json.dumps(
+                    {"schema": "narration-alignment.fixture",
+                     "asr_sha256": hashlib.sha256(
+                         (td / "asr55.json").read_bytes()
+                     ).hexdigest()}))
             stills = td / "stills55"
             stills.mkdir()
             for f in (RUNTIME_E8 / "stills").glob("E8_55*"):
@@ -310,6 +319,8 @@ def main() -> int:
                          RUNTIME_E8 / "pool-src-files",
                          "--stills-dir", stills,
                          "--asr-words", td / "asr55.json",
+                         "--alignment",
+                         td / "narration-alignment.json",
                          # v2.11 (CE-4, F-39): the sealed E8
                          # narration from the repo packet —
                          # no record is written without it.
@@ -393,7 +404,12 @@ def main() -> int:
                      # v2.11 (CE-4): narration supplied so the
                      # run reaches the layer under test — the
                      # missing --asr-words, not F-39, is this
-                     # case's variable.
+                     # case's variable. (v2.12 item 9: the
+                     # alignment is supplied for the same
+                     # reason — it must not become the variable
+                     # either.)
+                     "--alignment",
+                     td / "narration-alignment.json",
                      "--narration", PACKET_E8 / "narration.md",
                      "--out", td / "record-noasr.json"])
             expect("BAD still_preflight without --asr-words "

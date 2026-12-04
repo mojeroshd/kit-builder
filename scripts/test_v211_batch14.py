@@ -621,6 +621,13 @@ def _minimal_packet(td):
         json.dumps(shotlist))
     (Path(td) / "asr-words.json").write_text(
         json.dumps({"words": []}))
+    # v2.12 item 9: the fixture's sealed alignment binds its
+    # own ASR stream (master mode for the asr-binding layer).
+    (Path(td) / "narration-alignment.json").write_text(json.dumps(
+        {"schema": "narration-alignment.fixture",
+         "asr_sha256": hashlib.sha256(
+             (Path(td) / "asr-words.json").read_bytes()
+         ).hexdigest()}))
     stills = Path(td) / "stills"
     stills.mkdir()
     Image.new("RGB", (640, 360), (200, 40, 40)).save(
@@ -651,6 +658,7 @@ def b14_e1(td):
                "--assets-dir", str(assets),
                "--stills-dir", str(stills),
                "--asr-words", str(pkt / "asr-words.json"),
+               "--alignment", str(pkt / "narration-alignment.json"),
                "--narration", str(pkt / "narration.txt"),
                "--out", str(rec)]
         if spec is not None:
