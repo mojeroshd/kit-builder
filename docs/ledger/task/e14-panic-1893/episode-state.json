@@ -1,0 +1,57 @@
+{
+  "episode": "e14-panic-1893",
+  "library_version": "lib-2.12",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "prev_digest": "c0a7cb06b1cb600eba3d43ac1b8f80cf2b543ca7aee003492a874d2f21e899e8",
+      "recorded_by": "Agent (E14 comparison record: preserved competitor descriptions bound, 2026-12-04)",
+      "sealed_on": "2026-12-04T09:51:47+00:00",
+      "sha256": "bbb01512460c582ebb610640b8186c7109ee0243253983cc59e65c87d581932d"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "prev_digest": null,
+      "recorded_by": "Agent (E14 Gate 1 record, 2026-12-04)",
+      "sealed_on": "2026-12-04T09:51:47+00:00",
+      "sha256": "d1df59280a4e10c45f56682f29d512562a1518b492e5ab29506dda3d00f71c17"
+    }
+  },
+  "state_sha256": "408c04b2982b982ad22de33df297ea452be5c3d7b13739bd5c619cada2828954"
+}
