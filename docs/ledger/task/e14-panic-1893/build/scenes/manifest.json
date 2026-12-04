@@ -25665,14 +25665,14 @@
      "shot_id": "E14_76",
      "kind": "text",
      "role": "endcard-title",
-     "text": "THE PANIC OF 1907",
+     "text": "THE BANK HOLIDAY",
      "fontKey": "playfair700",
      "fontSize": 54,
      "plate": false,
      "bbox": {
-      "x": 695.41,
+      "x": 676.81,
       "y": 471.3,
-      "w": 529.18,
+      "w": 566.38,
       "h": 71.98
      },
      "frames": {
@@ -25685,14 +25685,14 @@
      "shot_id": "E14_76",
      "kind": "text",
      "role": "endcard-subline",
-     "text": "No central bank. One man.",
+     "text": "The week America closed every bank.",
      "fontKey": "garamond400i",
      "fontSize": 32,
      "plate": false,
      "bbox": {
-      "x": 786.94,
+      "x": 731.5,
       "y": 557.29,
-      "w": 346.11,
+      "w": 456.99,
       "h": 41.76
      },
      "frames": {
@@ -25745,9 +25745,9 @@
      "role": "endcard-title",
      "space": "frame",
      "bbox": {
-      "x": 695.41,
+      "x": 676.81,
       "y": 471.3,
-      "w": 529.18,
+      "w": 566.38,
       "h": 71.98
      },
      "frames": {
@@ -25763,9 +25763,9 @@
      "role": "endcard-subline",
      "space": "frame",
      "bbox": {
-      "x": 786.94,
+      "x": 731.5,
       "y": 557.29,
-      "w": 346.11,
+      "w": 456.99,
       "h": 41.76
      },
      "frames": {

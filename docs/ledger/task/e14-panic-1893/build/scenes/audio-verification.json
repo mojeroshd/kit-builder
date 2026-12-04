@@ -42,8 +42,8 @@
  },
  "delivered_file": {
   "file": "e14-samples.mp4",
-  "sha256": "01f10f43f911de7b2ce7e44eaaa41ee459f3fc38de8f5bdc1aa8b30606eab677",
-  "size_bytes": 14325682,
+  "sha256": "3b8ca4bc1d2aa5d49f71f17125a7f280406f3e96e540c10f25cc0011a27dc4bc",
+  "size_bytes": 14329539,
   "rel_db_on_decoded_audio": -8.18,
   "rel_db_on_master_slices": -8.19,
   "window_rms_master_vs_decoded": [
