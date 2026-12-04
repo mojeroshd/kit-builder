@@ -27,6 +27,13 @@ CROP = {
     "photo-gold-vault-bags": (0.066, 0.050, 0.965, 0.925),
     "doc-occ-1893-p3":    (0.020, 0.005, 0.990, 0.955),
     "photo-main-street":  (0.015, 0.015, 0.985, 0.955),
+    # E14_61 owner-fix cure (2026-12-04): wider re-crop of the LOC
+    # original, face left-of-centre — the sealed centre crop was
+    # proven incurable in authoring space (owner-fix-round.md);
+    # this crop (822x590 of the 1022x1536 raw) passes the frozen
+    # face gate over the whole focal band with the zoom on the
+    # eye line. Fractions reproduce px (200, 166, 1022, 756).
+    "photo-morgan":       (0.1957, 0.1081, 1.0000, 0.4922),
 }
 # region-crop derived assets: asset_id -> (parent asset_id, frac of the
 # PARENT'S RAW file)

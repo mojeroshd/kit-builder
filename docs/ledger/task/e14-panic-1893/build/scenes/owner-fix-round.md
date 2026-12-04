@@ -133,3 +133,38 @@ mix: sha256 01f10f43f911de7b2ce7e44eaaa41ee459f3fc38de8f5bdc1aa8b30606eab677, 14
 60.067 s, 960×540, 30 fps, same D12 windows. Review encode
 (CRF 28) regenerated and the GitHub release asset
 (tag e14-samples-20261204) updated.
+
+## E14_61 — CURED at the pool layer (2026-12-04, later the same day)
+
+The recorded cure candidate was applied: a wider re-crop of the
+LOC original (LCCN 92517707) at the pool layer, face
+left-of-centre. The crop is carried in process_assets.py's CROP
+table (fractions 0.1957, 0.1081, 1.0000, 0.4922 of the
+1022×1536 raw = px (200, 166)–(1022, 756), an 822×590 asset);
+the canonical filename is unchanged (assets/photo-morgan.jpg)
+and the original stands under assets-original/. Pool audits
+re-run for the asset: face re-measured with the gate's own
+enumerator (one face, score 0.920; pool box x0 0.1131, y0
+0.1803, x1 0.5902, y1 1.08 — the detector's box reaches past
+the crop's bottom edge), identity text re-scoped to the pooled
+frame in gen_pool_src.py (head and shoulders only; the cravat,
+pince-nez, watch chain and 'No.1' fall outside this crop).
+
+Why it works where the authoring space could not: the old
+crop's plate conflict was a marginal sub-detection (score
+0.4998) whose eye disk grazed the first plate's dilated corner,
+and every gate-passing focal pushed the eyes to the frame edge.
+At the new crop an oracle search over crops × focals × camera
+shapes (900 run_face_layer calls) found the passing region
+wide; with the camera UNCHANGED (DRIFT_LEFT 1.04→1.20,
+tx −10→−8) the gate passes over focal y 0.1125–0.55+, and the
+exact eye-line solve is focal (0.3515, 0.4908): ΔY +0.000
+(before +0.520), eyes at screen y 0.500 (before 0.009), face
+gate PASS with zero violations at the solved focal (the full
+clean-tree preflight below binds the shot's final record). Frame-verified on the re-rendered
+final still: both eyes mid-frame, left of the statement plates,
+no plate covering an eye. The per-shot table above stands as
+the record of the earlier round; this section supersedes its
+E14_61 row. E14_61 (episode 513.955–521.318) lies in NONE of
+the three sample windows (0–20 / 315.112–335.178 /
+631.545–651.545), so the cure changes no sample frame.

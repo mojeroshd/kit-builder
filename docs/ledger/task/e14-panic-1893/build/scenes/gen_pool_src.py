@@ -103,6 +103,25 @@ for aid, (parent, note) in DERIVED.items():
     entries[aid] = dict(p, asset_id=aid,
                         identity_as_read=p["identity_as_read"] + " " + note)
 
+# Pool-layer re-crops of a parent already in the pool (the asset id
+# and file stay; process_assets.py's CROP table carries the crop):
+# the identity text gains a note scoping what the pooled frame
+# actually shows, viewed after cropping.
+RECROP = {
+    "photo-morgan": (
+        "Pooled as the wider re-crop (owner-fix cure, 2026-12-04): "
+        "the frame as pooled shows the head and shoulders only, "
+        "the face left-of-centre against the black backdrop, the "
+        "collar and shoulder line at the bottom edge; the "
+        "patterned cravat, pince-nez and watch chain of the full "
+        "portrait fall outside this crop, as does the 'No.1' "
+        "inscription at its lower left."),
+}
+for aid, note in RECROP.items():
+    entries[aid] = dict(
+        entries[aid],
+        identity_as_read=entries[aid]["identity_as_read"] + " " + note)
+
 out = []
 for aid, nums in ASSET_CUES.items():
     e = entries.get(aid)

@@ -55,19 +55,22 @@ FOCAL = {
     # 0.1685 for Cleveland-2/Bryan) with a measured residual. The
     # gold eagle takes 0.28 with its statement moved to the lower
     # zone (the centre plate crossed the head's eye line at every
-    # legal focal). Morgan (E14_61) is the documented exception:
-    # the band solve is 0.1752, but NO focal/camera/zone in the
-    # authoring space satisfies the face gate with the eyes off
-    # the frame edge (oracle-searched; the plate band is taller
-    # than the eye-to-nose distance at render scale) — the sealed
-    # 0.42 stands and the proof is recorded in owner-fix-round.md.
+    # legal focal). Morgan (E14_61) was the documented exception
+    # at the sealed centre crop (band solve 0.1752; NO focal/
+    # camera/zone in the authoring space satisfied the face gate
+    # with the eyes off the frame edge — proof in
+    # owner-fix-round.md) and is CURED by the pool-layer re-crop
+    # recorded there (wider crop of the LOC original, face
+    # left-of-centre, process_assets.py CROP table): at the new
+    # crop the exact eye-line solve is y 0.4908 (delta 0.000,
+    # eyes at screen y 0.500, gate PASS, camera unchanged).
     # In every cured shot the eyes leave the frame edge for the
     # upper-middle. X values unchanged (the defect was vertical).
     "photo-cleveland": {"x": 0.42, "y": 0.185},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
     "photo-sherman": {"x": 0.53, "y": 0.086},
     "photo-carlisle": {"x": 0.47, "y": 0.2892},
-    "photo-morgan": {"x": 0.48, "y": 0.42},
+    "photo-morgan": {"x": 0.3515, "y": 0.4908},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
     "photo-bryan": {"x": 0.41, "y": 0.1685},
     "photo-gold-eagle": {"x": 0.44, "y": 0.28},
