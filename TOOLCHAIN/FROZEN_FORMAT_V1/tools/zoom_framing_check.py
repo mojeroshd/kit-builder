@@ -96,7 +96,22 @@ gives every full-bleed element a full-frame bbox, and
 before the repair that branch swallowed all 70 of E14's
 photo/map carriers (0 judged, layer PASS). Region
 carriers are judged by the face layer's region derivation
-and are recorded OUT_OF_SCOPE here. Within scope, a face
+and are recorded OUT_OF_SCOPE here. Two scope extensions
+from the fifth red-team report (supplement 2, 2026-12-04):
+a STATIC camera whose single framing still crops the
+asset height is judged on that framing when a face
+engages (S3 — scaleFrom == scaleTo == 1.4 on E14_01's
+asset framed the neck at a 1.29 fill and passed as
+"out of scope"); and a DocPage carrier is judged
+through its own doc chain when a portrait printed on
+the page engages (S6) — a portrait that never engages
+leaves the page out of scope, and detector faces an
+adjudication row marks depiction / false_face are
+recorded, never judged as the subject. Prong (a) also
+gains a horizontal half (a2, S7): the judged face must
+remain substantially inside the frame at the end state
+— within the validator's legal tx bounds a pan could
+still push it fully off-screen. Within scope, a face
 is engaged iff its end height reaches ENGAGE_FRAC of the
 frame height (or its start height does — the start fill
 prong's materiality line). A shot whose recorded faces
@@ -151,27 +166,42 @@ def _last_frame(duration_s, fps=30):
     return max(total - 1, 0), total
 
 
+END_FACE_X_MIN_VISIBLE_FRAC = 0.5
+
+
 def assess_face(iw, ih, face, focal, camera, width, height,
-                duration_s):
+                duration_s, chain=None):
     """Judge ONE recorded face under one shot's camera.
     Returns a dict: engaged (end-state engagement), judged
     (materially present at either state), dy (prong a,
     face heights), end_h_frac / start_h_frac (b1),
     start_shows (b2), asset_share (b3), violations (rule
-    names). Pure geometry via the face layer's own photo
-    chain — the same transform the renderer and the face
-    layer derive from — evaluated at frame 0 and at the
+    names). Pure geometry via the face layer's own chain —
+    the photo chain by default, the DocPage chain when the
+    adapter injects it (supplement S6: the axes scale
+    independently there, so heights read the y scale and
+    widths the x scale) — evaluated at frame 0 and at the
     last rendered frame."""
     fx = float(face["x"]); fy = float(face["y"])
     fw = float(face["w"]); fh = float(face["h"])
-    chain = fo.photo_chain(iw, ih, focal, camera, width, height)
+    if chain is None:
+        chain = fo.photo_chain(iw, ih, focal, camera, width,
+                               height)
     fps = 30
     last_frame, total = _last_frame(duration_s, fps)
-    a0, _, bx0, by0 = chain.at(0, total, duration_s, fps)
-    a1, _, bx1, by1 = chain.at(last_frame, total,
-                               duration_s, fps)
-    end_h_frac = fh * a1 / height
-    start_h_frac = fh * a0 / height
+    ax0, ay0, bx0, by0 = chain.at(0, total, duration_s, fps)
+    ax1, ay1, bx1, by1 = chain.at(last_frame, total,
+                                  duration_s, fps)
+    if ay0 <= 0 or ay1 <= 0 or ax1 <= 0:
+        # Supplement S9: a degenerate recorded camera
+        # (scaleFrom 0) maps no frame — a named refusal
+        # the adapter converts to INCOMPLETE, never a
+        # ZeroDivisionError traceback.
+        raise ValueError(
+            "degenerate camera chain: a non-positive "
+            "scale maps no frame")
+    end_h_frac = fh * ay1 / height
+    start_h_frac = fh * ay0 / height
     engaged = end_h_frac >= ENGAGE_FRAC - _EPS
     judged = engaged or start_h_frac >= ENGAGE_FRAC - _EPS
     out = {"face": face, "source": face.get("source"),
@@ -189,18 +219,35 @@ def assess_face(iw, ih, face, focal, camera, width, height,
     if not engaged:
         return out
     # prong (a): frame centre at the end state, in raw px
-    cy_raw = (height / 2.0 - by1) / a1
+    cy_raw = (height / 2.0 - by1) / ay1
     dy = (cy_raw - fy) / fh - _eye_frac(face)
     out["dy"] = dy
     if abs(dy) > TOL_DY + _EPS:
         out["violations"].append("EYE_TARGET")
+    # prong (a2) EYE_TARGET_X (supplement S7): prong (a)
+    # gates Y only, and within the validator's legal tx
+    # bounds (|tx| <= 10) a pan can still push the judged
+    # face fully off-screen horizontally. The end state
+    # must keep the face substantially inside the frame:
+    # its centre inside the frame's horizontal span and
+    # at least END_FACE_X_MIN_VISIBLE_FRAC of its width
+    # visible. X POSITION stays a composition choice —
+    # this prong refuses only disappearance.
+    sx0 = ax1 * fx + bx1
+    sx1 = ax1 * (fx + fw) + bx1
+    visible_x = min(sx1, float(width)) - max(sx0, 0.0)
+    centre_x = (sx0 + sx1) / 2.0
+    if centre_x < -_EPS or centre_x > width + _EPS \
+            or visible_x < END_FACE_X_MIN_VISIBLE_FRAC \
+            * (sx1 - sx0) - _EPS:
+        out["violations"].append("EYE_TARGET_X")
     # prong (b1): the end frame must not be a face fill
     if end_h_frac > END_FACE_MAX_FRAC + _EPS:
         out["violations"].append("END_FACE_FILL")
     # prong (b2): the start must show more than the face
     # alone when the asset holds more
-    win_top = (0.0 - by0) / a0
-    win_bot = (height - by0) / a0
+    win_top = (0.0 - by0) / ay0
+    win_bot = (height - by0) / ay0
     sides = []
     if fy >= ASSET_MARGIN_FRAC * fh:
         sides.append("top")
@@ -222,7 +269,7 @@ def assess_face(iw, ih, face, focal, camera, width, height,
 
 
 def assess_shot(iw, ih, faces, focal, camera, width, height,
-                duration_s):
+                duration_s, chain=None):
     """Judge EVERY recorded face of a shot (gate repair
     Z2 — the dominant-only selection let a larger manual
     box displace the real face). Returns {state,
@@ -233,17 +280,23 @@ def assess_shot(iw, ih, faces, focal, camera, width, height,
     they are not verdicts and never a pass. `dominant`
     (the largest derived height at the end state) is kept
     as a reporting convenience only; it carries no part
-    of the verdict."""
+    of the verdict. `chain` injects the carrier's own
+    transform (the DocPage chain for doc carriers,
+    supplement S6); the photo chain is built from
+    focal/camera when none is given."""
     if not faces:
         return {"state": "NO_FACE", "dominant": None,
                 "assessments": []}
-    chain = fo.photo_chain(iw, ih, focal, camera, width, height)
+    if chain is None:
+        chain = fo.photo_chain(iw, ih, focal, camera, width,
+                               height)
     fps = 30
     last_frame, total = _last_frame(duration_s, fps)
-    a1 = chain.at(last_frame, total, duration_s, fps)[0]
-    dom = max(faces, key=lambda f: float(f["h"]) * a1)
+    ay1 = chain.at(last_frame, total, duration_s, fps)[1]
+    dom = max(faces, key=lambda f: float(f["h"]) * ay1)
     assessments = [assess_face(iw, ih, f, focal, camera,
-                               width, height, duration_s)
+                               width, height, duration_s,
+                               chain=chain)
                    for f in faces]
     if any(a["violations"] for a in assessments):
         state = "FAIL"
