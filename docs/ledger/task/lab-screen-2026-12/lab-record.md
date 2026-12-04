@@ -450,3 +450,207 @@ these before any real episode depended on them. No lab rebuild is
 triggered; no library code was changed by this programme; the
 packet is ready to be tag-pinned like packet-lab-v29.
 
+
+---
+
+# LAB-2 RE-SCREEN (2026-12-03, lib-2.12)
+
+The re-screen of the eight screened templates' successors,
+run under the migration step-6 programme (architecture-audit
+synthesis, step 6). Pass bar (design §6): zero accepted
+template-level findings across all eight successors.
+
+## Binding
+
+- Kit main at screen time: the lib-2.12 line — Stage 1
+  machinery (2752812), the eight successors (Stage 2,
+  8/8 at 58fb71f), tag **lib-2.12** on 58fb71f, the
+  episode library pin machinery (92bf9db: a record may
+  carry `library_version`; this packet's screen is the
+  pin's first named use, **library_version: lib-2.12**).
+- Screen fixes landed during the screen (see Machinery
+  findings): 670c633 (A1 state correspondence +
+  REAL_IMAGE_TEMPLATES), cd9d7d9 (MoneyFlow2 residual
+  paint), a596ece (edge-grid successor coverage).
+- Screening shotlist: `shotlist2.json`, derived from the
+  sealed lab-1 shotlist by `build/build_shotlist2.py`
+  (windows, cues, assets, narration unchanged; episode
+  string `e14-lab-screen-2026-12`, which activates the
+  A3 successor regime and the E13+ BarChart ban).
+- Data corrections against the lab-1 specimen (the new
+  validator's true positives, per the step-6 brief):
+  LAB_02 declares its residual,
+  `residual: {"valueText": "$0.1M"}` — the validator's
+  A4 definition (displayed total − Σ displayed
+  components = 182.3 − 182.2 = **+0.1**; the brief's
+  "−0.1" was the components-minus-total direction, and
+  the validator is the authority). LAB_09 is single-unit
+  throughout ($2,805M / −$2,000M / $805M — the
+  narration's own precision; the bridge closes exactly).
+  LAB_05 declares the M10 callout (27 = BRANCH-ELECTED
+  15 + SHARE-WEIGHTED 12). LAB_06's chart carries the
+  M13 `states` form (one state: 5 of 25).
+
+## Bindings (A1/A2), as screened
+
+Anchors are verbatim spans of the cues' locked text;
+onsets are the phrases' ASR onsets
+(runtime/lab-screen/scenes/asr-corrected.json).
+
+- **LAB_05 ShareDonut2 — binds fully** (all four segments,
+  the total, and the callout, LAB_017–LAB_021).
+- **LAB_07 SlopeChart2 — one line binds** (GOLD RESERVE →
+  LAB_029). The other lines' labels share only one content
+  word with any anchor — unbindable under A1, recorded,
+  not forced.
+- **LAB_08 TimeBreakdown2 — one segment binds**
+  (BANK-ELECTED → LAB_032). GOVERNMENT / OUTSIDERS share
+  ≤1 content word with any anchor — unbindable, recorded.
+- **LAB_06 UnitGrid2 — the state is unbound by design of
+  the specimen**: ¶6 carries exactly one count; a bound
+  state trips A12's tail rule (narration runs ~8 s past
+  it with no second chart element, and the remaining
+  beats carry no honest integer count). Bound states are
+  proven by the successor suite and fixture F-A instead.
+- **LAB_02 / LAB_03 / LAB_04 / LAB_09 — bindings live
+  only in `shotlist2-probe.json`** (see the A12 finding).
+  Every probe binding is A1-clean (validator output,
+  `build/lab2-probe-validator-out.txt`: exactly 7
+  violations, ALL LABFIX-A12, zero A1). Two elements are
+  unbindable anywhere: LAB_02's target (the narration's
+  "182" against the displayed 182.29/$182.3M exceeds
+  A1's numeric tolerance, and coarsening the display
+  would violate A4 — rejected) and LAB_09's step (the
+  anchor names +2 billion; the step's value is −2000 —
+  a sign mismatch in A1's numeric match).
+
+## Machinery findings (the screen's yield)
+
+1. **A1 could not see a UnitGrid state.** The
+   correspondence check read no value from the M13 state
+   shape, so a bound state could NEVER pass ("shares
+   fewer than 2 content words with the element's label
+   ''"). Fixed in 670c633: a state carrying numeric
+   `highlighted` + string `countText` is read as the
+   numeric element it is. Validator negative tests green.
+2. **The first-reveal rule's real-image template list
+   carried only MoneyFlow2/DualLineChart2** — the six new
+   successors were refused as matte-backed empty shots.
+   Fixed in 670c633: the list is hoisted to
+   REAL_IMAGE_TEMPLATES and the validator negative tests
+   pin every chart/successor name inside it (friction 258).
+3. **MoneyFlow2's declared residual was never painted.**
+   The LAB_02 still showed $182.3M beside components
+   summing to 182.2 with the $0.1M residual nowhere on
+   screen — against A4's "arithmetic the viewer can
+   check". Fixed in cd9d7d9: the residual joins the
+   total's label block as "$0.1M RESIDUAL" (layout fit
+   fails when it cannot be shown); the successor suite
+   asserts the painted/unpainted pair; the re-rendered
+   LAB_02 still shows it (friction 259).
+4. **The edge grid had no successor cases.** CI runs
+   47254557056 (58fb71f) and 47254915245 (92bf9db)
+   failed ONLY the edge-grid job ("grid does not cover
+   templates"); gate-suites and receipt-verify were green
+   on both heads. Fixed in a596ece: each successor runs
+   its original's envelope cases on the original's golden
+   base (the props dialect is shared by design). Local
+   run: 105/105 cases pass validator + layout + geometry,
+   self-test red→green holds (friction 258).
+5. **A12's progression model counts only bound-element
+   transitions (design-level finding, NOT fixed here).**
+   Four of the lab's ten shots narrate figures sparser
+   than one beat per 3 s while their payloads animate
+   continuously on the chart window; their honest
+   bindings are A1-clean yet A12 refuses the shots
+   (freeze-gap + tail-freeze). The probe file is the
+   evidence. Consequence recorded for E14 authoring:
+   under the current A12, a shot is bound densely or not
+   at all — partial binding of a figure-sparse shot is
+   refused by construction. Whether A12 should credit
+   chart-window payload motion is a design-authority
+   question; the lab changes no machinery for it.
+
+## Layers run
+
+- **Validator** on shotlist2.json: **PASS** (10 shots,
+  37 cues covered exactly once, narration fidelity run).
+- **Bindings probe** on shotlist2-probe.json: FAIL with
+  exactly the 7 A12 violations above — filed as evidence,
+  not as a screen failure.
+- **still_preflight** (clean tree, lib-2.12): face stage
+  enumerated 9 backings BEFORE layout (5 faces recorded,
+  A6); validator PASS; layout PASS at 1920×1080 and
+  960×540; geometry PASS; word-sync PASS; assembly PASS;
+  window-gates PASS; stills pack PASS. **Face-overlap:
+  FAIL — LAB_07 (4 violations) and LAB_09 (2), rule and
+  frame signatures identical to lab-1.** Disposition:
+  this is the standing chart-over-face PAIRING refusal
+  (lab-1 §4.2/finding 7), not a template defect — neither
+  successor's dispositions included plate relocation,
+  and the face gate's fail-closed refusal is the designed
+  behaviour for chart plates over these two photographs.
+  Chart-over-face use remains restricted to face-free
+  backings (or a face-aware placement) exactly as lab-1
+  recorded; A6 now surfaces the faces pre-layout.
+- **Stills viewed** (30, runtime/lab-screen/scenes/
+  stills2/): LAB_02 residual painted under the total
+  (after fix 3); LAB_03 both lines + point labels per
+  the label grammar (no callouts declared in the
+  screening shot — the mechanism is suite-proven);
+  LAB_04 "RESERVE: $64.9M" fully inside the plot (M8
+  clamp), events packed in rows, fitted plate; LAB_05
+  callout "27 / BANKS CHOSE" in the free zone right of
+  the legend; LAB_06 single state, caption inside the
+  fitted plate; LAB_07 all three coincident groups
+  resolved with leaders (20/20, 40/40, 6/6); LAB_08 the
+  M16 zero stub + "0" label on the 1913 row at the
+  GOVERNMENT→BANK-ELECTED edge, connected sweep settled
+  state correct; LAB_09 columns capped at the S4 width
+  and centred (no 521px slabs), single unit throughout.
+- **Off-specimen fixtures** (`build/lab2_fixtures.py`,
+  A14): **ALL PASS** — F-A two bound UnitGrid2 states on
+  a two-count narration (A1/A2/A12 + A10); F-B swapped
+  anchors refused by A1; F-C the lab-1 F-1 caption
+  (50 chars) is ADMITTED by UnitGrid2's fitted-plate
+  envelope while a 61-char caption is refused by A7 at
+  both resolutions; F-D a 0.4 segment in a new 900 total
+  refused by the A5 floor on TimeBreakdown2.
+- **Not run** (named, not passed over): no joined film,
+  no box render, no cold review, no check_render (there
+  is no lab-2 film; lab-1's §5 route is not re-run for a
+  template screen whose executable core is validator +
+  preflight + stills + fixtures). Edge-grid tier 2
+  (rendered stills per case) not run; tier 1 + self-test
+  ran, as CI runs them.
+
+## Verdicts (template level)
+
+| Successor | Verdict |
+|---|---|
+| MoneyFlow2 | SCREENED-CLEAN (residual-paint defect found and fixed during the screen; re-verified) |
+| DualLineChart2 | SCREENED-CLEAN |
+| TimelineChart2 | SCREENED-CLEAN |
+| ShareDonut2 | SCREENED-CLEAN |
+| UnitGrid2 | SCREENED-CLEAN |
+| SlopeChart2 | SCREENED-CLEAN (its lab shot's face pairing remains refused — pairing, not template) |
+| TimeBreakdown2 | SCREENED-CLEAN |
+| WaterfallChart2 | SCREENED-CLEAN (same face-pairing note) |
+
+**Pass bar met: zero accepted template-level findings
+across all eight successors.** The screen's findings are
+machinery findings (1–5 above): three fixed in the
+validator/layout, one in the test registry, one recorded
+against A12's model for the design authority. The two
+face pairings remain refused, as designed.
+
+## E14 notes carried forward
+
+- A15 mechanism constants (MECH / MECH_*, incl.
+  PLATE_MIN_OCCUPANCY and WATERFALL_COL_MAX_PX) promote
+  into limits.json at the E14 boundary; no episode may
+  use a successor before that promotion (lab use only
+  until then) — unchanged from Stage 1's record.
+- Bind densely or not at all (finding 5).
+- Episodes pin `library_version: lib-2.12` at record
+  creation via the pin machinery (92bf9db).
