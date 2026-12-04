@@ -76,7 +76,7 @@ FOCAL = {
     # from the wider start and gentler push.
     "photo-cleveland": {"x": 0.42, "y": 0.185},
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
-    "photo-sherman": {"x": 0.53, "y": 0.05},
+    "photo-sherman": {"x": 0.53, "y": 0.07},
     "photo-carlisle": {"x": 0.47, "y": 0.3872},
     "photo-morgan": {"x": 0.3515, "y": 0.32},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
