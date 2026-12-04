@@ -117,7 +117,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
 ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
-                  "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+                  "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
                   "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
                   "AnimatedLineChart"}
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
@@ -129,7 +129,7 @@ ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 # narration fit binds templates whose photo IS the content
 # (NumberCard/KineticStatement); a chart's content is its data, the
 # photo is atmosphere — the PhotoCard position.
-CHART_TEMPLATES = {"MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
                    "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart",
                    "AnimatedLineChart"}
 
@@ -882,7 +882,14 @@ _BINDING_FIELDS = ("cue", "anchor", "anchor_onset_s", "reveal")
 # from_episode). Initially EMPTY: Stage 2 populates it as each
 # successor is admitted. Sealed packets below the from-episode
 # replay untouched (the E13+ BarChart ban pattern).
-SUPERSEDED_TEMPLATES = {}
+SUPERSEDED_TEMPLATES = {"MoneyFlow": ("MoneyFlow2", 14)}
+
+# Successor -> original, for the limits aliasing below: a
+# successor resolves its limits from its original's entry
+# (limits.json is not edited mid-programme; A15 promotion at
+# the E14 boundary). One entry per landed successor, mirroring
+# src/layout.mjs SUCCESSOR_BASE.
+SUCCESSOR_BASE = {"MoneyFlow2": "MoneyFlow"}
 
 SUCCESSOR_TEMPLATES = {"MoneyFlow2", "DualLineChart2",
                        "TimelineChart2", "ShareDonut2",
@@ -2495,6 +2502,12 @@ def _main_inner(v: Violations) -> int:
               f"(stability build)")
         return 1
     lim_t = limits["templates"]
+    # Lab template-fix (fix-design v2, Stage 2): successor
+    # names resolve their limits from their original's entry —
+    # limits.json is not edited mid-programme (A15).
+    for _succ, _base in SUCCESSOR_BASE.items():
+        if _base in lim_t and _succ not in lim_t:
+            lim_t[_succ] = lim_t[_base]
     lim_g = limits["global"]
     cues = {s["id"]: s for s in cues_doc["spans"]}
     # v2.9 (harvest-7 audit-5 A-F4): A3's reference used to be
@@ -3269,7 +3282,7 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(title.get("text"), str) and len(title["text"]) > L["title_max_chars"]:
                     v.add(f"{sid}: chart title over {L['title_max_chars']} chars")
                 check_window(v, sid, "chart-title", title, dur, lim_g)
-            if tpl == "MoneyFlow":
+            if tpl in ("MoneyFlow", "MoneyFlow2"):
                 flow = props.get("flow") or {}
                 check_chart_window(v, sid, flow, dur, limits)
                 srcs = flow.get("sources") or []
@@ -3291,7 +3304,7 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(tgt.get("value"), (int, float)) and srcs:
                     tol = L["totals_tolerance_frac"] * max(1.0, abs(tgt["value"]))
                     if abs(total_sum - tgt["value"]) > tol:
-                        v.add(f"{sid}: MoneyFlow totals invariant — sources sum {total_sum} != target {tgt['value']}")
+                        v.add(f"{sid}: {tpl} totals invariant — sources sum {total_sum} != target {tgt['value']}")
             else:
                 chart = props.get("chart") or {}
                 check_chart_window(v, sid, chart, dur, limits)
@@ -3605,7 +3618,7 @@ def _main_inner(v: Violations) -> int:
         is_matte_backing = bool(entry) and (entry.get("license") or "").strip().lower() == "generated in-house"
         has_real_image = bool(asset_id) and not is_matte_backing and tpl in (
             "PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement", "QuoteCard",
-            "MoneyFlow", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
+            "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "WaterfallChart", "SlopeChart",
             "AreaCompare", "ShareDonut", "TimeBreakdown", "UnitGrid", "TimelineChart", "AnimatedLineChart")
         if not has_real_image:
             firsts = []
@@ -3707,7 +3720,7 @@ def _main_inner(v: Violations) -> int:
                     texts += 1; _w(props["title"])
                 if props.get("caption"):
                     texts += 1; _w(props["caption"])
-                cp = props.get("flow") if tpl == "MoneyFlow" else props.get("chart")
+                cp = props.get("flow") if tpl in ("MoneyFlow", "MoneyFlow2") else props.get("chart")
                 if cp and cp.get("reveal") and cp.get("out") is not None:
                     windows.append((cp["reveal"][1], cp["out"]))
             total = 1 + plates + texts + extras + has_credit

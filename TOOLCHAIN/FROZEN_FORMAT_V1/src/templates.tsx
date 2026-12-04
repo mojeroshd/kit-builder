@@ -888,6 +888,44 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'MoneyFlow2': {
+      // MoneyFlow2 (fix-design v2 M1/M4): every band paints on
+      // its OWN binding window (win, frames) — no chart-window
+      // stagger; the band's length encodes its value and ends
+      // in a terminus tick; a hairline connector joins the
+      // terminus to the target node. Unbound elements
+      // (win: null) ride the chart window progress u.
+      const winP = (w: any) => (w ? Math.min(1, Math.max(0, (frame - w.from) / Math.max(1, w.to - w.from))) : u);
+      svg = (
+        <g>
+          <defs>
+            {g.bands.map((b: any, i: number) => {
+              const minX = Math.min(...b.pts.map((p: number[]) => p[0]));
+              return (
+                <clipPath key={i} id={`${el.id}-b${i}-clip`}>
+                  <rect x={minX} y={0} width={Math.max(0, winP(b.win) * (b.termX - minX))} height={height} />
+                </clipPath>
+              );
+            })}
+          </defs>
+          {g.connectors.map((c: any, i: number) => (
+            <line key={`c${i}`} x1={c.x0} y1={c.y0} x2={c.x1} y2={c.y1} stroke="rgba(184,176,160,0.55)" strokeWidth={2} opacity={0.4 * winP(c.win)} />
+          ))}
+          {g.bands.map((b: any, i: number) => (
+            <g key={i} clipPath={`url(#${el.id}-b${i}-clip)`}>
+              <polygon points={b.pts.map((p: number[]) => p.join(',')).join(' ')} fill={b.color} opacity={0.72} stroke="rgba(10,11,14,0.9)" strokeWidth={3} />
+            </g>
+          ))}
+          {g.termini.map((t: any, i: number) => (
+            <line key={`t${i}`} x1={t.x} y1={t.y} x2={t.x} y2={t.y + t.h} stroke={g.bands[i].color} strokeWidth={5} opacity={Math.min(1, Math.max(0, (winP(t.win) - 0.85) / 0.15))} />
+          ))}
+          {g.nodes.map((n: any, i: number) => (
+            <rect key={i} x={n.x} y={n.y} width={n.w} height={n.h * winP(n.win)} fill={n.color} />
+          ))}
+        </g>
+      );
+      break;
+    }
     case 'BarChart': {
       svg = (
         <g>
@@ -1177,6 +1215,7 @@ const ChartShot: React.FC<{ shot: ShotData }> = ({ shot }) => {
 };
 
 export const MoneyFlow: React.FC<{ shot: ShotData }> = ChartShot;
+export const MoneyFlow2: React.FC<{ shot: ShotData }> = ChartShot;
 export const BarChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const LineChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const DualLineChart: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1191,7 +1230,7 @@ export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
 
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
-  MoneyFlow, BarChart, LineChart, DualLineChart, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
+  MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
   ShareDonut, TimeBreakdown, UnitGrid, TimelineChart,
 };
 

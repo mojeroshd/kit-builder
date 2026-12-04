@@ -301,7 +301,21 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2']);
+
+// Lab template-fix successors (fix-design v2, Stage 2): a
+// successor name resolves its limits from its ORIGINAL's
+// limits entry — limits.json itself is not edited mid-
+// programme (A15: promotion to real entries happens at the
+// E14 episode boundary, together with the mechanism
+// constants). One entry is added here per successor landing,
+// in the same commit that admits the name.
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow' };
+
+function templateLimits(template) {
+  return LIMITS.templates[template]
+    ?? (SUCCESSOR_BASE[template] ? LIMITS.templates[SUCCESSOR_BASE[template]] : undefined);
+}
 
 function creditElement(shot, ctx, elements) {
   // Format v2.0 (flaw F6a): a chart's credit names its DATA SOURCE
@@ -552,12 +566,13 @@ function unionBox(a, b) {
 // box (geometry-derived final painted bounds or null),
 // value, axis }.
 function mechCandidates(shot, chartKind, plot, geometry) {
-  const c = chartKind === 'MoneyFlow' ? shot.props.flow : shot.props.chart;
+  const c = (chartKind === 'MoneyFlow' || chartKind === 'MoneyFlow2') ? shot.props.flow : shot.props.chart;
   if (!c) return [];
   const out = [];
   const push = (el, role, i, extra) => out.push({ el, role, i, label: `${chartKind} element ${i} (${role})`, ...extra });
   switch (chartKind) {
-    case 'MoneyFlow': {
+    case 'MoneyFlow':
+    case 'MoneyFlow2': {
       const tgtNode = geometry.nodes[geometry.nodes.length - 1];
       const axis = tgtNode ? {
         min: 0, max: shot.props.flow.target.value,
@@ -765,7 +780,7 @@ const { buildAnimatedLineChart } = createAnimatedLineChartBuilder({ measureText,
 // opts: { chartProp: 'chart'|'flow', caption: bool }
 function chartScaffold(shot, ctx, elements, credit, allFrames, opts) {
   const { W, H, s, safe } = ctx;
-  const L = LIMITS.templates[shot.template];
+  const L = templateLimits(shot.template);
   requireAsset(shot, shot.template);
   elements.push({ id: `${shot.shot_id}:photo`, shot_id: shot.shot_id, kind: 'photo', bbox: { x: 0, y: 0, w: W, h: H }, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
   const chartProp = shot.props[opts.chartProp];
@@ -961,7 +976,8 @@ export function chartRegistration(shot, chartEl) {
     w: round2(x1 - x0), h: 2 * pad,
   }, 'padded-extent');
   switch (chartEl.chartKind) {
-    case 'MoneyFlow': {
+    case 'MoneyFlow':
+    case 'MoneyFlow2': {
       for (const nd of g.nodes) add('chart-node', 'node', regBox(nd), 'exact');
       for (const bd of g.bands) add('chart-flow-band', 'flow', regExtent(bd.pts, pad), 'padded-extent');
       break;
@@ -1351,6 +1367,118 @@ function buildMoneyFlow(shot, ctx, plot, L) {
   labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left', 'value-label'));
   labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left', 'node-label'));
   return { nodes, bands, labels };
+}
+
+function buildMoneyFlow2(shot, ctx, plot, L) {
+  // MoneyFlow2 (fix-design v2 §3, M1/M2/M4): the successor.
+  // Differences from MoneyFlow, and only these:
+  //  - M4: a band's painted LENGTH encodes its value on the
+  //    scale shared with the target (full span = target
+  //    value): band i ends at bandX0 + value_i/target * span
+  //    with a visible terminus tick; a hairline connector
+  //    carries the eye from the terminus to the band's
+  //    segment of the target node. Full-width flat slabs are
+  //    gone from this template's paint.
+  //  - M1/M2 (mechanism A1/A2): every node, band, connector
+  //    and terminus carries its element's OWN binding window
+  //    (win, frames) when the element is bound — paint locks
+  //    to the anchor, not to the chart's single window or a
+  //    stagger. Unbound elements carry win: null and paint on
+  //    the chart window, exactly as the original.
+  // Thickness still encodes value (as in MoneyFlow), the
+  // totals invariant and label grammar are unchanged.
+  const { s } = ctx;
+  const flow = shot.props.flow;
+  const srcs = flow.sources;
+  if (!Array.isArray(srcs) || srcs.length < L.min_sources || srcs.length > L.max_sources) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow2 needs ${L.min_sources}..${L.max_sources} sources`);
+  }
+  let sum = 0;
+  for (const [i, x] of srcs.entries()) {
+    reqStr(shot, x.label, L.label_max_chars, `flow source ${i} label`);
+    reqStr(shot, x.valueText, L.value_max_chars, `flow source ${i} valueText`);
+    if (!(reqNum(shot, x.value, `flow source ${i} value`) > 0)) {
+      throw new LimitError(`${shot.shot_id}: flow source ${i} value must be > 0`);
+    }
+    assertValueText(shot, x.value, x.valueText, `flow source ${i}`);
+    sum += x.value;
+  }
+  const tgt = flow.target ?? {};
+  reqStr(shot, tgt.label, L.target_max_chars, 'flow target label');
+  reqStr(shot, tgt.valueText, L.value_max_chars, 'flow target valueText');
+  reqNum(shot, tgt.value, 'flow target value');
+  assertValueText(shot, tgt.value, tgt.valueText, 'flow target');
+  const tol = L.totals_tolerance_frac * Math.max(1, Math.abs(tgt.value));
+  if (Math.abs(sum - tgt.value) > tol) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow2 totals invariant — sources sum ${sum} != target ${tgt.value}`);
+  }
+  const winOf = (el, label) => {
+    const b = mechBindingOf(shot, el, label);
+    return b ? frames(ctx.fps, b.reveal[0], b.reveal[1]) : null;
+  };
+  const labelSize = L.label_font_px_at_1080 * s;
+  const totalSize = L.total_font_px_at_1080 * s;
+  let leftW = 0;
+  for (const x of srcs) {
+    leftW = Math.max(leftW,
+      measureText(x.label, 'garamond400', labelSize) + 10 * s + measureText(x.valueText, 'garamond700', labelSize));
+  }
+  const rightW = Math.max(
+    measureText(tgt.valueText, 'playfair900', totalSize),
+    measureText(tgt.label, 'garamond700', labelSize),
+  );
+  const barW = 12 * s;
+  const bandX0 = plot.x + leftW + 18 * s + barW;
+  const bandX1 = plot.x + plot.w - rightW - 18 * s - barW;
+  if (bandX1 - bandX0 < plot.w * 0.26) {
+    throw new LimitError(`${shot.shot_id}: MoneyFlow2 bands squeezed — labels leave no room to flow`);
+  }
+  const gap = 10 * s;
+  const colH = plot.h * 0.88;
+  const scale = (colH - gap * (srcs.length - 1)) / sum;
+  let sy = plot.y + (plot.h - colH) / 2;
+  const tgtH = sum * scale;
+  let ty = plot.y + plot.h / 2 - tgtH / 2;
+  const nodes = [];
+  const bands = [];
+  const termini = [];
+  const connectors = [];
+  const labels = [];
+  const lh = labelSize * FONT_METRICS.garamond400.line_height;
+  for (const [bi, x] of srcs.entries()) {
+    const h = x.value * scale;
+    const win = winOf(x, `MoneyFlow2 element ${bi} (source)`);
+    // M4: painted length on the target's scale.
+    const termX = bandX0 + (x.value / tgt.value) * (bandX1 - bandX0);
+    const midX = (bandX0 + termX) / 2;
+    const top = cubicPoints([bandX0, sy], [midX, sy], [midX, ty], [termX, ty]);
+    const bot = cubicPoints([termX, ty + h], [midX, ty + h], [midX, sy + h], [bandX0, sy + h]);
+    bands.push({ pts: [...top, ...bot], color: CH.flowCycle[bi % CH.flowCycle.length], win, termX: round2(termX) });
+    termini.push({ x: round2(termX), y: round2(ty), h: round2(h), win });
+    connectors.push({
+      x0: round2(termX), y0: round2(ty + h / 2),
+      x1: round2(bandX1), y1: round2(ty + h / 2), win,
+    });
+    nodes.push({ x: round2(bandX0 - barW), y: round2(sy), w: round2(barW), h: round2(h), color: CH.muted, win });
+    const midY = sy + h / 2 - lh / 2;
+    const vw = measureText(x.valueText, 'garamond700', labelSize);
+    labels.push(chartLabel(x.label, plot.x, midY, leftW - vw - 10 * s, 'garamond400', labelSize, CH.ink, 'right', 'node-label'));
+    labels.push(chartLabel(x.valueText, plot.x + leftW - vw, midY, vw, 'garamond700', labelSize, CH.gold, 'left', 'value-label'));
+    sy += h + gap;
+    ty += h;
+  }
+  const tgtWin = winOf(tgt, `MoneyFlow2 element ${srcs.length} (target)`);
+  nodes.push({ x: round2(bandX1), y: round2(plot.y + plot.h / 2 - tgtH / 2), w: round2(barW), h: round2(tgtH), color: CH.gold, win: tgtWin });
+  assertDistinguishable(shot, 'MoneyFlow2 source', srcs.map((x, i) => ({
+    label: x.label, value: x.value, extentPx: bands[i].termX - bandX0, hasLabel: true,
+  })), s);
+  const totalH = totalSize * FONT_METRICS.playfair900.line_height;
+  const tgtLabelH = labelSize * FONT_METRICS.garamond700.line_height;
+  const blockH = totalH + 8 * s + tgtLabelH;
+  const by = plot.y + plot.h / 2 - blockH / 2;
+  labels.push(chartLabel(tgt.valueText, bandX1 + barW + 18 * s, by, rightW, 'playfair900', totalSize, CH.gold, 'left', 'value-label'));
+  labels.push(chartLabel(tgt.label, bandX1 + barW + 18 * s, by + totalH + 8 * s, rightW, 'garamond700', labelSize, CH.muted, 'left', 'node-label'));
+  return { nodes, bands, termini, connectors, labels };
 }
 
 function buildBarChart(shot, ctx, plot, L) {
@@ -2385,7 +2513,7 @@ function buildTimeline(shot, ctx, plot, L) {
 export function layoutShot(shot, env) {
   const ctx = { ...baseEnv(env), fps: env.fps };
   const { W, H, s, safe } = ctx;
-  const L = LIMITS.templates[shot.template];
+  const L = templateLimits(shot.template);
   if (!L) throw new LimitError(`${shot.shot_id}: unknown template ${shot.template}`);
   const elements = [];
   const full = { x: 0, y: 0, w: W, h: H };
@@ -3658,6 +3786,11 @@ export function layoutShot(shot, env) {
     case 'MoneyFlow': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'flow' });
       pushChart(shot, ctx, elements, 'MoneyFlow', plot, win, buildMoneyFlow(shot, ctx, plot, L));
+      break;
+    }
+    case 'MoneyFlow2': {
+      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'flow' });
+      pushChart(shot, ctx, elements, 'MoneyFlow2', plot, win, buildMoneyFlow2(shot, ctx, plot, L));
       break;
     }
     case 'BarChart': {

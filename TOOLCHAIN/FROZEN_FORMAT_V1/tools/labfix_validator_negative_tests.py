@@ -7,7 +7,8 @@ case matches a distinctive LABFIX substring of the violation
 message, not merely a non-zero exit. The fully-correct bound
 chart must PASS clean (exit 0, --narration supplied, so no
 INCOMPLETE). A3 is driven in-process with a synthetic table
-(the shipped SUPERSEDED_TEMPLATES is empty in Stage 1). The
+(the shipped SUPERSEDED_TEMPLATES carries exactly the
+successors landed so far — Stage 2 populates it per landing). The
 A7 F-1 specimen is LAB_06's retired caption: the lab record
 (docs/ledger/task/lab-screen-2026-12/lab-record.md, F-1)
 preserves it truncated at "FIVE OF EVERY TWENTY-FIVE SQUARES
@@ -292,8 +293,8 @@ vs.check_superseded(v, shots, 13,
                     {"MoneyFlow": ("MoneyFlow2", 14)})
 expect("A3 allows the original below the from-episode",
        not v, f"items={v.items}")
-expect("A3 shipped table is empty in Stage 1",
-       vs.SUPERSEDED_TEMPLATES == {})
+expect("A3 shipped table carries exactly the landed successors",
+       vs.SUPERSEDED_TEMPLATES == {"MoneyFlow": ("MoneyFlow2", 14)})
 tup = vs.derivation_tuple()
 expect("A7 derivation tuple carries both resolutions + hash",
        tup["resolutions"] == [[1920, 1080], [960, 540]]
