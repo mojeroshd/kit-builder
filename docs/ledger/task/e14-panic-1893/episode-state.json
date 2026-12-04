@@ -71,22 +71,22 @@
         }
       ],
       "cold_review": {
-        "file_sha256": "7a3ae641b1806d56d86b54f316b56144728ad5c24edff125d24d0d748a49b5da",
+        "file_sha256": "01f10f43f911de7b2ce7e44eaaa41ee459f3fc38de8f5bdc1aa8b30606eab677",
         "routes": [
           "gemini-web",
           "chatgpt-web"
         ],
-        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/video-triage2.md",
-        "triage_sha256": "9a17f05a62e9e9651779730471cf674c34aa6b6ceb1145e7c2ee03c2d4d4079d"
+        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/video-triage3.md",
+        "triage_sha256": "cae965f99f8f14f282db00ee776e3abfd01d73ee8ae610cef7ea5f00f38ad7c6"
       },
       "date": "2026-12-04",
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/scenes/preflight-record.json",
-        "sha256": "4b8a6a222dc77a14bcd6b907bb840a6e137f13e597f48a7278f2e62a13fee38a"
+        "sha256": "a098a9f1694ac7c1679796e5862b953af8f074c593c6f50853169deee0832c77"
       },
       "prev_digest": "e7f87269679a02156d8a4194619128f80913dc162dfbb5448b9b97c11e7c002e",
-      "recorded_by": "Agent (E14 Gate 4 round-2 triage and scene_sample seal, 2026-12-04)",
+      "recorded_by": "Agent (E14 Gate 4 fix-round triage and scene_sample seal amendment, 2026-12-04)",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
@@ -111,55 +111,55 @@
         ]
       },
       "sealed_on": "2026-12-04T14:19:23+00:00",
-      "sha256": "73e288e94048d9fc213101c0aaeb994ab03875a959665b02b9eed8100e9bd460",
+      "sha256": "3f04e0c3b03aa4020922a68326f8b8770274716e2b049faca97ecee20cde8370",
       "stills_review": {
         "muted_probe": {
           "questions": 7,
           "results": [
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_02",
               "verdict": "mismatch"
             },
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_04",
               "verdict": "mismatch"
             },
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_31",
               "verdict": "mismatch"
             },
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_33",
               "verdict": "mismatch"
             },
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_54",
               "verdict": "mismatch"
             },
             {
-              "note": "The map question was not answered as posed (the reviewer reported 'no subtitles'); the absence the probe encodes — no route drawn, no added title on the bare period map — is the design (stills-triage.md class 5).",
+              "note": "The map question was not answered as posed (the reviewer reported 'no subtitles'); the absence the probe encodes — no route drawn, no added title on the bare period map — is the design (stills-triage.md class 5, carried per stills-triage2.md section 7, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_55",
               "verdict": "mismatch"
             },
             {
-              "note": "Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3).",
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: this shot was re-rendered in neither fix round, so the frame the probe read is the frame this pack carries (stills-triage2.md section 7). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3, carried per stills-triage2.md section 7).",
               "qid": "Q-E14_70",
               "verdict": "mismatch"
             }
           ]
         },
         "pack_ref": "docs/ledger/task/e14-panic-1893/stills-pack.json",
-        "pack_sha256": "766e2f9d717fcf9af6b7a22cd24da4eb6435074a9df8981277ca337f74d560d5",
+        "pack_sha256": "c331759e5e1c2b71e6760859959f4490acedb57987c25e5a691c752bc087a15f",
         "routes": [
           "gemini-web"
         ],
-        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/stills-triage.md",
-        "triage_sha256": "7dde59ab7c60b2b693e92df8eb8066f251431b2f62966309f8ebc42d8e1b8f3b"
+        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/stills-triage2.md",
+        "triage_sha256": "8e272c963093d1ac34ca32e7e974f6132b7a94bbdfc535f5d921dde884862ef5"
       }
     },
     "text_lock": {
@@ -298,5 +298,5 @@
       "sha256": "00e4184179a5d065b0f8970da507ce9c8d9cca383d2e726de427ae9b4dfaa4bb"
     }
   },
-  "state_sha256": "4e4cc2b78ae82d14c1687639a0b5839efb659ea3df5d011233d737199ac4a233"
+  "state_sha256": "7dbc0ea951a3ed0c91650dbba4d3ba4864b62687250331ef635848200889c444"
 }
