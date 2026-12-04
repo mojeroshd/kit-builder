@@ -71,6 +71,14 @@ still of every shot into the record:
                 docs/series-catalogue.json), the
                 catalogue's SHA-256 bound in the section;
                 layers.endcard carries its verdict
+      audio_denylist: {...} <- root-fix batch 2, item 6:
+                the banned horn sting refused by content
+                hash over the episode's audio assets (the
+                packet directory's audio files plus any
+                --audio-file assets; tools/
+                audio_denylist.py); layers.audio_denylist
+                carries PASS, or NO_AUDIO when the episode
+                presented no audio file to hash
       probes: [{shot_id, key_still, key_still_sha256,
                 frame_in_shot}]   <- the shot's LAST frame:
                 the held end state the key still shows, and
@@ -141,6 +149,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import asset_mix  # noqa: E402  (the asset-mix contract)
+import audio_denylist as ad  # noqa: E402  (root-fix batch 2, item 6)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
@@ -1170,7 +1179,10 @@ def run_endcard_layer(shotlist, catalogue_path):
     (catalogue_sha256) so the seal can verify the record
     read the canonical catalogue (gate repair E3). A card
     with no readable catalogue is INCOMPLETE (fail
-    closed); an episode with no card records NO_CARD."""
+    closed); an episode with no card records NO_CARD —
+    except that a shotlist declaring its episode identity
+    FAILs on an untitled EndCard shot (root-fix batch 2,
+    item 5)."""
     cards, untitled = ec.find_cards(shotlist)
     layer = {"tool": "endcard_check", "state": None,
              "status": "PASS", "cards": [],
@@ -1181,6 +1193,24 @@ def run_endcard_layer(shotlist, catalogue_path):
     if Path(catalogue_path).is_file():
         cat_bytes = Path(catalogue_path).read_bytes()
         layer["catalogue_sha256"] = sha256_bytes(cat_bytes)
+    # Root-fix batch 2, item 5: a REAL episode packet — one
+    # whose shotlist declares its episode identity, the same
+    # scoping the E13+ BarChart ban uses — may not ship an
+    # EndCard shot with an empty title: an untitled card is
+    # an unjudged promise, and NO_CARD would let it sail
+    # through the one gate that exists to judge it. Lab and
+    # fixture shotlists (no episode field) keep NO_CARD.
+    if untitled and isinstance(shotlist.get("episode"), str) \
+            and shotlist["episode"].strip():
+        layer["state"] = "FAIL"
+        layer["status"] = "FAIL"
+        layer["reason"] = (
+            f"{untitled} EndCard shot(s) carry no title in a "
+            f"shotlist declaring episode "
+            f"{shotlist['episode']!r} — a real episode's "
+            f"closing card must carry the title this layer "
+            f"judges (root-fix batch 2, item 5)")
+        return layer
     if not cards:
         layer["state"] = "NO_CARD"
         return layer
@@ -1250,6 +1280,28 @@ def main() -> int:
                     help="series catalogue for the EndCard layer "
                          "(default: docs/series-catalogue.json "
                          "at the repo root)")
+    ap.add_argument("--claims", default=None,
+                    help="the episode's claim ledger "
+                         "(claim-ledger.csv) for the validator's "
+                         "claims-value binding (root-fix batch 2, "
+                         "item 1); default: the claim-ledger.csv "
+                         "beside the shotlist, when one exists")
+    ap.add_argument("--banned", default=None,
+                    help="the episode's banned-claims file "
+                         "(banned-claims.json) for the "
+                         "validator's banned-claims scan "
+                         "(root-fix batch 2, item 2); default: "
+                         "the banned-claims.json beside the "
+                         "shotlist, when one exists")
+    ap.add_argument("--audio-file", action="append",
+                    default=None,
+                    help="an audio asset (file or directory) "
+                         "for the audio-denylist layer "
+                         "(root-fix batch 2, item 6); "
+                         "repeatable. The packet directory's "
+                         "audio files are always scanned; "
+                         "these add assets held elsewhere "
+                         "(music bank, narration takes)")
     ap.add_argument("--face-adjudications", default=None,
                     help="episode face-adjudication record (JSON "
                          "rows) for the face-overlap layer's "
@@ -1458,6 +1510,22 @@ def main() -> int:
             "--assets-dir", a.assets_dir]
     if a.narration:
         vcmd += ["--narration", a.narration]
+    # Root-fix batch 2, item 1: bind claim-carrying elements to
+    # the episode's claim ledger. The packet carries the ledger
+    # beside its shotlist; an explicit --claims wins. When the
+    # packet has no ledger file the validator still fails
+    # closed (INCOMPLETE) on any claim-bound element.
+    _claims_p = a.claims or str(
+        Path(shotlist_p).resolve().parent / "claim-ledger.csv")
+    if Path(_claims_p).is_file():
+        vcmd += ["--claims", _claims_p]
+    # Root-fix batch 2, item 2: the banned-claims scan, same
+    # derivation — the packet's banned-claims.json beside its
+    # shotlist, an explicit --banned wins.
+    _banned_p = a.banned or str(
+        Path(shotlist_p).resolve().parent / "banned-claims.json")
+    if Path(_banned_p).is_file():
+        vcmd += ["--banned", _banned_p]
     r = run(vcmd)
     if r.returncode != 0:
         # v2.11 (Class M1): a validator run that is INCOMPLETE
@@ -1971,6 +2039,30 @@ def main() -> int:
           f"(state {endcard['state']}, "
           f"{len(endcard['cards'])} titled card(s))")
 
+    # --- Audio-denylist layer (root-fix batch 2, item 6):
+    # the banned horn sting, refused by content hash over
+    # the episode's audio assets — the packet directory's
+    # audio files plus any --audio-file assets. A rename
+    # does not evade a content hash.
+    _audio_targets = [Path(a.shotlist).resolve().parent]
+    if a.audio_file:
+        _audio_targets += [Path(x) for x in a.audio_file]
+    audio_deny = ad.scan_paths(_audio_targets)
+    audio_deny["tool"] = "audio_denylist"
+    if audio_deny["state"] == "FAIL":
+        print("PREFLIGHT FAIL at audio-denylist:")
+        for h in audio_deny["hits"]:
+            print(f"  - {h['file']}: SHA-256 {h['sha256'][:12]}"
+                  f"… is {h['banned']} (root-fix batch 2, "
+                  f"item 6)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    print(f"preflight: audio-denylist "
+          f"{audio_deny['state']} "
+          f"({len(audio_deny['scanned'])} audio file(s) "
+          f"hashed, 0 banned)")
+
     # H3 receipt (v2.7, شورا trust-model decision 2026-11-25):
     # bind what actually ran — the executed gate files' hashes,
     # the resolved gate config (limits.json), the git state of
@@ -1996,7 +2088,11 @@ def main() -> int:
                  # carries them, so pre-fix receipts are not
                  # blocked for lacking them.
                  "zoom_framing_check.py",
-                 "endcard_check.py"):
+                 "endcard_check.py",
+                 # Root-fix batch 2, item 6 (H9 pattern): the
+                 # audio-denylist module joins the receipt
+                 # the same way — compared only when carried.
+                 "audio_denylist.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -2064,9 +2160,11 @@ def main() -> int:
                    "window_gates": "PASS", "stills_pack": "PASS",
                    "band_fit": "PASS", "face_overlap": "PASS",
                    "face_stage": "PASS",
-                   "zoom_framing": "PASS", "endcard": "PASS"},
+                   "zoom_framing": "PASS", "endcard": "PASS",
+                   "audio_denylist": audio_deny["state"]},
         "zoom_framing": zoom_check,
         "endcard": endcard,
+        "audio_denylist": audio_deny,
         "face_stage": face_stage,
         "probes": probes,
         "band_fit": band_fit,

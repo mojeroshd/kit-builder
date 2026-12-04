@@ -1370,6 +1370,352 @@ def _display_core(value, value_text):
     return None
 
 
+import csv as _csv
+import io as _io
+
+
+def _claim_bound_elements(shot):
+    """Every payload element of a shot that carries a claim
+    binding: a dict under the shot's props with a non-empty
+    string 'claim' field. Returns [(path, element)]."""
+    out = []
+    props = shot.get("props")
+    if isinstance(props, dict):
+        for path, el in _payload_elements(props):
+            cid = el.get("claim")
+            if isinstance(cid, str) and cid.strip():
+                out.append((path, el))
+    return out
+
+
+def _element_display_number(el):
+    """The (value, valueText) a claim-bound element displays:
+    its own value/valueText pair, or — the NumberCard shape —
+    the numeric core of a value dict's text."""
+    val = el.get("value")
+    vtext = el.get("valueText")
+    if not isinstance(vtext, str):
+        vtext = None
+    if isinstance(val, dict):
+        t = val.get("text")
+        if isinstance(t, str):
+            p = _parse_value_text(t)
+            if p is not None:
+                return p[0], t
+        return None, vtext
+    if isinstance(val, (int, float)) \
+            and not isinstance(val, bool):
+        return float(val), vtext
+    if vtext is not None:
+        p = _parse_value_text(vtext)
+        if p is not None:
+            return p[0], vtext
+    return None, vtext
+
+
+def load_claim_ledger(path):
+    """Parse an episode claim ledger (claim-ledger.csv) into
+    ({claim_id: [numbers the row states]}, [duplicate ids]).
+    A row's numbers are extracted from the whole row's text
+    via the anchor machinery (_anchor_numbers: digit forms
+    and number-words alike, scales folded). Read-only: the
+    ledger is evidence and is never written by this tool.
+    Raises ValueError on an unreadable or misshapen ledger."""
+    text = Path(path).read_text(encoding="utf-8")
+    rows = list(_csv.DictReader(_io.StringIO(text)))
+    if not rows:
+        raise ValueError("the ledger carries no rows")
+    if "claim_id" not in rows[0]:
+        raise ValueError("the ledger carries no claim_id column")
+    ledger = {}
+    dups = []
+    for row in rows:
+        cid = (row.get("claim_id") or "").strip()
+        if not cid:
+            continue
+        # Numbers are extracted from the WHOLE row — the
+        # claim text, the source quotation and every other
+        # column — because the recorded ledgers carry
+        # unquoted commas inside figures ($41,340,181 in
+        # E11's C13 spills across CSV fields); joining the
+        # row's values on commas restores the figure as
+        # written, and a value is a value wherever the row
+        # states it.
+        parts = []
+        for val in row.values():
+            if isinstance(val, list):
+                parts.extend(str(x) for x in val if x)
+            elif val:
+                parts.append(str(val))
+        nums = _anchor_numbers(",".join(parts))
+        if cid in ledger:
+            dups.append(cid)
+        ledger[cid] = nums
+    if not ledger:
+        raise ValueError("the ledger carries no claim rows")
+    return ledger, dups
+
+
+def check_claim_bindings(v, shot, ledger):
+    """ROOT-FIX BATCH 2, ITEM 1 — claims-value binding.
+
+    Every element that CARRIES a claim binding (a 'claim' id)
+    must (a) resolve to a real row of the episode's claim
+    ledger and (b) display a number that row states — the
+    plotted value must equal the ledger row's value at the
+    displayed precision (the anchor matcher's scale/precision
+    family: $41.3M satisfies a row stating $41,340,181; a
+    one-digit alteration does not).
+
+    COVERAGE, stated honestly: this binds ONLY elements that
+    declare a claim id — today the AnimatedLineChart point
+    grammar is the one authoring surface that carries the
+    field, and any chart/flow/card payload element that
+    declares one is bound the same way. On-screen numerals
+    that carry NO claim id (an unbound chart point, a
+    NumberCard's free-text value, dates and figures inside
+    narration prose) are NOT machine-bound by this check:
+    they remain covered by the X3 attestation and the
+    fresh-eyes factual viewer pass, which reads the rendered
+    values against the ledger. A shotlist whose elements
+    carry claim ids but for which no ledger was supplied
+    (--claims) is INCOMPLETE, never a pass (the A-F4/F-31
+    discipline). Returns the number of bindings found."""
+    sid = shot.get("shot_id")
+    bound = _claim_bound_elements(shot)
+    for path, el in bound:
+        cid = el["claim"].strip()
+        if ledger is None:
+            continue  # counted here; reported once, globally
+        label = (f"{sid}: element {path} (claim {cid})")
+        if cid not in ledger:
+            v.add(f"{label}: claim id {cid!r} does not "
+                  f"resolve to any row of the episode claim "
+                  f"ledger — a plotted value bound to a claim "
+                  f"that does not exist (root-fix batch 2, "
+                  f"item 1)")
+            continue
+        value, vtext = _element_display_number(el)
+        if value is None:
+            v.add(f"{label}: carries a claim binding but no "
+                  f"readable numeric value/valueText — the "
+                  f"binding cannot be verified (root-fix "
+                  f"batch 2, item 1)")
+            continue
+        if not _numeric_anchor_match(value, vtext,
+                                     ledger[cid]):
+            v.add(f"{label}: displayed value "
+                  f"{vtext if vtext is not None else value!r} "
+                  f"is not a number the claim row states — "
+                  f"the plotted value must equal the ledger "
+                  f"row's value at the displayed precision "
+                  f"(root-fix batch 2, item 1)")
+    return len(bound)
+
+
+def _scan_normalise(text):
+    """Normal form for the banned-claims scan: lowercase,
+    unicode dashes folded to '-', commas inside figures
+    removed, whitespace collapsed. Patterns and texts pass
+    through the same normalisation, so a pattern authored
+    once matches its assertion across typographic drift."""
+    t = str(text or "").lower()
+    t = t.replace("—", "-").replace("–", "-")
+    t = _re.sub(r"(?<=\d),(?=\d)", "", t)
+    return " ".join(t.split())
+
+
+def load_banned_claims(path):
+    """Parse a packet's banned-claims.json into a pattern
+    list [{id, match, negated_by}]. Raises ValueError on a
+    misshapen file — a banned list that cannot be read must
+    fail closed, never scan as an empty list."""
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    pats = doc.get("patterns") if isinstance(doc, dict) \
+        else None
+    if not isinstance(pats, list) or not pats:
+        raise ValueError("banned-claims file carries no "
+                         "patterns list")
+    out = []
+    for i, p in enumerate(pats):
+        if not isinstance(p, dict) \
+                or not isinstance(p.get("match"), str) \
+                or not p["match"].strip():
+            raise ValueError(f"banned-claims pattern {i} "
+                             f"carries no match phrase")
+        neg = p.get("negated_by") or []
+        if not isinstance(neg, list) \
+                or not all(isinstance(x, str) for x in neg):
+            raise ValueError(f"banned-claims pattern {i} "
+                             f"negated_by is not a string list")
+        out.append({"id": str(p.get("id") or f"P{i}"),
+                    "match": p["match"], "negated_by": neg})
+    return out
+
+
+def _prop_strings(node, out):
+    if isinstance(node, str):
+        out.append(node)
+    elif isinstance(node, dict):
+        for val in node.values():
+            _prop_strings(val, out)
+    elif isinstance(node, list):
+        for val in node:
+            _prop_strings(val, out)
+
+
+def check_banned_claims(v, sources, patterns):
+    """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan.
+
+    The episode's Gate 1 record names the claims that must
+    NOT reach the screen (E14's B1-B9: "over 500 banks
+    failed", "the Dow fell 24%", "$65M reserve", ...). Until
+    this batch they lived as prose in gate1-verification.md
+    and nothing scanned for them. The packet now carries
+    them as banned-claims.json — {patterns: [{id, match,
+    negated_by}]} — bound by hash through the text-lock
+    evidence map like every other evidence file, and this
+    scan runs over the sealed narration text, the cue texts
+    and every string in every shot's props (the on-screen
+    text fields).
+
+    Matching is a normalised substring test per SENTENCE.
+    A hit whose sentence also carries one of the pattern's
+    recorded refutation markers (negated_by — "will tell
+    you", "does not say") is a refutation, not an
+    assertion, and does not fire: E14's narration names the
+    500-banks myth to refute it, in exactly those words.
+    Any other hit is a violation. Banned claims that have
+    no literal assertion form (E14's B8 — "any precise
+    figure for the Europe shipments") cannot be scanned
+    and stay with the fresh-eyes pass; the format records
+    them as judgement-only in the packet file's notes, not
+    as patterns."""
+    for label, text in sources:
+        sentences = _re.split(r"[.!?\n]+", str(text or ""))
+        for sent in sentences:
+            ns = _scan_normalise(sent)
+            if not ns:
+                continue
+            for p in patterns:
+                if _scan_normalise(p["match"]) not in ns:
+                    continue
+                if any(_scan_normalise(g) in ns
+                       for g in p["negated_by"]):
+                    continue
+                v.add(f"{label}: banned claim {p['id']} "
+                      f"reaches the screen: "
+                      f"{p['match']!r} — the episode's Gate 1 "
+                      f"banned list forbids this assertion "
+                      f"(root-fix batch 2, item 2)")
+    return len(patterns)
+
+
+def _license_family(lic):
+    """The D4 family of a recorded license string, or None.
+    Versions and punctuation are not identity ('CC BY 2.0',
+    'CC BY-SA 4.0', 'CC0 1.0' are their families); the
+    NC/ND families are NOT the CC BY family and return
+    their own names so the allowlist refuses them."""
+    t = " ".join(str(lic or "").lower().replace("-", " ")
+                 .replace("_", " ").split())
+    if t == "generated in house":
+        return "generated in-house"
+    if t == "public domain" or t.startswith("public domain "):
+        return "PD"
+    if t == "cc0" or t.startswith("cc0 "):
+        return "CC0"
+    if t.startswith("cc by nc") or t.startswith("cc by nd"):
+        return "CC BY-NC/ND"
+    if t.startswith("cc by sa"):
+        return "CC BY-SA"
+    if t == "cc by" or t.startswith("cc by "):
+        return "CC BY"
+    return None
+
+
+_LICENSE_ALLOWLIST = {"PD", "CC0", "CC BY", "CC BY-SA",
+                      "generated in-house"}
+
+
+#: The episode from which a pool must carry a license on
+#: EVERY asset (root-fix batch 2, item 5). E14 is the first
+#: episode produced wholly after the allowlist check
+#: existed; its pool carries a license on all 74 assets
+#: (verified). Earlier pools are sealed history — E8's
+#: carries licenses on 4 of 61 assets — and the
+#: closed-packet ruling reserves sealed packets to
+#: hash-only verdicts, so completeness is era-keyed on the
+#: shotlist's declared episode number, never retro-applied.
+LICENSE_COMPLETENESS_FROM_EPISODE = 14
+
+
+def _episode_number(shotlist):
+    """The declared episode number from the shotlist's
+    episode slug ('e14-panic-1893' -> 14), or None when the
+    shotlist declares no parseable episode identity (lab
+    and fixture shotlists)."""
+    ep = (shotlist or {}).get("episode")
+    if not isinstance(ep, str):
+        return None
+    m = re.match(r"e(\d+)\b", ep.strip().lower())
+    return int(m.group(1)) if m else None
+
+
+def check_license_allowlist(v, pool, shotlist=None):
+    """ROOT-FIX BATCH 2, ITEM 5 — the D4 license allowlist.
+
+    STAGE_RULES D4 limits episode imagery to licensed
+    published content (PD, CC0, CC BY, CC BY-SA) and was an
+    attestation: the pool recorded a license string per
+    asset and nothing compared it to the allowlist, so a
+    'CC BY-NC' asset — non-commercial, unusable on a
+    monetised channel — passed every gate. Every pool
+    asset's recorded license must now resolve to an
+    allowlist family (the pre-existing 'generated in-house'
+    special case rides along: channel-made mattes carry no
+    third-party rights).
+
+    Two halves, two scopes:
+      - A PRESENT license outside the allowlist fails in
+        every pool, whenever the data is judged — a
+        recorded NC/ND string is a positive rights defect,
+        not an era artefact.
+      - A MISSING license (completeness) is enforced from
+        episode 14 on (LICENSE_COMPLETENESS_FROM_EPISODE):
+        E14's pool is complete (74/74), while sealed pools
+        predate license discipline (E8: 4/61) and are never
+        retro-failed — the era discipline every other
+        machine rule in this system follows. Lab/fixture
+        shotlists declare no episode number and are outside
+        the completeness half for the same reason."""
+    assets = (pool or {}).get("assets") or {}
+    ep_num = _episode_number(shotlist)
+    completeness = ep_num is not None and \
+        ep_num >= LICENSE_COMPLETENESS_FROM_EPISODE
+    for aid, entry in assets.items():
+        lic = (entry or {}).get("license")
+        if not str(lic or "").strip():
+            if completeness:
+                v.add(f"pool asset {aid}: license is "
+                      f"missing — from episode "
+                      f"{LICENSE_COMPLETENESS_FROM_EPISODE} "
+                      f"on, every pool asset must carry its "
+                      f"D4 license (unproven rights may not "
+                      f"reach the screen; root-fix batch 2, "
+                      f"item 5)")
+            continue
+        fam = _license_family(lic)
+        if fam is None or fam not in _LICENSE_ALLOWLIST:
+            v.add(f"pool asset {aid}: license {lic!r} is "
+                  f"not on the D4 allowlist (Public domain, "
+                  f"CC0, CC BY, CC BY-SA, or the "
+                  f"generated in-house special case) — "
+                  f"unproven or non-commercial rights may "
+                  f"not reach the screen (root-fix batch 2, "
+                  f"item 5)")
+
+
 def check_display_precision(v, shot):
     """A4: display precision + residual + unit rule for the
     totals family (MoneyFlow, ShareDonut, TimeBreakdown,
@@ -2578,6 +2924,22 @@ def _main_inner(v: Violations) -> int:
     ap.add_argument("--fidelity-adjudications",
                     help="JSON {shot_id: [{index, shown, locked, reason}]} "
                          "of designed text-fidelity differences (v2.7 A3)")
+    ap.add_argument("--claims",
+                    help="the episode's claim ledger "
+                         "(claim-ledger.csv); when given, every "
+                         "element carrying a claim id must resolve "
+                         "to a ledger row and display a number "
+                         "that row states (root-fix batch 2, "
+                         "item 1). Claim-bound elements without "
+                         "a supplied ledger are INCOMPLETE, "
+                         "never a pass")
+    ap.add_argument("--banned",
+                    help="the episode's banned-claims file "
+                         "(banned-claims.json, root-fix batch 2, "
+                         "item 2); when given, the sealed "
+                         "narration, the cue texts and every "
+                         "on-screen text field are scanned "
+                         "against the Gate 1 banned list")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
     ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
@@ -2585,6 +2947,7 @@ def _main_inner(v: Violations) -> int:
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
+    check_license_allowlist(v, pool, shotlist)
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
     # A15 promotion: the mechanism constants follow the limits
@@ -2623,6 +2986,36 @@ def _main_inner(v: Violations) -> int:
               f"{args.contracts}: {exc} — failing closed "
               f"(stability build)")
         return 1
+    # Root-fix batch 2, item 1: the claim ledger, when supplied,
+    # is evidence — an unreadable or misshapen one fails closed
+    # exactly like the contracts file above.
+    _claims_ledger = None
+    if args.claims:
+        try:
+            _claims_ledger, _claims_dups = load_claim_ledger(
+                args.claims)
+        except (OSError, ValueError) as exc:
+            print(f"validate_shotlist: cannot read the claim "
+                  f"ledger {args.claims}: {exc} — failing "
+                  f"closed (root-fix batch 2, item 1)")
+            return 1
+        for _dup in _claims_dups:
+            v.add(f"claim ledger: claim id {_dup!r} is "
+                  f"declared by more than one row — a binding "
+                  f"to it is ambiguous (root-fix batch 2, "
+                  f"item 1)")
+    # Root-fix batch 2, item 2: the banned-claims list, when
+    # supplied, is Gate 1 evidence — unreadable fails closed.
+    _banned = None
+    if args.banned:
+        try:
+            _banned = load_banned_claims(args.banned)
+        except (OSError, ValueError) as exc:
+            print(f"validate_shotlist: cannot read the "
+                  f"banned-claims file {args.banned}: {exc} "
+                  f"— failing closed (root-fix batch 2, "
+                  f"item 2)")
+            return 1
     lim_t = limits["templates"]
     # Lab template-fix (fix-design v2, Stage 2): successor
     # names resolve their limits from their original's entry —
@@ -2739,12 +3132,48 @@ def _main_inner(v: Violations) -> int:
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}
+    _n_claim_bound = 0
     for s in shots:
         check_mechanism_bindings(v, s, cues, _late_tol,
                                  _seen_anchors)
         check_display_precision(v, s)
         check_mandatory_by_condition(v, s, cues)
         check_s6_gate(v, s, pool)
+        _n_claim_bound += check_claim_bindings(
+            v, s, _claims_ledger)
+    if _claims_ledger is None and _n_claim_bound:
+        # The A-F4/F-31 discipline, applied to claim bindings:
+        # elements carry claim ids and the check that binds
+        # them to the ledger did not run — INCOMPLETE, never
+        # a pass.
+        v.add_incomplete(
+            f"claims-value binding (root-fix batch 2, item 1) "
+            f"did not run: {_n_claim_bound} element(s) carry "
+            f"claim ids but --claims was not supplied, so no "
+            f"plotted value was verified against the claim "
+            f"ledger")
+    if _banned is not None:
+        # Item 2 scan sources: the sealed narration (the
+        # whitespace-joined copy the A-F4 binding already
+        # verified the cues against), the cue texts, and
+        # every string in every shot's props.
+        _sources = []
+        if args.narration:
+            _sources.append((
+                "narration",
+                Path(args.narration).read_text(
+                    encoding="utf-8")))
+        for _cid, _span in cues.items():
+            if _span.get("text"):
+                _sources.append((f"cue {_cid}",
+                                 _span["text"]))
+        for s in shots:
+            _strings = []
+            _prop_strings(s.get("props") or {}, _strings)
+            for _t in _strings:
+                _sources.append((s.get("shot_id") or "shot",
+                                 _t))
+        check_banned_claims(v, _sources, _banned)
     check_dual_resolution(v, args.shotlist, shots)
 
     # Stability build: the contract set must cover every template

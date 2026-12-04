@@ -83,6 +83,12 @@ fails is fixed in the work, not argued away.
       inside the band with a **safe margin on every side**? A band that clips
       letters on any edge is a defect (owner ruling, 2026-11-25, caught by his
       own eyes on an E10 frame the reviews had passed).
+- [ ] Does a multi-line band read as **ONE clean band** — never as thick
+      per-line colour strips stacked on each other with visible seams and
+      double-coloured overlaps where the strips meet? (Owner ruling,
+      2026-12-01, on E12's §60 band: «هایلایت‌ها رنگ زخیم روهم افتاده نداشته
+      باشن» — for future videos the highlight must not carry thick
+      overlapping colour.)
 
 ## Shot backing — no black-screen shots
 
@@ -90,6 +96,35 @@ fails is fixed in the work, not argued away.
       treated for text where text sits on it)?
 - [ ] Is there **no text-only shot on a near-black matte**? A text-only matte reads
       to the owner as a black screen, whatever it was designed as.
+
+## Composition — the viewer's-eye pass (owner catches, E11, 2026-11-30)
+
+The owner caught all four of these in E11 AFTER the coordinator's full
+frame review and the cold reviews had passed the film. They are quality
+and composition defects, not correctness defects — the correctness
+checklist does not see them. Ask these questions of every frame, with a
+viewer's eye, not a proofreader's:
+
+- [ ] **Face zooms land on the eyes.** Does every photo with a dominant
+      face carry a measured face box, and does the zoom point sit in the
+      eye band (the upper part of the box) — never the picture's centre,
+      the chin, or the neck? A photo with no recorded face box does not
+      ship. (E11: four text-over-photo shots zoomed off the face because
+      no box had been recorded for them.)
+- [ ] **Documents sit centred.** Is the printed content measured inside
+      its image (content-box), with no one-sided blank margin beyond a
+      real page margin (~18%)? Book scans are often spread scans — the
+      printed page beside a blank facing page — and a crop that keeps
+      the blank page puts the document off-centre on screen (E11_33/45/58).
+      Re-crop to the printed page.
+- [ ] **Every chart adds information.** For each chart frame: what does
+      this show that the spoken words do not already say? If nothing,
+      redesign the beat. Values within ~10% of each other never get a
+      bar chart (E11_21: $58.6M vs $58.5M as two identical slabs). A
+      line chart needs a real multi-point series from the research —
+      a two-point straight slope is decoration, not data, and it hides
+      the real path. The chart plate hugs its data; a mostly-empty
+      plate is a defect, not a style.
 
 ## The series grade — warm unified, image layer only
 
