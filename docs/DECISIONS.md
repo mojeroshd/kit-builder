@@ -2944,3 +2944,18 @@ additions section. Decisions worth naming here:
   cd883ce + screen record 79c0c3d), tagged lib-2.13;
   binding CI run 47438498541 — success, both jobs
   (gate-suites, edge-grid).
+- **Correction (same day, at the E14 adoption):** lib-2.13's
+  templates.tsx carried a render-time defect no
+  layout-level proof could see — the NumberCard2 alias sat
+  AFTER the TEMPLATES map that references it, so the module
+  threw "Cannot access 'NumberCard2' before initialization"
+  on the adoption's first stills render. The Lab-3 verdict
+  had been recorded conditional on exactly that layer. The
+  alias moved into the successor-alias block before the
+  map; the successor suite gained a standing source-order
+  proof (every TEMPLATES entry declared before the map;
+  red on the broken order, green on the fix). The repair
+  landed on main at d8908df, tagged **lib-2.14** (lib-2.13
+  stands as the defective landing's marker), binding CI
+  run 47440299716 — success, both jobs. E14 adopts
+  lib-2.14.
