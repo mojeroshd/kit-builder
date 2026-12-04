@@ -1,0 +1,329 @@
+# E14 pre-Gate-5 fix round — record (2026-12-04)
+
+Base: branch episode/e14 @ 6f10a19 (Gate 4 seal verified:
+full_render may run). Inputs: the five external factual sweeps
+forwarded by the owner, and the owner's viewing of the round-4
+samples. Every sweep allegation was verified against the packet
+(claim ledger, Gate 1 verification record, locked narration)
+and primary sources before any change.
+
+OWNER ORDER (this episode, relayed during the round): no new
+sample is cut, the release asset on tag e14-samples-20261204
+is NOT replaced, and the scene_sample seal is NOT re-amended.
+The owner will not review another sample; after these fixes,
+production goes straight to the full render on YouTube
+(private) for his final viewing. That order is the reason this
+record closes without a new sample or seal amendment. Note:
+the five shots changed by this round (E14_32, E14_33, E14_35,
+E14_51, E14_60) lie in NONE of the three sealed sample windows
+(A = E14_01/02/03, B = E14_43/44/45, C = E14_74/75/76), so the
+sealed samples still represent their windows frame-for-frame.
+The scene_sample seal continues to bind the pre-round
+preflight record (3013200e…) and the samples (a760c350…); the
+Gate 5 full_render record must bind THIS round's shotlist and
+preflight record (below) as its inputs.
+
+## Workstream A — factual fixes
+
+### A1. E14_33 NumberCard — FIXED
+Screen showed "$147,000,000 / OF NEW PAPER IN THREE YEARS".
+C18: MORE THAN $147,000,000 of Treasury notes of 1890 had been
+issued BY JULY 15, 1893; C17's $155,931,002 is the full-period
+total (it stands on E14_31's card). The old label dropped the
+qualifier and read as the period total. The value text cannot
+carry the qualifier (12-char cap; "$147,000,000" is 12), and
+the kicker never renders on NumberCards (the layout emits no
+kicker element — the standing library item already logged at
+Gate 4), so the qualifier rides the label: now
+"$147,000,000 / OR MORE BY JULY 15, 1893". Label wording is
+priced by the final-value-hold gate (the label's word count
+feeds the required hold): an eight-word form required 3.6 s
+against the shot's 2.75 s and failed closed; the five-word
+form passes. Frame-verified on the re-rendered final still.
+
+### A2. Source credits — FIXED (4 of 5), one verified as-is
+- E14_51 (doc-occ-1893-p2): the 503 count is Wicker's
+  all-classes compilation (C19; EH.net encyclopedia). The OCC
+  counted 158 NATIONAL banks; the old credit ("Comptroller of
+  the Currency · Annual Report 1893") named the wrong source
+  for the figure the shot states. Credit now "Wicker · EH.net
+  Encyclopedia". The pool's identity_as_read keeps the backing
+  page's true provenance (OCC AR 1893 p. 14, the non-national
+  suspension tables, with its own caveat that 503 is not
+  printed there). The neighbouring doc-occ-1893 shot keeps
+  the OCC credit — its statement IS the Comptroller's count.
+- E14_35 (chart): source line "TREASURY ANNUAL REPORTS ·
+  1893–1895" was wrong — C16 records the AR table was never
+  extracted; the points are Ford's, Cleveland's December 1894
+  message's, and Carlisle's letter's. Now "FORD · CLEVELAND'S
+  MESSAGE · CARLISLE'S LETTER". Precision: MAR "~$101M" and
+  SEP "~$93M" (the sources give approximations; "$101.0M"
+  asserted a tenth the sources do not carry). "≈" is
+  unmeasured in garamond700 and fails the layout closed;
+  "~" is measured. APR "$97.0M" stands — its source figure is
+  exact ($97,011,330). Frame-verified on the final still.
+- E14_60 (timeline): source line now "CARLISLE'S LETTER ·
+  TREASURY ANNUAL REPORT 1895". "THE CONTRACT" bar started
+  1895-01 (amendment 16 widened it for label fit); C11 dates
+  the contract February 8, 1895, and a January start asserts
+  a January contract on screen. A Feb–Mar bar's label fits
+  neither inside nor beside it (the FEB 1895 milestone label
+  holds the beside space — layout-verified), so the bar now
+  spans the contract's actual life inside the chart,
+  1895-02 → 1895-06 (signed February 8; last deposit June 24,
+  1895 — new ledger row C29), and the axis extends to
+  1895-07 to hold it. Frame-verified on the final still.
+- E14_32 (doc-ar1893-notes): credit was "U.S. Treasury
+  Annual Report 1893". The shot's statement speaks Cleveland's
+  figures — "a little more than $54,000,000 of the notes went
+  out — and about $49,000,000 came back out of the reserve in
+  gold" — which are the August 8, 1893 message's own, near-
+  verbatim (message text checked in full). Credit now
+  "President Cleveland · Message of August 8, 1893". The
+  backing page remains the AR 1893 Treasurer's table, as the
+  identity record states (it carries the redemption side).
+- E14_36: VERIFIED, NO CHANGE. The allegation was that
+  "Cleveland wrote that the decline itself was the danger"
+  (credited to the December 1894 message) is unsupported, the
+  nearest text being in August 1893. The December 1894
+  message's finance passage argues exactly that the depletion
+  itself is the danger: "its further depletion in the near
+  future seemed so certain"; "The demands that increase our
+  danger also increase the necessity of protecting this
+  reserve against depletion"; "when dangerously depleted".
+  The credit stands.
+
+### A3. Ledger rows — ADDED (C28–C38, line-level appends)
+Gate-1-verified facts the sweeps found unrowed, each citing
+its Gate 1 section: C28 the Europe clause (AR 1895 p. LXX);
+C29 the June 24, 1895 last deposit (p. LXX); C30 the 4% rate
+and $17.80441/oz (pp. XXVII, LXX); C31 July 8, 1895
+$107,571,230 (Cleveland's December 1895 message, verbatim;
+recounted AR 1896; NOT in AR 1895 — the full FRASER text was
+searched, see the doc-ar1895-final pool record); C32 the
+withdrawals $31,907,221 (Dec 1894) and $45,117,738 (Jan 1895)
+(AR 1895 p. LXIX); C33 "maintained since 1879" (fund at
+$114,193,360 on Jan 1, 1879); C34 the 7 examiners (OCC AR
+1893 p. 3); C35 "at the market price" (Act of July 14, 1890
+§1, 26 Stat. 289); C36 the EndCard line (Proclamation 2039,
+March 6, 1933; series catalogue); C37 Sherman and C38 Bryan
+credit identities.
+
+### A4. Narration-wording verification — NO TEXT CHANGES
+(the narration is locked and sealed; verdicts only)
+(i) "the last man in line is paid in silver" (Machine):
+SUPPORTED. The sentence is framed as the holders'
+fear-arithmetic ("every holder of paper could do the
+arithmetic of fear: IF the gold runs out, the last man in
+line is paid in silver") — a conditional mechanism, not an
+assertion that anyone was paid in silver. It matches
+Cleveland's own August 1893 trajectory (depletion "must be
+followed by the payment of all Government obligations in
+depreciated silver") and C24 (redemption metal was the
+Secretary's discretion; gold in practice).
+(ii) The holder-entitlement sentence (Rules: "so that any
+holder of that paper asking for gold would be paid on the
+day he asked"): SUPPORTED, with the nuance the same section
+itself states two sentences later — the legal form was the
+Secretary's discretion ("The law let the Secretary… redeem
+in gold or in silver, as he chose. In practice, the Treasury
+paid gold"). The sentence states the fund's purpose and the
+public assurance, which is how the August 1893 message
+itself frames it: the parity declaration "so controls the
+action of the Secretary… as to prevent his exercising the
+discretion nominally vested in him". No contradiction of
+C01/C24 stands.
+(iii) "an endless chain": THE PHRASE'S TRUE HOME IS THE
+DECEMBER 1894 MESSAGE, NOT AUGUST 1893. The narration says
+"Cleveland described the loop himself, in his message to the
+special session in August 1893: … an endless chain." The
+August 1893 message describes the loop in substance (notes
+"may be reissued"; gold "replenish[ed]… only to be again
+exhausted") but does not contain the phrase. The verbatim
+sentence is December 1894 (Richardson Vol. IX, p. 553; the
+packet's own doc-cleveland-message-1894 record quotes it):
+"Thus we have an endless chain in operation constantly
+depleting the Treasury's gold and never near a final rest."
+Gate 1's C24 said "in substance" and was exact. Verdict: a
+real, minor attribution imprecision baked into the sealed
+narration — the words are Cleveland's, for the same loop,
+from his next annual message. No fix is possible without
+unlocking the sealed text; recorded here so Gate 5 and the
+owner see it knowingly.
+
+### A5. Banned claim B1 — RECORDED, NO CHANGE
+The banned phrase ("500 banks failed") reaches the screen at
+E14_50 inside the locked narration's quote-to-refute: "Most
+tellings of this story will tell you that 500 banks failed.
+The record does not say that." Two readings stand: (1) Gate
+1's rule as written — the claim "must NOT reach the screen",
+no exception stated; (2) the locked text's design — the
+phrase appears only as the named false telling, immediately
+refuted with the true counts (503 suspensions, most
+reopened). The narration is sealed; this round changes
+nothing and records both readings for the Gate 5 decision.
+
+### A6. Numbers-reading audit — REPORT ONLY
+Owner's rule: the story's key figure read in full once; the
+rest rounded in the ear, exact on screen. Against the locked
+text:
+- Read in full, once, as the spine: $41,340,181 (the reserve
+  at the signing — also restated in the Ledger spine),
+  $62,315,400 (the contract — stated at the Exhibit and
+  restated in the Ledger), $107,571,230 (the recovery,
+  Echo). The two contract/spine figures are each read in
+  full TWICE (opening + ledger restatement) — deliberate
+  bookending; strictly, the rule says once. Recorded.
+- Read in full, once, as evidence (Ledger/Machine/Break):
+  $155,931,002; 168,674,682.53 oz; $97,011,330; $83,042,347;
+  $58,633,295.71; $58,538,500; $74,108,149; $64,873,024.06;
+  $31,907,221; $45,117,738; $65,116,244.62; $1,534,516.72;
+  counts 158 / 86 / 65 / 7 / 503; $41,500,000 and $38,300,000
+  (clearing-house, round as issued); 3,500,000 oz;
+  4,500,000 oz/month; $150,000,000 (1900 statute).
+- Rounded in the ear WITH their qualifiers, exact or
+  tilde-marked on screen: "a little more than $54,000,000",
+  "about $49,000,000", "more than $147,000,000" (screen now
+  "OR MORE BY JULY 15, 1893" per A1), "about $101,000,000 /
+  $96,000,000 / $93,000,000" (screen "~$101M" / unlabelled /
+  "~$93M" per A2), "more than $125,000,000" (Reading debt),
+  Lebergott's 18.4-in-100 (flagged in the text itself as an
+  estimate, not a count).
+Verdict: the text follows the rule in substance; the two
+observations (double full-read of the two spine figures;
+several non-key evidence figures read digit-exact with
+cents) are recorded, not changed — the text is locked.
+
+## Workstream B — the owner's viewing fixes
+
+### B1. NumberCard count-up animation — MECHANISM PROVEN;
+### the frozen template cannot animate these four plates
+### honestly. NOT shipped as a silent static; decision
+### escalated with options.
+The four static cards are E14_02 ($62,315,400), E14_04
+($41,340,181), E14_31 ($155,931,002), E14_70 ($107,571,230).
+Mechanism (frozen library, TOOLCHAIN/FROZEN_FORMAT_V1/src/
+layout.mjs NumberCard case + format.mjs; measured in design
+amendment 15): the value plate is sized from the FINAL string
+(fit.width + 2×24px padding), while the R8-F4 worst-case-fit
+gate enumerates EVERY frame string of the continuous count
+through the shared formatter and fails the layout closed if
+the widest intermediate exceeds the plate. The widest
+intermediates exceed the plates: S2 "$40,065,068" 944.69px vs
+plate 930.16; S4 "$32,420,400" 930.35 vs 869.36; S30
+"$108,668,909" 1012.41 vs 980.87; S70 "$104,040,709" 1012.10
+vs 965.91. The value font is fitText-fixed (150px start, 84px
+floor, maxWidth 92% of the safe width) — no spec lever
+shrinks it; any continuous path from 0 to these finals
+crosses the wider digit mixes, and a partial-band count
+would display figures the narration never said and still
+fails (S4's 90–100% band alone contains "$40,065,068").
+Shortening the count to dodge the enumeration would be
+gaming the gate that exists to keep text inside its plate.
+Options: (i) ROOT FIX, programme-level — size the plate to
+the count's widest enumerated string (the gate already
+computes it) in a future library version through lab
+screening; E14 has not rendered yet, so if that version
+lands before Gate 5, the four cards animate with no other
+change. Not executable inside this round: the library is
+pinned per episode and mid-episode edits to it are banned.
+(ii) The owner accepts the four static cards knowing the
+cause (he rejected static on sight in the samples; the
+static was recorded in amendment 15, not silent — his order
+supersedes the amendment, so this needs his knowing
+acceptance). (iii) $M-form values ("$62.3M") — every
+intermediate stays narrow and the count fits, but the cards
+lose the exact-figure register the episode's spine is built
+on (the exact figures ARE the story; the chart milestones
+already carry the $M forms). Recommendation: (i) if the
+programme can land it before Gate 5 renders; otherwise the
+owner chooses (ii)/(iii) with this mechanism in front of
+him. The four cards remain static in the current shotlist —
+flagged here and in the round's report, not silently.
+
+### B2. E14_01 (Cleveland) natural framing — SOURCING
+### EXHAUSTED at production resolution; no swap made;
+### options escalated with one live route named.
+The owner's rule: the shot starts from the full picture with
+the torso visible, then zooms toward the eyes. The current
+asset (Bell, c.1888; LOC cph.3f06237; 2192×3190) holds no
+torso in any 16:9 slice: the head is 0.357 of the frame
+height, a cover slice is 0.387, so the head alone is 0.92 of
+the frame height at minimum cover (reframe round, recorded).
+Every candidate was downloaded and viewed:
+- Bell "No. 4" cabinet card, LOC item 96511406
+  (LC-USZ62-91490, c.1888, "half-length"): the photograph
+  inside the card is the right composition (head ≈ 0.30 of
+  the photo's height, seated, torso present) — but the only
+  obtainable file is the PPOC web JPEG at 514×640 for the
+  whole card. LOC's high-resolution file sits behind
+  endpoints that refuse this agent (the JSON API and the
+  /pictures/ route both returned 403; the standing
+  instruction is not to retry them in any form). LIVE ROUTE
+  LEFT: the parent agent's real browser may reach the LOC
+  item page / image service where this agent cannot; if the
+  high-res file measures as the web copy suggests, the swap
+  is a small follow-on round (pool record, face box, re-aim,
+  stills, preflight).
+- Bell cabinet-card original of the SAME sitting
+  (LCCN2001696910, 2759×4096): same bust geometry (head
+  ≈ 0.375 of the photo area). No gain.
+- Sarony 1892 (cph.3a53297): head-and-shoulders, 787×1000.
+- Gutekunst 1903 / NARA 518139: head-and-shoulders; also
+  1903, not the period of the story.
+- Bain "seated" (LCCN2014648289, 3029×3684): a tight bust —
+  head ≈ 0.42 of height. Worse.
+- Seated at desk (LCCN96525249 — already in the pool as
+  photo-cleveland-2, 1536×1158): composition is ideal
+  (landscape, full torso, desk), but it shows the elderly,
+  white-haired ex-president (c.1908) — the wrong age for the
+  February 1895 lead — and it is already used at cues 20–21;
+  the no-repeated-image rule bars a second use.
+- In his library (cph.3b04568, 1484×1120): a genuine seated
+  full figure, but a Princeton retirement interior, face
+  ≈ 0.09 of frame height — the end-zoom to the eyes would
+  need ~4–5× magnification off a 1484px file; mush.
+- Eastman Johnson's 1891 White House portrait (painting,
+  3901×5290): seated, three-quarter, period-correct age,
+  resolution ample — but a painting, not a photograph, and
+  not an LOC holding; a medium change for the lead shot is
+  an editorial decision above this round.
+Verdict: no period-correct, production-resolution, fuller
+photograph of Cleveland is obtainable through this agent's
+routes; the hunt is documented, not asserted. E14_01 is
+unchanged this round (the reframe round's state stands:
+minimum-cover start, push 1.14, residuals recorded in
+natural-framing-round.md). Decision for the parent/owner:
+pursue the LOC high-res fetch of LC-USZ62-91490 via the live
+browser, or choose between the desk photograph (age +
+duplication defects) and the painting (medium change).
+
+## Close-out
+- Changed shots (shotlist diff, old vs new): E14_32, E14_33,
+  E14_35, E14_51, E14_60 — exactly the five intended; no
+  collateral change. Pool diff: the two credit fields only.
+- Stills: the five shots' stills were deleted and
+  re-rendered (228/228 present); E14_33, E14_35, E14_60
+  finals frame-verified by eye in this record.
+- still_preflight: PASS on every layer (validator, layout,
+  layout 960×540, geometry, word_sync, assembly,
+  window_gates, stills_pack, band_fit, face_overlap,
+  face_stage). New record sha256
+  9b9bf488d13bc26e27fde90063e59c2d1fea438dc7993793489cf66992900382;
+  shotlist sha256
+  641c49887e471b053b875f9151d0b65378921ed7c78698ea35a78905d997d5f9;
+  pool sha256
+  c64eea7aba17f579d4f89298972c8a6cb2a3bc0adfca9adb2c5195bf8cff30e4;
+  stills pack sha256
+  240af8be6181de19b48c3a4ecb5062c3309daea28ad0791f3e9a9b02d5d6c3c1.
+- Per the owner order: no sample re-cut, no release-asset
+  replacement, no seal amendment. Gate 5 proceeds from this
+  record.
+- Friction noted for the log: (1) a label's word count is
+  priced into the final-value-hold gate — qualifier text on
+  tight shots has a hard word budget; (2) "≈" is unmeasured
+  in the frozen garamond700 metrics while "~" is measured —
+  approximation marks must be chosen from the measured set;
+  (3) a one-month event bar at a timeline's right edge cannot
+  carry its label inside or beside — span events by their
+  true life (signing → completion), not their instant.

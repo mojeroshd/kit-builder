@@ -371,7 +371,7 @@ def build_spec(H):
     S["S31"] = KSW(["E14_039"], "doc-ar1893-notes")
     S["S32"] = NCF(lambda s, e: nc(
         "photo-note-1890-100", 147000000, 0,
-        "OF NEW PAPER IN THREE YEARS",
+        "OR MORE BY JULY 15, 1893",
         A("E14_040", "By", "$147,000,000", 0, 147000000, s,
           final_onset=True),
         s, e, kicker="TREASURY NOTES OF 1890", prefix="$"))
@@ -379,10 +379,10 @@ def build_spec(H):
     # S34 — CHART A (DualLineChart2): the reserve against the custom.
     def _s34(s, e):
         dur = round(e - s, 3)
-        pts = [("MAR 1893", 100.98, "$101.0M"),
+        pts = [("MAR 1893", 100.98, "~$101M"),
                ("APR 1893", 97.01, "$97.0M"),
                ("AUG 1893", 96.0, None),
-               ("SEP 1893", 93.0, "$93.0M")]
+               ("SEP 1893", 93.0, "~$93M")]
         mk = lambda rows: [{"label": l, "value": v,
                             **({"valueText": t} if t else {})}
                            for l, v, t in rows]
@@ -399,7 +399,7 @@ def build_spec(H):
                          "reveal": [0.4, round(dur * 0.75, 3)],
                          "out": dur}},
                      "THE RESERVE, MONTH BY MONTH",
-                     "TREASURY ANNUAL REPORTS · 1893–1895", s, e)
+                     "FORD · CLEVELAND'S MESSAGE · CARLISLE'S LETTER", s, e)
     S["S34"] = _s34
     S["S35"] = KSW(["E14_047"], "doc-cleveland-message-1894")
     # S36/S37 un-merged (amendment 13): the merged four-cue
@@ -487,19 +487,19 @@ def build_spec(H):
             {"at": "1895-02", "label": "$41.3M · FEB 1895"}]
         return chart("TimelineChart2", "doc-ar1895-table",
                      {"chart": {
-                         "axis": {"from": "1894-01", "to": "1895-03"},
+                         "axis": {"from": "1894-01", "to": "1895-07"},
                          "events": [
                              {"label": "BONDS SOLD — FEBRUARY",
                               "from": "1894-02", "to": "1894-03"},
                              {"label": "BONDS SOLD — NOVEMBER",
                               "from": "1894-11", "to": "1894-12"},
                              {"label": "THE CONTRACT",
-                              "from": "1895-01", "to": "1895-03"}],
+                              "from": "1895-02", "to": "1895-06"}],
                          "milestones": ms,
                          "reveal": [0.4, round(dur * 0.8, 3)],
                          "out": dur}},
                      "THE FUND, AFTER THE REPEAL",
-                     "TREASURY ANNUAL REPORT · 1895", s, e)
+                     "CARLISLE'S LETTER · TREASURY ANNUAL REPORT 1895", s, e)
     S["S60"] = _s60
     S["S61"] = KSW(["E14_093", "E14_094", "E14_095"],
                    "photo-morgan", zone="right")

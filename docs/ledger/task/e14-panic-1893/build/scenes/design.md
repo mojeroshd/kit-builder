@@ -631,3 +631,53 @@ validator, layout (1080p and 960×540), geometry, word-sync
 asset-mix (flat backing 36.0% ≤ the D15 cap; subject 6.7%),
 stills pack, face-overlap (75 backed shots, 68 protected faces,
 20 adjudicated, 444 review records, 17 glance records).
+
+## Amendment 17 — pre-Gate-5 fix round (2026-12-04)
+
+Driven by the five external factual sweeps and the owner's
+viewing of the round-4 samples; full record in
+fix-round-record.md. Five shots changed (E14_32, E14_33,
+E14_35, E14_51, E14_60); no other shot's spec moved.
+
+- S32 (E14_33) label: "OF NEW PAPER IN THREE YEARS" ->
+  "OR MORE BY JULY 15, 1893". C18's figure is MORE THAN
+  $147,000,000 issued by July 15, 1893; the old label dropped
+  the qualifier and read as the full-period total (C17's
+  $155,931,002 stands on S30). The qualifier rides the label,
+  not the kicker (the layout emits no kicker element for
+  NumberCards), and the label is five words because the
+  final-value-hold gate prices the label's word count into
+  the hold: the eight-word form failed the hold at 3.6 s
+  required vs 2.75 s available.
+- S34 (E14_35) chart: MAR/SEP point labels "$101.0M"/"$93.0M"
+  -> "~$101M"/"~$93M" (the sources give approximations; the
+  ".0" asserted a precision they do not carry; "~" is measured
+  in garamond700, "≈" is not). APR "$97.0M" stands (exact
+  $97,011,330). Source line -> "FORD · CLEVELAND'S MESSAGE ·
+  CARLISLE'S LETTER" (C16: the AR table was never extracted;
+  the old line credited it).
+- S60 (E14_60) timeline: THE CONTRACT bar no longer starts
+  1895-01. Amendment 16 widened the bar to Jan–Mar 1895 for
+  label fit; on screen that asserted a January contract,
+  against C11 (signed February 8, 1895). A Feb–Mar bar's
+  label fits neither inside nor beside it (the FEB 1895
+  milestone label holds the beside space), so the bar now
+  runs 1895-02 -> 1895-06 — signing to the last deposit
+  (June 24, 1895, C29) — and the axis extends to 1895-07 to
+  hold it. Source line -> "CARLISLE'S LETTER · TREASURY
+  ANNUAL REPORT 1895".
+- Pool credits (the credit names the source of the shot's
+  statement; identity_as_read keeps the backing page's true
+  provenance): doc-occ-1893-p2 (E14_51) -> "Wicker · EH.net
+  Encyclopedia" (the 503 count is Wicker's compilation, C19;
+  the OCC counted 158 national banks); doc-ar1893-notes
+  (E14_32) -> "President Cleveland · Message of August 8,
+  1893" (the statement's $54M/$49M figures are the message's
+  own, near-verbatim; the backing page is the AR 1893
+  Treasurer's table, as its identity records).
+- Claim ledger: rows C28–C38 added for the Gate-1-verified
+  facts the sweeps found unrowed (Europe clause, June 24
+  1895, the 4% rate, July 8 1895, the two withdrawals,
+  "maintained since 1879", the 7 examiners, "at the market
+  price", the EndCard line, the Sherman and Bryan credit
+  identities).

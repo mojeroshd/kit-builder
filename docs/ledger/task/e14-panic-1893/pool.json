@@ -434,7 +434,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Annual Report of the Secretary of the Treasury for 1893, Report of the Treasurer, printed p. 12. The page's table 'shows the amounts of United States notes and Treasury notes of 1890 redeemed in gold during each month, from October, 1891, when the first redemption of Treasury notes occurred, to September, 1893, and also the exports of gold', with columns for United States notes, Treasury notes of 1890, Total, and Exports of gold. The Treasury-notes-of-1890 column for May 1892 through July 1893 (287,300; 1,854,200; 5,148,650; 5,091,460; 1,823,710; 316,200; 201,940; 4,538,057; 5,137,491; 8,017,365; 3,284,530; 7,483,355; 4,470,915; 1,177,547; 261,440) sums to about $49,000,000 redeemed in gold over the narration's window; the whole-period total for the column is $52,171,860. Text below the table: in December 1892, with the gold reserve at $125,000,000, a heavy demand for redemption began and 'upwards of $81,000,000 of gold was drawn out of the Treasury in this way' in seven months. The matching issuance figure (~$54,000,000 of notes put out in the same window) is not printed on this page; the page carries the redemption side of the statement.",
    "narration_line": "E14_039 \u2014 Between May 1, 1892 and July 15, 1893 alone, a little more than $54,000,000 of the notes went out \u2014 and about $49,000,000 came back out of the reserve in gold paid for their redemption.",
-   "credit": "U.S. Treasury Annual Report 1893",
+   "credit": "President Cleveland \u00b7 Message of August 8, 1893",
    "content_class": "document",
    "license": "Public domain"
   },
@@ -687,7 +687,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Annual Report of the Comptroller of the Currency 1893, Volume I, printed p. 14, section 'Suspension and resumption of banks other than national'. The page's first table gives, by class, the banks other than national that suspended and resumed from January 1 to September 1, 1893: State banks 172 suspended (79 resumed in total across classes), savings banks 47, loan and trust companies 13, mortgage companies 6, private banks 177 \u2014 total 415 suspended, with assets $94,291,348 and liabilities $97,193,530, and 79 resumed. The comparison table below adds national banks for an all-classes total of 573 suspensions, 165 resumptions, 65 failures, 7 in charge of examiners. Caveat: the narration's specific count of 503 suspensions between May and August 1893 is not printed on this page (nor found elsewhere in Volume I); the page is the report's own banks-of-every-kind suspension table, framed January 1\u2013September 1, 1893.",
    "narration_line": "E14_073 \u2014 It counts 503 banks of every kind that suspended payments between May and August 1893 \u2014 suspensions, not failures, and most of those banks reopened.",
-   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893",
+   "credit": "Wicker \u00b7 EH.net Encyclopedia",
    "content_class": "document",
    "license": "Public domain"
   },

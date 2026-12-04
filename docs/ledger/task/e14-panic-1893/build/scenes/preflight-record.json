@@ -1,13 +1,13 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-04T20:23:42.988326+00:00",
- "shotlist_sha256": "00188478092d8f6b229243117f0f1ffd5af3ab705da7e0ce7efd75330d9cc547",
- "data_sha256": "5c4b9628aa05997f6d1ebf8a578ced6f2473c090b2c6874bf8c1d377ac290ae3",
- "pool_sha256": "14290a14bb7b3e043efae9144ce48929dd0b0d6dbf2184a329a31a434f788522",
+ "created": "2026-12-04T22:10:06.534524+00:00",
+ "shotlist_sha256": "641c49887e471b053b875f9151d0b65378921ed7c78698ea35a78905d997d5f9",
+ "data_sha256": "4374c2076e08945c2a6e515bb3cee44129a53261b3e9c2480b6f6b51a2477b84",
+ "pool_sha256": "c64eea7aba17f579d4f89298972c8a6cb2a3bc0adfca9adb2c5195bf8cff30e4",
  "cues_sha256": "9c14b40510ba6db17c353c992808c9e3549cf0cd2520acebcd097d646b0e73ee",
- "manifest_sha256": "84f3e317a1df3bc777bd4db9756d98b97b3308cc3764becd637d98abb582ad65",
- "manifest_540p_sha256": "e756c7c5064899fe0a73f31828fffc3334b2482b03bed7c1c06c72deccdb01c0",
- "pack_sha256": "bab7461f5733f6ff438199224f003a5f1be782296fbab6aa07da83badaf59c16",
+ "manifest_sha256": "ba0c6bbd7975abc2cb8d5f81369e9e7765de4dee52875bfe143e004178b52c7d",
+ "manifest_540p_sha256": "2acbc382f0df1af81e18e0e13cb07b356ca42ef1642fa617a259bc832f121c84",
+ "pack_sha256": "240af8be6181de19b48c3a4ecb5062c3309daea28ad0791f3e9a9b02d5d6c3c1",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
  "fps": 30,
@@ -400,14 +400,14 @@
   {
    "shot_id": "E14_32",
    "key_still": "E14_32__final.png",
-   "key_still_sha256": "01df93705aa68edfc958dc189c3c855707a40f9018f71c4e74b480850849b9ed",
+   "key_still_sha256": "bcbf9e8c520e3240dadb525677b178f4d1cb926b81e74f9fcd30dfacd6ae9ff3",
    "frame_in_shot": 411,
    "fps": 30
   },
   {
    "shot_id": "E14_33",
    "key_still": "E14_33__final.png",
-   "key_still_sha256": "33e880bbb6c406eb929cf5075c5ec09735e2f6f6cd83f7dba9abe0290be3f71f",
+   "key_still_sha256": "8a9a5910fb926219447f8259adf2d2224b53c48b744e29f8378a38f26368a7f7",
    "frame_in_shot": 194,
    "fps": 30
   },
@@ -421,7 +421,7 @@
   {
    "shot_id": "E14_35",
    "key_still": "E14_35__final.png",
-   "key_still_sha256": "280afaa57ae5f5bdbff9aaf5feee2aa040e33d5eda43f5eb178374f9140ad170",
+   "key_still_sha256": "997ea6f300508e29614d1c60831041be79860bc282f8ab708369a6f93e997901",
    "frame_in_shot": 845,
    "fps": 30
   },
@@ -533,7 +533,7 @@
   {
    "shot_id": "E14_51",
    "key_still": "E14_51__final.png",
-   "key_still_sha256": "01e3d2a83be7c9fb5160ace1ad977c133c43f7e13cd5e5e75baea18a3066979f",
+   "key_still_sha256": "7170c3c6de17a4194823bd3cfc07e0aa796f1cbd632c1f4ac80585df92e39e51",
    "frame_in_shot": 297,
    "fps": 30
   },
@@ -596,7 +596,7 @@
   {
    "shot_id": "E14_60",
    "key_still": "E14_60__final.png",
-   "key_still_sha256": "80575e2ab463ce2de1c07215c0fa5097d7890172ca61ff323a9ec10837dc03c8",
+   "key_still_sha256": "1b01e720987c0c31f19251f8ddd9b24b7ba814df7fd8964b46272ee7e80847e4",
    "frame_in_shot": 1438,
    "fps": 30
   },
@@ -4094,7 +4094,7 @@
       "max_width_px": 432.84,
       "max_width_frac": 0.22544,
       "max_width_frame": 0,
-      "max_coverage": 0.4713
+      "max_coverage": 0.4541
      }
     ],
     "violations": [],
@@ -4157,7 +4157,7 @@
        "h": 571.51,
        "score": 0.553
       },
-      "coverage": 0.4713,
+      "coverage": 0.4541,
       "rule": "area",
       "note": "The same Farragut engraving on the $100 Treasury Note of 1890, detected a second time at a larger scale (the portrait's upper portion, overlapping the first detection's row). A banknote engraving, not a photographic face; the NumberCard's plates cross it.",
       "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
@@ -13652,7 +13652,7 @@
      "h": 571.51,
      "score": 0.553
     },
-    "coverage": 0.4713,
+    "coverage": 0.4541,
     "rule": "area",
     "note": "The same Farragut engraving on the $100 Treasury Note of 1890, detected a second time at a larger scale (the portrait's upper portion, overlapping the first detection's row). A banknote engraving, not a photographic face; the NumberCard's plates cross it.",
     "by": "Muse (Gate 4 agent), visual inspection of the raw backing crop, 2026-12-04",
@@ -18888,7 +18888,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 228,
-  "fingerprint": "21a31f05358372fa333c0d79475458cbde309fd04a6501487aa8c9ebf906fd53",
+  "fingerprint": "0ece26f10a3192673aa33e36c722d9046f50aae1af03c7a5b60302604bb33ea0",
   "files": [
    {
     "name": "E14_01__final.png",
@@ -19264,27 +19264,27 @@
    },
    {
     "name": "E14_32__final.png",
-    "sha256": "01df93705aa68edfc958dc189c3c855707a40f9018f71c4e74b480850849b9ed"
+    "sha256": "bcbf9e8c520e3240dadb525677b178f4d1cb926b81e74f9fcd30dfacd6ae9ff3"
    },
    {
     "name": "E14_32__mid.png",
-    "sha256": "3c10bdb9adefd72043f7e4eeef5ee1ccaac41aeac1b0f6e4ac3058718e4ae403"
+    "sha256": "a451d2ab02dc186c2675a51c5d95f9ceac4a6d2a14c9cb4b37b587dc2fd9fe69"
    },
    {
     "name": "E14_32__start.png",
-    "sha256": "0865b2288a1e67e1fce468d93b977e3316095b50c5eca634749f76c3dc43cc6a"
+    "sha256": "349ffcf4c1a5cee4fa36e1a9fa2976843f2b79a5c52f2a829eebbcf6134661cc"
    },
    {
     "name": "E14_33__final.png",
-    "sha256": "33e880bbb6c406eb929cf5075c5ec09735e2f6f6cd83f7dba9abe0290be3f71f"
+    "sha256": "8a9a5910fb926219447f8259adf2d2224b53c48b744e29f8378a38f26368a7f7"
    },
    {
     "name": "E14_33__mid.png",
-    "sha256": "d13b60bb8232ff10fc56b3e5fe232ca2325fc74211e88984d5a7400a6a257111"
+    "sha256": "92d6f818dffc35a7eb8a0095f94832c9526d7818d6a68b3427934503b2a0a410"
    },
    {
     "name": "E14_33__start.png",
-    "sha256": "3d53840a1ec454fdf61d571eb5434151f52c6ba5c0b21bfcdf80f13c711bed56"
+    "sha256": "88dcbca9bdac1b6faaee79f58f766a93f45dfd3f98f61e34f08451a200e45b0c"
    },
    {
     "name": "E14_34__final.png",
@@ -19300,15 +19300,15 @@
    },
    {
     "name": "E14_35__final.png",
-    "sha256": "280afaa57ae5f5bdbff9aaf5feee2aa040e33d5eda43f5eb178374f9140ad170"
+    "sha256": "997ea6f300508e29614d1c60831041be79860bc282f8ab708369a6f93e997901"
    },
    {
     "name": "E14_35__mid.png",
-    "sha256": "362ba9579ce7e630890f705fa4cc0d94ea4d58c05a54ab6ffd1a1553cc52dcd7"
+    "sha256": "7debac65a8a7705ab74c57e822fc80428ccf63c4807b448f8a85482ad3264720"
    },
    {
     "name": "E14_35__start.png",
-    "sha256": "ef26668b84fe3c9f86df84cd59044edb99bb0e434483d89890fbb0df8f9985d2"
+    "sha256": "40ef67fce9f3e7e3e845da8e250737990299cc14f5f5d5bbb39b5ac5b34f75b3"
    },
    {
     "name": "E14_36__final.png",
@@ -19492,15 +19492,15 @@
    },
    {
     "name": "E14_51__final.png",
-    "sha256": "01e3d2a83be7c9fb5160ace1ad977c133c43f7e13cd5e5e75baea18a3066979f"
+    "sha256": "7170c3c6de17a4194823bd3cfc07e0aa796f1cbd632c1f4ac80585df92e39e51"
    },
    {
     "name": "E14_51__mid.png",
-    "sha256": "df4aea2015a0f5e4a5ddf1cbab4338685885e06978c896f147835409491c3db4"
+    "sha256": "3b247cedf208fd8346e17ae90f0e742b3a03dba9f07b365b932948fd84ea5361"
    },
    {
     "name": "E14_51__start.png",
-    "sha256": "34c6a3531f8cfe25ae24557f9a27b4c649c981ec1fae819ec1b2ce8310afd009"
+    "sha256": "19146cb66373f8ecab0b8b6df0f59eca446c7faaaf7ff3042e04dea8432bf465"
    },
    {
     "name": "E14_52__final.png",
@@ -19600,15 +19600,15 @@
    },
    {
     "name": "E14_60__final.png",
-    "sha256": "80575e2ab463ce2de1c07215c0fa5097d7890172ca61ff323a9ec10837dc03c8"
+    "sha256": "1b01e720987c0c31f19251f8ddd9b24b7ba814df7fd8964b46272ee7e80847e4"
    },
    {
     "name": "E14_60__mid.png",
-    "sha256": "8423b669d9815a6e0462b28fb73053da48063ea01d45808aab88048d88448f08"
+    "sha256": "336eda43021d067ddde4ad213733375b25d8812525e5a04f7d3140073ac77d74"
    },
    {
     "name": "E14_60__start.png",
-    "sha256": "10b0a87d97e4ce4425701a3f35207f2322ccb283926a332aaa13d88e1943b8af"
+    "sha256": "7d2dcac87756d3af345a343d5a73c4187d6f21e7f4cd9cbf9f8f1afd6c4a3e87"
    },
    {
     "name": "E14_61__final.png",
@@ -19805,7 +19805,7 @@
   ]
  },
  "receipt": {
-  "run_id": "d49c033ba1849c87",
+  "run_id": "5aa6c5de4fb19f73",
   "tools": {
    "still_preflight.py": "675f7054862987d3860d18cf8e90806eb159ab5f3339b80b12ffbec9e018a582",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -19823,10 +19823,10 @@
   "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "efbf6663f84ac94e15c46b6db5ffbf1044502a89",
-   "dirty": false
+   "commit": "6f10a196b98516911611f55b7ab9ab20b25cff6d",
+   "dirty": true
   },
   "exit_status": "complete"
  },
- "record_sha256": "77b6e68904b33019694a7548610d32ca31799cedbe855b9543bceac0c6a86aa0"
+ "record_sha256": "9b9bf488d13bc26e27fde90063e59c2d1fea438dc7993793489cf66992900382"
 }

@@ -2343,7 +2343,7 @@
    "asset": {
     "file": "doc-ar1893-notes.jpg"
    },
-   "credit": "U.S. Treasury Annual Report 1893"
+   "credit": "President Cleveland \u00b7 Message of August 8, 1893"
   },
   {
    "shot_id": "E14_33",
@@ -2371,7 +2371,7 @@
      "out": 6.5
     },
     "label": {
-     "text": "OF NEW PAPER IN THREE YEARS",
+     "text": "OR MORE BY JULY 15, 1893",
      "reveal": [
       0.0,
       0.7
@@ -2492,7 +2492,7 @@
         {
          "label": "MAR 1893",
          "value": 100.98,
-         "valueText": "$101.0M"
+         "valueText": "~$101M"
         },
         {
          "label": "APR 1893",
@@ -2506,7 +2506,7 @@
         {
          "label": "SEP 1893",
          "value": 93.0,
-         "valueText": "$93.0M"
+         "valueText": "~$93M"
         }
        ]
       },
@@ -2540,7 +2540,7 @@
      ],
      "out": 28.212
     },
-    "source": "TREASURY ANNUAL REPORTS \u00b7 1893\u20131895",
+    "source": "FORD \u00b7 CLEVELAND'S MESSAGE \u00b7 CARLISLE'S LETTER",
     "title": {
      "text": "THE RESERVE, MONTH BY MONTH",
      "reveal": [
@@ -4455,7 +4455,7 @@
    "asset": {
     "file": "doc-occ-1893-p2.jpg"
    },
-   "credit": "Comptroller of the Currency \u00b7 Annual Report 1893"
+   "credit": "Wicker \u00b7 EH.net Encyclopedia"
   },
   {
    "shot_id": "E14_52",
@@ -5129,7 +5129,7 @@
     "chart": {
      "axis": {
       "from": "1894-01",
-      "to": "1895-03"
+      "to": "1895-07"
      },
      "events": [
       {
@@ -5144,8 +5144,8 @@
       },
       {
        "label": "THE CONTRACT",
-       "from": "1895-01",
-       "to": "1895-03"
+       "from": "1895-02",
+       "to": "1895-06"
       }
      ],
      "milestones": [
@@ -5172,7 +5172,7 @@
      ],
      "out": 47.96
     },
-    "source": "TREASURY ANNUAL REPORT \u00b7 1895",
+    "source": "CARLISLE'S LETTER \u00b7 TREASURY ANNUAL REPORT 1895",
     "title": {
      "text": "THE FUND, AFTER THE REPEAL",
      "reveal": [
