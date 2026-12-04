@@ -937,6 +937,68 @@ def _noise_mp4(dest, frames=30, movflags=None,
     assert proc.returncode == 0, f"noise encode: {dest}"
 
 
+def _moov_last_mp4(dest, frames=90):
+    """A deliverable-shaped file whose ONLY media defect
+    is the moov placement (moov after mdat, no faststart)
+    — the media.faststart plant's fixture.
+
+    Built in pieces because a one-shot encode cannot
+    isolate the plant: with B-frames the muxer writes the
+    x264 encoder delay as a video start offset (the
+    Batch 16 start-offset leg's own shape, 66.7 ms here),
+    and without them it stretches the first frame
+    interval to absorb the AAC priming — either way the
+    file carries a second, unplanted media defect and
+    the faststart=false flip can never flip (the plant's
+    original failure). So: video alone with -bf 0 (no
+    reordering delay, no audio timeline to compensate
+    against), audio alone as ADTS with the priming frame
+    dropped (the production recipe — render_chunks'
+    priming-frame drop — in miniature), then a
+    stream-copy mux with no edit list and no faststart
+    flag. Every other media leg passes on the result;
+    the flip is the isolation proof."""
+    import numpy as np
+    td = dest.parent
+    vonly = td / (dest.stem + "-vonly.mp4")
+    rng = np.random.default_rng(11)
+    cmd = ["ffmpeg", "-v", "error", "-y",
+           "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", "1920x1080", "-r", "30", "-i", "-",
+           "-vf", "setparams=color_primaries=bt709:"
+           "color_trc=bt709:colorspace=bt709",
+           "-c:v", "libx264", "-profile:v", "high",
+           "-level", "4.0", "-pix_fmt", "yuv420p",
+           "-b:v", "8M", "-maxrate", "25M",
+           "-bufsize", "25M", "-preset", "veryfast",
+           "-bf", "0", "-video_track_timescale", "90000",
+           "-t", str(frames / 30), str(vonly)]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)
+    for _ in range(frames):
+        proc.stdin.write(rng.integers(
+            0, 256, (1080, 1920, 3),
+            dtype=np.uint8).tobytes())
+    proc.stdin.close()
+    proc.wait()
+    assert proc.returncode == 0, \
+        f"moov-last video encode: {dest}"
+    raw_aac = td / (dest.stem + "-audio.aac")
+    t15.ff(["-f", "lavfi", "-i",
+            "anoisesrc=color=pink:r=48000:a=0.5",
+            "-c:a", "aac", "-profile:a", "aac_low",
+            "-b:a", "256k", "-ar", "48000", "-ac", "1",
+            "-t", str(frames / 30), str(raw_aac)])
+    data = raw_aac.read_bytes()
+    flen = ((data[3] & 0x03) << 11) | (data[4] << 3) \
+        | ((data[5] & 0xE0) >> 5)
+    fixed_aac = td / (dest.stem + "-audio-fixed.aac")
+    fixed_aac.write_bytes(data[flen:])
+    t15.ff(["-i", str(vonly), "-i", str(fixed_aac),
+            "-c", "copy", "-use_editlist", "0", str(dest)])
+
+
 # ----------------------------------------------------------------
 # H8 (F12/F13) — spec sharpenings
 # ----------------------------------------------------------------
@@ -1001,9 +1063,12 @@ def b15h_8(td):
         line = t15.checks_line(r.stdout)
         return r, line
 
-    # media.faststart: a plain (moov-last) file.
+    # media.faststart: a plain (moov-last) file, built
+    # by _moov_last_mp4 so moov placement is its ONLY
+    # media defect (see the helper for why a one-shot
+    # encode cannot isolate this plant).
     plain = td / "plain.mp4"
-    _noise_mp4(plain, frames=90)
+    _moov_last_mp4(plain, frames=90)
     r, line = fg_checks(plain, None, frames=90)
     expect("B15H-H8 plant media.faststart: a moov-last "
            "file FAILs media under the shipped spec",
