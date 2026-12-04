@@ -5,7 +5,11 @@
 > adopted the same day). Council record:
 > `~/workspace/studio-work/runtime/repo-review/story-format-council-20261122.md`
 > (section 3, Synthesis). Decision record: docs/DECISIONS.md, 2026-11-22
-> (story format locked). Enforced at Text Lock by docs/STAGE_RULES.md, X6.
+> (story format locked). Held at Text Lock by docs/STAGE_RULES.md, X6 —
+> an ATTESTATION: the gate verifies the X6 attestation is present and
+> well-formed; no machine check reads the narration's section
+> structure, so "enforced" in earlier wording overstated the mechanism
+> (corrected 2026-12-04, root-fix batch 2, item 7).
 
 Every episode's narration follows these eight sections, in this order.
 Names, order and jobs are locked. Shares are of the whole narration
