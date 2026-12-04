@@ -420,7 +420,7 @@ MACHINE_RULES = {'voice': ('V1',),
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
 ATTESTATION_RULES = {
-    'topic': ('T1', 'T2', 'T3', 'T4'),
+    'topic': ('T1', 'T2', 'T3', 'T4', 'T5'),
     'comparison': ('M1', 'M2', 'M3'),
     'text_lock': ('X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7'),
     'voice': ('V2', 'V3', 'V4', 'V5', 'V6', 'V7'),
@@ -451,7 +451,15 @@ RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
                         # checklist entirely. (For governed
                         # entries D6 is a machine rule instead —
                         # see _d6_machine_errors.)
-                        ('scene_sample', 'D6'): '2026-11-20'}
+                        ('scene_sample', 'D6'): '2026-11-20',
+                        # T5 (series-catalogue maintenance,
+                        # 2026-12-04 root fix) binds only topic
+                        # entries recorded on or after its
+                        # adoption — sealed topic entries of
+                        # E1-E14 predate the catalogue record
+                        # and are not retro-failed for lacking
+                        # the attestation.
+                        ('topic', 'T5'): '2026-12-04'}
 
 
 def _rule_binds(stage, rule, entry_date):
