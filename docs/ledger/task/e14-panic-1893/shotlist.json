@@ -5294,13 +5294,13 @@
      "out": 7.363
     },
     "focal": {
-     "x": 0.44,
-     "y": 0.19
+     "x": 0.3515,
+     "y": 0.32
     },
     "camera": {
      "scaleFrom": 1.0,
-     "scaleTo": 1.1,
-     "txFrom": -6.0,
+     "scaleTo": 1.12,
+     "txFrom": -8.0,
      "txTo": -10.0
     }
    },

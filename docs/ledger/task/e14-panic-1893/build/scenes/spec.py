@@ -78,7 +78,7 @@ FOCAL = {
     "photo-cleveland-2": {"x": 0.48, "y": 0.095},
     "photo-sherman": {"x": 0.53, "y": 0.07},
     "photo-carlisle": {"x": 0.47, "y": 0.3872},
-    "photo-morgan": {"x": 0.44, "y": 0.19},
+    "photo-morgan": {"x": 0.3515, "y": 0.32},
     "photo-morgan-2": {"x": 0.45, "y": 0.086},
     "photo-bryan": {"x": 0.41, "y": 0.1684},
     "photo-gold-eagle": {"x": 0.44, "y": 0.206},
@@ -138,11 +138,15 @@ def focal_for(asset):
 # the asset holds more; (b3) recorded face < 0.60 of the asset
 # height). Two values moved for the gate: the gold eagle's
 # focal Y 0.2327 -> 0.206 (dy +0.340 -> +0.243, PASS) and
-# photo-morgan was re-pooled as the FULL LOC portrait,
-# uncropped (the 822x590 cure crop failed (b3) at 0.808 and
-# (b1) at 1.154; the full portrait measures (b3) 0.294, dy
-# +0.031, start shows both sides) with focal (0.44, 0.19) and
-# the minimum legal push 1.00 -> 1.10. The residuals that no
+# photo-morgan's wider pools (the uncropped portrait and a
+# full-height crop, tried for (b3)) were both proven
+# impossible under the frozen face gate — the pincer and the
+# cravat-phantom proofs are in the round record — so the
+# 822x590 cure crop and its proven pair (focal (0.3515, 0.32),
+# camera 1.00 -> 1.12, tx -8 -> -10) stand, with the zoom
+# gate's (b1) 1.154 / (b3) 0.808 recorded as this asset's
+# residuals: the two gates conflict on this source and the
+# frozen preflight is the binding one for E14. The residuals that no
 # legal authoring value can clear are recorded per shot in
 # build/scenes/natural-framing-round.md: Cleveland (b1) 1.07
 # (its head alone is 0.92 of the frame at minimum cover) and
@@ -163,8 +167,8 @@ CAMERA = {
                        "txFrom": -1.2, "txTo": 1.2},
     "photo-gold-eagle": {"scaleFrom": 1.00, "scaleTo": 1.14,
                          "txFrom": -1.2, "txTo": 1.2},
-    "photo-morgan": {"scaleFrom": 1.00, "scaleTo": 1.10,
-                     "txFrom": -6.0, "txTo": -10.0},
+    "photo-morgan": {"scaleFrom": 1.00, "scaleTo": 1.12,
+                     "txFrom": -8.0, "txTo": -10.0},
     "photo-morgan-2": {"scaleFrom": 1.00, "scaleTo": 1.14,
                        "txFrom": 1.2, "txTo": -1.2},
     "photo-bryan": {"scaleFrom": 1.00, "scaleTo": 1.30,
