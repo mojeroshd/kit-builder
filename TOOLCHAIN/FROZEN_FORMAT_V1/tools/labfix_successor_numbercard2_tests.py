@@ -191,6 +191,24 @@ expect("unfittable widest string fails closed at design time "
        not ok and "cannot fit the value plate" in str(man),
        str(man)[:240])
 
+# Registration order: every name the TEMPLATES map references
+# is declared BEFORE the map in templates.tsx. The first
+# NumberCard2 placement sat after the map and threw "Cannot
+# access 'NumberCard2' before initialization" at render time
+# (E14 adoption stills, 2026-12-04) — a defect no layout-level
+# suite can see; this source-order check is the standing
+# proof for the whole map.
+_src = (FF / "src/templates.tsx").read_text()
+_map_at = _src.index("export const TEMPLATES")
+_body = _src[_src.index("= {", _map_at) + 3:_src.index("};", _map_at)]
+_names = {tok.strip() for tok in _body.split(",") if tok.strip()}
+expect("TEMPLATES map carries NumberCard2",
+       "NumberCard2" in _names)
+for _name in sorted(_names):
+    _decl = _src.find(f"export const {_name}")
+    expect(f"TEMPLATES entry {_name} declared before the map",
+           _decl != -1 and _decl < _map_at)
+
 # Static parity: a non-counting card is identical under both
 # names, element for element.
 static_value = {"text": "$62,315,400",
