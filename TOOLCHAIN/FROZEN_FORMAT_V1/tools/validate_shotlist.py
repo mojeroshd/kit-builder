@@ -1611,6 +1611,62 @@ def check_banned_claims(v, sources, patterns):
     return len(patterns)
 
 
+def _license_family(lic):
+    """The D4 family of a recorded license string, or None.
+    Versions and punctuation are not identity ('CC BY 2.0',
+    'CC BY-SA 4.0', 'CC0 1.0' are their families); the
+    NC/ND families are NOT the CC BY family and return
+    their own names so the allowlist refuses them."""
+    t = " ".join(str(lic or "").lower().replace("-", " ")
+                 .replace("_", " ").split())
+    if t == "generated in house":
+        return "generated in-house"
+    if t == "public domain" or t.startswith("public domain "):
+        return "PD"
+    if t == "cc0" or t.startswith("cc0 "):
+        return "CC0"
+    if t.startswith("cc by nc") or t.startswith("cc by nd"):
+        return "CC BY-NC/ND"
+    if t.startswith("cc by sa"):
+        return "CC BY-SA"
+    if t == "cc by" or t.startswith("cc by "):
+        return "CC BY"
+    return None
+
+
+_LICENSE_ALLOWLIST = {"PD", "CC0", "CC BY", "CC BY-SA",
+                      "generated in-house"}
+
+
+def check_license_allowlist(v, pool):
+    """ROOT-FIX BATCH 2, ITEM 5 — the D4 license allowlist.
+
+    STAGE_RULES D4 limits episode imagery to licensed
+    published content (PD, CC0, CC BY, CC BY-SA) and was an
+    attestation: the pool recorded a license string per
+    asset and nothing compared it to the allowlist, so a
+    'CC BY-NC' asset — non-commercial, unusable on a
+    monetised channel — passed every gate. Every pool
+    asset's recorded license must now resolve to an
+    allowlist family (the pre-existing 'generated in-house'
+    special case rides along: channel-made mattes carry no
+    third-party rights). A missing license is a violation,
+    not a pass: D4's set is the whole of what may be used,
+    and an unrecorded license is unproven rights."""
+    assets = (pool or {}).get("assets") or {}
+    for aid, entry in assets.items():
+        lic = (entry or {}).get("license")
+        fam = _license_family(lic)
+        if fam is None or fam not in _LICENSE_ALLOWLIST:
+            v.add(f"pool asset {aid}: license {lic!r} is "
+                  f"not on the D4 allowlist (Public domain, "
+                  f"CC0, CC BY, CC BY-SA, or the "
+                  f"generated in-house special case) — "
+                  f"unproven or non-commercial rights may "
+                  f"not reach the screen (root-fix batch 2, "
+                  f"item 5)")
+
+
 def check_display_precision(v, shot):
     """A4: display precision + residual + unit rule for the
     totals family (MoneyFlow, ShareDonut, TimeBreakdown,
@@ -2842,6 +2898,7 @@ def _main_inner(v: Violations) -> int:
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
+    check_license_allowlist(v, pool)
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
     # A15 promotion: the mechanism constants follow the limits

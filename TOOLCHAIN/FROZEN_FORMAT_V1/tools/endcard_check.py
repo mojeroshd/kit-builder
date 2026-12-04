@@ -33,7 +33,13 @@ FAIL CLOSED: a titled card with a missing or unreadable
 catalogue is INCOMPLETE, never a pass. An EndCard with no
 card (or no title) makes no promise and is recorded
 NO_CARD — not a violation, so lab and fixture preflights
-without a series card stay green.
+without a series card stay green. ONE EXCEPTION (root-fix
+batch 2, item 5, 2026-12-04): in a shotlist that declares
+its episode identity — a real episode packet — an EndCard
+shot with an empty title FAILS in the preflight layer
+(run_endcard_layer): the series format's closing card is
+the promise this gate exists to judge, and an untitled
+card would pass it unjudged.
 """
 
 import json

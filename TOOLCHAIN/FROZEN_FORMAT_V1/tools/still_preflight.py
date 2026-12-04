@@ -913,6 +913,24 @@ def run_endcard_layer(shotlist, catalogue_path):
              "status": "PASS", "cards": [],
              "untitled_endcards": untitled,
              "catalogue": str(catalogue_path)}
+    # Root-fix batch 2, item 5: a REAL episode packet — one
+    # whose shotlist declares its episode identity, the same
+    # scoping the E13+ BarChart ban uses — may not ship an
+    # EndCard shot with an empty title: an untitled card is
+    # an unjudged promise, and NO_CARD would let it sail
+    # through the one gate that exists to judge it. Lab and
+    # fixture shotlists (no episode field) keep NO_CARD.
+    if untitled and isinstance(shotlist.get("episode"), str) \
+            and shotlist["episode"].strip():
+        layer["state"] = "FAIL"
+        layer["status"] = "FAIL"
+        layer["reason"] = (
+            f"{untitled} EndCard shot(s) carry no title in a "
+            f"shotlist declaring episode "
+            f"{shotlist['episode']!r} — a real episode's "
+            f"closing card must carry the title this layer "
+            f"judges (root-fix batch 2, item 5)")
+        return layer
     if not titled:
         layer["state"] = "NO_CARD"
         return layer
