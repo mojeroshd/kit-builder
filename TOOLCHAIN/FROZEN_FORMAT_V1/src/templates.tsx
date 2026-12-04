@@ -1146,6 +1146,20 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
       );
       break;
     }
+    case 'ShareDonut2': {
+      // ShareDonut2 (fix-design v2 M9): each segment paints on
+      // its OWN binding window when bound (win, frames) — no
+      // index stagger; unbound segments ride the chart window.
+      const winP = (w: any) => (w ? Math.min(1, Math.max(0, (frame - w.from) / Math.max(1, w.to - w.from))) : u);
+      svg = (
+        <g>
+          {g.paths.map((p: any, i: number) => (
+            <path key={i} d={p.d} fill={p.color} opacity={p.opacity * winP(p.win)} />
+          ))}
+        </g>
+      );
+      break;
+    }
     case 'TimeBreakdown': {
       svg = (
         <g>
@@ -1277,6 +1291,7 @@ export const WaterfallChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const SlopeChart: React.FC<{ shot: ShotData }> = ChartShot;
 export const AreaCompare: React.FC<{ shot: ShotData }> = ChartShot;
 export const ShareDonut: React.FC<{ shot: ShotData }> = ChartShot;
+export const ShareDonut2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimeBreakdown: React.FC<{ shot: ShotData }> = ChartShot;
 export const UnitGrid: React.FC<{ shot: ShotData }> = ChartShot;
 export const TimelineChart: React.FC<{ shot: ShotData }> = ChartShot;
@@ -1285,7 +1300,7 @@ export const TimelineChart2: React.FC<{ shot: ShotData }> = ChartShot;
 export const TEMPLATES: Record<string, React.FC<{ shot: ShotData }>> = {
   PhotoFull, PhotoCard, DocPage, MapShot, NumberCard, QuoteCard, KineticStatement, EndCard,
   MoneyFlow, MoneyFlow2, BarChart, LineChart, DualLineChart, DualLineChart2, AnimatedLineChart, WaterfallChart, SlopeChart, AreaCompare,
-  ShareDonut, TimeBreakdown, UnitGrid, TimelineChart, TimelineChart2,
+  ShareDonut, ShareDonut2, TimeBreakdown, UnitGrid, TimelineChart, TimelineChart2,
 };
 
 export const FrozenShot: React.FC<{ shot: ShotData }> = ({ shot }) => {

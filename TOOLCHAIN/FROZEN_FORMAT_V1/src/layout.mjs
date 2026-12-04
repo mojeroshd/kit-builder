@@ -301,7 +301,7 @@ function baseEnv(env) {
 // AnimatedLineChart joined additively under the v2.12 template
 // expansion (2026-12-02): a new name, its own contract, its own
 // builder module — no existing template's code changed.
-const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2']);
+const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLineChart', 'WaterfallChart', 'SlopeChart', 'AreaCompare', 'ShareDonut', 'TimeBreakdown', 'UnitGrid', 'TimelineChart', 'AnimatedLineChart', 'MoneyFlow2', 'DualLineChart2', 'TimelineChart2', 'ShareDonut2']);
 
 // Lab template-fix successors (fix-design v2, Stage 2): a
 // successor name resolves its limits from its ORIGINAL's
@@ -310,7 +310,7 @@ const CHART_TEMPLATES = new Set(['MoneyFlow', 'BarChart', 'LineChart', 'DualLine
 // E14 episode boundary, together with the mechanism
 // constants). One entry is added here per successor landing,
 // in the same commit that admits the name.
-export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart' };
+export const SUCCESSOR_BASE = { MoneyFlow2: 'MoneyFlow', DualLineChart2: 'DualLineChart', TimelineChart2: 'TimelineChart', ShareDonut2: 'ShareDonut' };
 
 function templateLimits(template) {
   return LIMITS.templates[template]
@@ -613,12 +613,29 @@ function mechCandidates(shot, chartKind, plot, geometry) {
       });
       break;
     case 'ShareDonut':
+    case 'ShareDonut2':
       // Donut segment bounds are not derivable from the record
       // (the standing registration residual): segments are
       // proven as their minimal separable group — the ring.
       (c.segments ?? []).forEach((el, i) => push(el, 'segment', i, {
         box: null, group: 'donut', value: el.value, axis: null,
       }));
+      if (chartKind === 'ShareDonut2') {
+        // M9/M10 (successor only): the centre total is a
+        // payload element (it carries the chart's headline
+        // value), and so is the callout when declared. Their
+        // boxes are their label unions.
+        const centreBox = unionExtent((geometry.labels ?? [])
+          .filter((l) => l.role === 'center-label'));
+        push(c.total, 'total', (c.segments ?? []).length, {
+          box: centreBox, value: c.total?.value, axis: null,
+        });
+        if (c.callout) {
+          push(c.callout, 'callout', (c.segments ?? []).length + 1, {
+            box: geometry.callout ?? null, value: c.callout.value, axis: null,
+          });
+        }
+      }
       break;
     case 'TimeBreakdown':
       (c.segments ?? []).forEach((el, i) => {
@@ -1148,7 +1165,8 @@ export function chartRegistration(shot, chartEl) {
       axisH(x0, x1, g.baseline);
       break;
     }
-    case 'ShareDonut': {
+    case 'ShareDonut':
+    case 'ShareDonut2': {
       for (const r of g.legendRows) {
         add('chart-legend-chip', 'legend', {
           x: r.x, y: round2(r.y - r.chip / 2),
@@ -2753,6 +2771,149 @@ function buildShareDonut(shot, ctx, plot, L) {
     ly += rowH;
   }
   return { paths, labels, legendRows, center: { x: round2(cx), y: round2(cy) } };
+}
+
+function buildShareDonut2(shot, ctx, plot, L) {
+  // ShareDonut2 (fix-design v2 §3): M9 — segments paint on
+  // their own binding windows (the mechanism), not on an
+  // index stagger in front of the total; the total is a
+  // payload element like any other and binds the same way.
+  // M10 — the `callout` prop: a grouped/derived figure (a sum
+  // of named segments) displayed in the plate's free zone;
+  // the validator makes it mandatory when a cue names such a
+  // sum (A10), and layout verifies the declared value IS the
+  // sum of the named segments — an unverifiable callout is
+  // unrepresentable. S5 — plate fit is the dispatch's (A13);
+  // the callout's placement consumes the free zone the fit
+  // would otherwise expose (v1 §3.5).
+  const { s } = ctx;
+  const c = shot.props.chart;
+  const segs = c.segments;
+  if (!Array.isArray(segs) || segs.length < L.min_segments || segs.length > L.max_segments) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut2 needs ${L.min_segments}..${L.max_segments} segments`);
+  }
+  let sum = 0;
+  for (const [i, sg] of segs.entries()) {
+    reqStr(shot, sg.label, L.label_max_chars, `donut segment ${i} label`);
+    reqStr(shot, sg.valueText, L.value_max_chars, `donut segment ${i} valueText`);
+    if (!(reqNum(shot, sg.value, `donut segment ${i} value`) > 0)) {
+      throw new LimitError(`${shot.shot_id}: donut segment ${i} value must be > 0`);
+    }
+    assertValueText(shot, sg.value, sg.valueText, `donut segment ${i}`);
+    sum += sg.value;
+  }
+  const total = c.total ?? {};
+  reqStr(shot, total.valueText, L.total_max_chars, 'donut total valueText');
+  reqStr(shot, total.label, L.label_max_chars, 'donut total label');
+  reqNum(shot, total.value, 'donut total value');
+  assertValueText(shot, total.value, total.valueText, 'donut total');
+  const tol = L.totals_tolerance_frac * Math.abs(total.value);
+  if (Math.abs(sum - total.value) > tol) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut2 totals invariant — segments sum ${sum} != declared total ${total.value}`);
+  }
+  if (c.highlight !== undefined && !segs.some((sg) => sg.label === c.highlight)) {
+    throw new LimitError(`${shot.shot_id}: ShareDonut2 highlight ${JSON.stringify(c.highlight)} is not a segment label`);
+  }
+  // M10 callout: value must equal the sum of its named
+  // segments, and its strings must render its value.
+  let callout = null;
+  if (c.callout !== undefined) {
+    const co = c.callout;
+    reqStr(shot, co.label, L.label_max_chars, 'donut callout label');
+    reqStr(shot, co.valueText, L.value_max_chars, 'donut callout valueText');
+    reqNum(shot, co.value, 'donut callout value');
+    assertValueText(shot, co.value, co.valueText, 'donut callout');
+    if (!Array.isArray(co.segments) || co.segments.length < 2) {
+      throw new LimitError(`${shot.shot_id}: ShareDonut2 callout must name >= 2 segments — a single segment is not a group`);
+    }
+    let coSum = 0;
+    for (const name of co.segments) {
+      const seg = segs.find((sg) => sg.label === name);
+      if (!seg) throw new LimitError(`${shot.shot_id}: ShareDonut2 callout names unknown segment ${JSON.stringify(name)}`);
+      coSum += seg.value;
+    }
+    if (Math.abs(coSum - co.value) > tol) {
+      throw new LimitError(`${shot.shot_id}: ShareDonut2 callout value ${co.value} != sum of its named segments ${coSum} — a derived figure the chart cannot verify is unrepresentable (fix-design v2, M10)`);
+    }
+    callout = co;
+  }
+  const winOf = (el, label) => {
+    const b = mechBindingOf(shot, el, label);
+    return b ? frames(ctx.fps, b.reveal[0], b.reveal[1]) : null;
+  };
+  const labelSize = L.label_font_px_at_1080 * s;
+  const legend = donutLegend(shot, plot, segs, labelSize, s);
+  const R = Math.min(plot.h * 0.44, (plot.w - legend.w - 44 * s) / 2);
+  if (R < 58 * s) throw new LimitError(`${shot.shot_id}: ShareDonut2 leaves no room for the ring`);
+  const cx = plot.x + R + 8 * s;
+  const cy = plot.y + plot.h / 2;
+  const gapA = 0.014;
+  let a = 0;
+  const paths = [];
+  for (const [i, sg] of segs.entries()) {
+    const sweep = (sg.value / total.value) * Math.PI * 2;
+    if (sweep <= gapA * 2 && segs.length > 1) {
+      throw new LimitError(`${shot.shot_id}: donut segment ${i} too small to draw — merge it`);
+    }
+    paths.push({
+      d: arcPath(cx, cy, R, R * 0.62, a + gapA / 2, a + sweep - gapA / 2),
+      color: CH.segCycle[i % CH.segCycle.length],
+      opacity: c.highlight && sg.label !== c.highlight ? 0.45 : 1,
+      win: winOf(sg, `ShareDonut2 element ${i} (segment)`),
+    });
+    a += sweep;
+  }
+  assertDistinguishable(shot, 'ShareDonut2 segment', segs.map((sg) => ({
+    label: sg.label, value: sg.value, extentPx: (sg.value / total.value) * 2 * Math.PI * R, hasLabel: true,
+  })), s);
+  const labels = [];
+  const totalSize = L.total_font_px_at_1080 * s;
+  const totalH = totalSize * FONT_METRICS.playfair900.line_height;
+  const capH = labelSize * FONT_METRICS.garamond400.line_height;
+  const innerW = R * 0.62 * 2 * 0.92;
+  labels.push(chartLabel(total.valueText, cx - innerW / 2, cy - totalH - 2 * s, innerW, 'playfair900', totalSize, CH.gold, 'center', 'center-label'));
+  labels.push(chartLabel(total.label, cx - innerW / 2, cy + 4 * s, innerW, 'garamond400', labelSize, CH.muted, 'center', 'center-label'));
+  const lx = cx + R + 30 * s;
+  const rowH = legend.lh + 10 * s;
+  let ly = cy - (rowH * segs.length) / 2;
+  const legendRows = [];
+  for (const [i, sg] of segs.entries()) {
+    legendRows.push({ x: round2(lx), y: round2(ly + legend.lh / 2 - 7 * s), chip: round2(14 * s), color: CH.segCycle[i % CH.segCycle.length] });
+    labels.push(chartLabel(sg.label, lx + 24 * s, ly, measureText(sg.label, 'garamond400', labelSize), 'garamond400', labelSize, CH.ink, 'left', 'legend-label'));
+    const vw = measureText(sg.valueText, 'garamond700', labelSize);
+    labels.push(chartLabel(sg.valueText, lx + 24 * s + measureText(sg.label, 'garamond400', labelSize) + 12 * s, ly, vw, 'garamond700', labelSize, CH.gold, 'left', 'legend-label'));
+    ly += rowH;
+  }
+  // M10 callout placement: the free zone right of the legend,
+  // else below it; no room in either = the build fails and
+  // the shot is redesigned (the figure is mandatory when the
+  // narration names it — it may not silently vanish).
+  let calloutGeo = null;
+  if (callout) {
+    const coValH = totalH;
+    const coLabH = capH;
+    const coW = Math.max(
+      measureText(callout.valueText, 'playfair900', totalSize),
+      measureText(callout.label, 'garamond400', labelSize));
+    const coH = coValH + 6 * s + coLabH;
+    const legendRight = lx + legend.w;
+    const legendBottom = cy + (rowH * segs.length) / 2;
+    let coX = null;
+    let coY = null;
+    if (legendRight + 36 * s + coW <= plot.x + plot.w) {
+      coX = legendRight + 36 * s;
+      coY = cy - coH / 2;
+    } else if (legendBottom + 18 * s + coH <= plot.y + plot.h) {
+      coX = lx;
+      coY = legendBottom + 18 * s;
+    } else {
+      throw new LimitError(`${shot.shot_id}: ShareDonut2 callout has no free zone — neither right of nor below the legend; redesign the shot (fix-design v2, M10)`);
+    }
+    labels.push(chartLabel(callout.valueText, coX, coY, coW, 'playfair900', totalSize, CH.gold, 'left', 'callout-value'));
+    labels.push(chartLabel(callout.label, coX, coY + coValH + 6 * s, coW, 'garamond400', labelSize, CH.muted, 'left', 'callout-label'));
+    calloutGeo = { x: round2(coX), y: round2(coY), w: round2(coW), h: round2(coH) };
+  }
+  return { paths, labels, legendRows, center: { x: round2(cx), y: round2(cy), r: round2(R) }, ...(calloutGeo ? { callout: calloutGeo } : {}) };
 }
 
 function buildTimeBreakdown(shot, ctx, plot, L) {
@@ -4383,6 +4544,23 @@ export function layoutShot(shot, env) {
     case 'ShareDonut': {
       const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
       pushChart(shot, ctx, elements, 'ShareDonut', plot, win, buildShareDonut(shot, ctx, plot, L));
+      break;
+    }
+    case 'ShareDonut2': {
+      // A13 plate fit (successor-scoped): extent = the ring,
+      // the legend (labels + chips) and the callout when
+      // declared; marks = segments.
+      const c = shot.props.chart ?? {};
+      const marks = c.segments?.length ?? 0;
+      const { plot, win, geometry } = buildFittedChart(shot, ctx, elements, credit, allFrames,
+        { chartProp: 'chart' }, buildShareDonut2,
+        (g) => unionExtent([
+          { x: g.center.x - g.center.r, y: g.center.y - g.center.r, w: 2 * g.center.r, h: 2 * g.center.r },
+          ...g.labels,
+          ...g.legendRows.map((r) => ({ x: r.x, y: r.y - r.chip / 2, w: r.chip, h: r.chip })),
+          ...(g.callout ? [g.callout] : []),
+        ]), marks, 'ShareDonut2');
+      pushChart(shot, ctx, elements, 'ShareDonut2', plot, win, geometry);
       break;
     }
     case 'TimeBreakdown': {

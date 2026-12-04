@@ -214,6 +214,19 @@ export const CONTRACTS = {
     "chart"
    ]
   },
+  "ShareDonut2": {
+   "asset": {
+    "aspect_max": 3.4,
+    "aspect_min": 0.35,
+    "focal_required": false,
+    "required": true,
+    "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
+   },
+   "required_props": [
+    "source",
+    "chart"
+   ]
+  },
   "SlopeChart": {
    "asset": {
     "aspect_max": 3.4,

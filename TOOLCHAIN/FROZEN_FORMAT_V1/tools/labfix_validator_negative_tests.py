@@ -296,7 +296,8 @@ expect("A3 allows the original below the from-episode",
 expect("A3 shipped table carries exactly the landed successors",
        vs.SUPERSEDED_TEMPLATES == {"MoneyFlow": ("MoneyFlow2", 14),
                                    "DualLineChart": ("DualLineChart2", 14),
-                                   "TimelineChart": ("TimelineChart2", 14)})
+                                   "TimelineChart": ("TimelineChart2", 14),
+                                   "ShareDonut": ("ShareDonut2", 14)})
 tup = vs.derivation_tuple()
 expect("A7 derivation tuple carries both resolutions + hash",
        tup["resolutions"] == [[1920, 1080], [960, 540]]
