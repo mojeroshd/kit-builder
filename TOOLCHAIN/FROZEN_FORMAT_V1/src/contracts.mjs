@@ -109,6 +109,19 @@ export const CONTRACTS = {
     "chart"
    ]
   },
+  "DualLineChart2": {
+   "asset": {
+    "aspect_max": 3.4,
+    "aspect_min": 0.35,
+    "focal_required": false,
+    "required": true,
+    "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
+   },
+   "required_props": [
+    "source",
+    "chart"
+   ]
+  },
   "MapShot": {
    "asset": {
     "aspect_max": 3.0,
@@ -121,6 +134,19 @@ export const CONTRACTS = {
    "path_note": "props.path.points are map-space coordinates in the unit square; the validator rejects any point outside the square extended by path_points_margin, and geometry_check resolves the path element's real bbox from its points against the same bound (post-E8 fix build, R6-F10; survey 2026-11-24: every stored episode point - E1 B8_C2, E7_13/E7_18, E8_03/E8_52, golden G-MapShot - lies inside [0.03,0.938]x[0.175,0.955], so the margin is 0: no stored data needs headroom)"
   },
   "MoneyFlow": {
+   "asset": {
+    "aspect_max": 3.4,
+    "aspect_min": 0.35,
+    "focal_required": false,
+    "required": true,
+    "focal_note": "the asset is a dimmed backdrop under the chart panel, not the photo subject; focal is required only where the photo is the subject (the E7_29 class)"
+   },
+   "required_props": [
+    "source",
+    "flow"
+   ]
+  },
+  "MoneyFlow2": {
    "asset": {
     "aspect_max": 3.4,
     "aspect_min": 0.35,
