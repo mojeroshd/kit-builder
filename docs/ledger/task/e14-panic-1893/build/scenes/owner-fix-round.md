@@ -160,8 +160,16 @@ wide; with the camera UNCHANGED (DRIFT_LEFT 1.04→1.20,
 tx −10→−8) the gate passes over focal y 0.1125–0.55+, and the
 exact eye-line solve is focal (0.3515, 0.4908): ΔY +0.000
 (before +0.520), eyes at screen y 0.500 (before 0.009), face
-gate PASS with zero violations at the solved focal (the full
-clean-tree preflight below binds the shot's final record). Frame-verified on the re-rendered
+gate PASS with zero violations at the solved focal. The full
+clean-tree still_preflight re-run (receipt git 9ccb5dd, dirty
+false; record sha256 ac595b961b1d…) passes EVERY layer —
+validator, layout at both scales, geometry, word-sync,
+assembly, window-gates, asset-mix (text-page flat backing
+36.0%), stills pack, face-overlap (75 backed shots, 68
+protected faces) — and E14_61's bound face record reads PASS,
+zero violations, max coverage 0.0593 (limit 0.15).
+measure_zoom_eyes independently solves the same eye-centre
+focal (0.4908) and returns verdict ON for the shot. Frame-verified on the re-rendered
 final still: both eyes mid-frame, left of the statement plates,
 no plate covering an eye. The per-shot table above stands as
 the record of the earlier round; this section supersedes its

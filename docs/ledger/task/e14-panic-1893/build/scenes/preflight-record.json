@@ -1,13 +1,13 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-04T15:59:28.331106+00:00",
- "shotlist_sha256": "cb82e6b8c38434dd05ff10543ded7c1d2a2b3166dee6dcfce259154406020fe4",
- "data_sha256": "42bccf42cb7a8ef8ea3f5cba5979280a510035646aca91da136fa6ab646c57c0",
- "pool_sha256": "2af5daa15a3a4223771bd4c8b0ac128d10202504f593bc52cf583a31b84822bd",
+ "created": "2026-12-04T17:06:57.601608+00:00",
+ "shotlist_sha256": "87b84360f71cf12042df20525c8bd024988d35d00a4934292594297c9d73f26d",
+ "data_sha256": "4da05da47df2e1319475fd16c5c8fc9c0ce552fc6dbfa4868a65c2f67978b85c",
+ "pool_sha256": "2d522ca6670a1e42a13efb5f055deaf4cec615e09585cacc97e2f2e5b19c18e8",
  "cues_sha256": "9c14b40510ba6db17c353c992808c9e3549cf0cd2520acebcd097d646b0e73ee",
- "manifest_sha256": "98e4184ca61ffa6c8161e8f2c5997f181509c956e436bd291b87a9ded43ecc32",
- "manifest_540p_sha256": "fb325b882d94472785a0135c68c1dffb162d4665d46c792d37f563222c628339",
- "pack_sha256": "319e0dfac9083d814e22112af426b668ba0588416cf9908379302ebc6ef575ba",
+ "manifest_sha256": "97f31e4e476bd36653e1b299410d8188efc9bb2f39339ddb718d9757a6d1c217",
+ "manifest_540p_sha256": "b211aabebdd1398bc5f69c8dcacaecfc283505fad99654c30eeb6900402ffb1e",
+ "pack_sha256": "c331759e5e1c2b71e6760859959f4490acedb57987c25e5a691c752bc087a15f",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
  "fps": 30,
@@ -24,7 +24,7 @@
   "face_stage": "PASS"
  },
  "face_stage": {
-  "records_sha256": "d14dc7d5aaafbbce16e301b8c46f97883d41e6aeb0f9d689980f22878fedb363",
+  "records_sha256": "9fc97ca22b6295e625d70e4b6808769807df38ba13c7c0dfad5630b76e9b721c",
   "assets": [
    "doc-ar1893-notes.jpg",
    "doc-ar1893-reserve-table.jpg",
@@ -603,7 +603,7 @@
   {
    "shot_id": "E14_61",
    "key_still": "E14_61__final.png",
-   "key_still_sha256": "3fae0b7c0401257f5afb319c2d80d8641a9c7f1ec5cf6286541c4a4a000adbd7",
+   "key_still_sha256": "85d6b3aeb46d91d8da91940378539735b07ad75c1bf5ed03c2f5255df64cb229",
    "frame_in_shot": 220,
    "fps": 30
   },
@@ -10601,84 +10601,84 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 302.62,
-       "y": 291.37,
-       "w": 373.01,
-       "h": 452.17,
-       "score": 0.9206
+       "x": 91.28,
+       "y": 106.95,
+       "w": 395.29,
+       "h": 476.44,
+       "score": 0.9198
       },
       "review": false,
       "eye_path": "landmarks",
       "derivation": {
        "chain": "photo",
-       "cover_scale": 1.8786692759295498,
+       "cover_scale": 2.335766423357664,
        "focal": [
-        0.48,
-        0.42
+        0.3515,
+        0.4908
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 360.87,
-        "y": -241.02,
-        "w": 728.79,
-        "h": 883.47
+        "x": -8.67,
+        "y": 86.04,
+        "w": 960.23,
+        "h": 1157.37
        },
        "30": {
-        "x": 356.02,
-        "y": -265.05,
-        "w": 751.22,
-        "h": 910.65
+        "x": -24.89,
+        "y": 72.07,
+        "w": 989.78,
+        "h": 1192.99
        },
        "60": {
-        "x": 348.92,
-        "y": -300.28,
-        "w": 784.09,
-        "h": 950.5
+        "x": -48.66,
+        "y": 51.6,
+        "w": 1033.09,
+        "h": 1245.19
        },
        "90": {
-        "x": 343.58,
-        "y": -326.75,
-        "w": 808.8,
-        "h": 980.45
+        "x": -66.53,
+        "y": 36.21,
+        "w": 1065.64,
+        "h": 1284.42
        },
        "120": {
-        "x": 340.24,
-        "y": -343.29,
-        "w": 824.23,
-        "h": 999.16
+        "x": -77.69,
+        "y": 26.6,
+        "w": 1085.97,
+        "h": 1308.93
        },
        "150": {
-        "x": 338.34,
-        "y": -352.74,
-        "w": 833.05,
-        "h": 1009.85
+        "x": -84.07,
+        "y": 21.1,
+        "w": 1097.6,
+        "h": 1322.94
        },
        "180": {
-        "x": 337.3,
-        "y": -357.87,
-        "w": 837.84,
-        "h": 1015.65
+        "x": -87.53,
+        "y": 18.12,
+        "w": 1103.9,
+        "h": 1330.54
        },
        "210": {
-        "x": 336.76,
-        "y": -360.56,
-        "w": 840.35,
-        "h": 1018.69
+        "x": -89.35,
+        "y": 16.56,
+        "w": 1107.21,
+        "h": 1334.53
        },
        "221": {
-        "x": 336.64,
-        "y": -361.17,
-        "w": 840.92,
-        "h": 1019.38
+        "x": -89.76,
+        "y": 16.21,
+        "w": 1107.96,
+        "h": 1335.43
        }
       },
-      "max_width_px": 840.92,
-      "max_width_frac": 0.43798,
+      "max_width_px": 1107.96,
+      "max_width_frac": 0.57706,
       "max_width_frame": 221,
-      "max_coverage": 0.1474
+      "max_coverage": 0.0593
      }
     ],
     "violations": [],
@@ -10687,21 +10687,31 @@
      {
       "carrier": 0,
       "raw": {
-       "x": 407.98,
-       "y": 571.63,
-       "w": 274.79,
-       "h": 266.67,
-       "score": 0.3492
+       "x": 119.86,
+       "y": 206.37,
+       "w": 204.48,
+       "h": 222.67,
+       "score": 0.4849
       }
      },
      {
       "carrier": 0,
       "raw": {
-       "x": 477.56,
-       "y": 1273.46,
-       "w": 19.73,
-       "h": 22.91,
-       "score": 0.3233
+       "x": 249.55,
+       "y": 343.41,
+       "w": 214.48,
+       "h": 220.42,
+       "score": 0.4192
+      }
+     },
+     {
+      "carrier": 0,
+      "raw": {
+       "x": 119.65,
+       "y": 340.6,
+       "w": 206.89,
+       "h": 214.16,
+       "score": 0.4147
       }
      }
     ],
@@ -17985,22 +17995,33 @@
     "shot_id": "E14_61",
     "kind": "review_band",
     "face": {
-     "x": 407.98,
-     "y": 571.63,
-     "w": 274.79,
-     "h": 266.67,
-     "score": 0.3492
+     "x": 119.86,
+     "y": 206.37,
+     "w": 204.48,
+     "h": 222.67,
+     "score": 0.4849
     }
    },
    {
     "shot_id": "E14_61",
     "kind": "review_band",
     "face": {
-     "x": 477.56,
-     "y": 1273.46,
-     "w": 19.73,
-     "h": 22.91,
-     "score": 0.3233
+     "x": 249.55,
+     "y": 343.41,
+     "w": 214.48,
+     "h": 220.42,
+     "score": 0.4192
+    }
+   },
+   {
+    "shot_id": "E14_61",
+    "kind": "review_band",
+    "face": {
+     "x": 119.65,
+     "y": 340.6,
+     "w": 206.89,
+     "h": 214.16,
+     "score": 0.4147
     }
    },
    {
@@ -19057,7 +19078,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e14/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 228,
-  "fingerprint": "670b51a2620aabef0fd47b8ac14bb4d057a102efcb082c929cc1018179e898ba",
+  "fingerprint": "2067d43af0c5417335382e7a6ecfb348a726cef04f5e7e5dd0b63ae7c92aefb2",
   "files": [
    {
     "name": "E14_01__final.png",
@@ -19781,15 +19802,15 @@
    },
    {
     "name": "E14_61__final.png",
-    "sha256": "3fae0b7c0401257f5afb319c2d80d8641a9c7f1ec5cf6286541c4a4a000adbd7"
+    "sha256": "85d6b3aeb46d91d8da91940378539735b07ad75c1bf5ed03c2f5255df64cb229"
    },
    {
     "name": "E14_61__mid.png",
-    "sha256": "9a9a27fd4c051277eae0e8a0889a36737e89e6d293e6010e6c737ac86e5863db"
+    "sha256": "536ce49504c918bc69eca23f3bb90d7078f0908de96b57e6e739f819ae9b3ac4"
    },
    {
     "name": "E14_61__start.png",
-    "sha256": "029602f4a006c911dc1b667a5607b4eea6443ad97f45e4afda379fa4d8e15f07"
+    "sha256": "b238fde8ec8857144ef53fe8e341cd563123950c536bd20f6dc52adf6c811c1d"
    },
    {
     "name": "E14_62__final.png",
@@ -19974,7 +19995,7 @@
   ]
  },
  "receipt": {
-  "run_id": "6e644bf58167e692",
+  "run_id": "08efd12e523ca3f7",
   "tools": {
    "still_preflight.py": "675f7054862987d3860d18cf8e90806eb159ab5f3339b80b12ffbec9e018a582",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -19992,10 +20013,10 @@
   "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
   "spec_sha256": "19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83",
   "git": {
-   "commit": "75d18c50ec61de98d91b796af05d0c3404817008",
+   "commit": "9ccb5ddb72740086c399ce50088cae7e8d7cae9a",
    "dirty": false
   },
   "exit_status": "complete"
  },
- "record_sha256": "49fea197ee346aca993ffd09c68343037c1156d440cf09baa659f73f472d51be"
+ "record_sha256": "ac595b961b1d3123ad2bc289341d3aaea09d971b4d518bcf7daaf12b0392cd8c"
 }
