@@ -387,6 +387,57 @@ class RecordAndVerify(EpisodeStateFixture):
             E.enforce_near([self.dir], 'voice')
 
 
+class LibraryPin(EpisodeStateFixture):
+    """Architecture migration step 6 (synthesis §5/§10): an
+    episode's record names its pinned library version at the
+    top level; the pin is set at creation, preserved by
+    later records, covered by the seal, and immutable —
+    re-pinning mid-episode is refused."""
+
+    def test_pin_recorded_preserved_and_checkable(self):
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF',
+                       library_version='lib-2.12')
+        rec = E.load(self.state)
+        self.assertEqual(rec['library_version'], 'lib-2.12')
+        E.record_stage(self.state, 'comparison', 'comparison.md',
+                       'test', '2026-11-19',
+                       attestations=attest('comparison'),
+                       backfill_register='W-BF')
+        rec = E.load(self.state)
+        self.assertEqual(rec['library_version'], 'lib-2.12')
+        E.verify_stage(self.state, 'comparison')
+
+    def test_pin_immutable_mid_episode(self):
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF',
+                       library_version='lib-2.12')
+        with self.assertRaisesRegex(ValueError, 'pinned to library'):
+            E.record_stage(self.state, 'comparison',
+                           'comparison.md', 'test', '2026-11-19',
+                           attestations=attest('comparison'),
+                           backfill_register='W-BF',
+                           library_version='lib-2.13')
+
+    def test_pin_tamper_breaks_the_seal(self):
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF',
+                       library_version='lib-2.12')
+        text = self.state.read_text()
+        self.state.write_text(text.replace('lib-2.12', 'lib-9.99'))
+        with self.assertRaisesRegex(ValueError, 'altered since it was sealed'):
+            E.load(self.state)
+
+    def test_no_pin_stays_absent(self):
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       attestations=attest('topic'))
+        rec = E.load(self.state)
+        self.assertNotIn('library_version', rec)
+
+
 class TextLockWiring(EpisodeStateFixture):
     def test_text_lock_blocked_without_comparison(self):
         from script_locks import text_lock

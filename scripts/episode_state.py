@@ -7,7 +7,7 @@ Usage:
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
-      [--backfill-register ROW]
+      [--backfill-register ROW] [--library-version TAG]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
@@ -67,7 +67,11 @@ window-gate results and the asset mix from it (post-E8 fix
 build). --backfill-register takes the id of an exceptions-
 register row recording a backfilled declared date (declared date
 more than 24 hours before the first seal; شورا decision,
-2026-11-24). Legacy records without
+2026-11-24). --library-version names the episode's pinned
+library tag (e.g. lib-2.12; architecture migration step 6): it is
+written at the record's top level at creation, is covered by the
+state seal, and cannot change mid-episode — a later record
+naming a different version is refused. Legacy records without
 the stage-rules marker are grandfathered and record as before.
 """
 import argparse
@@ -103,6 +107,7 @@ def main(argv=None):
     r.add_argument('--evidence')
     r.add_argument('--preflight')
     r.add_argument('--backfill-register')
+    r.add_argument('--library-version')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -183,7 +188,8 @@ def main(argv=None):
                                  stills_review=stills_review,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
-                                 backfill_register=a.backfill_register)
+                                 backfill_register=a.backfill_register,
+                                 library_version=a.library_version)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)

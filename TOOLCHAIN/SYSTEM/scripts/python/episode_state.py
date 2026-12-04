@@ -7061,7 +7061,8 @@ def verify_previous(path, transition):
 def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
-                 backfill_register=None, preflight=None):
+                 backfill_register=None, preflight=None,
+                 library_version=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -7105,6 +7106,29 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     else:
         record = {'schema': SCHEMA, 'episode': base.name, 'stages': {},
                   'stage_rules': RULES_MARKER}
+    # Library pin (architecture migration step 6, synthesis
+    # §5/§10): an episode renders against ONE pinned library
+    # version, named at the top level of its record. The pin
+    # is set at creation (or adopted by the first record call
+    # that names one) and is immutable afterwards — a
+    # different version on a later record is refused, never
+    # silently re-pinned. The field rides inside the sealed
+    # record, so the state seal covers it; records without
+    # the field (every episode sealed before lib-2.12) are
+    # untouched and check exactly as before.
+    if library_version is not None:
+        if not isinstance(library_version, str) \
+                or not library_version.strip():
+            raise ValueError(
+                'library_version must be a non-empty tag string')
+        pinned = record.get('library_version')
+        if pinned is not None and pinned != library_version:
+            raise ValueError(
+                "Cannot record stage '" + stage + "': this "
+                'episode is pinned to library ' + repr(pinned)
+                + '; refusing to re-pin to '
+                + repr(library_version) + ' mid-episode')
+        record['library_version'] = library_version
     art = _artifact_path(base, artifact)
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
