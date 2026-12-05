@@ -1,0 +1,8 @@
+spec_sha256=19d1b3cef23cba0597ec86dc843d540c84014d3f889216df4b4d5dfa0f134a83
+file_sha256=6a98d2a06b881be22f3227fcce2cf92f57edb1a994d547f05ecb2740c6bd55a0
+sync_offset: 261 speech-active windows over the presented timelines; worst window lag +0.0273s; tolerance one frame (0.0333s; spec bound 0.050s); tolerated isolated window: 1 of 261 speech-active windows fail the shape measurement (first at 650.0s: peak 0.56 below 0.8)
+file=/tmp/final-gates-ea12fmns.mp4 frames=19546/19546 vdur=651.53 adur=651.54 silence_events=0 black_events=0 LUFS=-14.73 TP=-1.49 vbitrate=9310.9kbps flashes=1111
+checks: frame_count=PASS av_parity=PASS silence=PASS black=PASS loudness=PASS media=PASS flash=FAIL sync_offset=PASS
+timing: probe=147.3s silence=52.1s black=60.4s loudnorm=57.1s media=1.2s sync_offset=15.8s flash=5848.1s
+FINAL GATES FAIL (1):
+  - flash: 4 non-exempt flashes within 0.300s (edges [52.967, 53.067, 53.167, 53.267]; > 3 in 1s counting only flashes < 366.663 ms from a neighbour)
