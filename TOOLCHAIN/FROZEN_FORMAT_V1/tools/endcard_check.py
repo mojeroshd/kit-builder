@@ -18,8 +18,8 @@ THE CHECK. A card is any shot — ANY template — whose
 props carry a `card` (gate repair E2: the scan once keyed
 on template == "EndCard" only, so a NEXT card under any
 other template name was never seen). A NEXT card (an
-EndCard template, or a card whose kicker normalises to
-"NEXT") is judged in full:
+EndCard template, or a card carrying a promise marker —
+below) is judged in full:
   (a) ALREADY_PUBLISHED: no card field — kicker, title or
       subline (gate repair E1: the subline was never read;
       a correct title over a poisoned subline passed) —
@@ -27,19 +27,54 @@ EndCard template, or a card whose kicker normalises to
   (b) NOT_NEXT_IN_QUEUE: the card title must EQUAL the
       card_title of the queue's head — the next unproduced
       topic — in docs/series-catalogue.json.
+  (b2) NOT_NEXT_IN_QUEUE, EVERY FIELD (third + fourth
+      re-attacks, 2026-12-05): the queue prong once read
+      the title only, so a correct title over a subline
+      promising the queue's SECOND entry rendered the
+      wrong future episode and passed, and a non-NEXT
+      card naming a queued episode was never compared
+      to the queue at all. Now EVERY rendered field of
+      EVERY card is judged against the queue: a mention
+      of any queued episode beyond the head — in the
+      kicker, the title or the subline — fails
+      NOT_NEXT_IN_QUEUE wherever it appears. Naming the
+      head itself is the correct promise and never a
+      violation.
   (c) SELF_TEASE (gate repair E3): no NEXT-card field may
       name the in-production episode's own topic, which
       the catalogue records as `in_production` when the
       topic stage commits it — an unpopped queue head
       equal to the episode's own topic otherwise lets an
-      episode tease itself and pass.
+      episode tease itself and pass. The queue the card
+      is judged against EXCLUDES the in-production
+      episode (round 4, E-F): while E15 is in production
+      its own topic still heads the recorded queue, and
+      its correct promise is the NEXT entry after itself.
 A non-NEXT card (a chapter card, a section card) makes no
-next-promise, so only prong (a) applies to it, over all
-its fields: naming an already-published episode on any
-card is the defect shape wherever it sits. (E14_75's
-PhotoCard subline names E14's OWN topic — unpublished,
-in production — and passes: prong (a) is about published
-topics, and the self-tease prong binds NEXT cards only.)
+next-promise, so prongs (a) and (b2) apply to it, over all
+its fields: naming an already-published episode — or a
+queued episode beyond the head — on any card is the
+defect shape wherever it sits. (E14_75's PhotoCard
+subline names E14's OWN topic — unpublished, in
+production — and passes: prong (a) is about published
+topics, the queue prong is about queued topics, and the
+self-tease prong binds NEXT cards only.)
+
+PROMISE MARKERS + RENDERED SURFACES (fourth + fifth
+re-attacks, 2026-12-05): the promise wordings are a
+FAMILY — NEXT, UP NEXT, COMING NEXT, COMING UP, NEXT
+TIME, NEXT WEEK, IN OUR NEXT FILM and their kin
+(PROMISE_MARKERS) — judged in any rendered field and
+any position: as a card's kicker, opening a card field
+with a separator, standing alone as a text segment, or
+inline in statement/caption text after a separator from
+the family {• · : / – — -} (or, for display-case kinetic
+text, plain whitespace). And the scan reads what
+RENDERS, not only props.card: every rendered text
+surface of every shot — card fields, statement text,
+captions — is scanned for a marker-carried promise
+WHETHER OR NOT the shot also carries a card (a decoy
+card can no longer hide the promise actually shown).
 
 Comparisons use normalise() — case, punctuation and a
 leading "THE" are not identity, and (gate repair E4)
@@ -236,7 +271,18 @@ def _name_forms(name):
     A topic whose short title reorders the year
     ("1907 Panic") carries it as a recorded alias in
     the catalogue instead, and flows through the same
-    comparison."""
+    comparison.
+
+    ROUND 4 (fourth re-attack, E-C/E-D): two more
+    recorded-shape variants join the forms — the
+    year-REORDERED form ("Crash of 1929" is also
+    "1929 CRASH": the reorder is computed from the
+    name's own trailing year, so it can only ever name
+    this episode), and the PLURALISED form of a PANIC
+    name ("The Panics of 1907"). Both are full-name
+    forms matched as mentions, so ordinary prose ("the
+    panics of the era") matches nothing: a form is the
+    whole name, never a fragment."""
     forms = [normalise(name)]
     tail = str(name).rstrip()
     head, sep, year = tail.rpartition(",")
@@ -245,6 +291,20 @@ def _name_forms(name):
         stripped = normalise(head)
         if stripped and stripped not in forms:
             forms.append(stripped)
+    m = re.match(r"^(?P<base>.+?)[,\s]+(?:OF\s+)?"
+                 r"(?P<year>\d{4})$", tail, re.IGNORECASE)
+    if m:
+        base = m.group("base")
+        if base.upper().endswith(" OF"):
+            base = base[:-3].rstrip()
+        reordered = normalise(f"{m.group('year')} {base}")
+        if reordered and reordered not in forms:
+            forms.append(reordered)
+    pluralised = [re.sub(r"\bPANIC\b", "PANICS", form)
+                  for form in list(forms)]
+    for form in pluralised:
+        if form not in forms:
+            forms.append(form)
     return forms
 
 
@@ -262,22 +322,51 @@ def _raw_clean(text):
         for ch in trimmed)
 
 
+def _same_entry(entry, own_names):
+    """Whether a queue entry IS one of the named topics
+    (the in-production episode), under every name form."""
+    forms = set()
+    for n in (entry.get("topic"), entry.get("card_title")):
+        if n:
+            forms.update(_name_forms(n))
+    own = set()
+    for n in own_names:
+        if n:
+            own.update(_name_forms(n))
+    return bool(forms & own)
+
+
 def assess_card(card, catalogue):
     """Judge one card against the catalogue. `card` is
     {kicker, title, subline, is_next} — find_cards builds
     it; a bare {title} dict is judged as a NEXT card (the
     assessor's subject is the closing promise). Returns
     {state: PASS/FAIL/INCOMPLETE, violations,
-    matched_published, matched_field, expected_title,
-    reason}."""
+    matched_published, matched_field, matched_queue,
+    expected_title, reason}."""
     violations = []
     matched = None
     matched_field = None
+    matched_queue = None
     fields = [(name, card.get(name))
               for name in ("kicker", "title", "subline")
               if card.get(name)
               and str(card.get(name)).strip()]
     is_next = card.get("is_next", True)
+    # Round 4, E-F: the queue the promise is judged
+    # against EXCLUDES the in-production episode — while
+    # an episode is in production its own topic still
+    # heads the recorded queue, and its correct promise
+    # is the next entry after itself.
+    in_production = catalogue.get("in_production") or {}
+    own_names = [in_production.get("card_title"),
+                 in_production.get("topic")]
+    queue = catalogue["queue"]
+    if any(own_names):
+        effective_queue = [e for e in queue
+                           if not _same_entry(e, own_names)]
+    else:
+        effective_queue = list(queue)
     # Gate repair E4: a judged value the folding cannot
     # read cleanly makes the whole check INCOMPLETE.
     for _name, text in fields:
@@ -286,6 +375,7 @@ def assess_card(card, catalogue):
                     "violations": violations,
                     "matched_published": matched,
                     "matched_field": matched_field,
+                    "matched_queue": matched_queue,
                     "expected_title": None,
                     "reason": f"card {_name} carries letters "
                               f"the title folding cannot "
@@ -310,17 +400,44 @@ def assess_card(card, catalogue):
                 break
         if matched is not None:
             break
+    # (b2) NOT_NEXT_IN_QUEUE, every field (third +
+    # fourth re-attacks): any field of any card naming
+    # a queued episode BEYOND the (effective) head
+    # promises the wrong future episode wherever it
+    # renders. The NEXT card's title is exempt here —
+    # the equality prong below owns it. Naming the
+    # head is the correct promise, never a violation.
+    for name, text in fields:
+        if is_next and name == "title":
+            continue
+        want = normalise(text)
+        if not want:
+            continue
+        hit = None
+        for entry in effective_queue[1:]:
+            names = [entry.get("topic"),
+                     entry.get("card_title")] + \
+                list(entry.get("aliases") or [])
+            if any(n and any(_mentions(want, form)
+                             for form in _name_forms(n))
+                   for n in names):
+                hit = entry
+                break
+        if hit is not None:
+            matched_queue = hit.get("topic")
+            if matched_field is None:
+                matched_field = name
+            violations.append("NOT_NEXT_IN_QUEUE")
+            break
     if not is_next:
         return {"state": "FAIL" if violations else "PASS",
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": None, "reason": None}
     # (c) SELF_TEASE — a NEXT card naming the episode's
     # own in-production topic (gate repair E3).
-    in_production = catalogue.get("in_production") or {}
-    own_names = [in_production.get("card_title"),
-                 in_production.get("topic")]
     if any(own_names):
         for _name, text in fields:
             want = normalise(text)
@@ -342,6 +459,7 @@ def assess_card(card, catalogue):
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": None,
                 "reason": None if violations else
                 "the NEXT card carries no readable title — "
@@ -360,28 +478,32 @@ def assess_card(card, catalogue):
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": None,
                 "reason": None if violations else
                 "the NEXT card's raw title carries "
                 "characters beyond letters, digits and "
                 "spaces — the promise must be checkable "
                 "exactly as printed"}
-    queue = catalogue["queue"]
-    if not queue:
+    if not effective_queue:
         return {"state": "INCOMPLETE",
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": None,
-                "reason": "catalogue queue is empty — no next "
-                          "topic exists to promise"}
-    head = queue[0]
+                "reason": "catalogue queue is empty (once "
+                          "the in-production episode is "
+                          "excluded) — no next topic exists "
+                          "to promise"}
+    head = effective_queue[0]
     expected = head.get("card_title") or head.get("topic")
     if not head.get("card_title"):
         return {"state": "INCOMPLETE",
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": expected,
                 "reason": "queue head carries no card_title — "
                           "the catalogue is incomplete"}
@@ -391,6 +513,7 @@ def assess_card(card, catalogue):
                 "violations": violations,
                 "matched_published": matched,
                 "matched_field": matched_field,
+                "matched_queue": matched_queue,
                 "expected_title": expected,
                 "reason": "queue head card_title cannot be "
                           "read cleanly (unresolvable letters, "
@@ -404,11 +527,81 @@ def assess_card(card, catalogue):
             "violations": violations,
             "matched_published": matched,
             "matched_field": matched_field,
+            "matched_queue": matched_queue,
             "expected_title": expected, "reason": None}
 
 
+# The promise-marker family (fourth + fifth + seventh
+# re-attacks — NEXT EPISODE is the seventh's E-H): a
+# closing promise is worded many ways, and the gate
+# judges the WORDING, not one spelling of it. Longest
+# first — the inline alternation must prefer "UP NEXT"
+# over "NEXT", "NEXT TIME" over "NEXT".
+PROMISE_MARKERS = (
+    "IN OUR NEXT FILM", "IN THE NEXT EPISODE",
+    "IN OUR NEXT VIDEO", "IN OUR NEXT EPISODE",
+    "COMING NEXT", "COMING UP", "NEXT TIME",
+    "NEXT WEEK", "UP NEXT", "NEXT EPISODE", "NEXT")
+_MARKER_SET = frozenset(PROMISE_MARKERS)
+_MARKER_ALT = "|".join(
+    (chr(92) + "s+").join(re.escape(w) for w in m.split(" "))
+    for m in sorted(PROMISE_MARKERS, key=len, reverse=True))
+#: A marker + separator + remainder, anywhere in a line
+#: (fifth re-attack, W1: the separator family includes
+#: the bullet • and the middle dot ·, not only the
+#: colon). Group 2 is the separator: when it carries no
+#: separator CHARACTER the join is plain whitespace and
+#: the caller applies the display-case discipline.
 _NEXT_INLINE = re.compile(
-    r"^\s*NEXT\s*[:/–—-]\s*(.+)$", re.IGNORECASE)
+    r"(?<![A-Za-z])(" + _MARKER_ALT + r")"
+    r"(\s*[•·:/–—-]\s*|\s+)"
+    r"(\S.*)$", re.IGNORECASE)
+_SEPARATOR_CHARS = "•·:/–—-"
+
+
+def _marker_form(text):
+    """The normalised promise marker a whole segment /
+    line / kicker carries, or None."""
+    n = normalise(text)
+    return n if n in _MARKER_SET else None
+
+
+def _display_case(text):
+    """Display-case kinetic text: at least three letters,
+    at least 60% of them upper-case (after folding).
+    The whitespace-separator form fires only on this —
+    'NEXT THE PANIC OF 1907' is a rendered promise;
+    'Next morning, the chain…' is prose."""
+    letters = [c for c in _fold(str(text)) if c.isalpha()]
+    if len(letters) < 3:
+        return False
+    upper = sum(1 for c in letters if c.isupper())
+    return upper / len(letters) >= 0.6
+
+
+def _separator_ok(sep, remainder):
+    """A separator CHARACTER always joins a marker to
+    its promise; plain whitespace joins only when the
+    remainder is display-case kinetic text."""
+    if any(ch in sep for ch in _SEPARATOR_CHARS):
+        return True
+    return _display_case(remainder)
+
+
+def _marker_in_field(text):
+    """(marker, remainder) when a card field OPENS with
+    a promise marker + separator — 'NEXT TIME: THE
+    BLACK FRIDAY' as a title, 'COMING NEXT' as a whole
+    kicker — else None. A whole-field marker (no
+    remainder) returns (marker, None)."""
+    s = str(text).strip()
+    whole = _marker_form(s)
+    if whole:
+        return whole, None
+    m = _NEXT_INLINE.match(s)
+    if m and _separator_ok(m.group(2), m.group(3)):
+        return normalise(m.group(1)), m.group(3).strip()
+    return None
 
 
 def _prop_strings(node, out):
@@ -424,18 +617,21 @@ def _prop_strings(node, out):
 
 
 def _loose_next_card(shot):
-    """ROUND-3 P4 — a NEXT promise carried OUTSIDE a
-    props.card dict: a statement/card text whose first
-    segment is the standalone kicker NEXT (segments split
-    on newlines and ' / '), or an inline 'NEXT: <title>'
-    line. The pre-fix layer read only props.card, so a
-    closing KineticStatement whose statement text carried
-    the promise (the report's E14_76 swap) passed
-    unjudged. The shape is deliberately narrow — the
-    kicker must stand alone as a segment or carry the
-    colon form — so prose ('Next morning, the chain…',
-    one segment, no separator) never fires. Returns the
-    card dict or None."""
+    """ROUND-3 P4, extended round 4 — a promise carried
+    on a RENDERED TEXT SURFACE outside a props.card
+    dict: statement text, a DocPage caption, any string
+    the shot renders. The scan runs whether or not the
+    shot also carries a card (fourth re-attack, E-B: a
+    decoy card hid the promise actually shown). Forms:
+    a marker inline in any position after a separator
+    ('UP NEXT: …', 'NEXT • …', display-case 'NEXT …'),
+    a marker standing alone as a segment (segments
+    split on newlines and ' / ', any position), or a
+    marker standing alone as a line with the title on
+    the following lines. The shapes stay narrow — a
+    marker must stand alone or carry a separator — so
+    prose ('Next morning, the chain…') never fires.
+    Returns the card dict or None."""
     props = shot.get("props") or {}
     strings = []
     for key, val in props.items():
@@ -445,32 +641,35 @@ def _loose_next_card(shot):
     for text in strings:
         lines = [ln for ln in str(text).split("\n")]
         for i, line in enumerate(lines):
-            m = _NEXT_INLINE.match(line)
-            if m:
+            for m in _NEXT_INLINE.finditer(line):
+                if not _separator_ok(m.group(2),
+                                     m.group(3)):
+                    continue
                 return {"shot_id": shot.get("shot_id"),
                         "template": shot.get("template"),
-                        "kicker": "NEXT",
-                        "title": m.group(1).strip(),
+                        "kicker": normalise(m.group(1)),
+                        "title": m.group(3).strip(),
                         "subline": None, "is_next": True}
             segs = [s.strip() for s in line.split(" / ")
                     if s.strip()]
-            if segs and normalise(segs[0]) == "NEXT" \
-                    and len(segs) > 1:
-                return {"shot_id": shot.get("shot_id"),
-                        "template": shot.get("template"),
-                        "kicker": "NEXT",
-                        "title": segs[1],
-                        "subline": " / ".join(segs[2:])
-                        or None,
-                        "is_next": True}
-            if normalise(line) == "NEXT" \
-                    and i + 1 < len(lines) \
+            for j, seg in enumerate(segs):
+                mk = _marker_form(seg)
+                if mk and j + 1 < len(segs):
+                    return {"shot_id": shot.get("shot_id"),
+                            "template": shot.get("template"),
+                            "kicker": mk,
+                            "title": segs[j + 1],
+                            "subline": " / ".join(segs[j + 2:])
+                            or None,
+                            "is_next": True}
+            mk = _marker_form(line)
+            if mk and i + 1 < len(lines) \
                     and lines[i + 1].strip():
                 rest = [ln.strip() for ln in lines[i + 1:]
                         if ln.strip()]
                 return {"shot_id": shot.get("shot_id"),
                         "template": shot.get("template"),
-                        "kicker": "NEXT",
+                        "kicker": mk,
                         "title": rest[0],
                         "subline": " / ".join(rest[1:])
                         or None,
@@ -482,43 +681,59 @@ def find_cards(shotlist):
     """Every card in the shotlist, on ANY template (gate
     repair E2): [{shot_id, template, kicker, title,
     subline, is_next}] for shots whose props carry a card
-    with any readable text, plus the count of EndCard
-    shots carrying no card text at all. A card is a NEXT
-    card iff its template is "EndCard" or its kicker
-    normalises to "NEXT"."""
+    with any readable text, PLUS every marker-carried
+    promise found on the shot's other rendered text
+    surfaces (round 4, E-B — the surfaces are scanned
+    whether or not a card exists), plus the count of
+    EndCard shots carrying no judged text at all. A card
+    is a NEXT card iff its template is "EndCard" or it
+    carries a promise marker (PROMISE_MARKERS) in any
+    field: as the whole kicker, opening the kicker, or
+    opening the title — in which case the promise is
+    the remainder after the marker (fifth re-attack,
+    W2: 'COMING NEXT' as a kicker marks the card as a
+    next-card regardless of template)."""
     cards, untitled = [], 0
     for shot in shotlist.get("shots", []):
         props = shot.get("props") or {}
         card = props.get("card")
-        if not isinstance(card, dict):
-            loose = _loose_next_card(shot)
-            if loose is not None:
-                cards.append(loose)
-                continue
-            if shot.get("template") == "EndCard":
-                untitled += 1
-            continue
-        texts = {}
-        for name in ("kicker", "title", "subline"):
-            value = card.get(name)
-            if value and str(value).strip():
-                texts[name] = str(value)
-        if not texts:
-            loose = _loose_next_card(shot)
-            if loose is not None:
-                cards.append(loose)
-                continue
-            if shot.get("template") == "EndCard":
-                untitled += 1
-            continue
-        is_next = shot.get("template") == "EndCard" or \
-            normalise(texts.get("kicker") or "") == "NEXT"
-        cards.append({"shot_id": shot.get("shot_id"),
-                      "template": shot.get("template"),
-                      "kicker": texts.get("kicker"),
-                      "title": texts.get("title"),
-                      "subline": texts.get("subline"),
-                      "is_next": is_next})
+        found = False
+        if isinstance(card, dict):
+            texts = {}
+            for name in ("kicker", "title", "subline"):
+                value = card.get(name)
+                if value and str(value).strip():
+                    texts[name] = str(value)
+            if texts:
+                found = True
+                is_next = shot.get("template") == "EndCard"
+                kicker = texts.get("kicker")
+                title = texts.get("title")
+                if kicker:
+                    mk = _marker_in_field(kicker)
+                    if mk:
+                        is_next = True
+                if title:
+                    mk = _marker_in_field(title)
+                    if mk:
+                        is_next = True
+                        if not kicker:
+                            kicker = mk[0]
+                        if mk[1]:
+                            title = mk[1]
+                cards.append({
+                    "shot_id": shot.get("shot_id"),
+                    "template": shot.get("template"),
+                    "kicker": kicker,
+                    "title": title,
+                    "subline": texts.get("subline"),
+                    "is_next": is_next})
+        loose = _loose_next_card(shot)
+        if loose is not None:
+            found = True
+            cards.append(loose)
+        if not found and shot.get("template") == "EndCard":
+            untitled += 1
     return cards, untitled
 
 

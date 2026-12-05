@@ -141,6 +141,63 @@ try:
 except ValueError:
     expect("a video_id claimed twice is refused", True)
 
+# ROUND 4 (E-F): the production-start marking — the
+# writer of `in_production` the EndCard gate's
+# SELF_TEASE prong always assumed existed.
+PROD_CAT = {"published": [
+                {"n": 1, "topic": "Crash of 1929",
+                 "aliases": [], "video_id": "VID01"}],
+            "queue": [
+                {"topic": "The Bank Holiday, 1933",
+                 "card_title": "THE BANK HOLIDAY"},
+                {"topic": "Black Friday, 1869",
+                 "card_title": "THE BLACK FRIDAY"}],
+            "in_production": None}
+marked = cc.start_production(PROD_CAT, "The Bank Holiday, 1933")
+expect("start_production moves the topic out of the "
+       "queue into in_production",
+       marked["in_production"] == {
+           "topic": "The Bank Holiday, 1933",
+           "card_title": "THE BANK HOLIDAY", "aliases": []}
+       and [q["topic"] for q in marked["queue"]]
+       == ["Black Friday, 1869"],
+       str(marked.get("in_production")))
+expect("start_production does not mutate the input",
+       PROD_CAT["in_production"] is None
+       and len(PROD_CAT["queue"]) == 2)
+again = cc.start_production(marked, "The Bank Holiday, 1933")
+expect("start_production is idempotent for the same "
+       "topic (a re-recorded topic stage re-marks)",
+       again == marked)
+try:
+    cc.start_production(marked, "Black Friday, 1869")
+    expect("a second concurrent production is refused",
+           False, "returned")
+except ValueError:
+    expect("a second concurrent production is refused", True)
+try:
+    cc.start_production(PROD_CAT, "Crash of 1929")
+    expect("starting production on a published topic "
+           "is refused", False, "returned")
+except ValueError:
+    expect("starting production on a published topic "
+           "is refused", True)
+try:
+    cc.start_production(PROD_CAT, "The Panic of 1819")
+    expect("starting production on a topic the queue "
+           "does not hold is refused", False, "returned")
+except ValueError:
+    expect("starting production on a topic the queue "
+           "does not hold is refused", True)
+published = cc.append_published(
+    marked, "The Bank Holiday, 1933", "VID15")
+expect("publishing the in-production episode clears "
+       "the marking (the lifecycle closes)",
+       published["in_production"] is None
+       and published["published"][-1]["topic"]
+       == "The Bank Holiday, 1933",
+       str(published.get("in_production")))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

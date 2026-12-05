@@ -844,9 +844,13 @@ out = zf.assess_shot(2400, 1200,
                      1920, 1080, 6)
 a = out["assessments"][0]
 expect("S7: a legal-bounds pan off-screen FAILs "
-       "EYE_TARGET_X (and only that prong)",
+       "EYE_TARGET_X (round 4: the same input now also "
+       "fails the containment prongs — the face starts "
+       "cut by the frame edge and ends wholly off-screen)",
        out["state"] == "FAIL"
-       and a["violations"] == ["EYE_TARGET_X"],
+       and a["violations"] == ["FACE_FULLY_OFF_SCREEN",
+                               "FACE_OUT_OF_FRAME",
+                               "EYE_TARGET_X"],
        f"violations={a['violations']}")
 
 # --- S8: a punctuation-dirty RAW title must not launder
@@ -1139,13 +1143,27 @@ with tempfile.TemporaryDirectory() as td:
     with _StubFaces({"photo-carlisle.jpg": [engraving]}):
         layer = _zoom(sl, man, td, rows)
     rec = _rec(layer, "P9")
-    expect("P9 adapter: a static cropping camera whose "
-           "only face is depiction-excluded is INCOMPLETE "
-           "(in scope — the crop is a framing decision), "
-           "never an OUT_OF_SCOPE PASS",
-           layer["status"] == "INCOMPLETE"
-           and rec["state"] == "INCOMPLETE",
-           f"status={layer['status']} state={rec['state']}")
+    # Round-4 SUPERSESSION (seventh re-attack, Z-F):
+    # the round-3 expectation here was INCOMPLETE — the
+    # floor when the only alternatives were erasure or
+    # nothing. The face is the carrier's dominant judged
+    # face, so the depiction row can no longer exclude
+    # it at all: it is JUDGED, the claim is recorded as
+    # contradicted, and the shot stands on its measured
+    # framing (PASS — the control below proves the same
+    # framing passes unrowed). Never OUT_OF_SCOPE.
+    expect("P9 adapter (round-4 form): a static cropping "
+           "camera whose only face carries a depiction "
+           "row JUDGES the face — the row is a "
+           "contradicted claim on the record, never an "
+           "erasure",
+           layer["status"] == "PASS"
+           and rec["state"] == "PASS"
+           and rec["faces"][0].get("adjudication_claim")
+           == "depiction"
+           and not rec["faces"][0].get("excluded"),
+           f"status={layer['status']} state={rec['state']} "
+           f"faces={rec['faces']}")
     # Control: the same static camera with the face
     # judged as a subject is judged on its framing (S3).
     with _StubFaces({"photo-carlisle.jpg": [engraving]}):
@@ -1201,12 +1219,19 @@ with tempfile.TemporaryDirectory() as td:
            layer["status"] == "INCOMPLETE"
            and rec["state"] == "INCOMPLETE",
            f"status={layer['status']} state={rec['state']}")
-    # The depiction + no_face combination: the shot's
-    # only detector face is depiction-excluded; a BARE
-    # no_face row cannot take the carrier out of scope,
-    # a receipt-shaped one can (depictions are not
-    # photographic faces — the attestation is coherent
-    # only as a receipt).
+    # The depiction + no_face combination.
+    # ROUND-4 SUPERSESSION (seventh re-attack, Z-F):
+    # the round-3 form let the pair take a carrier out
+    # of scope whenever the no_face row was
+    # receipt-shaped — on a photographic portrait that
+    # is exactly the attack: two author-written rows
+    # erase the detector's measured subject. The pair
+    # now judges the face (it is the carrier's dominant
+    # judged face; the claim is recorded as
+    # contradicted). The receipt discipline survives
+    # only where it was coherent: a claimed face that
+    # never engages (below, the tiny print) — there the
+    # pair attests an absence the geometry confirms.
     _jpeg(td, "paper.jpg", 1200, 1800)
     sl = {"shots": [{"shot_id": "P13B", "duration_s": 6,
                      "asset": {"file": "paper.jpg"}}]}
@@ -1219,32 +1244,586 @@ with tempfile.TemporaryDirectory() as td:
     dep = {"shot_id": "P13B", "kind": "depiction",
            "face": [520, 900, 110, 150], "by": "red-team",
            "note": "engraving", "expires": "2999-01-01"}
+    receipt_no_face = {"shot_id": "P13B",
+                       "kind": "no_face",
+                       "by": "red-team",
+                       "note": "viewed the raw backing: "
+                               "the only face is the "
+                               "engraving",
+                       "expires": "2999-01-01"}
     with _StubFaces({"paper.jpg": [printed]}):
-        layer = _zoom(sl, man, td,
-                      [dep, {"shot_id": "P13B",
-                             "kind": "no_face"}])
+        layer = _zoom(sl, man, td, [dep, receipt_no_face])
     rec = _rec(layer, "P13B")
-    expect("P13 adapter: depiction + BARE no_face row "
-           "is INCOMPLETE (the combination takes the "
-           "receipt discipline)",
+    expect("P13/Z-F adapter: depiction + receipt-shaped "
+           "no_face over the carrier's ONLY (dominant) "
+           "face JUDGES the face — the pair cannot attest "
+           "a measured subject away (FAIL on its framing)",
+           rec["state"] == "FAIL"
+           and rec.get("scope_proven") is not True
+           and rec["faces"][0].get("adjudication_claim")
+           == "depiction",
+           f"state={rec['state']} faces={rec['faces']}")
+    tiny = {"x": 520, "y": 900, "w": 40, "h": 40,
+            "landmarks": None}
+    dep_tiny = {"shot_id": "P13B", "kind": "depiction",
+                "face": [520, 900, 40, 40],
+                "by": "red-team", "note": "tiny print",
+                "expires": "2999-01-01"}
+    with _StubFaces({"paper.jpg": [tiny]}):
+        layer = _zoom(sl, man, td,
+                      [dep_tiny, {"shot_id": "P13B",
+                                  "kind": "no_face"}])
+    rec = _rec(layer, "P13B")
+    expect("P13 adapter: a never-engaging claimed face "
+           "+ BARE no_face row is INCOMPLETE (the "
+           "combination takes the receipt discipline)",
            rec["state"] == "INCOMPLETE",
            f"state={rec['state']}")
-    with _StubFaces({"paper.jpg": [printed]}):
+    with _StubFaces({"paper.jpg": [tiny]}):
         layer = _zoom(sl, man, td,
-                      [dep, {"shot_id": "P13B",
-                             "kind": "no_face",
-                             "by": "red-team",
-                             "note": "viewed the raw "
-                                     "backing: the only "
-                                     "face is the "
-                                     "engraving",
-                             "expires": "2999-01-01"}])
+                      [dep_tiny, receipt_no_face])
     rec = _rec(layer, "P13B")
-    expect("P13 adapter: depiction + receipt-shaped "
-           "no_face row stands OUT_OF_SCOPE (attested)",
+    expect("P13 adapter: a never-engaging claimed face "
+           "+ receipt-shaped no_face row stands "
+           "OUT_OF_SCOPE (attested absence the geometry "
+           "confirms)",
            rec["state"] == "OUT_OF_SCOPE"
            and rec.get("scope_proven") is True,
            f"state={rec['state']}")
+
+# ============================================================
+# ROUND 4 (third + fourth + fifth re-attack reports,
+# 2026-12-05). Z8: face containment. Z-A/Z-B/Z-C: the
+# widened reach. N1/N2/N3 + W1/W2 + E-A..E-F: the queue
+# prong over every rendered field and surface, the
+# marker family, name forms, the no-card obligation and
+# the in-production exclusion. Every case is the
+# report's input, run through the real adapter.
+# ============================================================
+
+# --- Z8: containment — the third report's exact input:
+# 1022x1536 portrait, camera 1.0 -> 1.35, focal
+# (0.45, 0.256), face x300 y500 w255.5 h319.3. The end
+# box runs y 455..1265 on a 1080 frame: 185px of the
+# face below the frame's bottom edge.
+Z8_FACE = {"x": 300, "y": 500, "w": 255.5, "h": 319.3,
+           "landmarks": None}
+Z8_CAM = {"scaleFrom": 1.0, "scaleTo": 1.35,
+          "txFrom": 0, "txTo": 0}
+out = zf.assess_shot(1022, 1536, [Z8_FACE],
+                     {"x": 0.45, "y": 0.256}, Z8_CAM,
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z8 assessor: the 185px jaw overflow FAILs "
+       "FACE_OUT_OF_FRAME with the overflow measured",
+       out["state"] == "FAIL"
+       and "FACE_OUT_OF_FRAME" in a["violations"]
+       and abs(a["overflow_end_px"] - 184.8) < 1.0,
+       f"overflow_end={a['overflow_end_px']}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "morgan-raw.jpg", 1022, 1536)
+    sl = {"shots": [{"shot_id": "Z8", "duration_s": 6,
+                     "asset": {"file": "morgan-raw.jpg"}}]}
+    man = {"shots": [{"shot_id": "Z8", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z8_CAM,
+         "focal": {"x": 0.45, "y": 0.256}}]}]}
+    with _StubFaces({"morgan-raw.jpg": [Z8_FACE]}):
+        layer = _zoom(sl, man, td)
+    rec = _rec(layer, "Z8")
+    expect("Z8 adapter: the containment FAIL runs "
+           "through run_zoom_layer with the measured "
+           "overflow in the record",
+           layer["status"] == "FAIL"
+           and rec["state"] == "FAIL"
+           and any(v["rule"] == "FACE_OUT_OF_FRAME"
+                   for v in layer["violations"])
+           and abs(rec["faces"][0]["overflow_end_px"]
+                   - 184.8) < 1.0,
+           f"status={layer['status']}")
+    # Control: the same face and camera with the focal
+    # solved onto the eye (0.3393) — fully contained at
+    # both states — PASSes the whole layer.
+    man["shots"][0]["elements"][0]["focal"] = \
+        {"x": 0.45, "y": 0.3393}
+    with _StubFaces({"morgan-raw.jpg": [Z8_FACE]}):
+        layer = _zoom(sl, man, td)
+    rec = _rec(layer, "Z8")
+    expect("Z8 control: a fully contained framing "
+           "PASSes (no new failure on an inside face)",
+           layer["status"] == "PASS"
+           and rec["state"] == "PASS"
+           and rec["faces"][0]["overflow_end_px"] == 0.0,
+           f"status={layer['status']}")
+
+# --- Z-A: a zoom-out whose recorded face is off-screen
+# at BOTH states is broken framing, not an unengaged
+# face (2400x3600, zoom-out 1.4 -> 1.0, focal low).
+out = zf.assess_shot(
+    2400, 3600,
+    [{"x": 100, "y": 100, "w": 400, "h": 500,
+      "landmarks": None}],
+    {"x": 0.5, "y": 0.9},
+    {"scaleFrom": 1.4, "scaleTo": 1.0,
+     "txFrom": 0, "txTo": 0},
+    1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-A: a face off-screen at both states FAILs "
+       "FACE_FULLY_OFF_SCREEN",
+       out["state"] == "FAIL"
+       and "FACE_FULLY_OFF_SCREEN" in a["violations"]
+       and a["off_screen_start"] and a["off_screen_end"],
+       f"violations={a['violations']}")
+
+# --- Z-B: end fill 0.2499 — a hair under ENGAGE_FRAC —
+# with the eye point off-frame must not pass on the
+# fill technicality (static framing, face top cut).
+out = zf.assess_shot(
+    1200, 1800,
+    [{"x": 400, "y": 480, "w": 300, "h": 168.68,
+      "landmarks": None}],
+    {"x": 0.5, "y": 0.5},
+    {"scaleFrom": 1.0, "scaleTo": 1.0,
+     "txFrom": 0, "txTo": 0},
+    1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-B: end fill 0.2499 with the eyes off-frame "
+       "FAILs FACE_OUT_OF_FRAME + EYE_OUT_OF_FRAME",
+       out["state"] == "FAIL"
+       and abs(a["end_h_frac"] - 0.2499) < 0.001
+       and "FACE_OUT_OF_FRAME" in a["violations"]
+       and "EYE_OUT_OF_FRAME" in a["violations"],
+       f"end_h={a['end_h_frac']:.4f} "
+       f"violations={a['violations']}")
+
+# --- Z-C: a chin-cut static frame at 0.74 fill — the
+# face box is cut by the frame's bottom edge.
+out = zf.assess_shot(
+    1200, 1800,
+    [{"x": 400, "y": 900, "w": 400, "h": 500,
+      "landmarks": None}],
+    {"x": 0.5, "y": 0.62},
+    {"scaleFrom": 1.0, "scaleTo": 1.0,
+     "txFrom": 0, "txTo": 0},
+    1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-C: a chin-cut static frame FAILs "
+       "FACE_OUT_OF_FRAME (fill 0.74, under the cap)",
+       out["state"] == "FAIL"
+       and "FACE_OUT_OF_FRAME" in a["violations"]
+       and abs(a["overflow_end_px"] - 44.0) < 1.0,
+       f"overflow_end={a['overflow_end_px']}")
+
+# --- N1/N2/N3: the queue prong reads every field ----
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "Next: THE BLACK FRIDAY"})], CAT_NOW)
+expect("N1: a subline promising queue[1] FAILs "
+       "NOT_NEXT_IN_QUEUE with the field recorded",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"]
+       and layer["cards"][0]["matched_field"] == "subline"
+       and layer["cards"][0]["matched_queue"]
+       == "Black Friday, 1869",
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "Next: THE BANK HOLIDAY"})], CAT_NOW)
+expect("N1 control: a subline naming the queue HEAD "
+       "is the correct promise (PASS)",
+       layer["status"] == "PASS", f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {"title": "THE BLACK FRIDAY"})],
+    CAT_NOW)
+expect("N2: a non-NEXT PhotoCard naming queue[1] "
+       "FAILs NOT_NEXT_IN_QUEUE",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {"title": "THE BANK HOLIDAY"})],
+    CAT_NOW)
+expect("N2 control: a PhotoCard naming the head PASSes",
+       layer["status"] == "PASS", f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [{"shot_id": "N3", "template": "KineticStatement",
+      "props": {"statement": {
+          "text": "UP NEXT: THE BLACK FRIDAY"}}}], CAT_NOW)
+expect("N3: 'UP NEXT: …' in statement text is found "
+       "and FAILs NOT_NEXT_IN_QUEUE (not NO_CARD)",
+       layer["status"] == "FAIL"
+       and len(layer["cards"]) == 1
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+
+# --- W1/W2: separator family + the marker family -----
+layer, _p = _endcard_layer(
+    [{"shot_id": "W1", "template": "KineticStatement",
+      "props": {"statement": {
+          "text": "NEXT • THE PANIC OF 1907"}}}], CAT_NOW)
+expect("W1: the bullet separator does not hide the "
+       "promise ('NEXT • …' FAILs ALREADY_PUBLISHED)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [{"shot_id": "W1B", "template": "KineticStatement",
+      "props": {"statement": {
+          "text": "NEXT THE PANIC OF 1907"}}}], CAT_NOW)
+expect("W1: plain whitespace after the marker, in "
+       "display case, is a promise (FAILs)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {"kicker": "COMING NEXT",
+                              "title": "THE SILVER PANIC"})],
+    CAT_NOW)
+expect("W2: a 'COMING NEXT' kicker marks the card as "
+       "a next-card and it is judged against the queue",
+       layer["status"] == "FAIL"
+       and layer["cards"][0]["is_next"] is True
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {"kicker": "COMING NEXT",
+                              "title": "THE BANK HOLIDAY"})],
+    CAT_NOW)
+expect("W2 control: 'COMING NEXT' + the head PASSes",
+       layer["status"] == "PASS", f"{layer['cards']}")
+
+# --- E-A: the promise wordings ------------------------
+for label, shot in (
+        ("NEXT TIME title",
+         _card_shot("PhotoCard", {
+             "title": "NEXT TIME: THE BLACK FRIDAY"})),
+        ("Next week statement",
+         {"shot_id": "EA", "template": "KineticStatement",
+          "props": {"statement": {
+              "text": "Next week: THE BLACK FRIDAY"}}}),
+        ("COMING UP statement",
+         {"shot_id": "EA", "template": "KineticStatement",
+          "props": {"statement": {
+              "text": "COMING UP — THE BLACK FRIDAY"}}}),
+        ("IN OUR NEXT FILM segment",
+         {"shot_id": "EA", "template": "KineticStatement",
+          "props": {"statement": {
+              "text": "IN OUR NEXT FILM / "
+                      "THE BLACK FRIDAY"}}})):
+    layer, _p = _endcard_layer([shot], CAT_NOW)
+    expect(f"E-A: the '{label}' wording is judged and "
+           f"FAILs NOT_NEXT_IN_QUEUE",
+           layer["status"] == "FAIL"
+           and any("NOT_NEXT_IN_QUEUE" in c["violations"]
+                   for c in layer["cards"]),
+           f"{layer['cards']}")
+
+# --- E-B: every rendered surface is scanned ----------
+layer, _p = _endcard_layer(
+    [{"shot_id": "EB1", "template": "DocPage",
+      "props": {"caption": "NEXT · THE BLACK FRIDAY"}}],
+    CAT_NOW)
+expect("E-B: a DocPage caption promise is judged "
+       "(FAILs NOT_NEXT_IN_QUEUE)",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [{"shot_id": "EB2", "template": "PhotoCard",
+      "props": {"card": {"title": "THE BANK HOLIDAY"},
+                "statement": {
+                    "text": "UP NEXT: THE BLACK FRIDAY"}}}],
+    CAT_NOW)
+expect("E-B: a decoy card cannot hide the promise on "
+       "the statement surface (layer FAILs)",
+       layer["status"] == "FAIL"
+       and len(layer["cards"]) == 2
+       and any("NOT_NEXT_IN_QUEUE" in c["violations"]
+               for c in layer["cards"]),
+       f"{layer['cards']}")
+
+# --- E-C/E-D: name forms ------------------------------
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {"title": "THE 1929 CRASH"})],
+    CAT_NOW)
+expect("E-C: the year-reordered 'THE 1929 CRASH' "
+       "FAILs ALREADY_PUBLISHED",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "Before the Great Crash, gold ruled."})],
+    CAT_NOW)
+expect("E-C: the recorded alias 'the Great Crash' in "
+       "a subline FAILs ALREADY_PUBLISHED",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "The Panics of 1907"})], CAT_NOW)
+expect("E-D: the pluralised 'The Panics of 1907' "
+       "FAILs ALREADY_PUBLISHED",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("PhotoCard", {
+    "title": "THE BANK HOLIDAY",
+    "subline": "the panics of the era spread"})], CAT_NOW)
+expect("E-C control: ordinary prose about panics "
+       "matches no name form (PASS)",
+       layer["status"] == "PASS", f"{layer['cards']}")
+
+# --- E-E: no closing card in a declared episode ------
+def _endcard_layer_ep(shots, episode):
+    td = _mkdtemp_cleaned()
+    p = Path(td) / "series-catalogue.json"
+    p.write_text(json.dumps(CAT_NOW))
+    return sp.run_endcard_layer(
+        {"episode": episode, "shots": shots}, p)
+
+
+_plain = [{"shot_id": "EE", "template": "KineticStatement",
+           "props": {"statement": {"text": "THE GOLD "
+                                          "RAN OUT"}}}]
+layer = _endcard_layer_ep(_plain, "e15-bank-holiday")
+expect("E-E: a declared episode (string identity) "
+       "with no judged card is INCOMPLETE, not a pass",
+       layer["state"] == "NO_CARD"
+       and layer["status"] == "INCOMPLETE",
+       f"{layer.get('state')} / {layer.get('status')}")
+layer = _endcard_layer_ep(_plain, 15)
+expect("E-E: a declared episode (integer identity) "
+       "with no judged card is INCOMPLETE",
+       layer["status"] == "INCOMPLETE",
+       f"{layer.get('status')}")
+layer, _p = _endcard_layer(_plain, CAT_NOW)
+expect("E-E control: a fixture shotlist (no episode "
+       "identity) keeps NO_CARD as a pass shape",
+       layer["state"] == "NO_CARD"
+       and layer["status"] == "PASS",
+       f"{layer.get('state')} / {layer.get('status')}")
+
+# --- E-F: the queue excludes the in-production -------
+# episode (the catalogue before the writer pops it:
+# in_production set, topic still heading the queue).
+CAT_PROD = copy.deepcopy(CAT_NOW)
+CAT_PROD["in_production"] = {
+    "topic": "The Bank Holiday, 1933",
+    "card_title": "THE BANK HOLIDAY"}
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "THE BANK HOLIDAY"})],
+    CAT_PROD)
+expect("E-F: an episode promising ITSELF while in "
+       "production FAILs SELF_TEASE",
+       layer["status"] == "FAIL"
+       and "SELF_TEASE" in layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [_card_shot("EndCard", {"kicker": "NEXT",
+                            "title": "THE BLACK FRIDAY"})],
+    CAT_PROD)
+expect("E-F: the same episode promising the NEXT "
+       "queue entry after itself PASSes (expected title "
+       "is the entry after the in-production head)",
+       layer["status"] == "PASS"
+       and layer["cards"][0]["expected_title"]
+       == "THE BLACK FRIDAY",
+       f"{layer['cards']}")
+
+# ============================================================
+# ROUND 5 (seventh re-attack, 2026-12-05). Z-D: the
+# judged/engaged early return. Z-E: both eyes judged.
+# Z-F: the attestation pair over the subject (adapter
+# form — the P13/Z-F case above carries the fixture
+# form). E-G/E-H/E-I: the kicker-less PhotoCard, NEXT
+# EPISODE, the double-tease subline — through the real
+# adapter.
+# ============================================================
+
+# --- Z-D: a zoom-out whose face is judged at the start
+# (0.348) and a hair under engagement at the end
+# (0.2489), aimed at the feet (dy +7.420): every prong
+# runs on a judged face.
+ZD_FACE = {"x": 1100, "y": 100, "w": 140, "h": 168,
+           "landmarks": None}
+ZD_CAM = {"scaleFrom": 1.4, "scaleTo": 1.0,
+          "txFrom": 0, "txTo": -10}
+out = zf.assess_shot(1200, 1800, [ZD_FACE],
+                     {"x": 0.5, "y": 0.95}, ZD_CAM,
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-D assessor: a judged-but-unengaged zoom-out "
+       "face is judged by EYE_TARGET (dy +7.420)",
+       out["state"] == "FAIL" and a["judged"]
+       and not a["engaged"]
+       and abs(a["dy"] - 7.420) < 0.01
+       and "EYE_TARGET" in a["violations"],
+       f"dy={a['dy']} violations={a['violations']}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "feet.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "ZD", "duration_s": 6,
+                     "asset": {"file": "feet.jpg"}}]}
+    man = {"shots": [{"shot_id": "ZD", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": ZD_CAM,
+         "focal": {"x": 0.5, "y": 0.95}}]}]}
+    with _StubFaces({"feet.jpg": [ZD_FACE]}):
+        layer = _zoom(sl, man, td)
+    expect("Z-D adapter: the feet-aimed zoom-out FAILs "
+           "through run_zoom_layer (EYE_TARGET named)",
+           layer["status"] == "FAIL"
+           and any(v["rule"] == "EYE_TARGET"
+                   for v in layer["violations"]),
+           f"status={layer['status']}")
+
+# --- Z-E: the seventh report's horizontal fixture
+# (2400x1200, face {203.22, 426.4, 300, 320}, camera
+# 1.0 -> 1.5, txTo -10 — half the face past the left
+# edge under the old 0.5-visible rule) FAILs; and the
+# straddle construction proves the eye rule itself:
+# the end box crosses the left edge with its CENTRE
+# inside (+64.1) while the left band eye is out
+# (-16.9) — the old centre-point eye rule passed it.
+out = zf.assess_shot(2400, 1200,
+                     [{"x": 203.22, "y": 426.4, "w": 300,
+                       "h": 320, "landmarks": None}],
+                     {"x": 0.5, "y": 0.5},
+                     {"scaleFrom": 1.0, "scaleTo": 1.5,
+                      "txFrom": 0, "txTo": -10},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-E assessor: the half-out face FAILs "
+       "containment (no 50%-visible pass)",
+       out["state"] == "FAIL"
+       and any(v in a["violations"] for v in
+               ("FACE_OUT_OF_FRAME",
+                "FACE_FULLY_OFF_SCREEN")),
+       f"violations={a['violations']}")
+out = zf.assess_shot(2400, 1200,
+                     [{"x": 500, "y": 400, "w": 300,
+                       "h": 320, "landmarks": None}],
+                     {"x": 0.5, "y": 0.5},
+                     {"scaleFrom": 1.0, "scaleTo": 1.5,
+                      "txFrom": 0, "txTo": -8},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("Z-E assessor: centre inside, left eye out — "
+       "EYE_OUT_OF_FRAME fires on the eye band",
+       out["state"] == "FAIL"
+       and "EYE_OUT_OF_FRAME" in a["violations"]
+       and abs(a["overflow_end_px"] - 138.4) < 1.0,
+       f"overflow_end={a['overflow_end_px']} "
+       f"violations={a['violations']}")
+
+# --- Z-F adapter form: the pair over a WELL-FRAMED
+# subject — the verdict is a judged PASS (the face is
+# measured, the claim recorded), never an attested
+# OUT_OF_SCOPE.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "portrait.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "ZF", "duration_s": 6,
+                     "asset": {"file": "portrait.jpg"}}]}
+    man = {"shots": [{"shot_id": "ZF", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    subject = {"x": 100, "y": 600, "w": 200, "h": 180,
+               "landmarks": None}
+    rows = [{"shot_id": "ZF", "kind": "depiction",
+             "face": [100, 600, 200, 180], "by": "red-team",
+             "note": "a portrait within the scene",
+             "expires": "2999-01-01"},
+            {"shot_id": "ZF", "kind": "no_face",
+             "by": "red-team",
+             "note": "viewed the raw backing",
+             "expires": "2999-01-01"}]
+    with _StubFaces({"portrait.jpg": [subject]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "ZF")
+    expect("Z-F adapter: depiction + no_face over the "
+           "subject leaves the face JUDGED (PASS on its "
+           "measured framing, claim recorded, engaged "
+           "counted) — never OUT_OF_SCOPE by attestation",
+           layer["status"] == "PASS"
+           and rec["state"] == "PASS"
+           and layer["shots_engaged"] == 1
+           and rec["faces"][0].get("adjudication_claim")
+           == "depiction"
+           and rec.get("scope_proven") is not True,
+           f"status={layer['status']} rec={rec}")
+
+# --- E-G/E-H/E-I through the adapter -----------------
+layer, _p = _endcard_layer(
+    [_card_shot("PhotoCard", {
+        "title": "NEXT: THE PANIC OF 1837",
+        "subline": "The next episode"})], CAT_NOW)
+expect("E-G adapter: a kicker-less PhotoCard whose "
+       "TITLE carries the promise is a next-card and "
+       "FAILs NOT_NEXT_IN_QUEUE (PhotoCard renders no "
+       "kicker — detection keys on rendered fields)",
+       layer["status"] == "FAIL"
+       and layer["cards"][0]["is_next"] is True
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [{"shot_id": "EH", "template": "KineticStatement",
+      "props": {"statement": {
+          "text": "NEXT EPISODE: THE PANIC OF 1907"}}}],
+    CAT_NOW)
+expect("E-H adapter: 'NEXT EPISODE: …' is a marker "
+       "(FAILs ALREADY_PUBLISHED)",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer(
+    [{"shot_id": "EH2", "template": "KineticStatement",
+      "props": {"statement": {
+          "text": "NEXT EPISODE: THE PANIC OF 1837"}}}],
+    CAT_NOW)
+expect("E-H adapter: 'NEXT EPISODE: <queue[2]>' FAILs "
+       "NOT_NEXT_IN_QUEUE (the marker parse, not only "
+       "the name scan)",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "After The 1929 Crash, next comes "
+               "The Panic of 1837!"})], CAT_NOW)
+expect("E-I adapter: the double-tease subline FAILs "
+       "on BOTH names (reordered published + queue[2])",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED" in
+       layer["cards"][0]["violations"]
+       and "NOT_NEXT_IN_QUEUE" in
+       layer["cards"][0]["violations"],
+       f"{layer['cards']}")
+layer, _p = _endcard_layer([_card_shot("EndCard", {
+    "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+    "subline": "The crash investigators of 1929 filed "
+               "their report"})], CAT_NOW)
+expect("E-I control adapter: a year and a crash in "
+       "unrelated prose positions match no name form "
+       "(PASS)",
+       layer["status"] == "PASS", f"{layer['cards']}")
 
 print()
 if FAILURES:

@@ -1226,6 +1226,175 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertNotIn("update_video_status", calls)
 
 
+class CatalogueBlockingTests(unittest.TestCase):
+    """Round 4, W3 (settles V2): the catalogue-vs-channel
+    comparison is a BLOCKING step in the publication
+    route, sequenced append -> compare -> visibility.
+    The fifth re-attack's simulation — one extra
+    publication on the channel that the catalogue does
+    not claim — was detected by catalogue_check yet
+    publication completed, because the step ran after
+    the visibility change as a warning. Now a non-ok
+    verdict refuses BEFORE update_video_status runs,
+    and the verdict is bound into the visibility
+    record. The control (the channel exactly as the
+    catalogue expects) publishes clean."""
+
+    CATALOGUE = {
+        "published": [{"n": 1, "topic": "Crash of 1929",
+                       "aliases": [], "video_id": "OLD1"}],
+        "queue": [{"topic": "Some Topic",
+                   "card_title": "THE SOME TOPIC"}],
+        "in_production": None}
+
+    def run_visibility(self, uploaded_ids):
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            return self.run_visibility_on(catalogue,
+                                          uploaded_ids)
+
+    def run_visibility_on(self, catalogue, uploaded_ids):
+        import contextlib
+        import io
+        import types
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                return result
+            return _fn
+
+        error = None
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 10)
+            up_rec = Path(tmp) / "upload-record.json"
+            up_rec.write_text(json.dumps({
+                "kind": "youtube_upload_record",
+                "video_id": "VID",
+                "video_sha256": "a" * 64,
+                "checked_sha256": "a" * 64}))
+            args = types.SimpleNamespace(
+                video_id="VID", video=str(video),
+                state="state.json",
+                upload_record=str(up_rec),
+                captions=None, alignment=None,
+                publish=True, publish_at=None,
+                thumbnail=None,
+                catalogue=str(catalogue),
+                catalogue_topic="Some Topic",
+                client="client.json", token="token.json")
+            real_step = up._catalogue_step
+
+            def step(a, t):
+                calls.append("catalogue_step")
+                return real_step(a, t)
+
+            with mock.patch.object(up, "load_client",
+                                   return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(
+                        up, "_final_package_doc",
+                        return_value={}), \
+                    mock.patch.object(
+                        up, "verify_state_record",
+                        side_effect=recorder(
+                            "verify_state_record",
+                            {"repair_requests": 0,
+                             "video_sha256": "a" * 64,
+                             "checked_sha256": "a" * 64,
+                             "qc_status": "ok",
+                             "final_package_sha256": "b" * 64})), \
+                    mock.patch.object(
+                        up, "verify_channel",
+                        side_effect=recorder("verify_channel")), \
+                    mock.patch.object(
+                        up, "_channel_upload_ids",
+                        return_value=list(uploaded_ids)), \
+                    mock.patch.object(
+                        up, "_catalogue_step",
+                        side_effect=step), \
+                    mock.patch.object(
+                        up, "update_video_status",
+                        side_effect=recorder(
+                            "update_video_status",
+                            {"id": "VID", "status": {
+                                "privacyStatus": "public",
+                                "selfDeclaredMadeForKids":
+                                    False}})):
+                with contextlib.redirect_stdout(out):
+                    try:
+                        up.cmd_set_visibility(args)
+                    except up.UploadError as exc:
+                        error = exc
+            doc = json.loads(catalogue.read_text())
+        return calls, error, out.getvalue(), doc
+
+    def test_unclaimed_upload_blocks_before_visibility(self):
+        # The attacker's simulation: one extra
+        # publication on the channel.
+        calls, error, _out, _doc = self.run_visibility(
+            ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
+        self.assertIsNotNone(error)
+        self.assertIn("SIMULATED_NEW_PUBLICATION",
+                      str(error))
+        self.assertIn("catalogue_step", calls)
+        self.assertNotIn("update_video_status", calls)
+        self.assertLess(calls.index("catalogue_step"),
+                        len(calls))
+
+    def test_append_precedes_compare_and_visibility(self):
+        calls, error, out, doc = self.run_visibility(
+            ["OLD1", "VID"])
+        self.assertIsNone(error)
+        self.assertLess(calls.index("catalogue_step"),
+                        calls.index("update_video_status"))
+        # The append happened (the episode is claimed
+        # before the comparison judged it) and left the
+        # queue.
+        self.assertEqual(doc["published"][-1]["topic"],
+                         "Some Topic")
+        self.assertEqual(doc["published"][-1]["video_id"],
+                         "VID")
+        self.assertEqual(doc["queue"], [])
+        # The verdict is bound into the record.
+        record_line = [line for line in out.splitlines()
+                       if line.startswith("VISIBILITY_RECORD ")]
+        self.assertEqual(len(record_line), 1)
+        record = json.loads(record_line[0][len(
+            "VISIBILITY_RECORD "):])
+        self.assertTrue(
+            record["catalogue_verification"]["ok"])
+        self.assertEqual(
+            record["catalogue_verification"]["comparison"]
+            ["unclaimed_uploads"], [])
+
+    def test_rerun_after_block_is_not_wedged(self):
+        # A blocked publication appended the episode;
+        # once the channel disagreement is resolved the
+        # re-run must not refuse on its own append.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            calls1, error1, _o1, _d1 = self.run_visibility_on(
+                catalogue,
+                ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
+            self.assertIsNotNone(error1)
+            self.assertNotIn("update_video_status", calls1)
+            calls2, error2, _o2, doc2 = \
+                self.run_visibility_on(catalogue,
+                                       ["OLD1", "VID"])
+            self.assertIsNone(error2)
+            self.assertIn("update_video_status", calls2)
+            self.assertEqual(
+                [e["topic"] for e in doc2["published"]],
+                ["Crash of 1929", "Some Topic"])
+
+
 class UploadBindingTests(unittest.TestCase):
     """Migration step 5 (audit-6 attack #1): the upload-hash
     binding, end to end against REAL sealed records (the

@@ -1714,15 +1714,28 @@ def _catalogue_step(args, token):
     --catalogue-topic; inert otherwise, so every existing
     caller and test is untouched.
 
-    The step appends the just-published episode to the
+    The step appends the episode being published to the
     catalogue's `published` list (bound to its video_id),
     writes the catalogue back, then compares the
     catalogue against the channel's ACTUAL uploads (the
     uploads-playlist read-back) and returns the verdict
-    for the visibility record. A mismatch is FLAGGED in
-    the record, never hidden and never fatal — the video
-    is already public/scheduled when this runs, so the
-    honest act is to record the discrepancy loudly.
+    for the visibility record.
+
+    ROUND 4 (fifth re-attack, W3 — settles V2): this
+    step used to run AFTER the videos.update, as a
+    warning that could not stop anything: the comparison
+    detected a catalogue/channel disagreement (an
+    unclaimed upload — a publication the catalogue does
+    not know) and publication completed anyway. It now
+    runs BEFORE the visibility change is committed
+    (cmd_set_visibility refuses on a non-ok verdict),
+    in the sequence append -> compare -> visibility:
+    the append comes first because the episode's own
+    upload must be claimed by the catalogue before the
+    comparison judges it. The append is idempotent for
+    the same (topic, video_id) pair, so a blocked
+    publication can be re-run once the disagreement is
+    resolved — it does not wedge on its own append.
     Since the round-3 backfill every published entry
     carries its channel-verified video_id; an entry
     without one is reported entries_without_id and —
@@ -1741,17 +1754,30 @@ def _catalogue_step(args, token):
     except (OSError, ValueError) as exc:
         verdict["error"] = f"catalogue unreadable: {exc}"
         return verdict
-    try:
-        catalogue = cc.append_published(
-            catalogue, args.catalogue_topic, args.video_id)
-        catalogue_path.write_text(
-            json.dumps(catalogue, indent=1,
-                       ensure_ascii=False) + "\n",
-            encoding="utf-8")
+    already = next(
+        (e for e in catalogue.get("published") or []
+         if e.get("topic") == args.catalogue_topic), None)
+    if already is not None \
+            and already.get("video_id") == args.video_id:
         verdict["appended"] = True
-    except ValueError as exc:
-        verdict["appended"] = False
-        verdict["append_error"] = str(exc)
+        verdict["append_note"] = (
+            "the episode is already appended with this "
+            "video_id (a re-run after a blocked or "
+            "completed publication — the append is "
+            "idempotent, round 4 W3)")
+    else:
+        try:
+            catalogue = cc.append_published(
+                catalogue, args.catalogue_topic,
+                args.video_id)
+            catalogue_path.write_text(
+                json.dumps(catalogue, indent=1,
+                           ensure_ascii=False) + "\n",
+                encoding="utf-8")
+            verdict["appended"] = True
+        except ValueError as exc:
+            verdict["appended"] = False
+            verdict["append_error"] = str(exc)
     uploaded_ids = _channel_upload_ids(token, http_request)
     verdict["comparison"] = cc.compare_catalogue(
         catalogue, uploaded_ids)
@@ -1777,6 +1803,12 @@ def cmd_set_visibility(args):
     caption read-back and BEFORE that update call — on the
     still-private, still-unscheduled draft; thumbnails.set after
     publishAt is set is refused by YouTube (HTTP 403, E13).
+    With --catalogue (round 4, W3), the catalogue step —
+    append, then the catalogue-vs-channel comparison — runs
+    after the channel verification and BEFORE the update
+    call, and a non-ok verdict refuses: the visibility
+    change is never committed over a catalogue that
+    disagrees with the channel.
 
     With --ruling (v2.12 item 6 remainder — the E11/E12
     pattern), the approval is a Gate-5 ruling record in
@@ -1921,6 +1953,27 @@ def cmd_set_visibility(args):
               f"cues serving match the checked bytes).")
     print(f"voice repair generations on record: "
           f"{report['repair_requests']} (visibility, item J)")
+    catalogue_verdict = None
+    if getattr(args, "catalogue", None):
+        # Round 4, W3: the catalogue step runs BEFORE the
+        # visibility change — append, compare, and only
+        # then visibility. A catalogue that disagrees
+        # with the channel (an unclaimed upload, a
+        # claimed publication the channel does not hold)
+        # BLOCKS the publication here, while it can
+        # still be stopped; the verdict rides into the
+        # visibility record below.
+        catalogue_verdict = _catalogue_step(args, token)
+        if not catalogue_verdict.get("ok"):
+            raise UploadError(
+                "refusing: the series catalogue does not "
+                "verify against the channel — publication "
+                "is blocked before any visibility change "
+                f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
+        print(f"catalogue verified: "
+              f"{catalogue_verdict['topic']!r} appended as "
+              f"published ({args.video_id}) and the "
+              f"catalogue matches the channel's uploads")
     thumbnail_sha256 = None
     if getattr(args, "thumbnail", None):
         # Programme item (b): the custom thumbnail is set
@@ -1961,21 +2014,11 @@ def cmd_set_visibility(args):
         "thumbnail_sha256": thumbnail_sha256,
         "status": status_sent,
     }
-    if getattr(args, "catalogue", None):
-        # Root-fix batch 2, item 4: maintain + verify the
-        # series catalogue as part of this recorded step.
-        cat = _catalogue_step(args, token)
-        record["catalogue_verification"] = cat
-        if cat.get("ok"):
-            print(f"catalogue verified: {cat['topic']!r} "
-                  f"appended as published ({args.video_id}) "
-                  f"and the catalogue matches the channel's "
-                  f"uploads")
-        else:
-            print(f"CATALOGUE WARNING: the catalogue step "
-                  f"did not verify clean — see "
-                  f"catalogue_verification in the visibility "
-                  f"record: {json.dumps(cat, ensure_ascii=False)}")
+    if catalogue_verdict is not None:
+        # Round 4, W3: the verdict was computed BEFORE
+        # the visibility change (above) and blocked it on
+        # disagreement; here it is bound into the record.
+        record["catalogue_verification"] = catalogue_verdict
     print("VISIBILITY_RECORD " + json.dumps(record, ensure_ascii=False))
     return 0
 

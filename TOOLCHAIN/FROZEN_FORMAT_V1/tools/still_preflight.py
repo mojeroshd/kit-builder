@@ -933,12 +933,22 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
     end centre vs the eye band (and the face still
     substantially inside the frame horizontally),
     prong (b) the natural-framing band (no face fill at
-    either state, no hidden body, no face-crop asset).
+    either state, no hidden body, no face-crop asset,
+    and — prong (b4), third/fourth re-attacks — the face
+    contained in the frame at both states: no part cut
+    by a frame edge, never wholly off-screen, the eye
+    point never off-frame, judged past the fill
+    threshold for photo carriers).
     EVERY recorded subject face is judged (detector faces
     plus manual_face adjudication rows — a manual row may
     add scrutiny, never displace it); detector faces an
     adjudication row marks depiction / false_face are
-    recorded, never judged (supplement S6). Scope:
+    recorded, never judged (supplement S6) — UNLESS the
+    marked face is the carrier's dominant judged face
+    (round 4, seventh re-attack Z-F: an attestation may
+    never erase the measured subject; such a face is
+    judged and the row is recorded on its record as a
+    contradicted claim). Scope:
     full-bleed photo/map carriers whose cover chain crops
     (moving cameras; a STATIC camera whose single framing
     crops is judged on that framing when a face engages —
@@ -991,6 +1001,10 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                        "asset_face_max_share":
                            zf.ASSET_FACE_MAX_SHARE,
                        "engage_frac": zf.ENGAGE_FRAC,
+                       "face_containment_tol_px":
+                           zf.CONTAINMENT_TOL_PX,
+                       "face_containment_min_frac":
+                           zf.CONTAINMENT_MIN_FRAC,
                        "end_state": "last rendered frame"},
              "shots": [], "shots_engaged": 0,
              "violations": [], "status": "PASS"}
@@ -1013,13 +1027,34 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         violations into the layer. Returns the assessor
         output for the judged faces."""
         sid = rec["shot_id"]
+        # Round 4 (seventh re-attack, Z-F): an
+        # attestation may never erase the shot's
+        # measured SUBJECT. A depiction / false_face row
+        # excludes its face only when that face is not
+        # the dominant judged face of the carrier — the
+        # framing's subject (the only detector face, or
+        # the largest at the end state) is judged
+        # whatever the rows claim, and the claim is
+        # recorded on its record as contradicted. A
+        # secondary face beside a judged subject (the
+        # S6X printed face) and a face that never
+        # engages keep the exclusion path.
+        provisionals = [zf.assess_face(
+            iw, ih, f, focal, camera, width, height,
+            duration_s, chain=chain)
+            for f in detector_faces]
+        dominant_end = max(
+            (p["end_h_frac"] for p in provisionals
+             if p["judged"]), default=None)
         judged = []
-        for f in detector_faces:
+        for f, prov in zip(detector_faces, provisionals):
             kind = _adjudicated_kind(adjudication_rows,
                                      sid, f)
-            if kind is None:
-                judged.append(dict(f))
-            else:
+            if kind is not None and not (
+                    prov["judged"]
+                    and dominant_end is not None
+                    and prov["end_h_frac"]
+                    >= dominant_end - 1e-9):
                 rec["faces"].append({
                     "box": [f["x"], f["y"], f["w"],
                             f["h"]],
@@ -1028,7 +1063,15 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                     "dy": None, "end_h_frac": None,
                     "start_h_frac": None,
                     "asset_share": None, "start_shows": [],
+                    "overflow_start_px": None,
+                    "overflow_end_px": None,
                     "violations": []})
+            elif kind is not None:
+                claimed = dict(f)
+                claimed["_adjudication_claim"] = kind
+                judged.append(claimed)
+            else:
+                judged.append(dict(f))
         faces = judged + manual_by_shot.get(sid, [])
         out = zf.assess_shot(iw, ih, faces, focal, camera,
                              width, height, duration_s,
@@ -1046,7 +1089,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         out["detector_judged"] = bool(judged)
         for a_ in out["assessments"]:
             f_ = a_["face"]
-            rec["faces"].append({
+            face_rec = {
                 "box": [f_["x"], f_["y"], f_["w"],
                         f_["h"]],
                 "source": a_["source"],
@@ -1055,13 +1098,26 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 "start_h_frac": a_["start_h_frac"],
                 "asset_share": a_["asset_share"],
                 "start_shows": a_["start_shows"],
-                "violations": a_["violations"]})
+                "overflow_start_px": a_["overflow_start_px"],
+                "overflow_end_px": a_["overflow_end_px"],
+                "violations": a_["violations"]}
+            if f_.get("_adjudication_claim"):
+                # Z-F: the row claimed this measured
+                # face away; the claim is on the record,
+                # the face was judged anyway.
+                face_rec["adjudication_claim"] = \
+                    f_["_adjudication_claim"]
+            rec["faces"].append(face_rec)
             for rule in a_["violations"]:
                 layer["violations"].append(
                     {"shot_id": sid, "rule": rule,
                      "dy": a_["dy"],
                      "end_h_frac": a_["end_h_frac"],
-                     "asset_share": a_["asset_share"]})
+                     "asset_share": a_["asset_share"],
+                     "overflow_start_px":
+                         a_["overflow_start_px"],
+                     "overflow_end_px":
+                         a_["overflow_end_px"]})
         return out
 
     manual_by_shot = {}
@@ -1356,12 +1412,17 @@ def run_endcard_layer(shotlist, catalogue_path):
     shotlist — any template (gate repair E2) — is judged
     against docs/series-catalogue.json, a record the
     episode did not write. NEXT cards (EndCard template or
-    a NEXT kicker) are judged in full: (a) no field —
-    kicker, title or subline (gate repair E1) — may name
-    an already-published episode; (b) the title must equal
-    the production queue head's card_title; (c) no field
-    may name the in-production episode's own topic
-    (SELF_TEASE). Other cards take prong (a) only. The
+    a promise-marker carrier) are judged in full: (a) no
+    field — kicker, title or subline (gate repair E1) —
+    may name an already-published episode; (b) the title
+    must equal the production queue head's card_title
+    (the queue excluding the in-production episode);
+    (b2) no field of any card may name a queued episode
+    beyond the head; (c) no field may name the
+    in-production episode's own topic (SELF_TEASE). The
+    scan reads every rendered text surface — card
+    fields, statement text, captions — whether or not
+    the shot carries a card. The
     catalogue's SHA-256 is bound into the layer
     (catalogue_sha256) so the seal can verify the record
     read the canonical catalogue (gate repair E3). A card
@@ -1369,7 +1430,15 @@ def run_endcard_layer(shotlist, catalogue_path):
     closed); an episode with no card records NO_CARD —
     except that a shotlist declaring its episode identity
     FAILs on an untitled EndCard shot (root-fix batch 2,
-    item 5)."""
+    item 5), and — round 4, fourth re-attack E-E — a
+    shotlist declaring its episode identity with NO
+    judged card at all is INCOMPLETE: no other machinery
+    requires the closing card (validate_shotlist permits
+    at most one EndCard, last, but never requires one),
+    so this layer owns the obligation for declared
+    episodes. The declared identity may be a string
+    ('e15-bank-holiday') or an integer episode number —
+    both declare a real episode."""
     cards, untitled = ec.find_cards(shotlist)
     layer = {"tool": "endcard_check", "state": None,
              "status": "PASS", "cards": [],
@@ -1387,8 +1456,11 @@ def run_endcard_layer(shotlist, catalogue_path):
     # an unjudged promise, and NO_CARD would let it sail
     # through the one gate that exists to judge it. Lab and
     # fixture shotlists (no episode field) keep NO_CARD.
-    if untitled and isinstance(shotlist.get("episode"), str) \
-            and shotlist["episode"].strip():
+    _ep = shotlist.get("episode")
+    _declared = (isinstance(_ep, str) and bool(_ep.strip())) \
+        or (isinstance(_ep, int)
+            and not isinstance(_ep, bool) and _ep > 0)
+    if untitled and _declared:
         layer["state"] = "FAIL"
         layer["status"] = "FAIL"
         layer["reason"] = (
@@ -1400,6 +1472,19 @@ def run_endcard_layer(shotlist, catalogue_path):
         return layer
     if not cards:
         layer["state"] = "NO_CARD"
+        if _declared:
+            # Round 4, E-E: a declared episode with no
+            # judged card has no closing promise for this
+            # gate to certify — INCOMPLETE, never a pass.
+            layer["status"] = "INCOMPLETE"
+            layer["reason"] = (
+                f"shotlist declaring episode {_ep!r} "
+                f"carries no judged closing card — the "
+                f"series format's EndCard promise is this "
+                f"layer's obligation (no other machinery "
+                f"requires the card), and an episode "
+                f"without one cannot be certified "
+                f"(fourth re-attack, E-E)")
         return layer
     try:
         catalogue = ec.load_catalogue(catalogue_path)
@@ -1421,6 +1506,7 @@ def run_endcard_layer(shotlist, catalogue_path):
              "violations": out["violations"],
              "matched_published": out["matched_published"],
              "matched_field": out["matched_field"],
+             "matched_queue": out.get("matched_queue"),
              "expected_title": out["expected_title"],
              "reason": out["reason"]})
     states = [c["state"] for c in layer["cards"]]

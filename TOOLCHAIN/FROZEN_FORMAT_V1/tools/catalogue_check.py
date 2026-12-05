@@ -40,6 +40,14 @@ THE FIX, in two parts:
      manual edit: the new entry {n, topic, aliases,
      video_id} is appended to `published` and the topic
      leaves the queue if it is still there.
+  3. start_production(catalogue, topic) — the
+     production-start marking (round 4, E-F): the topic
+     leaves the queue into `in_production`, written by
+     the episode-state recorder at the topic stage;
+     append_published clears the marking again when
+     that episode publishes, so the lifecycle is
+     queue -> in_production -> published with exactly
+     one writer per transition.
 
 The live read-back (the channel's uploads list) is fetched
 by the publication step's existing YouTube route and handed
@@ -138,6 +146,52 @@ def compare_catalogue(catalogue, uploaded_ids):
             "duplicate_video_ids": duplicates}
 
 
+def start_production(catalogue, topic):
+    """The production-start marking (round 4, fourth
+    re-attack E-F): return a NEW catalogue dict with
+    `topic` moved OUT of the queue into `in_production`.
+    Until this function existed, NOTHING wrote
+    `in_production` — the EndCard gate's SELF_TEASE prong
+    judged a field no tool ever set, so an episode could
+    promise ITSELF (its topic still heading the queue)
+    and pass. The episode-state recorder calls this when
+    a topic stage is recorded (episode_state.
+    record_stage, era-gated), so the marking is a
+    consequence of the stage seal, not a hand edit.
+    Idempotent for the same topic (a re-recorded topic
+    stage re-marks what is already marked); refuses a
+    second concurrent production, an already-published
+    topic, and a topic the queue does not hold — each is
+    a data defect, not an update."""
+    doc = copy.deepcopy(catalogue)
+    current = doc.get("in_production")
+    if current is not None:
+        if isinstance(current, dict) \
+                and current.get("topic") == topic:
+            return doc
+        raise ValueError(
+            f"another episode is already in production: "
+            f"{current!r}")
+    for entry in doc.get("published") or []:
+        if entry.get("topic") == topic:
+            raise ValueError(
+                f"topic {topic!r} is already in the "
+                f"catalogue's published list")
+    queue = doc.get("queue") or []
+    for i, entry in enumerate(queue):
+        if entry.get("topic") == topic:
+            doc["queue"] = queue[:i] + queue[i + 1:]
+            doc["in_production"] = {
+                "topic": entry["topic"],
+                "card_title": entry.get("card_title"),
+                "aliases": list(entry.get("aliases") or [])}
+            return doc
+    raise ValueError(
+        f"topic {topic!r} is not in the catalogue's "
+        f"queue — production cannot start on a topic "
+        f"the queue does not hold")
+
+
 def append_published(catalogue, topic, video_id, aliases=()):
     """The publication append: return a NEW catalogue dict
     with `topic` appended to published (carrying its
@@ -163,4 +217,11 @@ def append_published(catalogue, topic, video_id, aliases=()):
                       "video_id": video_id})
     doc["queue"] = [q for q in doc.get("queue") or []
                     if q.get("topic") != topic]
+    # Round 4, E-F lifecycle: publishing the in-production
+    # episode clears its marking — the next episode's
+    # start_production must find the slot empty.
+    current = doc.get("in_production")
+    if isinstance(current, dict) \
+            and current.get("topic") == topic:
+        doc["in_production"] = None
     return doc

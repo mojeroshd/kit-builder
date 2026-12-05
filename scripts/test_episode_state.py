@@ -4522,6 +4522,178 @@ class RootFixEraBindings(unittest.TestCase):
         self.assertEqual(len(blocked), 1)
         self.assertEqual(blocked[0][0], 'rootfix_binding')
 
+    def test_layer_verdict_contradicting_its_section_fails(self):
+        # Round 4, V1: the forged-PASS shape — layers
+        # claim PASS while the record's own endcard
+        # section reports FAIL (self-hash recomputed;
+        # the seal reads the record's content, and the
+        # content contradicts itself).
+        pf = self._full()
+        pf['endcard'] = {'catalogue_sha256': self.cat_hash,
+                         'status': 'FAIL',
+                         'cards': [{'state': 'FAIL'}]}
+        blocked, fails = self._era(
+            self._entry('2026-12-06'), pf, dict(self.hashes))
+        self.assertEqual(blocked, [])
+        self.assertTrue(any('endcard' in f and 'section' in f
+                            for f in fails), str(fails))
+
+    def test_section_status_contradicting_its_cards_fails(self):
+        # The other direction: the section claims PASS
+        # over cards that derive FAIL.
+        pf = self._full()
+        pf['endcard'] = {'catalogue_sha256': self.cat_hash,
+                         'status': 'PASS',
+                         'cards': [{'state': 'PASS'},
+                                   {'state': 'FAIL'}]}
+        _blocked, fails = self._era(
+            self._entry('2026-12-06'), pf, dict(self.hashes))
+        self.assertTrue(any('derive' in f for f in fails),
+                        str(fails))
+
+    def test_consistent_sections_stay_clean(self):
+        pf = self._full()
+        pf['endcard'] = {'catalogue_sha256': self.cat_hash,
+                         'status': 'PASS',
+                         'cards': [{'state': 'PASS'}]}
+        pf['zoom_framing'] = {'status': 'PASS',
+                              'shots': [{'state': 'PASS'},
+                                        {'state':
+                                         'OUT_OF_SCOPE'}]}
+        blocked, fails = self._era(
+            self._entry('2026-12-06'), pf, dict(self.hashes))
+        self.assertEqual((blocked, fails), ([], []))
+
+
+class OverrideCannotExcuseRootfixBindings(unittest.TestCase):
+    """Round 4, V1 (second half): one unsigned
+    overrides.json row naming every excuse key cleared
+    all five rootfix_binding refusals of a stripped
+    post-cutoff record — the keys were excusable, so the
+    mandatory bindings were optional in disguise. The
+    keys are now NON-EXCUSABLE (missing substance, like
+    inputs/layers): the five refusals stand whatever the
+    row names."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+
+    def test_stripped_record_refusals_stand_over_override(self):
+        import hashlib as _hl
+        pre = 'f' * 64
+        preflight = {
+            'shotlist_sha256': 'a' * 64,
+            'manifest_sha256': 'b' * 64,
+            'layers': {},
+            'receipt': {'exit_status': 'complete',
+                        'git': {'dirty': False},
+                        'tools': {},
+                        'config_sha256': 'c' * 64},
+            'endcard': {}}
+        body = {k: v for k, v in preflight.items()}
+        preflight['record_sha256'] = _hl.sha256(
+            (json.dumps(body, sort_keys=True,
+                        ensure_ascii=False, indent=2,
+                        allow_nan=False) + '\n'
+             ).encode()).hexdigest()
+        row = {'gate': 'D6', 'preflight_sha256': pre,
+               'by': 'red-team', 'date': '2026-12-05',
+               'reason': 'excuse everything',
+               'excuses': ['rootfix_binding', 'stale_tool',
+                           'stale_catalogue', 'stale_config',
+                           'dirty_tree', 'exit_status',
+                           'receipt_stripped', 'inputs',
+                           'gate_sections', 'layers',
+                           'narration_unbound']}
+        ov_bytes = (json.dumps({'overrides': [row]},
+                               indent=1) + '\n').encode()
+        (self.base / 'overrides.json').write_bytes(ov_bytes)
+        entry = {'date': '2026-12-06',
+                 'preflight': {'artifact': 'preflight.json',
+                               'sha256': pre},
+                 'overrides_sha256':
+                     _hl.sha256(ov_bytes).hexdigest()}
+        blocked, _fails, _notes = E._d6_trust_errors(
+            entry, self.base, preflight)
+        era_blocked = [m for m in blocked
+                       if 'dated on/after' in m]
+        self.assertEqual(len(era_blocked), 5, str(blocked))
+
+
+class ProductionCatalogueMarking(unittest.TestCase):
+    """Round 4, E-F: recording a topic stage marks the
+    episode in production in the series catalogue — the
+    writer `in_production` never had. Era-gated to topic
+    stages dated on/after PRODUCTION_CATALOGUE_FROM
+    (2026-12-06); earlier topic stages record as before."""
+
+    CAT = {"published": [],
+           "queue": [{"topic": "The Bank Holiday, 1933",
+                      "card_title": "THE BANK HOLIDAY"},
+                     {"topic": "Black Friday, 1869",
+                      "card_title": "THE BLACK FRIDAY"}],
+           "in_production": None}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+        (self.dir / 'plan.md').write_text('topic plan')
+        self.state = self.dir / 'episode-state.json'
+        self.catalogue = self.dir / 'series-catalogue.json'
+        self.catalogue.write_text(json.dumps(self.CAT))
+
+    def _record(self, date, **kw):
+        return E.record_stage(
+            self.state, 'topic', 'plan.md', 'test', date,
+            attestations=attest('topic'), **kw)
+
+    def test_post_cutoff_topic_without_catalogue_refused(self):
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            with self.assertRaises(ValueError) as cm:
+                self._record('2026-12-06')
+        self.assertIn('in production', str(cm.exception))
+        self.assertFalse(self.state.exists())
+
+    def test_post_cutoff_topic_marks_production(self):
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            self._record(
+                '2026-12-06',
+                catalogue_topic='The Bank Holiday, 1933',
+                catalogue_path=str(self.catalogue))
+        doc = json.loads(self.catalogue.read_text())
+        self.assertEqual(
+            doc['in_production'],
+            {'topic': 'The Bank Holiday, 1933',
+             'card_title': 'THE BANK HOLIDAY',
+             'aliases': []})
+        self.assertEqual([q['topic'] for q in doc['queue']],
+                         ['Black Friday, 1869'])
+        record = E.load(self.state)
+        self.assertIn('topic', record['stages'])
+
+    def test_pre_cutoff_topic_records_as_before(self):
+        with pinned_clock('2026-12-05T10:00:00+00:00'):
+            self._record('2026-12-05')
+        doc = json.loads(self.catalogue.read_text())
+        self.assertIsNone(doc['in_production'])
+        self.assertEqual(len(doc['queue']), 2)
+
+    def test_catalogue_args_on_another_stage_refused(self):
+        with pinned_clock('2026-12-05T10:00:00+00:00'):
+            self._record('2026-12-05')
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            with self.assertRaises(ValueError) as cm:
+                E.record_stage(
+                    self.state, 'comparison', 'plan.md',
+                    'test', '2026-12-06',
+                    attestations=attest('comparison'),
+                    catalogue_topic='The Bank Holiday, 1933',
+                    catalogue_path=str(self.catalogue))
+        self.assertIn('topic stage only', str(cm.exception))
+
 
 class RealRecordFixtures(unittest.TestCase):
     """R5-#13: the E7 and E8 records are test fixtures; under

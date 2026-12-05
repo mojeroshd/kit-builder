@@ -126,6 +126,17 @@ def main(argv=None):
     r.add_argument('--preflight')
     r.add_argument('--backfill-register')
     r.add_argument('--library-version')
+    r.add_argument('--catalogue-topic',
+                   help="topic stage only: the episode's topic "
+                        "exactly as the series catalogue's queue "
+                        "names it — recording the topic stage "
+                        "marks the episode in production in the "
+                        "catalogue (round 4, E-F); required for "
+                        "topic stages dated on/after 2026-12-06")
+    r.add_argument('--series-catalogue',
+                   help='the series catalogue JSON to mark '
+                        '(default: docs/series-catalogue.json at '
+                        'the repository root)')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -204,6 +215,12 @@ def main(argv=None):
             if a.evidence is not None:
                 evidence = json.loads(
                     Path(a.evidence).read_text(encoding='utf-8'))
+            catalogue_path = a.series_catalogue
+            if a.catalogue_topic is not None \
+                    and catalogue_path is None:
+                catalogue_path = str(
+                    Path(__file__).resolve().parents[1]
+                    / 'docs' / 'series-catalogue.json')
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
@@ -212,7 +229,9 @@ def main(argv=None):
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
                                  backfill_register=a.backfill_register,
-                                 library_version=a.library_version)
+                                 library_version=a.library_version,
+                                 catalogue_topic=a.catalogue_topic,
+                                 catalogue_path=catalogue_path)
             print('Recorded stage ' + a.stage + ': ' + rec['stages'][a.stage]['sha256'])
         elif a.cmd == 'verify':
             prev = E.verify_previous(a.state, a.transition)

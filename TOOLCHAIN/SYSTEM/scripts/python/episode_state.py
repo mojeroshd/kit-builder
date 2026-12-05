@@ -2249,6 +2249,37 @@ def _resolve_receipt_tool(tools_dir, src_dir, name):
     return None
 
 
+_CATALOGUE_CHECK = None
+
+
+def _catalogue_check():
+    """The series-catalogue module (round 4, E-F): loaded
+    lazily through the frozen-tools path pattern (as
+    _seal_key) and cached — the recorder's production
+    marking and the catalogue's own tools share the one
+    implementation."""
+    global _CATALOGUE_CHECK
+    if _CATALOGUE_CHECK is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'catalogue_check',
+            _frozen_tools_dir() / 'catalogue_check.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CATALOGUE_CHECK = mod
+    return _CATALOGUE_CHECK
+
+
+#: Round 4, E-F: topic stages recorded on/after this
+#: date must mark their episode in production in the
+#: series catalogue as part of the record (the
+#: catalogue_topic / catalogue_path arguments are
+#: mandatory, not optional). The date is the day after
+#: this round landed; every earlier episode's topic
+#: stage stands as recorded.
+PRODUCTION_CATALOGUE_FROM = '2026-12-06'
+
+
 _SEAL_KEY = None
 
 
@@ -3300,6 +3331,65 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
                             + ') — the receipt is stale; '
                             're-run the preflight '
                             '(gate repair E6)'))
+    # Round 4 (fourth re-attack, V1): the layer verdict
+    # must agree with the record's OWN sections. The
+    # writer stamps layers.<name> FROM the section it
+    # ships in the same record (still_preflight writes
+    # layers.zoom_framing from the zoom layer's status,
+    # layers.endcard from the endcard layer's), and each
+    # section's status is itself derived from its cards
+    # / shots. A record whose layers claim PASS over
+    # sections that say otherwise — the forged-PASS
+    # shape, self-hash recomputed — is refused here, on
+    # the record's own content, exactly as the face
+    # verdict is re-derived from the face_check content
+    # (Class A1, item 3). What this does NOT do is
+    # re-run the gates: a record fabricated consistently
+    # throughout remains the attestation class the trust
+    # model already records (the seal-key holder is the
+    # owner's own agent; git history is the transparency
+    # log) — see DECISIONS, round 4.
+    for layer_name, section_key in (
+            ('zoom_framing', 'zoom_framing'),
+            ('endcard', 'endcard')):
+        section = preflight.get(section_key)
+        if not isinstance(section, dict):
+            continue
+        sec_status = section.get('status')
+        if layer_name in layers \
+                and isinstance(sec_status, str) \
+                and str(layers[layer_name]).upper() \
+                != sec_status.upper():
+            fails.append(P + ': the preflight layer '
+                         + layer_name + ' reports '
+                         + str(layers[layer_name])
+                         + ' but the record\'s own '
+                         + section_key + ' section reports '
+                         + sec_status + ' — the layer '
+                         'verdict does not agree with the '
+                         'section it was stamped from '
+                         '(round 4, V1)')
+        items = section.get('cards') \
+            if section_key == 'endcard' \
+            else section.get('shots')
+        if isinstance(items, list) and items:
+            states = [str(it.get('state')).upper()
+                      for it in items
+                      if isinstance(it, dict)]
+            if states and isinstance(sec_status, str):
+                derived = 'FAIL' if 'FAIL' in states else \
+                    'INCOMPLETE' if 'INCOMPLETE' in states \
+                    else 'PASS'
+                if sec_status.upper() != derived:
+                    fails.append(P + ': the preflight '
+                                 + section_key
+                                 + ' section reports '
+                                 + sec_status
+                                 + ' but its own cards/shots '
+                                 'derive ' + derived
+                                 + ' — the section does not '
+                                 'agree with its content '
+                                 '(round 4, V1)')
     endcard_sec = preflight.get('endcard')
     recorded_cat = (endcard_sec.get('catalogue_sha256')
                     if isinstance(endcard_sec, dict)
@@ -3949,7 +4039,22 @@ def _d6_trust_errors(entry, base, preflight,
         NON_EXCUSABLE = {'inputs', 'gate_sections',
                          'layers', 'narration_unbound',
                          'face_layer', 'layout_540p',
-                         'rederive_failed'}
+                         'rederive_failed',
+                         # Round 4 (fourth re-attack, V1):
+                         # the root-fix bindings are missing
+                         # SUBSTANCE in the same sense — a
+                         # stripped layer verdict / tool
+                         # hash / catalogue binding is not a
+                         # staleness a human can accept, it
+                         # is the gate never having run; and
+                         # a catalogue hash that disagrees
+                         # with the canonical catalogue is
+                         # the E3 substitution the binding
+                         # exists to refuse. One override
+                         # row naming these keys cleared all
+                         # five era refusals on a stripped
+                         # record before this round.
+                         'rootfix_binding', 'stale_catalogue'}
         blocked = [(key, msg) for key, msg in blocked
                    if key in NON_EXCUSABLE
                    or key not in excused]
@@ -7759,7 +7864,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  checks=None, attestations=None, cold_review=None,
                  stills_review=None, byte_source=None, evidence=None,
                  backfill_register=None, preflight=None,
-                 library_version=None, factual_review=None):
+                 library_version=None, factual_review=None,
+                 catalogue_topic=None, catalogue_path=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -7853,6 +7959,39 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 prev + "' is missing or invalid: " + '; '.join(prev_errors))
     entry_date = on or _today().isoformat()
     parsed = _parse_date(entry_date)
+    # Round 4, E-F: the production marking. A topic
+    # stage IS the start of production; from
+    # PRODUCTION_CATALOGUE_FROM the recording must carry
+    # the episode's catalogue topic + the catalogue path,
+    # and the marking (catalogue_check.start_production)
+    # is applied below as part of this record — before
+    # this round no tool wrote `in_production` at all,
+    # so the EndCard gate's SELF_TEASE prong judged a
+    # field nothing set and an episode could promise
+    # itself. The pair is refused on any other stage.
+    if stage != 'topic' and (catalogue_topic is not None
+                             or catalogue_path is not None):
+        raise ValueError(
+            "Cannot record stage '" + stage + "': the "
+            'catalogue production marking belongs to the '
+            'topic stage only (round 4, E-F)')
+    if stage == 'topic':
+        if (catalogue_topic is None) != \
+                (catalogue_path is None):
+            raise ValueError(
+                "Cannot record stage 'topic': "
+                '--catalogue-topic and --series-catalogue '
+                'come as a pair (round 4, E-F)')
+        if catalogue_topic is None and parsed is not None \
+                and parsed >= _parse_date(
+                    PRODUCTION_CATALOGUE_FROM):
+            raise ValueError(
+                "Cannot record stage 'topic': a topic "
+                'stage dated on/after '
+                + PRODUCTION_CATALOGUE_FROM + ' must mark '
+                'the episode in production in the series '
+                'catalogue — pass catalogue_topic + '
+                'catalogue_path (round 4, E-F)')
     if parsed is not None:
         if parsed > _today():
             raise ValueError(
@@ -8058,6 +8197,38 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                      and row.get('preflight_sha256') == want]
             entry['seal_diff'] = _seal_diff(entry, base, pf_rec,
                                             notes)
+    if stage == 'topic' and catalogue_topic is not None:
+        # The marking itself, applied only once every
+        # record-side check above has passed: the topic
+        # leaves the queue into `in_production` in the
+        # catalogue file, written in the publication
+        # route's own format. A catalogue that refuses
+        # (topic published, not queued, another episode
+        # in production) refuses the record — nothing is
+        # sealed over an unmarked production.
+        cat_path = Path(catalogue_path)
+        if not cat_path.is_absolute():
+            cat_path = base / cat_path
+        try:
+            cat_doc = json.loads(
+                cat_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            raise ValueError(
+                "Cannot record stage 'topic': the series "
+                'catalogue at ' + str(cat_path) + ' cannot '
+                'be read for the production marking: '
+                + str(exc)) from exc
+        try:
+            cat_doc = _catalogue_check().start_production(
+                cat_doc, catalogue_topic)
+        except ValueError as exc:
+            raise ValueError(
+                "Cannot record stage 'topic': " + str(exc)
+            ) from exc
+        cat_path.write_text(
+            json.dumps(cat_doc, indent=1,
+                       ensure_ascii=False) + '\n',
+            encoding='utf-8')
     record.setdefault('stages', {})[stage] = entry
     record['state_sha256'] = _seal(record)
     path.write_bytes(_encode(record))

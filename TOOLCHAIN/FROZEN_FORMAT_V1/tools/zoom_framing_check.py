@@ -62,6 +62,36 @@ be achieved by cropping or centring the face.
        face-crop asset cannot satisfy the natural-framing
        rule whatever the camera does; the routes are a
        wider source crop or a non-zoom treatment.
+  (b4) FACE CONTAINMENT (third re-attack, 2026-12-05;
+       extended by the fourth): the judged face box must
+       lie INSIDE the frame at BOTH camera states — any
+       part outside, beyond CONTAINMENT_TOL_PX (half a
+       pixel: below one raster row, above all float
+       noise), fails FACE_OUT_OF_FRAME with the measured
+       overflow recorded per state. No prong asked this
+       before: a portrait whose jaw ran 185px below the
+       frame's bottom edge passed every prong (dy at its
+       tolerance hair, fill under its cap). The fourth
+       re-attack widened the prong's reach past the fill
+       threshold: a face that INTERSECTS the frame at a
+       state is judged for containment at that state
+       whatever its derived fill (Z-B: an end fill of
+       0.2499 with the eyes off-screen passed on the
+       ENGAGE_FRAC hair; Z-C: a chin-cut static frame at
+       0.74 fill), and a face lying ENTIRELY outside the
+       frame at either state fails FACE_FULLY_OFF_SCREEN
+       (Z-A: a zoom-out whose recorded face is off-screen
+       at both states is broken framing, not an unengaged
+       face — the shot is built around that face). A face
+       whose EYE POINT lands outside the frame at a state
+       where its box intersects fails EYE_OUT_OF_FRAME
+       even when the box itself is contained (the eyes
+       are the prong-(a) subject; a contained box whose
+       eye point the chain maps off-frame is a framing
+       the eye prong must not pass on a technicality).
+       Containment judges the states the chain ships —
+       frame 0 and the last rendered frame — exactly as
+       the sibling prongs do.
 
 EVERY FACE IS JUDGED (gate repair Z2): until the repair
 the gate judged only the DOMINANT face (largest derived
@@ -185,6 +215,24 @@ def _last_frame(duration_s, fps=30):
 
 END_FACE_X_MIN_VISIBLE_FRAC = 0.5
 
+#: Prong (b4) containment tolerance, in frame pixels:
+#: an overflow must exceed half a pixel — the smallest
+#: unit the raster can show — to fail. Float noise in
+#: the chain arithmetic sits at ~1e-12; recorded
+#: overflows on real packets are 0 or >= 8 px (E14_61's
+#: secondary face), so the line separates cleanly.
+CONTAINMENT_TOL_PX = 0.5
+
+#: Prong (b4)'s materiality line for a face the fill
+#: prongs did NOT engage: the widened reach (Z-A/Z-B)
+#: judges containment past ENGAGE_FRAC, but a recorded
+#: box whose derived height at a state is under a tenth
+#: of the frame height is a background speck — cover
+#: fit crops those in ordinary photography, and the
+#: face layer, not this gate, owns them. At or above
+#: the line the box is a face the framing can lose.
+CONTAINMENT_MIN_FRAC = 0.10
+
 
 def assess_face(iw, ih, face, focal, camera, width, height,
                 duration_s, chain=None):
@@ -226,14 +274,115 @@ def assess_face(iw, ih, face, focal, camera, width, height,
            "end_h_frac": end_h_frac,
            "start_h_frac": start_h_frac,
            "asset_share": fh / ih if ih else None,
-           "dy": None, "start_shows": [], "violations": []}
+           "dy": None, "start_shows": [], "violations": [],
+           "overflow_start_px": None,
+           "overflow_end_px": None,
+           "off_screen_start": False,
+           "off_screen_end": False}
     # prong (b1), start state (gate repair Z4): the fill
     # cap binds the opening framing as it binds the end —
     # a face filling the frame is materially present by
     # definition, so this prong needs no engagement test.
     if start_h_frac > END_FACE_MAX_FRAC + _EPS:
         out["violations"].append("START_FACE_FILL")
-    if not engaged:
+    # prong (b4) FACE CONTAINMENT (third + fourth
+    # re-attacks, 2026-12-05): the face box at BOTH
+    # camera states, judged past the fill threshold —
+    # a face intersecting the frame is materially
+    # present at that state whatever its derived fill
+    # reads, and a face lying entirely outside a state
+    # is a subject the framing has lost. The eye point
+    # is recorded per state and judged on the same
+    # reach (EYE_OUT_OF_FRAME).
+    def _state_box(ax, ay, bx, by):
+        return (ax * fx + bx, ay * fy + by,
+                ax * (fx + fw) + bx, ay * (fy + fh) + by)
+
+    def _overflow(box):
+        sx0, sy0, sx1, sy1 = box
+        if min(sx1, float(width)) - max(sx0, 0.0) <= 0 \
+                or min(sy1, float(height)) - max(sy0, 0.0) <= 0:
+            return None
+        return max(0.0, -sx0, sx1 - width, -sy0,
+                   sy1 - height)
+
+    box0 = _state_box(ax0, ay0, bx0, by0)
+    box1 = _state_box(ax1, ay1, bx1, by1)
+    out["overflow_start_px"] = _overflow(box0)
+    out["overflow_end_px"] = _overflow(box1)
+    out["off_screen_start"] = out["overflow_start_px"] is None
+    out["off_screen_end"] = out["overflow_end_px"] is None
+    # The widened reach binds PHOTO carriers, whose
+    # recorded face is the shot's subject. A DocPage's
+    # subject is the page — a printed portrait the doc
+    # camera travels away from is not broken framing —
+    # so doc-chain faces take the prong on the judged
+    # (engagement) reach only, as before. On the photo
+    # reach, a state judges the face when the face is
+    # judged (fill prongs) or its derived height at
+    # that state clears CONTAINMENT_MIN_FRAC.
+    def _reach(state_idx):
+        if chain.kind == "doc":
+            return judged
+        h_frac = (start_h_frac, end_h_frac)[state_idx]
+        return judged or h_frac >= CONTAINMENT_MIN_FRAC - _EPS
+
+    if (out["off_screen_start"] and _reach(0)) or \
+            (out["off_screen_end"] and _reach(1)):
+        out["violations"].append("FACE_FULLY_OFF_SCREEN")
+    if (out["overflow_start_px"] is not None
+            and out["overflow_start_px"] > CONTAINMENT_TOL_PX
+            and _reach(0)) or \
+            (out["overflow_end_px"] is not None
+             and out["overflow_end_px"] > CONTAINMENT_TOL_PX
+             and _reach(1)):
+        out["violations"].append("FACE_OUT_OF_FRAME")
+    # Round 4 (seventh re-attack, Z-E): BOTH eyes are
+    # judged, not the eye-line centre — a face can sit
+    # half out of frame horizontally with its centre
+    # inside and one eye gone. The eye points are the
+    # recorded landmarks when the face layer's eye path
+    # trusts them, else the box's eye band (0.30 / 0.70
+    # of the box width at the band-centre height).
+    def _eye_points():
+        if fo.eye_path(face) == "landmarks":
+            lm = face.get("landmarks") or []
+            eyes = [p for p in lm[:2]
+                    if isinstance(p, (list, tuple))
+                    and len(p) >= 2]
+            if len(eyes) == 2:
+                return [(float(p[0]), float(p[1]))
+                        for p in eyes]
+        band_y = fy + fh * BAND_CENTRE
+        return [(fx + 0.30 * fw, band_y),
+                (fx + 0.70 * fw, band_y)]
+
+    _eye_out = False
+    for state_idx, ((ax, ay, bx, by), ov) in enumerate((
+            ((ax0, ay0, bx0, by0), out["overflow_start_px"]),
+            ((ax1, ay1, bx1, by1), out["overflow_end_px"]))):
+        if ov is None or not _reach(state_idx):
+            continue
+        for px, py in _eye_points():
+            ex = ax * px + bx
+            ey = ay * py + by
+            if ex < -CONTAINMENT_TOL_PX \
+                    or ex > width + CONTAINMENT_TOL_PX \
+                    or ey < -CONTAINMENT_TOL_PX \
+                    or ey > height + CONTAINMENT_TOL_PX:
+                _eye_out = True
+    if _eye_out:
+        out["violations"].append("EYE_OUT_OF_FRAME")
+    # Round 4 (seventh re-attack, Z-D): the early return
+    # keys on JUDGED, not engaged — a face materially
+    # present at the start state (a zoom-out's opening
+    # framing) is judged by every prong below; returning
+    # on `not engaged` let a zoom-out aimed at the feet
+    # (dy +7.42) leave unjudged because its end height
+    # read 0.2489, a hair under the engagement line. The
+    # return now applies only to a genuinely unjudged
+    # face, whose INCOMPLETE path the adapter owns.
+    if not judged:
         return out
     # prong (a): frame centre at the end state, in raw px
     cy_raw = (height / 2.0 - by1) / ay1
