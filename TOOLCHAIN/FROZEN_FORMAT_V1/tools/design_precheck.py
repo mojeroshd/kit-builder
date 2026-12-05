@@ -61,6 +61,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import spec_parity_check as spc  # noqa: E402  (item (h): carried-field classification)
 import validate_shotlist as vs  # noqa: E402
 
 DESIGN_CLASSES = ("statement caps", "tail rests",
@@ -150,6 +151,23 @@ def check_design(shots, pool_doc, cues_doc, limits,
         checked.append(sid)
         dur = s["duration_s"]
         props = s.get("props") or {}
+        # Spec parity, classification half (programme
+        # item (h)): a carried field that is neither a
+        # declared display field nor declared non-display
+        # data is named HERE, at authoring time — a new
+        # field cannot ride along unjudged the way
+        # NumberCard's kicker did. The rendering half
+        # (carried text vs the built manifest) runs in
+        # still_preflight's spec-parity layer, where the
+        # manifest exists.
+        _leaves, _unclassified = spc.classify_carried(s)
+        for _path in _unclassified:
+            v.add(f"{sid}: carried field {_path} is "
+                  f"neither a declared display field nor "
+                  f"declared non-display data — classify "
+                  f"it in spec_parity_check before it can "
+                  f"ride along unjudged (spec parity, "
+                  f"programme item (h))")
         L = lim_t[tpl]
         asset_id = s.get("asset_id")
         entry = None

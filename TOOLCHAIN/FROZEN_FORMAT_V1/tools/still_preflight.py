@@ -158,6 +158,7 @@ import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
+import spec_parity_check as spc  # noqa: E402  (programme item (h): spec <-> manifest parity)
 import window_gates  # noqa: E402  (the window-gates contract)
 import word_sync_audit as wsa  # noqa: E402  (R7-F3 layer logic)
 import zoom_framing_check as zf  # noqa: E402  (2026-12-04 root-fix layer)
@@ -2254,6 +2255,51 @@ def main() -> int:
           f"enforced label(s) measured, margin "
           f"{_cpm_margin}px at 1080)")
 
+    # --- spec-parity layer (programme item (h)): every
+    # display field the shot data carries must appear in
+    # the manifest the layout just built, and every text
+    # element the layout emitted must trace to a carried
+    # field. The E14 defect class: six NumberCards carried
+    # a props.kicker the layout never drew — the packet
+    # said the shots contained text the film never showed,
+    # and no gate compared the two lists. Refusals bind
+    # from episode 15 (the episode-number era keying);
+    # earlier packets are named as findings in the record
+    # and never re-judged.
+    sp_divergences, sp_checked = spc.check(shotlist_doc,
+                                           manifest_doc)
+    sp_ep = spc.episode_number(shotlist_doc)
+    sp_enforced = (sp_ep is not None
+                   and sp_ep >= spc.PARITY_FROM_EPISODE)
+    spec_parity_rec = {
+        "episode": sp_ep,
+        "parity_from_episode": spc.PARITY_FROM_EPISODE,
+        "fields_checked": sp_checked,
+        "divergences": sp_divergences,
+        "status": ("PASS" if not sp_divergences else
+                   "FAIL" if sp_enforced else "FINDINGS"),
+    }
+    if sp_divergences and sp_enforced:
+        print(f"PREFLIGHT FAIL at spec-parity: "
+              f"{len(sp_divergences)} divergence(s) "
+              f"(episode {sp_ep} >= "
+              f"{spc.PARITY_FROM_EPISODE}):")
+        for _d in sp_divergences[:20]:
+            print(f"  - {_d}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    if sp_divergences:
+        print(f"preflight: spec-parity FINDINGS "
+              f"({len(sp_divergences)} divergence(s) on a "
+              f"pre-{spc.PARITY_FROM_EPISODE} packet — "
+              f"recorded, not a refusal):")
+        for _d in sp_divergences[:20]:
+            print(f"  - {_d}")
+    else:
+        print(f"preflight: spec-parity PASS ({sp_checked} "
+              f"field(s)/element(s) judged, no divergence)")
+
     # --- asset-mix measurement (W2): the shotlist + pool mix,
     # embedded in the record as a sibling section. A pure
     # measurement — this tool never fails on it; the 40%
@@ -2560,6 +2606,10 @@ def main() -> int:
                  # and chart-plate-margin modules join the
                  # receipt the same way.
                  "acoustic_onsets.py",
+                 # Programme item (h) (H9 pattern): the
+                 # spec-parity module joins the receipt the
+                 # same way.
+                 "spec_parity_check.py",
                  "chart_plate_margin.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
@@ -2630,10 +2680,12 @@ def main() -> int:
                    "face_stage": "PASS",
                    "zoom_framing": "PASS", "endcard": "PASS",
                    "chart_plate_margin": "PASS",
+                   "spec_parity": spec_parity_rec["status"],
                    "audio_denylist": audio_deny["state"]},
         "zoom_framing": zoom_check,
         "endcard": endcard,
         "chart_plate_margin": chart_plate_margin_rec,
+        "spec_parity": spec_parity_rec,
         "acoustic_onsets": (
             {"master_file": acoustic_master.name,
              "silences_measured": len(silences),

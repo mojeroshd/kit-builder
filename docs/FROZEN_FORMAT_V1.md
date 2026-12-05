@@ -3039,3 +3039,61 @@ produced:
 - **Probation:** unchanged — the template remains on
   probation through its first episode (E13, in production on
   episode/e13 with these same fixes already applied there).
+
+## Programme item (h) — truthful completion markers + spec↔manifest parity (2026-12-05, lib-2.18)
+
+Two recorded defects closed at the mechanism level:
+
+- **Completion markers (FRICTION 257).** The v2.12 note
+  above fixed the golden render loop's ALLDONE by
+  convention in an ad-hoc host script. The convention is
+  now code: `tools/completion_marker.py` is the format's
+  one marker implementation. `finalize` writes
+  `ALLDONE.json` — a JSON record carrying the per-step
+  outcomes and counts, never a bare file — only when at
+  least one step was recorded, every step succeeded, and
+  every expected output exists; otherwise it writes
+  `FAILURES.json` naming the failed steps and the missing
+  outputs and removes any stale `ALLDONE.json`. `verify`
+  re-derives the truth at consumption: it refuses a
+  present FAILURES marker, a missing/malformed/bare
+  marker, a marker whose own step list contains a
+  failure, counts that disagree with the step list, and
+  expected outputs missing now. `tools/render_goldens.py`
+  is the in-repo golden driver built on it: one recorded
+  step per registered golden (rendered AND its PNG
+  present), exit 0/1 by the marker, exit 3 with a
+  FAILURES marker naming the setup step when the run
+  cannot start. A shell driver calls the module's CLI
+  (`finalize`/`verify`) instead of touching a done-file;
+  watchers key on the pair — ALLDONE.json =
+  finished+complete, FAILURES.json = finished+failed
+  (named inside), neither = still running. The sealed
+  packets' archived Gate 5 driver scripts are records and
+  are not rewritten; the contract binds new drivers.
+- **Spec↔manifest parity (the NumberCard kicker class).**
+  `tools/spec_parity_check.py` compares, per shot, the
+  display text the shot data carries against the text
+  elements the layout actually emitted in the manifest:
+  a carried-but-never-rendered field and a
+  rendered-but-undeclared element are both named per
+  shot and template. Carried fields are classified
+  fail-closed — display, declared non-display data
+  (chart/flow data, camera/focal/focus geometry,
+  band_none, …), or UNCLASSIFIED, which is itself a
+  divergence: a new field cannot ride along unjudged.
+  The one waiver is the EndCard kicker element, whose
+  text is a format constant from limits, not shot data.
+  Wiring: the classification half runs in
+  `design_precheck` at authoring time; the full check
+  runs as still_preflight's `spec_parity` layer (the
+  module joins the receipt, H9 pattern). Refusals bind
+  from episode 15 (PARITY_FROM_EPISODE, the
+  episode-number era keying); earlier packets are
+  recorded as findings and never re-judged. On E14's
+  recorded data the check names exactly the six
+  NumberCard kickers (E14_02/04/31/33/54/70) — a finding
+  on the sealed episode, published as-is — and the
+  golden set (26 shots, 20 templates) is clean.
+  Standing suites: `tools/spec_parity_negative_tests.py`,
+  `tools/completion_marker_negative_tests.py`.
