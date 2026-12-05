@@ -2,7 +2,10 @@
 """Negative tests for check_render section K — the lab
 template-fix programme's rendered mech proofs (fix-design v2
 A8 region proof, A12 progression proof, A1 magnitude probe,
-A2 displaced-label association).
+A2 displaced-label association) — plus section J's expected-
+span cases (lib-2.15: the string's own ink, not its bbox;
+the E14_04 NumberCard2 false positive and its tampered
+over-long control, at the end of main()).
 
 The decision logic in check_render.evaluate_mech_shot is pure
 over a frame-provider callable, so these tests drive it with
@@ -280,6 +283,55 @@ def main() -> int:
         "mech region proof LAB1_01 element a: FAIL — x")
     expect("derive_check_id: mech region line maps to K",
            cid == "K:LAB1_01:mech_region", cid)
+
+    # --- section J: expected span is the string's own ink
+    # (lib-2.15; the E14 Gate 5 smoke false positive, proven
+    # both directions on the real smoke segment SegA.mp4,
+    # sha b8efc209…). NumberCard2 sizes a count-up's value
+    # box to the count's WIDEST enumerated string, so the
+    # final value can ink far less than its box. The cases
+    # below use the real E14_04 element (playfair900, 150px,
+    # bbox w 942.79) and the checker's real rendered span
+    # (762px) from that segment.
+    import json as _json
+    _metrics = _json.loads(
+        (HERE.parent / "src" / "font-metrics.json").read_text())
+    _face = _metrics["playfair900"]
+    _fs = 150
+    _min_frac = 0.88
+    _rendered = 762.0
+    _bbox_w = 942.79
+
+    def _box_derived(text):
+        adv_last = _face["widths"][text[-1]]
+        bearings = (_face["ink"][text[0]][0]
+                    + (adv_last - _face["ink"][text[-1]][1]))
+        return _bbox_w / 1.05 - bearings / 1000.0 * _fs
+
+    _final = "$41,340,181"
+    _exp = cr.text_ink_expected_px(_final, _face, _fs)
+    expect("J ink: E14_04 final string's own ink is ~770px, "
+           "not the ~886px its box derives",
+           abs(_exp - 770.1) < 1.0
+           and abs(_box_derived(_final) - 885.7) < 1.0,
+           f"own={_exp:.1f} box={_box_derived(_final):.1f}")
+    expect("J ink: NumberCard2 narrow-digit final inks < 0.88 "
+           "of its widest-string box yet PASSes (E14_04)",
+           _rendered < _min_frac * _box_derived(_final)
+           and _rendered >= _min_frac * _exp,
+           f"rendered={_rendered:.0f} own={_exp:.1f} "
+           f"box={_box_derived(_final):.1f}")
+    _wide = cr.text_ink_expected_px("$88,888,888", _face, _fs)
+    expect("J ink: the count's widest enumerated string inks "
+           "wider than the final value (why the box is wider)",
+           _wide > _exp, f"wide={_wide:.1f} final={_exp:.1f}")
+    _long = cr.text_ink_expected_px("$41,340,181,000",
+                                    _face, _fs)
+    expect("J ink: over-long line still FAILs (tampered "
+           "E14_04 value $41,340,181,000)",
+           abs(_long - 1114.7) < 1.0
+           and _rendered < _min_frac * _long,
+           f"long={_long:.1f} rendered={_rendered:.0f}")
 
     print(f"{'ALL PASS' if not failures else 'FAILURES: ' + ', '.join(failures)}")
     return 1 if failures else 0

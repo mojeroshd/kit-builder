@@ -607,6 +607,27 @@ def _mech_window(el):
     return start, end
 
 
+def text_ink_expected_px(text, face, font_size):
+    """Section J's expected ink span for a displayed string:
+    its advance width minus the first glyph's left bearing
+    and the last glyph's right bearing, from the pinned
+    font metrics — the string's OWN ink, never its element
+    bbox. A count-up's box is sized to the count's widest
+    enumerated string (NumberCard2, R8-F4), so its final
+    value legitimately inks less than its box; judging the
+    final value against the box width false-fails
+    narrow-digit finals (lib-2.15: E14_04 "$41,340,181"
+    inks 770px against an 886px box-derived expectation —
+    86.9% < the 0.88 floor — on a frame-verified complete
+    render). Pure: the caller has already failed closed on
+    any glyph missing from the face's tables."""
+    adv_total = sum(face["widths"][ch] for ch in text)
+    adv_last = face["widths"][text[-1]]
+    bearings = (face["ink"][text[0]][0]
+                + (adv_last - face["ink"][text[-1]][1]))
+    return (adv_total - bearings) / 1000.0 * font_size
+
+
 def evaluate_mech_shot(shot_id, mech, frame_provider, *, fps,
                        shot_last_frame, env_w, env_h):
     """All section-K proofs for one shot. `frame_provider`
@@ -2926,13 +2947,16 @@ def _run(args) -> int:
     # every sampled single-line text element. The probe sits inside
     # the element's final hold (a counter's final value rests
     # there; a label is fully revealed there), clear of both fades.
+    # The expected span is the displayed string's own measured
+    # ink (text_ink_expected_px), NOT the element bbox width:
+    # since NumberCard2 (lib-2.14) a count-up's box is sized to
+    # the count's widest enumerated string, so a narrow-digit
+    # final value inks less than its box by design (lib-2.15).
     if args.segments:
         sections_run.add("J")
         segments = json.loads(Path(args.segments).read_text())
         gates_j = limits.get("gates") or {}
         min_frac = spec_rc["text_completeness_min_span_frac"]
-        wsf = (limits.get("global") or {}).get(
-            "width_safety_factor", 1.05)
         # Glyph ink bounds from the hash-pinned production fonts
         # (src/font-metrics.json, baked by tools/measure_fonts.py):
         # the expected ink span of a string is its advance width
@@ -3039,12 +3063,8 @@ def _run(args) -> int:
                                 f"the pinned fonts and is failed "
                                 f"closed, never skipped")
                             continue
-                        adv_last = face["widths"][text_j[-1]]
-                        bearings = (face["ink"][text_j[0]][0]
-                                    + (adv_last
-                                       - face["ink"][text_j[-1]][1]))
-                        expected = b["w"] / wsf \
-                            - bearings / 1000.0 * fs
+                        expected = text_ink_expected_px(
+                            text_j, face, fs)
                         checked_j += 1
                         if span < min_frac * expected:
                             F(
