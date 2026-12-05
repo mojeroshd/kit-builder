@@ -8,8 +8,6 @@ passages below are the verbatim lines the episode relies on,
 checked character-for-character in gate2-factual-pass.md,
 Check 4).
 
-> "By the afternoon of March 3 scarcely a bank in the country
-> was open to do business."
+"By the afternoon of March 3 scarcely a bank in the country was open to do business."
 
-> "I can assure you that it is safer to keep your money in a
-> reopened bank than under the mattress."
+"I can assure you that it is safer to keep your money in a reopened bank than under the mattress."

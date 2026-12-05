@@ -9,7 +9,7 @@ Method (M1): Gate 1 (2026-12-05) scanned the field by three routes —
 general web search; YouTube's own search index via the Data API v3
 (three queries, 75 results); and, for the absence claim, the closest
 channel's complete uploads list. Six competitors' full public
-descriptions were preserved verbatim in `competitors/`, each typed
+descriptions were preserved verbatim in `transcripts/`, each typed
 `description` in its header per the (j) convention (origin, channel,
 title, publication date, view count and runtime at retrieval,
 retrieval method and date). No transcripts were retrievable through
@@ -90,17 +90,17 @@ owns the documentary record of the reopening itself.
 
 ## Preserved competitor material (SHA-256)
 
-- `competitors/c1-investigate-money-description.txt` — SHA-256
+- `transcripts/c1-investigate-money-description.txt` — SHA-256
   59cccd173938806ce52ef39c94a619e6b18ef3be962952aac7c0b5e8efe9130f
-- `competitors/c2-ripplomics-description.txt` — SHA-256
+- `transcripts/c2-ripplomics-description.txt` — SHA-256
   493f4d1159eac350d8270b84d11a7aeeda503444954149fcbfb26c207cef1673
-- `competitors/c3-old-ledger-scrip-description.txt` — SHA-256
+- `transcripts/c3-old-ledger-scrip-description.txt` — SHA-256
   8249631903be3e14c2af696082baca2565b0fa478c92b4a3e2887c659b982727
-- `competitors/c4-forgotten-feats-description.txt` — SHA-256
+- `transcripts/c4-forgotten-feats-description.txt` — SHA-256
   d44e66c02b978091db7d8fd94e1fe8e71e226b34681d7d957d957edde402bbd7
-- `competitors/c5-obsidian-finance-description.txt` — SHA-256
+- `transcripts/c5-obsidian-finance-description.txt` — SHA-256
   9b009aba2706bfccf254a18588149b7bef7b686c0c765a78e0d0ed8ec182e1fd
-- `competitors/c6-old-paycheck-description.txt` — SHA-256
+- `transcripts/c6-old-paycheck-description.txt` — SHA-256
   af199695e39a66260ad3fb985535166b3c8044408ec76ae58b83b9ec7703e591
 
 ## The gap, and our angle (M3 — decision)

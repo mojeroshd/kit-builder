@@ -1,7 +1,7 @@
 {
  "claim_ledger": "claim-ledger.csv",
- "independent_review": "gate2-factual-pass.md",
+ "independent_review": "gate2-review-sheet.md",
  "proof_allowlist": "proof-allowlist.txt",
  "quotes_plan": "quotes-plan.json",
- "reviewer": "Independent Gate 2 factual pass (gate2-factual-pass.md), 2026-12-05: the narration draft checked sentence by sentence against claim-ledger.csv C01-C35, spoken-figures.json and gate1-verification.md (banned list B1-B9). Two findings, both applied at this lock: F1 (factual) \u2014 the February 18 letter's 'him' corrected to 'Roosevelt' in the Warning section; F2 (discipline) \u2014 claim C36 added to the ledger (George 2025) covering the two Break queue sentences, cited in narration-claims.md. Banned-claims scan over the locked text in episode-15 record mode: 0 violations with the packet's two per-occurrence refutation records (B1, B2)."
+ "reviewer": "Independent Gate 2 review: lock review sheet gate2-review-sheet.md, built from the independent factual pass gate2-factual-pass.md (2026-12-05; the draft checked sentence by sentence against claim-ledger.csv C01-C35, spoken-figures.json and gate1-verification.md, banned list B1-B9). Two findings, both applied at this lock: F1 (factual) \u2014 the February 18 letter's 'him' corrected to 'Roosevelt' in the Warning section; F2 (discipline) \u2014 claim C36 added to the ledger (George 2025) covering the two Break queue sentences, cited in narration-claims.md. Banned-claims scan over the locked text in episode-15 record mode: 0 violations with the packet's two per-occurrence refutation records (B1, B2). The A4 proof additionally forced the licence->license spelling normalisation (x5, US English; no waiver path exists in the proof)."
 }

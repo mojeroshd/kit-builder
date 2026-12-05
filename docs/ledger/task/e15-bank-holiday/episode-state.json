@@ -1,0 +1,181 @@
+{
+  "episode": "e15-bank-holiday",
+  "library_version": "lib-2.22",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-05",
+      "evidence": {
+        "files": {
+          "competitor_c1": {
+            "artifact": "transcripts/c1-investigate-money-description.txt",
+            "sha256": "59cccd173938806ce52ef39c94a619e6b18ef3be962952aac7c0b5e8efe9130f"
+          },
+          "competitor_c2": {
+            "artifact": "transcripts/c2-ripplomics-description.txt",
+            "sha256": "493f4d1159eac350d8270b84d11a7aeeda503444954149fcbfb26c207cef1673"
+          },
+          "competitor_c3": {
+            "artifact": "transcripts/c3-old-ledger-scrip-description.txt",
+            "sha256": "8249631903be3e14c2af696082baca2565b0fa478c92b4a3e2887c659b982727"
+          },
+          "competitor_c4": {
+            "artifact": "transcripts/c4-forgotten-feats-description.txt",
+            "sha256": "d44e66c02b978091db7d8fd94e1fe8e71e226b34681d7d957d957edde402bbd7"
+          },
+          "competitor_c5": {
+            "artifact": "transcripts/c5-obsidian-finance-description.txt",
+            "sha256": "9b009aba2706bfccf254a18588149b7bef7b686c0c765a78e0d0ed8ec182e1fd"
+          },
+          "competitor_c6": {
+            "artifact": "transcripts/c6-old-paycheck-description.txt",
+            "sha256": "af199695e39a66260ad3fb985535166b3c8044408ec76ae58b83b9ec7703e591"
+          },
+          "competitor_scan": {
+            "artifact": "competitors/competitor-scan.md",
+            "sha256": "7da29117ca20162b836ce048f4a8e6032ed64eab6f206b3f2aab2235111c4398"
+          },
+          "raw_oldledger_channel": {
+            "artifact": "competitors/raw/oldledger-channel.json",
+            "sha256": "96b0c00f2a93c1a8d9632441d33421bdf6ec43350529c02e6d0a2d8244915dea"
+          },
+          "raw_oldledger_uploads": {
+            "artifact": "competitors/raw/oldledger-uploads.json",
+            "sha256": "c3f7d30aad4fa28cf21c664dae1fb766ff8ff6b1416ff7fe0eadf032bd380c88"
+          },
+          "raw_search_0": {
+            "artifact": "competitors/raw/search-0.json",
+            "sha256": "e19aa60332bd2b6dc2e869deac7a9be475104a254101132d5ae390689b74f603"
+          },
+          "raw_search_1": {
+            "artifact": "competitors/raw/search-1.json",
+            "sha256": "6427e4471fbfe18665b3e5fa70f342f43ba5b06ed68b6a96af6288aceff29833"
+          },
+          "raw_search_2": {
+            "artifact": "competitors/raw/search-2.json",
+            "sha256": "f8e71bf37a6c19ff213ce3b5996e090884b2c05bc8e381bc2d146a88ea1c3227"
+          },
+          "raw_videos": {
+            "artifact": "competitors/raw/videos.json",
+            "sha256": "0fe9d2157310b4b6f3d6f6fd688b1de6d078f2b5685c6d60f83ab82f249e0848"
+          },
+          "raw_videos2": {
+            "artifact": "competitors/raw/videos2.json",
+            "sha256": "d4cafef21ec5a448ceb7130705a544b4fa9fc14782ba250689c0e2c914089002"
+          }
+        },
+        "reviewer": "Gate 1 comparison (M1-M3): field scanned 2026-12-05 by three routes (web search; YouTube Data API v3 search, 75 results; the closest channel's complete uploads list); six competitors' full public descriptions preserved verbatim in competitors/, each typed 'description' in its header per the source-type convention; raw API responses preserved in competitors/raw/. No transcripts were retrievable through the route used."
+      },
+      "prev_digest": "d1c3ad9cf1dc613ab9731893d25c4e4ac73c4b7b61dcba427b6b31a4aa501339",
+      "recorded_by": "Agent (E15 comparison record: preserved competitor descriptions bound, 2026-12-05)",
+      "sealed_on": "2026-12-05T22:32:15+00:00",
+      "sha256": "c0f2158554d7670e8865f3bfc2750009d1543383f64ab2efaa590bc7174c0248"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-05",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "4bda5f189ccecab9985fb5fc621aab4ae6cb88e7023dbf4ad22106f864f1171b"
+          },
+          "independent_review": {
+            "artifact": "gate2-review-sheet.md",
+            "sha256": "d7ce02f36e01d6530d95361e6bfdd91ef32199e6229e8edc47ccb63068ccc46b"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "98c584e276480c42030ab7906fc31cc633e018d509a0f6fb1ca403b87606878e"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "608a2bd93b18fec44d3fe4925b516d2793b511980ddc57a02c30687a360e1312"
+          }
+        },
+        "reviewer": "Independent Gate 2 review: lock review sheet gate2-review-sheet.md, built from the independent factual pass gate2-factual-pass.md (2026-12-05; the draft checked sentence by sentence against claim-ledger.csv C01-C35, spoken-figures.json and gate1-verification.md, banned list B1-B9). Two findings, both applied at this lock: F1 (factual) — the February 18 letter's 'him' corrected to 'Roosevelt' in the Warning section; F2 (discipline) — claim C36 added to the ledger (George 2025) covering the two Break queue sentences, cited in narration-claims.md. Banned-claims scan over the locked text in episode-15 record mode: 0 violations with the packet's two per-occurrence refutation records (B1, B2). The A4 proof additionally forced the licence->license spelling normalisation (x5, US English; no waiver path exists in the proof)."
+      },
+      "prev_digest": "3228300dd6db5e6e38832f77e2090ccd9b31f83cb318f49755640f45bf3c6baf",
+      "recorded_by": "Agent (E15 text lock, 2026-12-05)",
+      "sealed_on": "2026-12-05T22:32:57+00:00",
+      "sha256": "91e27172b35962fafc79e3cfa5ff8ddc28e659c33e191c3cc34d2fcc55987280"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        },
+        {
+          "rule": "T5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-05",
+      "prev_digest": null,
+      "recorded_by": "Agent (E15 Gate 1 record, 2026-12-05)",
+      "sealed_on": "2026-12-05T22:32:13+00:00",
+      "sha256": "4d53f8d934688d1611812c65f9537031bb5399b42bf5e317384742d70d05ed1a"
+    }
+  },
+  "state_sha256": "67449c6b69a9c443f89a2855cadd71047c86bb40a5fba4d33631ef17a9f2e40a"
+}
