@@ -75,6 +75,221 @@ def read(p):
         return result
     return json.loads(raw, object_pairs_hook=pairs)
 
+# --- preserved competitor material: source types ----------
+# Programme item (j) (F20): the comparison guard used to call
+# every preserved file in transcripts/ a "transcript" — E14's
+# preflight reported "3 transcripts" bound when all three
+# files were public descriptions, and E13's comparison had to
+# be re-recorded at Gate 2 for the same mislabel. The type of
+# a preserved item is now a recorded, machine-checked
+# property, fixed at preservation time by the provenance
+# sidecar (transcripts/manifest.json), the recorded -<type>
+# file-name marker, or — for a timed-caption file — the
+# format itself. Anything else is UNTYPED and the guard
+# refuses it as INCOMPLETE: an untyped file is never read
+# as a transcript.
+SOURCE_TYPES = ('transcript', 'description', 'summary',
+                'notes')
+PRESERVED_SCHEMA = 'timeledger.preserved-material.v1'
+_NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4,
+                 'five': 5, 'six': 6, 'seven': 7, 'eight': 8,
+                 'nine': 9, 'ten': 10, 'eleven': 11,
+                 'twelve': 12}
+_NEGATION = re.compile(r"\b(not|never|none|no)\b|n't",
+                       re.IGNORECASE)
+
+
+def _preserved_files(root):
+    transcripts = root / 'transcripts'
+    if transcripts.is_dir() and not transcripts.is_symlink():
+        return sorted(
+            p for p in transcripts.iterdir()
+            if p.is_file() and not p.is_symlink()
+            and p.suffix.lower() in ('.srt', '.vtt', '.txt'))
+    return []
+
+
+def _type_from_name(path):
+    """The recorded -<type> (or .<type>) name marker, or
+    None. The sealed packets already carry it
+    (c1-old-ledger-description.txt); the marker is the
+    file's own recorded declaration, never an inference."""
+    stem = path.stem.lower()
+    for t in SOURCE_TYPES:
+        if stem == t or stem.endswith('-' + t) \
+                or stem.endswith('.' + t):
+            return t
+    return None
+
+
+def _is_timed_caption(path):
+    """A .srt/.vtt carrying cue timings is a transcript by
+    construction — the format has no other use."""
+    if path.suffix.lower() not in ('.srt', '.vtt'):
+        return False
+    try:
+        return '-->' in path.read_text(
+            encoding='utf-8', errors='ignore')
+    except OSError:
+        return False
+
+
+def _preserved_manifest(root):
+    """The transcripts/ provenance sidecar, validated:
+    {file name: item}, or None when no sidecar exists. A
+    malformed or unsafe sidecar fails closed — it is the
+    record the type system stands on."""
+    mp = root / 'transcripts' / 'manifest.json'
+    if not mp.exists() and not mp.is_symlink():
+        return None
+    d = read(mp)
+    if not isinstance(d, dict) \
+            or not isinstance(d.get('items'), list):
+        fail('Preserved-material manifest is malformed '
+             '(expected an object with an items list): '
+             + str(mp))
+    if d.get('schema') not in (None, PRESERVED_SCHEMA):
+        fail('Preserved-material manifest carries an '
+             'unknown schema: ' + str(mp))
+    out = {}
+    for item in d['items']:
+        if not isinstance(item, dict):
+            fail('Preserved-material manifest item is not '
+                 'an object: ' + str(mp))
+        name, sha, typ = item.get('file'), \
+            item.get('sha256'), item.get('type')
+        if not isinstance(name, str) or not name \
+                or '/' in name or '\\' in name \
+                or name in ('.', '..'):
+            fail('Preserved-material manifest item has an '
+                 'unsafe file name: ' + str(mp))
+        if not isinstance(sha, str) \
+                or not re.fullmatch('[0-9a-f]{64}', sha):
+            fail('Preserved-material manifest item for '
+                 + name + ' has no valid SHA-256: '
+                 + str(mp))
+        if typ not in SOURCE_TYPES:
+            fail('Preserved-material manifest item for '
+                 + name + ' has no valid source type '
+                 '(transcript/description/summary/notes): '
+                 + str(mp))
+        if name in out:
+            fail('Preserved-material manifest lists '
+                 + name + ' twice: ' + str(mp))
+        out[name] = item
+    return out
+
+
+def _preserved_inventory(root, files):
+    """Type every preserved file: (items, untyped names).
+    Resolution order: the manifest sidecar (hash-bound) ->
+    the recorded name marker -> the timed-caption format.
+    A manifest whose hash no longer matches its file is a
+    stale binding and fails; a manifest type that
+    contradicts the file's own name marker is a mislabel
+    at preservation time and fails."""
+    manifest = _preserved_manifest(root)
+    if manifest is not None:
+        known = {p.name for p in files}
+        stale = sorted(n for n in manifest if n not in known)
+        if stale:
+            fail('Preserved-material manifest lists files '
+                 'not preserved in transcripts/: '
+                 + ', '.join(stale))
+    items, untyped = [], []
+    for p in files:
+        sha = digest(p.read_bytes())
+        entry = manifest.get(p.name) \
+            if manifest is not None else None
+        name_type = _type_from_name(p)
+        if entry is not None:
+            if entry['sha256'] != sha:
+                fail('Preserved-material manifest binding '
+                     'is stale for ' + p.name
+                     + ' (SHA-256 mismatch)')
+            if name_type is not None \
+                    and name_type != entry['type']:
+                fail('Preserved-material type conflict for '
+                     + p.name + ': the manifest records '
+                     + entry['type'] + ' but the file name '
+                     'records ' + name_type)
+            items.append({'file': p.name, 'sha256': sha,
+                          'type': entry['type'],
+                          'via': 'manifest'})
+        elif name_type is not None:
+            items.append({'file': p.name, 'sha256': sha,
+                          'type': name_type, 'via': 'name'})
+        elif _is_timed_caption(p):
+            items.append({'file': p.name, 'sha256': sha,
+                          'type': 'transcript',
+                          'via': 'format'})
+        else:
+            untyped.append(p.name)
+    return items, untyped
+
+
+def _comparison_transcript_claims(text, typed_transcripts):
+    """Refusal lines for a comparison record claiming more
+    transcript coverage than the packet preserves. Two
+    mechanical shapes, read per sentence and both disarmed
+    by a negation anywhere in the same sentence — the
+    honest records say "transcripts were not retrieved"
+    and "no transcript was retrieved", and a claim scan
+    that cannot hear the negation would refuse the truth:
+    (1) a numeric claim ("3 transcripts", "three
+    transcripts") above the typed transcript count; (2)
+    when the packet preserves no transcript at all, an
+    unnegated assertion that transcripts were retrieved /
+    bound / preserved / used / fetched / obtained. The
+    numeric pattern refuses digits glued to a longer
+    alphanumeric token: a binding line's SHA-256 ends in
+    digits and sits directly before the preserved path
+    ("<hex>  transcripts/c1-..."), and the hash is not a
+    count. The
+    recorded limit of the sentence-level rule: a compound
+    sentence that asserts retrieval AND carries an
+    unrelated negation is outside the mechanical claim —
+    the comparison record is hash-bound into the stage
+    record and read at Gate 2, so the scan's job is the
+    plain mislabel, not adversarial prose."""
+    errors = []
+    sentences = re.split(r'(?<=[.!?])\s+|\n+', text)
+    numeric = re.compile(
+        r'(?<![0-9A-Za-z])'
+        r'(\d+|one|two|three|four|five|six|seven|eight|'
+        r'nine|ten|eleven|twelve)\s+transcripts?\b',
+        re.IGNORECASE)
+    assertion = re.compile(
+        r'\btranscripts?\b[^.!?]*\b(retrieved|bound|'
+        r'preserved|used|fetched|obtained)\b',
+        re.IGNORECASE)
+    for sent in sentences:
+        if _NEGATION.search(sent):
+            continue
+        for m in numeric.finditer(sent):
+            raw = m.group(1).lower()
+            claimed = int(raw) if raw.isdigit() \
+                else _NUMBER_WORDS[raw]
+            if claimed > typed_transcripts:
+                errors.append(
+                    'Comparison record claims '
+                    + str(claimed) + ' competitor '
+                    'transcript(s) but the packet preserves '
+                    + str(typed_transcripts)
+                    + ' item(s) typed transcript — a '
+                    'preserved description is not a '
+                    'transcript (programme item (j))')
+        if typed_transcripts == 0 \
+                and assertion.search(sent):
+            errors.append(
+                'Comparison record asserts competitor '
+                'transcripts were retrieved/bound/used '
+                'but the packet preserves no item typed '
+                'transcript — a preserved description is '
+                'not a transcript (programme item (j))')
+    return errors
+
+
 def check_comment(root, confirm):
     p = local_file(root / 'FRONT/COMMENTS_PLAN.json'); d = read(p)
     expected = d.get('consent_sha256')
@@ -155,7 +370,7 @@ def check_packet_comparison(root):
     # Gate 2 presentation guard for ledger packets (owner decision, 2026-11-19):
     # a narration may not be presented for owner text approval unless the
     # competitor comparison record exists in the packet, binding every
-    # preserved transcript by its exact SHA-256, or a recorded owner waiver
+    # preserved competitor item by its exact SHA-256, or a recorded owner waiver
     # of the comparison exists instead.
     waiver = root / 'comparison-waiver.md'
     if waiver.is_file() and not waiver.is_symlink():
@@ -169,17 +384,37 @@ def check_packet_comparison(root):
         if candidate.is_file() and not candidate.is_symlink(): comp = candidate; break
     if comp is None:
         fail('No competitor comparison record in packet (comparison.md/comparison.json) and no comparison-waiver.md; run the research-story comparison before presenting narration for owner text approval')
-    transcripts = root / 'transcripts'
-    files = []
-    if transcripts.is_dir() and not transcripts.is_symlink():
-        files = sorted(p for p in transcripts.iterdir() if p.is_file() and not p.is_symlink() and p.suffix.lower() in ('.srt', '.vtt', '.txt'))
+    # Programme item (j): the preserved material is typed
+    # (transcript/description/summary/notes) at preservation
+    # time and the guard reports the types separately — the
+    # pre-(j) guard lumped three descriptions into "3
+    # transcripts" on E14 and let E13's comparison be
+    # recorded against material it misnamed.
+    files = _preserved_files(root)
     if not files:
-        fail('No preserved competitor transcripts in packet transcripts/; nothing for the comparison to bind')
+        fail('No preserved competitor material in packet transcripts/; nothing for the comparison to bind')
+    items, untyped = _preserved_inventory(root, files)
+    if untyped:
+        fail('Preserved competitor material carries no recorded source type (INCOMPLETE): '
+             + ', '.join(untyped) + ' — type every preserved item at preservation time in '
+             'transcripts/manifest.json (schema ' + PRESERVED_SCHEMA + ': file, sha256, type) '
+             'or with a -<type> file-name marker (transcript/description/summary/notes); an '
+             'untyped item is never read as a transcript')
     text = comp.read_text(encoding='utf-8')
-    missing = [p.name for p in files if digest(p.read_bytes()) not in text]
+    missing = [it['file'] for it in items if it['sha256'] not in text]
     if missing:
-        fail('Comparison record does not bind these transcripts by SHA-256: ' + ', '.join(missing))
-    print('Competitor comparison record binds', len(files), 'transcript(s) by SHA-256:', comp)
+        fail('Comparison record does not bind these preserved items by SHA-256: ' + ', '.join(missing))
+    counts = {t: 0 for t in SOURCE_TYPES}
+    for it in items:
+        counts[it['type']] += 1
+    claims = _comparison_transcript_claims(text, counts['transcript'])
+    if claims:
+        fail(claims[0])
+    print('Competitor comparison record binds',
+          counts['transcript'], 'transcript(s),',
+          counts['description'], 'description(s),',
+          counts['summary'], 'summary(ies),',
+          counts['notes'], 'note(s) by SHA-256:', comp)
 
 def check_packet_state(root):
     state_file = root / 'episode-state.json'

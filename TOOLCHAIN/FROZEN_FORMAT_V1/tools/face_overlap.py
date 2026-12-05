@@ -22,7 +22,16 @@ the evidence pack BEFORE this build — never back-fitted):
     multiple scales (native, 0.5×, 0.25×, an on-screen-scale
     tiled pass when the shot magnifies its raw, 2× for small
     natives), unioned and deduped. Frame-side detection is
-    never the enumerator. A face is a raw detection at
+    never the enumerator. INGESTION IS CAPPED (programme
+    item (i), F19): a backing whose long edge exceeds
+    INGESTION_CAP_LONG_EDGE_PX is downscaled — a copy, for
+    detection only; the asset file is never modified — and
+    every detection is remapped back to raw coordinates
+    through the same affine remap the scale passes use, so
+    a recorded face box never moves (the capped-vs-native
+    agreement is pinned by face_ingestion_cap_negative_
+    tests on a real oversized portrait scan). A face is a
+    raw detection at
     score >= 0.5; scores in [0.3, 0.5) are a REVIEW BAND —
     recorded, never silently dropped; scores in [0.5, 0.7)
     are faces carrying a REVIEW flag (marginal — landmark
@@ -117,6 +126,23 @@ EYE_PLAUSIBLE_HEIGHT = (0.15, 0.55)
 NATIVE_DETECT_MIN_PX = 11.0
 ADJUDICATION_IOU = 0.3
 
+# Ingestion cap (programme item (i), F19): a native YuNet
+# pass over an 80 MP archival scan (10016x8011) allocates
+# several GB and OOM-killed still_preflight three times on
+# E12 (RSS 73 MB -> 6.1 GB in ~30 s); E12's per-episode
+# answer rewrote the assets at 4096 px, originals preserved.
+# The standing fix lives here instead: detection ingests a
+# COPY downscaled to this long edge (the asset is never
+# modified) and every detection is remapped back to raw
+# coordinates. 4000 px keeps the full pass set's peak near
+# the measured ~1.3 GB on a 10008x7752 original (whose
+# uncapped pass is OOM-killed on this VM) while a
+# 1920x1080 frame never samples more than ~3264 px across,
+# so no gate-visible detail is lost (the capped-vs-native
+# box agreement is pinned by
+# face_ingestion_cap_negative_tests.py).
+INGESTION_CAP_LONG_EDGE_PX = 4000
+
 # The gate-FIXED re-detection parameter set (item 9): an
 # adjudication's re-detection proof stands only when it
 # names exactly this set — the gate's own enumeration
@@ -143,7 +169,10 @@ REDETECTION_PARAMS = {
     "input": "raw-backing, enumeration pass set "
              "(native / 0.5x / 0.25x / onscreen-tiles "
              "at the carrier magnification / 2x "
-             "small-native)",
+             "small-native), ingested through the "
+             "4000 px long-edge cap (programme item "
+             "(i)) with detections remapped to raw "
+             "coordinates",
 }
 
 ENUMERATION_SCORE_FLOOR = REVIEW_BAND_MIN  # detector creation
@@ -275,14 +304,44 @@ def _detect_on_image(img, score_threshold):
     return out
 
 
+def _cap_for_detection(img):
+    """The ingestion cap (programme item (i)): (image the
+    detector may see, factor). An image whose long edge
+    exceeds INGESTION_CAP_LONG_EDGE_PX is downscaled — a
+    copy; the caller's image and the asset on disk are
+    never modified — and the factor (< 1) is what every
+    detection on the copy must be remapped by (see
+    _remap). At or under the cap the image passes through
+    untouched with factor 1.0, so an under-cap input's
+    detection path is byte-identical to the pre-cap gate."""
+    h, w = img.shape[:2]
+    long_edge = max(w, h)
+    if long_edge <= INGESTION_CAP_LONG_EDGE_PX:
+        return img, 1.0
+    import cv2
+    factor = INGESTION_CAP_LONG_EDGE_PX / long_edge
+    capped = cv2.resize(
+        img, (max(1, round(w * factor)),
+              max(1, round(h * factor))),
+        interpolation=cv2.INTER_AREA)
+    return capped, factor
+
+
 def detect_faces(image_path):
     """All detections at score >= SCORE_THRESHOLD on one
     image, as [{x, y, w, h, score, landmarks}] in image
     pixels. (The composite cross-check and the seal's
     matcher consume this; enumeration is enumerate_backing.)
+    An oversized image is ingested through the cap
+    (programme item (i)); the returned boxes are in the
+    ORIGINAL image's coordinates either way.
     """
     img = _read_image(image_path)
-    return _detect_on_image(img, SCORE_THRESHOLD)
+    img, factor = _cap_for_detection(img)
+    dets = _detect_on_image(img, SCORE_THRESHOLD)
+    if factor != 1.0:
+        dets = _remap(dets, factor)
+    return dets
 
 
 # --- classification ------------------------------------------
@@ -481,13 +540,36 @@ def _enumerate_dets(img, max_magnification=1.0):
     """The multi-scale detection core (Batch 16, Class G,
     C9): every scale enumerate_backing searches, as raw
     detections mapped to image coordinates + the pass
-    list. Redetection consumes THIS core — before the
-    split, redetection ran the detector once at native
-    scale, so a face enumeration found at 0.5x or 2x
-    could be 'not_found' by the very check meant to
-    confirm it."""
+    list + the ingestion record. Redetection consumes
+    THIS core — before the split, redetection ran the
+    detector once at native scale, so a face enumeration
+    found at 0.5x or 2x could be 'not_found' by the very
+    check meant to confirm it.
+
+    Programme item (i): the image is ingested through
+    _cap_for_detection FIRST; the pass set runs on the
+    capped copy (its scales and the tiles magnification
+    are ratios and keep their meaning), and every
+    detection is remapped back to the original image's
+    coordinates before returning, so callers see raw
+    coordinates exactly as before. The ingestion record
+    states whether the cap fired and by what factor."""
+    native_h, native_w = img.shape[:2]
+    img, cap_factor = _cap_for_detection(img)
+    ingestion = {
+        "capped": cap_factor != 1.0,
+        "factor": cap_factor,
+        "native_size": [native_w, native_h],
+        "detection_size": [img.shape[1], img.shape[0]],
+        "cap_long_edge_px": INGESTION_CAP_LONG_EDGE_PX,
+    }
     h, w = img.shape[:2]
     dets, passes = [], []
+    if cap_factor != 1.0:
+        passes.append({"pass": "ingestion-cap",
+                       "factor": cap_factor,
+                       "from_size": [native_w, native_h],
+                       "to_size": [w, h]})
 
     def run(name, image, factor, off=(0.0, 0.0)):
         found = _detect_on_image(image, ENUMERATION_SCORE_FLOOR)
@@ -527,7 +609,9 @@ def _enumerate_dets(img, max_magnification=1.0):
                        "detections": count})
     if w < 960:
         run("upscale-2x", _scaled(img, 2.0), 2.0)
-    return dets, passes
+    if cap_factor != 1.0:
+        dets = _remap(dets, cap_factor)
+    return dets, passes, ingestion
 
 
 def enumerate_backing(image_path, max_magnification=1.0):
@@ -539,13 +623,17 @@ def enumerate_backing(image_path, max_magnification=1.0):
     scale tiled pass when the shot magnifies its raw (every
     face also evaluated at its effective on-screen scale);
     2× for small natives. Returns {faces, review_band,
-    passes} with every face's raw box, score, landmarks,
-    REVIEW flag and eye path. Raises FaceCheckUnavailable
-    when the detector cannot run."""
+    passes, ingestion} with every face's raw box, score,
+    landmarks, REVIEW flag and eye path; ingestion records
+    the programme-(i) cap (whether it fired, the factor,
+    the native and detection sizes). Raises
+    FaceCheckUnavailable when the detector cannot run."""
     img = _read_image(image_path)
-    dets, passes = _enumerate_dets(img, max_magnification)
+    dets, passes, ingestion = _enumerate_dets(
+        img, max_magnification)
     out = classify_detections(dets)
     out["passes"] = passes
+    out["ingestion"] = ingestion
     return out
 
 
@@ -966,7 +1054,8 @@ def redetection_outcome(image_path, claimed_box,
     # magnified carrier was missing from the very
     # proof meant to confirm enumeration's result.
     img = _read_image(image_path)
-    dets, _passes = _enumerate_dets(img, max_magnification)
+    dets, _passes, _ingestion = _enumerate_dets(
+        img, max_magnification)
     for d in classify_detections(dets)["faces"]:
         if _iou(d, claimed_box) >= ADJUDICATION_IOU:
             return "found"
@@ -998,8 +1087,8 @@ def redetection_outcome_region(image_path, region,
     # at the region's native scale. Batch 17 (G-4):
     # and at the carrier's magnification, as in
     # redetection_outcome.
-    dets, _passes = _enumerate_dets(img[y0:y1, x0:x1],
-                                    max_magnification)
+    dets, _passes, _ingestion = _enumerate_dets(
+        img[y0:y1, x0:x1], max_magnification)
     faces = classify_detections(dets)["faces"]
     return "found" if faces else "not_found"
 
@@ -1869,7 +1958,8 @@ def main(argv):
                    for f in out["faces"]],
          "review_band": [_raw_out(d)
                          for d in out["review_band"]],
-         "passes": out["passes"]}, indent=1))
+         "passes": out["passes"],
+         "ingestion": out["ingestion"]}, indent=1))
     return 0
 
 

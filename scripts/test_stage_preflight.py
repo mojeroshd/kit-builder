@@ -187,4 +187,63 @@ class AuthoredPlan(unittest.TestCase):
   with patch.object(B.R,'require_research',return_value={'synthetic':True}),self.assertRaisesRegex(ValueError,'Payer pointer'):self.make(spec=bad)
  def test_active_native_placeholder_detected(self):
   with contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'placeholders'):P.check_draft(self.f.root,C.project(self.f.root))
+
+class PacketComparisonSourceTypes(unittest.TestCase):
+ # Programme item (j): preserved competitor material carries a
+ # recorded source type; the comparison guard refuses to call a
+ # description a transcript and refuses an untyped item as
+ # INCOMPLETE. Fixtures model the sealed packets' real shapes.
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)/'packet';(self.root/'transcripts').mkdir(parents=True)
+ def preserve(self,name,body=b'preserved body'):
+  p=self.root/'transcripts'/name;p.write_bytes(body);return hashlib.sha256(body).hexdigest()
+ def comparison(self,hashes,prose):
+  (self.root/'comparison.md').write_text('# Competitor comparison\n\n'+prose+'\n\n'+'\n'.join(hashes)+'\n')
+ def manifest(self,items):
+  (self.root/'transcripts'/'manifest.json').write_text(json.dumps({'schema':'timeledger.preserved-material.v1','items':items}))
+ def run_guard(self):
+  out=io.StringIO()
+  with contextlib.redirect_stdout(out):P.check_packet_comparison(self.root)
+  return out.getvalue()
+ def test_e13_shape_descriptions_pass_as_typed(self):
+  h1=self.preserve('c1-old-ledger-description.txt',b'description one');h2=self.preserve('c2-declassified-description.txt',b'description two')
+  # The sealed E13 record's own binding shape: each hash on its
+  # own line, followed by the preserved path — the hash's
+  # trailing digits are not a transcript count.
+  (self.root/'comparison.md').write_text('# Competitor comparison\n\nCompetitor transcripts were attempted by agent retrieval and were NOT retrievable. The comparison rests on the full public descriptions preserved below.\n\n'+h1+'  transcripts/c1-old-ledger-description.txt\n'+h2+'  transcripts/c2-declassified-description.txt\n')
+  out=self.run_guard();self.assertIn('binds 0 transcript(s), 2 description(s)',out)
+ def test_manifest_typed_descriptions_pass(self):
+  h1=self.preserve('rival-a.txt',b'desc a');self.manifest([{'file':'rival-a.txt','sha256':h1,'type':'description','origin':'youtube','method':'api','retrieved':'2026-12-05'}])
+  self.comparison([h1],'The comparison rests on the preserved description; no transcript was retrieved.')
+  out=self.run_guard();self.assertIn('binds 0 transcript(s), 1 description(s)',out)
+ def test_manifest_typed_txt_transcript_passes_as_transcript(self):
+  h1=self.preserve('rival-b.txt',b'00:00 host: welcome back');self.manifest([{'file':'rival-b.txt','sha256':h1,'type':'transcript','origin':'youtube','method':'owner-supplied','retrieved':'2026-12-05'}])
+  self.comparison([h1],'One transcript was retrieved and is bound below.')
+  out=self.run_guard();self.assertIn('binds 1 transcript(s), 0 description(s)',out)
+ def test_comparison_claiming_transcripts_over_descriptions_fails(self):
+  h1=self.preserve('c1-rival-description.txt',b'desc');self.comparison([h1],'Two transcripts were retrieved and bound for this comparison.')
+  with self.assertRaisesRegex(ValueError,'not a transcript'):self.run_guard()
+ def test_numeric_claim_above_typed_count_fails(self):
+  h1=self.preserve('real.en.srt',b'1\n00:00:01,000 --> 00:00:02,000\nhello\n');h2=self.preserve('c1-rival-description.txt',b'desc')
+  self.comparison([h1,h2],'Three transcripts inform this comparison.')
+  with self.assertRaisesRegex(ValueError,'claims 3 competitor'):self.run_guard()
+ def test_untyped_preserved_item_is_incomplete(self):
+  h1=self.preserve('rival.txt',b'untyped body');self.comparison([h1],'The comparison rests on the preserved material.')
+  with self.assertRaisesRegex(ValueError,'no recorded source type \\(INCOMPLETE\\)'):self.run_guard()
+ def test_manifest_name_conflict_fails(self):
+  h1=self.preserve('c1-rival-description.txt',b'desc');self.manifest([{'file':'c1-rival-description.txt','sha256':h1,'type':'transcript'}])
+  self.comparison([h1],'The comparison rests on the preserved material.')
+  with self.assertRaisesRegex(ValueError,'type conflict'):self.run_guard()
+ def test_stale_manifest_binding_fails(self):
+  self.preserve('c1-rival-description.txt',b'changed body');self.manifest([{'file':'c1-rival-description.txt','sha256':'0'*64,'type':'description'}])
+  self.comparison(['0'*64],'The comparison rests on the preserved material.')
+  with self.assertRaisesRegex(ValueError,'binding is stale'):self.run_guard()
+ def test_manifest_entry_for_missing_file_fails(self):
+  h1=self.preserve('c1-rival-description.txt',b'desc');self.manifest([{'file':'c1-rival-description.txt','sha256':h1,'type':'description'},{'file':'ghost-description.txt','sha256':'1'*64,'type':'description'}])
+  self.comparison([h1],'The comparison rests on the preserved material.')
+  with self.assertRaisesRegex(ValueError,'not preserved in transcripts/'):self.run_guard()
+ def test_manifest_with_bad_type_fails(self):
+  h1=self.preserve('c1-rival-description.txt',b'desc');self.manifest([{'file':'c1-rival-description.txt','sha256':h1,'type':'verbatim'}])
+  self.comparison([h1],'The comparison rests on the preserved material.')
+  with self.assertRaisesRegex(ValueError,'no valid source type'):self.run_guard()
 if __name__=='__main__':unittest.main()

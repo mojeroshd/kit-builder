@@ -3097,3 +3097,68 @@ Two recorded defects closed at the mechanism level:
   golden set (26 shots, 20 templates) is clean.
   Standing suites: `tools/spec_parity_negative_tests.py`,
   `tools/completion_marker_negative_tests.py`.
+
+## Programme items (i)+(j) — YuNet ingestion cap + preserved-material source types (2026-12-05, lib-2.19)
+
+- **Ingestion cap (item (i), F19).** Face enumeration
+  ingested the raw backing at native scale; one 80 MP
+  archival scan (10016x8011) allocated several GB and
+  OOM-killed still_preflight three times on E12, whose
+  per-episode answer rewrote the assets at 4096 px. The
+  cap now lives in `tools/face_overlap.py`:
+  `INGESTION_CAP_LONG_EDGE_PX = 4000`. Detection (the
+  enumeration pass set and `detect_faces`) ingests a
+  COPY downscaled to a 4000 px long edge — the asset is
+  never modified — and every detection is remapped back
+  to raw coordinates through the same affine remap the
+  scale passes use, so a recorded face box never moves.
+  The enumeration result carries an `ingestion` record
+  (capped, factor, native and detection sizes) and the
+  pass list names the `ingestion-cap` pass when it
+  fires. Measured on the real E13 Supreme Court original
+  (10008x7752): the uncapped enumeration is OOM-killed
+  on this VM; the capped path completes with 93 faces
+  at ~1.3 GB peak RSS. Capped-vs-native agreement is
+  pinned on a real oversized portrait scan
+  (`tools/fixtures_cap/morgenthau-portrait-5000.jpg`,
+  3977x5000): dominant face IoU >= 0.85, edges within
+  10% of face width, eyes within 5%, every strong face
+  matched both ways, an under-cap image's face list
+  identical with and without the cap, and the detector
+  instrumented at `_detect_on_image` to prove no input
+  over the cap is ever fed. Standing suite:
+  `tools/face_ingestion_cap_negative_tests.py`. The cap
+  binds future ingestion only; sealed packets and their
+  recorded boxes are untouched (E12/E13's shipped assets
+  already sit at their own 4096 px ceiling — a re-run
+  there takes the capped path at factor >= 0.977, inside
+  the proven tolerance, and sealed packets are not
+  re-run regardless).
+- **Source types for preserved competitor material
+  (item (j), F20).** The Gate 2 comparison guard
+  (`scripts/stage_preflight.py`) called every preserved
+  file in a packet's `transcripts/` a transcript —
+  E14's preflight reported "3 transcripts" for three
+  public descriptions, and E13's comparison had to be
+  re-recorded for the same mislabel. Every preserved
+  item now carries its type (`transcript` /
+  `description` / `summary` / `notes`) from preservation
+  time: the provenance sidecar `transcripts/manifest.json`
+  (schema `timeledger.preserved-material.v1`), the
+  recorded `-<type>` name marker, or the timed-caption
+  format itself (`.srt`/`.vtt` with cue timings).
+  `transcripts/` remains the standing intake folder for
+  all preserved competitor material, real transcripts
+  included. The guard types every file, reports the
+  counts separately, refuses an untyped item as
+  INCOMPLETE, refuses a stale or name-contradicting
+  sidecar, and refuses a comparison record claiming more
+  transcripts than the typed count (numeric claims, or —
+  when none are preserved — an unnegated assertion that
+  transcripts were retrieved/bound/used). On the sealed
+  packets the guard now reports E13 as 0 transcripts /
+  4 descriptions, E14 as 0/3, E11 as 0/3, and E1's real
+  `.vtt` set as 3 transcripts. The convention is written
+  in `TOOLCHAIN/RULES/research-story.md`. Standing
+  tests: the `PacketComparisonSourceTypes` class in
+  `scripts/test_stage_preflight.py`.
