@@ -175,7 +175,57 @@
       "recorded_by": "Agent (E15 Gate 1 record, 2026-12-05)",
       "sealed_on": "2026-12-05T22:32:13+00:00",
       "sha256": "4d53f8d934688d1611812c65f9537031bb5399b42bf5e317384742d70d05ed1a"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "2d5b458f624bd3884b7741649a9f689ab9149140d8a535e814c3c77cd745ff5b"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
+        },
+        "repair_requests": 2,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "bfa96c7d4dcfd826c0edc3b7ffacbf78c67c61bfc016c76fa1ff262779330194"
+        }
+      },
+      "date": "2026-12-05",
+      "prev_digest": "0e714777d13543f558d99b3bf7dd3f5d9a41caf8009651f64ff4b1c2a0f84f9c",
+      "recorded_by": "Agent (E15 voice)",
+      "sealed_on": "2026-12-05T22:49:49+00:00",
+      "sha256": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
     }
   },
-  "state_sha256": "67449c6b69a9c443f89a2855cadd71047c86bb40a5fba4d33631ef17a9f2e40a"
+  "state_sha256": "60b6c59c8f52f1347d01ecdf3bd8ac49ec24ff503ad48c1172b00cad767ec1fe"
 }
