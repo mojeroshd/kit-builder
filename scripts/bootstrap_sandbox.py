@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare two full checkouts and external dependencies; never render or publish."""
+"""Prepare the kit-builder checkout and external dependencies; never render or publish."""
 import argparse
 import hashlib
 import json
@@ -16,8 +16,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "TOOLCHAIN/SYSTEM/scripts/python"))
 from front_test_environment import probe_python_dependencies
 
-REPOS = {'kit-builder': 'https://github.com/mojeroshd/kit-builder.git',
-         'studio': 'https://github.com/mojeroshd/studio.git'}
+REPOS = {'kit-builder': 'https://github.com/mojeroshd/kit-builder.git'}
 NAME = 'Notion AI'
 EMAIL = 'notion-ai@users.noreply.github.com'
 REFSPEC = '+refs/heads/*:refs/remotes/origin/*'
@@ -138,11 +137,10 @@ def install_hooks(repo, hooks):
     """Point this clone's core.hooksPath at its tracked hooks.
 
     Audit 2026-11-22, item R: the kit pre-push hook runs the gate
-    suites before a push; Studio's tracked .githooks/pre-commit
-    existed for months without ever running because no clone had
-    hooksPath set. This binds only clones on machines where the
-    bootstrap ran — stated honestly in docs/RUNBOOK.md; it is not
-    a server-side guarantee.
+    suites before a push, but a tracked hooks directory only runs
+    when a clone's hooksPath points at it. This binds only clones
+    on machines where the bootstrap ran — stated honestly in
+    docs/RUNBOOK.md; it is not a server-side guarantee.
     """
     require(hooks.is_dir(), 'Hooks directory missing: ' + str(hooks))
     # Only write when the binding is missing or different: a config
@@ -201,22 +199,26 @@ def verify_dependencies(python, node_modules, req):
     require(browser.is_file() and os.access(browser, os.X_OK), 'Remotion browser missing')
 
 
-def install_dependencies(root, kit, studio):
+def install_dependencies(root, kit):
     deps = root / 'dependencies'
     no_link(deps)
     deps.mkdir(exist_ok=True)
     req = kit / 'TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock'
-    pkg = studio / 'package.json'
-    lock = studio / 'package-lock.json'
+    # The pinned Node runtime definition is vendored in the kit
+    # checkout (TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/) since
+    # 2026-12-05; before that it was read from a Studio checkout,
+    # which kept the retired Studio repo a live setup dependency.
+    pkg = kit / 'TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package.json'
+    lock = kit / 'TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap/package-lock.json'
     spec = {'python_lock_sha256': hashlib.sha256(req.read_bytes()).hexdigest(),
-            'studio_package_sha256': hashlib.sha256(pkg.read_bytes()).hexdigest(),
-            'studio_lock_sha256': hashlib.sha256(lock.read_bytes()).hexdigest(),
+            'package_sha256': hashlib.sha256(pkg.read_bytes()).hexdigest(),
+            'package_lock_sha256': hashlib.sha256(lock.read_bytes()).hexdigest(),
             'python': list(sys.version_info[:2]), 'python_extras': list(PY_EXTRAS)}
     target = deps / 'runtime'
     if not installed_marker(target, spec):
         target.mkdir(mode=0o700)
         python = target / 'python'
-        node = target / 'studio-node'
+        node = target / 'node'
         node.mkdir()
         shutil.copyfile(pkg, node / 'package.json')
         shutil.copyfile(lock, node / 'package-lock.json')
@@ -231,7 +233,7 @@ def install_dependencies(root, kit, studio):
         verify_dependencies(python, node / 'node_modules', req)
         (target / '.bootstrap-spec.json').write_bytes((json.dumps(spec, sort_keys=True, indent=2)+'\n').encode("utf-8"))
     python = target / 'python'
-    node_modules = target / 'studio-node/node_modules'
+    node_modules = target / 'node/node_modules'
     require(python.is_dir(), 'Installed Python dependencies missing')
     verify_dependencies(python, node_modules, req)
     return python, node_modules
@@ -260,21 +262,16 @@ def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, a
     require(re.match(r'^v(\d+)', node) and int(node[1:].split('.')[0]) >= 22, 'Node 22+ is required')
     print('prerequisites: Python 3.13, Node 22+, git, npm, ffmpeg, ffprobe and OpenSSL available')
     repos = repositories or REPOS
-    require(set(repos) == set(REPOS), 'Both repository origins required')
+    require(set(repos) == set(REPOS), 'Unexpected repository set: only the kit-builder origin is pinned')
     kit = prepare_repo(root, 'kit-builder', repos['kit-builder'], secret, author_name, author_email)
     print('kit-builder: full clone '+str(kit))
-    studio = prepare_repo(root, 'studio', repos['studio'], secret, author_name, author_email)
-    print('studio: full clone '+str(studio))
     install_hooks(kit, kit / 'scripts' / 'hooks')
-    install_hooks(studio, studio / '.githooks')
-    print('git hooks: core.hooksPath installed in both clones (binds only these clones)')
+    print('git hooks: core.hooksPath installed in the kit clone (binds only this clone)')
     print('git identity: '+author_name+' <'+author_email+'> (local only)')
-    python, node_modules = install_dependencies(root, kit, studio)
+    python, node_modules = install_dependencies(root, kit)
     ignore_local_link(kit, 'test-deps')
-    ignore_local_link(studio, 'node_modules')
     safe_link(kit / 'test-deps', python)
-    safe_link(studio / 'node_modules', node_modules)
-    print('dependencies: external, linked to both checkouts')
+    print('dependencies: external, linked to the kit checkout')
     activate = root / 'activate.sh'
     content = ('# Source for this shell; no credentials are stored here.\n'
                + 'export PYTHONPATH='+shlex.quote(str(python))+'${PYTHONPATH:+:$PYTHONPATH}\n'
@@ -282,7 +279,6 @@ def bootstrap(workspace, token_file=None, repositories=None, author_name=NAME, a
     write_once(activate, content)
     print('shell: source '+shlex.quote(str(activate)))
     print('git credentials: python3 -B '+shlex.quote(str(kit / 'scripts/bootstrap_sandbox.py'))+' git --workspace '+shlex.quote(str(workspace))+' --repo kit-builder -- fetch origin')
-    print('studio inputs: verify and stage each required handoff separately; no render approval inferred')
     return {'root': str(root), 'token_file': str(secret)}
 
 

@@ -4,6 +4,60 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent/'SYSTEM/scripts/python'))
+# Entries whose process tree drives the render/face machinery
+# directly (the frozen tools import cv2 in-process or in children
+# that inherit this interpreter's environment verbatim).
+CV2_COMMANDS = ('studio-build', 'render-host', 'review', 'channel')
+
+def _cv2_importable():
+    import importlib.util
+    try:
+        return importlib.util.find_spec('cv2') is not None
+    except (ImportError, ValueError):
+        return False
+
+def environment_refusal(argv, version_info=None, cv2_ok=None):
+    """Refuse to start outside the one supported environment.
+
+    The E14 face-stage suites died deep inside a run with 'cv2 is
+    not importable' because they were launched under the system
+    Python 3.12 instead of the pinned 3.13 + kitdeps environment —
+    identically on pristine main, so the failure read as a code
+    defect. The refusal now happens at the door, by name.
+
+    Python 3.13 is required for EVERY entry. cv2 is required for
+    the entries in CV2_COMMANDS, the 'resume doctor' pair and the
+    default manager path. 'front', 'test', 'handoff' and
+    'friction' are exempt from the cv2 half: 'front setup'
+    provisions the dependency target itself, and the acceptance
+    runner assembles child environments from that target — CI's
+    own run.py interpreter runs the acceptance command without
+    cv2 importable in-process, so a blanket refusal would break
+    the provisioning route it protects. The version half has no
+    exemptions: every supported route pins 3.13.
+    """
+    version = tuple(version_info[:2]) if version_info is not None \
+        else tuple(sys.version_info[:2])
+    if version != (3, 13):
+        return ('run.py refuses to start: Python 3.13 is required '
+                f'(this interpreter is {version[0]}.{version[1]}); '
+                'use the sandbox runtime (see '
+                'scripts/bootstrap_sandbox.py)')
+    cmd = argv[1] if len(argv) > 1 else None
+    needs_cv2 = (cmd in CV2_COMMANDS or cmd is None
+                 or (cmd == 'resume' and len(argv) > 2
+                     and argv[2] == 'doctor'))
+    if needs_cv2:
+        ok = _cv2_importable() if cv2_ok is None else cv2_ok
+        if not ok:
+            return ('run.py refuses to start: cv2 is not importable '
+                    'in this interpreter; the suite/render '
+                    'environment requires opencv (the sandbox '
+                    'dependency target provides it — source '
+                    'activate.sh, or put the kitdeps directory on '
+                    'PYTHONPATH)')
+    return None
+
 def friction_search(argv):
     import argparse
     parser = argparse.ArgumentParser(prog='run.py friction', description='Search recorded stop resolutions')
@@ -23,6 +77,10 @@ def friction_search(argv):
     return 0
 
 def dispatch():
+    refusal = environment_refusal(sys.argv)
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        return 2
     if len(sys.argv)>1 and sys.argv[1] in ('-h','--help'):
         print('Kit Builder Phase 1: front (episode workflow), test (default or --extended), friction (recorded stop search).')
         print('Historical direct commands are retained but not certified; see TOOLCHAIN/README.md. Legacy check is isolated: run.py legacy check.')

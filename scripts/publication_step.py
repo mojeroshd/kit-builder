@@ -316,23 +316,27 @@ def validate_owner_image(path):
             'native_not_upscaled': 'unverified: image pixels and metadata cannot prove provenance'}
 
 
-REAL_RELEASE_PREFIX = 'https://github.com/mojeroshd/studio/releases/tag/'
+REAL_RELEASE_PREFIX = 'https://github.com/mojeroshd/kit-builder/releases/tag/'
 
 def validate_fixture_claim(fixture, studio_release, srt_name):
     """--fixture is self-cancelling (audit 2026-11-22, item S).
 
     Fixture mode exists to label a SYNTHETIC subtitle fixture. If
-    the inputs claim real release provenance — a real Studio
+    the inputs claim real release provenance — a real kit-builder
     release URL, or the release asset name captions.srt — the
     fixture label would be a lie about real inputs, so the step
     refuses instead of quietly skipping the provenance checks.
     Returns the provenance mode for the manifest.
+
+    The prefix named the Studio repo until 2026-12-05; episode
+    releases live on kit-builder now (the Studio repo is a retired
+    archive), so the real-release shape is the kit-builder one.
     """
     if fixture:
         if isinstance(studio_release, str) and \
                 studio_release.startswith(REAL_RELEASE_PREFIX):
             raise ValueError(
-                'fixture mode refuses a real Studio release URL: a '
+                'fixture mode refuses a real kit-builder release URL: a '
                 'fixture label on real inputs is self-cancelling — '
                 'rerun without --fixture to verify the release '
                 'provenance for real')
@@ -344,9 +348,9 @@ def validate_fixture_claim(fixture, studio_release, srt_name):
         return 'fixture'
     if not (isinstance(studio_release, str)
             and studio_release.startswith(REAL_RELEASE_PREFIX)):
-        raise ValueError('verified Studio release URL required')
+        raise ValueError('verified kit-builder release URL required')
     if srt_name != 'captions.srt':
-        raise ValueError('Studio subtitle asset must be captions.srt')
+        raise ValueError('release subtitle asset must be captions.srt')
     return 'release'
 
 

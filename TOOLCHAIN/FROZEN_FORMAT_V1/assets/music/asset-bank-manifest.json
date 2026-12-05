@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "title": "Studio channel asset bank v1",
+  "scope": "Owner-only private workspace. No public distribution of raw audio.",
+  "release_tag": "studio-channel-asset-bank-v1",
+  "target_commit": "620022183f832dfceea97ec5d70abe046f820b7a",
+  "note": "Six proposed procedural drafts excluded by owner. Owner backgrounds 02 and 11 excluded. Original audio filenames mapped to upload-safe names.",
+  "assets": [
+    {
+      "filename": "LITE-BRITE-Density-and-Time.mp3",
+      "original_filename": "LITE BRITE - Density & Time.mp3",
+      "kind": "music",
+      "sha256": "6bc332b02198f6b3599eb0d4ee1914b5feab41f26556b3b627c6a5a5d59f795a",
+      "duration_seconds": 1077.133061,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+      "original_filename": "Maestro Tlakaelel - Jesse Gallagher.mp3",
+      "kind": "music",
+      "sha256": "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+      "duration_seconds": 914.99102,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "EBB-Density-and-Time.mp3",
+      "original_filename": "EBB - Density & Time.mp3",
+      "kind": "music",
+      "sha256": "107b34b0728532172f1ea42dcb57aaff12f7e99322183dd6db7c41e001cf9135",
+      "duration_seconds": 880.43102,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "TORSION-Density-and-Time.mp3",
+      "original_filename": "TORSION - Density & Time.mp3",
+      "kind": "music",
+      "sha256": "6e2d504c45d871ea6a97a5b892583abb389c90b3f8f2e1f4560ce5db000e5e84",
+      "duration_seconds": 673.776327,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "AETHER-Density-and-Time.mp3",
+      "original_filename": "AETHER - Density & Time.mp3",
+      "kind": "music",
+      "sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a",
+      "duration_seconds": 527.020408,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "CAVERNS-Density-and-Time.mp3",
+      "original_filename": "CAVERNS - Density & Time.mp3",
+      "kind": "music",
+      "sha256": "2569f753b71643388d009a651297e6ebfcc5e4dbe49f0741da86607bcfdda67d",
+      "duration_seconds": 451.709388,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "Hostile-Planet-Quincas-Moreira.mp3",
+      "original_filename": "Hostile Planet - Quincas Moreira.mp3",
+      "kind": "music",
+      "sha256": "8312e07144611b05e81657fc450eb2a0a714e76c6b1b8f366bc0f2ce7681718a",
+      "duration_seconds": 404.636735,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "Your-Suggestions-Unicorn-Heads.mp3",
+      "original_filename": "Your Suggestions - Unicorn Heads.mp3",
+      "kind": "music",
+      "sha256": "12f637888f6d139165cc7dbe834b1b7d3196b991d77f330e30bd47100967f602",
+      "duration_seconds": 364.251429,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "Rapid-Unscheduled-Disassembly-The-Grey-Room-and-Density-Time.mp3",
+      "original_filename": "Rapid Unscheduled Disassembly - The Grey Room _ Density & Time.mp3",
+      "kind": "music",
+      "sha256": "799ae8fcec452cc856adca8d05bda72674f2644c86215a1db5c3ea3d109cddc5",
+      "duration_seconds": 337.240816,
+      "provenance": "Owner supplied; owner-transcribed YouTube Audio Library licence; owner-only private workspace"
+    },
+    {
+      "filename": "owner-background-01.jpg",
+      "kind": "owner-background",
+      "sha256": "42901a6611a5bcdf929e070dbf55a817d063db8547b3f05acb06220c0e57b32f",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-03.jpg",
+      "kind": "owner-background",
+      "sha256": "cc842a9a3fd92052afd0bae9bd9a65a01d80c425b16e93364989e2e44776bd61",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-04.jpg",
+      "kind": "owner-background",
+      "sha256": "f7ec6dc448daef52c37bea43b6a43dfa2b90e9e50c649077c6bd9d02f1231549",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-05.jpg",
+      "kind": "owner-background",
+      "sha256": "4cb11cc4f286f9131005b9e0e5f56bc66fe2afe0d7794564234145cd19c2cf96",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-06.jpg",
+      "kind": "owner-background",
+      "sha256": "0281b6d48a20e0d341dc65e0f8c1ffa4eb0d88d720a381df45537ec13a1656aa",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-07.jpg",
+      "kind": "owner-background",
+      "sha256": "d776fded5111862afb8233c11e0d30b0fc557c0a94a2ed536097ba5ce204402e",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-08.jpg",
+      "kind": "owner-background",
+      "sha256": "1fac42f70b32b89ce3b048a0ef4f02345529f7655048634a68b9d652e2648963",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-09.jpg",
+      "kind": "owner-background",
+      "sha256": "02ba1a4989937de7ade54206e341678545075d9fd32e84ab3c0b308e9a21fd3b",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "owner-background-10.jpg",
+      "kind": "owner-background",
+      "sha256": "1efc3a6fd991ead4bac988096fc71fd8339485dd4960b740734fc3108990fa53",
+      "width": 1920,
+      "height": 1080,
+      "provenance": "Owner-provided generic atmosphere; no on-screen Source credit"
+    },
+    {
+      "filename": "Music.jpg",
+      "kind": "owner-screenshot",
+      "sha256": "691629aa09993d1299f969bdc6a4b279890e2be888760066cd8ffa2a91228aec",
+      "provenance": "Attribution-not-required filter and first eight titles visible; owner states ninth also belongs to library"
+    },
+    {
+      "filename": "youtube-audio-library-terms.txt",
+      "kind": "licence-evidence",
+      "sha256": "3e4893c5d3ea8cd48ea497aa9b6be9447362c07e05dae66832dee638b730e9d8",
+      "provenance": "Owner-transcribed modal and complete extracted official Help article"
+    }
+  ]
+}

@@ -198,6 +198,57 @@ def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+_BINARY_LABELS = (
+    (b"RIFF", 8, b"WAVE", "a WAV audio file"),
+    (b"fLaC", None, None, "a FLAC audio file"),
+    (b"ID3", None, None, "an MP3 audio file"),
+    (b"OggS", None, None, "an Ogg media container"),
+    (b"MThd", None, None, "a MIDI file"),
+)
+
+
+def _binary_kind(raw: bytes):
+    """Name a known binary container by its magic bytes."""
+    for magic, off, magic2, label in _BINARY_LABELS:
+        if raw[:len(magic)] != magic:
+            continue
+        if off is not None and raw[off:off + len(magic2)] != magic2:
+            continue
+        return label
+    if len(raw) >= 8 and raw[4:8] == b"ftyp":
+        return "an MP4/M4A media container"
+    if raw[:2] in (b"\xff\xfb", b"\xff\xf3", b"\xff\xf2"):
+        return "an MP3 audio file"
+    return None
+
+
+def input_type_error(flag: str, path):
+    """Type-check one text/JSON input at the door (2026-12-05).
+
+    A wrong-type input used to surface deep inside the run as a
+    bare UnicodeDecodeError — the recorded case is the episode's
+    WAV handed to --narration, whose text is forwarded to the
+    validator. Returns a refusal message naming the flag and what
+    the file actually looks like, or None when the head of the
+    file is plausible UTF-8 text. An unreadable file returns None:
+    the layers below already fail closed on it, as before.
+    """
+    try:
+        raw = Path(path).read_bytes()[:8192]
+    except OSError:
+        return None
+    label = _binary_kind(raw)
+    if label is not None:
+        return (f"--{flag} was handed {label} ({path}); this "
+                f"input must be a text file")
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return (f"--{flag} file is not UTF-8 text ({path}); this "
+                f"input must be a text file")
+    return None
+
+
 def verify_asr_binding(asr_raw, alignment_doc, log_doc):
     """v2.12 item 9 — bind the ASR stream the word-sync layer is
     about to audit to the episode's sealed narration alignment.
@@ -1474,6 +1525,28 @@ def main() -> int:
         ap.error("missing required arguments: "
                  + ", ".join("--" + m.replace("_", "-")
                              for m in missing))
+
+    # Input type check (2026-12-05): the text/JSON inputs are
+    # type-checked at the door, before any layer runs — a binary
+    # handed to one of them is a cannot-run shape, PREFLIGHT
+    # INCOMPLETE in the Class M1 vocabulary, never a deep
+    # UnicodeDecodeError from inside a layer.
+    for _flag, _path in (("narration", a.narration),
+                         ("alignment", a.alignment),
+                         ("asr-words", a.asr_words),
+                         ("shotlist", a.shotlist),
+                         ("pool", a.pool),
+                         ("cues", a.cues),
+                         ("data", a.data)):
+        if _path is None:
+            continue
+        _err = input_type_error(_flag, _path)
+        if _err is not None:
+            print(f"PREFLIGHT INCOMPLETE: {_err} — the run "
+                  "cannot start on a wrong-type input")
+            print("no preflight record written — the full render "
+                  "must not start")
+            return cr.EXIT_INCOMPLETE
 
     # v2.11 (Class M1, F-38/F-39): two cannot-run shapes are
     # named BEFORE any layer runs, in the runner's vocabulary

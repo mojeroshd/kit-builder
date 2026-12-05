@@ -26,7 +26,7 @@ python3 -B scripts/bootstrap_sandbox.py --token-file /path/to/owner-supplied-tok
 
 Omit `--token-file` when `/data/.kit-builder-secrets/setup-token` already
 exists. `--workspace /absolute/existing/path` selects another sandbox root;
-the command prints its resolved canonical paths. Both complete clones and the
+the command prints its resolved canonical paths. The complete clone and the
 external locked dependencies are under `kit-sandbox` there. It safely reuses an
 existing owner-only token, never stores credentials in Git configuration, and
 uses the local `Notion AI` identity by default (`--git-name` and `--git-email`
@@ -42,7 +42,7 @@ command-scoped credentials, use the printed helper, for example:
 python3 -B /data/kit-sandbox/kit-builder/scripts/bootstrap_sandbox.py git --repo kit-builder -- fetch origin
 ```
 
-Use `--workspace` for a nondefault sandbox, and `--repo studio` for Studio.
+Use `--workspace` for a nondefault sandbox.
 The helper accepts only fetch, pull, push and ls-remote and only supplies the
 credential to HTTPS github.com. Run acceptance from the prepared kit checkout:
 
@@ -52,7 +52,7 @@ cd /data/kit-sandbox/kit-builder
 python3 -B TOOLCHAIN/run.py test
 ```
 
-Studio inputs and provider credentials still require their own documented
+Provider credentials still require their own documented
 verification and approvals; bootstrap does not authorize rendering or release.
 
 The optional no-cost credential check uses the same honest provider transport and

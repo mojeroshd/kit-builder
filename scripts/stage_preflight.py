@@ -145,16 +145,18 @@ def check_draft(root, c, review_ready=False):
     print('who_paid:',paid,'—',target)
     print('Duration plan SHA-256:',native['plan_sha256'])
 
-def check_packet_review(packet):
+def packet_root(packet):
+    raw = Path(packet).absolute()
+    if any(q.is_symlink() for q in (raw, *raw.parents)) or not raw.is_dir():
+        fail('Missing or linked packet path: ' + str(raw))
+    return raw.resolve()
+
+def check_packet_comparison(root):
     # Gate 2 presentation guard for ledger packets (owner decision, 2026-11-19):
     # a narration may not be presented for owner text approval unless the
     # competitor comparison record exists in the packet, binding every
     # preserved transcript by its exact SHA-256, or a recorded owner waiver
     # of the comparison exists instead.
-    raw = Path(packet).absolute()
-    if any(q.is_symlink() for q in (raw, *raw.parents)) or not raw.is_dir():
-        fail('Missing or linked packet path: ' + str(raw))
-    root = raw.resolve()
     waiver = root / 'comparison-waiver.md'
     if waiver.is_file() and not waiver.is_symlink():
         if not re.search(r'20\d\d-\d\d-\d\d', waiver.read_text(encoding='utf-8')):
@@ -178,18 +180,44 @@ def check_packet_review(packet):
     if missing:
         fail('Comparison record does not bind these transcripts by SHA-256: ' + ', '.join(missing))
     print('Competitor comparison record binds', len(files), 'transcript(s) by SHA-256:', comp)
+
+def check_packet_state(root):
     state_file = root / 'episode-state.json'
-    if state_file.is_file():
-        import episode_state as E
-        try:
-            stages = E.status(state_file)
-        except ValueError as exc:
-            fail('Episode state record invalid: ' + str(exc))
-        stale = [name for name, value in stages.items() if value == 'STALE']
-        if stale:
-            fail('Episode state record has stale stage(s) whose artifacts changed: ' +
-                 ', '.join(stale))
-        print('Episode state: ' + ', '.join(k + '=' + v for k, v in stages.items()) + '.')
+    if not state_file.is_file():
+        print('Episode state: no episode-state.json in packet.')
+        return
+    import episode_state as E
+    try:
+        stages = E.status(state_file)
+    except ValueError as exc:
+        fail('Episode state record invalid: ' + str(exc))
+    stale = [name for name, value in stages.items() if value == 'STALE']
+    if stale:
+        fail('Episode state record has stale stage(s) whose artifacts changed: ' +
+             ', '.join(stale))
+    print('Episode state: ' + ', '.join(k + '=' + v for k, v in stages.items()) + '.')
+
+def check_packet_review(packet):
+    root = packet_root(packet)
+    check_packet_comparison(root)
+    check_packet_state(root)
+
+def check_packet_state_only(packet):
+    # --packet without --review-ready (2026-12-05): packet mode used
+    # to refuse at every gate except Gate 2 --review-ready, which
+    # made the Gate 1/3/4 briefs' --packet step a ritual refusal
+    # (logged at E5 G1, E14 G3, E14 G4). The honest split: the
+    # competitor-comparison guard is a Gate 2 presentation check
+    # and still runs only there; the episode-state staleness
+    # report is gate-independent and runs at any gate. This mode
+    # says loudly that the comparison guard did NOT run, in the
+    # same diagnostic-only vocabulary as the draft checks.
+    root = packet_root(packet)
+    print('DIAGNOSTIC-ONLY — competitor-comparison guard NOT '
+          'RUN: it is a Gate 2 presentation check and runs only '
+          'with --packet --review-ready at Gate 2. This run '
+          'reports the packet episode state only.')
+    check_packet_state(root)
 
 def check_test_environment(check_tests):
     # Test documentation scans untracked root files as well as tracked markdown.
@@ -220,9 +248,9 @@ def run(a):
     print('Current interpreter: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
     if a.confirm_plan and (a.gate != 1 or not a.project): fail('--confirm-plan requires Gate 1 and --project')
     if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
-    if a.review_ready and (a.gate != 2 or not (a.project or getattr(a, 'packet', None))): fail('--review-ready requires Gate 2 and --project (or --packet for a ledger packet)')
     packet = getattr(a, 'packet', None)
-    if packet and (a.gate != 2 or not a.review_ready): fail('--packet requires Gate 2 --review-ready')
+    if packet and a.review_ready and a.gate != 2: fail('--packet with --review-ready requires Gate 2 (the competitor-comparison guard is a Gate 2 presentation check); drop --review-ready for the gate-independent packet state report')
+    if a.review_ready and (a.gate != 2 or not (a.project or packet)): fail('--review-ready requires Gate 2 and --project (or --packet for a ledger packet)')
     if a.release_target:
         if not re.fullmatch('[0-9a-f]{40}', a.release_target): fail('Release target must be a full lowercase 40-character commit SHA')
         v = subprocess.run(['git','cat-file','-e',a.release_target+'^{commit}'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -240,7 +268,9 @@ def run(a):
         elif a.confirm_plan: fail('Active comment plan is missing')
         if a.gate==2: check_draft(root,c,a.review_ready)
     else: print('Project-specific checks NOT RUN; supply --project before project operations.')
-    if packet: check_packet_review(packet)
+    if packet:
+        if a.review_ready: check_packet_review(packet)
+        else: check_packet_state_only(packet)
     ids = set(LESSONS[a.gate]); found = set()
     with JOURNAL.open(encoding='utf-8') as f:
         for line in f:

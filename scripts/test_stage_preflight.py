@@ -89,6 +89,7 @@ class Preflight(unittest.TestCase):
   self.assertEqual(env,F.child_test_environment(ROOT/'TOOLCHAIN',scratch,parent))
   self.assertNotIn('poison',env['PYTHONPATH']);self.assertNotIn('SERVICE_API_KEY',env);self.assertNotIn('SERVICE_ACCESS_TOKEN',env);self.assertNotIn('YOUTUBE_COOKIE',env);self.assertNotIn('GH_TOKEN',env);self.assertNotIn('SERVICE_PASSWORD',env)
   self.assertTrue(Path(env['PYTHONUSERBASE']).is_relative_to(scratch));self.assertTrue(Path(env['XDG_CACHE_HOME']).is_relative_to(scratch))
+  self.assertTrue(Path(env['TMPDIR']).is_relative_to(scratch));self.assertTrue(Path(env['TMPDIR']).is_dir())
   probe=subprocess.run([sys.executable,'-B','-c',"import socket; socket.create_connection(('example.com',80))"],env=env,capture_output=True,text=True,timeout=5)
   self.assertNotEqual(probe.returncode,0);self.assertIn('forbid network',probe.stderr)
  def test_symlink_project_refused(self):
@@ -114,9 +115,21 @@ class Preflight(unittest.TestCase):
   empty=Path(self.tmp.name)/'packet-empty';empty.mkdir()
   with self.assertRaisesRegex(ValueError,'No competitor comparison record'):
    with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(empty)))
- def test_packet_requires_gate2_review_ready(self):
-  with self.assertRaisesRegex(ValueError,'--packet requires Gate 2'):
-   with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(self.make_packet('packet-gate')),review_ready=False))
+ def test_packet_without_review_ready_runs_state_only_at_any_gate(self):
+  # 2026-12-05: --packet alone no longer refuses outside Gate 2.
+  # It runs the gate-independent episode-state report and says
+  # the comparison guard did NOT run — proven here with a packet
+  # carrying NO comparison record at all, which the Gate 2 guard
+  # would refuse (see the missing-comparison test above).
+  bare=Path(self.tmp.name)/'packet-bare';bare.mkdir()
+  for gate in (1,3,4,5):
+   out=io.StringIO()
+   with contextlib.redirect_stdout(out):P.run(self.packet_args(packet=str(bare),gate=gate,review_ready=False))
+   self.assertIn('competitor-comparison guard NOT',out.getvalue())
+   self.assertIn('no episode-state.json',out.getvalue())
+ def test_packet_review_ready_outside_gate2_still_refused(self):
+  with self.assertRaisesRegex(ValueError,'--packet with --review-ready requires Gate 2'):
+   with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(self.make_packet('packet-gate')),gate=4,review_ready=True))
 
 class AuthoredPlan(unittest.TestCase):
  def setUp(self):

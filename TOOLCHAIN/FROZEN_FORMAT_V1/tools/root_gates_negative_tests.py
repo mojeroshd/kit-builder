@@ -212,6 +212,17 @@ import copy  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
 import tempfile  # noqa: E402
+import atexit  # noqa: E402
+import shutil  # noqa: E402
+
+
+def _mkdtemp_cleaned():
+    # Suites clean their own scratch on exit (2026-12-05): a bare
+    # mkdtemp per call leaked a directory per run into the shared
+    # tmp, whose accumulation killed a production build.
+    td = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, td, ignore_errors=True)
+    return td
 
 import still_preflight as sp  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -505,7 +516,7 @@ expect("Z6: judged at the rendered last frame, the "
 
 # --- E1/E2: the whole card is read, on any template -----
 def _endcard_layer(shots, catalogue_doc=None, raw=None):
-    td = tempfile.mkdtemp()
+    td = _mkdtemp_cleaned()
     p = Path(td) / "series-catalogue.json"
     if raw is not None:
         p.write_bytes(raw)

@@ -33,7 +33,7 @@ class SandboxBootstrap(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name).resolve()
         self.origins = {}
-        for name in ('kit-builder', 'studio'):
+        for name in ('kit-builder',):
             source = self.base / ('src-' + name)
             source.mkdir()
             subprocess.run(['git', 'init', '-q', '-b', 'main', str(source)], check=True)
@@ -41,23 +41,24 @@ class SandboxBootstrap(unittest.TestCase):
             git(source, 'config', 'user.email', 'fixture@example.invalid')
             (source / 'README.md').write_text('fixture\n')
             (source / '.gitignore').write_text('test-deps/\nnode_modules/\n')
-            if name == 'kit-builder':
-                p = source / 'TOOLCHAIN/SYSTEM/config/shared'
-                p.mkdir(parents=True)
-                (p / 'front-requirements.lock').write_text('# fixture\n')
-                # The bootstrap installs the clone's tracked
-                # hooks (audit item R, 9683bb4): the fixture
-                # repo must carry the directory it points
-                # core.hooksPath at.
-                hooks = source / 'scripts/hooks'
-                hooks.mkdir(parents=True)
-                (hooks / 'pre-push').write_text('#!/bin/sh\n# fixture hook\n')
-            else:
-                (source / 'package.json').write_text('{"name":"fixture","version":"1.0.0"}\n')
-                (source / 'package-lock.json').write_text('{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0"}}}\n')
-                hooks = source / '.githooks'
-                hooks.mkdir(parents=True)
-                (hooks / 'pre-commit').write_text('#!/bin/sh\n# fixture hook\n')
+            p = source / 'TOOLCHAIN/SYSTEM/config/shared'
+            p.mkdir(parents=True)
+            (p / 'front-requirements.lock').write_text('# fixture\n')
+            # The pinned Node runtime definition is vendored in
+            # the kit checkout since 2026-12-05 (it was read from
+            # a Studio checkout before); the fixture carries the
+            # pair at the path install_dependencies reads.
+            vendored = source / 'TOOLCHAIN/FROZEN_FORMAT_V1/bootstrap'
+            vendored.mkdir(parents=True)
+            (vendored / 'package.json').write_text('{"name":"fixture","version":"1.0.0"}\n')
+            (vendored / 'package-lock.json').write_text('{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{"":{"name":"fixture","version":"1.0.0"}}}\n')
+            # The bootstrap installs the clone's tracked
+            # hooks (audit item R, 9683bb4): the fixture
+            # repo must carry the directory it points
+            # core.hooksPath at.
+            hooks = source / 'scripts/hooks'
+            hooks.mkdir(parents=True)
+            (hooks / 'pre-push').write_text('#!/bin/sh\n# fixture hook\n')
             git(source, 'add', '.')
             git(source, 'commit', '-qm', 'fixture')
             git(source, 'branch', 'task/already-existing')
@@ -74,7 +75,7 @@ class SandboxBootstrap(unittest.TestCase):
         # Isolation only: the separate live integration exercises actual installers.
         boot = args[0]
         py = boot / 'dependencies/python'
-        node = boot / 'dependencies/studio-node/node_modules'
+        node = boot / 'dependencies/node/node_modules'
         py.mkdir(parents=True, exist_ok=True)
         node.mkdir(parents=True, exist_ok=True)
         return py, node
@@ -98,7 +99,7 @@ class SandboxBootstrap(unittest.TestCase):
             self.assertTrue(git(checkout, 'rev-parse', '--verify', 'refs/remotes/origin/task/already-existing'))
             self.assertEqual(git(checkout, 'config', '--local', '--get', 'user.name'), 'Notion AI')
             self.assertEqual(git(checkout, 'config', '--local', '--get', 'user.email'), 'notion-ai@users.noreply.github.com')
-            self.assertTrue((checkout / ('test-deps' if name == 'kit-builder' else 'node_modules')).is_symlink())
+            self.assertTrue((checkout / 'test-deps').is_symlink())
             self.assertEqual(git(checkout, 'status', '--porcelain'), '')
 
     def test_second_run_is_byte_and_mtime_idempotent(self):
@@ -155,6 +156,19 @@ class SandboxBootstrap(unittest.TestCase):
                 m.bootstrap(self.workspace, None, self.origins)
         self.assertFalse((self.workspace / 'kit-sandbox').exists())
         self.assertFalse((self.workspace / '.kit-builder-secrets').exists())
+
+    def test_only_kit_builder_is_pinned(self):
+        # Studio retirement (2026-12-05): the bootstrap pins the
+        # kit-builder origin only; a repository set carrying any
+        # other repo (the retired Studio included) is refused.
+        m = module()
+        self.assertEqual(set(m.REPOS), {'kit-builder'})
+        widened = dict(self.origins)
+        widened['studio'] = str(self.base / 'studio.git')
+        with self.assertRaisesRegex(ValueError, 'Unexpected repository set'):
+            with contextlib.redirect_stdout(io.StringIO()):
+                m.bootstrap(self.workspace, self.token, widened)
+        self.assertFalse((self.workspace / 'kit-sandbox/studio').exists())
 
 
 if __name__ == '__main__':

@@ -1485,5 +1485,13 @@ class RulingRouteTests(unittest.TestCase):
                          ["final_package"])
 
 
+class DefaultRepoTests(unittest.TestCase):
+    def test_default_repo_is_kit_builder(self):
+        # Studio retirement (2026-12-05): episode releases live on
+        # kit-builder; the retired Studio repo must not be the
+        # default target of any release read or download.
+        self.assertEqual("mojeroshd/kit-builder", up.DEFAULT_REPO)
+
+
 if __name__ == "__main__":
     unittest.main()

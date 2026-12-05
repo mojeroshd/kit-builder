@@ -305,6 +305,34 @@ def main() -> int:
                    r.returncode != 0 and "infrastructure" in r.stdout,
                    r.stdout[-400:] + r.stderr[-400:])
 
+        # Input type check (2026-12-05): a WAV handed to
+        # --narration is refused at the door as PREFLIGHT
+        # INCOMPLETE (exit 3), naming the flag and the actual
+        # kind — never a deep UnicodeDecodeError, and no record.
+        wav = td / "narration.wav"
+        wav.write_bytes(b"RIFF" + (36).to_bytes(4, "little")
+                        + b"WAVEfmt " + b"\x00" * 64)
+        record3 = td / "preflight-record-3.json"
+        r = run([sys.executable, PREFLIGHT,
+                 "--shotlist", td / "shotlist.json",
+                 "--pool", td / "pool.json",
+                 "--cues", td / "cues.json",
+                 "--assets-dir", assets,
+                 "--stills-dir", stills,
+                 "--asr-words", td / "asr-words.json",
+                 "--alignment", td / "narration-alignment.json",
+                 "--narration", wav,
+                 "--series-catalogue", catalogue,
+                 "--face-adjudications", face_adj,
+                 "--out", record3])
+        expect("BAD input type: WAV as --narration refused at "
+               "the door (PREFLIGHT INCOMPLETE, exit 3)",
+               r.returncode == 3 and not record3.exists()
+               and "PREFLIGHT INCOMPLETE" in r.stdout
+               and "--narration was handed a WAV audio file"
+               in r.stdout,
+               r.stdout[-400:] + r.stderr[-400:])
+
     print()
     if fails:
         print(f"PREFLIGHT NEGATIVE TESTS: FAIL ({len(fails)})")

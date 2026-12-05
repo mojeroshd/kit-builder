@@ -19,7 +19,14 @@ def child_test_environment(toolchain, scratch, environ=None, dependency_dir=None
              toolchain/'SYSTEM/scripts/python/production', toolchain/'.front-work/AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src']
     env['PYTHONPATH'] = os.pathsep.join(map(str, paths))
     env['PYTHONDONTWRITEBYTECODE'] = '1'
-    for key, name in [('PYTHONUSERBASE','userbase'), ('XDG_CACHE_HOME','cache'), ('MPLCONFIGDIR','matplotlib'), ('HF_HOME','huggingface'), ('TORCH_HOME','torch')]:
+    # TMPDIR joined the redirected set 2026-12-05: suites that
+    # honour TMPDIR (tempfile defaults) otherwise wrote into the
+    # shared runtime tmp, where 15 GB of accumulated scratch from
+    # killed runs filled the volume and killed the E14 samples
+    # build (exit 120, no traceback). Child scratch now lands in
+    # the caller's own scratch directory, which the caller cleans
+    # on exit even when a child is killed.
+    for key, name in [('PYTHONUSERBASE','userbase'), ('XDG_CACHE_HOME','cache'), ('MPLCONFIGDIR','matplotlib'), ('HF_HOME','huggingface'), ('TORCH_HOME','torch'), ('TMPDIR','tmp')]:
         location = scratch / name
         location.mkdir(exist_ok=True)
         env[key] = str(location)

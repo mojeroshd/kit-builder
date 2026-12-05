@@ -28,10 +28,12 @@ Sections:
 
 Run: python3 tools/fix2_pinning_negative_tests.py
 """
+import atexit
 import contextlib
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -327,6 +329,10 @@ def load_mutated(fname, edits):
             f"mutation anchor not unique in {fname}: {old[:60]}"
         text = text.replace(old, new)
     td = tempfile.mkdtemp()
+    # Suites clean their own scratch on exit (2026-12-05): the
+    # mutated-module directory is registered for removal at
+    # process exit; the module stays loaded and usable until then.
+    atexit.register(shutil.rmtree, td, ignore_errors=True)
     p = Path(td) / fname
     p.write_text(text)
     spec = importlib.util.spec_from_file_location(

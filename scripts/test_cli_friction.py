@@ -45,4 +45,38 @@ sys.argv=[str(p),'front','setup','--verify'];runpy.run_path(str(p),run_name='__m
    r=subprocess.run([sys.executable,'-B','-c',script,str(RUN)],env=env,capture_output=True,text=True)
   self.assertEqual(r.returncode,2);self.assertEqual(json.loads(r.stdout)['status'],'BLOCKED');self.assertEqual(r.stderr,'')
 
+class EnvironmentGuard(unittest.TestCase):
+ """run.py refuses at the door outside the pinned environment
+ (2026-12-05): the E14 face-stage suites died deep with 'cv2 is
+ not importable' under system Python 3.12, identically on
+ pristine main. The version half refuses every entry; the cv2
+ half covers the render/face-driving entries only (front/test
+ assemble or provision their own child environments)."""
+ @classmethod
+ def setUpClass(cls):
+  import importlib.util
+  spec = importlib.util.spec_from_file_location('kit_run_guard', RUN)
+  cls.runmod = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(cls.runmod)
+ def test_non_313_refused_for_every_entry(self):
+  for argv in (['run.py'], ['run.py', 'friction', 'x'],
+               ['run.py', '--help'], ['run.py', 'test'],
+               ['run.py', 'render-host']):
+   refusal = self.runmod.environment_refusal(argv, version_info=(3, 12), cv2_ok=True)
+   self.assertIsNotNone(refusal, argv)
+   self.assertIn('Python 3.13 is required', refusal)
+ def test_cv2_required_for_render_driving_entries(self):
+  for argv in (['run.py'], ['run.py', 'render-host'],
+               ['run.py', 'studio-build'], ['run.py', 'review'],
+               ['run.py', 'channel'], ['run.py', 'resume', 'doctor']):
+   refusal = self.runmod.environment_refusal(argv, version_info=(3, 13), cv2_ok=False)
+   self.assertIsNotNone(refusal, argv)
+   self.assertIn('cv2 is not importable', refusal)
+ def test_cv2_exempt_entries_and_satisfied_environment(self):
+  for argv in (['run.py', 'friction', 'x'], ['run.py', 'front'],
+               ['run.py', 'test'], ['run.py', 'handoff'],
+               ['run.py', '--help']):
+   self.assertIsNone(self.runmod.environment_refusal(argv, version_info=(3, 13), cv2_ok=False), argv)
+  self.assertIsNone(self.runmod.environment_refusal(['run.py', 'render-host'], version_info=(3, 13), cv2_ok=True))
+
 if __name__=='__main__':unittest.main()

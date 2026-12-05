@@ -1,0 +1,49 @@
+{
+  "name": "studio-handoff-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node lean-render/render.cjs",
+    "render:legacy": "python3 scripts/evidence_gate.py && remotion render src/index.tsx Handoff renders/TEST_60S.mp4 --concurrency=1",
+    "still:legacy": "python3 scripts/evidence_gate.py && remotion still src/index.tsx Handoff"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^5.0.0",
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/bebas-neue": "^5.0.0",
+    "@fontsource/bodoni-moda": "5.3.0",
+    "@fontsource/caveat": "^5.0.0",
+    "@fontsource/dm-serif-display": "^5.0.0",
+    "@fontsource/eb-garamond": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "@remotion/cli": "4.0.534",
+    "@remotion/fonts": "4.0.534",
+    "@remotion/gif": "4.0.534",
+    "@remotion/light-leaks": "4.0.534",
+    "@remotion/lottie": "4.0.534",
+    "@remotion/motion-blur": "4.0.534",
+    "@remotion/noise": "4.0.534",
+    "@remotion/renderer": "4.0.534",
+    "@remotion/shapes": "4.0.534",
+    "@remotion/skia": "4.0.534",
+    "@remotion/starburst": "4.0.534",
+    "@remotion/transitions": "4.0.534",
+    "@types/d3-geo": "3.1.0",
+    "@types/topojson-client": "3.1.5",
+    "d3-geo": "3.1.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.534",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "typescript": "5.9.3"
+  }
+}

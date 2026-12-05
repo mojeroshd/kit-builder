@@ -207,7 +207,7 @@ class FixtureSelfCancellingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'self-cancelling'):
             pub.validate_fixture_claim(
                 True,
-                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'https://github.com/mojeroshd/kit-builder/releases/tag/test-x',
                 'fixture.srt')
     def test_fixture_with_release_asset_name_refused(self):
         with self.assertRaisesRegex(ValueError, 'self-cancelling'):
@@ -218,13 +218,13 @@ class FixtureSelfCancellingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'captions.srt'):
             pub.validate_fixture_claim(
                 False,
-                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'https://github.com/mojeroshd/kit-builder/releases/tag/test-x',
                 'other.srt')
         self.assertEqual(
             'release',
             pub.validate_fixture_claim(
                 False,
-                'https://github.com/mojeroshd/studio/releases/tag/test-x',
+                'https://github.com/mojeroshd/kit-builder/releases/tag/test-x',
                 'captions.srt'))
     def test_fixture_manifest_refused_as_input(self):
         import json, tempfile
