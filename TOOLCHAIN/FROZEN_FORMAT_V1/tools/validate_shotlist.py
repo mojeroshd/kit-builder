@@ -2403,6 +2403,80 @@ def _scan_sentences(text):
     return out
 
 
+_SCAN_FIGURE_TOKEN_RE = _re.compile(r"^\$?num<[\d.]+>%?$")
+
+#: Punctuation that clings to a token's edges in prose
+#: (',', ';', '(', ...) — part of the sentence, never of
+#: the word or figure it touches. Token comparison runs
+#: on edge-stripped cores: the old substring test was
+#: blind to a trailing comma ('500 banks failed, despite
+#: ...' matched '500 banks failed'), and the token test
+#: must keep that blindness exactly, on both sides.
+_SCAN_TOKEN_EDGE = ",;:()[]{}\"'"
+
+
+def _scan_form_hit(ns, form):
+    """The char offset of a normalised pattern form's
+    first match in the normalised sentence ns, or -1.
+
+    Two arrangements match:
+      (a) the form's tokens in written order, contiguous
+          — the historical substring test, token-aligned;
+      (b) WORD-ORDER SWAP (library remainder, 2026-12-05):
+          when the form carries a figure (one contiguous
+          run of num<...> tokens), the figure and the rest
+          of the phrase also match on EITHER side of each
+          other — the figure run contiguous, the remaining
+          tokens contiguous in their written order,
+          anything else in the sentence allowed between
+          them. Number normalisation had already
+          canonicalised the figure to one token, but
+          matching stayed a written-order substring, so
+          'the reserve was $65,000,000' escaped the
+          '$65 million reserve' pattern while
+          '$65,000,000 reserve' hit — an author had to
+          enumerate a banned figure's word orders by hand
+          (E14's B3 carries three). A form whose figure
+          tokens are not one contiguous run keeps
+          arrangement (a) only.
+    The returned offset is the earliest matched
+    component's start — what the refutation-marker rule
+    compares against (a marker must precede the claim)."""
+    tokens = [t.strip(_SCAN_TOKEN_EDGE)
+              for t in ns.split(" ")]
+    form_tokens = [t.strip(_SCAN_TOKEN_EDGE)
+                   for t in form.split(" ")]
+    offsets = []
+    pos = 0
+    for t in ns.split(" "):
+        offsets.append(pos)
+        pos += len(t) + 1
+
+    def find_run(hay, needle):
+        n = len(needle)
+        for i in range(len(hay) - n + 1):
+            if hay[i:i + n] == needle:
+                return i
+        return -1
+
+    i = find_run(tokens, form_tokens)
+    if i >= 0:
+        return offsets[i]
+    fig = [k for k, t in enumerate(form_tokens)
+           if _SCAN_FIGURE_TOKEN_RE.match(t)]
+    if not fig or fig != list(range(fig[0], fig[-1] + 1)):
+        return -1
+    figure = form_tokens[fig[0]:fig[-1] + 1]
+    rest = form_tokens[:fig[0]] + form_tokens[fig[-1] + 1:]
+    if not rest:
+        return -1
+    fi = find_run(tokens, figure)
+    ri = find_run(tokens, rest)
+    if fi < 0 or ri < 0:
+        return -1
+    return min(offsets[fi], offsets[ri])
+
+
 def check_banned_claims(v, sources, patterns,
                         refutations=None, episode_num=None):
     """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan;
@@ -2420,10 +2494,14 @@ def check_banned_claims(v, sources, patterns,
     joined string of its prop texts — the displayed unit
     as rendered, round-3 P10).
 
-    Matching is a normalised substring test per SENTENCE
+    Matching is a normalised token test per SENTENCE
     (decimal-aware: '$4.34' is one figure, not a sentence
-    boundary). An occurrence is excused only when it is a
-    refutation, and the excuse rule is era-split:
+    boundary): the pattern form's tokens in written order,
+    or — for a figure-bearing form — the figure and the
+    rest of the phrase on either side of each other
+    (_scan_form_hit's word-order swap, 2026-12-05). An
+    occurrence is excused only when it is a refutation,
+    and the excuse rule is era-split:
       PRE-ERA (interim): one of the pattern's recorded
       refutation markers (negated_by — "will tell you",
       "does not say") appears in the same sentence BEFORE
@@ -2452,10 +2530,19 @@ def check_banned_claims(v, sources, patterns,
     for label, text in sources:
         sentences = _scan_sentences(text)
         for ns in sentences:
+            # One report per claim per sentence: a claim's
+            # patterns are wordings of ONE assertion (E14's
+            # B3 carries three), and the word-order swap
+            # makes them overlap by design — the same
+            # occurrence reported under two wordings is
+            # one violation, not two. An EXCUSED wording
+            # never shields another wording of the claim:
+            # only a reported id enters the set.
+            reported = set()
             for p in patterns:
                 hit = -1
                 for pf in _scan_pattern_forms(p["match"]):
-                    h = ns.find(pf)
+                    h = _scan_form_hit(ns, pf)
                     if h >= 0 and (hit < 0 or h < hit):
                         hit = h
                 if hit < 0:
@@ -2484,6 +2571,9 @@ def check_banned_claims(v, sources, patterns,
                         for g in p["negated_by"])
                 if excused:
                     continue
+                if p["id"] in reported:
+                    continue
+                reported.add(p["id"])
                 v.add(f"{label}: banned claim {p['id']} "
                       f"reaches the screen: "
                       f"{p['match']!r} — the episode's Gate 1 "

@@ -121,6 +121,48 @@ if el:
 ok1, _ = manifest(dl_shot("DualLineChart"))
 expect("original DualLineChart still builds the same data", ok1)
 
+# Item G (library remainder, 2026-12-05): the painter's
+# front-frac ramp. A front-1 label's natural window
+# [1, 1.05] lies past the end of the draw, so the last
+# point's callout — and the series name anchored there —
+# painted at opacity 0 on every frame. The ramp now lives
+# in chart.mjs (dl2LabelOpacity), the one implementation
+# templates.tsx paints with; sample it directly.
+_ramp_js = """
+import { dl2LabelOpacity } from %s;
+const legacy = (p, f) => Math.min(1, Math.max(0, (p - f) / 0.05));
+let bad = [];
+// every fraction stands at full opacity when the draw completes
+for (const f of [0, 0.25, 0.5, 0.9, 0.95, 0.98, 1]) {
+  if (dl2LabelOpacity(1, f) !== 1) bad.push(`incomplete f=${f}`);
+}
+// the front-1 window runs over the draw's last 0.05
+if (dl2LabelOpacity(0.94, 1) !== 0) bad.push('front-1 early');
+if (Math.abs(dl2LabelOpacity(0.975, 1) - 0.5) > 1e-9) bad.push('front-1 mid');
+if (dl2LabelOpacity(0, 1) !== 0) bad.push('front-1 at 0');
+// fractions up to 0.95 keep the legacy window exactly
+for (const f of [0, 0.3, 0.55, 0.9, 0.95]) {
+  for (const p of [0, 0.2, 0.5, 0.8, 0.94, 1]) {
+    if (dl2LabelOpacity(p, f) !== legacy(p, f)) bad.push(`legacy drift f=${f} p=${p}`);
+  }
+}
+// nothing appears before its window opens
+for (const f of [0.2, 0.6, 1]) {
+  if (dl2LabelOpacity(0, f) !== 0) bad.push(`appears at 0 f=${f}`);
+}
+console.log(bad.length ? 'BAD ' + bad.join('; ') : 'RAMP OK');
+""" % json.dumps(str(FF / "src" / "chart.mjs"))
+with tempfile.TemporaryDirectory() as td:
+    rp = Path(td) / "ramp.mjs"
+    rp.write_text(_ramp_js)
+    r = subprocess.run(["node", str(rp)], capture_output=True,
+                       text=True)
+expect("item G: dl2LabelOpacity ramp completes for every "
+       "front fraction (front-1 included), legacy window "
+       "unchanged up to 0.95",
+       r.returncode == 0 and "RAMP OK" in r.stdout,
+       (r.stdout + r.stderr)[:200])
+
 expect("A3 table: DualLineChart -> (DualLineChart2, 14)",
        vs.SUPERSEDED_TEMPLATES.get("DualLineChart")
        == ("DualLineChart2", 14))

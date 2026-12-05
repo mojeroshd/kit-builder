@@ -50,6 +50,28 @@ export const MARKER_GEOMETRY = {
   slopeDotR: 5,          // SlopeChart endpoint dot (r)
 };
 
+// DualLineChart2 label reveal (fix-design v2 M5; item G
+// root fix, 2026-12-05): a callout is a child of its point
+// — it fades in over the 0.05 of draw progress after the
+// series' draw front passes the point's length fraction
+// (frontFrac). The final point's fraction is 1, so its
+// natural window [1, 1.05] lies past the end of the draw
+// and was never entered: the last point's callout — and
+// the series name anchored at the same point, which
+// carries the same dl2 stamp — painted at opacity 0 on
+// every frame (accepted in E14's triage as item G). The
+// window therefore completes no later than the draw
+// itself: it is anchored at min(frontFrac, 0.95), so a
+// front-1 label fades over the draw's last 0.05 and
+// stands at full opacity exactly when the front arrives.
+// Fractions up to 0.95 keep their original window
+// untouched. The painter (templates.tsx) calls this one
+// function; the standing tests sample the same call.
+export function dl2LabelOpacity(prog, frontFrac) {
+  const start = Math.min(frontFrac, 0.95);
+  return Math.min(1, Math.max(0, (prog - start) / 0.05));
+}
+
 // Painted reach of a line-chart point: endpoints wear the
 // ring (outer edge = ring r + half its stroke), plain
 // points the disc.

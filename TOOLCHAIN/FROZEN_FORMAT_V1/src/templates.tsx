@@ -11,7 +11,7 @@ import {
   AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { layoutShot } from './layout.mjs';
-import { MARKER_GEOMETRY } from './chart.mjs';
+import { MARKER_GEOMETRY, dl2LabelOpacity } from './chart.mjs';
 import { frontAt } from './animated-line-chart.mjs';
 // The count formatter comes from the ONE authoritative module
 // (src/format.mjs), the same module layout.mjs measures with —
@@ -1374,12 +1374,17 @@ const ChartEl: React.FC<{ el: El }> = ({ el }) => {
         // DualLineChart2 (fix-design v2 M5): a callout is a
         // child of its point — it appears as its series' draw
         // front passes the point's length fraction, on the
-        // series' own binding window when bound.
+        // series' own binding window when bound. The ramp
+        // itself is chart.mjs dl2LabelOpacity — the one
+        // implementation, whose window completes by the end
+        // of the draw (a front-1 label's natural window
+        // [1, 1.05] was never entered and the label never
+        // painted: item G).
         if (anyEl.chartKind === 'DualLineChart2' && l.dl2) {
           const ser = (g.series ?? [])[l.dl2.si];
           const w = ser?.win;
           const prog = w ? Math.min(1, Math.max(0, (frame - w.from) / Math.max(1, w.to - w.from))) : u;
-          op = baseO * Math.min(1, Math.max(0, (prog - l.dl2.frontFrac) / 0.05));
+          op = baseO * dl2LabelOpacity(prog, l.dl2.frontFrac);
         }
         // UnitGrid2 (fix-design v2 M13): exactly one state's
         // count label is visible — the active state's. The

@@ -323,9 +323,16 @@ vs.check_banned_claims(v, shot_sources(
      "props": {"label": "RESERVE",
                "value": {"text": "$65,000,000"}}}),
     patterns)
-expect("item 8iii: a label-first card FAILs B3 on the "
-       "swapped join ('$65 million reserve')",
-       len(v.items) == 1 and "B3" in v.items[0],
+# Since the word-order swap (library remainder,
+# 2026-12-05) the scan itself is order-blind, so BOTH
+# joins report the claim — before the swap only the
+# swapped join formed the phrase and reported once.
+expect("item 8iii: a label-first card FAILs B3 on "
+       "both joins ('$65 million reserve')",
+       len(v.items) == 2
+       and all("B3" in i for i in v.items)
+       and any("joined)" in i for i in v.items)
+       and any("joined, swapped" in i for i in v.items),
        "; ".join(v.items))
 
 v = V()
@@ -335,9 +342,110 @@ vs.check_banned_claims(v, shot_sources(
                "label": {"text": "DOW FELL"}}}),
     patterns)
 expect("item 8iii: a value-first NumberCard FAILs B5 "
-       "on the swapped join ('Dow fell 24%')",
-       len(v.items) == 1 and "B5" in v.items[0],
+       "on both joins ('Dow fell 24%')",
+       len(v.items) == 2
+       and all("B5" in i for i in v.items)
+       and any("joined)" in i for i in v.items)
+       and any("joined, swapped" in i for i in v.items),
        "; ".join(v.items))
+
+# ============================================================
+# LIBRARY REMAINDER (2026-12-05) — WORD-ORDER SWAP. The
+# executed verification on lib-2.19 proved the scan's
+# remaining order hole against ONE pattern: matching was
+# a written-order substring, so 'the reserve was
+# $65,000,000' escaped the '$65 million reserve' pattern
+# while '$65,000,000 reserve' hit (E14's packet list
+# masks it there by carrying both orders by hand). The
+# scan now matches a figure-bearing form with the figure
+# and the rest of the phrase on either side of each
+# other. These tests carry a list with ONLY the
+# figure-first pattern, so the mechanism itself — not a
+# hand-enumerated sibling pattern — is what is proven.
+# ============================================================
+with tempfile.TemporaryDirectory() as td:
+    p = Path(td) / "banned.json"
+    p.write_text(json.dumps({"patterns": [
+        {"id": "B3", "match": "$65 million reserve",
+         "negated_by": ["will tell you"]},
+        {"id": "B5", "match": "dow fell 24%"}]}))
+    swap_patterns, _swap_refs = vs.load_banned_claims(p)
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The reserve was $65,000,000 in "
+             "February 1895.")], swap_patterns)
+    expect("swap: 'the reserve was $65,000,000' FAILs "
+           "B3 (figure after its noun phrase)",
+           len(v.items) == 1 and "B3" in v.items[0],
+           "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The $65,000,000 was the reserve of the "
+             "Treasury.")], swap_patterns)
+    expect("swap: figure first, noun later in the "
+           "sentence FAILs B3",
+           len(v.items) == 1 and "B3" in v.items[0],
+           "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The reserve was $41,340,181 in "
+             "February 1895.")], swap_patterns)
+    expect("swap control: the true reserve figure "
+           "does not hit B3",
+           not v.items, "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The vault held $65,000,000 in gold "
+             "coin.")], swap_patterns)
+    expect("swap control: the figure without its "
+           "bound noun does not hit B3",
+           not v.items, "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The reserve was debated all winter.")],
+        swap_patterns)
+    expect("swap control: the noun without the figure "
+           "does not hit B3",
+           not v.items, "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "Most tellings will tell you the reserve "
+             "was $65,000,000.")], swap_patterns)
+    expect("swap: a refutation marker before a "
+           "reversed occurrence still excuses it",
+           not v.items, "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The reserve was $65,000,000, whatever "
+             "they will tell you.")], swap_patterns)
+    expect("swap: a marker after a reversed "
+           "occurrence excuses nothing",
+           len(v.items) == 1 and "B3" in v.items[0],
+           "; ".join(v.items))
+
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "The Dow fell 24.5 percent that day.")],
+        swap_patterns)
+    expect("swap control: 'the Dow fell 24.5 percent' "
+           "still does not hit B5 (the figure token "
+           "itself differs)",
+           not v.items, "; ".join(v.items))
 
 print()
 if FAILURES:
