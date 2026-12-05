@@ -4,14 +4,14 @@
         "ffprobe": "any",
         "git": "any",
         "node": ">=22 (verified v24.22.1)",
-        "npm": "any (used only by bootstrap for the Studio checkout)",
+        "npm": "any (used only by bootstrap for the vendored runtime install)",
         "openssl": "any"
     },
     "bootstrap": "python3 -B scripts/bootstrap_sandbox.py --workspace <existing dir outside any checkout> --token-file <owner token file> --git-name <agent name> --git-email <agent email>",
     "node_test_dependencies": {
         "zod": {
-            "supply": "Set LEDGER_TEST_ZOD to a directory containing the zod package (offline, no install). tests/test_owner_transcripts.py refuses to run without it. In the Muse sandbox: copy node_modules/zod from the Studio checkout.",
-            "version": "4 (verified 4.5.4 from the Studio checkout node_modules)"
+            "supply": "Set LEDGER_TEST_ZOD to a directory containing the zod package (offline, no install). tests/test_owner_transcripts.py refuses to run without it. In the Muse sandbox: copy node_modules/zod from the sandbox bootstrap's installed runtime (dependencies/runtime/node/node_modules/zod).",
+            "version": "4 (verified 4.5.4 from the vendored runtime install, 2026-12-05)"
         }
     },
     "purpose": "The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the verify command below. If a pinned input changes, update this manifest in the same commit (C25).",
@@ -35,7 +35,7 @@
         "install": "python3 -m pip install --target <deps-dir> -r TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock <extras>",
         "link": "Symlink <repo>/test-deps -> <deps-dir> (git-ignored via .git/info/exclude; bootstrap_sandbox.py manages this in its own workspace layout).",
         "lock": "TOOLCHAIN/SYSTEM/config/shared/front-requirements.lock",
-        "lock_sha256": "70938df33b8656191460c521b7ec1eac930c762e0e2537516ba5d1dccf7f8313"
+        "lock_sha256": "4d0317c754f1cd4e791f97480eaab9a43480b878b79027ae66f1c8bc3afb9b0e"
     },
     "recorded": "2026-11-18",
     "repo": "mojeroshd/kit-builder",

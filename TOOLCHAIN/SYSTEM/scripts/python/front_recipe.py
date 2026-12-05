@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from front_common import ROOT, encode, safe, sha
 
-LOCK_SHA256 = '70938df33b8656191460c521b7ec1eac930c762e0e2537516ba5d1dccf7f8313'
+LOCK_SHA256 = '4d0317c754f1cd4e791f97480eaab9a43480b878b79027ae66f1c8bc3afb9b0e'
 RESEARCH_SHA256 = '997c03a3a79b012e17e56d618beb8bd2e53dc8e5bb49cf684f6fe08290201b5d'
 
 def verify(root=ROOT):
