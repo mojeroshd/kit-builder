@@ -623,9 +623,17 @@ def run_face_layer(shotlist, manifest_doc, assets_dir,
             elif kind == "backdrop":
                 chain = fo.backdrop_chain(iw, ih, width, height)
             else:
-                chain = fo.photo_chain(iw, ih, el.get("focal"),
-                                       el.get("camera"),
-                                       width, height)
+                # Round 6 (re-attack A, N4): a MAP carrier
+                # renders centre-crop — MapLayer applies
+                # no objectPosition — so its chain is built
+                # with NO focal, whatever a manifest claims;
+                # focal is a photo concept (PhotoBg honours
+                # it) and the gate judges only what renders.
+                chain = fo.photo_chain(
+                    iw, ih,
+                    el.get("focal") if kind != "map" else None,
+                    el.get("camera"),
+                    width, height)
             chains_by_elid[el.get("id")] = chain
             carriers.append({"asset": str(path), "chain": chain,
                              "kind": kind, "bbox": el.get("bbox"),
@@ -1040,22 +1048,45 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         # secondary face beside a judged subject (the
         # S6X printed face) and a face that never
         # engages keep the exclusion path.
+        #
+        # ROUND 6 SUPERSESSION (re-attacks A/B on
+        # ad282c6, 2026-12-05): dominance was the wrong
+        # test. Report B's E14_01 run excluded the
+        # detector's actual Cleveland face — judged
+        # (end fill 1.11 on the recorded box), carrying
+        # five violations unrowed — because a LARGER
+        # spurious box outranked it; report A's N1/N1b
+        # excluded faces BELOW the fill line (0.10-0.25)
+        # whose containment the widened reach judges —
+        # cut by the frame, FAILing unrowed — and the
+        # empty faces list then read as NO_FACE, which a
+        # receipt-shaped no_face row turned into a
+        # proven OUT_OF_SCOPE and a clean seal. The test
+        # is now ENGAGEMENT, in two tiers: a face the
+        # fill prongs judge at either state (fill >=
+        # ENGAGE_FRAC) is judged whatever the rows
+        # claim, dominant or not; and a face below that
+        # line is excluded only when its own provisional
+        # assessment is CLEAN — the moment containment
+        # (the reach's own judgement of that face)
+        # records a violation, the geometry does not
+        # confirm the attested absence and the face is
+        # judged with the claim recorded as contradicted.
+        # What the exclusion still covers is exactly a
+        # face's own exemption: an unjudged face no
+        # prong reaches (the S6X contained print, the
+        # P13 tiny print) — there the rows change no
+        # verdict the geometry would have reached.
         provisionals = [zf.assess_face(
             iw, ih, f, focal, camera, width, height,
             duration_s, chain=chain)
             for f in detector_faces]
-        dominant_end = max(
-            (p["end_h_frac"] for p in provisionals
-             if p["judged"]), default=None)
         judged = []
         for f, prov in zip(detector_faces, provisionals):
             kind = _adjudicated_kind(adjudication_rows,
                                      sid, f)
-            if kind is not None and not (
-                    prov["judged"]
-                    and dominant_end is not None
-                    and prov["end_h_frac"]
-                    >= dominant_end - 1e-9):
+            if kind is not None and not prov["judged"] \
+                    and not prov["violations"]:
                 rec["faces"].append({
                     "box": [f["x"], f["y"], f["w"],
                             f["h"]],
@@ -1285,9 +1316,24 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
             from PIL import Image, ImageOps
             with Image.open(path) as im:
                 iw, ih = ImageOps.exif_transpose(im).size
+            # Round 6 (re-attack A, N4): the map renderer
+            # (MapLayer) applies NO focal — objectFit cover
+            # at the default centre position — while layout
+            # emitted props.focal onto the map element and
+            # this gate judged that unrendered framing (a
+            # focal y 0.0 PASSed here while the rendered
+            # centre crop put the face fully off-screen).
+            # Focal is a photo concept: PhotoBg honours it,
+            # the validator's focal geometry already scopes
+            # MapShot out (FOCAL_TEMPLATES), and layout no
+            # longer emits it on map elements. A stale or
+            # foreign manifest still carrying one is judged
+            # as rendered — centre crop, focal None.
+            eff_focal = el.get("focal") if kind != "map" \
+                else None
             try:
                 chain = fo.photo_chain(iw, ih,
-                                       el.get("focal"),
+                                       eff_focal,
                                        camera, width, height)
                 # Gate repair Z5: scope is a property of
                 # the whole cover chain (a landscape asset
@@ -1320,7 +1366,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 enum = enumerate(path, chain.max_scale())
                 out = assess_and_record(
                     rec, iw, ih, enum.get("faces", []),
-                    el.get("focal"), camera, duration_s)
+                    eff_focal, camera, duration_s)
             except fo.FaceCheckUnavailable as exc:
                 rec["state"] = "INCOMPLETE"
                 rec["scope_reason"] = f"detector unavailable: {exc}"
@@ -1471,6 +1517,26 @@ def run_endcard_layer(shotlist, catalogue_path):
             f"closing card must carry the title this layer "
             f"judges (root-fix batch 2, item 5)")
         return layer
+    # Round 6 (re-attack A): the catalogue is loaded
+    # BEFORE the no-card return so the weak comma-joined
+    # tease scan (find_weak_next_cards — it needs the
+    # catalogue's names) can add its cards to a shotlist
+    # the strong scans found none in. A catalogue that
+    # fails to load keeps today's verdicts exactly: no
+    # cards at all still records NO_CARD below, and cards
+    # with no readable catalogue still record INCOMPLETE.
+    catalogue = None
+    cat_error = None
+    try:
+        catalogue = ec.load_catalogue(catalogue_path)
+    except ec.CatalogueError as exc:
+        cat_error = exc
+    if catalogue is not None:
+        loose_shots = ec.loose_card_shot_ids(shotlist)
+        for weak in ec.find_weak_next_cards(shotlist,
+                                            catalogue):
+            if weak["shot_id"] not in loose_shots:
+                cards.append(weak)
     if not cards:
         layer["state"] = "NO_CARD"
         if _declared:
@@ -1487,12 +1553,10 @@ def run_endcard_layer(shotlist, catalogue_path):
                 f"without one cannot be certified "
                 f"(fourth re-attack, E-E)")
         return layer
-    try:
-        catalogue = ec.load_catalogue(catalogue_path)
-    except ec.CatalogueError as exc:
+    if catalogue is None:
         layer["state"] = "INCOMPLETE"
         layer["status"] = "INCOMPLETE"
-        layer["reason"] = str(exc)
+        layer["reason"] = str(cat_error)
         return layer
     for card in cards:
         out = ec.assess_card(card, catalogue)

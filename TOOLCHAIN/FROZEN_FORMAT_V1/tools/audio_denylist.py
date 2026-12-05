@@ -114,26 +114,51 @@ def collect_audio_files_checked(paths):
     return value) rather than followed — a packet's audio
     tree has no legitimate reason to route through a
     symlink, and refusing keeps the scan's coverage
-    exactly the tree that was presented."""
+    exactly the tree that was presented.
+
+    Round 6 (re-attack A class 8): the refusal now also
+    covers entries the walk cannot READ — a directory
+    whose listing fails (os.walk's error hook, previously
+    discarded by default) and a file whose bytes cannot
+    be opened. A sting inside a chmod 000 folder produced
+    a clean PASS over the visible files before this
+    round; an unreadable entry is a refused entry, and
+    the scan FAILs."""
     import os
     out = []
     refused = []
+
+    def _onerror(err):
+        # Round 6 (re-attack A class 8): os.walk's
+        # default error handling DISCARDS a failed
+        # directory listing, so a sting inside an
+        # unreadable folder produced a clean PASS over
+        # the files that happened to be visible. A scan
+        # that cannot read a tree cannot certify it:
+        # the entry is refused, and scan_paths FAILs.
+        refused.append(str(getattr(err, "filename", None)
+                           or err))
+
     for raw in paths or []:
         p = Path(raw)
         if p.is_file():
             out.append(p)
         elif p.is_dir():
-            for root, dirnames, filenames in os.walk(p):
+            for root, dirnames, filenames in os.walk(
+                    p, onerror=_onerror):
                 for d in dirnames:
                     if (Path(root) / d).is_symlink():
                         refused.append(str(Path(root) / d))
                 for name in filenames:
                     f = Path(root) / name
-                    if f.is_file() \
-                            and (f.suffix.lower()
-                                 in MEDIA_EXTS
-                                 or _sniffs_audio(f)):
-                        out.append(f)
+                    try:
+                        if f.is_file() \
+                                and (f.suffix.lower()
+                                     in MEDIA_EXTS
+                                     or _sniffs_audio(f)):
+                            out.append(f)
+                    except OSError:
+                        refused.append(str(f))
     return sorted(set(out)), sorted(set(refused))
 
 
@@ -168,12 +193,21 @@ def scan_paths(paths, banned=None):
     files, refused = collect_audio_files_checked(paths)
     scanned = []
     hits = []
+    unreadable = []
     for f in files:
-        digest = _sha256_file(f)
+        try:
+            digest = _sha256_file(f)
+        except OSError:
+            # Round 6: a file the scan cannot read is
+            # not a file the scan has cleared — it joins
+            # `refused` and the scan FAILs.
+            unreadable.append(str(f))
+            continue
         scanned.append({"file": str(f), "sha256": digest})
         if digest in banned:
             hits.append({"file": str(f), "sha256": digest,
                          "banned": banned[digest]})
+    refused = refused + unreadable
     state = "FAIL" if hits or refused else \
         "PASS" if scanned else "NO_AUDIO"
     return {"state": state, "scanned": scanned,

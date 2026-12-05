@@ -2389,7 +2389,12 @@ PRODUCTION_CATALOGUE_FROM_EPISODE = 15
 #: full_render seal requires the audio-denylist scan's
 #: PASS verdict in the bound preflight record (absence
 #: is INCOMPLETE). E14's record reports NO_AUDIO and is
-#: grandfathered by this key.
+#: grandfathered by this key. Round 6: the date half of
+#: the pair (the day the rule landed) — the identity-
+#: less fallback every sibling episode-15 mechanism
+#: carries; without it an unparseable slug skipped the
+#: requirement at any date.
+AUDIO_SEAL_FROM = '2026-12-05'
 AUDIO_SEAL_FROM_EPISODE = 15
 
 
@@ -3378,7 +3383,7 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
         has_layer = layer_name in layers
         has_tool = tool_name in recorded_tools
         if has_layer != has_tool:
-            blocked.append(('stale_tool', P + ' is BLOCKED: '
+            blocked.append(('rootfix_stale_tool', P + ' is BLOCKED: '
                             'the preflight record carries '
                             'only one of the root-fix binding '
                             'pair (' + layer_name + ' layer '
@@ -3400,7 +3405,7 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
         tool_now = (_digest(tool_p.read_bytes())
                     if tool_p.is_file() else None)
         if recorded_tools.get(tool_name) != tool_now:
-            blocked.append(('stale_tool', P + ' is BLOCKED: '
+            blocked.append(('rootfix_stale_tool', P + ' is BLOCKED: '
                             'gate code changed since the '
                             'preflight ran (' + tool_name
                             + ') — the receipt is stale; '
@@ -3493,7 +3498,7 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
                  'the preflight with the current '
                  'toolchain'))
         elif recorded_tools.get(tool_name) != tool_now:
-            blocked.append(('stale_tool', P + ' is BLOCKED: '
+            blocked.append(('rootfix_stale_tool', P + ' is BLOCKED: '
                             'gate code changed since the '
                             'preflight ran (' + tool_name
                             + ') — the receipt is stale; '
@@ -3524,6 +3529,54 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
         if not isinstance(section, dict):
             continue
         sec_status = section.get('status')
+        items_key = 'cards' if section_key == 'endcard' \
+            else 'shots'
+        items = section.get(items_key)
+        # Round 6 (re-attack A class 5): the round-4
+        # agreement checks engaged only on the writer's
+        # exact shapes — a string status AND a non-empty
+        # items list whose states use the exact verdict
+        # vocabulary. Six executed variants passed with
+        # a layer PASS stamped over a failing section:
+        # the status key deleted, the status a list, a
+        # card whose state reads PASS while its
+        # violations list keeps the failure, the items
+        # renamed to another key, an empty cards list
+        # beside untitled_endcards: 1, and a card state
+        # of 'FAILED'. The checks now engage whenever
+        # the section PRESENTS verdict content (a status
+        # key, the items key, or — endcard —
+        # untitled_endcards), and the derivation reads
+        # what the writer records: a non-empty
+        # violations list is a failure whatever the
+        # state claims, and a state outside the passing
+        # vocabulary {PASS, OUT_OF_SCOPE, INCOMPLETE}
+        # derives FAIL, never PASS. A section presenting
+        # NO verdict content (the era fixture's
+        # hash-only endcard section) keeps the round-4
+        # behaviour — the binding above judges it.
+        presents = isinstance(section, dict) and (
+            'status' in section or items_key in section
+            or (section_key == 'endcard'
+                and 'untitled_endcards' in section))
+        if presents and not isinstance(sec_status, str):
+            fails.append(P + ': the preflight '
+                         + section_key
+                         + ' section presents verdict '
+                         'content but no readable status '
+                         '— the section does not agree '
+                         'with itself (round 6, V1 '
+                         'shapes)')
+            sec_status = None
+        if presents and not isinstance(items, list):
+            fails.append(P + ': the preflight '
+                         + section_key
+                         + ' section presents verdict '
+                         'content but no ' + items_key
+                         + ' list — the section does not '
+                         'agree with itself (round 6, V1 '
+                         'shapes)')
+            items = None
         if layer_name in layers \
                 and isinstance(sec_status, str) \
                 and str(layers[layer_name]).upper() \
@@ -3537,27 +3590,44 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
                          'verdict does not agree with the '
                          'section it was stamped from '
                          '(round 4, V1)')
-        items = section.get('cards') \
-            if section_key == 'endcard' \
-            else section.get('shots')
-        if isinstance(items, list) and items:
-            states = [str(it.get('state')).upper()
-                      for it in items
-                      if isinstance(it, dict)]
-            if states and isinstance(sec_status, str):
-                derived = 'FAIL' if 'FAIL' in states else \
-                    'INCOMPLETE' if 'INCOMPLETE' in states \
-                    else 'PASS'
-                if sec_status.upper() != derived:
-                    fails.append(P + ': the preflight '
-                                 + section_key
-                                 + ' section reports '
-                                 + sec_status
-                                 + ' but its own cards/shots '
-                                 'derive ' + derived
-                                 + ' — the section does not '
-                                 'agree with its content '
-                                 '(round 4, V1)')
+        untitled = section.get('untitled_endcards') \
+            if isinstance(section, dict) \
+            and section_key == 'endcard' else None
+        untitled_pos = isinstance(untitled, int) \
+            and not isinstance(untitled, bool) \
+            and untitled > 0
+        if presents and isinstance(items, list) \
+                and isinstance(sec_status, str) \
+                and (items or untitled_pos):
+            item_states = []
+            item_fail = False
+            for it in items:
+                if not isinstance(it, dict):
+                    item_fail = True
+                    continue
+                st = str(it.get('state')).upper()
+                item_states.append(st)
+                if it.get('violations'):
+                    item_fail = True
+                elif st not in ('PASS', 'OUT_OF_SCOPE',
+                                'INCOMPLETE'):
+                    item_fail = True
+            derived = 'FAIL' if item_fail \
+                or 'FAIL' in item_states else \
+                'INCOMPLETE' if 'INCOMPLETE' in item_states \
+                or untitled_pos \
+                else 'PASS'
+            if sec_status.upper() != derived:
+                fails.append(P + ': the preflight '
+                             + section_key
+                             + ' section reports '
+                             + sec_status
+                             + ' but its own cards/shots '
+                             'derive ' + derived
+                             + ' — the section does not '
+                             'agree with its content '
+                             '(round 4, V1; round 6 '
+                             'shapes)')
     endcard_sec = preflight.get('endcard')
     recorded_cat = (endcard_sec.get('catalogue_sha256')
                     if isinstance(endcard_sec, dict)
@@ -4175,6 +4245,55 @@ def _d6_trust_errors(entry, base, preflight,
             if isinstance(row, dict) and row.get('gate') == 'D6' \
                     and want is not None \
                     and row.get('preflight_sha256') == want:
+                # Round 6 (re-attack A class 7): a D6 row
+                # binds to EPISODE and EXPIRY, like every
+                # other waiver surface in this file (the
+                # register requires a parseable expires —
+                # "no expiry, no waiver"; face rows treat
+                # a past expiry as void). Before this
+                # round the excusal read neither field:
+                # an expired row, a row written for
+                # another episode, and a row with no
+                # expiry at all excused exactly like a
+                # live one. A row that fails either
+                # binding is INERT for this entry and is
+                # named in the notes — loud, not silent.
+                if episode is None \
+                        or row.get('episode') != episode:
+                    notes.append(
+                        'D6 override row ('
+                        + str(row.get('by')) + ', '
+                        + str(row.get('date'))
+                        + ') is inert for this entry: it '
+                        'does not name this episode ('
+                        + str(episode) + ') — an override '
+                        'binds to the episode it was '
+                        'written for (gate fix round 6)')
+                    continue
+                _exp = _parse_date(row.get('expires'))
+                if _exp is None:
+                    notes.append(
+                        'D6 override row ('
+                        + str(row.get('by')) + ', '
+                        + str(row.get('date'))
+                        + ') is inert for this entry: it '
+                        'carries no parseable expiry — no '
+                        'expiry, no waiver (gate fix '
+                        'round 6)')
+                    continue
+                _entry_date = _parse_date(entry.get('date')) \
+                    or _today()
+                if _exp < _entry_date:
+                    notes.append(
+                        'D6 override row ('
+                        + str(row.get('by')) + ', '
+                        + str(row.get('date'))
+                        + ') is inert for this entry: it '
+                        'expired on ' + str(row.get('expires'))
+                        + ', before the entry date '
+                        + str(entry.get('date'))
+                        + ' (gate fix round 6)')
+                    continue
                 exc = row.get('excuses')
                 if isinstance(exc, list) and exc:
                     keys = {str(x) for x in exc}
@@ -4223,7 +4342,21 @@ def _d6_trust_errors(entry, base, preflight,
                          # row naming these keys cleared all
                          # five era refusals on a stripped
                          # record before this round.
-                         'rootfix_binding', 'stale_catalogue'}
+                         'rootfix_binding', 'stale_catalogue',
+                         # Round 6 (re-attack A class 6):
+                         # the root-fix tools' staleness
+                         # carries its own key,
+                         # 'rootfix_stale_tool'. The
+                         # receipt tools' 'stale_tool'
+                         # stays excusable (the override's
+                         # legitimate domain), but a stale
+                         # ROOT-FIX gate is the gate-fix
+                         # machinery itself: an unsigned
+                         # row excusing it would let any
+                         # later gate fix be silently
+                         # un-applied to a record sealed
+                         # against the old code.
+                         'rootfix_stale_tool'}
         blocked = [(key, msg) for key, msg in blocked
                    if key in NON_EXCUSABLE
                    or key not in excused]
@@ -5377,8 +5510,24 @@ def _full_render_preflight_errors(record, entry, base):
     # silent skip. E14 and earlier are grandfathered by
     # the era key.
     ep_num = _record_episode_number(record)
-    if ep_num is not None \
-            and ep_num >= AUDIO_SEAL_FROM_EPISODE:
+    # Round 6 (re-attack A classes 3+4): the requirement
+    # keys on the era helper, not on the slug alone.
+    # The (k) re-keying left this site reading
+    # `ep_num is not None and ep_num >= 15` — a record
+    # named 'ep15-bank-holiday' or 'e15_bank_holiday'
+    # (no e(\d+) match) skipped the audio requirement
+    # entirely while a proper 'e15-' record was held to
+    # it. Through _era_reached the episode number
+    # decides whenever the record carries one; an
+    # identity-less record falls back to its entry
+    # date (a current-era production is dated in the
+    # era whatever its directory is named), and an
+    # undatable one takes the strict polarity. Every
+    # real E11–E14 record parses and predates the era,
+    # so no sealed verdict changes.
+    if _era_reached(_parse_date(entry.get('date')),
+                    AUDIO_SEAL_FROM, ep_num,
+                    AUDIO_SEAL_FROM_EPISODE, none=True):
         layers = preflight.get('layers')
         audio_state = layers.get('audio_denylist') \
             if isinstance(layers, dict) else None
@@ -8526,6 +8675,61 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         cat_path = Path(catalogue_path)
         if not cat_path.is_absolute():
             cat_path = base / cat_path
+        # Round 6 (re-attack A item 5 remainders): in
+        # the production-marking era the marking binds
+        # the CANONICAL catalogue and a topic that
+        # belongs to THIS record. Before this round the
+        # pair was written into whatever file the caller
+        # named (a scratch copy marked cleanly, leaving
+        # the canonical catalogue untouched) and any
+        # queued topic was accepted for any record (an
+        # e15 record marked 'Black Friday, 1869'). The
+        # era test is the pair gate's own, so pre-era
+        # records and identity-less fixtures keep the
+        # old behaviour exactly.
+        _marking_era = _era_reached(
+            _parse_date(date), PRODUCTION_CATALOGUE_FROM,
+            _record_episode_number(record),
+            PRODUCTION_CATALOGUE_FROM_EPISODE, none=False)
+        if _marking_era:
+            if cat_path.resolve() \
+                    != _canonical_catalogue_path().resolve():
+                raise ValueError(
+                    "Cannot record stage 'topic': the "
+                    'production marking binds the canonical '
+                    'series catalogue ('
+                    + str(_canonical_catalogue_path())
+                    + '), not ' + str(cat_path)
+                    + ' — a marking written anywhere else '
+                    'marks nothing the seal or the '
+                    'publication route will read (gate fix '
+                    'round 6)')
+            _slug = str(record.get('episode') or '')
+            _slug_tokens = {
+                t for t in re.split(r'[^a-z0-9]+',
+                                    _slug.lower())
+                if t and not re.fullmatch(r'e\d+', t)}
+            _topic_tokens = {
+                t for t in re.split(
+                    r'[^a-z0-9]+',
+                    str(catalogue_topic).lower())
+                if t and t not in ('the', 'of', 'a', 'an')}
+            # The tripwire binds records that HAVE an
+            # episode identity; an identity-less record
+            # has no slug for a topic to contradict (the
+            # canonical-path binding above still holds
+            # it to the one catalogue).
+            if _record_episode_number(record) is not None \
+                    and not (_slug_tokens & _topic_tokens):
+                raise ValueError(
+                    "Cannot record stage 'topic': the "
+                    'catalogue topic '
+                    + repr(catalogue_topic)
+                    + ' shares no token with this record\'s '
+                    'episode identity ' + repr(_slug)
+                    + ' — the marking names the episode it '
+                    'belongs to, not any queued topic '
+                    '(gate fix round 6)')
         try:
             cat_doc = json.loads(
                 cat_path.read_text(encoding='utf-8'))

@@ -151,13 +151,30 @@ _CONFUSABLES = {
 }
 
 
+# Round 6 (re-attack A): the invisible characters — soft
+# hyphen (U+00AD), zero-width space (U+200B), word joiner
+# (U+2060), BOM / zero-width no-break space (U+FEFF). They
+# render as nothing, so no legitimate card text carries
+# one; before this round they survived the fold, and a
+# marker or a promised name split by one was invisible to
+# every scan that read the raw text while the folded name
+# comparison read a different string. The fold strips
+# them at the single source, so normalise, the
+# cleanliness judgement and (round 6) marker detection
+# all read the same text.
+_INVISIBLES = frozenset("­\u200b\u2060\ufeff")
+
+
 def _fold(text):
     """NFKD, combining marks stripped, confusables folded
-    to Latin. Returns the folded string (not yet
-    upper-cased or punctuation-normalised)."""
+    to Latin, invisible characters (soft hyphen, zero-
+    width space, word joiner, BOM) stripped. Returns the
+    folded string (not yet upper-cased or punctuation-
+    normalised)."""
     s = unicodedata.normalize("NFKD", str(text))
     s = "".join(c for c in s if not unicodedata.combining(c))
-    return "".join(_CONFUSABLES.get(c, c) for c in s)
+    return "".join(_CONFUSABLES.get(c, c) for c in s
+                   if c not in _INVISIBLES)
 
 
 def _clean(text):
@@ -309,6 +326,23 @@ def _name_forms(name):
         reordered = normalise(f"{m.group('year')} {base}")
         if reordered and reordered not in forms:
             forms.append(reordered)
+        # Round 6 (re-attack A): the woven-year BASE form.
+        # "The Debt Payoff of 1835" also names itself
+        # "DEBT PAYOFF" — an episode with no recorded
+        # aliases previously escaped prong (a) entirely
+        # under its own year-less name (a card reading
+        # "The Debt Payoff, undone."). The base joins the
+        # forms ONLY when it carries at least two words
+        # after normalisation: a one-word base is the
+        # fragment the S2 note refuses — "PANIC" (of
+        # 1907), "CRIME" (of 1873) and "CRASH" (of 1929)
+        # would mention-match ordinary prose and every
+        # other panic. Across the real catalogue the rule
+        # adds exactly one form: DEBT PAYOFF.
+        base_form = normalise(base)
+        if len(base_form.split()) >= 2 \
+                and base_form not in forms:
+            forms.append(base_form)
     pluralised = [re.sub(r"\bPANIC\b", "PANICS", form)
                   for form in list(forms)]
     for form in pluralised:
@@ -361,6 +395,18 @@ def assess_card(card, catalogue):
               for name in ("kicker", "title", "subline")
               if card.get(name)
               and str(card.get(name)).strip()]
+    # Round 6 (re-attack A): the mention prongs also
+    # judge the JOINED field — the present fields read
+    # as one rendered whole, in (kicker, title, subline)
+    # order. A published name split across the title /
+    # subline boundary ("THE PANIC" / "OF 1907") matched
+    # no single field and escaped (a), (b2) and (c)
+    # alike; the joined text is what the viewer reads.
+    # The equality prong and (b3) do NOT read it — the
+    # title alone is the promise's identity there.
+    if len(fields) >= 2:
+        fields = fields + [(
+            "joined", " ".join(str(t) for _n, t in fields))]
     is_next = card.get("is_next", True)
     # Round 4, E-F: the queue the promise is judged
     # against EXCLUDES the in-production episode — while
@@ -432,6 +478,23 @@ def assess_card(card, catalogue):
                    for n in names):
                 hit = entry
                 break
+        if hit is not None and name == "joined" \
+                and is_next:
+            # Round 6: the joined field exists to catch a
+            # name SPLIT across fields. When the title
+            # alone already names this entry, the hit is
+            # the title's own — the equality prong below
+            # owns a NEXT card's title, and reporting it
+            # here too would double-count one promise.
+            t_want = normalise(card.get("title") or "")
+            names = [hit.get("topic"),
+                     hit.get("card_title")] + \
+                list(hit.get("aliases") or [])
+            if t_want and any(
+                    n and any(_mentions(t_want, form)
+                              for form in _name_forms(n))
+                    for n in names):
+                hit = None
         if hit is not None:
             matched_queue = hit.get("topic")
             if matched_field is None:
@@ -466,6 +529,13 @@ def assess_card(card, catalogue):
                 if n:
                     published_forms.update(_name_forms(n))
         for name, text in fields:
+            if name == "joined":
+                # (b3) reads real fields only: on the
+                # joined text the extractor would take
+                # the head title plus the subline as one
+                # "promised title" and refuse every
+                # legitimate card (round 6).
+                continue
             for promised in _promised_titles(text):
                 pn = normalise(promised)
                 if not pn:
@@ -591,8 +661,9 @@ def assess_card(card, catalogue):
 PROMISE_MARKERS = (
     "IN OUR NEXT FILM", "IN THE NEXT EPISODE",
     "IN OUR NEXT VIDEO", "IN OUR NEXT EPISODE",
-    "COMING NEXT", "COMING UP", "NEXT TIME",
-    "NEXT WEEK", "UP NEXT", "NEXT EPISODE", "NEXT")
+    "COMING NEXT", "COMING UP", "COMING SOON",
+    "NEXT TIME", "NEXT WEEK", "UP NEXT", "NEXT UP",
+    "NEXT EPISODE", "NEXT")
 _MARKER_SET = frozenset(PROMISE_MARKERS)
 _MARKER_ALT = "|".join(
     (chr(92) + "s+").join(re.escape(w) for w in m.split(" "))
@@ -605,9 +676,9 @@ _MARKER_ALT = "|".join(
 #: the caller applies the display-case discipline.
 _NEXT_INLINE = re.compile(
     r"(?<![A-Za-z])(" + _MARKER_ALT + r")"
-    r"(\s*[•·:/–—-]\s*|\s+)"
+    r"(\s*[•·:/–—-›|]\s*|\s+)"
     r"(\S.*)$", re.IGNORECASE)
-_SEPARATOR_CHARS = "•·:/–—-"
+_SEPARATOR_CHARS = "•·:/–—-›|"
 
 
 def _marker_form(text):
@@ -644,8 +715,18 @@ def _marker_in_field(text):
     a promise marker + separator — 'NEXT TIME: THE
     BLACK FRIDAY' as a title, 'COMING NEXT' as a whole
     kicker — else None. A whole-field marker (no
-    remainder) returns (marker, None)."""
-    s = str(text).strip()
+    remainder) returns (marker, None).
+
+    Round 6: detection runs on the FOLDED text. The
+    name comparison always folded (homoglyphs, and now
+    the stripped invisibles); marker detection read the
+    raw string, so a marker split by a soft hyphen or
+    written with a Greek Nu was no marker at all while
+    the name it carried still folded to a catalogue
+    name — the two halves of the gate read different
+    texts. The fold preserves case and punctuation, so
+    the display-case discipline is unaffected."""
+    s = _fold(str(text)).strip()
     whole = _marker_form(s)
     if whole:
         return whole, None
@@ -672,7 +753,7 @@ def _promised_titles(text):
     mk = _marker_in_field(text)
     if mk and mk[1]:
         out.append(mk[1])
-    for m in _NEXT_INLINE.finditer(str(text)):
+    for m in _NEXT_INLINE.finditer(_fold(str(text))):
         if _separator_ok(m.group(2), m.group(3)):
             rem = m.group(3).strip()
             if rem and rem not in out:
@@ -715,7 +796,11 @@ def _loose_next_card(shot):
             continue
         _prop_strings(val, strings)
     for text in strings:
-        lines = [ln for ln in str(text).split("\n")]
+        # Round 6: the loose scan reads the FOLDED text,
+        # like every other marker scan — a soft hyphen
+        # inside the marker or the promised name no
+        # longer splits it for this surface alone.
+        lines = [ln for ln in _fold(str(text)).split("\n")]
         for i, line in enumerate(lines):
             for m in _NEXT_INLINE.finditer(line):
                 if not _separator_ok(m.group(2),
@@ -751,6 +836,88 @@ def _loose_next_card(shot):
                         or None,
                         "is_next": True}
     return None
+
+
+def loose_card_shot_ids(shotlist):
+    """The shot ids the strong loose scan produces a
+    card for (round 6: the adapter's weak-card merge
+    skips these — one loose card per shot, as the
+    strong scan itself guarantees)."""
+    return {shot.get("shot_id")
+            for shot in shotlist.get("shots", [])
+            if _loose_next_card(shot) is not None}
+
+
+def find_weak_next_cards(shotlist, catalogue):
+    """Round 6 (re-attack A): the COMMA-joined tease on a
+    loose surface — 'Next time, the Panic of 1907.' The
+    strong scans require a separator CHARACTER or
+    display-case kinetic text, so a comma-joined marker
+    in ordinary sentence case extracted nothing and the
+    promise passed unjudged. A comma is a WEAK
+    separator: it extracts a card ONLY when the
+    remainder mentions a name the catalogue knows
+    (published, queued or in production, under every
+    derived form) — then the ordinary prongs judge it.
+    Prose after the same marker ('Next time, the
+    auditors arrived.') names nothing and extracts
+    nothing, so narration keeps its verdicts. One card
+    per shot; the caller merges these only for shots
+    the strong scans produced no loose card for."""
+    forms = []
+    entries = (list(catalogue.get("published", []))
+               + list(catalogue.get("queue", [])))
+    if catalogue.get("in_production"):
+        entries.append(catalogue["in_production"])
+    for entry in entries:
+        names = [entry.get("topic"),
+                 entry.get("card_title")] + list(
+                     entry.get("aliases") or [])
+        for n in names:
+            if n:
+                forms.extend(_name_forms(n))
+    cards = []
+    markers = sorted(PROMISE_MARKERS, key=len,
+                     reverse=True)
+    for shot in shotlist.get("shots", []):
+        props = shot.get("props") or {}
+        strings = []
+        for key, val in props.items():
+            if key == "card":
+                continue
+            _prop_strings(val, strings)
+        hit = None
+        for text in strings:
+            folded = _fold(str(text))
+            upper = folded.upper()
+            for marker in markers:
+                start = 0
+                while hit is None:
+                    idx = upper.find(marker + ",", start)
+                    if idx < 0:
+                        break
+                    if idx > 0 and upper[idx - 1].isalpha():
+                        start = idx + 1
+                        continue
+                    remainder = folded[
+                        idx + len(marker) + 1:].strip()
+                    rn = normalise(remainder)
+                    if rn and any(_mentions(rn, form)
+                                  for form in forms):
+                        hit = {
+                            "shot_id": shot.get("shot_id"),
+                            "template": shot.get("template"),
+                            "kicker": marker,
+                            "title": remainder,
+                            "subline": None, "is_next": True}
+                    start = idx + 1
+                if hit:
+                    break
+            if hit:
+                break
+        if hit:
+            cards.append(hit)
+    return cards
 
 
 def find_cards(shotlist):

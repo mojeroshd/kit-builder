@@ -212,6 +212,97 @@ with tempfile.TemporaryDirectory() as td:
            "itself", out["state"] == "FAIL"
            and len(out["hits"]) == 1, str(out["hits"]))
 
+    # --- Round 6 (re-attack A class 8): a banned file
+    # inside an UNREADABLE directory. os.walk's default
+    # error handling discarded the failed listing, so
+    # the scan recorded PASS over the visible files
+    # alone. The walk now reports the entry as refused
+    # and the scan FAILs. Permissions do not bind root,
+    # so when this suite runs as root the scan is
+    # executed as the unprivileged nobody user through
+    # setpriv; where neither is possible the case is
+    # skipped with a printed note (CI runs unprivileged
+    # and exercises it directly).
+    import os as _os2
+    import subprocess as _sp
+    hidden_root = td / "perm-tree"
+    hidden = hidden_root / "hidden"
+    hidden.mkdir(parents=True)
+    (hidden / "sting.wav").write_bytes(
+        b"fixture sting bytes")
+    (hidden_root / "ok.wav").write_bytes(
+        b"ordinary music bytes")
+    _os2.chmod(hidden_root, 0o755)
+    _os2.chmod(hidden, 0o000)
+    try:
+        if _os2.geteuid() != 0:
+            out = ad.scan_paths(
+                [hidden_root],
+                banned={sting_hash: "planted"})
+            expect("round 6: a banned file inside an "
+                   "unreadable directory FAILs the scan "
+                   "(never a silent PASS)",
+                   out["state"] == "FAIL"
+                   and bool(out["refused"]), str(out))
+        elif Path("/usr/bin/setpriv").is_file():
+            # nobody cannot traverse the home tree, so
+            # the whole fixture (tree, runner, and a copy
+            # of the module under test) is built under
+            # /tmp for this branch.
+            import tempfile as _tf
+            with _tf.TemporaryDirectory(dir="/tmp") as wd:
+                wd = Path(wd)
+                _os2.chmod(wd, 0o755)
+                tree = wd / "perm-tree"
+                hid = tree / "hidden"
+                hid.mkdir(parents=True)
+                (hid / "sting.wav").write_bytes(
+                    b"fixture sting bytes")
+                (tree / "ok.wav").write_bytes(
+                    b"ordinary music bytes")
+                _os2.chmod(tree, 0o755)
+                _os2.chmod(hid, 0o000)
+                mod_copy = wd / "ad_copy.py"
+                mod_copy.write_bytes(
+                    Path(ad.__file__).read_bytes())
+                _os2.chmod(mod_copy, 0o644)
+                runner = wd / "r6_runner.py"
+                runner.write_text(
+                    "import sys\n"
+                    "sys.path.insert(0, sys.argv[3])\n"
+                    "import ad_copy as ad\n"
+                    "out = ad.scan_paths([sys.argv[1]], "
+                    "banned={sys.argv[2]: 'planted'})\n"
+                    "print(out['state'], "
+                    "len(out['refused']))\n")
+                _os2.chmod(runner, 0o644)
+                try:
+                    proc = _sp.run(
+                        ["/usr/bin/setpriv",
+                         "--reuid=nobody",
+                         "--regid=nogroup",
+                         "--clear-groups",
+                         sys.executable, "-B",
+                         str(runner), str(tree),
+                         sting_hash, str(wd)],
+                        capture_output=True, text=True)
+                    expect("round 6: a banned file inside "
+                           "an unreadable directory FAILs "
+                           "the scan (run as nobody; "
+                           "never a silent PASS)",
+                           proc.stdout.startswith("FAIL"),
+                           proc.stdout
+                           + proc.stderr[:200])
+                finally:
+                    _os2.chmod(hid, 0o755)
+        else:
+            print("SKIP  round 6 unreadable-directory "
+                  "case: running as root without setpriv "
+                  "— permissions cannot be exercised "
+                  "here; CI (unprivileged) runs it")
+    finally:
+        _os2.chmod(hidden, 0o755)
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

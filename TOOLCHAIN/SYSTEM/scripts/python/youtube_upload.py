@@ -702,6 +702,8 @@ def verify_state_record(state_path, video_path, ruling_path=None):
     return {"video_sha256": digest,
             "checked_sha256": sealed_digest,
             "episode": record.get("episode"),
+            "final_package_date":
+                stages.get("final_package", {}).get("date"),
             "approval_route": "ruling" if ruling
             else "sealed_final_package",
             "ruling_sha256": ruling_sha256,
@@ -1822,6 +1824,14 @@ def _catalogue_step(args, token):
 #: runs the append+compare as a read-back instead);
 #: E14 is grandfathered by this key.
 CATALOGUE_MANDATORY_FROM_EPISODE = 15
+#: The date half of the pair (round 6): the fallback
+#: for a record carrying no parseable episode identity
+#: — its sealed final_package entry's date, judged
+#: against the day the mandate landed. An identity-less
+#: record dated before the mandate is judged exactly
+#: as before; one dated in the era is held to it, and
+#: an undatable one takes the strict polarity.
+CATALOGUE_MANDATORY_FROM = "2026-12-05"
 
 
 def _episode_number_from_slug(slug):
@@ -1908,8 +1918,27 @@ def cmd_set_visibility(args):
     # the report by verify_state_record), never from a
     # caller-supplied flag.
     _ep_num = _episode_number_from_slug(report.get("episode"))
-    if _ep_num is not None \
-            and _ep_num >= CATALOGUE_MANDATORY_FROM_EPISODE \
+    # Round 6 (re-attack A classes 3+4): the mandate
+    # keys on the era, not on the slug alone. It read
+    # `_ep_num is not None and _ep_num >= 15`, so a
+    # state record named 'ep15-bank-holiday' or
+    # 'e15_bank_holiday' (no e(\d+) match at the slug's
+    # head) published with no catalogue step at all.
+    # The episode number decides whenever the record
+    # carries one; an identity-less record falls back
+    # to its sealed final_package date (a current-era
+    # production is dated in the era whatever its
+    # directory is named), and an undatable one takes
+    # the strict polarity. Every real E11–E14 record
+    # parses, so no sealed publication changes.
+    if _ep_num is not None:
+        _mandate = _ep_num >= CATALOGUE_MANDATORY_FROM_EPISODE
+    else:
+        _fp_date = report.get("final_package_date")
+        _mandate = not (isinstance(_fp_date, str)
+                        and _fp_date[:10]
+                        < CATALOGUE_MANDATORY_FROM)
+    if _mandate \
             and not getattr(args, "catalogue", None):
         raise UploadError(
             f"refusing: from episode "
@@ -1918,7 +1947,9 @@ def cmd_set_visibility(args):
             f"is mandatory on the set-visibility route — "
             f"this invocation carries no --catalogue, so "
             f"no publishAt may be set or confirmed without "
-            f"it (verification round 2, item 9)")
+            f"it (verification round 2, item 9; absent or "
+            f"unparseable episode identity is judged by "
+            f"the sealed entry's date, gate fix round 6)")
     try:
         up_rec = json.loads(Path(
             args.upload_record).read_text(

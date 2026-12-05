@@ -1017,6 +1017,14 @@ class VisibilityOrderingTests(unittest.TestCase):
                             "verify_state_record",
                             {"repair_requests": 3, "video_sha256": "a" * 64,
                              "checked_sha256": "a" * 64,
+                             # Round 6: a real report always
+                             # carries the record's episode;
+                             # these fixtures model a
+                             # pre-mandate record (E14's
+                             # slug), their subject being
+                             # call ordering, not the
+                             # catalogue mandate.
+                             "episode": "e14-panic-1893",
                              "qc_status": "ok",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
@@ -1171,6 +1179,13 @@ class VisibilityOrderingTests(unittest.TestCase):
                             {"repair_requests": 0,
                              "video_sha256": "a" * 64,
                              "checked_sha256": "a" * 64,
+                             # Round 6: as in
+                             # run_visibility — a real
+                             # report carries the
+                             # record's episode; these
+                             # fixtures model a
+                             # pre-mandate record.
+                             "episode": "e14-panic-1893",
                              "qc_status": "ok",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
@@ -1476,6 +1491,28 @@ class CatalogueBlockingTests(unittest.TestCase):
                     with_catalogue=False)
             self.assertIsNone(error)
             self.assertIn("update_video_status", calls)
+
+    def test_unparseable_slug_without_catalogue_refuses(self):
+        # Round 6 (re-attack A classes 3+4): an absent
+        # or unparseable episode identity takes the
+        # STRICTEST rule — before this round these slugs
+        # skipped the mandate entirely and published
+        # with no catalogue step.
+        for slug in ("ep15-bank-holiday", "e15_bank_holiday",
+                     "e15bank", "", None):
+            with tempfile.TemporaryDirectory() as tmp:
+                catalogue = Path(tmp) / "catalogue.json"
+                catalogue.write_text(
+                    json.dumps(self.CATALOGUE))
+                calls, error, _out, _doc = \
+                    self.run_visibility_on(
+                        catalogue, ["OLD1", "VID"],
+                        episode=slug, with_catalogue=False)
+                self.assertIsNotNone(error, slug)
+                self.assertIn("catalogue step",
+                              str(error), slug)
+                self.assertNotIn("update_video_status",
+                                 calls, slug)
 
 
 class UploadBindingTests(unittest.TestCase):

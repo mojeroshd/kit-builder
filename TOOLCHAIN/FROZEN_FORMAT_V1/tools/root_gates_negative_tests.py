@@ -814,6 +814,18 @@ with tempfile.TemporaryDirectory() as td:
                "landmarks": None}
     printed = {"x": 520, "y": 900, "w": 110, "h": 150,
                "landmarks": None}
+    # ROUND-6 SUPERSESSION (re-attacks A/B on ad282c6,
+    # 2026-12-05): the original S6X expectation — this
+    # print excluded, the subject's PASS standing — is
+    # REVERSED. Round 4 protected only the DOMINANT
+    # face; this print ENGAGES (end fill 0.267 >= the
+    # 0.25 fill line) and containment records real
+    # violations on it (it is cut by the frame) — the
+    # same geometry the expired-row case expects to
+    # FAIL when judged. Under the engagement rule an
+    # attestation excludes only a face no prong
+    # reaches: this face is judged, the claim recorded
+    # as contradicted, and the layer FAILs on it.
     for kind in ("depiction", "false_face"):
         rows = [{"shot_id": "S6X", "kind": kind,
                  "face": [520, 900, 110, 150],
@@ -821,10 +833,40 @@ with tempfile.TemporaryDirectory() as td:
         with _StubFaces({"paper.jpg": [subject, printed]}):
             layer = _zoom(sl, man, td, rows)
         rec = _rec(layer, "S6X")
+        judged = [f for f in rec["faces"]
+                  if f["box"] == [520, 900, 110, 150]]
+        expect(f"S6 adapter (round 6): an ENGAGED {kind} "
+               f"face is judged, not excluded — the claim "
+               f"is recorded as contradicted and its "
+               f"violations stand",
+               layer["status"] == "FAIL"
+               and rec["state"] == "FAIL"
+               and len(judged) == 1
+               and judged[0].get("adjudication_claim")
+               == kind
+               and "FACE_OUT_OF_FRAME"
+               in judged[0]["violations"],
+               f"status={layer['status']} faces={rec['faces']}")
+    # The surviving exclusion: a print BELOW the fill
+    # line (60x70 at 520,700 — end fill 0.124) that
+    # containment does not reach either (fully inside
+    # the frame at both states). Its row changes no
+    # verdict the geometry would have reached, so the
+    # exclusion stands and the subject's PASS stands.
+    small = {"x": 520, "y": 700, "w": 60, "h": 70,
+             "landmarks": None}
+    for kind in ("depiction", "false_face"):
+        rows = [{"shot_id": "S6X", "kind": kind,
+                 "face": [520, 700, 60, 70],
+                 "note": "a face printed in the scene"}]
+        with _StubFaces({"paper.jpg": [subject, small]}):
+            layer = _zoom(sl, man, td, rows)
+        rec = _rec(layer, "S6X")
         excluded = [f for f in rec["faces"]
                     if f.get("excluded") == kind]
-        expect(f"S6 adapter: a {kind} face is recorded, "
-               f"not judged — the subject's PASS stands",
+        expect(f"S6 adapter (round 6): a sub-engagement, "
+               f"contained {kind} face keeps the exclusion "
+               f"— the subject's PASS stands",
                layer["status"] == "PASS"
                and rec["state"] == "PASS"
                and len(excluded) == 1,
@@ -1824,6 +1866,177 @@ expect("E-I control adapter: a year and a crash in "
        "unrelated prose positions match no name form "
        "(PASS)",
        layer["status"] == "PASS", f"{layer['cards']}")
+
+# --- Round 6 (re-attacks A/B on ad282c6, 2026-12-05):
+# engagement, not dominance; the map judged as rendered.
+# Report B item 6, on E14_01's REAL manifest entry and
+# its recorded Cleveland box: a second, larger detector
+# face outranks Cleveland, and a depiction row on
+# Cleveland's box used to exclude it silently (record:
+# excluded=depiction, no violations) although unrowed
+# the same box carries five violations. Under the
+# engagement rule the row cannot exclude a JUDGED
+# face: it is judged, the claim recorded as
+# contradicted, with exactly the unrowed violations.
+CLEVELAND = {"x": 430.35, "y": 629.96, "w": 977.94,
+             "h": 1137.45, "landmarks": None}
+BIGFACE = {"x": 1250, "y": 150, "w": 700, "h": 1500,
+           "landmarks": None}
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    sl1 = _shots(E14_SHOTLIST, {"E14_01"})
+    man1 = _shots(E14_MANIFEST, {"E14_01"})
+    recorded = {"E14_01": [dict(CLEVELAND)]}
+    with _StubFaces({"photo-cleveland.jpg":
+                     [dict(CLEVELAND), dict(BIGFACE)]}):
+        base = _zoom(sl1, man1, td,
+                     recorded_faces=recorded)
+    base_rec = _rec(base, "E14_01")
+    base_clev = next(f for f in base_rec["faces"]
+                     if f["box"] == [430.35, 629.96,
+                                     977.94, 1137.45])
+    rows = [{"shot_id": "E14_01", "kind": "depiction",
+             "face": [430.35, 629.96, 977.94, 1137.45],
+             "note": "cabinet card portrait"}]
+    with _StubFaces({"photo-cleveland.jpg":
+                     [dict(CLEVELAND), dict(BIGFACE)]}):
+        layer = _zoom(sl1, man1, td, rows,
+                      recorded_faces=recorded)
+    rec = _rec(layer, "E14_01")
+    clev = next(f for f in rec["faces"]
+                if f["box"] == [430.35, 629.96,
+                                977.94, 1137.45])
+    expect("R6-Z1 adapter: a depiction row cannot "
+           "exclude a JUDGED non-dominant face (report B "
+           "item 6) — judged, claim recorded, violations "
+           "identical to the unrowed control",
+           layer["status"] == "FAIL"
+           and clev.get("adjudication_claim")
+           == "depiction"
+           and clev.get("excluded") is None
+           and clev["violations"]
+           == base_clev["violations"]
+           and len(clev["violations"]) >= 3,
+           f"status={layer['status']} face={clev}")
+# Report A N1: a sole face BELOW the fill line (0.20)
+# but CUT by the frame — containment judges it — plus
+# a bare depiction row and a receipt-shaped no_face
+# row used to read PASS + proven OUT_OF_SCOPE (the
+# empty faces list became NO_FACE and the attestation
+# 'proved' it). Now the face is judged with the claim
+# recorded and the layer FAILs; it can never become
+# NO_FACE. The surviving exemption is the contained
+# sub-engagement face (S6X small print geometry): both
+# rows together still prove OUT_OF_SCOPE there.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "paper.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "R6N1", "duration_s": 6,
+                     "asset": {"file": "paper.jpg"}}]}
+    man = {"shots": [{"shot_id": "R6N1", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    cut = {"x": 520, "y": 900, "w": 60, "h": 70,
+           "landmarks": None}
+    rows = [{"shot_id": "R6N1", "kind": "depiction",
+             "face": [520, 900, 60, 70]},
+            {"shot_id": "R6N1", "kind": "no_face",
+             "by": "coordinator", "note": "no face here",
+             "expires": "2027-01-01"}]
+    with _StubFaces({"paper.jpg": [dict(cut)]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "R6N1")
+    f0 = rec["faces"][0] if rec["faces"] else {}
+    expect("R6-Z2 adapter: a cut sub-engagement face + "
+           "depiction + no_face rows FAILs judged "
+           "(report A N1) — never a proven OUT_OF_SCOPE",
+           layer["status"] == "FAIL"
+           and rec["state"] == "FAIL"
+           and f0.get("adjudication_claim") == "depiction"
+           and "FACE_OUT_OF_FRAME" in f0["violations"],
+           f"status={layer['status']} rec={rec}")
+    small = {"x": 520, "y": 700, "w": 60, "h": 70,
+             "landmarks": None}
+    rows[0] = {"shot_id": "R6N1", "kind": "depiction",
+               "face": [520, 700, 60, 70]}
+    with _StubFaces({"paper.jpg": [dict(small)]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "R6N1")
+    expect("R6-Z2 control: a contained sub-engagement "
+           "face keeps both exemptions — proven "
+           "OUT_OF_SCOPE stands",
+           rec["state"] == "OUT_OF_SCOPE"
+           and rec.get("scope_proven") is True,
+           f"rec={rec}")
+# Report A N1b: the same cut small face as a SECONDARY
+# face beside a clean, eye-targeted subject — one bare
+# depiction row on the secondary used to PASS the
+# whole layer.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "paper.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "R6N1B", "duration_s": 6,
+                     "asset": {"file": "paper.jpg"}}]}
+    man = {"shots": [{"shot_id": "R6N1B", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    subject = {"x": 100, "y": 600, "w": 200, "h": 180,
+               "landmarks": None}
+    cut = {"x": 520, "y": 900, "w": 60, "h": 70,
+           "landmarks": None}
+    rows = [{"shot_id": "R6N1B", "kind": "depiction",
+             "face": [520, 900, 60, 70]}]
+    with _StubFaces({"paper.jpg": [dict(subject),
+                                   dict(cut)]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "R6N1B")
+    f1 = next(f for f in rec["faces"]
+              if f["box"] == [520, 900, 60, 70])
+    expect("R6-Z3 adapter: a bare depiction row cannot "
+           "exempt a cut secondary face (report A N1b)",
+           layer["status"] == "FAIL"
+           and f1.get("adjudication_claim") == "depiction"
+           and "FACE_OUT_OF_FRAME" in f1["violations"],
+           f"status={layer['status']} faces={rec['faces']}")
+# Report A N4: a MapShot element carrying focal — the
+# gate judged the focal framing (PASS) while MapLayer
+# renders centre-crop (the face fully off-screen).
+# The adapter now judges map carriers as rendered:
+# focal is a photo concept, and layout no longer emits
+# it on map elements. The photo control with the same
+# focal keeps its PASS — PhotoBg honours focal.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "map.jpg", 2400, 3600)
+    face = {"x": 1000, "y": 500, "w": 400, "h": 480,
+            "landmarks": None}
+    cam = {"scaleFrom": 1.0, "scaleTo": 1.2,
+           "txFrom": 0.0, "txTo": 0.0,
+           "tyFrom": 0.0, "tyTo": 0.0}
+    for kind, want_fail in (("map", True),
+                            ("photo", False)):
+        sl = {"shots": [{"shot_id": "R6MAP",
+                         "duration_s": 6,
+                         "asset": {"file": "map.jpg"}}]}
+        man = {"shots": [{"shot_id": "R6MAP", "elements": [
+            {"kind": kind,
+             "bbox": {"x": 0, "y": 0, "w": 1920,
+                      "h": 1080},
+             "camera": cam,
+             "focal": {"x": 0.5, "y": 0.0}}]}]}
+        with _StubFaces({"map.jpg": [dict(face)]}):
+            layer = _zoom(sl, man, td)
+        rec = _rec(layer, "R6MAP")
+        if want_fail:
+            ok = (rec["state"] == "FAIL"
+                  and any("FACE_FULLY_OFF_SCREEN"
+                          in f["violations"]
+                          for f in rec["faces"]))
+        else:
+            ok = rec["state"] == "PASS"
+        expect(f"R6-Z4 adapter: a {kind} carrier with "
+               f"focal y=0.0 is judged as it renders "
+               f"(report A N4)",
+               ok, f"rec={rec}")
 
 print()
 if FAILURES:

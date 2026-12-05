@@ -460,6 +460,137 @@ expect("P4 control: prose 'Next morning…' is not a "
        "promise (no card is found)",
        layer["state"] == "NO_CARD", layer["state"])
 
+# --- Round 6 (re-attack A on ad282c6, 2026-12-05):
+# invisibles, marker variants, the comma tease, split
+# names, the alias-less topic. All through the real
+# adapter against the real catalogue.
+def _stmt(text, sid="R6S"):
+    return {"shot_id": sid, "template": "KineticStatement",
+            "props": {"statement": {"text": text,
+                                    "groups": [],
+                                    "words": []}}}
+
+
+def _caption(text, sid="R6C"):
+    return {"shot_id": sid, "template": "DocPage",
+            "props": {"caption": text}}
+
+
+def _ec(title, subline=None, sid="R6EC"):
+    card = {"title": title}
+    if subline is not None:
+        card["subline"] = subline
+    return {"shot_id": sid, "template": "EndCard",
+            "props": {"card": card}}
+
+
+def _fails_with(shot, code, episode="e14-panic-1893"):
+    layer = sp.run_endcard_layer(
+        {"episode": episode, "shots": [shot]}, CAT)
+    return (layer["status"] == "FAIL"
+            and any(code in c.get("violations", [])
+                    for c in layer["cards"])), layer
+
+
+ok, layer = _fails_with(_caption("N\u00adEXT: THE BLACK "
+                                 "FRIDAY"),
+                        "NOT_NEXT_IN_QUEUE")
+expect("R6-E1: a soft hyphen inside the marker no "
+       "longer hides it (fold strips invisibles)",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_caption("NEXT\u200b: THE BLACK "
+                                 "FRIDAY"),
+                        "NOT_NEXT_IN_QUEUE")
+expect("R6-E2: a zero-width space inside the marker "
+       "no longer hides it", ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_caption("\u039dEXT: THE PANIC "
+                                 "OF 1907"),
+                        "ALREADY_PUBLISHED")
+expect("R6-E3: a Greek Nu in the marker is folded — "
+       "marker detection reads the folded text",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _ec("THE BANK HOLIDAY",
+        "Then the Panic of 190\u200b7 again."),
+    "ALREADY_PUBLISHED")
+expect("R6-E4: a zero-width space inside a promised "
+       "name no longer splits it", ok,
+       json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _ec("THE BANK HOLIDAY",
+        "Then the Pa\u00adnic of 1907 again."),
+    "ALREADY_PUBLISHED")
+expect("R6-E5: a soft hyphen inside a promised name "
+       "no longer splits it", ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_stmt("Coming soon: The Panic "
+                              "of 1907"),
+                        "ALREADY_PUBLISHED")
+expect("R6-E6: 'Coming soon:' is a promise marker",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_stmt("Next up: the Panic of "
+                              "1907"),
+                        "ALREADY_PUBLISHED")
+expect("R6-E7: 'Next up:' is a promise marker",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_caption("Next \u203a the Panic "
+                                 "of 1907"),
+                        "ALREADY_PUBLISHED")
+expect("R6-E8: '›' is a separator character",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_stmt("Next time, the Panic of "
+                              "1907."),
+                        "ALREADY_PUBLISHED")
+expect("R6-E9: the comma-joined tease naming a "
+       "published episode is extracted and judged "
+       "(weak separator + a known name)",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(_stmt("Next time, the Black "
+                              "Friday."),
+                        "NOT_NEXT_IN_QUEUE")
+expect("R6-E10: the comma-joined tease naming a "
+       "queued-beyond-head episode FAILs",
+       ok, json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_stmt("Next time, the auditors arrived."),
+               _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R6-E11 control: 'Next time,' + prose naming "
+       "nothing extracts no card — the correct card "
+       "PASSes",
+       layer["status"] == "PASS"
+       and len(layer["cards"]) == 1,
+       json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [{"shot_id": "R6PC", "template": "PhotoCard",
+                "props": {"card": {"title": "THE PANIC",
+                                   "subline": "OF 1907"}}}]},
+    CAT)
+expect("R6-E12: a published name split across title "
+       "and subline FAILs on the joined field",
+       layer["status"] == "FAIL"
+       and any("ALREADY_PUBLISHED" in c.get("violations",
+                                            [])
+               and c.get("matched_field") == "joined"
+               for c in layer["cards"]),
+       json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _ec("THE BANK HOLIDAY", "The Debt Payoff, undone."),
+    "ALREADY_PUBLISHED")
+expect("R6-E13: the alias-less published topic is "
+       "named by its woven-year base form (DEBT "
+       "PAYOFF)", ok, json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_ec("THE BANK HOLIDAY",
+                   "THE PANIC OF 1893")]}, CAT)
+expect("R6-E14 control: E14_75's own shape — the "
+       "current episode's name in the subline — still "
+       "PASSes (no fragment form for PANIC, no joined "
+       "false positive)",
+       layer["status"] == "PASS",
+       json.dumps(layer)[:300])
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

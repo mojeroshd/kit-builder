@@ -4408,7 +4408,9 @@ class RootFixBindings(unittest.TestCase):
         blocked, fails = E._d6_rootfix_errors(
             pf, tools, self.tools)
         self.assertEqual(len(blocked), 1)
-        self.assertEqual(blocked[0][0], 'stale_tool')
+        # Round 6: the root-fix tools' staleness carries
+        # its own non-excusable key.
+        self.assertEqual(blocked[0][0], 'rootfix_stale_tool')
         self.assertIn('zoom_framing_check.py', blocked[0][1])
 
     def test_stripped_tool_key_blocked(self):
@@ -4503,7 +4505,7 @@ class RootFixEraBindings(unittest.TestCase):
         blocked, _ = self._era(
             self._entry('2026-12-06'), self._full(), tools)
         self.assertEqual(len(blocked), 1)
-        self.assertEqual(blocked[0][0], 'stale_tool')
+        self.assertEqual(blocked[0][0], 'rootfix_stale_tool')
 
     def test_post_effective_wrong_catalogue_blocked(self):
         # E3 at seal time: the preflight read a catalogue
@@ -4600,8 +4602,15 @@ class OverrideCannotExcuseRootfixBindings(unittest.TestCase):
              ).encode()).hexdigest()
         row = {'gate': 'D6', 'preflight_sha256': pre,
                'by': 'red-team', 'date': '2026-12-05',
+               # Round 6: the row BINDS (episode named,
+               # live expiry) so the refusals below stand
+               # on the NON_EXCUSABLE keys themselves,
+               # not on the row being inert.
+               'episode': 'e15-bank-holiday',
+               'expires': '2027-01-01',
                'reason': 'excuse everything',
                'excuses': ['rootfix_binding', 'stale_tool',
+                           'rootfix_stale_tool',
                            'stale_catalogue', 'stale_config',
                            'dirty_tree', 'exit_status',
                            'receipt_stripped', 'inputs',
@@ -4616,7 +4625,8 @@ class OverrideCannotExcuseRootfixBindings(unittest.TestCase):
                  'overrides_sha256':
                      _hl.sha256(ov_bytes).hexdigest()}
         blocked, _fails, _notes = E._d6_trust_errors(
-            entry, self.base, preflight)
+            entry, self.base, preflight,
+            episode='e15-bank-holiday')
         era_blocked = [m for m in blocked
                        if 'dated on/after' in m]
         self.assertEqual(len(era_blocked), 5, str(blocked))
@@ -4644,6 +4654,18 @@ class ProductionCatalogueMarking(unittest.TestCase):
         self.state = self.dir / 'episode-state.json'
         self.catalogue = self.dir / 'series-catalogue.json'
         self.catalogue.write_text(json.dumps(self.CAT))
+        # Round 6: in the marking era record_stage binds
+        # the CANONICAL catalogue path. This fixture's
+        # catalogue plays the canonical role in its
+        # world, so the seam is pointed at it — the
+        # non-canonical refusal itself is proven in
+        # RecordStageCatalogueBindingRound6 below.
+        self._orig_canon = E._canonical_catalogue_path
+        E._canonical_catalogue_path = lambda: self.catalogue
+        self.addCleanup(self._restore_canon)
+
+    def _restore_canon(self):
+        E._canonical_catalogue_path = self._orig_canon
 
     def _record(self, date, **kw):
         return E.record_stage(
@@ -6258,6 +6280,367 @@ class EraRekeyDualKey(unittest.TestCase):
         self.assertFalse(governed(
             {'created': '2026-12-01T00:00:00+00:00'}))
         self.assertTrue(governed({}))
+
+
+class AudioSealAbsentIdentityRound6(unittest.TestCase):
+    """Round 6 (re-attack A classes 3+4): the audio
+    seal keys on the era helper. Before this round the
+    requirement read `ep_num is not None and
+    ep_num >= 15`, so a record named 'ep15-bank-holiday'
+    or 'e15_bank_holiday' (no e(\\d+) match) skipped it
+    entirely. Now the episode number decides when the
+    record carries one; an identity-less record falls
+    back to its entry date — a current-era production
+    is dated in the era whatever its directory is
+    named — and a pre-era identity-less record keeps
+    its grandfathering."""
+
+    def _errors(self, episode, audio_state,
+                date='2026-12-10'):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            pf = {'window_gates': {}, 'layers': {}}
+            if audio_state is not None:
+                pf['layers']['audio_denylist'] = audio_state
+            data = json.dumps(pf).encode()
+            (base / 'preflight-record.json').write_bytes(data)
+            entry = {'date': date,
+                     'preflight': {
+                         'artifact': 'preflight-record.json',
+                         'sha256': hashlib.sha256(
+                             data).hexdigest()}}
+            record = {'episode': episode, 'stages': {}}
+            return E._full_render_preflight_errors(
+                record, entry, base)
+
+    def test_unparseable_slugs_take_the_strict_rule(self):
+        for slug in ('ep15-bank-holiday', 'e15_bank_holiday',
+                     'e15bank', '', None):
+            errs = self._errors(slug, None)
+            self.assertEqual(len(errs), 1, slug)
+            self.assertTrue(
+                E._check_runner().is_incomplete_marker(
+                    errs[0]),
+                (slug, errs))
+
+    def test_unparseable_slug_with_audio_pass_seals(self):
+        self.assertEqual(
+            self._errors('ep15-bank-holiday', 'PASS'), [])
+
+    def test_e14_slug_stays_grandfathered(self):
+        self.assertEqual(
+            self._errors('e14-panic-1893', None), [])
+
+    def test_pre_era_identity_less_record_untouched(self):
+        # The date fallback's other side: an identity-
+        # less record dated before the era (the legacy
+        # fixture shape) is judged exactly as before.
+        self.assertEqual(
+            self._errors(None, None, date='2026-11-22'),
+            [])
+
+
+class D6OverrideBindingRound6(unittest.TestCase):
+    """Round 6 (re-attack A classes 6+7): D6 override
+    rows bind to episode + expiry, and the root-fix
+    tools' staleness is not excusable. Before this
+    round one unsigned row excusing 'stale_tool'
+    removed the root-fix gates' staleness refusals
+    (silently un-applying later gate fixes), and rows
+    excused regardless of expiry, episode or date.
+    """
+
+    EP = 'e15-bank-holiday'
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        tools_dir, src_dir = (E._frozen_tools_dir(),
+                              E._frozen_src_dir())
+        self.real_tools = {}
+        names = list(E.D6_GATE_MANIFEST['receipt_tools']) \
+            + [n for _, n in E.ROOTFIX_LAYER_TOOLS] \
+            + ['face_overlap.py']
+        for name in names:
+            p = E._resolve_receipt_tool(tools_dir, src_dir,
+                                        name)
+            if p is not None:
+                self.real_tools[name] = hashlib.sha256(
+                    p.read_bytes()).hexdigest()
+        self.real_config = hashlib.sha256(
+            (src_dir / 'limits.json').read_bytes()
+        ).hexdigest()
+        canon = (Path(E.__file__).resolve().parents[4]
+                 / 'docs' / 'series-catalogue.json')
+        self.canon_hash = hashlib.sha256(
+            canon.read_bytes()).hexdigest()
+
+    def _run(self, rows, stale=(), config='ok'):
+        tools = dict(self.real_tools)
+        for name in stale:
+            tools[name] = '0' * 64
+        pf = {'shotlist_sha256': 'a' * 64,
+              'manifest_sha256': 'b' * 64,
+              'layers': {'zoom_framing': 'PASS',
+                         'endcard': 'PASS',
+                         'validator': 'PASS'},
+              'receipt': {'exit_status': 'complete',
+                          'git': {'dirty': False},
+                          'tools': tools,
+                          'config_sha256':
+                              self.real_config
+                              if config == 'ok' else '0' * 64},
+              'zoom_framing': {'status': 'PASS',
+                               'shots': [{'state': 'PASS'}]},
+              'endcard': {'status': 'PASS',
+                          'cards': [{'state': 'PASS',
+                                     'violations': []}],
+                          'catalogue_sha256': self.canon_hash}}
+        body = dict(pf)
+        pf['record_sha256'] = hashlib.sha256(
+            (json.dumps(body, sort_keys=True,
+                        ensure_ascii=False, indent=2,
+                        allow_nan=False) + '\n'
+             ).encode()).hexdigest()
+        pre = 'f' * 64
+        entry = {'date': '2026-12-06',
+                 'preflight': {'artifact': 'preflight.json',
+                               'sha256': pre}}
+        if rows is not None:
+            ov = (json.dumps({'overrides': rows}, indent=1)
+                  + '\n').encode()
+            (self.base / 'overrides.json').write_bytes(ov)
+            entry['overrides_sha256'] = hashlib.sha256(
+                ov).hexdigest()
+        blocked, _fails, notes = E._d6_trust_errors(
+            entry, self.base, pf, episode=self.EP)
+        return blocked, notes
+
+    def _row(self, excuses, **kw):
+        row = {'gate': 'D6', 'preflight_sha256': 'f' * 64,
+               'by': 'round-6-test', 'date': '2026-12-05',
+               'episode': self.EP, 'expires': '2027-01-01',
+               'reason': 'round 6 fixture',
+               'excuses': excuses}
+        row.update(kw)
+        return row
+
+    STALE3 = ('zoom_framing_check.py', 'endcard_check.py',
+              'still_preflight.py')
+
+    def test_no_row_all_staleness_stands(self):
+        blocked, _ = self._run(None, stale=self.STALE3)
+        self.assertTrue(any('zoom_framing_check.py' in m
+                            for m in blocked), blocked)
+        self.assertTrue(any('still_preflight.py' in m
+                            for m in blocked), blocked)
+
+    def test_binding_row_cannot_excuse_rootfix_stale(self):
+        row = self._row(['stale_tool', 'rootfix_stale_tool'])
+        blocked, _ = self._run([row], stale=self.STALE3)
+        self.assertTrue(
+            any('zoom_framing_check.py' in m
+                for m in blocked),
+            'root-fix staleness excused: ' + str(blocked))
+        self.assertTrue(
+            any('endcard_check.py' in m for m in blocked),
+            blocked)
+        # The receipt tools' staleness IS the override's
+        # legitimate domain: a binding row still excuses
+        # it.
+        self.assertFalse(
+            any('still_preflight.py' in m
+                and 'receipt is stale' in m
+                for m in blocked),
+            'receipt staleness no longer excusable: '
+            + str(blocked))
+
+    def test_expired_row_is_inert(self):
+        row = self._row(['stale_config'],
+                        expires='2026-11-01')
+        blocked, notes = self._run([row], config='bad')
+        self.assertTrue(any('gate config' in m
+                            for m in blocked), blocked)
+        self.assertTrue(any('inert' in n for n in notes),
+                        notes)
+
+    def test_wrong_episode_row_is_inert(self):
+        row = self._row(['stale_config'],
+                        episode='e09-other')
+        blocked, notes = self._run([row], config='bad')
+        self.assertTrue(any('gate config' in m
+                            for m in blocked), blocked)
+        self.assertTrue(any('inert' in n for n in notes),
+                        notes)
+
+    def test_no_expiry_row_is_inert(self):
+        row = self._row(['stale_config'])
+        del row['expires']
+        blocked, notes = self._run([row], config='bad')
+        self.assertTrue(any('gate config' in m
+                            for m in blocked), blocked)
+        self.assertTrue(any('inert' in n for n in notes),
+                        notes)
+
+    def test_binding_row_excuses_stale_config(self):
+        row = self._row(['stale_config'])
+        blocked, _ = self._run([row], config='bad')
+        self.assertFalse(any('gate config' in m
+                             for m in blocked), blocked)
+
+
+class RootfixSectionAgreementRound6(unittest.TestCase):
+    """Round 6 (re-attack A class 5): the round-4 V1
+    layer/section agreement engaged only on the
+    writer's exact shapes. Six executed variants of a
+    layer PASS stamped over a failing endcard section
+    passed the seal; all six now FAIL, and the
+    consistent record stays clean."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.tools = Path(self.tmp.name)
+        self.hashes = {}
+        for _, name in E.ROOTFIX_LAYER_TOOLS:
+            data = (name + ' gate bytes').encode()
+            (self.tools / name).write_bytes(data)
+            self.hashes[name] = hashlib.sha256(
+                data).hexdigest()
+        cat = b'{"published": [], "queue": []}'
+        self.catalogue = Path(self.tmp.name) / 'catalogue.json'
+        self.catalogue.write_bytes(cat)
+        self.cat_hash = hashlib.sha256(cat).hexdigest()
+
+    def _era(self, endcard_section):
+        pf = {'layers': {'zoom_framing': 'PASS',
+                         'endcard': 'PASS'},
+              'zoom_framing': {'status': 'PASS',
+                               'shots': [{'state': 'PASS'}]},
+              'endcard': endcard_section}
+        return E._d6_rootfix_era_errors(
+            {'date': '2026-12-06'}, pf, dict(self.hashes),
+            self.tools, catalogue_path=self.catalogue)
+
+    def _section(self, **kw):
+        sec = {'catalogue_sha256': self.cat_hash,
+               'status': 'PASS',
+               'cards': [{'state': 'PASS',
+                          'violations': []}]}
+        sec.update(kw)
+        return sec
+
+    def test_status_deleted(self):
+        sec = self._section(
+            cards=[{'state': 'FAIL', 'violations': []}])
+        del sec['status']
+        _b, fails = self._era(sec)
+        self.assertTrue(fails)
+
+    def test_status_not_a_string(self):
+        _b, fails = self._era(self._section(status=['FAIL']))
+        self.assertTrue(fails)
+
+    def test_card_state_pass_violations_kept(self):
+        sec = self._section(cards=[{
+            'state': 'PASS',
+            'violations': ['ALREADY_PUBLISHED']}])
+        _b, fails = self._era(sec)
+        self.assertTrue(fails)
+
+    def test_cards_key_renamed(self):
+        sec = self._section()
+        sec['cardz'] = sec.pop('cards')
+        _b, fails = self._era(sec)
+        self.assertTrue(fails)
+
+    def test_empty_cards_with_untitled(self):
+        sec = self._section(cards=[], untitled_endcards=1)
+        _b, fails = self._era(sec)
+        self.assertTrue(fails)
+
+    def test_card_state_failed_word(self):
+        sec = self._section(
+            cards=[{'state': 'FAILED', 'violations': []}])
+        _b, fails = self._era(sec)
+        self.assertTrue(fails)
+
+    def test_consistent_record_stays_clean(self):
+        blocked, fails = self._era(self._section())
+        self.assertEqual((blocked, fails), ([], []))
+
+    def test_hash_only_section_stays_clean(self):
+        # The era fixture's shape: a section presenting
+        # no verdict content is judged by the binding,
+        # not by the agreement derivation.
+        blocked, fails = self._era(
+            {'catalogue_sha256': self.cat_hash})
+        self.assertEqual((blocked, fails), ([], []))
+
+
+class RecordStageCatalogueBindingRound6(unittest.TestCase):
+    """Round 6 (re-attack A item 5 remainders): in the
+    marking era a topic stage binds the CANONICAL
+    catalogue and a topic belonging to this record —
+    a scratch catalogue file and a wrong queued topic
+    both recorded cleanly before this round."""
+
+    CAT = {"published": [],
+           "queue": [{"topic": "The Bank Holiday, 1933",
+                      "card_title": "THE BANK HOLIDAY"},
+                     {"topic": "Black Friday, 1869",
+                      "card_title": "THE BLACK FRIDAY"}],
+           "in_production": None}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name) / 'e15-bank-holiday'
+        self.dir.mkdir()
+        (self.dir / 'plan.md').write_text('topic plan')
+        self.state = self.dir / 'episode-state.json'
+        self.catalogue = (Path(self.tmp.name)
+                          / 'series-catalogue.json')
+        self.catalogue.write_text(json.dumps(self.CAT))
+        self._orig_canon = E._canonical_catalogue_path
+        E._canonical_catalogue_path = lambda: self.catalogue
+        self.addCleanup(self._restore_canon)
+
+    def _restore_canon(self):
+        E._canonical_catalogue_path = self._orig_canon
+
+    def _record(self, topic, path=None):
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            return E.record_stage(
+                self.state, 'topic', 'plan.md', 'test',
+                '2026-12-06', attestations=attest('topic'),
+                catalogue_topic=topic,
+                catalogue_path=str(path or self.catalogue))
+
+    def test_canonical_marking_records(self):
+        self._record('The Bank Holiday, 1933')
+        doc = json.loads(self.catalogue.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
+
+    def test_scratch_catalogue_refused(self):
+        scratch = Path(self.tmp.name) / 'scratch.json'
+        scratch.write_text(json.dumps(self.CAT))
+        with self.assertRaises(ValueError) as cm:
+            self._record('The Bank Holiday, 1933',
+                         path=scratch)
+        self.assertIn('canonical', str(cm.exception))
+        doc = json.loads(scratch.read_text())
+        self.assertIsNone(doc['in_production'])
+
+    def test_wrong_topic_for_the_record_refused(self):
+        with self.assertRaises(ValueError) as cm:
+            self._record('Black Friday, 1869')
+        self.assertIn('shares no token',
+                      str(cm.exception))
+        doc = json.loads(self.catalogue.read_text())
+        self.assertIsNone(doc['in_production'])
 
 
 if __name__ == '__main__':

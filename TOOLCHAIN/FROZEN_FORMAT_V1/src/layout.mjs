@@ -4422,7 +4422,15 @@ export function layoutShot(shot, env) {
       // zoomed beneath it (the owner's "the line slides against
       // the map"), and the manifest recorded neither the camera
       // nor the points, so no gate could see the defect.
-      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot), ...(focalFor(shot) ? { focal: focalFor(shot) } : {}) });
+      // MapShot (round 6, re-attack A N4): the map element carries NO
+      // focal. MapLayer renders the map centre-crop (objectFit cover, no
+      // objectPosition) — focal is a PhotoBg concept — so the focal this
+      // spread used to emit was dead data the zoom gate then judged as
+      // if it were the rendered framing. focalFor still validates a
+      // MapShot's props.focal shape (the validator range-checks it for
+      // every template); it is simply not a map geometry input.
+      focalFor(shot);
+      elements.push({ id: `${shot.shot_id}:map`, shot_id: shot.shot_id, kind: 'map', bbox: full, frames: allFrames, plate: false, camera: cameraFor(shot) });
       const label = shot.props.label;
       if (label) {
       const win = textWindow(shot, label, 'label');
