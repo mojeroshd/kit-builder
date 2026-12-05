@@ -662,14 +662,26 @@ def record_self_hash(record):
 # E12–E14 records (created before it) keep the R4-C
 # non-blocking accounting and are never re-judged.
 DETERMINISM_BLOCKING_FROM = "2026-12-06"
+# Programme item (k): the episode key — the first episode
+# whose joins the blocking gate governs. still_preflight
+# records the shotlist's episode number in the preflight
+# record; records carrying it are judged by it, and the
+# date above remains only for records written before the
+# field existed (every sealed E12–E14 record among them).
+DETERMINISM_BLOCKING_FROM_EPISODE = 15
 
 
 def _determinism_governed(record):
     """True when this preflight record's join is governed by
     the blocking determinism gate. Era is keyed on the
-    record's own `created` timestamp; a missing or unreadable
-    date FAILS CLOSED (governed) — an undated record cannot
-    claim the pre-era exemption."""
+    record's episode number when it carries one (programme
+    item (k)); otherwise on the record's own `created`
+    timestamp, where a missing or unreadable date FAILS
+    CLOSED (governed) — an undated record cannot claim the
+    pre-era exemption."""
+    ep = record.get("episode")
+    if isinstance(ep, int) and not isinstance(ep, bool):
+        return ep >= DETERMINISM_BLOCKING_FROM_EPISODE
     created = record.get("created")
     if not isinstance(created, str) or len(created) < 10:
         return True

@@ -117,7 +117,11 @@ def synthesis_ceiling(root):
  before the single-take era, in which case the legacy bound
  of 5 applies. The era is read with the episode-state
  checker's own helpers (discover, _first_seal,
- SINGLE_TAKE_FROM) — never a second date literal here. No
+ SINGLE_TAKE_FROM) — never a second date literal here.
+ Programme item (k): when the record carries an episode
+ identity, the EPISODE decides (SINGLE_TAKE_FROM_EPISODE);
+ the seal date remains the fallback for identity-less
+ records; no
  sealed record, an unreadable record, or no voice entry in
  it means the current rule: 1, never 5 (fail closed)."""
  import episode_state as ES
@@ -129,6 +133,8 @@ def synthesis_ceiling(root):
   return 1
  voice=(record.get('stages') or {}).get('voice')
  if not isinstance(voice,dict):return 1
+ ep_num=ES._record_episode_number(record)
+ if ep_num is not None:return 5 if ep_num<ES.SINGLE_TAKE_FROM_EPISODE else 1
  moment,_precise=ES._first_seal(voice)
  if moment is not None and moment.date().isoformat()<ES.SINGLE_TAKE_FROM:return 5
  return 1

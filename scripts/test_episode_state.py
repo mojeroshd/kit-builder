@@ -6113,5 +6113,152 @@ class DeterminismGateF9(unittest.TestCase):
         self.assertIn('BLOCKED', errors[0])
 
 
+class EraRekeyDualKey(unittest.TestCase):
+    """Programme item (k): era activations are keyed on the
+    EPISODE NUMBER wherever the record carries an episode
+    identity; the calendar date survives only as the
+    fallback for identity-less records, with each
+    mechanism's existing fail-closed polarity. These tests
+    hold the dates BEFORE every threshold, so only the
+    episode key can fire — a rule activated by episode
+    number fires at its episode and not before, and an
+    episode key also overrides a post-threshold date in
+    the other direction (the episode decides, both ways).
+    """
+
+    PRE_ERA = '2026-11-20'  # before every converted date
+
+    def _entry(self, **overrides):
+        entry = {'date': self.PRE_ERA,
+                 'sealed_on': self.PRE_ERA + 'T09:00:00+00:00'}
+        entry.update(overrides)
+        return entry
+
+    def test_helper_episode_key_decides_both_ways(self):
+        from datetime import date
+        pre = date(2026, 11, 20)
+        # Episode at/after the threshold fires on a
+        # pre-threshold date; before it does not.
+        self.assertTrue(E._era_reached(
+            pre, '2026-12-04', 15, 14, False))
+        self.assertFalse(E._era_reached(
+            pre, '2026-12-04', 13, 14, False))
+        # The episode key also overrides a post-threshold
+        # date: episode 13 stays out of a from-14 rule even
+        # when the record's date is past the old date key.
+        self.assertFalse(E._era_reached(
+            date(2026, 12, 5), '2026-12-04', 13, 14, False))
+        # Identity-less records keep the date verdict, with
+        # the caller's fail-closed polarity on a missing
+        # date.
+        self.assertFalse(E._era_reached(
+            pre, '2026-12-04', None, 14, False))
+        self.assertTrue(E._era_reached(
+            date(2026, 12, 5), '2026-12-04', None, 14, False))
+        self.assertTrue(E._era_reached(
+            None, '2026-12-04', None, 14, True))
+        self.assertFalse(E._era_reached(
+            None, '2026-12-04', None, 14, False))
+
+    def test_d12_machine_fires_by_episode_not_date(self):
+        entry = self._entry()
+        self.assertTrue(E._d12_is_machine(
+            entry, ep_num=15))
+        self.assertTrue(E._d12_is_machine(
+            entry, ep_num=14))
+        self.assertFalse(E._d12_is_machine(
+            entry, ep_num=13))
+        # No episode identity: the date decides, as before.
+        self.assertFalse(E._d12_is_machine(entry))
+        self.assertTrue(E._d12_is_machine(
+            self._entry(date='2026-12-05',
+                        sealed_on='2026-12-05T09:00:00+00:00')))
+
+    def test_sample_manifest_binds_by_episode_not_date(self):
+        entry = self._entry()
+        self.assertTrue(E._sample_manifest_binds(
+            entry, ep_num=15))
+        self.assertFalse(E._sample_manifest_binds(
+            entry, ep_num=14))
+        self.assertFalse(E._sample_manifest_binds(entry))
+
+    def test_f9_fires_by_episode_not_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / 'render-record.json').write_text(
+                json.dumps({'gate_outcomes': [
+                    {'gate': 'determinism_check',
+                     'check_id': 'spot-check', 'section': '',
+                     'outcome': 'FAIL', 'detail': '',
+                     'probes_compared': 76}]}))
+            # Dated 2026-12-05: before the date key
+            # (2026-12-06), inside the episode key (15).
+            entry = {'artifact': 'render-record.json',
+                     'date': '2026-12-05'}
+            errors = E._f9_determinism_errors(
+                entry, base, ep_num=15)
+            self.assertEqual(len(errors), 1)
+            self.assertIn('F9', errors[0])
+            self.assertEqual(E._f9_determinism_errors(
+                entry, base, ep_num=14), [])
+            self.assertEqual(E._f9_determinism_errors(
+                entry, base), [])
+
+    def test_stage_level_d12_kept_out_of_e15_attestation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            raw = json.dumps({'deliverable': {}}).encode()
+            (base / 'scene-sample-record.json').write_bytes(raw)
+            entry = self._entry(
+                artifact='scene-sample-record.json',
+                sha256=hashlib.sha256(raw).hexdigest(),
+                recorded_by='test',
+                attestations=attest('scene_sample'))
+
+            def d12_lines(episode):
+                record = {'schema': E.SCHEMA,
+                          'episode': episode,
+                          'stage_rules': E.RULES_MARKER,
+                          'stages': {}}
+                errors = E.stage_rule_errors(
+                    record, 'scene_sample', entry, base=base)
+                return [e for e in errors if e.startswith(
+                    "stage 'scene_sample' D12")]
+
+            # E15 on a pre-era date: D12 is a machine rule
+            # by the episode key, so the entry is judged
+            # (and BLOCKED here — no measurable samples).
+            self.assertTrue(d12_lines('e15-bank-holiday'))
+            # E13 on the same date: D12 stays an
+            # attestation, exactly as its sealed records
+            # were judged.
+            self.assertEqual(d12_lines('e13-eo-6102'), [])
+
+    def test_render_chunks_determinism_governed_by_episode(self):
+        tools = ROOT / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
+        sys.path.insert(0, str(tools))
+        try:
+            import render_chunks
+        finally:
+            sys.path.remove(str(tools))
+        governed = render_chunks._determinism_governed
+        # The episode key decides when the record carries
+        # one — in both directions against the date.
+        self.assertTrue(governed(
+            {'episode': 15,
+             'created': '2026-12-01T00:00:00+00:00'}))
+        self.assertFalse(governed(
+            {'episode': 14,
+             'created': '2026-12-07T00:00:00+00:00'}))
+        # Pre-existing records carry no episode field: the
+        # created date decides, and an undated record
+        # fails closed (governed).
+        self.assertTrue(governed(
+            {'created': '2026-12-07T00:00:00+00:00'}))
+        self.assertFalse(governed(
+            {'created': '2026-12-01T00:00:00+00:00'}))
+        self.assertTrue(governed({}))
+
+
 if __name__ == '__main__':
     unittest.main()

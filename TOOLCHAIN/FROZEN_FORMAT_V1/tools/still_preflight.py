@@ -2660,6 +2660,16 @@ def main() -> int:
         # that restamping could move without touching any
         # guarded verdict, so the field is deleted.
         "created": datetime.now(timezone.utc).isoformat(),
+        # Programme item (k): the episode number of the
+        # shotlist this record was produced from (the
+        # _engaged_episode derivation — the shot ids' own
+        # E## prefix wins), recorded so the render driver's
+        # era gates key to the episode like the seal's do.
+        # It is an input-derived fact about the bound
+        # shotlist (whose hash this record binds), not a
+        # free self-stamp: records written before this
+        # field existed carry none and keep the date key.
+        "episode": _engaged_episode(shotlist),
         "shotlist_sha256": sha256_bytes(shotlist_raw),
         "data_sha256": (sha256_bytes(
             Path(a.data).read_bytes()) if a.data else None),
