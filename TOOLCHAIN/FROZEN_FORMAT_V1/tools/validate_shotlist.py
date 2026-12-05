@@ -116,10 +116,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import word_sync_audit as _wsa  # v2.7 A3: shared norm/expansion
 
-ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "NumberCard", "KineticStatement",
+#: The NumberCard family (round-3 P11): the successor
+#: NumberCard2 is the same card under a new name, and
+#: every rule that dispatches on the template name must
+#: dispatch on the FAMILY — the literal-name checks let
+#: NumberCard2 escape the value rules, the window
+#: accounting, the asset/backing/binding/focal sets and
+#: the stills-pack probe (ten one-field mutations on a
+#: NumberCard2 shot produced zero violations). One
+#: definition, used at every dispatch site.
+NUMBERCARD_TEMPLATES = frozenset({"NumberCard", "NumberCard2"})
+
+ASSET_REQUIRED = {"PhotoFull", "PhotoCard", "DocPage", "MapShot", "KineticStatement",
                   "MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLineChart", "DualLineChart2", "WaterfallChart", "WaterfallChart2", "SlopeChart", "SlopeChart2",
                   "AreaCompare", "ShareDonut", "ShareDonut2", "TimeBreakdown", "TimeBreakdown2", "UnitGrid", "UnitGrid2", "TimelineChart", "TimelineChart2",
-                  "AnimatedLineChart"}
+                  "AnimatedLineChart"} | NUMBERCARD_TEMPLATES
 ASSET_OPTIONAL = {"QuoteCard", "EndCard"}
 
 # Chart templates (format v1.4, ported from the vendored Remocn
@@ -135,7 +146,7 @@ CHART_TEMPLATES = {"MoneyFlow", "MoneyFlow2", "BarChart", "LineChart", "DualLine
 
 # Templates whose full-frame backing must be a REAL image (photo or
 # document), never a generated matte — iteration -02 black-screen rule.
-REAL_BACKING_REQUIRED = {"NumberCard", "KineticStatement"}
+REAL_BACKING_REQUIRED = {"KineticStatement"} | NUMBERCARD_TEMPLATES
 
 # Credit-fit rule: the credit text is itself on-screen content. A credit
 # naming one of these unrelated modern institutions fails closed.
@@ -201,13 +212,13 @@ STRING_SKIP_KEYS = {"band_none", "asset_override", "band", "focus", "crop",
 # photo is atmosphere, its data is the content — chart templates are
 # exempt from the binding audit, as they are from narration_line).
 BINDING_TEMPLATES = {"PhotoFull", "PhotoCard", "DocPage", "MapShot",
-                     "NumberCard", "KineticStatement", "QuoteCard"}
+                     "KineticStatement", "QuoteCard"} | NUMBERCARD_TEMPLATES
 
 # Templates whose full-frame photo is a PhotoBg cover crop — the
 # focal/face geometry applies (DocPage has its own crop system;
 # MapShot and the charts are out of scope by the same reasoning).
 FOCAL_TEMPLATES = {"PhotoFull", "PhotoCard", "QuoteCard",
-                   "KineticStatement", "NumberCard"}
+                   "KineticStatement"} | NUMBERCARD_TEMPLATES
 
 BINDING_MIN_SHARED_WORDS = 2  # v2.7, harvest-5 F27 (see check_asset_binding)
 
@@ -1360,6 +1371,36 @@ def _parse_value_text(text):
     return core, unit, _value_text_decimals(text)
 
 
+#: Prefix/suffix shapes of a string that IS a declared
+#: value (as opposed to prose that merely CONTAINS a
+#: number): parse_declared_text extracts a number from
+#: 'In 1893 the chain tightened.' with prefix 'In ' and
+#: suffix ' the chain tightened.' — a declared value's
+#: prefix is only currency/sign and its suffix only a
+#: scale or unit.
+_VALUE_PREFIXES = {"", "$", "-", "-$", "$-"}
+_VALUE_SUFFIXES = {"", "%", "M", "B", "K", "X", "MILLION",
+                   "BILLION", "THOUSAND"}
+
+
+def _strict_value_text(text):
+    """_parse_value_text, strict: the WHOLE string must be
+    the declared value ('$41,340,181', '-$50', '25%',
+    '$65.0M'), not prose containing a number. Returns the
+    (core, unit, decimals) tuple or None."""
+    if not isinstance(text, str):
+        return None
+    p = parse_declared_text(text)
+    if p is None:
+        return None
+    prefix, _numeric, suffix = p
+    if prefix.strip().upper() not in _VALUE_PREFIXES:
+        return None
+    if (suffix or "").strip().upper() not in _VALUE_SUFFIXES:
+        return None
+    return _parse_value_text(text)
+
+
 def _display_core(value, value_text):
     """The number a component DISPLAYS: its valueText's core
     when it carries one, else its value."""
@@ -1393,7 +1434,15 @@ def _claim_bound_elements(shot):
 def _element_display_number(el):
     """The (value, valueText) a claim-bound element displays:
     its own value/valueText pair, or — the NumberCard shape —
-    the numeric core of a value dict's text."""
+    the numeric core of a value dict's text. Round-3 P10:
+    an element that IS a value dict (its own 'text' parses
+    as a declared value) displays that number — until this
+    round a NumberCard's value dict could carry a claim id
+    that resolved but never verified, because no branch
+    read the dict's own text (the report set E14_04's card
+    to $65,000,000 and nothing fired). Prose texts do not
+    parse as declared values, so statement/label dicts are
+    never misread as figures."""
     val = el.get("value")
     vtext = el.get("valueText")
     if not isinstance(vtext, str):
@@ -1412,84 +1461,204 @@ def _element_display_number(el):
         p = _parse_value_text(vtext)
         if p is not None:
             return p[0], vtext
+    own = el.get("text")
+    if isinstance(own, str):
+        p = _strict_value_text(own)
+        if p is not None:
+            return p[0], own
     return None, vtext
 
 
-def load_claim_ledger(path):
-    """Parse an episode claim ledger (claim-ledger.csv) into
-    ({claim_id: [numbers the row states]}, [duplicate ids]).
-    A row's numbers are extracted from the whole row's text
-    via the anchor machinery (_anchor_numbers: digit forms
-    and number-words alike, scales folded). Read-only: the
-    ledger is evidence and is never written by this tool.
-    Raises ValueError on an unreadable or misshapen ledger."""
-    text = Path(path).read_text(encoding="utf-8")
+#: Ledger row statuses that validate NOTHING (round-3
+#: P10): exact matches on the recorded status vocabulary.
+#: A dropped claim is a claim the episode's own Gate 1
+#: rejected ('Unemployment reached 25%' — E14 C27); a
+#: contradicted one likewise (E11). Until this round the
+#: binding ignored status entirely, so a value drawn
+#: from a dropped row validated against the very row
+#: that rejects it.
+_CLAIM_REFUSING_STATUSES = {"dropped", "contradicted",
+                            "rejected", "removed",
+                            "withdrawn", "unresolved"}
+
+#: The episode from which claim binding runs in
+#: DESIGNATED mode (round-3 fix 1): the ledger's
+#: claim_value column is the row's one binding value.
+CLAIM_DESIGNATED_FROM_EPISODE = 15
+
+_CORRECTED_SPLIT = re.compile(r"-\s*CORRECTED\b", re.I)
+
+
+def _row_numbers(row):
+    """Every number a ledger row states, from the WHOLE
+    row's text (see _parse_claim_ledger)."""
+    parts = []
+    for val in row.values():
+        if isinstance(val, list):
+            parts.extend(str(x) for x in val if x)
+        elif val:
+            parts.append(str(val))
+    return _anchor_numbers(",".join(parts)), ",".join(parts)
+
+
+def _parse_claim_ledger(text):
+    """The full ledger parse: (numbers, dups, designated,
+    status, superseded).
+
+    numbers: {claim_id: [numbers the row states]} —
+    extracted from the whole row's text via the anchor
+    machinery (_anchor_numbers: digit forms and
+    number-words alike, scales folded), because the
+    recorded ledgers carry unquoted commas inside
+    figures ($41,340,181 in E11's C13 spills across CSV
+    fields); joining the row's values on commas restores
+    the figure as written.
+
+    designated: when the ledger carries a claim_value
+    column, {claim_id: the row's ONE designated binding
+    value, or None for a row whose cell is empty}; the
+    cell must yield exactly one number or the ledger is
+    misshapen (ValueError). None (the map itself) when
+    the column does not exist — the legacy format.
+
+    status: {claim_id: the row's recorded status,
+    lower-cased} ('' when the ledger has no status
+    column or the cell is empty).
+
+    superseded: for a row whose status is 'corrected'
+    and whose claim text carries the recorded split
+    marker ('- CORRECTED…' — the Gate 1 form: 'Briefs:
+    <wrong> - CORRECTED: <right>'), ALL the numbers the
+    BRIEF half states — the brief half is the wrong
+    statement of the row's quantity and validates
+    nothing (round-3 P10). Not brief-minus-standing:
+    E14 C12's correction half re-mentions $65M (as the
+    Jul 1894 reserve and the contract gold — different
+    quantities), so a set difference left the rejected
+    figure valid; the brief half's figures are refused
+    as the brief's assertion, and the correction half's
+    own figures validate through the standing text."""
     rows = list(_csv.DictReader(_io.StringIO(text)))
     if not rows:
         raise ValueError("the ledger carries no rows")
     if "claim_id" not in rows[0]:
         raise ValueError("the ledger carries no claim_id column")
-    ledger = {}
-    dups = []
+    has_designated = "claim_value" in rows[0]
+    has_status = "status" in rows[0]
+    ledger, dups = {}, []
+    designated = {} if has_designated else None
+    status, superseded = {}, {}
     for row in rows:
         cid = (row.get("claim_id") or "").strip()
         if not cid:
             continue
-        # Numbers are extracted from the WHOLE row — the
-        # claim text, the source quotation and every other
-        # column — because the recorded ledgers carry
-        # unquoted commas inside figures ($41,340,181 in
-        # E11's C13 spills across CSV fields); joining the
-        # row's values on commas restores the figure as
-        # written, and a value is a value wherever the row
-        # states it.
-        parts = []
-        for val in row.values():
-            if isinstance(val, list):
-                parts.extend(str(x) for x in val if x)
-            elif val:
-                parts.append(str(val))
-        nums = _anchor_numbers(",".join(parts))
+        nums, joined = _row_numbers(row)
         if cid in ledger:
             dups.append(cid)
         ledger[cid] = nums
+        st = ((row.get("status") or "").strip().lower()
+              if has_status else "")
+        status[cid] = st
+        if has_designated:
+            cell = (row.get("claim_value") or "").strip()
+            if not cell:
+                designated[cid] = None
+            else:
+                vals = _anchor_numbers(cell)
+                if len(set(vals)) != 1:
+                    raise ValueError(
+                        f"ledger row {cid}: claim_value "
+                        f"{cell!r} does not yield exactly "
+                        f"one designated value")
+                designated[cid] = vals[0]
+        if st == "corrected":
+            # The split runs on the CLAIM text, not the
+            # joined row: the joined text carries the
+            # claim id itself ('C12' extracts as 12) and
+            # the source column's figures, which are not
+            # values the row states or supersedes.
+            claim_text = row.get("claim") or joined
+            m = _CORRECTED_SPLIT.search(claim_text)
+            if m:
+                superseded[cid] = set(_anchor_numbers(
+                    claim_text[:m.start()]))
     if not ledger:
         raise ValueError("the ledger carries no claim rows")
+    return ledger, dups, designated, status, superseded
+
+
+def load_claim_ledger(path):
+    """Parse an episode claim ledger (claim-ledger.csv) into
+    ({claim_id: [numbers the row states]}, [duplicate ids]).
+    Read-only: the ledger is evidence and is never written
+    by this tool. Raises ValueError on an unreadable or
+    misshapen ledger. (The full parse — designated
+    values, statuses, superseded values — is
+    load_claim_ledger_full.)"""
+    ledger, dups, _d, _s, _x = _parse_claim_ledger(
+        Path(path).read_text(encoding="utf-8"))
     return ledger, dups
 
 
-def check_claim_bindings(v, shot, ledger):
-    """ROOT-FIX BATCH 2, ITEM 1 — claims-value binding.
+def load_claim_ledger_full(path):
+    """The full ledger parse (round-3 fix 1 + P10):
+    (numbers, dups, designated, status, superseded) —
+    see _parse_claim_ledger."""
+    return _parse_claim_ledger(
+        Path(path).read_text(encoding="utf-8"))
+
+
+def check_claim_bindings(v, shot, ledger, designated=None,
+                         status=None, superseded=None,
+                         episode_num=None):
+    """ROOT-FIX BATCH 2, ITEM 1 — claims-value binding;
+    ROUND-3 fix 1 + P10 — designated values and status.
 
     Every element that CARRIES a claim binding (a 'claim' id)
     must (a) resolve to a real row of the episode's claim
-    ledger and (b) display a number that row states — the
-    plotted value must equal the ledger row's value at the
-    displayed precision (the anchor matcher's scale/precision
-    family: $41.3M satisfies a row stating $41,340,181; a
-    one-digit alteration does not).
+    ledger and (b) display the number that row DESIGNATES
+    — the plotted value must equal the ledger row's value
+    at the displayed precision (the anchor matcher's
+    scale/precision family: $41.3M satisfies a row stating
+    $41,340,181; a one-digit alteration does not).
 
-    COVERAGE, stated honestly: this binds ONLY elements that
-    declare a claim id — today the AnimatedLineChart point
-    grammar is the one authoring surface that carries the
-    field, and any chart/flow/card payload element that
-    declares one is bound the same way. On-screen numerals
-    that carry NO claim id (an unbound chart point, a
-    NumberCard's free-text value, dates and figures inside
-    narration prose) are NOT machine-bound by this check:
-    they remain covered by the X3 attestation and the
-    fresh-eyes factual viewer pass, which reads the rendered
-    values against the ledger. An EPISODE shotlist (one
-    declaring its episode identity) whose elements carry
-    claim ids but for which no ledger was supplied
-    (--claims) is INCOMPLETE, never a pass (the A-F4/F-31
-    discipline); episode-less lab/grid/fixture shotlists
-    carry claim ids as template-grammar data with no ledger
-    in existence, and for them the binding engages only
-    when a ledger is supplied. Returns the number of
-    bindings found."""
+    Two binding modes:
+      DESIGNATED (episode >= CLAIM_DESIGNATED_FROM_EPISODE,
+      the format for new packets): the row's claim_value
+      column is the ONE value the row binds. Whole-row
+      matching let any number ANYWHERE in a row's text
+      validate — the statute date 1890 in E14 C01's text
+      ('Act of July 14 1890') passed as C01's value. A row
+      carrying no designated value refuses bindings in
+      this mode. When the ledger predates the column, the
+      caller reports the run INCOMPLETE (the designated
+      check cannot run) and elements are counted here but
+      not value-checked.
+      LEGACY (pre-existing rows and episodes): whole-row
+      matching, the recorded behaviour — MINUS the values
+      a 'corrected' row supersedes and MINUS every value
+      of a row whose status refuses it (round-3 P10: a
+      dropped/contradicted/unresolved row validates
+      nothing, in either mode — E14 C27 'dropped' stated
+      25% and C12's brief half stated $65M, and both
+      validated against the rows that reject them).
+
+    COVERAGE, stated honestly: this binds ONLY elements
+    that declare a claim id; from episode 15 the coverage
+    check (check_claim_coverage) makes an undeclared
+    plotted figure INCOMPLETE, so on new packets every
+    plotted/displayed figure is bound. An EPISODE
+    shotlist whose elements carry claim ids but for which
+    no ledger was supplied (--claims) is INCOMPLETE,
+    never a pass (the A-F4/F-31 discipline); episode-less
+    lab/grid/fixture shotlists carry claim ids as
+    template-grammar data with no ledger in existence,
+    and for them the binding engages only when a ledger
+    is supplied. Returns the number of bindings found."""
     sid = shot.get("shot_id")
     bound = _claim_bound_elements(shot)
+    designated_mode = episode_num is not None and \
+        episode_num >= CLAIM_DESIGNATED_FROM_EPISODE
     for path, el in bound:
         cid = el["claim"].strip()
         if ledger is None:
@@ -1502,6 +1671,13 @@ def check_claim_bindings(v, shot, ledger):
                   f"that does not exist (root-fix batch 2, "
                   f"item 1)")
             continue
+        st = (status or {}).get(cid, "")
+        if st in _CLAIM_REFUSING_STATUSES:
+            v.add(f"{label}: claim {cid} is recorded "
+                  f"{st!r} in the episode claim ledger — a "
+                  f"row that does not stand validates no "
+                  f"displayed value (round-3 P10)")
+            continue
         value, vtext = _element_display_number(el)
         if value is None:
             v.add(f"{label}: carries a claim binding but no "
@@ -1509,34 +1685,246 @@ def check_claim_bindings(v, shot, ledger):
                   f"binding cannot be verified (root-fix "
                   f"batch 2, item 1)")
             continue
+        if designated_mode:
+            if designated is None:
+                continue  # the caller reports the run
+                # INCOMPLETE: no claim_value column, so
+                # the designated check cannot run
+            dv = designated.get(cid)
+            if dv is None:
+                v.add(f"{label}: claim {cid} carries no "
+                      f"designated claim_value in the "
+                      f"ledger — from episode "
+                      f"{CLAIM_DESIGNATED_FROM_EPISODE} a "
+                      f"bound row must designate the one "
+                      f"value it binds (round-3 fix 1)")
+                continue
+            candidates = [dv]
+        else:
+            sup = (superseded or {}).get(cid) or set()
+            if sup and _numeric_anchor_match(
+                    value, vtext, sorted(sup)):
+                # Refused through the SAME scale/precision
+                # matcher the acceptance uses: the ledger
+                # extracts a superseded '$65M' as 65, and
+                # only the matcher sees that a displayed
+                # 65,000,000 IS that figure. A mantissa
+                # collision refuses too — fail-closed by
+                # design: binding to a corrected row is
+                # exactly where a wrong figure hides.
+                v.add(f"{label}: displayed value "
+                      f"{vtext if vtext is not None else value!r} "
+                      f"is a value claim {cid} SUPERSEDES — "
+                      f"the row's correction replaced it, so "
+                      f"it validates nothing (round-3 P10)")
+                continue
+            candidates = [n for n in ledger[cid]
+                          if n not in sup]
         if not _numeric_anchor_match(value, vtext,
-                                     ledger[cid]):
+                                     candidates):
             v.add(f"{label}: displayed value "
                   f"{vtext if vtext is not None else value!r} "
-                  f"is not a number the claim row states — "
-                  f"the plotted value must equal the ledger "
-                  f"row's value at the displayed precision "
-                  f"(root-fix batch 2, item 1)")
+                  f"is not the value the claim row "
+                  f"{'designates' if designated_mode else 'states'}"
+                  f" — the plotted value must equal the "
+                  f"ledger row's value at the displayed "
+                  f"precision (root-fix batch 2, item 1; "
+                  f"round-3 fix 1/P10)")
     return len(bound)
+
+
+#: The episode from which every plotted/displayed
+#: figure must carry a claim id (round-3 fix 1b).
+CLAIM_COVERAGE_FROM_EPISODE = 15
+
+#: Payload subtrees that are NOT displayed-figure
+#: surfaces for the coverage walk: narration word/group
+#: timing data (a number WORD in a statement's word list
+#: is narration, not a plotted figure) and count anchors
+#: (a card's count keyframes belong to the card's one
+#: figure — its value dict — not separate figures).
+_COVERAGE_SKIP_KEYS = {"words", "groups", "anchors"}
+
+_MONEY_FIGURE = re.compile(r"\$\s?\d")
+
+
+def _figure_elements(props):
+    """Every payload element that DISPLAYS a figure, as
+    (path, element): a dict carrying a numeric 'value'
+    (chart points, segments, steps, totals); a value dict
+    whose own 'text' parses as a declared value (the
+    NumberCard shape); a slope line's numeric
+    before/after pair; a timeline milestone whose label
+    carries a money figure ($… — dates in labels are not
+    figures and never match)."""
+    out = []
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            val = node.get("value")
+            if isinstance(val, (int, float)) \
+                    and not isinstance(val, bool):
+                out.append((path, node))
+            elif isinstance(node.get("text"), str) \
+                    and _strict_value_text(
+                        node["text"]) is not None:
+                out.append((path, node))
+            elif any(isinstance(node.get(k), (int, float))
+                     and not isinstance(node.get(k), bool)
+                     for k in ("before", "after")):
+                out.append((path, node))
+            elif isinstance(node.get("label"), str) \
+                    and _MONEY_FIGURE.search(node["label"]):
+                out.append((path, node))
+            for k, val2 in node.items():
+                if k in _COVERAGE_SKIP_KEYS:
+                    continue
+                walk(val2, f"{path}.{k}" if path else k)
+        elif isinstance(node, list):
+            for i, val2 in enumerate(node):
+                walk(val2, f"{path}[{i}]")
+
+    if isinstance(props, dict):
+        for k, val in props.items():
+            if k in _COVERAGE_SKIP_KEYS:
+                continue
+            walk(val, k)
+    return out
+
+
+def check_claim_coverage(v, shot):
+    """ROUND-3 FIX 1b — claim coverage, from episode
+    CLAIM_COVERAGE_FROM_EPISODE on: every plotted or
+    displayed figure must carry a claim id, so every
+    on-screen figure is ledger-bound by construction.
+    E14's real charts declare zero claim ids (their
+    figures were verified by the Gate 4 factual rounds
+    instead — recorded in DECISIONS); the era key keeps
+    that history untouched and binds new packets. An
+    uncovered figure makes the run INCOMPLETE — the
+    binding check cannot verify what was never declared
+    — never a violation of the figure itself and never
+    a silent pass. Returns the number of uncovered
+    figures."""
+    sid = shot.get("shot_id")
+    props = shot.get("props")
+    if not isinstance(props, dict):
+        return 0
+    uncovered = [(p, el) for p, el in _figure_elements(props)
+                 if not (isinstance(el.get("claim"), str)
+                         and el["claim"].strip())]
+    if uncovered:
+        paths = ", ".join(p for p, _e in uncovered[:6])
+        v.add_incomplete(
+            f"{sid}: {len(uncovered)} plotted/displayed "
+            f"figure(s) carry no claim id ({paths}) — "
+            f"from episode {CLAIM_COVERAGE_FROM_EPISODE} "
+            f"every on-screen figure is bound to a claim "
+            f"ledger row (round-3 fix 1b)")
+    return len(uncovered)
+
+
+_NUMW_UNITS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
+    "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+    "fourteen": 14, "fifteen": 15, "sixteen": 16,
+    "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_NUMW_TENS = {
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+    "sixty": 60, "seventy": 70, "eighty": 80,
+    "ninety": 90}
+_NUMW_SCALES = {"thousand": 10 ** 3, "million": 10 ** 6,
+                "billion": 10 ** 9, "trillion": 10 ** 12}
+
+_ABBREV_SCALES = {"k": "thousand", "m": "million",
+                  "b": "billion"}
+
+
+def _numbers_to_digits(t):
+    """Spelled-out numbers to digits (round-3 fix 5):
+    'five hundred' -> '500', 'one hundred and five
+    thousand' -> '105000'. A phrase starts at a unit/tens
+    word and composes hundred/scale words; 'and' is
+    tolerated inside a phrase but never ends one. Words
+    that are not part of a number phrase pass through
+    untouched ('hundreds of banks' is not a phrase: the
+    plural is a different token, and a bare scale word
+    never starts one)."""
+    words = [(m.group(0), m.start(), m.end())
+             for m in _re.finditer(r"[a-z]+", t)]
+    out = []
+    last = 0
+    i = 0
+    while i < len(words):
+        w = words[i][0]
+        if w not in _NUMW_UNITS and w not in _NUMW_TENS:
+            i += 1
+            continue
+        total, current, j, end_word = 0, 0, i, i
+        while j < len(words):
+            if j > i:
+                gap = t[words[j - 1][2]:words[j][1]]
+                if gap not in (" ", "-"):
+                    break
+            wj = words[j][0]
+            if wj in _NUMW_UNITS:
+                current += _NUMW_UNITS[wj]
+            elif wj in _NUMW_TENS:
+                current += _NUMW_TENS[wj]
+            elif wj == "hundred":
+                current = max(current, 1) * 100
+            elif wj in _NUMW_SCALES:
+                total += max(current, 1) * _NUMW_SCALES[wj]
+                current = 0
+            elif wj == "and" and j > i:
+                j += 1
+                continue
+            else:
+                break
+            end_word = j
+            j += 1
+        value = total + current
+        out.append(t[last:words[i][1]])
+        out.append(str(value))
+        last = words[end_word][2]
+        i = end_word + 1
+    out.append(t[last:])
+    return "".join(out)
 
 
 def _scan_normalise(text):
     """Normal form for the banned-claims scan: lowercase,
-    unicode dashes folded to '-', commas inside figures
-    removed, whitespace collapsed. Patterns and texts pass
-    through the same normalisation, so a pattern authored
-    once matches its assertion across typographic drift."""
+    unicode dashes folded to '-', scale abbreviations
+    expanded ('$65m' -> '$65 million' — round-3 P2: the
+    abbreviated forms produced zero hits where the full
+    form hit), spelled-out numbers folded to digits
+    ('five hundred' -> '500' — round-3 fix 5), commas
+    inside figures removed, whitespace collapsed.
+    Patterns and texts pass through the same
+    normalisation, so a pattern authored once matches
+    its assertion across typographic drift and number
+    form."""
     t = str(text or "").lower()
     t = t.replace("—", "-").replace("–", "-")
+    t = _re.sub(r"(\d(?:\.\d+)?)\s*([mkb])\b",
+                lambda m: f"{m.group(1)} "
+                          f"{_ABBREV_SCALES[m.group(2)]}",
+                t)
+    t = _numbers_to_digits(t)
     t = _re.sub(r"(?<=\d),(?=\d)", "", t)
     return " ".join(t.split())
 
 
 def load_banned_claims(path):
-    """Parse a packet's banned-claims.json into a pattern
-    list [{id, match, negated_by}]. Raises ValueError on a
-    misshapen file — a banned list that cannot be read must
-    fail closed, never scan as an empty list."""
+    """Parse a packet's banned-claims.json into
+    (patterns, refutations): patterns [{id, match,
+    negated_by}], refutations [{id, sentence,
+    refuting_sentence}] — the per-occurrence refutation
+    records the post-era scanner requires (round-3
+    amendment). Raises ValueError on a misshapen file —
+    a banned list that cannot be read must fail closed,
+    never scan as an empty list."""
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
     pats = doc.get("patterns") if isinstance(doc, dict) \
         else None
@@ -1557,7 +1945,29 @@ def load_banned_claims(path):
                              f"negated_by is not a string list")
         out.append({"id": str(p.get("id") or f"P{i}"),
                     "match": p["match"], "negated_by": neg})
-    return out
+    refs = doc.get("refutations") or []
+    if not isinstance(refs, list):
+        raise ValueError("banned-claims refutations is "
+                         "not a list")
+    refutations = []
+    for i, r in enumerate(refs):
+        if not isinstance(r, dict) \
+                or not isinstance(r.get("id"), str) \
+                or not r["id"].strip() \
+                or not isinstance(r.get("sentence"), str) \
+                or not r["sentence"].strip() \
+                or not isinstance(
+                    r.get("refuting_sentence"), str) \
+                or not r["refuting_sentence"].strip():
+            raise ValueError(
+                f"banned-claims refutation {i} is "
+                f"misshapen: a record names the pattern "
+                f"id, the exact occurrence sentence and "
+                f"its refuting sentence")
+        refutations.append(
+            {"id": r["id"], "sentence": r["sentence"],
+             "refuting_sentence": r["refuting_sentence"]})
+    return out, refutations
 
 
 def _prop_strings(node, out):
@@ -1571,73 +1981,212 @@ def _prop_strings(node, out):
             _prop_strings(val, out)
 
 
-def check_banned_claims(v, sources, patterns):
-    """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan.
+#: The episode from which a banned-pattern occurrence
+#: is excused ONLY by a per-occurrence refutation record
+#: (round-3 amendment): sentence-level marker heuristics
+#: cannot judge refutation — the proven variant '500
+#: banks failed; the record does not say whether that is
+#: accurate' carries a marker and refutes nothing.
+BANNED_RECORDS_FROM_EPISODE = 15
+
+
+def _scan_sentences(text):
+    """The text's sentences, scan-normalised. Sentence
+    splitting is DECIMAL-AWARE (round-3 P10): the naive
+    '.' split cut '$4.34' in half, so the B4 pattern
+    ('profit of $4.34') could never fire on any text —
+    a decimal point between digits is protected before
+    the split and restored after."""
+    protected = _re.sub(
+        r"(\d)\.(\d)",
+        lambda m: m.group(1) + "\x00" + m.group(2),
+        str(text or ""))
+    out = []
+    for sent in _re.split(r"[.!?\n]+", protected):
+        ns = _scan_normalise(sent.replace("\x00", "."))
+        if ns:
+            out.append(ns)
+    return out
+
+
+def check_banned_claims(v, sources, patterns,
+                        refutations=None, episode_num=None):
+    """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan;
+    ROUND-3 fix 5 + amendment + P2/P10 — number forms,
+    marker order, refutation records, decimal-aware
+    splitting.
 
     The episode's Gate 1 record names the claims that must
     NOT reach the screen (E14's B1-B9: "over 500 banks
-    failed", "the Dow fell 24%", "$65M reserve", ...). Until
-    this batch they lived as prose in gate1-verification.md
-    and nothing scanned for them. The packet now carries
-    them as banned-claims.json — {patterns: [{id, match,
-    negated_by}]} — bound by hash through the text-lock
-    evidence map like every other evidence file, and this
-    scan runs over the sealed narration text, the cue texts
-    and every string in every shot's props (the on-screen
-    text fields).
+    failed", "the Dow fell 24%", "$65M reserve", ...). The
+    packet carries them as banned-claims.json — {patterns:
+    [{id, match, negated_by}]} — and this scan runs over
+    the sealed narration text, the cue texts and every
+    string in every shot's props (plus, per shot, the
+    joined string of its prop texts — the displayed unit
+    as rendered, round-3 P10).
 
-    Matching is a normalised substring test per SENTENCE.
-    A hit whose sentence also carries one of the pattern's
-    recorded refutation markers (negated_by — "will tell
-    you", "does not say") is a refutation, not an
-    assertion, and does not fire: E14's narration names the
-    500-banks myth to refute it, in exactly those words.
+    Matching is a normalised substring test per SENTENCE
+    (decimal-aware: '$4.34' is one figure, not a sentence
+    boundary). An occurrence is excused only when it is a
+    refutation, and the excuse rule is era-split:
+      PRE-ERA (interim): one of the pattern's recorded
+      refutation markers (negated_by — "will tell you",
+      "does not say") appears in the same sentence BEFORE
+      the banned phrase. A marker after the phrase excuses
+      nothing ('The truth is that 500 banks failed,
+      despite what others will tell you' FAILS). E14's
+      real refutation — 'Most tellings of this story will
+      tell you that 500 banks failed.' — carries its
+      marker before the phrase and still passes.
+      POST-ERA (episode >= BANNED_RECORDS_FROM_EPISODE):
+      markers never excuse. An occurrence is excused only
+      by a per-occurrence refutation RECORD in the packet
+      file ({id, sentence, refuting_sentence}) quoting
+      the exact occurrence sentence and a refuting
+      sentence that appears in the same source text — the
+      excuse is a reviewed record, not a string heuristic.
     Any other hit is a violation. Banned claims that have
     no literal assertion form (E14's B8 — "any precise
     figure for the Europe shipments") cannot be scanned
     and stay with the fresh-eyes pass; the format records
     them as judgement-only in the packet file's notes, not
     as patterns."""
+    record_mode = episode_num is not None and \
+        episode_num >= BANNED_RECORDS_FROM_EPISODE
+    refutations = refutations or []
     for label, text in sources:
-        sentences = _re.split(r"[.!?\n]+", str(text or ""))
-        for sent in sentences:
-            ns = _scan_normalise(sent)
-            if not ns:
-                continue
+        sentences = _scan_sentences(text)
+        for ns in sentences:
             for p in patterns:
-                if _scan_normalise(p["match"]) not in ns:
+                pat = _scan_normalise(p["match"])
+                hit = ns.find(pat)
+                if hit < 0:
                     continue
-                if any(_scan_normalise(g) in ns
-                       for g in p["negated_by"]):
+                if record_mode:
+                    # The record quotes sentences WITH
+                    # their terminal punctuation; the scan's
+                    # sentences carry none (the split
+                    # consumed it) — strip it on the record
+                    # side before comparing.
+                    excused = any(
+                        r["id"] == p["id"]
+                        and _scan_normalise(
+                            r["sentence"]).rstrip(".!?")
+                        == ns
+                        and _scan_normalise(
+                            r["refuting_sentence"]
+                            ).rstrip(".!?") != ns
+                        and _scan_normalise(
+                            r["refuting_sentence"]
+                            ).rstrip(".!?") in sentences
+                        for r in refutations)
+                else:
+                    excused = any(
+                        0 <= ns.find(_scan_normalise(g)) < hit
+                        for g in p["negated_by"])
+                if excused:
                     continue
                 v.add(f"{label}: banned claim {p['id']} "
                       f"reaches the screen: "
                       f"{p['match']!r} — the episode's Gate 1 "
                       f"banned list forbids this assertion "
-                      f"(root-fix batch 2, item 2)")
+                      f"(root-fix batch 2, item 2; round-3 "
+                      f"fix 5)")
     return len(patterns)
 
 
+_LICENSE_VERSION = re.compile(r"^\d+(\.\d+)?$")
+
+#: The public-domain family's heads (round-3 P3): the
+#: canonical identifier and the holding institutions' own
+#: no-rights statements, as recorded verbatim in the real
+#: pools (E11 carries 'No known restrictions' on 11
+#: assets; the Library of Congress and Flickr Commons
+#: publish those exact words for material they hold no
+#: rights in — the PD family's documentary form).
+_LICENSE_PD_HEADS = {"public domain", "pd",
+                     "no known restrictions",
+                     "no restrictions"}
+
+#: Prose rights statements verified in the real pools
+#: and allowed EXACTLY as written (round-3 P3): each was
+#: read and classified when enumerated; a new prose
+#: statement fails until a deliberate change enumerates
+#: it the same way. The syndicate-book statement names a
+#: pre-1900 printed book (a public-domain work) carried
+#: as the channel's own scan — classified PD.
+_LICENSE_ENUMERATED = {
+    "syndicate book scan (morgan library arc 108), as "
+    "carried in episode 11's pool": "PD",
+}
+
+
 def _license_family(lic):
-    """The D4 family of a recorded license string, or None.
-    Versions and punctuation are not identity ('CC BY 2.0',
-    'CC BY-SA 4.0', 'CC0 1.0' are their families); the
-    NC/ND families are NOT the CC BY family and return
-    their own names so the allowlist refuses them."""
-    t = " ".join(str(lic or "").lower().replace("-", " ")
-                 .replace("_", " ").split())
-    if t == "generated in house":
+    """The D4 family of a recorded license string, or
+    None (round-3 fix 3 + P3: EXACT identifiers).
+
+    The prefix matcher this replaces accepted any string
+    STARTING with an allowed prefix — 'CC BY THIS IS NOT
+    A LICENSE' passed as CC BY. The grammar now is: an
+    optional ONE trailing parenthetical provenance note
+    (the real pools record the holding institution that
+    way — 'Public domain (Library of Congress)'), then
+    exact token identity:
+      PD heads: 'public domain', 'pd', 'no known
+        restrictions', 'no restrictions';
+      CC0: 'cc0' plus an optional strict version token;
+      CC BY: 'cc by' plus an optional version;
+      CC BY-SA: 'cc by sa' plus an optional version;
+      the NC/ND token families return their own name so
+        the allowlist refuses them by name;
+      'generated in house' exact;
+      and the enumerated prose statements of
+      _LICENSE_ENUMERATED, matched on the full string.
+    A strict version token is ^\\d+(\\.\\d+)?$ ('4.0',
+    '3.0', '2.0', '1.0'). Anything else — extra words, a
+    second parenthetical, a qualifier like 'claim,
+    unverified' or 'NoDerivatives' spelled out — is not
+    an identifier and fails."""
+    t = " ".join(str(lic or "").split()).lower()
+    if not t:
+        return None
+    if t in _LICENSE_ENUMERATED:
+        return _LICENSE_ENUMERATED[t]
+    head = t
+    if t.endswith(")") and " (" in t:
+        head = t[:t.rindex(" (")]
+        if "(" in head or ")" in head:
+            return None  # a second provenance group is
+            # not the recorded form
+    tokens = head.replace("-", " ").replace("_", " ") \
+        .replace("—", " ").replace("–", " ").split()
+    norm = " ".join(tokens)
+    if norm == "generated in house":
         return "generated in-house"
-    if t == "public domain" or t.startswith("public domain "):
+    if norm in _LICENSE_PD_HEADS:
         return "PD"
-    if t == "cc0" or t.startswith("cc0 "):
-        return "CC0"
-    if t.startswith("cc by nc") or t.startswith("cc by nd"):
-        return "CC BY-NC/ND"
-    if t.startswith("cc by sa"):
-        return "CC BY-SA"
-    if t == "cc by" or t.startswith("cc by "):
-        return "CC BY"
+    if tokens and tokens[0] == "cc0":
+        rest = tokens[1:]
+        if not rest or (len(rest) == 1
+                        and _LICENSE_VERSION.match(rest[0])):
+            return "CC0"
+        return None
+    if tokens[:2] == ["cc", "by"]:
+        rest = tokens[2:]
+        if not rest or (len(rest) == 1
+                        and _LICENSE_VERSION.match(rest[0])):
+            return "CC BY"
+        if rest[:1] == ["sa"]:
+            tail = rest[1:]
+            if not tail or (len(tail) == 1
+                            and _LICENSE_VERSION.match(
+                                tail[0])):
+                return "CC BY-SA"
+            return None
+        if rest[:1] in (["nc"], ["nd"]):
+            return "CC BY-NC/ND"
+        return None
     return None
 
 
@@ -1669,7 +2218,73 @@ def _episode_number(shotlist):
     return int(m.group(1)) if m else None
 
 
-def check_license_allowlist(v, pool, shotlist=None):
+def _shot_id_episode(shotlist):
+    """The episode number the shot ids themselves declare:
+    the single consistent E## prefix of the shotlist's
+    E##_## shot ids, or None when the ids carry no
+    consistent episode prefix (lab/fixture ids like T1)."""
+    nums = set()
+    for s in (shotlist or {}).get("shots") or []:
+        sid = s.get("shot_id") if isinstance(s, dict) \
+            else None
+        if isinstance(sid, str):
+            m = re.match(r"E(\d+)[_-]", sid)
+            if m:
+                nums.add(int(m.group(1)))
+    return nums.pop() if len(nums) == 1 else None
+
+
+def _episode_number_checked(v, shotlist):
+    """The ENGAGED episode number (round-3 fix 4 + P5):
+    the declared number cross-checked against the shot-id
+    prefixes. The episode field is free text — mangling
+    'e14-panic-1893' to 'e14panic-1893', or deleting the
+    field outright, silently disengaged every
+    episode-scoped requirement (the ledger INCOMPLETE,
+    licence completeness, the BarChart ban, the untitled-
+    EndCard FAIL). Now the identity is fail-closed:
+      - ids declare an episode and the field parses to a
+        DIFFERENT number: a hard violation (the data
+        contradicts itself — defective, not merely
+        unchecked) and the requirements engage with the
+        ids' number;
+      - ids declare an episode and the field is absent
+        or unparseable: INCOMPLETE (the identity cannot
+        be established, so no episode-scoped verdict can
+        be certified) and the requirements engage with
+        the ids' number;
+      - no episode-shaped ids: the declared number (or
+        None) stands, as before — lab/fixture shotlists
+        are untouched."""
+    declared = _episode_number(shotlist)
+    from_ids = _shot_id_episode(shotlist)
+    if from_ids is None or declared == from_ids:
+        return declared if declared is not None else from_ids
+    if declared is None:
+        v.add_incomplete(
+            "episode identity (round-3 P5) cannot be "
+            "established: the shot ids declare episode "
+            f"{from_ids} but the shotlist's episode field "
+            "is absent or unparseable — every "
+            "episode-scoped requirement (claim ledger, "
+            "licence completeness, template bans, banned "
+            "scan) keys on that identity and cannot be "
+            "certified without it")
+    else:
+        v.add(
+            "episode identity (round-3 fix 4): the "
+            f"shotlist declares episode "
+            f"{shotlist.get('episode')!r} (number "
+            f"{declared}) but its shot ids consistently "
+            f"declare episode {from_ids} — the identity "
+            "contradicts itself; the episode-scoped "
+            "requirements engage with the shot ids' "
+            "number")
+    return from_ids
+
+
+def check_license_allowlist(v, pool, shotlist=None,
+                            episode_num=None):
     """ROOT-FIX BATCH 2, ITEM 5 — the D4 license allowlist.
 
     STAGE_RULES D4 limits episode imagery to licensed
@@ -1697,7 +2312,12 @@ def check_license_allowlist(v, pool, shotlist=None):
         shotlists declare no episode number and are outside
         the completeness half for the same reason."""
     assets = (pool or {}).get("assets") or {}
-    ep_num = _episode_number(shotlist)
+    # The engaged episode number (round-3 fix 4): the
+    # caller passes the identity cross-checked against
+    # the shot ids; a direct caller falls back to the
+    # declared number alone.
+    ep_num = episode_num if episode_num is not None \
+        else _episode_number(shotlist)
     completeness = ep_num is not None and \
         ep_num >= LICENSE_COMPLETENESS_FROM_EPISODE
     for aid, entry in assets.items():
@@ -2954,7 +3574,15 @@ def _main_inner(v: Violations) -> int:
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
-    check_license_allowlist(v, pool, shotlist)
+    # Round-3 fix 4 + P5: the ENGAGED episode identity —
+    # the declared number cross-checked against the shot
+    # ids, fail-closed — computed once, here, and used by
+    # every episode-scoped check below (licence
+    # completeness, the BarChart ban, claim binding and
+    # coverage, the banned scan's era rule).
+    _ep_num = _episode_number_checked(v, shotlist)
+    check_license_allowlist(v, pool, shotlist,
+                            episode_num=_ep_num)
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
     # A15 promotion: the mechanism constants follow the limits
@@ -2997,9 +3625,14 @@ def _main_inner(v: Violations) -> int:
     # is evidence — an unreadable or misshapen one fails closed
     # exactly like the contracts file above.
     _claims_ledger = None
+    _claims_designated = None
+    _claims_status = None
+    _claims_superseded = None
     if args.claims:
         try:
-            _claims_ledger, _claims_dups = load_claim_ledger(
+            (_claims_ledger, _claims_dups,
+             _claims_designated, _claims_status,
+             _claims_superseded) = load_claim_ledger_full(
                 args.claims)
         except (OSError, ValueError) as exc:
             print(f"validate_shotlist: cannot read the claim "
@@ -3011,18 +3644,45 @@ def _main_inner(v: Violations) -> int:
                   f"declared by more than one row — a binding "
                   f"to it is ambiguous (root-fix batch 2, "
                   f"item 1)")
+        if _ep_num is not None and _ep_num >= \
+                CLAIM_DESIGNATED_FROM_EPISODE \
+                and _claims_designated is None:
+            # Round-3 fix 1: from episode 15 the binding
+            # runs in designated mode; a ledger without the
+            # claim_value column cannot run it — INCOMPLETE,
+            # never a silent whole-row fallback.
+            v.add_incomplete(
+                "claims-value binding (round-3 fix 1) "
+                "cannot run in designated mode: the claim "
+                "ledger carries no claim_value column, so "
+                "no row designates the one value it binds")
     # Root-fix batch 2, item 2: the banned-claims list, when
     # supplied, is Gate 1 evidence — unreadable fails closed.
     _banned = None
+    _banned_refutations = None
     if args.banned:
         try:
-            _banned = load_banned_claims(args.banned)
+            _banned, _banned_refutations = \
+                load_banned_claims(args.banned)
         except (OSError, ValueError) as exc:
             print(f"validate_shotlist: cannot read the "
                   f"banned-claims file {args.banned}: {exc} "
                   f"— failing closed (root-fix batch 2, "
                   f"item 2)")
             return 1
+    elif _ep_num is not None and _ep_num >= \
+            BANNED_RECORDS_FROM_EPISODE:
+        # Round-3 (P2b root): the scan's absence was
+        # silent — E14's packet carries no banned-claims
+        # file and its preflights never ran the scan at
+        # all, while the batch-2 record claimed a
+        # packet-level binding. From episode 15 a missing
+        # banned file is INCOMPLETE, never a quiet skip.
+        v.add_incomplete(
+            "banned-claims scan (root-fix batch 2, item 2) "
+            "did not run: no --banned file was supplied, "
+            "so no on-screen text was verified against "
+            "the episode's Gate 1 banned list")
     lim_t = limits["templates"]
     # Lab template-fix (fix-design v2, Stage 2): successor
     # names resolve their limits from their original's entry —
@@ -3115,7 +3775,10 @@ def _main_inner(v: Violations) -> int:
     # only: 'AnimatedLineChart' is a different template and is
     # never caught by this ban.
     _ep_raw = shotlist.get("episode")
-    _ep_num = _episode_number(shotlist)
+    # _ep_num was computed once, at the top of the run,
+    # as the ENGAGED identity (round-3 fix 4): the shot
+    # ids' number when the declared field contradicts or
+    # cannot establish it.
     if _ep_num is not None and _ep_num >= 13:
         for s in shots:
             if s.get("template") == "BarChart":
@@ -3143,7 +3806,14 @@ def _main_inner(v: Violations) -> int:
         check_mandatory_by_condition(v, s, cues)
         check_s6_gate(v, s, pool)
         _n_claim_bound += check_claim_bindings(
-            v, s, _claims_ledger)
+            v, s, _claims_ledger,
+            designated=_claims_designated,
+            status=_claims_status,
+            superseded=_claims_superseded,
+            episode_num=_ep_num)
+        if _ep_num is not None and _ep_num >= \
+                CLAIM_COVERAGE_FROM_EPISODE:
+            check_claim_coverage(v, s)
     if _claims_ledger is None and _n_claim_bound \
             and _ep_num is not None:
         # The A-F4/F-31 discipline, applied to claim bindings
@@ -3186,7 +3856,18 @@ def _main_inner(v: Violations) -> int:
             for _t in _strings:
                 _sources.append((s.get("shot_id") or "shot",
                                  _t))
-        check_banned_claims(v, _sources, _banned)
+            if _strings:
+                # Round-3 P10: the shot's displayed text
+                # as ONE string — value and label joined
+                # as rendered — so a banned phrase split
+                # across the card's fields is seen whole.
+                _sources.append((
+                    f"{s.get('shot_id') or 'shot'} "
+                    f"(displayed, joined)",
+                    " ".join(_strings)))
+        check_banned_claims(v, _sources, _banned,
+                            refutations=_banned_refutations,
+                            episode_num=_ep_num)
     check_dual_resolution(v, args.shotlist, shots)
 
     # Stability build: the contract set must cover every template
@@ -3600,7 +4281,7 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(label.get("text"), str) and len(label["text"]) > L["label_max_chars"]:
                     v.add(f"{sid}: map label over {L['label_max_chars']} chars")
                 check_window(v, sid, "label", label, dur, lim_g)
-        elif tpl == "NumberCard":
+        elif tpl in NUMBERCARD_TEMPLATES:
             val = props.get("value") or {}
             if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
                 v.add(f"{sid}: value over {L['value_max_chars']} chars")
@@ -4240,7 +4921,7 @@ def _main_inner(v: Violations) -> int:
                     texts += 1; plates += 1; _w(props["label"])
                 if props.get("path"):
                     extras += 1
-            elif tpl == "NumberCard":
+            elif tpl in NUMBERCARD_TEMPLATES:
                 texts += 1; plates += 1
                 val = props.get("value") or {}
                 if val.get("steps"):

@@ -13,12 +13,44 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'
 sys.path.insert(0, str(NATIVE))
 import episode_state as E  # the native core module, not scripts/episode_state.py (CLI)
+
+
+@contextmanager
+def pinned_clock(iso='2026-12-04T23:59:59+00:00'):
+    """Pin the episode-state module clock around a block
+    (the _set_clock_for_tests mechanism, v2.12 item 2).
+
+    Fixture-repair note (root-fix round 3, 2026-12-05):
+    the gate repair made the zoom-framing / EndCard
+    bindings MANDATORY for scene_sample entries dated
+    on/after ROOTFIX_BINDING_FROM (2026-12-05), judged on
+    the entry's first seal — the module clock. Fixture
+    chains authored in the pre-binding era (their shared
+    preflight record is the v2.2 writer's shape, which
+    predates those layers) sealed clean every day until
+    the boundary date arrived, then failed on the
+    calendar alone — the wall-clock bomb the injectable
+    clock exists to defuse. Tests whose subject is
+    ANOTHER gate pin their scene_sample seals to the
+    last moment of the era their fixtures were authored
+    in (governed — after GOVERNANCE_CUTOFF — and before
+    ROOTFIX_BINDING_FROM). The binding machinery's own
+    era tests (RootFixEraBindings) drive the check
+    directly on explicit dates and stay unpinned."""
+    from datetime import datetime
+    moment = datetime.fromisoformat(iso)
+    prev = E._set_clock_for_tests(lambda: moment)
+    try:
+        yield
+    finally:
+        E._set_clock_for_tests(prev)
 
 
 def attest(stage, **overrides):
@@ -198,6 +230,18 @@ class EpisodeStateFixture(unittest.TestCase):
     def _sha(self, name):
         return hashlib.sha256(
             (self.dir / name).read_bytes()).hexdigest()
+
+    def pin_clock(self, iso='2026-12-04T23:59:59+00:00'):
+        """Pin the module clock for the whole test (see
+        pinned_clock's fixture-repair note). The pin must
+        cover the test's WHOLE chain: first seals are
+        non-decreasing along the stage chain, so pinning
+        one stage's seal below its predecessors' breaks
+        the chain order (v2.11, Class DATE)."""
+        from datetime import datetime
+        moment = datetime.fromisoformat(iso)
+        E._set_clock_for_tests(lambda: moment)
+        self.addCleanup(E._set_clock_for_tests, None)
 
     def evidence_kit(self):
         """The governed text_lock evidence binding."""
@@ -1444,6 +1488,10 @@ class ColdReviewGate(EpisodeStateFixture):
 
     def setUp(self):
         super().setUp()
+        # This class's subject is the cold-review gate,
+        # not the root-fix bindings: its chains seal in
+        # the pre-binding era (see pinned_clock).
+        self.pin_clock()
         (self.dir / 'cold-review-triage.md').write_text(
             self.TRIAGE_TEXT, encoding='utf-8')
 
@@ -1669,6 +1717,12 @@ class FactualReviewGate(EpisodeStateFixture):
 
     def setUp(self):
         super().setUp()
+        # This class's subject is the D16 factual-review
+        # gate (keyed to the TOPIC date, moved in memory
+        # by the tests), not the root-fix bindings: its
+        # chains seal in the pre-binding era (see
+        # pinned_clock).
+        self.pin_clock()
         (self.dir / 'factual-triage.md').write_text(
             self.TRIAGE_TEXT, encoding='utf-8')
         (self.dir / 'cold-triage.md').write_text(
@@ -1877,6 +1931,13 @@ class StillsReviewGate(EpisodeStateFixture):
     def test_record_before_cutoff_with_stills_roundtrips(self):
         # Voluntary early adoption: a 2026-11-23 sample may carry
         # the record; it is stored and verifies clean.
+        # Pinned seals: the chain is authored in the
+        # pre-rootfix-binding era — see pinned_clock's
+        # fixture-repair note.
+        with pinned_clock():
+            self._record_before_cutoff_with_stills()
+
+    def _record_before_cutoff_with_stills(self):
         self.record_all()
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
                        '2026-11-19', attestations=attest('text_lock'),
@@ -2171,6 +2232,15 @@ class AuditFixes(EpisodeStateFixture):
             E.verify_stage(self.state, 'text_lock')
 
     def test_triage_receipt_must_resolve_and_match(self):
+        # Pinned seals: the chain is authored in the
+        # pre-rootfix-binding era — see pinned_clock's
+        # fixture-repair note. (This class also carries
+        # the real-clock seal test, so the pin is scoped
+        # to this test only.)
+        with pinned_clock():
+            self._triage_receipt_must_resolve_and_match()
+
+    def _triage_receipt_must_resolve_and_match(self):
         (self.dir / 'cold-review-triage.md').write_text(
             ColdReviewGate.TRIAGE_TEXT, encoding='utf-8')
         self.record_through_voice()

@@ -15,11 +15,16 @@ published list against the channel's uploaded video ids:
   A channel upload no entry claims (the stale catalogue:
     an episode published but never appended) ->
     UNCLAIMED_UPLOAD.
-  A published entry with no video_id (the pre-batch
-    entries) -> reported ENTRIES_WITHOUT_ID, unverifiable,
-    never silently passed — and on its own it does not
-    fail `ok`, because the id-less state is the recorded
-    legacy condition, not a mismatch.
+  A published entry with no video_id -> reported
+    ENTRIES_WITHOUT_ID, unverifiable. ROUND-3 SUPERSESSION:
+    the batch-2 form let an id-less entry coexist with
+    ok=True ('reported, not failed'); since the round-3
+    backfill gave every E1-E13 entry a verified id, an
+    id-less entry WITH a read-back now fails `ok`, a
+    missing read-back (uploaded_ids=None) reports
+    read_back False with ok False, and two entries
+    claiming the same video_id fail as
+    DUPLICATE_VIDEO_IDS.
   THE APPEND: append_published adds the entry WITH its
     video_id and removes the topic from the queue; a
     double publication (same topic, or a video_id already
@@ -47,25 +52,59 @@ def expect(name, cond, detail=""):
 
 
 CAT = {"published": [
-           {"n": 1, "topic": "Crash of 1929", "aliases": []},
+           {"n": 1, "topic": "Crash of 1929", "aliases": [],
+            "video_id": "VID01"},
            {"n": 13, "topic": "The Gold Order (EO 6102, 1933)",
             "aliases": ["The Gold Order"],
             "video_id": "VID13"}],
        "queue": [{"topic": "The Bank Holiday, 1933",
                   "card_title": "THE BANK HOLIDAY"}]}
 
-out = cc.compare_catalogue(CAT, ["VID13"])
+out = cc.compare_catalogue(CAT, ["VID01", "VID13"])
 expect("exact match on id-carrying entries is ok",
-       out["ok"] and not out["missing_from_channel"]
+       out["ok"] and out["read_back"]
+       and not out["missing_from_channel"]
        and not out["unclaimed_uploads"], str(out))
-expect("the id-less legacy entry is reported, not passed "
-       "silently", out["entries_without_id"] == [1], str(out))
+
+# ROUND 3 (fix 2): the honest verdict.
+LEGACY = {"published": [
+              {"n": 1, "topic": "Crash of 1929",
+               "aliases": []},
+              {"n": 13, "topic": "The Gold Order "
+                                "(EO 6102, 1933)",
+               "aliases": [], "video_id": "VID13"}],
+          "queue": []}
+out = cc.compare_catalogue(LEGACY, ["VID13"])
+expect("round 3: an id-less entry WITH a read-back is "
+       "unverifiable and fails ok",
+       not out["ok"] and out["read_back"]
+       and out["entries_without_id"] == [1], str(out))
+
+out = cc.compare_catalogue(CAT, None)
+expect("round 3: no read-back is reported as not "
+       "verified, never a pass",
+       not out["ok"] and out["read_back"] is False,
+       str(out))
+
+DUP = {"published": [
+           {"n": 1, "topic": "Crash of 1929", "aliases": [],
+            "video_id": "VID01"},
+           {"n": 2, "topic": "The Debt Payoff of 1835",
+            "aliases": [], "video_id": "VID01"}],
+       "queue": []}
+out = cc.compare_catalogue(DUP, ["VID01"])
+expect("round 3: two entries claiming the same upload "
+       "fail (duplicate video_id)",
+       not out["ok"]
+       and out["duplicate_video_ids"][0]["video_id"]
+       == "VID01", str(out))
 
 out = cc.compare_catalogue(CAT, [])
 expect("a published video missing from the channel is "
        "flagged", not out["ok"]
-       and out["missing_from_channel"][0]["video_id"]
-       == "VID13", str(out))
+       and "VID13" in [m["video_id"] for m in
+                       out["missing_from_channel"]],
+       str(out))
 
 out = cc.compare_catalogue(CAT, ["VID13", "VID99"])
 expect("an unclaimed upload (stale catalogue) is flagged",
@@ -84,7 +123,7 @@ expect("the append removes the topic from the queue",
 expect("the append does not mutate the input",
        len(CAT["published"]) == 2 and len(CAT["queue"]) == 1)
 
-out = cc.compare_catalogue(new, ["VID13", "VID14"])
+out = cc.compare_catalogue(new, ["VID01", "VID13", "VID14"])
 expect("after the append, the enlarged catalogue matches "
        "the channel", out["ok"], str(out))
 

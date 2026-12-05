@@ -177,8 +177,19 @@ for text in E14_FIGURES:
                    f"under the original NumberCard (its widest "
                    f"fits its plate)", ok1, str(man1)[:200])
 
-# Fail-closed boundary: an anchored sweep through 1e24 — the
-# widest enumerated string cannot fit at the minimum font.
+# Fail-closed boundary: an anchored sweep through 1e24 —
+# pre-round-3 this shape reached the fit gate and failed
+# there ("cannot fit the value plate": the sweep's widest
+# enumerated string, the 1e24 form, fits no plate at the
+# minimum font). Since round-3 P12 the same shape is
+# refused EARLIER, by the anchor-range rule — the sweep
+# anchor is outside the count's endpoint range by
+# construction. Either way the property under test is
+# the boundary itself: no manifest, no static fallback.
+# (The fit gate remains the construction's verification
+# for in-range counts — every frames_fit case below —
+# and the range rule has subsumed the sweep-overflow
+# class that used to reach it.)
 doc = card("NumberCard2",
            {"text": "$1,000,000", "count": True,
             "anchors": [{"at": 0.4, "value": 0},
@@ -188,26 +199,179 @@ doc = card("NumberCard2",
 ok, man = manifest(doc)
 expect("unfittable widest string fails closed at design time "
        "(no manifest, no static fallback)",
-       not ok and "cannot fit the value plate" in str(man),
-       str(man)[:240])
+       not ok and "outside the count's endpoint range"
+       in str(man), str(man)[:240])
 
-# Registration order: every name the TEMPLATES map references
-# is declared BEFORE the map in templates.tsx. The first
-# NumberCard2 placement sat after the map and threw "Cannot
-# access 'NumberCard2' before initialization" at render time
-# (E14 adoption stills, 2026-12-04) — a defect no layout-level
-# suite can see; this source-order check is the standing
-# proof for the whole map.
+# ROUND-3 P12 — anchor range: the attack's exact anchor.
+# A middle anchor of 999,999,999,999 was accepted
+# pre-fix and the rolling display flashed $500B-class
+# figures the card never declared (the R8-F4 audit PoC's
+# shape: a $1,000,000 card re-anchored through
+# 999,999,999,999).
+doc = card("NumberCard2",
+           {"text": "$1,000,000", "count": True,
+            "anchors": [{"at": 0.4, "value": 0},
+                        {"at": 1.4, "value": 999999999999},
+                        {"at": 2.4, "value": 1000000}],
+            "reveal": [0.4, 2.4], "out": 8.8}, duration=9.0)
+ok, man = manifest(doc)
+expect("P12: a middle anchor outside the endpoint range "
+       "is refused at design time",
+       not ok and "outside the count's endpoint range"
+       in str(man), str(man)[:240])
+
+# ROUND-3 P12 — hyphen-range enumeration: an anchored count
+# crossing zero (endpoints +100 -> -50, final text "-$50")
+# and a descending count build, and every enumerated frame
+# string fits the value box. Pre-fix the crossing-zero card
+# was undeclarable: the count formatter printed the sign
+# twice ("-$-50"), so the layout's last-anchor check could
+# never reproduce the declared text.
+doc = card("NumberCard2",
+           {"text": "-$50", "count": True,
+            "anchors": [{"at": 0.4, "value": 100},
+                        {"at": 1.4, "value": 25},
+                        {"at": 2.4, "value": -50}],
+            "reveal": [0.4, 2.4], "out": 8.8}, duration=9.0)
+ok, man = manifest(doc)
+expect("P12: an anchored count crossing zero builds "
+       "(hyphen-range final '-$50')", ok, str(man)[:240])
+if ok:
+    fit_ok, detail = frames_fit(doc, man)
+    expect("P12: crossing-zero count — every enumerated "
+           "frame string fits the value box", fit_ok,
+           detail[:240])
+
+doc = card("NumberCard2",
+           {"text": "$100", "count": True,
+            "anchors": [{"at": 0.4, "value": 500},
+                        {"at": 2.4, "value": 100}],
+            "reveal": [0.4, 2.4], "out": 8.8}, duration=9.0)
+ok, man = manifest(doc)
+expect("P12: a descending anchored count builds", ok,
+       str(man)[:240])
+if ok:
+    fit_ok, detail = frames_fit(doc, man)
+    expect("P12: descending count — every enumerated "
+           "frame string fits the value box", fit_ok,
+           detail[:240])
+
+# Registration proof (ROUND-3 P8 — EXECUTING, replacing the
+# source-order check): the first NumberCard2 placement sat
+# after the TEMPLATES map and threw "Cannot access
+# 'NumberCard2' before initialization" at render time (E14
+# adoption stills, 2026-12-04). The batch-2 proof compared
+# string offsets in templates.tsx — a module that declares
+# NumberCard2 before the map in a way Node still cannot
+# evaluate would pass it. This proof EXECUTES the module
+# graph: esbuild bundles src/templates.tsx against a real
+# render stack (react + remotion + esbuild), the bundle is
+# imported, and TEMPLATES.NumberCard2 must be a function.
+# MUTATION CONTROL: a copy of src/ with the NumberCard2
+# declaration moved AFTER the map must throw the TDZ
+# ReferenceError on import — proving the harness actually
+# evaluates the registration order. When no render stack
+# is findable the proof SKIPS LOUDLY (named line, never a
+# silent pass).
 _src = (FF / "src/templates.tsx").read_text()
 _map_at = _src.index("export const TEMPLATES")
 _body = _src[_src.index("= {", _map_at) + 3:_src.index("};", _map_at)]
 _names = {tok.strip() for tok in _body.split(",") if tok.strip()}
 expect("TEMPLATES map carries NumberCard2",
        "NumberCard2" in _names)
-for _name in sorted(_names):
-    _decl = _src.find(f"export const {_name}")
-    expect(f"TEMPLATES entry {_name} declared before the map",
-           _decl != -1 and _decl < _map_at)
+
+import os  # noqa: E402
+import shutil  # noqa: E402
+
+_STACK_BASE = FF.parents[2]
+_STACK_CANDIDATES = [
+    _STACK_BASE / "Studio" / "node_modules",
+    _STACK_BASE / "runtime" / "remocn-golden-host"
+    / "node_modules",
+]
+if os.environ.get("REMOTION_STACK"):
+    _STACK_CANDIDATES = [Path(p) for p in
+                         os.environ["REMOTION_STACK"]
+                         .split(os.pathsep)] + _STACK_CANDIDATES
+_STACKS = [p for p in _STACK_CANDIDATES
+           if (p / "esbuild").is_dir()
+           and (p / "react").is_dir()
+           and (p / "remotion").is_dir()]
+
+_PROOF_JS = r"""
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const stacks = JSON.parse(process.argv[2]);
+const srcDir = process.argv[3];
+const out = process.argv[4];
+const require = createRequire(stacks[0] + '/');
+const esbuild = require('esbuild');
+await esbuild.build({
+  entryPoints: [srcDir + '/templates.tsx'],
+  bundle: true, platform: 'node', format: 'esm',
+  outfile: out, logLevel: 'silent', nodePaths: stacks,
+});
+const mod = await import(pathToFileURL(out).href);
+console.log('NumberCard2=' + typeof mod.TEMPLATES?.NumberCard2);
+console.log('keys=' + Object.keys(mod.TEMPLATES ?? {}).length);
+"""
+
+
+def run_proof(src_dir, td):
+    proof = Path(td) / "proof.mjs"
+    proof.write_text(_PROOF_JS)
+    out = Path(td) / "bundle.mjs"
+    stacks = [str(p) for p in _STACKS] + [str(FF / "vendor")]
+    r = subprocess.run(
+        ["node", str(proof), json.dumps(stacks),
+         str(src_dir), str(out)],
+        capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+if not _STACKS:
+    print("SKIP P8 registration proof: no render stack "
+          "(esbuild+react+remotion) findable under "
+          + ", ".join(str(p) for p in _STACK_CANDIDATES)
+          + " — the executing proof did NOT run")
+else:
+    with tempfile.TemporaryDirectory() as td:
+        rc, out = run_proof(FF / "src", td)
+        expect("P8: templates.tsx module graph EXECUTES "
+               "and TEMPLATES.NumberCard2 is a function",
+               rc == 0 and "NumberCard2=function" in out,
+               out[:300])
+    with tempfile.TemporaryDirectory() as td:
+        mut_src = Path(td) / "src"
+        shutil.copytree(FF / "src", mut_src)
+        tsx = mut_src / "templates.tsx"
+        text = tsx.read_text()
+        decl = ("export const NumberCard2: React.FC<"
+                "{ shot: ShotData }> = NumberCard;\n")
+        assert decl in text, "declaration line not found"
+        text = text.replace(decl, "", 1)
+        map_at = text.index("export const TEMPLATES")
+        map_end = text.index("\n};", map_at) + len("\n};")
+        text = (text[:map_end] + "\n" + decl
+                + text[map_end:])
+        tsx.write_text(text)
+        rc, out = run_proof(mut_src, td)
+        # The defect's signature depends on the bundler's
+        # module representation: webpack (the render path)
+        # throws the TDZ ReferenceError; esbuild's wrapped
+        # modules hoist the name uninitialised, so the map
+        # captures undefined. Either signal proves the
+        # harness sees the registration defect — what it
+        # must never report is a function.
+        expect("P8 mutation control: NumberCard2 declared "
+               "AFTER the map is caught on import (TDZ "
+               "throw or an undefined registration — "
+               "never a function)",
+               "NumberCard2=function" not in out
+               and ("Cannot access 'NumberCard2' before "
+                    "initialization" in out
+                    or "NumberCard2=undefined" in out),
+               out[:300])
 
 # Static parity: a non-counting card is identical under both
 # names, element for element.

@@ -258,10 +258,12 @@ class _StubFaces:
         return False
 
 
-def _zoom(shotlist, manifest, assets_dir, rows=()):
+def _zoom(shotlist, manifest, assets_dir, rows=(),
+          recorded_faces=None):
     return sp.run_zoom_layer(shotlist, manifest,
                              Path(assets_dir), list(rows),
-                             ENV, 30)
+                             ENV, 30,
+                             recorded_faces=recorded_faces)
 
 
 def _rec(layer, sid):
@@ -422,7 +424,8 @@ with tempfile.TemporaryDirectory() as td:
         layer = _zoom(sl, man, td,
                       [{"shot_id": "Z3B", "kind": "no_face",
                         "by": "red-team",
-                        "note": "attested: no face"}])
+                        "note": "attested: no face",
+                        "expires": "2999-01-01"}])
     expect("Z3 adapter: a no_face adjudication attests the "
            "absence and the carrier stands OUT_OF_SCOPE",
            layer["status"] == "PASS"
@@ -888,6 +891,349 @@ with tempfile.TemporaryDirectory() as td:
                and _rec(layer, "S9Z")["state"]
                == "INCOMPLETE",
                f"status={layer['status']}")
+
+# ============================================================
+# ROUND 3 (fifth + sixth re-attack reports, 2026-12-04).
+# P1: the 1px zoom-scope exit. P6: adjudication expiry +
+# the DocPage cross-check. P4: the loose-text NEXT
+# promise. Each case is the report's input, verbatim
+# where it gave one.
+# ============================================================
+
+# --- P1: every photo bbox rewritten to {0, 0, 1919, 1080}
+# (1px short of the frame), docs deleted — before this
+# round all 70 carriers read as "region", engaged = 0 and
+# the layer PASSed having judged nothing.
+with tempfile.TemporaryDirectory() as td:
+    man = copy.deepcopy(E14_MANIFEST)
+    for s in man["shots"]:
+        s["elements"] = [e for e in s["elements"]
+                         if e.get("kind") != "doc"]
+        for e in s["elements"]:
+            if e.get("kind") in ("photo", "map"):
+                e["bbox"] = {"x": 0, "y": 0, "w": 1919,
+                             "h": 1080}
+    layer = _zoom(E14_SHOTLIST, man, td)
+    region = [s for s in layer["shots"]
+              if (s.get("scope_reason") or "")
+              .startswith("region carrier")]
+    expect("P1 census: the 1919x1080 rewrite region-skips "
+           "no carrier (all are full-frame backings)",
+           not region, f"{len(region)} region-skipped")
+    expect("P1 census: the layer cannot PASS on the "
+           "rewritten manifest (carriers judged or "
+           "INCOMPLETE, never skipped into a PASS)",
+           layer["status"] != "PASS",
+           f"status={layer['status']}")
+    expect("P1 census: E14_01 reaches the asset check "
+           "(INCOMPLETE no_raw_backing) on the rewrite",
+           _rec(layer, "E14_01")["state"] == "INCOMPLETE")
+
+# P1: the same rewrite on E14_01 alone, asset present,
+# the pre-fix neck framing — judged, and it FAILs.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    man = copy.deepcopy(_shots(E14_MANIFEST, {"E14_01"}))
+    el = next(e for e in man["shots"][0]["elements"]
+              if e["kind"] == "photo")
+    el["bbox"] = {"x": 0, "y": 0, "w": 1919, "h": 1080}
+    el["focal"] = {"x": 0.42, "y": 0.48}
+    el["camera"] = {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": -10, "txTo": -8}
+    with _StubFaces({"photo-cleveland.jpg": [CLEVELAND]}):
+        layer = _zoom(_shots(E14_SHOTLIST, {"E14_01"}), man,
+                      td)
+    rec = _rec(layer, "E14_01")
+    expect("P1 adapter: E14_01 at bbox 1919x1080 is judged "
+           "and FAILs EYE_TARGET (not region-skipped)",
+           layer["status"] == "FAIL"
+           and rec["state"] == "FAIL"
+           and any(v["rule"] == "EYE_TARGET"
+                   for v in layer["violations"]),
+           f"state={rec['state']}")
+
+# P1 role rule: an element carrying the shot's camera
+# record IS the backing carrier even at a region-sized
+# bbox — layout emits camera only on the backing.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-cleveland.jpg", 2192, 3190)
+    man = copy.deepcopy(_shots(E14_MANIFEST, {"E14_01"}))
+    el = next(e for e in man["shots"][0]["elements"]
+              if e["kind"] == "photo")
+    el["bbox"] = {"x": 100, "y": 100, "w": 900, "h": 500}
+    el["focal"] = {"x": 0.42, "y": 0.48}
+    el["camera"] = {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": -10, "txTo": -8}
+    with _StubFaces({"photo-cleveland.jpg": [CLEVELAND]}):
+        layer = _zoom(_shots(E14_SHOTLIST, {"E14_01"}), man,
+                      td)
+    rec = _rec(layer, "E14_01")
+    expect("P1 role: a camera-carrying element at a "
+           "region-sized bbox is judged as the carrier "
+           "(FAIL EYE_TARGET), never region-skipped",
+           rec["state"] == "FAIL"
+           and not (rec.get("scope_reason") or "")
+           .startswith("region carrier"),
+           f"state={rec['state']} "
+           f"reason={rec.get('scope_reason')}")
+
+# P1 soundness: the writer-level invariant, unit form.
+expect("P1 soundness: PASS + engaged 0 + an unproven "
+       "region skip is unsound",
+       not zf.layer_pass_is_sound(
+           {"status": "PASS", "shots_engaged": 0,
+            "shots": [{"state": "OUT_OF_SCOPE",
+                       "scope_proven": False}]})[0])
+expect("P1 soundness: PASS + engaged 0 + all scope "
+       "verdicts proven is sound",
+       zf.layer_pass_is_sound(
+           {"status": "PASS", "shots_engaged": 0,
+            "shots": [{"state": "OUT_OF_SCOPE",
+                       "scope_proven": True}]})[0])
+expect("P1 soundness: PASS with an engaged carrier is "
+       "sound",
+       zf.layer_pass_is_sound(
+           {"status": "PASS", "shots_engaged": 2,
+            "shots": [{"state": "PASS",
+                       "scope_proven": False}]})[0])
+expect("P1 soundness: PASS over an INCOMPLETE record "
+       "is unsound whatever the engagement",
+       not zf.layer_pass_is_sound(
+           {"status": "PASS", "shots_engaged": 3,
+            "shots": [{"state": "INCOMPLETE",
+                       "scope_proven": False}]})[0])
+
+# --- P6: adjudication expiry + receipt shape ------------
+# An EXPIRED no_face row is void: detector silence on an
+# in-scope carrier stays INCOMPLETE.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "plain.jpg", 1600, 1200)
+    sl = {"shots": [{"shot_id": "P6A", "duration_s": 6,
+                     "asset": {"file": "plain.jpg"}}]}
+    man = {"shots": [{"shot_id": "P6A", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.04, "scaleTo": 1.20,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    with _StubFaces({"plain.jpg": []}):
+        layer = _zoom(sl, man, td,
+                      [{"shot_id": "P6A", "kind": "no_face",
+                        "by": "red-team",
+                        "note": "attested: no face",
+                        "expires": "2000-01-01"}])
+    expect("P6 adapter: an EXPIRED no_face row is void — "
+           "the carrier is INCOMPLETE, not OUT_OF_SCOPE",
+           layer["status"] == "INCOMPLETE"
+           and _rec(layer, "P6A")["state"] == "INCOMPLETE",
+           f"status={layer['status']}")
+    with _StubFaces({"plain.jpg": []}):
+        layer = _zoom(sl, man, td,
+                      [{"shot_id": "P6A", "kind": "no_face"}])
+    expect("P6 adapter: a BARE no_face row (no decider, "
+           "no note, no expiry) attests nothing — "
+           "INCOMPLETE",
+           layer["status"] == "INCOMPLETE"
+           and _rec(layer, "P6A")["state"] == "INCOMPLETE",
+           f"status={layer['status']}")
+
+# An EXPIRED depiction row no longer excludes the
+# printed face: it is judged as a subject (the S6X
+# geometry — judged, the printed face FAILs).
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "paper.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "P6B", "duration_s": 6,
+                     "asset": {"file": "paper.jpg"}}]}
+    man = {"shots": [{"shot_id": "P6B", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    subject = {"x": 100, "y": 600, "w": 200, "h": 180,
+               "landmarks": None}
+    printed = {"x": 520, "y": 900, "w": 110, "h": 150,
+               "landmarks": None}
+    rows = [{"shot_id": "P6B", "kind": "depiction",
+             "face": [520, 900, 110, 150],
+             "note": "a face printed in the scene",
+             "expires": "2000-01-01"}]
+    with _StubFaces({"paper.jpg": [subject, printed]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "P6B")
+    excluded = [f for f in rec["faces"] if f.get("excluded")]
+    expect("P6 adapter: an EXPIRED depiction row excludes "
+           "nothing — the printed face is judged and the "
+           "shot FAILs",
+           layer["status"] == "FAIL" and not excluded,
+           f"status={layer['status']} faces={rec['faces']}")
+
+# P6, the DocPage Z3 equivalent: a portrait recorded for
+# the asset (pool face record / face-stage enumeration)
+# that the doc enumeration does not find is INCOMPLETE.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "page.jpg", 1200, 1600)
+    sl = {"shots": [{"shot_id": "P6D", "duration_s": 6,
+                     "asset": {"file": "page.jpg"}}]}
+    doc_el = {"kind": "doc",
+              "bbox": {"x": 480, "y": 90, "w": 960,
+                       "h": 900},
+              "cam": {"from": {"z": 1, "cx": 960,
+                               "cy": 540},
+                      "to": {"z": 2, "cx": 960, "cy": 540},
+                      "land_s": 6.0}}
+    man = {"shots": [{"shot_id": "P6D",
+                      "elements": [doc_el]}]}
+    with _StubFaces({"page.jpg": []}):
+        layer = _zoom(sl, man, td, recorded_faces={
+            "page.jpg": {"pool_face": True,
+                         "stage_faces": 0}})
+    rec = _rec(layer, "P6D")
+    expect("P6 adapter: a pool-recorded portrait absent "
+           "from the doc enumeration is INCOMPLETE, not "
+           "OUT_OF_SCOPE",
+           rec["state"] == "INCOMPLETE",
+           f"state={rec['state']}")
+    with _StubFaces({"page.jpg": []}):
+        layer = _zoom(sl, man, td, recorded_faces={
+            "page.jpg": {"pool_face": False,
+                         "stage_faces": 0}})
+    rec = _rec(layer, "P6D")
+    expect("P6 adapter: no recorded portrait and none "
+           "found — the page stands OUT_OF_SCOPE",
+           rec["state"] == "OUT_OF_SCOPE",
+           f"state={rec['state']}")
+
+# --- P9: a STATIC camera whose chain crops is IN scope
+# (the sixth report's E14_21-shaped escape, executed on
+# the real packet during this round: E14_21's camera
+# forced static at 1.1 with its real depiction row stood
+# OUT_OF_SCOPE and the layer PASSed). The shape below is
+# that input: static cropping camera, the only face
+# depiction-excluded.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "photo-carlisle.jpg", 2560, 3294)
+    sl = {"shots": [{"shot_id": "P9", "duration_s": 6,
+                     "asset": {"file": "photo-carlisle.jpg"}}]}
+    man = {"shots": [{"shot_id": "P9", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.1, "scaleTo": 1.1,
+                    "txFrom": 1.2, "txTo": 1.2},
+         "focal": {"x": 0.47, "y": 0.3872}}]}]}
+    engraving = {"x": 927.02, "y": 990.15, "w": 639.41,
+                 "h": 749.29, "landmarks": None}
+    rows = [{"shot_id": "P9", "kind": "depiction",
+             "face": [927.02, 990.15, 639.41, 749.29],
+             "by": "red-team", "note": "engraved bust",
+             "expires": "2999-01-01"}]
+    with _StubFaces({"photo-carlisle.jpg": [engraving]}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "P9")
+    expect("P9 adapter: a static cropping camera whose "
+           "only face is depiction-excluded is INCOMPLETE "
+           "(in scope — the crop is a framing decision), "
+           "never an OUT_OF_SCOPE PASS",
+           layer["status"] == "INCOMPLETE"
+           and rec["state"] == "INCOMPLETE",
+           f"status={layer['status']} state={rec['state']}")
+    # Control: the same static camera with the face
+    # judged as a subject is judged on its framing (S3).
+    with _StubFaces({"photo-carlisle.jpg": [engraving]}):
+        layer = _zoom(sl, man, td)
+    rec = _rec(layer, "P9")
+    expect("P9 control: the static cropping framing is "
+           "judged when a subject face engages (PASS on "
+           "E14_21's real framing)",
+           rec["state"] == "PASS",
+           f"state={rec['state']}")
+    # Carve-out: a static camera showing the WHOLE asset
+    # (no crop at any state) stays out of scope, proven.
+    man2 = {"shots": [{"shot_id": "P9", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": {"scaleFrom": 1.0, "scaleTo": 1.0,
+                    "txFrom": 0, "txTo": 0},
+         "focal": {"x": 0.47, "y": 0.3872}}]}]}
+    _jpeg(td, "whole.jpg", 2400, 1080)
+    sl2 = {"shots": [{"shot_id": "P9", "duration_s": 6,
+                      "asset": {"file": "whole.jpg"}}]}
+    with _StubFaces({"whole.jpg": [engraving]}):
+        layer = _zoom(sl2, man2, td)
+    rec = _rec(layer, "P9")
+    expect("P9 carve-out: a static camera showing the "
+           "whole asset is OUT_OF_SCOPE with a proven "
+           "reason",
+           rec["state"] == "OUT_OF_SCOPE"
+           and rec.get("scope_proven") is True,
+           f"state={rec['state']}")
+
+# --- P13: a manual box may never be the SOLE basis of
+# a PASS; depiction + no_face combinations take the
+# same receipt discipline.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "fake-face.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "P13", "duration_s": 6,
+                     "asset": {"file": "fake-face.jpg"}}]}
+    man = {"shots": [{"shot_id": "P13", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    rows = [{"shot_id": "P13", "kind": "manual_face",
+             "face": [100, 600, 200, 180], "by": "red-team",
+             "note": "hand-made centre box",
+             "expires": "2999-01-01"}]
+    with _StubFaces({"fake-face.jpg": []}):
+        layer = _zoom(sl, man, td, rows)
+    rec = _rec(layer, "P13")
+    expect("P13 adapter: a hand-made box as the ONLY "
+           "judged face is INCOMPLETE, never a PASS "
+           "(detector corroboration required)",
+           layer["status"] == "INCOMPLETE"
+           and rec["state"] == "INCOMPLETE",
+           f"status={layer['status']} state={rec['state']}")
+    # The depiction + no_face combination: the shot's
+    # only detector face is depiction-excluded; a BARE
+    # no_face row cannot take the carrier out of scope,
+    # a receipt-shaped one can (depictions are not
+    # photographic faces — the attestation is coherent
+    # only as a receipt).
+    _jpeg(td, "paper.jpg", 1200, 1800)
+    sl = {"shots": [{"shot_id": "P13B", "duration_s": 6,
+                     "asset": {"file": "paper.jpg"}}]}
+    man = {"shots": [{"shot_id": "P13B", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": Z2_CAM, "focal": Z2_FOCAL}]}]}
+    printed = {"x": 520, "y": 900, "w": 110, "h": 150,
+               "landmarks": None}
+    dep = {"shot_id": "P13B", "kind": "depiction",
+           "face": [520, 900, 110, 150], "by": "red-team",
+           "note": "engraving", "expires": "2999-01-01"}
+    with _StubFaces({"paper.jpg": [printed]}):
+        layer = _zoom(sl, man, td,
+                      [dep, {"shot_id": "P13B",
+                             "kind": "no_face"}])
+    rec = _rec(layer, "P13B")
+    expect("P13 adapter: depiction + BARE no_face row "
+           "is INCOMPLETE (the combination takes the "
+           "receipt discipline)",
+           rec["state"] == "INCOMPLETE",
+           f"state={rec['state']}")
+    with _StubFaces({"paper.jpg": [printed]}):
+        layer = _zoom(sl, man, td,
+                      [dep, {"shot_id": "P13B",
+                             "kind": "no_face",
+                             "by": "red-team",
+                             "note": "viewed the raw "
+                                     "backing: the only "
+                                     "face is the "
+                                     "engraving",
+                             "expires": "2999-01-01"}])
+    rec = _rec(layer, "P13B")
+    expect("P13 adapter: depiction + receipt-shaped "
+           "no_face row stands OUT_OF_SCOPE (attested)",
+           rec["state"] == "OUT_OF_SCOPE"
+           and rec.get("scope_proven") is True,
+           f"state={rec['state']}")
 
 print()
 if FAILURES:

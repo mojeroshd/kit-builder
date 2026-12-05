@@ -4441,6 +4441,24 @@ export function layoutShot(shot, env) {
           if (a.at < prevAt) throw new LimitError(`${shot.shot_id}: anchor times not non-decreasing`);
           prevAt = a.at;
         }
+        // Round-3 P12: every anchor must lie within the
+        // count's endpoint range. The count runs from the
+        // first anchor's value to the last one's; a middle
+        // anchor outside that range makes the rolling
+        // display assert a figure the card never declares
+        // (the attack's middle anchor of 999,999,999,999
+        // was accepted, and the count flashed $500B on its
+        // way through). Refused at design time.
+        const aLo = Math.min(anchors[0].value,
+                             anchors[anchors.length - 1].value);
+        const aHi = Math.max(anchors[0].value,
+                             anchors[anchors.length - 1].value);
+        for (let i = 0; i < anchors.length; i++) {
+          const av = anchors[i].value;
+          if (av < aLo || av > aHi) {
+            throw new LimitError(`${shot.shot_id}: anchor ${i} value ${av} lies outside the count's endpoint range [${aLo}, ${aHi}] — anchors stay within the range the count runs between (round-3 P12)`);
+          }
+        }
         const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);
         if (!m) throw new LimitError(`${shot.shot_id}: cannot parse value text ${JSON.stringify(v.text)} for anchors`);
         const lastA = anchors[anchors.length - 1];

@@ -407,6 +407,77 @@ def assess_card(card, catalogue):
             "expected_title": expected, "reason": None}
 
 
+_NEXT_INLINE = re.compile(
+    r"^\s*NEXT\s*[:/–—-]\s*(.+)$", re.IGNORECASE)
+
+
+def _prop_strings(node, out):
+    """Every string value under a props subtree."""
+    if isinstance(node, str):
+        out.append(node)
+    elif isinstance(node, dict):
+        for val in node.values():
+            _prop_strings(val, out)
+    elif isinstance(node, list):
+        for val in node:
+            _prop_strings(val, out)
+
+
+def _loose_next_card(shot):
+    """ROUND-3 P4 — a NEXT promise carried OUTSIDE a
+    props.card dict: a statement/card text whose first
+    segment is the standalone kicker NEXT (segments split
+    on newlines and ' / '), or an inline 'NEXT: <title>'
+    line. The pre-fix layer read only props.card, so a
+    closing KineticStatement whose statement text carried
+    the promise (the report's E14_76 swap) passed
+    unjudged. The shape is deliberately narrow — the
+    kicker must stand alone as a segment or carry the
+    colon form — so prose ('Next morning, the chain…',
+    one segment, no separator) never fires. Returns the
+    card dict or None."""
+    props = shot.get("props") or {}
+    strings = []
+    for key, val in props.items():
+        if key == "card":
+            continue
+        _prop_strings(val, strings)
+    for text in strings:
+        lines = [ln for ln in str(text).split("\n")]
+        for i, line in enumerate(lines):
+            m = _NEXT_INLINE.match(line)
+            if m:
+                return {"shot_id": shot.get("shot_id"),
+                        "template": shot.get("template"),
+                        "kicker": "NEXT",
+                        "title": m.group(1).strip(),
+                        "subline": None, "is_next": True}
+            segs = [s.strip() for s in line.split(" / ")
+                    if s.strip()]
+            if segs and normalise(segs[0]) == "NEXT" \
+                    and len(segs) > 1:
+                return {"shot_id": shot.get("shot_id"),
+                        "template": shot.get("template"),
+                        "kicker": "NEXT",
+                        "title": segs[1],
+                        "subline": " / ".join(segs[2:])
+                        or None,
+                        "is_next": True}
+            if normalise(line) == "NEXT" \
+                    and i + 1 < len(lines) \
+                    and lines[i + 1].strip():
+                rest = [ln.strip() for ln in lines[i + 1:]
+                        if ln.strip()]
+                return {"shot_id": shot.get("shot_id"),
+                        "template": shot.get("template"),
+                        "kicker": "NEXT",
+                        "title": rest[0],
+                        "subline": " / ".join(rest[1:])
+                        or None,
+                        "is_next": True}
+    return None
+
+
 def find_cards(shotlist):
     """Every card in the shotlist, on ANY template (gate
     repair E2): [{shot_id, template, kicker, title,
@@ -420,6 +491,10 @@ def find_cards(shotlist):
         props = shot.get("props") or {}
         card = props.get("card")
         if not isinstance(card, dict):
+            loose = _loose_next_card(shot)
+            if loose is not None:
+                cards.append(loose)
+                continue
             if shot.get("template") == "EndCard":
                 untitled += 1
             continue
@@ -429,6 +504,10 @@ def find_cards(shotlist):
             if value and str(value).strip():
                 texts[name] = str(value)
         if not texts:
+            loose = _loose_next_card(shot)
+            if loose is not None:
+                cards.append(loose)
+                continue
             if shot.get("template") == "EndCard":
                 untitled += 1
             continue

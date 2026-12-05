@@ -964,7 +964,8 @@ class VisibilityOrderingTests(unittest.TestCase):
     any step must mean every later callable was never invoked."""
 
     def run_visibility(self, fail_at=None, up_rec_video_id="VID",
-                       up_rec_sha="a" * 64, up_rec_checked="a" * 64):
+                       up_rec_sha="a" * 64, up_rec_checked="a" * 64,
+                       catalogue_text=None):
         import contextlib
         import io
         import types
@@ -990,11 +991,18 @@ class VisibilityOrderingTests(unittest.TestCase):
                 up_rec_doc["checked_sha256"] = up_rec_checked
             up_rec = Path(tmp) / "upload-record.json"
             up_rec.write_text(json.dumps(up_rec_doc))
+            catalogue = None
+            if catalogue_text is not None:
+                catalogue = str(Path(tmp) / "catalogue.json")
+                Path(catalogue).write_text(catalogue_text)
             args = types.SimpleNamespace(
                 video_id="VID", video=str(video), state="state.json",
                 upload_record=str(up_rec),
                 captions=None, alignment=None,
                 publish=True, publish_at=None,
+                catalogue=catalogue,
+                catalogue_topic=("Some Topic" if catalogue
+                                 else None),
                 client="client.json", token="token.json")
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token",
@@ -1082,6 +1090,29 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, ["verify_state_record",
                                  "verify_channel",
                                  "update_video_status"])
+
+    def test_malformed_catalogue_refused_before_any_call(self):
+        # Round-3 P14: a misshapen catalogue (here a JSON
+        # list, the traced crash shape) must refuse at the
+        # door — before the seal verification, the channel
+        # call and above all the videos.update mutation.
+        # Pre-fix, the catalogue was first read inside the
+        # post-publication catalogue step, where its
+        # failure could only crash over a completed
+        # publication.
+        calls, error = self.run_visibility(
+            catalogue_text='["not", "a", "catalogue"]')
+        self.assertIsNotNone(error)
+        self.assertIn("catalogue", str(error))
+        self.assertEqual(calls, [])
+        self.assertNotIn("update_video_status", calls)
+
+    def test_catalogue_with_non_list_published_refused(self):
+        calls, error = self.run_visibility(
+            catalogue_text='{"published": {}, "queue": []}')
+        self.assertIsNotNone(error)
+        self.assertIn("catalogue", str(error))
+        self.assertEqual(calls, [])
 
 
 class UploadBindingTests(unittest.TestCase):

@@ -73,6 +73,7 @@ the evidence pack BEFORE this build — never back-fitted):
     check raises FaceCheckUnavailable — a gate that cannot
     run must never report a pass.
 """
+import datetime
 import json
 import math
 import sys
@@ -863,15 +864,71 @@ def _rects_overlap(a, b):
 
 # --- adjudications ---------------------------------------------
 
+def adjudication_row_live(row, today=None):
+    """Whether a face-adjudication row STANDS (round-3 P6).
+    Every real row carries an `expires` date — E14's file
+    carries one on all 14 rows — but until this round no
+    preflight consumer read the field, so an expired row
+    excused exactly as a live one did, and a bare row
+    (shot + kind, nothing else) flipped carriers to
+    OUT_OF_SCOPE with no expiry, no decider, no re-check.
+    A row whose expires is present but unparseable, or in
+    the past, is VOID for every kind and every consumer.
+    A row without expires is legacy and stands — except
+    where a caller requires the receipt shape outright
+    (no_face_attestation_stands): the seal side already
+    refuses a receipt without a parseable expiry
+    (episode_state._receipt_standing_errors), and the
+    preflight now holds its one pure-assertion kind to
+    the same shape."""
+    if not isinstance(row, dict):
+        return False
+    expires = row.get("expires")
+    if expires is None:
+        return True
+    try:
+        exp = datetime.date.fromisoformat(str(expires)[:10])
+    except ValueError:
+        return False
+    if today is None:
+        today = datetime.date.today()
+    return exp >= today
+
+
+def no_face_attestation_stands(row, shot_id):
+    """Whether a no_face row attests a backing's absence
+    of faces (round-3 P6). A no_face row is a pure
+    assertion — no detector output corroborates it — so
+    it stands only as a RECEIPT: the shot matches, a
+    decider is named (`by`), a note records what was
+    viewed, and a live `expires` bounds it. A bare row
+    ({shot_id, kind}) attests nothing."""
+    if not isinstance(row, dict):
+        return False
+    if row.get("kind") != "no_face" \
+            or row.get("shot_id") != shot_id:
+        return False
+    if not str(row.get("by") or "").strip():
+        return False
+    if not str(row.get("note") or "").strip():
+        return False
+    if row.get("expires") is None:
+        return False
+    return adjudication_row_live(row)
+
+
 def adjudication_for(rows, shot_id, face):
     """The adjudication row covering this detection, or None.
     A row is {shot_id, kind: "depiction", face: [x, y, w, h],
     note} recorded in the episode's face-adjudications file;
     it matches on shot + box IoU >= ADJUDICATION_IOU. Rows of
     any other kind never adjudicate — photographic faces are
-    a hard exclusion with no excuse path."""
+    a hard exclusion with no excuse path. Expired rows are
+    void (round-3 P6) and never adjudicate."""
     for row in rows or []:
         if not isinstance(row, dict):
+            continue
+        if not adjudication_row_live(row):
             continue
         if row.get("shot_id") != shot_id:
             continue
@@ -1262,7 +1319,12 @@ def check_shot(spec):
     occluders = [_validate_occluder(o, i) for i, o in
                  enumerate(spec.get("occluders") or [])]
     carriers = spec.get("carriers") or []
-    rows = spec.get("adjudications") or []
+    # Round-3 P6: expired adjudication rows are void for
+    # every kind — filter once, at the gate's entry, so
+    # the depiction, item-9 and cross-check paths below
+    # never see a dead row.
+    rows = [r for r in (spec.get("adjudications") or [])
+            if adjudication_row_live(r)]
     bound = TRANSFORM_ERROR_BOUND_PX * width \
         / TRANSFORM_ERROR_REF_WIDTH
     result = {"shot_id": sid, "state": "NO_CARRIER",
@@ -1356,6 +1418,10 @@ def check_shot(spec):
         for mf in spec.get("manual_faces") or []:
             if mf.get("carrier", 0) != ci:
                 continue
+            if mf.get("row") is not None \
+                    and not adjudication_row_live(mf["row"]):
+                continue  # round-3 P6: an expired manual
+                # row adds no face
             box = mf["face"]
             faces.append({"x": float(box[0]), "y": float(box[1]),
                           "w": float(box[2]), "h": float(box[3]),

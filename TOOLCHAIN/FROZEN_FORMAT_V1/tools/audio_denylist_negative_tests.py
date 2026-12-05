@@ -112,6 +112,74 @@ with tempfile.TemporaryDirectory() as td:
            out["state"] == "NO_AUDIO"
            and not out["scanned"], str(out))
 
+    # --- ROUND-3 P7: selection by role/content -----------
+    # The banned bytes under a non-audio suffix, in a
+    # walked directory: the extension gate let them pass
+    # unhashed (NO_AUDIO). Each renamed form must FAIL.
+    for suffix in (".wma", ".caf", ".mp4"):
+        renamed = td / f"renamed{suffix}"
+        renamed.write_bytes(b"fixture sting bytes")
+        out = ad.scan_paths([td],
+                            banned={sting_hash: "planted"})
+        expect(f"P7: banned bytes renamed '{suffix}' in "
+               f"a walked dir FAIL",
+               out["state"] == "FAIL"
+               and any(h["file"].endswith(f"renamed{suffix}")
+                       for h in out["hits"]), str(out["hits"]))
+        renamed.unlink()
+
+    # WAV-magic bytes under a text suffix: the magic
+    # sniff, not the name, decides.
+    wav_bytes = (b"RIFF" + (36).to_bytes(4, "little")
+                 + b"WAVE" + b"fmt fixture sting")
+    wav_hash = hashlib.sha256(wav_bytes).hexdigest()
+    disguised = td / "notes.txt"
+    disguised.write_bytes(wav_bytes)
+    out = ad.scan_paths([td], banned={wav_hash: "planted"})
+    expect("P7: RIFF/WAVE bytes named '.txt' are hashed "
+           "and FAIL when banned",
+           out["state"] == "FAIL"
+           and out["hits"][0]["file"].endswith("notes.txt"),
+           str(out["hits"]))
+    disguised.unlink()
+
+    # A benign text file is not audio and is not scanned.
+    plain = td / "readme.txt"
+    plain.write_bytes(b"just production notes\n")
+    out = ad.scan_paths([td / "readme.txt"],
+                        banned={sting_hash: "planted"})
+    expect("P7 control: an explicitly passed file is "
+           "hashed by designation (role), and benign "
+           "content passes",
+           out["state"] == "PASS"
+           and len(out["scanned"]) == 1, str(out))
+    plain.unlink()
+
+    # A walked directory holding only a benign text file
+    # scans nothing: the sniff does not invent audio.
+    walk_dir = td / "walk"
+    walk_dir.mkdir()
+    (walk_dir / "notes.txt").write_bytes(
+        b"just production notes\n")
+    out = ad.scan_paths([walk_dir],
+                        banned={sting_hash: "planted"})
+    expect("P7 control: a benign text file in a walked "
+           "dir is not scanned (NO_AUDIO)",
+           out["state"] == "NO_AUDIO"
+           and not out["scanned"], str(out))
+
+    # An explicitly passed banned file under ANY suffix
+    # is hashed (audio role by designation).
+    explicit = td / "sting.bin"
+    explicit.write_bytes(b"fixture sting bytes")
+    out = ad.scan_paths([explicit],
+                        banned={sting_hash: "planted"})
+    expect("P7: an explicitly passed banned file FAILs "
+           "whatever its suffix",
+           out["state"] == "FAIL"
+           and out["hits"][0]["file"].endswith("sting.bin"),
+           str(out["hits"]))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

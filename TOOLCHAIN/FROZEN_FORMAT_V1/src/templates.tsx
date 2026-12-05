@@ -17,7 +17,7 @@ import { frontAt } from './animated-line-chart.mjs';
 // (src/format.mjs), the same module layout.mjs measures with —
 // rendered string = measured string by construction (post-E8
 // fix build, shora synthesis decision 4).
-import { formatCountValue, countDecimals } from './format.mjs';
+import { formatCountValue, countDecimals, formatDeclaredCount } from './format.mjs';
 import { lerp, springAt, springProgress, springTable } from './camera.mjs';
 import { FONT_CSS, GOLD, GRADE_FILTER, INK, LINE_HEIGHT, MUTED, PLATE_BG, PLATE_BG_FROSTED } from './theme';
 // @remotion/layout-utils is vendored with the library (vendor/@remotion/
@@ -693,7 +693,12 @@ export const NumberCard: React.FC<{ shot: ShotData }> = ({ shot }) => {
           }
         }
       }
-      valueText = `${m[1]}${formatCountValue(val, countDecimals(m[2]))}${m[3]}`;
+      // The shared declared-count formatter (round-3
+      // P12): the drawn string is the layout enumeration's
+      // string by construction, sign included — the old
+      // inline build double-printed the sign of a negative
+      // value ("-$-50").
+      valueText = formatDeclaredCount(m[1], val, m[3], m[2]);
     }
   } else if (value && v?.count) {
     const m = /^(\D*)([\d,]+(?:\.\d+)?)(.*)$/.exec(v.text);

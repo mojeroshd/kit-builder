@@ -1693,6 +1693,19 @@ def cmd_upload(args):
     return 0
 
 
+def _catalogue_check_module():
+    """Load the frozen catalogue_check module (the pure
+    comparison the publication step rides on)."""
+    import importlib.util
+    tools_dir = Path(__file__).resolve().parents[3] \
+        / "FROZEN_FORMAT_V1" / "tools"
+    spec = importlib.util.spec_from_file_location(
+        "catalogue_check", tools_dir / "catalogue_check.py")
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+    return cc
+
+
 def _catalogue_step(args, token):
     """Root-fix batch 2, item 4: the publication step
     maintains and verifies docs/series-catalogue.json
@@ -1710,19 +1723,14 @@ def _catalogue_step(args, token):
     the record, never hidden and never fatal — the video
     is already public/scheduled when this runs, so the
     honest act is to record the discrepancy loudly.
-    Legacy catalogue entries carry no video_id (they
-    predate the binding); the comparison reports them as
-    entries_without_id instead of guessing a match, and
-    channel uploads with no catalogue entry (private
-    drafts, unrecorded uploads) are flagged as
-    unclaimed_uploads."""
-    import importlib.util
-    tools_dir = Path(__file__).resolve().parents[3] \
-        / "FROZEN_FORMAT_V1" / "tools"
-    spec = importlib.util.spec_from_file_location(
-        "catalogue_check", tools_dir / "catalogue_check.py")
-    cc = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(cc)
+    Since the round-3 backfill every published entry
+    carries its channel-verified video_id; an entry
+    without one is reported entries_without_id and —
+    with a read-back performed — makes the comparison
+    NOT ok (round-3 fix 2: the verdict is honest about
+    what it could not verify, and a missing read-back
+    reports read_back False, never a silent ok)."""
+    cc = _catalogue_check_module()
     catalogue_path = Path(args.catalogue)
     verdict = {"catalogue": str(catalogue_path),
                "topic": args.catalogue_topic,
@@ -1776,6 +1784,25 @@ def cmd_set_visibility(args):
             "refusing: --catalogue requires --catalogue-topic "
             "(the episode's topic for the catalogue's "
             "published list) — root-fix batch 2, item 4")
+    if getattr(args, "catalogue", None):
+        # Round-3 P14: the catalogue's shape is validated
+        # FIRST, before the seal verification and long
+        # before the videos.update mutation. The pre-fix
+        # order ran _catalogue_step after the video was
+        # already public/scheduled, so a misshapen
+        # catalogue (a JSON list, a non-list 'published')
+        # surfaced as an exception thrown over a completed
+        # publication — the failure arrived exactly when
+        # it could no longer stop anything. Fail closed
+        # here instead.
+        try:
+            _catalogue_check_module().load_catalogue_doc(
+                args.catalogue)
+        except ValueError as exc:
+            raise UploadError(
+                f"refusing: {exc} — the catalogue is "
+                f"validated before any visibility change "
+                f"(round-3 P14)") from exc
     ruling = getattr(args, "ruling", None)
     if ruling:
         report = verify_state_record(args.state, args.video,

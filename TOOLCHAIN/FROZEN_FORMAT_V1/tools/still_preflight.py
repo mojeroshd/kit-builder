@@ -141,6 +141,7 @@ word-sync layer cannot run, and the preflight fails closed.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -165,6 +166,32 @@ GEOMETRY = HERE / "geometry_check.mjs"
 PACKER = HERE / "build_stills_pack.py"
 DEFAULT_LIMITS = HERE.parent / "src" / "limits.json"
 DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
+
+
+def _engaged_episode(shotlist):
+    """The episode number the packet's requirements key
+    to (round-3 hash binding): the shot ids' consistent
+    E## prefix wins — the same fail-closed identity rule
+    the validator applies (_episode_number_checked); the
+    declared episode field is the fallback when the ids
+    carry no consistent prefix. None when neither speaks.
+    """
+    declared = None
+    ep = shotlist.get("episode")
+    if isinstance(ep, str):
+        m = re.match(r"e(\d+)\b", ep.strip().lower())
+        if m:
+            declared = int(m.group(1))
+    ids = set()
+    for s in shotlist.get("shots") or []:
+        if isinstance(s, dict) \
+                and isinstance(s.get("shot_id"), str):
+            m = re.match(r"E(\d+)[_-]", s["shot_id"])
+            if m:
+                ids.add(int(m.group(1)))
+    if len(ids) == 1:
+        return ids.pop()
+    return declared
 
 
 def sha256_bytes(b: bytes) -> str:
@@ -818,9 +845,13 @@ def _adjudicated_kind(rows, shot_id, face):
     fired on), matched on shot + box IoU at the face
     layer's own adjudication threshold. Such faces are
     recorded by the zoom layer, never judged as the
-    shot's subject. Returns None for a subject face."""
+    shot's subject. Returns None for a subject face.
+    Expired rows are void (round-3 P6) and never mark a
+    face."""
     for row in rows or []:
         if not isinstance(row, dict):
+            continue
+        if not fo.adjudication_row_live(row):
             continue
         if row.get("shot_id") != shot_id:
             continue
@@ -839,7 +870,8 @@ def _adjudicated_kind(rows, shot_id, face):
 
 
 def run_zoom_layer(shotlist, manifest_doc, assets_dir,
-                   adjudication_rows, env, fps):
+                   adjudication_rows, env, fps,
+                   recorded_faces=None):
     """The zoom-framing layer (2026-12-04 root fix; gate
     repair 2026-12-04; tools/zoom_framing_check.py): for
     every carrier in scope, the camera's end target and
@@ -870,7 +902,28 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
     backing carries no face; a missing asset, an
     unusable recorded camera, or a detector that cannot
     run is likewise INCOMPLETE.
+
+    Round-3 additions: adjudication rows are filtered to
+    LIVE rows at entry (P6 — an expired row is void for
+    every kind; a no_face attestation must additionally
+    carry its receipt shape: decider, note, expiry);
+    region-ness is decided by role + tolerance, never by
+    a pixel-exact bbox (P1 — an element carrying the
+    shot's camera record IS the backing carrier); a
+    DocPage whose pool/face-stage record carries a
+    portrait the doc enumeration does not find is
+    INCOMPLETE, not OUT_OF_SCOPE (P6, the Z3 equivalent
+    for the doc branch — `recorded_faces` maps asset
+    file -> {"pool_face": bool, "stage_faces": int} as
+    the face stage recorded them); and the aggregated
+    PASS must satisfy zf.layer_pass_is_sound — PASS with
+    zero engaged carriers over unproven scope skips is
+    impossible here and at the record writer.
     """
+    adjudication_rows = [
+        r for r in (adjudication_rows or [])
+        if fo.adjudication_row_live(r)]
+    recorded_faces = recorded_faces or {}
     width = env.get("width") or 1920
     height = env.get("height") or 1080
     man_by_shot = {s["shot_id"]: s
@@ -927,6 +980,17 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         out = zf.assess_shot(iw, ih, faces, focal, camera,
                              width, height, duration_s,
                              chain=chain)
+        # Round-3 P13: a PASS whose judged faces are ALL
+        # manual_face rows rests on hand-written boxes
+        # alone — a manual row may add scrutiny, never be
+        # the sole basis of a pass. Detector corroboration
+        # (at least one judged detector face) or a second
+        # recorded source is required; without one the
+        # carrier is INCOMPLETE.
+        if out["state"] == "PASS" and not judged \
+                and manual_by_shot.get(sid):
+            out["state"] = "SOLE_MANUAL"
+        out["detector_judged"] = bool(judged)
         for a_ in out["assessments"]:
             f_ = a_["face"]
             rec["faces"].append({
@@ -966,8 +1030,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         shot_asset = (shot.get("asset") or {}).get("file")
         duration_s = shot.get("duration_s") or 0
         no_face_attested = any(
-            r.get("kind") == "no_face"
-            and r.get("shot_id") == sid
+            fo.no_face_attestation_stands(r, sid)
             for r in adjudication_rows)
         for el in mshot.get("elements", []):
             kind = el.get("kind")
@@ -981,7 +1044,8 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 # silence here is normal, not a Z3 case).
                 rec = {"shot_id": sid, "state": None,
                        "asset": shot_asset, "faces": [],
-                       "scope_reason": None}
+                       "scope_reason": None,
+                       "scope_proven": False}
                 path = Path(assets_dir) / shot_asset \
                     if shot_asset else None
                 if path is None or not path.is_file():
@@ -1016,12 +1080,46 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                     continue
                 if out["state"] in ("PASS", "FAIL"):
                     rec["state"] = out["state"]
+                elif out["state"] == "SOLE_MANUAL":
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = \
+                        "the only judged faces are " \
+                        "manual_face rows — a hand-written " \
+                        "box may never be the sole basis " \
+                        "of a pass (round-3 P13)"
                 elif out["state"] == "NO_FACE":
-                    rec["state"] = "OUT_OF_SCOPE"
-                    rec["scope_reason"] = "document page " \
-                        "carries no recorded portrait"
+                    # Round-3 P6 (the Z3 equivalent for
+                    # the doc branch): a portrait RECORDED
+                    # for this asset — in the pool's own
+                    # face record or the face stage's
+                    # pre-layout enumeration — that the
+                    # doc enumeration does not find is a
+                    # contradiction between two records,
+                    # not an absence: INCOMPLETE, never a
+                    # silent OUT_OF_SCOPE.
+                    _recorded = recorded_faces.get(
+                        shot_asset) or {}
+                    if _recorded.get("pool_face") \
+                            or (_recorded.get(
+                                "stage_faces") or 0) > 0:
+                        rec["state"] = "INCOMPLETE"
+                        rec["scope_reason"] = \
+                            "a portrait is recorded for " \
+                            "this document asset (pool " \
+                            "face record / face-stage " \
+                            "enumeration) but the doc " \
+                            "enumeration finds none — " \
+                            "the records contradict, the " \
+                            "page cannot be certified " \
+                            "(round-3 P6)"
+                    else:
+                        rec["state"] = "OUT_OF_SCOPE"
+                        rec["scope_proven"] = True
+                        rec["scope_reason"] = "document page " \
+                            "carries no recorded portrait"
                 else:
                     rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_proven"] = True
                     rec["scope_reason"] = "no engaged " \
                         "portrait on the document page"
                 if rec["state"] in ("PASS", "FAIL"):
@@ -1032,14 +1130,24 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 continue
             rec = {"shot_id": sid, "state": None,
                    "asset": shot_asset, "faces": [],
-                   "scope_reason": None}
-            # Gate repair Z1: a bbox marks a REGION carrier
-            # only when it is smaller than the frame —
-            # layout gives every full-bleed element a
-            # full-frame bbox, and the old presence test
-            # swallowed all of E14's carriers unjudged.
-            if el.get("bbox") and zf.is_region_carrier(
-                    el.get("bbox"), width, height):
+                   "scope_reason": None,
+                   "scope_proven": False}
+            # Gate repair Z1 + round-3 P1: a bbox marks a
+            # REGION carrier only when it is smaller than
+            # the frame beyond tolerance AND the element
+            # carries no camera record. Layout gives every
+            # full-bleed element a full-frame bbox (the old
+            # presence test swallowed all of E14's carriers
+            # unjudged), and layout emits a camera record
+            # ONLY on the shot's backing photo/map element
+            # — so an element carrying one IS the carrier,
+            # whatever its bbox claims; the pixel-exact Z1
+            # comparison alone exited through a 1px bbox
+            # rewrite (1919x1080 read as "region" on all 70
+            # carriers, engaged = 0, layer PASS).
+            if el.get("bbox") and not el.get("camera") \
+                    and zf.is_region_carrier(
+                        el.get("bbox"), width, height):
                 rec["state"] = "OUT_OF_SCOPE"
                 rec["scope_reason"] = "region carrier (bbox) — " \
                     "judged by the face layer's region derivation"
@@ -1056,6 +1164,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 # measure cannot be certified.
                 if not zf.camera_moves(camera):
                     rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_proven"] = True
                     rec["scope_reason"] = "static camera"
                     layer["shots"].append(rec)
                     continue
@@ -1089,6 +1198,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                     > height + 1e-9)
                 if not in_scope and not static_candidate:
                     rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_proven"] = True
                     rec["scope_reason"] = scope_reason
                     layer["shots"].append(rec)
                     continue
@@ -1116,14 +1226,28 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                     f"unusable: {exc}"
                 layer["shots"].append(rec)
                 continue
-            if static_candidate:
-                if out["state"] in ("PASS", "FAIL"):
-                    rec["state"] = out["state"]
-                else:
-                    rec["state"] = "OUT_OF_SCOPE"
-                    rec["scope_reason"] = "static camera — " \
-                        "the chain crops but no recorded " \
-                        "face engages"
+            # Round-3 P9: a static camera whose chain
+            # crops is IN scope — the crop is a framing
+            # decision — so once the assessment has run
+            # (moving carrier, or static_candidate) ONE
+            # state mapping serves both: only a static
+            # camera showing the whole asset (never
+            # assessed, carrier_scope's proven-inert
+            # reason) stays out of scope. Before this
+            # round the static branch's fallthrough sent
+            # a cropping static framing OUT_OF_SCOPE
+            # whenever no face engaged — including when
+            # its only face was depiction-excluded (the
+            # sixth report's E14_21-shaped escape).
+            if out["state"] in ("PASS", "FAIL"):
+                rec["state"] = out["state"]
+            elif out["state"] == "SOLE_MANUAL":
+                rec["state"] = "INCOMPLETE"
+                rec["scope_reason"] = \
+                    "the only judged faces are " \
+                    "manual_face rows — a hand-written " \
+                    "box may never be the sole basis " \
+                    "of a pass (round-3 P13)"
             elif out["state"] == "NO_DOMINANT_FACE":
                 # Gate repair Z3: faces are recorded on the
                 # backing but none engaged — a face on
@@ -1140,6 +1264,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 # standing attestation of absence.
                 if no_face_attested:
                     rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_proven"] = True
                     rec["scope_reason"] = "no face on the " \
                         "backing — attested by a no_face " \
                         "adjudication row"
@@ -1160,6 +1285,15 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         layer["status"] = "FAIL"
     elif "INCOMPLETE" in states:
         layer["status"] = "INCOMPLETE"
+    if layer["status"] == "PASS":
+        # Round-3 P1: PASS by emptiness is impossible —
+        # a PASS with no engaged carrier stands only on
+        # proven scope verdicts (zf.layer_pass_is_sound;
+        # the record writer re-checks the same invariant).
+        _sound, _why = zf.layer_pass_is_sound(layer)
+        if not _sound:
+            layer["status"] = "INCOMPLETE"
+            layer["reason"] = _why
     return layer
 
 
@@ -1975,9 +2109,23 @@ def main() -> int:
     # (tools/zoom_framing_check.py). FAIL and INCOMPLETE
     # carry the face layer's vocabulary: no record is
     # written, the full render must not start.
+    # Round-3 P6: the face stage's records are the zoom
+    # layer's cross-check for the DocPage branch — a
+    # portrait recorded there (the pool's face record or
+    # the stage's own enumeration) that the doc
+    # enumeration cannot find is a contradiction, not an
+    # absence.
+    _recorded_faces = {}
+    if face_stage is not None:
+        for _f, _r in _fs_records.items():
+            _recorded_faces[_f] = {
+                "pool_face":
+                    _r.get("pool_face_record") == "face",
+                "stage_faces": len(_r.get("faces") or [])}
     zoom_check = run_zoom_layer(shotlist, manifest_doc,
                                 Path(a.assets_dir), face_rows,
-                                env, a.fps)
+                                env, a.fps,
+                                recorded_faces=_recorded_faces)
     if zoom_check["status"] == "FAIL":
         print("PREFLIGHT FAIL at zoom-framing:")
         for v in zoom_check["violations"]:
@@ -1990,11 +2138,27 @@ def main() -> int:
         return 1
     if zoom_check["status"] == "INCOMPLETE":
         print("PREFLIGHT INCOMPLETE at zoom-framing:")
+        if zoom_check.get("reason"):
+            print(f"  - {zoom_check['reason']}")
         for s in zoom_check["shots"]:
             if s["state"] == "INCOMPLETE":
                 print(f"  - {s['shot_id']}: "
                       f"{s['scope_reason']} — the zoom state "
                       f"cannot be certified, never a pass")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    # Round-3 P1, writer level: the record this function
+    # is about to write stamps layers.zoom_framing from
+    # this verdict — re-derive its soundness HERE, at the
+    # writer, so a layer that somehow returns an unsound
+    # PASS (carriers present, none engaged, scope skips
+    # unproven) can never be stamped into a record.
+    _sound, _why = zf.layer_pass_is_sound(zoom_check)
+    if not _sound:
+        print("PREFLIGHT INCOMPLETE at zoom-framing "
+              "(writer check):")
+        print(f"  - {_why}")
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE
@@ -2184,6 +2348,21 @@ def main() -> int:
         "stills": stills_provenance(Path(a.stills_dir)),
         "receipt": receipt,
     }
+    # Round-3 (amendment 2): for post-era packets (engaged
+    # episode >= 15) the record also binds the claim
+    # ledger and the banned-claims file the validator
+    # actually consumed, so the Gate-4 chain carries their
+    # hashes and a post-binding edit is visible at seal
+    # time. Era-keyed on the engaged episode: pre-era
+    # records (E14's included) keep their exact shape.
+    _engaged_ep = _engaged_episode(shotlist)
+    if _engaged_ep is not None and _engaged_ep >= 15:
+        record["claims_sha256"] = (
+            sha256_bytes(Path(_claims_p).read_bytes())
+            if Path(_claims_p).is_file() else None)
+        record["banned_sha256"] = (
+            sha256_bytes(Path(_banned_p).read_bytes())
+            if Path(_banned_p).is_file() else None)
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     # K2a (W-01): the record is hash-bound (record_sha256 over

@@ -37,7 +37,23 @@ export function formatCountValue(value, decimals) {
 }
 
 export function formatDeclaredCount(prefix, value, suffix, numericText) {
-  return `${prefix}${formatCountValue(value, countDecimals(numericText))}${suffix}`;
+  // Sign coherence (round-3 P12): a negative value carries
+  // its sign ONCE, ahead of the prefix's currency mark —
+  // the old construction (prefix + signed value) printed
+  // "-$-50" for a "-$50" card and made every anchored
+  // count with a negative final value undeclarable (the
+  // layout's last-anchor check could never reproduce the
+  // declared text). The sign of a negative value is
+  // carried by the string's head, per the binding rule
+  // below (prefix OR core, never both); a non-negative
+  // value renders exactly as before, so every existing
+  // count's strings are unchanged.
+  const decimals = countDecimals(numericText);
+  if (!(value < 0)) {
+    return `${prefix}${formatCountValue(value, decimals)}${suffix}`;
+  }
+  const barePrefix = prefix.replace(/-/g, '');
+  return `-${barePrefix}${formatCountValue(Math.abs(value), decimals)}${suffix}`;
 }
 
 // Split a declared display string into prefix / numeric core /

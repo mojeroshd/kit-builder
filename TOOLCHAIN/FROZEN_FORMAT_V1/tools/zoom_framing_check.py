@@ -91,18 +91,35 @@ every instant the whole asset height is visible, so the
 focal y cannot select a vertical window at all (the
 banknote-portrait class at cover, tx-only moves). A
 carrier is a REGION carrier only when its manifest bbox
-is smaller than the frame (is_region_carrier) — layout
-gives every full-bleed element a full-frame bbox, and
-before the repair that branch swallowed all 70 of E14's
-photo/map carriers (0 judged, layer PASS). Region
+is smaller than the frame beyond a tolerance AND the
+element carries no camera record (is_region_carrier +
+the adapter's role test) — layout gives every full-bleed
+element a full-frame bbox, and before the repair that
+branch swallowed all 70 of E14's photo/map carriers
+(0 judged, layer PASS); the pixel-exact repair then
+exited through a 1px bbox rewrite (round-3 P1: all
+bboxes at 1919x1080, engaged = 0, PASS). Region
 carriers are judged by the face layer's region derivation
-and are recorded OUT_OF_SCOPE here. Two scope extensions
+and are recorded OUT_OF_SCOPE here. A layer PASS with
+no engaged carrier stands only when every carrier
+record carries a proven scope verdict
+(layer_pass_is_sound) — PASS by emptiness is impossible
+at the adapter and at the record writer alike. Two scope extensions
 from the fifth red-team report (supplement 2, 2026-12-04):
 a STATIC camera whose single framing still crops the
-asset height is judged on that framing when a face
-engages (S3 — scaleFrom == scaleTo == 1.4 on E14_01's
+asset height is IN scope — the crop is a framing
+decision (S3 — scaleFrom == scaleTo == 1.4 on E14_01's
 asset framed the neck at a 1.29 fill and passed as
-"out of scope"); and a DocPage carrier is judged
+"out of scope"; round-3 P9 — the S3 fallthrough still
+released a cropping static framing OUT_OF_SCOPE when
+no face engaged, including when its only face was
+depiction-excluded: the sixth report's E14_21-shaped
+escape. A static carrier that crops now takes the
+same state mapping as a moving one — judged faces
+decide, unengaged faces are INCOMPLETE, silence needs
+a standing no_face attestation; only a static camera
+showing the whole asset stays out of scope); and a
+DocPage carrier is judged
 through its own doc chain when a portrait printed on
 the page engages (S6) — a portrait that never engages
 leaves the page out of scope, and detector faces an
@@ -328,15 +345,37 @@ def vertical_overflow(iw, ih, width, height):
     return ih * cs - height
 
 
+#: A bbox within this fraction of the frame in BOTH
+#: dimensions IS the frame (round-3 P1). Layout emits the
+#: exact frame; renderer rounding can shave a pixel — a
+#: deliberate region inset leaves a visible margin, never
+#: a hairline. 1919x1080 at 1920x1080 is 99.95% of the
+#: frame: a backing, not a region.
+FULL_FRAME_TOL_FRAC = 0.025
+
+
 def is_region_carrier(bbox, width, height):
     """A manifest element is a REGION carrier iff its
-    bbox is smaller than the frame in either dimension
-    (gate repair Z1). layout gives EVERY element a bbox —
-    a full-bleed photo's bbox IS the frame ({0, 0, 1920,
-    1080}) — so the mere presence of a bbox says nothing;
-    before the repair the adapter's bbox branch marked
-    all 70 of E14's full-bleed photo/map carriers
-    OUT_OF_SCOPE and the gate judged nothing."""
+    bbox is smaller than the frame — beyond tolerance —
+    in either dimension (gate repair Z1; round-3 P1).
+    layout gives EVERY element a bbox — a full-bleed
+    photo's bbox IS the frame ({0, 0, 1920, 1080}) — so
+    the mere presence of a bbox says nothing; before the
+    Z1 repair the adapter's bbox branch marked all 70 of
+    E14's full-bleed photo/map carriers OUT_OF_SCOPE and
+    the gate judged nothing. The Z1 test then compared
+    pixel-exactly, and the fifth re-attack exited through
+    the 1px gap: every bbox rewritten to {0, 0, 1919,
+    1080} read as "region", all 70 carriers skipped,
+    engaged = 0, layer PASS. Region-ness is therefore
+    not a pixel comparison: a bbox within
+    FULL_FRAME_TOL_FRAC of the frame is full-frame, and
+    the adapter additionally decides by ROLE — layout
+    emits a photo/map element carrying the shot's camera
+    record ONLY as the shot's backing (every emission
+    site in layout.mjs pairs kind photo/map with the
+    full-frame bbox and the camera), so a camera-carrying
+    element is a carrier whatever its bbox claims."""
     if not isinstance(bbox, dict):
         return False
     try:
@@ -344,7 +383,48 @@ def is_region_carrier(bbox, width, height):
         h = float(bbox.get("h"))
     except (TypeError, ValueError):
         return False
-    return w < width - _EPS or h < height - _EPS
+    return w < width * (1.0 - FULL_FRAME_TOL_FRAC) \
+        or h < height * (1.0 - FULL_FRAME_TOL_FRAC)
+
+
+def layer_pass_is_sound(layer):
+    """Whether a zoom layer's PASS verdict is sound
+    (round-3 P1): PASS with zero engaged carriers while
+    carriers exist is impossible unless every carrier
+    record carries a PROVEN out-of-scope verdict — a
+    chain proof (the cover chain never crops), an
+    enumeration proof (faces were enumerated; none
+    engaged / no portrait on the page), or a standing
+    attestation (a live no_face adjudication row). A
+    record skipped by classification alone (the region
+    label) is unproven by construction: scope_proven is
+    False unless the adapter set it from one of those
+    proofs, so any future skip label defaults to
+    unsound. Returns (sound, reason). The adapter's
+    aggregation and the preflight record writer both
+    consult this — the invariant holds at the writer
+    level too, not only inside the layer."""
+    records = layer.get("shots") or []
+    if layer.get("status") != "PASS":
+        return True, None
+    if any(r.get("state") in ("FAIL", "INCOMPLETE")
+           for r in records):
+        return False, ("the layer claims PASS over a "
+                       "FAIL/INCOMPLETE carrier record")
+    if (layer.get("shots_engaged") or 0) >= 1:
+        return True, None
+    if not records:
+        return True, None
+    unproven = [r for r in records
+                if r.get("state") == "OUT_OF_SCOPE"
+                and not r.get("scope_proven")]
+    if unproven:
+        return False, (
+            f"{len(unproven)} carrier(s) stand "
+            f"OUT_OF_SCOPE without a proven scope verdict "
+            f"and no carrier was engaged — PASS by "
+            f"emptiness is not a verdict (round-3 P1)")
+    return True, None
 
 
 def carrier_scope(iw, ih, camera, width, height):

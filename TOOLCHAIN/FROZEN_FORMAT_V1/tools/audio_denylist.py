@@ -27,6 +27,14 @@ so a rename does not evade it; a re-encode would — that
 residual is recorded honestly: the hash ban covers the
 recorded forms, and the channel-taste checklist's human
 ear remains the backstop for a re-rendered sting.
+
+ROUND-3 P7: selection is by role and content, not by
+extension — the batch-2 scan gated on the suffix, so the
+banned bytes renamed .wma/.caf/.mp4 were never hashed
+and the layer recorded NO_AUDIO over them. An explicitly
+passed file is hashed by designation; a walked file is
+hashed on a media suffix or an audio magic-byte sniff
+(collect_audio_files).
 """
 
 import hashlib
@@ -49,6 +57,41 @@ BANNED_AUDIO_SHA256 = {
 AUDIO_EXTS = {".wav", ".mp3", ".flac", ".ogg", ".m4a",
               ".aac", ".aif", ".aiff", ".opus"}
 
+#: Directory-walk media suffixes (round-3 P7): the walk
+#: also hashes files whose suffix names a media container
+#: or a less-common audio format — a banned file renamed
+#: .wma/.caf/.mp4 used to fall outside AUDIO_EXTS and the
+#: scan recorded NO_AUDIO over the banned bytes.
+MEDIA_EXTS = AUDIO_EXTS | {".mp4", ".m4v", ".mov",
+                           ".wma", ".caf", ".aifc",
+                           ".snd", ".au"}
+
+
+def _sniffs_audio(path):
+    """Magic-byte audio/container sniff for the directory
+    walk: RIFF/WAVE, FLAC, Ogg, ID3, MP3 frame sync,
+    FORM/AIFF, CAF, and ISO-BMFF (ftyp) containers. A file
+    whose bytes are an audio form is hashed whatever its
+    name says."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(16)
+    except OSError:
+        return False
+    if head.startswith(b"RIFF") and head[8:12] == b"WAVE":
+        return True
+    if head.startswith((b"fLaC", b"OggS", b"ID3", b"caff")):
+        return True
+    if len(head) >= 2 and head[0] == 0xFF \
+            and (head[1] & 0xE0) == 0xE0:
+        return True
+    if head.startswith(b"FORM") \
+            and head[8:12] in (b"AIFF", b"AIFC"):
+        return True
+    if head[4:8] == b"ftyp":
+        return True
+    return False
+
 
 def _sha256_file(path):
     h = hashlib.sha256()
@@ -59,19 +102,29 @@ def _sha256_file(path):
 
 
 def collect_audio_files(paths):
-    """Every audio file under the given files/dirs
-    (directories are walked recursively), sorted by path
-    for a deterministic record."""
+    """Every audio file under the given files/dirs,
+    sorted by path for a deterministic record.
+
+    ROUND-3 P7 — selection is by ROLE and CONTENT, not
+    by suffix alone: a file passed EXPLICITLY (an
+    --audio-file path: the audio role by designation) is
+    always hashed, whatever its suffix; a directory walk
+    hashes a file when its suffix names a media format
+    (MEDIA_EXTS) or its magic bytes sniff as audio. The
+    pre-fix gate keyed everything on AUDIO_EXTS, so the
+    banned bytes renamed .wma/.caf/.mp4 were never hashed
+    and the layer recorded NO_AUDIO — a pass shape — over
+    them."""
     out = []
     for raw in paths or []:
         p = Path(raw)
         if p.is_file():
-            if p.suffix.lower() in AUDIO_EXTS:
-                out.append(p)
+            out.append(p)
         elif p.is_dir():
             for f in sorted(p.rglob("*")):
                 if f.is_file() \
-                        and f.suffix.lower() in AUDIO_EXTS:
+                        and (f.suffix.lower() in MEDIA_EXTS
+                             or _sniffs_audio(f)):
                     out.append(f)
     return sorted(set(out))
 

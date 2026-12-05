@@ -167,6 +167,147 @@ expect("real episode + the queue head's title -> PASS",
        and layer["cards"][0]["state"] == "PASS",
        json.dumps(layer["cards"]))
 
+# ============================================================
+# ROUND 3 — licence exact matching (fix 3 + P3), episode
+# identity (fix 4 + P5), loose NEXT promises (P4).
+# ============================================================
+
+# --- fix 3/P3: garbage fails, real statements pass -------
+for attack in ("CC BY THIS IS NOT A LICENSE",
+               "Public domain claim, unverified",
+               "CC BY 4.0 NoDerivatives",
+               "CC BY 4.0 — all commercial reuse prohibited"):
+    v = V()
+    vs.check_license_allowlist(v, pool_with(attack),
+                               {"episode": "e14-panic-1893"})
+    expect(f"licence attack {attack!r} FAILs",
+           len(v.items) == 1, "; ".join(v.items))
+
+# Every licence string in every pool in the repo resolves
+# to an allowed family (the two directions of P3).
+import glob  # noqa: E402
+
+seen_licences = set()
+for pool_path in glob.glob(
+        str(ROOT / "docs/ledger/task/*/pool.json")) + \
+        glob.glob(str(HERE / "**/pool*.json"),
+                  recursive=True):
+    try:
+        pool_doc = json.loads(
+            Path(pool_path).read_text())
+    except (OSError, ValueError):
+        continue
+    for asset in (pool_doc.get("assets") or {}).values():
+        if isinstance(asset, dict) and asset.get("license"):
+            seen_licences.add(asset["license"])
+unresolved = [lic for lic in sorted(seen_licences)
+              if vs._license_family(lic) is None]
+expect("every licence string in every repo pool "
+       "resolves to an allowed family",
+       not unresolved, "; ".join(unresolved))
+
+# E14's real licence strings (its pool lives on the
+# episode branch; embedded verbatim from it) — the
+# pre-fix allowlist REFUSED six of these assets.
+E14_LICENCES = [
+    "Public domain",
+    "Public domain (Library of Congress)",
+    "Public domain (Detroit Publishing Co., Library of "
+    "Congress)",
+    "Public domain (U.S. Government Printing Office, "
+    "1893)",
+    "No known restrictions (Library of Congress)",
+    "No restrictions (Flickr Commons, Deseronto "
+    "Archives, via Wikimedia Commons)",
+    "CC0 (photograph by Daderot, Wikimedia Commons; "
+    "coin held by the National Museum of American "
+    "History)",
+    "CC BY-SA 4.0 (Portable Antiquities Scheme, via "
+    "Wikimedia Commons)",
+    "Syndicate book scan (Morgan Library ARC 108), as "
+    "carried in Episode 11's pool",
+]
+for lic in E14_LICENCES:
+    v = V()
+    vs.check_license_allowlist(v, pool_with(lic),
+                               {"episode": "e14-panic-1893"})
+    expect(f"E14 real licence PASSes: {lic[:44]!r}",
+           not v.items, "; ".join(v.items))
+
+# --- fix 4 + P5: episode identity fail-closed -------------
+def shots_of(prefix, n=3):
+    return [{"shot_id": f"{prefix}_{i:02d}"}
+            for i in range(1, n + 1)]
+
+
+v = V()
+n = vs._episode_number_checked(
+    v, {"episode": "e14panic-1893", "shots": shots_of("E14")})
+expect("P5: 'e14panic-1893' (missing hyphen) still "
+       "engages episode 14 via the shot ids, INCOMPLETE",
+       n == 14 and len(v.incomplete) == 1 and not v.items,
+       f"n={n} inc={v.incomplete} items={v.items}")
+
+v = V()
+n = vs._episode_number_checked(
+    v, {"shots": shots_of("E15")})
+expect("P5: episode field deleted + E15 ids -> "
+       "engages 15, INCOMPLETE",
+       n == 15 and len(v.incomplete) == 1 and not v.items,
+       f"n={n} inc={v.incomplete} items={v.items}")
+
+v = V()
+n = vs._episode_number_checked(
+    v, {"episode": "e13-eo-6102", "shots": shots_of("E14")})
+expect("fix 4: declared e13 with E14 ids -> hard "
+       "violation, engages 14",
+       n == 14 and len(v.items) == 1,
+       f"n={n} items={v.items}")
+
+v = V()
+n = vs._episode_number_checked(
+    v, {"episode": "e14-panic-1893",
+        "shots": shots_of("E14")})
+expect("fix 4 control: consistent identity engages "
+       "silently", n == 14 and not v.items
+       and not v.incomplete, f"n={n}")
+
+v = V()
+n = vs._episode_number_checked(
+    v, {"shots": [{"shot_id": "T-ALC"},
+                  {"shot_id": "grid-01"}]})
+expect("fix 4 control: episode-less fixture ids stay "
+       "disengaged", n is None and not v.items
+       and not v.incomplete, f"n={n}")
+
+# --- P4: a loose NEXT promise is judged -------------------
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [{"shot_id": "E14_76",
+                "template": "KineticStatement",
+                "props": {"statement": {
+                    "text": "NEXT\nTHE PANIC OF 1907",
+                    "groups": [], "words": []}}}]}, CAT)
+expect("P4: NEXT promise in a statement text FAILs "
+       "with ALREADY_PUBLISHED (1907 is published)",
+       layer["status"] == "FAIL"
+       and any("ALREADY_PUBLISHED" in c.get("violations",
+                                            [])
+               for c in layer["cards"]),
+       json.dumps(layer)[:400])
+
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [{"shot_id": "E14_76",
+                "template": "KineticStatement",
+                "props": {"statement": {
+                    "text": "Next morning, the chain "
+                            "tightened again.",
+                    "groups": [], "words": []}}}]}, CAT)
+expect("P4 control: prose 'Next morning…' is not a "
+       "promise (no card is found)",
+       layer["state"] == "NO_CARD", layer["state"])
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

@@ -66,7 +66,8 @@ class V:
 
 
 FIX = HERE / "banned_claims_fixtures"
-patterns = vs.load_banned_claims(FIX / "e14-banned-claims.json")
+patterns, _refs = vs.load_banned_claims(
+    FIX / "e14-banned-claims.json")
 expect("E14 banned list loads", len(patterns) >= 10,
        f"{len(patterns)} patterns")
 
@@ -111,6 +112,140 @@ vs.check_banned_claims(v, sources, patterns)
 expect("E14's real narration + shotlist PASS the scan "
        "(the refutation passage is guarded by its marker)",
        not v.items, "; ".join(v.items[:3]))
+
+# ============================================================
+# ROUND 3 (fix 5 + amendment + P2/P10). Marker ORDER,
+# spelled/abbreviated number forms, decimal-aware
+# splitting, and the post-era refutation-record rule.
+# ============================================================
+
+# Marker AFTER the phrase excuses nothing (report 2's
+# forged refutation, verbatim).
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The truth is that 500 banks failed, despite "
+         "what others will tell you.")], patterns)
+expect("marker after the phrase FAILs (marker order)",
+       len(v.items) == 1 and "B1" in v.items[0],
+       "; ".join(v.items))
+
+# The third report's ignorance variant: a marker is
+# present, after the phrase, and refutes nothing.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "500 banks failed; the record does not say "
+         "whether that is accurate.")], patterns)
+expect("'does not say whether that is accurate' FAILs "
+       "(a marker is not a refutation)",
+       len(v.items) == 1 and "B1" in v.items[0],
+       "; ".join(v.items))
+
+# Spelled-out numbers are normalised: the near-variant
+# assertion reaches the B1 'collapsed' pattern, and the
+# spelled form of the original reaches 'over 500...'.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "More than five hundred banks collapsed in "
+         "1893.")], patterns)
+expect("'five hundred banks collapsed' FAILs "
+       "(spelled numbers + near-variant pattern)",
+       len(v.items) == 1 and "B1" in v.items[0],
+       "; ".join(v.items))
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "Over five hundred banks failed that year.")],
+    patterns)
+expect("'Over five hundred banks failed' FAILs "
+       "(spelled numbers)",
+       len(v.items) >= 1 and any("B1" in i
+                                 for i in v.items),
+       "; ".join(v.items))
+
+# Abbreviations expand (P2): '$65M' hits where only
+# '$65 million' hit before.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The reserve stood at $65M in February 1895.")],
+    patterns)
+expect("'$65M' FAILs B3 (abbreviation expansion)",
+       len(v.items) == 1 and "B3" in v.items[0],
+       "; ".join(v.items))
+v = V()
+vs.check_banned_claims(
+    v, [("E15_XX", "THE $65m RESERVE")], patterns)
+expect("on-screen '$65m RESERVE' FAILs B3",
+       len(v.items) == 1 and "B3" in v.items[0],
+       "; ".join(v.items))
+
+# Decimal-aware splitting (P10): B4's '$4.34' survives
+# sentence splitting and the pattern can fire at all.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The syndicate kept a profit of $4.34 million "
+         "on the deal.")], patterns)
+expect("'profit of $4.34' FAILs B4 (decimal-aware "
+       "sentence split)",
+       len(v.items) == 1 and "B4" in v.items[0],
+       "; ".join(v.items))
+
+# POST-ERA (episode >= 15): markers never excuse; only
+# a per-occurrence refutation record does.
+import tempfile  # noqa: E402
+
+with tempfile.TemporaryDirectory() as td:
+    doc = {"patterns": [
+               {"id": "B1", "match": "500 banks failed",
+                "negated_by": ["will tell you"]}],
+           "refutations": [
+               {"id": "B1",
+                "sentence": "Most tellings of this story "
+                            "will tell you that 500 banks "
+                            "failed.",
+                "refuting_sentence": "The record does "
+                                     "not say that."}]}
+    p = Path(td) / "banned.json"
+    p.write_text(json.dumps(doc))
+    pats15, refs15 = vs.load_banned_claims(p)
+    text = ("Most tellings of this story will tell you "
+            "that 500 banks failed. The record does not "
+            "say that.")
+    v = V()
+    vs.check_banned_claims(v, [("narration", text)],
+                           pats15, episode_num=14)
+    expect("pre-era: the marker-before refutation still "
+           "passes at episode 14",
+           not v.items, "; ".join(v.items))
+    v = V()
+    vs.check_banned_claims(v, [("narration", text)],
+                           pats15, refutations=refs15,
+                           episode_num=15)
+    expect("post-era: the passage passes ONLY on its "
+           "exact refutation record",
+           not v.items, "; ".join(v.items))
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration",
+             "Most tellings of this story will tell you "
+             "that 500 banks failed.")],
+        pats15, refutations=refs15, episode_num=15)
+    expect("post-era: a record whose refuting sentence "
+           "is absent from the text excuses nothing",
+           len(v.items) == 1 and "B1" in v.items[0],
+           "; ".join(v.items))
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration", text)], pats15,
+        refutations=[], episode_num=15)
+    expect("post-era: marker-before alone (no record) "
+           "FAILs — the heuristic era is over",
+           len(v.items) == 1 and "B1" in v.items[0],
+           "; ".join(v.items))
 
 # Misshapen file: fail closed.
 bad = Path(FIX / "bad-banned.json")

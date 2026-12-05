@@ -63,6 +63,12 @@ CHART_TEMPLATES = {
     "ShareDonut", "TimeBreakdown", "UnitGrid", "BarChart",
     "LineChart", "DualLineChart", "TimelineChart", "AnimatedLineChart",
 }
+# The NumberCard family (round-3 P11): the stills-pack
+# probe dispatches on the family, as the validator does
+# (validate_shotlist.NUMBERCARD_TEMPLATES) — the literal
+# name let every NumberCard2 card skip the probe question
+# that asks the cold reviewer what amount the card shows.
+NUMBERCARD_TEMPLATES = frozenset({"NumberCard", "NumberCard2"})
 KEY_LABEL_HINTS = ("final", "hold", "end")
 
 
@@ -201,7 +207,7 @@ def build_questions(manifest, shotlist, cues, stills_by_shot):
         mshot = man.get(sid, {})
         texts = texts_of(mshot)
         key = key_still(stills_by_shot[sid]).name
-        if template == "NumberCard":
+        if template in NUMBERCARD_TEMPLATES:
             amount = next((t for i, t in texts.items()
                            if i.endswith(":value")), "")
             line = next((t for i, t in texts.items()

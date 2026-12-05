@@ -24,10 +24,16 @@ THE FIX, in two parts:
          UNCLAIMED_UPLOAD (a video the catalogue does not
          know — the stale-catalogue shape);
        - a published entry with NO video_id ->
-         ENTRIES_WITHOUT_ID: unverifiable, reported, never
-         silently passed (entries published before this
-         batch carry no id; the append below adds one from
-         now on).
+         ENTRIES_WITHOUT_ID: unverifiable — and, since
+         round 3, a verdict failure whenever a read-back
+         was performed (the round-3 backfill gave every
+         E1-E13 entry its verified id, so an id-less entry
+         is now a defect, not a legacy shape);
+       - NO read-back (uploaded_ids=None) -> ok False
+         with read_back False: the comparison did not
+         happen and the verdict says so;
+       - a video_id claimed by TWO published entries ->
+         DUPLICATE_VIDEO_IDS, a failure in its own right.
   2. append_published(catalogue, topic, video_id) — the
      publication step's catalogue update, done as part of
      the recorded publication step rather than by a later
@@ -42,36 +48,94 @@ its verdicts are unit-testable and CI-safe.
 """
 
 import copy
+import json
+from pathlib import Path
+
+
+def load_catalogue_doc(path):
+    """Load a catalogue file and shape-check it for the
+    publication step (round-3 P14): the document must be a
+    JSON object whose 'published' and 'queue' are lists of
+    entry objects. Raises ValueError on an unreadable or
+    misshapen file — the caller fails closed BEFORE any
+    visibility mutation, so a malformed catalogue can
+    never surface as an exception thrown after the video
+    is already public."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"catalogue unreadable: {exc}") \
+            from exc
+    if not isinstance(doc, dict):
+        raise ValueError(
+            "catalogue is not a JSON object — its shape "
+            "cannot be verified")
+    for key in ("published", "queue"):
+        val = doc.get(key)
+        if not isinstance(val, list) or not all(
+                isinstance(e, dict) for e in val):
+            raise ValueError(
+                f"catalogue {key!r} is not a list of entry "
+                f"objects — its shape cannot be verified")
+    return doc
 
 
 def compare_catalogue(catalogue, uploaded_ids):
     """Judge the catalogue's published list against the
     channel's uploaded video ids. Returns a dict:
-    {ok, missing_from_channel, unclaimed_uploads,
-     entries_without_id}. `ok` is True only when every
-    id-carrying published entry is on the channel and every
-    upload is claimed."""
+    {ok, read_back, missing_from_channel, unclaimed_uploads,
+     entries_without_id, duplicate_video_ids}.
+
+    ROUND-3 fix 2 — the honest verdict. The batch-2 form
+    returned ok=True for a catalogue whose entries carried
+    no ids at all (nothing to check read as nothing wrong)
+    and for two entries claiming the SAME upload. Now:
+      - uploaded_ids=None means NO channel read-back was
+        performed: read_back is False and ok is False —
+        'not verified' is a verdict, never a silent pass
+        (an empty/failed read-back lands here too, since
+        the caller cannot distinguish it from none);
+      - with a read-back supplied, an entry without a
+        video_id is UNVERIFIABLE and makes ok False;
+      - a video_id claimed by two published entries is a
+        comparison failure in its own right
+        (duplicate_video_ids)."""
     published = catalogue.get("published") or []
+    read_back = uploaded_ids is not None
     uploads = list(uploaded_ids or [])
     upload_set = set(uploads)
     claimed = set()
     missing = []
     without_id = []
+    seen_ids = {}
+    duplicates = []
     for entry in published:
         vid = entry.get("video_id")
         if not vid:
             without_id.append(entry.get("n"))
             continue
+        if vid in seen_ids:
+            duplicates.append({"n": entry.get("n"),
+                               "topic": entry.get("topic"),
+                               "video_id": vid,
+                               "first_claimed_by":
+                                   seen_ids[vid]})
+        else:
+            seen_ids[vid] = entry.get("n")
         claimed.add(vid)
         if vid not in upload_set:
             missing.append({"n": entry.get("n"),
                             "topic": entry.get("topic"),
                             "video_id": vid})
     unclaimed = [u for u in uploads if u not in claimed]
-    return {"ok": not missing and not unclaimed,
+    ok = read_back and not missing and not unclaimed \
+        and not without_id and not duplicates
+    return {"ok": ok,
+            "read_back": read_back,
             "missing_from_channel": missing,
             "unclaimed_uploads": unclaimed,
-            "entries_without_id": without_id}
+            "entries_without_id": without_id,
+            "duplicate_video_ids": duplicates}
 
 
 def append_published(catalogue, topic, video_id, aliases=()):
