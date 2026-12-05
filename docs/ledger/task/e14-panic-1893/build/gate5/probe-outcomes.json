@@ -1,0 +1,148 @@
+{
+ "tool": "check_render",
+ "episode": "e14",
+ "run_date": "2026-12-05",
+ "overall": "PASS",
+ "exit_code": 0,
+ "artifact_sha256": {
+  "/home/boxes/e14run/out/SegA.mp4": "b8efc209917cc33d2411533e0507e5e85125c40b30e1d9548f58034d9f1f4263"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [],
+ "incomplete": [],
+ "notes": []
+}
+===NEG===
+{
+ "tool": "check_render",
+ "episode": "e14",
+ "run_date": "2026-12-05",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/boxes/e14run/out/SegA.mp4": "b8efc209917cc33d2411533e0507e5e85125c40b30e1d9548f58034d9f1f4263"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "J:E14_04:text_completeness",
+   "line": "text completeness E14_04:value: rendered ink spans 762px of the 1115px the text's ink measures (< 0.88x) \u2014 the line's end is missing from the render (clipped or wrapped out of its box)"
+  }
+ ],
+ "incomplete": [],
+ "notes": []
+}

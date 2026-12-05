@@ -1,0 +1,37 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e14-panic-1893",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 1,
+    "used_requests": 1
+  },
+  "passes": [
+    {
+      "name": "video",
+      "model": "gemini-3.8-flash",
+      "status": "ok",
+      "requests": 1,
+      "findings": [
+        {
+          "type": "duplicate_visual",
+          "severity": "minor",
+          "timestamp": "09:28",
+          "location": "Main video display",
+          "description": "The archival photograph labeled 'An American Main Street · c.1893' is reused identically from its earlier appearance.",
+          "evidence": "Image showing the American National Bank building street scene was previously displayed at 00:38–00:49."
+        },
+        {
+          "type": "duplicate_visual",
+          "severity": "minor",
+          "timestamp": "09:43",
+          "location": "Main video display",
+          "description": "The portrait photograph of J. P. Morgan is reused identically from its earlier appearance in the episode.",
+          "evidence": "Library of Congress portrait of J. P. Morgan was previously shown at 08:34–08:40."
+        }
+      ],
+      "summary": "The episode is well-produced with clean typography, accurate data overlays, and properly framed portraits. Two minor visual duplications were identified where historical photographs of an American street scene and J. P. Morgan were reused later in the runtime."
+    }
+  ],
+  "verdict": "REVIEW"
+}

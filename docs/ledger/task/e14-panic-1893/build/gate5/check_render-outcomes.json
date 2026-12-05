@@ -1,0 +1,82 @@
+{
+ "tool": "check_render",
+ "episode": "e14",
+ "run_date": "2026-12-05",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/boxes/e14run/out/SegA.mp4": "b8efc209917cc33d2411533e0507e5e85125c40b30e1d9548f58034d9f1f4263",
+  "/home/boxes/e14run/out/SegB.mp4": "1489018cabfb3cb47e1dc8e6f85b40104b1e599e9c6d3195c042fb451e227a0b",
+  "/home/boxes/e14run/out/SegC.mp4": "be76675a94bd8670f0a2919c8c7062d90a452c99c3c5cfe03eea711dc3a54d0c"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "G:E14_73:docpage_content_floor",
+   "line": "docpage content floor E14_73: landed page is near-blank (ink fraction 0.009 < 0.02) at frame 5575 \u2014 wrong crop, blank leaf or washed-out scan (format v2.0)"
+  },
+  {
+   "check_id": "K:E14_49:mech_progression",
+   "line": "mech progression proof E14_49 group [ShareDonut2:segment:0+ShareDonut2:segment:1+ShareDonut2:segment:2]: FAIL \u2014 state dump / no progression at intermediate frame 455: diff vs pre=1.6087562221928549 vs post=22.5 (both must exceed 2.0) [K:E14_49:ShareDonut2:segment:0+ShareDonut2:segment:1+ShareDonut2:segment:2]"
+  }
+ ],
+ "incomplete": [],
+ "notes": []
+}
