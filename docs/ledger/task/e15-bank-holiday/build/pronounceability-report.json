@@ -1,0 +1,8 @@
+{
+ "schema": "pronounceability-lint/1",
+ "narration_sha256": "e339fb32f726dcf168fbc99768554b9b53d6732170d5523a4ddfc0775d252cf6",
+ "figures_found": 0,
+ "marking": "declared",
+ "findings": [],
+ "by_rule": {}
+}

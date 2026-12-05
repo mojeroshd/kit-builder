@@ -1,0 +1,62 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=xVLtZ1ARjU4
+Channel: Obsidian Finance
+Title: Why a Bank Sent $5 Million Back to the Fed in 1933
+Published: 2026-11-29
+Views at retrieval: 101
+Duration: PT10M1S
+Retrieved: 2026-12-05 via YouTube Data API v3 (videos.list), verbatim public description
+---
+On February 27, 1933, Ted Joslin and his wife, Rowena, took money out of their Washington bank. It went into receivership the next day. Two weeks later, Americans were lining up at banks again. This time, many of them had brought cash to deposit.
+
+This Great Depression documentary follows the 1933 bank holiday from Joslin’s private diary to Franklin D. Roosevelt’s first fireside chat. A photograph from Cleveland, a church collection in Boston, and the Federal Reserve’s own figures tell the story of how Americans decided which banks to trust.
+
+CHAPTERS
+00:00 The president, his press aide, and a bank run
+01:49 The panic spreads from Detroit
+02:30 Why a good loan can’t fill a teller’s drawer
+03:20 Roosevelt closes the banks
+04:33 The bankers who came with suitcases
+05:19 The Emergency Banking Act
+06:32 The first fireside chat
+07:14 One city name, two reopening dates
+07:40 The line at the receiving window
+08:22 Where the $1.225 billion came from
+08:47 The bank that stayed closed
+
+SOURCES
+
+Theodore Joslin’s diary entry, February 27, 1933. Herbert Hoover Presidential Library.
+https://www.archives.gov/exhibits/eyewitness/assets/html/11.1.1.jpg
+
+National Constitution Center exhibition checklist, page 4. Diary, Cleveland depositors, and the 1932 photograph of Hoover and Joslin.
+https://constitutioncenter.org/media/files/eye_items.pdf
+
+Federal Reserve Bulletin, March 1933. Bank holiday proclamation, Treasury regulations and emergency legislation.
+https://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_031933.pdf
+
+Emergency Banking Act, March 9, 1933. Original statute, 48 Stat. 1.
+https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1.pdf
+
+Roosevelt’s first fireside chat, March 12, 1933. Original radio address, FDR Presidential Library.
+https://www.fdrlibrary.org/documents/356632/390886/First%2BFireside%2BChat%2BSpeech%2BText.pdf/2015e23d-d0dd-49f4-b038-7fdf45cfaf9c
+
+Associated Press, March 13, 1933, published in the Evening Star. Look for the report on “the right window.”
+https://tile.loc.gov/storage-services/service/ndnp/dlc/batch_dlc_1chagall_ver01/data/sn83045462/00280601019/1933031301/0007.pdf
+
+Federal Reserve Bulletin, April 1933, page 209. Currency returned by the public and the banks.
+https://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_041933.pdf
+
+Federal Reserve Bank of Boston. Closed for the Holiday, with the Boston Herald report on church collections.
+https://fraser.stlouisfed.org/files/docs/historical/frbbos/closedfortheholiday_frbboston.pdf
+
+Federal Reserve Bank of Kansas City. Confidence Restored, pp. 154–155. Denver, reopening dates, and the $5 million.
+https://www.kansascityfed.org/documents/6507/confidencerestored.pdf
+
+National Register of Historic Places, Commercial National Bank. See section 8 for the 1937 safe deposit box notice.
+https://npgallery.nps.gov/GetAsset/94fec0b5-b3aa-4c61-a016-d7e331887d18/
+
+FDIC. A Brief History of Deposit Insurance in the United States. Federal coverage began January 1, 1934.
+https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf
+
+This film combines original archival photographs and documents with labeled AI-assisted illustrations. The grocer and his truck are an illustrative example. Narration uses a synthetic voice.

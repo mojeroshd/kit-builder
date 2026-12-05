@@ -1,0 +1,24 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=lY2Z_puLAzA
+Channel: Investigate Money
+Title: He Shut Down Every Bank in America. Here's What Happened
+Published: 2026-08-29
+Views at retrieval: 10554
+Duration: PT16M54S
+Retrieved: 2026-12-05 via YouTube Data API v3 (videos.list), verbatim public description
+---
+00:00 — When the American Banking System Stopped
+00:52 — Henry Ford and the Detroit Banking Crisis
+04:02 — A National Panic Spreads Across America
+05:37 — FDR’s Inauguration and Emergency Actions
+08:46 — Why the Federal Reserve Couldn't Stop the Collapse
+10:35 — Life Without Cash: Barter and Scrip Money
+12:54 — Fireside Chats: Restoring Faith in the Financial System
+
+In March 1933, something almost unimaginable happened: every bank in America was temporarily shut down.
+
+Millions of Americans suddenly couldn't access their savings, cash checks, or even open their safe deposit boxes. As panic spread, people turned to barter, store credit, and even makeshift local currencies.
+
+How did the world's largest economy reach this point? What did Henry Ford have to do with the crisis? And why did the Federal Reserve fail to stop it?
+
+This is the story of the 1933 banking crisis — and the extraordinary eight days that changed American banking forever.

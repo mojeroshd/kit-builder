@@ -1,0 +1,47 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=LzDPsjAnZLU
+Channel: Ripplomics
+Title: America Shut Every Bank for a Week. Then It Took Your Gold.
+Published: 2026-11-18
+Views at retrieval: 9341
+Duration: PT19M18S
+Retrieved: 2026-12-05 via YouTube Data API v3 (videos.list), verbatim public description
+---
+On Monday, March 6, 1933, every bank in America was closed by order of the new president. Four weeks later, owning gold became a crime punishable by up to 10 years in prison. And one $20 gold coin from that year would later sell for $18.9 million.
+
+This is the story of the 1933 bank holiday: the Michigan panic that set it off, the Emergency Banking Act that Congress passed after less than 40 minutes of debate, FDR's first fireside chat, Executive Order 6102, the lawyer who sued his own bank to get his gold back, the "lucky number" gold price, Fort Knox, and the 1933 Double Eagle, the coin that was never supposed to exist.
+
+Chapters
+0:00 Closed
+1:04 Three Years of Runs
+2:15 The Domino in Detroit
+3:27 The Four-Month Wait
+4:38 Fear Itself
+6:13 Forty Minutes
+7:45 The Fireside Chat
+8:52 The Line Went the Other Way
+9:49 Hand Over Your Gold
+11:19 Gold Indictment Number One
+12:20 The Lucky Number
+14:25 The Coin That Shouldn't Exist
+17:01 What 1933 Still Does for You
+
+Sources
+Federal Reserve History: Bank Holiday of 1933: https://www.federalreservehistory.org/essays/bank-holiday-of-1933
+Federal Reserve History: Emergency Banking Act of 1933: https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933
+Silber, Why Did FDR's Bank Holiday Succeed? (NY Fed, 2009): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf
+FDR, Fireside Chat on Banking (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking
+Hoover's letter to FDR, Feb 18, 1933: https://teachingamericanhistory.org/document/letter-to-franklin-d-roosevelt/
+Campbell v. Chase National Bank (1933), with the text of EO 6102: https://law.justia.com/cases/federal/district-courts/FSupp/5/156/2250695
+Time: Gold Indictment No. 1: https://content.time.com/time/subscriber/article/0,33009,882486,00.html
+Norman v. Baltimore & Ohio R. Co. (1935): https://www.law.cornell.edu/supremecourt/text/294/240
+US Mint: Fort Knox history: https://www.usmint.gov/news/inside-the-mint/fort-knox-history
+US Mint: the 1933 Double Eagle sale (2002): https://www.usmint.gov/news/press-releases/20020207-the-united-states-government-to-sell-the-famed-1933-double-eagle-the-most-valuable-gold-coin-in-the-world
+US Mint: 10 Double Eagles recovered (2005): https://www.usmint.gov/news/press-releases/20050811-mint-recovers-10-famed-double-eagles
+Coin World: the 2021 Sotheby's record: https://www.coinworld.com/news/us-coins/1933-double-eagle-tops-18-point-8-million-dollars-for-new-record
+FDIC: 90 years of deposit insurance: https://www.fdic.gov/90years
+Treasury, Fed and FDIC joint statement, March 12, 2023: https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm
+
+Ripplomics: money history, one ripple at a time.
+
+#history #economics #gold

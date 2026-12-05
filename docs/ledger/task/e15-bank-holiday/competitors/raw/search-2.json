@@ -1,0 +1,1137 @@
+{
+ "kind": "youtube#searchListResponse",
+ "etag": "7Mz1hSV33jERR6koOinTbHNAioA",
+ "nextPageToken": "CBkQAA",
+ "regionCode": "US",
+ "pageInfo": {
+  "totalResults": 44,
+  "resultsPerPage": 25
+ },
+ "items": [
+  {
+   "kind": "youtube#searchResult",
+   "etag": "D4F5wFjLbOTW6KLcdGsK_MQfsv4",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "V4Cyck95xw0"
+   },
+   "snippet": {
+    "publishedAt": "2025-11-13T17:48:23Z",
+    "channelId": "UCvaQnPp5HtYeCpSbk_8cGNA",
+    "title": "March 6, 1933: The Day American Bankers Knew the Game Was Over",
+    "description": "March 6, 1933. Inside a cramped, smoke-filled office deep within the U.S. Treasury Building, five of the most powerful financial ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/V4Cyck95xw0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/V4Cyck95xw0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/V4Cyck95xw0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/V4Cyck95xw0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/V4Cyck95xw0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Finance Tales",
+    "liveBroadcastContent": "none",
+    "publishTime": "2025-11-13T17:48:23Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "7X_L-To3lMqVtQ8NleFO5SGQk0c",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "fRczPBHQTbM"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-27T00:30:11Z",
+    "channelId": "UCRX7HE_ZWFzzFKhXMFs6dew",
+    "title": "America Ran Out of Cash in 1933 — So Why Were People Paying With Wooden Money?",
+    "description": "Great Depression money: America ran out of cash in 1933 — so why were people paying with wooden money? Depression scrip ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/fRczPBHQTbM/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/fRczPBHQTbM/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/fRczPBHQTbM/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/fRczPBHQTbM/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/fRczPBHQTbM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Old Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-27T00:30:11Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "Pw-pcjaTx9QlFSw4PMGMJdmAr4k",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "ZY5R8f37Wl0"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-22T06:30:16Z",
+    "channelId": "UCS2jHqyysMsWUk163H6hljw",
+    "title": "9,000 Banks Failed! Only One Hiding Place Was Truly Safe",
+    "description": "During the Great Depression, about 9000 American banks failed. Here's where families hid their money, and the only hiding place ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/ZY5R8f37Wl0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/ZY5R8f37Wl0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/ZY5R8f37Wl0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/ZY5R8f37Wl0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/ZY5R8f37Wl0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Greenback Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-22T06:30:16Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "KjG7VeUlbRLv9LTS_lMqj2f7K4g",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "9kQSCTLkglY"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-25T00:30:37Z",
+    "channelId": "UCRX7HE_ZWFzzFKhXMFs6dew",
+    "title": "America Banned Private Gold — So Who Got to Keep It?",
+    "description": "Gold confiscation 1933: for 41 years, owning gold in America was a crime. On April 5, 1933, Franklin D. Roosevelt signed ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Old Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-25T00:30:37Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "HTQd0XAJzoHFSUvi1x_8R57z73I",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "wrsYSoMJtuE"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-10T01:06:45Z",
+    "channelId": "UCEFw00336VOdbTrBLX4S_rQ",
+    "title": "What Really Happens If a Bank Runs Out of Money? (Explained Like You&#39;re 5)",
+    "description": "What Really Happens If a Bank Runs Out of Money? (Explained Like You're 5) Category: Banking & Liquidity Runs Core Financial ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/wrsYSoMJtuE/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/wrsYSoMJtuE/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/wrsYSoMJtuE/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/wrsYSoMJtuE/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/wrsYSoMJtuE/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Village Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-10T01:06:45Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "6mwugJn2PQKsJOln3D8_J8wpyys",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "wqRmtI6U7a8"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-31T09:44:19Z",
+    "channelId": "UCRkvqgbU9r0l1aUR0fqvxiQ",
+    "title": "What Could One Dollar Actually Buy in 1933",
+    "description": "What Could One Dollar Actually Buy in 1933? In 1933, one dollar could fill a grocery sack with potatoes, bread, eggs, milk, sugar, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "qhd": {
+      "url": "https://i.ytimg.com/vi/wqRmtI6U7a8/qhddefault.jpg",
+      "width": 2560,
+      "height": 1440
+     }
+    },
+    "channelTitle": "Hard Times Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-31T09:44:19Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "1qPvyEx84X5zSG5totU9TEDXvMk",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "ImQ6_GB5wJw"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-03T00:49:39Z",
+    "channelId": "UCQMkQVdWOruoYkXKFzmsi8g",
+    "title": "What Actually Caused the Great Depression? (It Wasn&#39;t the Crash)",
+    "description": "A full year after the 1929 stock market crash, America's money supply was down less than 3%. The real disaster came later, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/ImQ6_GB5wJw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/ImQ6_GB5wJw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/ImQ6_GB5wJw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/ImQ6_GB5wJw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/ImQ6_GB5wJw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Double Entry",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-03T00:49:39Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "vvWtH8VsUuDxXvVJ8F8ZZBqDZFw",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "c8ljWp9EEpc"
+   },
+   "snippet": {
+    "publishedAt": "2026-09-14T15:00:35Z",
+    "channelId": "UCqtbaxfqFjMFbvodcPiKdfw",
+    "title": "25 Great Depression Money Secrets the Banks Spent 90 Years Making You Forget",
+    "description": "Subscribe to Living Alone After 60 to bring back the knowledge this country worked out the hard way and then let slip: ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/c8ljWp9EEpc/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/c8ljWp9EEpc/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/c8ljWp9EEpc/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/c8ljWp9EEpc/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/c8ljWp9EEpc/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Living Alone After 60",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-09-14T15:00:35Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "7xlagfYpDqNnXnWZmTYJT6uoFOY",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "d9uhoMnWJGM"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-05T22:45:36Z",
+    "channelId": "UCBSNYKFUMh-8U1GV8SiJtog",
+    "title": "The Real Reason the Great Depression Went Global",
+    "description": "In the autumn of 1929, the New York stock market lost nearly half its value — and within three years that single collapse had ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/d9uhoMnWJGM/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "Gold Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-05T22:45:36Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "sAAuNmrDfIXFf7Er4JD68RQ8pYs",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "WIOnYLuWI98"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-06T18:00:10Z",
+    "channelId": "UCRkvqgbU9r0l1aUR0fqvxiQ",
+    "title": "Why Did Towns Print Their Own Money During the Great Depression",
+    "description": "Why Did Towns Print Their Own Money During the Great Depression? Tenino, Washington, December 1931. A family's bankbook ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "qhd": {
+      "url": "https://i.ytimg.com/vi/WIOnYLuWI98/qhddefault.jpg",
+      "width": 2560,
+      "height": 1440
+     }
+    },
+    "channelTitle": "Hard Times Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-06T18:00:10Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "EnLht0JRXAVnNEvbsqZ0UnR8wLA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "cJJzXW18438"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-23T14:00:23Z",
+    "channelId": "UCRkvqgbU9r0l1aUR0fqvxiQ",
+    "title": "The ‘Penny Auctions’ of 1932 How Neighbors Saved Each Other’s Farms for a Few Cents",
+    "description": "The 'Penny Auctions' of 1932: How Neighbors Saved Each Other's Farms for a Few Cents Iowa, the winter of 1932.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "qhd": {
+      "url": "https://i.ytimg.com/vi/cJJzXW18438/qhddefault.jpg",
+      "width": 2560,
+      "height": 1440
+     }
+    },
+    "channelTitle": "Hard Times Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-23T14:00:23Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "CA796MxfMp5eL7P06bL-lKoEzx4",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "yUKN7jr9rv8"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-01T13:01:57Z",
+    "channelId": "UCx2cjnfc6ywJ38qbcgR0_pw",
+    "title": "When a Tulip Cost as Much as a House | Boring History for Sleep",
+    "description": "In the winter of 1636, a single rare tulip bulb could cost about as much as a fine house in the Dutch Republic. Settle in for a calm, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/yUKN7jr9rv8/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/yUKN7jr9rv8/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/yUKN7jr9rv8/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/yUKN7jr9rv8/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/yUKN7jr9rv8/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Ledger Of Empires",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-01T13:01:57Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "L5oQw4kIxnjARM9aNAViu6C_7yQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "nPLXqPfjOoo"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-03T23:02:50Z",
+    "channelId": "UCTwARLMzm9weYBOqR3LS1jw",
+    "title": "Did Kyle Juszczyk Snitch? Michigan Hot Seat Watch | The Jim Rome Show",
+    "description": "Please like, comment, and subscribe! New content uploaded daily! Watch live on YouTube or via the Jim Rome Channel on Roku, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/nPLXqPfjOoo/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "Jim Rome",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-03T23:02:50Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "0-EnVfkwcerilKc6ueJJNgM_UqQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "N_SJQK1fysY"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-30T23:00:12Z",
+    "channelId": "UC72W0fbK28S_YVwaxsEQb8w",
+    "title": "How the Billionaire Who Built the Golden Gate Bridge Died $300,000 in Debt: Bethlehem Steel",
+    "description": "On September 18, 1939, steel titan Charles M. Schwab died in a small Manhattan apartment $338349 in debt after mortgage ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/N_SJQK1fysY/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/N_SJQK1fysY/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/N_SJQK1fysY/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/N_SJQK1fysY/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/N_SJQK1fysY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "American Brassplate",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-30T23:00:12Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "rXsjhkTbJ3S3EwPaFkMdYLCkMDc",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "C-9568b9wqU"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-05T21:00:13Z",
+    "channelId": "UC60bHFNe0g4hlUEC1dyTdog",
+    "title": "Executive Order 6102: The Day America Had to Hand Over Its Gold",
+    "description": "On April 5, 1933, President Franklin D. Roosevelt signed Executive Order 6102. It ordered every person in the continental United ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/C-9568b9wqU/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/C-9568b9wqU/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/C-9568b9wqU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/C-9568b9wqU/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/C-9568b9wqU/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Time And Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-05T21:00:13Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "hIP-iF6DYW7uj_pb1b5msNMP43I",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "mVfKt96nS80"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-26T04:59:54Z",
+    "channelId": "UCsu-BlV8FLI6piu4RQPjLxg",
+    "title": "XRP, Yen Carry Trade, Oil and XRPL Amendments | Jake Claver Live Q&amp;A 11-26-2026",
+    "description": "Jake Claver answers viewer questions on XRP, the yen carry trade, oil and the Strait of Hormuz, hot inflation and the Fed, and ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/mVfKt96nS80/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/mVfKt96nS80/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/mVfKt96nS80/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/mVfKt96nS80/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     }
+    },
+    "channelTitle": "Jake Claver",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-26T04:59:54Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "-j9SrFIhhUaLOHJRudk5MElk4UE",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "e3fM-QLL4gw"
+   },
+   "snippet": {
+    "publishedAt": "2026-05-29T14:00:39Z",
+    "channelId": "UClgo8akZOVpzeKm1o2oaurQ",
+    "title": "How the Anthracite Coal Miners of Pennsylvania Dug the Tunnels That Heated America",
+    "description": "They called it a living grave. Three hundred feet underground, in tunnels blasted through solid rock, 140000 men from more than ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/e3fM-QLL4gw/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "Forgotten Labor",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-05-29T14:00:39Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "-CoeiSRTc1I9Ufhi3FHvbDjwUkA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "D6yChXt5Ovk"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-04T18:00:15Z",
+    "channelId": "UC9nKnDMyU_MPGC4yPgj0W2g",
+    "title": "The 10 Lawmen Even the Mob Was Afraid Of",
+    "description": "",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/D6yChXt5Ovk/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/D6yChXt5Ovk/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/D6yChXt5Ovk/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/D6yChXt5Ovk/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/D6yChXt5Ovk/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Don Rosso",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-04T18:00:15Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "CjLaiSx6pyO0V8E28_X0mpFpt2Y",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "F3zoFvCA9CA"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-24T03:46:57Z",
+    "channelId": "UCoNXAHuZP6mlwGH6iED4Csw",
+    "title": "Por qué tu cuenta bancaria es, en realidad, una mentira (Dinero T1E1)",
+    "description": "Dinero, All Angles · Temporada 1 · Episodio 1 ¿Dónde está realmente tu dinero? El colapso de SVB y el secreto detrás de los ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/F3zoFvCA9CA/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/F3zoFvCA9CA/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/F3zoFvCA9CA/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/F3zoFvCA9CA/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/F3zoFvCA9CA/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": " All Angles",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-24T03:46:57Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "5E1N0aYj8FkzYmkLXr15kW6uUxA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "7XtUU1BOnog"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-20T17:00:19Z",
+    "channelId": "UCt3nw-YTtQ01QdyH0hLrchg",
+    "title": "A Salesman Spotted a Bank Robber. The Salesman Was Dead 19 Days Later.",
+    "description": "How was Willie Sutton caught, and why was the young salesman who spotted him dead nineteen days later? On February 18 ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/7XtUU1BOnog/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/7XtUU1BOnog/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/7XtUU1BOnog/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/7XtUU1BOnog/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/7XtUU1BOnog/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Infamy Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-20T17:00:19Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "TXsFufpf4FvMvq31Phs-jySDU8c",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "bZ1TLjaxnDA"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-05T00:00:25Z",
+    "channelId": "UCcLiztEYfgaB0wsRv0-xvrA",
+    "title": "001 US Gold 1933",
+    "description": "In April 1933, Executive Order 6102 gold confiscation forced ordinary Americans to surrender gold coins and bullion for $20.67 an ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/bZ1TLjaxnDA/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/bZ1TLjaxnDA/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/bZ1TLjaxnDA/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/bZ1TLjaxnDA/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/bZ1TLjaxnDA/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Economic Turn",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-05T00:00:25Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "KZBi7VQGVPyd3XZiz2jL5G7VIcE",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "RIU7EdSHvGw"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-04T16:11:30Z",
+    "channelId": "UCckAPefqKzGNxdYTg9FTLqw",
+    "title": "How Banks Were Invented Completely By Accident",
+    "description": "Modern banking wasn't invented by a genius in a suit—it started with Mesopotamian barley temples, medieval warrior monks, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/RIU7EdSHvGw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/RIU7EdSHvGw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/RIU7EdSHvGw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/RIU7EdSHvGw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/RIU7EdSHvGw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Doodle Ledger",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-04T16:11:30Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "B8Ki-l5KUSsa3DO4oU704nwakoI",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "75qeJO5iMXw"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-19T22:00:30Z",
+    "channelId": "UCsAR37jWZvP_kJWpllXJLTw",
+    "title": "The American Tank Design That Became the T-34",
+    "description": "On November 19, 1928, a strange machine left Fort Meade, Maryland. It looked like a race car. It was a tank. It averaged 28 mph to ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/75qeJO5iMXw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/75qeJO5iMXw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/75qeJO5iMXw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/75qeJO5iMXw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/75qeJO5iMXw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "WW2 Blackline",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-19T22:00:30Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "ggdTsDWx15A1mIidnQsvuYxTpto",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "25jn-WJd4bw"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-22T15:28:22Z",
+    "channelId": "UC5OMqtNviwOj1aIhL14Bvmg",
+    "title": "No One in Town Invited the Widow to Christmas Supper… Then a Hobo Knocked on Her Door",
+    "description": "No one in town invited the widow to Christmas supper. Then a hobo knocked on her door and asked to split wood for a bowl of ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/25jn-WJd4bw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/25jn-WJd4bw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/25jn-WJd4bw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/25jn-WJd4bw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/25jn-WJd4bw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Timeless Hearts Cinema",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-22T15:28:22Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "Admm6L272eOEfTzxtUR9_W_uvEY",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "7exhl4VAaJ0"
+   },
+   "snippet": {
+    "publishedAt": "2025-11-21T14:30:06Z",
+    "channelId": "UCSjPe5kinQtwcyHcFJyyMfw",
+    "title": "Byomkesh Bakshi | रेत का दलदल | Ret Ka Daldal | North Bengal 1936 | Episode # 06",
+    "description": "In Byomkesh Bakshi Episode 6 'Quicksand' or 'Ret Ka Daldal', a quiet holiday turns into a tense mystery when Byomkesh and Ajit ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/7exhl4VAaJ0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/7exhl4VAaJ0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/7exhl4VAaJ0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/7exhl4VAaJ0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/7exhl4VAaJ0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Doordarshan National",
+    "liveBroadcastContent": "none",
+    "publishTime": "2025-11-21T14:30:06Z"
+   }
+  }
+ ]
+}

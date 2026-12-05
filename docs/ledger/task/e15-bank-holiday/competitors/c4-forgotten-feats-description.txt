@@ -1,0 +1,44 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=rZUieFbCqn4
+Channel: Forgotten Feats
+Title: When America's Banks Closed for a Week — The Forgotten Panic of 1933
+Published: 2026-11-17
+Views at retrieval: 15
+Duration: PT10M33S
+Retrieved: 2026-12-05 via YouTube Data API v3 (videos.list), verbatim public description
+---
+It is Monday morning, the sixth of March, 1933, and all across America, people are walking to their banks — and finding the doors locked. Not one bank. Every bank in the country, from the smallest town savings bank to the great marble banks of New York, closed on the same morning.
+
+Picture a family standing outside their bank. The father holds a small savings book — every dollar they have in the world. Their money, their rent, the food for their children is inside that building — and they cannot reach it.
+
+How does a whole country lose its banks in a single morning? The answer begins three years earlier. Between 1930 and 1933, more than nine thousand American banks collapsed, one after another. When word spread that a bank was in trouble, people rushed to take their money out all at once — a bank run — and no bank can pay every depositor on the same day, because the money is out on loan. So the run itself kills the bank, even one that might have survived.
+
+The panic reached its breaking point in Detroit, on Valentine's Day, 1933. The Union Guardian Trust Company was in deep trouble, and Henry Ford — Detroit's largest depositor, with seven and a half million dollars in the trust — refused to leave his money there, and threatened to pull all Ford money out of Detroit's First National Bank as well. On the fourteenth of February, Michigan's governor, William Comstock, declared an eight-day holiday for every bank in Michigan. Five hundred and fifty banks closed their doors, and the fear spread state to state.
+
+On Saturday, the fourth of March, Franklin Roosevelt took the oath of office — and inherited a country whose banks were already falling. Thirty-six hours later, at one o'clock in the morning on Monday, the sixth of March, he signed Proclamation 2039. It closed every bank in the United States. For four days, America ran on whatever cash people already had in their pockets.
+
+While the banks sat silent, Washington moved fast. On Thursday, the ninth of March, Congress passed the Emergency Banking Act in hours. Examiners fanned out across America to sort the sound banks from the broken ones. And on Sunday night, the twelfth of March, Roosevelt sat down at a microphone for his first fireside chat, and told the country that their money was safer in a reopened bank than under the mattress at home.
+
+On Monday morning, the thirteenth of March, the sound banks in America's twelve Federal Reserve cities opened their doors. Long lines formed — but people were not only taking money out. They were bringing money back, and by the end of the day, in bank after bank, more money had been deposited than withdrawn. By the fifteenth of March, banks holding about ninety percent of the country's banking resources had reopened. About four thousand banks never reopened after the holiday, and their depositors lost everything they had saved. But the run was over.
+
+Three months later, on the sixteenth of June, 1933, Roosevelt signed the Banking Act, creating the Federal Deposit Insurance Corporation. Deposit insurance began on the first of January, 1934, protecting two thousand five hundred dollars for every depositor. Today the FDIC protects two hundred and fifty thousand dollars for every depositor, in every insured bank — and no depositor has ever lost a penny of insured money.
+
+Chapters:
+00:00 The Morning the Doors Would Not Open
+01:12 Three Years of Falling Banks
+02:33 Detroit, Valentine's Day
+03:53 A New President, Thirty-Six Hours In
+05:13 The Law Written in a Single Day
+06:26 The Voice on the Radio
+07:44 The Doors Open Again
+08:57 The Promise Written in Law
+
+Sources: FRASER (Federal Reserve Bank of St. Louis), "Uncurrent Events: The Bank Holiday of 1933" — Michigan eight-day holiday (14 Feb 1933), Henry Ford's $7.5M deposit in the Union Guardian Trust, Proclamation 2039 (1:00 a.m., 6 Mar 1933), four-day national holiday, reopening 13–15 Mar 1933; FRASER, "Bank Suspensions 1892–1935"; FDIC Deposit Insurance FAQs — insurance from 1 Jan 1934 at $2,500, coverage today $250,000 per depositor, per insured bank. Note: the national holiday was a four-day proclamation (6–9 Mar), with sound banks reopening 13–15 Mar — "Closed for a Week" describes the 6–13 Mar span.
+
+This video is an original documentary narration with AI-generated images in a painterly documentary style — illustrations of the story, not photographs of the actual people or events. The family at the bank doors is a composite scene-setting device, not a portrait of a specific named person.
+
+#BankPanic1933 #BankHoliday #GreatDepression #FDR #ForgottenFeats #TrueStory #BankRun #FDIC #1933 #AmericanHistory #ForgottenHistory #FranklinRoosevelt #FiresideChat #Detroit #BankingCrisis
+
+MORE STORIES FROM OUR OTHER CHANNELS
+🌙 The 3AM Files — true horror stories every night: The Passenger in My Cab Had No Reflection — A True Night Taxi Horror Story — https://youtu.be/t2GsI34GnT4
+🚀 EmpireTales — daily HFY sci-fi stories: https://www.youtube.com/@EmpireTalesHistory

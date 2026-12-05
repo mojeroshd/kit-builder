@@ -1,0 +1,1117 @@
+{
+ "kind": "youtube#searchListResponse",
+ "etag": "8dq8p5PDE3EZAO_f1o4UX0wWYGc",
+ "nextPageToken": "CBkQAA",
+ "regionCode": "US",
+ "pageInfo": {
+  "totalResults": 71114,
+  "resultsPerPage": 25
+ },
+ "items": [
+  {
+   "kind": "youtube#searchResult",
+   "etag": "87SiLFHw_zmglUXaD10J9mwFMtg",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "nHnerTB8kC4"
+   },
+   "snippet": {
+    "publishedAt": "2026-02-16T19:39:40Z",
+    "channelId": "UC_bwCcIhCemM9EthSEvLT-g",
+    "title": "Why America Closed All Banks in 1933? | The Shocking Bank Holiday Explained",
+    "description": "Why America Closed All Banks in 1933? | The Shocking Bank Holiday Explained In 1933, the United States government made a ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/nHnerTB8kC4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/nHnerTB8kC4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/nHnerTB8kC4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/nHnerTB8kC4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/nHnerTB8kC4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "financial history",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-02-16T19:39:40Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "bVf2q33rDoYO2U0fl8wZJGS7mQA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "0OYmiTDGKig"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-04T14:00:29Z",
+    "channelId": "UCOFASfAIOdIVkcLNX6_LhuQ",
+    "title": "1933 Bank Holiday: The Week America&#39;s Banks Closed",
+    "description": "On Monday, 6 March 1933, every bank in the United States was closed by presidential proclamation. In Pismo Beach, California, ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "fhd": {
+      "url": "https://i.ytimg.com/vi/0OYmiTDGKig/fhddefault.jpg",
+      "width": 1920,
+      "height": 1080
+     }
+    },
+    "channelTitle": "Academy of Rich Minds",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-04T14:00:29Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "_UCSmXqlcwlABMoYi6dbRtf80aE",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "z5Z_pxIrnB4"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-02T14:13:28Z",
+    "channelId": "UCU37-OHsoWQExMXaTsSkV9w",
+    "title": "Why America Shut Its Banks in 1933",
+    "description": "Why did the United States shut its banks in March 1933? This short explains the bank holiday, staged reopening and the return of ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/z5Z_pxIrnB4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/z5Z_pxIrnB4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/z5Z_pxIrnB4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/z5Z_pxIrnB4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/z5Z_pxIrnB4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Money Autopsy",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-02T14:13:28Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "c65iJMntsDL-r3VE3VT2FiUmWPs",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "buHovZbm4Bs"
+   },
+   "snippet": {
+    "publishedAt": "2026-08-09T01:30:37Z",
+    "channelId": "UCQ_dlZXc4_jZks3XhmJ_0dw",
+    "title": "The Day Your Money Disappeared from the Banks 1933",
+    "description": "Most people think the banking crisis of 1933 was simply a desperate measure to save the American economy. But what if, for a ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/buHovZbm4Bs/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/buHovZbm4Bs/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/buHovZbm4Bs/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/buHovZbm4Bs/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/buHovZbm4Bs/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Too Big To Fail",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-08-09T01:30:37Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "ZbDo__mjDjvmfdfiKhDFlaDUFBQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "lY2Z_puLAzA"
+   },
+   "snippet": {
+    "publishedAt": "2026-08-29T14:35:32Z",
+    "channelId": "UCDQFnUxVSBRcKIy5_tqA2qw",
+    "title": "He Shut Down Every Bank in America. Here&#39;s What Happened",
+    "description": "00:00 — When the American Banking System Stopped 00:52 — Henry Ford and the Detroit Banking Crisis 04:02 — A National ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "qhd": {
+      "url": "https://i.ytimg.com/vi/lY2Z_puLAzA/qhddefault.jpg",
+      "width": 2560,
+      "height": 1440
+     }
+    },
+    "channelTitle": "Investigate Money",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-08-29T14:35:32Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "revkU1AbIfgAFtKOslFuad7AQjs",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "UPFDJtxREEE"
+   },
+   "snippet": {
+    "publishedAt": "2018-09-21T17:56:10Z",
+    "channelId": "UC-apnMgM0ouSP6kCm5UG5sA",
+    "title": "FDR - Volume 6 | 1933 Bank Holiday | Repeal of the 18th Amendment",
+    "description": "Create your own Custom Cuts! Direct Film Transfers - HD/UHD/4K http://www.buyoutfootage.com/pages/titles/pd_na_565.php The ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/UPFDJtxREEE/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/UPFDJtxREEE/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/UPFDJtxREEE/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/UPFDJtxREEE/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/UPFDJtxREEE/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Buyout Footage Historic Film Archive",
+    "liveBroadcastContent": "none",
+    "publishTime": "2018-09-21T17:56:10Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "fDnIu-sUOduf2GUzfF10OMZpM_4",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "M-ZzRI7kN7Q"
+   },
+   "snippet": {
+    "publishedAt": "2016-01-23T02:31:05Z",
+    "channelId": "UC89EWM8KRV_oV1TRjQK4I-g",
+    "title": "Fireside Chat 01 - On the Banking Crisis (March 12, 1933)",
+    "description": "By the time of Roosevelt's inauguration, nearly all of the banks in the nation had temporarily closed in response to mass ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/M-ZzRI7kN7Q/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/M-ZzRI7kN7Q/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/M-ZzRI7kN7Q/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/M-ZzRI7kN7Q/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/M-ZzRI7kN7Q/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "jlaury1986",
+    "liveBroadcastContent": "none",
+    "publishTime": "2016-01-23T02:31:05Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "NtOVEw350b8ni8rQEJmTY5Deq-s",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "kL5nAo1D7R4"
+   },
+   "snippet": {
+    "publishedAt": "2026-06-14T13:18:09Z",
+    "channelId": "UCN9P5LGsTDI9K45fpFDt0yA",
+    "title": "The Day America Closed Every Bank in 1933 | The Bank Holiday That Saved the U.S. Economy",
+    "description": "The Day America Closed Every Bank in 1933 | The Bank Holiday That Saved the U.S. Economy The 1933 bank holiday changed ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/kL5nAo1D7R4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/kL5nAo1D7R4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/kL5nAo1D7R4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/kL5nAo1D7R4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/kL5nAo1D7R4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Legend Mindset",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-06-14T13:18:09Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "S6nG9PY5KCBckdc2HGvwga6JCpg",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "a4zQvMF1bB4"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-14T09:30:31Z",
+    "channelId": "UCgpcvlhvHae9X7F5j8_veyw",
+    "title": "Why America Closed Its Banks in 1933 #Shorts",
+    "description": "America closed its banks in March 1933. When approved banks reopened, many customers brought cash back. But nearly 4000 ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/a4zQvMF1bB4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/a4zQvMF1bB4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/a4zQvMF1bB4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/a4zQvMF1bB4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/a4zQvMF1bB4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Untold Economics",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-14T09:30:31Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "yoQCNdRdmp2_ee_SOApqUxajCfA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "vx_J_0QCNPM"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-06T09:42:41Z",
+    "channelId": "UCME_d8i7QDhtuLtEwLoaCsA",
+    "title": "1933: He Closed the Banks to Save Them",
+    "description": "Imagine being unable to withdraw your money—because the government says it is protecting it. In March 1933, Franklin D.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/vx_J_0QCNPM/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/vx_J_0QCNPM/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/vx_J_0QCNPM/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/vx_J_0QCNPM/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/vx_J_0QCNPM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "thepeaceofsky",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-06T09:42:41Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "_RpX8GTMuXkoGKwveI_oTAKSipA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "MLUXxfObFME"
+   },
+   "snippet": {
+    "publishedAt": "2026-05-16T04:22:48Z",
+    "channelId": "UCWamOdIQY0Siz1W3y3q_qIQ",
+    "title": "The Bank Panic Of 1933: Why Roosevelt Closed The Banks",
+    "description": "In 1933, Roosevelt rebuilt confidence by doing the unthinkable: closing the banks before reopening them. The contradiction was ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/MLUXxfObFME/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/MLUXxfObFME/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/MLUXxfObFME/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/MLUXxfObFME/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     }
+    },
+    "channelTitle": "100 Books Club",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-05-16T04:22:48Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "zTfAwuF8ljdKy5IFGdzwFqlpCIQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "A2NocnBQ488"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-05T18:00:09Z",
+    "channelId": "UC16wLtI4mapKq5wfFK6NivA",
+    "title": "The Night Every Bank in America Closed",
+    "description": "At 1 a.m. on March 6, 1933, the President closed every bank in the United States. Four years of bank runs, stopped in about two ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/A2NocnBQ488/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/A2NocnBQ488/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/A2NocnBQ488/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/A2NocnBQ488/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/A2NocnBQ488/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Day Money Died",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-05T18:00:09Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "16cKAS4rEZp7QuDfWYJzyKHzAFQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "ux-Tk9pOzDY"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-02T19:00:31Z",
+    "channelId": "UCK570itiaDqCbtTFN6atbhQ",
+    "title": "The Crisis of 1933 – The Day the US Closed All Banks – Understand the Reason",
+    "description": "The Week America Couldn't Access Its Money | The Bank Crisis of 1933 In March 1933, America faced one of the most terrifying ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "qhd": {
+      "url": "https://i.ytimg.com/vi/ux-Tk9pOzDY/qhddefault.jpg",
+      "width": 2560,
+      "height": 1440
+     }
+    },
+    "channelTitle": "Hidden State Archives",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-02T19:00:31Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "yZLcXKWdeYg3c3uydz0zCz-GK-c",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "iipnhLTdh-0"
+   },
+   "snippet": {
+    "publishedAt": "2013-10-03T20:35:30Z",
+    "channelId": "UCHnCzqlLy48JHCQx88Eo3Og",
+    "title": "Franklin Roosevelt - Fireside Chat #1, On the Banking Crisis (1933)",
+    "description": "President Franklin D. Roosevelt, first Fireside Chat (March 12th, 1933). Please note that political material posted on my channel ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/iipnhLTdh-0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/iipnhLTdh-0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/iipnhLTdh-0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/iipnhLTdh-0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     }
+    },
+    "channelTitle": "wow",
+    "liveBroadcastContent": "none",
+    "publishTime": "2013-10-03T20:35:30Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "vAMj-3mJzFF8u0MIdIh-Q_Zu9D4",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "5fd78NXGeWg"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-16T22:00:28Z",
+    "channelId": "UCYg3mOBZNYo6Vc9F8KxEKBQ",
+    "title": "The 1933 Bank Holiday: The Week America Closed Every Bank",
+    "description": "What was the 1933 bank holiday? In March 1933, the United States closed every bank in the country for a week, on purpose.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/5fd78NXGeWg/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/5fd78NXGeWg/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/5fd78NXGeWg/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/5fd78NXGeWg/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/5fd78NXGeWg/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "One Buck Lesson",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-16T22:00:28Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "bUGviXL4vGpK_nmWjiotJKMsQcc",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "LNQiu2iDyrA"
+   },
+   "snippet": {
+    "publishedAt": "2026-08-26T11:00:18Z",
+    "channelId": "UCzQxLZ0askhNDYtYg6ZNjAQ",
+    "title": "1933 Bank Holiday: Why Washington Shut Down America&#39;s Banks",
+    "description": "In March 1933, America's banking panic reached the point where banks were placed under nationwide restriction. Why did ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/LNQiu2iDyrA/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/LNQiu2iDyrA/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/LNQiu2iDyrA/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/LNQiu2iDyrA/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/LNQiu2iDyrA/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The American Archive",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-08-26T11:00:18Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "XMf6Qrya7Pb5ZIk3bg2t7MPaMlA",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "-vQE3FyEVUU"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-16T20:00:30Z",
+    "channelId": "UCJBtZsbKrhEJh09pnqYAB-g",
+    "title": "In 1933, Every Bank In America Closed. Could It Happen Again?",
+    "description": "On March 6, 1933, every bank in the United States closed its doors. For a week, Americans could not take out a single dollar of ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/-vQE3FyEVUU/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/-vQE3FyEVUU/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/-vQE3FyEVUU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/-vQE3FyEVUU/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/-vQE3FyEVUU/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Greenback Stories",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-16T20:00:30Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "BfQOvaq9OneX7Tf75Z6b54nRxLc",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "ejmmS6xhKBw"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-30T08:00:13Z",
+    "channelId": "UC-sExtjVsStOSvFSPNvyXMA",
+    "title": "1933 Bank Holiday: What Happened to People&#39;s Money?",
+    "description": "Why did President Roosevelt close America's banks in March 1933? Follow a depositor from the closed door through the ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/ejmmS6xhKBw/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/ejmmS6xhKBw/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/ejmmS6xhKBw/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/ejmmS6xhKBw/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/ejmmS6xhKBw/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Arali Beauty",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-30T08:00:13Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "tKgCVz2Nb7YqVrfJf_CjLPA8Pc0",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "FODx2v7V2Y0"
+   },
+   "snippet": {
+    "publishedAt": "2026-10-26T00:34:31Z",
+    "channelId": "UCHKxPt1JQhCopeV5M0x31cQ",
+    "title": "The 1933 Bank Holiday: Why America’s Banks Closed",
+    "description": "Why did banks close in 1933? During the Great Depression, the 1933 bank holiday temporarily closed banks while officials ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/FODx2v7V2Y0/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/FODx2v7V2Y0/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/FODx2v7V2Y0/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/FODx2v7V2Y0/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/FODx2v7V2Y0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Everyday America Explained",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-10-26T00:34:31Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "oCsGCGl3OhemERBVM2lx0U4BaK4",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "rt5Kj6GwSRI"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-03T16:00:25Z",
+    "channelId": "UCdM_i_LCrsDccOjX3TpSLNA",
+    "title": "1933: Every US Bank Closed (Bank Holiday and the FDIC)",
+    "description": "March 1933: every US bank closed for a \"bank holiday.\" Then the Emergency Banking Act, the Glass-Steagall Banking Act and the ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/rt5Kj6GwSRI/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/rt5Kj6GwSRI/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/rt5Kj6GwSRI/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/rt5Kj6GwSRI/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/rt5Kj6GwSRI/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Chronoshock",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-03T16:00:25Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "gxW6AOMhnTFESYOUoB4IevhCEsQ",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "rPZr7r_7RzA"
+   },
+   "snippet": {
+    "publishedAt": "2026-12-01T19:37:35Z",
+    "channelId": "UCn4lGENXIVr7QkPw_QfuoVQ",
+    "title": "What Happens If Every Bank Closes? It Happened in 1933",
+    "description": "In March 1933, President Roosevelt closed every bank in America at once. Bank runs had already sunk thousands of banks, and ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/rPZr7r_7RzA/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/rPZr7r_7RzA/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/rPZr7r_7RzA/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/rPZr7r_7RzA/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/rPZr7r_7RzA/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Countdown Theory",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-12-01T19:37:35Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "KsEwVizU1pYafUDTIEKLa5ymxoY",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "aP1PwUvZ0qI"
+   },
+   "snippet": {
+    "publishedAt": "2026-03-16T22:05:59Z",
+    "channelId": "UCDs1jmva7ULu-ORS_Mbe7UA",
+    "title": "Title: 1933 Bank Holiday: Americans Couldn’t Reach Their Money",
+    "description": "March 1933. The problem was no longer just failing banks. People could no longer trust they could still reach their money. So the ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/aP1PwUvZ0qI/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/aP1PwUvZ0qI/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/aP1PwUvZ0qI/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/aP1PwUvZ0qI/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/aP1PwUvZ0qI/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Hard Choice",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-03-16T22:05:59Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "3hdkXpQwDVpKdiHUdkSiRGQNr58",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "TJextxPW7QM"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-26T22:10:45Z",
+    "channelId": "UCWoCCpr1PVIa62odmBL7pWg",
+    "title": "The Week America&#39;s Banks Closed: The 1933 Bank Holiday and the New Deal",
+    "description": "In one week in March 1933, every bank in America closed. How did the country reopen them in days, and what did the New Deal ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/TJextxPW7QM/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/TJextxPW7QM/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/TJextxPW7QM/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/TJextxPW7QM/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/TJextxPW7QM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Ledger & Ruin",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-26T22:10:45Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "yNoCV2BaKTF-_6F8MH0bvEurv4Y",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "Fcwszepxlks"
+   },
+   "snippet": {
+    "publishedAt": "2026-11-06T20:00:13Z",
+    "channelId": "UCEjCfXvZpR8gqPjlGVjfP_A",
+    "title": "1933 Newsreel Shows Americans Bartering During the Bank Holiday",
+    "description": "Universal Newsreel, March 9, 1933: President Roosevelt's Emergency Bank Bill Passed By Congress. Silent partial newsreel ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/Fcwszepxlks/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/Fcwszepxlks/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/Fcwszepxlks/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/Fcwszepxlks/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/Fcwszepxlks/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Market Oddities",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-11-06T20:00:13Z"
+   }
+  },
+  {
+   "kind": "youtube#searchResult",
+   "etag": "g8MM4wxk32LaIFu2ODOI19eVzKs",
+   "id": {
+    "kind": "youtube#video",
+    "videoId": "YlNS4m4aNZQ"
+   },
+   "snippet": {
+    "publishedAt": "2026-03-09T08:15:02Z",
+    "channelId": "UCCM-KXBHQIRcHRRvpjcb_vA",
+    "title": "Why Did America Shut Down Every Bank in 1933?",
+    "description": "What would you do if you woke up tomorrow and every single bank in the country was locked shut with no explanation? In March ...",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/YlNS4m4aNZQ/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/YlNS4m4aNZQ/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/YlNS4m4aNZQ/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/YlNS4m4aNZQ/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/YlNS4m4aNZQ/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "U.S. Decades",
+    "liveBroadcastContent": "none",
+    "publishTime": "2026-03-09T08:15:02Z"
+   }
+  }
+ ]
+}

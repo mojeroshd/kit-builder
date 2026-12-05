@@ -1,0 +1,17 @@
+{
+ "competitor_c1": "competitors/c1-investigate-money-description.txt",
+ "competitor_c2": "competitors/c2-ripplomics-description.txt",
+ "competitor_c3": "competitors/c3-old-ledger-scrip-description.txt",
+ "competitor_c4": "competitors/c4-forgotten-feats-description.txt",
+ "competitor_c5": "competitors/c5-obsidian-finance-description.txt",
+ "competitor_c6": "competitors/c6-old-paycheck-description.txt",
+ "competitor_scan": "competitors/competitor-scan.md",
+ "raw_oldledger_channel": "competitors/raw/oldledger-channel.json",
+ "raw_oldledger_uploads": "competitors/raw/oldledger-uploads.json",
+ "raw_search_0": "competitors/raw/search-0.json",
+ "raw_search_1": "competitors/raw/search-1.json",
+ "raw_search_2": "competitors/raw/search-2.json",
+ "raw_videos": "competitors/raw/videos.json",
+ "raw_videos2": "competitors/raw/videos2.json",
+ "reviewer": "Gate 1 comparison (M1-M3): field scanned 2026-12-05 by three routes (web search; YouTube Data API v3 search, 75 results; the closest channel's complete uploads list); six competitors' full public descriptions preserved verbatim in competitors/, each typed 'description' in its header per the source-type convention; raw API responses preserved in competitors/raw/. No transcripts were retrievable through the route used."
+}

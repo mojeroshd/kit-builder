@@ -1,0 +1,359 @@
+{
+ "episode": "e15-bank-holiday",
+ "source": "Gate 1 banned list B1-B9 (gate1-verification.md section 4); refutation records per gate2-factual-pass.md Check 3 (lock-time requirement).",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "4000 banks failed in the bank holiday",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B1",
+   "match": "4000 banks failed",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B1",
+   "match": "banks failed in the bank holiday",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "435 to nothing",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "96 to nothing",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "435-0",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "96-0",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "passed it 435 to nothing",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "balzar declared",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "balzar proclaimed",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B3",
+   "match": "balzar declared nevada's bank holiday on october 31",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B4",
+   "match": "proclamation 2040 was issued on march 10",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B4",
+   "match": "proclamation 2040 is dated march 10",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B4",
+   "match": "proclamation 2040 of march 10",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B4",
+   "match": "proclamation 2040 on march 10",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "created the fdic",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "the emergency banking act created deposit insurance",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "gave americans deposit insurance",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B5",
+   "match": "the act created the fdic",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "the bank holiday lasted four days",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "the bank holiday lasted only four days",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "the holiday lasted four days",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B6",
+   "match": "the closure lasted four days",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B7",
+   "match": "closed every bank on his first day",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B7",
+   "match": "closed every bank on his first day in office",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B7",
+   "match": "roosevelt closed every bank on march 4",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B8",
+   "match": "depositors lost everything",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B8",
+   "match": "lost everything",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B8",
+   "match": "depositors in the banks that never reopened lost everything",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B9",
+   "match": "60 million people heard",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  },
+  {
+   "id": "B9",
+   "match": "60 million heard the fireside chat",
+   "negated_by": [
+    "you will hear it said",
+    "you will sometimes read",
+    "will tell you",
+    "it is said",
+    "you may read"
+   ]
+  }
+ ],
+ "refutations": [
+  {
+   "id": "B1",
+   "sentence": "You will hear it said that four thousand banks failed in the bank holiday",
+   "refuting_sentence": "That one sentence merges two different counts"
+  },
+  {
+   "id": "B2",
+   "sentence": "You will sometimes read that the House passed it 435 to nothing, and the Senate 96 to nothing",
+   "refuting_sentence": "Neither count exists"
+  }
+ ]
+}

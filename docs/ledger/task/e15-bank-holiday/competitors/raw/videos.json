@@ -1,0 +1,931 @@
+{
+ "kind": "youtube#videoListResponse",
+ "etag": "Zi5mKfpMQFFbdoEPOtySseoJquY",
+ "items": [
+  {
+   "kind": "youtube#video",
+   "etag": "8IjHhUDr94aYfXuvnR5MatLtKXw",
+   "id": "g3jdMaiki0M",
+   "snippet": {
+    "publishedAt": "2026-11-24T17:00:19Z",
+    "channelId": "UCo_9Ljwswb8WX0LbLWiryiw",
+    "title": "Why America Closed Every Bank for a Week in 1933",
+    "description": "On Monday, 6 March 1933, every bank in the United States was shut by order of the President. No deposits, no withdrawals, for a week. We follow one paycheck through it: how a bank run works, how the panic started in Detroit, what people did without banks, what Roosevelt said on the radio that Sunday, and whether the money came back.\n\nProclamations 2039 and 2040, the Emergency Banking Act and the Fireside Chat of 12 March 1933 are real; we quote them from the official texts. Frank is a composite: his pay is the average weekly pay of an American factory worker in 1933 (Historical Statistics of the United States), not one man's records. People in the pictures are drawn as types, not portraits.\n\nHow we count money: in months of Frank's pay, in US dollars of the time, and in today's dollars by the US consumer price index (BLS CPI-U, 2025). Prices fell in the Depression, so today's dollars show a smaller loss than the pay envelope did.\n\n0:00 Locked Doors\n1:30 How a Run Works\n2:16 Detroit Goes First\n3:27 The Proclamation\n5:28 Sunday Night Radio\n6:32 Monday Morning\n7:37 The Guarantee\n8:27 The Count\n\nSources:\n• Proclamation 2039 — Bank Holiday, March 6-9, 1933, Inclusive (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2039-bank-holiday-march-6-9-1933-inclusive ; Statutes at Large, Proclamations 2038-2040 (govinfo): https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1689-2.pdf\n• Proclamation 2040 — Continuing in Force the Bank Holiday Proclamation of March 6, 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2040-continuing-force-the-bank-holiday-proclamation-march-6-1933\n• Franklin D. Roosevelt, Fireside Chat on Banking, 12 March 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking ; same text and recording (about 13 minutes, 13:01-13:42), Miller Center: https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis\n• Federal Reserve History, Emergency Banking Act of 1933 (introduced and passed 9 March; reopening 13/14/15 March; $1.78 billion withdrawn in four weeks to 8 March, about two-thirds redeposited by end of March): https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933\n• Federal Reserve History, Bank Holiday of 1933 (4 March: banks in 37 states closed or restricted; 1 A.M. 6 March; by 15 March banks with 90% of banking resources reopened; some 4,000 banks closed forever): https://www.federalreservehistory.org/essays/bank-holiday-of-1933\n• William L. Silber, Why Did FDR's Bank Holiday Succeed?, FRBNY Economic Policy Review, July 2009 (more than half of hoarded currency redeposited within two weeks, two-thirds by end of March; Dow +15.34% on 15 March 1933): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf\n• FDIC, A Brief History of Deposit Insurance in the United States, ch. 3 (Table 5 suspensions 1930–1933: 1,350 / 2,293 / 1,453 / 4,000; Banking Act signed 16 June 1933; $2,500 from 1 Jan 1934, $5,000 from 1 July 1934; nine insured banks suspended in 1934): https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance-3.pdf\n• Historical Statistics of the United States, Millennial Edition, table Ba4361-4366 (R. A. Margo): average weekly earnings, production workers, all manufacturing, 1929 $24.76, 1933 $16.65: https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdBa4361-4366.html\n• U.S. Bureau of Labor Statistics, CPI-U (CUUR0000SA0), annual averages 1929 17.1, 1933 13.0, 1934 13.4; 2025 321.9 is a working value (BLS has not published the 2025 annual average; the mean of the two half-year averages is 322.11, a 0.07% difference that moves no figure in the text): https://data.bls.gov/timeseries/CUUR0000SA0\n• Michigan bank holiday, 14 February 1933, and the Union Guardian Trust Company (newspaper reports, 14–16 Feb 1933, compiled by finhist.com): https://finhist.com/bank-runs/episodes/9007771598.html\n• Avern Cohn, The Detroit Banking Crises of 1933, Detroit Legal News (First National and Guardian National did not reopen; National Bank of Detroit): https://www.legalnews.com/Detroit/1439308\n• Walter Awalt (Comptroller of the Currency's office), Recollections of the Banking Crisis in 1933, Business History Review 1969 (FRASER, full text): https://fraser.stlouisfed.org/title/recollections-banking-crisis-1933-3593/fulltext\n• Time, 16 April 1945, The banking emergency's end (archive): https://time.com/archive/6772015/banking-emergencys-end",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/g3jdMaiki0M/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/g3jdMaiki0M/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/g3jdMaiki0M/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/g3jdMaiki0M/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/g3jdMaiki0M/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Old Paycheck",
+    "tags": [
+     "1933 bank holiday",
+     "great depression bank runs",
+     "great depression bank failures",
+     "bank run",
+     "emergency banking act 1933",
+     "fdr fireside chat",
+     "great depression",
+     "economic history",
+     "history of money",
+     "economic history explained"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "Why America Closed Every Bank for a Week in 1933",
+     "description": "On Monday, 6 March 1933, every bank in the United States was shut by order of the President. No deposits, no withdrawals, for a week. We follow one paycheck through it: how a bank run works, how the panic started in Detroit, what people did without banks, what Roosevelt said on the radio that Sunday, and whether the money came back.\n\nProclamations 2039 and 2040, the Emergency Banking Act and the Fireside Chat of 12 March 1933 are real; we quote them from the official texts. Frank is a composite: his pay is the average weekly pay of an American factory worker in 1933 (Historical Statistics of the United States), not one man's records. People in the pictures are drawn as types, not portraits.\n\nHow we count money: in months of Frank's pay, in US dollars of the time, and in today's dollars by the US consumer price index (BLS CPI-U, 2025). Prices fell in the Depression, so today's dollars show a smaller loss than the pay envelope did.\n\n0:00 Locked Doors\n1:30 How a Run Works\n2:16 Detroit Goes First\n3:27 The Proclamation\n5:28 Sunday Night Radio\n6:32 Monday Morning\n7:37 The Guarantee\n8:27 The Count\n\nSources:\n• Proclamation 2039 — Bank Holiday, March 6-9, 1933, Inclusive (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2039-bank-holiday-march-6-9-1933-inclusive ; Statutes at Large, Proclamations 2038-2040 (govinfo): https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1689-2.pdf\n• Proclamation 2040 — Continuing in Force the Bank Holiday Proclamation of March 6, 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2040-continuing-force-the-bank-holiday-proclamation-march-6-1933\n• Franklin D. Roosevelt, Fireside Chat on Banking, 12 March 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking ; same text and recording (about 13 minutes, 13:01-13:42), Miller Center: https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis\n• Federal Reserve History, Emergency Banking Act of 1933 (introduced and passed 9 March; reopening 13/14/15 March; $1.78 billion withdrawn in four weeks to 8 March, about two-thirds redeposited by end of March): https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933\n• Federal Reserve History, Bank Holiday of 1933 (4 March: banks in 37 states closed or restricted; 1 A.M. 6 March; by 15 March banks with 90% of banking resources reopened; some 4,000 banks closed forever): https://www.federalreservehistory.org/essays/bank-holiday-of-1933\n• William L. Silber, Why Did FDR's Bank Holiday Succeed?, FRBNY Economic Policy Review, July 2009 (more than half of hoarded currency redeposited within two weeks, two-thirds by end of March; Dow +15.34% on 15 March 1933): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf\n• FDIC, A Brief History of Deposit Insurance in the United States, ch. 3 (Table 5 suspensions 1930–1933: 1,350 / 2,293 / 1,453 / 4,000; Banking Act signed 16 June 1933; $2,500 from 1 Jan 1934, $5,000 from 1 July 1934; nine insured banks suspended in 1934): https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance-3.pdf\n• Historical Statistics of the United States, Millennial Edition, table Ba4361-4366 (R. A. Margo): average weekly earnings, production workers, all manufacturing, 1929 $24.76, 1933 $16.65: https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdBa4361-4366.html\n• U.S. Bureau of Labor Statistics, CPI-U (CUUR0000SA0), annual averages 1929 17.1, 1933 13.0, 1934 13.4; 2025 321.9 is a working value (BLS has not published the 2025 annual average; the mean of the two half-year averages is 322.11, a 0.07% difference that moves no figure in the text): https://data.bls.gov/timeseries/CUUR0000SA0\n• Michigan bank holiday, 14 February 1933, and the Union Guardian Trust Company (newspaper reports, 14–16 Feb 1933, compiled by finhist.com): https://finhist.com/bank-runs/episodes/9007771598.html\n• Avern Cohn, The Detroit Banking Crises of 1933, Detroit Legal News (First National and Guardian National did not reopen; National Bank of Detroit): https://www.legalnews.com/Detroit/1439308\n• Walter Awalt (Comptroller of the Currency's office), Recollections of the Banking Crisis in 1933, Business History Review 1969 (FRASER, full text): https://fraser.stlouisfed.org/title/recollections-banking-crisis-1933-3593/fulltext\n• Time, 16 April 1945, The banking emergency's end (archive): https://time.com/archive/6772015/banking-emergencys-end"
+    }
+   },
+   "contentDetails": {
+    "duration": "PT9M14S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "9",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "YuTmGIo-1zUNO6ETx-8Dg2ohEe8",
+   "id": "rZUieFbCqn4",
+   "snippet": {
+    "publishedAt": "2026-11-17T15:51:47Z",
+    "channelId": "UCfpRit4p9LtAoFhcgVZGOKQ",
+    "title": "When America's Banks Closed for a Week — The Forgotten Panic of 1933",
+    "description": "It is Monday morning, the sixth of March, 1933, and all across America, people are walking to their banks — and finding the doors locked. Not one bank. Every bank in the country, from the smallest town savings bank to the great marble banks of New York, closed on the same morning.\n\nPicture a family standing outside their bank. The father holds a small savings book — every dollar they have in the world. Their money, their rent, the food for their children is inside that building — and they cannot reach it.\n\nHow does a whole country lose its banks in a single morning? The answer begins three years earlier. Between 1930 and 1933, more than nine thousand American banks collapsed, one after another. When word spread that a bank was in trouble, people rushed to take their money out all at once — a bank run — and no bank can pay every depositor on the same day, because the money is out on loan. So the run itself kills the bank, even one that might have survived.\n\nThe panic reached its breaking point in Detroit, on Valentine's Day, 1933. The Union Guardian Trust Company was in deep trouble, and Henry Ford — Detroit's largest depositor, with seven and a half million dollars in the trust — refused to leave his money there, and threatened to pull all Ford money out of Detroit's First National Bank as well. On the fourteenth of February, Michigan's governor, William Comstock, declared an eight-day holiday for every bank in Michigan. Five hundred and fifty banks closed their doors, and the fear spread state to state.\n\nOn Saturday, the fourth of March, Franklin Roosevelt took the oath of office — and inherited a country whose banks were already falling. Thirty-six hours later, at one o'clock in the morning on Monday, the sixth of March, he signed Proclamation 2039. It closed every bank in the United States. For four days, America ran on whatever cash people already had in their pockets.\n\nWhile the banks sat silent, Washington moved fast. On Thursday, the ninth of March, Congress passed the Emergency Banking Act in hours. Examiners fanned out across America to sort the sound banks from the broken ones. And on Sunday night, the twelfth of March, Roosevelt sat down at a microphone for his first fireside chat, and told the country that their money was safer in a reopened bank than under the mattress at home.\n\nOn Monday morning, the thirteenth of March, the sound banks in America's twelve Federal Reserve cities opened their doors. Long lines formed — but people were not only taking money out. They were bringing money back, and by the end of the day, in bank after bank, more money had been deposited than withdrawn. By the fifteenth of March, banks holding about ninety percent of the country's banking resources had reopened. About four thousand banks never reopened after the holiday, and their depositors lost everything they had saved. But the run was over.\n\nThree months later, on the sixteenth of June, 1933, Roosevelt signed the Banking Act, creating the Federal Deposit Insurance Corporation. Deposit insurance began on the first of January, 1934, protecting two thousand five hundred dollars for every depositor. Today the FDIC protects two hundred and fifty thousand dollars for every depositor, in every insured bank — and no depositor has ever lost a penny of insured money.\n\nChapters:\n00:00 The Morning the Doors Would Not Open\n01:12 Three Years of Falling Banks\n02:33 Detroit, Valentine's Day\n03:53 A New President, Thirty-Six Hours In\n05:13 The Law Written in a Single Day\n06:26 The Voice on the Radio\n07:44 The Doors Open Again\n08:57 The Promise Written in Law\n\nSources: FRASER (Federal Reserve Bank of St. Louis), \"Uncurrent Events: The Bank Holiday of 1933\" — Michigan eight-day holiday (14 Feb 1933), Henry Ford's $7.5M deposit in the Union Guardian Trust, Proclamation 2039 (1:00 a.m., 6 Mar 1933), four-day national holiday, reopening 13–15 Mar 1933; FRASER, \"Bank Suspensions 1892–1935\"; FDIC Deposit Insurance FAQs — insurance from 1 Jan 1934 at $2,500, coverage today $250,000 per depositor, per insured bank. Note: the national holiday was a four-day proclamation (6–9 Mar), with sound banks reopening 13–15 Mar — \"Closed for a Week\" describes the 6–13 Mar span.\n\nThis video is an original documentary narration with AI-generated images in a painterly documentary style — illustrations of the story, not photographs of the actual people or events. The family at the bank doors is a composite scene-setting device, not a portrait of a specific named person.\n\n#BankPanic1933 #BankHoliday #GreatDepression #FDR #ForgottenFeats #TrueStory #BankRun #FDIC #1933 #AmericanHistory #ForgottenHistory #FranklinRoosevelt #FiresideChat #Detroit #BankingCrisis\n\nMORE STORIES FROM OUR OTHER CHANNELS\n🌙 The 3AM Files — true horror stories every night: The Passenger in My Cab Had No Reflection — A True Night Taxi Horror Story — https://youtu.be/t2GsI34GnT4\n🚀 EmpireTales — daily HFY sci-fi stories: https://www.youtube.com/@EmpireTalesHistory",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/rZUieFbCqn4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/rZUieFbCqn4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/rZUieFbCqn4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/rZUieFbCqn4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/rZUieFbCqn4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Forgotten Feats",
+    "tags": [
+     "bank panic 1933",
+     "bank holiday 1933",
+     "Great Depression",
+     "FDR",
+     "Franklin Roosevelt",
+     "fireside chat",
+     "Emergency Banking Act",
+     "FDIC",
+     "bank run",
+     "Detroit banks",
+     "Henry Ford",
+     "Michigan bank holiday",
+     "forgotten history",
+     "American history",
+     "1933 banking crisis",
+     "true story"
+    ],
+    "categoryId": "24",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "When America's Banks Closed for a Week — The Forgotten Panic of 1933",
+     "description": "It is Monday morning, the sixth of March, 1933, and all across America, people are walking to their banks — and finding the doors locked. Not one bank. Every bank in the country, from the smallest town savings bank to the great marble banks of New York, closed on the same morning.\n\nPicture a family standing outside their bank. The father holds a small savings book — every dollar they have in the world. Their money, their rent, the food for their children is inside that building — and they cannot reach it.\n\nHow does a whole country lose its banks in a single morning? The answer begins three years earlier. Between 1930 and 1933, more than nine thousand American banks collapsed, one after another. When word spread that a bank was in trouble, people rushed to take their money out all at once — a bank run — and no bank can pay every depositor on the same day, because the money is out on loan. So the run itself kills the bank, even one that might have survived.\n\nThe panic reached its breaking point in Detroit, on Valentine's Day, 1933. The Union Guardian Trust Company was in deep trouble, and Henry Ford — Detroit's largest depositor, with seven and a half million dollars in the trust — refused to leave his money there, and threatened to pull all Ford money out of Detroit's First National Bank as well. On the fourteenth of February, Michigan's governor, William Comstock, declared an eight-day holiday for every bank in Michigan. Five hundred and fifty banks closed their doors, and the fear spread state to state.\n\nOn Saturday, the fourth of March, Franklin Roosevelt took the oath of office — and inherited a country whose banks were already falling. Thirty-six hours later, at one o'clock in the morning on Monday, the sixth of March, he signed Proclamation 2039. It closed every bank in the United States. For four days, America ran on whatever cash people already had in their pockets.\n\nWhile the banks sat silent, Washington moved fast. On Thursday, the ninth of March, Congress passed the Emergency Banking Act in hours. Examiners fanned out across America to sort the sound banks from the broken ones. And on Sunday night, the twelfth of March, Roosevelt sat down at a microphone for his first fireside chat, and told the country that their money was safer in a reopened bank than under the mattress at home.\n\nOn Monday morning, the thirteenth of March, the sound banks in America's twelve Federal Reserve cities opened their doors. Long lines formed — but people were not only taking money out. They were bringing money back, and by the end of the day, in bank after bank, more money had been deposited than withdrawn. By the fifteenth of March, banks holding about ninety percent of the country's banking resources had reopened. About four thousand banks never reopened after the holiday, and their depositors lost everything they had saved. But the run was over.\n\nThree months later, on the sixteenth of June, 1933, Roosevelt signed the Banking Act, creating the Federal Deposit Insurance Corporation. Deposit insurance began on the first of January, 1934, protecting two thousand five hundred dollars for every depositor. Today the FDIC protects two hundred and fifty thousand dollars for every depositor, in every insured bank — and no depositor has ever lost a penny of insured money.\n\nChapters:\n00:00 The Morning the Doors Would Not Open\n01:12 Three Years of Falling Banks\n02:33 Detroit, Valentine's Day\n03:53 A New President, Thirty-Six Hours In\n05:13 The Law Written in a Single Day\n06:26 The Voice on the Radio\n07:44 The Doors Open Again\n08:57 The Promise Written in Law\n\nSources: FRASER (Federal Reserve Bank of St. Louis), \"Uncurrent Events: The Bank Holiday of 1933\" — Michigan eight-day holiday (14 Feb 1933), Henry Ford's $7.5M deposit in the Union Guardian Trust, Proclamation 2039 (1:00 a.m., 6 Mar 1933), four-day national holiday, reopening 13–15 Mar 1933; FRASER, \"Bank Suspensions 1892–1935\"; FDIC Deposit Insurance FAQs — insurance from 1 Jan 1934 at $2,500, coverage today $250,000 per depositor, per insured bank. Note: the national holiday was a four-day proclamation (6–9 Mar), with sound banks reopening 13–15 Mar — \"Closed for a Week\" describes the 6–13 Mar span.\n\nThis video is an original documentary narration with AI-generated images in a painterly documentary style — illustrations of the story, not photographs of the actual people or events. The family at the bank doors is a composite scene-setting device, not a portrait of a specific named person.\n\n#BankPanic1933 #BankHoliday #GreatDepression #FDR #ForgottenFeats #TrueStory #BankRun #FDIC #1933 #AmericanHistory #ForgottenHistory #FranklinRoosevelt #FiresideChat #Detroit #BankingCrisis\n\nMORE STORIES FROM OUR OTHER CHANNELS\n🌙 The 3AM Files — true horror stories every night: The Passenger in My Cab Had No Reflection — A True Night Taxi Horror Story — https://youtu.be/t2GsI34GnT4\n🚀 EmpireTales — daily HFY sci-fi stories: https://www.youtube.com/@EmpireTalesHistory"
+    }
+   },
+   "contentDetails": {
+    "duration": "PT10M33S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "15",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "LBVNnU6TLpmqiyc8ZfYlW-5LpRY",
+   "id": "xVLtZ1ARjU4",
+   "snippet": {
+    "publishedAt": "2026-11-29T15:00:32Z",
+    "channelId": "UCwSm7NXm4-oh08dArm-z6AQ",
+    "title": "Why a Bank Sent $5 Million Back to the Fed in 1933",
+    "description": "On February 27, 1933, Ted Joslin and his wife, Rowena, took money out of their Washington bank. It went into receivership the next day. Two weeks later, Americans were lining up at banks again. This time, many of them had brought cash to deposit.\n\nThis Great Depression documentary follows the 1933 bank holiday from Joslin’s private diary to Franklin D. Roosevelt’s first fireside chat. A photograph from Cleveland, a church collection in Boston, and the Federal Reserve’s own figures tell the story of how Americans decided which banks to trust.\n\nCHAPTERS\n00:00 The president, his press aide, and a bank run\n01:49 The panic spreads from Detroit\n02:30 Why a good loan can’t fill a teller’s drawer\n03:20 Roosevelt closes the banks\n04:33 The bankers who came with suitcases\n05:19 The Emergency Banking Act\n06:32 The first fireside chat\n07:14 One city name, two reopening dates\n07:40 The line at the receiving window\n08:22 Where the $1.225 billion came from\n08:47 The bank that stayed closed\n\nSOURCES\n\nTheodore Joslin’s diary entry, February 27, 1933. Herbert Hoover Presidential Library.\nhttps://www.archives.gov/exhibits/eyewitness/assets/html/11.1.1.jpg\n\nNational Constitution Center exhibition checklist, page 4. Diary, Cleveland depositors, and the 1932 photograph of Hoover and Joslin.\nhttps://constitutioncenter.org/media/files/eye_items.pdf\n\nFederal Reserve Bulletin, March 1933. Bank holiday proclamation, Treasury regulations and emergency legislation.\nhttps://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_031933.pdf\n\nEmergency Banking Act, March 9, 1933. Original statute, 48 Stat. 1.\nhttps://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1.pdf\n\nRoosevelt’s first fireside chat, March 12, 1933. Original radio address, FDR Presidential Library.\nhttps://www.fdrlibrary.org/documents/356632/390886/First%2BFireside%2BChat%2BSpeech%2BText.pdf/2015e23d-d0dd-49f4-b038-7fdf45cfaf9c\n\nAssociated Press, March 13, 1933, published in the Evening Star. Look for the report on “the right window.”\nhttps://tile.loc.gov/storage-services/service/ndnp/dlc/batch_dlc_1chagall_ver01/data/sn83045462/00280601019/1933031301/0007.pdf\n\nFederal Reserve Bulletin, April 1933, page 209. Currency returned by the public and the banks.\nhttps://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_041933.pdf\n\nFederal Reserve Bank of Boston. Closed for the Holiday, with the Boston Herald report on church collections.\nhttps://fraser.stlouisfed.org/files/docs/historical/frbbos/closedfortheholiday_frbboston.pdf\n\nFederal Reserve Bank of Kansas City. Confidence Restored, pp. 154–155. Denver, reopening dates, and the $5 million.\nhttps://www.kansascityfed.org/documents/6507/confidencerestored.pdf\n\nNational Register of Historic Places, Commercial National Bank. See section 8 for the 1937 safe deposit box notice.\nhttps://npgallery.nps.gov/GetAsset/94fec0b5-b3aa-4c61-a016-d7e331887d18/\n\nFDIC. A Brief History of Deposit Insurance in the United States. Federal coverage began January 1, 1934.\nhttps://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf\n\nThis film combines original archival photographs and documents with labeled AI-assisted illustrations. The grocer and his truck are an illustrative example. Narration uses a synthetic voice.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/xVLtZ1ARjU4/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/xVLtZ1ARjU4/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/xVLtZ1ARjU4/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/xVLtZ1ARjU4/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/xVLtZ1ARjU4/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Obsidian Finance",
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "Why a Bank Sent $5 Million Back to the Fed in 1933",
+     "description": "On February 27, 1933, Ted Joslin and his wife, Rowena, took money out of their Washington bank. It went into receivership the next day. Two weeks later, Americans were lining up at banks again. This time, many of them had brought cash to deposit.\n\nThis Great Depression documentary follows the 1933 bank holiday from Joslin’s private diary to Franklin D. Roosevelt’s first fireside chat. A photograph from Cleveland, a church collection in Boston, and the Federal Reserve’s own figures tell the story of how Americans decided which banks to trust.\n\nCHAPTERS\n00:00 The president, his press aide, and a bank run\n01:49 The panic spreads from Detroit\n02:30 Why a good loan can’t fill a teller’s drawer\n03:20 Roosevelt closes the banks\n04:33 The bankers who came with suitcases\n05:19 The Emergency Banking Act\n06:32 The first fireside chat\n07:14 One city name, two reopening dates\n07:40 The line at the receiving window\n08:22 Where the $1.225 billion came from\n08:47 The bank that stayed closed\n\nSOURCES\n\nTheodore Joslin’s diary entry, February 27, 1933. Herbert Hoover Presidential Library.\nhttps://www.archives.gov/exhibits/eyewitness/assets/html/11.1.1.jpg\n\nNational Constitution Center exhibition checklist, page 4. Diary, Cleveland depositors, and the 1932 photograph of Hoover and Joslin.\nhttps://constitutioncenter.org/media/files/eye_items.pdf\n\nFederal Reserve Bulletin, March 1933. Bank holiday proclamation, Treasury regulations and emergency legislation.\nhttps://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_031933.pdf\n\nEmergency Banking Act, March 9, 1933. Original statute, 48 Stat. 1.\nhttps://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1.pdf\n\nRoosevelt’s first fireside chat, March 12, 1933. Original radio address, FDR Presidential Library.\nhttps://www.fdrlibrary.org/documents/356632/390886/First%2BFireside%2BChat%2BSpeech%2BText.pdf/2015e23d-d0dd-49f4-b038-7fdf45cfaf9c\n\nAssociated Press, March 13, 1933, published in the Evening Star. Look for the report on “the right window.”\nhttps://tile.loc.gov/storage-services/service/ndnp/dlc/batch_dlc_1chagall_ver01/data/sn83045462/00280601019/1933031301/0007.pdf\n\nFederal Reserve Bulletin, April 1933, page 209. Currency returned by the public and the banks.\nhttps://fraser.stlouisfed.org/files/docs/publications/FRB/1930s/frb_041933.pdf\n\nFederal Reserve Bank of Boston. Closed for the Holiday, with the Boston Herald report on church collections.\nhttps://fraser.stlouisfed.org/files/docs/historical/frbbos/closedfortheholiday_frbboston.pdf\n\nFederal Reserve Bank of Kansas City. Confidence Restored, pp. 154–155. Denver, reopening dates, and the $5 million.\nhttps://www.kansascityfed.org/documents/6507/confidencerestored.pdf\n\nNational Register of Historic Places, Commercial National Bank. See section 8 for the 1937 safe deposit box notice.\nhttps://npgallery.nps.gov/GetAsset/94fec0b5-b3aa-4c61-a016-d7e331887d18/\n\nFDIC. A Brief History of Deposit Insurance in the United States. Federal coverage began January 1, 1934.\nhttps://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf\n\nThis film combines original archival photographs and documents with labeled AI-assisted illustrations. The grocer and his truck are an illustrative example. Narration uses a synthetic voice."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT10M1S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "101",
+    "likeCount": "2",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "CrtPnq4JlXbBTcTBmjQvaTBnhYo",
+   "id": "LzDPsjAnZLU",
+   "snippet": {
+    "publishedAt": "2026-11-18T22:15:57Z",
+    "channelId": "UCF9dT5qNLg--9qhHg1CdK4g",
+    "title": "America Shut Every Bank for a Week. Then It Took Your Gold.",
+    "description": "On Monday, March 6, 1933, every bank in America was closed by order of the new president. Four weeks later, owning gold became a crime punishable by up to 10 years in prison. And one $20 gold coin from that year would later sell for $18.9 million.\n\nThis is the story of the 1933 bank holiday: the Michigan panic that set it off, the Emergency Banking Act that Congress passed after less than 40 minutes of debate, FDR's first fireside chat, Executive Order 6102, the lawyer who sued his own bank to get his gold back, the \"lucky number\" gold price, Fort Knox, and the 1933 Double Eagle, the coin that was never supposed to exist.\n\nChapters\n0:00 Closed\n1:04 Three Years of Runs\n2:15 The Domino in Detroit\n3:27 The Four-Month Wait\n4:38 Fear Itself\n6:13 Forty Minutes\n7:45 The Fireside Chat\n8:52 The Line Went the Other Way\n9:49 Hand Over Your Gold\n11:19 Gold Indictment Number One\n12:20 The Lucky Number\n14:25 The Coin That Shouldn't Exist\n17:01 What 1933 Still Does for You\n\nSources\nFederal Reserve History: Bank Holiday of 1933: https://www.federalreservehistory.org/essays/bank-holiday-of-1933\nFederal Reserve History: Emergency Banking Act of 1933: https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933\nSilber, Why Did FDR's Bank Holiday Succeed? (NY Fed, 2009): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf\nFDR, Fireside Chat on Banking (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking\nHoover's letter to FDR, Feb 18, 1933: https://teachingamericanhistory.org/document/letter-to-franklin-d-roosevelt/\nCampbell v. Chase National Bank (1933), with the text of EO 6102: https://law.justia.com/cases/federal/district-courts/FSupp/5/156/2250695\nTime: Gold Indictment No. 1: https://content.time.com/time/subscriber/article/0,33009,882486,00.html\nNorman v. Baltimore & Ohio R. Co. (1935): https://www.law.cornell.edu/supremecourt/text/294/240\nUS Mint: Fort Knox history: https://www.usmint.gov/news/inside-the-mint/fort-knox-history\nUS Mint: the 1933 Double Eagle sale (2002): https://www.usmint.gov/news/press-releases/20020207-the-united-states-government-to-sell-the-famed-1933-double-eagle-the-most-valuable-gold-coin-in-the-world\nUS Mint: 10 Double Eagles recovered (2005): https://www.usmint.gov/news/press-releases/20050811-mint-recovers-10-famed-double-eagles\nCoin World: the 2021 Sotheby's record: https://www.coinworld.com/news/us-coins/1933-double-eagle-tops-18-point-8-million-dollars-for-new-record\nFDIC: 90 years of deposit insurance: https://www.fdic.gov/90years\nTreasury, Fed and FDIC joint statement, March 12, 2023: https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm\n\nRipplomics: money history, one ripple at a time.\n\n#history #economics #gold",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/LzDPsjAnZLU/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/LzDPsjAnZLU/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/LzDPsjAnZLU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/LzDPsjAnZLU/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/LzDPsjAnZLU/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Ripplomics",
+    "tags": [
+     "1933 bank holiday",
+     "bank holiday 1933",
+     "executive order 6102",
+     "gold confiscation",
+     "fdr gold ban",
+     "1933 double eagle",
+     "most expensive coin",
+     "great depression",
+     "bank run",
+     "fireside chat",
+     "emergency banking act",
+     "gold reserve act",
+     "fort knox",
+     "fdic history",
+     "silicon valley bank",
+     "money history",
+     "economic history",
+     "ripplomics"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "America Shut Every Bank for a Week. Then It Took Your Gold.",
+     "description": "On Monday, March 6, 1933, every bank in America was closed by order of the new president. Four weeks later, owning gold became a crime punishable by up to 10 years in prison. And one $20 gold coin from that year would later sell for $18.9 million.\n\nThis is the story of the 1933 bank holiday: the Michigan panic that set it off, the Emergency Banking Act that Congress passed after less than 40 minutes of debate, FDR's first fireside chat, Executive Order 6102, the lawyer who sued his own bank to get his gold back, the \"lucky number\" gold price, Fort Knox, and the 1933 Double Eagle, the coin that was never supposed to exist.\n\nChapters\n0:00 Closed\n1:04 Three Years of Runs\n2:15 The Domino in Detroit\n3:27 The Four-Month Wait\n4:38 Fear Itself\n6:13 Forty Minutes\n7:45 The Fireside Chat\n8:52 The Line Went the Other Way\n9:49 Hand Over Your Gold\n11:19 Gold Indictment Number One\n12:20 The Lucky Number\n14:25 The Coin That Shouldn't Exist\n17:01 What 1933 Still Does for You\n\nSources\nFederal Reserve History: Bank Holiday of 1933: https://www.federalreservehistory.org/essays/bank-holiday-of-1933\nFederal Reserve History: Emergency Banking Act of 1933: https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933\nSilber, Why Did FDR's Bank Holiday Succeed? (NY Fed, 2009): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf\nFDR, Fireside Chat on Banking (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking\nHoover's letter to FDR, Feb 18, 1933: https://teachingamericanhistory.org/document/letter-to-franklin-d-roosevelt/\nCampbell v. Chase National Bank (1933), with the text of EO 6102: https://law.justia.com/cases/federal/district-courts/FSupp/5/156/2250695\nTime: Gold Indictment No. 1: https://content.time.com/time/subscriber/article/0,33009,882486,00.html\nNorman v. Baltimore & Ohio R. Co. (1935): https://www.law.cornell.edu/supremecourt/text/294/240\nUS Mint: Fort Knox history: https://www.usmint.gov/news/inside-the-mint/fort-knox-history\nUS Mint: the 1933 Double Eagle sale (2002): https://www.usmint.gov/news/press-releases/20020207-the-united-states-government-to-sell-the-famed-1933-double-eagle-the-most-valuable-gold-coin-in-the-world\nUS Mint: 10 Double Eagles recovered (2005): https://www.usmint.gov/news/press-releases/20050811-mint-recovers-10-famed-double-eagles\nCoin World: the 2021 Sotheby's record: https://www.coinworld.com/news/us-coins/1933-double-eagle-tops-18-point-8-million-dollars-for-new-record\nFDIC: 90 years of deposit insurance: https://www.fdic.gov/90years\nTreasury, Fed and FDIC joint statement, March 12, 2023: https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm\n\nRipplomics: money history, one ripple at a time.\n\n#history #economics #gold"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "PT19M18S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "9341",
+    "likeCount": "71",
+    "favoriteCount": "0",
+    "commentCount": "16"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "PauB9JmI6YLwcgyJ0mHfPK7V3vg",
+   "id": "UJcJ_uwbY_Q",
+   "snippet": {
+    "publishedAt": "2026-11-19T20:00:08Z",
+    "channelId": "UCcNtOUYDtHjj3y_1J0y1W_w",
+    "title": "The Great Depression: The Week Every Bank in America Closed",
+    "description": "In March 1933, three years into the Great Depression, every bank in America was closed. One week later Americans lined up at the banks again, this time to put their money back. We read the newspapers of December 1930 and March 1933 to find out what changed.\n\nWhy did banks fail in the Great Depression? What was the bank holiday of 1933? Why did Roosevelt close the banks? How did his first fireside chat stop the bank runs? This documentary answers each one from the newspapers of the time.\n\nAlso in this film: the Bank of United States failure of December 1930, bank runs, Franklin D. Roosevelt's first fireside chat, the Emergency Banking Act, gold hoarding, deposit insurance and the FDIC.\n\nChapters\n0:00 Every Bank Closed\n0:46 The Bank of United States (Dec. 1930)\n2:15 A Line a Block Long\n3:00 Bank Runs, 1930 to 1933\n4:34 The 1933 Bank Holiday\n6:10 The First Fireside Chat (Mar. 12, 1933)\n7:44 The Lines Come Back\n9:37 The Banks That Never Opened\n10:12 Deposit Insurance (1934)\n\nSources\n- Chronicling America, Library of Congress: newspaper pages of Dec 1930 and Feb to Mar 1933 (each clipping is named on screen) (primary) https://chroniclingamerica.loc.gov/\n- New Britain Herald, 11 and 22 Dec 1930; The Washington Times, 11 Dec 1930; Evening Star (Washington), 12 Dec 1930 (primary)\n- Evening Star, 6, 7, 13, 16 and 19 Mar 1933; The Washington Times, 3, 14 and 16 Mar 1933 (primary)\n- The Waterbury Democrat, 13 and 14 Mar 1933; The Indianapolis Times, 4, 6, 11 and 15 Mar 1933; The Bismarck Tribune, 14 Feb and 2, 14 Mar 1933 (primary)\n- The Kusko Times (Alaska), 13 Dec 1930; Daily Alaska Empire and Seward Daily Gateway, 10 Mar 1933; The Key West Citizen, 15 Mar 1933 (primary)\n- Imperial Valley Press (California), 13 Mar 1933: \"Banks licensed by the treasury were permitted to open today\" (primary)\n- The New York Times, 16 Oct 1929: Irving Fisher's \"permanently high plateau\" (microfilm, Internet Archive), the callback to video 002 (primary)\n- Franklin D. Roosevelt, first fireside chat, 12 Mar 1933 (as printed 13 Mar 1933; transcripts: Miller Center, APM Reports) (primary)\n- Board of Governors of the Federal Reserve System, Banking and Monetary Statistics 1914-1941 (1943), bank suspensions; FRED series X14AICBS (primary)\n- FDIC, history of deposit insurance (insurance in effect 1 Jan 1934, $2,500) https://www.fdic.gov/\n\nCredits\n- Film: Ford Film Collection, National Archives (public domain)\n- Film: Universal Newsreel, National Archives (public domain)\n- Newspaper pages: Chronicling America, Library of Congress (public domain or no known restrictions)\n- Newspaper pages: The New York Times (1929), microfilm via the Internet Archive (public domain)\n- Photos: Wikimedia Commons (public domain and CC0)\n- Sound effects under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), edited (trimmed, filtered and mixed): \"WWS Typewriter\" by Work With Sounds / Konrad Gutkowski, https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg\n- Music: YouTube Audio Library (Beyond the Lows by The Whole Other; Minor Lament for Solo Bass by John Patitucci; Far The Days Come by Letter Box; Anxious by Sextile)\n\n#GreatDepression #BankRun #FinancialHistory",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "uhd": {
+      "url": "https://i.ytimg.com/vi/UJcJ_uwbY_Q/uhddefault.jpg",
+      "width": 3840,
+      "height": 2160
+     }
+    },
+    "channelTitle": "Vault 1929",
+    "tags": [
+     "1930s banks",
+     "1933 bank holiday",
+     "Bank of United States",
+     "Emergency Banking Act 1933",
+     "FDIC history",
+     "FDR fireside chat",
+     "Great Depression",
+     "bank run",
+     "deposit insurance history",
+     "financial history",
+     "first fireside chat 1933",
+     "great depression bank runs"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en-US",
+    "localized": {
+     "title": "The Great Depression: The Week Every Bank in America Closed",
+     "description": "In March 1933, three years into the Great Depression, every bank in America was closed. One week later Americans lined up at the banks again, this time to put their money back. We read the newspapers of December 1930 and March 1933 to find out what changed.\n\nWhy did banks fail in the Great Depression? What was the bank holiday of 1933? Why did Roosevelt close the banks? How did his first fireside chat stop the bank runs? This documentary answers each one from the newspapers of the time.\n\nAlso in this film: the Bank of United States failure of December 1930, bank runs, Franklin D. Roosevelt's first fireside chat, the Emergency Banking Act, gold hoarding, deposit insurance and the FDIC.\n\nChapters\n0:00 Every Bank Closed\n0:46 The Bank of United States (Dec. 1930)\n2:15 A Line a Block Long\n3:00 Bank Runs, 1930 to 1933\n4:34 The 1933 Bank Holiday\n6:10 The First Fireside Chat (Mar. 12, 1933)\n7:44 The Lines Come Back\n9:37 The Banks That Never Opened\n10:12 Deposit Insurance (1934)\n\nSources\n- Chronicling America, Library of Congress: newspaper pages of Dec 1930 and Feb to Mar 1933 (each clipping is named on screen) (primary) https://chroniclingamerica.loc.gov/\n- New Britain Herald, 11 and 22 Dec 1930; The Washington Times, 11 Dec 1930; Evening Star (Washington), 12 Dec 1930 (primary)\n- Evening Star, 6, 7, 13, 16 and 19 Mar 1933; The Washington Times, 3, 14 and 16 Mar 1933 (primary)\n- The Waterbury Democrat, 13 and 14 Mar 1933; The Indianapolis Times, 4, 6, 11 and 15 Mar 1933; The Bismarck Tribune, 14 Feb and 2, 14 Mar 1933 (primary)\n- The Kusko Times (Alaska), 13 Dec 1930; Daily Alaska Empire and Seward Daily Gateway, 10 Mar 1933; The Key West Citizen, 15 Mar 1933 (primary)\n- Imperial Valley Press (California), 13 Mar 1933: \"Banks licensed by the treasury were permitted to open today\" (primary)\n- The New York Times, 16 Oct 1929: Irving Fisher's \"permanently high plateau\" (microfilm, Internet Archive), the callback to video 002 (primary)\n- Franklin D. Roosevelt, first fireside chat, 12 Mar 1933 (as printed 13 Mar 1933; transcripts: Miller Center, APM Reports) (primary)\n- Board of Governors of the Federal Reserve System, Banking and Monetary Statistics 1914-1941 (1943), bank suspensions; FRED series X14AICBS (primary)\n- FDIC, history of deposit insurance (insurance in effect 1 Jan 1934, $2,500) https://www.fdic.gov/\n\nCredits\n- Film: Ford Film Collection, National Archives (public domain)\n- Film: Universal Newsreel, National Archives (public domain)\n- Newspaper pages: Chronicling America, Library of Congress (public domain or no known restrictions)\n- Newspaper pages: The New York Times (1929), microfilm via the Internet Archive (public domain)\n- Photos: Wikimedia Commons (public domain and CC0)\n- Sound effects under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), edited (trimmed, filtered and mixed): \"WWS Typewriter\" by Work With Sounds / Konrad Gutkowski, https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg\n- Music: YouTube Audio Library (Beyond the Lows by The Whole Other; Minor Lament for Solo Bass by John Patitucci; Far The Days Come by Letter Box; Anxious by Sextile)\n\n#GreatDepression #BankRun #FinancialHistory"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "PT11M58S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "6",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "4VIPGcxgJjuK5Imdg8PvEFS5IF8",
+   "id": "xxhpLt-YbAo",
+   "snippet": {
+    "publishedAt": "2026-11-13T23:00:05Z",
+    "channelId": "UCK9nc0J_Mfd_MGzyaSLXddg",
+    "title": "What If Every Bank Closed for 5 Days? (1933 Banking Crisis)",
+    "description": "What happens if banks collapse? In March 1933 America found out: every bank in the country locked its doors, and nobody could touch their money.\n\nPenny and Grandpa Walt rewind to the 1933 bank holiday: why a bank can never pay everyone at once, how families lived on store tabs and wooden money, the emergency law Congress passed after about 38 minutes of debate, the radio talk that turned a bank run around, and why your deposits are insured today. Plus the modern bank freezes in Greece (2015), Cyprus (2013), Argentina (2001) and Lebanon (2019).\n\nIf your bank account froze tomorrow, how long could you last?\n\n0:00 What if every bank closed?\n0:54 March 6, 1933: the bank holiday\n2:08 Why banks can't pay everyone\n2:55 Living without cash\n4:31 It happened again: Michigan, Greece, Cyprus\n6:05 Argentina and Lebanon\n6:57 38 minutes in Congress\n8:47 The Fireside Chat\n9:44 The money comes back\n10:44 Why deposits are insured today\n11:10 What 5 closed days would mean now\n\nSources:\n- William L. Silber, \"Why Did FDR's Bank Holiday Succeed?\", Federal Reserve Bank of New York Economic Policy Review (July 2009)\n- Susan Estabrook Kennedy, *The Banking Crisis of 1933* (University Press of Kentucky, 1973)\n- Milton Friedman & Anna J. Schwartz, *A Monetary History of the United States, 1867–1960* (Princeton University Press, 1963)\n- Federal Reserve Bank of Boston, *Closed for the Holiday: The Bank Holiday of 1933* (1996)\n- International Monetary Fund (IMF), Country Reports: Argentina (2001), Cyprus (2013), Greece (2015), Lebanon (2019)\n\nAnimated with AI tools; written, researched and fact-checked by humans. History and analysis only — not financial advice.\n\nMusic: \"Air on the G String\" and \"Winter, Largo\" — Golden Cut Reborn (YouTube Audio Library)\n\n#moneyhistory #economics #history",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/xxhpLt-YbAo/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/xxhpLt-YbAo/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/xxhpLt-YbAo/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/xxhpLt-YbAo/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/xxhpLt-YbAo/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Money Rewind",
+    "tags": [
+     "what happens if banks collapse",
+     "what if banks collapse",
+     "1933 banking crisis",
+     "bank holiday 1933",
+     "bank run",
+     "bank account freeze",
+     "FDIC",
+     "fireside chat",
+     "emergency banking act",
+     "great depression",
+     "Cyprus 2013",
+     "Greece 2015",
+     "history of money"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "What If Every Bank Closed for 5 Days? (1933 Banking Crisis)",
+     "description": "What happens if banks collapse? In March 1933 America found out: every bank in the country locked its doors, and nobody could touch their money.\n\nPenny and Grandpa Walt rewind to the 1933 bank holiday: why a bank can never pay everyone at once, how families lived on store tabs and wooden money, the emergency law Congress passed after about 38 minutes of debate, the radio talk that turned a bank run around, and why your deposits are insured today. Plus the modern bank freezes in Greece (2015), Cyprus (2013), Argentina (2001) and Lebanon (2019).\n\nIf your bank account froze tomorrow, how long could you last?\n\n0:00 What if every bank closed?\n0:54 March 6, 1933: the bank holiday\n2:08 Why banks can't pay everyone\n2:55 Living without cash\n4:31 It happened again: Michigan, Greece, Cyprus\n6:05 Argentina and Lebanon\n6:57 38 minutes in Congress\n8:47 The Fireside Chat\n9:44 The money comes back\n10:44 Why deposits are insured today\n11:10 What 5 closed days would mean now\n\nSources:\n- William L. Silber, \"Why Did FDR's Bank Holiday Succeed?\", Federal Reserve Bank of New York Economic Policy Review (July 2009)\n- Susan Estabrook Kennedy, *The Banking Crisis of 1933* (University Press of Kentucky, 1973)\n- Milton Friedman & Anna J. Schwartz, *A Monetary History of the United States, 1867–1960* (Princeton University Press, 1963)\n- Federal Reserve Bank of Boston, *Closed for the Holiday: The Bank Holiday of 1933* (1996)\n- International Monetary Fund (IMF), Country Reports: Argentina (2001), Cyprus (2013), Greece (2015), Lebanon (2019)\n\nAnimated with AI tools; written, researched and fact-checked by humans. History and analysis only — not financial advice.\n\nMusic: \"Air on the G String\" and \"Winter, Largo\" — Golden Cut Reborn (YouTube Audio Library)\n\n#moneyhistory #economics #history"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "PT12M4S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "5",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "Eu9a6uHhoHJ2fR1i8WZeXzxpRDs",
+   "id": "0qYyT9_jAGo",
+   "snippet": {
+    "publishedAt": "2026-11-30T16:00:06Z",
+    "channelId": "UC3ON6gKhLWnKEnT6RxGkTNA",
+    "title": "March 1933: The Week Every Bank in America Closed",
+    "description": "On Monday, March 6, 1933, every bank in the United States was ordered to close. Thousands of banks had already failed, and millions of families had lost their life savings. How did ordinary Americans get by during the week the money stopped? And how did one radio broadcast convince a terrified nation to put its money back in the bank? The true story of the bank runs, the bank holiday, Roosevelt's first fireside chat, and why your grandparents kept cash hidden at home.\n\nDid your family lose money when the banks failed? Tell me in the comments.\n\n#GreatDepression #BankRun #1933 #AmericanHistory #History\n\nPhotos: Farm Security Administration / Office of War Information collection (Library of Congress), National Archives, and other public domain sources via Wikimedia Commons.",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/0qYyT9_jAGo/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/0qYyT9_jAGo/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/0qYyT9_jAGo/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/0qYyT9_jAGo/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/0qYyT9_jAGo/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Frontier Facts",
+    "tags": [
+     "great depression",
+     "bank run",
+     "bank holiday 1933",
+     "1933",
+     "fireside chat",
+     "franklin roosevelt",
+     "bank failures",
+     "1930s",
+     "depression era",
+     "american history",
+     "fdic history",
+     "frontier facts"
+    ],
+    "categoryId": "22",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "March 1933: The Week Every Bank in America Closed",
+     "description": "On Monday, March 6, 1933, every bank in the United States was ordered to close. Thousands of banks had already failed, and millions of families had lost their life savings. How did ordinary Americans get by during the week the money stopped? And how did one radio broadcast convince a terrified nation to put its money back in the bank? The true story of the bank runs, the bank holiday, Roosevelt's first fireside chat, and why your grandparents kept cash hidden at home.\n\nDid your family lose money when the banks failed? Tell me in the comments.\n\n#GreatDepression #BankRun #1933 #AmericanHistory #History\n\nPhotos: Farm Security Administration / Office of War Information collection (Library of Congress), National Archives, and other public domain sources via Wikimedia Commons."
+    }
+   },
+   "contentDetails": {
+    "duration": "PT7M34S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "18",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "TTo1_n3Jk2a9Vt81bToY1mp-euM",
+   "id": "6HknXBTNuAE",
+   "snippet": {
+    "publishedAt": "2026-11-30T00:00:13Z",
+    "channelId": "UCXKhgSLSGMW5EC-b1EciDbg",
+    "title": "What If You Woke Up on October 29, 1929?",
+    "description": "Tuesday, October 29, 1929. You wake up with $500 in the bank down the street, about $10,000 in today's money. By 3 p.m. Wall Street has one of the worst days in its history.\nBut the crash wasn't the worst day for your money. The banks were: more than 9,000 of them were gone by 1933.\n\nHour by hour, then year by year, on one whiteboard: what happened on Wall Street, what your bank really does with your money, the bank runs of 1930, why it kept getting worse, the worst day in March 1933, the radio speech that brought the money back, and the one number that says how safe your savings are today.\n\nEducational content, not financial advice. Check that your bank or credit union is federally insured and what your accounts are covered for.\n\nChapters:\n0:00 You wake up on October 29, 1929\n1:10 What's happening on Wall Street?\n2:43 Where is your $500, really?\n3:15 What if everyone comes at once?\n4:30 Why did it keep getting worse?\n5:56 What happened on the worst day?\n7:34 Why is your money safe today?\n9:03 What did it really cost you?\n\nHow the numbers were worked out: the Dow fell nearly 13% on Black Monday (Oct 28, 1929) and nearly 12% on Black Tuesday; 16,410,030 shares traded on Oct 29, about twice the old record. It had risen from 63 (1921) to 381 (Sep 1929), bottomed at 41 in July 1932 (-89%) and only got back to its 1929 high in 1954. Banks that closed (FDIC): 1,350 in 1930, 2,293 in 1931, 1,453 in 1932 and 4,000 in 1933, 9,096 in all; depositors in those banks lost about $1.3 billion of $6.8 billion, about 20 cents per dollar on average (our arithmetic). The money supply fell nearly 30% (fall 1930 to winter 1933); unemployment rose from 3.2% to about 25% (1933 estimate). On March 4, 1933 banks in 37 states were closed or limited; on March 6 every bank in the country closed; the House passed the Emergency Banking Act after 40 minutes of debate; the first fireside chat was on March 12; by the end of March about two-thirds of the hoarded cash was back; stocks rose 15.34% on March 15; about 4,000 banks never reopened. Deposit insurance began on Jan 1, 1934 at $2,500; only 9 banks failed in 1934. Today: $250,000 per depositor, per insured bank, per ownership category (FDIC; credit unions: NCUA, same amount). Not covered: stocks, bonds, mutual funds, crypto, safe-deposit boxes; and not the failure of a money app that isn't a bank. The $500 savings book is an illustration ($500 in 1929 is about $9,900 in Oct 2026, BLS CPI).\n\nSources:\n- Federal Reserve History: Stock Market Crash of 1929, Banking Panics of 1930-31, Bank Holiday of 1933, The Great Depression: https://www.federalreservehistory.org\n- FDIC, A Brief History of Deposit Insurance (1998): https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf\n- FDIC, 90 Years: https://www.fdic.gov/90years\n- FDIC, Understanding Deposit Insurance: https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance\n- FDIC, Banking With Third-Party Apps: https://www.fdic.gov/consumer-resource-center/2024-06/banking-third-party-apps\n- NCUA, Share Insurance: https://ncua.gov/consumers/share-insurance-coverage\n- W. L. Silber, Why Did FDR's Bank Holiday Succeed? (FRBNY, 2009): https://www.newyorkfed.org/research/epr/09v15n1/0907silb.pdf\n- Irving Fisher, The Stock Market Crash - and After (1930); Lebergott, unemployment estimates (NBER); BLS CPI; FDR's fireside chat, Mar 12, 1933\n\nArchive footage and photos (public domain or CC0, via Wikimedia Commons, the Internet Archive, the National Archives, the Library of Congress and the FDR Library): AP photo of the crowd outside the NYSE (Oct 24, 1929); crowd outside the NYSE (1929); The New York Times, Oct 30, 1929; Bank of United States depositors (NY World-Telegram, 1931); the run on the American Union Bank (1932); War Comes to America (US War Department, 1945); Universal Newsreel (1930, 1933); The Fighting President (Universal, 1933).\n\nSound: \"Page Turn (1)\" by DrMinky (Freesound 167047) and \"thump0\" by themfish (Freesound 33847), CC BY 4.0; other effects CC0 from Freesound (receipt printer by azumarill, metal door by dilsun, coin by Mrguff, TV static by vacuumfan7072, and more). Music: original score with the Versilian Community Sample Library (CC0).\n\n#greatdepression #1929 #personalfinance",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/6HknXBTNuAE/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/6HknXBTNuAE/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/6HknXBTNuAE/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/6HknXBTNuAE/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/6HknXBTNuAE/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Ifcost",
+    "tags": [
+     "what if you woke up on october 29 1929",
+     "1929 stock market crash",
+     "black tuesday",
+     "great depression",
+     "bank run",
+     "bank runs 1930",
+     "great depression explained",
+     "stock market crash explained",
+     "fdic",
+     "is my money safe in the bank",
+     "fdic insurance limit",
+     "250000 fdic",
+     "bank holiday 1933",
+     "fdr fireside chat",
+     "history of money",
+     "personal finance",
+     "money explained",
+     "whiteboard animation",
+     "IfCost",
+     "what it really costs"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "What If You Woke Up on October 29, 1929?",
+     "description": "Tuesday, October 29, 1929. You wake up with $500 in the bank down the street, about $10,000 in today's money. By 3 p.m. Wall Street has one of the worst days in its history.\nBut the crash wasn't the worst day for your money. The banks were: more than 9,000 of them were gone by 1933.\n\nHour by hour, then year by year, on one whiteboard: what happened on Wall Street, what your bank really does with your money, the bank runs of 1930, why it kept getting worse, the worst day in March 1933, the radio speech that brought the money back, and the one number that says how safe your savings are today.\n\nEducational content, not financial advice. Check that your bank or credit union is federally insured and what your accounts are covered for.\n\nChapters:\n0:00 You wake up on October 29, 1929\n1:10 What's happening on Wall Street?\n2:43 Where is your $500, really?\n3:15 What if everyone comes at once?\n4:30 Why did it keep getting worse?\n5:56 What happened on the worst day?\n7:34 Why is your money safe today?\n9:03 What did it really cost you?\n\nHow the numbers were worked out: the Dow fell nearly 13% on Black Monday (Oct 28, 1929) and nearly 12% on Black Tuesday; 16,410,030 shares traded on Oct 29, about twice the old record. It had risen from 63 (1921) to 381 (Sep 1929), bottomed at 41 in July 1932 (-89%) and only got back to its 1929 high in 1954. Banks that closed (FDIC): 1,350 in 1930, 2,293 in 1931, 1,453 in 1932 and 4,000 in 1933, 9,096 in all; depositors in those banks lost about $1.3 billion of $6.8 billion, about 20 cents per dollar on average (our arithmetic). The money supply fell nearly 30% (fall 1930 to winter 1933); unemployment rose from 3.2% to about 25% (1933 estimate). On March 4, 1933 banks in 37 states were closed or limited; on March 6 every bank in the country closed; the House passed the Emergency Banking Act after 40 minutes of debate; the first fireside chat was on March 12; by the end of March about two-thirds of the hoarded cash was back; stocks rose 15.34% on March 15; about 4,000 banks never reopened. Deposit insurance began on Jan 1, 1934 at $2,500; only 9 banks failed in 1934. Today: $250,000 per depositor, per insured bank, per ownership category (FDIC; credit unions: NCUA, same amount). Not covered: stocks, bonds, mutual funds, crypto, safe-deposit boxes; and not the failure of a money app that isn't a bank. The $500 savings book is an illustration ($500 in 1929 is about $9,900 in Oct 2026, BLS CPI).\n\nSources:\n- Federal Reserve History: Stock Market Crash of 1929, Banking Panics of 1930-31, Bank Holiday of 1933, The Great Depression: https://www.federalreservehistory.org\n- FDIC, A Brief History of Deposit Insurance (1998): https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance.pdf\n- FDIC, 90 Years: https://www.fdic.gov/90years\n- FDIC, Understanding Deposit Insurance: https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance\n- FDIC, Banking With Third-Party Apps: https://www.fdic.gov/consumer-resource-center/2024-06/banking-third-party-apps\n- NCUA, Share Insurance: https://ncua.gov/consumers/share-insurance-coverage\n- W. L. Silber, Why Did FDR's Bank Holiday Succeed? (FRBNY, 2009): https://www.newyorkfed.org/research/epr/09v15n1/0907silb.pdf\n- Irving Fisher, The Stock Market Crash - and After (1930); Lebergott, unemployment estimates (NBER); BLS CPI; FDR's fireside chat, Mar 12, 1933\n\nArchive footage and photos (public domain or CC0, via Wikimedia Commons, the Internet Archive, the National Archives, the Library of Congress and the FDR Library): AP photo of the crowd outside the NYSE (Oct 24, 1929); crowd outside the NYSE (1929); The New York Times, Oct 30, 1929; Bank of United States depositors (NY World-Telegram, 1931); the run on the American Union Bank (1932); War Comes to America (US War Department, 1945); Universal Newsreel (1930, 1933); The Fighting President (Universal, 1933).\n\nSound: \"Page Turn (1)\" by DrMinky (Freesound 167047) and \"thump0\" by themfish (Freesound 33847), CC BY 4.0; other effects CC0 from Freesound (receipt printer by azumarill, metal door by dilsun, coin by Mrguff, TV static by vacuumfan7072, and more). Music: original score with the Versilian Community Sample Library (CC0).\n\n#greatdepression #1929 #personalfinance"
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT9M50S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "1",
+    "likeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "T0i5-ao6WxnY0ue6_X30GX2juyA",
+   "id": "9kQSCTLkglY",
+   "snippet": {
+    "publishedAt": "2026-10-25T00:30:37Z",
+    "channelId": "UCRX7HE_ZWFzzFKhXMFs6dew",
+    "title": "America Banned Private Gold — So Who Got to Keep It?",
+    "description": "Gold confiscation 1933: for 41 years, owning gold in America was a crime. On April 5, 1933, Franklin D. Roosevelt signed Executive Order 6102 and gave Americans 26 days to hand over their gold coins, gold bullion and gold certificates at $20.67 an ounce. Keep it, and you faced a $10,000 fine and up to 10 years in prison. Nine months later, the government set the price of the same ounce at $35. The people who turned their gold in never saw a cent of the difference.\n\nThis is the story of the people behind America's gold ban. Frederick Barber Campbell, a Manhattan lawyer with more than 5,000 ounces at Chase National Bank, sued his own bank and became \"Gold Indictment No. 1.\" The Secret Service chased gold coins across four cities. Treasury men met at the president's bedside and raised the gold price by 21 cents because it was \"a lucky number.\" The Supreme Court ruled 5 to 4 in the Gold Clause Cases of 1935, and Justice McReynolds said the Constitution as he knew it was gone.\n\nWe follow the 1933 Double Eagle, a $20 gold coin that was supposed to be melted, from the Philadelphia Mint to King Farouk of Egypt to a Secret Service sting at the Waldorf-Astoria and an $18.9 million auction. We go inside Fort Knox, from the 39 gold trains of 1937 to the day in 1974 when reporters were finally let in, and we do the math on what 1933 gold is worth today.\n\nTopics covered:\n- The 1933 bank panic and the National Bank Holiday\n- The Federal Reserve's list of people who withdrew gold\n- Executive Order 6102: the deadline, the $10,000 fine and the loopholes\n- Frederick Barber Campbell and the first gold indictment\n- Secret Service gold cases: Gus Farber, Louis Ruffino, Zelik Josefowitz\n- George Warren's gold theory and FDR's \"lucky number\" price\n- The Gold Reserve Act of 1934: $20.67 to $35\n- The Gold Clause Cases and the broken promise on Liberty Bonds\n- Silver nationalization in 1934\n- The 1933 Double Eagle and King Farouk\n- Fort Knox, Bretton Woods and the end of the gold window in 1971\n- Gold made legal again on December 31, 1974\n- What 1933 gold is worth today\n\nChapters:\n0:00 Intro\n0:31 The myth: soldiers at the door\n1:15 #1 The week the banks closed\n4:42 The list of names\n5:42 Why Washington wanted the gold\n6:20 #2 The order\n7:44 Who turned it in\n8:34 #3 The man who sued\n10:55 #4 Caught\n12:25 #5 The overnight profit\n15:59 #6 The broken promise\n19:45 #7 The coin that escaped\n22:26 Fort Knox and the end of the ban\n27:05 Today: what that gold is worth now\n29:02 Ending\n\nIf you enjoy forgotten stories about how Americans really lived with money, subscribe to The Old Ledger.\n\nSources used in this video:\n- Executive Order 6102 (April 5, 1933) and Executive Order 6260 (August 28, 1933), The American Presidency Project\n- Executive Order 6814 (August 9, 1934), The American Presidency Project\n- Federal Reserve Bank of New York, Liberty Street Economics, \"Historical Echoes: Reverse Bank Run\" (2012)\n- FRASER, Federal Reserve Bank of St. Louis: Board request for names and addresses of persons withdrawing gold since February 1, 1933\n- Time, \"Gold Indictment No. 1\" (1933)\n- Campbell v. Chase National Bank, 5 F. Supp. 156 (S.D.N.Y. 1933)\n- United States v. Ruffino (9th Cir. 1940)\n- Gold Reserve Act of 1934; Silver Purchase Act of 1934\n- Norman v. Baltimore & Ohio Railroad Co. and Perry v. United States (1935)\n- John Morton Blum, From the Morgenthau Diaries\n- U.S. Mint, Fort Knox history and 1974 inspection records\n- Numismatic News, \"Gold all there when Ft. Knox opened doors\"\n- Smithsonian National Numismatic Collection, 1933 Double Eagle\n- Sotheby's, 1933 Double Eagle sale (June 8, 2021)\n- Wikipedia: Executive Order 6102; Gold Clause Cases; 1933 double eagle; United States Bullion Depository\nArchival film: public domain newsreels (archive.org). Photos: Library of Congress, National Archives, Smithsonian, Wikimedia Commons. \"Today's money\" figures are rough CPI-based estimates; gold price as of October 2026.\n\n#goldconfiscation #executiveorder6102 #fdr #goldhistory #1933 #greatdepression #americanhistory #historyofmoney #goldstandard #fortknox #doubleeagle #goldreserveact #goldclause #bankholiday #newdeal #franklinroosevelt #historydocumentary #moneyhistory #usgold #goldcoins #numismatics #silver #brettonwoods #1930s #economichistory #theoldledger #history",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/9kQSCTLkglY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Old Ledger",
+    "tags": [
+     "gold confiscation 1933",
+     "executive order 6102",
+     "who kept the gold",
+     "1933 gold ban",
+     "fdr",
+     "gold confiscation",
+     "gold standard",
+     "great depression",
+     "american history",
+     "gold",
+     "federal reserve",
+     "roosevelt",
+     "monetary history",
+     "inflation",
+     "history",
+     "fort knox",
+     "bretton woods",
+     "double eagle",
+     "banking crisis",
+     "new deal",
+     "gold reserve act",
+     "supreme court",
+     "gold clause cases",
+     "hidden history",
+     "economic history",
+     "dollar devaluation",
+     "american gold",
+     "forgotten history"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "America Banned Private Gold — So Who Got to Keep It?",
+     "description": "Gold confiscation 1933: for 41 years, owning gold in America was a crime. On April 5, 1933, Franklin D. Roosevelt signed Executive Order 6102 and gave Americans 26 days to hand over their gold coins, gold bullion and gold certificates at $20.67 an ounce. Keep it, and you faced a $10,000 fine and up to 10 years in prison. Nine months later, the government set the price of the same ounce at $35. The people who turned their gold in never saw a cent of the difference.\n\nThis is the story of the people behind America's gold ban. Frederick Barber Campbell, a Manhattan lawyer with more than 5,000 ounces at Chase National Bank, sued his own bank and became \"Gold Indictment No. 1.\" The Secret Service chased gold coins across four cities. Treasury men met at the president's bedside and raised the gold price by 21 cents because it was \"a lucky number.\" The Supreme Court ruled 5 to 4 in the Gold Clause Cases of 1935, and Justice McReynolds said the Constitution as he knew it was gone.\n\nWe follow the 1933 Double Eagle, a $20 gold coin that was supposed to be melted, from the Philadelphia Mint to King Farouk of Egypt to a Secret Service sting at the Waldorf-Astoria and an $18.9 million auction. We go inside Fort Knox, from the 39 gold trains of 1937 to the day in 1974 when reporters were finally let in, and we do the math on what 1933 gold is worth today.\n\nTopics covered:\n- The 1933 bank panic and the National Bank Holiday\n- The Federal Reserve's list of people who withdrew gold\n- Executive Order 6102: the deadline, the $10,000 fine and the loopholes\n- Frederick Barber Campbell and the first gold indictment\n- Secret Service gold cases: Gus Farber, Louis Ruffino, Zelik Josefowitz\n- George Warren's gold theory and FDR's \"lucky number\" price\n- The Gold Reserve Act of 1934: $20.67 to $35\n- The Gold Clause Cases and the broken promise on Liberty Bonds\n- Silver nationalization in 1934\n- The 1933 Double Eagle and King Farouk\n- Fort Knox, Bretton Woods and the end of the gold window in 1971\n- Gold made legal again on December 31, 1974\n- What 1933 gold is worth today\n\nChapters:\n0:00 Intro\n0:31 The myth: soldiers at the door\n1:15 #1 The week the banks closed\n4:42 The list of names\n5:42 Why Washington wanted the gold\n6:20 #2 The order\n7:44 Who turned it in\n8:34 #3 The man who sued\n10:55 #4 Caught\n12:25 #5 The overnight profit\n15:59 #6 The broken promise\n19:45 #7 The coin that escaped\n22:26 Fort Knox and the end of the ban\n27:05 Today: what that gold is worth now\n29:02 Ending\n\nIf you enjoy forgotten stories about how Americans really lived with money, subscribe to The Old Ledger.\n\nSources used in this video:\n- Executive Order 6102 (April 5, 1933) and Executive Order 6260 (August 28, 1933), The American Presidency Project\n- Executive Order 6814 (August 9, 1934), The American Presidency Project\n- Federal Reserve Bank of New York, Liberty Street Economics, \"Historical Echoes: Reverse Bank Run\" (2012)\n- FRASER, Federal Reserve Bank of St. Louis: Board request for names and addresses of persons withdrawing gold since February 1, 1933\n- Time, \"Gold Indictment No. 1\" (1933)\n- Campbell v. Chase National Bank, 5 F. Supp. 156 (S.D.N.Y. 1933)\n- United States v. Ruffino (9th Cir. 1940)\n- Gold Reserve Act of 1934; Silver Purchase Act of 1934\n- Norman v. Baltimore & Ohio Railroad Co. and Perry v. United States (1935)\n- John Morton Blum, From the Morgenthau Diaries\n- U.S. Mint, Fort Knox history and 1974 inspection records\n- Numismatic News, \"Gold all there when Ft. Knox opened doors\"\n- Smithsonian National Numismatic Collection, 1933 Double Eagle\n- Sotheby's, 1933 Double Eagle sale (June 8, 2021)\n- Wikipedia: Executive Order 6102; Gold Clause Cases; 1933 double eagle; United States Bullion Depository\nArchival film: public domain newsreels (archive.org). Photos: Library of Congress, National Archives, Smithsonian, Wikimedia Commons. \"Today's money\" figures are rough CPI-based estimates; gold price as of October 2026.\n\n#goldconfiscation #executiveorder6102 #fdr #goldhistory #1933 #greatdepression #americanhistory #historyofmoney #goldstandard #fortknox #doubleeagle #goldreserveact #goldclause #bankholiday #newdeal #franklinroosevelt #historydocumentary #moneyhistory #usgold #goldcoins #numismatics #silver #brettonwoods #1930s #economichistory #theoldledger #history"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "PT30M21S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "true",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "297",
+    "likeCount": "5",
+    "favoriteCount": "0",
+    "commentCount": "2"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "QBHdbhDAYoF7t9p6xrDIOO3xZuk",
+   "id": "K1bhkExusVU",
+   "snippet": {
+    "publishedAt": "2026-11-15T14:00:18Z",
+    "channelId": "UCWR59d_dIcQJ1hV5l28N5SA",
+    "title": "The Radio Talk That Saved America's Banks",
+    "description": "In March 1933, America's money was frozen. The banks were shut, savings were locked away, and panic was spreading — until a new president sat down at a microphone and talked the nation out of its fear.\n\nThis is the story of the bank holiday, the emergency banking law, and the first fireside chat — the week Franklin Roosevelt saved America's banks with words.\n\nAbout the footage (honesty notes)\n\nAll visuals are genuine moving film shot in 1933, public domain (U.S. government / pre-1930s newsreel material released under public-domain licenses on the Internet Archive). No still photographs, no cartoons, no AI imagery appear anywhere in the video.\n\n- The March 12, 1933 fireside chat was broadcast by radio, so no camera filmed it — the narration says this explicitly. The fireside-chat passage is illustrated with genuine 1933 footage of Roosevelt speaking: his March 4 inauguration address and his May 8, 1933 radio address to the nation, never presented as the March 12 broadcast itself.\n- The inauguration passage uses genuine March 4, 1933 newsreel: the motorcade, the Capitol crowd, Roosevelt speaking from the inaugural platform, and the parade.\n- The bank-closing passage is illustrated with genuine 1933 street, crowd and barter-sign footage (including the famous \"You don't need Money — WHAT HAVE YOU GOT? We will take Anything\" sign) from the March 9, 1933 Emergency Bank Bill newsreel.\n- The Congress passage uses the genuine March 9, 1933 newsreel of the House chamber passing the Emergency Banking Bill.\n- The reopening passage uses genuine March 20, 1933 Treasury footage: the Treasury building, trucks, and workers handling the new currency rushing to the banks.\n- Newsreel title cards appear only at the heads of the source reels and were excluded — every segment starts after its reel's title card. A full 1fps scan of the finished video confirms zero cards, maps, stills, watermarks or timecode burns.\n\n#FDR #GreatDepression #1933 #FiresideChat #AmericanHistory #TalesOfHistory #Shorts\n\nSources (all public domain): Internet Archive, public-domain newsreel/film items: \"Extra! Special! Roosevelt Inaugurated\" (1933/03/05, Universal newsreel); \"President Roosevelt's Emergency Bank Bill Passed By Congress\" (1933/03/09, Universal newsreel); \"President Speaks To The Nation\" (1933/05/08, Universal newsreel); \"Money Stream Flows Steadily As Treasury Rushes New Currency\" (1933/03/20, Universal newsreel); \"FDR Compilation 2 Great Depression/New Deal\" (FDR Presidential Library material, CC0). All via archive.org under public-domain licenses (publicdomain / CC0).",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     },
+     "shortsAspectRatio": {
+      "url": "https://i.ytimg.com/vi/K1bhkExusVU/sardefault.jpg",
+      "width": 0,
+      "height": 0
+     }
+    },
+    "channelTitle": "Tales of History",
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "The Radio Talk That Saved America's Banks",
+     "description": "In March 1933, America's money was frozen. The banks were shut, savings were locked away, and panic was spreading — until a new president sat down at a microphone and talked the nation out of its fear.\n\nThis is the story of the bank holiday, the emergency banking law, and the first fireside chat — the week Franklin Roosevelt saved America's banks with words.\n\nAbout the footage (honesty notes)\n\nAll visuals are genuine moving film shot in 1933, public domain (U.S. government / pre-1930s newsreel material released under public-domain licenses on the Internet Archive). No still photographs, no cartoons, no AI imagery appear anywhere in the video.\n\n- The March 12, 1933 fireside chat was broadcast by radio, so no camera filmed it — the narration says this explicitly. The fireside-chat passage is illustrated with genuine 1933 footage of Roosevelt speaking: his March 4 inauguration address and his May 8, 1933 radio address to the nation, never presented as the March 12 broadcast itself.\n- The inauguration passage uses genuine March 4, 1933 newsreel: the motorcade, the Capitol crowd, Roosevelt speaking from the inaugural platform, and the parade.\n- The bank-closing passage is illustrated with genuine 1933 street, crowd and barter-sign footage (including the famous \"You don't need Money — WHAT HAVE YOU GOT? We will take Anything\" sign) from the March 9, 1933 Emergency Bank Bill newsreel.\n- The Congress passage uses the genuine March 9, 1933 newsreel of the House chamber passing the Emergency Banking Bill.\n- The reopening passage uses genuine March 20, 1933 Treasury footage: the Treasury building, trucks, and workers handling the new currency rushing to the banks.\n- Newsreel title cards appear only at the heads of the source reels and were excluded — every segment starts after its reel's title card. A full 1fps scan of the finished video confirms zero cards, maps, stills, watermarks or timecode burns.\n\n#FDR #GreatDepression #1933 #FiresideChat #AmericanHistory #TalesOfHistory #Shorts\n\nSources (all public domain): Internet Archive, public-domain newsreel/film items: \"Extra! Special! Roosevelt Inaugurated\" (1933/03/05, Universal newsreel); \"President Roosevelt's Emergency Bank Bill Passed By Congress\" (1933/03/09, Universal newsreel); \"President Speaks To The Nation\" (1933/05/08, Universal newsreel); \"Money Stream Flows Steadily As Treasury Rushes New Currency\" (1933/03/20, Universal newsreel); \"FDR Compilation 2 Great Depression/New Deal\" (FDR Presidential Library material, CC0). All via archive.org under public-domain licenses (publicdomain / CC0)."
+    },
+    "defaultAudioLanguage": "en"
+   },
+   "contentDetails": {
+    "duration": "PT2M4S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "1010",
+    "likeCount": "30",
+    "favoriteCount": "0",
+    "commentCount": "3"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "DzgGxtX_7TD-rXHE3Hij6w-7xbI",
+   "id": "m9mNL0OT0ao",
+   "snippet": {
+    "publishedAt": "2026-11-19T16:00:09Z",
+    "channelId": "UCmxMEooexObuJljzQx_ilJg",
+    "title": "The Week Every Bank In America Was Closed",
+    "description": "In March 1933, thirty-six hours into his presidency, Roosevelt suspended every banking transaction in the United States. For a week nobody could withdraw a dollar. When the banks reopened, the queues came back — but this time people were lining up to put money in.\n\nNearly eleven thousand banks reopened. Almost four thousand never did.\n\nThree months later Congress insured deposits for the first time, which is why a bank run today is rare instead of seasonal. But that insurance has a limit, and most people have never checked theirs. Go and find out what yours is.\n\nSources: Federal Reserve History, Bank Holiday of 1933; Yale Program on Financial Stability; Library of Congress.\n\nNothing here is financial advice.\n\n#MoneyHistory #BankHoliday #GreatDepression #History #Shorts",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/m9mNL0OT0ao/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/m9mNL0OT0ao/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/m9mNL0OT0ao/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/m9mNL0OT0ao/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/m9mNL0OT0ao/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "The Money Archive",
+    "tags": [
+     "1933 bank holiday",
+     "bank holiday 1933",
+     "Roosevelt bank holiday",
+     "Emergency Banking Act",
+     "deposit insurance explained",
+     "FDIC history",
+     "is my money insured",
+     "Great Depression banks",
+     "bank runs 1933",
+     "history of money",
+     "financial history",
+     "Proclamation 2039",
+     "money history",
+     "finance documentary",
+     "history shorts"
+    ],
+    "categoryId": "22",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en",
+    "localized": {
+     "title": "The Week Every Bank In America Was Closed",
+     "description": "In March 1933, thirty-six hours into his presidency, Roosevelt suspended every banking transaction in the United States. For a week nobody could withdraw a dollar. When the banks reopened, the queues came back — but this time people were lining up to put money in.\n\nNearly eleven thousand banks reopened. Almost four thousand never did.\n\nThree months later Congress insured deposits for the first time, which is why a bank run today is rare instead of seasonal. But that insurance has a limit, and most people have never checked theirs. Go and find out what yours is.\n\nSources: Federal Reserve History, Bank Holiday of 1933; Yale Program on Financial Stability; Library of Congress.\n\nNothing here is financial advice.\n\n#MoneyHistory #BankHoliday #GreatDepression #History #Shorts"
+    }
+   },
+   "contentDetails": {
+    "duration": "PT46S",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "1387",
+    "likeCount": "17",
+    "favoriteCount": "0",
+    "commentCount": "1"
+   }
+  },
+  {
+   "kind": "youtube#video",
+   "etag": "fuYpAgcWqhhCV90zI8I4Y9qBSWc",
+   "id": "vgXof2Ui5kk",
+   "snippet": {
+    "publishedAt": "2026-11-21T14:00:25Z",
+    "channelId": "UCcNtOUYDtHjj3y_1J0y1W_w",
+    "title": "Every Bank in America Closed in 1933. Then People Came Back",
+    "description": "In March 1933, every bank in America was closed. One week later, people lined up at the banks again, this time to put their money back. Full story: https://youtu.be/UJcJ_uwbY_Q\n\nSources (every quote read on the original page):\n- Chronicling America, Library of Congress: newspaper pages of December 1930 and March 1933 https://chroniclingamerica.loc.gov/\n- The Indianapolis Times, 6 Mar 1933: \"Bank Holiday First in All U.S. History\"\n- Evening Star (Washington), 13 Mar 1933: the President's radio address as printed (\"safer to keep your money in a reopened bank than under the mattress\")\n- The Waterbury Democrat, 13 Mar 1933 (United Press): \"People are coming in laughing and joking\"\n- The Bismarck Tribune, 14 Mar 1933: \"Confidence Ousts Fear as Hundreds of Banks Reopen\"\n- Evening Star (Washington), 19 Mar 1933: gold and gold certificates \"well above $300,000,000\" returned\n- Board of Governors of the Federal Reserve System, Banking and Monetary Statistics 1914-1941 (1943): bank suspensions\n\n#GreatDepression #BankRun #FinancialHistory",
+    "thumbnails": {
+     "default": {
+      "url": "https://i.ytimg.com/vi/vgXof2Ui5kk/default.jpg",
+      "width": 120,
+      "height": 90
+     },
+     "medium": {
+      "url": "https://i.ytimg.com/vi/vgXof2Ui5kk/mqdefault.jpg",
+      "width": 320,
+      "height": 180
+     },
+     "high": {
+      "url": "https://i.ytimg.com/vi/vgXof2Ui5kk/hqdefault.jpg",
+      "width": 480,
+      "height": 360
+     },
+     "standard": {
+      "url": "https://i.ytimg.com/vi/vgXof2Ui5kk/sddefault.jpg",
+      "width": 640,
+      "height": 480
+     },
+     "maxres": {
+      "url": "https://i.ytimg.com/vi/vgXof2Ui5kk/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    "channelTitle": "Vault 1929",
+    "tags": [
+     "1930s banks",
+     "1933 bank holiday",
+     "FDR fireside chat",
+     "Franklin Roosevelt",
+     "Great Depression",
+     "bank run",
+     "financial history"
+    ],
+    "categoryId": "27",
+    "liveBroadcastContent": "none",
+    "defaultLanguage": "en-US",
+    "localized": {
+     "title": "Every Bank in America Closed in 1933. Then People Came Back",
+     "description": "In March 1933, every bank in America was closed. One week later, people lined up at the banks again, this time to put their money back. Full story: https://youtu.be/UJcJ_uwbY_Q\n\nSources (every quote read on the original page):\n- Chronicling America, Library of Congress: newspaper pages of December 1930 and March 1933 https://chroniclingamerica.loc.gov/\n- The Indianapolis Times, 6 Mar 1933: \"Bank Holiday First in All U.S. History\"\n- Evening Star (Washington), 13 Mar 1933: the President's radio address as printed (\"safer to keep your money in a reopened bank than under the mattress\")\n- The Waterbury Democrat, 13 Mar 1933 (United Press): \"People are coming in laughing and joking\"\n- The Bismarck Tribune, 14 Mar 1933: \"Confidence Ousts Fear as Hundreds of Banks Reopen\"\n- Evening Star (Washington), 19 Mar 1933: gold and gold certificates \"well above $300,000,000\" returned\n- Board of Governors of the Federal Reserve System, Banking and Monetary Statistics 1914-1941 (1943): bank suspensions\n\n#GreatDepression #BankRun #FinancialHistory"
+    },
+    "defaultAudioLanguage": "en-US"
+   },
+   "contentDetails": {
+    "duration": "PT1M",
+    "dimension": "2d",
+    "definition": "hd",
+    "caption": "false",
+    "licensedContent": false,
+    "contentRating": {},
+    "projection": "rectangular"
+   },
+   "statistics": {
+    "viewCount": "89",
+    "likeCount": "2",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  }
+ ],
+ "pageInfo": {
+  "totalResults": 12,
+  "resultsPerPage": 12
+ }
+}

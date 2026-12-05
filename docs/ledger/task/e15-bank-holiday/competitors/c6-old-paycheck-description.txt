@@ -1,0 +1,38 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=g3jdMaiki0M
+Channel: Old Paycheck
+Title: Why America Closed Every Bank for a Week in 1933
+Published: 2026-11-24
+Views at retrieval: 9
+Duration: PT9M14S
+Retrieved: 2026-12-05 via YouTube Data API v3 (videos.list), verbatim public description
+---
+On Monday, 6 March 1933, every bank in the United States was shut by order of the President. No deposits, no withdrawals, for a week. We follow one paycheck through it: how a bank run works, how the panic started in Detroit, what people did without banks, what Roosevelt said on the radio that Sunday, and whether the money came back.
+
+Proclamations 2039 and 2040, the Emergency Banking Act and the Fireside Chat of 12 March 1933 are real; we quote them from the official texts. Frank is a composite: his pay is the average weekly pay of an American factory worker in 1933 (Historical Statistics of the United States), not one man's records. People in the pictures are drawn as types, not portraits.
+
+How we count money: in months of Frank's pay, in US dollars of the time, and in today's dollars by the US consumer price index (BLS CPI-U, 2025). Prices fell in the Depression, so today's dollars show a smaller loss than the pay envelope did.
+
+0:00 Locked Doors
+1:30 How a Run Works
+2:16 Detroit Goes First
+3:27 The Proclamation
+5:28 Sunday Night Radio
+6:32 Monday Morning
+7:37 The Guarantee
+8:27 The Count
+
+Sources:
+• Proclamation 2039 — Bank Holiday, March 6-9, 1933, Inclusive (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2039-bank-holiday-march-6-9-1933-inclusive ; Statutes at Large, Proclamations 2038-2040 (govinfo): https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1689-2.pdf
+• Proclamation 2040 — Continuing in Force the Bank Holiday Proclamation of March 6, 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/proclamation-2040-continuing-force-the-bank-holiday-proclamation-march-6-1933
+• Franklin D. Roosevelt, Fireside Chat on Banking, 12 March 1933 (American Presidency Project): https://www.presidency.ucsb.edu/documents/fireside-chat-banking ; same text and recording (about 13 minutes, 13:01-13:42), Miller Center: https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis
+• Federal Reserve History, Emergency Banking Act of 1933 (introduced and passed 9 March; reopening 13/14/15 March; $1.78 billion withdrawn in four weeks to 8 March, about two-thirds redeposited by end of March): https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933
+• Federal Reserve History, Bank Holiday of 1933 (4 March: banks in 37 states closed or restricted; 1 A.M. 6 March; by 15 March banks with 90% of banking resources reopened; some 4,000 banks closed forever): https://www.federalreservehistory.org/essays/bank-holiday-of-1933
+• William L. Silber, Why Did FDR's Bank Holiday Succeed?, FRBNY Economic Policy Review, July 2009 (more than half of hoarded currency redeposited within two weeks, two-thirds by end of March; Dow +15.34% on 15 March 1933): https://www.newyorkfed.org/medialibrary/media/research/epr/09v15n1/0907silb.pdf
+• FDIC, A Brief History of Deposit Insurance in the United States, ch. 3 (Table 5 suspensions 1930–1933: 1,350 / 2,293 / 1,453 / 4,000; Banking Act signed 16 June 1933; $2,500 from 1 Jan 1934, $5,000 from 1 July 1934; nine insured banks suspended in 1934): https://www.fdic.gov/resources/publications/brief-history-of-deposit-insurance/book/brief-history-deposit-insurance-3.pdf
+• Historical Statistics of the United States, Millennial Edition, table Ba4361-4366 (R. A. Margo): average weekly earnings, production workers, all manufacturing, 1929 $24.76, 1933 $16.65: https://hsus.cambridge.org/HSUSWeb/toc/treeTablePathIdBa4361-4366.html
+• U.S. Bureau of Labor Statistics, CPI-U (CUUR0000SA0), annual averages 1929 17.1, 1933 13.0, 1934 13.4; 2025 321.9 is a working value (BLS has not published the 2025 annual average; the mean of the two half-year averages is 322.11, a 0.07% difference that moves no figure in the text): https://data.bls.gov/timeseries/CUUR0000SA0
+• Michigan bank holiday, 14 February 1933, and the Union Guardian Trust Company (newspaper reports, 14–16 Feb 1933, compiled by finhist.com): https://finhist.com/bank-runs/episodes/9007771598.html
+• Avern Cohn, The Detroit Banking Crises of 1933, Detroit Legal News (First National and Guardian National did not reopen; National Bank of Detroit): https://www.legalnews.com/Detroit/1439308
+• Walter Awalt (Comptroller of the Currency's office), Recollections of the Banking Crisis in 1933, Business History Review 1969 (FRASER, full text): https://fraser.stlouisfed.org/title/recollections-banking-crisis-1933-3593/fulltext
+• Time, 16 April 1945, The banking emergency's end (archive): https://time.com/archive/6772015/banking-emergencys-end
