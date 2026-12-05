@@ -16,5 +16,5 @@ idna==3.20
 urllib3==2.8.0
 certifi==2026.10.23
 six==1.17.0
-Pillow==11.3.0
+Pillow==13.0.0
 pytest==8.4.2
