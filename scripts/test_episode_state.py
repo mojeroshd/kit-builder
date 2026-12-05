@@ -4833,6 +4833,277 @@ class D12Measurement(unittest.TestCase):
         self.assertEqual(self._d12_errors(entry), [])
 
 
+class SampleWebReviewRemoval(EpisodeStateFixture):
+    """Programme item (m) (2026-12-05): the sample-stage
+    web review is REMOVED for scene_sample entries dated
+    on or after SAMPLE_WEB_REVIEW_REMOVED_FROM — the
+    gates no longer require cold_review / stills_review
+    at this stage and the recorder refuses them outright
+    (the step is gone, not optional). Entries before the
+    era verify exactly as before, and the full_render
+    gates (F7/F8) are untouched at every date."""
+
+    TRIAGE_TEXT = ('# Cold-review triage (fixture)\n\n'
+                   '- 00:01 caption clipped — ACCEPTED: fixed '
+                   'in the template.\n')
+
+    def setUp(self):
+        super().setUp()
+        self.pin_clock('2026-12-06T12:00:00+00:00')
+        (self.dir / 'cold-review-triage.md').write_text(
+            self.TRIAGE_TEXT, encoding='utf-8')
+
+    def record_through_voice(self):
+        self.record_all()
+        E.record_stage(self.state, 'text_lock', 'lock.json',
+                       'test', '2026-11-19',
+                       attestations=attest('text_lock'),
+                       evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        E.record_stage(self.state, 'voice', 'voice.mp3',
+                       'test', '2026-11-19',
+                       checks=self.voice_checks(),
+                       attestations=attest('voice'),
+                       backfill_register='W-BF')
+
+    def review(self, name):
+        return {'file_sha256': hashlib.sha256(
+                    (name + '-bytes').encode()).hexdigest(),
+                'routes': ['gemini-web', 'chatgpt-web'],
+                'triage_ref': 'cold-review-triage.md',
+                'triage_sha256': hashlib.sha256(
+                    self.TRIAGE_TEXT.encode()).hexdigest()}
+
+    def record_sample(self, day, **kw):
+        kw.setdefault('preflight', 'preflight-record.json')
+        atts = [a for a in attest('scene_sample')
+                if a['rule'] != 'D6']
+        E.record_stage(self.state, 'scene_sample',
+                       'sample.mp4', 'test', day,
+                       attestations=atts,
+                       backfill_register='W-BF', **kw)
+
+    def test_gate_new_era_scene_sample_needs_no_web_review(self):
+        entry = {'date': '2026-12-06'}
+        self.assertEqual(
+            E._cold_review_errors('scene_sample', entry), [])
+        self.assertEqual(
+            E._stills_review_errors('scene_sample', entry), [])
+
+    def test_gate_pre_era_scene_sample_still_blocks(self):
+        entry = {'date': '2026-12-05'}
+        cold = E._cold_review_errors('scene_sample', entry)
+        stills = E._stills_review_errors('scene_sample', entry)
+        self.assertTrue(any('D13' in e for e in cold), cold)
+        self.assertTrue(any('D14' in e for e in stills), stills)
+
+    def test_gate_undated_scene_sample_still_blocks(self):
+        # Fail closed: an entry that cannot prove it was
+        # made under the new path still owes the review.
+        self.assertTrue(
+            E._cold_review_errors('scene_sample', {}))
+        self.assertTrue(
+            E._stills_review_errors('scene_sample', {}))
+
+    def test_gate_full_render_untouched_in_the_new_era(self):
+        entry = {'date': '2026-12-06'}
+        cold = E._cold_review_errors('full_render', entry)
+        stills = E._stills_review_errors('full_render', entry)
+        self.assertTrue(any('F7' in e for e in cold), cold)
+        self.assertTrue(any('F8' in e for e in stills), stills)
+
+    def test_recorder_refuses_cold_review_in_the_new_era(self):
+        self.record_through_voice()
+        with self.assertRaisesRegex(
+                ValueError, 'removed, not made optional'):
+            self.record_sample(
+                '2026-12-06',
+                cold_review=self.review('sample.mp4'),
+                stills_review=self.stills_kit())
+
+    def test_recorder_refuses_stills_review_in_the_new_era(self):
+        self.record_through_voice()
+        with self.assertRaisesRegex(
+                ValueError, 'removed, not made optional'):
+            self.record_sample(
+                '2026-12-06',
+                stills_review=self.stills_kit())
+
+    def test_recorder_accepts_reviews_before_the_era(self):
+        # The pre-era control runs under the pre-rootfix
+        # clock, the ColdReviewGate shape: a chain sealed
+        # in the new era would owe the 2026-12-05 root-fix
+        # bindings this test is not about.
+        self.pin_clock('2026-12-04T23:59:59+00:00')
+        self.record_through_voice()
+        self.record_sample(
+            '2026-11-22',
+            cold_review=self.review('sample.mp4'),
+            stills_review=self.stills_kit())
+        self.assertEqual(
+            E.verify_stage(self.state, 'scene_sample'),
+            'scene_sample')
+
+
+class D12CompletionManifest(unittest.TestCase):
+    """Programme item (e) (2026-12-05): for scene_sample
+    entries dated on or after SAMPLE_MANIFEST_FROM the
+    D12 seal consumes the sample build's ONE completion
+    manifest — it recomputes the windows from the cue
+    spans the manifest records (the shared
+    sample_windows implementation), binds the manifest's
+    measured output hash to the deliverable block, and
+    cross-checks the manifest's cues hash against the
+    bound preflight record's. Pre-era entries seal
+    exactly as before."""
+
+    SPANS = [{'span_start': 0.0, 'span_end': 100.0},
+             {'span_start': 100.0, 'span_end': 288.81},
+             {'span_start': 288.81, 'span_end': 308.81},
+             {'span_start': 308.81, 'span_end': 597.62}]
+    WINDOWS = [{'label': 'beginning', 'start_s': 0.0,
+                'end_s': 20.0},
+               {'label': 'middle', 'start_s': 288.81,
+                'end_s': 308.81},
+               {'label': 'end', 'start_s': 577.62,
+                'end_s': 597.62}]
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.samples = self.base / 'samples.mp4'
+        D12Measurement._encode(self.samples, '960x540', 60)
+        self.samples_sha = hashlib.sha256(
+            self.samples.read_bytes()).hexdigest()
+        self.episode_s = 597.62
+        self.cues_sha = 'c' * 64
+
+    def _manifest(self, windows=None, out_sha=None,
+                  cues_sha=None):
+        manifest = {
+            'schema': 'timeledger.samples-completion-'
+                      'manifest.v1',
+            'episode_duration_s': self.episode_s,
+            'inputs': {'cues': {
+                'sha256': self.cues_sha if cues_sha is None
+                else cues_sha,
+                'spans': self.SPANS}},
+            'windows': self.WINDOWS if windows is None
+            else windows,
+            'outputs': {'samples': {
+                'sha256': self.samples_sha if out_sha is None
+                else out_sha}}}
+        raw = json.dumps(manifest).encode()
+        (self.base / 'samples-manifest.json').write_bytes(raw)
+        return hashlib.sha256(raw).hexdigest()
+
+    def _deliverable(self, manifest_sha=None, **overrides):
+        d = {'file': 'samples.mp4', 'sha256': self.samples_sha,
+             'resolution': '960x540', 'fps': 30, 'frames': 1800,
+             'duration_s': 60.0,
+             'episode_duration_s': self.episode_s,
+             'excerpts': [
+                 {'start_s': w['start_s'], 'end_s': w['end_s']}
+                 for w in self.WINDOWS]}
+        if manifest_sha is not None:
+            d['completion_manifest'] = {
+                'file': 'samples-manifest.json',
+                'sha256': manifest_sha}
+        d.update(overrides)
+        return d
+
+    def _entry(self, deliverable, sealed='2026-12-06',
+               **extra):
+        doc = {'deliverable': deliverable}
+        raw = json.dumps(doc).encode()
+        (self.base / 'scene-sample-record.json').write_bytes(raw)
+        attestations = [a for a in attest('scene_sample')
+                        if a['rule'] != 'D12']
+        entry = {'artifact': 'scene-sample-record.json',
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': sealed, 'recorded_by': 'test',
+                 'sealed_on': sealed + 'T09:00:00+00:00',
+                 'attestations': attestations}
+        entry.update(extra)
+        return entry
+
+    def _d12_errors(self, entry):
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        errors = E.stage_rule_errors(
+            record, 'scene_sample', entry, base=self.base)
+        return [e for e in errors
+                if e.startswith("stage 'scene_sample' D12")]
+
+    def test_valid_manifest_measures_clean(self):
+        entry = self._entry(
+            self._deliverable(manifest_sha=self._manifest()))
+        self.assertEqual(self._d12_errors(entry), [])
+
+    def test_missing_completion_manifest_is_blocked(self):
+        entry = self._entry(self._deliverable())
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('BLOCKED' in e
+                            and 'completion manifest' in e
+                            for e in errors), errors)
+
+    def test_manifest_absent_from_packet_is_blocked(self):
+        entry = self._entry(
+            self._deliverable(manifest_sha='0' * 64))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('BLOCKED' in e
+                            and 'not present in the packet' in e
+                            for e in errors), errors)
+
+    def test_tampered_manifest_windows_fail(self):
+        windows = [dict(w) for w in self.WINDOWS]
+        windows[1] = {'label': 'middle', 'start_s': 200.0,
+                      'end_s': 220.0}
+        entry = self._entry(self._deliverable(
+            manifest_sha=self._manifest(windows=windows)))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('completion manifest' in e
+                            and 'BLOCKED' not in e
+                            for e in errors), errors)
+
+    def test_manifest_output_hash_mismatch_fails(self):
+        entry = self._entry(self._deliverable(
+            manifest_sha=self._manifest(out_sha='0' * 64)))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('measured samples SHA-256' in e
+                            for e in errors), errors)
+
+    def test_declared_excerpts_diverging_from_manifest_fail(self):
+        excerpts = [{'start_s': 0.0, 'end_s': 20.0},
+                    {'start_s': 290.81, 'end_s': 310.81},
+                    {'start_s': 577.62, 'end_s': 597.62}]
+        entry = self._entry(self._deliverable(
+            manifest_sha=self._manifest(), excerpts=excerpts))
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('does not match the completion '
+                            'manifest' in e for e in errors),
+                        errors)
+
+    def test_manifest_cues_hash_checked_against_preflight(self):
+        pf = {'cues_sha256': 'd' * 64}
+        raw = json.dumps(pf).encode()
+        (self.base / 'preflight-record.json').write_bytes(raw)
+        entry = self._entry(
+            self._deliverable(manifest_sha=self._manifest()),
+            preflight={'artifact': 'preflight-record.json',
+                       'sha256': hashlib.sha256(
+                           raw).hexdigest()})
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('cues SHA-256' in e
+                            for e in errors), errors)
+
+    def test_pre_manifest_era_entry_needs_no_manifest(self):
+        entry = self._entry(self._deliverable(),
+                            sealed='2026-12-05')
+        self.assertEqual(self._d12_errors(entry), [])
+
+
 class AdjudicationPath(unittest.TestCase):
     """v2.12 item 6 (remainder): the named-FAIL adjudication
     path at the seal. A run-record entry released by ruling

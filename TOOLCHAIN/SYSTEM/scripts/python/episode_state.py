@@ -128,6 +128,24 @@ verdict, note?}]}), every mismatch carrying its triage note.
 The stills review never replaces the cold review of the
 rendered file (D13/F7); it moves discovery before the render.
 
+Sample path (programme items (e)+(m), 2026-12-05): for
+scene_sample entries dated on or after
+``SAMPLE_WEB_REVIEW_REMOVED_FROM`` both web reviews above
+stop binding at this stage — across E13+E14 the sample-stage
+web reviews produced zero accepted defects; everything
+frame-changing came from the owner, the deterministic checks
+or the factual sweeps. The sample stage's review is the
+deterministic pre-cut checks, the D16 factual pass and the
+owner's viewing of the finished film; web review is kept for
+the final film only (F7/F8 bind at full_render at every
+date), and record_stage refuses a review kit for a new-era
+scene_sample entry outright — the step is gone, not
+optional. In the same era the D12 measurement consumes the
+sample build's completion manifest (sample_windows.py is
+the one window implementation the builder cuts by and this
+seal recomputes from; build_samples.py publishes the set
+atomically with the manifest last).
+
 Factual review (root-fix batch 2, 2026-12-04; rule D16): the
 cold-review skill's fresh-eyes factual viewer pass — an agent
 that did not build the episode reads the finished sample
@@ -139,7 +157,7 @@ prose-only sweep's row 3). A scene_sample entry of an episode
 whose TOPIC entry is dated on or after
 ``FACTUAL_REVIEW_FROM`` must now carry a structured
 ``factual_review`` record — {file_sha256, routes, triage_ref}
-— with the cold review's exact hash-binding mechanism: the
+— with the triage-resolution hash-binding mechanism: the
 file hash must equal the delivered file's recorded hash, the
 triage reference must resolve to the real structured triage
 file, and entries sealed by the current tooling pin its
@@ -329,11 +347,72 @@ D15_FLAT_CAP_PCT = 40.0
 # of D12 is already measured by the stills/preflight
 # machinery (D14).
 D12_MEASUREMENT_FROM = '2026-12-04'
-D12_SAMPLE_WIDTH = 960
-D12_SAMPLE_HEIGHT = 540
-D12_SAMPLE_FPS = 30
+
+
+_SAMPLE_WINDOWS = None
+
+
+def _sample_windows():
+    """The shared sample-window implementation
+    (sample_windows.py, beside this module) — the ONE
+    window calculation the sample builder cuts by and the
+    D12 seal recomputes from (programme items (e)+(m),
+    2026-12-05). Loaded lazily through the same file-path
+    pattern as _deliverable_spec and cached. The D12
+    sample-shape constants below DERIVE from it, so the
+    seal and the builder can never carry two copies of
+    the numbers."""
+    global _SAMPLE_WINDOWS
+    if _SAMPLE_WINDOWS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'sample_windows',
+            Path(__file__).resolve().parent
+            / 'sample_windows.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _SAMPLE_WINDOWS = mod
+    return _SAMPLE_WINDOWS
+
+
+D12_SAMPLE_WIDTH = _sample_windows().SAMPLE_WIDTH
+D12_SAMPLE_HEIGHT = _sample_windows().SAMPLE_HEIGHT
+D12_SAMPLE_FPS = _sample_windows().SAMPLE_FPS
 D12_SAMPLE_TOTAL_S = 60.0
-D12_EXCERPT_S = 20.0
+D12_EXCERPT_S = _sample_windows().EXCERPT_S
+# The sample path (programme items (e)+(m), 2026-12-05):
+# from this date the scene_sample stage runs on the one
+# sample path — the windows computed by sample_windows
+# from the rule + the cue boundaries, the samples cut from
+# the full mix, and the build publishing ONE completion
+# manifest that review and seal consume. Two era lines
+# hang on the date, both keyed like D12's (the declared
+# production date, falling back to the first seal — when
+# the samples were MADE, see _sample_era_date):
+# - SAMPLE_WEB_REVIEW_REMOVED_FROM: the sample-stage web
+#   review (D13's cold review of the samples file, D14's
+#   stills-pack web review at this stage) no longer binds
+#   scene_sample entries. Across E13+E14 the sample-stage
+#   web reviews produced zero accepted defects; everything
+#   frame-changing came from the owner, the deterministic
+#   checks or the factual sweeps (synthesis §2m). Web
+#   review is kept for the final film only (F7/F8 bind
+#   exactly as before, at every date). The sample stage's
+#   review is the deterministic pre-cut checks, the D16
+#   factual pass and the owner's viewing of the finished
+#   film.
+# - SAMPLE_MANIFEST_FROM: the D12 measurement additionally
+#   consumes the build's completion manifest (the
+#   deliverable block names it by hash; the gate
+#   recomputes the windows from the cue spans the manifest
+#   records and binds the samples file to the manifest's
+#   measured output).
+# The date is the day after this build's landing day
+# (2026-12-05), the D12_MEASUREMENT_FROM pattern: E14's
+# scene_sample was sealed 2026-12-04 under the old path
+# and no sealed record is retro-failed or re-judged.
+SAMPLE_WEB_REVIEW_REMOVED_FROM = '2026-12-06'
+SAMPLE_MANIFEST_FROM = '2026-12-06'
 # V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
 # R5-#1+#2): governed voice entries bind checks.tts_journal
 # {artifact, sha256} to the TTS adapter's machine-written
@@ -1351,6 +1430,15 @@ def _cold_review_errors(stage, entry, base=None):
     if (entry_date is not None
             and entry_date < _parse_date(COLD_REVIEW_CUTOFF)):
         return []
+    if stage == 'scene_sample' \
+            and _sample_web_review_removed(entry):
+        # Programme item (m): the sample-stage web review
+        # is removed for entries made under the new sample
+        # path — the deterministic pre-cut checks, the D16
+        # factual pass and the owner's viewing are the
+        # sample stage's review. The full_render gate (F7)
+        # is untouched at every date.
+        return []
     review = entry.get('cold_review')
     if not isinstance(review, dict):
         return ["stage '" + stage + "' must carry a cold_review record "
@@ -1552,6 +1640,15 @@ def _stills_review_errors(stage, entry, base=None):
     entry_date = _applicability_date(entry)
     if (entry_date is not None
             and entry_date < _parse_date(STILLS_REVIEW_CUTOFF)):
+        return []
+    if stage == 'scene_sample' \
+            and _sample_web_review_removed(entry):
+        # Programme item (m): the stills pack's web review
+        # at the sample stage is removed with the samples
+        # review (the pack is still assembled and measured
+        # by the deterministic stills/preflight machinery
+        # before the cut). Its web review binds at the
+        # full_render stage (F8), untouched at every date.
         return []
     review = entry.get('stills_review')
     if not isinstance(review, dict):
@@ -4350,25 +4447,54 @@ def _d12_is_machine(entry):
     return day >= _parse_date(D12_MEASUREMENT_FROM)
 
 
+def _sample_era_date(entry):
+    """The date the sample-path eras key to for `entry`:
+    the declared production date, falling back to the
+    first seal — the _d12_is_machine keying (when the
+    samples were MADE, not when a later chain happened
+    to record them). None when neither parses."""
+    day = _parse_date(entry.get('date'))
+    if day is None:
+        moment, _ts = _first_seal(entry)
+        day = moment.date() if moment is not None else None
+    return day
+
+
+def _sample_web_review_removed(entry):
+    """Whether the sample-stage web review no longer
+    binds `entry` (programme item (m)): its era date is
+    on/after SAMPLE_WEB_REVIEW_REMOVED_FROM. An entry
+    whose date cannot be determined cannot prove it was
+    made under the new path, so the review still binds
+    (fail closed)."""
+    day = _sample_era_date(entry)
+    if day is None:
+        return False
+    return day >= _parse_date(SAMPLE_WEB_REVIEW_REMOVED_FROM)
+
+
+def _sample_manifest_binds(entry):
+    """Whether the D12 completion-manifest consumption
+    binds `entry` (programme item (e)): its era date is
+    on/after SAMPLE_MANIFEST_FROM. An entry whose date
+    cannot be determined binds (fail closed — the
+    _d12_is_machine posture)."""
+    day = _sample_era_date(entry)
+    if day is None:
+        return True
+    return day >= _parse_date(SAMPLE_MANIFEST_FROM)
+
+
 def _d12_probe(path):
     """ffprobe the samples file: (width, height, fps,
-    duration_s) or None when the probe cannot run."""
-    try:
-        r = subprocess.run(
-            ['ffprobe', '-v', 'error', '-select_streams',
-             'v:0', '-show_entries',
-             'stream=width,height,avg_frame_rate,duration',
-             '-of', 'json', str(path)],
-            capture_output=True, text=True, timeout=60)
-        streams = json.loads(r.stdout).get('streams') or []
-        st = streams[0]
-        num, _, den = str(st['avg_frame_rate']).partition('/')
-        fps = float(num) / float(den or 1)
-        return (int(st['width']), int(st['height']), fps,
-                float(st['duration']))
-    except (OSError, ValueError, KeyError, IndexError,
-            subprocess.SubprocessError):
+    duration_s) or None when the probe cannot run.
+    Delegates to sample_windows.probe_media — the one
+    probe implementation the builder and the seal share."""
+    probe = _sample_windows().probe_media(path)
+    if probe is None:
         return None
+    return (probe['width'], probe['height'], probe['fps'],
+            probe['duration_s'])
 
 
 def _d12_machine_errors(entry, base=None):
@@ -4510,6 +4636,119 @@ def _d12_machine_errors(entry, base=None):
                     <= windows[1][1] + 0.6):
                 fail('the middle excerpt does not cover '
                      'the middle of the episode')
+    if _sample_manifest_binds(entry):
+        errors.extend(_d12_manifest_errors(entry, base, d))
+    return errors
+
+
+def _d12_manifest_errors(entry, base, deliverable):
+    """D12 completion-manifest consumption (programme
+    item (e)): for entries in the manifest era the seal
+    consumes the sample build's ONE completion manifest —
+    the same published set the review consumed — instead
+    of trusting the record's declaration alone. The
+    deliverable block names the manifest by SHA-256; the
+    gate finds it in the packet by hash, re-derives the
+    windows from the cue spans the manifest records (the
+    shared sample_windows implementation — the seal
+    recomputes, it does not re-declare), and binds the
+    manifest's measured output to the samples file the
+    record names. A missing binding, manifest or field
+    is BLOCKED; a disagreement is a FAIL."""
+    W = _sample_windows()
+    P = "stage 'scene_sample' D12"
+    cm = deliverable.get('completion_manifest')
+    if not isinstance(cm, dict) \
+            or not isinstance(cm.get('sha256'), str):
+        return [P + ' is BLOCKED: the scene-sample '
+                'record\'s deliverable block does not name '
+                'the sample build\'s completion manifest '
+                '(completion_manifest {file, sha256}) — '
+                'entries dated on or after '
+                + SAMPLE_MANIFEST_FROM + ' seal against '
+                'the manifest the build published, not a '
+                'hand declaration (docs/STAGE_RULES.md, '
+                'D12)']
+    path = _find_packet_file_by_hash(base, cm['sha256'])
+    if path is None:
+        return [P + ' is BLOCKED: the completion manifest '
+                'the record names by SHA-256 is not present '
+                'in the packet — the sample set cannot be '
+                'consumed (docs/STAGE_RULES.md, D12)']
+    try:
+        manifest = json.loads(path.read_text(
+            encoding='utf-8'))
+    except (OSError, ValueError):
+        manifest = None
+    if not isinstance(manifest, dict) \
+            or manifest.get('schema') != W.MANIFEST_SCHEMA:
+        return [P + ': the completion manifest at '
+                + str(path) + ' is not a readable '
+                'samples-completion-manifest — the sample '
+                'set cannot be consumed (docs/STAGE_RULES.md, '
+                'D12)']
+    errors = []
+
+    def fail(msg):
+        errors.append(P + ': ' + msg
+                      + ' (docs/STAGE_RULES.md, D12)')
+
+    out = (manifest.get('outputs') or {}).get('samples') \
+        or {}
+    if out.get('sha256') != deliverable.get('sha256'):
+        fail('the completion manifest\'s measured samples '
+             'SHA-256 does not match the deliverable block '
+             '— the record must declare the exact file the '
+             'build published')
+    m_ep = manifest.get('episode_duration_s')
+    d_ep = deliverable.get('episode_duration_s')
+    if not isinstance(m_ep, (int, float)) \
+            or not isinstance(d_ep, (int, float)) \
+            or abs(m_ep - d_ep) > W.TOLERANCE_S:
+        fail('the completion manifest\'s episode duration '
+             'does not match the deliverable block')
+        return errors
+    cues = (manifest.get('inputs') or {}).get('cues') or {}
+    spans = cues.get('spans')
+    if not isinstance(spans, list) or not spans:
+        fail('the completion manifest records no cue '
+             'spans — the windows cannot be recomputed')
+        return errors
+    for err in W.validate_windows(
+            manifest.get('windows'), m_ep, spans=spans):
+        fail('completion manifest: ' + err)
+    declared = deliverable.get('excerpts') or []
+    built = manifest.get('windows') or []
+    if len(declared) != len(built):
+        fail('the record declares a different number of '
+             'excerpt windows than the completion manifest '
+             'carries')
+    else:
+        for i, (dec, got) in enumerate(zip(declared, built)):
+            if not isinstance(dec, dict) \
+                    or abs(dec.get('start_s', -1)
+                           - got.get('start_s', -2)) \
+                    > W.TOLERANCE_S \
+                    or abs(dec.get('end_s', -1)
+                           - got.get('end_s', -2)) \
+                    > W.TOLERANCE_S:
+                fail(f'the record\'s excerpt {i + 1} does '
+                     'not match the completion manifest\'s '
+                     'window — the deliverable block is '
+                     'generated from the manifest, not '
+                     'declared beside it')
+    # The manifest's cues must be the packet's cues: when
+    # the bound preflight record carries its cues hash,
+    # the manifest's recorded cues hash must equal it.
+    pf_rec, _pf_err = _bound_preflight(
+        entry, base, 'D12', 'no preflight binding')
+    if isinstance(pf_rec, dict) \
+            and isinstance(pf_rec.get('cues_sha256'), str) \
+            and cues.get('sha256') != pf_rec['cues_sha256']:
+        fail('the completion manifest\'s cues SHA-256 '
+             'does not match the cues the bound preflight '
+             'record measured — the windows were computed '
+             'from different cues than the packet sealed')
     return errors
 
 
@@ -7768,6 +8007,22 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 ' carries an absolute binding path (' +
                 '; '.join(absolute) + ') — bindings are '
                 'recorded packet-relative (v2.12 item 6)')
+    if stage == 'scene_sample' \
+            and (cold_review is not None
+                 or stills_review is not None) \
+            and _sample_web_review_removed(entry):
+        raise ValueError(
+            "Cannot record stage 'scene_sample': entries "
+            "dated on or after "
+            + SAMPLE_WEB_REVIEW_REMOVED_FROM + " run on "
+            "the one sample path, whose review is the "
+            "deterministic pre-cut checks, the D16 factual "
+            "pass and the owner's viewing of the finished "
+            "film — the sample-stage web review (D13/D14) "
+            "was removed, not made optional (programme "
+            "item (m); docs/STAGE_RULES.md, D13/D14). Web "
+            "review is kept for the final film only "
+            "(full_render, F7/F8)")
     if _is_closed_packet(path):
         raise ValueError(
             "Cannot record stage '" + stage + "': the packet at " +

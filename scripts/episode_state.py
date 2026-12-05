@@ -44,25 +44,34 @@ verifies the artifact's internal consistency and its
 narration linkage against the record's text_lock binding
 (v2.11, Class F; required for governed voice entries dated
 on or after 2026-11-26).
-A scene_sample or full_render stage dated on or after
-2026-11-22 additionally requires --cold-review, a JSON file
-holding the entry's cold_review record {file_sha256, routes,
-triage_ref} (owner decision, 2026-11-22; rules D13/F7); the
-triage_ref must resolve to a real structured triage file and the
-record also stores its SHA-256 as triage_sha256. A scene_sample
-or full_render stage dated on or after 2026-11-24 additionally
-requires --stills-review, a JSON file holding the entry's
-stills_review record {pack_ref, pack_sha256, routes, triage_ref,
-muted_probe} (owner decision, 2026-11-23; rules D14/F8): the
-cold review of the assembled stills pack that ran before the
-video render, its pack hash bound to the pack file and its
-muted-viewer probe carrying one reading per key-frame question.
+A full_render stage dated on or after 2026-11-22 — and a
+scene_sample stage dated before 2026-12-06 — additionally
+requires --cold-review, a JSON file holding the entry's
+cold_review record {file_sha256, routes, triage_ref} (owner
+decision, 2026-11-22; rules D13/F7); the triage_ref must
+resolve to a real structured triage file and the record also
+stores its SHA-256 as triage_sha256. A full_render stage
+dated on or after 2026-11-24 — and a scene_sample stage in
+[2026-11-24, 2026-12-06) — additionally requires
+--stills-review, a JSON file holding the entry's
+stills_review record {pack_ref, pack_sha256, routes,
+triage_ref, muted_probe} (owner decision, 2026-11-23; rules
+D14/F8): the cold review of the assembled stills pack that
+ran before the video render, its pack hash bound to the pack
+file and its muted-viewer probe carrying one reading per
+key-frame question. From 2026-12-06 the sample-stage web
+review is REMOVED (programme item (m)): a scene_sample entry
+dated on or after that day refuses --cold-review and
+--stills-review outright — its review is the deterministic
+pre-cut checks, the D16 factual pass and the owner's viewing
+of the finished film; web review is kept for the final film
+only (F7/F8).
 A scene_sample stage of an episode whose TOPIC stage is dated
 on or after 2026-12-05 additionally requires --factual-review,
 a JSON file holding the entry's factual_review record
 {file_sha256, routes, triage_ref} (root-fix batch 2, 2026-12-04;
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
-the cold review's mechanism; episodes begun before the date
+the triage-resolution mechanism; episodes begun before the date
 (E14 and earlier) are never retro-blocked.
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed

@@ -22981,6 +22981,118 @@
       "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
       "profile": "extended_active",
       "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_e14_windows_recomputed_from_cues",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_unsnapped_middle_when_no_boundary_on_a_side",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_too_short_episode_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_malformed_spans_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_validate_windows_rejects_hand_placed_middle",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_input_identity_binds_every_input",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_happy_path_publishes_a_verifiable_set",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_changed_input_changes_identity_and_stales",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_interrupted_build_publishes_nothing",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_narration_only_mix_is_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_declared_hash_mismatch_is_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_stale_window_video_is_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_free_space_guard_refuses_before_output",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleBuilder.test_deliverable_block_is_generated_from_manifest",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
