@@ -187,6 +187,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -333,6 +334,66 @@ def sha256_file(path):
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def extract_frame_png(video, frame_no, fps, png):
+    """Write exactly frame `frame_no` of `video` to `png`
+    (one PNG), in ONE seeked pass (programme item a).
+
+    The form this replaces decoded from frame 0 under
+    select=eq(n\\,N) for every probe — O(N) per frame, the
+    measured 0.689 s/frame against the render's own 0.130.
+    Here ffmpeg input-seeks to half a frame before
+    frame_no - 1 and decodes two frames: with accurate seek
+    the decoder drops frames before the seek point, so the
+    first emitted frame is frame_no - 1 and the second —
+    the one kept — is frame_no itself. The half-frame
+    offset keeps the seek point strictly inside frame
+    frame_no - 2's interval, so float rounding of the
+    timestamp can never push the first emitted frame to
+    frame_no (an off-by-one the parity tests in
+    gate5_speed_tests.py check on real film, frame by
+    frame, against the select form). `-vsync 0` is load-
+    bearing, not decorative: without it the image2 output
+    applies CFR timestamp alignment and can DUPLICATE the
+    first emitted frame to fill the gap between the seek
+    point and that frame's pts — on E13's film (timescale
+    90000, scenecut keyframes) the seek for frame 17000
+    emitted frame 16999 twice and the kept "second" frame
+    was 16999, proven by framemd5 pts; with `-vsync 0` the
+    emission is the decoder's own 1:1 sequence (16999,
+    17000, …) and the extraction is byte-identical to the
+    select form at every probed depth. Returns True when
+    the PNG exists and is non-empty; callers keep their
+    own failure handling (raise vs UNDETERMINED),
+    unchanged."""
+    png = Path(png)
+    if frame_no <= 0:
+        proc = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(video),
+             "-vsync", "0", "-frames:v", "1", str(png)],
+            stdin=subprocess.DEVNULL, capture_output=True)
+        return proc.returncode == 0 and png.is_file() \
+            and png.stat().st_size > 0
+    ss = max(0.0, (frame_no - 1.5) / float(fps))
+    pat = png.with_name(png.stem + "-%d" + png.suffix)
+    proc = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-ss", f"{ss:.6f}",
+         "-i", str(video), "-vsync", "0", "-frames:v", "2",
+         str(pat)],
+        stdin=subprocess.DEVNULL, capture_output=True)
+    first = png.with_name(png.stem + "-1" + png.suffix)
+    second = png.with_name(png.stem + "-2" + png.suffix)
+    ok = proc.returncode == 0 and second.is_file() \
+        and second.stat().st_size > 0
+    if ok:
+        os.replace(second, png)
+    for extra in (first, second):
+        try:
+            extra.unlink()
+        except OSError:
+            pass
+    return ok and png.is_file()
 
 
 def probe_frame(el, fps, gates):
@@ -1089,6 +1150,18 @@ def main() -> int:
                          "band-off reference is UNDETERMINED (INCOMPLETE)")
     ap.add_argument("--adjudications", help="JSON list of pre-registered adjudication entries")
     ap.add_argument("--outcomes-out", help="write the machine-readable outcomes JSON here")
+    ap.add_argument("--shot-digests",
+                    help="JSON {shot_id: render digest} from the driver (programme item a): "
+                         "with --outcomes-cache-in, a shot whose digest matches its cache "
+                         "entry is replayed from the cache instead of re-measured")
+    ap.add_argument("--outcomes-cache-in",
+                    help="a previous run's per-shot outcome cache (written by "
+                         "--outcomes-cache-out); honoured only when its header (checker, "
+                         "spec, limits, shotlist, manifest, band-off, adjudications hashes) "
+                         "matches this run exactly")
+    ap.add_argument("--outcomes-cache-out",
+                    help="write this run's per-shot outcome cache here (atomically), for "
+                         "the next run's --outcomes-cache-in")
     ap.add_argument("--episode", help="episode id for adjudication matching (default: derived from the first shot id)")
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
@@ -1246,8 +1319,17 @@ def _run(args) -> int:
                   f"B-J cannot run: {_missing}")
             args.segments = None
 
+    # Programme item a: every record is stamped with the
+    # section that produced it (the per-shot outcome cache
+    # groups by the PRODUCING section, never by the derived
+    # check_id's letter — a line whose derivation falls back
+    # to "A" still belongs to the section that measured it).
+    cur_sec = {"sec": "A"}
+
     def F(line):
-        fails.append({"line": line, "check_id": derive_check_id(line)})
+        fails.append({"line": line,
+                      "check_id": derive_check_id(line),
+                      "sec": cur_sec["sec"]})
 
     incompletes = []
 
@@ -1257,11 +1339,95 @@ def _run(args) -> int:
         # not a defect finding and must never read as one,
         # and it must never read as a pass either.
         incompletes.append(
-            {"line": line, "check_id": derive_check_id(line)})
+            {"line": line, "check_id": derive_check_id(line),
+             "sec": cur_sec["sec"]})
 
     man_shots = {sh["shot_id"]: sh for sh in manifest["shots"]}
     if set(man_shots) != {s_["shot_id"] for s_ in shotlist["shots"]}:
         F("manifest shot set != shot list shot set")
+
+    # ---- per-shot outcome cache (programme item a) ----
+    # A fix round re-renders only the chunks whose inputs
+    # moved; re-measuring every shot of the film anyway was
+    # the terminal checkers' 3–6.5 h/episode. The driver
+    # hands this run a render digest per shot (derived from
+    # the chunk files that fed the join) and the previous
+    # run's cache: a shot whose digest still matches its
+    # cache entry is REPLAYED — its recorded failure and
+    # incomplete lines re-enter the run at the same loop
+    # position a fresh measurement would have produced
+    # them, and pass through this run's own adjudication
+    # resolution — instead of being re-measured. The cache
+    # is honoured only under an exact header match
+    # (checker, spec, limits, shotlist, manifest, band-off
+    # and adjudications hashes): any judging input that
+    # changed invalidates every entry at once. Whole-film
+    # questions (section A, the join/seam/audio gates in
+    # the driver) are never cached.
+    cache_header = {
+        "checker_sha256": sha256_file(
+            Path(__file__).resolve()),
+        "spec_sha256": _spec_sha,
+        "limits_sha256": sha256_file(args.limits),
+        "shotlist_sha256": sha256_file(args.shotlist),
+        "manifest_sha256": sha256_file(args.manifest),
+        "band_off_sha256": sha256_file(args.band_off_segments)
+        if args.band_off_segments else None,
+        "adjudications_sha256": sha256_file(args.adjudications)
+        if args.adjudications else None,
+    }
+    cache_in = None
+    if args.outcomes_cache_in:
+        try:
+            _cache_doc = json.loads(
+                Path(args.outcomes_cache_in).read_text())
+            if _cache_doc.get("format") == \
+                    "check_render-outcomes-cache-v1" \
+                    and _cache_doc.get("header") == cache_header:
+                cache_in = _cache_doc
+            else:
+                print("outcomes cache: header mismatch — "
+                      "ignoring the cache (full re-check)")
+        except (OSError, ValueError) as exc:
+            print(f"outcomes cache: unreadable ({exc}) — "
+                  f"ignoring the cache (full re-check)")
+    shot_digests = {}
+    if args.shot_digests:
+        try:
+            _dig = json.loads(
+                Path(args.shot_digests).read_text())
+            if isinstance(_dig, dict):
+                shot_digests = _dig
+        except (OSError, ValueError) as exc:
+            print(f"shot digests: unreadable ({exc}) — "
+                  f"no shot is replayed")
+    skip_shots = set()
+    if cache_in is not None and segments_given \
+            and not blocked_sections:
+        for _sid, _dg in shot_digests.items():
+            _ent = (cache_in.get("shots") or {}).get(_sid)
+            if _ent is not None \
+                    and _ent.get("digest") == _dg:
+                skip_shots.add(_sid)
+    if skip_shots:
+        print(f"outcomes cache: {len(skip_shots)} shot(s) "
+              f"replayed from the previous run's cache "
+              f"(digests unchanged); the rest are measured")
+
+    def _replay(sec, sid):
+        _ent = (cache_in.get("shots") or {}).get(sid) \
+            if cache_in else None
+        if not _ent:
+            return
+        _blk = (_ent.get("sections") or {}).get(sec) or {}
+        for _line in _blk.get("fails", []):
+            F(_line)
+        for _line in _blk.get("incompletes", []):
+            INC(_line)
+        if sec == "B":
+            _po = _ent.get("probe_ok")
+            if _po is not None:
+                probe_ok_by_shot[sid] = _po
 
     # ---- A) manifest checks ----
     min_font = {}
@@ -1902,6 +2068,7 @@ def _run(args) -> int:
     probe_ok_by_shot = {}
     if args.segments:
         sections_run.add("B")
+        cur_sec["sec"] = "B"
         segments = json.loads(Path(args.segments).read_text())
         gates_b = limits.get("gates") or {}
         with tempfile.TemporaryDirectory() as td:
@@ -1910,6 +2077,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("B", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     if not mshot:
                         F(f"probe: {sid} not in manifest")
@@ -1922,10 +2092,11 @@ def _run(args) -> int:
                         mid = probe_frame(el, seg.get("fps", 30), gates_b)
                         gframe = starts[sid] + mid
                         png = Path(td) / f"{sid}-{el['id'].split(':')[-1]}.png"
-                        subprocess.run(
-                            ["ffmpeg", "-v", "error", "-i", video, "-vf",
-                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=True)
+                        if not extract_frame_png(
+                                video, gframe, seg.get("fps", 30),
+                                png):
+                            raise subprocess.CalledProcessError(
+                                1, "ffmpeg")
                         img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                         ih, iw = img.shape
                         kx, ky = iw / W, ih / H
@@ -1957,6 +2128,7 @@ def _run(args) -> int:
     # ---- C) black-screen gate (per-shot midpoint, text-only shots) ----
     if args.segments:
         sections_run.add("C")
+        cur_sec["sec"] = "C"
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         mean_max = spec_rc["blackscreen_mean_max"]
@@ -1967,6 +2139,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("C", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec:
@@ -1974,10 +2149,11 @@ def _run(args) -> int:
                     dur_frames = round(srec["duration_s"] * seg.get("fps", 30))
                     mid = starts[sid] + dur_frames // 2
                     png = Path(td) / f"bs-{sid}.png"
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                         f"select=eq(n\\,{mid})", "-vsync", "0", "-frames:v", "1", str(png)],
-                        check=True, stdin=subprocess.DEVNULL)
+                    if not extract_frame_png(
+                            seg["video"], mid, seg.get("fps", 30),
+                            png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
                     img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                     mean, std = float(img.mean()), float(img.std())
                     has_image = any(e["kind"] in ("photo", "doc", "map") for e in mshot["elements"])
@@ -2008,6 +2184,7 @@ def _run(args) -> int:
     # ---- D) highlight proof (iteration -05; draw-on proof -06) ----
     if args.segments:
         sections_run.add("D")
+        cur_sec["sec"] = "D"
         import math
 
         def spring_progress(u):
@@ -2150,6 +2327,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("D", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec or srec["template"] != "DocPage":
@@ -2221,11 +2401,8 @@ def _run(args) -> int:
                         def extract(local_frame):
                             gframe = starts[sid] + int(round(local_frame))
                             png = Path(td) / f"hl-{sid}-{int(round(local_frame))}.png"
-                            proc = subprocess.run(
-                                ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                                 f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                                check=False, stdin=subprocess.DEVNULL)
-                            if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
+                            if not extract_frame_png(
+                                    seg["video"], gframe, fps, png):
                                 return None
                             return png
 
@@ -2239,11 +2416,8 @@ def _run(args) -> int:
                             if idx < 0:
                                 return None
                             png = Path(td) / f"hlref-{sid}-{int(round(local_frame))}.png"
-                            proc = subprocess.run(
-                                ["ffmpeg", "-y", "-v", "error", "-i", bo["video"], "-vf",
-                                 f"select=eq(n\\,{idx})", "-vsync", "0", "-frames:v", "1", str(png)],
-                                check=False, stdin=subprocess.DEVNULL)
-                            if proc.returncode != 0 or not png.exists() or png.stat().st_size == 0:
+                            if not extract_frame_png(
+                                    bo["video"], idx, fps, png):
                                 return None
                             return png
 
@@ -2549,6 +2723,7 @@ def _run(args) -> int:
     # ---- E) photo motion floor (iteration -05) ----
     if args.segments:
         sections_run.add("E")
+        cur_sec["sec"] = "E"
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         path_min = spec_rc["photo_min_camera_path"]
@@ -2557,6 +2732,9 @@ def _run(args) -> int:
         for seg in segments:
             for sh in seg["shots"]:
                 sid = sh["shot_id"]
+                if sid in skip_shots:
+                    _replay("E", sid)
+                    continue
                 srec = shotlist_by_id.get(sid)
                 mshot = man_shots.get(sid)
                 if not srec or not mshot or srec["template"] not in ("PhotoFull", "PhotoCard"):
@@ -2578,6 +2756,7 @@ def _run(args) -> int:
     # ---- F) credit legibility at the DocPage end state (-06) ----
     if args.segments:
         sections_run.add("F")
+        cur_sec["sec"] = "F"
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         max_mean = spec_rc["credit_endstate_max_mean_luma"]
@@ -2589,6 +2768,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("F", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec or srec["template"] != "DocPage":
@@ -2613,10 +2795,10 @@ def _run(args) -> int:
                     local = min(int(0.92 * dur_frames), cred["frames"]["to"] - 1)
                     gframe = starts[sid] + local
                     png = Path(td) / f"cr-{sid}.png"
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                         f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                        check=True, stdin=subprocess.DEVNULL)
+                    if not extract_frame_png(
+                            seg["video"], gframe, fps, png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
                     img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                     ih, iw = img.shape
                     kx, ky = iw / W, ih / H
@@ -2645,6 +2827,7 @@ def _run(args) -> int:
     # measures < 0.01).
     if args.segments:
         sections_run.add("G")
+        cur_sec["sec"] = "G"
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         ink_min = spec_rc["docpage_min_ink_frac"]
@@ -2655,6 +2838,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("G", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec or srec["template"] != "DocPage":
@@ -2668,10 +2854,10 @@ def _run(args) -> int:
                     local = max(0, min(dur_frames - 2, int(round((land_s + 0.3) * fps))))
                     gframe = starts[sid] + local
                     png = Path(td) / f"ink-{sid}.png"
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                         f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                        check=True, stdin=subprocess.DEVNULL)
+                    if not extract_frame_png(
+                            seg["video"], gframe, fps, png):
+                        raise subprocess.CalledProcessError(
+                            1, "ffmpeg")
                     img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                     rgb = np.asarray(Image.open(png).convert("RGB"), dtype=np.int16)
                     ih, iw = img.shape
@@ -2740,6 +2926,7 @@ def _run(args) -> int:
     # measures ~0 / ~0 and fails.
     if args.segments:
         sections_run.add("H")
+        cur_sec["sec"] = "H"
         segments = json.loads(Path(args.segments).read_text())
         gates = limits.get("gates") or {}
         c_mean_max = spec_rc["centre_content_mean_max"]
@@ -2753,6 +2940,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("H", sid)
+                        continue
                     srec = shotlist_by_id.get(sid)
                     if not srec:
                         continue
@@ -2766,10 +2956,10 @@ def _run(args) -> int:
                                         - int(round(gates.get("probe_start_offset_s", 0.35) * fps)))
                             gframe = starts[sid] + local
                             png = Path(td) / f"cc-{sid}-chart-done.png"
-                            subprocess.run(
-                                ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                                 f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                                check=True, stdin=subprocess.DEVNULL)
+                            if not extract_frame_png(
+                                    seg["video"], gframe, fps, png):
+                                raise subprocess.CalledProcessError(
+                                    1, "ffmpeg")
                             img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                             ih, iw = img.shape
                             kx, ky = iw / W, ih / H
@@ -2790,10 +2980,10 @@ def _run(args) -> int:
                                        ("mid", dur_frames // 2)):
                         gframe = starts[sid] + local
                         png = Path(td) / f"cc-{sid}-{tag}.png"
-                        subprocess.run(
-                            ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=True, stdin=subprocess.DEVNULL)
+                        if not extract_frame_png(
+                                seg["video"], gframe, fps, png):
+                            raise subprocess.CalledProcessError(
+                                1, "ffmpeg")
                         img = np.asarray(Image.open(png).convert("L"), dtype=np.float64)
                         ih, iw = img.shape
                         c = img[int(ih * 0.28):int(ih * 0.72), int(iw * 0.25):int(iw * 0.75)]
@@ -2817,6 +3007,7 @@ def _run(args) -> int:
     # signature against their local surround.
     if args.segments:
         sections_run.add("I")
+        cur_sec["sec"] = "I"
         import math
 
         def spring_progress_i(u):
@@ -2836,6 +3027,9 @@ def _run(args) -> int:
                 starts = {sh["shot_id"]: sh["start_frame"] for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("I", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     srec = shotlist_by_id.get(sid)
                     if not mshot or not srec or srec["template"] != "MapShot":
@@ -2881,10 +3075,10 @@ def _run(args) -> int:
                         pred = to_screen(coin, local_i)
                         gframe = starts[sid] + local_i
                         png = Path(td) / f"map-{sid}-{local_i}.png"
-                        subprocess.run(
-                            ["ffmpeg", "-y", "-v", "error", "-i", seg["video"], "-vf",
-                             f"select=eq(n\\,{gframe})", "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=True, stdin=subprocess.DEVNULL)
+                        if not extract_frame_png(
+                                seg["video"], gframe, fps, png):
+                            raise subprocess.CalledProcessError(
+                                1, "ffmpeg")
                         img = np.asarray(Image.open(png).convert("RGB"), dtype=np.float64)
                         ih, iw = img.shape[:2]
                         kx, ky = iw / W, ih / H
@@ -2954,6 +3148,7 @@ def _run(args) -> int:
     # final value inks less than its box by design (lib-2.15).
     if args.segments:
         sections_run.add("J")
+        cur_sec["sec"] = "J"
         segments = json.loads(Path(args.segments).read_text())
         gates_j = limits.get("gates") or {}
         min_frac = spec_rc["text_completeness_min_span_frac"]
@@ -2975,6 +3170,9 @@ def _run(args) -> int:
                           for sh in seg["shots"]}
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("J", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     if not mshot:
                         continue
@@ -2994,11 +3192,11 @@ def _run(args) -> int:
                             else max(fr + 5, to - 6)
                         gframe = starts[sid] + pf
                         png = Path(td) / f"tc-{sid}-{el['id'].split(':')[-1]}.png"
-                        subprocess.run(
-                            ["ffmpeg", "-y", "-v", "error", "-i", video,
-                             "-vf", f"select=eq(n\\,{gframe})",
-                             "-vsync", "0", "-frames:v", "1", str(png)],
-                            check=True, stdin=subprocess.DEVNULL)
+                        if not extract_frame_png(
+                                video, gframe, seg.get("fps", 30),
+                                png):
+                            raise subprocess.CalledProcessError(
+                                1, "ffmpeg")
                         img = np.asarray(Image.open(png).convert("L"),
                                          dtype=np.float64)
                         ih, iw = img.shape
@@ -3083,6 +3281,7 @@ def _run(args) -> int:
     # No-op cleanly when no chart element carries a mech record.
     if args.segments:
         sections_run.add("K")
+        cur_sec["sec"] = "K"
         segments = json.loads(Path(args.segments).read_text())
         shotlist_by_id_k = {s_["shot_id"]: s_
                             for s_ in shotlist["shots"]}
@@ -3103,14 +3302,8 @@ def _run(args) -> int:
                     gframe = _starts[sid] + local
                     if gframe not in _cache:
                         png = Path(_td) / f"mech-{sid}-{local}.png"
-                        r = subprocess.run(
-                            ["ffmpeg", "-y", "-v", "error", "-i",
-                             _video, "-vf",
-                             f"select=eq(n\\,{gframe})", "-vsync",
-                             "0", "-frames:v", "1", str(png)],
-                            capture_output=True,
-                            stdin=subprocess.DEVNULL)
-                        if r.returncode != 0 or not png.exists():
+                        if not extract_frame_png(
+                                _video, gframe, _fps, png):
                             _cache[gframe] = None
                         else:
                             _cache[gframe] = np.asarray(
@@ -3120,6 +3313,9 @@ def _run(args) -> int:
 
                 for sh in seg["shots"]:
                     sid = sh["shot_id"]
+                    if sid in skip_shots:
+                        _replay("K", sid)
+                        continue
                     mshot = man_shots.get(sid)
                     if not mshot:
                         continue
@@ -3247,6 +3443,65 @@ def _run(args) -> int:
                             "line": r["line"]}
                            for r in incompletes],
             "notes": notes}, indent=1).encode("utf-8") + b"\n")
+    # ---- per-shot outcome cache write (programme item a) ----
+    # This run's measured shots become cache entries under
+    # the digests the driver supplied; shots replayed from
+    # the incoming cache carry their entries forward
+    # untouched. Section A lines are never cached (section A
+    # re-runs from the manifest on every invocation), and a
+    # shot the driver gave no digest for gets no entry — it
+    # cannot be replayed later, so it is not recorded as if
+    # it could.
+    if args.outcomes_cache_out:
+        _grouped = {}
+        for _rec in fails:
+            _parts = _rec["check_id"].split(":")
+            if len(_parts) < 3 or _parts[1] == "*" \
+                    or _rec.get("sec", "A") == "A":
+                continue
+            _grouped.setdefault(_parts[1], {}).setdefault(
+                _rec["sec"], {"fails": [], "incompletes": []})
+            _grouped[_parts[1]][_rec["sec"]]["fails"].append(
+                _rec["line"])
+        for _rec in incompletes:
+            _parts = _rec["check_id"].split(":")
+            if len(_parts) < 3 or _parts[1] == "*" \
+                    or _rec.get("sec", "A") == "A":
+                continue
+            _grouped.setdefault(_parts[1], {}).setdefault(
+                _rec["sec"], {"fails": [], "incompletes": []})
+            _grouped[_parts[1]][_rec["sec"]][
+                "incompletes"].append(_rec["line"])
+        _shots_out = {}
+        if cache_in is not None:
+            for _sid in skip_shots:
+                _ent = (cache_in.get("shots") or {}).get(_sid)
+                if _ent is not None:
+                    _shots_out[_sid] = _ent
+        if segments_given and not blocked_sections:
+            for _sg in json.loads(
+                    Path(args.segments).read_text()):
+                for _sh in _sg["shots"]:
+                    _sid = _sh["shot_id"]
+                    if _sid in skip_shots \
+                            or _sid not in shot_digests:
+                        continue
+                    _shots_out[_sid] = {
+                        "digest": shot_digests[_sid],
+                        "probe_ok": probe_ok_by_shot.get(_sid),
+                        "sections": _grouped.get(_sid, {})}
+        _cache_doc = {"format":
+                      "check_render-outcomes-cache-v1",
+                      "header": cache_header,
+                      "shots": _shots_out}
+        _out_p = Path(args.outcomes_cache_out)
+        _tmp_p = _out_p.with_name(_out_p.name + ".tmp")
+        _tmp_p.write_bytes(
+            (json.dumps(_cache_doc, indent=1)
+             + "\n").encode("utf-8"))
+        os.replace(_tmp_p, _out_p)
+        print(f"outcomes cache: wrote {len(_shots_out)} shot "
+              f"entries to {_out_p}")
     if incompletes:
         print(f"CHECK INCOMPLETE ({len(incompletes)}):")
         for r in incompletes:

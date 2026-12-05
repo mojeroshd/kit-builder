@@ -114,6 +114,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -205,6 +206,116 @@ def now_phase(record_path, phase):
 def run(cmd, cwd=None, env=None):
     return subprocess.run(cmd, cwd=cwd, capture_output=True,
                           text=True, env=env)
+
+
+def _proc_group_cpu_seconds(pgid):
+    """CPU seconds (utime + stime) summed over every process
+    in process group `pgid`, from /proc — None when /proc is
+    unavailable or unreadable (the watchdog then judges on
+    file growth alone)."""
+    try:
+        ticks = os.sysconf("SC_CLK_TCK")
+        total = 0.0
+        for name in os.listdir("/proc"):
+            if not name.isdigit():
+                continue
+            try:
+                raw = Path("/proc", name, "stat").read_bytes()
+                rest = raw[raw.rindex(b")") + 2:].split()
+                # rest[0]=state(3) rest[2]=pgrp(5)
+                # rest[11]=utime(14) rest[12]=stime(15)
+                if int(rest[2]) != pgid:
+                    continue
+                total += (int(rest[11]) + int(rest[12])) / ticks
+            except (OSError, ValueError, IndexError):
+                continue
+        return total
+    except (OSError, ValueError):
+        return None
+
+
+def run_render(cmd, dest, cwd=None, env=None):
+    """run() for a chunk render, with the hung-chunk watchdog
+    mechanised (programme item a; the standing rule from the
+    E11 Gate 5 loss — an unbounded subprocess.run sat ~9 h on
+    a dead worker): a render whose output file has not grown
+    AND whose process group has burned < 2% of one core over
+    the whole window TAL_RENDER_HANG_SECONDS (default 600)
+    is HUNG, not slow — the group is killed and the driver
+    fails loudly. The CPU test is a RATE over the whole
+    no-growth window, so a busy worker on a loaded box
+    (throttled to a fraction of a core) is never mistaken
+    for a hung one (a hung worker's rate is ~0 by
+    construction — it is blocked, not computing). A worker
+    that is computing (CPU moving) or producing (file
+    growing) is never killed, however long it takes.
+    TAL_RENDER_HANG_SECONDS <= 0 disables the watchdog
+    (plain run()); TAL_RENDER_WATCHDOG_POLL_SECONDS sets the
+    poll interval (default 5)."""
+    try:
+        hang_s = float(os.environ.get(
+            "TAL_RENDER_HANG_SECONDS", "600"))
+    except ValueError:
+        hang_s = 600.0
+    if hang_s <= 0:
+        return run(cmd, cwd=cwd, env=env)
+    try:
+        poll_s = float(os.environ.get(
+            "TAL_RENDER_WATCHDOG_POLL_SECONDS", "5"))
+    except ValueError:
+        poll_s = 5.0
+    poll_s = max(0.05, poll_s)
+    dest = Path(dest)
+    proc = subprocess.Popen(
+        cmd, cwd=cwd, env=env, stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE, text=True,
+        start_new_session=True)
+
+    def _size():
+        try:
+            return dest.stat().st_size
+        except OSError:
+            return -1
+
+    last_size = _size()
+    last_change = time.monotonic()
+    cpu_at_change = _proc_group_cpu_seconds(proc.pid)
+    while proc.poll() is None:
+        time.sleep(poll_s)
+        size = _size()
+        if size != last_size:
+            last_size = size
+            last_change = time.monotonic()
+            cpu_at_change = _proc_group_cpu_seconds(proc.pid)
+            continue
+        if time.monotonic() - last_change >= hang_s:
+            cpu_now = _proc_group_cpu_seconds(proc.pid)
+            window = time.monotonic() - last_change
+            cpu_delta = (cpu_now - cpu_at_change
+                         if cpu_now is not None
+                         and cpu_at_change is not None
+                         else None)
+            busy = cpu_delta is not None \
+                and cpu_delta >= 0.02 * window
+            if not busy:
+                try:
+                    os.killpg(proc.pid, 9)
+                except OSError:
+                    pass
+                proc.wait()
+                raise SystemExit(
+                    f"render watchdog: {dest.name} produced "
+                    f"no output growth and its process group "
+                    f"burned "
+                    f"{cpu_delta if cpu_delta is not None else 0:.2f}s "
+                    f"CPU in {window:.0f}s (< 2% of one core) "
+                    f"— the chunk worker is HUNG, not slow; "
+                    f"killed the process group and failing "
+                    f"loudly (programme item a; the E11 "
+                    f"Gate 5 rule)")
+    out, err = proc.communicate()
+    return subprocess.CompletedProcess(cmd, proc.returncode,
+                                       out, err)
 
 
 # v2.11 Batch 17 (B17-7, شورا Q4): the renderer
@@ -1581,6 +1692,63 @@ def _category(files_map):
             "sha256": _canonical_sha(files_map)}
 
 
+def _remotion_version(project):
+    """The installed Remotion CLI's version, read from the
+    package manifest the project's node_modules/.bin/remotion
+    resolves to (falling back to the @remotion/cli and
+    remotion package manifests). "absent" when no manifest
+    resolves — recorded, never an error: a project without
+    the CLI fails at the driver's own remotion check, and it
+    is the string's CHANGE that the encoder category binds
+    (programme item a)."""
+    candidates = []
+    bin_link = project / "node_modules" / ".bin" / "remotion"
+    try:
+        if bin_link.is_symlink():
+            target = (bin_link.parent
+                      / os.readlink(bin_link)).resolve()
+            candidates += list(target.parents)[:4]
+    except OSError:
+        pass
+    candidates += [project / "node_modules" / "@remotion" / "cli",
+                   project / "node_modules" / "remotion"]
+    for d in candidates:
+        try:
+            pkg = d / "package.json"
+            if pkg.is_file():
+                version = json.loads(
+                    pkg.read_text()).get("version")
+                if isinstance(version, str) and version:
+                    return version
+        except (OSError, ValueError):
+            continue
+    return "absent"
+
+
+def _sync_content_sha(sync_path):
+    """The templates-category hash of a synced library's
+    SYNC.json, bound by CONTENT, not by sync bookkeeping
+    (programme item a): the record's kit_commit names the
+    commit the sync ran at, which changes on every re-sync
+    even when every copied file's bytes are identical — the
+    churn that used to invalidate every chunk on a no-op
+    re-sync. The canonical form drops kit_commit and keeps
+    {library, files, assets} (the per-file content hashes —
+    a real content change still moves them, and each copied
+    file is ALSO hashed individually by the templates walk).
+    None when the record cannot be parsed (the caller then
+    keeps the raw file hash — fail-safe toward MORE
+    invalidation, never less)."""
+    try:
+        doc = json.loads(sync_path.read_text())
+        if not isinstance(doc, dict):
+            return None
+        return _canonical_sha(
+            {k: v for k, v in doc.items() if k != "kit_commit"})
+    except (OSError, ValueError):
+        return None
+
+
 def enumerate_inputs(project):
     """The global input categories of a chunk render,
     enumerated from the host project (Batch 12 ledger
@@ -1691,13 +1859,7 @@ def enumerate_inputs(project):
         # category also carries the files the render
         # actually reads beside the dependency manifests
         # — the Remotion config, the TypeScript config
-        # and the pnpm lockfile. §H-2 (H13): the installed
-        # @remotion package trees — the executable
-        # renderer itself — are hashed BY CONTENT below;
-        # the lockfile hashes remain the node_modules
-        # mechanism for everything else (installs come
-        # from the lock), now scoped to non-@remotion
-        # packages.
+        # and the pnpm lockfile.
         # v2.11 Batch 17 (B17-7, DuckA-F10): the
         # Remotion config is named by GLOB — a project
         # whose config is remotion.config.js/.mjs was
@@ -1711,21 +1873,28 @@ def enumerate_inputs(project):
         encoder_files += sorted(
             p for p in project.glob("remotion.config.*")
             if p.is_file())
-        # Batch 16 (Class A, B4 remainder + Hark H13):
-        # the WHOLE node_modules tree is content-hashed,
-        # not only @remotion — react and every other
-        # package execute in every render, and a
-        # lockfile hash proves what was REQUESTED, not
-        # what is installed. The .env* files at the
-        # project root join too: the render reads them.
-        _nm_files, encoder_links = walk(
-            project / "node_modules", lambda p: True)
-        encoder_files += _nm_files
+        # Programme item a (whole-system synthesis §2a,
+        # superseding Batch 16's whole-tree content hash):
+        # the node_modules WALK IS REMOVED — it hashed
+        # ~15,200 installed files on every invocation and
+        # bloated the run record's build graph, while the
+        # governed install routes (the box bundle, the
+        # Actions join) build node_modules FROM the
+        # lockfile (npm ci), so the lockfile's hash plus
+        # the Remotion binary's own version bind what
+        # executes. Batch 16's objection — a lockfile
+        # proves what was REQUESTED, not what is installed
+        # — is answered by those routes' construction, and
+        # the version entry below catches the executor
+        # itself changing under an unchanged lock. The
+        # .env* files at the project root stay: the render
+        # reads them.
         encoder_files += [p for p in
                           sorted(project.glob(".env*"))
                           if p.is_file()]
         encoder_map = _hash_file_set(project, encoder_files)
-        encoder_map.update(encoder_links)
+        encoder_map["<remotion:version>"] = _canonical_sha(
+            _remotion_version(project))
         # v2.11 Batch 17 (B17-7, شورا Q4): the renderer
         # environment is CONSTRUCTED (renderer_env) and
         # the fingerprint binds the constructed dict —
@@ -1739,6 +1908,17 @@ def enumerate_inputs(project):
         _template_map = _hash_file_set(
             project, template_files)
         _template_map.update(template_links)
+        # Programme item a: SYNC.json is bound by content,
+        # not by its kit_commit bookkeeping (see
+        # _sync_content_sha) — a re-sync that copies
+        # byte-identical files no longer invalidates every
+        # chunk. An unparseable record keeps its raw hash.
+        _sync_rel = "src/frozen/SYNC.json"
+        if _sync_rel in _template_map:
+            _sync_sha = _sync_content_sha(
+                project / "src" / "frozen" / "SYNC.json")
+            if _sync_sha is not None:
+                _template_map[_sync_rel] = _sync_sha
         _asset_map = _hash_file_set(project, asset_files)
         _asset_map.update(asset_links)
         return {
@@ -1756,9 +1936,70 @@ def enumerate_inputs(project):
             f"invalidated against; failing closed")
 
 
-def chunk_inputs(categories, data, segment_id):
-    """One chunk's input set: the global categories plus
-    the per-segment data slice ({segment record, fps}).
+# Programme item a: modules that execute ONLY for shots of
+# one template — the templates category scopes them to the
+# chunks whose shot slice uses that template, instead of
+# binding them into every chunk. animated-line-chart.mjs is
+# the library's one such module today: templates.tsx calls
+# frontAt only inside its AnimatedLineChart case and
+# layout.mjs invokes buildAnimatedLineChart only for
+# AnimatedLineChart shots (a standing test in
+# gate5_speed_tests.py greps both call sites, so a future
+# edit that widens the module's reach fails the suite
+# instead of silently under-binding chunks). A module NOT
+# registered here stays in every chunk's set — the failure
+# mode of a missing registration is the old global
+# invalidation, never an unsound carry.
+TEMPLATE_MODULES = {"AnimatedLineChart":
+                    ("animated-line-chart.mjs",)}
+_DEDICATED_MODULES = frozenset(
+    m for mods in TEMPLATE_MODULES.values() for m in mods)
+
+# The QuoteCard backdrop bank (layout.mjs QUOTE_BACKDROPS):
+# an asset-less QuoteCard renders one of these three banked
+# files, picked deterministically per shot. A chunk whose
+# slice holds such a shot binds ALL THREE — robust to the
+# pick rule, and the bank is three small files. A standing
+# test keeps this tuple equal to layout.mjs's own.
+QUOTE_BACKDROP_FILES = ("quote-bg-04-low-thinline.jpg",
+                        "quote-bg-05-low-softglow.jpg",
+                        "quote-bg-06-low-dust.jpg")
+
+
+def chunk_inputs(categories, data, segment_id, start=None,
+                 end=None):
+    """One chunk's input set (programme item a): the global
+    fonts/limits/encoder categories, plus PER-CHUNK scopes
+    of the three categories that used to bind globally —
+
+      data:      the segment record with its shot list cut
+                 to the shots overlapping [start, end] plus
+                 the one-shot transition neighbours that
+                 touch the chunk's own boundaries (the
+                 preceding shot when the first overlapping
+                 shot starts AT the chunk's first frame, the
+                 following shot when the last overlapping
+                 shot ends AT its last frame — the only
+                 neighbours whose transition zones can
+                 paint into this chunk's frames), the fps,
+                 and every top-level (episode-level) key a
+                 template may read (the Batch 15 top binding
+                 is NOT narrowed);
+      templates: the shared template sources, plus the
+                 dedicated module of each template the
+                 slice uses (TEMPLATE_MODULES);
+      assets:    only the public/img files the slice's
+                 shots reference — a shot's asset file, and
+                 the QuoteCard backdrop bank for an
+                 asset-less QuoteCard.
+
+    A change outside the slice no longer invalidates the
+    chunk; a change inside it still does, and the chunk
+    file's own bytes are verified by the evidence loader
+    as before — reuse requires scoped inputs AND output
+    bytes to match. start/end default to the whole segment
+    (the pre-item-(a) call shape: the slice is then every
+    shot, and only the templates/assets scopes differ).
     Returns (inputs_sha256, input_hash)."""
     seg = next((s for s in data["segments"]
                 if s["id"] == segment_id), None)
@@ -1766,21 +2007,90 @@ def chunk_inputs(categories, data, segment_id):
         raise SystemExit(
             f"segment {segment_id} not in data.json — its "
             f"inputs cannot be enumerated")
+    shots = seg.get("shots") or []
+    if start is None:
+        start = 0
+    if end is None:
+        end = int(seg.get("frames", 0)) - 1
+
+    def _span(sh):
+        frm = int(sh.get("from", 0))
+        return frm, frm + int(sh.get("durFrames", 0)) - 1
+
+    hit = [i for i, sh in enumerate(shots)
+           if _span(sh)[0] <= end and _span(sh)[1] >= start]
+    if hit:
+        lo, hi = hit[0], hit[-1]
+        # One-shot transition neighbours, boundary-exact:
+        # the preceding shot joins the slice only when the
+        # first overlapping shot starts AT the chunk's first
+        # frame (its entrance transition straddles the
+        # boundary into this chunk), and the following shot
+        # only when the last overlapping shot ends AT the
+        # chunk's last frame. A neighbour further away
+        # cannot paint into this chunk's frames — on E13's
+        # fix round this is the difference between the
+        # recorded 6 affected chunks and a 7th invalidated
+        # through a shot two positions away (SegB chunk 0
+        # vs E13_23, whose predecessor merely starts inside
+        # it).
+        if lo > 0 and _span(shots[lo])[0] == start:
+            lo -= 1
+        if hi < len(shots) - 1 \
+                and _span(shots[hi])[1] == end:
+            hi += 1
+        slice_shots = shots[lo:hi + 1]
+    else:
+        # No shot overlaps the range (a shot-less gap): bind
+        # the whole segment — fail-safe toward MORE
+        # invalidation, never less.
+        slice_shots = shots
     inputs = {name: categories[name]["sha256"]
-              for name in ("templates", "fonts", "limits",
-                           "assets", "encoder")}
-    # v2.11 Batch 15 (Hark H2 / ML.ai F-3 + F7): the
-    # data category binds the FULL data.json dependency
-    # set — the segment record, the fps, and every
-    # top-level (episode-level) key a template may read
-    # (title, episode metadata, goldens…) — not only
-    # the segment slice. The set is hashed whole: no
-    # narrowing proof is needed because nothing is
-    # narrowed.
+              for name in ("fonts", "limits", "encoder")}
+    seg_rec = {k: v for k, v in seg.items() if k != "shots"}
+    seg_rec["shots"] = slice_shots
     inputs["data"] = _canonical_sha(
-        {"segment": seg, "fps": data.get("fps", 30),
+        {"segment": seg_rec, "fps": data.get("fps", 30),
          "top": {k: v for k, v in data.items()
                  if k != "segments"}})
+    tpl_files = categories["templates"]["files"]
+    wanted = set()
+    for sh in slice_shots:
+        wanted.update(TEMPLATE_MODULES.get(
+            (sh.get("shot") or {}).get("template"), ()))
+    # SYNC.json is EXCLUDED from the chunk scope: its content
+    # is a pure function of the other bound files (its files
+    # map repeats the walk's own per-file hashes; its assets
+    # map repeats the banked files the assets scope binds
+    # for the chunks that use them) plus the kit_commit the
+    # enumeration already drops — binding it here would
+    # re-globalise every single-file change the scoping
+    # exists to localise. The category-level templates hash
+    # (clean-compare, the build graph) still binds it.
+    inputs["templates"] = _canonical_sha(
+        {p: h for p, h in tpl_files.items()
+         if not p.endswith("/frozen/SYNC.json")
+         and (Path(p).name not in _DEDICATED_MODULES
+              or Path(p).name in wanted)})
+    asset_files = categories["assets"]["files"]
+    scoped_assets = {}
+    for sh in slice_shots:
+        # The asset record lives on the inner shot object in
+        # the packaged data.json (the segment entry carries
+        # only {shot, from, durFrames}); the entry-level
+        # spelling is accepted too (fixture shapes).
+        name = (sh.get("asset") or {}).get("file") \
+            or ((sh.get("shot") or {}).get("asset")
+                or {}).get("file")
+        if name:
+            key = f"public/img/{name}"
+            scoped_assets[key] = asset_files.get(key)
+        elif (sh.get("shot") or {}).get("template") \
+                == "QuoteCard":
+            for bank in QUOTE_BACKDROP_FILES:
+                key = f"public/img/{bank}"
+                scoped_assets[key] = asset_files.get(key)
+    inputs["assets"] = _canonical_sha(scoped_assets)
     inputs = {k: inputs[k] for k in INPUT_CATEGORIES}
     return inputs, _canonical_sha(inputs)
 
@@ -3543,12 +3853,14 @@ def main() -> int:
     categories = None
     if not args.clean_compare:
         categories = enumerate_inputs(project)
-        seg_inputs = {s["id"]: chunk_inputs(categories, data,
-                                            s["id"])
-                      for s in segments}
+        # Programme item a: the binding is PER CHUNK — each
+        # plan item's inputs are scoped to its own shot
+        # slice (chunk_inputs), so the carry decision below
+        # re-renders exactly the chunks whose inputs moved.
         for item in plan:
             item["inputs_sha256"], item["input_hash"] = \
-                seg_inputs[item["segment"]]
+                chunk_inputs(categories, data, item["segment"],
+                             item["start"], item["end"])
     if args.plan:
         # input_hash is NOT printed (v2.12 item 3
         # hardening): the plan job does not install the
@@ -3693,9 +4005,9 @@ def main() -> int:
                   f"at {dest}")
         start_ns = time.time_ns()
         t0 = time.perf_counter()
-        r = run(render_command(remotion, serve_url, item,
-                               dest, concurrency),
-                cwd=project, env=renderer_env())
+        r = run_render(render_command(remotion, serve_url, item,
+                                      dest, concurrency),
+                       dest, cwd=project, env=renderer_env())
         secs = round(time.perf_counter() - t0, 3)
         if r.returncode != 0:
             print(r.stdout[-2000:], r.stderr[-2000:])
@@ -3753,7 +4065,7 @@ def main() -> int:
                 "frames": end - start + 1,
                 "plan_hash": plan_hash}
         item["inputs_sha256"], item["input_hash"] = \
-            chunk_inputs(categories, data, seg_id)
+            chunk_inputs(categories, data, seg_id, start, end)
         record_build_graph(record_path, categories)
         # The bundle is lazy under W2: a carried chunk needs
         # no bundle at all.
@@ -4156,6 +4468,54 @@ def main() -> int:
         fails += sum(1 for e in det_entries
                      if e["outcome"] in ("BLOCKED", "ERROR"))
 
+    # --- final_gates, launched beside check_render (item a) --
+    # The deliverable gate and the appearance checker judge
+    # different artefacts (final.mp4 vs the joined segments)
+    # and share no data — run serially they cost their SUM on
+    # every Gate 5 invocation (the synthesis measured the
+    # terminal checkers at 3–6.5 h/episode). The gate command
+    # is built ONCE here; when the final_gates block below
+    # will run its subprocess (audio master bound, plan
+    # confirmed against data.json, full join, final.mp4
+    # present), the gate is launched NOW in a thread and the
+    # block awaits it instead of starting it. Every record
+    # write stays in the main thread; only the subprocess
+    # runs beside check_render.
+    _fg_cmd = None
+    _fg_launch = None
+    if args.audio_master:
+        _fg_full_total = sum(s["frames"]
+                             for s in data["segments"])
+        _fg_subset = [s["id"] for s in segments] != \
+            [s["id"] for s in data["segments"]]
+        _fg_cmd = [sys.executable,
+                   str(TOOLS / "final_gates.py"),
+                   str(out / "final.mp4"),
+                   "--plan-frames", str(_fg_full_total),
+                   "--audio-master",
+                   str(Path(args.audio_master).expanduser()),
+                   "--spec", args.spec
+                   or str(DEFAULT_SPEC_PATH)]
+        if (args.plan_frames is None
+                or args.plan_frames == _fg_full_total) \
+                and not _fg_subset \
+                and (out / "final.mp4").exists():
+            _fg_box = {}
+
+            def _fg_worker():
+                _t = time.perf_counter()
+                try:
+                    _fg_box["r"] = run(_fg_cmd)
+                except OSError as exc:
+                    _fg_box["error"] = exc
+                _fg_box["secs"] = round(
+                    time.perf_counter() - _t, 3)
+
+            _fg_thread = threading.Thread(
+                target=_fg_worker, daemon=True)
+            _fg_thread.start()
+            _fg_launch = (_fg_thread, _fg_box)
+
     # --- check_render, decoupled (synthesis decision 2) --------
     if args.shotlist and args.manifest:
         checker = Path(args.check_render).expanduser() \
@@ -4217,6 +4577,47 @@ def main() -> int:
         # below on every run, not only on --spec runs).
         cr_cmd += ["--spec", args.spec
                    or str(DEFAULT_SPEC_PATH)]
+        # Programme item a: the per-shot outcome cache. The
+        # driver computes each shot's render digest from the
+        # chunk files that fed THIS join (a carried chunk
+        # keeps its bytes, so its shots' digests are stable
+        # across a fix round; a re-rendered chunk's shots get
+        # new digests) and hands the checker the digests plus
+        # the previous run's cache file: shots whose digest
+        # is unchanged are replayed from the cache instead of
+        # re-measured, everything else is measured fresh.
+        # Full joins only — a subset join's segments are not
+        # the deliverable's evidence set.
+        if [s["id"] for s in segments] == \
+                [s["id"] for s in data["segments"]]:
+            _digests = {}
+            for _seg in segments:
+                _parts = [c for c in plan
+                          if c["segment"] == _seg["id"]]
+                for _sh in _seg["shots"]:
+                    _f0 = int(_sh.get("from", 0))
+                    _f1 = _f0 + int(
+                        _sh.get("durFrames", 0)) - 1
+                    _ov = [[chunk_name(c["segment"],
+                                       c["start"], c["end"]),
+                            sha256_file(chunk_dest(c))]
+                           for c in _parts
+                           if c["start"] <= _f1
+                           and c["end"] >= _f0]
+                    _digests[_sh["shot"]["shot_id"]] = \
+                        _canonical_sha(_ov)
+            _dig_path = out / "shot-digests.json"
+            _dig_path.write_bytes(
+                (json.dumps(_digests, indent=1)
+                 + "\n").encode("utf-8"))
+            cr_cmd += ["--shot-digests", str(_dig_path)]
+            _cache_path = out / \
+                "check_render-outcomes-cache.json"
+            if _cache_path.is_file():
+                cr_cmd += ["--outcomes-cache-in",
+                           str(_cache_path)]
+            cr_cmd += ["--outcomes-cache-out",
+                       str(_cache_path)]
         r = run(cr_cmd)
         outcomes_unreadable = None
         try:
@@ -4446,22 +4847,23 @@ def main() -> int:
             report_outcomes([fg_entry])
             record_gate_outcomes(record_path, [fg_entry])
         else:
-            t0 = time.perf_counter()
-            fg_cmd = [sys.executable,
-                      str(TOOLS / "final_gates.py"),
-                      str(final_path),
-                      "--plan-frames", str(full_total),
-                      "--audio-master",
-                      str(Path(args.audio_master)
-                          .expanduser())]
-            # Batch 17 (B17-7, A-5 limb 1): the resolved
-            # spec is forwarded UNCONDITIONALLY and the
-            # printed-hash cross-check below runs on
-            # every assembly, not only on --spec runs.
-            fg_cmd += ["--spec", args.spec
-                       or str(DEFAULT_SPEC_PATH)]
-            r = run(fg_cmd)
-            secs = round(time.perf_counter() - t0, 3)
+            # Programme item a: the gate command was built
+            # once, before the check_render block — and when
+            # its run conditions already held there, the gate
+            # itself was launched in a thread beside
+            # check_render and is awaited here (the verdict
+            # path below is unchanged either way).
+            if _fg_launch is not None:
+                _fg_thread, _fg_box = _fg_launch
+                _fg_thread.join()
+                if "error" in _fg_box:
+                    raise _fg_box["error"]
+                r = _fg_box["r"]
+                secs = _fg_box["secs"]
+            else:
+                t0 = time.perf_counter()
+                r = run(_fg_cmd)
+                secs = round(time.perf_counter() - t0, 3)
             now_phase(record_path, {
                 "name": "gates:final_gates",
                 "seconds": secs, "outer": True,

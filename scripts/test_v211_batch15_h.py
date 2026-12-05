@@ -650,7 +650,16 @@ def b15h_12b(td):
 
 
 # ----------------------------------------------------------------
-# H13 (report-3 F4) — the installed renderer is hashed
+# H13 (report-3 F4) — SUPERSEDED by programme item a
+# (whole-system synthesis §2a): the encoder category no
+# longer content-hashes the installed tree. The governed
+# install routes build node_modules FROM the lockfile
+# (npm ci), so the lockfile's hash plus the Remotion
+# binary's version bind what executes; an in-place edit
+# of an installed package file is outside that contract
+# and must NOT invalidate (the walk cost ~15,200 file
+# hashes per invocation). This test now asserts the NEW
+# contract in both directions.
 # ----------------------------------------------------------------
 def b15h_13(td):
     h = t15.t12.Harness(td, "h13")
@@ -667,16 +676,34 @@ def b15h_13(td):
     before = len(h.renders())
     r = h.full_run()
     ev1 = h.evidence("SegA", 0)
-    expect("B15H-H13 editing an installed @remotion "
-           "package file moves the ENCODER category hash "
-           "and the chunk does not carry (re-renders)",
+    expect("B15H-H13 (item a) editing an installed "
+           "@remotion package file does NOT move the "
+           "ENCODER category hash and the chunk carries "
+           "(no re-render) — the node_modules walk is "
+           "gone (synthesis §2a supersedes H13)",
            r.returncode == 0
            and ev1.get("inputs_sha256", {}).get("encoder")
-           != ev0.get("inputs_sha256", {}).get("encoder")
-           and len(h.renders()) > before,
+           == ev0.get("inputs_sha256", {}).get("encoder")
+           and len(h.renders()) == before,
            f"rc={r.returncode} encoder "
            f"{ev0.get('inputs_sha256', {}).get('encoder')} "
            f"-> {ev1.get('inputs_sha256', {}).get('encoder')} "
+           f"renders {before}->{len(h.renders())}")
+    lock = h.project / "package-lock.json"
+    lock.write_text(lock.read_text() + "\n", encoding="utf-8")
+    before = len(h.renders())
+    r = h.full_run()
+    ev2 = h.evidence("SegA", 0)
+    expect("B15H-H13 (item a) editing package-lock.json "
+           "moves the ENCODER category hash and the chunk "
+           "does not carry (re-renders)",
+           r.returncode == 0
+           and ev2.get("inputs_sha256", {}).get("encoder")
+           != ev1.get("inputs_sha256", {}).get("encoder")
+           and len(h.renders()) > before,
+           f"rc={r.returncode} encoder "
+           f"{ev1.get('inputs_sha256', {}).get('encoder')} "
+           f"-> {ev2.get('inputs_sha256', {}).get('encoder')} "
            f"renders {before}->{len(h.renders())}")
 
 # ----------------------------------------------------------------
