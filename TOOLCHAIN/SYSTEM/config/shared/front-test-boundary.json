@@ -22789,6 +22789,198 @@
       "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
       "profile": "default_acceptance",
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
+      "id": "test_pronounceability_lint.LintShapes.test_long_digit_and_decimal_tail_flagged",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintShapes.test_season_year_phrase_flagged",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintShapes.test_figure_cluster_flagged",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintShapes.test_word_form_text_is_clean",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintMarking.test_key_nonkey_quoted_unmarked",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintMarking.test_spoken_form_missing_and_stale_key",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintMarking.test_rounding_declared_not_applied",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintMarking.test_applied_rounding_is_quiet",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.LintCli.test_exit_codes",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.E14Proof.test_all_six_measured_loci_flagged",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.E14Proof.test_every_garbled_figure_was_called_for_rewrite",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.E14Proof.test_marking_is_complete",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_pronounceability_lint.E14Proof.test_e12_control_is_clean",
+      "path": "tests/test_pronounceability_lint.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Adjudicate.test_defective_writes_gate_shaped_row",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Adjudicate.test_accepted_writes_row",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Adjudicate.test_refusals_write_nothing",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Adjudicate.test_recorded_once",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Render.test_sections_carry_both_blocks",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Render.test_render_refuses_a_recording_gap",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.Render.test_cli_round_trip",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.E14Proof.test_sealed_baseline_verifies",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.E14Proof.test_generated_sections_verify",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.E14Proof.test_every_take_accounted_for",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_voice_dispositions.E14Proof.test_substance_matches_the_sealed_record",
+      "path": "tests/test_voice_dispositions.py",
+      "status": "active",
+      "reason": "Programme item (d): voice text-side \u2014 pronounceability lint and single-capture take dispositions",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
