@@ -32,6 +32,23 @@ This fixture reproduces BOTH conditions synthetically:
   BAD  new tool, one still tampered -> FAIL (a genuine
        difference is still caught)
 
+Programme item (g), lib-2.17 — the normalised model:
+  PHASE a still taken 11 frames before the bound (last)
+       frame -> PASS (the temporal window finds the matched
+       frame; the E14 KineticStatement class)
+  RELOC the record + stills copied to a fresh directory,
+       the recorded stills_dir pointing at a path that does
+       not exist here, no --stills-dir -> PASS (the
+       reference set travels with the record)
+  MISSING no resolvable stills -> exit 2 (INCOMPLETE)
+  PLANT-NUMBER a still whose card value differs from the
+       film frame -> FAIL (structural judge)
+  PLANT-CROP a still translated 30 px against the film
+       frame -> FAIL (different crop)
+  PLANT-HASH a still altered after the record bound its
+       sha256 -> FAIL (altered reference, refused before
+       comparison)
+
 Usage: python3 tools/determinism_negative_tests.py
 Exit 0 when every expectation holds.
 """
@@ -193,6 +210,163 @@ def main() -> int:
                r.returncode == 0,
                r.stdout[-500:] + r.stderr[-300:])
 
+        # PHASE (item (g)): a still taken 11 frames before
+        # the bound last frame passes — the temporal window
+        # finds the matched frame (E14's KineticStatement
+        # class: probes bound at frames-2 escaped the old
+        # holdback rule and were probed inside the exit
+        # animation).
+        shot_frame(0, DUR - 13 - 11).save(
+            stills / "T-A__phase.png")
+        phase_record = td / "record-phase.json"
+        phase_record.write_text(json.dumps({"probes": [
+            {"shot_id": "T-A", "key_still": "T-A__phase.png",
+             "frame_in_shot": DUR - 1, "fps": FPS}]}))
+        r = run([sys.executable, DETERMINISM,
+                 "--segments", segments,
+                 "--preflight-record", phase_record,
+                 "--stills-dir", stills])
+        expect("PHASE determinism: still 11 frames before "
+               "the bound frame matches inside the window",
+               r.returncode == 0 and "offset -11" in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+
+        # RELOC (item (g)): the record + stills copied to a
+        # fresh directory; the copied record's stills_dir
+        # names a path that does not exist on this machine;
+        # no --stills-dir passed. The reference set travels
+        # with the record.
+        import shutil
+        reloc = td / "relocated"
+        (reloc / "stills").mkdir(parents=True)
+        for sid in ["T-A", "T-B"]:
+            shutil.copy2(stills / f"{sid}__final.png",
+                         reloc / "stills" / f"{sid}__final.png")
+        reloc_record = reloc / "preflight-record.json"
+        reloc_record.write_text(json.dumps({
+            "stills_dir": "/nonexistent/other-machine/stills",
+            "probes": [
+                {"shot_id": sid,
+                 "key_still": f"{sid}__final.png",
+                 "frame_in_shot": DUR - 1, "fps": FPS}
+                for sid in ["T-A", "T-B"]]}))
+        r = run([sys.executable, DETERMINISM,
+                 "--segments", segments,
+                 "--preflight-record", reloc_record])
+        expect("RELOC determinism: stills resolved beside "
+               "the record, stale recorded path ignored",
+               r.returncode == 0,
+               r.stdout[-500:] + r.stderr[-300:])
+
+        # MISSING (item (g)): no resolvable stills at all —
+        # INCOMPLETE (exit 2), never a silent pass.
+        empty = td / "empty-stills"
+        empty.mkdir()
+        r = run([sys.executable, DETERMINISM,
+                 "--segments", segments,
+                 "--preflight-record", record,
+                 "--stills-dir", empty])
+        expect("MISSING determinism: unresolvable stills "
+               "exit 2 INCOMPLETE",
+               r.returncode == 2 and "INCOMPLETE" in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+
+        # PLANT-HASH (item (g)): a record that binds the
+        # still's sha256 refuses an altered still before
+        # any comparison.
+        import hashlib
+        pristine = (stills / "T-A__final.png").read_bytes()
+        hash_record = td / "record-hash.json"
+        hash_record.write_text(json.dumps({"probes": [
+            {"shot_id": "T-A", "key_still": "T-A__final.png",
+             "frame_in_shot": DUR - 1, "fps": FPS,
+             "key_still_sha256":
+                 hashlib.sha256(pristine).hexdigest()}]}))
+        img = Image.open(stills / "T-A__final.png").convert("RGB")
+        img.putpixel((0, 0), (1, 2, 3))
+        img.save(stills / "T-A__final.png")
+        r = run([sys.executable, DETERMINISM,
+                 "--segments", segments,
+                 "--preflight-record", hash_record,
+                 "--stills-dir", stills])
+        expect("PLANT-HASH determinism: a still altered "
+               "after its hash was bound is refused",
+               r.returncode == 1 and "reference set is altered"
+               in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+        shot_frame(0, DUR - 13).save(stills / "T-A__final.png")
+
+        # PLANT-NUMBER / PLANT-CROP (item (g)): structured
+        # mini-fixtures whose film frames are generated
+        # here, so the plant is exact.
+        def mini_fixture(name, film_img, still_img):
+            d = td / name
+            (d / "frames").mkdir(parents=True)
+            for i in range(30):
+                film_img.save(d / "frames" / f"f{i:03d}.png")
+            vid = d / "seg.mp4"
+            rr = run(["ffmpeg", "-loglevel", "error", "-y",
+                      "-framerate", str(FPS), "-i",
+                      str(d / "frames" / "f%03d.png"),
+                      "-c:v", "libx264", "-crf", "10",
+                      "-pix_fmt", "yuv420p", str(vid)])
+            assert rr.returncode == 0, rr.stderr
+            (d / "stills").mkdir()
+            still_img.save(d / "stills" / "T-C__final.png")
+            seg = d / "segments.json"
+            seg.write_text(json.dumps([{
+                "video": str(vid), "fps": FPS,
+                "shots": [{"shot_id": "T-C",
+                           "start_frame": 0}]}]))
+            rec = d / "record.json"
+            rec.write_text(json.dumps({"probes": [
+                {"shot_id": "T-C",
+                 "key_still": "T-C__final.png",
+                 "frame_in_shot": 10, "fps": FPS}]}))
+            return run([sys.executable, DETERMINISM,
+                        "--segments", seg,
+                        "--preflight-record", rec,
+                        "--stills-dir", d / "stills"])
+
+        # A card whose value block differs (a changed
+        # number): the film shows the full-width value bar,
+        # the still shows a shorter one.
+        card_film = Image.new("RGB", (W, H), (245, 245, 245))
+        card_still = Image.new("RGB", (W, H), (245, 245, 245))
+        for x in range(40, 280):
+            for y in range(70, 110):
+                card_film.putpixel((x, y), (20, 20, 20))
+        for x in range(40, 160):
+            for y in range(70, 110):
+                card_still.putpixel((x, y), (20, 20, 20))
+        r = mini_fixture("plant-number", card_film, card_still)
+        expect("PLANT-NUMBER determinism: a changed card "
+               "value is refused",
+               r.returncode == 1,
+               r.stdout[-500:] + r.stderr[-300:])
+
+        # A still translated 30 px against the film frame
+        # (a moved crop): phase correlation measures the
+        # shift and the judge refuses it.
+        # Non-periodic texture (a periodic pattern aliases
+        # under phase correlation — a 30 px shift of a 32 px
+        # period reads as 2 px; natural content is not
+        # periodic, and the fixture must not be either).
+        rng = np.random.default_rng(20261205)
+        blocks = rng.integers(0, 256, size=(H // 10, (W + 60) // 10, 3),
+                              dtype=np.uint8)
+        canvas = Image.fromarray(
+            np.repeat(np.repeat(blocks, 10, axis=0), 10,
+                      axis=1)).convert("RGB")
+        crop_film = canvas.crop((0, 0, W, H))
+        crop_still = canvas.crop((30, 0, W + 30, H))
+        r = mini_fixture("plant-crop", crop_film, crop_still)
+        expect("PLANT-CROP determinism: a 30 px translated "
+               "still is refused as a different crop",
+               r.returncode == 1 and "different crop"
+               in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+
         # BAD: a genuinely different still is still caught.
         Image.new("RGB", (W, H), (250, 250, 250)).save(
             stills / "T-B__final.png")
@@ -201,7 +375,7 @@ def main() -> int:
                  "--preflight-record", record,
                  "--stills-dir", stills])
         expect("BAD determinism: a tampered still is caught",
-               r.returncode != 0 and "infrastructure" in r.stdout,
+               r.returncode == 1 and "DETERMINISM FAIL" in r.stdout,
                r.stdout[-500:] + r.stderr[-300:])
 
     print()

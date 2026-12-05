@@ -4876,6 +4876,14 @@ class EnforcementDrift(unittest.TestCase):
         fired[('full_render', 'F8')] = any(
             'stills_review record' in x
             for x in errs('full_render', e))
+        # F9: a full_render entry of the determinism era
+        # whose bound render record carries no spot-check
+        # outcome (here the artifact does not even resolve
+        # to a readable render record).
+        e = entry('full_render', 'full.mp4', '2026-12-07',
+                  '2026-12-07')
+        fired[('full_render', 'F9')] = any(
+            '(F9)' in x for x in errs('full_render', e))
         want = {(stage, rule) for stage, rules
                 in E.MACHINE_RULES.items() for rule in rules}
         self.assertEqual(set(fired), want)
@@ -6037,6 +6045,72 @@ class AudioSealEraTests(unittest.TestCase):
     def test_e14_no_audio_is_grandfathered(self):
         self.assertEqual(
             self._errors('e14-panic-1893', 'NO_AUDIO'), [])
+
+
+class DeterminismGateF9(unittest.TestCase):
+    """Programme item (g), lib-2.17: the full_render F9
+    machine rule — the render record bound as the stage
+    artifact must carry a determinism_check / spot-check
+    PASS with at least one probe compared, for entries
+    dated on/after E.DETERMINISM_GATE_FROM."""
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        self.base = Path(self._td.name)
+
+    def tearDown(self):
+        self._td.cleanup()
+
+    def _entry(self, outcomes, date='2026-12-07'):
+        record = {'gate_outcomes': outcomes}
+        (self.base / 'render-record.json').write_text(
+            json.dumps(record))
+        return {'artifact': 'render-record.json', 'date': date}
+
+    @staticmethod
+    def _det(outcome, compared=None):
+        e = {'gate': 'determinism_check',
+             'check_id': 'spot-check', 'section': '',
+             'outcome': outcome, 'detail': ''}
+        if compared is not None:
+            e['probes_compared'] = compared
+        return e
+
+    def test_pass_with_probes_compared_stands(self):
+        entry = self._entry([self._det('PASS', 76)])
+        self.assertEqual(
+            E._f9_determinism_errors(entry, self.base), [])
+
+    def test_fail_outcome_blocks(self):
+        entry = self._entry([self._det('FAIL', 76)])
+        errors = E._f9_determinism_errors(entry, self.base)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('F9', errors[0])
+
+    def test_missing_outcome_blocks(self):
+        entry = self._entry([])
+        errors = E._f9_determinism_errors(entry, self.base)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('BLOCKED', errors[0])
+
+    def test_pass_without_probes_compared_blocks(self):
+        entry = self._entry([self._det('PASS', 0)])
+        errors = E._f9_determinism_errors(entry, self.base)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('F9', errors[0])
+
+    def test_pre_era_entry_is_not_judged(self):
+        entry = self._entry([self._det('FAIL', 76)],
+                            date='2026-12-05')
+        self.assertEqual(
+            E._f9_determinism_errors(entry, self.base), [])
+
+    def test_unreadable_artifact_blocks(self):
+        entry = {'artifact': 'no-such-record.json',
+                 'date': '2026-12-07'}
+        errors = E._f9_determinism_errors(entry, self.base)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('BLOCKED', errors[0])
 
 
 if __name__ == '__main__':

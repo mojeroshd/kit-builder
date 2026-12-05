@@ -990,11 +990,25 @@ exit 0
              str(bad_stills / "S1__final.png")],
             capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
-        det_body = {"probes": [{"shot_id": "S1",
+        # The legacy record is PRE-ERA for the blocking
+        # determinism gate (programme item (g), lib-2.17):
+        # its FAIL keeps the R4-C non-blocking accounting.
+        det_body = {"created": "2026-11-24T00:00:00+00:00",
+                    "probes": [{"shot_id": "S1",
                                 "key_still": "S1__final.png",
                                 "frame_in_shot": 5, "fps": 30}]}
         det_rec = td / "det-preflight-record.json"
         det_rec.write_text(json.dumps(_spf.seal_record(det_body)))
+        # The governed twin: same probes, created on/after
+        # DETERMINISM_BLOCKING_FROM — its FAIL must block.
+        det_body_gov = {"created": "2026-12-07T00:00:00+00:00",
+                        "probes": [{"shot_id": "S1",
+                                    "key_still": "S1__final.png",
+                                    "frame_in_shot": 5,
+                                    "fps": 30}]}
+        det_rec_gov = td / "det-preflight-record-governed.json"
+        det_rec_gov.write_text(
+            json.dumps(_spf.seal_record(det_body_gov)))
         det_rec_bad = td / "det-preflight-record-tampered.json"
         tampered = json.loads(det_rec.read_text())
         tampered["created"] = "altered after the preflight ran"
@@ -1076,6 +1090,36 @@ exit 0
                r.returncode == 1
                and len(blocked) == 1
                and (outdir / "SegA.mp4").exists(),
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        # ---- governed determinism (programme item (g)) -----
+        r, outdir, outcomes = det_join("govpass", det_stills,
+                                       det_rec_gov)
+        gov_pass = det_outcome(outcomes, "PASS")
+        expect("join determinism governed PASS: exit 0, PASS "
+               "recorded with probes_compared=1",
+               r.returncode == 0
+               and len(gov_pass) == 1
+               and gov_pass[0].get("probes_compared") == 1,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join("govfail", bad_stills,
+                                       det_rec_gov)
+        expect("join determinism governed FAIL: exit 1 "
+               "(the spot-check BLOCKS the join), FAIL in "
+               "gate_outcomes",
+               r.returncode == 1
+               and len(det_outcome(outcomes, "FAIL")) == 1
+               and "BLOCKS the join" in r.stdout,
+               r.stdout + r.stderr + f" outcomes={outcomes}")
+
+        r, outdir, outcomes = det_join(
+            "govnostills", td / "no-such-stills-dir", det_rec_gov)
+        expect("join determinism governed, stills "
+               "unresolvable: exit 1, BLOCKED recorded (the "
+               "check may not be skipped)",
+               r.returncode == 1
+               and len(det_outcome(outcomes, "BLOCKED")) == 1,
                r.stdout + r.stderr + f" outcomes={outcomes}")
 
     print()

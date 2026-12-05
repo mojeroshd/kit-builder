@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """FROZEN FORMAT — determinism spot-check at the join
 (stability build, 2026-11-24; shora #4 item 5; extraction and
-probe-frame fix, post-E8 fix build, 2026-11-24).
+probe-frame fix, post-E8 fix build, 2026-11-24; normalised
+comparison + relocatable reference set, programme item (g),
+2026-12-05, lib-2.17).
 
 The preflight stills and the full render are produced by the
 same library in different processes, possibly on different
@@ -11,62 +13,81 @@ other (the E7 SegD fallback case), a different library sync, a
 different asset. That is an INFRASTRUCTURE bug, never a
 creative difference, and it fails the join.
 
-For every probe in the preflight record (each shot's key
-still), extract the frame the still actually shows from the
-joined segment files (segments.json, as render_chunks.py
-writes it) and compare with the golden_diff metric: a pixel
-counts as changed when its max channel delta exceeds 8; a
-probe fails when more than --threshold-pct (default 0.5%) of
-its pixels changed. When the extracted frame's size differs
-from the still's (the E8 run compared 1080p segments against
-960x540 proxy stills), the frame is downscaled to the still's
-size with PIL LANCZOS before comparison — the proven E8
-corrected measurement did exactly this.
+WHY THE COMPARISON IS NORMALISED (item (g) diagnosis, measured
+on E14's real probe set — 76 probes, the box recheck's raw
+verdict reproduced exactly: 27 within the old 0.5% raw line,
+49 over). A raw pixel-identity threshold cannot separate the
+benign deltas from a real content change:
 
-EXTRACTION — frame NUMBER, never timestamp seeking.
-The shipped checker extracted with `ffmpeg -ss <t>`; on
-edit-list-carrying MP4s under ffmpeg 8.1.2 that lands on
-WRONG frames (E8 full-render record, determinism block:
-measured on chunk SegF-001800-002699.mp4, `-ss 15.5667`
-returns a frame from another shot while select='eq(n,467)'
-returns the frame whose pts_time is exactly 15.566667).
-This tool therefore decodes each segment once and selects
-frames by number — ffmpeg select filter `eq(n\\,<N>)` over
-decoded frames in presentation order, `-vsync 0`, the exact
-method of the proven E8 scripts
-(runtime/e8/frozen/build/extract_stills_full.py and
-determinism_frames.py). Decoding applies the MP4 edit list,
-so frame N is the Nth PRESENTED frame, 0-based, matching
-segments.json start_frame arithmetic.
+  * PROBE-FRAME PHASE. The bound frame is the shot's last
+    frame and the nominal key frame is derived from it by a
+    fixed 0.4 s holdback — but the still extraction's own
+    frame does not sit at a fixed offset: on E14 the true
+    match sits anywhere from 13 frames before to 4 frames
+    after the nominal key frame (shots whose bound frame is
+    the second-to-last frame escape the holdback rule
+    entirely and were probed 11 frames late, inside the exit
+    animation). At the matched frame every one of those
+    probes agrees at raster level. E14_73's recorded
+    "constant ~11.3% plateau" is the same class: the film
+    alternates states frame-to-frame on that page and the
+    still matches every second frame at 0.29%.
+  * RASTER / ENCODE NOISE on fine detail (banknote engraving,
+    dense statute text, a map's linework): the H.264 encode +
+    1080p->still downscale flips up to ~28% of pixels past
+    the delta-8 line (E14_55) while block means agree to
+    ~1 gray level and the edge structure is unchanged. No
+    translation is involved (phase correlation measures
+    (0,0) at every matched frame on E14).
 
-PROBE FRAME — the shot's key frame, not its crossfading
-last frame. still_preflight.py binds frame_in_shot =
-frames - 1 (the shot's LAST frame), but the key still itself
-is extracted at dur - 13 frames: the host still extraction
-takes its final probe 0.4 s before the shot's end
-(E8 build/extract_stills.py: "final": from + dur - 13,
-commented -0.4 s from the shot end). The last frame sits
-inside the boundary transition (E8 record, frame-verified on
-E8_22: chart fully opaque and matching the still at dur-13,
-crossfading into the next shot's backdrop at dur-1), so a
-last-frame comparison cannot pass on any shot, regardless of
-render fidelity. When a probe's bound frame IS the shot's
-last frame, this tool probes the key frame instead:
-last - round(0.4 * fps) = dur - 13 at 30 fps. The 0.4 s
-holdback is the still extraction's own convention, not a
-renderer constant (no crossfade length exists in the render
-code to read); override with --key-offset-frames or
---key-holdback-s when a future still extraction changes it.
-Probes bound to any other frame keep their bound frame.
+So each probe is judged at the frame that actually matches:
+a temporal window around the nominal key frame (clamped to
+the shot's own frames) is searched, the best raw match and
+its near-ties (within the spec's band epsilon) are scored on
+STRUCTURE — 32x18 block means, a 96x54 thumbnail, and edge
+disagreement — and the probe passes only when the structure
+agrees at the selected frame. A real change has no matching
+frame: a swapped asset, a changed number on a card and a
+moved crop all fail every metric at every frame in the
+window (the planted controls in determinism_negative_tests.py
+prove each). The match offset and every metric are printed
+per probe, so the normalisation is auditable, never silent.
+
+RELOCATABLE REFERENCE SET. The stills are resolved, in
+order: --stills-dir; the record's own stills_dir when it
+exists on this machine; a `stills` directory beside the
+preflight record; the recorded stills_dir's basename beside
+the record. Every key still used is verified against the
+SHA-256 the preflight record binds for it (probe
+key_still_sha256): the reference set travels with the record
+and any copy of it is trustworthy anywhere. When no stills
+can be resolved — or the record carries no probes — the
+check did not run: exit 2 (INCOMPLETE), never a pass.
+
+EXTRACTION — frame NUMBER, never timestamp seeking (the E8
+lesson, unchanged): ffmpeg select filter over decoded frames
+in presentation order, `-vsync 0`; frame N is the Nth
+PRESENTED frame, matching segments.json start_frame
+arithmetic.
+
+PROBE FRAME — the nominal key frame keeps the post-E8 rule:
+when the bound frame is the shot's last frame, the nominal
+probe is last - round(0.4 * fps); the search window around
+it absorbs the still extraction's real offset.
 
 Usage:
   python3 tools/determinism_check.py --segments segments.json \
       --preflight-record preflight-record.json \
-      --stills-dir DIR [--threshold-pct 0.5] \
-      [--key-offset-frames N] [--key-holdback-s 0.4]
-Exit 0 when every probe matches; 1 listing every mismatch.
+      [--stills-dir DIR] [--key-offset-frames N] \
+      [--key-holdback-s 0.4]
+Exit 0 when every probe matches; 1 listing every mismatch;
+2 when the check could not run (no resolvable stills, no
+probes, an unreadable input). A summary line —
+`determinism summary: compared=<n> matched=<m> failed=<f>` —
+is printed whenever the comparison ran.
 """
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -75,6 +96,16 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+# Structural metric geometry (fixed; the thresholds that
+# judge them live in the deliverable spec's determinism
+# group, the ONE spec).
+BLOCK_GRID = (32, 18)        # block-mean grid (w, h)
+BLOCK_DELTA = 10             # |block mean diff| over this = bad block
+THUMB_SIZE = (96, 54)
+THUMB_DELTA = 16
+EDGE_GRADIENT = 40           # gradient sum over this = an edge pixel
+EDGE_MIN_UNION_FRAC = 0.003  # below this the edge metric is uninformative
 
 
 def segment_frame_count(video: Path):
@@ -113,38 +144,228 @@ def extract_frames(video: Path, frame_numbers, out_dir: Path):
     wanted = sorted(set(frame_numbers))
     if not wanted:
         return {}
-    expr = "+".join(f"eq(n\\,{n})" for n in wanted)
-    r = subprocess.run(
-        ["ffmpeg", "-y", "-v", "error", "-i", str(video),
-         "-vf", f"select='{expr}'", "-vsync", "0",
-         str(out_dir / "%06d.png")],
-        capture_output=True, text=True)
-    got = sorted(out_dir.glob("*.png"))
-    if r.returncode != 0 or len(got) != len(wanted):
-        return {}
-    return dict(zip(wanted, got))
+    # The select expression is built in batches: a single
+    # expression naming every window frame of every probe
+    # (~500 terms per segment) exhausts the filter graph's
+    # memory on this toolchain's machines (measured on the
+    # E14 set). Each batch decodes the segment again; the
+    # decode is cheap next to the comparison.
+    out = {}
+    for i in range(0, len(wanted), 100):
+        batch = wanted[i:i + 100]
+        expr = "+".join(f"eq(n\\,{n})" for n in batch)
+        bdir = out_dir / f"b{i}"
+        bdir.mkdir()
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(video),
+             "-vf", f"select='{expr}'", "-vsync", "0",
+             str(bdir / "%06d.png")],
+            capture_output=True, text=True)
+        got = sorted(bdir.glob("*.png"))
+        if r.returncode != 0 or len(got) != len(batch):
+            return {}
+        out.update(dict(zip(batch, got)))
+    return out
 
 
-def changed_pct(a_path: Path, b_path: Path, channel_delta=8):
-    ia = Image.open(a_path).convert("RGB")
-    ib = Image.open(b_path).convert("RGB")
-    if ia.size != ib.size:
-        ia = ia.resize(ib.size, Image.LANCZOS)
-    da = np.asarray(ia).astype(np.int16)
-    db = np.asarray(ib).astype(np.int16)
-    delta = np.abs(da - db).max(axis=2)
-    return float((delta > channel_delta).mean() * 100), None
+def load_frame(path: Path, size):
+    im = Image.open(path).convert("RGB")
+    if im.size != size:
+        im = im.resize(size, Image.LANCZOS)
+    return np.asarray(im)
+
+
+def changed_pct(a, b, channel_delta=8):
+    delta = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(axis=2)
+    return float((delta > channel_delta).mean() * 100)
+
+
+def block_stats(a_gray, b_gray):
+    gw, gh = BLOCK_GRID
+    h = min(a_gray.shape[0], b_gray.shape[0]) // gh * gh
+    w = min(a_gray.shape[1], b_gray.shape[1]) // gw * gw
+    def blocks(g):
+        return g[:h, :w].reshape(
+            gh, h // gh, gw, w // gw).mean(axis=(1, 3))
+    d = np.abs(blocks(a_gray) - blocks(b_gray))
+    return float(d.mean()), float((d > BLOCK_DELTA).mean() * 100)
+
+
+def thumb_stats(a, b):
+    def th(x):
+        return np.asarray(Image.fromarray(x).resize(
+            THUMB_SIZE, Image.LANCZOS)).astype(np.int16)
+    d = np.abs(th(a) - th(b)).max(axis=2)
+    return float(d.mean()), float((d > THUMB_DELTA).mean() * 100)
+
+
+def _edges(gray):
+    gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
+    gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
+    return (gx + gy) > EDGE_GRADIENT
+
+
+def _dilate(mask):
+    out = mask.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            out |= np.roll(np.roll(mask, dy, axis=0), dx, axis=1)
+    return out
+
+
+def edge_disagree(a_gray, b_gray):
+    """(disagreement %, edge-union fraction of the frame).
+    An edge pixel disagrees when the other image has no edge
+    pixel within Chebyshev distance 1."""
+    ea, eb = _edges(a_gray), _edges(b_gray)
+    union = ea | eb
+    frac = float(union.mean())
+    if frac == 0.0:
+        return 0.0, 0.0
+    miss = (ea & ~_dilate(eb)) | (eb & ~_dilate(ea))
+    return float(miss.sum() / union.sum() * 100), frac
+
+
+def phase_shift(a_gray, b_gray):
+    """Integer translation (dx, dy) aligning b onto a, by FFT
+    phase correlation at half resolution (returned at full
+    resolution)."""
+    a = a_gray[::2, ::2]
+    b = b_gray[::2, ::2]
+    h, w = a.shape
+    win = np.outer(np.hanning(h), np.hanning(w))
+    fa = np.fft.rfft2((a - a.mean()) * win)
+    fb = np.fft.rfft2((b - b.mean()) * win)
+    r = fa * np.conj(fb)
+    r /= (np.abs(r) + 1e-9)
+    cc = np.fft.irfft2(r, s=(h, w))
+    py, px = np.unravel_index(np.argmax(cc), cc.shape)
+    dy = py - h if py > h // 2 else py
+    dx = px - w if px > w // 2 else px
+    return int(dx * 2), int(dy * 2)
+
+
+def shift_array(a, dx, dy):
+    """`a` shifted by (dx, dy), cropped to the overlap with
+    the unshifted frame (no wraparound)."""
+    h, w = a.shape[:2]
+    x0, x1 = max(0, -dx), min(w, w - dx)
+    y0, y1 = max(0, -dy), min(h, h - dy)
+    return a[y0:y1, x0:x1]
+
+
+def crop_to(a, dx, dy):
+    """The region of the unshifted frame that the (dx, dy)
+    shift of the other frame lands on."""
+    h, w = a.shape[:2]
+    x0, x1 = max(0, dx), min(w, w + dx)
+    y0, y1 = max(0, dy), min(h, h + dy)
+    return a[y0:y1, x0:x1]
+
+
+def resolve_stills_dir(record_path: Path, record, explicit):
+    """The relocatable resolution chain (see module docstring).
+    Returns the first candidate that is a directory, else
+    None."""
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    recorded = record.get("stills_dir")
+    if isinstance(recorded, str) and recorded:
+        candidates.append(Path(recorded).expanduser())
+        candidates.append(record_path.parent / "stills")
+        candidates.append(record_path.parent / Path(recorded).name)
+    provenance = record.get("stills")
+    if isinstance(provenance, dict):
+        pdir = provenance.get("dir")
+        if isinstance(pdir, str) and pdir:
+            candidates.append(Path(pdir).expanduser())
+            candidates.append(record_path.parent / Path(pdir).name)
+    candidates.append(record_path.parent / "stills")
+    for c in candidates:
+        if c.is_dir():
+            return c
+    return None
+
+
+def judge(frame, still, det):
+    """The structural verdict for one candidate frame against
+    the still. Returns (ok, metrics dict, reason)."""
+    sg = still.mean(axis=2)
+    fg = frame.mean(axis=2)
+    metrics = {}
+    metrics["raw"] = changed_pct(frame, still, det["channel_delta"])
+    dx = dy = 0
+    e_dis, e_frac = edge_disagree(sg, fg)
+    if e_frac >= EDGE_MIN_UNION_FRAC:
+        dx, dy = phase_shift(sg, fg)
+    metrics["shift"] = (dx, dy)
+    if (dx or dy) and max(abs(dx), abs(dy)) > det["shift_max_px"]:
+        # Worst-case fill: the caller's band selection sorts
+        # on these keys for every candidate, judged or not.
+        metrics.update({"blk_mean": 255.0, "blk_bad": 100.0,
+                        "thumb_mean": 255.0, "thumb_bad": 100.0,
+                        "edge": 100.0, "edge_frac": 1.0})
+        return False, metrics, (
+            f"the frame is translated by ({dx},{dy}) px against "
+            f"the still — a different crop, not a phase offset "
+            f"(cap {det['shift_max_px']} px)")
+    if dx or dy:
+        frame = shift_array(frame, dx, dy)
+        still_c = crop_to(still, dx, dy)
+        sg = still_c.mean(axis=2)
+        fg = frame.mean(axis=2)
+        metrics["raw"] = changed_pct(frame, still_c,
+                                     det["channel_delta"])
+    else:
+        still_c = still
+    metrics["blk_mean"], metrics["blk_bad"] = block_stats(sg, fg)
+    metrics["thumb_mean"], metrics["thumb_bad"] = thumb_stats(
+        frame, still_c)
+    e_dis, e_frac = edge_disagree(sg, fg)
+    metrics["edge"] = e_dis
+    metrics["edge_frac"] = e_frac
+    reasons = []
+    if metrics["raw"] > det["raw_ceiling_pct"]:
+        reasons.append(
+            f"{metrics['raw']:.2f}% of pixels differ (ceiling "
+            f"{det['raw_ceiling_pct']}%)")
+    if metrics["blk_mean"] > det["block_mean_max"]:
+        reasons.append(
+            f"block-mean diff {metrics['blk_mean']:.2f} gray "
+            f"levels (cap {det['block_mean_max']})")
+    if metrics["blk_bad"] > det["block_bad_pct_max"]:
+        reasons.append(
+            f"{metrics['blk_bad']:.2f}% of blocks differ by "
+            f"more than {BLOCK_DELTA} gray levels (cap "
+            f"{det['block_bad_pct_max']}%)")
+    if metrics["thumb_mean"] > det["thumb_mean_max"]:
+        reasons.append(
+            f"thumbnail mean diff {metrics['thumb_mean']:.2f} "
+            f"(cap {det['thumb_mean_max']})")
+    if metrics["thumb_bad"] > det["thumb_bad_pct_max"]:
+        reasons.append(
+            f"{metrics['thumb_bad']:.2f}% of thumbnail pixels "
+            f"differ (cap {det['thumb_bad_pct_max']}%)")
+    if e_frac >= EDGE_MIN_UNION_FRAC \
+            and e_dis > det["edge_disagree_pct_max"]:
+        reasons.append(
+            f"edge disagreement {e_dis:.2f}% (cap "
+            f"{det['edge_disagree_pct_max']}%)")
+    if reasons:
+        return False, metrics, "; ".join(reasons)
+    return True, metrics, ""
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--segments", required=True)
     ap.add_argument("--preflight-record", required=True)
-    ap.add_argument("--stills-dir", required=True)
-    ap.add_argument("--threshold-pct", type=float, default=None,
-                    help="override for the spec's "
-                         "diff_threshold_pct (default: the "
-                         "deliverable spec binds)")
+    ap.add_argument("--stills-dir",
+                    help="preflight stills dir (default: "
+                         "resolved from the preflight record — "
+                         "its recorded stills_dir when it exists "
+                         "here, else beside the record)")
     ap.add_argument("--spec",
                     default=str(Path(__file__).resolve()
                                 .parent.parent / "src"
@@ -158,21 +379,35 @@ def main() -> int:
                          "the shot end, in seconds (default 0.4: "
                          "dur - 13 frames at 30 fps)")
     a = ap.parse_args()
-    # v2.11 Batch 13 (W5): the determinism pair lives in
-    # the ONE deliverable spec; --threshold-pct overrides
-    # explicitly, otherwise the spec value binds. Fail
-    # closed on an unloadable spec.
+    # The determinism model lives in the ONE deliverable
+    # spec; fail closed on an unloadable spec.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import deliverable_spec
     _spec = deliverable_spec.load_spec(a.spec)
-    det_delta = _spec["determinism"]["channel_delta"]
-    if a.threshold_pct is None:
-        a.threshold_pct = float(
-            _spec["determinism"]["diff_threshold_pct"])
+    det = _spec["determinism"]
 
-    segments = json.loads(Path(a.segments).read_text())
-    record = json.loads(Path(a.preflight_record).read_text())
-    stills_dir = Path(a.stills_dir)
+    record_path = Path(a.preflight_record).expanduser()
+    try:
+        segments = json.loads(Path(a.segments).read_text())
+        record = json.loads(record_path.read_text())
+    except (OSError, ValueError) as exc:
+        print(f"DETERMINISM INCOMPLETE: unreadable input: {exc}")
+        return 2
+    probes = record.get("probes")
+    if not isinstance(probes, list) or not probes:
+        print("DETERMINISM INCOMPLETE: the preflight record "
+              "carries no probes — nothing was compared")
+        print("determinism summary: compared=0 matched=0 failed=0")
+        return 2
+    stills_dir = resolve_stills_dir(record_path, record,
+                                     a.stills_dir)
+    if stills_dir is None:
+        print("DETERMINISM INCOMPLETE: no preflight stills "
+              "could be resolved on this machine (pass "
+              "--stills-dir, or place the stills beside the "
+              "preflight record) — the spot-check did not run")
+        print("determinism summary: compared=0 matched=0 failed=0")
+        return 2
 
     # shot_id -> (video, start_frame, fps, shot_frames)
     seg_of = {}
@@ -191,10 +426,13 @@ def main() -> int:
                                     s["start_frame"], seg["fps"],
                                     frames)
 
-    # Resolve every probe to the frame the key still shows.
-    jobs = []  # (sid, video, abs_frame, still)
+    # Resolve every probe: verify the reference still
+    # against the hash the record binds, then plan the
+    # search window around the nominal key frame.
+    jobs = []  # (sid, video, key_abs, [abs frames], still_path)
     fails = []
-    for probe in record["probes"]:
+    incomplete = []
+    for probe in probes:
         sid = probe["shot_id"]
         if sid not in seg_of:
             fails.append(f"{sid}: not present in segments.json")
@@ -202,8 +440,20 @@ def main() -> int:
         video, start_frame, fps, shot_frames = seg_of[sid]
         still = stills_dir / probe["key_still"]
         if not still.exists():
-            fails.append(f"{sid}: key still missing: {still}")
+            incomplete.append(
+                f"{sid}: key still missing: {still}")
             continue
+        want_hash = probe.get("key_still_sha256")
+        if isinstance(want_hash, str) and want_hash:
+            got_hash = hashlib.sha256(
+                still.read_bytes()).hexdigest()
+            if got_hash != want_hash:
+                fails.append(
+                    f"{sid}: the key still at {still} does not "
+                    f"match the SHA-256 the preflight record "
+                    f"binds for it — the reference set is "
+                    f"altered, refusing to judge against it")
+                continue
         bound = probe["frame_in_shot"]
         probe_in_shot = bound
         if shot_frames is not None and bound >= shot_frames - 1:
@@ -212,47 +462,107 @@ def main() -> int:
                       else int(round(a.key_holdback_s * fps)))
             probe_in_shot = max(0, bound - offset)
             print(f"NOTE {sid}: bound frame is the shot's last "
-                  f"frame ({bound}); probing the key frame "
-                  f"{probe_in_shot} instead (key still sits "
-                  f"{offset} frames before the boundary "
-                  f"crossfade)")
-        jobs.append((sid, video, start_frame + probe_in_shot,
-                     still))
+                  f"frame ({bound}); the nominal key frame is "
+                  f"{probe_in_shot} (key still sits {offset} "
+                  f"frames before the boundary crossfade)")
+        key_abs = start_frame + probe_in_shot
+        if shot_frames is not None:
+            lo = max(start_frame,
+                     key_abs - det["window_before_frames"])
+            hi = min(start_frame + shot_frames - 1,
+                     key_abs + det["window_after_frames"])
+        else:
+            lo = key_abs - det["window_before_frames"]
+            hi = key_abs + det["window_after_frames"]
+        jobs.append((sid, video, key_abs,
+                     list(range(lo, hi + 1)), still))
 
     by_video = {}
-    for sid, video, abs_frame, still in jobs:
-        by_video.setdefault(video, {})[abs_frame] = (sid, still)
+    for sid, video, key_abs, window, still in jobs:
+        slot = by_video.setdefault(video, {})
+        for f in window:
+            slot.setdefault(f, []).append((sid, key_abs, still))
 
     checked = 0
+    matched = 0
     with tempfile.TemporaryDirectory() as td:
         for video, wanted in by_video.items():
             out_dir = Path(td) / video.stem
             out_dir.mkdir()
             extracted = extract_frames(video, wanted.keys(),
                                        out_dir)
-            for abs_frame, (sid, still) in sorted(wanted.items()):
+            per_probe = {}
+            for abs_frame in sorted(wanted):
                 frame_png = extracted.get(abs_frame)
                 if frame_png is None:
-                    fails.append(
-                        f"{sid}: could not extract frame "
-                        f"{abs_frame} from {video}")
                     continue
-                pct, err = changed_pct(frame_png, still,
-                                       det_delta)
-                checked += 1
-                if err:
-                    fails.append(f"{sid}: {err}")
-                elif pct > a.threshold_pct:
+                for sid, key_abs, still in wanted[abs_frame]:
+                    per_probe.setdefault(sid, {})[abs_frame] = \
+                        frame_png
+            job_of = {j[0]: j for j in jobs
+                      if j[1] == video}
+            for sid in job_of:
+                if sid not in per_probe:
                     fails.append(
-                        f"{sid}: {pct:.3f}% of pixels differ from "
-                        f"the preflight still (threshold "
-                        f"{a.threshold_pct}%) — the render does "
-                        f"not reproduce the preflight; treat as "
+                        f"{sid}: could not extract any window "
+                        f"frame from {video}")
+            for sid, frames_map in per_probe.items():
+                _, _, key_abs, _, still = job_of[sid]
+                still_im = Image.open(still).convert("RGB")
+                still_arr = np.asarray(still_im)
+                raws = {}
+                arrays = {}
+                for f, png in frames_map.items():
+                    arr = load_frame(png, still_im.size)
+                    arrays[f] = arr
+                    raws[f] = changed_pct(
+                        arr, still_arr, det["channel_delta"])
+                if not raws:
+                    fails.append(
+                        f"{sid}: could not extract any window "
+                        f"frame from {video}")
+                    continue
+                best_raw = min(raws.values())
+                band = [f for f, r in raws.items()
+                        if r <= best_raw + det["band_epsilon_pct"]]
+                scored = []
+                for f in band:
+                    ok, metrics, reason = judge(
+                        arrays[f], still_arr, det)
+                    scored.append((metrics["blk_bad"],
+                                   metrics["blk_mean"], raws[f],
+                                   f, ok, metrics, reason))
+                scored.sort(key=lambda t: (t[0], t[1], t[2]))
+                _, _, _, f_best, ok, metrics, reason = scored[0]
+                checked += 1
+                off = f_best - key_abs
+                line = (f"match offset {off:+d}, raw "
+                        f"{metrics['raw']:.2f}%, blk "
+                        f"{metrics['blk_mean']:.2f}/"
+                        f"{metrics['blk_bad']:.2f}%, thumb "
+                        f"{metrics['thumb_mean']:.2f}/"
+                        f"{metrics['thumb_bad']:.2f}%, edge "
+                        f"{metrics['edge']:.2f}%, shift "
+                        f"{metrics['shift']}")
+                if ok:
+                    matched += 1
+                    print(f"OK {sid}: {line}")
+                else:
+                    fails.append(
+                        f"{sid}: no frame in the search window "
+                        f"reproduces the preflight still "
+                        f"(best: {line}) — {reason}; treat as "
                         f"an infrastructure bug (font load, "
                         f"library sync, or asset drift), not a "
                         f"creative difference")
-                else:
-                    print(f"OK {sid}: {pct:.3f}% pixels differ")
+    for line in incomplete:
+        print("INCOMPLETE:", line)
+    print(f"determinism summary: compared={checked} "
+          f"matched={matched} failed={len(fails)}")
+    if incomplete:
+        print(f"DETERMINISM INCOMPLETE ({len(incomplete)} "
+              f"probe(s) without a resolvable key still)")
+        return 2
     if fails:
         print(f"DETERMINISM FAIL ({len(fails)}):")
         for f in fails:

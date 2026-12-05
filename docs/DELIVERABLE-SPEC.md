@@ -109,7 +109,7 @@ suite section B17C-4).
 | GOP structure | **Deliberate non-value** (OQ-11 item 1): not specified, not gated; recorded so the absence is a decision, not an oversight | — |
 | Duration (absolute) | **Dormant** (OQ-11 item 3): duration is a derived display (frames ÷ fps). IF a duration check is ever built, its tolerance is ±1 frame (±33 ms) — written here so a future builder does not invent one | — |
 | A/V parity | \|audio − video duration\| ≤ 50 ms | `final_gates.py` av_parity. Basis, measured 2026-11-27 (Batch 13 debt (c)(1)): the shipped pipeline's constant mux shortfall is −0.333 ms (−16 samples @48 kHz) on E9 and E10; E8 measures −6.667 ms (−320 samples), same sign and family, 7.5× inside the bound — the value stands |
-| Determinism vs preflight | A pixel counts as changed at max channel delta > 8; a probe fails when > 0.5% of its pixels changed | `determinism_check.py` (values from the spec's `determinism` group; `--threshold-pct` overrides explicitly) |
+| Determinism vs preflight | Normalised match (lib-2.17, programme item (g)): each probe is searched in a window (16 frames before / 4 after the nominal key frame, clamped to the shot); at the best-matching frame the structure must agree — raw changed pixels (max channel delta > 8) ≤ 40%, 32×18 block-mean diff ≤ 4.0 gray levels with ≤ 2% of blocks over 10, 96×54 thumbnail mean diff ≤ 10.0 with ≤ 2% of pixels over 16, edge disagreement ≤ 20%, translation vs the still ≤ 6 px. The single raw 0.5% threshold was retired: on E14's real probe set it failed 49 of 76 identical-content probes (probe-frame phase + encode/raster noise), so the check could only run as advisory noise | `determinism_check.py` (all values from the spec's `determinism` group) |
 
 ## Video
 

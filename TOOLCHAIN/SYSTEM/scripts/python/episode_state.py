@@ -543,7 +543,16 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 MACHINE_RULES = {'voice': ('V1',),
                  'scene_sample': ('D6', 'D12', 'D13', 'D14',
                                   'D15', 'D16'),
-                 'full_render': ('F7', 'F8')}
+                 'full_render': ('F7', 'F8', 'F9')}
+# The determinism gate (programme item (g), lib-2.17; rule
+# F9) applies to full_render entries dated on or after this
+# date: the join's normalised determinism spot-check must be
+# recorded PASS in the render record's gate_outcomes with at
+# least one probe compared. Earlier entries (E12–E14 sealed
+# under the advisory R4-C accounting) verify exactly as
+# before — the era keying mirrors render_chunks'
+# DETERMINISM_BLOCKING_FROM.
+DETERMINISM_GATE_FROM = '2026-12-06'
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
@@ -5028,6 +5037,72 @@ def _packet_file_by_self_hash(base, want):
     return None
 
 
+def _f9_determinism_errors(entry, base):
+    """The determinism gate (programme item (g), lib-2.17;
+    rule F9).
+
+    A full_render entry dated on or after
+    DETERMINISM_GATE_FROM stands only when the render record
+    it binds (the entry's artifact) carries a
+    determinism_check / spot-check gate outcome of PASS with
+    at least one probe compared — the join ran the normalised
+    spot-check against the preflight key stills and every
+    probe matched. An entry whose date cannot be parsed
+    cannot prove it predates the gate, so the gate applies
+    (fail closed); an unreadable artifact or a missing
+    outcome is BLOCKED, never a silent pass (absence is
+    never a pass)."""
+    if base is None:
+        return []
+    entry_date = _applicability_date(entry)
+    if entry_date is not None \
+            and entry_date < _parse_date(DETERMINISM_GATE_FROM):
+        return []
+    P = "stage 'full_render'"
+    data = None
+    rel = entry.get('artifact')
+    if isinstance(rel, str):
+        try:
+            data = json.loads(
+                _artifact_path(base, rel).read_text(
+                    encoding='utf-8'))
+        except (OSError, ValueError):
+            data = None
+    if not isinstance(data, dict):
+        return [P + ' is BLOCKED: the determinism gate (F9) '
+                'cannot read the render record bound as the '
+                'stage artifact — the spot-check outcome '
+                'cannot be verified (docs/STAGE_RULES.md, F9)']
+    det = None
+    outcomes = data.get('gate_outcomes')
+    if isinstance(outcomes, list):
+        for o in outcomes:
+            if isinstance(o, dict) \
+                    and o.get('gate') == 'determinism_check' \
+                    and o.get('check_id') == 'spot-check':
+                det = o
+    if det is None:
+        return [P + ' is BLOCKED: the render record carries '
+                'no determinism_check spot-check outcome — '
+                'for entries from ' + DETERMINISM_GATE_FROM +
+                ' the normalised spot-check must run at the '
+                'join and be recorded (docs/STAGE_RULES.md, F9)']
+    if det.get('outcome') != 'PASS':
+        return [P + ': the determinism spot-check outcome is '
+                + repr(det.get('outcome')) + ', not PASS — a '
+                'determinism failure at the join blocks the '
+                'stage record like any other gate failure '
+                '(docs/STAGE_RULES.md, F9)']
+    compared = det.get('probes_compared')
+    if not isinstance(compared, int) \
+            or isinstance(compared, bool) or compared < 1:
+        return [P + ': the determinism spot-check outcome '
+                'records no compared probes — a PASS that '
+                'compared nothing is not evidence '
+                '(docs/STAGE_RULES.md, F9)']
+    return []
+
+
 def _full_render_preflight_errors(record, entry, base):
     """The governed full_render preflight binding, DERIVED
     (v2.11, Class A1, item 12). Until this batch nothing at
@@ -6158,6 +6233,11 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # set-visibility verifies this same entry).
         errors.extend(_final_gates_binding_errors(
             entry, base, record_path=record_path))
+        # Programme item (g), lib-2.17: the determinism
+        # gate (F9) — the join's normalised spot-check must
+        # be recorded PASS in the render record for entries
+        # of its era (see _f9_determinism_errors).
+        errors.extend(_f9_determinism_errors(entry, base))
     full = list(ATTESTATION_RULES[stage])
     if stage == 'scene_sample' and not d6_machine:
         # Grandfathered entries keep D6 in the attestation set,

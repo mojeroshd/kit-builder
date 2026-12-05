@@ -2035,14 +2035,32 @@ the stills pack's per-shot probes remain the motion-risk
 surface the cold review reads.
 
 **Determinism spot-check at the join**
-(`tools/determinism_check.py`): the joined render's frame at
-each preflight probe timestamp must match the preflight
-still (golden_diff metric, >0.5% of pixels changed = fail).
-A mismatch is an infrastructure bug — font load, library
-sync, asset drift — never a creative difference (the E7 SegD
-fallback-font class). Tests:
-`tools/preflight_negative_tests.py` (preflight, both
-refusals, determinism match + tamper).
+(`tools/determinism_check.py`): each preflight probe is
+matched against the joined render by a NORMALISED
+comparison (lib-2.17, programme item (g)): a temporal
+search window around the probe's nominal key frame
+(clamped to the shot's own frames) absorbs probe-frame
+phase — a moving camera or a kinetic reveal sampled at a
+neighbouring frame — and at the best-matching frame the
+structure must agree (block-mean / thumbnail / edge caps
+and a translation cap, all values in the deliverable
+spec's `determinism` group). The stills resolve
+relocatably (beside the record when the recorded path does
+not exist on this machine) and each is verified against
+the record's bound sha256 before use. A mismatch is an
+infrastructure bug — font load, library sync, asset
+drift — never a creative difference (the E7 SegD
+fallback-font class). The retired single raw threshold
+(>0.5% of pixels changed = fail) failed 49 of E14's 76
+identical-content probes and is gone. For preflight
+records created on/after 2026-12-06 the check BLOCKS the
+join (render_chunks) and the stage record (episode-state
+rule F9); earlier records keep the R4-C advisory
+accounting. Tests: `tools/determinism_negative_tests.py`
+(edit list + crossfade, phase, relocatability, missing
+stills, planted number/crop/hash changes),
+`tools/render_pipeline_negative_tests.py` (join accounting,
+pre-era and governed).
 
 ## Library v2.3 — the E8 escape fix round (2026-11-24)
 

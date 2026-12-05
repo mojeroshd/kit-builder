@@ -65,9 +65,12 @@ What this driver does instead:
     FAIL with a message, never a raw traceback;
   * emits a check_render segments file for the joined segments;
   * runs the determinism spot-check (determinism_check.py) as
-    part of the join whenever the preflight record and its
-    stills are available to the join, recording its verdict in
-    the run record (R4-C, post-E8 fix build);
+    part of the join whenever a preflight record is bound —
+    the checker resolves the stills relocatably itself —
+    recording its verdict in the run record; for records of
+    the governed era the verdict BLOCKS the join (programme
+    item (g), lib-2.17), for earlier records it keeps the
+    R4-C advisory accounting (post-E8 fix build);
   * runs the gate suite (check_render, final_gates) against the
     joined output, consuming check_render's machine-readable
     outcomes (--outcomes-out) when the checker writes them and
@@ -111,6 +114,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -650,6 +654,26 @@ def record_self_hash(record):
     enc = (json.dumps(body, sort_keys=True, ensure_ascii=False,
                       indent=2, allow_nan=False) + "\n").encode()
     return hashlib.sha256(enc).hexdigest()
+
+
+# Programme item (g), lib-2.17: the determinism spot-check is
+# BLOCKING for preflight records created on/after this date —
+# the same era-keying the sibling machinery uses, so sealed
+# E12–E14 records (created before it) keep the R4-C
+# non-blocking accounting and are never re-judged.
+DETERMINISM_BLOCKING_FROM = "2026-12-06"
+
+
+def _determinism_governed(record):
+    """True when this preflight record's join is governed by
+    the blocking determinism gate. Era is keyed on the
+    record's own `created` timestamp; a missing or unreadable
+    date FAILS CLOSED (governed) — an undated record cannot
+    claim the pre-era exemption."""
+    created = record.get("created")
+    if not isinstance(created, str) or len(created) < 10:
+        return True
+    return created[:10] >= DETERMINISM_BLOCKING_FROM
 
 
 def preflight_verdict_problems(record):
@@ -3532,7 +3556,9 @@ def main() -> int:
                     "it also feeds the determinism spot-check")
     ap.add_argument("--stills-dir", help="preflight stills dir for "
                     "the join's determinism spot-check (default: "
-                    "the stills_dir named in the preflight record)")
+                    "the checker resolves it — the recorded "
+                    "stills_dir when it exists here, else the "
+                    "stills beside the preflight record)")
     ap.add_argument("--check-render", help="check_render.py to "
                     "invoke at the gates (default: the vendored "
                     "one beside this tool)")
@@ -4308,61 +4334,107 @@ def main() -> int:
                 "detail": "preflight record fails its own "
                           "record_sha256 self-hash — refusing "
                           "to spot-check against an altered record"})
+        elif not det_record.get("probes"):
+            # Not a preflight record at all (a stub body bound
+            # for the other gates): the spot-check has no
+            # reference set to run against.
+            det_entries.append({
+                "gate": "determinism_check",
+                "check_id": "spot-check", "section": "",
+                "outcome": "NOT_APPLICABLE",
+                "detail": "the bound record carries no "
+                          "preflight probes; the spot-check "
+                          "did not run"})
         else:
-            stills_dir = None
+            # Programme item (g), lib-2.17: the spot-check is
+            # a GATE for governed records — a preflight record
+            # created on/after DETERMINISM_BLOCKING_FROM, or
+            # one whose creation date cannot be read (fail
+            # closed). The tool resolves the stills itself
+            # (its relocatable chain: --stills-dir, the
+            # recorded stills_dir when it exists here, beside
+            # the record) and verifies each still against the
+            # hash the record binds, so a join on any machine
+            # runs it. Pre-era records keep the R4-C
+            # spot-check accounting below.
+            governed = _determinism_governed(det_record)
+            t0 = time.perf_counter()
+            det_cmd = [sys.executable,
+                       str(TOOLS / "determinism_check.py"),
+                       "--segments", str(segfile),
+                       "--preflight-record", str(rec_path)]
             if args.stills_dir:
-                stills_dir = Path(args.stills_dir).expanduser()
-            elif det_record.get("stills_dir"):
-                stills_dir = Path(det_record["stills_dir"])
-            if stills_dir is None or not stills_dir.is_dir():
-                det_entries.append({
-                    "gate": "determinism_check",
-                    "check_id": "spot-check", "section": "",
-                    "outcome": "NOT_APPLICABLE",
-                    "detail": "preflight stills are not available "
-                              "to this join (pass --stills-dir); "
-                              "the spot-check did not run"})
+                det_cmd += ["--stills-dir",
+                            str(Path(args.stills_dir)
+                                .expanduser())]
+            try:
+                r = run(det_cmd)
+                det_rc = r.returncode
+                print(r.stdout[-1500:])
+                if r.stderr:
+                    print(r.stderr[-1500:])
+            except OSError as exc:
+                det_rc, r = None, None
+                print(f"determinism_check could not run: {exc}")
+            secs = round(time.perf_counter() - t0, 3)
+            # The tool's contract: exit 0 = every probe
+            # matches, exit 1 = it ran and found drift (a
+            # content FAIL), exit 2 = it could not run (no
+            # resolvable stills / a probe without a still).
+            # Anything else — a crash, a traceback — is a
+            # tool malfunction: ERROR, distinct from FAIL.
+            compared = None
+            if r is not None:
+                m = re.search(
+                    r"determinism summary: compared=(\d+)",
+                    r.stdout)
+                if m:
+                    compared = int(m.group(1))
+            if det_rc == 0:
+                det_outcome = "PASS"
+            elif det_rc == 1:
+                det_outcome = "FAIL"
+            elif det_rc == 2:
+                det_outcome = "BLOCKED" if governed \
+                    else "NOT_APPLICABLE"
             else:
-                t0 = time.perf_counter()
-                try:
-                    r = run([sys.executable,
-                             str(TOOLS / "determinism_check.py"),
-                             "--segments", str(segfile),
-                             "--preflight-record", str(rec_path),
-                             "--stills-dir", str(stills_dir)])
-                    det_rc = r.returncode
-                    print(r.stdout[-1500:])
-                    if r.stderr:
-                        print(r.stderr[-1500:])
-                except OSError as exc:
-                    det_rc, r = None, None
-                    print(f"determinism_check could not run: {exc}")
-                secs = round(time.perf_counter() - t0, 3)
-                # The tool's own contract: exit 0 = every probe
-                # matches, exit 1 = it ran and found drift (a
-                # content FAIL). Anything else — a crash, a
-                # traceback, an unusable invocation — is a tool
-                # malfunction: ERROR, distinct from FAIL.
-                if det_rc == 0:
-                    det_outcome = "PASS"
-                elif det_rc == 1:
-                    det_outcome = "FAIL"
-                else:
-                    det_outcome = "ERROR"
-                now_phase(record_path, {
-                    "name": "gates:determinism_check",
-                    "seconds": secs, "exit": det_rc, "outer": True,
-                    "outcome": det_outcome})
-                det_entries.append({
-                    "gate": "determinism_check",
-                    "check_id": "spot-check", "section": "",
-                    "outcome": det_outcome,
-                    "detail": "joined frames compared against the "
-                              "preflight key stills"
-                              if det_outcome == "PASS" else
-                              "determinism_check exit "
-                              f"{det_rc} (see output above)"})
-                print(f"determinism_check: {det_outcome}, {secs}s")
+                det_outcome = "ERROR"
+            now_phase(record_path, {
+                "name": "gates:determinism_check",
+                "seconds": secs, "exit": det_rc, "outer": True,
+                "outcome": det_outcome})
+            if det_outcome == "PASS":
+                det_detail = (
+                    f"joined frames compared against the "
+                    f"preflight key stills: {compared} probes "
+                    f"compared, all matched (normalised "
+                    f"determinism match)")
+            elif det_outcome == "NOT_APPLICABLE":
+                det_detail = ("preflight stills are not "
+                              "available to this join; the "
+                              "spot-check did not run")
+            elif det_outcome == "BLOCKED":
+                det_detail = ("the determinism spot-check "
+                              "could not run against this "
+                              "governed preflight record (no "
+                              "resolvable stills — pass "
+                              "--stills-dir or place the "
+                              "stills beside the record); a "
+                              "governed join may not proceed "
+                              "without it")
+            else:
+                det_detail = (f"determinism_check exit "
+                              f"{det_rc} (see output above)")
+            det_entry = {
+                "gate": "determinism_check",
+                "check_id": "spot-check", "section": "",
+                "outcome": det_outcome, "detail": det_detail}
+            if compared is not None:
+                det_entry["probes_compared"] = compared
+            if governed:
+                det_entry["governed"] = True
+            det_entries.append(det_entry)
+            print(f"determinism_check: {det_outcome}, {secs}s")
     elif args.samples_record:
         # v2.11 (Class A1, item 12): a samples join records
         # the determinism spot-check NOT_APPLICABLE — but only
@@ -4449,24 +4521,33 @@ def main() -> int:
     if det_entries:
         report_outcomes(det_entries)
         record_gate_outcomes(record_path, det_entries)
-        # Determinism is a recorded SPOT-CHECK (R4-C's letter): a
-        # FAIL means the sampled frames drifted past the threshold
-        # — on E8 the frame-accurate checker still reports textured
-        # shots above the uncalibrated 0.5% line (bake grain +
-        # 1080->540 downscale), so a FAIL is printed loudly and
-        # recorded in gate_outcomes for triage but does NOT fail
-        # the join (post-E8 fix build, coordinator ruling at
-        # integration; the threshold itself is unchanged). BLOCKED
-        # (an altered preflight record) and ERROR (the checker
-        # malfunctioned) still block: both mean the evidence itself
-        # cannot be trusted.
+        # Blocking accounting (programme item (g), lib-2.17):
+        # for a GOVERNED preflight record the normalised
+        # spot-check is a gate — a FAIL (real drift at the
+        # matched frame) and a BLOCKED (the check could not
+        # run) fail the join, exactly like the other Gate 5
+        # checks; the episode-state F9 rule reads the same
+        # outcome back at the stage record. For PRE-ERA
+        # records the R4-C letter stands: their FAIL was
+        # measured against the retired raw threshold's
+        # semantics in spirit — recorded loudly in
+        # gate_outcomes for triage, not blocking. BLOCKED
+        # (an altered preflight record) and ERROR (the
+        # checker malfunctioned) block at every era: the
+        # evidence itself cannot be trusted.
         for e in det_entries:
-            if e["outcome"] == "FAIL":
+            if e["outcome"] == "FAIL" and e.get("governed"):
+                print("determinism_check FAIL — the governed "
+                      "spot-check BLOCKS the join (programme "
+                      "item (g))")
+            elif e["outcome"] == "FAIL":
                 print("determinism_check FAIL — recorded in "
                       "gate_outcomes for triage; the spot-check "
                       "does not block the join (R4-C)")
         fails += sum(1 for e in det_entries
-                     if e["outcome"] in ("BLOCKED", "ERROR"))
+                     if e["outcome"] in ("BLOCKED", "ERROR")
+                     or (e["outcome"] == "FAIL"
+                         and e.get("governed")))
 
     # --- final_gates, launched beside check_render (item a) --
     # The deliverable gate and the appearance checker judge

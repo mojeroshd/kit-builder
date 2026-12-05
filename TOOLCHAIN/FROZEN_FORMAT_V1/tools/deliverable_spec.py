@@ -318,7 +318,26 @@ _GROUPS = [
         "max_offset_s": ("num", 0.000001, 60.0)}),
     _Group("determinism", {
         "channel_delta": ("int", 1, 255),
-        "diff_threshold_pct": ("num", 0.000001, 100.0)}),
+        # lib-2.17 (programme item (g)): the normalised
+        # comparison model — a temporal search window around
+        # the nominal key frame, a raw-match band, and the
+        # structural caps judged at the selected frame. The
+        # old single raw threshold (diff_threshold_pct) is
+        # retired: measured on E14's real probe set it failed
+        # 49 of 76 identical-content probes (probe-frame
+        # phase + encode/raster noise on fine detail), so it
+        # could not separate drift from noise and the check
+        # ran as advisory only.
+        "window_before_frames": ("int", 0, 120),
+        "window_after_frames": ("int", 0, 120),
+        "band_epsilon_pct": ("num", 0.0, 10.0),
+        "raw_ceiling_pct": ("num", 0.000001, 100.0),
+        "block_mean_max": ("num", 0.000001, 255.0),
+        "block_bad_pct_max": ("num", 0.000001, 100.0),
+        "thumb_mean_max": ("num", 0.000001, 255.0),
+        "thumb_bad_pct_max": ("num", 0.000001, 100.0),
+        "edge_disagree_pct_max": ("num", 0.000001, 100.0),
+        "shift_max_px": ("int", 0, 960)}),
 ]
 
 # v2.11 Batch 17 (B17-4): EVERY render_checks key
