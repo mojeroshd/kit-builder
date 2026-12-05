@@ -167,6 +167,79 @@ expect("real episode + the queue head's title -> PASS",
        and layer["cards"][0]["state"] == "PASS",
        json.dumps(layer["cards"]))
 
+# --- round 5: the promised title itself ---------------
+# Prongs (a)/(b2) police names the catalogue KNOWS; a
+# marker-carried promise naming an INVENTED title
+# matched nothing and passed. The extracted title must
+# BE the effective queue head.
+def card_shot(template, card):
+    return {"shot_id": "S98", "template": template,
+            "props": {"card": card}}
+
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("EndCard", {
+         "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+         "subline": "Next: THE GLASS STEAGALL ACT"})]},
+    CAT)
+expect("round 5: an invented title promised in the "
+       "subline FAILs NOT_NEXT_IN_QUEUE (matched_field "
+       "subline)",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE"
+       in layer["cards"][0]["violations"]
+       and layer["cards"][0].get("matched_field")
+       == "subline", json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE TREASURY BUILDING",
+         "subline": "Next: THE GLASS STEAGALL ACT"})]},
+    CAT)
+expect("round 5: the same promise on a non-NEXT "
+       "PhotoCard FAILs too",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE"
+       in layer["cards"][0]["violations"],
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("EndCard", {
+         "kicker": "NEXT: THE GLASS STEAGALL ACT",
+         "title": "THE BANK HOLIDAY"})]}, CAT)
+expect("round 5: an invented title promised in the "
+       "kicker FAILs",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE"
+       in layer["cards"][0]["violations"],
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("EndCard", {
+         "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+         "subline": "Next: THE BANK HOLIDAY"})]}, CAT)
+expect("round 5 control: the head promised in the "
+       "subline PASSes",
+       layer["status"] == "PASS"
+       and layer["cards"][0]["state"] == "PASS",
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("EndCard", {
+         "kicker": "NEXT", "title": "THE BANK HOLIDAY",
+         "subline": "Next morning, the chain held."})]},
+    CAT)
+expect("round 5 control: prose after a marker word "
+       "(no extracted title) keeps its PASS",
+       layer["status"] == "PASS"
+       and layer["cards"][0]["state"] == "PASS",
+       json.dumps(layer["cards"]))
+
 # ============================================================
 # ROUND 3 — licence exact matching (fix 3 + P3), episode
 # identity (fix 4 + P5), loose NEXT promises (P4).

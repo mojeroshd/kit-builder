@@ -55,6 +55,11 @@ THE FIX, in two parts:
      supplies titles) — an id match alone certified a
      fabricated label; the label is now compared under
      the EndCard gate's own normalisation.
+     ROUND 5 (2026-12-05): the comparison judges the
+     topic ITSELF and EVERY recorded alias, each on its
+     own — the union form let an entry's true aliases
+     launder a fabricated topic (E1's topic replaced by
+     'The Gold Order' passed on its aliases' tokens).
 
 The live read-back (the channel's uploads list) is fetched
 by the publication step's existing YouTube route and handed
@@ -93,53 +98,85 @@ _TITLE_STOPWORDS = {"THE", "OF", "AND", "A", "AN",
                     "IN", "ON", "TO"}
 
 
-def _topic_matches_title(entry, channel_title):
-    """A published entry's topic label matches the
-    channel's actual title for its video, judged on
-    tokens normalised by the EndCard gate's own
-    normalise() (case, punctuation and homoglyphs
-    folded). Channel titles are marketing text — 'Why
-    Did Jackson Kill America's Central Bank?' is the
-    published title of the 'Jackson's Bank War' episode
-    — so phrase-mention matching would refuse the REAL
-    catalogue (measured on the 2026-12-05 read-back:
-    7 of the 13 verified entries carry no topic phrase
-    in their title). The mechanical rule that separates
-    the real catalogue from a fabricated label is:
-      - NUMBERS: when the topic (or an alias) carries
-        number tokens, the title must share at least
-        one ('Executive Order 6102, 1933' vs its title's
-        '6102'; 'The Bank Holiday, 1933' planted on the
-        Jekyll Island video shares none of {1910});
-      - CONTENT: the title must share at least one
-        non-stopword token with the topic/aliases
-        ('SILVER' for 'Silver Thursday', whose title
-        names no Thursday).
-    A label from a DIFFERENT topic fails both halves;
-    a paraphrase of the same topic passes. This is a
-    tripwire against label fabrication, not a proof of
-    title quality — recorded as such in DECISIONS."""
+def _name_matches_title(name, title_tokens):
+    """ONE recorded name — the topic itself, or ONE
+    alias — judged against the channel title's tokens
+    ON ITS OWN (round 5). The union form judged the
+    entry's names as one token pool, so the entry's
+    TRUE aliases laundered a fabricated topic: E1's
+    topic replaced by 'The Gold Order' passed because
+    its aliases '1929 Crash' / 'The Great Crash'
+    supplied the shared tokens. An alias is another
+    name for the SAME video, so every name must pass
+    alone; a fabricated alias is the same hole as a
+    fabricated topic. The rule per name, on tokens
+    normalised by the EndCard gate's own normalise()
+    (case, punctuation and homoglyphs folded):
+      - NUMBERS: a name carrying number tokens must
+        share at least one with the title — a name
+        claiming a year the title does not carry names
+        a different episode ('The Bank Holiday, 1933'
+        planted on the Jekyll Island video shares none
+        of {1910});
+      - LINK: the name must share at least one token
+        with the title — a content token ('SILVER' for
+        'Silver Thursday', whose title names no
+        Thursday), or a number token: E7's topic
+        'Panic of 1857' meets its channel title 'The
+        Gold Ship That Sank an Economy (1857)' on the
+        year alone — the marketing title names the
+        story, not the panic, and the shared year is
+        the identity link (the recorded alias 'Ship of
+        Gold' corroborates the same video);
+      - a name carrying no linkable token (stopwords
+        only) matches nothing.
+    Channel titles are marketing text — 'Why Did
+    Jackson Kill America's Central Bank?' is the
+    published title of the 'Jackson's Bank War'
+    episode — so phrase-mention matching would refuse
+    the REAL catalogue (measured on the 2026-12-05
+    read-back: 7 of the 13 verified entries carry no
+    topic phrase in their title). A label from a
+    DIFFERENT topic fails; a paraphrase of the same
+    topic passes. This is a tripwire against label
+    fabrication, not a proof of title quality —
+    recorded as such in DECISIONS."""
+    ec = _endcard_module()
+    if not isinstance(name, str) or not name.strip():
+        return False
+    tokens = set(ec.normalise(name).split())
+    numbers = {t for t in tokens if t.isdigit()}
+    title_numbers = {t for t in title_tokens
+                     if t.isdigit()}
+    if numbers and not (numbers & title_numbers):
+        return False
+    content = tokens - _TITLE_STOPWORDS - numbers
+    return bool((content & title_tokens)
+                or (numbers & title_numbers))
+
+
+def _topic_label_failures(entry, channel_title):
+    """The recorded names of a published entry that do
+    NOT match the channel's actual title for its
+    video — the topic itself and every alias, each
+    judged on its own (round 5). An empty list is a
+    pass."""
     ec = _endcard_module()
     title_tokens = set(ec.normalise(channel_title)
                        .split())
-    topic_tokens = set()
     names = [entry.get("topic")] + list(
         entry.get("aliases") or [])
-    for name in names:
-        if isinstance(name, str) and name.strip():
-            topic_tokens |= set(ec.normalise(name)
-                                .split())
-    topic_numbers = {t for t in topic_tokens
-                     if t.isdigit()}
-    if topic_numbers and not (
-            topic_numbers & {t for t in title_tokens
-                             if t.isdigit()}):
-        return False
-    content = topic_tokens - _TITLE_STOPWORDS \
-        - topic_numbers
-    if content and not (content & title_tokens):
-        return False
-    return bool(content or topic_numbers)
+    return [n for n in names
+            if not _name_matches_title(n, title_tokens)]
+
+
+def _topic_matches_title(entry, channel_title):
+    """A published entry's topic label matches the
+    channel's actual title for its video iff the topic
+    itself AND every recorded alias match it, each on
+    its own (round 5 — see _name_matches_title)."""
+    return not _topic_label_failures(entry,
+                                     channel_title)
 
 
 def load_catalogue_doc(path):
@@ -207,7 +244,14 @@ def compare_catalogue(catalogue, uploaded_ids,
     False. titles_checked records whether that half ran
     (the publication route always supplies titles; a
     caller that cannot is judged on ids alone and the
-    verdict says so)."""
+    verdict says so).
+
+    ROUND 5 (2026-12-05): the label half judges the
+    topic itself and EVERY alias, each on its own
+    (_topic_label_failures) — the union form let the
+    entry's true aliases launder a fabricated topic.
+    A mismatch record names the failing names in
+    failed_names."""
     published = catalogue.get("published") or []
     read_back = uploaded_ids is not None
     uploads = list(uploaded_ids or [])
@@ -239,14 +283,17 @@ def compare_catalogue(catalogue, uploaded_ids,
                             "video_id": vid})
         elif titles_checked:
             title = uploaded_titles.get(vid)
-            if not isinstance(title, str) \
-                    or not _topic_matches_title(entry,
-                                                title):
+            failures = None
+            if isinstance(title, str):
+                failures = _topic_label_failures(entry,
+                                                 title)
+            if failures is None or failures:
                 title_mismatches.append(
                     {"n": entry.get("n"),
                      "topic": entry.get("topic"),
                      "video_id": vid,
-                     "channel_title": title})
+                     "channel_title": title,
+                     "failed_names": failures})
     unclaimed = [u for u in uploads if u not in claimed]
     ok = read_back and not missing and not unclaimed \
         and not without_id and not duplicates \

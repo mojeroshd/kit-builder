@@ -40,6 +40,15 @@ below) is judged in full:
       NOT_NEXT_IN_QUEUE wherever it appears. Naming the
       head itself is the correct promise and never a
       violation.
+  (b3) THE PROMISED TITLE ITSELF (round 5, 2026-12-05):
+      (a) and (b2) police names the catalogue knows, so
+      a marker-carried promise naming an INVENTED title
+      matched nothing and passed. Now a title the
+      marker machinery extracts from any rendered field
+      must BE the effective queue head: published
+      (prong (a) owns it — precedence kept),
+      queued-but-not-head, and unknown titles alike
+      fail NOT_NEXT_IN_QUEUE.
   (c) SELF_TEASE (gate repair E3): no NEXT-card field may
       name the in-production episode's own topic, which
       the catalogue records as `in_production` when the
@@ -429,6 +438,48 @@ def assess_card(card, catalogue):
                 matched_field = name
             violations.append("NOT_NEXT_IN_QUEUE")
             break
+    # (b3) THE PROMISED TITLE ITSELF (round 5): prongs
+    # (a) and (b2) police names the catalogue KNOWS —
+    # a marker-carried promise naming an INVENTED
+    # title matched nothing and passed ('Next: THE
+    # GLASS STEAGALL ACT' in a subline under a correct
+    # title). The marker machinery's extraction is the
+    # trigger: a title it extracts from ANY rendered
+    # field must BE the effective queue head — under
+    # the head's name forms — whether it is published
+    # (prong (a) owns those; its precedence is kept by
+    # skipping them here), queued-but-not-head (b2
+    # usually names it too), or unknown to the
+    # catalogue entirely. Judged only when an
+    # effective head exists to BE; an empty effective
+    # queue is the INCOMPLETE paths' case below.
+    if effective_queue:
+        head0 = effective_queue[0]
+        head_forms = set()
+        for n in (head0.get("topic"),
+                  head0.get("card_title")):
+            if n:
+                head_forms.update(_name_forms(n))
+        published_forms = set()
+        for _entry, names in _published_names(catalogue):
+            for n in names:
+                if n:
+                    published_forms.update(_name_forms(n))
+        for name, text in fields:
+            for promised in _promised_titles(text):
+                pn = normalise(promised)
+                if not pn:
+                    continue
+                if any(_mentions(pn, form)
+                       or _mentions(form, pn)
+                       for form in published_forms):
+                    continue
+                if pn in head_forms:
+                    continue
+                if "NOT_NEXT_IN_QUEUE" not in violations:
+                    violations.append("NOT_NEXT_IN_QUEUE")
+                if matched_field is None:
+                    matched_field = name
     if not is_next:
         return {"state": "FAIL" if violations else "PASS",
                 "violations": violations,
@@ -602,6 +653,31 @@ def _marker_in_field(text):
     if m and _separator_ok(m.group(2), m.group(3)):
         return normalise(m.group(1)), m.group(3).strip()
     return None
+
+
+def _promised_titles(text):
+    """Every promised title the marker machinery
+    extracts from ONE rendered field (round 5): the
+    remainder of a field-opening marker
+    (_marker_in_field) and of every inline marker
+    (_NEXT_INLINE under the separator discipline —
+    the same extraction _loose_next_card performs on
+    loose text surfaces, applied to card fields, which
+    the loose scan skips). Text the extractor treats
+    as no-title extracts nothing: a whole-field marker
+    carries no remainder, and a marker joined by plain
+    whitespace to non-display-case text ('Next
+    morning, the chain…') is prose, not a promise."""
+    out = []
+    mk = _marker_in_field(text)
+    if mk and mk[1]:
+        out.append(mk[1])
+    for m in _NEXT_INLINE.finditer(str(text)):
+        if _separator_ok(m.group(2), m.group(3)):
+            rem = m.group(3).strip()
+            if rem and rem not in out:
+                out.append(rem)
+    return out
 
 
 def _prop_strings(node, out):

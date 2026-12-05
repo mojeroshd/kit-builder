@@ -278,6 +278,35 @@ expect("the real catalogue (E1-E13) passes against "
        out["ok"] and not out["title_mismatches"],
        str(out["title_mismatches"]))
 
+# ROUND 5 (2026-12-05) — the union form of the label
+# check let an entry's TRUE aliases launder a
+# fabricated topic: the topic and EVERY alias are now
+# judged each on its own.
+import copy as _copy  # noqa: E402
+
+LAUNDERED = _copy.deepcopy(REAL_CAT)
+LAUNDERED["published"][0]["topic"] = "The Gold Order"
+out = cc.compare_catalogue(LAUNDERED, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 5: a fabricated topic laundered by the "
+       "entry's own true aliases is flagged, naming "
+       "the topic",
+       not out["ok"] and len(out["title_mismatches"]) == 1
+       and out["title_mismatches"][0]["n"] == 1
+       and out["title_mismatches"][0]["failed_names"]
+       == ["The Gold Order"], str(out["title_mismatches"]))
+
+FAB_ALIAS = _copy.deepcopy(REAL_CAT)
+FAB_ALIAS["published"][0]["aliases"] = [
+    "1929 Crash", "The Great Crash", "The Gold Order"]
+out = cc.compare_catalogue(FAB_ALIAS, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 5: a fabricated ALIAS under a true "
+       "topic is flagged, naming only the alias",
+       not out["ok"] and len(out["title_mismatches"]) == 1
+       and out["title_mismatches"][0]["failed_names"]
+       == ["The Gold Order"], str(out["title_mismatches"]))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")
