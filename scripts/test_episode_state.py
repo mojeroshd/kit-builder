@@ -5983,5 +5983,61 @@ class VerifyAndSignBridge(unittest.TestCase):
                             in line for line in lines), lines)
 
 
+class AudioSealEraTests(unittest.TestCase):
+    """Verification round 2, item 10: from episode 15 the
+    full_render seal requires the audio-denylist scan's
+    verdict over the packet's audio, read from the bound
+    preflight record's layers. Absence (NO_AUDIO or no
+    audio layer) is INCOMPLETE, never a silent skip;
+    FAIL refuses; E14 is grandfathered by the era key."""
+
+    def _errors(self, episode, audio_state):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            pf = {'window_gates': {}, 'layers': {}}
+            if audio_state is not None:
+                pf['layers']['audio_denylist'] = audio_state
+            data = json.dumps(pf).encode()
+            (base / 'preflight-record.json').write_bytes(data)
+            entry = {'date': '2026-12-10',
+                     'preflight': {
+                         'artifact': 'preflight-record.json',
+                         'sha256': hashlib.sha256(
+                             data).hexdigest()}}
+            record = {'episode': episode, 'stages': {}}
+            return E._full_render_preflight_errors(
+                record, entry, base)
+
+    def test_e15_audio_pass_seals(self):
+        self.assertEqual(
+            self._errors('e15-bank-holiday', 'PASS'), [])
+
+    def test_e15_audio_no_audio_is_incomplete(self):
+        errs = self._errors('e15-bank-holiday', 'NO_AUDIO')
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(
+            E._check_runner().is_incomplete_marker(errs[0]),
+            errs)
+
+    def test_e15_audio_layer_missing_is_incomplete(self):
+        errs = self._errors('e15-bank-holiday', None)
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(
+            E._check_runner().is_incomplete_marker(errs[0]),
+            errs)
+
+    def test_e15_audio_fail_refuses(self):
+        errs = self._errors('e15-bank-holiday', 'FAIL')
+        self.assertEqual(len(errs), 1)
+        self.assertIn('audio-denylist', errs[0])
+        self.assertFalse(
+            E._check_runner().is_incomplete_marker(errs[0]),
+            errs)
+
+    def test_e14_no_audio_is_grandfathered(self):
+        self.assertEqual(
+            self._errors('e14-panic-1893', 'NO_AUDIO'), [])
+
+
 if __name__ == '__main__':
     unittest.main()

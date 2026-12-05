@@ -247,30 +247,52 @@ def verify_channel(token, http=None):
     return EXPECTED_CHANNEL_ID
 
 
-def _channel_upload_ids(token, http=None):
-    """Every video id in the channel's uploads playlist
-    (the read-back route the catalogue verification rides
-    on, root-fix batch 2, item 4)."""
+def _channel_uploads(token, http=None):
+    """Every upload in the channel's uploads playlist,
+    as [{"video_id", "title"}] — the read-back route the
+    catalogue verification rides on (root-fix batch 2,
+    item 4). The TITLE rides along since verification
+    round 2 (2026-12-05): the catalogue comparison now
+    also judges each published entry's topic label
+    against the channel's actual title for that video,
+    so an id-only read-back could certify a fabricated
+    label."""
     http = http or http_request
     data = _api_get(token, "/channels?part=contentDetails&mine=true", http)
     items = data.get("items", [])
     if not items:
         raise UploadError("channels.list returned no channel for the token")
     uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    video_ids = []
+    out = []
     page = ""
     while True:
         data = _api_get(
             token,
-            "/playlistItems?part=contentDetails&maxResults=50"
+            "/playlistItems?part=snippet,contentDetails"
+            "&maxResults=50"
             f"&playlistId={uploads}" + (f"&pageToken={page}" if page else ""),
             http)
         for item in data.get("items", []):
-            video_ids.append(item["contentDetails"]["videoId"])
+            vid = (item.get("contentDetails") or {}).get(
+                "videoId") or ((item.get("snippet") or {})
+                               .get("resourceId") or {}).get(
+                                   "videoId")
+            if not vid:
+                continue
+            out.append({"video_id": vid,
+                        "title": (item.get("snippet")
+                                  or {}).get("title")})
         page = data.get("nextPageToken") or ""
         if not page:
             break
-    return video_ids
+    return out
+
+
+def _channel_upload_ids(token, http=None):
+    """Every video id in the channel's uploads playlist
+    (the id projection of _channel_uploads)."""
+    return [u["video_id"] for u in _channel_uploads(
+        token, http)]
 
 
 def _scheduled_publish_ats(token, http=None):
@@ -679,6 +701,7 @@ def verify_state_record(state_path, video_path, ruling_path=None):
         package, digest, stages, doc_label=doc_label)
     return {"video_sha256": digest,
             "checked_sha256": sealed_digest,
+            "episode": record.get("episode"),
             "approval_route": "ruling" if ruling
             else "sealed_final_package",
             "ruling_sha256": ruling_sha256,
@@ -1778,12 +1801,34 @@ def _catalogue_step(args, token):
         except ValueError as exc:
             verdict["appended"] = False
             verdict["append_error"] = str(exc)
-    uploaded_ids = _channel_upload_ids(token, http_request)
+    uploads = _channel_uploads(token, http_request)
+    uploaded_ids = [u["video_id"] for u in uploads]
+    uploaded_titles = {u["video_id"]: u["title"]
+                       for u in uploads}
     verdict["comparison"] = cc.compare_catalogue(
-        catalogue, uploaded_ids)
+        catalogue, uploaded_ids,
+        uploaded_titles=uploaded_titles)
     verdict["ok"] = bool(verdict.get("appended")) \
         and verdict["comparison"]["ok"]
     return verdict
+
+
+#: Verification round 2, item 9: from this episode the
+#: catalogue step (append → compare → block) is
+#: MANDATORY on the set-visibility route — it stops
+#: being an opt-in flag. E14 was scheduled through a
+#: status-only invocation, so for E14 the comparison
+#: never ran in this route (its publication-day cron
+#: runs the append+compare as a read-back instead);
+#: E14 is grandfathered by this key.
+CATALOGUE_MANDATORY_FROM_EPISODE = 15
+
+
+def _episode_number_from_slug(slug):
+    if not isinstance(slug, str):
+        return None
+    m = re.match(r"e(\d+)\b", slug.strip().lower())
+    return int(m.group(1)) if m else None
 
 
 def cmd_set_visibility(args):
@@ -1853,6 +1898,27 @@ def cmd_set_visibility(args):
         print(f"approval verified: the sealed final_package record "
               f"(sha256 {report['final_package_sha256']}) binds this "
               f"file (SHA-256 matches the sealed deliverable)")
+    # Verification round 2, item 9: from episode
+    # CATALOGUE_MANDATORY_FROM_EPISODE the catalogue step
+    # is mandatory on this route — a set/confirm of a
+    # publishAt without --catalogue + --catalogue-topic
+    # in the SAME invocation refuses, before any
+    # visibility change. The episode number comes from
+    # the verified state record's own slug (bound into
+    # the report by verify_state_record), never from a
+    # caller-supplied flag.
+    _ep_num = _episode_number_from_slug(report.get("episode"))
+    if _ep_num is not None \
+            and _ep_num >= CATALOGUE_MANDATORY_FROM_EPISODE \
+            and not getattr(args, "catalogue", None):
+        raise UploadError(
+            f"refusing: from episode "
+            f"{CATALOGUE_MANDATORY_FROM_EPISODE} the "
+            f"catalogue step (append → compare → block) "
+            f"is mandatory on the set-visibility route — "
+            f"this invocation carries no --catalogue, so "
+            f"no publishAt may be set or confirmed without "
+            f"it (verification round 2, item 9)")
     try:
         up_rec = json.loads(Path(
             args.upload_record).read_text(

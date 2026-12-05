@@ -258,6 +258,87 @@ except ValueError:
     expect("misshapen banned file is refused", True)
 bad.unlink()
 
+# ============================================================
+# VERIFICATION ROUND 2 (2026-12-05), ITEM 8 — three
+# normalisation escapes: (i) a newline ended the
+# sentence, so a claim split across a line break
+# escaped; (ii) the full-number form '$65,000,000' was
+# not matched by the '$65 million' patterns; (iii) the
+# joined source followed JSON key order only, so a
+# label-first card and a value-first NumberCard escaped
+# patterns written in the other order.
+# ============================================================
+
+# (i) newline split: the claim spans a line break.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The reserve stood at $65\nmillion in "
+         "February 1895.")], patterns)
+expect("item 8i: a banned claim split across a line "
+       "break FAILs B3 (newline is not a sentence "
+       "boundary)", len(v.items) == 1
+       and "B3" in v.items[0], "; ".join(v.items))
+
+# (ii) the full-number form of a scaled pattern.
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The reserve stood at $65,000,000 in "
+         "February 1895.")], patterns)
+expect("item 8ii: '$65,000,000' FAILs B3 (number "
+       "forms canonicalise to one token)",
+       len(v.items) == 1 and "B3" in v.items[0],
+       "; ".join(v.items))
+v = V()
+vs.check_banned_claims(
+    v, [("narration",
+         "The reserve stood at $6,500,000 in "
+         "February 1895.")], patterns)
+expect("item 8ii control: '$6,500,000' does not hit "
+       "the $65 million patterns (the token's closing "
+       "'>' anchors the value)",
+       not v.items, "; ".join(v.items))
+
+# (iii) field order: build the sources exactly as the
+# validator's main run builds them (each field, the
+# key-order join, the swapped join).
+def shot_sources(shot):
+    strings = []
+    vs._prop_strings(shot.get("props") or {}, strings)
+    out = [(shot.get("shot_id") or "shot", t)
+           for t in strings]
+    if strings:
+        out.append((f"{shot['shot_id']} (displayed, "
+                    f"joined)", " ".join(strings)))
+        out.append((f"{shot['shot_id']} (displayed, "
+                    f"joined, swapped)",
+                    " ".join(reversed(strings))))
+    return out
+
+
+v = V()
+vs.check_banned_claims(v, shot_sources(
+    {"shot_id": "E15_XX",
+     "props": {"label": "RESERVE",
+               "value": {"text": "$65,000,000"}}}),
+    patterns)
+expect("item 8iii: a label-first card FAILs B3 on the "
+       "swapped join ('$65 million reserve')",
+       len(v.items) == 1 and "B3" in v.items[0],
+       "; ".join(v.items))
+
+v = V()
+vs.check_banned_claims(v, shot_sources(
+    {"shot_id": "E15_XX",
+     "props": {"value": {"text": "24%"},
+               "label": {"text": "DOW FELL"}}}),
+    patterns)
+expect("item 8iii: a value-first NumberCard FAILs B5 "
+       "on the swapped join ('Dow fell 24%')",
+       len(v.items) == 1 and "B5" in v.items[0],
+       "; ".join(v.items))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

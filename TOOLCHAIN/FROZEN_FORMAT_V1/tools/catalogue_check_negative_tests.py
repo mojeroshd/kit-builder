@@ -198,6 +198,86 @@ expect("publishing the in-production episode clears "
        == "The Bank Holiday, 1933",
        str(published.get("in_production")))
 
+# VERIFICATION ROUND 2 (2026-12-05) — topic labels are
+# judged against the channel's ACTUAL titles: an id
+# match alone certified a fabricated label.
+TITLES = {"VID01": "Why Did the Stock Market Crash "
+                   "in 1929?",
+          "VID13": "Executive Order 6102: The Day "
+                   "America Had to Hand Over Its Gold"}
+out = cc.compare_catalogue(CAT, ["VID01", "VID13"],
+                           uploaded_titles=TITLES)
+expect("topic labels agreeing with the channel's "
+       "real titles are ok (titles_checked)",
+       out["ok"] and out["titles_checked"]
+       and not out["title_mismatches"], str(out))
+
+FAB = {"published": [
+           {"n": 1, "topic": "Crash of 1929",
+            "aliases": [], "video_id": "VID01"},
+           {"n": 13, "topic": "The Bank Holiday, 1933",
+            "aliases": [], "video_id": "VID13"}],
+       "queue": []}
+out = cc.compare_catalogue(FAB, ["VID01", "VID13"],
+                           uploaded_titles=TITLES)
+expect("a fabricated topic label on a REAL video_id "
+       "is flagged and fails ok",
+       not out["ok"]
+       and out["title_mismatches"][0]["video_id"]
+       == "VID13", str(out))
+
+out = cc.compare_catalogue(CAT, ["VID01", "VID13"])
+expect("without titles the comparison is id-only "
+       "and the verdict says so (titles_checked "
+       "False)", out["ok"]
+       and out["titles_checked"] is False, str(out))
+
+# The REAL catalogue against the channel's actual
+# titles — read back live on 2026-12-05 through the
+# toolchain's own _channel_uploads route and recorded
+# verbatim (the control the extension names: E1–E13
+# verified against the channel pass).
+import json as _json  # noqa: E402
+
+ROOT = HERE.parents[2]
+REAL_CAT = _json.loads(
+    (ROOT / "docs" / "series-catalogue.json")
+    .read_text())
+REAL_TITLES = {
+    "QAsjhzQA2xg": "Why Did the Stock Market Crash "
+                   "in 1929?",
+    "gcM2E8cJEFk": "1835: America Paid Off Its "
+                   "Entire Debt",
+    "zhdK06sSFOU": "The Panic of 1907: One Man Saved "
+                   "the Banks",
+    "ZOTTpjmY1zM": "Why Did Jackson Kill America's "
+                   "Central Bank?",
+    "fbhjFAVhw3E": "The Crime of 1873: Killing the "
+                   "Silver Dollar",
+    "HiRxLd_L3ZE": "Wildcat Banks: Money Backed by "
+                   "Nails",
+    "Ol0WMG2Y6Dw": "The Gold Ship That Sank an "
+                   "Economy (1857)",
+    "2j0_ue391Xc": "America's First Crash: The Panic "
+                   "of 1792",
+    "hnH-hPPhCIE": "Why Did Nixon End the Gold "
+                   "Standard in 1971?",
+    "CwjC5YqtrvQ": "How Two Brothers Bought All the "
+                   "Silver",
+    "7QME_fMHDCY": "How J.P. Morgan Saved America's "
+                   "Gold in 1895",
+    "PSUJTDuzYAc": "Jekyll Island 1910: The Secret "
+                   "Fed Meeting",
+    "C-9568b9wqU": "Executive Order 6102: The Day "
+                   "America Had to Hand Over Its Gold",
+}
+out = cc.compare_catalogue(REAL_CAT, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("the real catalogue (E1-E13) passes against "
+       "the channel's real titles",
+       out["ok"] and not out["title_mismatches"],
+       str(out["title_mismatches"]))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

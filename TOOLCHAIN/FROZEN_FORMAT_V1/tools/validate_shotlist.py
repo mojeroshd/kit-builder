@@ -1038,10 +1038,25 @@ def _anchor_numbers(anchor):
     """Every numeric value the anchor names, via
     tools/number_normalizer.py's canonical tokens (digit forms
     and number-words alike, scales folded), plus the raw digit
-    tokens themselves."""
+    tokens themselves.
+
+    The abbreviated scale suffixes are expanded FIRST
+    (the round-3 P2 expansion, shared with the banned
+    scan): canonical_tokens tokenises '$65M' as
+    ['num<65>', 'm'] — the suffix never folds — so a row
+    stating '$65M' yielded only the mantissa 65 and the
+    scale-blind matcher of verification item 6's
+    predecessor papered over it by trying every scale.
+    With the expansion, '$65M' yields 65000000 (folded)
+    AND 65 (the raw mantissa, which the corrected-row
+    refusal deliberately also matches — fail closed)."""
+    text = _re.sub(r"(\d(?:\.\d+)?)\s*([mkb])\b",
+                   lambda m: f"{m.group(1)} "
+                             f"{_ABBREV_SCALES[m.group(2).lower()]}",
+                   str(anchor or ""), flags=_re.I)
     vals = []
     try:
-        res = _nn.canonical_tokens(str(anchor or ""))
+        res = _nn.canonical_tokens(text)
         for tok in res.tokens:
             if tok.startswith("num<") and tok.endswith(">"):
                 try:
@@ -1050,8 +1065,7 @@ def _anchor_numbers(anchor):
                     pass
     except Exception:
         pass
-    for m in _re.finditer(r"\$?\d[\d,]*(?:\.\d+)?",
-                          str(anchor or "")):
+    for m in _re.finditer(r"\$?\d[\d,]*(?:\.\d+)?", text):
         try:
             vals.append(float(m.group(0).lstrip("$")
                               .replace(",", "")))
@@ -1069,22 +1083,58 @@ def _value_text_decimals(text):
     return len(dm.group(1)) if dm else 0
 
 
+#: The scale a valueText's unit declares (verification
+#: round 2, item 6). A $-prefix is currency, not a unit;
+#: '%' and 'x' are unitless (scale 1) but still a unit —
+#: a percent display never binds a money row, because
+#: the row's stated value is the full figure, not the
+#: display's core.
+_ANCHOR_UNIT_SCALES = {"": 1.0, "%": 1.0, "X": 1.0,
+                       "K": 1e3, "THOUSAND": 1e3,
+                       "M": 1e6, "MILLION": 1e6,
+                       "B": 1e9, "BILLION": 1e9}
+
+
 def _numeric_anchor_match(value, value_text, anchor_vals):
-    """The anchor must name the element's value: some anchor
-    number must equal the value at some power-of-1000 scale
-    (the value↔valueText binding's own scale family), within
-    the display precision the element's valueText implies."""
+    """The anchor must name the element's value AT THE
+    SCALE ITS OWN DISPLAY DECLARES (verification round 2,
+    item 6). The matcher this replaces tried every
+    power-of-1000 scale, so '$41.3B', '41.3%' and
+    '$41,340' all 'bound' to the $41,340,181 row: unit
+    and magnitude were modelled nowhere. Now the display
+    is read at the scale its valueText declares — core ×
+    unit scale, tolerance = the display's own precision
+    at that scale — and a candidate binds only when it
+    equals that base value. '$41.3M' still binds
+    $41,340,181 (a rounding at coarser precision in the
+    SAME unit and magnitude); '$41.3B' and '41.3%' do
+    not. With no valueText the value stands at its own
+    precision — a bare 41.3 never binds a millions row.
+    The element's own value field must agree with its
+    text's core (a value that disagrees with its declared
+    text is judged by the value↔text binding and binds
+    nothing here). A valueText whose unit is not a scale
+    this system knows binds nothing (fail closed)."""
     if not isinstance(value, (int, float)) \
             or isinstance(value, bool):
         return False
-    dec = _value_text_decimals(value_text)
-    for av in anchor_vals:
-        for e in (0, 3, 6, 9, 12, -3, -6, -9, -12):
-            scaled = value * (10 ** e)
-            tol = 0.51 * (10 ** (-dec)) * (10 ** e) + 1e-9
-            if abs(av - scaled) <= tol:
-                return True
-    return False
+    parsed = _parse_value_text(value_text)
+    if parsed is not None:
+        core, unit, dec = parsed
+        scale = _ANCHOR_UNIT_SCALES.get(unit)
+        if scale is None:
+            return False
+        if abs(float(value) - core) \
+                > 0.51 * (10 ** (-dec)) + 1e-9:
+            return False
+        base = core * scale
+        tol = 0.51 * (10 ** (-dec)) * scale + 1e-9
+    elif value_text:
+        return False
+    else:
+        base = float(value)
+        tol = 0.51 + 1e-9
+    return any(abs(av - base) <= tol for av in anchor_vals)
 
 
 def check_mechanism_bindings(v, shot, cues, late_tol,
@@ -1420,10 +1470,19 @@ import io as _io
 def _claim_bound_elements(shot):
     """Every payload element of a shot that carries a claim
     binding: a dict under the shot's props with a non-empty
-    string 'claim' field. Returns [(path, element)]."""
+    string 'claim' field — INCLUDING the props dict itself
+    (external verification round, 2026-12-05: the walk
+    below never returns the prop root, so a claim key the
+    author placed at props level produced ZERO bindings
+    and the value it bound was never judged; the binding
+    now judges wherever in the props tree the key sits).
+    Returns [(path, element)]."""
     out = []
     props = shot.get("props")
     if isinstance(props, dict):
+        cid = props.get("claim")
+        if isinstance(cid, str) and cid.strip():
+            out.append(("props", props))
         for path, el in _payload_elements(props):
             cid = el.get("claim")
             if isinstance(cid, str) and cid.strip():
@@ -1466,20 +1525,59 @@ def _element_display_number(el):
         p = _strict_value_text(own)
         if p is not None:
             return p[0], own
+    # Verification round 2, item 7: an element whose
+    # figure lives in its LABEL (a timeline milestone —
+    # '$74.1M · JAN 1894' — or a PhotoCard title/subline)
+    # displays that figure; until this round such an
+    # element could carry a claim id yet read as 'no
+    # readable numeric value', so a milestone 'can't bind
+    # at all'. The label's figure is returned with its
+    # own figure text, so the scale matcher reads it at
+    # the scale the label declares.
+    for key in ("label", "title", "subline"):
+        fig = _label_figure(el.get(key))
+        if fig is not None:
+            return fig[0], fig[1]
     return None, vtext
 
 
-#: Ledger row statuses that validate NOTHING (round-3
-#: P10): exact matches on the recorded status vocabulary.
-#: A dropped claim is a claim the episode's own Gate 1
-#: rejected ('Unemployment reached 25%' — E14 C27); a
-#: contradicted one likewise (E11). Until this round the
-#: binding ignored status entirely, so a value drawn
-#: from a dropped row validated against the very row
-#: that rejects it.
-_CLAIM_REFUSING_STATUSES = {"dropped", "contradicted",
-                            "rejected", "removed",
-                            "withdrawn", "unresolved"}
+#: Ledger row statuses that may BIND (round-3 P10, as a
+#: deny-list; verification round 2, 2026-12-05, item 5,
+#: as an ALLOWLIST). Round 3 refused a named set —
+#: dropped / contradicted / rejected / removed /
+#: withdrawn / unresolved — and everything else bound.
+#: The second verification round showed the set omitted
+#: the literal recorded status 'superseded': a row
+#: recorded 'superseded' bound clean. Absence is never
+#: a pass, so the rule is inverted: a row binds only
+#: when its recorded status AFFIRMATIVELY stands. The
+#: ledgers annotate the standing word ('verified (Gate
+#: 2: …)', 'verified incl. rates (…)'), so the standing
+#: word is the status's first token; the bindable
+#: vocabulary is the one the real ledgers record for
+#: rows that stand — verified, confirmed, corrected (a
+#: corrected row binds its correction, never the values
+#: it supersedes), supported. A ledger with no status
+#: recorded for the row ('' — the pre-status-column
+#: shape) binds as before. EVERY other status refuses
+#: BY NAME: dropped, contradicted, unresolved,
+#: press-only, secondary, superseded, and any status a
+#: future ledger invents.
+_CLAIM_BINDABLE_STATUS_HEADS = {"verified", "confirmed",
+                                "corrected", "supported"}
+
+
+def _status_head(status):
+    """The standing word of a recorded status: its first
+    token, lower-cased and stripped of punctuation (the
+    annotation that follows it — '(Gate 2: …)', 'incl.
+    rates (…)' — is commentary on the standing word,
+    not a different status). '' when no status is
+    recorded."""
+    s = (status or "").strip().lower()
+    if not s:
+        return ""
+    return s.split()[0].strip("(),;")
 
 #: The episode from which claim binding runs in
 #: DESIGNATED mode (round-3 fix 1): the ledger's
@@ -1487,6 +1585,102 @@ _CLAIM_REFUSING_STATUSES = {"dropped", "contradicted",
 CLAIM_DESIGNATED_FROM_EPISODE = 15
 
 _CORRECTED_SPLIT = re.compile(r"-\s*CORRECTED\b", re.I)
+
+#: Bound qualifiers (external verification round,
+#: 2026-12-05, item 3; strictness sharpened by the
+#: second extension): a ledger row may state its value
+#: as a BOUND, not an exact figure — E14 C18 states the
+#: Sherman-note total issued to July 15 1893 as 'more
+#: than $147,000,000'. The bare-number binding reduced
+#: the row to 147000000, so an EXACT counter landing on
+#: $147,000,000 validated against a lower bound: the
+#: qualifier was modelled nowhere. The vocabulary is
+#: deliberately small — the five bound phrases the
+#: ledgers record — and each maps to the screen forms
+#: a card label may carry. The forms preserve the
+#: bound's STRICTNESS: 'more than' excludes equality,
+#: so its forms are OVER / MORE THAN — 'OR MORE'
+#: includes equality and WEAKENS a more-than bound
+#: (it is the correct form for 'at least', which
+#: includes equality). A label carrying a weaker form
+#: fails exactly like a label carrying none.
+_QUALIFIER_PHRASES = (("more than", "more_than"),
+                      ("at least", "at_least"),
+                      ("nearly", "nearly"),
+                      ("over", "over"),
+                      ("under", "under"))
+
+_QUALIFIER_SCREEN_FORMS = {
+    "more_than": ("OVER", "MORE THAN"),
+    "over": ("OVER", "MORE THAN"),
+    "at_least": ("AT LEAST", "OR MORE"),
+    "nearly": ("NEARLY",),
+    "under": ("UNDER", "OR LESS", "LESS THAN"),
+}
+
+_QUALIFIER_RE = re.compile(
+    r"\b(more than|at least|nearly|over|under)\s+"
+    r"(?:about\s+|around\s+)?\$?\s*"
+    r"(\d[\d,]*(?:\.\d+)?)\s*"
+    r"(million|billion|thousand|%|[mbk]\b)?", re.I)
+
+_QUALIFIER_SCALES = {"million": 10 ** 6,
+                     "billion": 10 ** 9,
+                     "thousand": 10 ** 3,
+                     "m": 10 ** 6, "b": 10 ** 9,
+                     "k": 10 ** 3}
+
+
+def _row_qualifiers(row):
+    """The (value, qualifier-key) pairs a ledger row
+    states, parsed from the row's recorded value texts:
+    its CLAIM text and its claim_value cell. (Never the
+    source column — its prose quotes other documents
+    and is not the row's own assertion.)"""
+    texts = [row.get("claim") or ""]
+    cell = (row.get("claim_value") or "").strip()
+    if cell:
+        texts.append(cell)
+    out = []
+    for text in texts:
+        for m in _QUALIFIER_RE.finditer(text):
+            key = next(k for p, k in _QUALIFIER_PHRASES
+                       if p == m.group(1).lower())
+            num = float(m.group(2).replace(",", ""))
+            scale = _QUALIFIER_SCALES.get(
+                (m.group(3) or "").lower())
+            if scale:
+                num *= scale
+            out.append((num, key))
+    return out
+
+
+def _shot_label_texts(shot):
+    """Every label text a shot renders, for the
+    qualifier binding: any 'label' field under the
+    props — a plain string, or a text dict's 'text'
+    (the NumberCard shape: props.label.text, where
+    E14_33 carries 'OR MORE BY JULY 15, 1893')."""
+    out = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            lab = node.get("label")
+            if isinstance(lab, str):
+                out.append(lab)
+            elif isinstance(lab, dict) \
+                    and isinstance(lab.get("text"), str):
+                out.append(lab["text"])
+            for val in node.values():
+                walk(val)
+        elif isinstance(node, list):
+            for val in node:
+                walk(val)
+
+    props = shot.get("props")
+    if isinstance(props, dict):
+        walk(props)
+    return out
 
 
 def _row_numbers(row):
@@ -1503,7 +1697,7 @@ def _row_numbers(row):
 
 def _parse_claim_ledger(text):
     """The full ledger parse: (numbers, dups, designated,
-    status, superseded).
+    status, superseded, qualifiers).
 
     numbers: {claim_id: [numbers the row states]} —
     extracted from the whole row's text via the anchor
@@ -1524,6 +1718,12 @@ def _parse_claim_ledger(text):
     status: {claim_id: the row's recorded status,
     lower-cased} ('' when the ledger has no status
     column or the cell is empty).
+
+    qualifiers: {claim_id: [(value, qualifier-key)]}
+    — the BOUNDS the row states (verification round,
+    item 3: 'more than $147,000,000'), parsed by
+    _row_qualifiers from the claim text and the
+    claim_value cell.
 
     superseded: for a row whose status is 'corrected'
     and whose claim text carries the recorded split
@@ -1548,6 +1748,7 @@ def _parse_claim_ledger(text):
     ledger, dups = {}, []
     designated = {} if has_designated else None
     status, superseded = {}, {}
+    qualifiers = {}
     for row in rows:
         cid = (row.get("claim_id") or "").strip()
         if not cid:
@@ -1556,6 +1757,7 @@ def _parse_claim_ledger(text):
         if cid in ledger:
             dups.append(cid)
         ledger[cid] = nums
+        qualifiers[cid] = _row_qualifiers(row)
         st = ((row.get("status") or "").strip().lower()
               if has_status else "")
         status[cid] = st
@@ -1584,7 +1786,8 @@ def _parse_claim_ledger(text):
                     claim_text[:m.start()]))
     if not ledger:
         raise ValueError("the ledger carries no claim rows")
-    return ledger, dups, designated, status, superseded
+    return ledger, dups, designated, status, superseded, \
+        qualifiers
 
 
 def load_claim_ledger(path):
@@ -1593,24 +1796,25 @@ def load_claim_ledger(path):
     Read-only: the ledger is evidence and is never written
     by this tool. Raises ValueError on an unreadable or
     misshapen ledger. (The full parse — designated
-    values, statuses, superseded values — is
+    values, statuses, superseded values, qualifiers — is
     load_claim_ledger_full.)"""
-    ledger, dups, _d, _s, _x = _parse_claim_ledger(
+    ledger, dups, _d, _s, _x, _q = _parse_claim_ledger(
         Path(path).read_text(encoding="utf-8"))
     return ledger, dups
 
 
 def load_claim_ledger_full(path):
-    """The full ledger parse (round-3 fix 1 + P10):
-    (numbers, dups, designated, status, superseded) —
-    see _parse_claim_ledger."""
+    """The full ledger parse (round-3 fix 1 + P10;
+    verification round item 3 added qualifiers):
+    (numbers, dups, designated, status, superseded,
+    qualifiers) — see _parse_claim_ledger."""
     return _parse_claim_ledger(
         Path(path).read_text(encoding="utf-8"))
 
 
 def check_claim_bindings(v, shot, ledger, designated=None,
                          status=None, superseded=None,
-                         episode_num=None):
+                         episode_num=None, qualifiers=None):
     """ROOT-FIX BATCH 2, ITEM 1 — claims-value binding;
     ROUND-3 fix 1 + P10 — designated values and status.
 
@@ -1643,6 +1847,14 @@ def check_claim_bindings(v, shot, ledger, designated=None,
       25% and C12's brief half stated $65M, and both
       validated against the rows that reject them).
 
+    QUALIFIERS (verification round, item 3): a value the
+    row states as a BOUND (more than / at least / over /
+    nearly / under — _row_qualifiers) binds together
+    with its qualifier: the shot's labels must carry the
+    bound's screen form at full strictness, or the
+    rendering misstates the claim even when the number
+    matches.
+
     COVERAGE, stated honestly: this binds ONLY elements
     that declare a claim id; from episode 15 the coverage
     check (check_claim_coverage) makes an undeclared
@@ -1672,11 +1884,19 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                   f"item 1)")
             continue
         st = (status or {}).get(cid, "")
-        if st in _CLAIM_REFUSING_STATUSES:
+        if st and _status_head(st) not in \
+                _CLAIM_BINDABLE_STATUS_HEADS:
             v.add(f"{label}: claim {cid} is recorded "
-                  f"{st!r} in the episode claim ledger — a "
-                  f"row that does not stand validates no "
-                  f"displayed value (round-3 P10)")
+                  f"{st!r} in the episode claim ledger — "
+                  f"only a row whose status affirmatively "
+                  f"stands (verified / confirmed / "
+                  f"corrected / supported) validates a "
+                  f"displayed value; every other recorded "
+                  f"status refuses by name (round-3 P10; "
+                  f"verification round 2, item 5 — the "
+                  f"deny-list this replaces omitted the "
+                  f"recorded status 'superseded', which "
+                  f"bound clean)")
             continue
         value, vtext = _element_display_number(el)
         if value is None:
@@ -1730,6 +1950,36 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                   f"ledger row's value at the displayed "
                   f"precision (root-fix batch 2, item 1; "
                   f"round-3 fix 1/P10)")
+            continue
+        # Verification round, item 3 — the QUALIFIER
+        # binding: when the row states THIS value as a
+        # bound ('more than $147,000,000'), the shot's
+        # labels must carry the bound's screen form at
+        # full strictness (OVER / MORE THAN for a
+        # more-than bound; 'OR MORE' weakens it and
+        # fails like a missing qualifier). An exact
+        # count of a qualified value, or a weakened
+        # rendering of it, misstates the claim.
+        qkey = next(
+            (k for qn, k in (qualifiers or {}).get(cid)
+             or [] if _numeric_anchor_match(
+                 value, vtext, [qn])), None)
+        if qkey is not None:
+            forms = _QUALIFIER_SCREEN_FORMS[qkey]
+            joined = " ".join(
+                _shot_label_texts(shot)).upper()
+            if not any(re.search(
+                    r"\b" + re.escape(form) + r"\b",
+                    joined) for form in forms):
+                v.add(f"{label}: claim {cid} states "
+                      f"this value as a bound "
+                      f"('{qkey.replace('_', ' ')}') but "
+                      f"no label on the shot carries its "
+                      f"screen form "
+                      f"({' / '.join(forms)}) — an exact "
+                      f"count, or a weaker form, "
+                      f"misstates a qualified value "
+                      f"(verification round, item 3)")
     return len(bound)
 
 
@@ -1747,6 +1997,67 @@ _COVERAGE_SKIP_KEYS = {"words", "groups", "anchors"}
 
 _MONEY_FIGURE = re.compile(r"\$\s?\d")
 
+_MONTH_TOKENS = {"jan", "january", "feb", "february",
+                 "mar", "march", "apr", "april", "may",
+                 "jun", "june", "jul", "july", "aug",
+                 "august", "sep", "sept", "september",
+                 "oct", "october", "nov", "november",
+                 "dec", "december"}
+
+
+def _label_figure(label):
+    """The data figure a label presents, as (core, figure
+    text) — the number AS WRITTEN and the exact substring
+    stating it ('$74.1M', '503', '$147,000,000') — or
+    None (verification round 2, item 7).
+
+    A label presents a figure when it carries a $ figure
+    anywhere ('THE RESERVE: $41,340,181'), or LEADS with
+    a count followed by what it counts ('503 BANKS
+    SUSPENDED', '158 NATIONAL BANKS'). The recorded
+    discipline for incidental tokens holds: a bare number
+    with nothing after it (a folio 'p. 47' carries its
+    number mid-string and never leads), a bare year, a
+    year-led label ('1893 · THE READING FAILS'), and a
+    number followed by a month name ('1894 JAN') are
+    DATE markers, not data figures — they are not
+    flagged."""
+    if not isinstance(label, str):
+        return None
+    t = label.strip()
+    if not t:
+        return None
+    m = re.search(r"\$\s?\d[\d,]*(?:\.\d+)?\s?[MBK%]?",
+                  t)
+    if m:
+        digits = re.search(r"\d[\d,]*(?:\.\d+)?",
+                           m.group(0))
+        try:
+            core = float(digits.group(0).replace(",", ""))
+        except (ValueError, AttributeError):
+            return None
+        return core, m.group(0).strip()
+    m = re.match(r"(\d[\d,]*(?:\.\d+)?)\s?([MBK])?\b", t)
+    if not m:
+        return None
+    digits = m.group(1)
+    try:
+        core = float(digits.replace(",", ""))
+    except ValueError:
+        return None
+    if m.group(2):
+        return core, m.group(0)
+    rest = t[m.end():].strip(" ·•—–-:,")
+    if not rest:
+        return None
+    first = rest.split()[0].strip("·•—–-:,.").lower()
+    if first in _MONTH_TOKENS:
+        return None
+    if core == int(core) and 1000 <= core <= 2099 \
+            and "," not in digits and "." not in digits:
+        return None
+    return core, m.group(0)
+
 
 def _figure_elements(props):
     """Every payload element that DISPLAYS a figure, as
@@ -1755,8 +2066,13 @@ def _figure_elements(props):
     whose own 'text' parses as a declared value (the
     NumberCard shape); a slope line's numeric
     before/after pair; a timeline milestone whose label
-    carries a money figure ($… — dates in labels are not
-    figures and never match)."""
+    presents a figure ($ or count — _label_figure; dates
+    in labels are not figures and never match); and a
+    card whose title or subline presents a figure (the
+    PhotoCard shape — verification round 2, item 7: until
+    this round those figures were invisible to coverage,
+    so from episode 15 they would never even have been
+    flagged INCOMPLETE)."""
     out = []
 
     def walk(node, path):
@@ -1774,7 +2090,15 @@ def _figure_elements(props):
                      for k in ("before", "after")):
                 out.append((path, node))
             elif isinstance(node.get("label"), str) \
-                    and _MONEY_FIGURE.search(node["label"]):
+                    and _label_figure(
+                        node["label"]) is not None:
+                out.append((path, node))
+            elif (isinstance(node.get("title"), str)
+                  and _label_figure(node["title"])
+                  is not None) \
+                    or (isinstance(node.get("subline"), str)
+                        and _label_figure(node["subline"])
+                        is not None):
                 out.append((path, node))
             for k, val2 in node.items():
                 if k in _COVERAGE_SKIP_KEYS:
@@ -1893,6 +2217,65 @@ def _numbers_to_digits(t):
     return "".join(out)
 
 
+_SCAN_NUMBER_RE = _re.compile(
+    r"(?<![a-z\d])(\$?)\s?(\d+(?:\.\d+)?)\s?"
+    r"(million|billion|thousand|percent|%)?(?![a-z])")
+
+
+def _canon_number_token(m):
+    """Canonical token(s) for a number expression
+    (verification round 2, item 8ii): '65,000,000',
+    '$65M' and '65 million' all carry '$num<65000000>'
+    (the $ rides along only when the text carries it, so
+    a $ pattern still requires a $ text), and a percent
+    keeps its marker ('24 percent' and '24%' both become
+    'num<24>%'). The closing '>' anchors the value's end:
+    num<6500000> is never a substring of num<65000000>,
+    and num<24.5>% never equals num<24>%.
+
+    A SCALED expression emits TWO tokens — the bare core
+    first, then the folded value ('$4.34 million' ->
+    '$num<4.34> $num<4340000>') — because a pattern may
+    state either form: B4's 'profit of $4.34' must still
+    fire on a text stating the aggregate '$4.34 million'
+    (the round-3 P10 standing test), while a scaled
+    pattern matches the folded token (and, via
+    _scan_pattern_forms' collapsed variant, a text that
+    states the full number)."""
+    core = float(m.group(2))
+    unit = (m.group(3) or "").lower()
+    prefix = "$" if m.group(1) else ""
+
+    def fmt(x):
+        return str(int(x)) if x == int(x) else repr(x)
+
+    if unit in _NUMW_SCALES:
+        scaled = core * _NUMW_SCALES[unit]
+        return (f"{prefix}num<{fmt(core)}> "
+                f"{prefix}num<{fmt(scaled)}>")
+    tok = f"{prefix}num<{fmt(core)}>"
+    if unit in ("percent", "%"):
+        tok += "%"
+    return tok
+
+
+def _scan_pattern_forms(match):
+    """The normal forms a banned pattern is tried in:
+    its own normalisation, plus — when it states a
+    scaled number (which normalises to a bare+folded
+    token pair) — the collapsed form carrying only the
+    folded token, so the pattern also matches a text
+    that states the full number ('$65,000,000'), which
+    normalises to the folded token alone."""
+    n = _scan_normalise(match)
+    collapsed = _re.sub(
+        r"\$?num<[\d.]+> (?=\$?num<[\d.]+>)", "", n)
+    forms = [n]
+    if collapsed != n:
+        forms.append(collapsed)
+    return forms
+
+
 def _scan_normalise(text):
     """Normal form for the banned-claims scan: lowercase,
     unicode dashes folded to '-', scale abbreviations
@@ -1900,7 +2283,11 @@ def _scan_normalise(text):
     abbreviated forms produced zero hits where the full
     form hit), spelled-out numbers folded to digits
     ('five hundred' -> '500' — round-3 fix 5), commas
-    inside figures removed, whitespace collapsed.
+    inside figures removed, whitespace collapsed, and
+    every number expression canonicalised to ONE token
+    (verification round 2, item 8ii: the full-number form
+    '$65,000,000' escaped the '$65 million' patterns
+    because the two normal forms never met).
     Patterns and texts pass through the same
     normalisation, so a pattern authored once matches
     its assertion across typographic drift and number
@@ -1913,6 +2300,7 @@ def _scan_normalise(text):
                 t)
     t = _numbers_to_digits(t)
     t = _re.sub(r"(?<=\d),(?=\d)", "", t)
+    t = _SCAN_NUMBER_RE.sub(_canon_number_token, t)
     return " ".join(t.split())
 
 
@@ -1996,13 +2384,19 @@ def _scan_sentences(text):
     '.' split cut '$4.34' in half, so the B4 pattern
     ('profit of $4.34') could never fire on any text —
     a decimal point between digits is protected before
-    the split and restored after."""
+    the split and restored after. A NEWLINE is not a
+    sentence boundary (verification round 2, item 8i):
+    the earlier split on [.!?\\n] let a banned claim
+    split across a line break escape — the narration's
+    lines are one text, so newlines fold to spaces
+    before the split."""
     protected = _re.sub(
         r"(\d)\.(\d)",
         lambda m: m.group(1) + "\x00" + m.group(2),
         str(text or ""))
+    protected = protected.replace("\n", " ")
     out = []
-    for sent in _re.split(r"[.!?\n]+", protected):
+    for sent in _re.split(r"[.!?]+", protected):
         ns = _scan_normalise(sent.replace("\x00", "."))
         if ns:
             out.append(ns)
@@ -2059,8 +2453,11 @@ def check_banned_claims(v, sources, patterns,
         sentences = _scan_sentences(text)
         for ns in sentences:
             for p in patterns:
-                pat = _scan_normalise(p["match"])
-                hit = ns.find(pat)
+                hit = -1
+                for pf in _scan_pattern_forms(p["match"]):
+                    h = ns.find(pf)
+                    if h >= 0 and (hit < 0 or h < hit):
+                        hit = h
                 if hit < 0:
                     continue
                 if record_mode:
@@ -2096,7 +2493,18 @@ def check_banned_claims(v, sources, patterns,
     return len(patterns)
 
 
-_LICENSE_VERSION = re.compile(r"^\d+(\.\d+)?$")
+#: The Creative Commons versions that EXIST (external
+#: verification round, 2026-12-05): the round-3 grammar's
+#: version token was ^\d+(\.\d+)?$ — ANY number — so
+#: 'CC BY 9.9', 'CC BY-SA 9.9' and 'CC BY 999999' all
+#: resolved to their families and a licence that does
+#: not exist validated. The token is now pinned to the
+#: real versions: 1.0, 2.0, 2.5, 3.0, 4.0.
+_CC_VERSIONS = {"1.0", "2.0", "2.5", "3.0", "4.0"}
+
+#: CC0 exists in exactly one version, 1.0: it is
+#: admitted bare ('CC0') or as 'CC0 1.0' only.
+_CC0_VERSIONS = {"1.0"}
 
 #: The public-domain family's heads (round-3 P3): the
 #: canonical identifier and the holding institutions' own
@@ -2119,7 +2527,36 @@ _LICENSE_PD_HEADS = {"public domain", "pd",
 _LICENSE_ENUMERATED = {
     "syndicate book scan (morgan library arc 108), as "
     "carried in episode 11's pool": "PD",
+    # E13's 1933 newspaper (verification round 2, item 1
+    # extended): the string is NOT a rights clearance —
+    # it records the owner's 2026-12-02 decision to use
+    # the item as evidence inside the video only, never
+    # as thumbnail or promotion, with the renewal-era
+    # copyright undocumented. It is admitted EXACTLY as
+    # written, under its own family, so the grammar
+    # passes it for its actual reason and no loosening
+    # of the general grammar follows from it.
+    "1933 us newspaper via internet archive microfilm "
+    "collection; renewal-era copyright not documented "
+    "— owner decision 2026-12-02: evidence use inside "
+    "the video only, never thumbnail/promotion":
+        "owner-decision evidence use (enumerated)",
 }
+
+#: Words that turn a trailing parenthetical from
+#: PROVENANCE into a RIGHTS or UNCERTAINTY statement
+#: (verification round 2, item 1 extended): the strip
+#: admitted 'CC BY 4.0 (NonCommercial)',
+#: 'Public domain (probably)' and 'CC0 (pending
+#: confirmation)' — the parenthetical changed the
+#: licence's meaning and was never read. A parenthetical
+#: carrying any of these refuses. Word-boundary matching
+#: keeps real provenance clean: 'National Numismatic
+#: Collection' carries no 'nc' token.
+_LICENSE_PAREN_FORBIDDEN = _re.compile(
+    r"\b(noncommercial|non-commercial|nc|nd|probably|"
+    r"pending|unverified|uncertain|uncertainty|claim|"
+    r"claims|unknown|unclear|not cleared)\b")
 
 
 def _license_family(lic):
@@ -2143,11 +2580,14 @@ def _license_family(lic):
       'generated in house' exact;
       and the enumerated prose statements of
       _LICENSE_ENUMERATED, matched on the full string.
-    A strict version token is ^\\d+(\\.\\d+)?$ ('4.0',
-    '3.0', '2.0', '1.0'). Anything else — extra words, a
-    second parenthetical, a qualifier like 'claim,
-    unverified' or 'NoDerivatives' spelled out — is not
-    an identifier and fails."""
+    A version token, when present, must be a REAL
+    Creative Commons version (1.0, 2.0, 2.5, 3.0, 4.0;
+    CC0 only 1.0) — the external verification round
+    (2026-12-05) showed the earlier any-number token
+    admitted invented versions ('CC BY 9.9'). Anything
+    else — extra words, a second parenthetical, a
+    qualifier like 'claim, unverified' or 'NoDerivatives'
+    spelled out — is not an identifier and fails."""
     t = " ".join(str(lic or "").split()).lower()
     if not t:
         return None
@@ -2155,6 +2595,12 @@ def _license_family(lic):
         return _LICENSE_ENUMERATED[t]
     head = t
     if t.endswith(")") and " (" in t:
+        paren = t[t.rindex(" (") + 2:-1]
+        if _LICENSE_PAREN_FORBIDDEN.search(paren):
+            return None  # the parenthetical carries a
+            # rights or uncertainty statement, not
+            # provenance (verification round 2, item 1
+            # extended)
         head = t[:t.rindex(" (")]
         if "(" in head or ")" in head:
             return None  # a second provenance group is
@@ -2169,19 +2615,18 @@ def _license_family(lic):
     if tokens and tokens[0] == "cc0":
         rest = tokens[1:]
         if not rest or (len(rest) == 1
-                        and _LICENSE_VERSION.match(rest[0])):
+                        and rest[0] in _CC0_VERSIONS):
             return "CC0"
         return None
     if tokens[:2] == ["cc", "by"]:
         rest = tokens[2:]
         if not rest or (len(rest) == 1
-                        and _LICENSE_VERSION.match(rest[0])):
+                        and rest[0] in _CC_VERSIONS):
             return "CC BY"
         if rest[:1] == ["sa"]:
             tail = rest[1:]
             if not tail or (len(tail) == 1
-                            and _LICENSE_VERSION.match(
-                                tail[0])):
+                            and tail[0] in _CC_VERSIONS):
                 return "CC BY-SA"
             return None
         if rest[:1] in (["nc"], ["nd"]):
@@ -2191,7 +2636,9 @@ def _license_family(lic):
 
 
 _LICENSE_ALLOWLIST = {"PD", "CC0", "CC BY", "CC BY-SA",
-                      "generated in-house"}
+                      "generated in-house",
+                      "owner-decision evidence use "
+                      "(enumerated)"}
 
 
 #: The episode from which a pool must carry a license on
@@ -3951,11 +4398,13 @@ def _main_inner(v: Violations) -> int:
     _claims_designated = None
     _claims_status = None
     _claims_superseded = None
+    _claims_qualifiers = None
     if args.claims:
         try:
             (_claims_ledger, _claims_dups,
              _claims_designated, _claims_status,
-             _claims_superseded) = load_claim_ledger_full(
+             _claims_superseded,
+             _claims_qualifiers) = load_claim_ledger_full(
                 args.claims)
         except (OSError, ValueError) as exc:
             print(f"validate_shotlist: cannot read the claim "
@@ -4133,7 +4582,8 @@ def _main_inner(v: Violations) -> int:
             designated=_claims_designated,
             status=_claims_status,
             superseded=_claims_superseded,
-            episode_num=_ep_num)
+            episode_num=_ep_num,
+            qualifiers=_claims_qualifiers)
         if _ep_num is not None and _ep_num >= \
                 CLAIM_COVERAGE_FROM_EPISODE:
             check_claim_coverage(v, s)
@@ -4188,6 +4638,20 @@ def _main_inner(v: Violations) -> int:
                     f"{s.get('shot_id') or 'shot'} "
                     f"(displayed, joined)",
                     " ".join(_strings)))
+                # Verification round 2, item 8iii: the
+                # key-order join alone let a value-first
+                # card escape — 'RESERVE' + '$65,000,000'
+                # never forms '$65 million reserve', and a
+                # NumberCard rendering value before label
+                # escapes 'Dow fell 24%'. The fields are
+                # scanned in BOTH orders: the JSON key
+                # order and its reverse (the value/label
+                # swap the template's visual order may
+                # use).
+                _sources.append((
+                    f"{s.get('shot_id') or 'shot'} "
+                    f"(displayed, joined, swapped)",
+                    " ".join(reversed(_strings))))
         check_banned_claims(v, _sources, _banned,
                             refutations=_banned_refutations,
                             episode_num=_ep_num)

@@ -101,6 +101,42 @@ def _sha256_file(path):
     return h.hexdigest()
 
 
+def collect_audio_files_checked(paths):
+    """(audio files, refused symlinked directories).
+
+    The walk is os.walk-based, NOT Path.rglob
+    (verification round 2, item 10): rglob does not
+    descend into a symlinked directory, so audio placed
+    behind a directory symlink was never hashed and the
+    layer recorded NO_AUDIO or PASS over it. The chosen
+    form is FAIL-CLOSED: a symlinked directory inside a
+    walked tree is REFUSED outright (named in the second
+    return value) rather than followed — a packet's audio
+    tree has no legitimate reason to route through a
+    symlink, and refusing keeps the scan's coverage
+    exactly the tree that was presented."""
+    import os
+    out = []
+    refused = []
+    for raw in paths or []:
+        p = Path(raw)
+        if p.is_file():
+            out.append(p)
+        elif p.is_dir():
+            for root, dirnames, filenames in os.walk(p):
+                for d in dirnames:
+                    if (Path(root) / d).is_symlink():
+                        refused.append(str(Path(root) / d))
+                for name in filenames:
+                    f = Path(root) / name
+                    if f.is_file() \
+                            and (f.suffix.lower()
+                                 in MEDIA_EXTS
+                                 or _sniffs_audio(f)):
+                        out.append(f)
+    return sorted(set(out)), sorted(set(refused))
+
+
 def collect_audio_files(paths):
     """Every audio file under the given files/dirs,
     sorted by path for a deterministic record.
@@ -115,36 +151,30 @@ def collect_audio_files(paths):
     banned bytes renamed .wma/.caf/.mp4 were never hashed
     and the layer recorded NO_AUDIO — a pass shape — over
     them."""
-    out = []
-    for raw in paths or []:
-        p = Path(raw)
-        if p.is_file():
-            out.append(p)
-        elif p.is_dir():
-            for f in sorted(p.rglob("*")):
-                if f.is_file() \
-                        and (f.suffix.lower() in MEDIA_EXTS
-                             or _sniffs_audio(f)):
-                    out.append(f)
-    return sorted(set(out))
+    files, _refused = collect_audio_files_checked(paths)
+    return files
 
 
 def scan_paths(paths, banned=None):
     """Hash the audio assets and compare against the
-    denylist. Returns {state, scanned, hits}: state is
-    FAIL when any file matches, NO_AUDIO when nothing was
-    scanned (recorded honestly — the check measured
-    nothing), PASS otherwise."""
+    denylist. Returns {state, scanned, hits, refused}:
+    state is FAIL when any file matches OR a symlinked
+    directory was refused (item 10 — the scan cannot
+    certify a tree it declined to enter), NO_AUDIO when
+    nothing was scanned (recorded honestly — the check
+    measured nothing), PASS otherwise."""
     banned = BANNED_AUDIO_SHA256 if banned is None \
         else banned
+    files, refused = collect_audio_files_checked(paths)
     scanned = []
     hits = []
-    for f in collect_audio_files(paths):
+    for f in files:
         digest = _sha256_file(f)
         scanned.append({"file": str(f), "sha256": digest})
         if digest in banned:
             hits.append({"file": str(f), "sha256": digest,
                          "banned": banned[digest]})
-    state = "FAIL" if hits else \
+    state = "FAIL" if hits or refused else \
         "PASS" if scanned else "NO_AUDIO"
-    return {"state": state, "scanned": scanned, "hits": hits}
+    return {"state": state, "scanned": scanned,
+            "hits": hits, "refused": refused}

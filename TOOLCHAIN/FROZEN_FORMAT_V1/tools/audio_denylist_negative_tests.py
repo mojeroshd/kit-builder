@@ -180,6 +180,38 @@ with tempfile.TemporaryDirectory() as td:
            and out["hits"][0]["file"].endswith("sting.bin"),
            str(out["hits"]))
 
+    # --- Verification round 2, item 10: a symlinked
+    # directory inside a walked tree. Path.rglob never
+    # descended into it, so audio behind a directory
+    # symlink was never hashed. The walk now REFUSES a
+    # symlinked audio directory outright (fail closed):
+    # the scan reports FAIL and names the refused dir,
+    # even when every reachable file is benign.
+    import os as _os
+    link_root = td / "linked"
+    link_root.mkdir()
+    real_dir = td / "real-audio"
+    real_dir.mkdir()
+    (real_dir / "sting.wav").write_bytes(
+        b"fixture sting bytes")
+    _os.symlink(real_dir, link_root / "audio")
+    out = ad.scan_paths([link_root],
+                        banned={sting_hash: "planted"})
+    expect("item 10: a symlinked audio directory is "
+           "REFUSED (state FAIL, the dir named) — the "
+           "banned bytes behind it are never silently "
+           "unscanned",
+           out["state"] == "FAIL"
+           and out["refused"]
+           and out["refused"][0].endswith("audio"),
+           str(out))
+    out = ad.scan_paths([real_dir],
+                        banned={sting_hash: "planted"})
+    expect("item 10 control: the same directory walked "
+           "directly still FAILs on the banned hash "
+           "itself", out["state"] == "FAIL"
+           and len(out["hits"]) == 1, str(out["hits"]))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

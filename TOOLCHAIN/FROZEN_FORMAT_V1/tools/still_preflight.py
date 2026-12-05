@@ -2513,6 +2513,11 @@ def main() -> int:
             print(f"  - {h['file']}: SHA-256 {h['sha256'][:12]}"
                   f"… is {h['banned']} (root-fix batch 2, "
                   f"item 6)")
+        for r in audio_deny.get("refused") or []:
+            print(f"  - {r}: symlinked audio directory "
+                  f"refused — the scan does not follow "
+                  f"directory symlinks (verification "
+                  f"round 2, item 10)")
         print("no preflight record written — the full render "
               "must not start")
         return 1

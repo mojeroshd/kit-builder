@@ -1254,7 +1254,8 @@ class CatalogueBlockingTests(unittest.TestCase):
             return self.run_visibility_on(catalogue,
                                           uploaded_ids)
 
-    def run_visibility_on(self, catalogue, uploaded_ids):
+    def run_visibility_on(self, catalogue, uploaded_ids,
+                          episode=None, with_catalogue=True):
         import contextlib
         import io
         import types
@@ -1284,8 +1285,10 @@ class CatalogueBlockingTests(unittest.TestCase):
                 captions=None, alignment=None,
                 publish=True, publish_at=None,
                 thumbnail=None,
-                catalogue=str(catalogue),
-                catalogue_topic="Some Topic",
+                catalogue=str(catalogue)
+                if with_catalogue else None,
+                catalogue_topic="Some Topic"
+                if with_catalogue else None,
                 client="client.json", token="token.json")
             real_step = up._catalogue_step
 
@@ -1305,6 +1308,7 @@ class CatalogueBlockingTests(unittest.TestCase):
                         side_effect=recorder(
                             "verify_state_record",
                             {"repair_requests": 0,
+                             "episode": episode,
                              "video_sha256": "a" * 64,
                              "checked_sha256": "a" * 64,
                              "qc_status": "ok",
@@ -1313,8 +1317,17 @@ class CatalogueBlockingTests(unittest.TestCase):
                         up, "verify_channel",
                         side_effect=recorder("verify_channel")), \
                     mock.patch.object(
-                        up, "_channel_upload_ids",
-                        return_value=list(uploaded_ids)), \
+                        up, "_channel_uploads",
+                        side_effect=lambda token, http=None: [
+                            {"video_id": i,
+                             "title": {
+                                 "OLD1": "The Crash "
+                                         "of 1929",
+                                 "VID": "Some Topic",
+                                 "SIMULATED_NEW_PUBLICATION":
+                                     "An Unclaimed "
+                                     "Upload"}.get(i, i)}
+                            for i in uploaded_ids]), \
                     mock.patch.object(
                         up, "_catalogue_step",
                         side_effect=step), \
@@ -1373,6 +1386,26 @@ class CatalogueBlockingTests(unittest.TestCase):
             record["catalogue_verification"]["comparison"]
             ["unclaimed_uploads"], [])
 
+    def test_fabricated_label_blocks_before_visibility(self):
+        # Verification round 2 (2026-12-05): the
+        # entry's video_id is real and claimed, but its
+        # topic label is fabricated — the title half of
+        # the comparison must refuse before any
+        # visibility change, in the same sequence.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            doc = json.loads(json.dumps(self.CATALOGUE))
+            doc["published"][0]["topic"] = \
+                "A Fabricated Label"
+            catalogue.write_text(json.dumps(doc))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(catalogue,
+                                       ["OLD1", "VID"])
+            self.assertIsNotNone(error)
+            self.assertIn("title_mismatches", str(error))
+            self.assertNotIn("update_video_status",
+                             calls)
+
     def test_rerun_after_block_is_not_wedged(self):
         # A blocked publication appended the episode;
         # once the channel disagreement is resolved the
@@ -1393,6 +1426,56 @@ class CatalogueBlockingTests(unittest.TestCase):
             self.assertEqual(
                 [e["topic"] for e in doc2["published"]],
                 ["Crash of 1929", "Some Topic"])
+
+    def test_e15_scheduling_without_catalogue_refuses(self):
+        # Verification round 2, item 9: from episode 15
+        # the catalogue step is mandatory on this route —
+        # a status-only invocation (the route E14 was
+        # scheduled through) refuses before any
+        # visibility change.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(
+                    catalogue, ["OLD1", "VID"],
+                    episode="e15-bank-holiday",
+                    with_catalogue=False)
+            self.assertIsNotNone(error)
+            self.assertIn("catalogue step", str(error))
+            self.assertIn("mandatory", str(error))
+            self.assertNotIn("catalogue_step", calls)
+            self.assertNotIn("update_video_status", calls)
+
+    def test_e15_with_catalogue_publishes(self):
+        # Item 9 control: the same episode WITH the
+        # catalogue step in the invocation publishes, and
+        # the fabricated cases still block (covered by
+        # the tests above).
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(
+                    catalogue, ["OLD1", "VID"],
+                    episode="e15-bank-holiday")
+            self.assertIsNone(error)
+            self.assertIn("catalogue_step", calls)
+            self.assertIn("update_video_status", calls)
+
+    def test_e14_without_catalogue_still_publishes(self):
+        # Item 9 era control: E14 is grandfathered — its
+        # scheduling route predates the mandate.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(
+                    catalogue, ["OLD1", "VID"],
+                    episode="e14-panic-1893",
+                    with_catalogue=False)
+            self.assertIsNone(error)
+            self.assertIn("update_video_status", calls)
 
 
 class UploadBindingTests(unittest.TestCase):

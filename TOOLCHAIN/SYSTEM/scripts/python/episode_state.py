@@ -2280,6 +2280,24 @@ def _catalogue_check():
 PRODUCTION_CATALOGUE_FROM = '2026-12-06'
 
 
+#: Verification round 2, item 10: from this episode the
+#: full_render seal requires the audio-denylist scan's
+#: PASS verdict in the bound preflight record (absence
+#: is INCOMPLETE). E14's record reports NO_AUDIO and is
+#: grandfathered by this key.
+AUDIO_SEAL_FROM_EPISODE = 15
+
+
+def _record_episode_number(record):
+    """The episode number the state record's own slug
+    declares ('e15-bank-holiday' -> 15), or None."""
+    ep = (record or {}).get('episode')
+    if not isinstance(ep, str):
+        return None
+    m = re.match(r"e(\d+)\b", ep.strip().lower())
+    return int(m.group(1)) if m else None
+
+
 _SEAL_KEY = None
 
 
@@ -5117,6 +5135,38 @@ def _full_render_preflight_errors(record, entry, base):
                 'narration_sha256 does not match the locked '
                 'narration recomputed at seal time '
                 '(v2.11, Class A1, item 11)']
+    # Verification round 2, item 10: from episode 15 the
+    # seal requires the audio-denylist scan's verdict
+    # over the packet's audio, read from the bound
+    # preflight record's layers. Until this round nothing
+    # at the seal read that layer at all — E14's record
+    # reports NO_AUDIO and sealed clean. A FAIL refuses
+    # outright; NO_AUDIO or a missing layer is
+    # INCOMPLETE (absence is never a pass), never a
+    # silent skip. E14 and earlier are grandfathered by
+    # the era key.
+    ep_num = _record_episode_number(record)
+    if ep_num is not None \
+            and ep_num >= AUDIO_SEAL_FROM_EPISODE:
+        layers = preflight.get('layers')
+        audio_state = layers.get('audio_denylist') \
+            if isinstance(layers, dict) else None
+        if audio_state == 'FAIL':
+            return [P + ': the bound preflight record\'s '
+                    'audio-denylist layer reports FAIL — '
+                    'a banned audio form is among the '
+                    'episode\'s audio assets (verification '
+                    'round 2, item 10)']
+        if audio_state != 'PASS':
+            return [_check_runner().incomplete_marker(
+                P + ': from episode '
+                + str(AUDIO_SEAL_FROM_EPISODE) + ' the '
+                'full_render seal requires the '
+                'audio-denylist scan\'s PASS verdict over '
+                'the packet\'s audio — the bound '
+                'preflight record\'s audio layer reports '
+                + repr(audio_state) + ', not PASS '
+                '(verification round 2, item 10)')]
     return []
 
 

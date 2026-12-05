@@ -48,6 +48,13 @@ THE FIX, in two parts:
      that episode publishes, so the lifecycle is
      queue -> in_production -> published with exactly
      one writer per transition.
+  4. TOPIC LABELS (verification round 2, 2026-12-05):
+     compare_catalogue also judges each published
+     entry's TOPIC LABEL against the channel's actual
+     title for that entry's video_id (when the read-back
+     supplies titles) — an id match alone certified a
+     fabricated label; the label is now compared under
+     the EndCard gate's own normalisation.
 
 The live read-back (the channel's uploads list) is fetched
 by the publication step's existing YouTube route and handed
@@ -58,6 +65,81 @@ its verdicts are unit-testable and CI-safe.
 import copy
 import json
 from pathlib import Path
+
+
+def _endcard_module():
+    """Load the frozen endcard_check module (the title
+    normalisation the topic-label comparison rides on —
+    the SAME normalise/_name_forms/_mentions the EndCard
+    gate judges card text with, so a topic means the
+    same thing in both comparisons)."""
+    try:
+        import endcard_check as ec
+        return ec
+    except ImportError:
+        import importlib.util
+        import sys
+        tools_dir = Path(__file__).resolve().parent
+        if str(tools_dir) not in sys.path:
+            sys.path.insert(0, str(tools_dir))
+        spec = importlib.util.spec_from_file_location(
+            "endcard_check", tools_dir / "endcard_check.py")
+        ec = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ec)
+        return ec
+
+
+_TITLE_STOPWORDS = {"THE", "OF", "AND", "A", "AN",
+                    "IN", "ON", "TO"}
+
+
+def _topic_matches_title(entry, channel_title):
+    """A published entry's topic label matches the
+    channel's actual title for its video, judged on
+    tokens normalised by the EndCard gate's own
+    normalise() (case, punctuation and homoglyphs
+    folded). Channel titles are marketing text — 'Why
+    Did Jackson Kill America's Central Bank?' is the
+    published title of the 'Jackson's Bank War' episode
+    — so phrase-mention matching would refuse the REAL
+    catalogue (measured on the 2026-12-05 read-back:
+    7 of the 13 verified entries carry no topic phrase
+    in their title). The mechanical rule that separates
+    the real catalogue from a fabricated label is:
+      - NUMBERS: when the topic (or an alias) carries
+        number tokens, the title must share at least
+        one ('Executive Order 6102, 1933' vs its title's
+        '6102'; 'The Bank Holiday, 1933' planted on the
+        Jekyll Island video shares none of {1910});
+      - CONTENT: the title must share at least one
+        non-stopword token with the topic/aliases
+        ('SILVER' for 'Silver Thursday', whose title
+        names no Thursday).
+    A label from a DIFFERENT topic fails both halves;
+    a paraphrase of the same topic passes. This is a
+    tripwire against label fabrication, not a proof of
+    title quality — recorded as such in DECISIONS."""
+    ec = _endcard_module()
+    title_tokens = set(ec.normalise(channel_title)
+                       .split())
+    topic_tokens = set()
+    names = [entry.get("topic")] + list(
+        entry.get("aliases") or [])
+    for name in names:
+        if isinstance(name, str) and name.strip():
+            topic_tokens |= set(ec.normalise(name)
+                                .split())
+    topic_numbers = {t for t in topic_tokens
+                     if t.isdigit()}
+    if topic_numbers and not (
+            topic_numbers & {t for t in title_tokens
+                             if t.isdigit()}):
+        return False
+    content = topic_tokens - _TITLE_STOPWORDS \
+        - topic_numbers
+    if content and not (content & title_tokens):
+        return False
+    return bool(content or topic_numbers)
 
 
 def load_catalogue_doc(path):
@@ -88,11 +170,13 @@ def load_catalogue_doc(path):
     return doc
 
 
-def compare_catalogue(catalogue, uploaded_ids):
+def compare_catalogue(catalogue, uploaded_ids,
+                      uploaded_titles=None):
     """Judge the catalogue's published list against the
     channel's uploaded video ids. Returns a dict:
     {ok, read_back, missing_from_channel, unclaimed_uploads,
-     entries_without_id, duplicate_video_ids}.
+     entries_without_id, duplicate_video_ids,
+     title_mismatches, titles_checked}.
 
     ROUND-3 fix 2 — the honest verdict. The batch-2 form
     returned ok=True for a catalogue whose entries carried
@@ -107,7 +191,23 @@ def compare_catalogue(catalogue, uploaded_ids):
         video_id is UNVERIFIABLE and makes ok False;
       - a video_id claimed by two published entries is a
         comparison failure in its own right
-        (duplicate_video_ids)."""
+        (duplicate_video_ids).
+
+    VERIFICATION ROUND 2 (2026-12-05) — TOPIC LABELS:
+    the id comparison alone passes a FABRICATED topic
+    label whenever the entry's video_id is real — the
+    catalogue could claim episode 12 is about anything
+    and the comparison would certify it. When the
+    read-back supplies the channel's actual titles
+    (uploaded_titles: {video_id: title}), each published
+    entry's topic label is ALSO judged against the real
+    title of its own video, under the EndCard
+    normalisation (_topic_matches_title): a label that
+    disagrees lands in title_mismatches and makes ok
+    False. titles_checked records whether that half ran
+    (the publication route always supplies titles; a
+    caller that cannot is judged on ids alone and the
+    verdict says so)."""
     published = catalogue.get("published") or []
     read_back = uploaded_ids is not None
     uploads = list(uploaded_ids or [])
@@ -117,6 +217,8 @@ def compare_catalogue(catalogue, uploaded_ids):
     without_id = []
     seen_ids = {}
     duplicates = []
+    title_mismatches = []
+    titles_checked = uploaded_titles is not None
     for entry in published:
         vid = entry.get("video_id")
         if not vid:
@@ -135,15 +237,28 @@ def compare_catalogue(catalogue, uploaded_ids):
             missing.append({"n": entry.get("n"),
                             "topic": entry.get("topic"),
                             "video_id": vid})
+        elif titles_checked:
+            title = uploaded_titles.get(vid)
+            if not isinstance(title, str) \
+                    or not _topic_matches_title(entry,
+                                                title):
+                title_mismatches.append(
+                    {"n": entry.get("n"),
+                     "topic": entry.get("topic"),
+                     "video_id": vid,
+                     "channel_title": title})
     unclaimed = [u for u in uploads if u not in claimed]
     ok = read_back and not missing and not unclaimed \
-        and not without_id and not duplicates
+        and not without_id and not duplicates \
+        and not title_mismatches
     return {"ok": ok,
             "read_back": read_back,
             "missing_from_channel": missing,
             "unclaimed_uploads": unclaimed,
             "entries_without_id": without_id,
-            "duplicate_video_ids": duplicates}
+            "duplicate_video_ids": duplicates,
+            "title_mismatches": title_mismatches,
+            "titles_checked": titles_checked}
 
 
 def start_production(catalogue, topic):

@@ -234,6 +234,85 @@ for lic in E14_LICENCES:
     expect(f"E14 real licence PASSes: {lic[:44]!r}",
            not v.items, "; ".join(v.items))
 
+# --- verification round (2026-12-05), item 1: the
+# version token is pinned to the versions that exist.
+# The round-3 grammar's any-number token admitted
+# invented versions as their families.
+for attack in ("CC BY 9.9", "CC0 9.9", "CC BY-SA 9.9",
+               "CC BY 999999"):
+    v = V()
+    vs.check_license_allowlist(v, pool_with(attack),
+                               {"episode": "e14-panic-1893"})
+    expect(f"item 1: invented version {attack!r} FAILs",
+           len(v.items) == 1, "; ".join(v.items))
+
+for good_lic in ("CC BY 1.0", "CC BY 2.5", "CC BY 3.0",
+                 "CC BY-SA 2.0", "CC BY-SA 2.5",
+                 "CC0 1.0"):
+    v = V()
+    vs.check_license_allowlist(v, pool_with(good_lic),
+                               {"episode": "e14-panic-1893"})
+    expect(f"item 1 control: real version {good_lic!r} "
+           f"PASSes", not v.items, "; ".join(v.items))
+
+# --- verification round 2 (2026-12-05), item 1
+# extended: the trailing parenthetical may carry only
+# provenance. A parenthetical carrying a rights or
+# uncertainty statement changes the licence's meaning
+# and refuses; E13's owner-decision newspaper string
+# passes EXACTLY as written, under its own enumerated
+# family; and the remaining real E14 strings (embedded
+# verbatim from the episode branch pool) pass.
+for attack in ("CC BY 4.0 (NonCommercial)",
+               "CC BY 4.0 (non-commercial use)",
+               "Public domain (probably)",
+               "CC0 (pending confirmation)",
+               "CC BY-SA 4.0 (NC)",
+               "Public domain (rights unverified)"):
+    v = V()
+    vs.check_license_allowlist(v, pool_with(attack),
+                               {"episode": "e14-panic-1893"})
+    expect(f"item 1x: parenthetical attack {attack!r} "
+           f"FAILs", len(v.items) == 1,
+           "; ".join(v.items))
+
+E13_NEWSPAPER_LICENCE = (
+    "1933 US newspaper via Internet Archive microfilm "
+    "collection; renewal-era copyright not documented "
+    "— owner decision 2026-12-02: evidence use inside "
+    "the video only, never thumbnail/promotion")
+v = V()
+vs.check_license_allowlist(
+    v, pool_with(E13_NEWSPAPER_LICENCE),
+    {"episode": "e13-eo-6102"})
+expect("item 1x: E13's owner-decision newspaper "
+       "licence PASSes exactly as written",
+       not v.items, "; ".join(v.items))
+expect("item 1x: the E13 string resolves to its own "
+       "enumerated family, not a loosened grammar",
+       vs._license_family(E13_NEWSPAPER_LICENCE)
+       == "owner-decision evidence use (enumerated)")
+
+for lic in (
+        "Public domain (Detroit Photographic Co., "
+        "Library of Congress)",
+        "Public domain (DPLA, via Wikimedia Commons)",
+        "Public domain (Library of Congress, Geography "
+        "& Map Division)",
+        "Public domain (Library of Congress, Prints & "
+        "Photographs Division)",
+        "Public domain (National Numismatic Collection, "
+        "Smithsonian Institution)",
+        "Public domain (U.S. Government Printing "
+        "Office, 1895)",
+        "Public domain (Wikimedia Commons)"):
+    v = V()
+    vs.check_license_allowlist(v, pool_with(lic),
+                               {"episode": "e14-panic-1893"})
+    expect(f"item 1x control: real E14 licence PASSes: "
+           f"{lic[:44]!r}", not v.items,
+           "; ".join(v.items))
+
 # --- fix 4 + P5: episode identity fail-closed -------------
 def shots_of(prefix, n=3):
     return [{"shot_id": f"{prefix}_{i:02d}"}
