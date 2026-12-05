@@ -12,6 +12,7 @@ export const LIMITS = {
   "width_safety_factor": 1.05
  },
  "mech": {
+  "chart_label_plate_margin_px_at_1080": 40,
   "distinguish_min_px": 4,
   "draw_cap_s": 2.5,
   "early_tol_s": 0.25,

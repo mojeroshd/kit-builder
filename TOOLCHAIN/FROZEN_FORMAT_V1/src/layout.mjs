@@ -516,6 +516,7 @@ function chartWindow(shot, chart, label) {
 // never implemented); the zero-marker stub width, formerly
 // an unnamed literal, was promoted with the rest.
 export const MECH = {
+  CHART_LABEL_PLATE_MARGIN_PX: LIMITS.mech.chart_label_plate_margin_px_at_1080, // lib-2.16 — chart start/end labels reserve their own width plus this margin inside the plate (at-1080 value, × s at use); enforced by tools/chart_plate_margin.py
   EARLY_TOL_S: LIMITS.mech.early_tol_s, // v1 §2.3.3 — element may precede its anchor onset by at most this
   LABEL_LATE_TOL_S: LIMITS.mech.label_late_tol_s, // == deliverable-spec word_sync.late_tolerance_s (A2: label fully present by anchor onset + this)
   DRAW_CAP_S: LIMITS.mech.draw_cap_s, // A2 — no element draw may outrun this
@@ -2124,6 +2125,63 @@ function buildDualLineChart(shot, ctx, plot, L) {
     }
   }
   return { series: outSeries, labels, callouts };
+}
+
+// lib-2.16 (owner-found on E14_35): the scaffold insets the
+// plot by a FIXED 36·s per side, but DualLineChart2's first/
+// last-point callouts and axis labels are CENTRED on their
+// points — the label's own half-width was never reserved, so
+// a start label sat flush against the plate's left edge
+// (E14_35: first axis label crossed the edge by 5.77 px, the
+// first callouts sat 36 px from it, the film's ink ~30 px).
+// The reserve: the plot starts far enough inside the plate
+// that the widest start-side label (first-point callouts,
+// first axis label, endpoint marker reach), centred on the
+// first point, still clears the plate edge by
+// MECH.CHART_LABEL_PLATE_MARGIN_PX; same at the end side.
+// Scoped to DualLineChart2 — the original and every other
+// chart keep the scaffold's plot untouched (golden proof:
+// all 26 golden manifests byte-identical).
+function dualLineReservedPlot(shot, ctx, plot, plateBox, L) {
+  const { s } = ctx;
+  const series = shot.props?.chart?.series;
+  if (!Array.isArray(series) || series.length !== 2 || !plateBox) return plot;
+  const labelSize = L.label_font_px_at_1080 * s;
+  const valueSize = L.value_font_px_at_1080 * s;
+  const M = MECH.CHART_LABEL_PLATE_MARGIN_PX * s;
+  const padX = 14 * s; // buildDualLineChart2's point inset
+  const halfOf = (texts, fontKey, size) => Math.max(0,
+    ...texts.filter((t) => typeof t === 'string' && t)
+      .map((t) => measureText(t, fontKey, size) / 2));
+  const firstOf = (get) => series.map((ser) => get(ser.points?.[0]));
+  const lastOf = (get) => series.map(
+    (ser) => get(ser.points?.[ser.points.length - 1]));
+  const startHalf = Math.max(
+    halfOf(firstOf((p) => p?.valueText), 'garamond700', valueSize),
+    halfOf(firstOf((p) => p?.label), 'garamond400', labelSize),
+    11); // endpoint marker reach (chart.mjs MARKER_GEOMETRY, unscaled)
+  const endHalf = Math.max(
+    halfOf(lastOf((p) => p?.valueText), 'garamond700', valueSize),
+    halfOf(lastOf((p) => p?.label), 'garamond400', labelSize),
+    11);
+  // +0.5 px: the round2 quantization guard — plot, point and
+  // label boxes are each round2'd, and the accumulated dust
+  // (~0.015 px measured on E14_35's 'SEP 1893') must not eat
+  // the margin the checker enforces.
+  const needL = M + startHalf - padX + 0.5;
+  const needR = M + endHalf - padX + 0.5;
+  const extraL = Math.max(0, plateBox.x + needL - plot.x);
+  const extraR = Math.max(0,
+    (plot.x + plot.w) - (plateBox.x + plateBox.w - needR));
+  if (extraL === 0 && extraR === 0) return plot;
+  const out = {
+    x: round2(plot.x + extraL), y: plot.y,
+    w: round2(plot.w - extraL - extraR), h: plot.h,
+  };
+  if (out.w < 300 * s) {
+    throw new LimitError(`${shot.shot_id}: DualLineChart2 label reserve leaves the plot too narrow (${Math.round(out.w)} px) — thin the series labels`);
+  }
+  return out;
 }
 
 function buildDualLineChart2(shot, ctx, plot, L) {
@@ -5130,8 +5188,10 @@ export function layoutShot(shot, env) {
       break;
     }
     case 'DualLineChart2': {
-      const { plot, win } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
-      pushChart(shot, ctx, elements, 'DualLineChart2', plot, win, buildDualLineChart2(shot, ctx, plot, L));
+      const { plot, win, L: sL } = chartScaffold(shot, ctx, elements, credit, allFrames, { chartProp: 'chart' });
+      const plateEl = elements.find((e) => e.id === `${shot.shot_id}:chart-plate`);
+      const plot2 = dualLineReservedPlot(shot, ctx, plot, plateEl?.bbox, sL);
+      pushChart(shot, ctx, elements, 'DualLineChart2', plot2, win, buildDualLineChart2(shot, ctx, plot2, sL));
       break;
     }
     case 'AnimatedLineChart': {

@@ -124,6 +124,8 @@
   },
   "version": 1,
   "word_sync": {
+    "acoustic_min_silence_s": 0.08,
+    "acoustic_silence_threshold_db": -42,
     "early_tolerance_s": 0.05,
     "late_tolerance_s": 0.2
   }

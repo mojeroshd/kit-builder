@@ -308,7 +308,12 @@ _GROUPS = [
         "recovery_frac_min": ("num", 0.0, 1.0)}),
     _Group("word_sync", {
         "early_tolerance_s": ("num", 0.0, 5.0),
-        "late_tolerance_s": ("num", 0.0, 5.0)}),
+        "late_tolerance_s": ("num", 0.0, 5.0),
+        # lib-2.16: the acoustic-onset binding's measurement
+        # parameters (acoustic_onsets.py, consumed by
+        # still_preflight's word-sync/assembly layers).
+        "acoustic_silence_threshold_db": ("num", -120.0, 0.0),
+        "acoustic_min_silence_s": ("num", 0.01, 2.0)}),
     _Group("first_reveal", {
         "max_offset_s": ("num", 0.000001, 60.0)}),
     _Group("determinism", {

@@ -149,9 +149,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import acoustic_onsets as ao  # noqa: E402  (lib-2.16 acoustic binding)
 import asset_mix  # noqa: E402  (the asset-mix contract)
 import audio_denylist as ad  # noqa: E402  (root-fix batch 2, item 6)
 import build_stills_pack as bsp  # noqa: E402  (key-still rules)
+import chart_plate_margin as cpm  # noqa: E402  (lib-2.16 label reserve)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
@@ -1894,11 +1896,102 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    # --- lib-2.16: the acoustic-onset binding. The stamped
+    # word-sync checks compare the shotlist against the ASR
+    # stream itself; Whisper stamps post-pause words at the
+    # pause's start (E14: up to 0.95 s before the word is
+    # heard), so that audit certifies its own reference's
+    # error. Here the narration master is located by the
+    # sealed alignment's narration_sha256 among the packet's
+    # audio files and any --audio-file assets, its measured
+    # silences are computed once, and BOTH the audit and the
+    # assembly layer below judge against them. No matching
+    # WAV (or an unmeasurable one) makes the layer
+    # INCOMPLETE — the binding fails closed, never passes
+    # unmeasured.
+    silences = None
+    acoustic_master = None
+    # Applicability is derived from the data (the Class M1
+    # rule): a packet with no text-carrying statement shots
+    # has no reveals the binding could judge, and the layer
+    # proceeds unmeasured exactly as before. When such shots
+    # EXIST, the binding must engage — an unlocatable or
+    # unmeasurable master is INCOMPLETE, never a quiet pass.
+    _has_text_shots = any(
+        s.get("template") == "KineticStatement"
+        and (((s.get("props") or {}).get("statement") or {})
+             .get("words")
+             or ((s.get("props") or {}).get("statement") or {})
+             .get("groups"))
+        for s in shotlist_doc["shots"])
+    _narration_sha = None
+    if "alignment_doc" in locals() and \
+            isinstance(alignment_doc, dict):
+        _narration_sha = alignment_doc.get("narration_sha256")
+    if not _has_text_shots:
+        print("preflight: acoustic onsets not applicable "
+              "(no text-carrying statement shots)")
+    elif not _narration_sha:
+        print("PREFLIGHT INCOMPLETE at word-sync: the sealed "
+              "alignment carries no narration_sha256 — the "
+              "narration master cannot be located, so "
+              "acoustic onsets cannot be verified (lib-2.16)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    if _has_text_shots:
+        _ac_targets = [Path(a.shotlist).resolve().parent]
+        if a.audio_file:
+            _ac_targets += [Path(x) for x in a.audio_file]
+        _wav_candidates = []
+        for _t in _ac_targets:
+            if _t.is_dir():
+                _wav_candidates += sorted(_t.rglob("*.wav"))
+                _wav_candidates += sorted(_t.rglob("*.WAV"))
+            elif _t.is_file() and _t.suffix.lower() == ".wav":
+                _wav_candidates.append(_t)
+        for _cand in _wav_candidates:
+            try:
+                if sha256_bytes(_cand.read_bytes()) \
+                        == _narration_sha:
+                    acoustic_master = _cand
+                    break
+            except OSError:
+                continue
+        if acoustic_master is None:
+            print("PREFLIGHT INCOMPLETE at word-sync: no WAV "
+                  "among the packet's audio files or "
+                  "--audio-file assets matches the sealed "
+                  "narration_sha256 — acoustic onsets cannot "
+                  "be verified (lib-2.16)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return cr.EXIT_INCOMPLETE
+        try:
+            silences = ao.silence_intervals_from_wav(
+                acoustic_master,
+                threshold_db=float(
+                    _spec_ws["word_sync"]
+                    ["acoustic_silence_threshold_db"]),
+                min_silence_s=float(
+                    _spec_ws["word_sync"]
+                    ["acoustic_min_silence_s"]))
+        except (OSError, ValueError, KeyError) as e:
+            print(f"PREFLIGHT INCOMPLETE at word-sync: the "
+                  f"narration master {acoustic_master.name} "
+                  f"cannot be measured for silences: {e} "
+                  f"(lib-2.16)")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return cr.EXIT_INCOMPLETE
+        print(f"preflight: acoustic onsets bound (master "
+              f"{acoustic_master.name}, {len(silences)} "
+              f"measured silence(s))")
     violations, stats = wsa.audit(
         shotlist_doc, asr_words,
         _spec_ws["word_sync"]["early_tolerance_s"],
         _spec_ws["word_sync"]["late_tolerance_s"], variants,
-        cue_ends=cue_ends)
+        cue_ends=cue_ends, silences=silences)
     if violations:
         print(f"PREFLIGHT FAIL at word-sync: {len(violations)} "
               f"violation(s) ({stats['words_mode_shots']} "
@@ -1921,7 +2014,9 @@ def main() -> int:
               "must not start")
         return cr.EXIT_INCOMPLETE
     print(f"preflight: word-sync PASS ({stats['words_checked']} "
-          f"words in {stats['words_mode_shots']} words-mode shots)")
+          f"words in {stats['words_mode_shots']} words-mode shots, "
+          f"{stats['acoustic_checked']} reveal(s) verified "
+          f"against acoustic onsets)")
 
     # --- assembly layer (v2.9, item 20; harvest-7 audit-4):
     # A1's narration-bound assembly had NO production consumer
@@ -1935,7 +2030,8 @@ def main() -> int:
     try:
         assembled = na.assemble_shotlist(shotlist_doc, asr_words,
                                          variants,
-                                         cue_ends=cue_ends)
+                                         cue_ends=cue_ends,
+                                         silences=silences)
     except ValueError as e:
         print(f"PREFLIGHT FAIL at assembly: {e}")
         print("no preflight record written — the full render "
@@ -2032,6 +2128,45 @@ def main() -> int:
     print("preflight: window-gates PASS ("
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
+
+    # --- chart-plate-margin layer (lib-2.16): every chart
+    # label/callout box on an enforced kind (DualLineChart2 —
+    # the kind whose layout carries the label reserve) is
+    # measured against its own shot's chart plate; a label
+    # inside the reserve margin fails the preflight. The
+    # E14_35 defect (first axis label 5.77 px OUTSIDE the
+    # plate's left edge, the first callouts flush at 36 px)
+    # is this layer's red case, proven on E14's sealed
+    # manifest.
+    _cpm_margin = (limits.get("mech") or {}).get(
+        "chart_label_plate_margin_px_at_1080")
+    if _cpm_margin is None:
+        print("PREFLIGHT INCOMPLETE at chart-plate-margin: "
+              "limits.json carries no "
+              "mech.chart_label_plate_margin_px_at_1080 — "
+              "the reserve cannot be measured (lib-2.16)")
+        print("no preflight record written — the full render "
+              "must not start")
+        return cr.EXIT_INCOMPLETE
+    cpm_errors, cpm_checked, cpm_other = cpm.check_with_stats(
+        manifest_doc, _cpm_margin)
+    if cpm_errors:
+        print(f"PREFLIGHT FAIL at chart-plate-margin: "
+              f"{len(cpm_errors)} label(s) inside the "
+              f"{_cpm_margin}px reserve:")
+        for _e in cpm_errors[:20]:
+            print(f"  - {_e}")
+        print("no preflight record written — the full render "
+              "must not start")
+        return 1
+    chart_plate_margin_rec = {
+        "margin_px_at_1080": _cpm_margin,
+        "labels_checked": cpm_checked,
+        "labels_other_kinds": cpm_other,
+    }
+    print(f"preflight: chart-plate-margin PASS ({cpm_checked} "
+          f"enforced label(s) measured, margin "
+          f"{_cpm_margin}px at 1080)")
 
     # --- asset-mix measurement (W2): the shotlist + pool mix,
     # embedded in the record as a sibling section. A pure
@@ -2329,7 +2464,12 @@ def main() -> int:
                  # Root-fix batch 2, item 6 (H9 pattern): the
                  # audio-denylist module joins the receipt
                  # the same way — compared only when carried.
-                 "audio_denylist.py"):
+                 "audio_denylist.py",
+                 # lib-2.16 (H9 pattern): the acoustic-onset
+                 # and chart-plate-margin modules join the
+                 # receipt the same way.
+                 "acoustic_onsets.py",
+                 "chart_plate_margin.py"):
         p = HERE / name
         receipt_tools[name] = (sha256_bytes(p.read_bytes())
                                if p.is_file() else None)
@@ -2398,9 +2538,18 @@ def main() -> int:
                    "band_fit": "PASS", "face_overlap": "PASS",
                    "face_stage": "PASS",
                    "zoom_framing": "PASS", "endcard": "PASS",
+                   "chart_plate_margin": "PASS",
                    "audio_denylist": audio_deny["state"]},
         "zoom_framing": zoom_check,
         "endcard": endcard,
+        "chart_plate_margin": chart_plate_margin_rec,
+        "acoustic_onsets": (
+            {"master_file": acoustic_master.name,
+             "silences_measured": len(silences),
+             "reveals_checked": stats["acoustic_checked"]}
+            if acoustic_master is not None else
+            {"master_file": None, "silences_measured": 0,
+             "reveals_checked": 0}),
         "audio_denylist": audio_deny,
         "face_stage": face_stage,
         "probes": probes,

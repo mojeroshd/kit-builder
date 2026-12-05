@@ -15,7 +15,11 @@ Each narration token is paired with its spoken atom through
 word_sync_audit's pairing (the same machinery that audits);
 the emitted words[] entries carry the narration's own tokens
 in the narration's own order, with `at` taken from the paired
-atom's onset. When pairing fails, assembly RAISES — a build
+atom's onset — refined to the word's ACOUSTIC onset when the
+caller supplies the master WAV's measured silences
+(lib-2.16, acoustic_onsets.py: an ASR stamp can sit at the
+head of the pause before its word, up to ~1 s early).
+When pairing fails, assembly RAISES — a build
 that cannot bind its text to the audio stops, it does not
 fall back to ASR order. ASR stamp corrections travel through
 the A5 timing-correction record (word_sync_audit), never
@@ -25,9 +29,35 @@ from __future__ import annotations
 
 import word_sync_audit as wsa
 
+_ACOUSTIC = None
+
+
+def _acoustic():
+    """The acoustic-onset module (lib-2.16): loaded by file
+    location and cached, mirroring word_sync_audit's sibling
+    loaders — a copy of this module exec'd away from its
+    home resolves the ONE acoustic_onsets.py through the
+    import system instead, never a second copy."""
+    global _ACOUSTIC
+    if _ACOUSTIC is None:
+        from pathlib import Path
+        sibling = Path(__file__).resolve().parent \
+            / "acoustic_onsets.py"
+        if sibling.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "acoustic_onsets", sibling)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _ACOUSTIC = mod
+        else:
+            import acoustic_onsets
+            _ACOUSTIC = acoustic_onsets
+    return _ACOUSTIC
+
 
 def assemble_words(text, start, end, asr_words, variants=frozenset(),
-                   cue_end=None):
+                   cue_end=None, silences=None):
     """Build the words[] entries for one statement.
 
     text: the locked narration text for the shot (exactly what
@@ -70,14 +100,25 @@ def assemble_words(text, start, end, asr_words, variants=frozenset(),
         else:
             # A straddling first word's onset can precede the
             # shot by a few frames; a reveal cannot.
-            at = max(0.0, pair["onset"] - start)
+            # lib-2.16: with the master WAV's measured
+            # silences supplied, the onset is the word's
+            # ACOUSTIC onset — an ASR stamp at the head of
+            # the pause before the word would otherwise put
+            # the reveal up to ~1 s before the word is
+            # spoken (E14).
+            onset = pair["onset"]
+            if silences is not None:
+                onset = _acoustic().refine_onset(
+                    onset, pair.get("atom_end"), silences)
+            at = max(0.0, onset - start)
             prev_onset = at
         out.append({"text": tok, "at": round(at, 3)})
     return out
 
 
 def assemble_groups(text, groups, start, end, asr_words,
-                    variants=frozenset(), cue_end=None):
+                    variants=frozenset(), cue_end=None,
+                    silences=None):
     """Expected per-group reveal times for a groups-mode
     statement (v2.9, item 20): the same pairing the audit runs
     (word_sync_audit's groups path), returning [{text, at}]
@@ -125,14 +166,19 @@ def assemble_groups(text, groups, start, end, asr_words,
                     f"ride")
             at = prev_onset
         else:
-            at = round(max(0.0, first["onset"] - start), 3)
+            # lib-2.16: acoustic onset, as in assemble_words.
+            onset = first["onset"]
+            if silences is not None:
+                onset = _acoustic().refine_onset(
+                    onset, first.get("atom_end"), silences)
+            at = round(max(0.0, onset - start), 3)
             prev_onset = at
         out.append({"text": g["text"], "at": at})
     return out
 
 
 def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
-                      cue_ends=None):
+                      cue_ends=None, silences=None):
     """Assemble words[] for every words-mode KineticStatement in
     a shotlist dict, and expected group reveals for every
     groups-mode one (v2.9, item 20 — v2.7 skipped groups-mode,
@@ -152,9 +198,11 @@ def assemble_shotlist(shotlist, asr_words, variants=frozenset(),
         if st.get("groups") and not st.get("words"):
             out[shot["shot_id"]] = {"groups": assemble_groups(
                 st["text"], st["groups"], shot["start"],
-                shot["end"], asr_words, variants, cue_end=cue_end)}
+                shot["end"], asr_words, variants, cue_end=cue_end,
+                silences=silences)}
         elif not st.get("groups"):
             out[shot["shot_id"]] = assemble_words(
                 st["text"], shot["start"], shot["end"],
-                asr_words, variants, cue_end=cue_end)
+                asr_words, variants, cue_end=cue_end,
+                silences=silences)
     return out

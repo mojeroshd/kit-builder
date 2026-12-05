@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT — acoustic onsets from the narration master
+(lib-2.16).
+
+Owner-found on E14: in many places a kinetic word appeared
+well before the narration spoke it and waited on screen for
+the voice. Measured root: Whisper stamps a word that
+follows a pause at the PAUSE's start (its segment/atom
+start), not at the word's acoustic onset — E14_13's "Start"
+is stamped 70.50 s and actually spoken at 71.44 s; across
+E14's 929 words-mode words, 45 lead their acoustic onset by
+more than 0.10 s, 30 by more than 0.20 s, worst 0.95 s.
+Every consumer treated the stamp as the onset —
+narration_assembly emitted `at` from it and word_sync_audit
+certified the shotlist against the SAME stream — so no gate
+ever compared a reveal against the audio.
+
+This module is the independent reference. It measures the
+master WAV's own silence intervals (pure stdlib: wave +
+array, 10 ms frames, peak amplitude against a dB threshold)
+and refines a stamped onset that sits at the head of a
+measured pause to the pause's END — the first moment speech
+energy is actually present. Consumers: narration_assembly
+(emitted `at` values derive from refined onsets when
+silences are supplied) and word_sync_audit (a reveal earlier
+than the acoustic onset, beyond the early tolerance, is a
+violation). still_preflight locates the master by the
+sealed alignment's narration_sha256 and supplies the
+intervals to both; no matching WAV → the word-sync layer
+is INCOMPLETE (the binding fails closed).
+
+Calibration (E14's real master, 24 kHz mono): threshold
+-42 dB, minimum silence 0.08 s reproduces the owner's
+example exactly (silence 70.54–71.44 s before "Start") and
+the ffmpeg silencedetect (-42 dB) interval set.
+"""
+from __future__ import annotations
+
+import array
+import wave
+from pathlib import Path
+
+DEFAULT_THRESHOLD_DB = -42.0
+DEFAULT_MIN_SILENCE_S = 0.08
+FRAME_S = 0.01
+
+# A stamp may sit this far BEFORE the measured pause head
+# and still be the pause's stamp (the ASR's own frame
+# quantisation; E14's "Start" stamp sits 0.04 s before the
+# measured silence start). A pause that begins later than
+# this after the stamp is a pause INSIDE the word's span,
+# not the word's missing onset — the stamp stands.
+GUARD_S = 0.10
+# The pause must end by the stamped span's end (+ this
+# slack): a pause running far past the span means the span
+# itself is not the word's energy, and refining to its end
+# would move the onset past the word.
+TAIL_SLACK_S = 0.25
+
+
+def silence_intervals_from_wav(path, threshold_db=DEFAULT_THRESHOLD_DB,
+                               min_silence_s=DEFAULT_MIN_SILENCE_S):
+    """[(start_s, end_s), ...] of measured silence in a PCM
+    WAV, sorted, times rounded to 0.01 s. Raises ValueError
+    on anything but 8/16/32-bit PCM WAV."""
+    path = Path(path)
+    with wave.open(str(path), "rb") as w:
+        channels = w.getnchannels()
+        width = w.getsampwidth()
+        rate = w.getframerate()
+        nframes = w.getnframes()
+        if width == 1:
+            code, full, centre = "B", 128.0, 128
+        elif width == 2:
+            code, full, centre = "h", 32768.0, 0
+        elif width == 4:
+            code, full, centre = "i", 2147483648.0, 0
+        else:
+            raise ValueError(
+                f"{path.name}: unsupported WAV sample width "
+                f"{width} bytes (8/16/32-bit PCM only)")
+        thresh = full * (10.0 ** (threshold_db / 20.0))
+        frame_len = max(1, int(rate * FRAME_S))
+        intervals = []
+        run_start = None
+        t = 0.0
+        done = 0
+        while done < nframes:
+            take = min(frame_len * 500, nframes - done)
+            raw = w.readframes(take)
+            samples = array.array(code)
+            samples.frombytes(raw[:len(raw) - (len(raw) % width)])
+            if width == 2 and _needs_swap(samples):
+                samples.byteswap()
+            total = len(samples)
+            pos = 0
+            step = frame_len * channels
+            while pos < total:
+                chunk = samples[pos:pos + step]
+                if centre:
+                    peak = max(abs(v - centre) for v in chunk) \
+                        if chunk else 0
+                else:
+                    peak = max((abs(v) for v in chunk), default=0)
+                if peak < thresh:
+                    if run_start is None:
+                        run_start = t
+                else:
+                    if run_start is not None:
+                        if t - run_start >= min_silence_s:
+                            intervals.append(
+                                (round(run_start, 2), round(t, 2)))
+                        run_start = None
+                pos += step
+                t += frame_len / rate
+                done += frame_len
+            # `done` advanced per frame above; the while
+            # condition re-checks against nframes.
+        if run_start is not None and t - run_start >= min_silence_s:
+            intervals.append((round(run_start, 2), round(t, 2)))
+    return intervals
+
+
+def _needs_swap(samples):
+    import sys
+    return sys.byteorder != "little"
+
+
+def refine_onset(stamped_onset, stamped_end, silences):
+    """The acoustic onset of a word whose ASR stamp may sit
+    at the head of the pause before it. Returns the stamped
+    onset unchanged unless a measured silence begins at or
+    within GUARD_S after the stamp, runs past the stamp, and
+    ends by the stamped span's end (+ TAIL_SLACK_S) — then
+    the speech starts when that silence ends."""
+    if stamped_onset is None or not silences:
+        return stamped_onset
+    end = stamped_end if stamped_end is not None else stamped_onset
+    for a, b in silences:
+        if a > stamped_onset + GUARD_S:
+            break
+        if (b > stamped_onset + GUARD_S and a < end
+                and b <= end + TAIL_SLACK_S):
+            return max(stamped_onset, round(b, 3))
+    return stamped_onset

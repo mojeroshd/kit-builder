@@ -94,6 +94,31 @@ DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
 _NORMALIZER = None
 
+_ACOUSTIC = None
+
+
+def _acoustic():
+    """The acoustic-onset module (lib-2.16): loaded by file
+    location and cached, exactly as _normalizer below —
+    a copy of this module exec'd away from its home (the
+    pinning suite's mutation harness) resolves the ONE
+    acoustic_onsets.py through the import system instead,
+    never a second copy."""
+    global _ACOUSTIC
+    if _ACOUSTIC is None:
+        sibling = HERE / "acoustic_onsets.py"
+        if sibling.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "acoustic_onsets", sibling)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _ACOUSTIC = mod
+        else:
+            import acoustic_onsets
+            _ACOUSTIC = acoustic_onsets
+    return _ACOUSTIC
+
 
 def _normalizer():
     """The shared number normalizer (v2.11, Class N): loaded
@@ -1327,15 +1352,38 @@ def _shot_cue_end(shot, cue_ends):
 
 
 def audit(shotlist, asr_words, early_tol, late_tol,
-          variants=frozenset(), cue_ends=None, alignment=None):
+          variants=frozenset(), cue_ends=None, alignment=None,
+          silences=None):
     violations = []
     stats = {"words_mode_shots": 0, "words_checked": 0, "variant_pairs": 0,
              "groups_mode_shots": 0, "groups_checked": 0,
+             # lib-2.16: pairs whose reveal was also judged
+             # against the master audio's measured pauses
+             # (only counted when silences are supplied).
+             "acoustic_checked": 0,
              # v2.11 (Class M1, F-36): pairing outcomes that
              # could not be derived (terminal split-form
              # carries) — consumers must treat a non-empty
              # list as INCOMPLETE, never as a pass.
              "incomplete": []}
+
+    def _spoken_onset(pair):
+        # lib-2.16 (owner-found on E14): when the caller
+        # supplies the master WAV's measured silences, the
+        # spoken onset a reveal is judged against is the
+        # word's ACOUSTIC onset, not its ASR stamp — Whisper
+        # stamps post-pause words at the pause's start (up
+        # to ~0.95 s early on E14), and an audit judged
+        # against the stamps alone certifies the reference's
+        # own error. narration_assembly refines identically,
+        # so a correctly assembled schedule and this audit
+        # agree by construction.
+        if silences is None or pair.get("onset") is None:
+            return pair.get("onset")
+        stats["acoustic_checked"] += 1
+        return _acoustic().refine_onset(
+            pair["onset"], pair.get("atom_end"), silences)
+
     for p in check_asr_stamps(asr_words):
         violations.append(f"ASR stamps: {p}")
     shots = sorted(shotlist["shots"], key=lambda s: s["start"])
@@ -1426,12 +1474,19 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                         or first["onset"] is None:
                     continue
                 stats["groups_checked"] += 1
-                rel = max(0.0, first["onset"] - shot["start"])
+                _on = _spoken_onset(first)
+                rel = max(0.0, _on - shot["start"])
+                _ac = (f" (acoustic onset; the ASR stamp "
+                       f"{first['onset'] - shot['start']:.2f}s "
+                       f"sits in the measured pause before it "
+                       f"— lib-2.16)"
+                       if silences is not None
+                       and _on != first["onset"] else "")
                 at = g["at"]
                 if at < rel - early_tol - 1e-9:
                     violations.append(
                         f"{sid}: group {g['text']!r} reveals at {at:.2f}s, "
-                        f"{rel - at:.2f}s BEFORE its spoken onset {rel:.2f}s")
+                        f"{rel - at:.2f}s BEFORE its spoken onset {rel:.2f}s{_ac}")
                 elif at > rel + late_tol + 1e-9:
                     violations.append(
                         f"{sid}: group {g['text']!r} reveals at {at:.2f}s, "
@@ -1477,7 +1532,14 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 # before this shot exists; its effective onset
                 # here is the shot's own start — it cannot reveal
                 # before the shot does.
-                rel = max(0.0, pair["onset"] - shot["start"])
+                _on = _spoken_onset(pair)
+                rel = max(0.0, _on - shot["start"])
+                _ac = (f" (acoustic onset; the ASR stamp "
+                       f"{pair['onset'] - shot['start']:.2f}s "
+                       f"sits in the measured pause before it "
+                       f"— lib-2.16)"
+                       if silences is not None
+                       and _on != pair["onset"] else "")
                 if pair["continuation"] or pair.get("split"):
                     # v2.7 (harvest-5 F12): a continuation's reveal
                     # deadline keys to when its own sub-form STARTS
@@ -1488,7 +1550,7 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                     # passed. It may reveal as early as its atom's
                     # onset (the number shown as a unit).
                     slice_rel = rel + pair["frac"] * (
-                        pair["atom_end"] - pair["onset"])
+                        pair["atom_end"] - _on)
                     if not (rel - early_tol - 1e-9 <= at
                             <= slice_rel + late_tol + 1e-9):
                         violations.append(
@@ -1500,7 +1562,7 @@ def audit(shotlist, asr_words, early_tol, late_tol,
                 elif at < rel - early_tol - 1e-9:
                     violations.append(
                         f"{sid}: word {i} {pair['token']!r} reveals at {at:.2f}s, "
-                        f"{rel - at:.2f}s BEFORE its spoken onset {rel:.2f}s")
+                        f"{rel - at:.2f}s BEFORE its spoken onset {rel:.2f}s{_ac}")
                 elif at > rel + late_tol + 1e-9:
                     violations.append(
                         f"{sid}: word {i} {pair['token']!r} reveals at {at:.2f}s, "

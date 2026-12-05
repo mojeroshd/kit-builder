@@ -1,0 +1,91 @@
+{
+ "shots": [
+  {
+   "shot_id": "E14_35",
+   "start": 221.905,
+   "end": 250.117,
+   "duration_s": 28.212,
+   "narration": {
+    "cue_ids": [
+     "E14_043",
+     "E14_044",
+     "E14_045",
+     "E14_046"
+    ]
+   },
+   "template": "DualLineChart2",
+   "props": {
+    "chart": {
+     "series": [
+      {
+       "name": "RESERVE",
+       "points": [
+        {
+         "label": "MAR 1893",
+         "value": 100.98,
+         "valueText": "~$101M"
+        },
+        {
+         "label": "APR 1893",
+         "value": 97.01,
+         "valueText": "$97.0M"
+        },
+        {
+         "label": "AUG 1893",
+         "value": 96.0
+        },
+        {
+         "label": "SEP 1893",
+         "value": 93.0,
+         "valueText": "~$93M"
+        }
+       ]
+      },
+      {
+       "name": "THE CUSTOM",
+       "points": [
+        {
+         "label": "MAR 1893",
+         "value": 100.0,
+         "valueText": "$100M"
+        },
+        {
+         "label": "APR 1893",
+         "value": 100.0
+        },
+        {
+         "label": "AUG 1893",
+         "value": 100.0
+        },
+        {
+         "label": "SEP 1893",
+         "value": 100.0,
+         "valueText": "$100M"
+        }
+       ]
+      }
+     ],
+     "reveal": [
+      0.4,
+      21.159
+     ],
+     "out": 28.212
+    },
+    "source": "FORD \u00b7 CLEVELAND'S MESSAGE \u00b7 CARLISLE'S LETTER",
+    "title": {
+     "text": "THE RESERVE, MONTH BY MONTH",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 28.212
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-ar1894-reserve",
+   "asset": {
+    "file": "doc-ar1894-reserve.jpg"
+   }
+  }
+ ]
+}
