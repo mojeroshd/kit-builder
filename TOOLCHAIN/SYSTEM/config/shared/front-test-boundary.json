@@ -23141,6 +23141,30 @@
           "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
           "profile": "extended_active",
           "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_episode_build_path.EpisodeBuildPath.test_end_to_end_fixture_packet",
+          "path": "tests/test_episode_build_path.py",
+          "status": "active",
+          "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_episode_build_path.EpisodeBuildPath.test_missing_build_spec_refused",
+          "path": "tests/test_episode_build_path.py",
+          "status": "active",
+          "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_episode_build_path.EpisodeBuildPath.test_pool_data_lives_in_the_spec_not_the_code",
+          "path": "tests/test_episode_build_path.py",
+          "status": "active",
+          "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
