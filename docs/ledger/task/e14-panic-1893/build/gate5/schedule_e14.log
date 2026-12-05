@@ -1,0 +1,73 @@
+channel verified: UC60bHFNe0g4hlUEC1dyTdog
+--- before ---
+{
+  "title": "The Panic of 1893: The Gold Ran Out",
+  "description_sha256": "0bc96703c9afee8d2fc27e8544b615e8c8ea323037c3c5b82c91b9fc420c363d",
+  "description_bytes": 3442,
+  "tags": [
+    "1893",
+    "american history documentary",
+    "bank suspensions",
+    "economic history",
+    "federal reserve history",
+    "gold reserve",
+    "gold standard",
+    "grover cleveland",
+    "j.p. morgan",
+    "money history",
+    "panic of 1893",
+    "sherman silver purchase act",
+    "silver purchases",
+    "treasury gold"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+--- slot rule ---
+existing scheduled publishAts: ['2026-12-05T21:00:00Z']
+slot OK: 2026-12-08T21:00:00Z
+--- schedule ---
+sent: {"id": "Mps-0B6Wbnc", "status": {"privacyStatus": "private", "publishAt": "2026-12-08T21:00:00Z", "selfDeclaredMadeForKids": false}}
+--- after (read-back) ---
+{
+  "title": "The Panic of 1893: The Gold Ran Out",
+  "description_sha256": "0bc96703c9afee8d2fc27e8544b615e8c8ea323037c3c5b82c91b9fc420c363d",
+  "description_bytes": 3442,
+  "tags": [
+    "1893",
+    "american history documentary",
+    "bank suspensions",
+    "economic history",
+    "federal reserve history",
+    "gold reserve",
+    "gold standard",
+    "grover cleveland",
+    "j.p. morgan",
+    "money history",
+    "panic of 1893",
+    "sherman silver purchase act",
+    "silver purchases",
+    "treasury gold"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-08T21:00:00Z",
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+SCHEDULE VERIFIED: publishAt 2026-12-08T21:00:00Z | privacyStatus private | title/description/tags/category/madeForKids/thumbnails unchanged
