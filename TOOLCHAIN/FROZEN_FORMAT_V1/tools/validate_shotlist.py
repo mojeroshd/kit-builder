@@ -3495,6 +3495,329 @@ def check_window(v: Violations, shot_id: str, label: str, prop, duration: float,
         v.add(f"{shot_id}: {label} hold {out - re_:.2f}s < required {need:.2f}s (D6)")
 
 
+def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
+    """NumberCard / NumberCard2: the value character cap, the
+    anchored-count span and the final-value / label holds.
+    Extracted verbatim from the per-shot loop in _main_inner
+    (programme item (f)): the full validator and
+    tools/design_precheck.py share this ONE implementation,
+    so a design-time verdict is the validator's own."""
+    val = props.get("value") or {}
+    if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
+        v.add(f"{sid}: value over {L['value_max_chars']} chars")
+    # G1/G4 (v2.6): the builder requires the value's
+    # text (textWindow 'value'), and a counting value's
+    # text must carry a number to count to — a
+    # numberless "no number" passed here and died in
+    # the builder.
+    if not isinstance(val.get("text"), str) \
+            or not val.get("text", "").strip():
+        v.add(f"{sid}: value missing text")
+    elif (val.get("anchors") or val.get("count")) \
+            and parse_declared_text(val["text"]) is None:
+        v.add(f"{sid}: counting value text "
+              f"{val['text']!r} carries no number to "
+              f"count to")
+    gates = limits.get("gates") or {}
+    if val.get("steps"):
+        v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
+              f"broken counter; use value.anchors (continuous count)")
+    anchors = val.get("anchors")
+    if anchors:
+        if len(anchors) < 2:
+            v.add(f"{sid}: value.anchors needs at least 2 anchors")
+        ats = [a.get("at") for a in anchors]
+        vals = [a.get("value") for a in anchors]
+        if any(a is None or not (0 <= a <= dur) for a in ats):
+            v.add(f"{sid}: anchor time outside the shot: {ats}")
+        if any(not isinstance(x, (int, float)) for x in vals):
+            v.add(f"{sid}: anchor values must be numbers: {vals}")
+        if ats == sorted(ats) and len(ats) >= 2 and \
+                ats[-1] - ats[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+            v.add(f"{sid}: anchored count span {ats[-1] - ats[0]:.2f}s < "
+                  f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+        out = val.get("out")
+        if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+            v.add(f"{sid}: anchored value out must follow the last anchor")
+        elif ats:
+            need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
+            if out - ats[0] < need - 1e-6:
+                v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+        # Final-value hold (iteration -05): after the last
+        # anchor the value rests fully visible for its D6
+        # reading time (value + label) before fade/shot end.
+        if ats:
+            lab_t = (props.get("label") or {}).get("text", "")
+            need_hold = max(lim_g["min_hold_s"],
+                            words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                            (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+            if dur - ats[-1] < need_hold - 1e-6:
+                v.add(f"{sid}: final value holds {dur - ats[-1]:.2f}s to shot end < "
+                      f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+            if out is not None and out - ats[-1] < need_hold - 1e-6:
+                v.add(f"{sid}: final value holds {out - ats[-1]:.2f}s to its fade < "
+                      f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+    else:
+        check_window(v, sid, "value", val, dur, lim_g)
+        if val.get("count"):
+            rev = val.get("reveal") or []
+            if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
+                v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
+                      f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+            if len(rev) == 2:
+                lab_t = (props.get("label") or {}).get("text", "")
+                need_hold = max(lim_g["min_hold_s"],
+                                words(val.get("text", "")) / lim_g["hold_words_per_second"],
+                                (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
+                if dur - rev[1] < need_hold - 1e-6:
+                    v.add(f"{sid}: final counted value holds {dur - rev[1]:.2f}s to shot end < "
+                          f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                outv = val.get("out")
+                if outv is not None and outv - rev[1] < need_hold - 1e-6:
+                    v.add(f"{sid}: final counted value holds {outv - rev[1]:.2f}s to its fade < "
+                          f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+    lab = props.get("label")
+    if lab:
+        if isinstance(lab.get("text"), str) and len(lab["text"]) > L["label_max_chars"]:
+            v.add(f"{sid}: value label over {L['label_max_chars']} chars")
+        check_window(v, sid, "value-label", lab, dur, lim_g)
+
+
+def check_statement_design(v, sid, props, dur, L, lim_g, limits):
+    """KineticStatement: the statement word/char caps, the
+    word/group timing integrity and the tail rests (the
+    word-by-word and groups tail rules). Extracted verbatim
+    from the per-shot loop in _main_inner (programme item
+    (f)) — shared by the validator and the design pre-check."""
+    st = props.get("statement") or {}
+    if not isinstance(st.get("text"), str):
+        # G6: a non-string statement text would crash
+        # the word/length checks below; name it and
+        # check the rest against an empty text.
+        v.add(f"{sid}: statement missing text")
+        st = {**st, "text": ""}
+    if st.get("zone", "center") not in ("center", "left", "right", "lower"):
+        v.add(f"{sid}: statement.zone must be center, left, right or lower")
+    if words(st.get("text", "")) > L["statement_max_words"]:
+        v.add(f"{sid}: statement over {L['statement_max_words']} words")
+    if len(st.get("text", "")) > L["statement_max_chars"]:
+        v.add(f"{sid}: statement over {L['statement_max_chars']} chars")
+    wlist = st.get("words")
+    if wlist:
+        joined = " ".join(w["text"] for w in wlist)
+        if joined != st["text"]:
+            v.add(f"{sid}: kinetic words do not concatenate to the statement text")
+        # Token integrity (iteration -03): the renderer maps
+        # data words to rendered tokens by index; a multi-token
+        # entry silently shifts every later word and leaves the
+        # last token timed at 0 (B6_C3 'not.' in -02).
+        tokens = st["text"].split()
+        if len(wlist) != len(tokens):
+            v.add(f"{sid}: kinetic words has {len(wlist)} entries for {len(tokens)} rendered "
+                  f"tokens — one entry per token, no multi-token entries")
+        else:
+            for i, (w, t) in enumerate(zip(wlist, tokens)):
+                if w["text"] != t:
+                    v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}")
+                    break
+        ats = [w["at"] for w in wlist]
+        if ats != sorted(ats):
+            v.add(f"{sid}: kinetic word times not non-decreasing")
+        if any(not (0 <= a <= dur) for a in ats):
+            v.add(f"{sid}: kinetic word time outside the shot")
+        out = st.get("out")
+        if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+            v.add(f"{sid}: word-by-word statement out must follow the last word")
+        elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
+                "static_first_min_complete_s", 0.3) - 1e-6:
+            v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
+    elif st.get("groups"):
+        # Groups mode (root-fix build, 2026-11-23): the
+        # window is derived from the first group's onset in
+        # the layout engine — the mirror of that contract:
+        # exact concatenation, group boundaries on token
+        # boundaries, times non-decreasing, and the same
+        # tail rule words mode carries (the completed
+        # statement rests >= the static-first minimum). The
+        # generic D6 hold does NOT apply — the reading
+        # happens with the voice, as in words mode (the D6
+        # alignment). A declared reveal window may not start
+        # the plate before the first group's onset beyond
+        # the design lead — that data shape was the E1
+        # empty-plate defect (nine shots).
+        groups = st["groups"]
+        joined = " ".join(g["text"] for g in groups)
+        if joined != st["text"]:
+            v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
+        tokens = st["text"].split()
+        ti = 0
+        partition_ok = True
+        for g in groups:
+            gt = g["text"].split()
+            if not gt or ti + len(gt) > len(tokens) or tokens[ti:ti + len(gt)] != gt:
+                partition_ok = False
+                break
+            ti += len(gt)
+        if not partition_ok or ti != len(tokens):
+            v.add(f"{sid}: kinetic groups do not partition the statement's "
+                  f"tokens — group boundaries must fall on token boundaries")
+        ats = [g["at"] for g in groups]
+        if ats != sorted(ats):
+            v.add(f"{sid}: kinetic group times not increasing")
+        if any(not (0 <= a <= dur) for a in ats):
+            v.add(f"{sid}: kinetic group time outside the shot")
+        out = st.get("out")
+        if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
+            v.add(f"{sid}: groups statement out must follow the last group")
+        elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
+                "static_first_min_complete_s", 0.3) - 1e-6:
+            v.add(f"{sid}: completed statement rests < static-first minimum (groups tail rule)")
+        # NOTE: a declared statement.reveal is NOT checked
+        # against the onsets here — in groups mode the field
+        # is inert (the layout engine derives the window
+        # from the first group's onset, so the data cannot
+        # reintroduce the empty plate), and two shipped E1
+        # shots carry sub-second reveal leads that were
+        # adjudicated as designed overlaps. The onset
+        # discipline is enforced where the visible start is
+        # real: check_render section A's plate-lead gate
+        # over the manifest (gates.plate_max_lead_s).
+    else:
+        check_window(v, sid, "statement", st, dur, lim_g)
+
+
+def check_endcard_design(v, sid, props, dur, L, lim_g):
+    """EndCard: the title/subline character caps and the card
+    + subline window holds. Extracted verbatim from the
+    per-shot loop in _main_inner (programme item (f)) —
+    shared by the validator and the design pre-check. (The
+    last-shot position rule stays in the loop: it is a
+    whole-shotlist property, not a per-shot design fact.)"""
+    card = props.get("card") or {}
+    if isinstance(card.get("title"), str) \
+            and len(card["title"]) > L["title_max_chars"]:
+        v.add(f"{sid}: endcard title over {L['title_max_chars']} chars")
+    if isinstance(card.get("subline"), str) \
+            and len(card["subline"]) > L["subline_max_chars"]:
+        v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
+    check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
+    # G2 (v2.6): the subline is a real text element on
+    # the card's window (layout: endcard-subline, same
+    # reveal/out) and window_gates audits its hold —
+    # the validator used to bind only the title, so a
+    # subline needing 4.40 s on a 2.80 s hold PASSED
+    # here and failed at preflight. An absent or empty
+    # subline is legal (the builder skips it); a
+    # whitespace-only or non-string one is not.
+    sub = card.get("subline")
+    if sub is not None:
+        if not isinstance(sub, str) \
+                or (sub != "" and not sub.strip()):
+            v.add(f"{sid}: endcard-subline missing text")
+        elif sub.strip():
+            check_window(v, sid, "endcard-subline",
+                         {"text": sub,
+                          "reveal": card.get("reveal"),
+                          "out": card.get("out")}, dur, lim_g)
+
+
+def check_complexity(v, s, sid, tpl, props, asset_id, limits):
+    """Complexity budgets + the static-first contract (every
+    text fully revealed together for one instant). Extracted
+    verbatim from the per-shot loop in _main_inner (programme
+    item (f)) — shared by the validator and the design
+    pre-check."""
+    cx = limits.get("complexity") or {}
+    if cx:
+        has_credit = 1 if (s.get("credit") or (tpl in CHART_TEMPLATES and (s.get("props") or {}).get("source"))) else 0
+        texts = 0
+        plates = 0
+        extras = 0
+        windows = []
+
+        def _w(prop, reveal_end=None):
+            if prop and prop.get("reveal") and prop.get("out") is not None:
+                windows.append((reveal_end if reveal_end is not None else prop["reveal"][1], prop["out"]))
+
+        if tpl == "PhotoFull":
+            if props.get("caption"):
+                texts += 1; plates += 1; _w(props["caption"])
+        elif tpl == "PhotoCard":
+            card = props.get("card") or {}
+            texts += 1 + (1 if card.get("subline") else 0); plates += 1
+            _w({"reveal": card.get("reveal"), "out": card.get("out")})
+        elif tpl == "DocPage":
+            if props.get("caption"):
+                texts += 1; plates += 1; _w(props["caption"])
+            if props.get("band"):
+                extras += 1
+        elif tpl == "MapShot":
+            if props.get("label"):
+                texts += 1; plates += 1; _w(props["label"])
+            if props.get("path"):
+                extras += 1
+        elif tpl in NUMBERCARD_TEMPLATES:
+            texts += 1; plates += 1
+            val = props.get("value") or {}
+            if val.get("steps"):
+                if val.get("out") is not None:
+                    windows.append((val["steps"][0]["at"] + 0.3, val["out"]))
+            else:
+                _w(props.get("value"))
+            if props.get("label"):
+                texts += 1; _w(props["label"])
+        elif tpl == "QuoteCard":
+            texts += 1 + (1 if props.get("attribution") else 0)
+            if asset_id:
+                plates += 1
+            _w(props.get("quote"))
+        elif tpl == "KineticStatement":
+            st = props.get("statement") or {}
+            texts += 1
+            if asset_id:
+                plates += 1
+            if st.get("words"):
+                if st.get("out") is not None:
+                    windows.append((st["words"][-1]["at"] + 0.25, st["out"]))
+            elif st.get("groups"):
+                _w(st, reveal_end=max(g["at"] for g in st["groups"]) + 0.3)
+            else:
+                _w(st)
+        elif tpl == "EndCard":
+            card = props.get("card") or {}
+            texts += 2 + (1 if card.get("subline") else 0)
+            _w({"reveal": card.get("reveal"), "out": card.get("out")})
+        elif tpl in CHART_TEMPLATES:
+            # photo + chart plate + chart element; the chart's own
+            # labels are data ink on the chart element (the
+            # KineticStatement words precedent) — only the title
+            # and caption count as text elements.
+            plates += 1
+            extras += 1
+            if props.get("title"):
+                texts += 1; _w(props["title"])
+            if props.get("caption"):
+                texts += 1; _w(props["caption"])
+            cp = props.get("flow") if tpl in ("MoneyFlow", "MoneyFlow2") else props.get("chart")
+            if cp and cp.get("reveal") and cp.get("out") is not None:
+                windows.append((cp["reveal"][1], cp["out"]))
+        total = 1 + plates + texts + extras + has_credit
+        text_total = texts + has_credit
+        focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content
+        if total > cx["max_elements_per_shot"]:
+            v.add(f"{sid}: complexity — {total} elements over budget {cx['max_elements_per_shot']} (split, don't cram)")
+        if text_total > cx["max_text_elements_per_shot"]:
+            v.add(f"{sid}: complexity — {text_total} text elements over budget {cx['max_text_elements_per_shot']}")
+        if focal > cx["max_focal_text_per_shot"]:
+            v.add(f"{sid}: complexity — {focal} focal text elements over budget {cx['max_focal_text_per_shot']}")
+        if windows:
+            complete_at = max(w[0] for w in windows)
+            gone_at = min(w[1] for w in windows)
+            if complete_at > gone_at - cx["static_first_min_complete_s"]:
+                v.add(f"{sid}: static-first — no instant where all text is fully revealed together "
+                      f"(complete at {complete_at:.2f}s, first exit {gone_at:.2f}s)")
+
+
 def _print_incomplete(v: Violations):
     """The INCOMPLETE outcome (v2.10, harvest-8 M1): checks
     that could not run are named under their own heading and
@@ -4282,85 +4605,7 @@ def _main_inner(v: Violations) -> int:
                     v.add(f"{sid}: map label over {L['label_max_chars']} chars")
                 check_window(v, sid, "label", label, dur, lim_g)
         elif tpl in NUMBERCARD_TEMPLATES:
-            val = props.get("value") or {}
-            if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
-                v.add(f"{sid}: value over {L['value_max_chars']} chars")
-            # G1/G4 (v2.6): the builder requires the value's
-            # text (textWindow 'value'), and a counting value's
-            # text must carry a number to count to — a
-            # numberless "no number" passed here and died in
-            # the builder.
-            if not isinstance(val.get("text"), str) \
-                    or not val.get("text", "").strip():
-                v.add(f"{sid}: value missing text")
-            elif (val.get("anchors") or val.get("count")) \
-                    and parse_declared_text(val["text"]) is None:
-                v.add(f"{sid}: counting value text "
-                      f"{val['text']!r} carries no number to "
-                      f"count to")
-            gates = limits.get("gates") or {}
-            if val.get("steps"):
-                v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
-                      f"broken counter; use value.anchors (continuous count)")
-            anchors = val.get("anchors")
-            if anchors:
-                if len(anchors) < 2:
-                    v.add(f"{sid}: value.anchors needs at least 2 anchors")
-                ats = [a.get("at") for a in anchors]
-                vals = [a.get("value") for a in anchors]
-                if any(a is None or not (0 <= a <= dur) for a in ats):
-                    v.add(f"{sid}: anchor time outside the shot: {ats}")
-                if any(not isinstance(x, (int, float)) for x in vals):
-                    v.add(f"{sid}: anchor values must be numbers: {vals}")
-                if ats == sorted(ats) and len(ats) >= 2 and \
-                        ats[-1] - ats[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
-                    v.add(f"{sid}: anchored count span {ats[-1] - ats[0]:.2f}s < "
-                          f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
-                out = val.get("out")
-                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-                    v.add(f"{sid}: anchored value out must follow the last anchor")
-                elif ats:
-                    need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
-                    if out - ats[0] < need - 1e-6:
-                        v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
-                # Final-value hold (iteration -05): after the last
-                # anchor the value rests fully visible for its D6
-                # reading time (value + label) before fade/shot end.
-                if ats:
-                    lab_t = (props.get("label") or {}).get("text", "")
-                    need_hold = max(lim_g["min_hold_s"],
-                                    words(val.get("text", "")) / lim_g["hold_words_per_second"],
-                                    (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
-                    if dur - ats[-1] < need_hold - 1e-6:
-                        v.add(f"{sid}: final value holds {dur - ats[-1]:.2f}s to shot end < "
-                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
-                    if out is not None and out - ats[-1] < need_hold - 1e-6:
-                        v.add(f"{sid}: final value holds {out - ats[-1]:.2f}s to its fade < "
-                              f"required {need_hold:.2f}s (final-value hold, iteration -05)")
-            else:
-                check_window(v, sid, "value", val, dur, lim_g)
-                if val.get("count"):
-                    rev = val.get("reveal") or []
-                    if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
-                        v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
-                              f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
-                    if len(rev) == 2:
-                        lab_t = (props.get("label") or {}).get("text", "")
-                        need_hold = max(lim_g["min_hold_s"],
-                                        words(val.get("text", "")) / lim_g["hold_words_per_second"],
-                                        (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
-                        if dur - rev[1] < need_hold - 1e-6:
-                            v.add(f"{sid}: final counted value holds {dur - rev[1]:.2f}s to shot end < "
-                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
-                        outv = val.get("out")
-                        if outv is not None and outv - rev[1] < need_hold - 1e-6:
-                            v.add(f"{sid}: final counted value holds {outv - rev[1]:.2f}s to its fade < "
-                                  f"required {need_hold:.2f}s (final-value hold, iteration -05)")
-            lab = props.get("label")
-            if lab:
-                if isinstance(lab.get("text"), str) and len(lab["text"]) > L["label_max_chars"]:
-                    v.add(f"{sid}: value label over {L['label_max_chars']} chars")
-                check_window(v, sid, "value-label", lab, dur, lim_g)
+            check_numbercard_design(v, sid, props, dur, L, lim_g, limits)
         elif tpl == "QuoteCard":
             q = props.get("quote") or {}
             if isinstance(q.get("text"), str) \
@@ -4393,131 +4638,12 @@ def _main_inner(v: Violations) -> int:
                         else {**q, "text": a["text"]}
                     check_window(v, sid, "attribution", eff, dur, lim_g)
         elif tpl == "KineticStatement":
-            st = props.get("statement") or {}
-            if not isinstance(st.get("text"), str):
-                # G6: a non-string statement text would crash
-                # the word/length checks below; name it and
-                # check the rest against an empty text.
-                v.add(f"{sid}: statement missing text")
-                st = {**st, "text": ""}
-            if st.get("zone", "center") not in ("center", "left", "right", "lower"):
-                v.add(f"{sid}: statement.zone must be center, left, right or lower")
-            if words(st.get("text", "")) > L["statement_max_words"]:
-                v.add(f"{sid}: statement over {L['statement_max_words']} words")
-            if len(st.get("text", "")) > L["statement_max_chars"]:
-                v.add(f"{sid}: statement over {L['statement_max_chars']} chars")
-            wlist = st.get("words")
-            if wlist:
-                joined = " ".join(w["text"] for w in wlist)
-                if joined != st["text"]:
-                    v.add(f"{sid}: kinetic words do not concatenate to the statement text")
-                # Token integrity (iteration -03): the renderer maps
-                # data words to rendered tokens by index; a multi-token
-                # entry silently shifts every later word and leaves the
-                # last token timed at 0 (B6_C3 'not.' in -02).
-                tokens = st["text"].split()
-                if len(wlist) != len(tokens):
-                    v.add(f"{sid}: kinetic words has {len(wlist)} entries for {len(tokens)} rendered "
-                          f"tokens — one entry per token, no multi-token entries")
-                else:
-                    for i, (w, t) in enumerate(zip(wlist, tokens)):
-                        if w["text"] != t:
-                            v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}")
-                            break
-                ats = [w["at"] for w in wlist]
-                if ats != sorted(ats):
-                    v.add(f"{sid}: kinetic word times not non-decreasing")
-                if any(not (0 <= a <= dur) for a in ats):
-                    v.add(f"{sid}: kinetic word time outside the shot")
-                out = st.get("out")
-                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-                    v.add(f"{sid}: word-by-word statement out must follow the last word")
-                elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
-                        "static_first_min_complete_s", 0.3) - 1e-6:
-                    v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
-            elif st.get("groups"):
-                # Groups mode (root-fix build, 2026-11-23): the
-                # window is derived from the first group's onset in
-                # the layout engine — the mirror of that contract:
-                # exact concatenation, group boundaries on token
-                # boundaries, times non-decreasing, and the same
-                # tail rule words mode carries (the completed
-                # statement rests >= the static-first minimum). The
-                # generic D6 hold does NOT apply — the reading
-                # happens with the voice, as in words mode (the D6
-                # alignment). A declared reveal window may not start
-                # the plate before the first group's onset beyond
-                # the design lead — that data shape was the E1
-                # empty-plate defect (nine shots).
-                groups = st["groups"]
-                joined = " ".join(g["text"] for g in groups)
-                if joined != st["text"]:
-                    v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
-                tokens = st["text"].split()
-                ti = 0
-                partition_ok = True
-                for g in groups:
-                    gt = g["text"].split()
-                    if not gt or ti + len(gt) > len(tokens) or tokens[ti:ti + len(gt)] != gt:
-                        partition_ok = False
-                        break
-                    ti += len(gt)
-                if not partition_ok or ti != len(tokens):
-                    v.add(f"{sid}: kinetic groups do not partition the statement's "
-                          f"tokens — group boundaries must fall on token boundaries")
-                ats = [g["at"] for g in groups]
-                if ats != sorted(ats):
-                    v.add(f"{sid}: kinetic group times not increasing")
-                if any(not (0 <= a <= dur) for a in ats):
-                    v.add(f"{sid}: kinetic group time outside the shot")
-                out = st.get("out")
-                if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-                    v.add(f"{sid}: groups statement out must follow the last group")
-                elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
-                        "static_first_min_complete_s", 0.3) - 1e-6:
-                    v.add(f"{sid}: completed statement rests < static-first minimum (groups tail rule)")
-                # NOTE: a declared statement.reveal is NOT checked
-                # against the onsets here — in groups mode the field
-                # is inert (the layout engine derives the window
-                # from the first group's onset, so the data cannot
-                # reintroduce the empty plate), and two shipped E1
-                # shots carry sub-second reveal leads that were
-                # adjudicated as designed overlaps. The onset
-                # discipline is enforced where the visible start is
-                # real: check_render section A's plate-lead gate
-                # over the manifest (gates.plate_max_lead_s).
-            else:
-                check_window(v, sid, "statement", st, dur, lim_g)
+            check_statement_design(v, sid, props, dur, L, lim_g, limits)
         elif tpl == "EndCard":
             endcards += 1
             if idx != len(shots) - 1:
                 v.add(f"{sid}: EndCard is not the last shot")
-            card = props.get("card") or {}
-            if isinstance(card.get("title"), str) \
-                    and len(card["title"]) > L["title_max_chars"]:
-                v.add(f"{sid}: endcard title over {L['title_max_chars']} chars")
-            if isinstance(card.get("subline"), str) \
-                    and len(card["subline"]) > L["subline_max_chars"]:
-                v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
-            check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
-            # G2 (v2.6): the subline is a real text element on
-            # the card's window (layout: endcard-subline, same
-            # reveal/out) and window_gates audits its hold —
-            # the validator used to bind only the title, so a
-            # subline needing 4.40 s on a 2.80 s hold PASSED
-            # here and failed at preflight. An absent or empty
-            # subline is legal (the builder skips it); a
-            # whitespace-only or non-string one is not.
-            sub = card.get("subline")
-            if sub is not None:
-                if not isinstance(sub, str) \
-                        or (sub != "" and not sub.strip()):
-                    v.add(f"{sid}: endcard-subline missing text")
-                elif sub.strip():
-                    check_window(v, sid, "endcard-subline",
-                                 {"text": sub,
-                                  "reveal": card.get("reveal"),
-                                  "out": card.get("out")}, dur, lim_g)
+            check_endcard_design(v, sid, props, dur, L, lim_g)
         elif tpl in CHART_TEMPLATES:
             # Format v1.4 chart family: mirror of the layout engine's
             # rules, including the totals invariants (a chart whose
@@ -4892,95 +5018,7 @@ def _main_inner(v: Violations) -> int:
                       f"(> {max_off}s first-reveal offset)")
 
         # ---- complexity budgets + static-first contract ----
-        cx = limits.get("complexity") or {}
-        if cx:
-            has_credit = 1 if (s.get("credit") or (tpl in CHART_TEMPLATES and (s.get("props") or {}).get("source"))) else 0
-            texts = 0
-            plates = 0
-            extras = 0
-            windows = []
-
-            def _w(prop, reveal_end=None):
-                if prop and prop.get("reveal") and prop.get("out") is not None:
-                    windows.append((reveal_end if reveal_end is not None else prop["reveal"][1], prop["out"]))
-
-            if tpl == "PhotoFull":
-                if props.get("caption"):
-                    texts += 1; plates += 1; _w(props["caption"])
-            elif tpl == "PhotoCard":
-                card = props.get("card") or {}
-                texts += 1 + (1 if card.get("subline") else 0); plates += 1
-                _w({"reveal": card.get("reveal"), "out": card.get("out")})
-            elif tpl == "DocPage":
-                if props.get("caption"):
-                    texts += 1; plates += 1; _w(props["caption"])
-                if props.get("band"):
-                    extras += 1
-            elif tpl == "MapShot":
-                if props.get("label"):
-                    texts += 1; plates += 1; _w(props["label"])
-                if props.get("path"):
-                    extras += 1
-            elif tpl in NUMBERCARD_TEMPLATES:
-                texts += 1; plates += 1
-                val = props.get("value") or {}
-                if val.get("steps"):
-                    if val.get("out") is not None:
-                        windows.append((val["steps"][0]["at"] + 0.3, val["out"]))
-                else:
-                    _w(props.get("value"))
-                if props.get("label"):
-                    texts += 1; _w(props["label"])
-            elif tpl == "QuoteCard":
-                texts += 1 + (1 if props.get("attribution") else 0)
-                if asset_id:
-                    plates += 1
-                _w(props.get("quote"))
-            elif tpl == "KineticStatement":
-                st = props.get("statement") or {}
-                texts += 1
-                if asset_id:
-                    plates += 1
-                if st.get("words"):
-                    if st.get("out") is not None:
-                        windows.append((st["words"][-1]["at"] + 0.25, st["out"]))
-                elif st.get("groups"):
-                    _w(st, reveal_end=max(g["at"] for g in st["groups"]) + 0.3)
-                else:
-                    _w(st)
-            elif tpl == "EndCard":
-                card = props.get("card") or {}
-                texts += 2 + (1 if card.get("subline") else 0)
-                _w({"reveal": card.get("reveal"), "out": card.get("out")})
-            elif tpl in CHART_TEMPLATES:
-                # photo + chart plate + chart element; the chart's own
-                # labels are data ink on the chart element (the
-                # KineticStatement words precedent) — only the title
-                # and caption count as text elements.
-                plates += 1
-                extras += 1
-                if props.get("title"):
-                    texts += 1; _w(props["title"])
-                if props.get("caption"):
-                    texts += 1; _w(props["caption"])
-                cp = props.get("flow") if tpl in ("MoneyFlow", "MoneyFlow2") else props.get("chart")
-                if cp and cp.get("reveal") and cp.get("out") is not None:
-                    windows.append((cp["reveal"][1], cp["out"]))
-            total = 1 + plates + texts + extras + has_credit
-            text_total = texts + has_credit
-            focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content
-            if total > cx["max_elements_per_shot"]:
-                v.add(f"{sid}: complexity — {total} elements over budget {cx['max_elements_per_shot']} (split, don't cram)")
-            if text_total > cx["max_text_elements_per_shot"]:
-                v.add(f"{sid}: complexity — {text_total} text elements over budget {cx['max_text_elements_per_shot']}")
-            if focal > cx["max_focal_text_per_shot"]:
-                v.add(f"{sid}: complexity — {focal} focal text elements over budget {cx['max_focal_text_per_shot']}")
-            if windows:
-                complete_at = max(w[0] for w in windows)
-                gone_at = min(w[1] for w in windows)
-                if complete_at > gone_at - cx["static_first_min_complete_s"]:
-                    v.add(f"{sid}: static-first — no instant where all text is fully revealed together "
-                          f"(complete at {complete_at:.2f}s, first exit {gone_at:.2f}s)")
+        check_complexity(v, s, sid, tpl, props, asset_id, limits)
     if endcards > 1:
         v.add("more than one EndCard")
 

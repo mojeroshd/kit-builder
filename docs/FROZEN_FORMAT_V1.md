@@ -89,6 +89,23 @@ merged shots must tile cue spans exactly); timeline tiles with no gaps;
 all text within template limits; D6 holds; band geometry; kinetic group
 concatenation; complexity budgets; static-first; ≤1 EndCard, last.
 
+`tools/design_precheck.py` runs the validator's OWN per-shot checks
+earlier — at design time, on the draft cue→shot mapping, in small
+batches (programme item (f)): the statement caps, the tail rests, the
+card character caps, the focal/face audits, the asset binding and the
+text fidelity of statements/quotes (a planned QuoteCard is validated
+against its narration passage here). The episode builder calls
+`check_design()` on each batch as it is assembled (or the CLI with
+`--shots`) and stops on a FAIL, and runs the pre-check over the full
+draft before the frozen shotlist is written — the defect is named
+when it is written, not in one late pass (E13's first build: 25
+violations in these five classes, found only after the whole design
+was written). No caps or check logic live in the pre-check: it calls
+the same `validate_shotlist.check_*` functions, so its verdicts are
+the validator's own; the full validator remains the build backstop
+for the whole-shotlist properties (coverage/tiling, EndCard position,
+claim and banned scans, mechanism bindings).
+
 ## Audio by construction — narration + music only
 
 No sound effects anywhere (owner's standing order, 2026-11-21; the

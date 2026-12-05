@@ -23093,6 +23093,54 @@
       "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
       "profile": "extended_active",
       "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.E13Run1Reconstruction.test_five_classes_reproduced",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.E13Run1Reconstruction.test_corrected_twin_passes_clean",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.SyntheticBatch.test_all_classes_named_at_once",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.SyntheticBatch.test_batch_mode_scopes_and_names_unknown_ids",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.PoolSrcShape.test_list_shaped_pool_binds_the_same",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_design_precheck.CliEndToEnd.test_cli_fail_then_pass",
+          "path": "tests/test_design_precheck.py",
+          "status": "active",
+          "reason": "Programme item (f): authoring-time validation \u2014 the design-time pre-check reproduces E13 run-1's five violation classes on the draft mapping",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
