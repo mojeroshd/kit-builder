@@ -21023,6 +21023,14 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_sandbox_bootstrap.SandboxBootstrap.test_only_kit_builder_is_pinned",
+      "path": "tests/test_sandbox_bootstrap.py",
+      "status": "active",
+      "reason": "Studio retirement (2026-12-05): the bootstrap pins the kit-builder origin only; a widened repository set is refused",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
       "id": "test_sandbox_bootstrap.SandboxBootstrap.test_printed_git_command_uses_selected_workspace",
       "path": "tests/test_sandbox_bootstrap.py",
       "status": "active",

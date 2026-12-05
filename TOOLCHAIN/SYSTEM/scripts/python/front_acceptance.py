@@ -13,7 +13,7 @@ ACCEPTED = {
     'tests/test_handoff_word_projection.py': (7, '78e53e15f8c010dc910db1e70f12cde09bb9d365fceaf2f87639a6f116438744'),
     'tests/test_comment_route.py': (8, 'db1e8738ce6715240ad9f90a40f5811dd82fd53ed2f213e9b7fa5a66d972c787'),
     'tests/test_handoff_v31.py': (9, 'b6a454d8cd480bd7269d262f242eb37bfebc0e507e5418e00bf4a7f45e1c2080'),
-    'tests/test_sandbox_bootstrap.py': (7, '303c3552b8a6a5929b6ce339dd8a93cc1781ac8b427a2db3ab20155662bd6368'),
+    'tests/test_sandbox_bootstrap.py': (8, '6effeb215fc83c690a922c4e5d455390d0fdd1fab085135958703c5855524f6f'),
     'tests/test_v3_k26_word_pipeline.py': (3, '5bea6894ba8f744a19eda084198022b947921007d299e23c5fbf610d464524d8'),
     'tests/test_rules_docs.py': (12, 'fa9d106be69de6e47a21b2d18739a577c7f3a00528d0380fe8e776a4a027e8f7'),
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
