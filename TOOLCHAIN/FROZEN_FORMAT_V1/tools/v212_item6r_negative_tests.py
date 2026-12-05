@@ -295,6 +295,50 @@ def main() -> int:
                "the anti-relabelling control",
                "A:T1_01:doc_zoom_centre" not in ids, str(ids))
 
+        # Programme item (b): pan-zoom scoping. The layout's
+        # pan-zoom lands on the LAST spoken region — E12_20's
+        # real cam record lands at (940.59, 648) on a page
+        # whose centre is (960, 496.8). Before the scoping,
+        # the band-less centre test compared that landing
+        # against the document centre and false-failed it;
+        # E12's three band-less pan-zooms escaped only
+        # because their last region was the page centre.
+        honest_pan_zoom = {"kind": "doc", "id": "T1_01:doc",
+                           "frames": {"from": 0, "to": 60},
+                           "bbox": DOC_BBOX,
+                           "zoom": {"z": 1.5, "cx": 940.59,
+                                    "cy": 648, "land_s": 1.92},
+                           "cam": {"move": "pan-zoom",
+                                   "from": {"z": 1.2,
+                                            "cx": 960,
+                                            "cy": 300},
+                                   "to": {"z": 1.5,
+                                          "cx": 940.59,
+                                          "cy": 648},
+                                   "land_s": 1.92}}
+        ids = zoom_fixture("honest-pan-zoom", honest_pan_zoom)
+        expect("honest band-less pan-zoom landing off the "
+               "document centre passes doc_zoom_centre "
+               "(programme (b): judged on its declared intent)",
+               "A:T1_01:doc_zoom_centre" not in ids, str(ids))
+
+        still_pan_zoom = json.loads(json.dumps(honest_pan_zoom))
+        still_pan_zoom["cam"]["from"] = {"z": 1.5, "cx": 960,
+                                         "cy": 496.8}
+        still_pan_zoom["cam"]["to"] = {"z": 1.5, "cx": 960,
+                                       "cy": 496.8}
+        ids = zoom_fixture("still-pan-zoom", still_pan_zoom)
+        expect("a 'pan-zoom' that neither travels nor zooms "
+               "is rejected (anti-relabelling)",
+               "A:T1_01:doc_zoom_centre" in ids, str(ids))
+
+        ids = zoom_fixture("banded-honest-pan-zoom",
+                           honest_pan_zoom, band_el)
+        expect("a banded honest pan-zoom is not rejected by "
+               "the centre test (halves judged at the "
+               "declared end states)",
+               "A:T1_01:doc_zoom_centre" not in ids, str(ids))
+
         # ---------- check_render: highlight oracle ----------
         from PIL import Image, ImageDraw
         d_dir = td / "oracle"

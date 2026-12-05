@@ -9,6 +9,17 @@ Usage:
       [--register REGISTER.json] [--stage-rules STAGE_RULES.md]
       [--ticket-dir DIR]
 
+Programme item (b): the adjudication record may instead
+(or additionally) carry ``gate_outcomes`` CLASS entries —
+one entry per failure class, with ``covers`` naming the
+check_ids it discharges (omit ``covers`` to cover every
+FAIL of the class in the record). Each class is validated
+once (adjudication.validate_class_entry), expanded into
+ordinary releases below, and recorded in the run record's
+``gate_outcome_classes`` table with its register ids and
+class hash; render_gate_ruling.py renders the prose
+ruling FROM the record.
+
 The adjudication record names the releases:
 
   {"episode": "E13",
@@ -197,12 +208,16 @@ def main():
             f"lands on an unverified record")
     adj = json.loads(Path(args.adjudication).read_text())
     episode = adj.get("episode")
-    releases = adj.get("releases")
+    releases = adj.get("releases") or []
+    classes = adj.get("gate_outcomes") or []
     if not isinstance(episode, str) or not episode \
-            or not isinstance(releases, list) or not releases:
+            or not isinstance(releases, list) \
+            or not isinstance(classes, list) \
+            or not (releases or classes):
         raise SystemExit(
             "the adjudication record must carry an episode "
-            "and a non-empty releases list")
+            "and a non-empty releases list and/or "
+            "gate_outcomes class list")
     fg = [e for e in record.get("gate_outcomes", [])
           if isinstance(e, dict)
           and e.get("gate") == "final_gates"
@@ -308,6 +323,90 @@ def main():
     if ticket_dir.is_dir():
         taken_tickets = {p.stem for p in
                          ticket_dir.glob("*.json")}
+
+    # ---- programme item (b): expand gate_outcomes classes
+    # into instance releases. The class is validated ONCE
+    # (adjudication.validate_class_entry), its cover set is
+    # resolved against THIS record's FAIL entries, and each
+    # covered check becomes an ordinary release that then
+    # travels the entire per-instance pipeline below —
+    # validation, checker-version, reproduction, evidence,
+    # register, ticket. A same-class FAIL the class does
+    # not cover is reported as still standing, never
+    # silently left.
+    class_meta = {}
+    for centry in classes:
+        ckey = centry.get("class_key") \
+            if isinstance(centry, dict) else "?"
+        problems = adjudication.validate_class_entry(
+            centry, film_sha256=film_sha)
+        if problems:
+            raise SystemExit(f"class {ckey}: "
+                             + "; ".join(problems))
+        if ckey in class_meta:
+            raise SystemExit(
+                f"class {ckey}: the same class key is "
+                f"declared twice in one adjudication")
+        gate = centry["gate"]
+        metric = centry["metric"]
+        class_fails = [
+            e for e in record.get("gate_outcomes", [])
+            if isinstance(e, dict)
+            and e.get("gate") == gate
+            and adjudication.metric_of(e.get("check_id"))
+            == metric
+            and e.get("outcome") == "FAIL"]
+        if centry.get("covers") is None:
+            covered = [e["check_id"] for e in class_fails]
+        else:
+            covered = list(centry["covers"])
+            by_id = {e["check_id"]: e for e in class_fails}
+            for cid in covered:
+                if cid not in by_id:
+                    raise SystemExit(
+                        f"class {ckey}: covers {cid}, "
+                        f"which is not a FAIL entry of "
+                        f"{gate}:{metric} in this record — "
+                        f"a class discharges only FAILs "
+                        f"that stand in the record")
+            uncovered = [e["check_id"] for e in class_fails
+                         if e["check_id"] not in covered]
+            if uncovered:
+                print(f"class {ckey}: {len(uncovered)} "
+                      f"same-class FAIL(s) NOT covered and "
+                      f"still standing: "
+                      f"{', '.join(uncovered)}")
+        if not covered:
+            raise SystemExit(
+                f"class {ckey}: it covers no FAIL entry "
+                f"of {gate}:{metric} in this record — an "
+                f"empty class discharges nothing")
+        resolved = dict(centry)
+        resolved["covers"] = covered
+        digest = adjudication.class_sha256(resolved)
+        class_meta[ckey] = {
+            "class_key": ckey, "gate": gate,
+            "metric": metric, "covers": covered,
+            "root_cause": centry["root_cause"],
+            "class_sha256": digest}
+        for cid in covered:
+            releases.append({
+                "gate": gate, "check_id": cid,
+                "checker": centry["checker"],
+                "checker_run": centry["checker_run"],
+                "film_sha256": centry["film_sha256"],
+                "shot_id": adjudication.shot_of(cid),
+                "evidence": centry["evidence"],
+                "root_cause": centry["root_cause"],
+                "regression_case":
+                    centry["regression_case"],
+                "seated_voices": centry["seated_voices"],
+                "sign_off": centry["sign_off"],
+                "recorded_on": centry["recorded_on"],
+                "expires": centry["expires"],
+                "class_key": ckey,
+                "class_covers": covered,
+                "class_sha256": digest})
 
     # ---- validate EVERYTHING before writing anything ----
     prepared = []
@@ -507,6 +606,7 @@ def main():
 
     # ---- land: tickets, register rows, then the record ----
     landed = []
+    class_register_ids = {}
     for release, entry, detail_sha in prepared:
         register_id = _smallest_free(f"{episode}-ADJ",
                                      taken_register)
@@ -568,6 +668,24 @@ def main():
         entry["outcome"] = adjudication.RELEASED_OUTCOME
         entry["release"] = stored
         landed.append(register_id)
+        if release.get("class_key") in class_meta:
+            class_register_ids.setdefault(
+                release["class_key"], []).append(register_id)
+    if class_meta:
+        # The record's own class table — the seal requires
+        # every class-carrying release to match an entry
+        # here (programme item (b)); the prose ruling is
+        # rendered FROM this table (render_gate_ruling.py),
+        # never the other way round.
+        table = record.get("gate_outcome_classes")
+        if not isinstance(table, list):
+            table = []
+            record["gate_outcome_classes"] = table
+        for ckey, meta in class_meta.items():
+            row = dict(meta)
+            row["register_ids"] = class_register_ids.get(
+                ckey, [])
+            table.append(row)
     # The register's own byte format: one compact line,
     # sorted keys, no trailing newline — matched so an
     # appended row diffs as an appended row.

@@ -1643,6 +1643,56 @@ def _run(args) -> int:
                         return True
                     return False
 
+                def _pan_zoom_scoping_fail():
+                    """True when a FAIL was recorded. Judges
+                    a declared pan-zoom's camera record
+                    (programme item (b), 2026-12-05): the
+                    layout's pan-zoom lands on the LAST
+                    spoken region, whose centre is by
+                    construction NOT the document centre,
+                    so the -04 centre test false-fails
+                    every honest band-less pan-zoom whose
+                    last region sits off-centre (E12's
+                    three band-less pan-zooms passed only
+                    because their last region happened to
+                    be the page centre). What remains
+                    checkable at the manifest level is the
+                    record's own consistency: both end
+                    states present, and the move actually
+                    travels or actually zooms — a record
+                    with neither is not the declared move
+                    (the >= 0.25 zoom-change rule itself
+                    is enforced by the visible-zoom test
+                    below, which reads the same states)."""
+                    fr = (_cam_a or {}).get("from")
+                    to = (_cam_a or {}).get("to")
+                    if not (isinstance(fr, dict)
+                            and isinstance(to, dict)
+                            and all(isinstance(fr.get(k),
+                                               (int, float))
+                                    and isinstance(to.get(k),
+                                                   (int, float))
+                                    for k in ("z", "cx",
+                                              "cy"))):
+                        F(f"{sid}: doc zoom centre: declared "
+                          f"pan-zoom carries no usable "
+                          f"from/to camera states — the move "
+                          f"cannot be verified")
+                        return True
+                    _travel = max(abs(fr["cx"] - to["cx"]),
+                                  abs(fr["cy"] - to["cy"]))
+                    if abs(fr["z"] - to["z"]) < 0.25 - 0.011 \
+                            and _travel <= 0.51:
+                        F(f"{sid}: doc zoom centre: declared "
+                          f"pan-zoom neither travels "
+                          f"(centre moves {_travel:.2f}px) "
+                          f"nor zooms (z {fr['z']} -> "
+                          f"{to['z']}) — the move is "
+                          f"mislabelled (anti-relabelling "
+                          f"control)")
+                        return True
+                    return False
+
                 if band_el_a is None:
                     # LAYOUT TEST (iteration -04): for a BAND-LESS
                     # DocPage the push-in's landing is the document's
@@ -1655,6 +1705,8 @@ def _run(args) -> int:
                     # judged by the pan rules above.
                     if _move_a in ("pan-h", "pan-v"):
                         _pan_scoping_fail()
+                    elif _move_a == "pan-zoom":
+                        _pan_zoom_scoping_fail()
                     elif (abs(zoom["cx"] - (db["x"] + db["w"] / 2)) > 0.51
                             or abs(zoom["cy"] - (db["y"] + db["h"] / 2)) > 0.51):
                         F(f"{sid}: doc zoom centre is not the document centre")
@@ -1701,6 +1753,8 @@ def _run(args) -> int:
                     # be judging a move that does not exist.
                     if _move_a in ("pan-h", "pan-v"):
                         _pan_scoping_fail()
+                    elif _move_a == "pan-zoom":
+                        _pan_zoom_scoping_fail()
 
                     def _rect_at_state(state, rect):
                         zz = state["z"]
@@ -1730,12 +1784,33 @@ def _run(args) -> int:
                     # first was clean (Hark G medium).
                     for _band_el in band_els_a:
                         bb = _band_el["bbox"]
-                        if _band_ok and _move_a in ("pan-h", "pan-v") \
+                        # Programme item (b): a pan-zoom's band
+                        # is fitted by the layout exactly like a
+                        # pan's — first region inside the
+                        # from-framing, last lines inside the
+                        # to-framing (contracts.mjs camera_move)
+                        # — so it takes the same half-and-half
+                        # judgement, on the axis the declared
+                        # states actually travel.
+                        _travelling = _move_a in (
+                            "pan-h", "pan-v", "pan-zoom")
+                        if _band_ok and _travelling \
                                 and _cam_a is not None \
                                 and isinstance(
                                     _cam_a.get("from"), dict):
-                            _axis = "x" if _move_a == "pan-h" \
-                                else "y"
+                            if _move_a == "pan-h":
+                                _axis = "x"
+                            elif _move_a == "pan-v":
+                                _axis = "y"
+                            else:
+                                _fr0 = _cam_a["from"]
+                                _to0 = _cam_a.get("to") or {}
+                                _axis = "x" if abs(
+                                    (_to0.get("cx") or 0)
+                                    - (_fr0.get("cx") or 0)) \
+                                    >= abs((_to0.get("cy") or 0)
+                                           - (_fr0.get("cy")
+                                              or 0)) else "y"
                             _half = dict(bb)
                             _first = dict(bb)
                             if _axis == "x":

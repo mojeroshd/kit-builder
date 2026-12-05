@@ -4849,6 +4849,94 @@ def _tools_rel(name):
     return p.relative_to(p.parents[3]).as_posix()
 
 
+def _class_binding_errors(run_doc, entry, release):
+    """Programme item (b) — a release carrying a class_key
+    claims membership of a gate_outcomes class; the claim
+    stands only when the record's own class table
+    (``gate_outcome_classes``, written by the apply tool
+    at landing) holds the class, the class's hash
+    recomputes from the release's own defining fields,
+    and the table entry names this check and this
+    release's register id. A class_key with no matching
+    table entry — or a hash that does not recompute — is
+    a release wearing a class it does not belong to."""
+    adj = _adjudication()
+    P = "stage 'full_render'"
+    name = str(entry.get('gate')) + ':' \
+        + str(entry.get('check_id'))
+    errors = []
+    ckey = release.get('class_key')
+    covers = release.get('class_covers')
+    if not isinstance(covers, list) \
+            or entry.get('check_id') not in covers:
+        errors.append(
+            P + ': released entry ' + name + ' carries '
+            'class_key ' + str(ckey) + ' but its '
+            'class_covers does not name this check — the '
+            'class membership is not bound (programme '
+            'item (b))')
+    if release.get('class_sha256') != adj.class_sha256(
+            release):
+        errors.append(
+            P + ': released entry ' + name + ': the '
+            'class hash does not recompute from the '
+            'release\'s own class fields — the class '
+            'definition was edited after landing '
+            '(programme item (b))')
+    table = run_doc.get('gate_outcome_classes')
+    match = None
+    if isinstance(table, list):
+        for row in table:
+            if isinstance(row, dict) \
+                    and row.get('class_key') == ckey:
+                match = row
+                break
+    if match is None:
+        errors.append(
+            P + ': released entry ' + name + ' carries '
+            'class_key ' + str(ckey) + ' but the record '
+            'holds no gate_outcome_classes entry for it — '
+            'the class is not the source of this release '
+            '(programme item (b))')
+    else:
+        if match.get('class_sha256') \
+                != release.get('class_sha256'):
+            errors.append(
+                P + ': released entry ' + name + ': the '
+                'record\'s class entry hash differs from '
+                'the release\'s class hash (programme '
+                'item (b))')
+        if match.get('gate') != release.get('gate') \
+                or match.get('metric') \
+                != adj.metric_of(entry.get('check_id')):
+            errors.append(
+                P + ': released entry ' + name + ': the '
+                'record\'s class entry names a different '
+                'gate/metric than this release (programme '
+                'item (b))')
+        if entry.get('check_id') not in (
+                match.get('covers') or []):
+            errors.append(
+                P + ': released entry ' + name + ' is not '
+                'in its class\'s recorded cover set '
+                '(programme item (b))')
+        if release.get('register_id') not in (
+                match.get('register_ids') or []):
+            errors.append(
+                P + ': released entry ' + name + ': its '
+                'register_id is not among the class\'s '
+                'recorded register ids (programme item '
+                '(b))')
+        if match.get('root_cause') \
+                != release.get('root_cause'):
+            errors.append(
+                P + ': released entry ' + name + ': the '
+                'record\'s class entry states a different '
+                'root cause than the release (programme '
+                'item (b))')
+    return errors
+
+
 def _released_outcome_errors(run_doc, base, want, entry,
                                record_path, run_sha256=None):
     """The named-FAIL adjudication validation (v2.12
@@ -4982,6 +5070,11 @@ def _released_outcome_errors(run_doc, base, want, entry,
             errors.append(P + ': released entry ' + name
                           + ': ' + problem
                           + ' (v2.12 item 6)')
+        # Programme item (b) — a class-carrying release
+        # must match the record's own class table.
+        if release.get('class_key') is not None:
+            errors.extend(_class_binding_errors(
+                run_doc, e, release))
         # HARDENING fix 10 — the detail hash recomputed
         # from THIS entry: a detail edited after the
         # release (the record re-signed over it) breaks.

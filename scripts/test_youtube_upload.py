@@ -1114,6 +1114,117 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertIn("catalogue", str(error))
         self.assertEqual(calls, [])
 
+    def run_visibility_with_thumbnail(self, fail_at=None):
+        """The scheduled-publication path with --thumbnail
+        (programme item (b)): the thumbnail must be set on
+        the unscheduled private draft BEFORE the
+        videos.update that sets publishAt — E13's
+        thumbnails.set after publishAt was refused by
+        YouTube with HTTP 403 twice."""
+        import contextlib
+        import io
+        import types
+        calls = []
+
+        def recorder(name, result=None):
+            def _fn(*a, **k):
+                calls.append(name)
+                if fail_at == name:
+                    raise up.UploadError("refused at " + name)
+                return result
+            return _fn
+
+        error = None
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"x" * 10)
+            thumb = Path(tmp) / "thumb.jpg"
+            thumb.write_bytes(b"thumbnail-bytes")
+            up_rec = Path(tmp) / "upload-record.json"
+            up_rec.write_text(json.dumps({
+                "kind": "youtube_upload_record",
+                "video_id": "VID",
+                "video_sha256": "a" * 64,
+                "checked_sha256": "a" * 64}))
+            args = types.SimpleNamespace(
+                video_id="VID", video=str(video),
+                state="state.json",
+                upload_record=str(up_rec),
+                captions=None, alignment=None,
+                publish=False,
+                publish_at="2027-01-05T21:00:00Z",
+                thumbnail=str(thumb),
+                catalogue=None, catalogue_topic=None,
+                client="client.json", token="token.json")
+            with mock.patch.object(up, "load_client",
+                                   return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(
+                        up, "_final_package_doc",
+                        return_value={}), \
+                    mock.patch.object(
+                        up, "verify_state_record",
+                        side_effect=recorder(
+                            "verify_state_record",
+                            {"repair_requests": 0,
+                             "video_sha256": "a" * 64,
+                             "checked_sha256": "a" * 64,
+                             "qc_status": "ok",
+                             "final_package_sha256": "b" * 64})), \
+                    mock.patch.object(
+                        up, "verify_channel",
+                        side_effect=recorder("verify_channel")), \
+                    mock.patch.object(
+                        up, "_scheduled_publish_ats",
+                        return_value=[]), \
+                    mock.patch.object(
+                        up, "validate_publish_slot",
+                        side_effect=recorder(
+                            "validate_publish_slot",
+                            "2027-01-05T21:00:00Z")), \
+                    mock.patch.object(
+                        up, "set_thumbnail",
+                        side_effect=recorder("set_thumbnail")), \
+                    mock.patch.object(
+                        up, "update_video_status",
+                        side_effect=recorder(
+                            "update_video_status",
+                            {"id": "VID", "status": {
+                                "privacyStatus": "private",
+                                "publishAt":
+                                    "2027-01-05T21:00:00Z",
+                                "selfDeclaredMadeForKids":
+                                    False}})):
+                with contextlib.redirect_stdout(out):
+                    try:
+                        up.cmd_set_visibility(args)
+                    except up.UploadError as exc:
+                        error = exc
+        return calls, error, out.getvalue()
+
+    def test_thumbnail_set_before_publish_at_update(self):
+        calls, error, out = self.run_visibility_with_thumbnail()
+        self.assertIsNone(error)
+        self.assertLess(calls.index("set_thumbnail"),
+                        calls.index("update_video_status"))
+        record_line = [line for line in out.splitlines()
+                       if line.startswith("VISIBILITY_RECORD ")]
+        self.assertEqual(len(record_line), 1)
+        record = json.loads(record_line[0][len(
+            "VISIBILITY_RECORD "):])
+        import hashlib as _hl
+        self.assertEqual(
+            record["thumbnail_sha256"],
+            _hl.sha256(b"thumbnail-bytes").hexdigest())
+
+    def test_thumbnail_failure_means_no_update(self):
+        calls, error, _out = self.run_visibility_with_thumbnail(
+            fail_at="set_thumbnail")
+        self.assertIsNotNone(error)
+        self.assertNotIn("update_video_status", calls)
+
 
 class UploadBindingTests(unittest.TestCase):
     """Migration step 5 (audit-6 attack #1): the upload-hash

@@ -4990,7 +4990,8 @@ class AdjudicationPath(unittest.TestCase):
 
     def _build(self, release=None, rows='default',
                entry_extra=None, identity=True,
-               with_release=True, band_off='bound'):
+               with_release=True, band_off='bound',
+               record_extra=None):
         if rows == 'default':
             rows = [{'id': 'E99-ADJ1',
                      'rule': 'check_render:D:T1_01:highlight',
@@ -5043,6 +5044,11 @@ class AdjudicationPath(unittest.TestCase):
         if rr_path.exists():
             rr_path.unlink()
         rc.record_gate_outcomes(rr_path, outcomes)
+        if record_extra:
+            doc = json.loads(rr_path.read_text(
+                encoding='utf-8'))
+            doc.update(record_extra)
+            rc._write_run_record(rr_path, doc)
         run_raw = rr_path.read_bytes()
         (self.base / 'full-render-record.json').write_text(
             json.dumps({'deliverable': {
@@ -5070,6 +5076,62 @@ class AdjudicationPath(unittest.TestCase):
     def test_valid_release_seals_clean(self):
         self.assertEqual(self._errors(release=self._release()),
                          [])
+
+    # Programme item (b) — gate_outcomes classes at the
+    # seal: a class-carrying release stands only with the
+    # record's own class table entry, hash recomputed.
+    def _class_release(self, **overrides):
+        adj = E._adjudication()
+        release = self._release()
+        release['checker_run'] = {
+            'shotlist': 'cr-shotlist.json',
+            'manifest': 'cr-manifest.json'}
+        release['class_key'] = ('check_render:highlight:'
+                                'oracle-borrowed-frame')
+        release['class_covers'] = ['D:T1_01:highlight']
+        release.update(overrides)
+        release['class_sha256'] = adj.class_sha256(release)
+        return release
+
+    def _class_table(self, release, **row_overrides):
+        row = {'class_key': release['class_key'],
+               'gate': 'check_render', 'metric': 'highlight',
+               'covers': ['D:T1_01:highlight'],
+               'root_cause': release['root_cause'],
+               'register_ids': ['E99-ADJ1'],
+               'class_sha256': release['class_sha256']}
+        row.update(row_overrides)
+        return {'gate_outcome_classes': [row]}
+
+    def test_class_release_seals_clean(self):
+        release = self._class_release()
+        errors = self._errors(
+            release=release,
+            record_extra=self._class_table(release))
+        self.assertEqual(errors, [])
+
+    def test_class_release_without_table_blocks(self):
+        errors = self._errors(release=self._class_release())
+        self.assertTrue(any('gate_outcome_classes' in e
+                            for e in errors), errors)
+
+    def test_class_hash_mismatch_blocks(self):
+        release = self._class_release()
+        errors = self._errors(
+            release=release,
+            record_extra=self._class_table(
+                release, class_sha256='0' * 64))
+        self.assertTrue(any('class' in e for e in errors),
+                        errors)
+
+    def test_class_cover_omitting_the_check_blocks(self):
+        release = self._class_release(
+            class_covers=['D:T1_02:highlight'])
+        errors = self._errors(
+            release=release,
+            record_extra=self._class_table(release))
+        self.assertTrue(any('class' in e for e in errors),
+                        errors)
 
     def test_tampered_sign_off_blocks(self):
         release = self._release()
@@ -5276,6 +5338,206 @@ class AdjudicationPath(unittest.TestCase):
         errors = self._errors(release=release)
         self.assertTrue(any('ticket' in e for e in errors),
                         errors)
+
+
+class VerifyAndSignBridge(unittest.TestCase):
+    """Programme item (b) — the verify-and-sign bridge:
+    a remote (unsigned) run record is signed locally
+    only after the seal's own verification passes
+    against the actual film. A tampered film, a
+    mismatched preflight binding, or a failing gate
+    outcome refuses, with the reason named."""
+
+    def setUp(self):
+        self._old_key = os.environ.get('TAL_SEAL_HMAC_KEY_FILE')
+        self.addCleanup(self._restore_env,
+                        'TAL_SEAL_HMAC_KEY_FILE', self._old_key)
+        self._old_register = os.environ.get(E.REGISTER_ENV)
+        self.addCleanup(self._restore_env, E.REGISTER_ENV,
+                        self._old_register)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.packet = (self.root / 'docs' / 'ledger' / 'task'
+                       / 'e99-test')
+        self.packet.mkdir(parents=True)
+        key = self.root / 'throwaway-seal-key.txt'
+        key.write_text('bridge-fixture-key\n', encoding='utf-8')
+        os.environ['TAL_SEAL_HMAC_KEY_FILE'] = str(key)
+        register = (self.root / 'docs'
+                    / 'exceptions-register.json')
+        register.write_text(json.dumps(
+            {'version': 1, 'exceptions': []}), encoding='utf-8')
+        os.environ[E.REGISTER_ENV] = str(register)
+        self.film_bytes = b'bridge-film-bytes'
+        self.film_sha = hashlib.sha256(
+            self.film_bytes).hexdigest()
+        self.film_path = self.packet / 'final.mp4'
+        self.film_path.write_bytes(self.film_bytes)
+        tools = ROOT / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1' / 'tools'
+        self.checker_sha = hashlib.sha256(
+            (tools / 'check_render.py').read_bytes()).hexdigest()
+        self.bo_sha = hashlib.sha256(
+            b'bridge-band-off-map').hexdigest()
+        (self.packet / 'band-off-segments.json').write_bytes(
+            b'bridge-band-off-map')
+        pf = {'layers': {'stills': 'PASS'}}
+        canon = (json.dumps(pf, sort_keys=True,
+                            ensure_ascii=False, indent=2,
+                            allow_nan=False)
+                 + '\n').encode('utf-8')
+        pf['record_sha256'] = hashlib.sha256(
+            canon).hexdigest()
+        pf_bytes = (json.dumps(pf, indent=1)
+                    + '\n').encode('utf-8')
+        (self.packet / 'preflight-record.json').write_bytes(
+            pf_bytes)
+        self.pf_sha = hashlib.sha256(pf_bytes).hexdigest()
+
+    @staticmethod
+    def _restore_env(name, old):
+        if old is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = old
+
+    def _record(self, mutate=None):
+        record = {'gate_outcomes': [
+            {'gate': 'check_render',
+             'check_id': 'check_render:checker',
+             'outcome': 'PASS',
+             'checker_sha256': self.checker_sha,
+             'film_sha256': self.film_sha,
+             'band_off_sha256': self.bo_sha},
+            {'gate': 'check_render',
+             'check_id': 'D:T1_01:highlight',
+             'outcome': 'PASS'},
+            {'gate': 'final_gates',
+             'check_id': 'final_gates:final',
+             'outcome': 'PASS',
+             'file_sha256': self.film_sha,
+             'spec_sha256': E._in_force_spec_sha256(),
+             'preflight_sha256': self.pf_sha}],
+            'phases': []}
+        if mutate:
+            mutate(record)
+        path = self.packet / 'run-record.json'
+        path.write_text(json.dumps(record, indent=1) + '\n',
+                        encoding='utf-8')
+        return path
+
+    def _bridge(self, record_path, film_path=None):
+        import verify_and_sign_run_record as B
+        return B.verify_and_sign(
+            record_path, film_path or self.film_path,
+            self.packet)
+
+    def test_verified_record_is_signed_and_seals(self):
+        path = self._record()
+        ok, lines = self._bridge(path)
+        self.assertTrue(ok, lines)
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        verified, why = E._seal_key().verify_record(doc)
+        self.assertTrue(verified, why)
+        # Seal consumption: the full_render binding checks
+        # accept the bridge-signed record end to end.
+        (self.packet / 'full-render-record.json').write_text(
+            json.dumps({'deliverable': {
+                            'file': 'final.mp4',
+                            'sha256': self.film_sha},
+                        'run_record': {
+                            'artifact': 'run-record.json',
+                            'sha256': hashlib.sha256(
+                                path.read_bytes()).hexdigest()}}),
+            encoding='utf-8')
+        entry = {'artifact': 'full-render-record.json',
+                 'sha256': hashlib.sha256(
+                     (self.packet
+                      / 'full-render-record.json').read_bytes()
+                 ).hexdigest(),
+                 'date': '2026-12-05',
+                 'sealed_on': '2026-12-05T10:00:00+00:00',
+                 'recorded_by': 'test'}
+        record_path = (self.root / 'docs' / 'ledger' / 'task'
+                       / 'e99-test' / 'episode-state.json')
+        record_path.write_text('{}', encoding='utf-8')
+        errors = E._final_gates_binding_errors(
+            entry, self.packet, record_path=record_path)
+        self.assertEqual(errors, [])
+
+    def test_tampered_film_refuses(self):
+        path = self._record()
+        self.film_path.write_bytes(b'tampered-film-bytes')
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('film hash mismatch' in line
+                            for line in lines), lines)
+        doc = json.loads(path.read_text(encoding='utf-8'))
+        self.assertNotIn('record_hmac', doc)
+
+    def test_mismatched_preflight_binding_refuses(self):
+        def mutate(record):
+            for e in record['gate_outcomes']:
+                if e['check_id'] == 'final_gates:final':
+                    e['preflight_sha256'] = \
+                        hashlib.sha256(b'other').hexdigest()
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('preflight' in line
+                            for line in lines), lines)
+
+    def test_failing_gate_outcome_refuses(self):
+        def mutate(record):
+            record['gate_outcomes'].append(
+                {'gate': 'check_render',
+                 'check_id': 'A:T1_01:doc_zoom_centre',
+                 'outcome': 'FAIL',
+                 'detail': 'a genuine failure'})
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('blocking state' in line
+                            for line in lines), lines)
+
+    def test_failing_final_gates_refuses(self):
+        def mutate(record):
+            for e in record['gate_outcomes']:
+                if e['check_id'] == 'final_gates:final':
+                    e['outcome'] = 'FAIL'
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('final_gates outcome' in line
+                            for line in lines), lines)
+
+    def test_already_signed_record_refuses(self):
+        path = self._record()
+        ok, _lines = self._bridge(path)
+        self.assertTrue(ok)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('already signed' in line
+                            for line in lines), lines)
+
+    def test_forged_signature_refuses(self):
+        def mutate(record):
+            record['record_hmac'] = '0' * 64
+        path = self._record(mutate)
+        ok, lines = self._bridge(path)
+        self.assertFalse(ok)
+        self.assertTrue(any('does not verify' in line
+                            for line in lines), lines)
+
+    def test_film_outside_the_packet_refuses(self):
+        path = self._record()
+        outside = self.root / 'elsewhere.mp4'
+        outside.write_bytes(self.film_bytes)
+        (self.packet / 'final.mp4').unlink()
+        ok, lines = self._bridge(path, film_path=outside)
+        self.assertFalse(ok)
+        self.assertTrue(any('no file present in the packet'
+                            in line for line in lines), lines)
 
 
 if __name__ == '__main__':

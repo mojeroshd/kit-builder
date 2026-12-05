@@ -1772,7 +1772,11 @@ def cmd_set_visibility(args):
     whenever captions are bound — the full caption binding all
     verify BEFORE any token or channel call; the caption read-back
     against the serving track runs before the single
-    videos.update call (update_video_status).
+    videos.update call (update_video_status). With --thumbnail
+    (programme item (b)), the custom thumbnail is set after the
+    caption read-back and BEFORE that update call — on the
+    still-private, still-unscheduled draft; thumbnails.set after
+    publishAt is set is refused by YouTube (HTTP 403, E13).
 
     With --ruling (v2.12 item 6 remainder — the E11/E12
     pattern), the approval is a Gate-5 ruling record in
@@ -1917,6 +1921,19 @@ def cmd_set_visibility(args):
               f"cues serving match the checked bytes).")
     print(f"voice repair generations on record: "
           f"{report['repair_requests']} (visibility, item J)")
+    thumbnail_sha256 = None
+    if getattr(args, "thumbnail", None):
+        # Programme item (b): the custom thumbnail is set
+        # NOW — on the still-private, still-unscheduled
+        # draft, before publishAt exists. E13 set it after
+        # scheduling and thumbnails.set answered HTTP 403
+        # twice; the publication finished through a manual
+        # browser step. The order is the fix, and the
+        # thumbnail's hash is bound into the record below.
+        set_thumbnail(token, args.video_id, args.thumbnail)
+        thumbnail_sha256 = _sha256_file(Path(args.thumbnail))
+        print("thumbnail set on the unscheduled private "
+              "draft (before publishAt — programme item (b))")
     if args.publish_at:
         validate_publish_slot(args.publish_at,
                               _scheduled_publish_ats(token, http_request))
@@ -1941,6 +1958,7 @@ def cmd_set_visibility(args):
         "approval_route": report.get("approval_route"),
         "ruling_sha256": report.get("ruling_sha256"),
         "final_package_sha256": report["final_package_sha256"],
+        "thumbnail_sha256": thumbnail_sha256,
         "status": status_sent,
     }
     if getattr(args, "catalogue", None):
@@ -2059,6 +2077,10 @@ def main(argv=None):
     p.add_argument("--catalogue-topic", help="the episode's topic exactly as it should "
                                               "appear in the catalogue's published list "
                                               "(required with --catalogue)")
+    p.add_argument("--thumbnail", help="the custom thumbnail image: set on the still-private, "
+                                       "still-unscheduled draft BEFORE the visibility change — "
+                                       "thumbnails.set after publishAt is set is refused by "
+                                       "YouTube (HTTP 403; E13, programme item (b))")
     p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
     p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
     group = p.add_mutually_exclusive_group(required=True)

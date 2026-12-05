@@ -227,6 +227,264 @@ def is_checker_artifact_name(name, shot_id):
     return False
 
 
+# ---------------------------------------------------------------
+# Programme item (b) — gate_outcomes CLASSES. A class entry
+# discharges every instance of one failure class in a run
+# record (E12's fourteen highlight FAILs were ONE oracle
+# defect, not fourteen rulings): the adjudication record
+# carries one ``gate_outcomes`` class entry — {class_key,
+# gate, metric, covers, root_cause, checker, checker_run,
+# film_sha256, evidence, regression_case, seated_voices,
+# sign_off, recorded_on, expires} — and the apply tool
+# expands it into ordinary per-instance releases, each of
+# which then travels the ENTIRE existing pipeline above
+# (validation, reproduction, register row, ticket). The
+# class is a authoring convenience with a hash binding,
+# never a second, weaker path: every hardening rule that
+# binds an instance release binds the class's instances
+# identically, and the seal additionally requires each
+# class-carrying release to match the class entry the
+# apply tool recorded in the run record itself
+# (``gate_outcome_classes``), hash included.
+
+_CLASS_SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+# The fields that DEFINE a class — the class hash binds
+# exactly these (authored fields only; the apply-generated
+# register ids live in the record's class entry, outside
+# the hash, and are bound to the release by id instead).
+CLASS_DEFINING_FIELDS = (
+    "class_key", "gate", "metric", "covers", "root_cause",
+    "checker", "checker_run", "film_sha256", "evidence",
+    "regression_case", "seated_voices", "sign_off",
+    "recorded_on", "expires",
+)
+
+
+def class_key(gate, metric, slug):
+    return f"{gate}:{metric}:{slug}"
+
+
+def class_definition(source):
+    """The defining fields of a class, taken from a class
+    entry OR from one of its instance releases (a release
+    carries the class's fields plus class_covers — the
+    resolved cover list — so the seal can recompute the
+    hash from the release alone). ``covers`` is sorted:
+    cover order is presentation, not identity."""
+    out = {}
+    for field in CLASS_DEFINING_FIELDS:
+        if field == "covers":
+            covers = source.get("covers")
+            if covers is None:
+                covers = source.get("class_covers")
+            out["covers"] = sorted(covers) \
+                if isinstance(covers, list) else covers
+        elif field == "metric":
+            metric = source.get("metric")
+            if metric is None:
+                metric = metric_of(source.get("check_id"))
+            out["metric"] = metric
+        else:
+            out[field] = source.get(field)
+    return out
+
+
+def class_sha256(source):
+    """The hash binding a class entry to its instance
+    releases: canonical JSON of the defining fields."""
+    blob = json.dumps(class_definition(source),
+                      sort_keys=True,
+                      separators=(",", ":"),
+                      ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def validate_class_entry(entry, *, film_sha256,
+                         roster=None):
+    """Structural validation of one gate_outcomes class
+    entry. The class-level mirror of validate_release:
+    the shared fields are judged ONCE here, and every
+    per-instance binding (the check's own shot, the
+    checker-artifact-per-shot rule, reproduction) is
+    judged again by the apply tool when the class is
+    expanded into instance releases through the existing
+    pipeline. Returns a list of problems; empty means the
+    class is well-formed."""
+    problems = []
+    if not isinstance(entry, dict):
+        return ["the class entry is not an object"]
+    gate = entry.get("gate")
+    metric = entry.get("metric")
+    key = entry.get("class_key")
+    if not isinstance(gate, str) or not gate:
+        problems.append("the class names no gate")
+    if not isinstance(metric, str) or not metric:
+        problems.append("the class names no metric")
+    if isinstance(gate, str) and isinstance(metric, str):
+        if gate not in GATE_CHECKER \
+                or metric not in RELEASABLE_METRICS:
+            problems.append(
+                f"class {gate}:{metric} is not on the "
+                f"releasable allowlist — only check_render "
+                f"content metrics can be released, per "
+                f"class as per instance (v2.12 item 6 "
+                f"hardening, fix 1)")
+        prefix = f"{gate}:{metric}:"
+        slug = key[len(prefix):] \
+            if isinstance(key, str) \
+            and key.startswith(prefix) else None
+        if slug is None or not _CLASS_SLUG.fullmatch(slug):
+            problems.append(
+                "the class_key is not "
+                "'<gate>:<metric>:<slug>' for its own gate "
+                "and metric, with a lowercase slug")
+    covers = entry.get("covers")
+    if covers is not None:
+        if not isinstance(covers, list) or not covers \
+                or not all(isinstance(c, str) for c in covers) \
+                or len(set(covers)) != len(covers):
+            problems.append(
+                "the class's covers is not a non-empty "
+                "list of unique check_ids (omit covers to "
+                "cover every FAIL of the class in the "
+                "record)")
+        else:
+            for cid in covers:
+                if metric_of(cid) != metric \
+                        or shot_of(cid) is None:
+                    problems.append(
+                        f"the class covers {cid}, which is "
+                        f"not a <section>:<shot>:{metric} "
+                        f"check of this class")
+                    break
+    checker = entry.get("checker")
+    if not isinstance(checker, dict) \
+            or not isinstance(checker.get("tool"), str) \
+            or not checker.get("tool") \
+            or not _is_hex64(checker.get("sha256")):
+        problems.append(
+            "the class does not bind the checker version "
+            "(checker: {tool, sha256})")
+    elif isinstance(gate, str) and gate in GATE_CHECKER \
+            and checker.get("tool") != GATE_CHECKER[gate]:
+        problems.append(
+            f"the class names checker "
+            f"{checker.get('tool')!r} — gate {gate} is "
+            f"checked only by {GATE_CHECKER[gate]} "
+            f"(v2.12 item 6 hardening, fix 3)")
+    if not _is_hex64(entry.get("film_sha256")):
+        problems.append("the class names no film SHA-256")
+    elif film_sha256 is not None \
+            and entry.get("film_sha256") != film_sha256:
+        problems.append(
+            "the class's film hash does not match the "
+            "film it would release")
+    if not isinstance(entry.get("checker_run"), dict) \
+            or not isinstance(
+                entry["checker_run"].get("shotlist"), str) \
+            or not isinstance(
+                entry["checker_run"].get("manifest"), str):
+        problems.append(
+            "the class names no checker_run inputs "
+            "(shotlist + manifest inside the packet) — "
+            "without them the covered FAILs cannot be "
+            "reproduced (v2.12 item 6 hardening, fix 13)")
+    evidence = entry.get("evidence")
+    if not isinstance(evidence, list) or not evidence \
+            or not all(_binding_ok(b) for b in evidence):
+        problems.append(
+            "the class binds no hashed evidence "
+            "(evidence: [{artifact, sha256}, ...])")
+    else:
+        for b in evidence:
+            base = b["artifact"].rsplit("/", 1)[-1]
+            if base in ("final.mp4", "run-record.json"):
+                problems.append(
+                    "the class's evidence names the film "
+                    "or the run record itself (v2.12 item "
+                    "6 hardening, fix 4)")
+                break
+        covered_shots = [shot_of(c) for c in covers] \
+            if isinstance(covers, list) else []
+        if not any(is_checker_artifact_name(
+                b["artifact"], shot)
+                for b in evidence
+                for shot in (covered_shots or [None])):
+            problems.append(
+                "no class evidence artifact is a "
+                "checker-produced artifact (the checker's "
+                "outcomes file or the band-off reference "
+                "map serves every covered shot; a frame "
+                "capture must name a covered shot) "
+                "(v2.12 item 6 hardening, fix 4)")
+    root_cause = entry.get("root_cause")
+    if not isinstance(root_cause, str) \
+            or not root_cause.strip():
+        problems.append("the class states no root cause")
+    elif "|" in root_cause or "\n" in root_cause:
+        problems.append(
+            "the class's root cause carries a '|' or a "
+            "newline — it cannot be rendered in the "
+            "register table")
+    regression = entry.get("regression_case")
+    if not _binding_ok(regression):
+        problems.append(
+            "the class binds no hashed regression case "
+            "(regression_case: {artifact, sha256})")
+    else:
+        if "::" not in regression["artifact"]:
+            problems.append(
+                "the class's regression case names no "
+                "test — its artifact must be '<test "
+                "file>::<test name>' (v2.12 item 6 "
+                "hardening, fix 4)")
+        if isinstance(evidence, list) and any(
+                isinstance(b, dict)
+                and (b.get("sha256") == regression["sha256"]
+                     or b.get("artifact")
+                     == regression["artifact"])
+                for b in evidence):
+            problems.append(
+                "the class's regression case is one of "
+                "its evidence artifacts (v2.12 item 6 "
+                "hardening, fix 4)")
+    probe = {"seated_voices": entry.get("seated_voices"),
+             "sign_off": entry.get("sign_off")}
+    if not sign_off_complete(probe, roster=roster):
+        problems.append(
+            "the class's sign-off is incomplete — the "
+            "seated voices must be exactly the council "
+            "roster (council_roster.json), every seat and "
+            "the owner ACCEPTing (v2.12 item 6 hardening, "
+            "fixes 5/15)")
+    rec_day = _parse_day(entry.get("recorded_on")) \
+        if isinstance(entry.get("recorded_on"), str) \
+        else None
+    exp_day = _parse_day(entry.get("expires")) \
+        if isinstance(entry.get("expires"), str) else None
+    if rec_day is None:
+        problems.append(
+            "the class carries no parseable recorded_on")
+    if exp_day is None:
+        problems.append(
+            "the class carries no parseable expires — a "
+            "class without an expiry does not stand")
+    if rec_day is not None and exp_day is not None:
+        if exp_day <= rec_day:
+            problems.append(
+                "the class expires on or before its "
+                "recorded_on — it never stood")
+        elif (exp_day - rec_day).days > MAX_EXPIRY_DAYS:
+            problems.append(
+                f"the class expires "
+                f"{(exp_day - rec_day).days} days after "
+                f"recorded_on — a release lives at most "
+                f"{MAX_EXPIRY_DAYS} days (v2.12 item 6 "
+                f"hardening, fix 6)")
+    return problems
+
+
 def sign_off_complete(release, roster=None):
     """HARDENING fix 5 — sign-off is complete only when
     the seated voices are EXACTLY the authoritative
