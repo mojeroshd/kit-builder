@@ -5341,6 +5341,60 @@ class D12CompletionManifest(unittest.TestCase):
                             sealed='2026-12-05')
         self.assertEqual(self._d12_errors(entry), [])
 
+    def test_e15_long_middle_window_measures_clean(self):
+        # The E15 shape (2026-12-06): one unbroken cue of
+        # ~9.6 s straddles the middle window's target end,
+        # so the builder's cue snap makes the middle window
+        # 28.71 s and the samples file 68.71 s. The seal
+        # judges the windows against compute_windows over
+        # the manifest's cue spans and the total follows
+        # from the windows — the set measures clean. Before
+        # the fix the seal demanded exactly 20 s per excerpt
+        # and 60 s in total and refused the builder's own
+        # sanctioned output.
+        spans = [{'span_start': a, 'span_end': b}
+                 for a, b in [(0.0, 100.0), (100.0, 200.0),
+                              (200.0, 285.8869),
+                              (285.8869, 296.0),
+                              (296.0, 304.9559),
+                              (304.9559, 314.5959),
+                              (314.5959, 450.0),
+                              (450.0, 593.38)]]
+        windows = [{'label': 'beginning', 'start_s': 0.0,
+                    'end_s': 20.0},
+                   {'label': 'middle', 'start_s': 285.8869,
+                    'end_s': 314.5959},
+                   {'label': 'end', 'start_s': 573.38,
+                    'end_s': 593.38}]
+        samples = self.base / 'samples-long.mp4'
+        D12Measurement._encode(samples, '960x540', 68.71)
+        samples_sha = hashlib.sha256(
+            samples.read_bytes()).hexdigest()
+        manifest = {
+            'schema': 'timeledger.samples-completion-'
+                      'manifest.v1',
+            'episode_duration_s': 593.38,
+            'inputs': {'cues': {'sha256': self.cues_sha,
+                                'spans': spans}},
+            'windows': windows,
+            'outputs': {'samples': {'sha256': samples_sha}}}
+        raw = json.dumps(manifest).encode()
+        (self.base / 'samples-manifest.json').write_bytes(raw)
+        manifest_sha = hashlib.sha256(raw).hexdigest()
+        d = {'file': 'samples-long.mp4',
+             'sha256': samples_sha,
+             'resolution': '960x540', 'fps': 30,
+             'frames': 2061, 'duration_s': 68.71,
+             'episode_duration_s': 593.38,
+             'excerpts': [
+                 {'start_s': w['start_s'],
+                  'end_s': w['end_s']} for w in windows],
+             'completion_manifest': {
+                 'file': 'samples-manifest.json',
+                 'sha256': manifest_sha}}
+        entry = self._entry(d)
+        self.assertEqual(self._d12_errors(entry), [])
+
 
 class AdjudicationPath(unittest.TestCase):
     """v2.12 item 6 (remainder): the named-FAIL adjudication

@@ -401,6 +401,12 @@ def _sample_windows():
 D12_SAMPLE_WIDTH = _sample_windows().SAMPLE_WIDTH
 D12_SAMPLE_HEIGHT = _sample_windows().SAMPLE_HEIGHT
 D12_SAMPLE_FPS = _sample_windows().SAMPLE_FPS
+# The nominal total (three 20-second excerpts). Since
+# 2026-12-06 the seal's expected total follows from the
+# record's declared windows — the cue-snapped middle can
+# run long (E15: 28.71 s, total 68.71 s) — and this
+# constant is only the fallback for a record whose
+# excerpts do not parse.
 D12_SAMPLE_TOTAL_S = 60.0
 D12_EXCERPT_S = _sample_windows().EXCERPT_S
 # The sample path (programme items (e)+(m), 2026-12-05):
@@ -5300,10 +5306,35 @@ def _d12_machine_errors(entry, base=None, ep_num=None):
     if abs(fps - D12_SAMPLE_FPS) > 0.01:
         fail(f'the samples measure {fps:.2f} fps, not '
              f'{D12_SAMPLE_FPS}')
-    if abs(duration - D12_SAMPLE_TOTAL_S) > 1.5:
+    # The expected total FOLLOWS FROM THE DECLARED WINDOWS
+    # (2026-12-06): the beginning and end excerpts are
+    # frame-exact 20 s, but the middle window's length is
+    # whatever the cue snap makes it — E15's is 28.71 s
+    # over one unbroken cue, so the samples file measures
+    # 68.71 s, and the flat 60 s demand refused the sample
+    # builder's own sanctioned output (the same
+    # contradiction validate_windows carried). When the
+    # record's excerpts parse to three numeric windows
+    # their sum is the expected total; the constant stands
+    # only for a record whose excerpts do not parse (the
+    # 'exactly three' failure below covers that record).
+    declared_total = D12_SAMPLE_TOTAL_S
+    raw_excerpts = d.get('excerpts')
+    if isinstance(raw_excerpts, list) \
+            and len(raw_excerpts) == 3 \
+            and all(isinstance(ex, dict)
+                    and isinstance(ex.get('start_s'),
+                                   (int, float))
+                    and isinstance(ex.get('end_s'),
+                                   (int, float))
+                    for ex in raw_excerpts):
+        declared_total = sum(
+            float(ex['end_s']) - float(ex['start_s'])
+            for ex in raw_excerpts)
+    if abs(duration - declared_total) > 1.5:
         fail(f'the samples measure {duration:.2f}s, not '
-             f'the three 20-second samples '
-             f'({D12_SAMPLE_TOTAL_S:.0f}s in total)')
+             f'the total the declared excerpt windows '
+             f'give ({declared_total:.2f}s in total)')
     declared_res = str(d['resolution']).replace('×', 'x')
     if declared_res != f'{width}x{height}':
         fail(f'the record declares resolution '
@@ -5345,8 +5376,23 @@ def _d12_machine_errors(entry, base=None, ep_num=None):
             fail('an excerpt window carries no numeric '
                  'start_s/end_s')
         else:
+            # On the manifest path the excerpt lengths are
+            # judged against compute_windows by
+            # _d12_manifest_errors (the declared excerpts
+            # must equal the manifest's windows, and those
+            # must recompute from the recorded cues); the
+            # flat 20-second demand here would refuse the
+            # builder's cue-snapped middle window a second
+            # time (E15: 28.71 s — 2026-12-06). Off the
+            # manifest path the record's excerpts are a
+            # hand declaration and the 20-second rule
+            # stands as written.
+            manifest_binds = _sample_manifest_binds(
+                entry, ep_num=ep_num)
             for i, (start, end) in enumerate(windows):
-                if abs((end - start) - D12_EXCERPT_S) > 0.6:
+                if not manifest_binds \
+                        and abs((end - start)
+                                - D12_EXCERPT_S) > 0.6:
                     fail(f'excerpt {i + 1} spans '
                          f'{end - start:.2f}s, not a '
                          f'20-second sample')
