@@ -87,6 +87,92 @@
       "sealed_on": "2026-12-05T22:32:15+00:00",
       "sha256": "c0f2158554d7670e8865f3bfc2750009d1543383f64ab2efaa590bc7174c0248"
     },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-06",
+      "factual_review": {
+        "file_sha256": "c31a8838bf1f3d9370405fb8e5d1a997a67bb67600007ad2f337bfe50ffda804",
+        "routes": [
+          "coordinator fresh-eyes pass over the delivered sample and the rendered stills, against the locked narration, the claim ledger, the series catalogue and the pool records"
+        ],
+        "triage_ref": "gate4-factual-pass.md",
+        "triage_sha256": "4db19542f1763b4f02a72f90a7fbdd37069c438a54c6c8504a66c2c11b0690ea"
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "11a6f77370018269e9422eb397e589cc25944a9f362d583580b746b0c5309869"
+      },
+      "prev_digest": "9953b9fffc6fd91471dfd04d461af92a90c44e10cf81efdff5d45284365db64f",
+      "recorded_by": "Agent (E15 scene_sample record, 2026-12-06)",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e15/docs/exceptions-register.json",
+          "sha256": "8d6654fc2526e6b7c5e602d4f46a8255030559a51a371e4f2d932872d9ec87a2"
+        },
+        "face_status": "FAIL",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-06T11:50:39+00:00",
+      "sha256": "e265f333e57dd56c6d232fbec9d2c4479ae44a778e89ac7d523d1488425c212f"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [
@@ -227,5 +313,5 @@
       "sha256": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
     }
   },
-  "state_sha256": "60b6c59c8f52f1347d01ecdf3bd8ac49ec24ff503ad48c1172b00cad767ec1fe"
+  "state_sha256": "be21c2cb58aedc957c52fe54853420771e6f291070d2ac0818e64b3ef56a5dfc"
 }
