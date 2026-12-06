@@ -199,6 +199,51 @@ v, s = wsa.audit(groups_shotlist(at=gout[0]["at"]), ASR,
 expect("the corrected group audits clean", v == [],
        f"got {v}")
 
+# --- the master locator (E15 real-packet fix, 2026-12-06):
+# the sealed alignment's narration_sha256 is the locked
+# TEXT's hash, so no WAV can match it; the master WAV's
+# sealed identity is the TTS journal's ACCEPTED take's OK
+# hash. These cases pin accepted_master_sha256 both ways.
+import json as _json
+
+_H1 = "a" * 64
+_H2 = "b" * 64
+
+
+def _journal(rows):
+    return ("\n".join(_json.dumps(r) for r in rows)
+            + "\n").encode()
+
+
+expect("locator: the accepted take's OK hash is the "
+       "master",
+       ao.accepted_master_sha256(_journal([
+           {"take": "main", "status": "OK", "sha256": _H2},
+           {"take": "r2", "status": "OK", "sha256": _H1},
+           {"take": "main", "status":
+            "DEFECTIVE-DISCARDED"},
+           {"take": "r2", "status": "ACCEPTED"}])) == _H1)
+expect("locator: no ACCEPTED entry names no master",
+       ao.accepted_master_sha256(_journal([
+           {"take": "r2", "status": "OK",
+            "sha256": _H1}])) is None)
+expect("locator: an accepted take with no OK hash names "
+       "no master",
+       ao.accepted_master_sha256(_journal([
+           {"take": "r2", "status": "ACCEPTED"}])) is None)
+expect("locator: two different accepted hashes name no "
+       "single master",
+       ao.accepted_master_sha256(_journal([
+           {"take": "r1", "status": "OK", "sha256": _H1},
+           {"take": "r2", "status": "OK", "sha256": _H2},
+           {"take": "r1", "status": "ACCEPTED"},
+           {"take": "r2", "status": "ACCEPTED"}])) is None)
+expect("locator: a malformed journal line names no master",
+       ao.accepted_master_sha256(
+           b'{"take": "r2", "status": "ACCEPTED"}\n'
+           b'not json\n') is None)
+expect("locator: an empty journal names no master",
+       ao.accepted_master_sha256(b"") is None)
 print()
 if fails:
     print(f"acoustic_onset_negative_tests: {len(fails)} "
