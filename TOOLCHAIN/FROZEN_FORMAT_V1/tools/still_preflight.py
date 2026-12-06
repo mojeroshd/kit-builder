@@ -1698,6 +1698,17 @@ def main() -> int:
                          "audio files are always scanned; "
                          "these add assets held elsewhere "
                          "(music bank, narration takes)")
+    ap.add_argument("--tts-journal", default=None,
+                    help="the episode's TTS journal "
+                         "(tts-journal.jsonl) — the voice "
+                         "stage's machine record whose "
+                         "ACCEPTED take's OK hash is the "
+                         "sealed narration master's identity "
+                         "for the word-sync layer's acoustic-"
+                         "onset binding (lib-2.16, master "
+                         "locator fix); default: the "
+                         "tts-journal.jsonl beside the "
+                         "shotlist, when one exists")
     ap.add_argument("--face-adjudications", default=None,
                     help="episode face-adjudication record (JSON "
                          "rows) for the face-overlap layer's "
@@ -2120,13 +2131,19 @@ def main() -> int:
     # pause's start (E14: up to 0.95 s before the word is
     # heard), so that audit certifies its own reference's
     # error. Here the narration master is located by the
-    # sealed alignment's narration_sha256 among the packet's
-    # audio files and any --audio-file assets, its measured
-    # silences are computed once, and BOTH the audit and the
-    # assembly layer below judge against them. No matching
-    # WAV (or an unmeasurable one) makes the layer
-    # INCOMPLETE — the binding fails closed, never passes
-    # unmeasured.
+    # sealed TTS journal's accepted-take hash among the
+    # packet's audio files and any --audio-file assets, its
+    # measured silences are computed once, and BOTH the
+    # audit and the assembly layer below judge against
+    # them. No matching WAV (or an unmeasurable one) makes
+    # the layer INCOMPLETE — the binding fails closed,
+    # never passes unmeasured. (The locator originally
+    # keyed on the sealed alignment's narration_sha256 —
+    # the locked TEXT's hash, which no WAV can match; the
+    # first real packet to reach the layer, E15, proved it
+    # unlocatable. The journal chain is the master WAV's
+    # sealed identity: acoustic_onsets
+    # .accepted_master_sha256.)
     silences = None
     acoustic_master = None
     # Applicability is derived from the data (the Class M1
@@ -2142,18 +2159,26 @@ def main() -> int:
              or ((s.get("props") or {}).get("statement") or {})
              .get("groups"))
         for s in shotlist_doc["shots"])
-    _narration_sha = None
-    if "alignment_doc" in locals() and \
-            isinstance(alignment_doc, dict):
-        _narration_sha = alignment_doc.get("narration_sha256")
+    _master_sha = None
+    _journal_p = a.tts_journal or str(
+        Path(a.shotlist).resolve().parent
+        / "tts-journal.jsonl")
+    if Path(_journal_p).is_file():
+        try:
+            _master_sha = ao.accepted_master_sha256(
+                Path(_journal_p).read_bytes())
+        except OSError:
+            _master_sha = None
     if not _has_text_shots:
         print("preflight: acoustic onsets not applicable "
               "(no text-carrying statement shots)")
-    elif not _narration_sha:
-        print("PREFLIGHT INCOMPLETE at word-sync: the sealed "
-              "alignment carries no narration_sha256 — the "
-              "narration master cannot be located, so "
-              "acoustic onsets cannot be verified (lib-2.16)")
+    elif not _master_sha:
+        print("PREFLIGHT INCOMPLETE at word-sync: the "
+              "packet's TTS journal names no single "
+              "accepted narration master — the master "
+              "cannot be located from the sealed voice "
+              "record, so acoustic onsets cannot be "
+              "verified (lib-2.16, master locator fix)")
         print("no preflight record written — the full render "
               "must not start")
         return cr.EXIT_INCOMPLETE
@@ -2171,7 +2196,7 @@ def main() -> int:
         for _cand in _wav_candidates:
             try:
                 if sha256_bytes(_cand.read_bytes()) \
-                        == _narration_sha:
+                        == _master_sha:
                     acoustic_master = _cand
                     break
             except OSError:
@@ -2180,8 +2205,10 @@ def main() -> int:
             print("PREFLIGHT INCOMPLETE at word-sync: no WAV "
                   "among the packet's audio files or "
                   "--audio-file assets matches the sealed "
-                  "narration_sha256 — acoustic onsets cannot "
-                  "be verified (lib-2.16)")
+                  "narration master (the TTS journal's "
+                  f"accepted take, sha256 "
+                  f"{_master_sha[:12]}…) — acoustic onsets "
+                  "cannot be verified (lib-2.16)")
             print("no preflight record written — the full "
                   "render must not start")
             return cr.EXIT_INCOMPLETE
@@ -2829,10 +2856,12 @@ def main() -> int:
         "spec_parity": spec_parity_rec,
         "acoustic_onsets": (
             {"master_file": acoustic_master.name,
+             "master_sha256": _master_sha,
              "silences_measured": len(silences),
              "reveals_checked": stats["acoustic_checked"]}
             if acoustic_master is not None else
-            {"master_file": None, "silences_measured": 0,
+            {"master_file": None, "master_sha256": None,
+             "silences_measured": 0,
              "reveals_checked": 0}),
         "audio_denylist": audio_deny,
         "face_stage": face_stage,

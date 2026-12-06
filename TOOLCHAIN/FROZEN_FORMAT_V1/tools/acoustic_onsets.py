@@ -25,9 +25,10 @@ energy is actually present. Consumers: narration_assembly
 silences are supplied) and word_sync_audit (a reveal earlier
 than the acoustic onset, beyond the early tolerance, is a
 violation). still_preflight locates the master by the
-sealed alignment's narration_sha256 and supplies the
-intervals to both; no matching WAV → the word-sync layer
-is INCOMPLETE (the binding fails closed).
+sealed TTS journal's accepted-take hash
+(accepted_master_sha256) and supplies the intervals to
+both; no matching WAV → the word-sync layer is INCOMPLETE
+(the binding fails closed).
 
 Calibration (E14's real master, 24 kHz mono): threshold
 -42 dB, minimum silence 0.08 s reproduces the owner's
@@ -56,6 +57,57 @@ GUARD_S = 0.10
 # itself is not the word's energy, and refining to its end
 # would move the onset past the word.
 TAIL_SLACK_S = 0.25
+
+
+def accepted_master_sha256(journal_bytes):
+    """The sealed narration master's SHA-256, read from
+    the packet's TTS journal (JSONL bytes): the journal's
+    OK entries bind each take's WAV by hash, and its
+    ACCEPTED entry names the take the voice stage sealed.
+    Returns that take's hash when the journal names
+    exactly ONE accepted master hash; None otherwise
+    (no journal, no ACCEPTED entry, an accepted take with
+    no OK hash, or several different accepted hashes —
+    a multi-master journal names no single master, and
+    the caller fails closed).
+
+    This — not the sealed alignment's narration_sha256 —
+    is the master WAV's sealed identity: narration_sha256
+    is the locked TEXT's hash (narration_alignment.py
+    defines it so, and the episode seal binds text_lock
+    to it), so no WAV can ever match it. The first full
+    preflight to reach this layer on a real packet
+    (E15, 2026-12-06) proved the text-hash locator
+    unlocatable on every real packet; the journal chain
+    verifies on both real packets to hand (E14: take r12
+    → its master; E15: take r2 → its master)."""
+    import json
+    ok_by_take = {}
+    accepted = []
+    for line in journal_bytes.decode(
+            "utf-8", "replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            return None
+        if not isinstance(entry, dict):
+            return None
+        status = entry.get("status")
+        if status == "OK":
+            sha = entry.get("sha256")
+            if isinstance(sha, str) and len(sha) == 64:
+                ok_by_take[entry.get("take")] = sha
+        elif status == "ACCEPTED":
+            accepted.append(entry.get("take"))
+    if not accepted:
+        return None
+    if any(t not in ok_by_take for t in accepted):
+        return None
+    hashes = {ok_by_take[t] for t in accepted}
+    return hashes.pop() if len(hashes) == 1 else None
 
 
 def silence_intervals_from_wav(path, threshold_db=DEFAULT_THRESHOLD_DB,
