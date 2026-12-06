@@ -1147,6 +1147,21 @@ def filler_reencode_command(src, dest, target_kbps, fps,
                             "colormatrix=bt709",
             "-color_primaries", "bt709", "-color_trc", "bt709",
             "-colorspace", "bt709",
+            # The track timescale is pinned to the native
+            # chunk timescale (1/90000 — the render's own
+            # mp4 timescale, probed on un-floored chunks):
+            # an unpinned encode lands at 1/15360, a
+            # floored segment then joins at 1/15360 beside
+            # 1/90000 segments, and the assembly's
+            # stream-copy concat collapses the later
+            # segments' timestamps onto the first
+            # segment's duration (E15 Gate 5, measured:
+            # the assembled film probed 200.26 s of video
+            # against 593.39 s of audio; the same concat
+            # over timescale-uniform segments measures
+            # 593.37 s). Uniformity is the invariant every
+            # downstream concat assumes.
+            "-video_track_timescale", "90000",
             "-r", str(fps), str(dest)]
 
 
