@@ -347,7 +347,7 @@
        "at": 1.38
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 2.64
     },
     "focal": {
@@ -628,7 +628,7 @@
        "at": 0.73
       }
      ],
-     "zone": "center",
+     "zone": "right",
      "reveal": [
       0.05,
       0.9
@@ -856,7 +856,7 @@
        "at": 1.04
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 2.1
     },
     "focal": {
@@ -1181,7 +1181,7 @@
        "at": 4.74
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 5.76
     },
     "focal": {
@@ -2391,7 +2391,7 @@
        "at": 6.84
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 8.02
     },
     "focal": {
@@ -2566,7 +2566,7 @@
        "at": 6.1
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 7.58
     },
     "focal": {
@@ -2676,7 +2676,7 @@
        "at": 1.8
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 2.88
     },
     "focal": {
@@ -4310,7 +4310,7 @@
        "at": 2.88
       }
      ],
-     "zone": "center",
+     "zone": "left",
      "out": 4.36
     },
     "focal": {
@@ -5263,7 +5263,7 @@
        "at": 9.72
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 11.12
     },
     "focal": {
@@ -6063,7 +6063,7 @@
        "at": 5.16
       }
      ],
-     "zone": "center",
+     "zone": "lower",
      "out": 5.831
     },
     "focal": {
