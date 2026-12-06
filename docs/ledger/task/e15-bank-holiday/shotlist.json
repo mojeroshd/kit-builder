@@ -515,12 +515,7 @@
     "cue_id": "E15_011"
    },
    "template": "MapShot",
-   "props": {
-    "focal": {
-     "x": 0.736,
-     "y": 0.3162
-    }
-   },
+   "props": {},
    "asset_id": "map-usa-1933",
    "asset": {
     "file": "map-usa-1933.jpg"
@@ -535,64 +530,42 @@
    "narration": {
     "cue_id": "E15_012"
    },
-   "template": "TimelineChart2",
+   "template": "KineticStatement",
    "props": {
-    "chart": {
-     "axis": {
-      "from": "1933-02",
-      "to": "1933-04"
-     },
-     "events": [
+    "statement": {
+     "text": "Twenty-five states had shut their banks, or restricted withdrawals, by March 3; thirty-seven by inauguration morning; by the oath, all forty-eight had.",
+     "groups": [
       {
-       "label": "THE STATE HOLIDAYS",
-       "from": "1933-03",
-       "to": "1933-04"
-      }
-     ],
-     "milestones": [
-      {
-       "at": "1933-03",
-       "label": "25 STATES \u00b7 MAR 3",
-       "claim": "C06",
-       "value": 25,
-       "valueText": "25"
+       "text": "Twenty-five states had shut their banks, or restricted withdrawals, by March 3;",
+       "at": 0.05
       },
       {
-       "at": "1933-03",
-       "label": "37 STATES \u00b7 MAR 4",
-       "claim": "C06",
-       "value": 37,
-       "valueText": "37"
+       "text": "thirty-seven by inauguration morning;",
+       "at": 3.69
       },
       {
-       "at": "1933-03",
-       "label": "48 STATES \u00b7 BY THE OATH",
-       "claim": "C06",
-       "value": 48,
-       "valueText": "48"
+       "text": "by the oath, all forty-eight had.",
+       "at": 6.16
       }
      ],
+     "zone": "center",
      "reveal": [
-      0.4,
-      6.944
+      0.05,
+      0.9
      ],
      "out": 8.68
     },
-    "source": "FEDERAL RESERVE HISTORY \u00b7 FDIC",
-    "title": {
-     "text": "THE STATES CLOSE THE BANKS",
-     "reveal": [
-      0.25,
-      0.95
-     ],
-     "out": 8.68
+    "focal": {
+     "x": 0.4453,
+     "y": 0.2474
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
    "asset_id": "doc-newspaper-mar4",
    "asset": {
     "file": "doc-newspaper-mar4.jpg"
-   }
+   },
+   "credit": "Evening Star front page, March 4, 1933 \u00b7 Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_09",
@@ -972,7 +945,7 @@
       },
       {
        "text": "1933",
-       "at": 0.35
+       "at": 0.06
       },
       {
        "text": "it",
@@ -1189,7 +1162,7 @@
       },
       {
        "text": "It",
-       "at": 4.05
+       "at": 4.0
       },
       {
        "text": "needed",
@@ -1700,7 +1673,7 @@
      "words": [
       {
        "text": "You",
-       "at": 0.05
+       "at": 0.0
       },
       {
        "text": "will",
@@ -2506,7 +2479,7 @@
       },
       {
        "text": "Woodin",
-       "at": 0.31
+       "at": 0.4
       },
       {
        "text": "took",
@@ -2650,12 +2623,7 @@
     "cue_id": "E15_049"
    },
    "template": "MapShot",
-   "props": {
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    }
-   },
+   "props": {},
    "asset_id": "map-fed-districts",
    "asset": {
     "file": "map-fed-districts.jpg"
@@ -2741,7 +2709,7 @@
      "groups": [
       {
        "text": "Class A: sound \u2014 reopen at once.",
-       "at": 0.0
+       "at": -0.0
       },
       {
        "text": "Class B: weakened \u2014 reopen after reorganisation.",
@@ -3182,8 +3150,18 @@
      },
      "events": [
       {
-       "label": "THE COLLAPSE YEARS",
+       "label": "1930",
        "from": "1930-01",
+       "to": "1931-01"
+      },
+      {
+       "label": "1931",
+       "from": "1931-01",
+       "to": "1932-01"
+      },
+      {
+       "label": "1932",
+       "from": "1932-01",
        "to": "1933-01"
       }
      ],
@@ -3288,7 +3266,7 @@
      "words": [
       {
        "text": "In",
-       "at": 0.05
+       "at": 0.0
       },
       {
        "text": "the",
@@ -3404,7 +3382,7 @@
      "words": [
       {
        "text": "The",
-       "at": 0.05
+       "at": 0.0
       },
       {
        "text": "break",
@@ -3512,7 +3490,7 @@
      "groups": [
       {
        "text": "General Motors had agreed.",
-       "at": 0.0
+       "at": -0.0
       },
       {
        "text": "Chrysler had agreed.",
@@ -3719,11 +3697,11 @@
      "groups": [
       {
        "text": "On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused.",
-       "at": 0.0
+       "at": -0.0
       },
       {
        "text": "The decision, and the blame, would be his alone.",
-       "at": 5.55
+       "at": 5.5
       }
      ],
      "zone": "center",
@@ -3759,7 +3737,7 @@
      "groups": [
       {
        "text": "On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
-       "at": 0.0
+       "at": -0.0
       }
      ],
      "zone": "center",
@@ -4889,7 +4867,7 @@
      "words": [
       {
        "text": "Now",
-       "at": 0.05
+       "at": 0.0
       },
       {
        "text": "the",
@@ -4946,7 +4924,7 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": -0.0,
        "value": 0
       },
       {
@@ -4960,7 +4938,7 @@
     "label": {
      "text": "NEARLY \u00b7 BANKS THAT NEVER REOPENED",
      "reveal": [
-      0.0,
+      -0.0,
       0.7
      ],
      "out": 6.3
@@ -4996,15 +4974,15 @@
      "groups": [
       {
        "text": "You will hear it said that four thousand banks failed in the bank holiday.",
-       "at": 0.0
+       "at": -0.0
       },
       {
        "text": "That one sentence merges two different counts.",
-       "at": 3.92
+       "at": 3.97
       },
       {
        "text": "The nearly four thousand is the examination's count: the banks that did not pass.",
-       "at": 7.27
+       "at": 7.22
       }
      ],
      "zone": "center",
@@ -5782,7 +5760,7 @@
      "words": [
       {
        "text": "The",
-       "at": 0.05
+       "at": 0.0
       },
       {
        "text": "gold",

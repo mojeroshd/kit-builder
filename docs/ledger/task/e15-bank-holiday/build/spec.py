@@ -137,9 +137,16 @@ def build_spec(H):
     def MS(asset):
         # No props.path (E13 S17 precedent): the period map
         # itself carries the shot on its camera drift.
+        # No props.focal either (Gate 4 part 2, 2026-12-06):
+        # the map template centre-crops and applies no focal
+        # (gate fix round 8 refuses a declared non-centre map
+        # focal as dead data); the focals.json entries for the
+        # two maps were measured face positions on a map —
+        # meaningless — and are no longer emitted. Absent =
+        # centre crop, which is what has always rendered.
         def f(s, e):
             return {"template": "MapShot", "asset": asset,
-                    "props": {"focal": focal_for(asset)}}
+                    "props": {}}
         return f
 
     def bound(cue, anchor_text, s):
@@ -173,25 +180,30 @@ def build_spec(H):
     S["S6"] = KSW(["E15_010"], "photo-bank-run")
     S["S7"] = MS("map-usa-1933")
     def _s8(s, e):
-        dur = round(e - s, 3)
-        ms = [
-            {"at": "1933-03", "label": "25 STATES · MAR 3",
-             "claim": "C06", "value": 25, "valueText": "25"},
-            {"at": "1933-03", "label": "37 STATES · MAR 4",
-             "claim": "C06", "value": 37, "valueText": "37"},
-            {"at": "1933-03", "label": "48 STATES · BY THE OATH",
-             "claim": "C06", "value": 48, "valueText": "48"}]
-        return chart("TimelineChart2", "doc-newspaper-mar4",
-                     {"chart": {
-                         "axis": {"from": "1933-02", "to": "1933-04"},
-                         "events": [
-                             {"label": "THE STATE HOLIDAYS",
-                              "from": "1933-03", "to": "1933-04"}],
-                         "milestones": ms,
-                         "reveal": [0.4, round(dur * 0.8, 3)],
-                         "out": dur}},
-                     "THE STATES CLOSE THE BANKS",
-                     "FEDERAL RESERVE HISTORY · FDIC", s, e)
+        # Gate 4 part 2 (amendment A30): NOT the TimelineChart2
+        # of the design's CHART A declaration. The frozen
+        # layout's axis is month-resolution and refuses the
+        # chart's three milestones — all fall in 1933-03, so
+        # their labels collide at one x (the design's stacking
+        # assumption was wrong; the stills render threw the
+        # LimitError). The beat is a three-part verbal cascade,
+        # so it takes the library's triggered form for that
+        # shape — the grouped statement (downgrade 4's
+        # precedent), one group per clause, each landing on
+        # its spoken onset, over the cascade's own front page.
+        c = "E15_012"
+        g1 = ("Twenty-five states had shut their banks, or "
+              "restricted withdrawals, by March 3;")
+        g2 = "thirty-seven by inauguration morning;"
+        g3 = "by the oath, all forty-eight had."
+        text = f"{g1} {g2} {g3}"
+        groups = [(g1, c, "Twenty-five"),
+                  (g2, c, "thirty-seven"),
+                  (g3, c, "by", "morning")]
+        b = H.ks_groups(text, groups, "doc-newspaper-mar4",
+                        s, e, "center")
+        b["props"]["focal"] = focal_for("doc-newspaper-mar4")
+        return b
     S["S8"] = _s8
     S["S9"] = KSG(["E15_013", "E15_014"], "photo-capitol")
     S["S10"] = KSG(["E15_015"], "photo-bank-run-2")
@@ -292,12 +304,27 @@ def build_spec(H):
         # milestones bind by claim + displayed value against
         # the ledger row (A24) — no mechanism anchor is
         # authored for a figure the derivation cannot time.
+        # Gate 4 part 2 (amendment A32): the events are the
+        # three years themselves, one row each — not the
+        # single THE COLLAPSE YEARS bar of the design's
+        # CHART B declaration. A one-event timeline's payload
+        # is a single centred bar: the A13 plate fit refits
+        # its plate to that short extent and the refitted
+        # plot falls under the layout's 180 px floor (the
+        # stills render threw the LimitError on E15_47). The
+        # narration is three year-sentences; three year rows
+        # mirror it exactly, each bar spanning its own year,
+        # the counts riding as milestones above the axis.
         return chart("TimelineChart2", "doc-occ-table",
                      {"chart": {
                          "axis": {"from": "1930-01", "to": "1933-01"},
                          "events": [
-                             {"label": "THE COLLAPSE YEARS",
-                              "from": "1930-01", "to": "1933-01"}],
+                             {"label": "1930",
+                              "from": "1930-01", "to": "1931-01"},
+                             {"label": "1931",
+                              "from": "1931-01", "to": "1932-01"},
+                             {"label": "1932",
+                              "from": "1932-01", "to": "1933-01"}],
                          "milestones": ms,
                          "reveal": [0.4, round(dur * 0.8, 3)],
                          "out": dur}},

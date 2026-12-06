@@ -328,6 +328,90 @@ are named in the batch failure records archived in build/.
   and it stands in S69's on-screen sentence text. A written
   downgrade, per the standing rule.
 
+## Amendments at Gate 4 part 2 (2026-12-06)
+
+- A27 · The Las Vegas Age front page of Nov 1, 1932 does NOT
+  enter the pool, and S45 keeps its A6 treatment
+  (KineticStatement over photo-nevada-bank). The owner fetched
+  the page himself (UNLV Special Collections, node 639233;
+  the file is kept at runtime/e15/assets-raw/ as a sourcing
+  record, beside the Wateree page's precedent in src-raw).
+  The licence was read from the UNLV item page itself, as the
+  standing rule requires: the item node carries no rights
+  field, its issue's standardised-rights field is empty, and
+  the only rights statement the item page carries is the
+  portal's standard block — "This material is made available
+  to facilitate private study, scholarship, or research. It
+  may be protected by copyright, trademark, privacy,
+  publicity rights, or other interests not owned by UNLV.
+  Users are responsible for determining whether permissions
+  are necessary from rights owners for any intended use and
+  for obtaining all required permissions. Acknowledgement of
+  the UNLV University Libraries is requested." That statement
+  documents no clearance, so no licence string in the pool's
+  D4 grammar can honestly carry the page — the A17 precedent
+  governs (the Wateree Messenger page was excluded for the
+  same rights posture, and the one enumerated owner-decision
+  string covers a different, Internet-Archive-sourced paper).
+  Binding "Public domain" from any other label would be
+  inventing a licence the source page does not state.
+- A28 · The two MapShots (S7 map-usa-1933, S39
+  map-fed-districts) no longer declare a props.focal. The
+  declared values ({0.736, 0.3162} from a measured face
+  position on the period map; {0.5, 0.4}, the page default)
+  were dead data — the map template centre-crops and applies
+  no focal — and gate fix round 8 refuses a non-centre map
+  focal. Absent = centre crop, which is what has always
+  rendered; nothing on screen changes.
+- A30 · CHART A (S8) is NOT built as designed. The design
+  assumed the frozen layout stacks same-position milestones;
+  it refuses them — TimelineChart2's axis is month-resolution,
+  all three milestones fall in 1933-03, and their labels
+  collide at one x (the part-2 stills render threw the
+  layout's LimitError on E15_08). No honest spread exists:
+  the counts are real (25 by Mar 3, 37 by inauguration
+  morning, 48 by the oath — C06) and all belong to the same
+  days. The beat is a three-part verbal cascade, so it takes
+  the library's triggered form for that shape (downgrade 4's
+  precedent): a grouped KineticStatement over
+  doc-newspaper-mar4, one group per clause of cue 012, each
+  landing on its spoken onset. The three counts stay on
+  screen as the narration's own words; the episode's chart
+  heroes are S47 and S70. The CHART A declaration above is
+  superseded by this amendment.
+- A32 · CHART B (S47) carries its three years as three event
+  rows, not the single THE COLLAPSE YEARS bar of the CHART B
+  declaration. A one-event timeline's payload is a single
+  centred bar; the plate-fit machinery refits the plate to
+  that short extent and the refitted plot falls under the
+  layout's minimum height (the part-2 stills render threw
+  the LimitError on E15_47: plot 1769×158 against the 180 px
+  floor). The narration is three year-sentences (cues
+  063–065); three year rows mirror it exactly — each bar
+  spans its own year, the C02 counts ride as milestones
+  above the axis, and the collapse-years idea survives as
+  the chart's title. No figure, date or label count changes.
+- A31 · The full-mix build's loudnorm runs with an internal
+  true-peak parameter of −1.2 dBTP, not the −1.8 the E14
+  sample build used. Root cause, measured: E15's sealed
+  master peaks at −0.85 dBTP (LUFS −20.28), so at −1.8 the
+  limiter pinned the mastered mix at −15.04 LUFS — 0.54 dB
+  under the loudness target — while the bed ratio already
+  measured exact (−13.82 against the −13.83 target) over six
+  gain-solve iterations. −1.2 keeps 0.2 dB of margin under
+  the recipe's own acceptance ceiling (TP ≤ −1.0); every
+  target is unchanged (REL −13.83 dB, loudnorm −14.5 LUFS,
+  TP ≤ −1.0 dBTP). Gate 5's audio build inherits this
+  headroom for the same reason.
+- A29 · The corrected ASR was rebuilt with the current
+  build_corrected_asr (round 8's text-first partition): 86
+  of 1,579 entries re-stamped to their own atoms against the
+  pre-fix derivation, item-9 cross-check PASS. Amendment
+  A19's workaround is retired by the same fix — cue
+  E15_064 now carries its own tokens in the corrected
+  stream; the chart B milestone binding itself (claim C02,
+  label, sealed-alignment onset) is unchanged.
+
 ## Per-section plan (89 content shots + EndCard)
 
 ### Exhibit (cues 001–009)
