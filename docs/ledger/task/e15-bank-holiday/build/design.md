@@ -585,6 +585,42 @@ are named in the batch failure records archived in build/.
   the 34 `at` values were applied line-surgically,
   A47-style). No checker code, threshold or verdict
   logic changed.
+- A51 · THE SAMPLE SEAL STOPS ON A MACHINERY
+  CONTRADICTION, NOT AN EPISODE DEFECT (2026-12-06):
+  after the sample file, both bound layout manifests
+  and a deliverable block generated from the sample
+  build's completion manifest were archived in the
+  packet, and after the full preflight was re-run on
+  a clean tree (receipt git.dirty = false, exit 0),
+  the scene_sample record attempt failed on D12
+  alone: the samples measure 68.71 s rather than
+  60 s, and excerpt 2 spans 28.71 s rather than
+  20 s. Executed proof: the shared
+  `sample_windows.compute_windows` over the sealed
+  cue spans returns exactly the completion
+  manifest's windows (beginning 0–20 s; middle
+  285.8869–314.5959 s; end 573.38–593.38 s), while
+  the same module's `validate_windows` rejects that
+  middle window as not a 20-second sample. The
+  arithmetic is forced by the sealed cues: the
+  episode midpoint is 296.69 s, so the middle
+  window starts at the largest cue boundary at or
+  before 286.69 s (285.8869 s); its end must be the
+  smallest cue boundary at or after 305.8869 s,
+  and cue E15_069 runs unbroken from 304.9559 s to
+  314.5959 s, so the next lawful boundary is
+  314.5959 s. A hand-cut 20-second middle window
+  would either cut a cue mid-sentence or fail the
+  seal's recompute-from-cues comparison. The
+  builder and the seal therefore disagree on the
+  builder's own sanctioned output; no episode-content
+  change can satisfy both. Under the lean release
+  contract this is a between-episodes machinery fix,
+  not a mid-episode repair: no checker code,
+  threshold, cue, narration or sample bytes were
+  changed for it, and the scene_sample stage remains
+  unrecorded until that machinery contradiction is
+  resolved outside episode production.
 
 ## Per-section plan (89 content shots + EndCard)
 
