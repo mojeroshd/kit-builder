@@ -541,6 +541,116 @@ def run(cmd):
                           capture_output=True, text=True)
 
 
+# --- Lean release contract (شورا decision, 2026-12-06) ---
+# Six checks block a release: claim binding, the licence
+# record, design-time framing, word-sync, render integrity
+# and the final-film viewing. The face/framing layers the
+# calibration proved miscalibrated against shipped,
+# owner-approved episodes are ADVISORY: executed and
+# reported, never blocking. This writer therefore records
+# those layers' REAL verdicts and their findings under an
+# `advisory` section naming the contract, and continues
+# the run; the seal (episode_state.py) re-validates the
+# marking — contract id, non-empty findings, and for the
+# validator the focal/face audit's own stamp on every
+# finding — before reading any verdict as advisory. The
+# constants below are duplicated in the seal by design
+# (the frozen tools never import the SYSTEM tree); the
+# seal's copy is the one that decides.
+LEAN_RELEASE_CONTRACT = "lean-release-contract/2026-12-06"
+FOCAL_AUDIT_STAMPS = ("focal/face audit", "focal-face audit")
+
+
+def _validator_violations(stdout):
+    """The violation lines of a validator FAIL run: the
+    '  - ...' lines under the 'VALIDATOR FAIL (N
+    violations):' header, cross-checked against the
+    header's own count. The seal classifies validator
+    output textually the same way (its INCOMPLETE test);
+    this parse is the writer's half of that idiom.
+    Returns None when the output does not carry the FAIL
+    shape or the counts disagree — any doubt fails
+    closed."""
+    import re as _re
+    lines = (stdout or "").splitlines()
+    head, want = None, None
+    for i, ln in enumerate(lines):
+        m = _re.match(r"VALIDATOR FAIL \((\d+) violations?\):",
+                      ln)
+        if m:
+            head, want = i, int(m.group(1))
+            break
+    if head is None:
+        return None
+    out = []
+    for ln in lines[head + 1:]:
+        s = ln.strip()
+        if s.startswith("- "):
+            out.append(s[2:].strip())
+        elif s:
+            break
+    if not out or len(out) != want:
+        return None
+    return out
+
+
+def _focal_advisory_findings(stdout):
+    """The validator's findings when — and only when —
+    its FAIL is entirely the focal/face audit's stamped
+    geometric judgements: the parsed violation list, or
+    None. An INCOMPLETE marker anywhere in the output, an
+    unparseable output, or one unstamped violation (a
+    claim, licence or contract failure; the audit's own
+    absence shapes) leaves the FAIL blocking."""
+    if "VALIDATOR INCOMPLETE" in (stdout or ""):
+        return None
+    violations = _validator_violations(stdout)
+    if not violations:
+        return None
+    if not all(any(stamp in v for stamp in FOCAL_AUDIT_STAMPS)
+               for v in violations):
+        return None
+    return list(violations)
+
+
+def _face_advisory_findings(face_check):
+    """One finding string per face_check violation plus
+    one per recorded incomplete reason — the exact count
+    the seal cross-checks against the record's own
+    face_check content (_face_advisory_covers)."""
+    out = []
+    for v in face_check.get("violations") or []:
+        out.append(
+            f"{v.get('shot_id')}: rule {v.get('rule')} at "
+            f"frame {v.get('frame')} — {v.get('detail', '')}")
+    for s in face_check.get("shots") or []:
+        for r in s.get("incomplete_reasons") or []:
+            out.append(f"{s.get('shot_id')}: "
+                       f"{r.get('reason')}")
+    return out
+
+
+def _zoom_advisory_findings(zoom_check):
+    """One finding string per zoom violation on a FAIL,
+    or the incomplete reason(s) on an INCOMPLETE — the
+    counts the seal cross-checks (_zoom_advisory_covers)."""
+    if zoom_check.get("status") == "FAIL":
+        return [
+            f"{v.get('shot_id')}: rule {v.get('rule')} "
+            f"(dy={v.get('dy')}, end_h_frac="
+            f"{v.get('end_h_frac')}, asset_share="
+            f"{v.get('asset_share')})"
+            for v in zoom_check.get("violations") or []]
+    out = []
+    if zoom_check.get("reason"):
+        out.append(str(zoom_check["reason"]))
+    for s in zoom_check.get("shots") or []:
+        if s.get("state") == "INCOMPLETE":
+            out.append(f"{s.get('shot_id')}: "
+                       f"{s.get('scope_reason')}")
+    return out
+
+
 CARRIER_KINDS = ("photo", "doc", "map", "backdrop")
 OCCLUDER_KINDS = ("plate", "band", "matte", "map", "credit")
 
@@ -1933,6 +2043,13 @@ def main() -> int:
               "must not start")
         return 1
 
+    # Lean release contract (2026-12-06): the advisory
+    # layers' real verdicts and findings accumulate here
+    # and are stamped into the record at assembly; every
+    # other layer keeps the stop-on-failure flow below.
+    advisory_layers = {}
+    validator_status = "PASS"
+
     # --- face stage (fix-design v2 A6): face enumeration runs
     # BEFORE layout — the records the placement machinery and
     # the face gate consume are produced here, bound to each
@@ -2034,8 +2151,28 @@ def main() -> int:
             print("no preflight record written — the full "
                   "render must not start")
             return cr.EXIT_INCOMPLETE
-        return fail("validator", r)
-    print("preflight: validator PASS")
+        # Lean release contract (2026-12-06): a validator
+        # FAIL whose violations are ALL the focal/face
+        # audit's stamped geometric judgements is advisory
+        # — the real verdict and the findings are recorded
+        # and the run continues. Any other validator FAIL
+        # (claim binding, licences, contracts, the audit's
+        # own absence shapes) stops the run as before.
+        _vfindings = _focal_advisory_findings(r.stdout)
+        if _vfindings is None:
+            return fail("validator", r)
+        validator_status = "FAIL"
+        advisory_layers["validator"] = {"findings": _vfindings}
+        print("preflight: validator FAIL — ADVISORY under "
+              "the lean release contract (2026-12-06); the "
+              "findings are the focal/face audit's alone:")
+        for _f in _vfindings:
+            print(f"  - {_f}")
+        print("preflight: continuing — the advisory "
+              "findings are recorded in the preflight "
+              "record, not blocking")
+    else:
+        print("preflight: validator PASS")
 
     manifest_p = work / "manifest.json"
     r = run(["node", MANIFEST, shotlist_p, manifest_p])
@@ -2629,27 +2766,44 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    # Lean release contract (2026-12-06): the face-overlap
+    # layer is advisory — its FAIL and INCOMPLETE verdicts
+    # are recorded with their findings and the run
+    # continues. (A FaceDataError above stays a hard stop:
+    # malformed face-layer INPUT is a data error, not a
+    # finding.) The seal re-validates the marking against
+    # this record's own face_check content before reading
+    # the verdict as advisory.
     if face_check["status"] == "FAIL":
-        print("PREFLIGHT FAIL at face-overlap:")
+        print("preflight: face-overlap FAIL — ADVISORY "
+              "under the lean release contract (2026-12-06):")
         for v in face_check["violations"]:
             print(f"  - {v['shot_id']}: rule {v['rule']} at "
                   f"frame {v.get('frame')} — "
                   f"{v.get('detail', '')} (v2.11, Class B; "
                   f"OQ-12 ruling)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    if face_check["status"] == "INCOMPLETE":
-        print("PREFLIGHT INCOMPLETE at face-overlap:")
+        advisory_layers["face_overlap"] = {
+            "findings": _face_advisory_findings(face_check)}
+        print("preflight: continuing — the face findings "
+              "are recorded in the preflight record as "
+              "advisory, not blocking")
+    elif face_check["status"] == "INCOMPLETE":
+        print("preflight: face-overlap INCOMPLETE — "
+              "ADVISORY under the lean release contract "
+              "(2026-12-06):")
         for s in face_check["shots"]:
             for r in s.get("incomplete_reasons", []):
                 print(f"  - {s['shot_id']}: {r['reason']} "
                       f"(v2.11, Class B — the face state "
-                      f"cannot be certified, never a pass)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    print(f"preflight: face-overlap PASS "
+                      f"cannot be certified; recorded as an "
+                      f"advisory finding, never a pass)")
+        advisory_layers["face_overlap"] = {
+            "findings": _face_advisory_findings(face_check)}
+        print("preflight: continuing — the face findings "
+              "are recorded in the preflight record as "
+              "advisory, not blocking")
+    else:
+        print(f"preflight: face-overlap PASS "
           f"({face_check['shots_checked']} backed shot(s), "
           f"{face_check['subject_faces']} protected face(s), "
           f"{len(face_check['adjudicated'])} adjudicated, "
@@ -2662,8 +2816,9 @@ def main() -> int:
     # natural-framing band — judged on the raw backings
     # through the same chains the face layer derives from
     # (tools/zoom_framing_check.py). FAIL and INCOMPLETE
-    # carry the face layer's vocabulary: no record is
-    # written, the full render must not start.
+    # are ADVISORY under the lean release contract
+    # (2026-12-06): recorded with their findings, the run
+    # continues (see the verdict blocks below).
     # Round-3 P6: the face stage's records are the zoom
     # layer's cross-check for the DocPage branch — a
     # portrait recorded there (the pool's face record or
@@ -2703,46 +2858,61 @@ def main() -> int:
                                 recorded_faces=_recorded_faces,
                                 recorded_boxes_by_file=
                                 _recorded_boxes)
+    # Lean release contract (2026-12-06): the
+    # zoom-framing layer is advisory, like face-overlap —
+    # its FAIL and INCOMPLETE verdicts are recorded with
+    # their findings and the run continues. The writer
+    # soundness check below still guards a PASS verdict.
     if zoom_check["status"] == "FAIL":
-        print("PREFLIGHT FAIL at zoom-framing:")
+        print("preflight: zoom-framing FAIL — ADVISORY "
+              "under the lean release contract (2026-12-06):")
         for v in zoom_check["violations"]:
             print(f"  - {v['shot_id']}: rule {v['rule']} "
                   f"(dy={v['dy']}, end_h_frac="
                   f"{v['end_h_frac']}, asset_share="
                   f"{v['asset_share']}) (2026-12-04 root fix)")
-        print("no preflight record written — the full render "
-              "must not start")
-        return 1
-    if zoom_check["status"] == "INCOMPLETE":
-        print("PREFLIGHT INCOMPLETE at zoom-framing:")
+        advisory_layers["zoom_framing"] = {
+            "findings": _zoom_advisory_findings(zoom_check)}
+        print("preflight: continuing — the zoom findings "
+              "are recorded in the preflight record as "
+              "advisory, not blocking")
+    elif zoom_check["status"] == "INCOMPLETE":
+        print("preflight: zoom-framing INCOMPLETE — "
+              "ADVISORY under the lean release contract "
+              "(2026-12-06):")
         if zoom_check.get("reason"):
             print(f"  - {zoom_check['reason']}")
         for s in zoom_check["shots"]:
             if s["state"] == "INCOMPLETE":
                 print(f"  - {s['shot_id']}: "
                       f"{s['scope_reason']} — the zoom state "
-                      f"cannot be certified, never a pass")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    # Round-3 P1, writer level: the record this function
-    # is about to write stamps layers.zoom_framing from
-    # this verdict — re-derive its soundness HERE, at the
-    # writer, so a layer that somehow returns an unsound
-    # PASS (carriers present, none engaged, scope skips
-    # unproven) can never be stamped into a record.
-    _sound, _why = zf.layer_pass_is_sound(zoom_check)
-    if not _sound:
-        print("PREFLIGHT INCOMPLETE at zoom-framing "
-              "(writer check):")
-        print(f"  - {_why}")
-        print("no preflight record written — the full render "
-              "must not start")
-        return cr.EXIT_INCOMPLETE
-    print(f"preflight: zoom-framing PASS "
-          f"({zoom_check['shots_engaged']} engaged shot(s), "
-          f"{len(zoom_check['shots'])} photo carrier(s) "
-          f"recorded)")
+                      f"cannot be certified; recorded as an "
+                      f"advisory finding, never a pass")
+        advisory_layers["zoom_framing"] = {
+            "findings": _zoom_advisory_findings(zoom_check)}
+        print("preflight: continuing — the zoom findings "
+              "are recorded in the preflight record as "
+              "advisory, not blocking")
+    else:
+        # Round-3 P1, writer level: the record this
+        # function is about to write stamps
+        # layers.zoom_framing from this verdict —
+        # re-derive its soundness HERE, at the writer, so
+        # a layer that somehow returns an unsound PASS
+        # (carriers present, none engaged, scope skips
+        # unproven) can never be stamped into a record.
+        _sound, _why = zf.layer_pass_is_sound(zoom_check)
+        if not _sound:
+            print("PREFLIGHT INCOMPLETE at zoom-framing "
+                  "(writer check):")
+            print(f"  - {_why}")
+            print("no preflight record written — the full "
+                  "render must not start")
+            return cr.EXIT_INCOMPLETE
+        print(f"preflight: zoom-framing PASS "
+              f"({zoom_check['shots_engaged']} engaged "
+              f"shot(s), {len(zoom_check['shots'])} photo "
+              f"carrier(s) recorded)")
 
     # --- EndCard layer (2026-12-04 root fix): the closing
     # NEXT card vs the series catalogue + production queue
@@ -2919,13 +3089,22 @@ def main() -> int:
         "pack_dir": str(pack_dir.resolve()),
         "stills_dir": str(Path(a.stills_dir).resolve()),
         "fps": a.fps,
-        "layers": {"validator": "PASS", "layout": "PASS",
+        # Lean release contract (2026-12-06): the three
+        # advisory-capable layers carry their REAL
+        # verdicts — validator_status / the face and zoom
+        # checks' own statuses — never a stamped PASS the
+        # run did not produce. Every other layer is
+        # reachable only on its pass, so its literal stands.
+        "layers": {"validator": validator_status,
+                   "layout": "PASS",
                    "geometry": "PASS", "word_sync": "PASS",
                    "assembly": "PASS",
                    "window_gates": "PASS", "stills_pack": "PASS",
-                   "band_fit": "PASS", "face_overlap": "PASS",
+                   "band_fit": "PASS",
+                   "face_overlap": face_check["status"],
                    "face_stage": "PASS",
-                   "zoom_framing": "PASS", "endcard": "PASS",
+                   "zoom_framing": zoom_check["status"],
+                   "endcard": "PASS",
                    "chart_plate_margin": "PASS",
                    "spec_parity": spec_parity_rec["status"],
                    "audio_denylist": audio_deny["state"]},
@@ -2985,6 +3164,16 @@ def main() -> int:
         record["claim_designations_sha256"] = (
             sha256_bytes(Path(_desig_p).read_bytes())
             if Path(_desig_p).is_file() else None)
+    # Lean release contract (2026-12-06): the advisory
+    # section joins the record only when an advisory layer
+    # actually reported — a run with no advisory findings
+    # keeps the record's exact pre-contract shape. The
+    # section is inside the self-hash (it is set before
+    # seal_record), so it cannot be appended afterwards.
+    if advisory_layers:
+        record["advisory"] = {
+            "contract": LEAN_RELEASE_CONTRACT,
+            "layers": advisory_layers}
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     # K2a (W-01): the record is hash-bound (record_sha256 over
@@ -2995,6 +3184,16 @@ def main() -> int:
     print(f"preflight record -> {out_p} "
           f"({len(probes)} probes bound; shotlist "
           f"{record['shotlist_sha256'][:12]}…)")
+    if advisory_layers:
+        print("preflight: ADVISORY layers recorded under "
+              "the lean release contract (2026-12-06): "
+              + ", ".join(
+                  f"{name}="
+                  f"{record['layers'][name]} "
+                  f"({len(m['findings'])} finding(s))"
+                  for name, m in sorted(
+                      advisory_layers.items()))
+              + " — reported, not blocking")
     return 0
 
 

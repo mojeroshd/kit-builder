@@ -7091,5 +7091,365 @@ class EraIdentityRound8(unittest.TestCase):
                 errs[0]), errs)
 
 
+class LeanReleaseContract(unittest.TestCase):
+    """Lean release contract (شورا decision, 2026-12-06):
+    the face/framing layers are advisory — executed and
+    reported, never blocking. The preflight writer records
+    their REAL verdicts plus an `advisory` section naming
+    the contract; the seal reads a non-PASS verdict on
+    such a layer as an advisory finding ONLY when the
+    marking validates (contract id, non-empty findings,
+    the focal/face audit's stamp on every validator
+    finding, findings covering the record's own sections).
+    Blocking layers keep their full force: a failed or
+    missing blocking verdict still refuses the record,
+    and an advisory verdict WITHOUT a valid marking
+    refuses exactly as before the contract."""
+
+    FOCAL_1 = ('E99_02: props.focal (0.86, 0.85) lies '
+               'outside the recorded face box expanded by '
+               '0.25 of its size (focal-face audit, '
+               'post-E8 fix build; the E8_11 class)')
+    FOCAL_2 = ('E99_50: the audited face leaves the frame '
+               'under the cover crop + camera (focal/face '
+               'audit, root-fix build; the E1 Fisher class)')
+    FACE_FINDING = ('E99_01: rule text_over_face at frame '
+                    '10 — plate covers the recorded face')
+    ZOOM_FINDING = ('E99_01: rule eye_target (dy=0.3, '
+                    'end_h_frac=0.4, asset_share=0.5)')
+    NARR = 'e' * 64
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        # Fixture inputs the window gates re-derive from:
+        # one shot, one credit element held 3.0 s for a
+        # two-word text (need 1.2 s) — text_hold PASS with
+        # checked=1; every other gate's subject absent.
+        shotlist = {'shots': [{'shot_id': 'E99_01',
+                               'template': 'QuoteCard',
+                               'props': {}}]}
+        manifest = {'env': {'fps': 30},
+                    'shots': [{'shot_id': 'E99_01',
+                               'elements': [
+                                   {'kind': 'credit',
+                                    'id': 'c1',
+                                    'text': 'One two',
+                                    'frames': {'from': 0,
+                                               'to': 90}}]}]}
+        self.sl_bytes = (json.dumps(shotlist, indent=1)
+                         + '\n').encode()
+        self.mf_bytes = (json.dumps(manifest, indent=1)
+                         + '\n').encode()
+        (self.base / 'shotlist.json').write_bytes(
+            self.sl_bytes)
+        (self.base / 'manifest.json').write_bytes(
+            self.mf_bytes)
+        tools_dir, src_dir = E._frozen_tools_dir(), \
+            E._frozen_src_dir()
+        sys.path.insert(0, str(tools_dir))
+        import window_gates as wg
+        limits = json.loads(
+            (src_dir / 'limits.json').read_text())
+        self.wg = wg.compute(shotlist, manifest,
+                             limits)['window_gates']
+        for gate in self.wg.values():
+            self.assertIn(gate['status'],
+                          ('pass', 'not_applicable'),
+                          str(self.wg))
+        # The receipt binds the CURRENT tree's hashes —
+        # computed at run time, exactly as the seal reads
+        # them, so the fixture cannot go stale silently.
+        self.tools = {}
+        names = list(E.D6_GATE_MANIFEST['receipt_tools']) \
+            + ['face_overlap.py', 'deliverable_spec.py'] \
+            + [name for _, name in E.ROOTFIX_LAYER_TOOLS]
+        for name in dict.fromkeys(names):
+            p = E._resolve_receipt_tool(tools_dir, src_dir,
+                                        name)
+            self.assertIsNotNone(p, name)
+            self.tools[name] = hashlib.sha256(
+                p.read_bytes()).hexdigest()
+        self.config_sha = hashlib.sha256(
+            (src_dir / 'limits.json').read_bytes()).hexdigest()
+        self.spec_sha = hashlib.sha256(
+            (src_dir / 'deliverable-spec.json')
+            .read_bytes()).hexdigest()
+        self.cat_sha = hashlib.sha256(
+            E._canonical_catalogue_path()
+            .read_bytes()).hexdigest()
+
+    # -- fixture builders ---------------------------------
+
+    def _record(self, layers=None, advisory=None,
+                face_check=None, zoom=None):
+        lay = {'validator': 'PASS', 'layout': 'PASS',
+               'geometry': 'PASS', 'word_sync': 'PASS',
+               'assembly': 'PASS', 'stills_pack': 'PASS',
+               'band_fit': 'PASS', 'face_overlap': 'PASS',
+               'zoom_framing': 'PASS', 'endcard': 'PASS'}
+        if layers:
+            lay.update(layers)
+        rec = {
+            'shotlist_sha256': hashlib.sha256(
+                self.sl_bytes).hexdigest(),
+            'manifest_sha256': hashlib.sha256(
+                self.mf_bytes).hexdigest(),
+            'manifest_540p_sha256': 'f' * 64,
+            'window_gates': self.wg,
+            'layers': lay,
+            'face_check': face_check or {
+                'tool': 'face_overlap/2.11',
+                'violations': [], 'shots': [],
+                'adjudicated': []},
+            'zoom_framing': zoom or {
+                'status': 'PASS',
+                'shots': [{'state': 'PASS'}]},
+            'endcard': {'status': 'PASS',
+                        'cards': [{'state': 'PASS'}],
+                        'catalogue_sha256': self.cat_sha},
+            'narration_sha256': self.NARR,
+            'receipt': {'exit_status': 'complete',
+                        'git': {'commit': 'fixture',
+                                'dirty': False},
+                        'tools': dict(self.tools),
+                        'config_sha256': self.config_sha,
+                        'spec_sha256': self.spec_sha},
+        }
+        if advisory is not None:
+            rec['advisory'] = advisory
+        body = {k: v for k, v in rec.items()}
+        rec['record_sha256'] = hashlib.sha256(
+            (json.dumps(body, sort_keys=True,
+                        ensure_ascii=False, indent=2,
+                        allow_nan=False) + '\n'
+             ).encode()).hexdigest()
+        raw = (json.dumps(rec, indent=1) + '\n').encode()
+        (self.base / 'preflight-record.json').write_bytes(raw)
+        entry = {'date': '2026-12-06',
+                 'preflight': {
+                     'artifact': 'preflight-record.json',
+                     'sha256': hashlib.sha256(
+                         raw).hexdigest()}}
+        return entry, rec
+
+    def _marking(self, **layers):
+        return {'contract': E.LEAN_RELEASE_CONTRACT,
+                'layers': layers}
+
+    def _advisory_record(self):
+        face_check = {
+            'tool': 'face_overlap/2.11',
+            'violations': [{'shot_id': 'E99_01',
+                            'rule': 'text_over_face',
+                            'frame': 10,
+                            'detail': 'plate covers the '
+                                      'recorded face'}],
+            'shots': [{'shot_id': 'E99_01',
+                       'state': 'FAIL',
+                       'incomplete_reasons': []}],
+            'adjudicated': []}
+        zoom = {'status': 'FAIL',
+                'violations': [{'shot_id': 'E99_01',
+                                'rule': 'eye_target',
+                                'dy': 0.3,
+                                'end_h_frac': 0.4,
+                                'asset_share': 0.5}],
+                'shots': [{'state': 'FAIL'}]}
+        advisory = self._marking(
+            validator={'findings': [self.FOCAL_1,
+                                    self.FOCAL_2]},
+            face_overlap={'findings': [self.FACE_FINDING]},
+            zoom_framing={'findings': [self.ZOOM_FINDING]})
+        return self._record(
+            layers={'validator': 'FAIL',
+                    'face_overlap': 'FAIL',
+                    'zoom_framing': 'FAIL'},
+            advisory=advisory, face_check=face_check,
+            zoom=zoom)
+
+    def _d6(self, entry):
+        return E._d6_machine_errors(
+            entry, base=self.base,
+            narration_sha256=self.NARR, episode=15)
+
+    # -- the predicate ------------------------------------
+
+    def test_marking_validates(self):
+        _entry, rec = self._advisory_record()
+        for layer in ('validator', 'face_overlap',
+                      'zoom_framing'):
+            self.assertIsNotNone(
+                E._advisory_marking(rec, layer), layer)
+
+    def test_marking_rejects_wrong_contract(self):
+        rec = {'advisory': {'contract': 'other/contract',
+                            'layers': {'face_overlap':
+                                       {'findings': ['x']}}}}
+        self.assertIsNone(
+            E._advisory_marking(rec, 'face_overlap'))
+
+    def test_marking_rejects_empty_findings(self):
+        rec = {'advisory': {
+            'contract': E.LEAN_RELEASE_CONTRACT,
+            'layers': {'face_overlap': {'findings': []}}}}
+        self.assertIsNone(
+            E._advisory_marking(rec, 'face_overlap'))
+
+    def test_marking_rejects_non_advisory_layer(self):
+        rec = {'advisory': {
+            'contract': E.LEAN_RELEASE_CONTRACT,
+            'layers': {'endcard': {'findings': ['x']},
+                       'word_sync': {'findings': ['x']}}}}
+        self.assertIsNone(E._advisory_marking(rec, 'endcard'))
+        self.assertIsNone(
+            E._advisory_marking(rec, 'word_sync'))
+
+    def test_validator_marking_needs_the_focal_stamp(self):
+        rec = {'advisory': {
+            'contract': E.LEAN_RELEASE_CONTRACT,
+            'layers': {'validator': {'findings': [
+                self.FOCAL_1,
+                'E99_03: claim C99 is not in the ledger']}}}}
+        self.assertIsNone(E._advisory_marking(rec, 'validator'))
+        rec['advisory']['layers']['validator'] = {
+            'findings': [self.FOCAL_1, self.FOCAL_2]}
+        self.assertIsNotNone(
+            E._advisory_marking(rec, 'validator'))
+
+    def test_findings_must_cover_the_records_own_content(self):
+        _entry, rec = self._advisory_record()
+        face = E._advisory_marking(rec, 'face_overlap')
+        zoom = E._advisory_marking(rec, 'zoom_framing')
+        self.assertTrue(E._face_advisory_covers(rec, face))
+        self.assertTrue(E._zoom_advisory_covers(rec, zoom))
+        short = {'findings': []}
+        self.assertFalse(E._face_advisory_covers(rec, short))
+        rec2 = json.loads(json.dumps(rec))
+        rec2['face_check']['violations'].append(
+            {'shot_id': 'E99_02', 'rule': 'text_over_face',
+             'frame': 3, 'detail': 'a second violation the '
+                                   'marking does not list'})
+        self.assertFalse(
+            E._face_advisory_covers(rec2, face))
+
+    # -- root-fix bindings --------------------------------
+
+    def _rootfix_fixture(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        tools = Path(tmp.name)
+        hashes = {}
+        for _, name in E.ROOTFIX_LAYER_TOOLS:
+            data = (name + ' gate bytes').encode()
+            (tools / name).write_bytes(data)
+            hashes[name] = hashlib.sha256(data).hexdigest()
+        return tools, hashes
+
+    def test_rootfix_zoom_advisory_excused_endcard_never(self):
+        tools, hashes = self._rootfix_fixture()
+        pf = {'layers': {'zoom_framing': 'FAIL',
+                         'endcard': 'FAIL'},
+              'zoom_framing': {
+                  'status': 'FAIL',
+                  'violations': [{'shot_id': 'E99_01',
+                                  'rule': 'eye_target'}],
+                  'shots': [{'state': 'FAIL'}]},
+              'endcard': {'status': 'FAIL',
+                          'cards': [{'state': 'FAIL'}]},
+              'advisory': self._marking(
+                  zoom_framing={'findings': [self.ZOOM_FINDING]},
+                  endcard={'findings': ['anything']}),
+              'receipt': {'tools': dict(hashes)}}
+        blocked, fails = E._d6_rootfix_errors(
+            pf, dict(hashes), tools)
+        self.assertEqual(blocked, [])
+        self.assertEqual(len(fails), 1, str(fails))
+        self.assertIn('endcard', fails[0])
+
+    def test_rootfix_zoom_fail_without_marking_still_fails(self):
+        tools, hashes = self._rootfix_fixture()
+        pf = {'layers': {'zoom_framing': 'FAIL'},
+              'zoom_framing': {
+                  'status': 'FAIL',
+                  'violations': [{'shot_id': 'E99_01',
+                                  'rule': 'eye_target'}],
+                  'shots': [{'state': 'FAIL'}]},
+              'receipt': {'tools': dict(hashes)}}
+        _blocked, fails = E._d6_rootfix_errors(
+            pf, dict(hashes), tools)
+        self.assertTrue(
+            any('zoom_framing' in f for f in fails),
+            str(fails))
+
+    # -- the record path (the brief's two cases) ----------
+
+    def test_record_succeeds_with_advisory_findings(self):
+        entry, _rec = self._advisory_record()
+        self.assertEqual(self._d6(entry), [])
+
+    def test_record_succeeds_clean(self):
+        entry, _rec = self._record()
+        self.assertEqual(self._d6(entry), [])
+
+    def test_record_refuses_blocking_layer_failed(self):
+        entry, _rec = self._record(
+            layers={'word_sync': 'FAIL'})
+        errs = self._d6(entry)
+        self.assertTrue(
+            any('word_sync' in e for e in errs), str(errs))
+
+    def test_record_refuses_blocking_layer_missing(self):
+        entry, rec = self._record()
+        del rec['layers']['word_sync']
+        raw_path = self.base / 'preflight-record.json'
+        body = {k: v for k, v in rec.items()
+                if k != 'record_sha256'}
+        rec['record_sha256'] = hashlib.sha256(
+            (json.dumps(body, sort_keys=True,
+                        ensure_ascii=False, indent=2,
+                        allow_nan=False) + '\n'
+             ).encode()).hexdigest()
+        raw = (json.dumps(rec, indent=1) + '\n').encode()
+        raw_path.write_bytes(raw)
+        entry['preflight']['sha256'] = hashlib.sha256(
+            raw).hexdigest()
+        errs = self._d6(entry)
+        self.assertTrue(
+            any('word_sync' in e for e in errs), str(errs))
+
+    def test_record_refuses_unmarked_advisory_verdict(self):
+        # The pre-contract behaviour, preserved: a face
+        # FAIL with NO advisory marking refuses.
+        face_check = {
+            'tool': 'face_overlap/2.11',
+            'violations': [{'shot_id': 'E99_01',
+                            'rule': 'text_over_face',
+                            'frame': 10,
+                            'detail': 'plate covers the '
+                                      'recorded face'}],
+            'shots': [{'shot_id': 'E99_01',
+                       'state': 'FAIL',
+                       'incomplete_reasons': []}],
+            'adjudicated': []}
+        entry, _rec = self._record(
+            layers={'face_overlap': 'FAIL'},
+            face_check=face_check)
+        errs = self._d6(entry)
+        self.assertTrue(
+            any('face' in e for e in errs), str(errs))
+
+    def test_record_refuses_validator_marking_with_nonfocal(self):
+        advisory = self._marking(validator={'findings': [
+            self.FOCAL_1,
+            'E99_03: claim C99 is not in the ledger']})
+        entry, _rec = self._record(
+            layers={'validator': 'FAIL'}, advisory=advisory)
+        errs = self._d6(entry)
+        self.assertTrue(
+            any('validator' in e for e in errs), str(errs))
+
+
 if __name__ == '__main__':
     unittest.main()
