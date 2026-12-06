@@ -174,6 +174,45 @@ The pure assessor (assess_shot) takes plain data so the
 planted-defect proofs in root_gates_negative_tests.py run
 without a detector; the still_preflight adapter supplies
 the detector's faces.
+
+Gate repair round 9 (2026-12-06, the E15 calibration):
+the layer was run end-to-end over the shipped E14
+shotlist for the first time and failed 30 verdicts on a
+film the owner had approved — the calibration, not the
+film, was wrong in three places. (a) Prong (a) bound
+EVERY engaged face, but a camera has ONE target: it now
+binds only the carrier's target face (the dominant
+engaged face); a non-target engaged face is judged by
+the fill and containment prongs, never by the eye-target
+prongs. (b) When the target's eye line lies outside the
+centre interval every legal focal can reach, the old
+layer emitted per-prong violations no authoring could
+satisfy; that geometry now yields ONE design verdict
+(EYE_TARGET_UNREACHABLE) naming the shot
+unsatisfiable-as-authored — still a FAIL, still the
+author's move (re-treat the shot), never a flood.
+(c) Containment bound every magnification-only
+detection at half a pixel — far inside the chain's own
+proven transform-error bound (face_overlap's
+TRANSFORM_ERROR_BOUND_PX, 24 px), so real cover crops
+failed on crowd and print faces the shot's records are
+not about. Containment now binds the faces the shot's
+records are about — the face stage's recorded boxes for
+the asset (matched by IoU), plus the camera's target —
+at the proven 24 px tolerance; incidental detections
+are measured and reported on the face record
+(incidental_findings), not bound. A face lying fully
+off-screen binds only the target, or a face the focal
+aims at that is off-screen at both states (the Z-A
+subject shape); a non-target face that leaves the frame
+cleanly as the camera zooms to its subject is not a
+cut. Corollary for the adapter: a carrier whose faces
+are ALL immaterial (below MATERIAL_FRAC at both states,
+none the focal's aim) carries no zoom-framing claim —
+the adapter records it OUT_OF_SCOPE on the measured
+maximum; a material face (the round-6 subject floor,
+0.20) keeps the Z3 INCOMPLETE. The E14 control and its
+residuals are recorded in docs/DECISIONS.md (round 9).
 """
 
 import face_overlap as fo
@@ -215,13 +254,47 @@ def _last_frame(duration_s, fps=30):
 
 END_FACE_X_MIN_VISIBLE_FRAC = 0.5
 
-#: Prong (b4) containment tolerance, in frame pixels:
-#: an overflow must exceed half a pixel — the smallest
-#: unit the raster can show — to fail. Float noise in
-#: the chain arithmetic sits at ~1e-12; recorded
-#: overflows on real packets are 0 or >= 8 px (E14_61's
-#: secondary face), so the line separates cleanly.
-CONTAINMENT_TOL_PX = 0.5
+#: Prong (b4) containment tolerance, in frame pixels.
+#: Round 9 recalibration: the tolerance is the chain's
+#: own proven transform-error bound (face_overlap's
+#: TRANSFORM_ERROR_BOUND_PX) — the largest divergence
+#: between this model and the renderer that the face
+#: layer's proofs establish. The original half-pixel
+#: line sat 48x inside that bound, so it failed real
+#: cover crops for model error, not for framing (E15_06's
+#: crowd face, cut 16.7 px at the end state of a gentle
+#: drift, is the specimen). A cut deeper than the proven
+#: bound is a framing fact; a shallower one is not
+#: distinguishable from the model's own error.
+CONTAINMENT_TOL_PX = fo.TRANSFORM_ERROR_BOUND_PX
+
+#: The EYE_OUT_OF_FRAME point test keeps its own line:
+#: the pre-round-9 pixel tolerance. The 24 px bound
+#: governs a face BOX's overflow — where the model's
+#: box-placement error lives — but an eye is a point:
+#: the Z-E attack pinned an eye centre 17 px past the
+#: edge as a lost eye, and an eye centre past the edge
+#: is not rendered however the box error reads. The
+#: eye rule was calibrated by its own attack and round
+#: 9 does not move it.
+EYE_OUT_TOL_PX = 0.5
+
+#: Round 9: a face is MATERIAL to the zoom layer when
+#: its derived height at either state reaches this
+#: fraction of the frame height — the round-6 subject
+#: floor (the 0.20-fill cut face of R6-Z2 is a subject;
+#: a crowd face at 0.13 is not). Below it, and not the
+#: focal's aim, a face is background: measured and
+#: reported, owned by the face layer's plate rules.
+MATERIAL_FRAC = 0.20
+
+#: Round 9: a zoom-enumerated face is one of the shot's
+#: RECORDED faces when it matches a face-stage record
+#: box for the asset at this IoU (raw asset coordinates;
+#: the two enumerations run at different magnifications,
+#: so the same face's boxes differ by detector noise,
+#: not by identity).
+RECORDED_IOU_MIN = 0.5
 
 #: Prong (b4)'s materiality line for a face the fill
 #: prongs did NOT engage: the widened reach (Z-A/Z-B)
@@ -235,7 +308,8 @@ CONTAINMENT_MIN_FRAC = 0.10
 
 
 def assess_face(iw, ih, face, focal, camera, width, height,
-                duration_s, chain=None):
+                duration_s, chain=None, is_target=True,
+                containment_bound=True, bind_fully_off=True):
     """Judge ONE recorded face under one shot's camera.
     Returns a dict: engaged (end-state engagement), judged
     (materially present at either state), dy (prong a,
@@ -246,7 +320,18 @@ def assess_face(iw, ih, face, focal, camera, width, height,
     adapter injects it (supplement S6: the axes scale
     independently there, so heights read the y scale and
     widths the x scale) — evaluated at frame 0 and at the
-    last rendered frame."""
+    last rendered frame.
+
+    Round 9 scoping (assess_shot computes the flags; the
+    defaults reproduce the pre-round-9 verdicts for direct
+    callers): is_target — the eye-target prongs (a)/(a2)
+    bind only the carrier's target face; containment_bound
+    — the containment prongs bind only the faces the
+    shot's records are about (an unbound face's would-be
+    containment rules are reported as incidental_findings
+    instead); bind_fully_off — FACE_FULLY_OFF_SCREEN binds
+    the target, or a face the focal aims at that is
+    off-screen at both states."""
     fx = float(face["x"]); fy = float(face["y"])
     fw = float(face["w"]); fh = float(face["h"])
     if chain is None:
@@ -275,6 +360,7 @@ def assess_face(iw, ih, face, focal, camera, width, height,
            "start_h_frac": start_h_frac,
            "asset_share": fh / ih if ih else None,
            "dy": None, "start_shows": [], "violations": [],
+           "incidental_findings": [],
            "overflow_start_px": None,
            "overflow_end_px": None,
            "off_screen_start": False,
@@ -327,16 +413,32 @@ def assess_face(iw, ih, face, focal, camera, width, height,
         h_frac = (start_h_frac, end_h_frac)[state_idx]
         return judged or h_frac >= CONTAINMENT_MIN_FRAC - _EPS
 
-    if (out["off_screen_start"] and _reach(0)) or \
-            (out["off_screen_end"] and _reach(1)):
+    # Round 9: FACE_FULLY_OFF_SCREEN binds only where
+    # bind_fully_off says the framing can lose this face
+    # (the target, or a focal-aimed face off-screen at
+    # both states). A non-target face that is off-screen
+    # at one state only has left the frame cleanly — the
+    # overflow fields above still record the measurement.
+    if bind_fully_off and (
+            (out["off_screen_start"] and _reach(0)) or
+            (out["off_screen_end"] and _reach(1))):
         out["violations"].append("FACE_FULLY_OFF_SCREEN")
-    if (out["overflow_start_px"] is not None
-            and out["overflow_start_px"] > CONTAINMENT_TOL_PX
-            and _reach(0)) or \
-            (out["overflow_end_px"] is not None
-             and out["overflow_end_px"] > CONTAINMENT_TOL_PX
-             and _reach(1)):
-        out["violations"].append("FACE_OUT_OF_FRAME")
+    _partial = (out["overflow_start_px"] is not None
+                and out["overflow_start_px"]
+                > CONTAINMENT_TOL_PX
+                and _reach(0)) or \
+        (out["overflow_end_px"] is not None
+         and out["overflow_end_px"] > CONTAINMENT_TOL_PX
+         and _reach(1))
+    if _partial:
+        # Round 9: a partial cut binds the faces the
+        # shot's records are about; an incidental face's
+        # cut is measured and reported, not bound.
+        if containment_bound:
+            out["violations"].append("FACE_OUT_OF_FRAME")
+        else:
+            out["incidental_findings"].append(
+                "FACE_OUT_OF_FRAME")
     # Round 4 (seventh re-attack, Z-E): BOTH eyes are
     # judged, not the eye-line centre — a face can sit
     # half out of frame horizontally with its centre
@@ -366,13 +468,21 @@ def assess_face(iw, ih, face, focal, camera, width, height,
         for px, py in _eye_points():
             ex = ax * px + bx
             ey = ay * py + by
-            if ex < -CONTAINMENT_TOL_PX \
-                    or ex > width + CONTAINMENT_TOL_PX \
-                    or ey < -CONTAINMENT_TOL_PX \
-                    or ey > height + CONTAINMENT_TOL_PX:
+            if ex < -EYE_OUT_TOL_PX \
+                    or ex > width + EYE_OUT_TOL_PX \
+                    or ey < -EYE_OUT_TOL_PX \
+                    or ey > height + EYE_OUT_TOL_PX:
                 _eye_out = True
     if _eye_out:
-        out["violations"].append("EYE_OUT_OF_FRAME")
+        # Round 9: the target's eyes are the (a) family's
+        # own concern and always bind; a non-target face's
+        # eyes bind on the containment reach only when the
+        # face is one the shot's records are about.
+        if is_target or containment_bound:
+            out["violations"].append("EYE_OUT_OF_FRAME")
+        else:
+            out["incidental_findings"].append(
+                "EYE_OUT_OF_FRAME")
     # Round 4 (seventh re-attack, Z-D): the early return
     # keys on JUDGED, not engaged — a face materially
     # present at the start state (a zoom-out's opening
@@ -384,11 +494,14 @@ def assess_face(iw, ih, face, focal, camera, width, height,
     # face, whose INCOMPLETE path the adapter owns.
     if not judged:
         return out
-    # prong (a): frame centre at the end state, in raw px
+    # prong (a): frame centre at the end state, in raw px.
+    # dy is MEASURED for every judged face (the record
+    # keeps it) but BINDS only the carrier's target face
+    # (round 9) — a camera has one target.
     cy_raw = (height / 2.0 - by1) / ay1
     dy = (cy_raw - fy) / fh - _eye_frac(face)
     out["dy"] = dy
-    if abs(dy) > TOL_DY + _EPS:
+    if is_target and abs(dy) > TOL_DY + _EPS:
         out["violations"].append("EYE_TARGET")
     # prong (a2) EYE_TARGET_X (supplement S7): prong (a)
     # gates Y only, and within the validator's legal tx
@@ -403,9 +516,10 @@ def assess_face(iw, ih, face, focal, camera, width, height,
     sx1 = ax1 * (fx + fw) + bx1
     visible_x = min(sx1, float(width)) - max(sx0, 0.0)
     centre_x = (sx0 + sx1) / 2.0
-    if centre_x < -_EPS or centre_x > width + _EPS \
-            or visible_x < END_FACE_X_MIN_VISIBLE_FRAC \
-            * (sx1 - sx0) - _EPS:
+    if is_target and (
+            centre_x < -_EPS or centre_x > width + _EPS
+            or visible_x < END_FACE_X_MIN_VISIBLE_FRAC
+            * (sx1 - sx0) - _EPS):
         out["violations"].append("EYE_TARGET_X")
     # prong (b1): the end frame must not be a face fill
     if end_h_frac > END_FACE_MAX_FRAC + _EPS:
@@ -434,8 +548,20 @@ def assess_face(iw, ih, face, focal, camera, width, height,
     return out
 
 
+def _box_iou(a, b):
+    """IoU of two (x0, y0, x1, y1) boxes."""
+    x0 = max(a[0], b[0]); y0 = max(a[1], b[1])
+    x1 = min(a[2], b[2]); y1 = min(a[3], b[3])
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    inter = (x1 - x0) * (y1 - y0)
+    union = (a[2] - a[0]) * (a[3] - a[1]) \
+        + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
 def assess_shot(iw, ih, faces, focal, camera, width, height,
-                duration_s, chain=None):
+                duration_s, chain=None, recorded_boxes=None):
     """Judge EVERY recorded face of a shot (gate repair
     Z2 — the dominant-only selection let a larger manual
     box displace the real face). Returns {state,
@@ -449,21 +575,177 @@ def assess_shot(iw, ih, faces, focal, camera, width, height,
     of the verdict. `chain` injects the carrier's own
     transform (the DocPage chain for doc carriers,
     supplement S6); the photo chain is built from
-    focal/camera when none is given."""
+    focal/camera when none is given.
+
+    Round 9: every face is still ASSESSED (Z2 stands —
+    no face's fill/containment verdict is displaced),
+    but the eye-target prongs bind only the carrier's
+    TARGET: the face the camera is authored on — when
+    exactly one engaged detector face contains the
+    focal point, that face; else the dominant engaged
+    face among the DETECTOR faces (a manual_face row
+    may add scrutiny, never become the camera's target
+    in place of a detected face — the Z2 displacement
+    in its round-9 form; with no judged detector face
+    the dominant manual face is the target and the
+    adapter's SOLE_MANUAL rule owns the verdict). When the
+    target's eye line is outside the centre interval
+    every legal focal can reach at the end state, the
+    target's violations collapse to the single design
+    verdict EYE_TARGET_UNREACHABLE (the assessment
+    records the achievable dy interval): the shot is
+    unsatisfiable-as-authored and the author re-treats
+    it. `recorded_boxes` (the face stage's recorded
+    boxes for the asset, raw px [x, y, w, h]) scopes
+    containment to the faces the shot's records are
+    about; None (the pure-assessor fixtures) binds
+    containment on every face, as before round 9. The
+    return also carries material_face_present: an
+    unjudged face at/above MATERIAL_FRAC, or one the
+    focal aims at that itself reaches
+    CONTAINMENT_MIN_FRAC (in a dense crowd any focal
+    lands inside some small face's box by chance; an
+    aim is material only on a face big enough to aim
+    at) — the adapter's Z3 line between an INCOMPLETE
+    and a proven out-of-scope."""
     if not faces:
         return {"state": "NO_FACE", "dominant": None,
-                "assessments": []}
+                "assessments": [],
+                "material_face_present": False,
+                "target": None}
     if chain is None:
         chain = fo.photo_chain(iw, ih, focal, camera, width,
                                height)
     fps = 30
     last_frame, total = _last_frame(duration_s, fps)
-    ay1 = chain.at(last_frame, total, duration_s, fps)[1]
+    maps = [chain.at(0, total, duration_s, fps),
+            chain.at(last_frame, total, duration_s, fps)]
+    ay1 = maps[1][1]
+
+    def _geom(face):
+        fx = float(face["x"]); fy = float(face["y"])
+        fw = float(face["w"]); fh = float(face["h"])
+        hs = []
+        offs = []
+        for (ax, ay, bx, by) in maps:
+            hs.append(fh * ay / height)
+            sx0 = ax * fx + bx; sy0 = ay * fy + by
+            sx1 = ax * (fx + fw) + bx
+            sy1 = ay * (fy + fh) + by
+            offs.append(
+                min(sx1, float(width)) - max(sx0, 0.0) <= 0
+                or min(sy1, float(height)) - max(sy0, 0.0)
+                <= 0)
+        judged = hs[1] >= ENGAGE_FRAC - _EPS \
+            or hs[0] >= ENGAGE_FRAC - _EPS
+        return {"start_h": hs[0], "end_h": hs[1],
+                "judged": judged, "off": offs}
+
+    geoms = [_geom(f) for f in faces]
+    focal_pt = None
+    if isinstance(focal, dict) \
+            and isinstance(focal.get("x"), (int, float)) \
+            and isinstance(focal.get("y"), (int, float)):
+        focal_pt = (float(focal["x"]) * iw,
+                    float(focal["y"]) * ih)
+
+    def _focal_inside(face):
+        if focal_pt is None:
+            return False
+        return float(face["x"]) <= focal_pt[0] \
+            <= float(face["x"]) + float(face["w"]) \
+            and float(face["y"]) <= focal_pt[1] \
+            <= float(face["y"]) + float(face["h"])
+
+    def _recorded(face):
+        if recorded_boxes is None:
+            return True
+        box = (float(face["x"]), float(face["y"]),
+               float(face["x"]) + float(face["w"]),
+               float(face["y"]) + float(face["h"]))
+        for rb in recorded_boxes:
+            rbox = (float(rb[0]), float(rb[1]),
+                    float(rb[0]) + float(rb[2]),
+                    float(rb[1]) + float(rb[3]))
+            if _box_iou(box, rbox) >= RECORDED_IOU_MIN:
+                return True
+        return False
+
+    # The target: the dominant engaged face, detector
+    # faces first (Z2's lesson in round-9 form).
+    judged_idx = [i for i, g in enumerate(geoms)
+                  if g["judged"]]
+    det_idx = [i for i in judged_idx
+               if faces[i].get("source") != "manual"]
+    pool = det_idx if det_idx else judged_idx
+    target_idx = None
+    if pool:
+        # The camera is authored on the face its focal
+        # aims at: when exactly one pooled face contains
+        # the focal point, that face is the target (the
+        # E15_05 twin examiners — dominance alone picked
+        # the un-aimed twin by 0.00007 of frame height).
+        aimed = [i for i in pool if _focal_inside(faces[i])]
+        if len(aimed) == 1:
+            target_idx = aimed[0]
+        else:
+            target_idx = max(
+                pool, key=lambda i: (geoms[i]["end_h"],
+                                     geoms[i]["start_h"],
+                                     float(faces[i]["h"])))
+    assessments = []
+    for i, f in enumerate(faces):
+        is_t = i == target_idx
+        rec = _recorded(f)
+        bind_off = is_t or (
+            _focal_inside(f) and geoms[i]["off"][0]
+            and geoms[i]["off"][1])
+        a = assess_face(iw, ih, f, focal, camera, width,
+                        height, duration_s, chain=chain,
+                        is_target=is_t,
+                        containment_bound=rec or is_t,
+                        bind_fully_off=bind_off)
+        a["is_target"] = is_t
+        a["recorded"] = rec
+        assessments.append(a)
+    # Round 9 (b): the design verdict for a target no
+    # legal focal can centre. The end-state centre is
+    # affine in focal_y, so the two legal extremes bound
+    # the reachable interval; focal_x does not move the
+    # vertical centre in a photo chain.
+    if target_idx is not None and focal_pt is not None \
+            and getattr(chain, "kind", None) == "photo":
+        tf = faces[target_idx]
+        tfh = float(tf["h"])
+        eye_line = float(tf["y"]) \
+            + _eye_frac(tf) * tfh
+        cys = []
+        for fyv in (0.0, 1.0):
+            ch = fo.photo_chain(
+                iw, ih,
+                {"x": float(focal["x"]), "y": fyv},
+                camera, width, height)
+            _ax, _ay, _bx, _by = ch.at(
+                last_frame, total, duration_s, fps)
+            cys.append((height / 2.0 - _by) / _ay)
+        lo, hi = min(cys), max(cys)
+        if eye_line < lo - TOL_DY * tfh - _EPS \
+                or eye_line > hi + TOL_DY * tfh + _EPS:
+            ta = assessments[target_idx]
+            ta["violations"] = ["EYE_TARGET_UNREACHABLE"]
+            ta["eye_target_unreachable"] = True
+            ta["reachable_dy"] = [
+                (lo - float(tf["y"])) / tfh
+                - _eye_frac(tf),
+                (hi - float(tf["y"])) / tfh
+                - _eye_frac(tf)]
+    material = any(
+        max(g["start_h"], g["end_h"]) >= MATERIAL_FRAC - _EPS
+        or (_focal_inside(f)
+            and max(g["start_h"], g["end_h"])
+            >= CONTAINMENT_MIN_FRAC - _EPS)
+        for f, g in zip(faces, geoms))
     dom = max(faces, key=lambda f: float(f["h"]) * ay1)
-    assessments = [assess_face(iw, ih, f, focal, camera,
-                               width, height, duration_s,
-                               chain=chain)
-                   for f in faces]
     if any(a["violations"] for a in assessments):
         state = "FAIL"
     elif any(a["judged"] for a in assessments):
@@ -471,7 +753,10 @@ def assess_shot(iw, ih, faces, focal, camera, width, height,
     else:
         state = "NO_DOMINANT_FACE"
     return {"state": state, "dominant": dom,
-            "assessments": assessments}
+            "assessments": assessments,
+            "material_face_present": material,
+            "target": faces[target_idx]
+            if target_idx is not None else None}
 
 
 def camera_moves(camera):

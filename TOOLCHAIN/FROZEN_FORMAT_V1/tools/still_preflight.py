@@ -933,7 +933,8 @@ def _adjudicated_kind(rows, shot_id, face):
 
 def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                    adjudication_rows, env, fps,
-                   recorded_faces=None):
+                   recorded_faces=None,
+                   recorded_boxes_by_file=None):
     """The zoom-framing layer (2026-12-04 root fix; gate
     repair 2026-12-04; tools/zoom_framing_check.py): for
     every carrier in scope, the camera's end target and
@@ -1014,6 +1015,14 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                            zf.CONTAINMENT_TOL_PX,
                        "face_containment_min_frac":
                            zf.CONTAINMENT_MIN_FRAC,
+                       "material_frac": zf.MATERIAL_FRAC,
+                       "containment_scope":
+                           "the face stage's recorded faces "
+                           "for the asset plus the camera's "
+                           "target (round 9)",
+                       "eye_target_scope":
+                           "the carrier's target face only "
+                           "(round 9)",
                        "end_state": "last rendered frame"},
              "shots": [], "shots_engaged": 0,
              "violations": [], "status": "PASS"}
@@ -1028,7 +1037,7 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
 
     def assess_and_record(rec, iw, ih, detector_faces,
                           focal, camera, duration_s,
-                          chain=None):
+                          chain=None, recorded_boxes=None):
         """Split the detector faces into judged subjects
         and adjudicated non-subjects (S6), judge every
         subject (detector + manual rows, Z2), record
@@ -1115,7 +1124,8 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         faces = judged + manual_by_shot.get(sid, [])
         out = zf.assess_shot(iw, ih, faces, focal, camera,
                              width, height, duration_s,
-                             chain=chain)
+                             chain=chain,
+                             recorded_boxes=recorded_boxes)
         # Round-3 P13: a PASS whose judged faces are ALL
         # manual_face rows rests on hand-written boxes
         # alone — a manual row may add scrutiny, never be
@@ -1141,6 +1151,20 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 "overflow_start_px": a_["overflow_start_px"],
                 "overflow_end_px": a_["overflow_end_px"],
                 "violations": a_["violations"]}
+            # Round 9: the calibration's own record —
+            # which face was the camera's target, whether
+            # the face is one of the shot's recorded
+            # faces, the containment findings measured
+            # but not bound, and the design verdict when
+            # the target's geometry is unsatisfiable.
+            face_rec["is_target"] = a_.get("is_target")
+            face_rec["recorded"] = a_.get("recorded")
+            face_rec["incidental_findings"] = \
+                a_.get("incidental_findings") or []
+            if a_.get("eye_target_unreachable"):
+                face_rec["eye_target_unreachable"] = True
+                face_rec["reachable_dy"] = \
+                    a_.get("reachable_dy")
             if f_.get("_adjudication_claim"):
                 # Z-F: the row claimed this measured
                 # face away; the claim is on the record,
@@ -1374,7 +1398,10 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 enum = enumerate(path, chain.max_scale())
                 out = assess_and_record(
                     rec, iw, ih, enum.get("faces", []),
-                    eff_focal, camera, duration_s)
+                    eff_focal, camera, duration_s,
+                    recorded_boxes=(
+                        recorded_boxes_by_file or {}).get(
+                        shot_asset))
             except fo.FaceCheckUnavailable as exc:
                 rec["state"] = "INCOMPLETE"
                 rec["scope_reason"] = f"detector unavailable: {exc}"
@@ -1416,11 +1443,41 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
                 # Gate repair Z3: faces are recorded on the
                 # backing but none engaged — a face on
                 # screen the gate did not judge is not a
-                # pass.
-                rec["state"] = "INCOMPLETE"
-                rec["scope_reason"] = "faces recorded on " \
-                    "the backing but none engaged — a face " \
-                    "the gate did not judge (fail closed)"
+                # pass. Round 9 corollary: the Z3 fear is a
+                # MATERIAL face — a near-subject just under
+                # the engagement line, or a face the focal
+                # aims at. A carrier whose measured faces
+                # are ALL immaterial (crowd and background
+                # faces below MATERIAL_FRAC at both states,
+                # none the focal's aim) carries no
+                # zoom-framing claim: the framing neither
+                # targets nor can lose a face, and the face
+                # layer's plate rules still own those
+                # faces. Proven out of scope on the
+                # measured maximum, never on silence.
+                if out.get("material_face_present"):
+                    rec["state"] = "INCOMPLETE"
+                    rec["scope_reason"] = "faces recorded " \
+                        "on the backing but none engaged " \
+                        "— a face the gate did not judge " \
+                        "(fail closed)"
+                else:
+                    _mx = 0.0
+                    for _a in out["assessments"]:
+                        _mx = max(
+                            _mx,
+                            _a["end_h_frac"] or 0.0,
+                            _a["start_h_frac"] or 0.0)
+                    rec["state"] = "OUT_OF_SCOPE"
+                    rec["scope_proven"] = True
+                    rec["scope_reason"] = (
+                        "faces measured on the backing, "
+                        "none material — the largest is "
+                        f"{_mx:.3f} of the frame height "
+                        "at either state and none is the "
+                        "focal's aim; the framing neither "
+                        "targets nor can lose a face "
+                        "(round 9)")
             elif out["state"] == "NO_FACE":
                 # Gate repair Z3: detector silence on an
                 # in-scope carrier is not a pass either; a
@@ -2614,16 +2671,38 @@ def main() -> int:
     # enumeration cannot find is a contradiction, not an
     # absence.
     _recorded_faces = {}
+    _recorded_boxes = {}
     if face_stage is not None:
         for _f, _r in _fs_records.items():
             _recorded_faces[_f] = {
                 "pool_face":
                     _r.get("pool_face_record") == "face",
                 "stage_faces": len(_r.get("faces") or [])}
+        # Round 9: the face stage's recorded boxes per
+        # asset, in raw pixels — the zoom layer's
+        # containment scope (the faces the shot's records
+        # are about).
+        from PIL import Image as _Im, ImageOps as _IO
+        for _f, _r in _fs_records.items():
+            _faces = _r.get("faces") or []
+            if not _faces:
+                continue
+            _p = Path(a.assets_dir) / _f
+            if not _p.is_file():
+                continue
+            with _Im.open(_p) as _im:
+                _iw, _ih = _IO.exif_transpose(_im).size
+            _recorded_boxes[_f] = [
+                [_b["x0"] * _iw, _b["y0"] * _ih,
+                 (_b["x1"] - _b["x0"]) * _iw,
+                 (_b["y1"] - _b["y0"]) * _ih]
+                for _b in _faces]
     zoom_check = run_zoom_layer(shotlist, manifest_doc,
                                 Path(a.assets_dir), face_rows,
                                 env, a.fps,
-                                recorded_faces=_recorded_faces)
+                                recorded_faces=_recorded_faces,
+                                recorded_boxes_by_file=
+                                _recorded_boxes)
     if zoom_check["status"] == "FAIL":
         print("PREFLIGHT FAIL at zoom-framing:")
         for v in zoom_check["violations"]:

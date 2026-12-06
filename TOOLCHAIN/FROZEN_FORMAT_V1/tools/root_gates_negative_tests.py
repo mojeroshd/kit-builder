@@ -1412,9 +1412,12 @@ out = zf.assess_shot(
     1920, 1080, 6)
 a = out["assessments"][0]
 expect("Z-A: a face off-screen at both states FAILs "
-       "FACE_FULLY_OFF_SCREEN",
+       "(round 9: the geometry is unsatisfiable-as-"
+       "authored — no legal focal centres its eyes — "
+       "so the single design verdict names it; the "
+       "off-screen measurements stand on the record)",
        out["state"] == "FAIL"
-       and "FACE_FULLY_OFF_SCREEN" in a["violations"]
+       and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
        and a["off_screen_start"] and a["off_screen_end"],
        f"violations={a['violations']}")
 
@@ -1709,11 +1712,16 @@ out = zf.assess_shot(1200, 1800, [ZD_FACE],
                      1920, 1080, 6)
 a = out["assessments"][0]
 expect("Z-D assessor: a judged-but-unengaged zoom-out "
-       "face is judged by EYE_TARGET (dy +7.420)",
+       "face is judged by prong (a) (dy +7.420) — round "
+       "9: at focal y 0.95 the eyes are already outside "
+       "every legal focal's reach, so the verdict is "
+       "the design verdict EYE_TARGET_UNREACHABLE; the "
+       "face is still judged and dy still recorded",
        out["state"] == "FAIL" and a["judged"]
        and not a["engaged"]
        and abs(a["dy"] - 7.420) < 0.01
-       and "EYE_TARGET" in a["violations"],
+       and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
+       and a.get("eye_target_unreachable"),
        f"dy={a['dy']} violations={a['violations']}")
 with tempfile.TemporaryDirectory() as td:
     _jpeg(td, "feet.jpg", 1200, 1800)
@@ -1727,9 +1735,10 @@ with tempfile.TemporaryDirectory() as td:
     with _StubFaces({"feet.jpg": [ZD_FACE]}):
         layer = _zoom(sl, man, td)
     expect("Z-D adapter: the feet-aimed zoom-out FAILs "
-           "through run_zoom_layer (EYE_TARGET named)",
+           "through run_zoom_layer (round 9: the design "
+           "verdict EYE_TARGET_UNREACHABLE named)",
            layer["status"] == "FAIL"
-           and any(v["rule"] == "EYE_TARGET"
+           and any(v["rule"] == "EYE_TARGET_UNREACHABLE"
                    for v in layer["violations"]),
            f"status={layer['status']}")
 
@@ -1765,9 +1774,16 @@ out = zf.assess_shot(2400, 1200,
                      1920, 1080, 6)
 a = out["assessments"][0]
 expect("Z-E assessor: centre inside, left eye out — "
-       "EYE_OUT_OF_FRAME fires on the eye band",
+       "round 9: this geometry is also unsatisfiable-"
+       "as-authored by 6 px of dy (the asset's scaled "
+       "height equals the frame height, so the focal "
+       "is vertically inert and the centre is pinned "
+       "0.270 face heights from the eye line), so the "
+       "single design verdict names the shot; the "
+       "eye-band rule's standing proof on a satisfiable "
+       "geometry is R9-Z7 below and Z-B",
        out["state"] == "FAIL"
-       and "EYE_OUT_OF_FRAME" in a["violations"]
+       and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
        and abs(a["overflow_end_px"] - 138.4) < 1.0,
        f"overflow_end={a['overflow_end_px']} "
        f"violations={a['violations']}")
@@ -2042,6 +2058,270 @@ with tempfile.TemporaryDirectory() as td:
                f"focal y=0.0 is judged as it renders "
                f"(report A N4)",
                ok, f"rec={rec}")
+
+# ============================================================
+# ROUND 9 (2026-12-06, the E15 calibration). The layer
+# ran end-to-end over the shipped E14 shotlist for the
+# first time and produced 30 verdicts on an approved
+# film: prong (a) bound every engaged face though a
+# camera has one target; unsatisfiable geometries
+# flooded per-prong violations no authoring could fix;
+# containment bound magnification-only detections at
+# half a pixel, 48x inside the chain's own proven
+# error bound. The calibration: (a) binds the target
+# face only; an unsatisfiable target yields the single
+# design verdict EYE_TARGET_UNREACHABLE; containment
+# binds the shot's recorded faces plus the target at
+# the proven 24 px tolerance, incidental detections
+# measured and reported; a carrier whose faces are all
+# immaterial is proven out of scope on the measurement.
+# ============================================================
+
+# --- R9-Z1: prong (a) binds the target face only.
+# Two engaged detector faces: the smaller one's dy is
+# +0.995 (a framing aimed a full face height off its
+# eyes) — as a non-target it is MEASURED, not bound;
+# the dominant face is clean and the shot PASSes. Swap
+# the sizes and the bad face becomes the target: its
+# EYE_TARGET stands.
+_t = {"x": 600, "y": 600, "w": 700, "h": 800,
+      "landmarks": None}
+_b = {"x": 1500, "y": 300, "w": 300, "h": 400,
+      "landmarks": None}
+out = zf.assess_shot(2400, 3000, [_t, _b],
+                     {"x": 0.5, "y": 0.10}, CAM,
+                     1920, 1080, 6.5)
+_at = out["assessments"][0]
+_ab = out["assessments"][1]
+expect("R9-Z1 assessor: a non-target engaged face's "
+       "dy is measured, not bound by prong (a)",
+       out["state"] == "PASS" and _at["is_target"]
+       and not _ab["is_target"]
+       and abs(_ab["dy"] - 0.995) < 0.02
+       and "EYE_TARGET" not in _ab["violations"]
+       and not _at["violations"],
+       f"state={out['state']} dy_b={_ab['dy']}")
+_b2 = {"x": 1500, "y": 300, "w": 500, "h": 700,
+       "landmarks": None}
+_t2 = {"x": 600, "y": 700, "w": 500, "h": 400,
+       "landmarks": None}
+out = zf.assess_shot(2400, 3000, [_t2, _b2],
+                     {"x": 0.5, "y": 0.10}, CAM,
+                     1920, 1080, 6.5)
+_at2 = out["assessments"][0]
+_ab2 = out["assessments"][1]
+expect("R9-Z1 assessor: the dominant engaged face IS "
+       "the target — its EYE_TARGET stands",
+       out["state"] == "FAIL" and _ab2["is_target"]
+       and "EYE_TARGET" in _ab2["violations"]
+       and "EYE_TARGET" not in _at2["violations"],
+       f"state={out['state']} "
+       f"viol_b={_ab2['violations']}")
+
+# --- R9-Z2: E15_58's real geometry (the fireside-chat
+# photo: the face sits too high in a landscape asset
+# for the gentle zoom-out's window ever to centre its
+# eyes) yields the SINGLE design verdict, with the
+# achievable dy interval on the record. The same face
+# under a harder zoom is satisfiable: plain EYE_TARGET
+# for the mis-aimed focal, no design verdict.
+_f58 = {"x": 704.2, "y": 151.2, "w": 381.3, "h": 525.8,
+        "landmarks": None}
+out = zf.assess_shot(
+    2560, 1995, [_f58], {"x": 0.3523, "y": 0.1799},
+    {"scaleFrom": 1.2, "scaleTo": 1.04,
+     "txFrom": 1.2, "txTo": -1.2}, 1920, 1080, 10.82)
+a = out["assessments"][0]
+expect("R9-Z2 assessor: E15_58's geometry yields the "
+       "single design verdict EYE_TARGET_UNREACHABLE",
+       out["state"] == "FAIL"
+       and a["violations"] == ["EYE_TARGET_UNREACHABLE"]
+       and a.get("eye_target_unreachable")
+       and a["reachable_dy"][0] > zf.TOL_DY
+       and a["reachable_dy"][1] > a["reachable_dy"][0],
+       f"violations={a['violations']} "
+       f"reach={a.get('reachable_dy')}")
+# The same asset and camera with the face lower in the
+# frame (eye line inside the reachable interval) and a
+# focal authored away from it: satisfiable, mis-aimed
+# — plain EYE_TARGET, no design verdict.
+_f58b = {"x": 704.2, "y": 700, "w": 381.3, "h": 525.8,
+         "landmarks": None}
+out = zf.assess_shot(
+    2560, 1995, [_f58b], {"x": 0.3523, "y": 0.9},
+    {"scaleFrom": 1.2, "scaleTo": 1.04,
+     "txFrom": 1.2, "txTo": -1.2}, 1920, 1080, 10.82)
+a = out["assessments"][0]
+expect("R9-Z2 control: a reachable face mis-aimed by "
+       "the focal keeps plain EYE_TARGET — no design "
+       "verdict",
+       "EYE_TARGET" in a["violations"]
+       and "EYE_TARGET_UNREACHABLE" not in a["violations"]
+       and not a.get("eye_target_unreachable"),
+       f"violations={a['violations']}")
+
+# --- R9-Z3: a planted bad camera on E14 geometry —
+# the pre-fix E14_01 input (focal at the neck) is
+# satisfiable (a legal focal centres the eyes), so it
+# keeps the plain EYE_TARGET verdict, never the
+# design verdict.
+out = assess(2192, 3190, CLEVELAND, {"x": 0.42,
+                                     "y": 0.48})
+a = out["assessments"][0]
+expect("R9-Z3 assessor: the neck-aimed E14_01 input "
+       "FAILs EYE_TARGET (satisfiable, mis-aimed)",
+       out["state"] == "FAIL"
+       and "EYE_TARGET" in a["violations"]
+       and "EYE_TARGET_UNREACHABLE"
+       not in a["violations"],
+       f"violations={a['violations']}")
+
+# --- R9-Z4: containment scope. A recorded face cut by
+# 146 px binds; an identical cut on a face the shot's
+# records do NOT carry (a magnification-only
+# detection) is reported as an incidental finding, not
+# bound; a recorded face cut by 12 px — inside the
+# chain's proven 24 px transform-error bound — is not
+# a violation at all.
+_c = {"x": 700, "y": 1300, "w": 400, "h": 500,
+      "landmarks": None}
+_ra = {"x": 1700, "y": 1200, "w": 280, "h": 350,
+       "landmarks": None}
+_ib = {"x": 100, "y": 1200, "w": 280, "h": 350,
+       "landmarks": None}
+_rd = {"x": 1644, "y": 1300, "w": 200, "h": 300,
+       "landmarks": None}
+_cam4 = {"scaleFrom": 1.04, "scaleTo": 1.20,
+         "txFrom": 0, "txTo": 0}
+out = zf.assess_shot(
+    2000, 3000, [_c, _ra, _ib, _rd],
+    {"x": 0.5, "y": 0.5}, _cam4, 1920, 1080, 6.5,
+    recorded_boxes=[[700, 1300, 400, 500],
+                    [1700, 1200, 280, 350],
+                    [1644, 1300, 200, 300]])
+_ac, _aa, _ai, _ad = out["assessments"]
+expect("R9-Z4 assessor: containment binds the shot's "
+       "recorded faces at the proven tolerance; an "
+       "incidental face's cut is reported, not bound",
+       out["state"] == "FAIL"
+       and "FACE_OUT_OF_FRAME" in _aa["violations"]
+       and _aa["recorded"] and not _ai["recorded"]
+       and "FACE_OUT_OF_FRAME" not in _ai["violations"]
+       and "FACE_OUT_OF_FRAME"
+       in _ai["incidental_findings"]
+       and "FACE_OUT_OF_FRAME" not in _ad["violations"]
+       and "FACE_OUT_OF_FRAME"
+       not in _ad["incidental_findings"]
+       and not _ac["violations"],
+       f"a={_aa['violations']} "
+       f"i={_ai['violations']}/{_ai['incidental_findings']} "
+       f"d={_ad['violations']}")
+
+# --- R9-Z5 (adapter): a crowd carrier whose faces are
+# all immaterial is OUT_OF_SCOPE on the measurement;
+# one material face (0.21 of frame height, a hair
+# under engagement) keeps the Z3 INCOMPLETE.
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "crowd.jpg", 2400, 3000)
+    sl = {"shots": [{"shot_id": "R9CROWD",
+                     "duration_s": 6,
+                     "asset": {"file": "crowd.jpg"}}]}
+    man = {"shots": [{"shot_id": "R9CROWD", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": CAM,
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    small = [{"x": 100, "y": 100, "w": 60, "h": 56,
+              "landmarks": None},
+             {"x": 2000, "y": 100, "w": 60, "h": 56,
+              "landmarks": None},
+             {"x": 100, "y": 2700, "w": 60, "h": 56,
+              "landmarks": None}]
+    with _StubFaces({"crowd.jpg": small}):
+        layer = _zoom(sl, man, td)
+    rec = _rec(layer, "R9CROWD")
+    expect("R9-Z5 adapter: an all-immaterial crowd "
+           "carrier is OUT_OF_SCOPE on the measured "
+           "maximum (round 9)",
+           rec["state"] == "OUT_OF_SCOPE"
+           and rec["scope_proven"]
+           and layer["status"] == "PASS",
+           f"rec={rec['state']} "
+           f"reason={rec.get('scope_reason')}")
+with tempfile.TemporaryDirectory() as td:
+    _jpeg(td, "material.jpg", 2400, 3000)
+    sl = {"shots": [{"shot_id": "R9MAT",
+                     "duration_s": 6,
+                     "asset": {"file": "material.jpg"}}]}
+    man = {"shots": [{"shot_id": "R9MAT", "elements": [
+        {"kind": "photo",
+         "bbox": {"x": 0, "y": 0, "w": 1920, "h": 1080},
+         "camera": CAM,
+         "focal": {"x": 0.5, "y": 0.5}}]}]}
+    big = [{"x": 900, "y": 1400, "w": 200, "h": 236,
+            "landmarks": None}]
+    with _StubFaces({"material.jpg": big}):
+        layer = _zoom(sl, man, td)
+    rec = _rec(layer, "R9MAT")
+    expect("R9-Z5 adapter: a material face (0.21) under "
+           "the engagement line keeps the Z3 INCOMPLETE",
+           rec["state"] == "INCOMPLETE"
+           and layer["status"] == "INCOMPLETE",
+           f"rec={rec['state']}")
+
+# --- R9-Z6: a non-target face that leaves the frame
+# cleanly as the camera zooms to its subject is not a
+# cut; the same face as the carrier's target binds
+# FACE_FULLY_OFF_SCREEN.
+_t6 = {"x": 1000, "y": 1285, "w": 400, "h": 500,
+       "landmarks": None}
+_e6 = {"x": 900, "y": 1850, "w": 380, "h": 280,
+       "landmarks": None}
+_cam6 = {"scaleFrom": 1.0, "scaleTo": 2.0,
+         "txFrom": 0, "txTo": 0}
+out = zf.assess_shot(2400, 3600, [_t6, _e6],
+                     {"x": 0.5, "y": 0.35}, _cam6,
+                     1920, 1080, 6)
+_ae = out["assessments"][1]
+expect("R9-Z6 assessor: a non-target face exiting "
+       "cleanly under a zoom-in is not bound by "
+       "FACE_FULLY_OFF_SCREEN",
+       out["state"] == "PASS"
+       and _ae["off_screen_end"]
+       and "FACE_FULLY_OFF_SCREEN"
+       not in _ae["violations"]
+       and not _ae["violations"],
+       f"state={out['state']} viol={_ae['violations']}")
+out = zf.assess_shot(2400, 3600, [_e6],
+                     {"x": 0.5, "y": 0.35}, _cam6,
+                     1920, 1080, 6)
+_ae = out["assessments"][0]
+expect("R9-Z6 control: the same face as the target "
+       "binds FACE_FULLY_OFF_SCREEN",
+       out["state"] == "FAIL"
+       and "FACE_FULLY_OFF_SCREEN" in _ae["violations"],
+       f"viol={_ae['violations']}")
+
+# --- R9-Z7: the Z-E straddle on a satisfiable
+# geometry (the face 30 px lower: dy +0.176, inside
+# tolerance) — the eye-band rule fires
+# EYE_OUT_OF_FRAME in its own right.
+out = zf.assess_shot(2400, 1200,
+                     [{"x": 500, "y": 430, "w": 300,
+                       "h": 320, "landmarks": None}],
+                     {"x": 0.5, "y": 0.5},
+                     {"scaleFrom": 1.0, "scaleTo": 1.5,
+                      "txFrom": 0, "txTo": -8},
+                     1920, 1080, 6)
+a = out["assessments"][0]
+expect("R9-Z7 assessor: centre inside, left eye out "
+       "on a satisfiable geometry — EYE_OUT_OF_FRAME "
+       "fires on the eye band",
+       out["state"] == "FAIL"
+       and "EYE_OUT_OF_FRAME" in a["violations"]
+       and "EYE_TARGET_UNREACHABLE"
+       not in a["violations"],
+       f"violations={a['violations']}")
 
 print()
 if FAILURES:
