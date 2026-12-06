@@ -157,7 +157,6 @@ import chart_plate_margin as cpm  # noqa: E402  (lib-2.16 label reserve)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
-import lean_contract as lc  # noqa: E402  (lean release contract)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import spec_parity_check as spc  # noqa: E402  (programme item (h): spec <-> manifest parity)
 import window_gates  # noqa: E402  (the window-gates contract)
@@ -555,12 +554,11 @@ def run(cmd):
 # marking — contract id, non-empty findings, and for the
 # validator the focal/face audit's own stamp on every
 # finding — before reading any verdict as advisory. The
-# contract identity and stamps below are read from
-# lean_contract.py — the one definition the writer, the
-# seal and the render path share; the seal re-validates
-# the marking before reading any verdict as advisory.
-LEAN_RELEASE_CONTRACT = lc.LEAN_RELEASE_CONTRACT
-FOCAL_AUDIT_STAMPS = lc.FOCAL_AUDIT_STAMPS
+# constants below are duplicated in the seal by design
+# (the frozen tools never import the SYSTEM tree); the
+# seal's copy is the one that decides.
+LEAN_RELEASE_CONTRACT = "lean-release-contract/2026-12-06"
+FOCAL_AUDIT_STAMPS = ("focal/face audit", "focal-face audit")
 
 
 def _validator_violations(stdout):
