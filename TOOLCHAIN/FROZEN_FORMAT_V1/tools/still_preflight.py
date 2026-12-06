@@ -1669,6 +1669,19 @@ def main() -> int:
                          "claims-value binding (root-fix batch 2, "
                          "item 1); default: the claim-ledger.csv "
                          "beside the shotlist, when one exists")
+    ap.add_argument("--claim-designations", default=None,
+                    help="a designations sidecar (JSON "
+                         "{claim_id: [written forms]}) for a "
+                         "claim ledger that predates the "
+                         "claim_value column — the validator "
+                         "builds the designated value sets "
+                         "from it, each form machine-checked "
+                         "against its row's own standing "
+                         "claim text (designated-mode value "
+                         "sets; the E15 bridge); default: the "
+                         "claim-designations.json beside the "
+                         "shotlist, when one exists. Its "
+                         "SHA-256 is bound into the record")
     ap.add_argument("--banned", default=None,
                     help="the episode's banned-claims file "
                          "(banned-claims.json) for the "
@@ -1924,6 +1937,15 @@ def main() -> int:
         Path(shotlist_p).resolve().parent / "claim-ledger.csv")
     if Path(_claims_p).is_file():
         vcmd += ["--claims", _claims_p]
+    # Designated-mode value sets: the designations sidecar
+    # for a column-less ledger, same derivation — the
+    # packet's claim-designations.json beside its shotlist,
+    # an explicit --claim-designations wins.
+    _desig_p = a.claim_designations or str(
+        Path(shotlist_p).resolve().parent
+        / "claim-designations.json")
+    if Path(_desig_p).is_file():
+        vcmd += ["--claim-designations", _desig_p]
     # Root-fix batch 2, item 2: the banned-claims scan, same
     # derivation — the packet's banned-claims.json beside its
     # shotlist, an explicit --banned wins.
@@ -2847,6 +2869,14 @@ def main() -> int:
         record["banned_sha256"] = (
             sha256_bytes(Path(_banned_p).read_bytes())
             if Path(_banned_p).is_file() else None)
+        # The designations sidecar joins the same binding
+        # (designated-mode value sets): the validator
+        # consumed it to build the designated sets, so
+        # its hash is part of the Gate-4 record and a
+        # post-binding edit is visible at seal time.
+        record["claim_designations_sha256"] = (
+            sha256_bytes(Path(_desig_p).read_bytes())
+            if Path(_desig_p).is_file() else None)
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     # K2a (W-01): the record is hash-bound (record_sha256 over

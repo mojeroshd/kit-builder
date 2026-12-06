@@ -1604,7 +1604,14 @@ def _status_head(status):
 
 #: The episode from which claim binding runs in
 #: DESIGNATED mode (round-3 fix 1): the ledger's
-#: claim_value column is the row's one binding value.
+#: claim_value column designates the row's binding
+#: value SET (one value, or several ';'-separated —
+#: designated-mode value sets: a row like E15 C02
+#: binds 1,350 / 2,293 / 1,453, one per chart point).
+#: A ledger that predates the column designates
+#: through a sidecar instead (load_claim_designations
+#: — the E15 bridge); a ledger with neither cannot
+#: run the designated check.
 CLAIM_DESIGNATED_FROM_EPISODE = 15
 
 _CORRECTED_SPLIT = re.compile(r"-\s*CORRECTED\b", re.I)
@@ -1718,6 +1725,65 @@ def _row_numbers(row):
     return _anchor_numbers(",".join(parts)), ",".join(parts)
 
 
+_QUALIFIER_LEAD_RE = re.compile(
+    r"^(?:more than|at least|nearly|over|under)\s+"
+    r"(?:about\s+|around\s+)?", re.I)
+
+
+def _designated_form_value(form):
+    """The number ONE designated value form names, or
+    None when the form is not a declared value: a
+    leading bound qualifier ('more than $147,000,000' —
+    the qualifier itself binds through _row_qualifiers)
+    is stripped, then the WHOLE remainder must parse
+    as a declared value at its own declared scale
+    (_strict_value_text read through
+    _ANCHOR_UNIT_SCALES — the same declared-text
+    language the display side is judged in, so a form
+    and a display can never disagree about scale)."""
+    text = _QUALIFIER_LEAD_RE.sub("", (form or "").strip())
+    parsed = _strict_value_text(text)
+    if parsed is None:
+        return None
+    core, unit, _dec = parsed
+    scale = _ANCHOR_UNIT_SCALES.get(unit)
+    if scale is None:
+        return None
+    return core * scale
+
+
+def _designated_cell_values(cid, cell):
+    """The VALUE SET a claim_value cell designates
+    (designated-mode value sets): the cell lists the
+    row's binding values separated by ';' — the
+    ledger's own list punctuation (E15 C02's claim text
+    states its three suspensions '1,350 in 1930; 2,293
+    in 1931; 1,453 in 1932'). Each item must be one
+    declared value or the ledger is misshapen
+    (ValueError): a cell whose items name no parseable
+    value designates nothing, and an unparseable item
+    must not pass silently as prose."""
+    vals = set()
+    for item in cell.split(";"):
+        item = item.strip()
+        if not item:
+            continue
+        val = _designated_form_value(item)
+        if val is None:
+            raise ValueError(
+                f"ledger row {cid}: claim_value item "
+                f"{item!r} is not a declared value — a "
+                f"designated cell lists the row's binding "
+                f"values, one declared value per "
+                f"';'-separated item")
+        vals.add(val)
+    if not vals:
+        raise ValueError(
+            f"ledger row {cid}: claim_value {cell!r} "
+            f"designates no value")
+    return vals
+
+
 def _parse_claim_ledger(text):
     """The full ledger parse: (numbers, dups, designated,
     status, superseded, qualifiers).
@@ -1732,11 +1798,16 @@ def _parse_claim_ledger(text):
     the figure as written.
 
     designated: when the ledger carries a claim_value
-    column, {claim_id: the row's ONE designated binding
-    value, or None for a row whose cell is empty}; the
-    cell must yield exactly one number or the ledger is
-    misshapen (ValueError). None (the map itself) when
-    the column does not exist — the legacy format.
+    column, {claim_id: the row's designated binding
+    value SET (a set of numbers — one for the common
+    single-value cell, several for a ';'-separated
+    cell), or None for a row whose cell is empty};
+    every cell item must be one declared value or the
+    ledger is misshapen (ValueError). None (the map
+    itself) when the column does not exist — the
+    legacy format; a column-less ledger designates
+    through a sidecar instead (load_claim_designations
+    returns this same map shape).
 
     status: {claim_id: the row's recorded status,
     lower-cased} ('' when the ledger has no status
@@ -1789,13 +1860,8 @@ def _parse_claim_ledger(text):
             if not cell:
                 designated[cid] = None
             else:
-                vals = _anchor_numbers(cell)
-                if len(set(vals)) != 1:
-                    raise ValueError(
-                        f"ledger row {cid}: claim_value "
-                        f"{cell!r} does not yield exactly "
-                        f"one designated value")
-                designated[cid] = vals[0]
+                designated[cid] = _designated_cell_values(
+                    cid, cell)
         if st == "corrected":
             # The split runs on the CLAIM text, not the
             # joined row: the joined text carries the
@@ -1835,6 +1901,119 @@ def load_claim_ledger_full(path):
         Path(path).read_text(encoding="utf-8"))
 
 
+def _standing_claim_text(row):
+    """The text of a ledger row that STANDS: for a
+    'corrected' row, the half after the recorded split
+    marker (the brief half is the wrong statement of
+    the row's quantity and designates nothing — the
+    round-3 P10 discipline, applied to designation);
+    otherwise the whole claim text. Never the source
+    column: its prose quotes other documents and is
+    not the row's own assertion."""
+    claim_text = row.get("claim") or ""
+    if _status_head(row.get("status") or "") == "corrected":
+        m = _CORRECTED_SPLIT.search(claim_text)
+        if m:
+            return claim_text[m.end():]
+    return claim_text
+
+
+def _form_appears_verbatim(form, text):
+    """A designated form appears in a row's standing
+    claim text AS ITSELF — not as a fragment of a
+    larger figure: '25' inside '250' is not the row
+    stating 25, and '34' inside '15.34' is not the row
+    stating 34. The form must stand with no digit,
+    thousands comma or decimal point fused to either
+    side of it."""
+    pat = (r"(?<![0-9,.])" + re.escape(form) +
+           r"(?![0-9,])(?!\.[0-9])")
+    return re.search(pat, text) is not None
+
+
+def load_claim_designations(ledger_path, sidecar_path):
+    """The designated map for a ledger that predates
+    the claim_value column, built from a DESIGNATIONS
+    SIDECAR (designated-mode value sets — the E15
+    bridge): a JSON object {claim_id: [written forms]}
+    authored from the sealed ledger. Every form must
+    (a) name a real row of the ledger, (b) appear
+    VERBATIM in that row's own standing claim text —
+    the sidecar designates only what the sealed row
+    itself states, so it cannot invent a value the
+    Gate 1 record never made — and (c) parse as one
+    declared value at its declared scale. The returned
+    map covers every ledger row: a row the sidecar
+    does not name designates nothing (None), exactly
+    an empty claim_value cell. Raises ValueError on
+    any violation — a misshapen or unfaithful sidecar
+    fails closed, like a misshapen ledger. A ledger
+    that already carries the claim_value column
+    refuses a sidecar outright: two designation
+    sources for one row are a conflict, never a merge."""
+    ledger_text = Path(ledger_path).read_text(
+        encoding="utf-8")
+    rows = list(_csv.DictReader(_io.StringIO(ledger_text)))
+    if not rows or "claim_id" not in rows[0]:
+        raise ValueError(
+            "the ledger carries no claim_id column")
+    if "claim_value" in rows[0]:
+        raise ValueError(
+            "the claim ledger already designates through "
+            "its claim_value column — a designations "
+            "sidecar beside it is a second, conflicting "
+            "designation source")
+    try:
+        sidecar = json.loads(
+            Path(sidecar_path).read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise ValueError(
+            f"the designations sidecar is not valid "
+            f"JSON: {exc}") from exc
+    if not isinstance(sidecar, dict):
+        raise ValueError(
+            "the designations sidecar must be a JSON "
+            "object {claim_id: [written forms]}")
+    by_id = {}
+    for row in rows:
+        cid = (row.get("claim_id") or "").strip()
+        if cid:
+            by_id[cid] = row
+    designated = {cid: None for cid in by_id}
+    for cid, forms in sidecar.items():
+        if cid not in by_id:
+            raise ValueError(
+                f"designations sidecar: claim {cid!r} is "
+                f"not a row of the episode claim ledger")
+        if not isinstance(forms, list) or not forms \
+                or any(not isinstance(f, str)
+                       or not f.strip() for f in forms):
+            raise ValueError(
+                f"designations sidecar: claim {cid} must "
+                f"map to a non-empty list of written "
+                f"forms")
+        standing = _standing_claim_text(by_id[cid])
+        vals = set()
+        for form in forms:
+            form = form.strip()
+            if not _form_appears_verbatim(form, standing):
+                raise ValueError(
+                    f"designations sidecar: form {form!r} "
+                    f"does not appear verbatim in claim "
+                    f"{cid}'s standing claim text — the "
+                    f"sidecar may designate only what the "
+                    f"sealed row itself states")
+            val = _designated_form_value(form)
+            if val is None:
+                raise ValueError(
+                    f"designations sidecar: form {form!r} "
+                    f"for claim {cid} is not a declared "
+                    f"value at a declared scale")
+            vals.add(val)
+        designated[cid] = vals
+    return designated
+
+
 def check_claim_bindings(v, shot, ledger, designated=None,
                          status=None, superseded=None,
                          episode_num=None, qualifiers=None):
@@ -1852,15 +2031,25 @@ def check_claim_bindings(v, shot, ledger, designated=None,
     Two binding modes:
       DESIGNATED (episode >= CLAIM_DESIGNATED_FROM_EPISODE,
       the format for new packets): the row's claim_value
-      column is the ONE value the row binds. Whole-row
-      matching let any number ANYWHERE in a row's text
-      validate — the statute date 1890 in E14 C01's text
-      ('Act of July 14 1890') passed as C01's value. A row
+      column designates the value SET the row binds —
+      one value, or several ';'-separated values for a
+      row whose design displays more than one of its
+      figures (E15 C02's three suspension counts, one
+      per chart point). Whole-row matching let any
+      number ANYWHERE in a row's text validate — the
+      statute date 1890 in E14 C01's text ('Act of
+      July 14 1890') passed as C01's value. A row
       carrying no designated value refuses bindings in
-      this mode. When the ledger predates the column, the
-      caller reports the run INCOMPLETE (the designated
-      check cannot run) and elements are counted here but
-      not value-checked.
+      this mode. A ledger that predates the column
+      designates through a sidecar instead
+      (load_claim_designations — the E15 bridge: the
+      sealed ledger is never edited, and every
+      designated form must appear verbatim in its
+      row's own standing claim text). When a packet
+      has NEITHER source, the caller reports the run
+      INCOMPLETE (the designated check cannot run)
+      and elements are counted here but not
+      value-checked.
       LEGACY (pre-existing rows and episodes): whole-row
       matching, the recorded behaviour — MINUS the values
       a 'corrected' row supersedes and MINUS every value
@@ -1931,18 +2120,21 @@ def check_claim_bindings(v, shot, ledger, designated=None,
         if designated_mode:
             if designated is None:
                 continue  # the caller reports the run
-                # INCOMPLETE: no claim_value column, so
+                # INCOMPLETE: neither a claim_value
+                # column nor a designations sidecar, so
                 # the designated check cannot run
             dv = designated.get(cid)
-            if dv is None:
+            if not dv:
                 v.add(f"{label}: claim {cid} carries no "
                       f"designated claim_value in the "
                       f"ledger — from episode "
                       f"{CLAIM_DESIGNATED_FROM_EPISODE} a "
-                      f"bound row must designate the one "
-                      f"value it binds (round-3 fix 1)")
+                      f"bound row must designate the "
+                      f"value(s) it binds (round-3 fix 1; "
+                      f"value sets: designated-mode "
+                      f"value-set fix)")
                 continue
-            candidates = [dv]
+            candidates = sorted(dv)
         else:
             sup = (superseded or {}).get(cid) or set()
             if sup and _numeric_anchor_match(
@@ -4701,6 +4893,17 @@ def _main_inner(v: Violations) -> int:
                          "item 1). Claim-bound elements without "
                          "a supplied ledger are INCOMPLETE, "
                          "never a pass")
+    ap.add_argument("--claim-designations",
+                    help="a designations sidecar (JSON "
+                         "{claim_id: [written forms]}) for a "
+                         "claim ledger that predates the "
+                         "claim_value column: the forms "
+                         "designate each row's binding value "
+                         "set, each machine-checked to appear "
+                         "verbatim in its row's own standing "
+                         "claim text (the E15 bridge — "
+                         "designated-mode value sets). "
+                         "Requires --claims")
     ap.add_argument("--banned",
                     help="the episode's banned-claims file "
                          "(banned-claims.json, root-fix batch 2, "
@@ -4787,18 +4990,41 @@ def _main_inner(v: Violations) -> int:
                   f"declared by more than one row — a binding "
                   f"to it is ambiguous (root-fix batch 2, "
                   f"item 1)")
-        if _ep_num is not None and _ep_num >= \
-                CLAIM_DESIGNATED_FROM_EPISODE \
-                and _claims_designated is None:
-            # Round-3 fix 1: from episode 15 the binding
-            # runs in designated mode; a ledger without the
-            # claim_value column cannot run it — INCOMPLETE,
-            # never a silent whole-row fallback.
-            v.add_incomplete(
-                "claims-value binding (round-3 fix 1) "
-                "cannot run in designated mode: the claim "
-                "ledger carries no claim_value column, so "
-                "no row designates the one value it binds")
+    if args.claim_designations:
+        # Designated-mode value sets: the designations
+        # sidecar for a ledger that predates the
+        # claim_value column (the E15 bridge). A
+        # misshapen or unfaithful sidecar fails closed
+        # exactly like a misshapen ledger.
+        if not args.claims:
+            print("validate_shotlist: "
+                  "--claim-designations requires --claims "
+                  "(the designations designate rows OF a "
+                  "ledger) — failing closed")
+            return 1
+        try:
+            _claims_designated = load_claim_designations(
+                args.claims, args.claim_designations)
+        except (OSError, ValueError) as exc:
+            print(f"validate_shotlist: cannot use the "
+                  f"claim designations "
+                  f"{args.claim_designations}: {exc} — "
+                  f"failing closed")
+            return 1
+    if args.claims and _ep_num is not None and \
+            _ep_num >= CLAIM_DESIGNATED_FROM_EPISODE \
+            and _claims_designated is None:
+        # Round-3 fix 1: from episode 15 the binding
+        # runs in designated mode; a packet with neither
+        # a claim_value column nor a designations
+        # sidecar cannot run it — INCOMPLETE, never a
+        # silent whole-row fallback.
+        v.add_incomplete(
+            "claims-value binding (round-3 fix 1) "
+            "cannot run in designated mode: the claim "
+            "ledger carries no claim_value column and "
+            "no designations sidecar was supplied, so "
+            "no row designates the value(s) it binds")
     # Root-fix batch 2, item 2: the banned-claims list, when
     # supplied, is Gate 1 evidence — unreadable fails closed.
     _banned = None

@@ -560,8 +560,9 @@ with tempfile.TemporaryDirectory() as td:
     (q_nums, _qd, q_des, q_status, q_sup,
      q_q) = vs.load_claim_ledger_full(p)
 expect("item 3: a qualified claim_value cell still "
-       "designates its one number",
-       q_des == {"C60": 147000000.0}, str(q_des))
+       "designates its one number (as a one-value set "
+       "— the designated map's value-set shape)",
+       q_des == {"C60": {147000000.0}}, str(q_des))
 v = V()
 vs.check_claim_bindings(
     v, e14_33_shot("TOTAL ISSUED", cid="C60"), q_nums,
@@ -738,6 +739,296 @@ vs.check_claim_bindings(v, cov_shot(
                      "claim": "C13"}]}), e11_ledger)
 expect("item 7 + 6: the same milestone at $41.3B "
        "refuses", len(v.items) == 1, "; ".join(v.items))
+
+# ============================================================
+# DESIGNATED-MODE VALUE SETS — a row designates a SET of
+# values (the claim_value column lists them ';'-separated),
+# and a column-less ledger designates through a SIDECAR
+# whose every form must appear verbatim in its row's own
+# standing claim text (the E15 bridge: E15's sealed ledger
+# carries no claim_value column, so designated mode could
+# not run on it at all — the Gate 4 blocker this closes).
+# ============================================================
+
+SET_LEDGER = (
+    "claim_id,claim,source,status,claim_value\n"
+    "C02,\"Bank suspensions: 1,350 in 1930; 2,293 in "
+    "1931; 1,453 in 1932\",fixture,confirmed,"
+    "\"1,350; 2,293; 1,453\"\n")
+with tempfile.TemporaryDirectory() as td:
+    p = Path(td) / "set.csv"
+    p.write_text(SET_LEDGER)
+    (set_nums, _sd2, set_des, set_status,
+     set_sup, set_q) = vs.load_claim_ledger_full(p)
+expect("value sets: a ';'-separated claim_value cell "
+       "designates the row's whole set",
+       set_des == {"C02": {1350.0, 2293.0, 1453.0}},
+       str(set_des))
+for val in (1350, 2293, 1453):
+    v = V()
+    vs.check_claim_bindings(
+        v, one_shot({"value": val, "claim": "C02"}),
+        set_nums, designated=set_des, status=set_status,
+        superseded=set_sup, episode_num=15)
+    expect(f"value sets: designated member {val} PASSes",
+           not v.items, "; ".join(v.items))
+v = V()
+vs.check_claim_bindings(
+    v, one_shot({"value": 1930, "claim": "C02"}), set_nums,
+    designated=set_des, status=set_status,
+    superseded=set_sup, episode_num=15)
+expect("value sets: 1930 FAILs — the row's text states "
+       "it (a year) but the row does not DESIGNATE it",
+       len(v.items) == 1 and "designates" in v.items[0],
+       "; ".join(v.items))
+v = V()
+vs.check_claim_bindings(
+    v, one_shot({"value": 2294, "claim": "C02"}), set_nums,
+    designated=set_des, status=set_status,
+    superseded=set_sup, episode_num=15)
+expect("value sets: a one-digit alteration (2,294) "
+       "FAILs", len(v.items) == 1, "; ".join(v.items))
+for bad_cell in ("1,350; soon", "the big one"):
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "bad.csv"
+        p.write_text(
+            "claim_id,claim,source,status,claim_value\n"
+            "C02,\"Bank suspensions: 1,350 in 1930\","
+            f"fixture,confirmed,\"{bad_cell}\"\n")
+        try:
+            vs.load_claim_ledger_full(p)
+            raised = False
+        except ValueError:
+            raised = True
+    expect(f"value sets: claim_value {bad_cell!r} is "
+           f"misshapen and fails closed", raised)
+
+# --- The sidecar (a column-less ledger's bridge) ------
+SIDECAR_LEDGER = (
+    "claim_id,claim,source,status\n"
+    "C02,\"Bank suspensions: 1,350 in 1930; 2,293 in "
+    "1931; 1,453 in 1932\",fixture,confirmed\n"
+    "C09,\"The reserve held 250 banks' paper\",fixture,"
+    "verified\n"
+    "C10,\"Old telling says the count was 99 - "
+    "CORRECTED: the count was 42\",fixture,corrected\n")
+
+
+def load_sidecar(td, sidecar_obj, ledger_text=SIDECAR_LEDGER):
+    lp = Path(td) / "ledger.csv"
+    lp.write_text(ledger_text)
+    sp = Path(td) / "designations.json"
+    sp.write_text(json.dumps(sidecar_obj))
+    return vs.load_claim_designations(lp, sp)
+
+
+with tempfile.TemporaryDirectory() as td:
+    sc_des = load_sidecar(td, {"C02": ["1,350", "2,293",
+                                        "1,453"]})
+expect("sidecar: the map covers every row — named rows "
+       "carry their set, unnamed rows designate nothing",
+       sc_des == {"C02": {1350.0, 2293.0, 1453.0},
+                  "C09": None, "C10": None}, str(sc_des))
+with tempfile.TemporaryDirectory() as td:
+    lp = Path(td) / "ledger.csv"
+    lp.write_text(SIDECAR_LEDGER)
+    (sc_nums, _sd3, sc_none, sc_status,
+     sc_sup, sc_q) = vs.load_claim_ledger_full(lp)
+expect("sidecar: the fixture ledger itself is "
+       "column-less (its parse designates None)",
+       sc_none is None)
+v = V()
+vs.check_claim_bindings(
+    v, one_shot({"value": 2293, "claim": "C02"}), sc_nums,
+    designated=sc_des, status=sc_status,
+    superseded=sc_sup, episode_num=15)
+expect("sidecar: a designated member PASSes through "
+       "the sidecar map", not v.items, "; ".join(v.items))
+v = V()
+vs.check_claim_bindings(
+    v, one_shot({"value": 12, "claim": "C09"}), sc_nums,
+    designated=sc_des, status=sc_status,
+    superseded=sc_sup, episode_num=15)
+expect("sidecar: a row the sidecar does not name "
+       "refuses its bindings (an empty cell's verdict)",
+       len(v.items) == 1
+       and "no designated claim_value" in v.items[0],
+       "; ".join(v.items))
+
+for name, obj in (
+        ("a form the row never states ('9,999')",
+         {"C02": ["9,999"]}),
+        ("an unknown claim id", {"C77": ["5"]}),
+        ("a fragment of a larger figure ('25' inside "
+         "the row's '250')", {"C09": ["25"]}),
+        ("a corrected row's BRIEF-half value ('99' — "
+         "the half the correction replaces)",
+         {"C10": ["99"]}),
+        ("an empty forms list", {"C02": []}),
+        ("a non-list forms value", {"C02": "1,350"})):
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            load_sidecar(td, obj)
+            raised = False
+        except ValueError:
+            raised = True
+    expect(f"sidecar: {name} fails closed", raised)
+with tempfile.TemporaryDirectory() as td:
+    ok_des = load_sidecar(td, {"C10": ["42"]})
+expect("sidecar control: a corrected row's STANDING-"
+       "half value ('42') designates clean",
+       ok_des["C10"] == {42.0}, str(ok_des))
+with tempfile.TemporaryDirectory() as td:
+    try:
+        load_sidecar(td, {"C01": ["4500000"]},
+                     ledger_text=DESIGNATED_LEDGER)
+        raised = False
+    except ValueError:
+        raised = True
+expect("sidecar: a ledger that already carries the "
+       "claim_value column refuses a sidecar (two "
+       "designation sources are a conflict)", raised)
+
+# --- E15's REAL packet (fixtures: the sealed ledger
+# byte-for-byte, its sidecar, its bound shots) ---------
+(e15_nums, _ed, e15_col_des, e15_status,
+ e15_sup, e15_q) = vs.load_claim_ledger_full(
+    HERE / "claim_binding_fixtures" / "e15-claim-ledger.csv")
+expect("E15: the sealed ledger carries no claim_value "
+       "column (the bridge's premise)",
+       e15_col_des is None)
+e15_des = vs.load_claim_designations(
+    HERE / "claim_binding_fixtures" / "e15-claim-ledger.csv",
+    HERE / "claim_binding_fixtures"
+    / "e15-claim-designations.json")
+expect("E15: the sidecar designates C02's three "
+       "suspension counts and C22's three reopening "
+       "counts from the rows' own words",
+       e15_des["C02"] == {1350.0, 2293.0, 1453.0}
+       and e15_des["C22"] == {5387.0, 7350.0, 12737.0},
+       str({k: e15_des[k] for k in ("C02", "C22")}))
+e15_shots = json.loads(
+    (HERE / "claim_binding_fixtures"
+     / "e15-bound-shots.json").read_text())["shots"]
+v = V()
+total = 0
+for s in e15_shots:
+    total += vs.check_claim_bindings(
+        v, s, e15_nums, designated=e15_des,
+        status=e15_status, superseded=e15_sup,
+        episode_num=15, qualifiers=e15_q)
+expect("E15: every bound element of the real shotlist "
+       "verifies against the sidecar designations "
+       "(qualifier bindings included)",
+       total == 20 and not v.items, "; ".join(v.items))
+v = V()
+total = 0
+for s in e15_shots:
+    total += vs.check_claim_bindings(
+        v, s, e15_nums, designated=None,
+        status=e15_status, superseded=e15_sup,
+        episode_num=15, qualifiers=e15_q)
+expect("E15 control: with NO designation source the "
+       "same elements are counted but not value-checked "
+       "(the caller's INCOMPLETE is the verdict — the "
+       "blocker this fix removes)",
+       total == 20 and not v.items, "; ".join(v.items))
+planted = json.loads(json.dumps(e15_shots))
+for s in planted:
+    if s["shot_id"] == "E15_47":
+        for m in s["props"]["chart"]["milestones"]:
+            if m.get("value") == 2293:
+                m["value"] = 2294
+                m["valueText"] = "2,294"
+                m["label"] = "2,294 SUSPENDED · 1931"
+v = V()
+for s in planted:
+    vs.check_claim_bindings(
+        v, s, e15_nums, designated=e15_des,
+        status=e15_status, superseded=e15_sup,
+        episode_num=15, qualifiers=e15_q)
+expect("E15: the planted 2,294 on S47 FAILs naming C02",
+       len(v.items) == 1 and "C02" in v.items[0]
+       and "2,294" in v.items[0], "; ".join(v.items))
+
+# --- End-to-end: the validator CLI on an episode-15
+# packet shape — no sidecar is the blocker (INCOMPLETE),
+# the sidecar runs the check (PASS), an altered value
+# FAILs through the CLI. -------------------------------
+def run_validator_desig(td, shotlist, with_sidecar):
+    (td / "cues.json").write_text(json.dumps(
+        {"spans": [{"id": "C01", "span_start": 0.0,
+                    "span_end": 8.0}]}))
+    p = td / "shotlist.json"
+    p.write_text(json.dumps(shotlist))
+    cmd = [sys.executable, str(HERE / "validate_shotlist.py"),
+           "--shotlist", str(p), "--pool",
+           str(td / "pool.json"), "--cues",
+           str(td / "cues.json"), "--assets-dir",
+           str(td / "assets"), "--narration",
+           str(td / "narr.txt"), "--claims",
+           str(td / "claim-ledger.csv"), "--banned",
+           str(td / "banned-claims.json")]
+    if with_sidecar:
+        cmd += ["--claim-designations",
+                str(td / "claim-designations.json")]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def desig_shotlist(value_text):
+    return {"episode": "e15-fixture", "shots": [{
+        "shot_id": "E15_01", "template": "NumberCard2",
+        "start": 0.0, "end": 8.0, "duration_s": 8.0,
+        "narration": {"cue_id": "C01"}, "asset_id": "A1",
+        "asset": {"file": "a1.jpg"},
+        "props": {
+            "source": "Fixture · Public record",
+            "focal": {"x": 0.5, "y": 0.4},
+            "value": {"text": value_text, "claim": "C02",
+                      "reveal": [0.3, 0.9], "out": 8},
+            "label": {"text": "BANKS SUSPENDED IN 1931",
+                      "reveal": [1.0, 1.6], "out": 8}}}]}
+
+
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    (td / "assets").mkdir()
+    from PIL import Image as _Image
+    _Image.new("RGB", (100, 100), (90, 80, 70)).save(
+        td / "assets" / "a1.jpg")
+    pool = {"assets": {"A1": {
+        "file": "a1.jpg", "verdict": "PASS",
+        "license": "Public domain",
+        "narration_line": "fixture",
+        "credit": "Public domain"}}}
+    (td / "pool.json").write_text(json.dumps(pool))
+    (td / "narr.txt").write_text("fixture\n")
+    (td / "claim-ledger.csv").write_text(SIDECAR_LEDGER)
+    (td / "claim-designations.json").write_text(
+        json.dumps({"C02": ["1,350", "2,293", "1,453"]}))
+    (td / "banned-claims.json").write_text(json.dumps(
+        {"patterns": [{"id": "B1", "match":
+                       "a phrase that never appears"}]}))
+
+    rc, out = run_validator_desig(
+        td, desig_shotlist("2,293"), with_sidecar=False)
+    expect("end-to-end: an episode-15 packet whose "
+           "ledger designates through NEITHER source is "
+           "INCOMPLETE (the Gate 4 blocker, reproduced)",
+           rc != 0 and "cannot run in designated mode"
+           in out, out[-400:])
+    rc, out = run_validator_desig(
+        td, desig_shotlist("2,293"), with_sidecar=True)
+    expect("end-to-end: with the sidecar the designated "
+           "check RUNS and the packet PASSes",
+           rc == 0 and "VALIDATOR PASS" in out, out[-400:])
+    rc, out = run_validator_desig(
+        td, desig_shotlist("2,294"), with_sidecar=True)
+    expect("end-to-end: with the sidecar an altered "
+           "displayed value FAILs naming the claim",
+           rc != 0 and "C02" in out
+           and "designates" in out, out[-400:])
 
 print()
 if FAILURES:
