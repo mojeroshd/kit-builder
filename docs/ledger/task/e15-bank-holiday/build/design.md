@@ -529,6 +529,62 @@ are named in the batch failure records archived in build/.
   nothing else; 82 of 90 shot credits are byte-equal to
   1915b34, the other eight belonging to shots whose
   backing changed in the A38/A43 rounds.
+- A48 · FOCAL CONTAINMENT, TWO SHOTS (2026-12-06, the
+  lean-contract preflight's geometry layer — a blocking
+  class — on the final shotlist): the recorded focal
+  left the frame under the cover crop + camera on two
+  shots. S6 (photo-bank-run): focal y 0.99 → 0.91; the
+  focal is the shot's deliberate bottom-edge anchor and
+  stays one — it now lands at 0.93 → 0.99 of the frame
+  height across the push-in instead of exiting at
+  1.01 → 1.09; the crop window rises 2.5% of the image
+  height, the crowd composition unchanged. S58
+  (photo-fdr-radio): focal y 0.08 → 0.09, the smallest
+  step that contains the focal at the move's wide end
+  (lands 0.008, was −0.004); the crop window moves
+  0.3% of the image height, the statement plate's
+  clearance of Roosevelt's face (the A46 constraint)
+  untouched in substance and re-verified on the
+  re-rendered stills. Focal x unchanged on both; no
+  camera, zone or timing change.
+- A49 · TWO CREDITS RE-AUTHORED TO THE A35 TIGHT FORM
+  (2026-12-06, the window gates' credit-hold rule —
+  D6, blocking class): narration-sealed timings cannot
+  move, so the credits shorten. S4 (photo-fdr-profile):
+  "Roosevelt, 1933 · National Portrait Gallery" — 5
+  word-units, needs 2.0 s against the credit's 2.37 s
+  on screen (the 11-unit full form needed 4.4 s). S13
+  (doc-newspaper-mar3): "Evening Star · Chronicling
+  America" — 4 units, needs 1.6 s against 1.83 s (the
+  12-unit form needed 4.8 s); the page's own masthead
+  carries its March 3, 1933 date on screen. Both
+  credits changed in the pool record and the shotlist
+  together (the validator's binding); the full
+  citations stand untouched in the assets' identity
+  and licence records, as A33 left them.
+- A50 · A34'S ACOUSTIC RE-ASSEMBLY RESTORED (2026-12-06,
+  the lean-contract preflight's word-sync layer — a
+  blocking class — on the final shotlist): the layer
+  reported 34 reveals sitting BEFORE their spoken
+  onsets (worst 0.75 s), the lib-2.16 class. Proven
+  root cause: the 0f270f4 regeneration that wiped the
+  A33/A35 credits (A47) had also wiped A34's acoustic
+  re-assembly — the shotlist's statement timings were
+  the pre-A34 ASR-stamp assembly again, while A34's
+  boundary snap survived (the re-assembly probe snaps
+  0 boundaries on this shotlist). A47 restored the
+  credits only because the preflight of that round
+  stopped at geometry, two layers before word-sync
+  could speak. The fix is A34's own, re-applied: the
+  re-assembly (narration_assembly over the sealed
+  master WAV's 297 measured silences, the A34 script's
+  method) moves exactly the 34 flagged reveals to
+  their acoustic onsets across 23 statement shots;
+  every text, boundary and duration is byte-untouched
+  (the script's duration re-rounding was NOT taken —
+  the 34 `at` values were applied line-surgically,
+  A47-style). No checker code, threshold or verdict
+  logic changed.
 
 ## Per-section plan (89 content shots + EndCard)
 
