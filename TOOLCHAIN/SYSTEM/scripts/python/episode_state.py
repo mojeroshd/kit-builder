@@ -2368,103 +2368,80 @@ D6_GATE_MANIFEST = {
 # `advisory` section naming this contract, and the seal
 # reads a non-PASS verdict on such a layer as an advisory
 # finding — reported, never a refusal — only when the
-# marking validates here. Every other layer's verdict
+# marking validates in lean_contract.py (the one
+# definition the seal and the render path share).
+# Every other layer's verdict
 # keeps its full force. A marking that names another
 # contract, carries no findings, or (for the validator)
 # lists a finding the focal/face audit did not stamp
 # excuses nothing: the validator is advisory ONLY through
 # its focal/face audit, so a validator failure on claim
 # binding, licences or contracts stays blocking.
-LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
-ADVISORY_LAYERS = frozenset({'face_overlap', 'zoom_framing'})
-FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
+# The advisory predicate itself lives in the frozen
+# tools (lean_contract.py) — the ONE definition both
+# the seal and the render path (render_chunks' B17-1
+# preflight-record check) apply. Loaded lazily through
+# the same frozen-tools path pattern as the check runner
+# below, and cached: the seal never re-defines the
+# predicate, so the two consumers cannot drift apart
+# again (from c7bb683 the seal excused advisory layers
+# while the render path kept refusing them, which
+# blocked the E15 Gate 5 smoke). The wrappers keep the
+# seal's call sites — and the tests' — unchanged.
+_LEAN_CONTRACT = None
+
+
+def _lean_contract():
+    global _LEAN_CONTRACT
+    if _LEAN_CONTRACT is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'lean_contract',
+            _frozen_tools_dir() / 'lean_contract.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _LEAN_CONTRACT = mod
+    return _LEAN_CONTRACT
 
 
 def _advisory_marking(preflight, layer):
     """The validated lean-contract advisory marking for
-    `layer` in a bound preflight record, or None.
-
-    A marking validates when the record's `advisory`
-    section names the lean release contract and carries,
-    for this layer, a non-empty findings list of non-empty
-    strings. The validator additionally requires every
-    listed finding to carry the focal/face audit's own
-    stamp — the audit's geometric judgements are the
-    advisory class; its absence shapes (a malformed focal,
-    a dead map focal, an unreadable image) carry no stamp
-    and stay blocking, as does every other validator
-    check."""
-    if not isinstance(preflight, dict):
-        return None
-    adv = preflight.get('advisory')
-    if not isinstance(adv, dict) \
-            or adv.get('contract') != LEAN_RELEASE_CONTRACT:
-        return None
-    layers = adv.get('layers')
-    if not isinstance(layers, dict):
-        return None
-    marking = layers.get(layer)
-    if not isinstance(marking, dict):
-        return None
-    findings = marking.get('findings')
-    if not isinstance(findings, list) or not findings \
-            or not all(isinstance(f, str) and f.strip()
-                       for f in findings):
-        return None
-    if layer == 'validator':
-        if not all(any(stamp in f for stamp in
-                       FOCAL_AUDIT_STAMPS) for f in findings):
-            return None
-    elif layer not in ADVISORY_LAYERS:
-        return None
-    return marking
+    `layer` in a bound preflight record, or None — see
+    lean_contract.advisory_marking for the definition."""
+    return _lean_contract().advisory_marking(
+        preflight, layer)
 
 
 def _face_advisory_covers(preflight, marking):
     """Whether a face_overlap advisory marking's findings
-    account for the record's OWN face_check content: one
-    finding per recorded violation plus one per recorded
-    incomplete reason — the count the writer produces.
-    A marking listing fewer findings than the record's
-    face content carries excuses nothing."""
-    fc = preflight.get('face_check')
-    if not isinstance(fc, dict) or marking is None:
-        return False
-    want = 0
-    violations = fc.get('violations')
-    if isinstance(violations, list):
-        want += len(violations)
-    for shot in fc.get('shots') or []:
-        if isinstance(shot, dict):
-            reasons = shot.get('incomplete_reasons')
-            if isinstance(reasons, list):
-                want += len(reasons)
-    return want > 0 and len(marking.get('findings') or []) == want
+    account for the record's OWN face_check content —
+    see lean_contract.face_advisory_covers."""
+    return _lean_contract().face_advisory_covers(
+        preflight, marking)
 
 
 def _zoom_advisory_covers(preflight, marking):
     """Whether a zoom_framing advisory marking's findings
-    account for the record's OWN zoom section: on a FAIL
-    section, one finding per recorded violation — the
-    count the writer produces. An INCOMPLETE section's
-    reasons are free text; there the validated marking
-    plus the layer/section agreement the root-fix checks
-    already enforce is the evidence."""
-    section = preflight.get('zoom_framing')
-    if not isinstance(section, dict) or marking is None:
-        return False
-    if str(section.get('status')).upper() == 'FAIL':
-        violations = section.get('violations')
-        want = len(violations) if isinstance(
-            violations, list) else 0
-        return want > 0 and len(
-            marking.get('findings') or []) == want
-    return True
+    account for the record's OWN zoom section — see
+    lean_contract.zoom_advisory_covers."""
+    return _lean_contract().zoom_advisory_covers(
+        preflight, marking)
 
 
 def _frozen_tools_dir():
     return (Path(__file__).resolve().parents[3]
             / 'FROZEN_FORMAT_V1' / 'tools')
+
+
+# The contract identity the seal's notes name — read
+# from the shared module, so the string has one
+# definition too. Assigned here, after _frozen_tools_dir
+# exists: lean_contract.py is a pure stdlib module with
+# no side effects, and every use below is inside a
+# function body resolved at call time.
+LEAN_RELEASE_CONTRACT = _lean_contract().LEAN_RELEASE_CONTRACT
+ADVISORY_LAYERS = _lean_contract().ADVISORY_LAYERS
+FOCAL_AUDIT_STAMPS = _lean_contract().FOCAL_AUDIT_STAMPS
 
 
 _CHECK_RUNNER = None
@@ -2768,12 +2745,23 @@ def _bound_preflight_verdict_errors(record):
     pass=false, or a receipt exit_status other than
     'complete'. The seal-side mirror of render_chunks'
     preflight_verdict_problems, applied to the record
-    the run record's final_gates entry binds."""
+    the run record's final_gates entry binds. Lean
+    release contract (2026-12-06): a FAIL on validator,
+    face_overlap or zoom_framing standing under a
+    validated advisory marking (lean_contract.
+    excused_layers — the same predicate the render path
+    applies) is an advisory finding, not a problem; the
+    seal and the render cannot disagree about the same
+    record. A BLOCKING-layer FAIL, an unmarked FAIL, or
+    a marking whose findings do not cover the record
+    still refuses the seal, as do window gates and the
+    receipt."""
     problems = []
+    excused = _lean_contract().excused_layers(record)
     layers = record.get('layers')
     if isinstance(layers, dict):
         for name, verdict in layers.items():
-            if verdict == 'FAIL':
+            if verdict == 'FAIL' and name not in excused:
                 problems.append('layer ' + str(name)
                                 + ' reports FAIL')
     gates = record.get('window_gates')
