@@ -174,6 +174,23 @@ def main() -> int:
                "across runs (W2 clean-compare contract)",
                len(det_hashes) == 1, str(det_hashes))
 
+        # The re-encode must keep the native chunk track
+        # timescale (1/90000): an unpinned ffmpeg encode
+        # lands at 1/15360, the floored segment joins at
+        # that timescale beside 1/90000 segments, and the
+        # assembly's stream-copy concat collapses the
+        # later segments' timestamps onto the first
+        # segment's duration (E15 Gate 5, measured: the
+        # assembled film probed 200.26 s of video against
+        # 593.39 s of audio; the same concat over
+        # timescale-uniform segments measures 593.37 s).
+        det_stream = rc.probe_stream(det_dest)
+        expect("the filler re-encode keeps the native "
+               "1/90000 track timescale",
+               det_stream is not None
+               and det_stream.get("time_base") == "1/90000",
+               str(det_stream and det_stream.get("time_base")))
+
         # A segment already above the floor is untouched.
         rich = td / "rich.mp4"
         make_video(rich, [("white", 30)])
