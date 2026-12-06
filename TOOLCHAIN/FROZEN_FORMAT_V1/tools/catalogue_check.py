@@ -65,6 +65,15 @@ THE FIX, in two parts:
      passed on the shared year alone, because the
      number-link written for E7's paraphrased topic
      never required the name to be a name.
+     ROUND 8 (2026-12-05): the number-link itself is
+     removed from the name rule — a name carrying its
+     own content tokens still linked on the year alone
+     or on marketing words ('Silver Thursday, 1929',
+     'Why Did Silver Thursday Happen'). A name passes
+     on a shared CONTENT token, or — at the entry
+     level — by BEING the episode's recorded topic
+     with its year in the title (E7's shape); identity
+     comes from the record, not from resemblance.
 
 The live read-back (the channel's uploads list) is fetched
 by the publication step's existing YouTube route and handed
@@ -100,7 +109,14 @@ def _endcard_module():
 
 
 _TITLE_STOPWORDS = {"THE", "OF", "AND", "A", "AN",
-                    "IN", "ON", "TO"}
+                    "IN", "ON", "TO",
+                    # Round 8 (re-attack 4): question and
+                    # marketing function words are not
+                    # content — 'Why Did Silver Thursday
+                    # Happen' linked to a real title on
+                    # WHY/DID alone.
+                    "WHY", "DID", "DOES", "HOW", "WHAT",
+                    "WHEN", "WHO", "WHICH", "WAS", "WERE"}
 
 
 def _name_matches_title(name, title_tokens):
@@ -123,16 +139,9 @@ def _name_matches_title(name, title_tokens):
         a different episode ('The Bank Holiday, 1933'
         planted on the Jekyll Island video shares none
         of {1910});
-      - LINK: the name must share at least one token
-        with the title — a content token ('SILVER' for
-        'Silver Thursday', whose title names no
-        Thursday), or a number token: E7's topic
-        'Panic of 1857' meets its channel title 'The
-        Gold Ship That Sank an Economy (1857)' on the
-        year alone — the marketing title names the
-        story, not the panic, and the shared year is
-        the identity link (the recorded alias 'Ship of
-        Gold' corroborates the same video);
+      - LINK: the name must share at least one CONTENT
+        token with the title ('SILVER' for 'Silver
+        Thursday', whose title names no Thursday);
       - a name carrying no linkable token (stopwords
         only) matches nothing;
       - ROUND 7 (2026-12-05): a name must carry at
@@ -147,6 +156,27 @@ def _name_matches_title(name, title_tokens):
         claim, so the rule read as 'the numbers match'
         instead of 'the name identifies the episode'.
         A bare number is not a name and fails.
+      - ROUND 8 (2026-12-05, re-attack 4): the
+        number-link is GONE from this function. A name
+        carrying content tokens of its own linked on
+        the year alone ('Silver Thursday, 1929' and
+        'Wildcat Banking 1929' both linked to E1's
+        title on 1929; 'Black Friday, 1933' likewise
+        on any 1933 title), and a name linked on
+        marketing words alone ('Why Did Silver
+        Thursday Happen' on WHY/DID). A name now
+        passes HERE only on a shared content token.
+        The one legitimate year-only case — E7's
+        topic 'Panic of 1857', whose words its
+        marketing title paraphrases away entirely —
+        is restored at the ENTRY level
+        (_topic_label_failures): identity from the
+        record, not from title resemblance — the name
+        must BE the episode's recorded topic (the
+        first catalogue entry claiming the video),
+        and it must still share its year with the
+        title. An appended or planted name is not the
+        recorded topic and gets no such pass.
     Channel titles are marketing text — 'Why Did
     Jackson Kill America's Central Bank?' is the
     published title of the 'Jackson's Bank War'
@@ -173,23 +203,56 @@ def _name_matches_title(name, title_tokens):
         # bare number (or stopwords alone) is not a
         # name, however well its digits match.
         return False
-    return bool((content & title_tokens)
-                or (numbers & title_numbers))
+    return bool(content & title_tokens)
 
 
-def _topic_label_failures(entry, channel_title):
+def _topic_label_failures(entry, channel_title,
+                          canonical_topic=None):
     """The recorded names of a published entry that do
     NOT match the channel's actual title for its
     video — the topic itself and every alias, each
     judged on its own (round 5). An empty list is a
-    pass."""
+    pass.
+
+    Round 8 identity restoration: a name that fails
+    the content link is still a pass when it IS the
+    episode's recorded topic — `canonical_topic` is
+    the topic of the FIRST catalogue entry claiming
+    this video (compare_catalogue threads it; a lone
+    entry judges against its own topic) — it carries
+    a content token of its own (round 7: a bare number
+    is not a name, recorded or not), and it shares a
+    number token with the title. That is E7's shape
+    exactly: 'Panic of 1857' is the recorded topic
+    and 1857 is in its title, while its content word
+    is paraphrased away. A name planted on a
+    duplicate/appended entry is not the recorded
+    topic and is judged on content alone."""
     ec = _endcard_module()
     title_tokens = set(ec.normalise(channel_title)
                        .split())
+    title_numbers = {t for t in title_tokens
+                     if t.isdigit()}
+    if canonical_topic is None:
+        canonical_topic = entry.get("topic")
+    canon = ec.normalise(canonical_topic) \
+        if isinstance(canonical_topic, str) else None
     names = [entry.get("topic")] + list(
         entry.get("aliases") or [])
-    return [n for n in names
-            if not _name_matches_title(n, title_tokens)]
+    failures = []
+    for n in names:
+        if _name_matches_title(n, title_tokens):
+            continue
+        if n == entry.get("topic") and canon is not None \
+                and isinstance(n, str) \
+                and ec.normalise(n) == canon:
+            ntoks = set(ec.normalise(n).split())
+            numbers = {t for t in ntoks if t.isdigit()}
+            content = ntoks - _TITLE_STOPWORDS - numbers
+            if content and (numbers & title_numbers):
+                continue
+        failures.append(n)
+    return failures
 
 
 def _topic_matches_title(entry, channel_title):
@@ -282,6 +345,7 @@ def compare_catalogue(catalogue, uploaded_ids,
     missing = []
     without_id = []
     seen_ids = {}
+    first_topic_by_id = {}
     duplicates = []
     title_mismatches = []
     titles_checked = uploaded_titles is not None
@@ -298,6 +362,7 @@ def compare_catalogue(catalogue, uploaded_ids,
                                    seen_ids[vid]})
         else:
             seen_ids[vid] = entry.get("n")
+            first_topic_by_id[vid] = entry.get("topic")
         claimed.add(vid)
         if vid not in upload_set:
             missing.append({"n": entry.get("n"),
@@ -307,8 +372,10 @@ def compare_catalogue(catalogue, uploaded_ids,
             title = uploaded_titles.get(vid)
             failures = None
             if isinstance(title, str):
-                failures = _topic_label_failures(entry,
-                                                 title)
+                failures = _topic_label_failures(
+                    entry, title,
+                    canonical_topic=first_topic_by_id.get(
+                        vid))
             if failures is None or failures:
                 title_mismatches.append(
                     {"n": entry.get("n"),

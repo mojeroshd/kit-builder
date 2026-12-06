@@ -503,6 +503,43 @@ with tempfile.TemporaryDirectory() as td:
 expect("fix2 #10 widow line inside the measured block",
        blk["y1"] >= last_line_bottom - 0.002, str(blk))
 
+# Round 8 (re-attack 4, item E): a MapShot focal is
+# dead data — MapLayer centre-crops (objectFit cover,
+# no objectPosition) and layout emits no map focal, so
+# a declared non-centre focal claims a framing that
+# does not render. It was judged on range alone
+# ({0.05, 0.95} passed). Non-centre is now refused;
+# centre and absent pass; photo templates unchanged.
+class _V8:
+    def __init__(self):
+        self.items = []
+
+    def add(self, msg):
+        self.items.append(msg)
+
+
+_v = _V8()
+vs.check_focal_face(_v, "E99_01", "MapShot",
+                    {"focal": {"x": 0.05, "y": 0.95}}, {}, None)
+expect("round 8: a non-centre MapShot focal is "
+       "refused (dead data)", len(_v.items) == 1,
+       str(_v.items))
+_v = _V8()
+vs.check_focal_face(_v, "E99_01", "MapShot",
+                    {"focal": {"x": 0.5, "y": 0.5}}, {}, None)
+expect("round 8: a centre MapShot focal passes",
+       _v.items == [], str(_v.items))
+_v = _V8()
+vs.check_focal_face(_v, "E99_01", "MapShot", {}, {}, None)
+expect("round 8: an absent MapShot focal passes",
+       _v.items == [], str(_v.items))
+_v = _V8()
+vs.check_focal_face(_v, "E99_02", "PhotoCard",
+                    {"focal": {"x": 0.05, "y": 0.95}}, {}, None)
+expect("round 8 control: PhotoCard focal behaviour "
+       "unchanged (no face record, no violation from "
+       "this check)", _v.items == [], str(_v.items))
+
 print(f"fix2_validator_negative_tests: "
       f"{'FAIL ' + str(len(FAILS)) if FAILS else 'PASS'}")
 sys.exit(1 if FAILS else 0)

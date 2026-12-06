@@ -312,6 +312,15 @@ GOVERNANCE_CUTOFF = '2026-11-24'
 # A declared date more than this far before the first seal is a
 # backfill and needs a register row (شورا decision, 2026-11-24).
 BACKFILL_TOLERANCE = timedelta(hours=24)
+# Round 8 (re-attack 4, G-NEW): the furthest a register
+# waiver's expiry may reach beyond the day the waiver is
+# USED. The register's own rows run about a quarter (W1–W4,
+# written late November 2026, expire 2027-02-20/27); an
+# expiry further out is a permanent waiver in disguise — a
+# row expiring 2027-06-01 waived a stale_config block in
+# December 2026. A D6 waiver whose expiry lies beyond
+# today + this horizon is inert: it waives nothing.
+WAIVER_HORIZON = timedelta(days=90)
 # The na restriction (شورا decision, 2026-11-24; R5-#6): for
 # governed entries, 'na' is invalid for rules whose subject
 # cannot be inapplicable — X1–X6 and P1–P7, the non-exemptible
@@ -2413,10 +2422,19 @@ AUDIO_SEAL_FROM_EPISODE = 15
 
 def _episode_number_of_slug(slug):
     """The episode number an episode slug declares
-    ('e15-bank-holiday' -> 15), or None."""
+    ('e15-bank-holiday' -> 15), or None. Round 8
+    (re-attack 3, H5/H6): the separator after the
+    number may be a hyphen, an underscore or a space —
+    the old form required a word boundary after the
+    digits, and '_' is a word character, so
+    'e15_bank_holiday' yielded NO identity and every
+    episode-keyed mandate fell back to the date key,
+    where a pre-era declared date switched them off
+    inside the backfill window. A digit run glued to a
+    letter ('e15bank') still declares nothing."""
     if not isinstance(slug, str):
         return None
-    m = re.match(r"e(\d+)\b", slug.strip().lower())
+    m = re.match(r"e(\d+)(?![a-z0-9])", slug.strip().lower())
     return int(m.group(1)) if m else None
 
 
@@ -3540,6 +3558,21 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
             ('endcard', 'endcard')):
         section = preflight.get(section_key)
         if not isinstance(section, dict):
+            # Round 8 (re-attack 3, NV-8): no section at
+            # all under a stamped layer verdict — the
+            # same absence shape as the hash-only section
+            # below, and the same refusal.
+            if layer_name in layers:
+                fails.append(P + ': the preflight layer '
+                             + layer_name + ' reports '
+                             + str(layers[layer_name])
+                             + ' but the record carries '
+                             'no ' + section_key
+                             + ' section at all — a layer '
+                             'verdict with nothing to '
+                             'agree with is not a verdict '
+                             '(round 8, NV-8: absence is '
+                             'never a pass)')
             continue
         sec_status = section.get('status')
         items_key = 'cards' if section_key == 'endcard' \
@@ -3568,10 +3601,40 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
         # NO verdict content (the era fixture's
         # hash-only endcard section) keeps the round-4
         # behaviour — the binding above judges it.
+        #
+        # Round 8 (re-attack 3, NV-8) SUPERSESSION: the
+        # hash-only carve-out above is closed. An
+        # era-bound record whose endcard section was
+        # reduced to {catalogue_sha256} — status and
+        # cards deleted, the hash kept — sealed clean
+        # with layers.endcard = PASS stamped over
+        # nothing: every agreement check skipped a
+        # section presenting no content, and the
+        # catalogue-hash check below read the kept hash
+        # and passed. In this era the layer verdicts are
+        # MANDATORY (the binding above), so a stamped
+        # verdict whose section presents no verdict
+        # content agrees with nothing — absence is never
+        # a pass, and the seal fails. (Real sealed
+        # records are untouched: pre-era records return
+        # before this loop, and every real preflight
+        # writer records full sections.)
         presents = isinstance(section, dict) and (
             'status' in section or items_key in section
             or (section_key == 'endcard'
                 and 'untitled_endcards' in section))
+        if not presents and layer_name in layers:
+            fails.append(P + ': the preflight layer '
+                         + layer_name + ' reports '
+                         + str(layers[layer_name])
+                         + ' but the record\'s own '
+                         + section_key + ' section '
+                         'presents no verdict content '
+                         '(no status, no ' + items_key
+                         + ') — a layer verdict with '
+                         'nothing to agree with is not a '
+                         'verdict (round 8, NV-8: absence '
+                         'is never a pass)')
         if presents and not isinstance(sec_status, str):
             fails.append(P + ': the preflight '
                          + section_key
@@ -4611,7 +4674,10 @@ def _d6_register_waiver(entry, receipt, record_path,
     carries the full binding set; the row is unexpired
     TODAY (the expiry governs the authorization to waive
     the finding, judged at check time — شورا ruling
-    2026-12-03); the row names this exact record (its
+    2026-12-03) and its expiry reaches no further than
+    WAIVER_HORIZON beyond today (round 8, G-NEW: a
+    far-future expiry is a permanent waiver in disguise
+    and is inert); the row names this exact record (its
     register-relative path), this episode and the entry's
     sealed preflight binding; the receipt recorded the
     bound BEFORE hashes and the files on disk hash to the
@@ -4647,6 +4713,10 @@ def _d6_register_waiver(entry, receipt, record_path,
             continue
         expires = _parse_date(row.get('expires'))
         if expires is None or today > expires:
+            continue
+        if expires > today + WAIVER_HORIZON:
+            # Round 8 (G-NEW): beyond the horizon the
+            # row is inert — it waives nothing today.
             continue
         match = None
         for item in bound['records']:
@@ -5538,7 +5608,16 @@ def _full_render_preflight_errors(record, entry, base):
     # undatable one takes the strict polarity. Every
     # real E11–E14 record parses and predates the era,
     # so no sealed verdict changes.
-    if _era_reached(_parse_date(entry.get('date')),
+    # Round 8 (re-attack 4, D-NEW2): the identity-less
+    # fallback keys on the entry's APPLICABILITY date,
+    # not its declared date. A governed entry's
+    # applicability is its first seal, so a declared
+    # date backdated one day inside BACKFILL_TOLERANCE
+    # no longer switches the mandate off; an
+    # ungoverned (grandfathered) entry's applicability
+    # IS its declared date, so legacy practice is
+    # unchanged.
+    if _era_reached(_applicability_date(entry),
                     AUDIO_SEAL_FROM, ep_num,
                     AUDIO_SEAL_FROM_EPISODE, none=True):
         layers = preflight.get('layers')
@@ -8402,6 +8481,49 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 + '; refusing to re-pin to '
                 + repr(library_version) + ' mid-episode')
         record['library_version'] = library_version
+    # Round 8 (re-attack 4, D-NEW1): a record whose slug
+    # claims an episode number the canonical catalogue
+    # already lists as PUBLISHED is refused at the
+    # identity-establishing step (a fresh record, or its
+    # topic stage) — a published identity is a refusal,
+    # not a downgrade. Without this, a packet claiming
+    # e14 while episode 15 is in production keys every
+    # episode-keyed mandate (catalogue marking, audio
+    # seal, root-fix binding) to episode 14 and switches
+    # them off. Judged only where identity is
+    # established, so corrections to a published
+    # episode's later stages are untouched; the
+    # catalogue is read best-effort (an unreadable
+    # catalogue is bound by the seal-side checks, not
+    # by this refusal).
+    _claimed_ep = _record_episode_number(record)
+    if _claimed_ep is not None and (
+            stage == 'topic' or not record.get('stages')):
+        try:
+            _cat_doc = json.loads(
+                _canonical_catalogue_path().read_text(
+                    encoding='utf-8'))
+        except (OSError, ValueError):
+            _cat_doc = None
+        if isinstance(_cat_doc, dict):
+            _pub_ns = [e.get('n')
+                       for e in _cat_doc.get('published') or []
+                       if isinstance(e, dict)
+                       and isinstance(e.get('n'), int)]
+            if _pub_ns and _claimed_ep <= max(_pub_ns):
+                raise ValueError(
+                    "Cannot record stage '" + stage
+                    + "': this record's episode identity "
+                    + repr(record.get('episode'))
+                    + ' claims episode ' + str(_claimed_ep)
+                    + ', which the series catalogue '
+                    'already lists as published (latest '
+                    'published episode '
+                    + str(max(_pub_ns)) + ') — a slug '
+                    'claiming a published episode number '
+                    'is a refusal, not a downgrade to '
+                    'that episode\'s era (gate fix '
+                    'round 8)')
     art = _artifact_path(base, artifact)
     if not art.is_file():
         raise ValueError('Stage artifact missing: ' + str(art))
@@ -8483,6 +8605,40 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 'the series catalogue — pass '
                 'catalogue_topic + catalogue_path '
                 '(round 4, E-F)')
+        # Round 8 (re-attack 4, D-NEW2, catalogue-state
+        # form): an identity-less record whose declared
+        # date predates the mandate still records into
+        # the CURRENT production era when the catalogue
+        # itself shows a production underway — the
+        # catalogue's own state conflicts with the
+        # declared identity, and the strictest treatment
+        # applies. A topic stage recorded while an
+        # episode stands in production must mark (and
+        # start_production will refuse a second marking,
+        # which is the correct verdict for a record that
+        # is not that episode).
+        if catalogue_topic is None \
+                and _record_episode_number(record) is None:
+            try:
+                _cat_doc = json.loads(
+                    _canonical_catalogue_path().read_text(
+                        encoding='utf-8'))
+            except (OSError, ValueError):
+                _cat_doc = None
+            if isinstance(_cat_doc, dict) \
+                    and isinstance(
+                        _cat_doc.get('in_production'), dict):
+                raise ValueError(
+                    "Cannot record stage 'topic': the "
+                    'series catalogue already marks an '
+                    'episode in production ('
+                    + repr(_cat_doc['in_production'].get(
+                        'topic'))
+                    + '), so a topic stage recorded now '
+                    'belongs to the current production '
+                    'era whatever its declared date says '
+                    '— pass catalogue_topic + '
+                    'catalogue_path (gate fix round 8)')
     if parsed is not None:
         if parsed > _today():
             raise ValueError(
@@ -8736,6 +8892,15 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             parsed, PRODUCTION_CATALOGUE_FROM,
             _record_episode_number(record),
             PRODUCTION_CATALOGUE_FROM_EPISODE, none=True)
+        try:
+            cat_doc = json.loads(
+                cat_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            raise ValueError(
+                "Cannot record stage 'topic': the series "
+                'catalogue at ' + str(cat_path) + ' cannot '
+                'be read for the production marking: '
+                + str(exc)) from exc
         if _marking_era:
             if cat_path.resolve() \
                     != _canonical_catalogue_path().resolve():
@@ -8759,31 +8924,100 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                     r'[^a-z0-9]+',
                     str(catalogue_topic).lower())
                 if t and t not in ('the', 'of', 'a', 'an')}
-            # The tripwire binds records that HAVE an
-            # episode identity; an identity-less record
-            # has no slug for a topic to contradict (the
-            # canonical-path binding above still holds
-            # it to the one catalogue).
-            if _record_episode_number(record) is not None \
-                    and not (_slug_tokens & _topic_tokens):
+            # Round 8 (re-attack 3, H3/H7): two round-6
+            # shapes closed. (H7) The tripwire ran only
+            # when the slug yielded an episode number, so
+            # an eNN-less slug ('bank-holiday-1933') was
+            # permanently exempt from the binding it most
+            # needed; the binding now runs for every slug
+            # carrying an INTERPRETABLE identity — a year
+            # token, or a token the catalogue's own topics
+            # use. A slug with no such token (a bare temp
+            # name) is identity-less in the round-6 sense:
+            # it has nothing for a topic to contradict,
+            # and the canonical-path binding above plus
+            # the era's pair demand still hold it. (H3)
+            # Any one shared token used to bind, so
+            # 'First Bank of the United States, 1791'
+            # marked e15-bank-holiday on the word 'bank'
+            # alone. The shared token must now be
+            # DISTINGUISHING: a year both sides carry, or
+            # a word few of the catalogue's own topics
+            # carry (document frequency <= 2 over the
+            # published + queue + in-production topics —
+            # the catalogue is the authority on which of
+            # its words are generic: 'bank' and 'panic'
+            # recur across the series, 'holiday' names
+            # one episode). And when the slug carries a
+            # year, the topic must carry the same year —
+            # a 1933 slug cannot mark an 1869 topic on a
+            # shared word.
+            def _tokset(text):
+                return {
+                    t for t in re.split(
+                        r'[^a-z0-9]+', str(text).lower())
+                    if t and t not in ('the', 'of', 'a',
+                                       'an')}
+            _df = {}
+            for _sec in ('published', 'queue'):
+                for _e in cat_doc.get(_sec) or []:
+                    if isinstance(_e, dict) \
+                            and isinstance(
+                                _e.get('topic'), str):
+                        for _t in _tokset(_e['topic']):
+                            _df[_t] = _df.get(_t, 0) + 1
+            _ip = cat_doc.get('in_production')
+            if isinstance(_ip, dict) \
+                    and isinstance(_ip.get('topic'), str):
+                for _t in _tokset(_ip['topic']):
+                    _df[_t] = _df.get(_t, 0) + 1
+
+            def _is_year(tok):
+                return len(tok) == 4 and tok.isdigit() \
+                    and 1500 <= int(tok) <= 2099
+            _slug_years = {t for t in _slug_tokens
+                           if _is_year(t)}
+            _topic_years = {t for t in _topic_tokens
+                            if _is_year(t)}
+            _interpretable = bool(_slug_years) or any(
+                t in _df for t in _slug_tokens)
+            if _interpretable and _slug_years \
+                    and _topic_years \
+                    and not (_slug_years & _topic_years):
                 raise ValueError(
                     "Cannot record stage 'topic': the "
                     'catalogue topic '
                     + repr(catalogue_topic)
-                    + ' shares no token with this record\'s '
-                    'episode identity ' + repr(_slug)
-                    + ' — the marking names the episode it '
-                    'belongs to, not any queued topic '
-                    '(gate fix round 6)')
-        try:
-            cat_doc = json.loads(
-                cat_path.read_text(encoding='utf-8'))
-        except (OSError, ValueError) as exc:
-            raise ValueError(
-                "Cannot record stage 'topic': the series "
-                'catalogue at ' + str(cat_path) + ' cannot '
-                'be read for the production marking: '
-                + str(exc)) from exc
+                    + ' carries year '
+                    + repr(sorted(_topic_years))
+                    + ' but this record\'s episode '
+                    'identity ' + repr(_slug)
+                    + ' carries '
+                    + repr(sorted(_slug_years))
+                    + ' — a marking names the episode it '
+                    'belongs to, year included (gate fix '
+                    'round 8)')
+            if _interpretable:
+                _shared = _slug_tokens & _topic_tokens
+                _distinguishing = {
+                    t for t in _shared
+                    if t in _slug_years
+                    or _df.get(t, 0) <= 2}
+                if not _distinguishing:
+                    raise ValueError(
+                        "Cannot record stage 'topic': the "
+                        'catalogue topic '
+                        + repr(catalogue_topic)
+                        + ' shares no distinguishing token '
+                        'with this record\'s episode identity '
+                        + repr(_slug)
+                        + ' — the token(s) it shares ('
+                        + repr(sorted(_shared))
+                        + ') are generic across the series '
+                        'catalogue, and a generic word cannot '
+                        'bind a marking to an episode (gate '
+                        'fix round 8; round 6 required any '
+                        'shared token)')
         try:
             cat_doc = _catalogue_check().start_production(
                 cat_doc, catalogue_topic)

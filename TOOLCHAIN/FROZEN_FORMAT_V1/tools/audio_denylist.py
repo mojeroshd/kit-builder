@@ -67,17 +67,13 @@ MEDIA_EXTS = AUDIO_EXTS | {".mp4", ".m4v", ".mov",
                            ".snd", ".au"}
 
 
-def _sniffs_audio(path):
-    """Magic-byte audio/container sniff for the directory
-    walk: RIFF/WAVE, FLAC, Ogg, ID3, MP3 frame sync,
-    FORM/AIFF, CAF, and ISO-BMFF (ftyp) containers. A file
-    whose bytes are an audio form is hashed whatever its
-    name says."""
-    try:
-        with open(path, "rb") as fh:
-            head = fh.read(16)
-    except OSError:
-        return False
+def _sniff_head(head):
+    """Magic-byte verdict on a file's first bytes: RIFF/
+    WAVE, FLAC, Ogg, ID3, MP3 frame sync, FORM/AIFF, CAF,
+    and ISO-BMFF (ftyp) containers. Factored out of
+    _sniffs_audio (round 8) so the directory walk can
+    classify from bytes it opened itself — and can tell
+    an unreadable file from a non-audio one."""
     if head.startswith(b"RIFF") and head[8:12] == b"WAVE":
         return True
     if head.startswith((b"fLaC", b"OggS", b"ID3", b"caff")):
@@ -91,6 +87,21 @@ def _sniffs_audio(path):
     if head[4:8] == b"ftyp":
         return True
     return False
+
+
+def _sniffs_audio(path):
+    """Magic-byte audio/container sniff for the directory
+    walk: a file whose bytes are an audio form is hashed
+    whatever its name says. An unreadable file sniffs
+    False here — callers that must distinguish 'not
+    audio' from 'could not read' (the walk) open the
+    file themselves and use _sniff_head."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(16)
+    except OSError:
+        return False
+    return _sniff_head(head)
 
 
 def _sha256_file(path):
@@ -152,10 +163,42 @@ def collect_audio_files_checked(paths):
                 for name in filenames:
                     f = Path(root) / name
                     try:
-                        if f.is_file() \
-                                and (f.suffix.lower()
-                                     in MEDIA_EXTS
-                                     or _sniffs_audio(f)):
+                        if not f.is_file():
+                            # Round 8 (re-attack 3,
+                            # NV-7): an entry the walk
+                            # cannot classify — a
+                            # dangling symlink above all
+                            # — is refused, never
+                            # skipped: a scan that cannot
+                            # say what a file IS cannot
+                            # certify the tree it stands
+                            # in.
+                            if f.is_symlink() or f.exists():
+                                refused.append(str(f))
+                            continue
+                        if f.suffix.lower() in MEDIA_EXTS:
+                            out.append(f)
+                            continue
+                        # A non-media suffix is cleared
+                        # only by CONTENT (round-3 P7),
+                        # and the classification must
+                        # OPEN the file: an open that
+                        # fails lands the file in
+                        # refused whatever its name
+                        # (round 8, NV-7 — _sniffs_audio
+                        # swallowed the read error into
+                        # False, so an unreadable file
+                        # with a non-media extension was
+                        # skipped silently and the scan
+                        # recorded PASS over bytes it
+                        # never read).
+                        try:
+                            with open(f, "rb") as fh:
+                                head = fh.read(16)
+                        except OSError:
+                            refused.append(str(f))
+                            continue
+                        if _sniff_head(head):
                             out.append(f)
                     except OSError:
                         refused.append(str(f))

@@ -162,19 +162,30 @@ _CONFUSABLES = {
 # them at the single source, so normalise, the
 # cleanliness judgement and (round 6) marker detection
 # all read the same text.
-_INVISIBLES = frozenset("­\u200b\u2060\ufeff")
+#
+# Round 8 (re-attack 3, N-b): the four-character list was
+# the same denylist shape one level down — ZWNJ (U+200C),
+# ZWJ (U+200D), U+2063, U+180E and the rest of the format
+# family survived it, splitting 'NEXT' and '1907' exactly
+# as the listed four had. The fold now strips by Unicode
+# CATEGORY: every category-Cf (format) character, plus
+# the combining grapheme joiner U+034F (category Mn,
+# combining class 0, so the combining strip keeps it).
+# The class is closed by the standard, not by a list
+# that grows one attack at a time.
 
 
 def _fold(text):
     """NFKD, combining marks stripped, confusables folded
-    to Latin, invisible characters (soft hyphen, zero-
-    width space, word joiner, BOM) stripped. Returns the
-    folded string (not yet upper-cased or punctuation-
-    normalised)."""
+    to Latin, invisible characters stripped — every
+    Unicode format character (category Cf) and U+034F
+    (round 8). Returns the folded string (not yet
+    upper-cased or punctuation-normalised)."""
     s = unicodedata.normalize("NFKD", str(text))
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    return "".join(_CONFUSABLES.get(c, c) for c in s
-                   if c not in _INVISIBLES)
+    s = "".join(c for c in s if not unicodedata.combining(c)
+                and unicodedata.category(c) != "Cf"
+                and c != "\u034f")
+    return "".join(_CONFUSABLES.get(c, c) for c in s)
 
 
 def _clean(text):
@@ -725,7 +736,7 @@ PROMISE_MARKERS = (
     "IN OUR NEXT VIDEO", "IN OUR NEXT EPISODE",
     "COMING NEXT", "COMING UP", "COMING SOON",
     "NEXT TIME", "NEXT WEEK", "UP NEXT", "NEXT UP",
-    "NEXT EPISODE", "NEXT")
+    "NEXT EPISODE", "NEXT FILM", "NEXT")
 _MARKER_SET = frozenset(PROMISE_MARKERS)
 _MARKER_ALT = "|".join(
     (chr(92) + "s+").join(re.escape(w) for w in m.split(" "))
@@ -736,11 +747,15 @@ _MARKER_ALT = "|".join(
 #: colon). Group 2 is the separator: when it carries no
 #: separator CHARACTER the join is plain whitespace and
 #: the caller applies the display-case discipline.
+#: Round 8 (re-attack 3, N6/N7): the family gains the
+#: right-pointing guillemet » and the arrow → — both are
+#: printed NEXT separators in the wild, and sentence-case
+#: text behind them was read as prose before this round.
 _NEXT_INLINE = re.compile(
     r"(?<![A-Za-z])(" + _MARKER_ALT + r")"
-    r"(\s*[•·:/–—-›|]\s*|\s+)"
+    r"(\s*[•·:/–—-›|»→]\s*|\s+)"
     r"(\S.*)$", re.IGNORECASE)
-_SEPARATOR_CHARS = "•·:/–—-›|"
+_SEPARATOR_CHARS = "•·:/–—-›|»→"
 
 
 def _marker_form(text):
@@ -772,6 +787,46 @@ def _separator_ok(sep, remainder):
     return _display_case(remainder)
 
 
+#: Round 8 (re-attack 3, N8): the COMMA form — a marker
+#: joined to its promise by a comma alone ('Next time,
+#: the Glass-Steagall Act.'). On loose surfaces the comma
+#: form stays known-name-only (find_weak_next_cards —
+#: prose lives there), but on a CARD FIELD the comma form
+#: with a TITLE-CASED remainder is a promise the (b3)
+#: prong must judge: before this round an invented title
+#: behind a comma extracted nothing and passed. The
+#: title-case discipline is what separates the promise
+#: from prose: 'the auditors arrived' extracts nothing.
+_NEXT_COMMA = re.compile(
+    r"(?<![A-Za-z])(" + _MARKER_ALT + r")"
+    r"\s*,\s*(\S.*)$", re.IGNORECASE)
+_SMALL_WORDS = {"the", "of", "a", "an", "and", "or",
+                "to", "in", "on", "for"}
+
+
+def _title_cased(text):
+    """Whether a comma-form remainder reads as a TITLE:
+    at least two words, at least one content word (not a
+    small function word), and every content word that
+    carries a letter capitalised. 'the Glass-Steagall
+    Act' qualifies; 'the auditors arrived' and 'the
+    chain held' are prose and do not."""
+    words = [w for w in re.split(
+        r"\s+", str(text).strip().strip(".!?")) if w]
+    if len(words) < 2:
+        return False
+    content = []
+    for w in words:
+        letters = [c for c in w if c.isalpha()]
+        if not letters:
+            continue
+        if w.lower().strip(".,;:") in _SMALL_WORDS:
+            continue
+        content.append(letters[0])
+    return bool(content) and all(c.isupper()
+                                 for c in content)
+
+
 def _marker_in_field(text):
     """(marker, remainder) when a card field OPENS with
     a promise marker + separator — 'NEXT TIME: THE
@@ -795,6 +850,13 @@ def _marker_in_field(text):
     m = _NEXT_INLINE.match(s)
     if m and _separator_ok(m.group(2), m.group(3)):
         return normalise(m.group(1)), m.group(3).strip()
+    # Round 8: the comma form at a field's opening, under
+    # the title-case discipline ('Next time, The
+    # Glass-Steagall Act' is a next-card; 'Next time, the
+    # auditors arrived' is prose).
+    m = _NEXT_COMMA.match(s)
+    if m and _title_cased(m.group(2)):
+        return normalise(m.group(1)), m.group(2).strip()
     return None
 
 
@@ -815,24 +877,72 @@ def _promised_titles(text):
     mk = _marker_in_field(text)
     if mk and mk[1]:
         out.append(mk[1])
+    if _marker_form(text):
+        # A field that IS a bare marker promises no title:
+        # the inline scan below would otherwise re-read
+        # the marker's own tail as its remainder ('NEXT
+        # EPISODE' -> 'EPISODE', 'NEXT TIME' -> 'TIME')
+        # and (b3) would refuse the marker itself.
+        return out
     for m in _NEXT_INLINE.finditer(_fold(str(text))):
         if _separator_ok(m.group(2), m.group(3)):
             rem = m.group(3).strip()
             if rem and rem not in out:
                 out.append(rem)
+    # Round 8: the comma form anywhere in the field,
+    # under the same title-case discipline — an invented
+    # title behind a comma on a NEXT card's field is
+    # judged by (b3) like any other extracted promise.
+    for m in _NEXT_COMMA.finditer(_fold(str(text))):
+        rem = m.group(2).strip()
+        if rem and _title_cased(rem) and rem not in out:
+            out.append(rem)
     return out
 
 
-def _prop_strings(node, out):
-    """Every string value under a props subtree."""
+def _prop_strings(node, out, skip=frozenset()):
+    """Every string value under a props subtree,
+    skipping the subtrees rooted at `skip` keys."""
     if isinstance(node, str):
         out.append(node)
     elif isinstance(node, dict):
-        for val in node.values():
-            _prop_strings(val, out)
+        for key, val in node.items():
+            if key in skip:
+                continue
+            _prop_strings(val, out, skip)
     elif isinstance(node, list):
         for val in node:
-            _prop_strings(val, out)
+            _prop_strings(val, out, skip)
+
+
+#: Prop keys that never reach the screen as text
+#: (round 8, re-attack 3, N-c): declarations, geometry,
+#: timing — the same set the validator's production-note
+#: scan skips (validate_shotlist.STRING_SKIP_KEYS).
+#: 'band_none' is the proven member: contracts.json
+#: records it as 'a declaration, not a visual prop —
+#: the layout ignores it', yet the loose scan read it
+#: as a rendered surface, so a decoy promise planted
+#: there ('NEXT: <the correct head>') was judged INSTEAD
+#: of the caption the viewer actually sees, and the
+#: shot's one loose-card slot was spent on the decoy.
+_NON_RENDERED_KEYS = frozenset({
+    "band_none", "asset_override", "band", "focus",
+    "crop", "camera", "focal", "path", "bandWindow",
+    "pathWindow", "reveal", "words", "groups", "anchors",
+    "zone", "side", "anchor", "docAspect"})
+
+
+def _title_text(text):
+    """An extracted promise title with its SENTENCE
+    punctuation removed: a promise extracted from a
+    sentence ('Next time, the Black Friday.') carries
+    the sentence's terminal period, which is not part
+    of the title as printed — the S8 raw-title check
+    judges titles, not sentence terminators. (Card
+    FIELDS are not stripped: a title standing in a
+    field is judged exactly as printed.)"""
+    return str(text).strip().rstrip(".!?").strip()
 
 
 def _loose_next_card(shot):
@@ -854,9 +964,9 @@ def _loose_next_card(shot):
     props = shot.get("props") or {}
     strings = []
     for key, val in props.items():
-        if key == "card":
+        if key == "card" or key in _NON_RENDERED_KEYS:
             continue
-        _prop_strings(val, strings)
+        _prop_strings(val, strings, _NON_RENDERED_KEYS)
     for text in strings:
         # Round 6: the loose scan reads the FOLDED text,
         # like every other marker scan — a soft hyphen
@@ -871,7 +981,7 @@ def _loose_next_card(shot):
                 return {"shot_id": shot.get("shot_id"),
                         "template": shot.get("template"),
                         "kicker": normalise(m.group(1)),
-                        "title": m.group(3).strip(),
+                        "title": _title_text(m.group(3)),
                         "subline": None, "is_next": True}
             segs = [s.strip() for s in line.split(" / ")
                     if s.strip()]
@@ -881,7 +991,7 @@ def _loose_next_card(shot):
                     return {"shot_id": shot.get("shot_id"),
                             "template": shot.get("template"),
                             "kicker": mk,
-                            "title": segs[j + 1],
+                            "title": _title_text(segs[j + 1]),
                             "subline": " / ".join(segs[j + 2:])
                             or None,
                             "is_next": True}
@@ -893,7 +1003,7 @@ def _loose_next_card(shot):
                 return {"shot_id": shot.get("shot_id"),
                         "template": shot.get("template"),
                         "kicker": mk,
-                        "title": rest[0],
+                        "title": _title_text(rest[0]),
                         "subline": " / ".join(rest[1:])
                         or None,
                         "is_next": True}
@@ -945,9 +1055,9 @@ def find_weak_next_cards(shotlist, catalogue):
         props = shot.get("props") or {}
         strings = []
         for key, val in props.items():
-            if key == "card":
+            if key == "card" or key in _NON_RENDERED_KEYS:
                 continue
-            _prop_strings(val, strings)
+            _prop_strings(val, strings, _NON_RENDERED_KEYS)
         hit = None
         for text in strings:
             folded = _fold(str(text))
@@ -970,7 +1080,7 @@ def find_weak_next_cards(shotlist, catalogue):
                             "shot_id": shot.get("shot_id"),
                             "template": shot.get("template"),
                             "kicker": marker,
-                            "title": remainder,
+                            "title": _title_text(remainder),
                             "subline": None, "is_next": True}
                     start = idx + 1
                 if hit:
@@ -980,6 +1090,54 @@ def find_weak_next_cards(shotlist, catalogue):
         if hit:
             cards.append(hit)
     return cards
+
+
+def find_dead_field_promises(shotlist):
+    """Round 8 (re-attack 3, N-c): a promise planted in
+    a field that never renders. 'band_none' is a
+    DECLARATION, not a visual prop (src/contracts.json:
+    'the layout ignores it') — its legitimate value is a
+    prose reason ('the page is a table; no passage is
+    read'). A promise marker standing in it is refused
+    in its own right (the adapter records
+    DEAD_FIELD_PROMISE): the field cannot carry the
+    promise to any viewer, and its presence is exactly
+    the decoy shape — before this round the loose scan
+    judged the decoy and never reached the rendered
+    caption behind it. Returns one card per offending
+    shot, marked dead_field='band_none'."""
+    out = []
+    for shot in shotlist.get("shots", []):
+        texts = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                for key, val in node.items():
+                    if key == "band_none":
+                        _prop_strings(val, texts)
+                    else:
+                        walk(val)
+            elif isinstance(node, list):
+                for val in node:
+                    walk(val)
+
+        walk(shot.get("props") or {})
+        for text in texts:
+            promised = _promised_titles(text)
+            mk = _marker_in_field(text)
+            if not promised and not mk \
+                    and not _marker_form(text):
+                continue
+            out.append({
+                "shot_id": shot.get("shot_id"),
+                "template": shot.get("template"),
+                "kicker": mk[0] if mk else None,
+                "title": promised[0] if promised
+                else str(text).strip(),
+                "subline": None, "is_next": True,
+                "dead_field": "band_none"})
+            break
+    return out
 
 
 def find_cards(shotlist):

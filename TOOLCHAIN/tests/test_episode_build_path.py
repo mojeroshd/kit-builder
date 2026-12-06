@@ -168,6 +168,16 @@ class EpisodeBuildPath(unittest.TestCase):
         # boundary — the cue came out wordless. The atoms
         # below are E15's real 063-065 stamps, shrunk to a
         # three-cue packet.
+        # Round 8 (re-attack 4, J-NEW): the partition now
+        # follows the SEALED TEXT — one alignment of the
+        # whole unit stream against the whole form stream —
+        # so the stray atom is consumed by its OWN cue: the
+        # opening tokens below carry their atoms' own stamps
+        # (285.8869 / 288.9669, a tenth of a millisecond
+        # before the rounded span starts) instead of the
+        # old mechanism's interpolations, and the boundary
+        # matches are logged as out-of-span CHECKS, not
+        # dropped forms.
         packet = self.td / "packet2"
         scenes = self.td / "scenes2"
         voice = self.td / "voice2"
@@ -213,27 +223,97 @@ class EpisodeBuildPath(unittest.TestCase):
         self.assertEqual([e["word"] for e in cue64],
                          ["In", "1931,", "nearly", "twenty-three",
                           "hundred."])
-        # every token of the cue carries a stamp inside its
-        # own span (the defect piled all five at 289.0169,
-        # inside the NEXT cue)
-        for e in cue64:
+        # every token of the cue carries a stamp at its own
+        # atoms (the defect piled all five at 289.0169,
+        # inside the NEXT cue): the opener sits a tenth of
+        # a millisecond before the rounded span start — its
+        # own atom — and the rest are inside the span
+        self.assertEqual(cue64[0]["start"], 285.8869)
+        for e in cue64[1:]:
             self.assertGreaterEqual(e["start"], 285.887)
             self.assertLess(e["start"], 288.967)
+        starts = [e["start"] for e in cue64]
+        self.assertEqual(starts, sorted(starts))
+        self.assertEqual(len(set(starts)), 5)
         # the cue's own timed atoms drive the stamps:
         # 'nearly' matched at its atom's start, 'hundred.'
         # ends at the digit atom's end
         self.assertEqual(cue64[2]["start"], 287.2469)
         self.assertEqual(cue64[4]["end"], 287.9269)
-        # the next cue's opening word starts at its own
-        # span start — not dragged up to the pile
+        # the next cue's opening word carries its own
+        # atom's stamp — not an interpolation at the span
+        # start, not dragged up to the pile
         self.assertEqual(corrected[13]["word"], "In")
-        self.assertEqual(corrected[13]["start"], 288.967)
-        # the stray atom is logged as a dropped form of
-        # the cue it was misfiled into
+        self.assertEqual(corrected[13]["start"], 288.9669)
+        # the boundary atoms are CHECKED, not dropped:
+        # both are logged as out-of-span matches of their
+        # own cues, and neither appears as a dropped form
         log = json.loads(
             (scenes / "asr-corrected-log.json").read_text())
-        self.assertIn({"cue": "TST_064", "form": "in", "at": 288.967},
-                      log["dropped_forms"])
+        self.assertIn({"cue": "TST_064", "form": "in",
+                       "at": 285.887},
+                      log["out_of_span_matches"])
+        self.assertIn({"cue": "TST_065", "form": "in",
+                       "at": 288.967},
+                      log["out_of_span_matches"])
+        self.assertNotIn({"cue": "TST_064", "form": "in",
+                          "at": 288.967},
+                         log["dropped_forms"])
+
+    def test_corrected_asr_early_opener_keeps_its_words(self):
+        # Round 8 (re-attack 4, J-NEW): the old
+        # BOUNDARY_EPS carve-out closed only the exact
+        # rounding quantum — a next-cue opener stamped
+        # 0.6 ms, 2 ms or 10 ms early was bucketed into
+        # the previous cue by its start and its own cue
+        # went wordless (opener interpolated at the span
+        # start). Under the text-first partition every
+        # opener keeps its own atom's stamp.
+        for early_ms in (0.6, 2.0, 10.0):
+            packet = self.td / f"packet-{early_ms}"
+            scenes = self.td / f"scenes-{early_ms}"
+            voice = self.td / f"voice-{early_ms}"
+            for d in (packet, scenes, voice):
+                d.mkdir(parents=True)
+            spans = [
+                {"id": "TST_A", "para": "M", "beat": "M",
+                 "text": "the gold reserve held firm",
+                 "span_start": 10.0, "span_end": 12.0},
+                {"id": "TST_B", "para": "M", "beat": "M",
+                 "text": "in the vault below town",
+                 "span_start": 12.0, "span_end": 14.0},
+            ]
+            (scenes / "cues.json").write_text(
+                json.dumps({"spans": spans}, indent=1))
+            opener = 12.0 - early_ms / 1000.0
+            atoms = [
+                ("the", 10.0, 10.3), ("gold", 10.3, 10.6),
+                ("reserve", 10.6, 11.0), ("held", 11.0, 11.4),
+                ("firm", 11.4, 11.9),
+                ("in", opener, opener + 0.25),
+                ("the", 12.3, 12.6), ("vault", 12.6, 13.0),
+                ("below", 13.0, 13.4), ("town", 13.4, 13.9),
+            ]
+            asr = json.dumps([{"word": w, "start": s, "end": e}
+                              for w, s, e in atoms])
+            (voice / "asr-words.json").write_text(asr)
+            (packet / "narration-alignment.json").write_text(
+                json.dumps({"asr_sha256": hashlib.sha256(
+                    asr.encode()).hexdigest()}))
+            _run(TOOLS / "build_corrected_asr.py",
+                 "--packet", packet, "--scenes", scenes,
+                 "--voice", voice)
+            corrected = json.loads(
+                (scenes / "asr-corrected.json").read_text())
+            log = json.loads(
+                (scenes / "asr-corrected-log.json").read_text())
+            self.assertEqual(corrected[5]["word"], "in")
+            self.assertEqual(corrected[5]["start"],
+                             round(opener, 4),
+                             f"early={early_ms}ms")
+            self.assertEqual(log["matched_tokens"],
+                             log["tokens"],
+                             f"early={early_ms}ms")
 
     def test_missing_build_spec_refused(self):
         (self.packet / "build" / "build-spec.json").unlink()

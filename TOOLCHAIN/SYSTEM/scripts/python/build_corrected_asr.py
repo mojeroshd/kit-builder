@@ -17,23 +17,25 @@ master speaks the locked words):
   * padded/overlapping end stamps.
 
 Derivation (deterministic; every non-obvious step logged):
-  * atoms are assigned to cues by their start inside the cue span;
-  * a form slice beginning inside the span's final half
-    millisecond is NOT this cue's: build_cues rounds each
-    cue's span start to whole milliseconds (round(..., 3))
-    and sets the previous cue's span end to it, so the
-    NEXT cue's opening atom — whose rounded start IS the
-    boundary — can start up to half a millisecond before
-    this cue's span end and be bucketed here by its start.
-    Left in the stream it steals the cue's opening match
-    (E15_064: difflib anchored the cue's 'in' to that stray
-    atom and the cue's four timed tokens collapsed onto
-    the next cue's boundary). Such slices are dropped
-    from the cue's stream and logged with its dropped
-    forms;
+  * the partition follows the SEALED TEXT (round 8,
+    re-attack 4, J-NEW): the whole atom stream is expanded
+    once, every cue's locked-token units are aligned to it
+    in order with the same difflib matcher, and a cue's
+    forms are the forms the alignment assigns to its own
+    units (plus the unmatched forms stranded between
+    them). The earlier time-first partition — atoms
+    bucketed by start inside the cue span, with a
+    half-millisecond carve-out for build_cues' rounding —
+    misfiled every opening atom stamped earlier than the
+    quantum (0.6 ms, 2 ms, 10 ms early all reproduced the
+    theft: the atom polluted the previous cue's stream
+    and its own cue's opener went wordless). Time is now
+    a CHECK on the partition, never the partition itself:
+    a matched form lying outside its cue's span is logged
+    (out_of_span_matches), not re-bucketed;
   * each atom is expanded with the audit's OWN expand_atom and the
     even sub-slice rule (word_sync_audit.asr_form_stream semantics)
-    into a per-cue form stream;
+    into the global form stream;
   * locked tokens are split into alignment units on hyphens (so
     'ninety-six' can align to the forms 'ninety','six' of a digit
     atom) and aligned to the form stream with difflib — the same
@@ -92,23 +94,10 @@ def main(argv=None):
           f"asr_sha256 ({raw_sha})")
     cues = json.loads((scenes / "cues.json").read_text())["spans"]
 
-    for c in cues:
-        c["_atoms"] = []
-    for w in raw:
-        for c in cues:
-            if c["span_start"] - 1e-9 <= w["start"] < c["span_end"] - 1e-9:
-                c["_atoms"].append(w)
-                break
-        else:
-            cues[-1]["_atoms"].append(w)
-
-    # build_cues rounds span starts to whole milliseconds:
-    # a slice starting within the final half millisecond
-    # of the span is the next cue's opening atom, misfiled
-    # by that rounding (see the module docstring).
-    BOUNDARY_EPS = 0.0005
-
-    def form_stream(atoms, cue, skipped):
+    def expand_atoms(atoms):
+        """The global form stream: every atom expanded
+        with the audit's expand_atom and the even
+        sub-slice rule, in stream order."""
         out = []
         for w in atoms:
             parts = w["word"].split()
@@ -120,41 +109,109 @@ def main(argv=None):
                 pe = w["start"] + (k + 1) * step
                 for f in wsa.expand_atom(part):
                     if f:
-                        if ps >= cue["span_end"] - BOUNDARY_EPS:
-                            skipped.append((f, ps, pe))
-                        else:
-                            out.append((f, ps, pe))
+                        out.append((f, ps, pe))
         return out
 
-    log = {"raw_asr_sha256": raw_sha,
-           "sealed_alignment_asr_sha256": alignment["asr_sha256"],
-           "item9_crosscheck": "PASS",
-           "dropped_forms": [],
-           "interpolated_tokens": [], "matched_tokens": 0, "tokens": 0}
-    corrected = []
+    all_forms = expand_atoms(raw)
 
+    # Per-cue alignment units (token_index, unit_norm) —
+    # the same construction the per-cue matcher used.
+    cue_units = []
     for c in cues:
         tokens = [t for t in c["text"].split() if norm(t)]
-        # alignment units: (token_index, unit_norm)
         units = []
         for ti, t in enumerate(tokens):
             for u in norm(t).split("-") if "-" in t else [norm(t)]:
                 if u:
                     units.append((ti, u))
-        skipped = []
-        forms = form_stream(c["_atoms"], c, skipped)
-        for f in skipped:
-            log["dropped_forms"].append(
-                {"cue": c["id"], "form": f[0],
-                 "at": round(f[1], 3)})
+        cue_units.append(units)
+
+    # ONE alignment of the whole unit stream against the
+    # whole form stream (round 8): atoms are consumed in
+    # order against each cue's own token list, so an
+    # opening atom stamped early — by the rounding
+    # quantum or by ten times it — still lands on its own
+    # cue's unit.
+    global_units = []       # (cue_index, unit_text)
+    for ci, units in enumerate(cue_units):
+        for _ti, u in units:
+            global_units.append((ci, u))
+    un_global = [u for _ci, u in global_units]
+    fn_global = [f[0] for f in all_forms]
+    sm_global = difflib.SequenceMatcher(a=un_global,
+                                        b=fn_global,
+                                        autojunk=False)
+    unit_form_global = [None] * len(global_units)
+    for tag, i1, i2, j1, j2 in sm_global.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                unit_form_global[i1 + k] = j1 + k
+
+    # Each cue's form slice: from its first matched form
+    # to just past its last (unmatched forms stranded
+    # inside stay the cue's dropped artefacts); a cue
+    # with no match takes the gap between its neighbours;
+    # forms outside every slice fall to the first/last
+    # cue, as the time partition's out-of-range rule did.
+    matched_at = {}
+    pos = 0
+    for ci, units in enumerate(cue_units):
+        idxs = [unit_form_global[pos + k]
+                for k in range(len(units))]
+        matched_at[ci] = [j for j in idxs if j is not None]
+        pos += len(units)
+    slices = []
+    prev_hi = 0
+    for ci in range(len(cues)):
+        m = matched_at[ci]
+        if m:
+            lo, hi = min(m), max(m) + 1
+        else:
+            nxt = None
+            for cj in range(ci + 1, len(cues)):
+                if matched_at[cj]:
+                    nxt = min(matched_at[cj])
+                    break
+            lo = prev_hi
+            hi = nxt if nxt is not None else len(all_forms)
+        slices.append((lo, hi))
+        prev_hi = hi
+    if slices:
+        lo0, hi0 = slices[0]
+        slices[0] = (0, hi0)
+        loN, hiN = slices[-1]
+        slices[-1] = (loN, len(all_forms))
+
+    log = {"raw_asr_sha256": raw_sha,
+           "sealed_alignment_asr_sha256": alignment["asr_sha256"],
+           "item9_crosscheck": "PASS",
+           "dropped_forms": [],
+           "out_of_span_matches": [],
+           "interpolated_tokens": [], "matched_tokens": 0, "tokens": 0}
+    corrected = []
+
+    unit_pos = 0
+    for ci, c in enumerate(cues):
+        tokens = [t for t in c["text"].split() if norm(t)]
+        units = cue_units[ci]
+        lo, hi = slices[ci]
+        forms = all_forms[lo:hi]
+        unit_form = []
+        for k in range(len(units)):
+            j = unit_form_global[unit_pos + k]
+            unit_form.append(j - lo if j is not None
+                             else None)
+        unit_pos += len(units)
+        # time as a CHECK: a matched form outside its
+        # cue's span is logged, never re-bucketed.
+        for k, j in enumerate(unit_form):
+            if j is not None:
+                ps = forms[j][1]
+                if ps < c["span_start"] or ps >= c["span_end"]:
+                    log["out_of_span_matches"].append(
+                        {"cue": c["id"], "form": forms[j][0],
+                         "at": round(ps, 3)})
         fn = [f[0] for f in forms]
-        un = [u for _, u in units]
-        sm = difflib.SequenceMatcher(a=un, b=fn, autojunk=False)
-        unit_form = [None] * len(units)
-        for tag, i1, i2, j1, j2 in sm.get_opcodes():
-            if tag == "equal":
-                for k in range(i2 - i1):
-                    unit_form[i1 + k] = j1 + k
         matched_forms = {j for j in unit_form if j is not None}
         for j, f in enumerate(forms):
             if j not in matched_forms:

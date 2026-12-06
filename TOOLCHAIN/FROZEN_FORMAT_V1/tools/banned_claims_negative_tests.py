@@ -319,11 +319,27 @@ with tempfile.TemporaryDirectory() as td:
          "nothing to 435 it passed house the that read "
          "sometimes will you " + quote_b2
          + " Neither count exists.")]
+    # Round 8 (re-attack 3, I4): the position map of the
+    # fiction — the B2 quote stands in cue 035 (its
+    # refutation in 036), the B1 quote in cue 099 (its
+    # refutation in 100); E15_77 is bound to cue 099 and
+    # E15_28 to cues 035+036. Coverage binds these
+    # positions; the calls below pass the map the real
+    # CLI builds from the packet's cues and shotlist.
+    pos_cues = [("E15_035", quote_b2),
+                ("E15_036", "Neither count exists."),
+                ("E15_099", quote_b1),
+                ("E15_100", "That one sentence merges two "
+                            "different counts.")]
+    pos_shots = {"E15_77": ["E15_099"],
+                 "E15_28": ["E15_035", "E15_036"]}
     v = V()
     vs.check_banned_claims(v, frag_sources, pats_e15,
                            refutations=refs_e15,
                            episode_num=15,
-                           narration_text=narration_e15)
+                           narration_text=narration_e15,
+                           cue_texts=pos_cues,
+                           shot_cues=pos_shots)
     expect("split refutation: the quote cue, the quote "
            "prop string and the narration all pass on "
            "the record (the refutation is in the NEXT "
@@ -338,7 +354,8 @@ with tempfile.TemporaryDirectory() as td:
                             "The teller shouted 435 to "
                             "nothing from the gallery.")],
         pats_e15, refutations=refs_e15, episode_num=15,
-        narration_text=narration_e15)
+        narration_text=narration_e15,
+        cue_texts=pos_cues, shot_cues=pos_shots)
     expect("split refutation: an unrecorded occurrence "
            "of the same phrase still FAILs per-source",
            len(v.items) == 1 and "B2" in v.items[0]
@@ -353,7 +370,8 @@ with tempfile.TemporaryDirectory() as td:
         v, frag_sources, pats_e15,
         refutations=[r for r in refs_e15
                      if r["id"] != "B2"],
-        episode_num=15, narration_text=narration_e15)
+        episode_num=15, narration_text=narration_e15,
+        cue_texts=pos_cues, shot_cues=pos_shots)
     expect("split refutation: without its record the "
            "quote FAILs in the narration and the cue; "
            "the covered quote still passes",
@@ -381,7 +399,8 @@ with tempfile.TemporaryDirectory() as td:
             ("cue E15_035", quote_b2),
             ("cue E15_099", quote_b1)],
         pats_e15, refutations=refs_e15, episode_num=15,
-        narration_text=narration_gap)
+        narration_text=narration_gap,
+        cue_texts=pos_cues, shot_cues=pos_shots)
     expect("split refutation: a refutation that does "
            "not immediately follow its quote in the "
            "narration excuses nothing, in any source",
@@ -411,6 +430,182 @@ with tempfile.TemporaryDirectory() as td:
            len(v.items) == 1 and "B2" in v.items[0]
            and "E15_YYY" in v.items[0],
            "; ".join(v.items))
+
+# ============================================================
+# ROUND 8 (re-attack 3) — POSITION-BOUND COVERAGE. The
+# ed38748 form recognised a covered occurrence by its
+# tokens alone: I4b (the recorded quote repeated word
+# for word later, no refutation) and I4c (the quote
+# alone on a far card) inherited the excuse, and N2 (the
+# quote with an affirming clause glued on) rode the
+# fragment allowance. Coverage now binds the
+# occurrence's position — narration sentence index, cue
+# identity, the shots bound to that cue — and a fragment
+# may carry only the pair's own words around the quote.
+# ============================================================
+with tempfile.TemporaryDirectory() as td:
+    doc = {"patterns": [
+               {"id": "B1",
+                "match": "4000 banks failed in the bank "
+                         "holiday",
+                "negated_by": ["you will hear it said"]},
+               {"id": "B1", "match": "4000 banks failed",
+                "negated_by": ["you will hear it said"]},
+               {"id": "B2", "match": "435 to nothing",
+                "negated_by": ["you will sometimes read"]},
+               {"id": "B2", "match": "96 to nothing",
+                "negated_by": ["you will sometimes read"]}],
+           "refutations": [
+               {"id": "B2",
+                "sentence": "You will sometimes read that "
+                            "the House passed it 435 to "
+                            "nothing, and the Senate 96 to "
+                            "nothing",
+                "refuting_sentence": "Neither count exists"},
+               {"id": "B1",
+                "sentence": "You will hear it said that "
+                            "four thousand banks failed in "
+                            "the bank holiday",
+                "refuting_sentence": "That one sentence "
+                                     "merges two "
+                                     "different counts"}]}
+    p = Path(td) / "banned15-r8.json"
+    p.write_text(json.dumps(doc))
+    pats_r8, refs_r8 = vs.load_banned_claims(p)
+    qb2 = ("You will sometimes read that the House "
+           "passed it 435 to nothing, and the Senate "
+           "96 to nothing.")
+    qb1 = ("You will hear it said that four thousand "
+           "banks failed in the bank holiday.")
+    narr_r8 = ("The House took no roll call at all. " + qb2
+               + " Neither count exists. The tellers "
+               "counted nothing that day. " + qb1
+               + " That one sentence merges two different "
+               "counts. The record stands.")
+    cues_r8 = [("E15_035", qb2),
+               ("E15_036", "Neither count exists."),
+               ("E15_099", qb1),
+               ("E15_100", "That one sentence merges two "
+                           "different counts.")]
+    shots_r8 = {"E15_77": ["E15_099"],
+                "E15_28": ["E15_035", "E15_036"],
+                "E15_82": ["E15_106"]}
+    base_r8 = [("narration", narr_r8),
+               ("cue E15_035", qb2),
+               ("cue E15_099", qb1),
+               ("E15_77", qb1)]
+
+    def r8(sources, **kw):
+        v = V()
+        vs.check_banned_claims(
+            v, sources, pats_r8, refutations=refs_r8,
+            episode_num=15, narration_text=narr_r8,
+            cue_texts=cues_r8, shot_cues=shots_r8, **kw)
+        return v
+
+    v = r8(base_r8)
+    expect("round 8: the recorded occurrences pass at "
+           "their own positions", not v.items,
+           "; ".join(v.items))
+
+    # I4b: the word-for-word twin, at three positions.
+    v = r8([("narration", narr_r8 + " The chamber "
+                          "emptied. " + qb2)])
+    expect("round 8 I4b: the twin quote in the narration "
+           "itself FAILs (its sentence index is not the "
+           "covered one)", len(v.items) == 1
+           and "B2" in v.items[0], "; ".join(v.items))
+    v = r8(base_r8 + [("cue E15_101", qb2)])
+    expect("round 8 I4b: the twin quote in a later cue "
+           "FAILs", len(v.items) == 1
+           and "E15_101" in v.items[0],
+           "; ".join(v.items))
+    v = r8(base_r8 + [("E15_77", qb2)])
+    expect("round 8 I4b: the twin quote on another shot "
+           "FAILs (the shot is bound to a different cue)",
+           len(v.items) == 1 and "E15_77" in v.items[0],
+           "; ".join(v.items))
+
+    # I4c: the quote alone on a far shot.
+    v = r8(base_r8 + [("E15_82", qb1)])
+    expect("round 8 I4c: the recorded quote alone on a "
+           "far card FAILs", len(v.items) == 1
+           and "E15_82" in v.items[0],
+           "; ".join(v.items))
+
+    # N2: the quote with an affirming clause, on the
+    # covered shot and in the narration.
+    v = r8(base_r8 + [("E15_28", qb2.rstrip(".")
+                       + ", and both counts are right.")])
+    expect("round 8 N2: the quote plus an affirming "
+           "clause on its own shot FAILs (the fragment "
+           "carries words that are neither the quote's "
+           "nor the refutation's)", len(v.items) == 1
+           and "E15_28" in v.items[0],
+           "; ".join(v.items))
+    v = r8([("narration", narr_r8.replace(
+        qb2, qb2.rstrip(".") + ", and both counts are "
+        "right."))])
+    expect("round 8 N2: the superset sentence in the "
+           "narration FAILs (it is not the recorded "
+           "sentence)", len(v.items) == 1
+           and "B2" in v.items[0], "; ".join(v.items))
+
+    # No position map: fragments excuse nothing.
+    v = V()
+    vs.check_banned_claims(v, base_r8, pats_r8,
+                           refutations=refs_r8,
+                           episode_num=15,
+                           narration_text=narr_r8)
+    expect("round 8: without a position map the "
+           "narration still passes on its index and "
+           "every fragment FAILs (fail closed)",
+           len(v.items) == 3
+           and not any("narration" in i for i in v.items),
+           "; ".join(v.items))
+
+    # N5/N8: a figure right after punctuation — the
+    # tokeniser used to glue it to the punctuated word.
+    for name, text in (
+            ("N8b spoken", "In the House, 435 to "
+                           "nothing."),
+            ("N8a card", "THE HOUSE, 435 TO NOTHING"),
+            ("N5 swap", "TO NOTHING · THE HOUSE VOTE, "
+                        "435")):
+        v = r8([("narration", text)])
+        expect(f"round 8 {name}: a figure after ', ' "
+               "FAILs B2", len(v.items) == 1
+               and "B2" in v.items[0], "; ".join(v.items))
+    v = r8([("narration", "The count: 4,000 banks "
+                          "failed in the bank holiday.")])
+    expect("round 8 N8c: a figure after ': ' FAILs B1 "
+           "on its figure wordings", len(v.items) == 1
+           and "B1" in v.items[0], "; ".join(v.items))
+
+    # N4: the covered quote split across the card's own
+    # lines passes; the same split of an unrecorded
+    # quote fails.
+    v = r8(base_r8 + [("E15_77", "four thousand banks "
+                                 "failed")])
+    expect("round 8 N4: a contiguous piece of the "
+           "covered quote on its own shot passes",
+           not v.items, "; ".join(v.items))
+    v = r8(base_r8 + [("E15_77", "The teller shouted "
+                                 "435 to nothing")])
+    expect("round 8 N4 control: a piece of an "
+           "UNRECORDED quote on the same shot FAILs",
+           len(v.items) == 1 and "B2" in v.items[0],
+           "; ".join(v.items))
+
+    # N6: the covered quote in curly quotes passes.
+    v = r8(base_r8 + [("E15_28",
+                       "“You will sometimes read that "
+                       "the House passed it 435 to "
+                       "nothing, and the Senate 96 to "
+                       "nothing.”")])
+    expect("round 8 N6: the covered quote typeset in "
+           "curly quotes passes (the fold normalises "
+           "them)", not v.items, "; ".join(v.items))
 
 # Misshapen file: fail closed.
 bad = Path(FIX / "bad-banned.json")

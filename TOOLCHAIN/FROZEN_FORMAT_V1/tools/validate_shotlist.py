@@ -321,6 +321,29 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                            and 0 <= focal[k] <= 1 for k in ("x", "y")):
             v.add(f"{shot_id}: props.focal must be {{x, y}} with both in [0, 1]")
             return
+    if tpl == "MapShot" and focal is not None \
+            and (focal.get("x") != 0.5 or focal.get("y") != 0.5):
+        # Round 8 (re-attack 4, item E): a map focal is
+        # DEAD DATA. The map renderer (templates.tsx
+        # MapLayer) draws the image objectFit 'cover'
+        # with NO objectPosition — a centre crop — and
+        # layout emits no focal on map elements; the
+        # zoom layer judges maps at the centre for the
+        # same reason (round 6). A declared map focal
+        # therefore claims a framing that does not
+        # render, and the range check above was the
+        # only judgement it ever got ({0.05, 0.95}
+        # passed). Until the template honours a map
+        # focal, a MapShot focal that is not the centre
+        # is refused; centre and absent pass, exactly
+        # as rendered.
+        v.add(f"{shot_id}: MapShot props.focal "
+              f"({focal.get('x')}, {focal.get('y')}) does not "
+              f"render — the map template centre-crops and "
+              f"applies no focal; declare the centre "
+              f"{{x: 0.5, y: 0.5}} or no focal (gate fix "
+              f"round 8)")
+        return
     if tpl not in FOCAL_TEMPLATES or not entry:
         return
     face = entry.get("face")
@@ -2217,8 +2240,18 @@ def _numbers_to_digits(t):
     return "".join(out)
 
 
+#: Round 8 (re-attack 3, N5/N8): the optional space sits
+#: INSIDE the dollar group. The old form — (\$?)\s?(\d…)
+#: — let the space before a bare figure be eaten whenever
+#: the character before that space was not a letter or
+#: digit, i.e. after ", ", ": ", "; " or "(": the figure
+#: token then glued onto the punctuated word
+#: ('house,num<435>') and no figure pattern could match
+#: it, so 'In the House, 435 to nothing' escaped every
+#: wording of B2. A separator space now survives unless
+#: it follows a literal '$' ('$ 65' keeps its form).
 _SCAN_NUMBER_RE = _re.compile(
-    r"(?<![a-z\d])(\$?)\s?(\d+(?:\.\d+)?)\s?"
+    r"(?<![a-z\d])(\$\s?)?(\d+(?:\.\d+)?)\s?"
     r"(million|billion|thousand|percent|%)?(?![a-z])")
 
 
@@ -2294,6 +2327,16 @@ def _scan_normalise(text):
     form."""
     t = str(text or "").lower()
     t = t.replace("—", "-").replace("–", "-")
+    # Round 8 (re-attack 3, N6): curly quotes fold to
+    # their straight forms — a quote typeset with
+    # ‘’“” is the same sentence as its recorded
+    # straight-quoted form, and the curly marks are not
+    # in _SCAN_TOKEN_EDGE, so an unfolded curly quote
+    # glued itself to the neighbouring words and the
+    # covered run never stood contiguous (a false
+    # refusal of a recorded, refuted quote).
+    t = t.replace("‘", "'").replace("’", "'")
+    t = t.replace("“", '"').replace("”", '"')
     t = _re.sub(r"(\d(?:\.\d+)?)\s*([mkb])\b",
                 lambda m: f"{m.group(1)} "
                           f"{_ABBREV_SCALES[m.group(2)]}",
@@ -2477,9 +2520,147 @@ def _scan_form_hit(ns, form):
     return min(offsets[fi], offsets[ri])
 
 
+def _scan_tokens(normalised_sentence):
+    """A normalised sentence's tokens, edge-stripped as
+    in _scan_form_hit."""
+    return [t.strip(_SCAN_TOKEN_EDGE)
+            for t in normalised_sentence.split(" ")]
+
+
+def _run_in(hay, needle):
+    """True iff needle's tokens stand contiguously in
+    hay's."""
+    n = len(needle)
+    if n == 0 or n > len(hay):
+        return False
+    return any(hay[k:k + n] == needle
+               for k in range(len(hay) - n + 1))
+
+
+def _cue_sentence_map(n_sents, cue_texts):
+    """Narration sentence index -> the cue that carries
+    it (round 8, re-attack 3, item 1). The two texts are
+    aligned as TOKEN STREAMS (a monotone matching-blocks
+    alignment): the narration file carries material no
+    cue carries (markdown headers — one heading stands
+    glued to E15's first body sentence), and a cue may
+    split or share a sentence, so a strict
+    sentence-by-sentence walk breaks on the first
+    divergence and never recovers. Each narration
+    sentence takes the cue owning the majority of its
+    aligned tokens; a sentence with no aligned token
+    maps to None — fragments of it then excuse nothing
+    (fail closed)."""
+    out = [None] * len(n_sents)
+    if not cue_texts:
+        return out
+    import difflib
+    from collections import Counter
+    n_toks, n_owner = [], []
+    for i, s in enumerate(n_sents):
+        toks = _scan_tokens(s)
+        n_toks.extend(toks)
+        n_owner.extend([i] * len(toks))
+    c_toks, c_owner = [], []
+    for cid, text in cue_texts:
+        for s in _scan_sentences(text):
+            toks = _scan_tokens(s)
+            c_toks.extend(toks)
+            c_owner.extend([cid] * len(toks))
+    votes = {}
+    matcher = difflib.SequenceMatcher(
+        a=n_toks, b=c_toks, autojunk=False)
+    for blk in matcher.get_matching_blocks():
+        for off in range(blk.size):
+            si = n_owner[blk.a + off]
+            votes.setdefault(si, Counter())[
+                c_owner[blk.b + off]] += 1
+    for si, ctr in votes.items():
+        out[si] = ctr.most_common(1)[0][0]
+    return out
+
+
+def _source_identity(label, shot_cues):
+    """A scan source's position identity (round 8):
+    ('narration', None), ('cue', cue id), ('shot', shot
+    id) or ('other', None). Shot labels are the shot id,
+    bare or with a joined-source suffix the CLI appends
+    (' (displayed, joined)', ' (displayed, joined,
+    swapped)')."""
+    if label == "narration":
+        return "narration", None
+    if label.startswith("cue "):
+        return "cue", label[4:]
+    shots = shot_cues or {}
+    if label in shots:
+        return "shot", label
+    for suffix in (" (displayed, joined, swapped)",
+                   " (displayed, joined)"):
+        if label.endswith(suffix) \
+                and label[:-len(suffix)] in shots:
+            return "shot", label[:-len(suffix)]
+    return "other", None
+
+
+def _fragment_excused(ns_tokens, occ):
+    """Whether a fragment sentence presents the covered
+    occurrence occ (round 8): the sentence itself; a
+    contiguous piece of it (a quote split across a
+    card's own lines — re-attack 3, N4); or a longer
+    fragment whose covered run stands contiguously and
+    whose every remaining token belongs to the covered
+    sentence or its refutation (the joined sources glue
+    the pair's own words around the quote). Any other
+    word in the fragment — an affirming clause's, above
+    all (re-attack 3, N2) — makes it a different
+    sentence, not the recorded occurrence."""
+    cov = occ["tokens"]
+    if ns_tokens == cov:
+        return True
+    if _run_in(cov, ns_tokens):
+        return True
+    if _run_in(ns_tokens, cov) and \
+            set(ns_tokens) <= set(cov) | set(occ["ref_tokens"]):
+        return True
+    return False
+
+
+def _occurrence_excused(occ, src_kind, src_id, sent_idx,
+                        ns_tokens, shot_cues):
+    """The position test (round 8, re-attack 3, I4): a
+    covered occurrence excuses only its own position —
+    the narration at its sentence index, the cue that
+    carries it, a shot bound to that cue — and only in
+    a fragment form _fragment_excused admits. An
+    identical twin at any other position is a new,
+    unrecorded occurrence."""
+    if src_kind == "narration":
+        # The narration presents whole sentences, never
+        # fragments: at the covered index the sentence
+        # must BE the covered sentence — a superset
+        # standing there (the quote with an affirming
+        # clause, re-attack 3, N2) is not the occurrence
+        # the record covers.
+        return sent_idx == occ["idx"] \
+            and ns_tokens == occ["tokens"]
+    if occ["cue"] is None:
+        return False
+    if src_kind == "cue":
+        if src_id != occ["cue"]:
+            return False
+    elif src_kind == "shot":
+        if occ["cue"] not in (shot_cues or {}).get(
+                src_id, []):
+            return False
+    else:
+        return False
+    return _fragment_excused(ns_tokens, occ)
+
+
 def check_banned_claims(v, sources, patterns,
                         refutations=None, episode_num=None,
-                        narration_text=None):
+                        narration_text=None, cue_texts=None,
+                        shot_cues=None):
     """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan;
     ROUND-3 fix 5 + amendment + P2/P10 — number forms,
     marker order, refutation records, decimal-aware
@@ -2524,21 +2705,32 @@ def check_banned_claims(v, sources, patterns,
       sentence with the quoted refutation as its very
       next sentence — the refutation is the narration's
       own next breath after the quote. A covered
-      occurrence is then excused in EVERY scan source:
-      a cue, a shot's joined text and a single prop
-      string are fragments of that narration, and a
-      fragment boundary cannot un-excuse what the whole
-      excuses (E15 Gate 4: the B2 quote sits in cue 035
-      and its refutation in cue 036, the B1 quote in cue
-      099 and its refutation in cue 100 — the per-source
-      rule flagged both cues and both shots carrying the
-      quote while the narration scan itself passed). A
-      fragment recognises the occurrence by its tokens,
-      contiguously: a joined source glues neighbouring
-      fields onto the quoted sentence, so the fragment's
-      sentence can be longer than the occurrence it
-      carries (E15_28's swapped join runs the reversed
+      occurrence is excused in the scan sources that
+      present THAT occurrence: the narration at its own
+      sentence index, the cue that carries it, and the
+      shots bound to that cue (ROUND 8, re-attack 3, I4:
+      the ed38748 form recognised an occurrence by its
+      tokens alone, so a word-for-word twin of the quote
+      anywhere else — a later cue, a far card — inherited
+      the excuse; coverage now binds the occurrence's
+      POSITION, and an identical twin at any other
+      position fails in every source). Within its own
+      position a fragment of the occurrence is excused
+      in the fragment forms the rendering produces: the
+      sentence itself; a contiguous piece of it (a quote
+      split across a card's lines, round 8 item 10); or
+      a longer fragment whose covered run stands
+      contiguously and whose every remaining token
+      belongs to the covered sentence or its refutation
+      (a joined source glues the pair's own words around
+      the quote — E15_28's swapped join runs the reversed
       word fields straight into the statement text). A
+      fragment carrying ANY other word — an affirming
+      clause appended to the quote (round 8, N2) — is
+      not the recorded occurrence and is not excused.
+      Callers that supply no position map (cue_texts /
+      shot_cues) get the narration-index excuse only:
+      fragments then excuse nothing (fail closed). A
       record whose refutation does not actually follow
       the quote in the narration — absent, earlier, or
       separated from it — excuses nothing, in any source.
@@ -2556,19 +2748,27 @@ def check_banned_claims(v, sources, patterns,
     refutations = refutations or []
     # Post-era coverage, computed ONCE against the sealed
     # narration (see the docstring): {pattern id: [the
-    # covered occurrence sentences' token lists]} for
-    # every record whose quoted sentence stands in the
-    # narration with its quoted refutation as the very
-    # next sentence. The record quotes sentences WITH
-    # their terminal punctuation; the scan's sentences
-    # carry none (the split consumed it) — strip it on
-    # the record side before comparing. None when no
+    # covered occurrences]} for every record whose quoted
+    # sentence stands in the narration with its quoted
+    # refutation as the very next sentence. An occurrence
+    # records its POSITION (round 8): the narration
+    # sentence index, the cue the sentence map assigns
+    # it, its own tokens and its refutation's tokens —
+    # the excuse binds all four. Records are consumed in
+    # order: two records quoting the same sentence cover
+    # two successive occurrences, never the same one
+    # twice. The record quotes sentences WITH their
+    # terminal punctuation; the scan's sentences carry
+    # none (the split consumed it) — strip it on the
+    # record side before comparing. None when no
     # narration text was supplied: the per-source
     # discipline then applies.
     covered = None
     if record_mode and narration_text is not None:
         n_sents = _scan_sentences(narration_text)
+        sent_cue = _cue_sentence_map(n_sents, cue_texts)
         covered = {}
+        consumed = set()
         for r in refutations:
             s_norm = _scan_normalise(
                 r["sentence"]).rstrip(".!?")
@@ -2577,15 +2777,21 @@ def check_banned_claims(v, sources, patterns,
             if not s_norm or s_norm == r_norm:
                 continue
             for i, s in enumerate(n_sents):
+                if i in consumed:
+                    continue
                 if s == s_norm and i + 1 < len(n_sents) \
                         and n_sents[i + 1] == r_norm:
-                    covered.setdefault(r["id"], []).append(
-                        [t.strip(_SCAN_TOKEN_EDGE)
-                         for t in s_norm.split(" ")])
+                    consumed.add(i)
+                    covered.setdefault(r["id"], []).append({
+                        "idx": i, "cue": sent_cue[i],
+                        "tokens": _scan_tokens(s_norm),
+                        "ref_tokens": _scan_tokens(r_norm)})
                     break
     for label, text in sources:
+        src_kind, src_id = _source_identity(label,
+                                            shot_cues)
         sentences = _scan_sentences(text)
-        for ns in sentences:
+        for sent_idx, ns in enumerate(sentences):
             # One report per claim per sentence: a claim's
             # patterns are wordings of ONE assertion (E14's
             # B3 carries three), and the word-order swap
@@ -2605,29 +2811,20 @@ def check_banned_claims(v, sources, patterns,
                     continue
                 if record_mode:
                     if covered is not None:
-                        # The narration-bound rule: the
-                        # occurrence is excused in a
-                        # fragment when the fragment's
-                        # sentence carries the covered
-                        # occurrence's tokens contiguously
-                        # (edge-stripped, as in
-                        # _scan_form_hit) — a joined
-                        # source glues neighbouring fields
-                        # onto the quoted sentence, so the
-                        # fragment's sentence can be longer
-                        # than the occurrence it carries;
-                        # equality is the plain case.
-                        ns_tokens = [
-                            t.strip(_SCAN_TOKEN_EDGE)
-                            for t in ns.split(" ")]
+                        # The narration-bound rule (round
+                        # 8 form): the excuse binds the
+                        # occurrence's POSITION — see
+                        # _occurrence_excused. The token
+                        # containment the ed38748 form
+                        # used excused any identical twin
+                        # anywhere (re-attack 3, I4).
+                        ns_tokens = _scan_tokens(ns)
                         excused = any(
-                            any(
-                                ns_tokens[k:k + len(rec)]
-                                == rec
-                                for k in range(
-                                    len(ns_tokens)
-                                    - len(rec) + 1))
-                            for rec in covered.get(
+                            _occurrence_excused(
+                                occ, src_kind, src_id,
+                                sent_idx, ns_tokens,
+                                shot_cues)
+                            for occ in covered.get(
                                 p["id"], []))
                     else:
                         # Standalone discipline (no
@@ -4826,10 +5023,23 @@ def _main_inner(v: Violations) -> int:
                     f"{s.get('shot_id') or 'shot'} "
                     f"(displayed, joined, swapped)",
                     " ".join(reversed(_strings))))
-        check_banned_claims(v, _sources, _banned,
-                            refutations=_banned_refutations,
-                            episode_num=_ep_num,
-                            narration_text=_narr_text)
+        check_banned_claims(
+            v, _sources, _banned,
+            refutations=_banned_refutations,
+            episode_num=_ep_num,
+            narration_text=_narr_text,
+            # Round 8 (re-attack 3, I4): the position map
+            # the record-mode excuse binds — the cue
+            # stream in order and each shot's cue ids, so
+            # a covered occurrence excuses only the cue
+            # that carries it and the shots bound to that
+            # cue, never an identical twin elsewhere.
+            cue_texts=[(_cid, _span["text"])
+                       for _cid, _span in cues.items()
+                       if _span.get("text")],
+            shot_cues={_s.get("shot_id"): _shot_cue_ids(_s)
+                       for _s in shots
+                       if _s.get("shot_id")})
     check_dual_resolution(v, args.shotlist, shots)
 
     # Stability build: the contract set must cover every template
