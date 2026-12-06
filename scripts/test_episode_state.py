@@ -7440,6 +7440,31 @@ class LeanReleaseContract(unittest.TestCase):
         self.assertTrue(
             any('face' in e for e in errs), str(errs))
 
+    def test_advisory_verdicts_are_loud_at_read_time(self):
+        # public_override_notes prints the ADVISORY lines
+        # for a bound advisory record (and must not crash
+        # on any record shape — the ledger self-check runs
+        # it over every sealed record in the repo).
+        entry, _rec = self._advisory_record()
+        record = {'stages': {'scene_sample': entry}}
+        lines = E.public_override_notes(record, self.base)
+        self.assertTrue(
+            any(l.startswith('ADVISORY') for l in lines),
+            str(lines))
+        self.assertEqual(
+            len([l for l in lines
+                 if l.startswith('ADVISORY')]), 3,
+            str(lines))
+        self.assertEqual(
+            E.public_override_notes({'stages': {}},
+                                     self.base), [])
+        clean_entry, _r = self._record()
+        clean = {'stages': {'scene_sample': clean_entry}}
+        self.assertEqual(
+            [l for l in E.public_override_notes(
+                clean, self.base)
+             if l.startswith('ADVISORY')], [])
+
     def test_record_refuses_validator_marking_with_nonfocal(self):
         advisory = self._marking(validator={'findings': [
             self.FOCAL_1,
