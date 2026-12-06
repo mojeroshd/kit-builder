@@ -15,7 +15,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "PROCLAMATION 2039 \u00b7 MARCH 6, 1933",
+     "text": "PROCLAMATION 2039 · MARCH 6, 1933",
      "reveal": [
       4.05,
       4.85
@@ -35,7 +35,7 @@
    "asset": {
     "file": "doc-proc-2039.jpg"
    },
-   "credit": "Proclamation 2039, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Proclamation 2039, 48 Stat. 1689 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_02",
@@ -116,7 +116,7 @@
       },
       {
        "text": "with",
-       "at": 5.4
+       "at": 5.69
       },
       {
        "text": "every",
@@ -211,7 +211,7 @@
    "asset": {
     "file": "photo-bank-closed.jpg"
    },
-   "credit": "New York Times Paris Bureau photograph \u00b7 National Archives (306-NT-443H-1)"
+   "credit": "New York Times Paris Bureau photograph · National Archives (306-NT-443H-1)"
   },
   {
    "shot_id": "E15_03",
@@ -268,7 +268,7 @@
       },
       {
        "text": "written",
-       "at": 3.1
+       "at": 3.45
       },
       {
        "text": "for",
@@ -359,7 +359,7 @@
    "asset": {
     "file": "photo-fdr-portrait.jpg"
    },
-   "credit": "Franklin D. Roosevelt, 1933 (Elias Goldensky) \u00b7 Library of Congress"
+   "credit": "Franklin D. Roosevelt, 1933 (Elias Goldensky) · Library of Congress"
   },
   {
    "shot_id": "E15_05",
@@ -392,7 +392,7 @@
      "claim": "C28"
     },
     "label": {
-     "text": "MORE THAN \u00b7 THE BANKS TO EXAMINE",
+     "text": "MORE THAN · THE BANKS TO EXAMINE",
      "reveal": [
       2.9,
       3.5999999999999996
@@ -504,7 +504,7 @@
    "asset": {
     "file": "photo-bank-run.jpg"
    },
-   "credit": "Franklin D. Roosevelt Library \u00b7 National Archives (NAID 195559)"
+   "credit": "Franklin D. Roosevelt Library · National Archives (NAID 195559)"
   },
   {
    "shot_id": "E15_07",
@@ -520,7 +520,7 @@
    "asset": {
     "file": "map-usa-1933.jpg"
    },
-   "credit": "Map of U.S. transportation lines, 1921 \u00b7 Library of Congress"
+   "credit": "Map of U.S. transportation lines, 1921 · Library of Congress"
   },
   {
    "shot_id": "E15_08",
@@ -541,7 +541,7 @@
       },
       {
        "text": "thirty-seven by inauguration morning;",
-       "at": 3.69
+       "at": 3.89
       },
       {
        "text": "by the oath, all forty-eight had.",
@@ -565,7 +565,7 @@
    "asset": {
     "file": "doc-newspaper-mar4.jpg"
    },
-   "credit": "Evening Star front page, March 4, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 4, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_09",
@@ -608,7 +608,7 @@
    "asset": {
     "file": "photo-capitol.jpg"
    },
-   "credit": "Detroit Publishing Co. \u00b7 Library of Congress (LC-DIG-det-4a55086)"
+   "credit": "Detroit Publishing Co. · Library of Congress (LC-DIG-det-4a55086)"
   },
   {
    "shot_id": "E15_10",
@@ -625,7 +625,7 @@
      "groups": [
       {
        "text": "Open them all at once, and the run starts again by noon.",
-       "at": 0.0
+       "at": 0.73
       }
      ],
      "zone": "center",
@@ -661,7 +661,7 @@
      "groups": [
       {
        "text": "Open the wrong ones, and the country learns that a reopened bank can still fail.",
-       "at": 0.0
+       "at": 0.68
       }
      ],
      "zone": "center",
@@ -680,7 +680,7 @@
    "asset": {
     "file": "photo-failed-bank.jpg"
    },
-   "credit": "FSA/OWI \u00b7 Library of Congress (LC-USF33-003009-M3)"
+   "credit": "FSA/OWI · Library of Congress (LC-USF33-003009-M3)"
   },
   {
    "shot_id": "E15_12",
@@ -697,7 +697,7 @@
      "words": [
       {
        "text": "Somebody",
-       "at": 0.0
+       "at": 0.75
       },
       {
        "text": "had",
@@ -745,7 +745,7 @@
       },
       {
        "text": "one",
-       "at": 4.24
+       "at": 4.5
       },
       {
        "text": "by",
@@ -769,7 +769,7 @@
       },
       {
        "text": "this",
-       "at": 6.5
+       "at": 6.91
       },
       {
        "text": "one",
@@ -812,7 +812,7 @@
    "asset": {
     "file": "photo-ledgers.jpg"
    },
-   "credit": "FSA/OWI \u00b7 Library of Congress (LC-DIG-fsa-8c11112)"
+   "credit": "FSA/OWI · Library of Congress (LC-DIG-fsa-8c11112)"
   },
   {
    "shot_id": "E15_13",
@@ -868,7 +868,7 @@
    "asset": {
     "file": "photo-crowd-street.jpg"
    },
-   "credit": "FSA/OWI \u00b7 Library of Congress (LC-DIG-fsa-8b38455)"
+   "credit": "FSA/OWI · Library of Congress (LC-DIG-fsa-8b38455)"
   },
   {
    "shot_id": "E15_14",
@@ -890,7 +890,7 @@
    "asset": {
     "file": "doc-twea-title.jpg"
    },
-   "credit": "Trading with the Enemy Act, 40 Stat. 411 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Trading with the Enemy Act, 40 Stat. 411 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_15",
@@ -904,7 +904,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "SECTION 5(B) \u00b7 THE PRESIDENT'S POWER",
+     "text": "SECTION 5(B) · THE PRESIDENT'S POWER",
      "reveal": [
       3.05,
       3.85
@@ -924,7 +924,7 @@
    "asset": {
     "file": "doc-twea-5b.jpg"
    },
-   "credit": "Trading with the Enemy Act \u00a75(b), 40 Stat. 415 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Trading with the Enemy Act §5(b), 40 Stat. 415 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_16",
@@ -965,7 +965,7 @@
       },
       {
        "text": "on",
-       "at": 2.06
+       "at": 2.591
       },
       {
        "text": "America's",
@@ -992,7 +992,7 @@
    "asset": {
     "file": "photo-bank-interior.jpg"
    },
-   "credit": "Detroit Publishing Co. \u00b7 Library of Congress (LC-DIG-det-4a21150)"
+   "credit": "Detroit Publishing Co. · Library of Congress (LC-DIG-det-4a21150)"
   },
   {
    "shot_id": "E15_17",
@@ -1006,7 +1006,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "THE WITHDRAWALS \u00b7 THE STATES ACT FIRST",
+     "text": "THE WITHDRAWALS · THE STATES ACT FIRST",
      "reveal": [
       0.05,
       0.33
@@ -1026,7 +1026,7 @@
    "asset": {
     "file": "doc-frb-bulletin-2.jpg"
    },
-   "credit": "Federal Reserve Bulletin, April 1933, p. 210 \u00b7 Federal Reserve Board (FRASER)"
+   "credit": "Federal Reserve Bulletin, April 1933, p. 210 · Federal Reserve Board (FRASER)"
   },
   {
    "shot_id": "E15_18",
@@ -1040,7 +1040,7 @@
    "props": {
     "camera_move": "pan-v",
     "caption": {
-     "text": "MONDAY, MARCH 6, 1933 \u00b7 THE HOLIDAY",
+     "text": "MONDAY, MARCH 6, 1933 · THE HOLIDAY",
      "reveal": [
       0.65,
       1.45
@@ -1060,7 +1060,7 @@
    "asset": {
     "file": "doc-newspaper-mar6.jpg"
    },
-   "credit": "Evening Star front page, March 6, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 6, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_19",
@@ -1074,7 +1074,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "PROCLAMATION 2040 \u00b7 MARCH 9, 1933",
+     "text": "PROCLAMATION 2040 · MARCH 9, 1933",
      "reveal": [
       6.35,
       7.15
@@ -1094,7 +1094,7 @@
    "asset": {
     "file": "doc-proc-2040.jpg"
    },
-   "credit": "Proclamation 2040, 48 Stat. 1691 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Proclamation 2040, 48 Stat. 1691 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_20",
@@ -1193,7 +1193,7 @@
    "asset": {
     "file": "photo-closed-bank.jpg"
    },
-   "credit": "Arthur Rothstein, FSA/OWI \u00b7 Library of Congress (LC-USF34-028362-D)"
+   "credit": "Arthur Rothstein, FSA/OWI · Library of Congress (LC-USF34-028362-D)"
   },
   {
    "shot_id": "E15_21",
@@ -1261,7 +1261,7 @@
    "asset": {
     "file": "photo-hoover.jpg"
    },
-   "credit": "Herbert Hoover, Harris & Ewing portrait \u00b7 Library of Congress"
+   "credit": "Herbert Hoover, Harris & Ewing portrait · Library of Congress"
   },
   {
    "shot_id": "E15_22",
@@ -1310,7 +1310,7 @@
       },
       {
        "text": "had",
-       "at": 2.66
+       "at": 2.801
       },
       {
        "text": "both",
@@ -1318,7 +1318,7 @@
       },
       {
        "text": "been",
-       "at": 3.56
+       "at": 3.681
       },
       {
        "text": "drafted",
@@ -1425,7 +1425,7 @@
       },
       {
        "text": "It",
-       "at": 2.36
+       "at": 2.911
       },
       {
        "text": "was",
@@ -1476,7 +1476,7 @@
    "asset": {
     "file": "photo-fdr-desk.jpg"
    },
-   "credit": "Franklin D. Roosevelt at his Oval Office desk, 1933 \u00b7 Library of Congress"
+   "credit": "Franklin D. Roosevelt at his Oval Office desk, 1933 · Library of Congress"
   },
   {
    "shot_id": "E15_24",
@@ -1490,7 +1490,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "THE SPECIAL SESSION CALLED \u00b7 MARCH 5, 1933",
+     "text": "THE SPECIAL SESSION CALLED · MARCH 5, 1933",
      "reveal": [
       1.09,
       1.89
@@ -1510,7 +1510,7 @@
    "asset": {
     "file": "doc-proc-2038.jpg"
    },
-   "credit": "Proclamation 2038, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Proclamation 2038, 48 Stat. 1689 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_25",
@@ -1527,7 +1527,7 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.441
       },
       {
        "text": "House",
@@ -1578,7 +1578,7 @@
    "asset": {
     "file": "photo-house-chamber.jpg"
    },
-   "credit": "National Photo Co. \u00b7 Library of Congress (LC-USZ62-124248)"
+   "credit": "National Photo Co. · Library of Congress (LC-USZ62-124248)"
   },
   {
    "shot_id": "E15_26",
@@ -1592,7 +1592,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "H.R. 1491 \u00b7 THE BILL, AS READ ALOUD",
+     "text": "H.R. 1491 · THE BILL, AS READ ALOUD",
      "reveal": [
       0.99,
       1.79
@@ -1612,13 +1612,13 @@
    "asset": {
     "file": "doc-record-bill.jpg"
    },
-   "credit": "Congressional Record, House, March 9, 1933, p. 77 \u00b7 U.S. Government Publishing Office (govinfo)"
+   "credit": "Congressional Record, House, March 9, 1933, p. 77 · U.S. Government Publishing Office (govinfo)"
   },
   {
    "shot_id": "E15_27",
    "start": 148.189,
-   "end": 155.918,
-   "duration_s": 7.729,
+   "end": 155.9179,
+   "duration_s": 7.7289,
    "narration": {
     "cue_id": "E15_034"
    },
@@ -1636,7 +1636,7 @@
      "valueText": "38"
     },
     "label": {
-     "text": "OF DEBATE \u00b7 THE HOUSE VOTE",
+     "text": "OF DEBATE · THE HOUSE VOTE",
      "reveal": [
       0.3,
       1.0
@@ -1652,12 +1652,12 @@
    "asset": {
     "file": "photo-house-chamber-2.jpg"
    },
-   "credit": "National Photo Co. \u00b7 Library of Congress (LC-USZ62-124247)"
+   "credit": "National Photo Co. · Library of Congress (LC-USZ62-124247)"
   },
   {
    "shot_id": "E15_28",
-   "start": 155.918,
-   "end": 166.198,
+   "start": 155.9179,
+   "end": 166.1979,
    "duration_s": 10.28,
    "narration": {
     "cue_ids": [
@@ -1801,12 +1801,12 @@
    "asset": {
     "file": "doc-congressional-record.jpg"
    },
-   "credit": "Congressional Record, House, March 9, 1933, p. 76 \u00b7 U.S. Government Publishing Office (govinfo)"
+   "credit": "Congressional Record, House, March 9, 1933, p. 76 · U.S. Government Publishing Office (govinfo)"
   },
   {
    "shot_id": "E15_29",
-   "start": 166.198,
-   "end": 170.078,
+   "start": 166.1979,
+   "end": 170.0779,
    "duration_s": 3.88,
    "narration": {
     "cue_id": "E15_038"
@@ -1814,7 +1814,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "73\u20137",
+     "text": "73–7",
      "reveal": [
       0.5,
       1.7
@@ -1825,7 +1825,7 @@
      "valueText": "73"
     },
     "label": {
-     "text": "THE SENATE'S RECORDED VOTE \u00b7 MARCH 9",
+     "text": "THE SENATE'S RECORDED VOTE · MARCH 9",
      "reveal": [
       0.3,
       1.0
@@ -1841,13 +1841,13 @@
    "asset": {
     "file": "photo-senate.jpg"
    },
-   "credit": "National Photo Co. \u00b7 Library of Congress (LC-DIG-npcc-20705)"
+   "credit": "National Photo Co. · Library of Congress (LC-DIG-npcc-20705)"
   },
   {
    "shot_id": "E15_30",
-   "start": 170.078,
+   "start": 170.0779,
    "end": 174.178,
-   "duration_s": 4.1,
+   "duration_s": 4.1001,
    "narration": {
     "cue_id": "E15_039"
    },
@@ -1855,7 +1855,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "THE EMERGENCY BANKING ACT \u00b7 48 STAT. 1",
+     "text": "THE EMERGENCY BANKING ACT · 48 STAT. 1",
      "reveal": [
       0.05,
       0.75
@@ -1875,20 +1875,20 @@
    "asset": {
     "file": "doc-stat-48-1.jpg"
    },
-   "credit": "Emergency Banking Act, 48 Stat. 1 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Emergency Banking Act, 48 Stat. 1 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_31",
    "start": 174.178,
-   "end": 179.418,
-   "duration_s": 5.24,
+   "end": 179.4179,
+   "duration_s": 5.2399,
    "narration": {
     "cue_id": "E15_040"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "It did four things that matter \u2014 and a fifth thing, quietly, that mattered later.",
+     "text": "It did four things that matter — and a fifth thing, quietly, that mattered later.",
      "words": [
       {
        "text": "It",
@@ -1915,16 +1915,16 @@
        "at": 1.12
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.12
       },
       {
        "text": "and",
-       "at": 1.42
+       "at": 1.952
       },
       {
        "text": "a",
-       "at": 2.08
+       "at": 2.222
       },
       {
        "text": "fifth",
@@ -1967,9 +1967,9 @@
   },
   {
    "shot_id": "E15_32",
-   "start": 179.418,
+   "start": 179.4179,
    "end": 186.558,
-   "duration_s": 7.14,
+   "duration_s": 7.1401,
    "narration": {
     "cue_id": "E15_041"
    },
@@ -2008,7 +2008,7 @@
       },
       {
        "text": "and",
-       "at": 2.06
+       "at": 2.402
       },
       {
        "text": "rewrote",
@@ -2071,7 +2071,7 @@
    "asset": {
     "file": "photo-treasury.jpg"
    },
-   "credit": "Detroit Publishing Co. \u00b7 Library of Congress (LC-DIG-det-4a13175)"
+   "credit": "Detroit Publishing Co. · Library of Congress (LC-DIG-det-4a13175)"
   },
   {
    "shot_id": "E15_33",
@@ -2088,7 +2088,7 @@
      "words": [
       {
        "text": "It",
-       "at": 0.0
+       "at": 0.102
       },
       {
        "text": "created",
@@ -2148,7 +2148,7 @@
       },
       {
        "text": "and",
-       "at": 4.24
+       "at": 4.372
       },
       {
        "text": "settle",
@@ -2200,8 +2200,8 @@
   {
    "shot_id": "E15_34",
    "start": 194.398,
-   "end": 200.198,
-   "duration_s": 5.8,
+   "end": 200.1979,
+   "duration_s": 5.7999,
    "narration": {
     "cue_id": "E15_043"
    },
@@ -2291,8 +2291,8 @@
   },
   {
    "shot_id": "E15_35",
-   "start": 200.198,
-   "end": 208.218,
+   "start": 200.1979,
+   "end": 208.2179,
    "duration_s": 8.02,
    "narration": {
     "cue_id": "E15_044"
@@ -2304,7 +2304,7 @@
      "words": [
       {
        "text": "And",
-       "at": 0.0
+       "at": 0.282
       },
       {
        "text": "it",
@@ -2332,7 +2332,7 @@
       },
       {
        "text": "print",
-       "at": 1.82
+       "at": 1.972
       },
       {
        "text": "currency",
@@ -2380,7 +2380,7 @@
       },
       {
        "text": "against",
-       "at": 5.92
+       "at": 6.192
       },
       {
        "text": "real",
@@ -2407,8 +2407,8 @@
   },
   {
    "shot_id": "E15_36",
-   "start": 208.218,
-   "end": 214.218,
+   "start": 208.2179,
+   "end": 214.2179,
    "duration_s": 6.0,
    "narration": {
     "cue_id": "E15_045"
@@ -2432,7 +2432,7 @@
      "claim": "C29"
     },
     "label": {
-     "text": "OF EMERGENCY SCRIP \u00b7 PRINTED AND READY",
+     "text": "OF EMERGENCY SCRIP · PRINTED AND READY",
      "reveal": [
       1.7,
       2.4
@@ -2455,12 +2455,12 @@
    "asset": {
     "file": "doc-scrip.jpg"
    },
-   "credit": "1933 $1 Depression scrip note, Carmel-by-the-Sea \u00b7 Wikimedia Commons"
+   "credit": "1933 $1 Depression scrip note, Carmel-by-the-Sea · Wikimedia Commons"
   },
   {
    "shot_id": "E15_37",
-   "start": 214.218,
-   "end": 221.798,
+   "start": 214.2179,
+   "end": 221.7979,
    "duration_s": 7.58,
    "narration": {
     "cue_ids": [
@@ -2495,7 +2495,7 @@
       },
       {
        "text": "and",
-       "at": 1.38
+       "at": 1.792
       },
       {
        "text": "put",
@@ -2578,12 +2578,12 @@
    "asset": {
     "file": "photo-woodin.jpg"
    },
-   "credit": "George Grantham Bain Collection \u00b7 Library of Congress (LC-DIG-ggbain-37602)"
+   "credit": "George Grantham Bain Collection · Library of Congress (LC-DIG-ggbain-37602)"
   },
   {
    "shot_id": "E15_38",
-   "start": 221.798,
-   "end": 227.507,
+   "start": 221.7979,
+   "end": 227.5069,
    "duration_s": 5.709,
    "narration": {
     "cue_id": "E15_048"
@@ -2592,7 +2592,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "EXECUTIVE ORDER 6073 \u00b7 THE REOPENING PROCEDURE",
+     "text": "EXECUTIVE ORDER 6073 · THE REOPENING PROCEDURE",
      "reveal": [
       1.959,
       2.759
@@ -2612,12 +2612,12 @@
    "asset": {
     "file": "doc-eo-6073.jpg"
    },
-   "credit": "Executive Order 6073 \u00b7 Federal Reserve Bank of St. Louis (FRASER)"
+   "credit": "Executive Order 6073 · Federal Reserve Bank of St. Louis (FRASER)"
   },
   {
    "shot_id": "E15_39",
-   "start": 227.507,
-   "end": 231.687,
+   "start": 227.5069,
+   "end": 231.6869,
    "duration_s": 4.18,
    "narration": {
     "cue_id": "E15_049"
@@ -2628,12 +2628,12 @@
    "asset": {
     "file": "map-fed-districts.jpg"
    },
-   "credit": "Federal Reserve Banks districts map \u00b7 Board of Governors of the Federal Reserve System"
+   "credit": "Federal Reserve Banks districts map · Board of Governors of the Federal Reserve System"
   },
   {
    "shot_id": "E15_40",
-   "start": 231.687,
-   "end": 234.567,
+   "start": 231.6869,
+   "end": 234.5669,
    "duration_s": 2.88,
    "narration": {
     "cue_id": "E15_050"
@@ -2692,8 +2692,8 @@
   },
   {
    "shot_id": "E15_41",
-   "start": 234.567,
-   "end": 246.227,
+   "start": 234.5669,
+   "end": 246.2269,
    "duration_s": 11.66,
    "narration": {
     "cue_ids": [
@@ -2705,18 +2705,18 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Class A: sound \u2014 reopen at once. Class B: weakened \u2014 reopen after reorganisation. Class C: insolvent \u2014 do not reopen.",
+     "text": "Class A: sound — reopen at once. Class B: weakened — reopen after reorganisation. Class C: insolvent — do not reopen.",
      "groups": [
       {
-       "text": "Class A: sound \u2014 reopen at once.",
-       "at": -0.0
+       "text": "Class A: sound — reopen at once.",
+       "at": 0.0
       },
       {
-       "text": "Class B: weakened \u2014 reopen after reorganisation.",
+       "text": "Class B: weakened — reopen after reorganisation.",
        "at": 3.08
       },
       {
-       "text": "Class C: insolvent \u2014 do not reopen.",
+       "text": "Class C: insolvent — do not reopen.",
        "at": 6.9
       }
      ],
@@ -2737,12 +2737,12 @@
    "asset": {
     "file": "doc-frb-bulletin-3.jpg"
    },
-   "credit": "Federal Reserve Bulletin, April 1933, p. 211 \u00b7 Federal Reserve Board (FRASER)"
+   "credit": "Federal Reserve Bulletin, April 1933, p. 211 · Federal Reserve Board (FRASER)"
   },
   {
    "shot_id": "E15_42",
-   "start": 246.227,
-   "end": 257.367,
+   "start": 246.2269,
+   "end": 257.3669,
    "duration_s": 11.14,
    "narration": {
     "cue_ids": [
@@ -2755,7 +2755,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "LICENSED TO REOPEN \u00b7 THE RESERVE BANKS' LISTS",
+     "text": "LICENSED TO REOPEN · THE RESERVE BANKS' LISTS",
      "reveal": [
       6.99,
       7.79
@@ -2775,12 +2775,12 @@
    "asset": {
     "file": "doc-license-list.jpg"
    },
-   "credit": "Licensed banks list, circular of March 13, 1933 \u00b7 Federal Reserve Bank of Dallas (FRASER)"
+   "credit": "Licensed banks list, circular of March 13, 1933 · Federal Reserve Bank of Dallas (FRASER)"
   },
   {
    "shot_id": "E15_43",
-   "start": 257.367,
-   "end": 263.527,
+   "start": 257.3669,
+   "end": 263.5269,
    "duration_s": 6.16,
    "narration": {
     "cue_ids": [
@@ -2867,12 +2867,12 @@
    "asset": {
     "file": "photo-reno.jpg"
    },
-   "credit": "Historic Reno Arch \u00b7 University of Nevada, Reno Libraries"
+   "credit": "Historic Reno Arch · University of Nevada, Reno Libraries"
   },
   {
    "shot_id": "E15_44",
-   "start": 263.527,
-   "end": 271.827,
+   "start": 263.5269,
+   "end": 271.8269,
    "duration_s": 8.3,
    "narration": {
     "cue_id": "E15_060"
@@ -2967,12 +2967,12 @@
    "asset": {
     "file": "photo-wingfield.jpg"
    },
-   "credit": "George Grantham Bain Collection \u00b7 Library of Congress (LC-DIG-ggbain-12146)"
+   "credit": "George Grantham Bain Collection · Library of Congress (LC-DIG-ggbain-12146)"
   },
   {
    "shot_id": "E15_45",
-   "start": 271.827,
-   "end": 279.467,
+   "start": 271.8269,
+   "end": 279.4669,
    "duration_s": 7.64,
    "narration": {
     "cue_id": "E15_061"
@@ -3079,12 +3079,12 @@
    "asset": {
     "file": "photo-nevada-bank.jpg"
    },
-   "credit": "Reno National Bank \u00b7 Nevada Historical Society"
+   "credit": "Reno National Bank · Nevada Historical Society"
   },
   {
    "shot_id": "E15_46",
-   "start": 279.467,
-   "end": 282.147,
+   "start": 279.4669,
+   "end": 282.1469,
    "duration_s": 2.68,
    "narration": {
     "cue_id": "E15_062"
@@ -3108,7 +3108,7 @@
       },
       {
        "text": "never",
-       "at": 0.82
+       "at": 1.123
       },
       {
        "text": "reopened.",
@@ -3127,12 +3127,12 @@
    "asset": {
     "file": "photo-bank-exterior.jpg"
    },
-   "credit": "Reno National Bank \u00b7 University of Nevada, Reno Libraries"
+   "credit": "Reno National Bank · University of Nevada, Reno Libraries"
   },
   {
    "shot_id": "E15_47",
-   "start": 282.147,
-   "end": 292.367,
+   "start": 282.1469,
+   "end": 292.3669,
    "duration_s": 10.22,
    "narration": {
     "cue_ids": [
@@ -3168,21 +3168,21 @@
      "milestones": [
       {
        "at": "1930",
-       "label": "1,350 SUSPENDED \u00b7 1930",
+       "label": "1,350 SUSPENDED · 1930",
        "claim": "C02",
        "value": 1350,
        "valueText": "1,350"
       },
       {
        "at": "1931",
-       "label": "2,293 SUSPENDED \u00b7 1931",
+       "label": "2,293 SUSPENDED · 1931",
        "claim": "C02",
        "value": 2293,
        "valueText": "2,293"
       },
       {
        "at": "1932",
-       "label": "1,453 SUSPENDED \u00b7 1932",
+       "label": "1,453 SUSPENDED · 1932",
        "claim": "C02",
        "value": 1453,
        "valueText": "1,453"
@@ -3194,7 +3194,7 @@
      ],
      "out": 10.22
     },
-    "source": "FDIC \u00b7 A BRIEF HISTORY OF DEPOSIT INSURANCE",
+    "source": "FDIC · A BRIEF HISTORY OF DEPOSIT INSURANCE",
     "title": {
      "text": "THREE YEARS OF SUSPENSIONS",
      "reveal": [
@@ -3212,8 +3212,8 @@
   },
   {
    "shot_id": "E15_48",
-   "start": 292.367,
-   "end": 293.867,
+   "start": 292.3669,
+   "end": 293.8669,
    "duration_s": 1.5,
    "narration": {
     "cue_id": "E15_066"
@@ -3249,12 +3249,12 @@
    "asset": {
     "file": "doc-newspaper-mar21.jpg"
    },
-   "credit": "Evening Star front page, March 21, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 21, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_49",
-   "start": 293.867,
-   "end": 302.436,
+   "start": 293.8669,
+   "end": 302.4359,
    "duration_s": 8.569,
    "narration": {
     "cue_id": "E15_067"
@@ -3294,7 +3294,7 @@
       },
       {
        "text": "after",
-       "at": 2.04
+       "at": 2.303
       },
       {
        "text": "an",
@@ -3326,7 +3326,7 @@
       },
       {
        "text": "every",
-       "at": 5.62
+       "at": 5.783
       },
       {
        "text": "bank",
@@ -3369,8 +3369,8 @@
   },
   {
    "shot_id": "E15_50",
-   "start": 302.436,
-   "end": 304.956,
+   "start": 302.4359,
+   "end": 304.9559,
    "duration_s": 2.52,
    "narration": {
     "cue_id": "E15_068"
@@ -3429,8 +3429,8 @@
   },
   {
    "shot_id": "E15_51",
-   "start": 304.956,
-   "end": 314.596,
+   "start": 304.9559,
+   "end": 314.5959,
    "duration_s": 9.64,
    "narration": {
     "cue_id": "E15_069"
@@ -3454,7 +3454,7 @@
      "claim": "C03"
     },
     "label": {
-     "text": "FORD'S DEPOSIT \u00b7 LEFT BEHIND THE CREDITORS",
+     "text": "FORD'S DEPOSIT · LEFT BEHIND THE CREDITORS",
      "reveal": [
       5.6,
       6.3
@@ -3474,8 +3474,8 @@
   },
   {
    "shot_id": "E15_52",
-   "start": 314.596,
-   "end": 317.996,
+   "start": 314.5959,
+   "end": 317.9959,
    "duration_s": 3.4,
    "narration": {
     "cue_ids": [
@@ -3490,7 +3490,7 @@
      "groups": [
       {
        "text": "General Motors had agreed.",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "Chrysler had agreed.",
@@ -3513,12 +3513,12 @@
    "asset": {
     "file": "photo-gm-bldg.jpg"
    },
-   "credit": "General Motors Building, Detroit \u00b7 Library of Congress (LC-DIG-cph-3c23097)"
+   "credit": "General Motors Building, Detroit · Library of Congress (LC-DIG-cph-3c23097)"
   },
   {
    "shot_id": "E15_53",
-   "start": 317.996,
-   "end": 322.056,
+   "start": 317.9959,
+   "end": 322.0559,
    "duration_s": 4.06,
    "narration": {
     "cue_id": "E15_072"
@@ -3527,7 +3527,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "MICHIGAN CLOSES \u00b7 FEBRUARY 14, 1933",
+     "text": "MICHIGAN CLOSES · FEBRUARY 14, 1933",
      "reveal": [
       0.71,
       1.51
@@ -3547,12 +3547,12 @@
    "asset": {
     "file": "doc-newspaper-feb14.jpg"
    },
-   "credit": "The Bismarck Tribune front page, February 14, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "The Bismarck Tribune front page, February 14, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_54",
-   "start": 322.056,
-   "end": 331.336,
+   "start": 322.0559,
+   "end": 331.3359,
    "duration_s": 9.28,
    "narration": {
     "cue_id": "E15_073"
@@ -3576,7 +3576,7 @@
      "claim": "C04"
     },
     "label": {
-     "text": "IN GOLD AND CURRENCY \u00b7 PULLED OUT",
+     "text": "IN GOLD AND CURRENCY · PULLED OUT",
      "reveal": [
       2.96,
       3.66
@@ -3592,12 +3592,12 @@
    "asset": {
     "file": "photo-gold-hoard.jpg"
    },
-   "credit": "Lomen Bros. \u00b7 Library of Congress (LC-DIG-ppmsc-01961)"
+   "credit": "Lomen Bros. · Library of Congress (LC-DIG-ppmsc-01961)"
   },
   {
    "shot_id": "E15_55",
-   "start": 331.336,
-   "end": 341.876,
+   "start": 331.3359,
+   "end": 341.8759,
    "duration_s": 10.54,
    "narration": {
     "cue_id": "E15_074"
@@ -3621,7 +3621,7 @@
      "claim": "C05"
     },
     "label": {
-     "text": "THE LEGAL FLOOR \u00b7 BROKEN ON MARCH 1",
+     "text": "THE LEGAL FLOOR · BROKEN ON MARCH 1",
      "reveal": [
       3.7,
       4.4
@@ -3647,8 +3647,8 @@
   },
   {
    "shot_id": "E15_56",
-   "start": 341.876,
-   "end": 350.456,
+   "start": 341.8759,
+   "end": 350.4559,
    "duration_s": 8.58,
    "narration": {
     "cue_id": "E15_075"
@@ -3657,7 +3657,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "SUNDAY, MARCH 5, 1933 \u00b7 THE TWO PRESIDENTS",
+     "text": "SUNDAY, MARCH 5, 1933 · THE TWO PRESIDENTS",
      "reveal": [
       4.43,
       5.23
@@ -3677,12 +3677,12 @@
    "asset": {
     "file": "doc-newspaper-mar5.jpg"
    },
-   "credit": "Sunday Star front page, March 5, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Sunday Star front page, March 5, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_57",
-   "start": 350.456,
-   "end": 358.936,
+   "start": 350.4559,
+   "end": 358.9359,
    "duration_s": 8.48,
    "narration": {
     "cue_ids": [
@@ -3697,7 +3697,7 @@
      "groups": [
       {
        "text": "On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused.",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "The decision, and the blame, would be his alone.",
@@ -3720,12 +3720,12 @@
    "asset": {
     "file": "photo-inauguration.jpg"
    },
-   "credit": "Chief Justice Hughes administers the oath, March 4, 1933 \u00b7 Library of Congress"
+   "credit": "Chief Justice Hughes administers the oath, March 4, 1933 · Library of Congress"
   },
   {
    "shot_id": "E15_58",
-   "start": 358.936,
-   "end": 369.756,
+   "start": 358.9359,
+   "end": 369.7559,
    "duration_s": 10.82,
    "narration": {
     "cue_id": "E15_078"
@@ -3737,7 +3737,7 @@
      "groups": [
       {
        "text": "On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
-       "at": -0.0
+       "at": 1.124
       }
      ],
      "zone": "center",
@@ -3756,11 +3756,11 @@
    "asset": {
     "file": "photo-fdr-radio.jpg"
    },
-   "credit": "Franklin D. Roosevelt, fireside-chat broadcast \u00b7 National Archives"
+   "credit": "Franklin D. Roosevelt, fireside-chat broadcast · National Archives"
   },
   {
    "shot_id": "E15_59",
-   "start": 369.756,
+   "start": 369.7559,
    "end": 381.2469,
    "duration_s": 11.491,
    "narration": {
@@ -3777,7 +3777,7 @@
      "out": 11.491
     },
     "attribution": {
-     "text": "ROOSEVELT \u00b7 FIRESIDE CHAT, MARCH 12, 1933",
+     "text": "ROOSEVELT · FIRESIDE CHAT, MARCH 12, 1933",
      "reveal": [
       5.421,
       6.021
@@ -3789,7 +3789,7 @@
   {
    "shot_id": "E15_60",
    "start": 381.2469,
-   "end": 390.627,
+   "end": 390.6269,
    "duration_s": 9.38,
    "narration": {
     "cue_id": "E15_079"
@@ -3797,7 +3797,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "On Monday, March 13, the doors opened in the twelve Federal Reserve Bank cities \u2014 licensed banks only, found sound on first examination.",
+     "text": "On Monday, March 13, the doors opened in the twelve Federal Reserve Bank cities — licensed banks only, found sound on first examination.",
      "words": [
       {
        "text": "On",
@@ -3856,7 +3856,7 @@
        "at": 4.54
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 4.54
       },
       {
@@ -3873,7 +3873,7 @@
       },
       {
        "text": "found",
-       "at": 6.54
+       "at": 6.903
       },
       {
        "text": "sound",
@@ -3905,12 +3905,12 @@
    "asset": {
     "file": "doc-newspaper-mar13.jpg"
    },
-   "credit": "Evening Star front page, March 13, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 13, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_61",
-   "start": 390.627,
-   "end": 393.907,
+   "start": 390.6269,
+   "end": 393.9069,
    "duration_s": 3.28,
    "narration": {
     "cue_id": "E15_080"
@@ -3965,12 +3965,12 @@
    "asset": {
     "file": "photo-clearing-city.jpg"
    },
-   "credit": "Tichnor Brothers \u00b7 Boston Public Library (Digital Commonwealth)"
+   "credit": "Tichnor Brothers · Boston Public Library (Digital Commonwealth)"
   },
   {
    "shot_id": "E15_62",
-   "start": 393.907,
-   "end": 397.847,
+   "start": 393.9069,
+   "end": 397.8469,
    "duration_s": 3.94,
    "narration": {
     "cue_id": "E15_081"
@@ -4029,12 +4029,12 @@
    "asset": {
     "file": "photo-smalltown-bank.jpg"
    },
-   "credit": "Dorothea Lange, FSA/OWI \u00b7 Library of Congress (LC-USF34-017844-E)"
+   "credit": "Dorothea Lange, FSA/OWI · Library of Congress (LC-USF34-017844-E)"
   },
   {
    "shot_id": "E15_63",
-   "start": 397.847,
-   "end": 408.387,
+   "start": 397.8469,
+   "end": 408.3869,
    "duration_s": 10.54,
    "narration": {
     "cue_id": "E15_082"
@@ -4058,7 +4058,7 @@
      "claim": "C20"
     },
     "label": {
-     "text": "OF MEMBER-BANK DEPOSITS \u00b7 BEHIND LICENSED BANKS",
+     "text": "OF MEMBER-BANK DEPOSITS · BEHIND LICENSED BANKS",
      "reveal": [
       6.48,
       7.180000000000001
@@ -4075,12 +4075,12 @@
    "asset": {
     "file": "doc-newspaper-mar15.jpg"
    },
-   "credit": "Evening Star front page, March 15, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 15, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_64",
-   "start": 408.387,
-   "end": 417.587,
+   "start": 408.3869,
+   "end": 417.5869,
    "duration_s": 9.2,
    "narration": {
     "cue_ids": [
@@ -4095,7 +4095,7 @@
      "words": [
       {
        "text": "And",
-       "at": 0.0
+       "at": 0.513
       },
       {
        "text": "the",
@@ -4183,7 +4183,7 @@
       },
       {
        "text": "back.",
-       "at": 7.96
+       "at": 8.143
       }
      ],
      "zone": "center",
@@ -4199,12 +4199,12 @@
    "asset": {
     "file": "doc-newspaper-mar16.jpg"
    },
-   "credit": "Evening Star front page, March 16, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 16, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_65",
-   "start": 417.587,
-   "end": 428.127,
+   "start": 417.5869,
+   "end": 428.1269,
    "duration_s": 10.54,
    "narration": {
     "cue_id": "E15_085"
@@ -4230,7 +4230,7 @@
      "valueText": "15.34%"
     },
     "label": {
-     "text": "THE DOW'S ONE-DAY RISE \u00b7 MARCH 15",
+     "text": "THE DOW'S ONE-DAY RISE · MARCH 15",
      "reveal": [
       6.44,
       7.140000000000001
@@ -4250,8 +4250,8 @@
   },
   {
    "shot_id": "E15_66",
-   "start": 428.127,
-   "end": 432.487,
+   "start": 428.1269,
+   "end": 432.4869,
    "duration_s": 4.36,
    "narration": {
     "cue_id": "E15_086"
@@ -4326,8 +4326,8 @@
   },
   {
    "shot_id": "E15_67",
-   "start": 432.487,
-   "end": 438.807,
+   "start": 432.4869,
+   "end": 438.8069,
    "duration_s": 6.32,
    "narration": {
     "cue_ids": [
@@ -4350,7 +4350,7 @@
       },
       {
        "text": "had",
-       "at": 0.52
+       "at": 0.643
       },
       {
        "text": "taken",
@@ -4382,7 +4382,7 @@
       },
       {
        "text": "in",
-       "at": 4.04
+       "at": 4.303
       },
       {
        "text": "three",
@@ -4405,12 +4405,12 @@
    "asset": {
     "file": "photo-main-street.jpg"
    },
-   "credit": "John Vachon, FSA/OWI \u00b7 Library of Congress (LC-USF33-001466-M1)"
+   "credit": "John Vachon, FSA/OWI · Library of Congress (LC-USF33-001466-M1)"
   },
   {
    "shot_id": "E15_68",
-   "start": 438.807,
-   "end": 441.067,
+   "start": 438.8069,
+   "end": 441.0669,
    "duration_s": 2.26,
    "narration": {
     "cue_id": "E15_089"
@@ -4457,12 +4457,12 @@
    "asset": {
     "file": "photo-ledger-close.jpg"
    },
-   "credit": "'Modern banking methods' (1903) \u00b7 Internet Archive Book Images"
+   "credit": "'Modern banking methods' (1903) · Internet Archive Book Images"
   },
   {
    "shot_id": "E15_69",
-   "start": 441.067,
-   "end": 447.958,
+   "start": 441.0669,
+   "end": 447.9579,
    "duration_s": 6.891,
    "narration": {
     "cue_id": "E15_090"
@@ -4486,7 +4486,7 @@
      "claim": "C21"
     },
     "label": {
-     "text": "NEARLY \u00b7 BANKS OPEN AGAIN IN FIVE DAYS",
+     "text": "NEARLY · BANKS OPEN AGAIN IN FIVE DAYS",
      "reveal": [
       1.96,
       2.66
@@ -4503,12 +4503,12 @@
    "asset": {
     "file": "doc-newspaper-mar17.jpg"
    },
-   "credit": "Evening Star front page, March 17, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 17, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_70",
-   "start": 447.958,
-   "end": 454.938,
+   "start": 447.9579,
+   "end": 454.9379,
    "duration_s": 6.98,
    "narration": {
     "cue_id": "E15_091"
@@ -4615,8 +4615,8 @@
   },
   {
    "shot_id": "E15_71",
-   "start": 454.938,
-   "end": 461.518,
+   "start": 454.9379,
+   "end": 461.5179,
    "duration_s": 6.58,
    "narration": {
     "cue_id": "E15_092"
@@ -4650,7 +4650,7 @@
      ],
      "out": 6.58
     },
-    "source": "U.S. TREASURY \u00b7 MARCH 1933",
+    "source": "U.S. TREASURY · MARCH 1933",
     "title": {
      "text": "WHO OPENED AGAIN",
      "reveal": [
@@ -4668,8 +4668,8 @@
   },
   {
    "shot_id": "E15_72",
-   "start": 461.518,
-   "end": 470.998,
+   "start": 461.5179,
+   "end": 470.9979,
    "duration_s": 9.48,
    "narration": {
     "cue_id": "E15_093"
@@ -4710,12 +4710,12 @@
    "asset": {
     "file": "doc-newspaper-mar25.jpg"
    },
-   "credit": "Evening Star front page, March 25, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 25, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_73",
-   "start": 470.998,
-   "end": 479.738,
+   "start": 470.9979,
+   "end": 479.7379,
    "duration_s": 8.74,
    "narration": {
     "cue_id": "E15_094"
@@ -4739,7 +4739,7 @@
      "claim": "C24"
     },
     "label": {
-     "text": "IN COIN AND CERTIFICATES \u00b7 CARRIED BACK",
+     "text": "IN COIN AND CERTIFICATES · CARRIED BACK",
      "reveal": [
       1.62,
       2.3200000000000003
@@ -4759,8 +4759,8 @@
   },
   {
    "shot_id": "E15_74",
-   "start": 479.738,
-   "end": 485.938,
+   "start": 479.7379,
+   "end": 485.9379,
    "duration_s": 6.2,
    "narration": {
     "cue_ids": [
@@ -4771,7 +4771,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Carried back \u2014 not seized. No one had yet been ordered to surrender a single coin.",
+     "text": "Carried back — not seized. No one had yet been ordered to surrender a single coin.",
      "words": [
       {
        "text": "Carried",
@@ -4782,7 +4782,7 @@
        "at": 0.22
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 0.22
       },
       {
@@ -4850,12 +4850,12 @@
    "asset": {
     "file": "photo-gold-coins.jpg"
    },
-   "credit": "Gold coins \u00b7 Smithsonian, National Numismatic Collection"
+   "credit": "Gold coins · Smithsonian, National Numismatic Collection"
   },
   {
    "shot_id": "E15_75",
-   "start": 485.938,
-   "end": 488.018,
+   "start": 485.9379,
+   "end": 488.0179,
    "duration_s": 2.08,
    "narration": {
     "cue_id": "E15_097"
@@ -4907,12 +4907,12 @@
    "asset": {
     "file": "doc-newspaper-mar23.jpg"
    },
-   "credit": "Evening Star front page, March 23, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 23, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_76",
-   "start": 488.018,
-   "end": 494.318,
+   "start": 488.0179,
+   "end": 494.3179,
    "duration_s": 6.3,
    "narration": {
     "cue_id": "E15_098"
@@ -4936,7 +4936,7 @@
      "claim": "C21"
     },
     "label": {
-     "text": "NEARLY \u00b7 BANKS THAT NEVER REOPENED",
+     "text": "NEARLY · BANKS THAT NEVER REOPENED",
      "reveal": [
       -0.0,
       0.7
@@ -4953,12 +4953,12 @@
    "asset": {
     "file": "doc-newspaper-mar24.jpg"
    },
-   "credit": "Evening Star front page, March 24, 1933 \u00b7 Library of Congress, Chronicling America"
+   "credit": "Evening Star front page, March 24, 1933 · Library of Congress, Chronicling America"
   },
   {
    "shot_id": "E15_77",
-   "start": 494.318,
-   "end": 506.458,
+   "start": 494.3179,
+   "end": 506.4579,
    "duration_s": 12.14,
    "narration": {
     "cue_ids": [
@@ -4974,7 +4974,7 @@
      "groups": [
       {
        "text": "You will hear it said that four thousand banks failed in the bank holiday.",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "That one sentence merges two different counts.",
@@ -5002,13 +5002,13 @@
    "asset": {
     "file": "doc-frb-bulletin-5.jpg"
    },
-   "credit": "Federal Reserve Bulletin, April 1933, p. 216 \u00b7 Federal Reserve Board (FRASER)"
+   "credit": "Federal Reserve Bulletin, April 1933, p. 216 · Federal Reserve Board (FRASER)"
   },
   {
    "shot_id": "E15_78",
-   "start": 506.458,
+   "start": 506.4579,
    "end": 516.849,
-   "duration_s": 10.391,
+   "duration_s": 10.3911,
    "narration": {
     "cue_id": "E15_102"
    },
@@ -5047,7 +5047,7 @@
    "asset": {
     "file": "photo-suspended-bank.jpg"
    },
-   "credit": "Russell Lee, FSA/OWI \u00b7 Library of Congress (LC-USF34-030324-D)"
+   "credit": "Russell Lee, FSA/OWI · Library of Congress (LC-USF34-030324-D)"
   },
   {
    "shot_id": "E15_79",
@@ -5144,7 +5144,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Between open and failed sat a third kind of bank: neither \u2014 held by conservators, paying out what it could, while its depositors waited years and took heavy losses.",
+     "text": "Between open and failed sat a third kind of bank: neither — held by conservators, paying out what it could, while its depositors waited years and took heavy losses.",
      "words": [
       {
        "text": "Between",
@@ -5191,7 +5191,7 @@
        "at": 3.52
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 3.52
       },
       {
@@ -5275,7 +5275,7 @@
    "asset": {
     "file": "photo-conservator.jpg"
    },
-   "credit": "New York World-Telegram \u00b7 Library of Congress (LC-USZ62-130861)"
+   "credit": "New York World-Telegram · Library of Congress (LC-USZ62-130861)"
   },
   {
    "shot_id": "E15_81",
@@ -5332,7 +5332,7 @@
       },
       {
        "text": "insurance",
-       "at": 2.78
+       "at": 3.74
       },
       {
        "text": "did",
@@ -5363,7 +5363,7 @@
    "asset": {
     "file": "photo-vault-empty.jpg"
    },
-   "credit": "Historic American Buildings Survey \u00b7 Library of Congress (HABS CA-2185-17)"
+   "credit": "Historic American Buildings Survey · Library of Congress (HABS CA-2185-17)"
   },
   {
    "shot_id": "E15_82",
@@ -5377,7 +5377,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "LICENSED TO REOPEN \u00b7 THE PASS MARK",
+     "text": "LICENSED TO REOPEN · THE PASS MARK",
      "reveal": [
       1.77,
       2.57
@@ -5397,7 +5397,7 @@
    "asset": {
     "file": "doc-license-cert.jpg"
    },
-   "credit": "Licence to Reopen form, FRBNY Circular No. 1178 \u00b7 FRASER"
+   "credit": "Licence to Reopen form, FRBNY Circular No. 1178 · FRASER"
   },
   {
    "shot_id": "E15_83",
@@ -5411,7 +5411,7 @@
    "props": {
     "camera_move": "pan-v",
     "caption": {
-     "text": "SECTION 11(N) \u00b7 THE GOLD POWER",
+     "text": "SECTION 11(N) · THE GOLD POWER",
      "reveal": [
       1.57,
       2.37
@@ -5431,7 +5431,7 @@
    "asset": {
     "file": "doc-stat-48-11n.jpg"
    },
-   "credit": "Emergency Banking Act \u00a711(n) amendment, 48 Stat. 2 \u00b7 U.S. Government Printing Office (govinfo)"
+   "credit": "Emergency Banking Act §11(n) amendment, 48 Stat. 2 · U.S. Government Printing Office (govinfo)"
   },
   {
    "shot_id": "E15_84",
@@ -5444,7 +5444,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "In its first title, Congress had added a new power to the Federal Reserve Act \u2014 section 11(n).",
+     "text": "In its first title, Congress had added a new power to the Federal Reserve Act — section 11(n).",
      "words": [
       {
        "text": "In",
@@ -5507,7 +5507,7 @@
        "at": 3.64
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 3.64
       },
       {
@@ -5531,7 +5531,7 @@
    "asset": {
     "file": "photo-treasury-2.jpg"
    },
-   "credit": "National Photo Co. \u00b7 Library of Congress (LC-DIG-npcc-00092)"
+   "credit": "National Photo Co. · Library of Congress (LC-DIG-npcc-00092)"
   },
   {
    "shot_id": "E15_85",
@@ -5584,7 +5584,7 @@
       },
       {
        "text": "any",
-       "at": 2.46
+       "at": 2.681
       },
       {
        "text": "person",
@@ -5600,7 +5600,7 @@
       },
       {
        "text": "all",
-       "at": 4.02
+       "at": 4.191
       },
       {
        "text": "gold",
@@ -5668,7 +5668,7 @@
    "asset": {
     "file": "doc-gold-certificate.jpg"
    },
-   "credit": "1928 $20 gold certificate \u00b7 Smithsonian, National Numismatic Collection"
+   "credit": "1928 $20 gold certificate · Smithsonian, National Numismatic Collection"
   },
   {
    "shot_id": "E15_86",
@@ -5756,7 +5756,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The gold was walking back in on its own \u2014 six hundred and thirty million dollars of it \u2014 across the same counters it had fled a month before.",
+     "text": "The gold was walking back in on its own — six hundred and thirty million dollars of it — across the same counters it had fled a month before.",
      "words": [
       {
        "text": "The",
@@ -5795,7 +5795,7 @@
        "at": 1.66
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.66
       },
       {
@@ -5831,7 +5831,7 @@
        "at": 4.48
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 4.48
       },
       {
@@ -5888,7 +5888,7 @@
    "asset": {
     "file": "doc-frb-bulletin-4.jpg"
    },
-   "credit": "Federal Reserve Bulletin, April 1933, p. 213 \u00b7 Federal Reserve Board (FRASER)"
+   "credit": "Federal Reserve Bulletin, April 1933, p. 213 · Federal Reserve Board (FRASER)"
   },
   {
    "shot_id": "E15_88",
@@ -5968,7 +5968,7 @@
    "asset": {
     "file": "photo-law-book.jpg"
    },
-   "credit": "United States Statutes at Large \u00b7 via Wikimedia Commons"
+   "credit": "United States Statutes at Large · via Wikimedia Commons"
   },
   {
    "shot_id": "E15_89",
