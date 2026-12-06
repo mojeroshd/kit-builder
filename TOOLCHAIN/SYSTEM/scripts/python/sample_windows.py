@@ -177,12 +177,21 @@ def validate_windows(windows, episode_duration_s, spans=None):
     episode of `episode_duration_s` seconds. Returns a list
     of error strings (empty = the windows stand).
 
-    With `spans` given, the windows must also BE the shared
-    implementation's own output: compute_windows is re-run
-    over the spans and every edge must agree within
-    TOLERANCE_S — a hand-placed window that merely satisfies
-    the shape properties fails here, which is the point of
-    one implementation. Without spans only the shape
+    With `spans` given, the windows are judged against the
+    BUILDER'S contract and nothing else: a window stands
+    iff it equals what compute_windows derives from the
+    same cue spans (edges within TOLERANCE_S). The shape
+    properties are NOT re-judged on this path — the middle
+    window's length FOLLOWS from the cue snap (a long
+    unbroken cue straddling its end makes it longer than
+    EXCERPT_S; E15's middle window is 28.71 s over cue
+    E15_069), so demanding exactly EXCERPT_S here made the
+    seal refuse the builder's own sanctioned output, a
+    contradiction no episode content could satisfy
+    (2026-12-06). A hand-placed window still refuses: any
+    edge that disagrees with the recomputation — including
+    an edge that cuts a cue mid-sentence — fails the
+    equality check below. Without spans only the shape
     properties are judged (the pre-manifest era's records
     bind no cues in the packet; episode_state keeps its
     historical property checks for those and calls this
@@ -200,6 +209,24 @@ def validate_windows(windows, episode_duration_s, spans=None):
             return [f'excerpt {i + 1} carries no numeric '
                     f'start_s/end_s']
         norm.append((float(w['start_s']), float(w['end_s'])))
+    if spans is not None:
+        try:
+            want = compute_windows(total, spans)
+        except ValueError as exc:
+            return ['the recorded cue spans cannot '
+                    'recompute the windows: ' + str(exc)]
+        for i, (w, got) in enumerate(zip(want, norm)):
+            if not _close(got[0], w['start_s']) \
+                    or not _close(got[1], w['end_s']):
+                errors.append(
+                    f'excerpt {i + 1} is declared '
+                    f'{got[0]:.3f}-{got[1]:.3f}s but the '
+                    f'shared window implementation computes '
+                    f"{w['start_s']:.3f}-{w['end_s']:.3f}s "
+                    f'from the recorded cues — the windows '
+                    f'must come from the one implementation, '
+                    f'not a hand plan')
+        return errors
     for i, (start, end) in enumerate(norm):
         if not _close(end - start, EXCERPT_S):
             errors.append(
@@ -221,24 +248,6 @@ def validate_windows(windows, episode_duration_s, spans=None):
             or m_end > 2 * third + TOLERANCE_S:
         errors.append('the middle excerpt is not inside '
                       'the middle third of the episode')
-    if spans is not None:
-        try:
-            want = compute_windows(total, spans)
-        except ValueError as exc:
-            errors.append('the recorded cue spans cannot '
-                          'recompute the windows: ' + str(exc))
-            return errors
-        for i, (w, got) in enumerate(zip(want, norm)):
-            if not _close(got[0], w['start_s']) \
-                    or not _close(got[1], w['end_s']):
-                errors.append(
-                    f'excerpt {i + 1} is declared '
-                    f'{got[0]:.3f}-{got[1]:.3f}s but the '
-                    f'shared window implementation computes '
-                    f"{w['start_s']:.3f}-{w['end_s']:.3f}s "
-                    f'from the recorded cues — the windows '
-                    f'must come from the one implementation, '
-                    f'not a hand plan')
     return errors
 
 

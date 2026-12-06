@@ -147,6 +147,57 @@ class SampleWindows(unittest.TestCase):
             W.cue_boundaries([{'span_start': 'x',
                                'span_end': 20.0}])
 
+    # The E15 shape (2026-12-06): one unbroken cue of
+    # ~9.6 s (E15_069, 304.9559-314.5959) straddles the
+    # middle window's target end, so the cue snap forces
+    # the middle window long — 285.8869-314.5959, 28.71 s
+    # over a 593.38 s episode. The builder's own output
+    # must validate under the seal; before the fix the
+    # seal demanded exactly 20 s and refused it, a
+    # contradiction no episode content could satisfy.
+    E15_SPANS = [{'span_start': a, 'span_end': b}
+                 for a, b in [(0.0, 100.0), (100.0, 200.0),
+                              (200.0, 285.8869),
+                              (285.8869, 296.0),
+                              (296.0, 304.9559),
+                              (304.9559, 314.5959),
+                              (314.5959, 450.0),
+                              (450.0, 593.38)]]
+
+    def test_long_unbroken_cue_middle_validates(self):
+        windows = W.compute_windows(593.38, self.E15_SPANS)
+        middle = windows[1]
+        self.assertAlmostEqual(middle['start_s'], 285.8869,
+                               delta=W.TOLERANCE_S)
+        self.assertAlmostEqual(middle['end_s'], 314.5959,
+                               delta=W.TOLERANCE_S)
+        self.assertGreater(middle['end_s']
+                           - middle['start_s'], 28.0)
+        self.assertEqual(
+            W.validate_windows(windows, 593.38,
+                               spans=self.E15_SPANS), [])
+
+    def test_long_middle_hand_cut_to_20s_refused(self):
+        windows = W.compute_windows(593.38, self.E15_SPANS)
+        hand = [dict(w) for w in windows]
+        hand[1] = {'label': 'middle',
+                   'start_s': windows[1]['start_s'],
+                   'end_s': windows[1]['start_s'] + 20.0}
+        errors = W.validate_windows(hand, 593.38,
+                                    spans=self.E15_SPANS)
+        self.assertTrue(any('one implementation' in e
+                            for e in errors), errors)
+
+    def test_long_middle_mid_cue_cut_refused(self):
+        windows = W.compute_windows(593.38, self.E15_SPANS)
+        cut = [dict(w) for w in windows]
+        cut[1] = {'label': 'middle', 'start_s': 290.0,
+                  'end_s': 310.0}
+        errors = W.validate_windows(cut, 593.38,
+                                    spans=self.E15_SPANS)
+        self.assertTrue(any('one implementation' in e
+                            for e in errors), errors)
+
     def test_validate_windows_rejects_hand_placed_middle(self):
         windows = W.compute_windows(EPISODE_S, SPANS)
         shifted = [dict(w) for w in windows]
