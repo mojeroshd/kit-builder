@@ -2185,6 +2185,38 @@ def public_override_notes(record, base=None):
                          + str(row.get('date')) + ' — '
                          + str(row.get('reason')) + ' [' + scope
                          + ']')
+    # Lean release contract (2026-12-06): advisory layer
+    # verdicts are printed at read time too, so a non-PASS
+    # verdict the seal read as advisory is never silent.
+    preflight, _errs = _bound_preflight(entry, base)
+    if isinstance(preflight, dict):
+        layers = preflight.get('layers')
+        layers = layers if isinstance(layers, dict) else {}
+        for name in ('validator', 'face_overlap',
+                     'zoom_framing'):
+            verdict = layers.get(name)
+            if verdict is None \
+                    or str(verdict).upper() == 'PASS':
+                continue
+            marking = _advisory_marking(preflight, name)
+            if marking is None:
+                continue
+            covers = True
+            if name == 'face_overlap':
+                covers = _face_advisory_covers(preflight,
+                                               marking)
+            elif name == 'zoom_framing':
+                covers = _zoom_advisory_covers(preflight,
+                                               marking)
+            if covers:
+                lines.append(
+                    'ADVISORY (' + LEAN_RELEASE_CONTRACT
+                    + '): preflight layer ' + name + ' reports '
+                    + str(verdict) + ' with '
+                    + str(len(marking.get('findings') or []))
+                    + ' finding(s) recorded in the bound '
+                    'preflight record — non-blocking under '
+                    'the lean release contract')
     return lines
 
 
@@ -2313,6 +2345,113 @@ D6_GATE_MANIFEST = {
                       'build_manifest.mjs', 'layout.mjs',
                       'asset_mix.py', 'narration_assembly.py'),
 }
+
+
+# --- Lean release contract (شورا decision, 2026-12-06) ---
+# Six checks block a release: claim binding, the licence
+# record, design-time framing, word-sync, render integrity
+# and the final-film viewing. Everything else is advisory —
+# executed and reported, never blocking. The face/framing
+# layers the calibration proved miscalibrated against
+# shipped, owner-approved episodes (round 9: the calibrated
+# zoom layer still reports 20 violations on E14's approved
+# shotlist) are that advisory class: the preflight writer
+# records their REAL verdicts and their findings under an
+# `advisory` section naming this contract, and the seal
+# reads a non-PASS verdict on such a layer as an advisory
+# finding — reported, never a refusal — only when the
+# marking validates here. Every other layer's verdict
+# keeps its full force. A marking that names another
+# contract, carries no findings, or (for the validator)
+# lists a finding the focal/face audit did not stamp
+# excuses nothing: the validator is advisory ONLY through
+# its focal/face audit, so a validator failure on claim
+# binding, licences or contracts stays blocking.
+LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
+ADVISORY_LAYERS = frozenset({'face_overlap', 'zoom_framing'})
+FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
+
+
+def _advisory_marking(preflight, layer):
+    """The validated lean-contract advisory marking for
+    `layer` in a bound preflight record, or None.
+
+    A marking validates when the record's `advisory`
+    section names the lean release contract and carries,
+    for this layer, a non-empty findings list of non-empty
+    strings. The validator additionally requires every
+    listed finding to carry the focal/face audit's own
+    stamp — the audit's geometric judgements are the
+    advisory class; its absence shapes (a malformed focal,
+    a dead map focal, an unreadable image) carry no stamp
+    and stay blocking, as does every other validator
+    check."""
+    if not isinstance(preflight, dict):
+        return None
+    adv = preflight.get('advisory')
+    if not isinstance(adv, dict) \
+            or adv.get('contract') != LEAN_RELEASE_CONTRACT:
+        return None
+    layers = adv.get('layers')
+    if not isinstance(layers, dict):
+        return None
+    marking = layers.get(layer)
+    if not isinstance(marking, dict):
+        return None
+    findings = marking.get('findings')
+    if not isinstance(findings, list) or not findings \
+            or not all(isinstance(f, str) and f.strip()
+                       for f in findings):
+        return None
+    if layer == 'validator':
+        if not all(any(stamp in f for stamp in
+                       FOCAL_AUDIT_STAMPS) for f in findings):
+            return None
+    elif layer not in ADVISORY_LAYERS:
+        return None
+    return marking
+
+
+def _face_advisory_covers(preflight, marking):
+    """Whether a face_overlap advisory marking's findings
+    account for the record's OWN face_check content: one
+    finding per recorded violation plus one per recorded
+    incomplete reason — the count the writer produces.
+    A marking listing fewer findings than the record's
+    face content carries excuses nothing."""
+    fc = preflight.get('face_check')
+    if not isinstance(fc, dict) or marking is None:
+        return False
+    want = 0
+    violations = fc.get('violations')
+    if isinstance(violations, list):
+        want += len(violations)
+    for shot in fc.get('shots') or []:
+        if isinstance(shot, dict):
+            reasons = shot.get('incomplete_reasons')
+            if isinstance(reasons, list):
+                want += len(reasons)
+    return want > 0 and len(marking.get('findings') or []) == want
+
+
+def _zoom_advisory_covers(preflight, marking):
+    """Whether a zoom_framing advisory marking's findings
+    account for the record's OWN zoom section: on a FAIL
+    section, one finding per recorded violation — the
+    count the writer produces. An INCOMPLETE section's
+    reasons are free text; there the validated marking
+    plus the layer/section agreement the root-fix checks
+    already enforce is the evidence."""
+    section = preflight.get('zoom_framing')
+    if not isinstance(section, dict) or marking is None:
+        return False
+    if str(section.get('status')).upper() == 'FAIL':
+        violations = section.get('violations')
+        want = len(violations) if isinstance(
+            violations, list) else 0
+        return want > 0 and len(
+            marking.get('findings') or []) == want
+    return True
 
 
 def _frozen_tools_dir():
@@ -3286,7 +3425,8 @@ def _face_manual_errors(entry, base, preflight, fc):
     return errors
 
 
-def _face_content_errors(entry, base, preflight):
+def _face_content_errors(entry, base, preflight,
+                         advisory_face=False):
     """The face verdict DERIVED from face_check content
     (v2.11, Class A1, item 3). Until this batch the seal read
     only the stored layers.face_overlap verdict for the face
@@ -3304,14 +3444,25 @@ def _face_content_errors(entry, base, preflight):
     must trace to bound rows (_face_manual_errors).
     Item-9 entries carrying an `event` box are the F-1b
     cross-check shape and verify through the same path on
-    that binding (box_key='event')."""
+    that binding (box_key='event').
+
+    Lean release contract (2026-12-06): with
+    `advisory_face` set — the caller has validated the
+    record's advisory marking for face_overlap and its
+    findings against this very content
+    (_face_advisory_covers) — the two FINDING legs (the
+    recorded violations, the INCOMPLETE shot states) are
+    advisory findings and produce no errors here. The
+    adjudication-receipt legs below are proof machinery,
+    not findings, and stay strict under any marking."""
     fc = preflight.get('face_check')
     if not isinstance(fc, dict):
         return []  # a missing section is the era block's BLOCKED
     P = "stage 'scene_sample' D6"
     errors = []
     violations = fc.get('violations')
-    if isinstance(violations, list) and violations:
+    if isinstance(violations, list) and violations \
+            and not advisory_face:
         errors.append(
             P + ': the preflight face_check records '
             + str(len(violations)) + ' unadjudicated face '
@@ -3326,7 +3477,8 @@ def _face_content_errors(entry, base, preflight):
     if fc.get('tool') == 'face_overlap/2.11':
         for shot in fc.get('shots') or []:
             if isinstance(shot, dict) \
-                    and shot.get('state') == 'INCOMPLETE':
+                    and shot.get('state') == 'INCOMPLETE' \
+                    and not advisory_face:
                 errors.append(
                     P + ': the preflight face_check records '
                     'shot ' + str(shot.get('shot_id'))
@@ -3427,11 +3579,21 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
         if not has_layer:
             continue
         if str(layers[layer_name]).upper() != 'PASS':
-            fails.append(P + ': the preflight layer '
-                         + layer_name + ' reports '
-                         + str(layers[layer_name]) + ', not '
-                         'PASS — layer verdicts are read at '
-                         'seal time (2026-12-04 root fix)')
+            # Lean release contract (2026-12-06): a
+            # zoom_framing verdict standing under a
+            # validated advisory marking whose findings
+            # cover the record's own zoom section is an
+            # advisory finding, not a seal failure. The
+            # EndCard verdict is never excused this way.
+            marking = _advisory_marking(preflight, layer_name) \
+                if layer_name == 'zoom_framing' else None
+            if marking is None or not _zoom_advisory_covers(
+                    preflight, marking):
+                fails.append(P + ': the preflight layer '
+                             + layer_name + ' reports '
+                             + str(layers[layer_name]) + ', not '
+                             'PASS — layer verdicts are read at '
+                             'seal time (2026-12-04 root fix)')
         tool_p = tools_dir / tool_name
         tool_now = (_digest(tool_p.read_bytes())
                     if tool_p.is_file() else None)
@@ -3507,11 +3669,21 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
                  'E6); re-run the preflight with the '
                  'current toolchain'))
         elif str(layers[layer_name]).upper() != 'PASS':
-            fails.append(P + ': the preflight layer '
-                         + layer_name + ' reports '
-                         + str(layers[layer_name]) + ', not '
-                         'PASS — layer verdicts are read at '
-                         'seal time (2026-12-04 root fix)')
+            # Lean release contract (2026-12-06): as in
+            # _d6_rootfix_errors — a zoom_framing verdict
+            # under a validated, content-covering advisory
+            # marking is an advisory finding. A MISSING
+            # verdict stays BLOCKED above: absence is
+            # never an advisory pass.
+            marking = _advisory_marking(preflight, layer_name) \
+                if layer_name == 'zoom_framing' else None
+            if marking is None or not _zoom_advisory_covers(
+                    preflight, marking):
+                fails.append(P + ': the preflight layer '
+                             + layer_name + ' reports '
+                             + str(layers[layer_name]) + ', not '
+                             'PASS — layer verdicts are read at '
+                             'seal time (2026-12-04 root fix)')
         tool_p = tools_dir / tool_name
         tool_now = (_digest(tool_p.read_bytes())
                     if tool_p.is_file() else None)
@@ -3776,6 +3948,11 @@ def _d6_trust_errors(entry, base, preflight,
     # BLOCKED record skipped re-derivation entirely, so the
     # would-be FAIL was never computed.
     blocked, fails = [], []
+    # Advisory notes (lean release contract, 2026-12-06)
+    # collect from the top: the layer legs below append
+    # them, and the override section further down appends
+    # to the same list.
+    notes = []
     P = "stage 'scene_sample' D6"
     sl_sha = preflight.get('shotlist_sha256')
     mf_sha = preflight.get('manifest_sha256')
@@ -3865,12 +4042,30 @@ def _d6_trust_errors(entry, base, preflight,
                                     'harvest-7 audit-3 #2)'))
                     break
                 if str(layers[name]).upper() != 'PASS':
-                    fails.append(P + ': the preflight layer '
-                                 + name + ' reports '
-                                 + str(layers[name]) + ', not '
-                                 'PASS — layer verdicts are read '
-                                 'at seal time (v2.9, harvest-7 '
-                                 'audit-3 #2)')
+                    # Lean release contract (2026-12-06):
+                    # a verdict standing under a validated
+                    # advisory marking is an advisory
+                    # finding, reported in the notes, not a
+                    # seal failure. Of the receipt layers
+                    # only the validator is eligible, and
+                    # only through its focal/face audit
+                    # (_advisory_marking enforces both).
+                    if _advisory_marking(preflight, name):
+                        notes.append(
+                            P + ': ADVISORY (' + LEAN_RELEASE_CONTRACT
+                            + ') — the preflight layer ' + name
+                            + ' reports ' + str(layers[name])
+                            + '; its findings are recorded in '
+                            'the bound preflight record under '
+                            '"advisory" and do not block the '
+                            'seal')
+                    else:
+                        fails.append(P + ': the preflight layer '
+                                     + name + ' reports '
+                                     + str(layers[name]) + ', not '
+                                     'PASS — layer verdicts are read '
+                                     'at seal time (v2.9, harvest-7 '
+                                     'audit-3 #2)')
     if isinstance(receipt, dict):
         if receipt.get('exit_status') != 'complete':
             blocked.append(('exit_status', P + ' is BLOCKED: '
@@ -3990,11 +4185,30 @@ def _d6_trust_errors(entry, base, preflight,
                                 'face-era writer always emits '
                                 'one (v2.10, item B)'))
             elif str(face_verdict).upper() != 'PASS':
-                fails.append(P + ': the preflight layer '
-                             'face_overlap reports '
-                             + str(face_verdict) + ', not PASS '
-                             '— layer verdicts are read at '
-                             'seal time (v2.10, item B)')
+                # Lean release contract (2026-12-06): a
+                # face_overlap verdict standing under a
+                # validated advisory marking whose findings
+                # cover the record's own face_check content
+                # is an advisory finding, reported in the
+                # notes. A MISSING verdict stays BLOCKED
+                # above: absence is never an advisory pass.
+                _fm = _advisory_marking(preflight,
+                                        'face_overlap')
+                if _fm is not None and _face_advisory_covers(
+                        preflight, _fm):
+                    notes.append(
+                        P + ': ADVISORY (' + LEAN_RELEASE_CONTRACT
+                        + ') — the preflight layer face_overlap '
+                        'reports ' + str(face_verdict) + '; its '
+                        'findings are recorded in the bound '
+                        'preflight record under "advisory" and '
+                        'do not block the seal')
+                else:
+                    fails.append(P + ': the preflight layer '
+                                 'face_overlap reports '
+                                 + str(face_verdict) + ', not PASS '
+                                 '— layer verdicts are read at '
+                                 'seal time (v2.10, item B)')
             if not isinstance(preflight.get('face_check'),
                               dict):
                 blocked.append(('face_layer', P + ' is '
@@ -4269,17 +4483,25 @@ def _d6_trust_errors(entry, base, preflight,
     # from the face_check content — recorded violations FAIL
     # under any stored layer verdict, and adjudicated
     # depictions stand only as hash-bound receipts naming a
-    # decider, a scope and an expiry.
+    # decider, a scope and an expiry. Lean release contract
+    # (2026-12-06): under a validated advisory marking whose
+    # findings cover this content, the FINDING legs of the
+    # derivation are advisory (see _face_content_errors);
+    # the adjudication-receipt legs stay strict.
     if _is_face_era(preflight):
-        fails.extend(_face_content_errors(entry, base,
-                                          preflight))
+        _fm = _advisory_marking(preflight, 'face_overlap')
+        fails.extend(_face_content_errors(
+            entry, base, preflight,
+            advisory_face=_fm is not None
+            and _face_advisory_covers(preflight, _fm)))
     # H6 + v2.9 (item 10): loud overrides excuse BLOCKED items
     # bound to this record's file hash — never FAILs, and
     # (new) only the reason keys the row names in "excuses".
     # A row without an "excuses" list excuses NOTHING: the
     # v2.7 wholesale clearance let a single override erase
     # every blocked reason at once (audit-4 F7).
-    notes = []
+    # (`notes` is initialised at the top of this function —
+    # the advisory legs above append to the same list.)
     if blocked:
         binding = entry.get('preflight')
         want = binding.get('sha256') if isinstance(
