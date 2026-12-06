@@ -7561,6 +7561,71 @@ class LeanReleaseContract(unittest.TestCase):
         self.assertTrue(
             any('validator' in e for e in errs), str(errs))
 
+    # -- the run-record consumer (B17-1, second consumer) --
+    # _bound_preflight_verdict_errors is the seal-side
+    # mirror of render_chunks' preflight_verdict_problems:
+    # it refuses the seal when the run record's final_gates
+    # entry binds a preflight record carrying FAIL
+    # verdicts. It must excuse exactly the advisory FAILs
+    # the D6 path excuses — otherwise the seal accepts the
+    # preflight for scene_sample but refuses the render
+    # that consumed the same record (the E15 Gate 5 gap:
+    # the render was blocked AND the full_render record
+    # would have been refused next).
+
+    def test_bound_verdict_errors_excuse_marked_advisory(self):
+        _entry, rec = self._advisory_record()
+        self.assertEqual(
+            E._bound_preflight_verdict_errors(rec), [])
+
+    def test_bound_verdict_errors_refuse_unmarked_advisory(self):
+        _entry, rec = self._record(
+            layers={'face_overlap': 'FAIL'})
+        errs = E._bound_preflight_verdict_errors(rec)
+        self.assertEqual(
+            errs, ['layer face_overlap reports FAIL'])
+
+    def test_bound_verdict_errors_refuse_blocking_fail(self):
+        # A blocking FAIL refuses even beside excused
+        # advisory FAILs: only the blocking layer is
+        # listed.
+        _entry, rec = self._advisory_record()
+        rec['layers']['geometry'] = 'FAIL'
+        self.assertEqual(
+            E._bound_preflight_verdict_errors(rec),
+            ['layer geometry reports FAIL'])
+
+    def test_bound_verdict_errors_short_face_marking_refuses(self):
+        # The marking validates but its findings no longer
+        # cover the record's face content (a second
+        # violation the marking does not list): only the
+        # face layer is listed; validator and zoom stay
+        # excused.
+        _entry, rec = self._advisory_record()
+        rec['face_check']['violations'].append(
+            {'shot_id': 'E99_02', 'rule': 'text_over_face',
+             'frame': 3, 'detail': 'a second violation the '
+                                   'marking does not list'})
+        self.assertEqual(
+            E._bound_preflight_verdict_errors(rec),
+            ['layer face_overlap reports FAIL'])
+
+    def test_bound_verdict_errors_window_gate_and_receipt(self):
+        # Window gates and the receipt are not
+        # advisory-capable: they refuse beside excused
+        # advisory FAILs.
+        _entry, rec = self._advisory_record()
+        rec['window_gates'] = {'text_hold': {'pass': False}}
+        self.assertEqual(
+            E._bound_preflight_verdict_errors(rec),
+            ['window gate text_hold reports pass=false'])
+        _entry, rec = self._advisory_record()
+        rec['receipt'] = {'exit_status': 'failed'}
+        self.assertEqual(
+            E._bound_preflight_verdict_errors(rec),
+            ["receipt exit_status is 'failed', "
+             "not 'complete'"])
+
 
 if __name__ == '__main__':
     unittest.main()

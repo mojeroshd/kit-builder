@@ -127,6 +127,7 @@ TOOLS = Path(__file__).resolve().parent
 
 sys.path.insert(0, str(TOOLS))
 import deliverable_spec  # noqa: E402
+import lean_contract  # noqa: E402  (lean release contract)
 import seal_key  # noqa: E402
 
 DEFAULT_SPEC_PATH = TOOLS.parent / "src" / "deliverable-spec.json"
@@ -695,12 +696,25 @@ def preflight_verdict_problems(record):
     not 'complete'. The identity bindings (shotlist /
     manifest / data hashes, self-hash) never read these —
     a record carrying any of them must not feed a render
-    (v2.11 Batch 17, B17-1; Hark seed r3v)."""
+    (v2.11 Batch 17, B17-1; Hark seed r3v). Lean release
+    contract (2026-12-06): a FAIL on validator,
+    face_overlap or zoom_framing standing under a
+    validated advisory marking (lean_contract.
+    excused_layers — contract id, non-empty findings,
+    the focal stamp on validator findings, findings
+    covering the record's own sections) is an advisory
+    finding, not a problem: the seal reads it the same
+    way, so the render path and the seal can no longer
+    disagree about the same record. A BLOCKING-layer
+    FAIL, an unmarked FAIL, or a marking whose findings
+    do not cover the record still refuses the render;
+    window gates and the receipt keep their full force."""
     problems = []
+    excused = lean_contract.excused_layers(record)
     layers = record.get("layers")
     if isinstance(layers, dict):
         for name, verdict in layers.items():
-            if verdict == "FAIL":
+            if verdict == "FAIL" and name not in excused:
                 problems.append(f"layer {name} reports FAIL")
     gates = record.get("window_gates")
     if isinstance(gates, dict):
@@ -3849,7 +3863,15 @@ def main() -> int:
             # gates or receipt exit status report failure
             # is refused here, at the render that would
             # consume it, instead of flowing into a PASS
-            # final_gates entry downstream.
+            # final_gates entry downstream. Lean release
+            # contract (2026-12-06): the three advisory
+            # layers (validator focal findings,
+            # face_overlap, zoom_framing) do NOT refuse
+            # when they stand under a validated marking —
+            # preflight_verdict_problems excuses exactly
+            # those, the same predicate the seal applies,
+            # so a render and its seal cannot disagree
+            # about the same record.
             _pf_problems = preflight_verdict_problems(record)
             if _pf_problems:
                 raise SystemExit(

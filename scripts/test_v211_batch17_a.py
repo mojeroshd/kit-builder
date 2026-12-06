@@ -835,6 +835,140 @@ def b17_1():
 
 
 # ---------------------------------------------------------------
+# B17-1 (render consumer) — the lean release contract's
+# advisory excuse in render_chunks' preflight-record
+# check. The seal excused advisory layers from c7bb683
+# while this consumer kept refusing them, which blocked
+# the E15 Gate 5 smoke: the same record fed the render
+# and the seal must get the same answer from both.
+# The base record is minted by the real writer-shape
+# builder (test_trust_model.build_current_record) and
+# then given the advisory layers, exactly as A1-11
+# mutates it for the seal side.
+# ---------------------------------------------------------------
+
+def _b17_1_render_record():
+    with tempfile.TemporaryDirectory() as td:
+        rec = tm.build_current_record(Path(td))
+    rec["layers"]["validator"] = "FAIL"
+    rec["layers"]["face_overlap"] = "FAIL"
+    rec["layers"]["zoom_framing"] = "FAIL"
+    rec["face_check"] = {
+        "tool": "face_overlap/2.11",
+        "violations": [{"shot_id": "E99_01",
+                        "rule": "text_over_face",
+                        "frame": 10,
+                        "detail": "plate covers the "
+                                  "recorded face"}],
+        "shots": []}
+    rec["zoom_framing"] = {
+        "status": "FAIL",
+        "violations": [{"shot_id": "E99_01",
+                        "rule": "eye_target",
+                        "dy": 0.3}],
+        "shots": [{"state": "FAIL"}]}
+    rec["advisory"] = {
+        "contract": "lean-release-contract/2026-12-06",
+        "layers": {
+            "validator": {"findings": [
+                "E99_02: props.focal lies outside the "
+                "recorded face box (focal-face audit, "
+                "post-E8 fix build)"]},
+            "face_overlap": {"findings": [
+                "E99_01: rule text_over_face at frame 10 "
+                "— plate covers the recorded face"]},
+            "zoom_framing": {"findings": [
+                "E99_01: rule eye_target (dy=0.3)"]}}}
+    return rec
+
+
+def b17_1_render():
+    rc = load_tool("render_chunks")
+    base = _b17_1_render_record()
+
+    # R1: the E15 shape — three advisory FAILs under a
+    # validated marking feed the render, and the seal's
+    # mirror agrees (no drift between the consumers).
+    rec = json.loads(json.dumps(base))
+    check("B17-R1 marked advisory FAILs feed the render",
+          rc.preflight_verdict_problems(rec) == [],
+          rc.preflight_verdict_problems(rec))
+    check("B17-R1b seal mirror agrees (no drift)",
+          E._bound_preflight_verdict_errors(rec) == [],
+          E._bound_preflight_verdict_errors(rec))
+
+    # R2: the same FAILs with NO advisory section refuse
+    # on both consumers, exactly as before the contract.
+    rec = json.loads(json.dumps(base))
+    del rec["advisory"]
+    want = ["layer validator reports FAIL",
+            "layer face_overlap reports FAIL",
+            "layer zoom_framing reports FAIL"]
+    check("B17-R2 unmarked advisory FAILs refuse (render)",
+          rc.preflight_verdict_problems(rec) == want,
+          rc.preflight_verdict_problems(rec))
+    check("B17-R2b unmarked advisory FAILs refuse (seal)",
+          E._bound_preflight_verdict_errors(rec) == want,
+          E._bound_preflight_verdict_errors(rec))
+
+    # R3: a blocking FAIL refuses beside excused advisory
+    # FAILs; only the blocking layer is listed.
+    rec = json.loads(json.dumps(base))
+    rec["layers"]["geometry"] = "FAIL"
+    check("B17-R3 blocking FAIL refuses beside excused "
+          "advisory (render)",
+          rc.preflight_verdict_problems(rec)
+          == ["layer geometry reports FAIL"],
+          rc.preflight_verdict_problems(rec))
+    check("B17-R3b blocking FAIL refuses beside excused "
+          "advisory (seal)",
+          E._bound_preflight_verdict_errors(rec)
+          == ["layer geometry reports FAIL"],
+          E._bound_preflight_verdict_errors(rec))
+
+    # R4: the marking validates but its face findings no
+    # longer cover the record (a second violation the
+    # marking does not list): only the face layer refuses.
+    rec = json.loads(json.dumps(base))
+    rec["face_check"]["violations"].append(
+        {"shot_id": "E99_02", "rule": "text_over_face",
+         "frame": 3, "detail": "a second violation"})
+    check("B17-R4 short face marking refuses (render)",
+          rc.preflight_verdict_problems(rec)
+          == ["layer face_overlap reports FAIL"],
+          rc.preflight_verdict_problems(rec))
+
+    # R5: a validator finding without the focal stamp
+    # excuses nothing, even beside a valid contract id.
+    rec = json.loads(json.dumps(base))
+    rec["advisory"]["layers"]["validator"] = {
+        "findings": ["E99_03: claim C99 is not in the "
+                     "ledger"]}
+    check("B17-R5 unstamped validator finding refuses",
+          rc.preflight_verdict_problems(rec)
+          == ["layer validator reports FAIL"],
+          rc.preflight_verdict_problems(rec))
+
+    # R6: window gates and the receipt are not
+    # advisory-capable — they refuse beside excused
+    # advisory FAILs.
+    rec = json.loads(json.dumps(base))
+    rec["window_gates"] = {"text_hold": {"pass": False}}
+    check("B17-R6 window gate refuses beside excused "
+          "advisory",
+          rc.preflight_verdict_problems(rec)
+          == ["window gate text_hold reports pass=false"],
+          rc.preflight_verdict_problems(rec))
+    rec = json.loads(json.dumps(base))
+    rec["receipt"] = {"exit_status": "failed"}
+    check("B17-R6b receipt refuses beside excused advisory",
+          rc.preflight_verdict_problems(rec)
+          == ["receipt exit_status is 'failed', "
+              "not 'complete'"],
+          rc.preflight_verdict_problems(rec))
+
+
+# ---------------------------------------------------------------
 # Hark addendum — the seven items in Segment A territory,
 # each executed against the real code before adjudication.
 # ---------------------------------------------------------------
@@ -1111,6 +1245,7 @@ def b17_hark():
 
 def main():
     b17_1()
+    b17_1_render()
     b17_2()
     b17_11()
     b17_hark()
