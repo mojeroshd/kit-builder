@@ -23165,6 +23165,14 @@
           "reason": "Programme item (n): per-episode build scripts promoted into the toolchain, parameterised by packet \u2014 the fixture packet drives cues -> corrected ASR -> face measurement -> pool-src -> shotlist end-to-end",
           "profile": "extended_active",
           "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_episode_build_path.EpisodeBuildPath.test_corrected_asr_boundary_atom_cannot_steal_a_cue",
+          "path": "tests/test_episode_build_path.py",
+          "status": "active",
+          "reason": "E15 Gate 4 defect (2026-12-05): the next cue's opening atom, misfiled by build_cues' millisecond span rounding, stole E15_064's opening match and left the cue wordless \u2014 the corrected-ASR derivation drops the stray slice and the cue's own timed tokens carry its stamps",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",

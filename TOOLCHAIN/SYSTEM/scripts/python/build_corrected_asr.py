@@ -18,6 +18,19 @@ master speaks the locked words):
 
 Derivation (deterministic; every non-obvious step logged):
   * atoms are assigned to cues by their start inside the cue span;
+  * a form slice beginning inside the span's final half
+    millisecond is NOT this cue's: build_cues rounds each
+    cue's span start to whole milliseconds (round(..., 3))
+    and sets the previous cue's span end to it, so the
+    NEXT cue's opening atom — whose rounded start IS the
+    boundary — can start up to half a millisecond before
+    this cue's span end and be bucketed here by its start.
+    Left in the stream it steals the cue's opening match
+    (E15_064: difflib anchored the cue's 'in' to that stray
+    atom and the cue's four timed tokens collapsed onto
+    the next cue's boundary). Such slices are dropped
+    from the cue's stream and logged with its dropped
+    forms;
   * each atom is expanded with the audit's OWN expand_atom and the
     even sub-slice rule (word_sync_audit.asr_form_stream semantics)
     into a per-cue form stream;
@@ -89,7 +102,13 @@ def main(argv=None):
         else:
             cues[-1]["_atoms"].append(w)
 
-    def form_stream(atoms):
+    # build_cues rounds span starts to whole milliseconds:
+    # a slice starting within the final half millisecond
+    # of the span is the next cue's opening atom, misfiled
+    # by that rounding (see the module docstring).
+    BOUNDARY_EPS = 0.0005
+
+    def form_stream(atoms, cue, skipped):
         out = []
         for w in atoms:
             parts = w["word"].split()
@@ -101,7 +120,10 @@ def main(argv=None):
                 pe = w["start"] + (k + 1) * step
                 for f in wsa.expand_atom(part):
                     if f:
-                        out.append((f, ps, pe))
+                        if ps >= cue["span_end"] - BOUNDARY_EPS:
+                            skipped.append((f, ps, pe))
+                        else:
+                            out.append((f, ps, pe))
         return out
 
     log = {"raw_asr_sha256": raw_sha,
@@ -119,7 +141,12 @@ def main(argv=None):
             for u in norm(t).split("-") if "-" in t else [norm(t)]:
                 if u:
                     units.append((ti, u))
-        forms = form_stream(c["_atoms"])
+        skipped = []
+        forms = form_stream(c["_atoms"], c, skipped)
+        for f in skipped:
+            log["dropped_forms"].append(
+                {"cue": c["id"], "form": f[0],
+                 "at": round(f[1], 3)})
         fn = [f[0] for f in forms]
         un = [u for _, u in units]
         sm = difflib.SequenceMatcher(a=un, b=fn, autojunk=False)

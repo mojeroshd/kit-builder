@@ -2478,7 +2478,8 @@ def _scan_form_hit(ns, form):
 
 
 def check_banned_claims(v, sources, patterns,
-                        refutations=None, episode_num=None):
+                        refutations=None, episode_num=None,
+                        narration_text=None):
     """ROOT-FIX BATCH 2, ITEM 2 — banned-claims scan;
     ROUND-3 fix 5 + amendment + P2/P10 — number forms,
     marker order, refutation records, decimal-aware
@@ -2515,9 +2516,35 @@ def check_banned_claims(v, sources, patterns,
       markers never excuse. An occurrence is excused only
       by a per-occurrence refutation RECORD in the packet
       file ({id, sentence, refuting_sentence}) quoting
-      the exact occurrence sentence and a refuting
-      sentence that appears in the same source text — the
-      excuse is a reviewed record, not a string heuristic.
+      the exact occurrence sentence and its refuting
+      sentence — the excuse is a reviewed record, not a
+      string heuristic. The record binds the occurrence
+      IN THE SEALED NARRATION: it covers the occurrence
+      only when the narration itself carries the quoted
+      sentence with the quoted refutation as its very
+      next sentence — the refutation is the narration's
+      own next breath after the quote. A covered
+      occurrence is then excused in EVERY scan source:
+      a cue, a shot's joined text and a single prop
+      string are fragments of that narration, and a
+      fragment boundary cannot un-excuse what the whole
+      excuses (E15 Gate 4: the B2 quote sits in cue 035
+      and its refutation in cue 036, the B1 quote in cue
+      099 and its refutation in cue 100 — the per-source
+      rule flagged both cues and both shots carrying the
+      quote while the narration scan itself passed). A
+      fragment recognises the occurrence by its tokens,
+      contiguously: a joined source glues neighbouring
+      fields onto the quoted sentence, so the fragment's
+      sentence can be longer than the occurrence it
+      carries (E15_28's swapped join runs the reversed
+      word fields straight into the statement text). A
+      record whose refutation does not actually follow
+      the quote in the narration — absent, earlier, or
+      separated from it — excuses nothing, in any source.
+      When no narration text is supplied, the standalone
+      discipline applies instead: the refuting sentence
+      must appear in the same source as the occurrence.
     Any other hit is a violation. Banned claims that have
     no literal assertion form (E14's B8 — "any precise
     figure for the Europe shipments") cannot be scanned
@@ -2527,6 +2554,35 @@ def check_banned_claims(v, sources, patterns,
     record_mode = episode_num is not None and \
         episode_num >= BANNED_RECORDS_FROM_EPISODE
     refutations = refutations or []
+    # Post-era coverage, computed ONCE against the sealed
+    # narration (see the docstring): {pattern id: [the
+    # covered occurrence sentences' token lists]} for
+    # every record whose quoted sentence stands in the
+    # narration with its quoted refutation as the very
+    # next sentence. The record quotes sentences WITH
+    # their terminal punctuation; the scan's sentences
+    # carry none (the split consumed it) — strip it on
+    # the record side before comparing. None when no
+    # narration text was supplied: the per-source
+    # discipline then applies.
+    covered = None
+    if record_mode and narration_text is not None:
+        n_sents = _scan_sentences(narration_text)
+        covered = {}
+        for r in refutations:
+            s_norm = _scan_normalise(
+                r["sentence"]).rstrip(".!?")
+            r_norm = _scan_normalise(
+                r["refuting_sentence"]).rstrip(".!?")
+            if not s_norm or s_norm == r_norm:
+                continue
+            for i, s in enumerate(n_sents):
+                if s == s_norm and i + 1 < len(n_sents) \
+                        and n_sents[i + 1] == r_norm:
+                    covered.setdefault(r["id"], []).append(
+                        [t.strip(_SCAN_TOKEN_EDGE)
+                         for t in s_norm.split(" ")])
+                    break
     for label, text in sources:
         sentences = _scan_sentences(text)
         for ns in sentences:
@@ -2548,23 +2604,51 @@ def check_banned_claims(v, sources, patterns,
                 if hit < 0:
                     continue
                 if record_mode:
-                    # The record quotes sentences WITH
-                    # their terminal punctuation; the scan's
-                    # sentences carry none (the split
-                    # consumed it) — strip it on the record
-                    # side before comparing.
-                    excused = any(
-                        r["id"] == p["id"]
-                        and _scan_normalise(
-                            r["sentence"]).rstrip(".!?")
-                        == ns
-                        and _scan_normalise(
-                            r["refuting_sentence"]
-                            ).rstrip(".!?") != ns
-                        and _scan_normalise(
-                            r["refuting_sentence"]
-                            ).rstrip(".!?") in sentences
-                        for r in refutations)
+                    if covered is not None:
+                        # The narration-bound rule: the
+                        # occurrence is excused in a
+                        # fragment when the fragment's
+                        # sentence carries the covered
+                        # occurrence's tokens contiguously
+                        # (edge-stripped, as in
+                        # _scan_form_hit) — a joined
+                        # source glues neighbouring fields
+                        # onto the quoted sentence, so the
+                        # fragment's sentence can be longer
+                        # than the occurrence it carries;
+                        # equality is the plain case.
+                        ns_tokens = [
+                            t.strip(_SCAN_TOKEN_EDGE)
+                            for t in ns.split(" ")]
+                        excused = any(
+                            any(
+                                ns_tokens[k:k + len(rec)]
+                                == rec
+                                for k in range(
+                                    len(ns_tokens)
+                                    - len(rec) + 1))
+                            for rec in covered.get(
+                                p["id"], []))
+                    else:
+                        # Standalone discipline (no
+                        # narration supplied): the record
+                        # quotes sentences WITH their
+                        # terminal punctuation; the scan's
+                        # sentences carry none (the split
+                        # consumed it) — strip it on the
+                        # record side before comparing.
+                        excused = any(
+                            r["id"] == p["id"]
+                            and _scan_normalise(
+                                r["sentence"]).rstrip(".!?")
+                            == ns
+                            and _scan_normalise(
+                                r["refuting_sentence"]
+                                ).rstrip(".!?") != ns
+                            and _scan_normalise(
+                                r["refuting_sentence"]
+                                ).rstrip(".!?") in sentences
+                            for r in refutations)
                 else:
                     excused = any(
                         0 <= ns.find(_scan_normalise(g)) < hit
@@ -4704,11 +4788,11 @@ def _main_inner(v: Violations) -> int:
         # verified the cues against), the cue texts, and
         # every string in every shot's props.
         _sources = []
+        _narr_text = None
         if args.narration:
-            _sources.append((
-                "narration",
-                Path(args.narration).read_text(
-                    encoding="utf-8")))
+            _narr_text = Path(args.narration).read_text(
+                encoding="utf-8")
+            _sources.append(("narration", _narr_text))
         for _cid, _span in cues.items():
             if _span.get("text"):
                 _sources.append((f"cue {_cid}",
@@ -4744,7 +4828,8 @@ def _main_inner(v: Violations) -> int:
                     " ".join(reversed(_strings))))
         check_banned_claims(v, _sources, _banned,
                             refutations=_banned_refutations,
-                            episode_num=_ep_num)
+                            episode_num=_ep_num,
+                            narration_text=_narr_text)
     check_dual_resolution(v, args.shotlist, shots)
 
     # Stability build: the contract set must cover every template

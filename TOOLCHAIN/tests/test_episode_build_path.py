@@ -157,6 +157,84 @@ class EpisodeBuildPath(unittest.TestCase):
             (self.packet / "shotlist.json").read_bytes()).hexdigest()
         self.assertEqual(digest, GOLDEN_SHOTLIST_SHA256)
 
+    def test_corrected_asr_boundary_atom_cannot_steal_a_cue(self):
+        # E15_064 (2026-12-05): build_cues rounds span
+        # starts to whole milliseconds, so the NEXT cue's
+        # opening atom can start a fraction of a millisecond
+        # before this cue's span end and be bucketed here by
+        # its start. Difflib anchored the cue's opening unit
+        # to that stray atom; the cue's own timed tokens went
+        # unmatched and collapsed onto the next cue's
+        # boundary — the cue came out wordless. The atoms
+        # below are E15's real 063-065 stamps, shrunk to a
+        # three-cue packet.
+        packet = self.td / "packet2"
+        scenes = self.td / "scenes2"
+        voice = self.td / "voice2"
+        for d in (packet, scenes, voice):
+            d.mkdir(parents=True)
+        spans = [
+            {"id": "TST_063", "para": "Machine", "beat": "Machine",
+             "text": "In 1930, more than thirteen hundred "
+                     "banks suspended.",
+             "span_start": 282.147, "span_end": 285.887},
+            {"id": "TST_064", "para": "Machine", "beat": "Machine",
+             "text": "In 1931, nearly twenty-three hundred.",
+             "span_start": 285.887, "span_end": 288.967},
+            {"id": "TST_065", "para": "Machine", "beat": "Machine",
+             "text": "In 1932, nearly fifteen hundred more.",
+             "span_start": 288.967, "span_end": 292.367},
+        ]
+        (scenes / "cues.json").write_text(
+            json.dumps({"spans": spans}, indent=1))
+        atoms = [
+            ("1930,", 282.2269, 283.1469), ("more", 283.1469, 283.2269),
+            ("than", 283.2269, 283.4069), ("1,300", 283.4069, 284.2069),
+            ("banks", 284.2069, 284.7869),
+            ("suspended.", 284.7869, 285.7069),
+            ("In", 285.8869, 285.9869),
+            ("1931,", 285.9869, 287.2469), ("nearly", 287.2469, 287.4069),
+            ("2,300.", 287.4069, 287.9269),
+            ("In", 288.96692, 289.1069),
+            ("1932,", 289.1069, 290.1469), ("nearly", 290.1469, 290.2869),
+            ("1,500", 290.2869, 290.9469), ("more.", 290.9469, 291.3869),
+        ]
+        asr = json.dumps([{"word": w, "start": s, "end": e}
+                          for w, s, e in atoms])
+        (voice / "asr-words.json").write_text(asr)
+        (packet / "narration-alignment.json").write_text(json.dumps({
+            "asr_sha256": hashlib.sha256(asr.encode()).hexdigest()}))
+        _run(TOOLS / "build_corrected_asr.py", "--packet", packet,
+             "--scenes", scenes, "--voice", voice)
+        corrected = json.loads(
+            (scenes / "asr-corrected.json").read_text())
+        self.assertEqual(len(corrected), 19)
+        cue64 = corrected[8:13]
+        self.assertEqual([e["word"] for e in cue64],
+                         ["In", "1931,", "nearly", "twenty-three",
+                          "hundred."])
+        # every token of the cue carries a stamp inside its
+        # own span (the defect piled all five at 289.0169,
+        # inside the NEXT cue)
+        for e in cue64:
+            self.assertGreaterEqual(e["start"], 285.887)
+            self.assertLess(e["start"], 288.967)
+        # the cue's own timed atoms drive the stamps:
+        # 'nearly' matched at its atom's start, 'hundred.'
+        # ends at the digit atom's end
+        self.assertEqual(cue64[2]["start"], 287.2469)
+        self.assertEqual(cue64[4]["end"], 287.9269)
+        # the next cue's opening word starts at its own
+        # span start — not dragged up to the pile
+        self.assertEqual(corrected[13]["word"], "In")
+        self.assertEqual(corrected[13]["start"], 288.967)
+        # the stray atom is logged as a dropped form of
+        # the cue it was misfiled into
+        log = json.loads(
+            (scenes / "asr-corrected-log.json").read_text())
+        self.assertIn({"cue": "TST_064", "form": "in", "at": 288.967},
+                      log["dropped_forms"])
+
     def test_missing_build_spec_refused(self):
         (self.packet / "build" / "build-spec.json").unlink()
         r = subprocess.run(

@@ -224,7 +224,8 @@ with tempfile.TemporaryDirectory() as td:
     v = V()
     vs.check_banned_claims(v, [("narration", text)],
                            pats15, refutations=refs15,
-                           episode_num=15)
+                           episode_num=15,
+                           narration_text=text)
     expect("post-era: the passage passes ONLY on its "
            "exact refutation record",
            not v.items, "; ".join(v.items))
@@ -233,18 +234,182 @@ with tempfile.TemporaryDirectory() as td:
         v, [("narration",
              "Most tellings of this story will tell you "
              "that 500 banks failed.")],
-        pats15, refutations=refs15, episode_num=15)
+        pats15, refutations=refs15, episode_num=15,
+        narration_text="Most tellings of this story will "
+                       "tell you that 500 banks failed.")
     expect("post-era: a record whose refuting sentence "
-           "is absent from the text excuses nothing",
+           "is absent from the narration excuses nothing",
            len(v.items) == 1 and "B1" in v.items[0],
            "; ".join(v.items))
     v = V()
     vs.check_banned_claims(
         v, [("narration", text)], pats15,
-        refutations=[], episode_num=15)
+        refutations=[], episode_num=15,
+        narration_text=text)
     expect("post-era: marker-before alone (no record) "
            "FAILs — the heuristic era is over",
            len(v.items) == 1 and "B1" in v.items[0],
+           "; ".join(v.items))
+
+# ============================================================
+# E15 GATE 4 (2026-12-05) — SPLIT REFUTATIONS. E15's
+# narration quotes B1/B2 to refute them, but the refuting
+# sentence is the NEXT cue (quote in cue 035, refutation
+# in 036; quote in 099, refutation in 100). The excuse
+# was evaluated per scan source, so the cue carrying the
+# quote and the shot carrying the quote as a lone prop
+# string flagged even though the narration scan passed.
+# The record now binds the occurrence in the narration
+# (quote sentence + refutation as its very next
+# sentence), and every fragment of that narration
+# inherits the excuse for that exact occurrence.
+# ============================================================
+with tempfile.TemporaryDirectory() as td:
+    doc = {"patterns": [
+               {"id": "B1",
+                "match": "4000 banks failed in the bank "
+                         "holiday",
+                "negated_by": ["you will hear it said"]},
+               {"id": "B1", "match": "4000 banks failed",
+                "negated_by": ["you will hear it said"]},
+               {"id": "B2", "match": "435 to nothing",
+                "negated_by": ["you will sometimes read"]},
+               {"id": "B2", "match": "96 to nothing",
+                "negated_by": ["you will sometimes read"]}],
+           "refutations": [
+               {"id": "B2",
+                "sentence": "You will sometimes read that "
+                            "the House passed it 435 to "
+                            "nothing, and the Senate 96 to "
+                            "nothing",
+                "refuting_sentence": "Neither count exists"},
+               {"id": "B1",
+                "sentence": "You will hear it said that "
+                            "four thousand banks failed in "
+                            "the bank holiday",
+                "refuting_sentence": "That one sentence "
+                                     "merges two "
+                                     "different counts"}]}
+    p = Path(td) / "banned15.json"
+    p.write_text(json.dumps(doc))
+    pats_e15, refs_e15 = vs.load_banned_claims(p)
+    quote_b2 = ("You will sometimes read that the House "
+                "passed it 435 to nothing, and the Senate "
+                "96 to nothing.")
+    quote_b1 = ("You will hear it said that four "
+                "thousand banks failed in the bank "
+                "holiday.")
+    narration_e15 = (
+        "The House took no roll call at all. " + quote_b2
+        + " Neither count exists. The tellers counted "
+        "nothing that day. " + quote_b1
+        + " That one sentence merges two different "
+        "counts. The record stands.")
+    frag_sources = [
+        ("narration", narration_e15),
+        ("cue E15_035", quote_b2),
+        ("cue E15_036", "Neither count exists."),
+        ("cue E15_099", quote_b1),
+        ("E15_77", quote_b1),
+        ("E15_28 (displayed, joined)",
+         quote_b2 + " Neither count exists. The House "
+         "took no roll call at all."),
+        ("E15_28 (displayed, joined, swapped)",
+         "count neither nothing to 96 senate the and "
+         "nothing to 435 it passed house the that read "
+         "sometimes will you " + quote_b2
+         + " Neither count exists.")]
+    v = V()
+    vs.check_banned_claims(v, frag_sources, pats_e15,
+                           refutations=refs_e15,
+                           episode_num=15,
+                           narration_text=narration_e15)
+    expect("split refutation: the quote cue, the quote "
+           "prop string and the narration all pass on "
+           "the record (the refutation is in the NEXT "
+           "cue)", not v.items, "; ".join(v.items))
+
+    # An occurrence with NO record still fails in every
+    # fragment: a different sentence carrying the B2
+    # phrase is a different occurrence.
+    v = V()
+    vs.check_banned_claims(
+        v, frag_sources + [("cue E15_XXX",
+                            "The teller shouted 435 to "
+                            "nothing from the gallery.")],
+        pats_e15, refutations=refs_e15, episode_num=15,
+        narration_text=narration_e15)
+    expect("split refutation: an unrecorded occurrence "
+           "of the same phrase still FAILs per-source",
+           len(v.items) == 1 and "B2" in v.items[0]
+           and "E15_XXX" in v.items[0],
+           "; ".join(v.items))
+
+    # The B2 record struck from the file: the B2 quote
+    # now fails in the narration AND in its cue, while
+    # the covered B1 quote still passes everywhere.
+    v = V()
+    vs.check_banned_claims(
+        v, frag_sources, pats_e15,
+        refutations=[r for r in refs_e15
+                     if r["id"] != "B2"],
+        episode_num=15, narration_text=narration_e15)
+    expect("split refutation: without its record the "
+           "quote FAILs in the narration and the cue; "
+           "the covered quote still passes",
+           len(v.items) == 4
+           and all("B2" in i for i in v.items)
+           and any("narration" in i for i in v.items)
+           and any("E15_035" in i for i in v.items)
+           and any("joined)" in i for i in v.items)
+           and any("joined, swapped" in i for i in v.items),
+           "; ".join(v.items))
+
+    # The refutation recorded but NOT following the
+    # quote in the narration (separated by another
+    # sentence): the record covers nothing — the quote
+    # fails in the narration and in the cue fragment.
+    narration_gap = (
+        "The House took no roll call at all. " + quote_b2
+        + " The chamber was loud that day. Neither count "
+        "exists. " + quote_b1
+        + " That one sentence merges two different "
+        "counts. The record stands.")
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration", narration_gap),
+            ("cue E15_035", quote_b2),
+            ("cue E15_099", quote_b1)],
+        pats_e15, refutations=refs_e15, episode_num=15,
+        narration_text=narration_gap)
+    expect("split refutation: a refutation that does "
+           "not immediately follow its quote in the "
+           "narration excuses nothing, in any source",
+           len(v.items) == 2
+           and all("B2" in i for i in v.items),
+           "; ".join(v.items))
+
+    # The record quotes a sentence the narration never
+    # carries: a fragment carrying that exact sentence
+    # still fails.
+    v = V()
+    vs.check_banned_claims(
+        v, [("narration", narration_e15),
+            ("cue E15_YYY",
+             "Most tellings will tell you that 435 to "
+             "nothing was the count.")],
+        pats_e15,
+        refutations=refs_e15 + [
+            {"id": "B2",
+             "sentence": "Most tellings will tell you "
+                         "that 435 to nothing was the "
+                         "count",
+             "refuting_sentence": "Neither count exists"}],
+        episode_num=15, narration_text=narration_e15)
+    expect("split refutation: a record for an occurrence "
+           "the narration does not carry excuses nothing",
+           len(v.items) == 1 and "B2" in v.items[0]
+           and "E15_YYY" in v.items[0],
            "; ".join(v.items))
 
 # Misshapen file: fail closed.
