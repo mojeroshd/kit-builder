@@ -907,6 +907,19 @@ def _absolute_binding_paths(structure, where=''):
 
 
 def _parse_date(value):
+    # Round 7 (re-attack NV-1/NV-2): a date VALUE is a
+    # date however it arrives — a datetime.date /
+    # datetime.datetime instance carries the same day
+    # as its ISO string, and reading it as undatable
+    # made every era test downstream judge a phantom
+    # absence (the record_stage marking era read its
+    # date through a name that resolved to this
+    # module's imported `date` class and so detected
+    # no era at all for identity-less records).
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
     if not isinstance(value, str):
         return None
     try:
@@ -8415,6 +8428,16 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 "Cannot record stage '" + stage + "': the previous stage '" +
                 prev + "' is missing or invalid: " + '; '.join(prev_errors))
     entry_date = on or _today().isoformat()
+    # Round 7: a caller handing the date as a date /
+    # datetime instance means that day — normalise it
+    # to its ISO string so the stored entry carries a
+    # clean declared date and every check below (era,
+    # backfill, monotonicity) judges the real day
+    # instead of refusing the value's shape.
+    if isinstance(entry_date, datetime):
+        entry_date = entry_date.date().isoformat()
+    elif isinstance(entry_date, date):
+        entry_date = entry_date.isoformat()
     parsed = _parse_date(entry_date)
     # Round 4, E-F: the production marking. A topic
     # stage IS the start of production; from
@@ -8439,10 +8462,16 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 "Cannot record stage 'topic': "
                 '--catalogue-topic and --series-catalogue '
                 'come as a pair (round 4, E-F)')
+        # Round 7: the pair demand fails closed on an
+        # UNDETERMINABLE era (none=True) — a record
+        # with no episode identity and no parseable
+        # date cannot prove it predates the mandate,
+        # the same polarity as the marking checks
+        # below and round 6's publication/seal sites.
         if catalogue_topic is None and _era_reached(
                 parsed, PRODUCTION_CATALOGUE_FROM,
                 _record_episode_number(record),
-                PRODUCTION_CATALOGUE_FROM_EPISODE, none=False):
+                PRODUCTION_CATALOGUE_FROM_EPISODE, none=True):
             raise ValueError(
                 "Cannot record stage 'topic': a topic "
                 'stage of episode '
@@ -8687,10 +8716,26 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         # era test is the pair gate's own, so pre-era
         # records and identity-less fixtures keep the
         # old behaviour exactly.
+        # Round 7 (re-attack NV-1/NV-2): the era test
+        # read `_parse_date(date)` — the bare name
+        # `date`, this module's imported datetime.date
+        # CLASS, not this entry's declared date — so it
+        # parsed to None on every record, and for a
+        # record whose slug yields no episode number
+        # (e15_bank_holiday, ep15-bank-holiday, '') the
+        # era was never detected: the canonical-path
+        # and slug/topic checks below were skipped and
+        # the marking landed in a scratch catalogue.
+        # The test now judges THIS entry's date (the
+        # `parsed` the pair gate above already
+        # computed), and an era that cannot be
+        # determined at all takes the strictest
+        # treatment (none=True) — the polarity round 6
+        # applied at the publication and seal sites.
         _marking_era = _era_reached(
-            _parse_date(date), PRODUCTION_CATALOGUE_FROM,
+            parsed, PRODUCTION_CATALOGUE_FROM,
             _record_episode_number(record),
-            PRODUCTION_CATALOGUE_FROM_EPISODE, none=False)
+            PRODUCTION_CATALOGUE_FROM_EPISODE, none=True)
         if _marking_era:
             if cat_path.resolve() \
                     != _canonical_catalogue_path().resolve():

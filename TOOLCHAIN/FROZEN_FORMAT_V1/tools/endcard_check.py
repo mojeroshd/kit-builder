@@ -277,6 +277,15 @@ def _mentions(field_norm, name_norm):
         or f" {name_norm} " in f" {field_norm} ")
 
 
+# Round 7 (third re-attack): the stopwords dropped
+# when a name's year is woven to the front — the same
+# family the catalogue checker treats as carrying no
+# identity of their own (catalogue_check
+# ._TITLE_STOPWORDS).
+_WOVEN_STOPWORDS = {"THE", "OF", "AND", "A", "AN",
+                    "IN", "ON", "TO"}
+
+
 def _name_forms(name):
     """The normalised forms a catalogue name is compared
     under (supplement S2): the name itself, and — when
@@ -308,7 +317,21 @@ def _name_forms(name):
     name ("The Panics of 1907"). Both are full-name
     forms matched as mentions, so ordinary prose ("the
     panics of the era") matches nothing: a form is the
-    whole name, never a fragment."""
+    whole name, never a fragment.
+
+    ROUND 7 (third re-attack): the reorder also joins
+    in its WOVEN shape — year to the front, the base's
+    stopwords dropped. "The Crime of 1873" reorders
+    naturally to "1873 CRIME", but the round-4 form
+    kept the base's leading article ("1873 THE
+    CRIME"), a phrase nobody writes, and the
+    alias-free E5 escaped prong (a) under its own
+    woven name (likewise E9's "1971 CLOSING GOLD
+    WINDOW"). The year anchors the woven form to
+    this episode alone, so dropping stopwords cannot
+    widen it onto another name — the reason the
+    fragment ban (bare "CRIME") does not apply to a
+    year-carrying form."""
     forms = [normalise(name)]
     tail = str(name).rstrip()
     head, sep, year = tail.rpartition(",")
@@ -326,6 +349,12 @@ def _name_forms(name):
         reordered = normalise(f"{m.group('year')} {base}")
         if reordered and reordered not in forms:
             forms.append(reordered)
+        woven_base = " ".join(
+            w for w in base.split()
+            if normalise(w) not in _WOVEN_STOPWORDS)
+        woven = normalise(f"{m.group('year')} {woven_base}")
+        if woven_base and woven not in forms:
+            forms.append(woven)
         # Round 6 (re-attack A): the woven-year BASE form.
         # "The Debt Payoff of 1835" also names itself
         # "DEBT PAYOFF" — an episode with no recorded
@@ -383,10 +412,13 @@ def assess_card(card, catalogue):
     """Judge one card against the catalogue. `card` is
     {kicker, title, subline, is_next} — find_cards builds
     it; a bare {title} dict is judged as a NEXT card (the
-    assessor's subject is the closing promise). Returns
-    {state: PASS/FAIL/INCOMPLETE, violations,
-    matched_published, matched_field, matched_queue,
-    expected_title, reason}."""
+    assessor's subject is the closing promise). A card
+    carrying is_closing (find_cards marks the last
+    card-bearing shot's cards) is judged as a promise
+    surface even when it is not a NEXT card (round 7,
+    prong (b4)). Returns {state: PASS/FAIL/INCOMPLETE,
+    violations, matched_published, matched_field,
+    matched_queue, expected_title, reason}."""
     violations = []
     matched = None
     matched_field = None
@@ -516,14 +548,14 @@ def assess_card(card, catalogue):
     # catalogue entirely. Judged only when an
     # effective head exists to BE; an empty effective
     # queue is the INCOMPLETE paths' case below.
+    head_forms = set()
+    published_forms = set()
     if effective_queue:
         head0 = effective_queue[0]
-        head_forms = set()
         for n in (head0.get("topic"),
                   head0.get("card_title")):
             if n:
                 head_forms.update(_name_forms(n))
-        published_forms = set()
         for _entry, names in _published_names(catalogue):
             for n in names:
                 if n:
@@ -550,6 +582,36 @@ def assess_card(card, catalogue):
                     violations.append("NOT_NEXT_IN_QUEUE")
                 if matched_field is None:
                     matched_field = name
+    # (b4) THE CLOSING SURFACE (round 7): (b3) triggers
+    # on the marker machinery's extraction, so a BARE
+    # invented title on a non-NEXT card extracted
+    # nothing and passed ('THE GLASS STEAGALL ACT' as
+    # a PhotoCard's whole title) — while the same
+    # words behind a marker failed. A card in the
+    # CLOSING position — the episode's last card
+    # surface, find_cards marks it is_closing — is a
+    # promise surface whatever its template: the last
+    # title the viewer reads is the episode's closing
+    # word, and a title standing there must BE the
+    # effective queue head, marker or no marker.
+    # Mid-episode cards keep their treatment — a bare
+    # unknown title there is content for the factual
+    # pass, not a queue promise. Published names are
+    # skipped here: prong (a) owns them and has
+    # already run on this field.
+    if not is_next and card.get("is_closing") \
+            and effective_queue:
+        closing_title = card.get("title")
+        if closing_title and normalise(closing_title):
+            pn = normalise(closing_title)
+            if not any(_mentions(pn, form)
+                       or _mentions(form, pn)
+                       for form in published_forms) \
+                    and pn not in head_forms \
+                    and "NOT_NEXT_IN_QUEUE" not in violations:
+                violations.append("NOT_NEXT_IN_QUEUE")
+                if matched_field is None:
+                    matched_field = "title"
     if not is_next:
         return {"state": "FAIL" if violations else "PASS",
                 "violations": violations,
@@ -935,9 +997,19 @@ def find_cards(shotlist):
     opening the title — in which case the promise is
     the remainder after the marker (fifth re-attack,
     W2: 'COMING NEXT' as a kicker marks the card as a
-    next-card regardless of template)."""
+    next-card regardless of template).
+
+    Round 7: every card also carries `is_closing` —
+    True for the cards of the LAST card-bearing shot
+    in the shotlist. The closing position is a promise
+    surface whatever template stands there (assess
+    prong (b4)); position is judged on the strong
+    scans' cards in shot order, the same order the
+    viewer meets them."""
     cards, untitled = [], 0
-    for shot in shotlist.get("shots", []):
+    card_shots = []
+    for shot_idx, shot in enumerate(
+            shotlist.get("shots", [])):
         props = shot.get("props") or {}
         card = props.get("card")
         found = False
@@ -971,12 +1043,18 @@ def find_cards(shotlist):
                     "title": title,
                     "subline": texts.get("subline"),
                     "is_next": is_next})
+                card_shots.append(shot_idx)
         loose = _loose_next_card(shot)
         if loose is not None:
             found = True
             cards.append(loose)
+            card_shots.append(shot_idx)
         if not found and shot.get("template") == "EndCard":
             untitled += 1
+    if card_shots:
+        last = card_shots[-1]
+        for card, idx in zip(cards, card_shots):
+            card["is_closing"] = idx == last
     return cards, untitled
 
 
