@@ -504,6 +504,21 @@ are named in the batch failure records archived in build/.
   class — run advisory for this episode. Each was judged
   against the rendered stills; none shows a plate over a
   face the shot is about.
+- A47 · THE POOL CREDITS REGRESSED AND ARE RESTORED
+  (2026-12-06, found by the lean-contract preflight run):
+  the 0f270f4 round regenerated pool.json from the
+  original sourcing data and silently wiped the A33/A35
+  short-form credits — 51 credits went back to the full
+  archival citations, byte-identical to the 097f717
+  originals (proven by diff), and the layout layer
+  refused E15_02's credit line at 2,960 px again, the
+  exact failure A33 fixed. The 51 credits are restored
+  to their 1915b34 short forms, line-level, nothing else
+  in the pool touched; the full citations stand in the
+  identity/licence records as A33 left them. The three
+  assets new in 0f270f4 (doc-newspaper-mar3,
+  photo-fdr-first-chat, photo-fdr-profile) keep their
+  credits — they were authored in the short form.
 
 ## Per-section plan (89 content shots + EndCard)
 
