@@ -1,0 +1,6125 @@
+{
+ "episode": "e15-bank-holiday",
+ "fps": 30,
+ "master_sha256": "0df223a0d1dafa31c4797552b4d655fe14dd6481d84de26accafe49a02a9aea7",
+ "shots": [
+  {
+   "shot_id": "E15_01",
+   "start": 0.0,
+   "end": 7.4,
+   "duration_s": 7.4,
+   "narration": {
+    "cue_id": "E15_001"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "PROCLAMATION 2039 \u00b7 MARCH 6, 1933",
+     "reveal": [
+      4.05,
+      4.85
+     ],
+     "out": 7.4
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.5485,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-proc-2039",
+   "asset": {
+    "file": "doc-proc-2039.jpg"
+   },
+   "credit": "Proclamation 2039, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_02",
+   "start": 7.4,
+   "end": 20.5,
+   "duration_s": 13.1,
+   "narration": {
+    "cue_ids": [
+     "E15_002",
+     "E15_003",
+     "E15_004"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It declared a bank holiday for the entire United States: four days, Monday through Thursday, with every bank in the country shut. No deposits paid out. No gold shipped abroad, and none set aside for anyone.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "declared",
+       "at": 0.1
+      },
+      {
+       "text": "a",
+       "at": 0.36
+      },
+      {
+       "text": "bank",
+       "at": 0.54
+      },
+      {
+       "text": "holiday",
+       "at": 0.76
+      },
+      {
+       "text": "for",
+       "at": 1.04
+      },
+      {
+       "text": "the",
+       "at": 1.26
+      },
+      {
+       "text": "entire",
+       "at": 1.38
+      },
+      {
+       "text": "United",
+       "at": 1.8
+      },
+      {
+       "text": "States:",
+       "at": 2.2
+      },
+      {
+       "text": "four",
+       "at": 3.22
+      },
+      {
+       "text": "days,",
+       "at": 3.38
+      },
+      {
+       "text": "Monday",
+       "at": 4.24
+      },
+      {
+       "text": "through",
+       "at": 4.5
+      },
+      {
+       "text": "Thursday,",
+       "at": 4.68
+      },
+      {
+       "text": "with",
+       "at": 5.4
+      },
+      {
+       "text": "every",
+       "at": 5.82
+      },
+      {
+       "text": "bank",
+       "at": 6.2
+      },
+      {
+       "text": "in",
+       "at": 6.46
+      },
+      {
+       "text": "the",
+       "at": 6.58
+      },
+      {
+       "text": "country",
+       "at": 6.64
+      },
+      {
+       "text": "shut.",
+       "at": 6.94
+      },
+      {
+       "text": "No",
+       "at": 7.78
+      },
+      {
+       "text": "deposits",
+       "at": 7.9
+      },
+      {
+       "text": "paid",
+       "at": 8.36
+      },
+      {
+       "text": "out.",
+       "at": 8.58
+      },
+      {
+       "text": "No",
+       "at": 9.38
+      },
+      {
+       "text": "gold",
+       "at": 9.52
+      },
+      {
+       "text": "shipped",
+       "at": 9.86
+      },
+      {
+       "text": "abroad,",
+       "at": 10.1
+      },
+      {
+       "text": "and",
+       "at": 10.98
+      },
+      {
+       "text": "none",
+       "at": 11.1
+      },
+      {
+       "text": "set",
+       "at": 11.32
+      },
+      {
+       "text": "aside",
+       "at": 11.5
+      },
+      {
+       "text": "for",
+       "at": 11.76
+      },
+      {
+       "text": "anyone.",
+       "at": 11.96
+      }
+     ],
+     "zone": "center",
+     "out": 13.1
+    },
+    "focal": {
+     "x": 0.86,
+     "y": 0.5575
+    }
+   },
+   "asset_id": "photo-bank-closed",
+   "asset": {
+    "file": "photo-bank-closed.jpg"
+   },
+   "credit": "Photograph 306-NT-443H-1; Photographic File of the Paris Bureau of the New York Times, ca. 1900 - ca. 1950; Records of the U.S. Information Agency, Record Group 306; National Archives at College Park, College Park, MD (via DocsTeach, National Archives)"
+  },
+  {
+   "shot_id": "E15_03",
+   "start": 20.5,
+   "end": 26.3,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E15_005"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Its authority was one paragraph of a 1917 wartime law, written for trading with the enemy.",
+     "words": [
+      {
+       "text": "Its",
+       "at": 0.0
+      },
+      {
+       "text": "authority",
+       "at": 0.1
+      },
+      {
+       "text": "was",
+       "at": 0.52
+      },
+      {
+       "text": "one",
+       "at": 0.72
+      },
+      {
+       "text": "paragraph",
+       "at": 0.92
+      },
+      {
+       "text": "of",
+       "at": 1.34
+      },
+      {
+       "text": "a",
+       "at": 1.54
+      },
+      {
+       "text": "1917",
+       "at": 1.64
+      },
+      {
+       "text": "wartime",
+       "at": 2.3
+      },
+      {
+       "text": "law,",
+       "at": 2.78
+      },
+      {
+       "text": "written",
+       "at": 3.1
+      },
+      {
+       "text": "for",
+       "at": 3.58
+      },
+      {
+       "text": "trading",
+       "at": 3.82
+      },
+      {
+       "text": "with",
+       "at": 4.12
+      },
+      {
+       "text": "the",
+       "at": 4.3
+      },
+      {
+       "text": "enemy.",
+       "at": 4.42
+      }
+     ],
+     "zone": "center",
+     "out": 5.8
+    },
+    "focal": {
+     "x": 0.8899,
+     "y": 0.6033
+    }
+   },
+   "asset_id": "photo-liberty-parade",
+   "asset": {
+    "file": "photo-liberty-parade.jpg"
+   },
+   "credit": "Bain News Service, Library of Congress Prints and Photographs Division (via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_04",
+   "start": 26.3,
+   "end": 28.94,
+   "duration_s": 2.64,
+   "narration": {
+    "cue_id": "E15_006"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Roosevelt had been president for thirty-six hours.",
+     "words": [
+      {
+       "text": "Roosevelt",
+       "at": 0.0
+      },
+      {
+       "text": "had",
+       "at": 0.02
+      },
+      {
+       "text": "been",
+       "at": 0.22
+      },
+      {
+       "text": "president",
+       "at": 0.34
+      },
+      {
+       "text": "for",
+       "at": 0.72
+      },
+      {
+       "text": "thirty-six",
+       "at": 0.96
+      },
+      {
+       "text": "hours.",
+       "at": 1.38
+      }
+     ],
+     "zone": "center",
+     "out": 2.64
+    },
+    "focal": {
+     "x": 0.4757,
+     "y": 0.3507
+    }
+   },
+   "asset_id": "photo-fdr-portrait",
+   "asset": {
+    "file": "photo-fdr-portrait.jpg"
+   },
+   "credit": "Franklin D. Roosevelt, 1933 (Elias Goldensky) \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E15_05",
+   "start": 28.94,
+   "end": 38.5,
+   "duration_s": 9.56,
+   "narration": {
+    "cue_ids": [
+     "E15_007",
+     "E15_008",
+     "E15_009"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "18,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.9,
+       "value": 0
+      },
+      {
+       "at": 4.22,
+       "value": 18000
+      }
+     ],
+     "out": 9.56,
+     "claim": "C28"
+    },
+    "label": {
+     "text": "MORE THAN \u00b7 THE BANKS TO EXAMINE",
+     "reveal": [
+      2.9,
+      3.5999999999999996
+     ],
+     "out": 9.56
+    },
+    "focal": {
+     "x": 0.563,
+     "y": 0.8042
+    }
+   },
+   "asset_id": "photo-examiner",
+   "asset": {
+    "file": "photo-examiner.jpg"
+   },
+   "credit": "Harris & Ewing, Library of Congress (LCCN 2016873826)"
+  },
+  {
+   "shot_id": "E15_06",
+   "start": 38.5,
+   "end": 43.42,
+   "duration_s": 4.92,
+   "narration": {
+    "cue_id": "E15_010"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Here is the strange part: by the time Roosevelt signed, there was almost nothing left to close.",
+     "words": [
+      {
+       "text": "Here",
+       "at": 0.05
+      },
+      {
+       "text": "is",
+       "at": 0.05
+      },
+      {
+       "text": "the",
+       "at": 0.05
+      },
+      {
+       "text": "strange",
+       "at": 0.12
+      },
+      {
+       "text": "part:",
+       "at": 0.4
+      },
+      {
+       "text": "by",
+       "at": 1.42
+      },
+      {
+       "text": "the",
+       "at": 1.54
+      },
+      {
+       "text": "time",
+       "at": 1.68
+      },
+      {
+       "text": "Roosevelt",
+       "at": 1.82
+      },
+      {
+       "text": "signed,",
+       "at": 2.18
+      },
+      {
+       "text": "there",
+       "at": 2.96
+      },
+      {
+       "text": "was",
+       "at": 3.0
+      },
+      {
+       "text": "almost",
+       "at": 3.1
+      },
+      {
+       "text": "nothing",
+       "at": 3.3
+      },
+      {
+       "text": "left",
+       "at": 3.6
+      },
+      {
+       "text": "to",
+       "at": 3.82
+      },
+      {
+       "text": "close.",
+       "at": 3.98
+      }
+     ],
+     "zone": "center",
+     "out": 4.92
+    },
+    "focal": {
+     "x": 0.093,
+     "y": 0.5828
+    }
+   },
+   "asset_id": "photo-bank-run",
+   "asset": {
+    "file": "photo-bank-run.jpg"
+   },
+   "credit": "U.S. National Archives and Records Administration, Franklin D. Roosevelt Library Public Domain Photographs (NAID 195559), via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E15_07",
+   "start": 43.42,
+   "end": 46.02,
+   "duration_s": 2.6,
+   "narration": {
+    "cue_id": "E15_011"
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.736,
+     "y": 0.3162
+    }
+   },
+   "asset_id": "map-usa-1933",
+   "asset": {
+    "file": "map-usa-1933.jpg"
+   },
+   "credit": "Map of principal transportation lines of the United States, 1921 \u00b7 Library of Congress, Geography and Map Division"
+  },
+  {
+   "shot_id": "E15_08",
+   "start": 46.02,
+   "end": 54.7,
+   "duration_s": 8.68,
+   "narration": {
+    "cue_id": "E15_012"
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1933-02",
+      "to": "1933-04"
+     },
+     "events": [
+      {
+       "label": "THE STATE HOLIDAYS",
+       "from": "1933-03",
+       "to": "1933-04"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1933-03",
+       "label": "25 STATES \u00b7 MAR 3",
+       "claim": "C06",
+       "value": 25,
+       "valueText": "25"
+      },
+      {
+       "at": "1933-03",
+       "label": "37 STATES \u00b7 MAR 4",
+       "claim": "C06",
+       "value": 37,
+       "valueText": "37"
+      },
+      {
+       "at": "1933-03",
+       "label": "48 STATES \u00b7 BY THE OATH",
+       "claim": "C06",
+       "value": 48,
+       "valueText": "48"
+      }
+     ],
+     "reveal": [
+      0.4,
+      6.944
+     ],
+     "out": 8.68
+    },
+    "source": "FEDERAL RESERVE HISTORY \u00b7 FDIC",
+    "title": {
+     "text": "THE STATES CLOSE THE BANKS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 8.68
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar4",
+   "asset": {
+    "file": "doc-newspaper-mar4.jpg"
+   }
+  },
+  {
+   "shot_id": "E15_09",
+   "start": 54.7,
+   "end": 59.6,
+   "duration_s": 4.9,
+   "narration": {
+    "cue_ids": [
+     "E15_013",
+     "E15_014"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So the question was never who would close the banks. It was who would open them, and how.",
+     "groups": [
+      {
+       "text": "So the question was never who would close the banks.",
+       "at": 0.0
+      },
+      {
+       "text": "It was who would open them, and how.",
+       "at": 2.16
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol",
+   "asset": {
+    "file": "photo-capitol.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection, LC-DIG-det-4a55086"
+  },
+  {
+   "shot_id": "E15_10",
+   "start": 59.6,
+   "end": 63.06,
+   "duration_s": 3.46,
+   "narration": {
+    "cue_id": "E15_015"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Open them all at once, and the run starts again by noon.",
+     "groups": [
+      {
+       "text": "Open them all at once, and the run starts again by noon.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.46
+    },
+    "focal": {
+     "x": 0.2298,
+     "y": 0.7124
+    }
+   },
+   "asset_id": "photo-bank-run-2",
+   "asset": {
+    "file": "photo-bank-run-2.jpg"
+   },
+   "credit": "National Archives (via its Unwritten Record blog), via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E15_11",
+   "start": 63.06,
+   "end": 67.52,
+   "duration_s": 4.46,
+   "narration": {
+    "cue_id": "E15_016"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Open the wrong ones, and the country learns that a reopened bank can still fail.",
+     "groups": [
+      {
+       "text": "Open the wrong ones, and the country learns that a reopened bank can still fail.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-failed-bank",
+   "asset": {
+    "file": "photo-failed-bank.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-USF33-003009-M3; LC-DIG-fsa-8a10795)"
+  },
+  {
+   "shot_id": "E15_12",
+   "start": 67.52,
+   "end": 77.649,
+   "duration_s": 10.129,
+   "narration": {
+    "cue_id": "E15_017"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Somebody had to read more than eighteen thousand banks' books and say, one by one: this one opens, this one waits, this one never opens again.",
+     "words": [
+      {
+       "text": "Somebody",
+       "at": 0.0
+      },
+      {
+       "text": "had",
+       "at": 1.12
+      },
+      {
+       "text": "to",
+       "at": 1.3
+      },
+      {
+       "text": "read",
+       "at": 1.52
+      },
+      {
+       "text": "more",
+       "at": 1.72
+      },
+      {
+       "text": "than",
+       "at": 1.96
+      },
+      {
+       "text": "eighteen",
+       "at": 2.2
+      },
+      {
+       "text": "thousand",
+       "at": 2.2
+      },
+      {
+       "text": "banks'",
+       "at": 3.02
+      },
+      {
+       "text": "books",
+       "at": 3.34
+      },
+      {
+       "text": "and",
+       "at": 3.68
+      },
+      {
+       "text": "say,",
+       "at": 3.9
+      },
+      {
+       "text": "one",
+       "at": 4.24
+      },
+      {
+       "text": "by",
+       "at": 4.72
+      },
+      {
+       "text": "one:",
+       "at": 4.88
+      },
+      {
+       "text": "this",
+       "at": 5.68
+      },
+      {
+       "text": "one",
+       "at": 5.88
+      },
+      {
+       "text": "opens,",
+       "at": 6.06
+      },
+      {
+       "text": "this",
+       "at": 6.5
+      },
+      {
+       "text": "one",
+       "at": 7.08
+      },
+      {
+       "text": "waits,",
+       "at": 7.3
+      },
+      {
+       "text": "this",
+       "at": 7.56
+      },
+      {
+       "text": "one",
+       "at": 8.269
+      },
+      {
+       "text": "never",
+       "at": 8.429
+      },
+      {
+       "text": "opens",
+       "at": 8.629
+      },
+      {
+       "text": "again.",
+       "at": 8.889
+      }
+     ],
+     "zone": "center",
+     "out": 10.129
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ledgers",
+   "asset": {
+    "file": "photo-ledgers.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-DIG-fsa-8c11112)"
+  },
+  {
+   "shot_id": "E15_13",
+   "start": 77.649,
+   "end": 79.749,
+   "duration_s": 2.1,
+   "narration": {
+    "cue_id": "E15_018"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the country had to believe it.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "country",
+       "at": 0.22
+      },
+      {
+       "text": "had",
+       "at": 0.5
+      },
+      {
+       "text": "to",
+       "at": 0.7
+      },
+      {
+       "text": "believe",
+       "at": 0.82
+      },
+      {
+       "text": "it.",
+       "at": 1.04
+      }
+     ],
+     "zone": "center",
+     "out": 2.1
+    },
+    "focal": {
+     "x": 0.3266,
+     "y": 0.4628
+    }
+   },
+   "asset_id": "photo-crowd-street",
+   "asset": {
+    "file": "photo-crowd-street.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-DIG-fsa-8b38455)"
+  },
+  {
+   "shot_id": "E15_14",
+   "start": 79.749,
+   "end": 82.409,
+   "duration_s": 2.66,
+   "narration": {
+    "cue_id": "E15_019"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-twea-title",
+   "asset": {
+    "file": "doc-twea-title.jpg"
+   },
+   "credit": "Trading with the Enemy Act, 40 Stat. 411 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_15",
+   "start": 82.409,
+   "end": 88.809,
+   "duration_s": 6.4,
+   "narration": {
+    "cue_id": "E15_020"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SECTION 5(B) \u00b7 THE PRESIDENT'S POWER",
+     "reveal": [
+      3.05,
+      3.85
+     ],
+     "out": 6.4
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6677,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-twea-5b",
+   "asset": {
+    "file": "doc-twea-5b.jpg"
+   },
+   "credit": "Trading with the Enemy Act \u00a75(b), 40 Stat. 415 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_16",
+   "start": 88.809,
+   "end": 93.249,
+   "duration_s": 4.44,
+   "narration": {
+    "cue_id": "E15_021"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In 1933 it was turned inward, on America's own banks.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "1933",
+       "at": 0.35
+      },
+      {
+       "text": "it",
+       "at": 0.7
+      },
+      {
+       "text": "was",
+       "at": 1.4
+      },
+      {
+       "text": "turned",
+       "at": 1.5
+      },
+      {
+       "text": "inward,",
+       "at": 1.72
+      },
+      {
+       "text": "on",
+       "at": 2.06
+      },
+      {
+       "text": "America's",
+       "at": 2.68
+      },
+      {
+       "text": "own",
+       "at": 3.06
+      },
+      {
+       "text": "banks.",
+       "at": 3.24
+      }
+     ],
+     "zone": "center",
+     "out": 4.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-interior",
+   "asset": {
+    "file": "photo-bank-interior.jpg"
+   },
+   "credit": "Detroit Publishing Co., Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection (LC-DIG-det-4a21150)"
+  },
+  {
+   "shot_id": "E15_17",
+   "start": 93.249,
+   "end": 96.529,
+   "duration_s": 3.28,
+   "narration": {
+    "cue_id": "E15_022"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE WITHDRAWALS \u00b7 THE STATES ACT FIRST",
+     "reveal": [
+      0.05,
+      0.33
+     ],
+     "out": 3.28
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6905,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frb-bulletin-2",
+   "asset": {
+    "file": "doc-frb-bulletin-2.jpg"
+   },
+   "credit": "Federal Reserve Bulletin, April 1933, p. 210 \u00b7 Federal Reserve Board (FRASER)"
+  },
+  {
+   "shot_id": "E15_18",
+   "start": 96.529,
+   "end": 100.929,
+   "duration_s": 4.4,
+   "narration": {
+    "cue_id": "E15_023"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "MONDAY, MARCH 6, 1933 \u00b7 THE HOLIDAY",
+     "reveal": [
+      0.65,
+      1.45
+     ],
+     "out": 4.4
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.7414,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar6",
+   "asset": {
+    "file": "doc-newspaper-mar6.jpg"
+   },
+   "credit": "Evening Star front page, March 6, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_19",
+   "start": 100.929,
+   "end": 110.629,
+   "duration_s": 9.7,
+   "narration": {
+    "cue_id": "E15_024"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "PROCLAMATION 2040 \u00b7 MARCH 9, 1933",
+     "reveal": [
+      6.35,
+      7.15
+     ],
+     "out": 9.7
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6696,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-proc-2040",
+   "asset": {
+    "file": "doc-proc-2040.jpg"
+   },
+   "credit": "Proclamation 2040, 48 Stat. 1691 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_20",
+   "start": 110.629,
+   "end": 116.389,
+   "duration_s": 5.76,
+   "narration": {
+    "cue_ids": [
+     "E15_025",
+     "E15_026"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Notice the inversion: a bank no longer needed an order to close. It needed permission to open.",
+     "words": [
+      {
+       "text": "Notice",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.22
+      },
+      {
+       "text": "inversion:",
+       "at": 0.34
+      },
+      {
+       "text": "a",
+       "at": 1.4
+      },
+      {
+       "text": "bank",
+       "at": 1.46
+      },
+      {
+       "text": "no",
+       "at": 1.62
+      },
+      {
+       "text": "longer",
+       "at": 1.82
+      },
+      {
+       "text": "needed",
+       "at": 2.08
+      },
+      {
+       "text": "an",
+       "at": 2.4
+      },
+      {
+       "text": "order",
+       "at": 2.58
+      },
+      {
+       "text": "to",
+       "at": 2.78
+      },
+      {
+       "text": "close.",
+       "at": 2.94
+      },
+      {
+       "text": "It",
+       "at": 4.05
+      },
+      {
+       "text": "needed",
+       "at": 4.08
+      },
+      {
+       "text": "permission",
+       "at": 4.24
+      },
+      {
+       "text": "to",
+       "at": 4.58
+      },
+      {
+       "text": "open.",
+       "at": 4.74
+      }
+     ],
+     "zone": "center",
+     "out": 5.76
+    },
+    "focal": {
+     "x": 0.7526,
+     "y": 0.473
+    }
+   },
+   "asset_id": "photo-closed-bank",
+   "asset": {
+    "file": "photo-closed-bank.jpg"
+   },
+   "credit": "Arthur Rothstein, U.S. Farm Security Administration/Office of War Information, Library of Congress, Prints & Photographs Division (LC-USF34-028362-D)"
+  },
+  {
+   "shot_id": "E15_21",
+   "start": 116.389,
+   "end": 118.909,
+   "duration_s": 2.52,
+   "narration": {
+    "cue_id": "E15_027"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the man who signed it had not written it.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.1
+      },
+      {
+       "text": "man",
+       "at": 0.18
+      },
+      {
+       "text": "who",
+       "at": 0.32
+      },
+      {
+       "text": "signed",
+       "at": 0.44
+      },
+      {
+       "text": "it",
+       "at": 0.68
+      },
+      {
+       "text": "had",
+       "at": 1.16
+      },
+      {
+       "text": "not",
+       "at": 1.36
+      },
+      {
+       "text": "written",
+       "at": 1.56
+      },
+      {
+       "text": "it.",
+       "at": 1.7
+      }
+     ],
+     "zone": "center",
+     "out": 2.52
+    },
+    "focal": {
+     "x": 0.4538,
+     "y": 0.1782
+    }
+   },
+   "asset_id": "photo-hoover",
+   "asset": {
+    "file": "photo-hoover.jpg"
+   },
+   "credit": "Herbert Hoover, Harris & Ewing portrait \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E15_22",
+   "start": 118.909,
+   "end": 128.149,
+   "duration_s": 9.24,
+   "narration": {
+    "cue_id": "E15_028"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The proclamation, and the bill that followed it, had both been drafted under President Hoover, by his Treasury and the Federal Reserve Board.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "proclamation,",
+       "at": 0.12
+      },
+      {
+       "text": "and",
+       "at": 0.68
+      },
+      {
+       "text": "the",
+       "at": 1.58
+      },
+      {
+       "text": "bill",
+       "at": 1.82
+      },
+      {
+       "text": "that",
+       "at": 1.98
+      },
+      {
+       "text": "followed",
+       "at": 2.14
+      },
+      {
+       "text": "it,",
+       "at": 2.46
+      },
+      {
+       "text": "had",
+       "at": 2.66
+      },
+      {
+       "text": "both",
+       "at": 3.26
+      },
+      {
+       "text": "been",
+       "at": 3.56
+      },
+      {
+       "text": "drafted",
+       "at": 3.84
+      },
+      {
+       "text": "under",
+       "at": 4.4
+      },
+      {
+       "text": "President",
+       "at": 4.76
+      },
+      {
+       "text": "Hoover,",
+       "at": 5.14
+      },
+      {
+       "text": "by",
+       "at": 5.46
+      },
+      {
+       "text": "his",
+       "at": 5.98
+      },
+      {
+       "text": "Treasury",
+       "at": 6.22
+      },
+      {
+       "text": "and",
+       "at": 6.58
+      },
+      {
+       "text": "the",
+       "at": 7.12
+      },
+      {
+       "text": "Federal",
+       "at": 7.28
+      },
+      {
+       "text": "Reserve",
+       "at": 7.52
+      },
+      {
+       "text": "Board.",
+       "at": 7.86
+      }
+     ],
+     "zone": "center",
+     "out": 9.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-3",
+   "asset": {
+    "file": "photo-treasury-3.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, LC-USZ62-46459"
+  },
+  {
+   "shot_id": "E15_23",
+   "start": 128.149,
+   "end": 134.649,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": [
+     "E15_029",
+     "E15_030"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Roosevelt's contribution was not the drafting. It was the decision to sign, and to sign alone.",
+     "words": [
+      {
+       "text": "Roosevelt's",
+       "at": 0.0
+      },
+      {
+       "text": "contribution",
+       "at": 0.38
+      },
+      {
+       "text": "was",
+       "at": 0.86
+      },
+      {
+       "text": "not",
+       "at": 1.2
+      },
+      {
+       "text": "the",
+       "at": 1.5
+      },
+      {
+       "text": "drafting.",
+       "at": 1.74
+      },
+      {
+       "text": "It",
+       "at": 2.36
+      },
+      {
+       "text": "was",
+       "at": 2.94
+      },
+      {
+       "text": "the",
+       "at": 3.08
+      },
+      {
+       "text": "decision",
+       "at": 3.18
+      },
+      {
+       "text": "to",
+       "at": 3.56
+      },
+      {
+       "text": "sign,",
+       "at": 3.76
+      },
+      {
+       "text": "and",
+       "at": 4.22
+      },
+      {
+       "text": "to",
+       "at": 4.62
+      },
+      {
+       "text": "sign",
+       "at": 4.86
+      },
+      {
+       "text": "alone.",
+       "at": 5.26
+      }
+     ],
+     "zone": "center",
+     "out": 6.5
+    },
+    "focal": {
+     "x": 0.8987,
+     "y": 0.2192
+    }
+   },
+   "asset_id": "photo-fdr-desk",
+   "asset": {
+    "file": "photo-fdr-desk.jpg"
+   },
+   "credit": "Franklin D. Roosevelt at his Oval Office desk, 1933 \u00b7 Library of Congress"
+  },
+  {
+   "shot_id": "E15_24",
+   "start": 134.649,
+   "end": 139.889,
+   "duration_s": 5.24,
+   "narration": {
+    "cue_id": "E15_031"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE SPECIAL SESSION CALLED \u00b7 MARCH 5, 1933",
+     "reveal": [
+      1.09,
+      1.89
+     ],
+     "out": 5.24
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.5099,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-proc-2038",
+   "asset": {
+    "file": "doc-proc-2038.jpg"
+   },
+   "credit": "Proclamation 2038, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_25",
+   "start": 139.889,
+   "end": 143.049,
+   "duration_s": 3.16,
+   "narration": {
+    "cue_id": "E15_032"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The House took up the Emergency Banking Act at noon.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "House",
+       "at": 0.56
+      },
+      {
+       "text": "took",
+       "at": 0.68
+      },
+      {
+       "text": "up",
+       "at": 0.88
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "Emergency",
+       "at": 1.16
+      },
+      {
+       "text": "Banking",
+       "at": 1.66
+      },
+      {
+       "text": "Act",
+       "at": 2.08
+      },
+      {
+       "text": "at",
+       "at": 2.26
+      },
+      {
+       "text": "noon.",
+       "at": 2.44
+      }
+     ],
+     "zone": "center",
+     "out": 3.16
+    },
+    "focal": {
+     "x": 0.5429,
+     "y": 0.8174
+    }
+   },
+   "asset_id": "photo-house-chamber",
+   "asset": {
+    "file": "photo-house-chamber.jpg"
+   },
+   "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-USZ62-124248)"
+  },
+  {
+   "shot_id": "E15_26",
+   "start": 143.049,
+   "end": 148.189,
+   "duration_s": 5.14,
+   "narration": {
+    "cue_id": "E15_033"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "H.R. 1491 \u00b7 THE BILL, AS READ ALOUD",
+     "reveal": [
+      0.99,
+      1.79
+     ],
+     "out": 5.14
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7255,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-record-bill",
+   "asset": {
+    "file": "doc-record-bill.jpg"
+   },
+   "credit": "Congressional Record, House, March 9, 1933, p. 77 \u00b7 U.S. Government Publishing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_27",
+   "start": 148.189,
+   "end": 155.918,
+   "duration_s": 7.729,
+   "narration": {
+    "cue_id": "E15_034"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "38 MINUTES",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 7.729,
+     "claim": "C15",
+     "value": 38,
+     "valueText": "38"
+    },
+    "label": {
+     "text": "OF DEBATE \u00b7 THE HOUSE VOTE",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 7.729
+    },
+    "focal": {
+     "x": 0.1929,
+     "y": 0.6344
+    }
+   },
+   "asset_id": "photo-house-chamber-2",
+   "asset": {
+    "file": "photo-house-chamber-2.jpg"
+   },
+   "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-USZ62-124247)"
+  },
+  {
+   "shot_id": "E15_28",
+   "start": 155.918,
+   "end": 166.198,
+   "duration_s": 10.28,
+   "narration": {
+    "cue_ids": [
+     "E15_035",
+     "E15_036",
+     "E15_037"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "You will sometimes read that the House passed it 435 to nothing, and the Senate 96 to nothing. Neither count exists. The House took no roll call at all.",
+     "words": [
+      {
+       "text": "You",
+       "at": 0.05
+      },
+      {
+       "text": "will",
+       "at": 0.08
+      },
+      {
+       "text": "sometimes",
+       "at": 0.2
+      },
+      {
+       "text": "read",
+       "at": 0.58
+      },
+      {
+       "text": "that",
+       "at": 0.94
+      },
+      {
+       "text": "the",
+       "at": 1.12
+      },
+      {
+       "text": "House",
+       "at": 1.26
+      },
+      {
+       "text": "passed",
+       "at": 1.44
+      },
+      {
+       "text": "it",
+       "at": 1.82
+      },
+      {
+       "text": "435",
+       "at": 1.94
+      },
+      {
+       "text": "to",
+       "at": 2.9
+      },
+      {
+       "text": "nothing,",
+       "at": 3.14
+      },
+      {
+       "text": "and",
+       "at": 3.48
+      },
+      {
+       "text": "the",
+       "at": 4.0
+      },
+      {
+       "text": "Senate",
+       "at": 4.24
+      },
+      {
+       "text": "96",
+       "at": 4.38
+      },
+      {
+       "text": "to",
+       "at": 4.96
+      },
+      {
+       "text": "nothing.",
+       "at": 5.18
+      },
+      {
+       "text": "Neither",
+       "at": 6.36
+      },
+      {
+       "text": "count",
+       "at": 6.58
+      },
+      {
+       "text": "exists.",
+       "at": 6.86
+      },
+      {
+       "text": "The",
+       "at": 8.14
+      },
+      {
+       "text": "House",
+       "at": 8.24
+      },
+      {
+       "text": "took",
+       "at": 8.4
+      },
+      {
+       "text": "no",
+       "at": 8.6
+      },
+      {
+       "text": "roll",
+       "at": 8.8
+      },
+      {
+       "text": "call",
+       "at": 9.16
+      },
+      {
+       "text": "at",
+       "at": 9.3
+      },
+      {
+       "text": "all.",
+       "at": 9.44
+      }
+     ],
+     "zone": "center",
+     "out": 10.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-congressional-record",
+   "asset": {
+    "file": "doc-congressional-record.jpg"
+   },
+   "credit": "Congressional Record, House, March 9, 1933, p. 76 \u00b7 U.S. Government Publishing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_29",
+   "start": 166.198,
+   "end": 170.078,
+   "duration_s": 3.88,
+   "narration": {
+    "cue_id": "E15_038"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "73\u20137",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 3.88,
+     "claim": "C15",
+     "value": 73,
+     "valueText": "73"
+    },
+    "label": {
+     "text": "THE SENATE'S RECORDED VOTE \u00b7 MARCH 9",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 3.88
+    },
+    "focal": {
+     "x": 0.1425,
+     "y": 0.5677
+    }
+   },
+   "asset_id": "photo-senate",
+   "asset": {
+    "file": "photo-senate.jpg"
+   },
+   "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-DIG-npcc-20705)"
+  },
+  {
+   "shot_id": "E15_30",
+   "start": 170.078,
+   "end": 174.178,
+   "duration_s": 4.1,
+   "narration": {
+    "cue_id": "E15_039"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE EMERGENCY BANKING ACT \u00b7 48 STAT. 1",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 4.1
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.654,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-stat-48-1",
+   "asset": {
+    "file": "doc-stat-48-1.jpg"
+   },
+   "credit": "Emergency Banking Act, 48 Stat. 1 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_31",
+   "start": 174.178,
+   "end": 179.418,
+   "duration_s": 5.24,
+   "narration": {
+    "cue_id": "E15_040"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It did four things that matter \u2014 and a fifth thing, quietly, that mattered later.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "did",
+       "at": 0.1
+      },
+      {
+       "text": "four",
+       "at": 0.24
+      },
+      {
+       "text": "things",
+       "at": 0.6
+      },
+      {
+       "text": "that",
+       "at": 0.94
+      },
+      {
+       "text": "matter",
+       "at": 1.12
+      },
+      {
+       "text": "\u2014",
+       "at": 1.12
+      },
+      {
+       "text": "and",
+       "at": 1.42
+      },
+      {
+       "text": "a",
+       "at": 2.08
+      },
+      {
+       "text": "fifth",
+       "at": 2.28
+      },
+      {
+       "text": "thing,",
+       "at": 2.54
+      },
+      {
+       "text": "quietly,",
+       "at": 2.96
+      },
+      {
+       "text": "that",
+       "at": 3.68
+      },
+      {
+       "text": "mattered",
+       "at": 3.82
+      },
+      {
+       "text": "later.",
+       "at": 4.12
+      }
+     ],
+     "zone": "center",
+     "out": 5.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-white-house",
+   "asset": {
+    "file": "photo-white-house.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, LC-USZ62-128042"
+  },
+  {
+   "shot_id": "E15_32",
+   "start": 179.418,
+   "end": 186.558,
+   "duration_s": 7.14,
+   "narration": {
+    "cue_id": "E15_041"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It ratified everything done since March 4, and rewrote the 1917 law to cover any emergency a president might declare.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "ratified",
+       "at": 0.1
+      },
+      {
+       "text": "everything",
+       "at": 0.48
+      },
+      {
+       "text": "done",
+       "at": 0.88
+      },
+      {
+       "text": "since",
+       "at": 1.2
+      },
+      {
+       "text": "March",
+       "at": 1.44
+      },
+      {
+       "text": "4,",
+       "at": 1.72
+      },
+      {
+       "text": "and",
+       "at": 2.06
+      },
+      {
+       "text": "rewrote",
+       "at": 2.5
+      },
+      {
+       "text": "the",
+       "at": 2.82
+      },
+      {
+       "text": "1917",
+       "at": 3.31
+      },
+      {
+       "text": "law",
+       "at": 3.8
+      },
+      {
+       "text": "to",
+       "at": 4.04
+      },
+      {
+       "text": "cover",
+       "at": 4.24
+      },
+      {
+       "text": "any",
+       "at": 4.44
+      },
+      {
+       "text": "emergency",
+       "at": 4.68
+      },
+      {
+       "text": "a",
+       "at": 5.22
+      },
+      {
+       "text": "president",
+       "at": 5.38
+      },
+      {
+       "text": "might",
+       "at": 5.68
+      },
+      {
+       "text": "declare.",
+       "at": 5.92
+      }
+     ],
+     "zone": "center",
+     "out": 7.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury",
+   "asset": {
+    "file": "photo-treasury.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection, LC-DIG-det-4a13175"
+  },
+  {
+   "shot_id": "E15_33",
+   "start": 186.558,
+   "end": 194.398,
+   "duration_s": 7.84,
+   "narration": {
+    "cue_id": "E15_042"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It created conservators: officials who could take charge of a bank that could not open and settle its fate slowly, not in a panic.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "created",
+       "at": 0.22
+      },
+      {
+       "text": "conservators:",
+       "at": 0.62
+      },
+      {
+       "text": "officials",
+       "at": 1.86
+      },
+      {
+       "text": "who",
+       "at": 1.86
+      },
+      {
+       "text": "could",
+       "at": 2.34
+      },
+      {
+       "text": "take",
+       "at": 2.48
+      },
+      {
+       "text": "charge",
+       "at": 2.68
+      },
+      {
+       "text": "of",
+       "at": 3.0
+      },
+      {
+       "text": "a",
+       "at": 3.1
+      },
+      {
+       "text": "bank",
+       "at": 3.2
+      },
+      {
+       "text": "that",
+       "at": 3.38
+      },
+      {
+       "text": "could",
+       "at": 3.56
+      },
+      {
+       "text": "not",
+       "at": 3.74
+      },
+      {
+       "text": "open",
+       "at": 3.92
+      },
+      {
+       "text": "and",
+       "at": 4.24
+      },
+      {
+       "text": "settle",
+       "at": 4.72
+      },
+      {
+       "text": "its",
+       "at": 4.98
+      },
+      {
+       "text": "fate",
+       "at": 5.22
+      },
+      {
+       "text": "slowly,",
+       "at": 5.4
+      },
+      {
+       "text": "not",
+       "at": 6.22
+      },
+      {
+       "text": "in",
+       "at": 6.48
+      },
+      {
+       "text": "a",
+       "at": 6.58
+      },
+      {
+       "text": "panic.",
+       "at": 6.64
+      }
+     ],
+     "zone": "center",
+     "out": 7.84
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-vault",
+   "asset": {
+    "file": "photo-bank-vault.jpg"
+   },
+   "credit": "Safe deposit vault, 1908 (via Wikimedia Commons; source book via Google Books)"
+  },
+  {
+   "shot_id": "E15_34",
+   "start": 194.398,
+   "end": 200.198,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E15_043"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It let the Reconstruction Finance Corporation buy stock in banks, putting government money in as capital.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "let",
+       "at": 0.1
+      },
+      {
+       "text": "the",
+       "at": 0.26
+      },
+      {
+       "text": "Reconstruction",
+       "at": 0.4
+      },
+      {
+       "text": "Finance",
+       "at": 1.08
+      },
+      {
+       "text": "Corporation",
+       "at": 1.56
+      },
+      {
+       "text": "buy",
+       "at": 2.02
+      },
+      {
+       "text": "stock",
+       "at": 2.28
+      },
+      {
+       "text": "in",
+       "at": 2.64
+      },
+      {
+       "text": "banks,",
+       "at": 2.74
+      },
+      {
+       "text": "putting",
+       "at": 3.6
+      },
+      {
+       "text": "government",
+       "at": 3.66
+      },
+      {
+       "text": "money",
+       "at": 4.04
+      },
+      {
+       "text": "in",
+       "at": 4.34
+      },
+      {
+       "text": "as",
+       "at": 4.58
+      },
+      {
+       "text": "capital.",
+       "at": 4.7
+      }
+     ],
+     "zone": "center",
+     "out": 5.8
+    },
+    "focal": {
+     "x": 0.5906,
+     "y": 0.2821
+    }
+   },
+   "asset_id": "photo-jesse-jones",
+   "asset": {
+    "file": "photo-jesse-jones.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Harris & Ewing Collection, LC-DIG-hec-37876"
+  },
+  {
+   "shot_id": "E15_35",
+   "start": 200.198,
+   "end": 208.218,
+   "duration_s": 8.02,
+   "narration": {
+    "cue_id": "E15_044"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And it let the Federal Reserve Banks print currency against the sound assets of the banks themselves: real money, against real loans.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "it",
+       "at": 0.4
+      },
+      {
+       "text": "let",
+       "at": 0.5
+      },
+      {
+       "text": "the",
+       "at": 0.64
+      },
+      {
+       "text": "Federal",
+       "at": 0.78
+      },
+      {
+       "text": "Reserve",
+       "at": 1.1
+      },
+      {
+       "text": "Banks",
+       "at": 1.46
+      },
+      {
+       "text": "print",
+       "at": 1.82
+      },
+      {
+       "text": "currency",
+       "at": 2.08
+      },
+      {
+       "text": "against",
+       "at": 2.6
+      },
+      {
+       "text": "the",
+       "at": 3.0
+      },
+      {
+       "text": "sound",
+       "at": 3.24
+      },
+      {
+       "text": "assets",
+       "at": 3.52
+      },
+      {
+       "text": "of",
+       "at": 3.86
+      },
+      {
+       "text": "the",
+       "at": 4.06
+      },
+      {
+       "text": "banks",
+       "at": 4.16
+      },
+      {
+       "text": "themselves:",
+       "at": 4.4
+      },
+      {
+       "text": "real",
+       "at": 5.36
+      },
+      {
+       "text": "money,",
+       "at": 5.58
+      },
+      {
+       "text": "against",
+       "at": 5.92
+      },
+      {
+       "text": "real",
+       "at": 6.54
+      },
+      {
+       "text": "loans.",
+       "at": 6.84
+      }
+     ],
+     "zone": "center",
+     "out": 8.02
+    },
+    "focal": {
+     "x": 0.6142,
+     "y": 0.3364
+    }
+   },
+   "asset_id": "photo-currency-press",
+   "asset": {
+    "file": "photo-currency-press.jpg"
+   },
+   "credit": "International Film Service, U.S. National Archives and Records Administration (NARA 45491388)"
+  },
+  {
+   "shot_id": "E15_36",
+   "start": 208.218,
+   "end": 214.218,
+   "duration_s": 6.0,
+   "narration": {
+    "cue_id": "E15_045"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$10,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.7,
+       "value": 0
+      },
+      {
+       "at": 2.98,
+       "value": 10000000
+      }
+     ],
+     "out": 6.0,
+     "claim": "C29"
+    },
+    "label": {
+     "text": "OF EMERGENCY SCRIP \u00b7 PRINTED AND READY",
+     "reveal": [
+      1.7,
+      2.4
+     ],
+     "out": 6.0
+    },
+    "focal": {
+     "x": 0.9558,
+     "y": 0.3306
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.06,
+     "txFrom": 0,
+     "txTo": -1.0
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-scrip",
+   "asset": {
+    "file": "doc-scrip.jpg"
+   },
+   "credit": "1933 $1 Depression scrip note, Carmel-by-the-Sea \u00b7 Wikimedia Commons"
+  },
+  {
+   "shot_id": "E15_37",
+   "start": 214.218,
+   "end": 221.798,
+   "duration_s": 7.58,
+   "narration": {
+    "cue_ids": [
+     "E15_046",
+     "E15_047"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Secretary Woodin took one look and put it away. He would not hand the country paper it might not accept at face value.",
+     "words": [
+      {
+       "text": "Secretary",
+       "at": 0.0
+      },
+      {
+       "text": "Woodin",
+       "at": 0.31
+      },
+      {
+       "text": "took",
+       "at": 0.62
+      },
+      {
+       "text": "one",
+       "at": 0.84
+      },
+      {
+       "text": "look",
+       "at": 1.12
+      },
+      {
+       "text": "and",
+       "at": 1.38
+      },
+      {
+       "text": "put",
+       "at": 1.86
+      },
+      {
+       "text": "it",
+       "at": 2.04
+      },
+      {
+       "text": "away.",
+       "at": 2.18
+      },
+      {
+       "text": "He",
+       "at": 3.28
+      },
+      {
+       "text": "would",
+       "at": 3.38
+      },
+      {
+       "text": "not",
+       "at": 3.52
+      },
+      {
+       "text": "hand",
+       "at": 3.72
+      },
+      {
+       "text": "the",
+       "at": 3.92
+      },
+      {
+       "text": "country",
+       "at": 4.06
+      },
+      {
+       "text": "paper",
+       "at": 4.36
+      },
+      {
+       "text": "it",
+       "at": 4.72
+      },
+      {
+       "text": "might",
+       "at": 4.92
+      },
+      {
+       "text": "not",
+       "at": 5.14
+      },
+      {
+       "text": "accept",
+       "at": 5.34
+      },
+      {
+       "text": "at",
+       "at": 5.7
+      },
+      {
+       "text": "face",
+       "at": 5.9
+      },
+      {
+       "text": "value.",
+       "at": 6.1
+      }
+     ],
+     "zone": "center",
+     "out": 7.58
+    },
+    "focal": {
+     "x": 0.4632,
+     "y": 0.2149
+    }
+   },
+   "asset_id": "photo-woodin",
+   "asset": {
+    "file": "photo-woodin.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, George Grantham Bain Collection, LC-DIG-ggbain-37602"
+  },
+  {
+   "shot_id": "E15_38",
+   "start": 221.798,
+   "end": 227.507,
+   "duration_s": 5.709,
+   "narration": {
+    "cue_id": "E15_048"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "EXECUTIVE ORDER 6073 \u00b7 THE REOPENING PROCEDURE",
+     "reveal": [
+      1.959,
+      2.759
+     ],
+     "out": 5.709
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7972,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-eo-6073",
+   "asset": {
+    "file": "doc-eo-6073.jpg"
+   },
+   "credit": "Executive Order 6073 in Documents and Statements Pertaining to the Banking Emergency, Part I, p. 7 \u00b7 Federal Reserve Bank of St. Louis (FRASER)"
+  },
+  {
+   "shot_id": "E15_39",
+   "start": 227.507,
+   "end": 231.687,
+   "duration_s": 4.18,
+   "narration": {
+    "cue_id": "E15_049"
+   },
+   "template": "MapShot",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "map-fed-districts",
+   "asset": {
+    "file": "map-fed-districts.jpg"
+   },
+   "credit": "Federal Reserve Banks districts map \u00b7 Board of Governors of the Federal Reserve System"
+  },
+  {
+   "shot_id": "E15_40",
+   "start": 231.687,
+   "end": 234.567,
+   "duration_s": 2.88,
+   "narration": {
+    "cue_id": "E15_050"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Officials sorted the nation's banks into three classes.",
+     "words": [
+      {
+       "text": "Officials",
+       "at": 0.0
+      },
+      {
+       "text": "sorted",
+       "at": 0.22
+      },
+      {
+       "text": "the",
+       "at": 0.52
+      },
+      {
+       "text": "nation's",
+       "at": 0.7
+      },
+      {
+       "text": "banks",
+       "at": 1.04
+      },
+      {
+       "text": "into",
+       "at": 1.3
+      },
+      {
+       "text": "three",
+       "at": 1.58
+      },
+      {
+       "text": "classes.",
+       "at": 1.8
+      }
+     ],
+     "zone": "center",
+     "out": 2.88
+    },
+    "focal": {
+     "x": 0.8213,
+     "y": 0.3993
+    }
+   },
+   "asset_id": "photo-ledger-books",
+   "asset": {
+    "file": "photo-ledger-books.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division (LC-USZ62-23640)"
+  },
+  {
+   "shot_id": "E15_41",
+   "start": 234.567,
+   "end": 246.227,
+   "duration_s": 11.66,
+   "narration": {
+    "cue_ids": [
+     "E15_051",
+     "E15_052",
+     "E15_053"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Class A: sound \u2014 reopen at once. Class B: weakened \u2014 reopen after reorganisation. Class C: insolvent \u2014 do not reopen.",
+     "groups": [
+      {
+       "text": "Class A: sound \u2014 reopen at once.",
+       "at": 0.0
+      },
+      {
+       "text": "Class B: weakened \u2014 reopen after reorganisation.",
+       "at": 3.08
+      },
+      {
+       "text": "Class C: insolvent \u2014 do not reopen.",
+       "at": 6.9
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 11.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frb-bulletin-3",
+   "asset": {
+    "file": "doc-frb-bulletin-3.jpg"
+   },
+   "credit": "Federal Reserve Bulletin, April 1933, p. 211 \u00b7 Federal Reserve Board (FRASER)"
+  },
+  {
+   "shot_id": "E15_42",
+   "start": 246.227,
+   "end": 257.367,
+   "duration_s": 11.14,
+   "narration": {
+    "cue_ids": [
+     "E15_054",
+     "E15_055",
+     "E15_056"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "LICENSED TO REOPEN \u00b7 THE RESERVE BANKS' LISTS",
+     "reveal": [
+      6.99,
+      7.79
+     ],
+     "out": 11.14
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7487,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-license-list",
+   "asset": {
+    "file": "doc-license-list.jpg"
+   },
+   "credit": "Licensed banks list, circular of March 13, 1933 \u00b7 Federal Reserve Bank of Dallas (FRASER)"
+  },
+  {
+   "shot_id": "E15_43",
+   "start": 257.367,
+   "end": 263.527,
+   "duration_s": 6.16,
+   "narration": {
+    "cue_ids": [
+     "E15_057",
+     "E15_058",
+     "E15_059"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "None of this began in March. The first holiday was not Washington's. It was Nevada's.",
+     "words": [
+      {
+       "text": "None",
+       "at": 0.0
+      },
+      {
+       "text": "of",
+       "at": 0.14
+      },
+      {
+       "text": "this",
+       "at": 0.26
+      },
+      {
+       "text": "began",
+       "at": 0.44
+      },
+      {
+       "text": "in",
+       "at": 0.72
+      },
+      {
+       "text": "March.",
+       "at": 0.94
+      },
+      {
+       "text": "The",
+       "at": 2.06
+      },
+      {
+       "text": "first",
+       "at": 2.18
+      },
+      {
+       "text": "holiday",
+       "at": 2.42
+      },
+      {
+       "text": "was",
+       "at": 2.8
+      },
+      {
+       "text": "not",
+       "at": 3.1
+      },
+      {
+       "text": "Washington's.",
+       "at": 3.36
+      },
+      {
+       "text": "It",
+       "at": 4.5
+      },
+      {
+       "text": "was",
+       "at": 4.62
+      },
+      {
+       "text": "Nevada's.",
+       "at": 4.88
+      }
+     ],
+     "zone": "center",
+     "out": 6.16
+    },
+    "focal": {
+     "x": 0.8038,
+     "y": 0.815
+    }
+   },
+   "asset_id": "photo-reno",
+   "asset": {
+    "file": "photo-reno.jpg"
+   },
+   "credit": "Special Collections, University of Nevada, Reno Libraries, via Reno Historical (renohistorical.org, item 'Historic Reno Arch', image 'New slogan', dated ca. 1930)"
+  },
+  {
+   "shot_id": "E15_44",
+   "start": 263.527,
+   "end": 271.827,
+   "duration_s": 8.3,
+   "narration": {
+    "cue_id": "E15_060"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On October 31, 1932, the managers of George Wingfield's twelve-bank chain told Nevada they could not meet withdrawals.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "October",
+       "at": 0.1
+      },
+      {
+       "text": "31,",
+       "at": 0.5
+      },
+      {
+       "text": "1932,",
+       "at": 1.49
+      },
+      {
+       "text": "the",
+       "at": 2.48
+      },
+      {
+       "text": "managers",
+       "at": 2.54
+      },
+      {
+       "text": "of",
+       "at": 2.94
+      },
+      {
+       "text": "George",
+       "at": 3.18
+      },
+      {
+       "text": "Wingfield's",
+       "at": 3.6
+      },
+      {
+       "text": "twelve-bank",
+       "at": 4.2
+      },
+      {
+       "text": "chain",
+       "at": 4.72
+      },
+      {
+       "text": "told",
+       "at": 5.08
+      },
+      {
+       "text": "Nevada",
+       "at": 5.68
+      },
+      {
+       "text": "they",
+       "at": 6.04
+      },
+      {
+       "text": "could",
+       "at": 6.28
+      },
+      {
+       "text": "not",
+       "at": 6.56
+      },
+      {
+       "text": "meet",
+       "at": 6.8
+      },
+      {
+       "text": "withdrawals.",
+       "at": 7.02
+      }
+     ],
+     "zone": "center",
+     "out": 8.3
+    },
+    "focal": {
+     "x": 0.5226,
+     "y": 0.3154
+    }
+   },
+   "asset_id": "photo-wingfield",
+   "asset": {
+    "file": "photo-wingfield.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, George Grantham Bain Collection, LC-DIG-ggbain-12146"
+  },
+  {
+   "shot_id": "E15_45",
+   "start": 271.827,
+   "end": 279.467,
+   "duration_s": 7.64,
+   "narration": {
+    "cue_id": "E15_061"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The governor was out of the state; his lieutenant governor, Morley Griswold, proclaimed a holiday of twelve days from November 1.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "governor",
+       "at": 0.1
+      },
+      {
+       "text": "was",
+       "at": 0.34
+      },
+      {
+       "text": "out",
+       "at": 0.56
+      },
+      {
+       "text": "of",
+       "at": 0.72
+      },
+      {
+       "text": "the",
+       "at": 0.82
+      },
+      {
+       "text": "state;",
+       "at": 0.96
+      },
+      {
+       "text": "his",
+       "at": 1.86
+      },
+      {
+       "text": "lieutenant",
+       "at": 1.98
+      },
+      {
+       "text": "governor,",
+       "at": 2.36
+      },
+      {
+       "text": "Morley",
+       "at": 3.1
+      },
+      {
+       "text": "Griswold,",
+       "at": 3.34
+      },
+      {
+       "text": "proclaimed",
+       "at": 4.34
+      },
+      {
+       "text": "a",
+       "at": 4.52
+      },
+      {
+       "text": "holiday",
+       "at": 4.7
+      },
+      {
+       "text": "of",
+       "at": 5.0
+      },
+      {
+       "text": "twelve",
+       "at": 5.22
+      },
+      {
+       "text": "days",
+       "at": 5.52
+      },
+      {
+       "text": "from",
+       "at": 5.9
+      },
+      {
+       "text": "November",
+       "at": 6.08
+      },
+      {
+       "text": "1.",
+       "at": 6.48
+      }
+     ],
+     "zone": "center",
+     "out": 7.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-nevada-bank",
+   "asset": {
+    "file": "photo-nevada-bank.jpg"
+   },
+   "credit": "Nevada Historical Society, via Reno Historical (renohistorical.org, item 'Reno National Bank', image 'An architectural gem', dated ca. 1915)"
+  },
+  {
+   "shot_id": "E15_46",
+   "start": 279.467,
+   "end": 282.147,
+   "duration_s": 2.68,
+   "narration": {
+    "cue_id": "E15_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Wingfield banks never reopened.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "Wingfield",
+       "at": 0.12
+      },
+      {
+       "text": "banks",
+       "at": 0.5
+      },
+      {
+       "text": "never",
+       "at": 0.82
+      },
+      {
+       "text": "reopened.",
+       "at": 1.36
+      }
+     ],
+     "zone": "center",
+     "out": 2.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-exterior",
+   "asset": {
+    "file": "photo-bank-exterior.jpg"
+   },
+   "credit": "Special Collections, University of Nevada, Reno Libraries, via Reno Historical (renohistorical.org, item 'Reno National Bank', image 'Pillar of the business district')"
+  },
+  {
+   "shot_id": "E15_47",
+   "start": 282.147,
+   "end": 292.367,
+   "duration_s": 10.22,
+   "narration": {
+    "cue_ids": [
+     "E15_063",
+     "E15_064",
+     "E15_065"
+    ]
+   },
+   "template": "TimelineChart2",
+   "props": {
+    "chart": {
+     "axis": {
+      "from": "1930-01",
+      "to": "1933-01"
+     },
+     "events": [
+      {
+       "label": "THE COLLAPSE YEARS",
+       "from": "1930-01",
+       "to": "1933-01"
+      }
+     ],
+     "milestones": [
+      {
+       "at": "1930",
+       "label": "1,350 SUSPENDED \u00b7 1930",
+       "claim": "C02",
+       "value": 1350,
+       "valueText": "1,350"
+      },
+      {
+       "at": "1931",
+       "label": "2,293 SUSPENDED \u00b7 1931",
+       "claim": "C02",
+       "value": 2293,
+       "valueText": "2,293"
+      },
+      {
+       "at": "1932",
+       "label": "1,453 SUSPENDED \u00b7 1932",
+       "claim": "C02",
+       "value": 1453,
+       "valueText": "1,453"
+      }
+     ],
+     "reveal": [
+      0.4,
+      8.176
+     ],
+     "out": 10.22
+    },
+    "source": "FDIC \u00b7 A BRIEF HISTORY OF DEPOSIT INSURANCE",
+    "title": {
+     "text": "THREE YEARS OF SUSPENSIONS",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 10.22
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-occ-table",
+   "asset": {
+    "file": "doc-occ-table.jpg"
+   }
+  },
+  {
+   "shot_id": "E15_48",
+   "start": 292.367,
+   "end": 293.867,
+   "duration_s": 1.5,
+   "narration": {
+    "cue_id": "E15_066"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then came Detroit.",
+     "words": [
+      {
+       "text": "Then",
+       "at": 0.0
+      },
+      {
+       "text": "came",
+       "at": 0.16
+      },
+      {
+       "text": "Detroit.",
+       "at": 0.42
+      }
+     ],
+     "zone": "center",
+     "out": 1.5
+    },
+    "focal": {
+     "x": 0.6461,
+     "y": 0.1749
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar21",
+   "asset": {
+    "file": "doc-newspaper-mar21.jpg"
+   },
+   "credit": "Evening Star front page, March 21, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_49",
+   "start": 293.867,
+   "end": 302.436,
+   "duration_s": 8.569,
+   "narration": {
+    "cue_id": "E15_067"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In the small hours of February 14, after an all-night conference, Governor William Comstock closed every bank in Michigan for eight days.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.05
+      },
+      {
+       "text": "the",
+       "at": 0.06
+      },
+      {
+       "text": "small",
+       "at": 0.2
+      },
+      {
+       "text": "hours",
+       "at": 0.48
+      },
+      {
+       "text": "of",
+       "at": 0.78
+      },
+      {
+       "text": "February",
+       "at": 0.94
+      },
+      {
+       "text": "14,",
+       "at": 1.38
+      },
+      {
+       "text": "after",
+       "at": 2.04
+      },
+      {
+       "text": "an",
+       "at": 2.48
+      },
+      {
+       "text": "all-night",
+       "at": 2.64
+      },
+      {
+       "text": "conference,",
+       "at": 3.0
+      },
+      {
+       "text": "Governor",
+       "at": 4.26
+      },
+      {
+       "text": "William",
+       "at": 4.34
+      },
+      {
+       "text": "Comstock",
+       "at": 4.82
+      },
+      {
+       "text": "closed",
+       "at": 5.24
+      },
+      {
+       "text": "every",
+       "at": 5.62
+      },
+      {
+       "text": "bank",
+       "at": 6.12
+      },
+      {
+       "text": "in",
+       "at": 6.4
+      },
+      {
+       "text": "Michigan",
+       "at": 6.58
+      },
+      {
+       "text": "for",
+       "at": 6.94
+      },
+      {
+       "text": "eight",
+       "at": 7.26
+      },
+      {
+       "text": "days.",
+       "at": 7.42
+      }
+     ],
+     "zone": "center",
+     "out": 8.569
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-detroit",
+   "asset": {
+    "file": "photo-detroit.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, 'Detroit skyline', 1929 (LC-DIG-ppmsca-15308)"
+  },
+  {
+   "shot_id": "E15_50",
+   "start": 302.436,
+   "end": 304.956,
+   "duration_s": 2.52,
+   "narration": {
+    "cue_id": "E15_068"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The break came at a Detroit trust company.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.05
+      },
+      {
+       "text": "break",
+       "at": 0.08
+      },
+      {
+       "text": "came",
+       "at": 0.3
+      },
+      {
+       "text": "at",
+       "at": 0.6
+      },
+      {
+       "text": "a",
+       "at": 0.76
+      },
+      {
+       "text": "Detroit",
+       "at": 0.84
+      },
+      {
+       "text": "trust",
+       "at": 1.2
+      },
+      {
+       "text": "company.",
+       "at": 1.48
+      }
+     ],
+     "zone": "center",
+     "out": 2.52
+    },
+    "focal": {
+     "x": 0.1174,
+     "y": 0.6088
+    }
+   },
+   "asset_id": "photo-union-guardian",
+   "asset": {
+    "file": "photo-union-guardian.jpg"
+   },
+   "credit": "w_lemay, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E15_51",
+   "start": 304.956,
+   "end": 314.596,
+   "duration_s": 9.64,
+   "narration": {
+    "cue_id": "E15_069"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$7,500,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 5.6,
+       "value": 0
+      },
+      {
+       "at": 6.87,
+       "value": 7500000
+      }
+     ],
+     "out": 9.64,
+     "claim": "C03"
+    },
+    "label": {
+     "text": "FORD'S DEPOSIT \u00b7 LEFT BEHIND THE CREDITORS",
+     "reveal": [
+      5.6,
+      6.3
+     ],
+     "out": 9.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-guardian-bldg",
+   "asset": {
+    "file": "photo-guardian-bldg.jpg"
+   },
+   "credit": "Andrew Jameson, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E15_52",
+   "start": 314.596,
+   "end": 317.996,
+   "duration_s": 3.4,
+   "narration": {
+    "cue_ids": [
+     "E15_070",
+     "E15_071"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "General Motors had agreed. Chrysler had agreed.",
+     "groups": [
+      {
+       "text": "General Motors had agreed.",
+       "at": 0.0
+      },
+      {
+       "text": "Chrysler had agreed.",
+       "at": 1.78
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gm-bldg",
+   "asset": {
+    "file": "photo-gm-bldg.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Co., 'General Motors Building, Detroit, Michigan', 1921 (LC-DIG-cph-3c23097)"
+  },
+  {
+   "shot_id": "E15_53",
+   "start": 317.996,
+   "end": 322.056,
+   "duration_s": 4.06,
+   "narration": {
+    "cue_id": "E15_072"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "MICHIGAN CLOSES \u00b7 FEBRUARY 14, 1933",
+     "reveal": [
+      0.71,
+      1.51
+     ],
+     "out": 4.06
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.773,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-feb14",
+   "asset": {
+    "file": "doc-newspaper-feb14.jpg"
+   },
+   "credit": "The Bismarck Tribune front page, February 14, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_54",
+   "start": 322.056,
+   "end": 331.336,
+   "duration_s": 9.28,
+   "narration": {
+    "cue_id": "E15_073"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.8B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.96,
+       "value": 0
+      },
+      {
+       "at": 4.82,
+       "value": 1.8
+      }
+     ],
+     "out": 9.28,
+     "claim": "C04"
+    },
+    "label": {
+     "text": "IN GOLD AND CURRENCY \u00b7 PULLED OUT",
+     "reveal": [
+      2.96,
+      3.66
+     ],
+     "out": 9.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-hoard",
+   "asset": {
+    "file": "photo-gold-hoard.jpg"
+   },
+   "credit": "Lomen Bros., Carpenter Collection, Library of Congress, Prints & Photographs Division (LC-DIG-ppmsc-01961)"
+  },
+  {
+   "shot_id": "E15_55",
+   "start": 331.336,
+   "end": 341.876,
+   "duration_s": 10.54,
+   "narration": {
+    "cue_id": "E15_074"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "40%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.7,
+       "value": 0
+      },
+      {
+       "at": 5.62,
+       "value": 40
+      }
+     ],
+     "out": 10.54,
+     "claim": "C05"
+    },
+    "label": {
+     "text": "THE LEGAL FLOOR \u00b7 BROKEN ON MARCH 1",
+     "reveal": [
+      3.7,
+      4.4
+     ],
+     "out": 10.54
+    },
+    "focal": {
+     "x": 0.254,
+     "y": 0.9638
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.04,
+     "txFrom": 0,
+     "txTo": 0
+    }
+   },
+   "asset_id": "photo-frbny",
+   "asset": {
+    "file": "photo-frbny.jpg"
+   },
+   "credit": "Beyond My Ken, Wikimedia Commons (own work, 2015)"
+  },
+  {
+   "shot_id": "E15_56",
+   "start": 341.876,
+   "end": 350.456,
+   "duration_s": 8.58,
+   "narration": {
+    "cue_id": "E15_075"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SUNDAY, MARCH 5, 1933 \u00b7 THE TWO PRESIDENTS",
+     "reveal": [
+      4.43,
+      5.23
+     ],
+     "out": 8.58
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7418,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar5",
+   "asset": {
+    "file": "doc-newspaper-mar5.jpg"
+   },
+   "credit": "Sunday Star front page, March 5, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_57",
+   "start": 350.456,
+   "end": 358.936,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_ids": [
+     "E15_076",
+     "E15_077"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused. The decision, and the blame, would be his alone.",
+     "groups": [
+      {
+       "text": "On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused.",
+       "at": 0.0
+      },
+      {
+       "text": "The decision, and the blame, would be his alone.",
+       "at": 5.55
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 8.48
+    },
+    "focal": {
+     "x": 0.8022,
+     "y": 0.4229
+    }
+   },
+   "asset_id": "photo-inauguration",
+   "asset": {
+    "file": "photo-inauguration.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, Miscellaneous Items in High Demand (LC-DIG-ppmsc-02897); reproduced by govinfo (U.S. Government Publishing Office) with the caption 'Chief Justice Charles Evans Hughes administering the oath of office to Franklin Delano Roosevelt on the east portico of the U.S. Capitol, March 4, 1933. Source: Library of Congress.'"
+  },
+  {
+   "shot_id": "E15_58",
+   "start": 358.936,
+   "end": 369.756,
+   "duration_s": 10.82,
+   "narration": {
+    "cue_id": "E15_078"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
+     "groups": [
+      {
+       "text": "On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
+       "at": 0.0
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.82
+    },
+    "focal": {
+     "x": 0.3523,
+     "y": 0.1799
+    }
+   },
+   "asset_id": "photo-fdr-radio",
+   "asset": {
+    "file": "photo-fdr-radio.jpg"
+   },
+   "credit": "Franklin D. Roosevelt, fireside-chat broadcast, 30 Sep 1934 \u00b7 National Archives and Records Administration"
+  },
+  {
+   "shot_id": "E15_59",
+   "start": 369.756,
+   "end": 381.2469,
+   "duration_s": 11.491,
+   "narration": {
+    "cue_id": "E15_079"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"I can assure you that it is safer to keep your money in a reopened bank than under the mattress.\"",
+     "reveal": [
+      0.45,
+      3.421
+     ],
+     "out": 11.491
+    },
+    "attribution": {
+     "text": "ROOSEVELT \u00b7 FIRESIDE CHAT, MARCH 12, 1933",
+     "reveal": [
+      5.421,
+      6.021
+     ],
+     "out": 11.491
+    }
+   }
+  },
+  {
+   "shot_id": "E15_60",
+   "start": 381.2469,
+   "end": 390.627,
+   "duration_s": 9.38,
+   "narration": {
+    "cue_id": "E15_079"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On Monday, March 13, the doors opened in the twelve Federal Reserve Bank cities \u2014 licensed banks only, found sound on first examination.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "Monday,",
+       "at": 0.12
+      },
+      {
+       "text": "March",
+       "at": 0.68
+      },
+      {
+       "text": "13,",
+       "at": 0.88
+      },
+      {
+       "text": "the",
+       "at": 1.42
+      },
+      {
+       "text": "doors",
+       "at": 2.1
+      },
+      {
+       "text": "opened",
+       "at": 2.4
+      },
+      {
+       "text": "in",
+       "at": 2.84
+      },
+      {
+       "text": "the",
+       "at": 3.1
+      },
+      {
+       "text": "twelve",
+       "at": 3.2
+      },
+      {
+       "text": "Federal",
+       "at": 3.54
+      },
+      {
+       "text": "Reserve",
+       "at": 3.84
+      },
+      {
+       "text": "Bank",
+       "at": 4.24
+      },
+      {
+       "text": "cities",
+       "at": 4.54
+      },
+      {
+       "text": "\u2014",
+       "at": 4.54
+      },
+      {
+       "text": "licensed",
+       "at": 4.8
+      },
+      {
+       "text": "banks",
+       "at": 5.96
+      },
+      {
+       "text": "only,",
+       "at": 6.24
+      },
+      {
+       "text": "found",
+       "at": 6.54
+      },
+      {
+       "text": "sound",
+       "at": 7.12
+      },
+      {
+       "text": "on",
+       "at": 7.5
+      },
+      {
+       "text": "first",
+       "at": 7.7
+      },
+      {
+       "text": "examination.",
+       "at": 8.06
+      }
+     ],
+     "zone": "center",
+     "out": 9.38
+    },
+    "focal": {
+     "x": 0.5601,
+     "y": 0.218
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar13",
+   "asset": {
+    "file": "doc-newspaper-mar13.jpg"
+   },
+   "credit": "Evening Star front page, March 13, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_61",
+   "start": 390.627,
+   "end": 393.907,
+   "duration_s": 3.28,
+   "narration": {
+    "cue_id": "E15_080"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On Tuesday, the banks of the clearing-house cities.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "Tuesday,",
+       "at": 0.1
+      },
+      {
+       "text": "the",
+       "at": 0.98
+      },
+      {
+       "text": "banks",
+       "at": 1.12
+      },
+      {
+       "text": "of",
+       "at": 1.36
+      },
+      {
+       "text": "the",
+       "at": 1.5
+      },
+      {
+       "text": "clearing-house",
+       "at": 1.7
+      },
+      {
+       "text": "cities.",
+       "at": 2.1
+      }
+     ],
+     "zone": "center",
+     "out": 3.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-clearing-city",
+   "asset": {
+    "file": "photo-clearing-city.jpg"
+   },
+   "credit": "Tichnor Brothers, publisher \u00b7 Boston Public Library, Tichnor Brothers Collection (Digital Commonwealth), item #74250"
+  },
+  {
+   "shot_id": "E15_62",
+   "start": 393.907,
+   "end": 397.847,
+   "duration_s": 3.94,
+   "narration": {
+    "cue_id": "E15_081"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On Wednesday, every remaining bank that held a license.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "Wednesday,",
+       "at": 0.1
+      },
+      {
+       "text": "every",
+       "at": 0.48
+      },
+      {
+       "text": "remaining",
+       "at": 1.38
+      },
+      {
+       "text": "bank",
+       "at": 1.88
+      },
+      {
+       "text": "that",
+       "at": 2.24
+      },
+      {
+       "text": "held",
+       "at": 2.4
+      },
+      {
+       "text": "a",
+       "at": 2.64
+      },
+      {
+       "text": "license.",
+       "at": 2.76
+      }
+     ],
+     "zone": "center",
+     "out": 3.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-smalltown-bank",
+   "asset": {
+    "file": "photo-smalltown-bank.jpg"
+   },
+   "credit": "Dorothea Lange, Farm Security Administration / Office of War Information, Library of Congress (LC-USF34-017844-E / LC-DIG-fsa-8b32247)"
+  },
+  {
+   "shot_id": "E15_63",
+   "start": 397.847,
+   "end": 408.387,
+   "duration_s": 10.54,
+   "narration": {
+    "cue_id": "E15_082"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "90%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 6.48,
+       "value": 0
+      },
+      {
+       "at": 8.06,
+       "value": 90
+      }
+     ],
+     "out": 10.54,
+     "claim": "C20"
+    },
+    "label": {
+     "text": "OF MEMBER-BANK DEPOSITS \u00b7 BEHIND LICENSED BANKS",
+     "reveal": [
+      6.48,
+      7.180000000000001
+     ],
+     "out": 10.54
+    },
+    "focal": {
+     "x": 0.7522,
+     "y": 0.1293
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar15",
+   "asset": {
+    "file": "doc-newspaper-mar15.jpg"
+   },
+   "credit": "Evening Star front page, March 15, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_64",
+   "start": 408.387,
+   "end": 417.587,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_ids": [
+     "E15_083",
+     "E15_084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the queues ran the wrong way: deposits came in faster than withdrawals went out. People stood in line to hand cash back.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.64
+      },
+      {
+       "text": "queues",
+       "at": 0.76
+      },
+      {
+       "text": "ran",
+       "at": 1.02
+      },
+      {
+       "text": "the",
+       "at": 1.24
+      },
+      {
+       "text": "wrong",
+       "at": 1.4
+      },
+      {
+       "text": "way:",
+       "at": 1.56
+      },
+      {
+       "text": "deposits",
+       "at": 2.56
+      },
+      {
+       "text": "came",
+       "at": 3.06
+      },
+      {
+       "text": "in",
+       "at": 3.58
+      },
+      {
+       "text": "faster",
+       "at": 3.7
+      },
+      {
+       "text": "than",
+       "at": 4.26
+      },
+      {
+       "text": "withdrawals",
+       "at": 4.54
+      },
+      {
+       "text": "went",
+       "at": 5.2
+      },
+      {
+       "text": "out.",
+       "at": 5.38
+      },
+      {
+       "text": "People",
+       "at": 6.32
+      },
+      {
+       "text": "stood",
+       "at": 6.52
+      },
+      {
+       "text": "in",
+       "at": 6.74
+      },
+      {
+       "text": "line",
+       "at": 6.98
+      },
+      {
+       "text": "to",
+       "at": 7.16
+      },
+      {
+       "text": "hand",
+       "at": 7.32
+      },
+      {
+       "text": "cash",
+       "at": 7.62
+      },
+      {
+       "text": "back.",
+       "at": 7.96
+      }
+     ],
+     "zone": "center",
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.2107,
+     "y": 0.1823
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar16",
+   "asset": {
+    "file": "doc-newspaper-mar16.jpg"
+   },
+   "credit": "Evening Star front page, March 16, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_65",
+   "start": 417.587,
+   "end": 428.127,
+   "duration_s": 10.54,
+   "narration": {
+    "cue_id": "E15_085"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "+15.34%",
+     "count": true,
+     "anchors": [
+      {
+       "at": 6.44,
+       "value": 0
+      },
+      {
+       "at": 7.96,
+       "value": 15.34
+      }
+     ],
+     "out": 10.54,
+     "claim": "C25",
+     "value": 15.34,
+     "valueText": "15.34%"
+    },
+    "label": {
+     "text": "THE DOW'S ONE-DAY RISE \u00b7 MARCH 15",
+     "reveal": [
+      6.44,
+      7.140000000000001
+     ],
+     "out": 10.54
+    },
+    "focal": {
+     "x": 0.0886,
+     "y": 0.4308
+    }
+   },
+   "asset_id": "photo-nyse",
+   "asset": {
+    "file": "photo-nyse.jpg"
+   },
+   "credit": "Library of Congress Prints and Photographs Division, digital ID ppmsca.03199 (via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_66",
+   "start": 428.127,
+   "end": 432.487,
+   "duration_s": 4.36,
+   "narration": {
+    "cue_id": "E15_086"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It is still the largest one-day percentage gain in the index's history.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.1
+      },
+      {
+       "text": "still",
+       "at": 0.24
+      },
+      {
+       "text": "the",
+       "at": 0.42
+      },
+      {
+       "text": "largest",
+       "at": 0.58
+      },
+      {
+       "text": "one-day",
+       "at": 0.98
+      },
+      {
+       "text": "percentage",
+       "at": 1.4
+      },
+      {
+       "text": "gain",
+       "at": 1.84
+      },
+      {
+       "text": "in",
+       "at": 2.18
+      },
+      {
+       "text": "the",
+       "at": 2.34
+      },
+      {
+       "text": "index's",
+       "at": 2.46
+      },
+      {
+       "text": "history.",
+       "at": 2.88
+      }
+     ],
+     "zone": "center",
+     "out": 4.36
+    },
+    "focal": {
+     "x": 0.4381,
+     "y": 0.4319
+    }
+   },
+   "asset_id": "photo-ticker",
+   "asset": {
+    "file": "photo-ticker.jpg"
+   },
+   "credit": "National Museum of American History, Smithsonian Institution (object nmah_703474, via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_67",
+   "start": 432.487,
+   "end": 438.807,
+   "duration_s": 6.32,
+   "narration": {
+    "cue_ids": [
+     "E15_087",
+     "E15_088"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The fear had taken three years to build. It broke in three days.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "fear",
+       "at": 0.1
+      },
+      {
+       "text": "had",
+       "at": 0.52
+      },
+      {
+       "text": "taken",
+       "at": 1.14
+      },
+      {
+       "text": "three",
+       "at": 1.42
+      },
+      {
+       "text": "years",
+       "at": 1.78
+      },
+      {
+       "text": "to",
+       "at": 2.2
+      },
+      {
+       "text": "build.",
+       "at": 2.36
+      },
+      {
+       "text": "It",
+       "at": 3.58
+      },
+      {
+       "text": "broke",
+       "at": 3.68
+      },
+      {
+       "text": "in",
+       "at": 4.04
+      },
+      {
+       "text": "three",
+       "at": 4.42
+      },
+      {
+       "text": "days.",
+       "at": 4.72
+      }
+     ],
+     "zone": "center",
+     "out": 6.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-main-street",
+   "asset": {
+    "file": "photo-main-street.jpg"
+   },
+   "credit": "John Vachon, Farm Security Administration / Office of War Information, Library of Congress (LC-USF33-001466-M1 / LC-DIG-fsa-8a04542)"
+  },
+  {
+   "shot_id": "E15_68",
+   "start": 438.807,
+   "end": 441.067,
+   "duration_s": 2.26,
+   "narration": {
+    "cue_id": "E15_089"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now count what the examination counted.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "count",
+       "at": 0.12
+      },
+      {
+       "text": "what",
+       "at": 0.34
+      },
+      {
+       "text": "the",
+       "at": 0.46
+      },
+      {
+       "text": "examination",
+       "at": 0.6
+      },
+      {
+       "text": "counted.",
+       "at": 1.1
+      }
+     ],
+     "zone": "center",
+     "out": 2.26
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ledger-close",
+   "asset": {
+    "file": "photo-ledger-close.jpg"
+   },
+   "credit": "From 'Modern banking methods and practical bank bookkeeping' (1903), Internet Archive Book Images (via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_69",
+   "start": 441.067,
+   "end": 447.958,
+   "duration_s": 6.891,
+   "narration": {
+    "cue_id": "E15_090"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "11,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.96,
+       "value": 0
+      },
+      {
+       "at": 3.32,
+       "value": 11000
+      }
+     ],
+     "out": 6.891,
+     "claim": "C21"
+    },
+    "label": {
+     "text": "NEARLY \u00b7 BANKS OPEN AGAIN IN FIVE DAYS",
+     "reveal": [
+      1.96,
+      2.66
+     ],
+     "out": 6.891
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar17",
+   "asset": {
+    "file": "doc-newspaper-mar17.jpg"
+   },
+   "credit": "Evening Star front page, March 17, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_70",
+   "start": 447.958,
+   "end": 454.938,
+   "duration_s": 6.98,
+   "narration": {
+    "cue_id": "E15_091"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By the end of March, the Treasury's own count stood at twelve thousand, seven hundred and thirty-seven banks open again.",
+     "words": [
+      {
+       "text": "By",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "end",
+       "at": 0.28
+      },
+      {
+       "text": "of",
+       "at": 0.36
+      },
+      {
+       "text": "March,",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 1.12
+      },
+      {
+       "text": "Treasury's",
+       "at": 1.26
+      },
+      {
+       "text": "own",
+       "at": 1.56
+      },
+      {
+       "text": "count",
+       "at": 1.86
+      },
+      {
+       "text": "stood",
+       "at": 2.14
+      },
+      {
+       "text": "at",
+       "at": 2.38
+      },
+      {
+       "text": "twelve",
+       "at": 2.66
+      },
+      {
+       "text": "thousand,",
+       "at": 2.66
+      },
+      {
+       "text": "seven",
+       "at": 2.66
+      },
+      {
+       "text": "hundred",
+       "at": 2.66
+      },
+      {
+       "text": "and",
+       "at": 5.02
+      },
+      {
+       "text": "thirty-seven",
+       "at": 5.11
+      },
+      {
+       "text": "banks",
+       "at": 5.2
+      },
+      {
+       "text": "open",
+       "at": 5.62
+      },
+      {
+       "text": "again.",
+       "at": 6.02
+      }
+     ],
+     "zone": "center",
+     "out": 6.98
+    },
+    "focal": {
+     "x": 0.436,
+     "y": 0.5237
+    }
+   },
+   "asset_id": "photo-cash-deposit",
+   "asset": {
+    "file": "photo-cash-deposit.jpg"
+   },
+   "credit": "Museum of History and Industry, Seattle (MOHAI 4311, via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_71",
+   "start": 454.938,
+   "end": 461.518,
+   "duration_s": 6.58,
+   "narration": {
+    "cue_id": "E15_092"
+   },
+   "template": "ShareDonut2",
+   "props": {
+    "chart": {
+     "segments": [
+      {
+       "label": "MEMBER BANKS",
+       "value": 5387,
+       "valueText": "5,387",
+       "claim": "C22"
+      },
+      {
+       "label": "STATE BANKS",
+       "value": 7350,
+       "valueText": "7,350",
+       "claim": "C22"
+      }
+     ],
+     "total": {
+      "label": "BANKS REOPENED",
+      "value": 12737,
+      "valueText": "12,737",
+      "claim": "C22"
+     },
+     "reveal": [
+      0.4,
+      5.264
+     ],
+     "out": 6.58
+    },
+    "source": "U.S. TREASURY \u00b7 MARCH 1933",
+    "title": {
+     "text": "WHO OPENED AGAIN",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 6.58
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frb-bulletin",
+   "asset": {
+    "file": "doc-frb-bulletin.jpg"
+   }
+  },
+  {
+   "shot_id": "E15_72",
+   "start": 461.518,
+   "end": 470.998,
+   "duration_s": 9.48,
+   "narration": {
+    "cue_id": "E15_093"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1.2B",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.24,
+       "value": 0
+      },
+      {
+       "at": 2.77,
+       "value": 1.2
+      }
+     ],
+     "out": 9.48,
+     "claim": "C23"
+    },
+    "label": {
+     "text": "OF DEPOSITS RETURNED BY MARCH 31",
+     "reveal": [
+      1.24,
+      1.94
+     ],
+     "out": 9.48
+    },
+    "focal": {
+     "x": 0.1971,
+     "y": 0.1893
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar25",
+   "asset": {
+    "file": "doc-newspaper-mar25.jpg"
+   },
+   "credit": "Evening Star front page, March 25, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_73",
+   "start": 470.998,
+   "end": 479.738,
+   "duration_s": 8.74,
+   "narration": {
+    "cue_id": "E15_094"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$630,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.62,
+       "value": 0
+      },
+      {
+       "at": 3.32,
+       "value": 630000000
+      }
+     ],
+     "out": 8.74,
+     "claim": "C24"
+    },
+    "label": {
+     "text": "IN COIN AND CERTIFICATES \u00b7 CARRIED BACK",
+     "reveal": [
+      1.62,
+      2.3200000000000003
+     ],
+     "out": 8.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-vault",
+   "asset": {
+    "file": "photo-gold-vault.jpg"
+   },
+   "credit": "U.S. National Archives and Records Administration (NARA 296609)"
+  },
+  {
+   "shot_id": "E15_74",
+   "start": 479.738,
+   "end": 485.938,
+   "duration_s": 6.2,
+   "narration": {
+    "cue_ids": [
+     "E15_095",
+     "E15_096"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Carried back \u2014 not seized. No one had yet been ordered to surrender a single coin.",
+     "words": [
+      {
+       "text": "Carried",
+       "at": 0.0
+      },
+      {
+       "text": "back",
+       "at": 0.22
+      },
+      {
+       "text": "\u2014",
+       "at": 0.22
+      },
+      {
+       "text": "not",
+       "at": 1.02
+      },
+      {
+       "text": "seized.",
+       "at": 1.2
+      },
+      {
+       "text": "No",
+       "at": 2.38
+      },
+      {
+       "text": "one",
+       "at": 2.6
+      },
+      {
+       "text": "had",
+       "at": 2.74
+      },
+      {
+       "text": "yet",
+       "at": 2.96
+      },
+      {
+       "text": "been",
+       "at": 3.12
+      },
+      {
+       "text": "ordered",
+       "at": 3.26
+      },
+      {
+       "text": "to",
+       "at": 3.52
+      },
+      {
+       "text": "surrender",
+       "at": 3.7
+      },
+      {
+       "text": "a",
+       "at": 4.06
+      },
+      {
+       "text": "single",
+       "at": 4.3
+      },
+      {
+       "text": "coin.",
+       "at": 4.74
+      }
+     ],
+     "zone": "center",
+     "out": 6.2
+    },
+    "focal": {
+     "x": 0.2512,
+     "y": 0.2225
+    }
+   },
+   "asset_id": "photo-gold-coins",
+   "asset": {
+    "file": "photo-gold-coins.jpg"
+   },
+   "credit": "National Numismatic Collection, National Museum of American History, Smithsonian Institution (photograph via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_75",
+   "start": 485.938,
+   "end": 488.018,
+   "duration_s": 2.08,
+   "narration": {
+    "cue_id": "E15_097"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now the other side of the ledger.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.05
+      },
+      {
+       "text": "the",
+       "at": 0.08
+      },
+      {
+       "text": "other",
+       "at": 0.2
+      },
+      {
+       "text": "side",
+       "at": 0.38
+      },
+      {
+       "text": "of",
+       "at": 0.58
+      },
+      {
+       "text": "the",
+       "at": 0.74
+      },
+      {
+       "text": "ledger.",
+       "at": 0.84
+      }
+     ],
+     "zone": "center",
+     "out": 2.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar23",
+   "asset": {
+    "file": "doc-newspaper-mar23.jpg"
+   },
+   "credit": "Evening Star front page, March 23, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_76",
+   "start": 488.018,
+   "end": 494.318,
+   "duration_s": 6.3,
+   "narration": {
+    "cue_id": "E15_098"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "4,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.64,
+       "value": 4000
+      }
+     ],
+     "out": 6.3,
+     "claim": "C21"
+    },
+    "label": {
+     "text": "NEARLY \u00b7 BANKS THAT NEVER REOPENED",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 6.3
+    },
+    "focal": {
+     "x": 0.6055,
+     "y": 0.1933
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-mar24",
+   "asset": {
+    "file": "doc-newspaper-mar24.jpg"
+   },
+   "credit": "Evening Star front page, March 24, 1933 \u00b7 Library of Congress, Chronicling America"
+  },
+  {
+   "shot_id": "E15_77",
+   "start": 494.318,
+   "end": 506.458,
+   "duration_s": 12.14,
+   "narration": {
+    "cue_ids": [
+     "E15_099",
+     "E15_100",
+     "E15_101"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "You will hear it said that four thousand banks failed in the bank holiday. That one sentence merges two different counts. The nearly four thousand is the examination's count: the banks that did not pass.",
+     "groups": [
+      {
+       "text": "You will hear it said that four thousand banks failed in the bank holiday.",
+       "at": 0.0
+      },
+      {
+       "text": "That one sentence merges two different counts.",
+       "at": 3.92
+      },
+      {
+       "text": "The nearly four thousand is the examination's count: the banks that did not pass.",
+       "at": 7.27
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frb-bulletin-5",
+   "asset": {
+    "file": "doc-frb-bulletin-5.jpg"
+   },
+   "credit": "Federal Reserve Bulletin, April 1933, p. 216 \u00b7 Federal Reserve Board (FRASER)"
+  },
+  {
+   "shot_id": "E15_78",
+   "start": 506.458,
+   "end": 516.849,
+   "duration_s": 10.391,
+   "narration": {
+    "cue_id": "E15_102"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "4,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.06,
+       "value": 0
+      },
+      {
+       "at": 3.58,
+       "value": 4000
+      }
+     ],
+     "out": 10.391,
+     "claim": "C26"
+    },
+    "label": {
+     "text": "SUSPENSIONS ACROSS ALL OF 1933",
+     "reveal": [
+      2.06,
+      2.76
+     ],
+     "out": 10.391
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-suspended-bank",
+   "asset": {
+    "file": "photo-suspended-bank.jpg"
+   },
+   "credit": "Russell Lee, U.S. Farm Security Administration/Office of War Information, Library of Congress, Prints & Photographs Division (LC-USF34-030324-D)"
+  },
+  {
+   "shot_id": "E15_79",
+   "start": 516.849,
+   "end": 521.949,
+   "duration_s": 5.1,
+   "narration": {
+    "cue_id": "E15_103"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By the end of that year, just over fourteen thousand banks were still standing.",
+     "words": [
+      {
+       "text": "By",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "end",
+       "at": 0.28
+      },
+      {
+       "text": "of",
+       "at": 0.4
+      },
+      {
+       "text": "that",
+       "at": 0.56
+      },
+      {
+       "text": "year,",
+       "at": 0.66
+      },
+      {
+       "text": "just",
+       "at": 1.4
+      },
+      {
+       "text": "over",
+       "at": 1.54
+      },
+      {
+       "text": "fourteen",
+       "at": 1.8
+      },
+      {
+       "text": "thousand",
+       "at": 1.8
+      },
+      {
+       "text": "banks",
+       "at": 2.88
+      },
+      {
+       "text": "were",
+       "at": 3.28
+      },
+      {
+       "text": "still",
+       "at": 3.46
+      },
+      {
+       "text": "standing.",
+       "at": 3.7
+      }
+     ],
+     "zone": "center",
+     "out": 5.1
+    },
+    "focal": {
+     "x": 0.5265,
+     "y": 0.7531
+    }
+   },
+   "asset_id": "photo-banks-street",
+   "asset": {
+    "file": "photo-banks-street.jpg"
+   },
+   "credit": "Irving Underhill, Library of Congress, Prints & Photographs Division (LC-USZ62-124940)"
+  },
+  {
+   "shot_id": "E15_80",
+   "start": 521.949,
+   "end": 533.069,
+   "duration_s": 11.12,
+   "narration": {
+    "cue_id": "E15_104"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Between open and failed sat a third kind of bank: neither \u2014 held by conservators, paying out what it could, while its depositors waited years and took heavy losses.",
+     "words": [
+      {
+       "text": "Between",
+       "at": 0.0
+      },
+      {
+       "text": "open",
+       "at": 0.3
+      },
+      {
+       "text": "and",
+       "at": 0.7
+      },
+      {
+       "text": "failed",
+       "at": 0.96
+      },
+      {
+       "text": "sat",
+       "at": 1.4
+      },
+      {
+       "text": "a",
+       "at": 1.84
+      },
+      {
+       "text": "third",
+       "at": 2.0
+      },
+      {
+       "text": "kind",
+       "at": 2.12
+      },
+      {
+       "text": "of",
+       "at": 2.72
+      },
+      {
+       "text": "bank:",
+       "at": 2.84
+      },
+      {
+       "text": "neither",
+       "at": 3.52
+      },
+      {
+       "text": "\u2014",
+       "at": 3.52
+      },
+      {
+       "text": "held",
+       "at": 4.42
+      },
+      {
+       "text": "by",
+       "at": 4.58
+      },
+      {
+       "text": "conservators,",
+       "at": 4.8
+      },
+      {
+       "text": "paying",
+       "at": 5.96
+      },
+      {
+       "text": "out",
+       "at": 6.18
+      },
+      {
+       "text": "what",
+       "at": 6.36
+      },
+      {
+       "text": "it",
+       "at": 6.5
+      },
+      {
+       "text": "could,",
+       "at": 6.62
+      },
+      {
+       "text": "while",
+       "at": 7.36
+      },
+      {
+       "text": "its",
+       "at": 7.5
+      },
+      {
+       "text": "depositors",
+       "at": 7.62
+      },
+      {
+       "text": "waited",
+       "at": 8.24
+      },
+      {
+       "text": "years",
+       "at": 8.56
+      },
+      {
+       "text": "and",
+       "at": 9.04
+      },
+      {
+       "text": "took",
+       "at": 9.24
+      },
+      {
+       "text": "heavy",
+       "at": 9.4
+      },
+      {
+       "text": "losses.",
+       "at": 9.72
+      }
+     ],
+     "zone": "center",
+     "out": 11.12
+    },
+    "focal": {
+     "x": 0.3148,
+     "y": 0.8066
+    }
+   },
+   "asset_id": "photo-conservator",
+   "asset": {
+    "file": "photo-conservator.jpg"
+   },
+   "credit": "New York World-Telegram staff photographer, Library of Congress, Prints & Photographs Division (LC-USZ62-130861)"
+  },
+  {
+   "shot_id": "E15_81",
+   "start": 533.069,
+   "end": 538.529,
+   "duration_s": 5.46,
+   "narration": {
+    "cue_id": "E15_105"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What stood behind a reopened bank was not deposit insurance; insurance did not exist yet.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "stood",
+       "at": 0.18
+      },
+      {
+       "text": "behind",
+       "at": 0.44
+      },
+      {
+       "text": "a",
+       "at": 0.84
+      },
+      {
+       "text": "reopened",
+       "at": 1.02
+      },
+      {
+       "text": "bank",
+       "at": 1.36
+      },
+      {
+       "text": "was",
+       "at": 1.68
+      },
+      {
+       "text": "not",
+       "at": 2.06
+      },
+      {
+       "text": "deposit",
+       "at": 2.28
+      },
+      {
+       "text": "insurance;",
+       "at": 2.78
+      },
+      {
+       "text": "insurance",
+       "at": 2.78
+      },
+      {
+       "text": "did",
+       "at": 3.88
+      },
+      {
+       "text": "not",
+       "at": 4.2
+      },
+      {
+       "text": "exist",
+       "at": 4.36
+      },
+      {
+       "text": "yet.",
+       "at": 4.68
+      }
+     ],
+     "zone": "center",
+     "out": 5.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-vault-empty",
+   "asset": {
+    "file": "photo-vault-empty.jpg"
+   },
+   "credit": "Historic American Buildings Survey, Library of Congress (HABS CA-2185-17, Anglo and London Paris National Bank, San Francisco)"
+  },
+  {
+   "shot_id": "E15_82",
+   "start": 538.529,
+   "end": 544.049,
+   "duration_s": 5.52,
+   "narration": {
+    "cue_id": "E15_106"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "LICENSED TO REOPEN \u00b7 THE PASS MARK",
+     "reveal": [
+      1.77,
+      2.57
+     ],
+     "out": 5.52
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.7449,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-license-cert",
+   "asset": {
+    "file": "doc-license-cert.jpg"
+   },
+   "credit": "Licence to Reopen form enclosed in Federal Reserve Bank of New York Circular No. 1178, March 12, 1933 \u00b7 Federal Reserve Bank of St. Louis (FRASER)"
+  },
+  {
+   "shot_id": "E15_83",
+   "start": 544.049,
+   "end": 548.969,
+   "duration_s": 4.92,
+   "narration": {
+    "cue_id": "E15_107"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "SECTION 11(N) \u00b7 THE GOLD POWER",
+     "reveal": [
+      1.57,
+      2.37
+     ],
+     "out": 4.92
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.6462,
+    "band_none": "the spoken passage is carried by this framed page itself; the frozen line measurer cannot ground a derived band on this scan (bands-plan.md records the measurement verdict), so the page ships unbanded"
+   },
+   "asset_id": "doc-stat-48-11n",
+   "asset": {
+    "file": "doc-stat-48-11n.jpg"
+   },
+   "credit": "Emergency Banking Act \u00a711(n) amendment, 48 Stat. 2 \u00b7 U.S. Government Printing Office (govinfo)"
+  },
+  {
+   "shot_id": "E15_84",
+   "start": 548.969,
+   "end": 555.129,
+   "duration_s": 6.16,
+   "narration": {
+    "cue_id": "E15_108"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In its first title, Congress had added a new power to the Federal Reserve Act \u2014 section 11(n).",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "its",
+       "at": 0.12
+      },
+      {
+       "text": "first",
+       "at": 0.26
+      },
+      {
+       "text": "title,",
+       "at": 0.62
+      },
+      {
+       "text": "Congress",
+       "at": 1.18
+      },
+      {
+       "text": "had",
+       "at": 1.48
+      },
+      {
+       "text": "added",
+       "at": 1.7
+      },
+      {
+       "text": "a",
+       "at": 1.96
+      },
+      {
+       "text": "new",
+       "at": 2.2
+      },
+      {
+       "text": "power",
+       "at": 2.4
+      },
+      {
+       "text": "to",
+       "at": 2.74
+      },
+      {
+       "text": "the",
+       "at": 2.94
+      },
+      {
+       "text": "Federal",
+       "at": 3.08
+      },
+      {
+       "text": "Reserve",
+       "at": 3.38
+      },
+      {
+       "text": "Act",
+       "at": 3.64
+      },
+      {
+       "text": "\u2014",
+       "at": 3.64
+      },
+      {
+       "text": "section",
+       "at": 4.38
+      },
+      {
+       "text": "11(n).",
+       "at": 4.54
+      }
+     ],
+     "zone": "center",
+     "out": 6.16
+    },
+    "focal": {
+     "x": 0.7216,
+     "y": 0.6439
+    }
+   },
+   "asset_id": "photo-treasury-2",
+   "asset": {
+    "file": "photo-treasury-2.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, National Photo Company Collection, LC-DIG-npcc-00092"
+  },
+  {
+   "shot_id": "E15_85",
+   "start": 555.129,
+   "end": 564.869,
+   "duration_s": 9.74,
+   "narration": {
+    "cue_id": "E15_109"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It empowered the Secretary of the Treasury to require any person to deliver all gold coin, bullion, and gold certificates to the Treasurer of the United States.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "empowered",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 0.54
+      },
+      {
+       "text": "Secretary",
+       "at": 0.72
+      },
+      {
+       "text": "of",
+       "at": 1.14
+      },
+      {
+       "text": "the",
+       "at": 1.38
+      },
+      {
+       "text": "Treasury",
+       "at": 1.5
+      },
+      {
+       "text": "to",
+       "at": 1.8
+      },
+      {
+       "text": "require",
+       "at": 2.1
+      },
+      {
+       "text": "any",
+       "at": 2.46
+      },
+      {
+       "text": "person",
+       "at": 2.88
+      },
+      {
+       "text": "to",
+       "at": 3.28
+      },
+      {
+       "text": "deliver",
+       "at": 3.7
+      },
+      {
+       "text": "all",
+       "at": 4.02
+      },
+      {
+       "text": "gold",
+       "at": 4.4
+      },
+      {
+       "text": "coin,",
+       "at": 4.72
+      },
+      {
+       "text": "bullion,",
+       "at": 5.54
+      },
+      {
+       "text": "and",
+       "at": 5.8
+      },
+      {
+       "text": "gold",
+       "at": 6.2
+      },
+      {
+       "text": "certificates",
+       "at": 6.44
+      },
+      {
+       "text": "to",
+       "at": 7.02
+      },
+      {
+       "text": "the",
+       "at": 7.24
+      },
+      {
+       "text": "Treasurer",
+       "at": 7.48
+      },
+      {
+       "text": "of",
+       "at": 7.84
+      },
+      {
+       "text": "the",
+       "at": 8.06
+      },
+      {
+       "text": "United",
+       "at": 8.16
+      },
+      {
+       "text": "States.",
+       "at": 8.46
+      }
+     ],
+     "zone": "center",
+     "out": 9.74
+    },
+    "focal": {
+     "x": 0.5023,
+     "y": 0.2285
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-gold-certificate",
+   "asset": {
+    "file": "doc-gold-certificate.jpg"
+   },
+   "credit": "1928 $20 gold certificate \u00b7 Smithsonian National Museum of American History, National Numismatic Collection"
+  },
+  {
+   "shot_id": "E15_86",
+   "start": 564.869,
+   "end": 568.349,
+   "duration_s": 3.48,
+   "narration": {
+    "cue_ids": [
+     "E15_110",
+     "E15_111"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In March, the power slept. It did not need to wake.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "March,",
+       "at": 0.1
+      },
+      {
+       "text": "the",
+       "at": 0.64
+      },
+      {
+       "text": "power",
+       "at": 0.84
+      },
+      {
+       "text": "slept.",
+       "at": 1.02
+      },
+      {
+       "text": "It",
+       "at": 1.94
+      },
+      {
+       "text": "did",
+       "at": 2.04
+      },
+      {
+       "text": "not",
+       "at": 2.22
+      },
+      {
+       "text": "need",
+       "at": 2.38
+      },
+      {
+       "text": "to",
+       "at": 2.52
+      },
+      {
+       "text": "wake.",
+       "at": 2.72
+      }
+     ],
+     "zone": "center",
+     "out": 3.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-dawn",
+   "asset": {
+    "file": "photo-capitol-dawn.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division, item 92519181"
+  },
+  {
+   "shot_id": "E15_87",
+   "start": 568.349,
+   "end": 576.769,
+   "duration_s": 8.42,
+   "narration": {
+    "cue_id": "E15_112"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The gold was walking back in on its own \u2014 six hundred and thirty million dollars of it \u2014 across the same counters it had fled a month before.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.05
+      },
+      {
+       "text": "gold",
+       "at": 0.06
+      },
+      {
+       "text": "was",
+       "at": 0.28
+      },
+      {
+       "text": "walking",
+       "at": 0.46
+      },
+      {
+       "text": "back",
+       "at": 0.78
+      },
+      {
+       "text": "in",
+       "at": 1.12
+      },
+      {
+       "text": "on",
+       "at": 1.32
+      },
+      {
+       "text": "its",
+       "at": 1.52
+      },
+      {
+       "text": "own",
+       "at": 1.66
+      },
+      {
+       "text": "\u2014",
+       "at": 1.66
+      },
+      {
+       "text": "six",
+       "at": 2.53
+      },
+      {
+       "text": "hundred",
+       "at": 2.53
+      },
+      {
+       "text": "and",
+       "at": 2.58
+      },
+      {
+       "text": "thirty",
+       "at": 2.58
+      },
+      {
+       "text": "million",
+       "at": 3.4
+      },
+      {
+       "text": "dollars",
+       "at": 3.79
+      },
+      {
+       "text": "of",
+       "at": 3.88
+      },
+      {
+       "text": "it",
+       "at": 4.48
+      },
+      {
+       "text": "\u2014",
+       "at": 4.48
+      },
+      {
+       "text": "across",
+       "at": 4.92
+      },
+      {
+       "text": "the",
+       "at": 5.02
+      },
+      {
+       "text": "same",
+       "at": 5.22
+      },
+      {
+       "text": "counters",
+       "at": 5.48
+      },
+      {
+       "text": "it",
+       "at": 5.86
+      },
+      {
+       "text": "had",
+       "at": 6.1
+      },
+      {
+       "text": "fled",
+       "at": 6.2
+      },
+      {
+       "text": "a",
+       "at": 6.5
+      },
+      {
+       "text": "month",
+       "at": 6.72
+      },
+      {
+       "text": "before.",
+       "at": 6.98
+      }
+     ],
+     "zone": "center",
+     "out": 8.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-frb-bulletin-4",
+   "asset": {
+    "file": "doc-frb-bulletin-4.jpg"
+   },
+   "credit": "Federal Reserve Bulletin, April 1933, p. 213 \u00b7 Federal Reserve Board (FRASER)"
+  },
+  {
+   "shot_id": "E15_88",
+   "start": 576.769,
+   "end": 581.049,
+   "duration_s": 4.28,
+   "narration": {
+    "cue_id": "E15_113"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But a power written into law does not expire when the emergency fades.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.12
+      },
+      {
+       "text": "power",
+       "at": 0.2
+      },
+      {
+       "text": "written",
+       "at": 0.52
+      },
+      {
+       "text": "into",
+       "at": 0.8
+      },
+      {
+       "text": "law",
+       "at": 1.02
+      },
+      {
+       "text": "does",
+       "at": 1.28
+      },
+      {
+       "text": "not",
+       "at": 1.54
+      },
+      {
+       "text": "expire",
+       "at": 1.72
+      },
+      {
+       "text": "when",
+       "at": 2.22
+      },
+      {
+       "text": "the",
+       "at": 2.4
+      },
+      {
+       "text": "emergency",
+       "at": 2.52
+      },
+      {
+       "text": "fades.",
+       "at": 3.02
+      }
+     ],
+     "zone": "center",
+     "out": 4.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-law-book",
+   "asset": {
+    "file": "photo-law-book.jpg"
+   },
+   "credit": "United States Statutes at Large volumes (via Wikimedia Commons, transferred from en.wikipedia by Kelly)"
+  },
+  {
+   "shot_id": "E15_89",
+   "start": 581.049,
+   "end": 586.88,
+   "duration_s": 5.831,
+   "narration": {
+    "cue_ids": [
+     "E15_114",
+     "E15_115"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The banks had sat their examination, and most of them had passed. The gold had not been examined yet.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "banks",
+       "at": 0.12
+      },
+      {
+       "text": "had",
+       "at": 0.4
+      },
+      {
+       "text": "sat",
+       "at": 0.66
+      },
+      {
+       "text": "their",
+       "at": 0.92
+      },
+      {
+       "text": "examination,",
+       "at": 1.08
+      },
+      {
+       "text": "and",
+       "at": 1.84
+      },
+      {
+       "text": "most",
+       "at": 2.18
+      },
+      {
+       "text": "of",
+       "at": 2.42
+      },
+      {
+       "text": "them",
+       "at": 2.52
+      },
+      {
+       "text": "had",
+       "at": 2.66
+      },
+      {
+       "text": "passed.",
+       "at": 2.78
+      },
+      {
+       "text": "The",
+       "at": 3.8
+      },
+      {
+       "text": "gold",
+       "at": 3.92
+      },
+      {
+       "text": "had",
+       "at": 4.24
+      },
+      {
+       "text": "not",
+       "at": 4.44
+      },
+      {
+       "text": "been",
+       "at": 4.62
+      },
+      {
+       "text": "examined",
+       "at": 4.76
+      },
+      {
+       "text": "yet.",
+       "at": 5.16
+      }
+     ],
+     "zone": "center",
+     "out": 5.831
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-vault-door",
+   "asset": {
+    "file": "photo-gold-vault-door.jpg"
+   },
+   "credit": "New York Federal Reserve Bank vault entrance (via Wikimedia Commons)"
+  },
+  {
+   "shot_id": "E15_90",
+   "start": 586.88,
+   "end": 593.38,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE BLACK FRIDAY",
+     "subline": "The gold corner that broke Wall Street.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

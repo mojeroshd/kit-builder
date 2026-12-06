@@ -1,0 +1,10 @@
+{
+  "episode": "e15-bank-holiday",
+  "id_prefix": "E15",
+  "fps": 30,
+  "total_end": 586.88,
+  "endcard_hold": 6.5,
+  "master_sha256": "0df223a0d1dafa31c4797552b4d655fe14dd6481d84de26accafe49a02a9aea7",
+  "expect_words": 1597,
+  "expect_sentences": 115
+}

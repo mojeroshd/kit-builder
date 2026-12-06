@@ -1,0 +1,16 @@
+photo-bank-closed
+photo-failed-bank
+photo-ledgers
+photo-crowd-street
+photo-bank-interior
+photo-closed-sign
+photo-bank-exterior
+photo-examiners
+photo-reno
+photo-nevada-bank
+photo-detroit
+photo-gm-bldg
+photo-clearing-city
+photo-reopen-queue
+photo-deposit-lobby
+photo-queue-return

@@ -1,0 +1,178 @@
+{
+ "doc-gold-certificate": {
+  "x": 0.5023,
+  "y": 0.2285
+ },
+ "doc-newspaper-feb14": {
+  "x": 0.7799,
+  "y": 0.2433
+ },
+ "doc-newspaper-mar13": {
+  "x": 0.5601,
+  "y": 0.218
+ },
+ "doc-newspaper-mar15": {
+  "x": 0.7522,
+  "y": 0.1293
+ },
+ "doc-newspaper-mar16": {
+  "x": 0.2107,
+  "y": 0.1823
+ },
+ "doc-newspaper-mar21": {
+  "x": 0.6461,
+  "y": 0.1749
+ },
+ "doc-newspaper-mar24": {
+  "x": 0.6055,
+  "y": 0.1933
+ },
+ "doc-newspaper-mar25": {
+  "x": 0.1971,
+  "y": 0.1893
+ },
+ "doc-newspaper-mar4": {
+  "x": 0.4453,
+  "y": 0.2474
+ },
+ "doc-newspaper-mar5": {
+  "x": 0.5049,
+  "y": 0.252
+ },
+ "doc-newspaper-mar6": {
+  "x": 0.6207,
+  "y": 0.1997
+ },
+ "doc-scrip": {
+  "x": 0.9558,
+  "y": 0.3306
+ },
+ "map-usa-1933": {
+  "x": 0.736,
+  "y": 0.3162
+ },
+ "photo-bank-closed": {
+  "x": 0.86,
+  "y": 0.5575
+ },
+ "photo-bank-run-2": {
+  "x": 0.2298,
+  "y": 0.7124
+ },
+ "photo-bank-run": {
+  "x": 0.093,
+  "y": 0.5828
+ },
+ "photo-banks-street": {
+  "x": 0.5265,
+  "y": 0.7531
+ },
+ "photo-cash-deposit": {
+  "x": 0.436,
+  "y": 0.5237
+ },
+ "photo-closed-bank": {
+  "x": 0.7526,
+  "y": 0.473
+ },
+ "photo-conservator": {
+  "x": 0.3148,
+  "y": 0.8066
+ },
+ "photo-crowd-street": {
+  "x": 0.3266,
+  "y": 0.4628
+ },
+ "photo-currency-press": {
+  "x": 0.6142,
+  "y": 0.3364
+ },
+ "photo-examiner": {
+  "x": 0.563,
+  "y": 0.8042
+ },
+ "photo-fdr-desk": {
+  "x": 0.8987,
+  "y": 0.2192
+ },
+ "photo-fdr-portrait": {
+  "x": 0.4757,
+  "y": 0.3507
+ },
+ "photo-fdr-radio": {
+  "x": 0.3523,
+  "y": 0.1799
+ },
+ "photo-frbny": {
+  "x": 0.254,
+  "y": 0.9638
+ },
+ "photo-gold-coins": {
+  "x": 0.2512,
+  "y": 0.2225
+ },
+ "photo-hoover": {
+  "x": 0.4538,
+  "y": 0.1782
+ },
+ "photo-house-chamber-2": {
+  "x": 0.1929,
+  "y": 0.6344
+ },
+ "photo-house-chamber": {
+  "x": 0.5429,
+  "y": 0.8174
+ },
+ "photo-inauguration": {
+  "x": 0.8022,
+  "y": 0.4229
+ },
+ "photo-jesse-jones": {
+  "x": 0.5906,
+  "y": 0.2821
+ },
+ "photo-ledger-books": {
+  "x": 0.8213,
+  "y": 0.3993
+ },
+ "photo-liberty-parade": {
+  "x": 0.8899,
+  "y": 0.6033
+ },
+ "photo-nyse": {
+  "x": 0.0886,
+  "y": 0.4308
+ },
+ "photo-reno": {
+  "x": 0.8038,
+  "y": 0.815
+ },
+ "photo-reopen-queue": {
+  "x": 0.0932,
+  "y": 0.5824
+ },
+ "photo-senate": {
+  "x": 0.1425,
+  "y": 0.5677
+ },
+ "photo-ticker": {
+  "x": 0.4381,
+  "y": 0.4319
+ },
+ "photo-treasury-2": {
+  "x": 0.7216,
+  "y": 0.6439
+ },
+ "photo-union-guardian": {
+  "x": 0.1174,
+  "y": 0.6088
+ },
+ "photo-wingfield": {
+  "x": 0.5226,
+  "y": 0.3154
+ },
+ "photo-woodin": {
+  "x": 0.4632,
+  "y": 0.2149
+ }
+}

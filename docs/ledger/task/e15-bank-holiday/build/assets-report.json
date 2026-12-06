@@ -1,0 +1,1226 @@
+{
+ "doc-congressional-record": {
+  "raw_size": [
+   1731,
+   2384
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1731,
+   2384
+  ]
+ },
+ "doc-eo-6073": {
+  "raw_size": [
+   1596,
+   2002
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0006,
+   0.0644,
+   0.1159,
+   0.0025
+  ],
+  "ink_worst_one_sided": 0.1159,
+  "out_size": [
+   1596,
+   2002
+  ]
+ },
+ "doc-frb-bulletin-2": {
+  "raw_size": [
+   1450,
+   2100
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0007,
+   0.0457,
+   0.0766,
+   0.0019
+  ],
+  "ink_worst_one_sided": 0.0766,
+  "out_size": [
+   1450,
+   2100
+  ]
+ },
+ "doc-frb-bulletin-3": {
+  "raw_size": [
+   1453,
+   2100
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0007,
+   0.0462,
+   0.0805,
+   0.0019
+  ],
+  "ink_worst_one_sided": 0.0805,
+  "out_size": [
+   1453,
+   2100
+  ]
+ },
+ "doc-frb-bulletin-4": {
+  "raw_size": [
+   1450,
+   2100
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0007,
+   0.0462,
+   0.0786,
+   0.0019
+  ],
+  "ink_worst_one_sided": 0.0786,
+  "out_size": [
+   1450,
+   2100
+  ]
+ },
+ "doc-frb-bulletin-5": {
+  "raw_size": [
+   2175,
+   3150
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0009,
+   0.0457,
+   0.0736,
+   0.0022
+  ],
+  "ink_worst_one_sided": 0.0736,
+  "out_size": [
+   1768,
+   2560
+  ]
+ },
+ "doc-frb-bulletin": {
+  "raw_size": [
+   1453,
+   2100
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0007,
+   0.0929,
+   0.0819,
+   0.0019
+  ],
+  "ink_worst_one_sided": 0.0929,
+  "out_size": [
+   1453,
+   2100
+  ]
+ },
+ "doc-gold-certificate": {
+  "raw_size": [
+   1764,
+   1550
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0249,
+   0.0265,
+   0.0221,
+   0.0277
+  ],
+  "ink_worst_one_sided": 0.0277,
+  "out_size": [
+   1764,
+   1550
+  ]
+ },
+ "doc-license-cert": {
+  "raw_size": [
+   2309,
+   3100
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1907,
+   2560
+  ]
+ },
+ "doc-license-list": {
+  "raw_size": [
+   1603,
+   2141
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0462,
+   0.0827,
+   0.0012,
+   0.0019
+  ],
+  "ink_worst_one_sided": 0.0827,
+  "out_size": [
+   1603,
+   2141
+  ]
+ },
+ "doc-newspaper-feb14": {
+  "raw_size": [
+   7498,
+   9698
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1979,
+   2560
+  ]
+ },
+ "doc-newspaper-mar13": {
+  "raw_size": [
+   5903,
+   7857
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0043
+  ],
+  "ink_worst_one_sided": 0.0043,
+  "out_size": [
+   1923,
+   2560
+  ]
+ },
+ "doc-newspaper-mar15": {
+  "raw_size": [
+   5779,
+   7774
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0014,
+   0.0003,
+   0.0,
+   0.0015
+  ],
+  "ink_worst_one_sided": 0.0015,
+  "out_size": [
+   1903,
+   2560
+  ]
+ },
+ "doc-newspaper-mar16": {
+  "raw_size": [
+   5856,
+   7827
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0017,
+   0.0017,
+   0.0,
+   0.0008
+  ],
+  "ink_worst_one_sided": 0.0017,
+  "out_size": [
+   1915,
+   2560
+  ]
+ },
+ "doc-newspaper-mar17": {
+  "raw_size": [
+   5819,
+   7816
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.002,
+   0.0,
+   0.0051
+  ],
+  "ink_worst_one_sided": 0.0051,
+  "out_size": [
+   1906,
+   2560
+  ]
+ },
+ "doc-newspaper-mar21": {
+  "raw_size": [
+   5750,
+   7774
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0005,
+   0.0,
+   0.0012,
+   0.0021
+  ],
+  "ink_worst_one_sided": 0.0021,
+  "out_size": [
+   1893,
+   2560
+  ]
+ },
+ "doc-newspaper-mar23": {
+  "raw_size": [
+   5812,
+   7826
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0005,
+   0.0004,
+   0.0002,
+   0.0056
+  ],
+  "ink_worst_one_sided": 0.0056,
+  "out_size": [
+   1901,
+   2560
+  ]
+ },
+ "doc-newspaper-mar24": {
+  "raw_size": [
+   5768,
+   7780
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0002,
+   0.0003,
+   0.0009,
+   0.001
+  ],
+  "ink_worst_one_sided": 0.001,
+  "out_size": [
+   1898,
+   2560
+  ]
+ },
+ "doc-newspaper-mar25": {
+  "raw_size": [
+   5805,
+   7787
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0057,
+   0.0019,
+   0.0,
+   0.0004
+  ],
+  "ink_worst_one_sided": 0.0057,
+  "out_size": [
+   1908,
+   2560
+  ]
+ },
+ "doc-newspaper-mar4": {
+  "raw_size": [
+   5849,
+   7820
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0003,
+   0.0002,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0003,
+  "out_size": [
+   1915,
+   2560
+  ]
+ },
+ "doc-newspaper-mar5": {
+  "raw_size": [
+   5805,
+   7825
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0006,
+   0.001,
+   0.0029
+  ],
+  "ink_worst_one_sided": 0.0029,
+  "out_size": [
+   1899,
+   2560
+  ]
+ },
+ "doc-newspaper-mar6": {
+  "raw_size": [
+   5825,
+   7858
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0029,
+   0.0025,
+   0.0,
+   0.0047
+  ],
+  "ink_worst_one_sided": 0.0047,
+  "out_size": [
+   1898,
+   2560
+  ]
+ },
+ "doc-occ-table": {
+  "raw_size": [
+   1700,
+   2200
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.1471,
+   0.0905,
+   0.1471,
+   0.0495
+  ],
+  "ink_worst_one_sided": 0.1471,
+  "out_size": [
+   1700,
+   2200
+  ]
+ },
+ "doc-proc-2038": {
+  "raw_size": [
+   1546,
+   2309
+  ],
+  "content_class": "document",
+  "crop": "explicit",
+  "cropped_size": [
+   1454,
+   963
+  ],
+  "out_size": [
+   1454,
+   963
+  ]
+ },
+ "doc-proc-2039": {
+  "raw_size": [
+   1546,
+   2309
+  ],
+  "content_class": "document",
+  "crop": "explicit",
+  "cropped_size": [
+   1454,
+   939
+  ],
+  "out_size": [
+   1454,
+   939
+  ]
+ },
+ "doc-proc-2040": {
+  "raw_size": [
+   1546,
+   2309
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1546,
+   2309
+  ]
+ },
+ "doc-record-bill": {
+  "raw_size": [
+   1726,
+   2379
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1726,
+   2379
+  ]
+ },
+ "doc-scrip": {
+  "raw_size": [
+   1572,
+   712
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1572,
+   712
+  ]
+ },
+ "doc-stat-48-1": {
+  "raw_size": [
+   1512,
+   2312
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1512,
+   2312
+  ]
+ },
+ "doc-stat-48-11n": {
+  "raw_size": [
+   1496,
+   2315
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1496,
+   2315
+  ]
+ },
+ "doc-treasury-statement": {
+  "raw_size": [
+   3070,
+   4210
+  ],
+  "content_class": null,
+  "out_size": [
+   1867,
+   2560
+  ]
+ },
+ "doc-twea-5b": {
+  "raw_size": [
+   1527,
+   2287
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1527,
+   2287
+  ]
+ },
+ "doc-twea-title": {
+  "raw_size": [
+   1533,
+   2299
+  ],
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1533,
+   2299
+  ]
+ },
+ "map-fed-districts": {
+  "raw_size": [
+   2380,
+   1366
+  ],
+  "content_class": "map",
+  "ink_margins": [
+   0.021,
+   0.0161,
+   0.0933,
+   0.0073
+  ],
+  "ink_worst_one_sided": 0.0933,
+  "out_size": [
+   2380,
+   1366
+  ]
+ },
+ "map-usa-1933": {
+  "raw_size": [
+   8395,
+   6258
+  ],
+  "content_class": "map",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0021,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0021,
+  "out_size": [
+   2560,
+   1908
+  ]
+ },
+ "photo-bank-closed": {
+  "raw_size": [
+   600,
+   474
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   600,
+   474
+  ]
+ },
+ "photo-bank-exterior": {
+  "raw_size": [
+   1000,
+   586
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1000,
+   586
+  ]
+ },
+ "photo-bank-interior": {
+  "raw_size": [
+   5021,
+   4044
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2062
+  ]
+ },
+ "photo-bank-run-2": {
+  "raw_size": [
+   2840,
+   2226
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2007
+  ]
+ },
+ "photo-bank-run": {
+  "raw_size": [
+   1920,
+   1570
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1920,
+   1570
+  ]
+ },
+ "photo-bank-vault": {
+  "raw_size": [
+   2938,
+   1452
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1265
+  ]
+ },
+ "photo-banks-street": {
+  "raw_size": [
+   4096,
+   3298
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2061
+  ]
+ },
+ "photo-capitol-dawn": {
+  "raw_size": [
+   1536,
+   1085
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1536,
+   1085
+  ]
+ },
+ "photo-capitol": {
+  "raw_size": [
+   8112,
+   6502
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2052
+  ]
+ },
+ "photo-cash-deposit": {
+  "raw_size": [
+   700,
+   569
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   700,
+   569
+  ]
+ },
+ "photo-clearing-city": {
+  "raw_size": [
+   2191,
+   3366
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1666,
+   2560
+  ]
+ },
+ "photo-closed-bank": {
+  "raw_size": [
+   13907,
+   10577
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1947
+  ]
+ },
+ "photo-conservator": {
+  "raw_size": [
+   4096,
+   3271
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2044
+  ]
+ },
+ "photo-crowd-street": {
+  "raw_size": [
+   4888,
+   5104
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2452,
+   2560
+  ]
+ },
+ "photo-currency-press": {
+  "raw_size": [
+   9178,
+   6298
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1757
+  ]
+ },
+ "photo-detroit": {
+  "raw_size": [
+   5920,
+   4573
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1978
+  ]
+ },
+ "photo-examiner": {
+  "raw_size": [
+   10072,
+   8086
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2055
+  ]
+ },
+ "photo-failed-bank": {
+  "raw_size": [
+   3175,
+   4325
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1879,
+   2560
+  ]
+ },
+ "photo-fdr-desk": {
+  "raw_size": [
+   9248,
+   7307
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2023
+  ]
+ },
+ "photo-fdr-portrait": {
+  "raw_size": [
+   2488,
+   2928
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2175,
+   2560
+  ]
+ },
+ "photo-fdr-radio": {
+  "raw_size": [
+   2680,
+   2088
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1995
+  ]
+ },
+ "photo-frbny": {
+  "raw_size": [
+   2870,
+   4065
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1807,
+   2560
+  ]
+ },
+ "photo-gm-bldg": {
+  "raw_size": [
+   5120,
+   4089
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2044
+  ]
+ },
+ "photo-gold-coins": {
+  "raw_size": [
+   9817,
+   5000
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1304
+  ]
+ },
+ "photo-gold-hoard": {
+  "raw_size": [
+   5120,
+   4066
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2033
+  ]
+ },
+ "photo-gold-vault-door": {
+  "raw_size": [
+   800,
+   534
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   800,
+   534
+  ]
+ },
+ "photo-gold-vault": {
+  "raw_size": [
+   3000,
+   2336
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1993
+  ]
+ },
+ "photo-guardian-bldg": {
+  "raw_size": [
+   2000,
+   3608
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1419,
+   2560
+  ]
+ },
+ "photo-hoover": {
+  "raw_size": [
+   8156,
+   10339
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2019,
+   2560
+  ]
+ },
+ "photo-house-chamber-2": {
+  "raw_size": [
+   4096,
+   3306
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2066
+  ]
+ },
+ "photo-house-chamber": {
+  "raw_size": [
+   4096,
+   3293
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2058
+  ]
+ },
+ "photo-inauguration": {
+  "raw_size": [
+   3850,
+   3146
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2092
+  ]
+ },
+ "photo-jesse-jones": {
+  "raw_size": [
+   5109,
+   3958
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1983
+  ]
+ },
+ "photo-law-book": {
+  "raw_size": [
+   2370,
+   1914
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2370,
+   1914
+  ]
+ },
+ "photo-ledger-books": {
+  "raw_size": [
+   1536,
+   1206
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1536,
+   1206
+  ]
+ },
+ "photo-ledger-close": {
+  "raw_size": [
+   2120,
+   1452
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2120,
+   1452
+  ]
+ },
+ "photo-ledgers": {
+  "raw_size": [
+   13760,
+   10566
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1966
+  ]
+ },
+ "photo-liberty-parade": {
+  "raw_size": [
+   1024,
+   701
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1024,
+   701
+  ]
+ },
+ "photo-main-street": {
+  "raw_size": [
+   4388,
+   3195
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1864
+  ]
+ },
+ "photo-nevada-bank": {
+  "raw_size": [
+   879,
+   1002
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   879,
+   1002
+  ]
+ },
+ "photo-nyse": {
+  "raw_size": [
+   4537,
+   3004
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1695
+  ]
+ },
+ "photo-reno": {
+  "raw_size": [
+   1000,
+   587
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1000,
+   587
+  ]
+ },
+ "photo-reopen-queue": {
+  "raw_size": [
+   2000,
+   1635
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2000,
+   1635
+  ]
+ },
+ "photo-senate": {
+  "raw_size": [
+   5949,
+   4272
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1838
+  ]
+ },
+ "photo-smalltown-bank": {
+  "raw_size": [
+   4896,
+   5496
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2281,
+   2560
+  ]
+ },
+ "photo-suspended-bank": {
+  "raw_size": [
+   8616,
+   6288
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1868
+  ]
+ },
+ "photo-ticker": {
+  "raw_size": [
+   3070,
+   3798
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2069,
+   2560
+  ]
+ },
+ "photo-treasury-2": {
+  "raw_size": [
+   5247,
+   4225
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2061
+  ]
+ },
+ "photo-treasury-3": {
+  "raw_size": [
+   1536,
+   1073
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1536,
+   1073
+  ]
+ },
+ "photo-treasury": {
+  "raw_size": [
+   4953,
+   3993
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2064
+  ]
+ },
+ "photo-union-guardian": {
+  "raw_size": [
+   3024,
+   4032
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1920,
+   2560
+  ]
+ },
+ "photo-vault-empty": {
+  "raw_size": [
+   3840,
+   3039
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2026
+  ]
+ },
+ "photo-white-house": {
+  "raw_size": [
+   4096,
+   3284
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2052
+  ]
+ },
+ "photo-wingfield": {
+  "raw_size": [
+   4153,
+   5748
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1850,
+   2560
+  ]
+ },
+ "photo-woodin": {
+  "raw_size": [
+   2971,
+   4322
+  ],
+  "content_class": "photograph",
+  "out_size": [
+   1760,
+   2560
+  ]
+ }
+}
