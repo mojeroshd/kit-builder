@@ -23023,6 +23023,30 @@
       "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     },
     {
+      "id": "test_sample_path.SampleWindows.test_long_unbroken_cue_middle_validates",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_long_middle_hand_cut_to_20s_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+      "id": "test_sample_path.SampleWindows.test_long_middle_mid_cue_cut_refused",
+      "path": "tests/test_sample_path.py",
+      "status": "active",
+      "reason": "Programme items (e)+(m): the one sample path \u2014 shared windows, atomic full-mix sample builder, completion manifest, sample-stage web review removed",
+      "profile": "extended_active",
+      "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
       "id": "test_sample_path.SampleWindows.test_input_identity_binds_every_input",
       "path": "tests/test_sample_path.py",
       "status": "active",
