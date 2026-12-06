@@ -307,4 +307,53 @@ print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")
     sys.exit(1)
+# Round 8 (re-attack 3, NV-7): the walk classifies by
+# content, not name, and an entry it cannot classify is
+# refused — never skipped. Two shapes: (a) a dangling
+# symlink (an entry that is not a file and cannot be
+# opened) escaped because the walk only collected
+# is_file() entries; (b) an UNREADABLE file with a
+# non-media extension escaped because _sniffs_audio
+# swallowed the read error into False. Controls: a
+# readable non-audio file with a non-media name still
+# skips cleanly, and the real-tree scans above stay
+# clean.
+import os as _os_r8
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    _r8_wav = (b'RIFF' + (36).to_bytes(4, 'little')
+               + b'WAVEfmt ' + b'\x00' * 16)
+    (td / 'ok.txt').write_text('a readable note')
+    (td / 'voice.wav').write_bytes(_r8_wav)
+    _os_r8.symlink(td / 'missing-target.bin',
+                   td / 'dangling.txt')
+    out = ad.scan_paths([td])
+    expect('a dangling symlink in the tree is refused, '
+           'not skipped (round 8 NV-7)',
+           out['state'] != 'PASS'
+           and any('dangling' in r
+                   for r in out['refused']), str(out))
+with tempfile.TemporaryDirectory() as td:
+    td = Path(td)
+    (td / 'ok.txt').write_text('a readable note')
+    out = ad.scan_paths([td])
+    expect('a readable non-audio tree still scans '
+           'clean (round 8 control)',
+           out['refused'] == [], str(out))
+if hasattr(_os_r8, 'geteuid') and _os_r8.geteuid() != 0:
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        bad = td / 'hidden.txt'
+        bad.write_bytes(_r8_wav)
+        bad.chmod(0)
+        try:
+            out = ad.scan_paths([td])
+            expect('an unreadable non-media file is '
+                   'refused, never skipped (round 8 '
+                   'NV-7)',
+                   out['state'] != 'PASS'
+                   and out['refused'], str(out))
+        finally:
+            bad.chmod(0o644)
+
 print("all audio-denylist expectations hold")

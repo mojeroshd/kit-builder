@@ -748,6 +748,166 @@ expect("R6-E14 control: E14_75's own shape — the "
        layer["status"] == "PASS",
        json.dumps(layer)[:300])
 
+# ============================================================
+# ROUND 8 (re-attack 3) — the fold by category, the
+# widened separator/marker families, the comma form on
+# card fields, and the band_none decoy. Report shapes
+# N4-N9 (markers), N12-N16 (names), N24-N26 (decoys).
+# ============================================================
+ok, layer = _fails_with(
+    _caption("N‌EXT: THE GLASS STEAGALL ACT"),
+    "NOT_NEXT_IN_QUEUE")
+expect("R8-E1: a ZWNJ (U+200C) inside the marker no "
+       "longer hides it (the fold strips category Cf)",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _caption("NEXT: THE PA‍NIC OF 1907"),
+    "ALREADY_PUBLISHED")
+expect("R8-E2: a ZWJ (U+200D) inside a published name "
+       "no longer splits it", ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    {"shot_id": "R8S", "template": "PhotoCard",
+     "props": {"card": {"title": "THE PANIC OF 190⁣7"}}},
+    "ALREADY_PUBLISHED")
+expect("R8-E3: U+2063 inside a published name no "
+       "longer splits it", ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    {"shot_id": "R8S", "template": "PhotoCard",
+     "props": {"card": {"title": "THE PA͏NIC OF 1907"}}},
+    "ALREADY_PUBLISHED")
+expect("R8-E4: U+034F (the combining grapheme joiner, "
+       "combining class 0) is stripped by the fold",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    {"shot_id": "R8S", "template": "PhotoCard",
+     "props": {"card": {"title": "THE PANIC OF 190᠎7"}}},
+    "ALREADY_PUBLISHED")
+expect("R8-E5: U+180E inside a published name no "
+       "longer splits it", ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _caption("Next » The Glass Steagall Act"),
+    "NOT_NEXT_IN_QUEUE")
+expect("R8-E6: '»' is a separator character",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _caption("Next → The Glass Steagall Act"),
+    "NOT_NEXT_IN_QUEUE")
+expect("R8-E7: '→' is a separator character",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _caption("Next film: The Glass Steagall Act."),
+    "NOT_NEXT_IN_QUEUE")
+expect("R8-E8: 'NEXT FILM' is a promise marker",
+       ok, json.dumps(layer)[:300])
+ok, layer = _fails_with(
+    _ec("THE BANK HOLIDAY",
+        "Next time, the Glass Steagall Act."),
+    "NOT_NEXT_IN_QUEUE")
+expect("R8-E9: the comma form with an invented title "
+       "on a NEXT card's field is judged by (b3)",
+       ok, json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [{"shot_id": "R8S", "template": "PhotoCard",
+                "props": {"card": {
+                    "title": "Next time, The Glass "
+                             "Steagall Act"}}},
+               _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R8-E10: the comma form with a title-cased "
+       "remainder makes a PhotoCard a NEXT card and "
+       "FAILs", layer["status"] == "FAIL"
+       and any("NOT_NEXT_IN_QUEUE" in c.get("violations",
+                                            [])
+               for c in layer["cards"]),
+       json.dumps(layer)[:300])
+for prose in ("Next morning, the chain held.",
+              "Next time, the auditors arrived."):
+    layer = sp.run_endcard_layer(
+        {"episode": "e14-panic-1893",
+         "shots": [_stmt(prose), _ec("THE BANK HOLIDAY")]},
+        CAT)
+    expect(f"R8-E11 control: prose {prose!r} extracts "
+           "no card and the layer PASSes",
+           layer["status"] == "PASS",
+           json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [{"shot_id": "R8S", "template": "EndCard",
+                "props": {"card": {
+                    "kicker": "NEXT TIME",
+                    "title": "THE BANK HOLIDAY"}}}]}, CAT)
+expect("R8-E12 control: a bare multi-word marker as "
+       "the kicker promises no title (its own tail is "
+       "not a remainder) — the correct card PASSes",
+       layer["status"] == "PASS",
+       json.dumps(layer)[:300])
+
+
+def _docpage(props, sid="R8D"):
+    return {"shot_id": sid, "template": "DocPage",
+            "props": props}
+
+
+def _dead(layer):
+    return any("DEAD_FIELD_PROMISE" in c.get("violations",
+                                             [])
+               for c in layer["cards"])
+
+
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_docpage(
+         {"band_none": "NEXT: THE BANK HOLIDAY",
+          "caption": "NEXT: THE PANIC OF 1907"}),
+         _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R8-E13: a band_none decoy no longer hides the "
+       "rendered caption — the caption is judged "
+       "(ALREADY_PUBLISHED) and the decoy itself is "
+       "refused (DEAD_FIELD_PROMISE)",
+       layer["status"] == "FAIL"
+       and any("ALREADY_PUBLISHED" in c.get("violations",
+                                            [])
+               for c in layer["cards"])
+       and _dead(layer), json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_docpage(
+         {"band_none": "NEXT: THE BANK HOLIDAY",
+          "caption": "NEXT: THE GLASS STEAGALL ACT"}),
+         _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R8-E14: decoy + invented caption FAILs "
+       "(NOT_NEXT) with the decoy refused",
+       layer["status"] == "FAIL"
+       and any("NOT_NEXT_IN_QUEUE" in c.get("violations",
+                                            [])
+               for c in layer["cards"])
+       and _dead(layer), json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_docpage(
+         {"band_none": "NEXT: THE BANK HOLIDAY",
+          "caption": "Next time, the Panic of 1837."}),
+         _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R8-E15: decoy + comma caption naming a "
+       "queued-beyond-head episode FAILs (the weak scan "
+       "is no longer shielded by the decoy)",
+       layer["status"] == "FAIL"
+       and any("NOT_NEXT_IN_QUEUE" in c.get("violations",
+                                            [])
+               for c in layer["cards"])
+       and _dead(layer), json.dumps(layer)[:300])
+layer = sp.run_endcard_layer(
+    {"episode": "e14-panic-1893",
+     "shots": [_docpage(
+         {"band_none": "no band: the page is a table, "
+                       "no passage is read",
+          "caption": "The examiners' list, March 1933"}),
+         _ec("THE BANK HOLIDAY")]}, CAT)
+expect("R8-E16 control: a prose band_none reason is "
+       "not a promise — no dead-field card, layer PASSes",
+       layer["status"] == "PASS" and not _dead(layer),
+       json.dumps(layer)[:300])
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

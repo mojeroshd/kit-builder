@@ -354,6 +354,72 @@ expect("round 7 control: E7's topic 'Panic of 1857' "
        cc._topic_matches_title(
            E7_ENTRY, REAL_TITLES[E7_ENTRY["video_id"]]))
 
+# ROUND 8 (2026-12-05, re-attack 4) — the LINK rule:
+# a name carrying its own content tokens linked on the
+# year alone, and a name linked on marketing words.
+# The number-link is gone from the name rule; question
+# words are not content; E7's recorded-topic identity
+# is restored at the entry level, and an APPENDED
+# entry claiming an existing video gets no identity
+# pass (its topic is not the recorded topic).
+E1_TOKENS = set(cc._endcard_module().normalise(
+    REAL_TITLES["QAsjhzQA2xg"]).split())
+E4_TOKENS = set(cc._endcard_module().normalise(
+    REAL_TITLES["ZOTTpjmY1zM"]).split())
+expect("round 8: 'Silver Thursday, 1929' no longer "
+       "links to E1's title on the year alone",
+       not cc._name_matches_title(
+           "Silver Thursday, 1929", E1_TOKENS))
+expect("round 8: 'Wildcat Banking 1929' no longer "
+       "links to E1's title on the year alone",
+       not cc._name_matches_title(
+           "Wildcat Banking 1929", E1_TOKENS))
+expect("round 8: 'Why Did Silver Thursday Happen' "
+       "no longer links on WHY/DID marketing words",
+       not cc._name_matches_title(
+           "Why Did Silver Thursday Happen", E4_TOKENS))
+
+APPENDED = _copy.deepcopy(REAL_CAT)
+APPENDED["published"].append(
+    {"n": 14, "topic": "Black Friday, 1933",
+     "aliases": [], "video_id": "C-9568b9wqU"})
+TITLES_33 = dict(REAL_TITLES)
+TITLES_33["C-9568b9wqU"] = "Executive Order 6102: " \
+                           "The 1933 Gold Order"
+out = cc.compare_catalogue(
+    APPENDED, list(TITLES_33), uploaded_titles=TITLES_33)
+expect("round 8: an appended 'Black Friday, 1933' "
+       "entry over a 1933 title is flagged by name",
+       not out["ok"]
+       and any(m["topic"] == "Black Friday, 1933"
+               and m["failed_names"]
+               == ["Black Friday, 1933"]
+               for m in out["title_mismatches"]),
+       str(out["title_mismatches"]))
+
+DUP_CLAIM = _copy.deepcopy(REAL_CAT)
+DUP_CLAIM["published"].append(
+    {"n": 14, "topic": "Silver Thursday, 1929",
+     "aliases": [], "video_id": "QAsjhzQA2xg"})
+out = cc.compare_catalogue(
+    DUP_CLAIM, list(REAL_TITLES),
+    uploaded_titles=REAL_TITLES)
+expect("round 8: a duplicate entry claiming E1's "
+       "video with another episode's name is flagged "
+       "by name (no recorded-topic pass)",
+       not out["ok"]
+       and any(m["video_id"] == "QAsjhzQA2xg"
+               and m["failed_names"]
+               == ["Silver Thursday, 1929"]
+               for m in out["title_mismatches"]),
+       str(out["title_mismatches"]))
+
+out = cc.compare_catalogue(REAL_CAT, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 8 control: the real catalogue still "
+       "compares clean",
+       out["ok"], str(out))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

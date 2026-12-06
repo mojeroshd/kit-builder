@@ -3615,7 +3615,20 @@ class D6StalenessWaiver(unittest.TestCase):
     binding only a subset is inert, exactly as if absent."""
 
     PRE = 'f' * 64
-    EXPIRES = '2027-03-03'
+    # Never-expiring (date-bomb repair, 2026-12-06): the
+    # staleness waiver is judged against date.today() at
+    # check time (_d6_staleness_waiver_row), so the
+    # shipped W7 row's 2027-03-03 horizon this fixture
+    # once mirrored became a fuse — every no-`today`
+    # test in this class died the day the calendar
+    # crossed it. The boundary tests below pass their
+    # own `today`, derived from this constant.
+    # Round 8: the fixture's expiry is NEAR-TERM
+    # (2026-12-31, inside WAIVER_HORIZON of the class's
+    # today, 2026-12-03). It was '2999-01-01' — an
+    # eternal expiry, which is exactly the G-NEW shape
+    # the horizon now makes inert.
+    EXPIRES = '2026-12-31'
     RECORD_REL = 'docs/ledger/task/fx-ep/episode-state.json'
     BUNDLE_REL = 'docs/ledger/waivers/W7'
 
@@ -3773,6 +3786,19 @@ class D6StalenessWaiver(unittest.TestCase):
         import datetime
         self.assertIsNotNone(self.waive(
             today=datetime.date(2027, 3, 3)))
+
+    def test_far_future_expiry_is_inert(self):
+        # Round 8 (re-attack 4, G-NEW): the report's
+        # exact shape — a fully-bound row expiring
+        # 2027-06-01 waiving a stale_config block in
+        # December 2026. Beyond WAIVER_HORIZON the row
+        # is inert: the waiver does not fire and both
+        # blocked pairs stand.
+        self.write_register([self.row(expires='2027-06-01')])
+        self.assertIsNone(self.waive())
+        kept, note = self.waive_blocked(self.blocked_pairs())
+        self.assertEqual(kept, self.blocked_pairs())
+        self.assertIsNone(note)
 
     def test_non_target_blocked_items_stand(self):
         pairs = self.blocked_pairs() + [
@@ -4459,11 +4485,21 @@ class RootFixEraBindings(unittest.TestCase):
         return {'date': date}
 
     def _full(self, verdict='PASS', cat_hash=None):
+        # Round 8 repair (re-attack 3, NV-8): the fixture
+        # once modelled a "full" preflight as layer
+        # verdicts + a hash-only endcard section and NO
+        # zoom section at all — the exact absence shape
+        # NV-8 attacks. A real preflight writer records
+        # full sections; the fixture now does too.
         layers = {ln: verdict for ln, _ in E.ROOTFIX_LAYER_TOOLS}
         return {'layers': layers,
+                'zoom_framing': {'status': verdict,
+                                 'shots': [{'state': verdict}]},
                 'endcard': {'catalogue_sha256':
                             self.cat_hash if cat_hash is None
-                            else cat_hash}}
+                            else cat_hash,
+                            'status': verdict,
+                            'cards': [{'state': verdict}]}}
 
     def _era(self, entry, pf, tools):
         return E._d6_rootfix_era_errors(
@@ -6571,12 +6607,26 @@ class RootfixSectionAgreementRound6(unittest.TestCase):
         self.assertEqual((blocked, fails), ([], []))
 
     def test_hash_only_section_stays_clean(self):
-        # The era fixture's shape: a section presenting
-        # no verdict content is judged by the binding,
-        # not by the agreement derivation.
-        blocked, fails = self._era(
+        # Round 8 SUPERSESSION (re-attack 3, NV-8): this
+        # test asserted the attack shape as legitimate —
+        # a stamped layer PASS over an endcard section
+        # reduced to its catalogue hash sealed clean.
+        # Absence is never a pass: the shape now FAILs.
+        _b, fails = self._era(
             {'catalogue_sha256': self.cat_hash})
-        self.assertEqual((blocked, fails), ([], []))
+        self.assertTrue(fails)
+
+    def test_section_deleted_entirely_fails(self):
+        # Round 8 (NV-8, second shape): no endcard
+        # section at all under a stamped layer verdict.
+        pf = {'layers': {'zoom_framing': 'PASS',
+                         'endcard': 'PASS'},
+              'zoom_framing': {'status': 'PASS',
+                               'shots': [{'state': 'PASS'}]}}
+        _b, fails = E._d6_rootfix_era_errors(
+            {'date': '2026-12-06'}, pf, dict(self.hashes),
+            self.tools, catalogue_path=self.catalogue)
+        self.assertTrue(fails)
 
 
 class RecordStageCatalogueBindingRound6(unittest.TestCase):
@@ -6637,7 +6687,7 @@ class RecordStageCatalogueBindingRound6(unittest.TestCase):
     def test_wrong_topic_for_the_record_refused(self):
         with self.assertRaises(ValueError) as cm:
             self._record('Black Friday, 1869')
-        self.assertIn('shares no token',
+        self.assertIn('distinguishing',
                       str(cm.exception))
         doc = json.loads(self.catalogue.read_text())
         self.assertIsNone(doc['in_production'])
@@ -6791,6 +6841,254 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
         self._record(state, '2026-12-06')
         self.assertEqual(self._scratch_marked()['topic'],
                          'The Bank Holiday, 1933')
+
+
+class RecordStageBindingRound8(unittest.TestCase):
+    """Round 8 (re-attack 3, H3/H5/H6/H7): the marking
+    binding's strength and reach. H3: a wrong topic was
+    accepted on ONE shared generic word ('bank'). H7:
+    an eNN-less slug skipped the tripwire entirely.
+    H5/H6: an underscore slug yielded no episode number
+    (the old pattern needed a word boundary after the
+    digits; '_' is a word character), so the episode
+    key never engaged and a pre-era declared date
+    switched the mandates off inside the backfill
+    window."""
+
+    CAT = {"published": [
+               {"topic": "The Panic of 1907"},
+               {"topic": "Jackson's Bank War"},
+               {"topic": "The Panic of 1893"},
+               {"topic": "The Crime of 1873"}],
+           "queue": [
+               {"topic": "The Bank Holiday, 1933",
+                "card_title": "THE BANK HOLIDAY"},
+               {"topic": "Black Friday, 1869",
+                "card_title": "THE BLACK FRIDAY"},
+               {"topic": "First Bank of the United "
+                         "States, 1791",
+                "card_title": "THE FIRST BANK"}],
+           "in_production": None}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.canon = self.base / 'series-catalogue.json'
+        self.canon.write_text(json.dumps(self.CAT))
+        self._orig_canon = E._canonical_catalogue_path
+        E._canonical_catalogue_path = lambda: self.canon
+        self.addCleanup(self._restore_canon)
+
+    def _restore_canon(self):
+        E._canonical_catalogue_path = self._orig_canon
+
+    def _record(self, slug, topic, on='2026-12-06',
+                path=None, pair=True):
+        pdir = self.base / slug
+        pdir.mkdir(exist_ok=True)
+        (pdir / 'plan.md').write_text('topic plan')
+        kw = {}
+        if pair:
+            kw = {'catalogue_topic': topic,
+                  'catalogue_path': str(path or self.canon)}
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            return E.record_stage(
+                pdir / 'episode-state.json', 'topic',
+                'plan.md', 'test', on,
+                attestations=attest('topic'), **kw)
+
+    def test_slug_parser_accepts_underscore_separator(self):
+        self.assertEqual(
+            E._episode_number_of_slug('e15_bank_holiday'),
+            15)
+        self.assertEqual(
+            E._episode_number_of_slug('e15-bank-holiday'),
+            15)
+        self.assertIsNone(
+            E._episode_number_of_slug('e15bank-holiday'))
+        self.assertIsNone(
+            E._episode_number_of_slug('bank-holiday-1933'))
+
+    def test_own_topic_records(self):
+        self._record('e15-bank-holiday',
+                     'The Bank Holiday, 1933')
+        doc = json.loads(self.canon.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
+
+    def test_h3_generic_shared_word_refused(self):
+        with self.assertRaises(ValueError) as cm:
+            self._record(
+                'e15-bank-holiday',
+                'First Bank of the United States, 1791')
+        self.assertIn('distinguishing', str(cm.exception))
+        doc = json.loads(self.canon.read_text())
+        self.assertIsNone(doc['in_production'])
+
+    def test_year_mismatch_refused(self):
+        with self.assertRaises(ValueError) as cm:
+            self._record('bank-holiday-1933',
+                         'Black Friday, 1869')
+        self.assertIn('year', str(cm.exception))
+
+    def test_h7_ennless_slug_wrong_topic_refused(self):
+        with self.assertRaises(ValueError):
+            self._record('bank-holiday-1933',
+                         'Black Friday, 1869')
+        doc = json.loads(self.canon.read_text())
+        self.assertIsNone(doc['in_production'])
+
+    def test_h7_ennless_slug_own_topic_records(self):
+        self._record('bank-holiday-1933',
+                     'The Bank Holiday, 1933')
+        doc = json.loads(self.canon.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
+
+    def test_h5_underscore_slug_demands_pair(self):
+        with self.assertRaises(ValueError) as cm:
+            self._record('e15_bank_holiday', None,
+                         on='2026-12-05', pair=False)
+        self.assertIn('must mark the episode in '
+                      'production', str(cm.exception))
+
+    def test_h6_underscore_slug_scratch_refused(self):
+        scratch = self.base / 'scratch.json'
+        scratch.write_text(json.dumps(self.CAT))
+        with self.assertRaises(ValueError) as cm:
+            self._record('e15_bank_holiday',
+                         'The Bank Holiday, 1933',
+                         on='2026-12-05', path=scratch)
+        self.assertIn('canonical', str(cm.exception))
+        doc = json.loads(scratch.read_text())
+        self.assertIsNone(doc['in_production'])
+
+
+class EraIdentityRound8(unittest.TestCase):
+    """Round 8 (re-attack 4, D-NEW1/D-NEW2): era
+    switch-off by lying identity. D-NEW1: a packet slug
+    claiming an already-published episode number keyed
+    every episode mandate to that episode's era. The
+    claim is now refused where identity is established
+    (a fresh record, or its topic stage) when the
+    canonical catalogue already lists that number as
+    published. D-NEW2: a declared date backdated one
+    day inside BACKFILL_TOLERANCE switched off the
+    mandates that keyed on it — the audio seal now
+    keys on the entry's applicability date (its first
+    seal for governed entries), and an identity-less
+    topic record made while the catalogue marks a
+    production underway must mark too, whatever its
+    declared date says."""
+
+    CAT = {"published": [
+               {"n": 13, "topic": "Executive Order 6102, "
+                                  "1933"}],
+           "queue": [
+               {"topic": "The Bank Holiday, 1933",
+                "card_title": "THE BANK HOLIDAY"}],
+           "in_production": None}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.canon = self.base / 'series-catalogue.json'
+        self.canon.write_text(json.dumps(self.CAT))
+        self._orig_canon = E._canonical_catalogue_path
+        E._canonical_catalogue_path = lambda: self.canon
+        self.addCleanup(self._restore_canon)
+
+    def _restore_canon(self):
+        E._canonical_catalogue_path = self._orig_canon
+
+    def _packet(self, slug):
+        pdir = self.base / slug
+        pdir.mkdir(exist_ok=True)
+        (pdir / 'plan.md').write_text('topic plan')
+        return pdir / 'episode-state.json'
+
+    def test_slug_claiming_published_number_refused(self):
+        state = self._packet('e13-crime-1873')
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            with self.assertRaises(ValueError) as cm:
+                E.record_stage(
+                    state, 'topic', 'plan.md', 'test',
+                    '2026-12-06',
+                    attestations=attest('topic'),
+                    catalogue_topic='The Bank Holiday, '
+                                    '1933',
+                    catalogue_path=str(self.canon))
+        self.assertIn('already lists as published',
+                      str(cm.exception))
+
+    def test_current_episode_number_records(self):
+        state = self._packet('e15-bank-holiday')
+        with pinned_clock('2026-12-06T10:00:00+00:00'):
+            E.record_stage(
+                state, 'topic', 'plan.md', 'test',
+                '2026-12-06', attestations=attest('topic'),
+                catalogue_topic='The Bank Holiday, 1933',
+                catalogue_path=str(self.canon))
+        doc = json.loads(self.canon.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
+
+    def test_identity_less_record_during_marked_production(
+            self):
+        cat = dict(self.CAT)
+        cat['in_production'] = {
+            'topic': 'The Bank Holiday, 1933',
+            'card_title': 'THE BANK HOLIDAY'}
+        self.canon.write_text(json.dumps(cat))
+        state = self._packet('bank-holiday')
+        with pinned_clock('2026-12-05T10:00:00+00:00'):
+            with self.assertRaises(ValueError) as cm:
+                E.record_stage(
+                    state, 'topic', 'plan.md', 'test',
+                    '2026-12-05',
+                    attestations=attest('topic'))
+        self.assertIn('already marks an episode in '
+                      'production', str(cm.exception))
+
+    def test_identity_less_pre_era_no_production_marked(
+            self):
+        # Control: no production marked and a pre-era
+        # declared date — the old fallback stands.
+        state = self._packet('bank-holiday')
+        with pinned_clock('2026-12-05T10:00:00+00:00'):
+            E.record_stage(
+                state, 'topic', 'plan.md', 'test',
+                '2026-12-05', attestations=attest('topic'))
+
+    def test_audio_era_keys_on_first_seal_not_declared(
+            self):
+        # D-NEW2: a governed full_render entry (first
+        # seal 2026-12-06) whose declared date is
+        # backdated to 2026-12-04 — inside
+        # BACKFILL_TOLERANCE, before AUDIO_SEAL_FROM.
+        # The mandate keys on the applicability date
+        # (the first seal), so the missing audio layer
+        # is INCOMPLETE, not grandfathered.
+        base = self.base / 'pkt'
+        base.mkdir()
+        pf = {'window_gates': {}, 'layers': {}}
+        data = json.dumps(pf).encode()
+        (base / 'preflight-record.json').write_bytes(data)
+        entry = {'date': '2026-12-04',
+                 'sealed_on': '2026-12-06T10:00:00+00:00',
+                 'preflight': {
+                     'artifact': 'preflight-record.json',
+                     'sha256': hashlib.sha256(
+                         data).hexdigest()}}
+        record = {'episode': 'bank-holiday', 'stages': {}}
+        errs = E._full_render_preflight_errors(
+            record, entry, base)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertTrue(
+            E._check_runner().is_incomplete_marker(
+                errs[0]), errs)
 
 
 if __name__ == '__main__':

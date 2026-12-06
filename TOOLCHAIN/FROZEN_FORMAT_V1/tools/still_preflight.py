@@ -1075,8 +1075,16 @@ def run_zoom_layer(shotlist, manifest_doc, assets_dir,
         # What the exclusion still covers is exactly a
         # face's own exemption: an unjudged face no
         # prong reaches (the S6X contained print, the
-        # P13 tiny print) — there the rows change no
-        # verdict the geometry would have reached.
+        # P13 tiny print). Round 8 precision (re-attack
+        # 3, V1/V3/V5, verified by execution): the rows
+        # change no GEOMETRY verdict — no engaged face
+        # rides them, and a clean sub-engagement face
+        # has no violation to hide — but they DO settle
+        # the shot's scope: without a row the same face
+        # leaves the shot INCOMPLETE (no dominant face
+        # judged); with one it is OUT_OF_SCOPE. That
+        # conversion is the designed exemption, recorded
+        # in DECISIONS with its executed evidence.
         provisionals = [zf.assess_face(
             iw, ih, f, focal, camera, width, height,
             duration_s, chain=chain)
@@ -1470,7 +1478,13 @@ def run_endcard_layer(shotlist, catalogue_path):
     (b4, round 7) the LAST card surface is a promise
     surface whatever its template — a bare title
     standing there must be the queue head, marker or
-    no marker. The
+    no marker. (Round 8) A promise marker planted in
+    the non-rendered band_none declaration is refused
+    as DEAD_FIELD_PROMISE — the declaration is not a
+    visual prop and the layout ignores it, so the
+    loose scan no longer reads it as a surface (it was
+    the decoy that hid rendered captions), and the
+    marker standing there fails in its own right. The
     scan reads every rendered text surface — card
     fields, statement text, captions — whether or not
     the shot carries a card. The
@@ -1541,6 +1555,15 @@ def run_endcard_layer(shotlist, catalogue_path):
                                             catalogue):
             if weak["shot_id"] not in loose_shots:
                 cards.append(weak)
+        # Round 8 (re-attack 3, N-c): promises planted in
+        # the non-rendered band_none declaration are
+        # refused in their own right — the field is a
+        # declaration the layout ignores (contracts.json),
+        # so a marker standing there is a decoy, never a
+        # surface. They are judged as their own cards and
+        # forced to FAIL below, whatever the prongs make
+        # of the promised title.
+        cards.extend(ec.find_dead_field_promises(shotlist))
     if not cards:
         layer["state"] = "NO_CARD"
         if _declared:
@@ -1564,11 +1587,28 @@ def run_endcard_layer(shotlist, catalogue_path):
         return layer
     for card in cards:
         out = ec.assess_card(card, catalogue)
+        if card.get("dead_field"):
+            # Round 8: the promise stands in a field that
+            # never renders — refused by name, whatever
+            # the prongs made of its title.
+            if "DEAD_FIELD_PROMISE" not in out["violations"]:
+                out["violations"].append(
+                    "DEAD_FIELD_PROMISE")
+            out["state"] = "FAIL"
+            out["reason"] = (
+                "a promise marker stands in props."
+                + str(card["dead_field"]) + ", a "
+                "declaration the layout ignores "
+                "(src/contracts.json: 'a declaration, "
+                "not a visual prop') — a promise no "
+                "viewer can see is refused, not judged "
+                "(gate fix round 8, re-attack 3, N-c)")
         layer["cards"].append(
             {"shot_id": card["shot_id"],
              "template": card["template"],
              "is_next": card["is_next"],
              "is_closing": card.get("is_closing", False),
+             "dead_field": card.get("dead_field"),
              "kicker": card["kicker"],
              "title": card["title"],
              "subline": card["subline"],
