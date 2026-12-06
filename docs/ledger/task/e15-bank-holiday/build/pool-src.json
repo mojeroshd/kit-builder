@@ -4,14 +4,14 @@
    "asset_id": "doc-proc-2039",
    "src": "assets/doc-proc-2039.jpg",
    "content_class": "document",
-   "credit": "Proclamation 2039, 48 Stat. 1689 · U.S. Government Printing Office (govinfo)",
+   "credit": "Proclamation 2039, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "Statutes at Large page 1689 headed PROCLAMATIONS. Lower half opens Proclamation 2039 under [Bank Holiday, March 6-9, 1933, Inclusive], dated March 6, 1933, beginning 'Whereas there have been heavy and unwarranted withdrawals of gold and currency…'. Clean, sharp, fully legible GPO scan. (Same printed page as doc-proc-2038, which occupies the upper half — the builder crops each proclamation's own region.)",
-   "narration_line": "E15_1 — At one o'clock in the morning on Monday, March 6, 1933, Franklin Roosevelt signed Proclamation 2039.",
+   "identity_as_read": "Statutes at Large page 1689 headed PROCLAMATIONS. Lower half opens Proclamation 2039 under [Bank Holiday, March 6-9, 1933, Inclusive], dated March 6, 1933, beginning 'Whereas there have been heavy and unwarranted withdrawals of gold and currency\u2026'. Clean, sharp, fully legible GPO scan. (Same printed page as doc-proc-2038, which occupies the upper half \u2014 the builder crops each proclamation's own region.)",
+   "narration_line": "E15_1 \u2014 At one o'clock in the morning on Monday, March 6, 1933, Franklin Roosevelt signed Proclamation 2039.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-proc-2039",
     "checked_on": "2026-12-06"
    }
@@ -22,8 +22,8 @@
    "content_class": "photograph",
    "credit": "Photograph 306-NT-443H-1; Photographic File of the Paris Bureau of the New York Times, ca. 1900 - ca. 1950; Records of the U.S. Information Agency, Record Group 306; National Archives at College Park, College Park, MD (via DocsTeach, National Archives)",
    "license": "Public domain (U.S. National Archives)",
-   "identity_as_read": "'Anxious Depositors', February 28, 1933: a dense crowd of depositors in hats and overcoats pressed against the doors and windows of the Guardian Trust Company and National City Bank after the Clearing House Association limited withdrawals to five per cent of deposits in the banking-moratorium panic a week after Michigan's February 14, 1933 bank holiday. Small file (600x474) — the largest copy the NARA/DocsTeach route serves; NARA's own S3 stillpix store returned 403 for this record.",
-   "narration_line": "E15_2 — It declared a bank holiday for the entire United States: four days, Monday through Thursday, with every bank in the country shut.",
+   "identity_as_read": "'Anxious Depositors', February 28, 1933: a dense crowd of depositors in hats and overcoats pressed against the doors and windows of the Guardian Trust Company and National City Bank after the Clearing House Association limited withdrawals to five per cent of deposits in the banking-moratorium panic a week after Michigan's February 14, 1933 bank holiday. Small file (600x474) \u2014 the largest copy the NARA/DocsTeach route serves; NARA's own S3 stillpix store returned 403 for this record.",
+   "narration_line": "E15_2 \u2014 It declared a bank holiday for the entire United States: four days, Monday through Thursday, with every bank in the country shut.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -40,7 +40,7 @@
    "credit": "Bain News Service, Library of Congress Prints and Photographs Division (via Wikimedia Commons)",
    "license": "Public domain",
    "identity_as_read": "Uniformed sailors and soldiers in two long ranks lining a city plaza, a band at left, three men in top hats walking the cleared centre toward a large white Liberty Bell structure, crowds and stone buildings behind. A wartime bond-drive parade scene. Handwritten negative number '4551-11' at top right. NOTE: 1024px is the largest version Commons holds for this LOC image.",
-   "narration_line": "E15_3 — Its authority was one paragraph of a 1917 wartime law, written for trading with the enemy.",
+   "narration_line": "E15_3 \u2014 Its authority was one paragraph of a 1917 wartime law, written for trading with the enemy.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -54,10 +54,10 @@
    "asset_id": "photo-fdr-portrait",
    "src": "assets/photo-fdr-portrait.jpg",
    "content_class": "photograph",
-   "credit": "Franklin D. Roosevelt, 1933 (Elias Goldensky) · Library of Congress",
+   "credit": "Franklin D. Roosevelt, 1933 (Elias Goldensky) \u00b7 Library of Congress",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "Franklin D. Roosevelt, portrait orientation, head-and-shoulders/upper-torso in dark suit and tie against a black background, face three-quarter to camera — head and torso present, as viewed",
-   "narration_line": "E15_4 — Roosevelt had been president for thirty-six hours.",
+   "identity_as_read": "Franklin D. Roosevelt, portrait orientation, head-and-shoulders/upper-torso in dark suit and tie against a black background, face three-quarter to camera \u2014 head and torso present, as viewed",
+   "narration_line": "E15_4 \u2014 Roosevelt had been president for thirty-six hours.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -74,7 +74,7 @@
    "credit": "Harris & Ewing, Library of Congress (LCCN 2016873826)",
    "license": "Public domain",
    "identity_as_read": "Gibbs Lyons, Chief National Bank Examiner of the 6th Federal Reserve District, seated at a large desk writing with a pencil over a thick stack of papers and documents, three period telephones in the right foreground, two other officials standing in the background. An official at work over bank papers at a desk, 1930s Harris & Ewing news photograph.",
-   "narration_line": "E15_5 — But a signature could only close them.",
+   "narration_line": "E15_5 \u2014 But a signature could only close them.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -91,7 +91,7 @@
    "credit": "U.S. National Archives and Records Administration, Franklin D. Roosevelt Library Public Domain Photographs (NAID 195559), via Wikimedia Commons",
    "license": "Public Domain",
    "identity_as_read": "Genuine period photograph, c.1933: a dense crowd of men in fedoras and overcoats milling on the sidewalk outside a stone bank; 'SAFE DEPOSIT' lettering is visible on the bank window at right and 'NATIONAL BANK' is carved on the wall by the doorway. A real bank crowd, not a film still.",
-   "narration_line": "E15_6 — Here is the strange part: by the time Roosevelt signed, there was almost nothing left to close.",
+   "narration_line": "E15_6 \u2014 Here is the strange part: by the time Roosevelt signed, there was almost nothing left to close.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -105,10 +105,10 @@
    "asset_id": "map-usa-1933",
    "src": "assets/map-usa-1933.jpg",
    "content_class": "map",
-   "credit": "Map of principal transportation lines of the United States, 1921 · Library of Congress, Geography and Map Division",
+   "credit": "Map of principal transportation lines of the United States, 1921 \u00b7 Library of Congress, Geography and Map Division",
    "license": "Public domain",
    "identity_as_read": "Period Rand McNally & Co. wall map, 'MAP OF PRINCIPAL TRANSPORTATION LINES OF THE UNITED STATES', New York 1921: full United States, all 48 state boundaries and names legible, coloured railroad lines.",
-   "narration_line": "E15_7 — The states had done it themselves.",
+   "narration_line": "E15_7 \u2014 The states had done it themselves.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -122,10 +122,10 @@
    "asset_id": "doc-newspaper-mar4",
    "src": "assets/doc-newspaper-mar4.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 4, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 4, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
    "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'SATURDAY, MARCH 4, 1933'. Banner headline 'PRESIDENT ROOSEVELT SWORN IN'; sub-headlines include 'Strict Supervision of All Banking, Credits and Investments Promised' and 'Early Action by U.S. Planned as Banking Halts in 43 States'.",
-   "narration_line": "E15_8 — Twenty-five states had shut their banks, or restricted withdrawals, by March 3; thirty-seven by inauguration morning; by the oath, all forty-eight had.",
+   "narration_line": "E15_8 \u2014 Twenty-five states had shut their banks, or restricted withdrawals, by March 3; thirty-seven by inauguration morning; by the oath, all forty-eight had.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -142,11 +142,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection, LC-DIG-det-4a55086",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "The U.S. Capitol seen straight-on from the west, at the end of a wide empty avenue lined with bare trees and lampposts; caption in the negative reads '014212 THE CAPITOL, WASHINGTON, D.C.' and 'COPR. DETROIT PHOTOGRAPHIC CO.' (Detroit Publishing Co., 1902)",
-   "narration_line": "E15_9 — So the question was never who would close the banks.",
+   "narration_line": "E15_9 \u2014 So the question was never who would close the banks.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-capitol",
     "checked_on": "2026-12-06"
    }
@@ -157,8 +157,8 @@
    "content_class": "photograph",
    "credit": "National Archives (via its Unwritten Record blog), via Wikimedia Commons",
    "license": "Public Domain",
-   "identity_as_read": "Genuine period photograph, distinct from photo-bank-run: a large crowd packed on the corner sidewalk outside the American Union Bank, New York City — the bank's name is on the projecting sign ('SAFE DEPOSIT VAULTS / AMERICAN UNION BANK / 4% PAID ON THRIFT ACCOUNTS') and in the arched window; a 'W. 37 ST' street sign, period cars and a trolley fill the street. This is the run on the American Union Bank after its closure (captioned April 26, 1932 on Wikipedia; the bank closed in 1932).",
-   "narration_line": "E15_10 — Open them all at once, and the run starts again by noon.",
+   "identity_as_read": "Genuine period photograph, distinct from photo-bank-run: a large crowd packed on the corner sidewalk outside the American Union Bank, New York City \u2014 the bank's name is on the projecting sign ('SAFE DEPOSIT VAULTS / AMERICAN UNION BANK / 4% PAID ON THRIFT ACCOUNTS') and in the arched window; a 'W. 37 ST' street sign, period cars and a trolley fill the street. This is the run on the American Union Bank after its closure (captioned April 26, 1932 on Wikipedia; the bank closed in 1932).",
+   "narration_line": "E15_10 \u2014 Open them all at once, and the run starts again by noon.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -174,12 +174,12 @@
    "content_class": "photograph",
    "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-USF33-003009-M3; LC-DIG-fsa-8a10795)",
    "license": "Public domain (Library of Congress)",
-   "identity_as_read": "The failed bank's doorway: the weathered entrance of the West Frankfort State Bank, West Frankfort, Illinois — peeling paint on the door, the bank's name in the transom glass, a directory on the door glass listing the offices that took over the second floor. FSA photograph, 1939, captioned by the Library of Congress 'Bank that failed, West Frankfort, Illinois'.",
-   "narration_line": "E15_11 — Open the wrong ones, and the country learns that a reopened bank can still fail.",
+   "identity_as_read": "The failed bank's doorway: the weathered entrance of the West Frankfort State Bank, West Frankfort, Illinois \u2014 peeling paint on the door, the bank's name in the transom glass, a directory on the door glass listing the offices that took over the second floor. FSA photograph, 1939, captioned by the Library of Congress 'Bank that failed, West Frankfort, Illinois'.",
+   "narration_line": "E15_11 \u2014 Open the wrong ones, and the country learns that a reopened bank can still fail.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-failed-bank",
     "checked_on": "2026-12-06"
    }
@@ -190,12 +190,12 @@
    "content_class": "photograph",
    "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-DIG-fsa-8c11112)",
    "license": "Public domain (Library of Congress)",
-   "identity_as_read": "Bound ledgers close up: floor-to-ceiling shelves of large leather-bound record volumes (deed and record books, spines numbered) in a records vault, document file drawers above them. FSA photograph, 1939, captioned by the Library of Congress 'Files for documents and leather-bound books of records, deeds, etc. in the vault for records'. NOTE: these are courthouse record ledgers, not a bank's own books — no photograph of bank examiners at work on bank ledgers was found in the sources searched.",
-   "narration_line": "E15_12 — Somebody had to read more than eighteen thousand banks' books and say, one by one: this one opens, this one waits, this one never opens again.",
+   "identity_as_read": "Bound ledgers close up: floor-to-ceiling shelves of large leather-bound record volumes (deed and record books, spines numbered) in a records vault, document file drawers above them. FSA photograph, 1939, captioned by the Library of Congress 'Files for documents and leather-bound books of records, deeds, etc. in the vault for records'. NOTE: these are courthouse record ledgers, not a bank's own books \u2014 no photograph of bank examiners at work on bank ledgers was found in the sources searched.",
+   "narration_line": "E15_12 \u2014 Somebody had to read more than eighteen thousand banks' books and say, one by one: this one opens, this one waits, this one never opens again.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-ledgers",
     "checked_on": "2026-12-06"
    }
@@ -207,7 +207,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives (LC-DIG-fsa-8b38455)",
    "license": "Public domain (Library of Congress)",
    "identity_as_read": "A 1930s American city street crowd: a New York City sidewalk in 1936 filled with men in suits, fedoras and straw hats walking past an 'R.H. Macy & Co. UNFAIR' picket sign, a period automobile and a police no-parking sign at the kerb, tall office buildings behind, an 'Industrial Bank' sign at the right edge. FSA photograph captioned 'New York City street scene'.",
-   "narration_line": "E15_13 — And the country had to believe it.",
+   "narration_line": "E15_62 \u2014 On Wednesday, every remaining bank that held a license.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -221,14 +221,14 @@
    "asset_id": "doc-twea-title",
    "src": "assets/doc-twea-title.jpg",
    "content_class": "document",
-   "credit": "Trading with the Enemy Act, 40 Stat. 411 · U.S. Government Printing Office (govinfo)",
+   "credit": "Trading with the Enemy Act, 40 Stat. 411 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "Page 411, running head 'SIXTY-FIFTH CONGRESS. Sess. I. Chs. 105, 106. 1917.' Mid-page begins 'CHAP. 106.—An Act To define, regulate, and punish trading with the enemy', margin dated October 6, 1917 [H.R. 4960] [Public, No. 91], section 1 naming it the 'Trading with the enemy Act'. Sharp and legible.",
-   "narration_line": "E15_14 — The paper the closure ran on was old.",
+   "identity_as_read": "Page 411, running head 'SIXTY-FIFTH CONGRESS. Sess. I. Chs. 105, 106. 1917.' Mid-page begins 'CHAP. 106.\u2014An Act To define, regulate, and punish trading with the enemy', margin dated October 6, 1917 [H.R. 4960] [Public, No. 91], section 1 naming it the 'Trading with the enemy Act'. Sharp and legible.",
+   "narration_line": "E15_14 \u2014 The paper the closure ran on was old.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-twea-title",
     "checked_on": "2026-12-06"
    }
@@ -237,14 +237,14 @@
    "asset_id": "doc-twea-5b",
    "src": "assets/doc-twea-5b.jpg",
    "content_class": "document",
-   "credit": "Trading with the Enemy Act §5(b), 40 Stat. 415 · U.S. Government Printing Office (govinfo)",
+   "credit": "Trading with the Enemy Act \u00a75(b), 40 Stat. 415 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "Page 415 of 40 Stat. Section 5(b) mid-page: 'That the President may investigate, regulate, or prohibit… any transactions in foreign exchange, export or earmarkings of gold or silver coin or bullion or currency…', margin note 'Regulation, etc., of foreign exchange, coin exports, property transfers, etc.' Fully legible.",
-   "narration_line": "E15_15 — Section 5(b) of the Trading with the Enemy Act of 1917 gave the President power over transactions in wartime.",
+   "identity_as_read": "Page 415 of 40 Stat. Section 5(b) mid-page: 'That the President may investigate, regulate, or prohibit\u2026 any transactions in foreign exchange, export or earmarkings of gold or silver coin or bullion or currency\u2026', margin note 'Regulation, etc., of foreign exchange, coin exports, property transfers, etc.' Fully legible.",
+   "narration_line": "E15_15 \u2014 Section 5(b) of the Trading with the Enemy Act of 1917 gave the President power over transactions in wartime.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-twea-5b",
     "checked_on": "2026-12-06"
    }
@@ -255,12 +255,12 @@
    "content_class": "photograph",
    "credit": "Detroit Publishing Co., Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection (LC-DIG-det-4a21150)",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "A bank banking room: the main banking room of the Second National Bank, Boston — a long marble-columned hall with grilled teller cages and counters lining both sides, writing desks in the centre aisle, globe pendant lamps, the floor empty. Detroit Publishing Co. photograph, c. 1905.",
-   "narration_line": "E15_16 — In 1933 it was turned inward, on America's own banks.",
+   "identity_as_read": "A bank banking room: the main banking room of the Second National Bank, Boston \u2014 a long marble-columned hall with grilled teller cages and counters lining both sides, writing desks in the centre aisle, globe pendant lamps, the floor empty. Detroit Publishing Co. photograph, c. 1905.",
+   "narration_line": "E15_16 \u2014 In 1933 it was turned inward, on America's own banks.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-bank-interior",
     "checked_on": "2026-12-06"
    }
@@ -269,14 +269,14 @@
    "asset_id": "doc-frb-bulletin-2",
    "src": "assets/doc-frb-bulletin-2.jpg",
    "content_class": "document",
-   "credit": "Federal Reserve Bulletin, April 1933, p. 210 · Federal Reserve Board (FRASER)",
+   "credit": "Federal Reserve Bulletin, April 1933, p. 210 \u00b7 Federal Reserve Board (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 210, Review of the Month continuation: the section headed 'Withdrawals of currency' — 'The declaration of a banking holiday in Michigan on February 14 arrested the withdrawal of deposits…' — recounting how banking holidays were declared in individual states 'and finally in the country as a whole', over the twelve district charts of changes in demand for currency, February–March 1933.",
-   "narration_line": "E15_17 — The proclamation suspended every banking transaction in the country.",
+   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 210, Review of the Month continuation: the section headed 'Withdrawals of currency' \u2014 'The declaration of a banking holiday in Michigan on February 14 arrested the withdrawal of deposits\u2026' \u2014 recounting how banking holidays were declared in individual states 'and finally in the country as a whole', over the twelve district charts of changes in demand for currency, February\u2013March 1933.",
+   "narration_line": "E15_17 \u2014 The proclamation suspended every banking transaction in the country.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-frb-bulletin-2",
     "checked_on": "2026-12-06"
    }
@@ -285,10 +285,10 @@
    "asset_id": "doc-newspaper-mar6",
    "src": "assets/doc-newspaper-mar6.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 6, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 6, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
    "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'MONDAY, MARCH 6, 1933'. Banner headline 'PAY ROLLS TO BE MET, SAYS WOODIN'; side headlines 'NEW YORK BANKS READY TO REOPEN' and 'HOOVER SUPPORTS ROOSEVELT PLANS'.",
-   "narration_line": "E15_18 — The proclamation named four days, March 6 through March 9.",
+   "narration_line": "E15_18 \u2014 The proclamation named four days, March 6 through March 9.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -302,14 +302,14 @@
    "asset_id": "doc-proc-2040",
    "src": "assets/doc-proc-2040.jpg",
    "content_class": "document",
-   "credit": "Proclamation 2040, 48 Stat. 1691 · U.S. Government Printing Office (govinfo)",
+   "credit": "Proclamation 2040, 48 Stat. 1691 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
    "identity_as_read": "Page 1691, headed PROCLAMATIONS, 1933. Full text of Proclamation 2040 under [Continuing in Force the Bank Holiday Proclamation of March 6, 1933], dated March 9, 1933, signed Franklin D Roosevelt, by Cordell Hull, closing [No. 2040]. Fully legible.",
-   "narration_line": "E15_19 — Nobody could examine eighteen thousand banks in four days, and on March 9 a second proclamation, number 2040, kept the closure in force until further notice.",
+   "narration_line": "E15_19 \u2014 Nobody could examine eighteen thousand banks in four days, and on March 9 a second proclamation, number 2040, kept the closure in force until further notice.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-proc-2040",
     "checked_on": "2026-12-06"
    }
@@ -321,7 +321,7 @@
    "credit": "Arthur Rothstein, U.S. Farm Security Administration/Office of War Information, Library of Congress, Prints & Photographs Division (LC-USF34-028362-D)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "A small one-storey brick bank building standing derelict, 'BANK' in stone letters over the door, its windows and door papered over with Cole Bros. Circus posters, weeds in front and a broken window pane: a shuttered small-town bank that never reopened. Haverhill, Iowa, photographed 1939 (FSA).",
-   "narration_line": "E15_20 — Notice the inversion: a bank no longer needed an order to close.",
+   "narration_line": "E15_20 \u2014 Notice the inversion: a bank no longer needed an order to close.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -335,10 +335,10 @@
    "asset_id": "photo-hoover",
    "src": "assets/photo-hoover.jpg",
    "content_class": "photograph",
-   "credit": "Herbert Hoover, Harris & Ewing portrait · Library of Congress",
+   "credit": "Herbert Hoover, Harris & Ewing portrait \u00b7 Library of Congress",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "Portrait orientation, glass-negative frame with plate border visible. Herbert Hoover standing full-length in a three-piece suit, hand in pocket, facing camera — head and full torso present, as viewed",
-   "narration_line": "E15_21 — And the man who signed it had not written it.",
+   "identity_as_read": "Portrait orientation, glass-negative frame with plate border visible. Herbert Hoover standing full-length in a three-piece suit, hand in pocket, facing camera \u2014 head and full torso present, as viewed",
+   "narration_line": "E15_21 \u2014 And the man who signed it had not written it.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -355,11 +355,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, LC-USZ62-46459",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Low aerial view of the U.S. Treasury Building from the corner of 15th & G Streets, its long colonnade filling the right of the frame, with crowded sidewalks, streetcars, early automobiles and horse-drawn traffic in the street below (1917) - a different angle and a busy street scene, unlike photo-treasury and photo-treasury-2",
-   "narration_line": "E15_22 — The proclamation, and the bill that followed it, had both been drafted under President Hoover, by his Treasury and the Federal Reserve Board.",
+   "narration_line": "E15_22 \u2014 The proclamation, and the bill that followed it, had both been drafted under President Hoover, by his Treasury and the Federal Reserve Board.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-treasury-3",
     "checked_on": "2026-12-06"
    }
@@ -368,10 +368,10 @@
    "asset_id": "photo-fdr-desk",
    "src": "assets/photo-fdr-desk.jpg",
    "content_class": "photograph",
-   "credit": "Franklin D. Roosevelt at his Oval Office desk, 1933 · Library of Congress",
+   "credit": "Franklin D. Roosevelt at his Oval Office desk, 1933 \u00b7 Library of Congress",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "Landscape. Roosevelt seated in profile at a large cluttered Oval Office desk (papers, desk objects, flags and drapes behind), receiving a small item from a uniformed officer; six men in suits stand around the desk — FDR is seated and working at the desk, not alone in frame, as viewed",
-   "narration_line": "E15_23 — Roosevelt's contribution was not the drafting.",
+   "identity_as_read": "Landscape. Roosevelt seated in profile at a large cluttered Oval Office desk (papers, desk objects, flags and drapes behind), receiving a small item from a uniformed officer; six men in suits stand around the desk \u2014 FDR is seated and working at the desk, not alone in frame, as viewed",
+   "narration_line": "E15_23 \u2014 Roosevelt's contribution was not the drafting.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -385,14 +385,14 @@
    "asset_id": "doc-proc-2038",
    "src": "assets/doc-proc-2038.jpg",
    "content_class": "document",
-   "credit": "Proclamation 2038, 48 Stat. 1689 · U.S. Government Printing Office (govinfo)",
+   "credit": "Proclamation 2038, 48 Stat. 1689 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
    "identity_as_read": "Upper half of page 1689, under [Convening the Congress in Extra Session], dated March 5, 1933: Roosevelt proclaims Congress convene in extra session at the Capitol at noon on March 9, 1933; signed Franklin D Roosevelt, by Cordell Hull, closing [No. 2038]. Complete on this page, fully legible. (Same printed page as doc-proc-2039.)",
-   "narration_line": "E15_24 — On Sunday, March 5, Roosevelt called Congress into special session for Thursday noon.",
+   "narration_line": "E15_24 \u2014 On Sunday, March 5, Roosevelt called Congress into special session for Thursday noon.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-proc-2038",
     "checked_on": "2026-12-06"
    }
@@ -404,7 +404,7 @@
    "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-USZ62-124248)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "The U.S. House chamber in session, 1920: view across the members' rows toward the Speaker's rostrum at right, U.S. flag and chamber clock beside it, representatives seated and standing on the floor, public gallery packed above. National Photo Company photograph.",
-   "narration_line": "E15_25 — The House took up the Emergency Banking Act at noon.",
+   "narration_line": "E15_25 \u2014 The House took up the Emergency Banking Act at noon.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -418,14 +418,14 @@
    "asset_id": "doc-record-bill",
    "src": "assets/doc-record-bill.jpg",
    "content_class": "document",
-   "credit": "Congressional Record, House, March 9, 1933, p. 77 · U.S. Government Publishing Office (govinfo)",
+   "credit": "Congressional Record, House, March 9, 1933, p. 77 \u00b7 U.S. Government Publishing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "Bound-edition page 77 (the page immediately following p. 76, doc-congressional-record), headed '1933 CONGRESSIONAL RECORD—HOUSE 77'. It carries the continuation of the Clerk's reading of the text of H.R. 1491 (the Emergency Banking bill): left column — §2(b), the Trading with the Enemy Act amendment (investigate/regulate/prohibit foreign-exchange, credit-transfer, and gold/silver export, hoarding, melting or earmarking transactions; penalty up to $10,000 and 10 years), §3, adding Federal Reserve Act §11(n) (Secretary of the Treasury may require delivery of all gold coin, gold bullion and gold certificates to the Treasurer, paying an equivalent in other coin or currency; penalty twice the value), §4 (no member bank shall transact any banking business except as prescribed by the Secretary of the Treasury with the President's approval), then TITLE II — BANK CONSERVATION ACT, §§201–203 (Comptroller of the Currency may appoint a conservator for any national bank / member bank of a district Federal Reserve bank); right column — §§204–207 (examination of a bank in a conservator's hands, termination of the conservatorship and resumption of business, ratable withdrawals and segregated new deposits while in conservatorship, and reorganization plans requiring Comptroller approval plus written consent of creditors/depositors holding 75 per cent or stockholders holding two-thirds). Page viewed in full by the agent: dense two-column GPO scan, sharp and legible. Rendered at 200 dpi from PDF page 11 of the govinfo chunk PDF (printed pagination 67–110), the same package (GPO-CRECB-1933-pt1-v77) as doc-congressional-record.",
-   "narration_line": "E15_26 — A single copy of the bill existed in the chamber, and it was read aloud.",
+   "identity_as_read": "Bound-edition page 77 (the page immediately following p. 76, doc-congressional-record), headed '1933 CONGRESSIONAL RECORD\u2014HOUSE 77'. It carries the continuation of the Clerk's reading of the text of H.R. 1491 (the Emergency Banking bill): left column \u2014 \u00a72(b), the Trading with the Enemy Act amendment (investigate/regulate/prohibit foreign-exchange, credit-transfer, and gold/silver export, hoarding, melting or earmarking transactions; penalty up to $10,000 and 10 years), \u00a73, adding Federal Reserve Act \u00a711(n) (Secretary of the Treasury may require delivery of all gold coin, gold bullion and gold certificates to the Treasurer, paying an equivalent in other coin or currency; penalty twice the value), \u00a74 (no member bank shall transact any banking business except as prescribed by the Secretary of the Treasury with the President's approval), then TITLE II \u2014 BANK CONSERVATION ACT, \u00a7\u00a7201\u2013203 (Comptroller of the Currency may appoint a conservator for any national bank / member bank of a district Federal Reserve bank); right column \u2014 \u00a7\u00a7204\u2013207 (examination of a bank in a conservator's hands, termination of the conservatorship and resumption of business, ratable withdrawals and segregated new deposits while in conservatorship, and reorganization plans requiring Comptroller approval plus written consent of creditors/depositors holding 75 per cent or stockholders holding two-thirds). Page viewed in full by the agent: dense two-column GPO scan, sharp and legible. Rendered at 200 dpi from PDF page 11 of the govinfo chunk PDF (printed pagination 67\u2013110), the same package (GPO-CRECB-1933-pt1-v77) as doc-congressional-record.",
+   "narration_line": "E15_26 \u2014 A single copy of the bill existed in the chamber, and it was read aloud.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-record-bill",
     "checked_on": "2026-12-06"
    }
@@ -437,7 +437,7 @@
    "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-USZ62-124247)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "A second, visibly different House chamber photograph, 1920: view from the opposite side of the floor, a member standing and speaking at a lectern in the well, clerks' desks and the rostrum at the right edge, members seated in curved rows, gallery packed above. National Photo Company photograph.",
-   "narration_line": "E15_27 — After thirty-eight minutes of debate, the House passed it by acclamation — a voice vote, by members who had never seen it.",
+   "narration_line": "E15_27 \u2014 After thirty-eight minutes of debate, the House passed it by acclamation \u2014 a voice vote, by members who had never seen it.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -451,14 +451,14 @@
    "asset_id": "doc-congressional-record",
    "src": "assets/doc-congressional-record.jpg",
    "content_class": "document",
-   "credit": "Congressional Record, House, March 9, 1933, p. 76 · U.S. Government Publishing Office (govinfo)",
+   "credit": "Congressional Record, House, March 9, 1933, p. 76 \u00b7 U.S. Government Publishing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "Bound-edition page 76, headed 'CONGRESSIONAL RECORD—HOUSE' and 'MARCH 9'. Ends Roosevelt's banking message, then 'NATIONAL BANKING SYSTEM — Mr. BYRNS… immediate consideration of H.R. 1491', 40 minutes of debate controlled by Steagall and McFadden; right column carries the debate and the Clerk reading the bill. Dense but sharp and legible.",
-   "narration_line": "E15_28 — You will sometimes read that the House passed it 435 to nothing, and the Senate 96 to nothing.",
+   "identity_as_read": "Bound-edition page 76, headed 'CONGRESSIONAL RECORD\u2014HOUSE' and 'MARCH 9'. Ends Roosevelt's banking message, then 'NATIONAL BANKING SYSTEM \u2014 Mr. BYRNS\u2026 immediate consideration of H.R. 1491', 40 minutes of debate controlled by Steagall and McFadden; right column carries the debate and the Clerk reading the bill. Dense but sharp and legible.",
+   "narration_line": "E15_28 \u2014 You will sometimes read that the House passed it 435 to nothing, and the Senate 96 to nothing.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-congressional-record",
     "checked_on": "2026-12-06"
    }
@@ -470,7 +470,7 @@
    "credit": "National Photo Company Collection, Library of Congress, Prints & Photographs Division (LC-DIG-npcc-20705)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "The U.S. Senate chamber, 1918, empty between sittings: rows of senators' desks facing the presiding officer's desk and rostrum at right, visitors' gallery and vice-presidential busts in niches along the back wall, coffered ceiling above. National Photo Company photograph.",
-   "narration_line": "E15_29 — The Senate's vote, recorded that evening, was seventy-three to seven.",
+   "narration_line": "E15_29 \u2014 The Senate's vote, recorded that evening, was seventy-three to seven.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -484,14 +484,14 @@
    "asset_id": "doc-stat-48-1",
    "src": "assets/doc-stat-48-1.jpg",
    "content_class": "document",
-   "credit": "Emergency Banking Act, 48 Stat. 1 · U.S. Government Printing Office (govinfo)",
+   "credit": "Emergency Banking Act, 48 Stat. 1 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "48 Stat. page 1 under 'PUBLIC LAWS OF THE SEVENTY-THIRD CONGRESS': [CHAPTER 1.] AN ACT 'To provide relief in the existing national emergency in banking', margin 'March 9, 1933. [H.R. 1491.] [Public, No. 1.]', followed by Title I sections 1 and 2 (the amended §5(b) text). Clean and legible.",
-   "narration_line": "E15_30 — At half past eight that night, Roosevelt signed the Act into law.",
+   "identity_as_read": "48 Stat. page 1 under 'PUBLIC LAWS OF THE SEVENTY-THIRD CONGRESS': [CHAPTER 1.] AN ACT 'To provide relief in the existing national emergency in banking', margin 'March 9, 1933. [H.R. 1491.] [Public, No. 1.]', followed by Title I sections 1 and 2 (the amended \u00a75(b) text). Clean and legible.",
+   "narration_line": "E15_30 \u2014 At half past eight that night, Roosevelt signed the Act into law.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-stat-48-1",
     "checked_on": "2026-12-06"
    }
@@ -503,11 +503,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, LC-USZ62-128042",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Front (north) view of the White House with its columned portico, seen across the lawn and flower beds with 1930s cars parked at the left; handwritten caption on the print reads 'Front View of White House' (1934)",
-   "narration_line": "E15_31 — It did four things that matter — and a fifth thing, quietly, that mattered later.",
+   "narration_line": "E15_31 \u2014 It did four things that matter \u2014 and a fifth thing, quietly, that mattered later.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-white-house",
     "checked_on": "2026-12-06"
    }
@@ -519,11 +519,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Company Collection, LC-DIG-det-4a13175",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Elevated view of the U.S. Treasury Building, Washington, D.C., showing the long colonnaded east front and the south portico, with a streetcar, horse-drawn carriage and pedestrians on the street below; caption in the negative reads '019147 U.S. TREASURY BUILDING, WASHINGTON, D.C.' (Detroit Publishing Co., 1906)",
-   "narration_line": "E15_32 — It ratified everything done since March 4, and rewrote the 1917 law to cover any emergency a president might declare.",
+   "narration_line": "E15_32 \u2014 It ratified everything done since March 4, and rewrote the 1917 law to cover any emergency a president might declare.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-treasury",
     "checked_on": "2026-12-06"
    }
@@ -535,11 +535,11 @@
    "credit": "Safe deposit vault, 1908 (via Wikimedia Commons; source book via Google Books)",
    "license": "Public domain",
    "identity_as_read": "A massive circular bank vault door swung fully open, its bolt-work and locking mechanism facing the camera, with a barred inner gate visible inside the circular vault opening. The great door dominates the frame; tiled floor below. Dated 1908 in the source.",
-   "narration_line": "E15_33 — It created conservators: officials who could take charge of a bank that could not open and settle its fate slowly, not in a panic.",
+   "narration_line": "E15_33 \u2014 It created conservators: officials who could take charge of a bank that could not open and settle its fate slowly, not in a panic.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-bank-vault",
     "checked_on": "2026-12-06"
    }
@@ -551,7 +551,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, Harris & Ewing Collection, LC-DIG-hec-37876",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Jesse H. Jones seated in an office chair beside a desk with telephones, turned toward an interviewer whose legs and notepad are visible at the left edge; bookcase and window behind him (Harris & Ewing, 1934)",
-   "narration_line": "E15_34 — It let the Reconstruction Finance Corporation buy stock in banks, putting government money in as capital.",
+   "narration_line": "E15_34 \u2014 It let the Reconstruction Finance Corporation buy stock in banks, putting government money in as capital.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -568,7 +568,7 @@
    "credit": "International Film Service, U.S. National Archives and Records Administration (NARA 45491388)",
    "license": "Public domain",
    "identity_as_read": "The full NARA caption card: at right, women working a row of Bureau of Engraving and Printing presses (press '108' in foreground) feeding large printed sheets; at left the typed card reads 'THE MAKING OF THE SECOND LIBERTY LOAN BONDS / Scene in the press room of the Bureau of Engraving and Printing. Hundreds of girls run the presses. 1917', file number 165-WW-234A5. The photograph is of bond sheets on presses, mounted on its archive card.",
-   "narration_line": "E15_35 — And it let the Federal Reserve Banks print currency against the sound assets of the banks themselves: real money, against real loans.",
+   "narration_line": "E15_35 \u2014 And it let the Federal Reserve Banks print currency against the sound assets of the banks themselves: real money, against real loans.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -582,10 +582,10 @@
    "asset_id": "doc-scrip",
    "src": "assets/doc-scrip.jpg",
    "content_class": "document",
-   "credit": "1933 $1 Depression scrip note, Carmel-by-the-Sea · Wikimedia Commons",
+   "credit": "1933 $1 Depression scrip note, Carmel-by-the-Sea \u00b7 Wikimedia Commons",
    "license": "Public domain",
    "identity_as_read": "Green-and-black $1 certificate headed 'Carmel-by-the-Sea, California', dated 'Mar. 11, 1933', No. 337, 'GOOD FOR ONE DOLLAR', 'This is not legal tender', 'Issued by Carmel Business Association', punch-cancellation holes.",
-   "narration_line": "E15_36 — There had been a cheaper plan for cash: ten million dollars' worth of emergency scrip, printed and ready.",
+   "narration_line": "E15_36 \u2014 There had been a cheaper plan for cash: ten million dollars' worth of emergency scrip, printed and ready.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -602,7 +602,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, George Grantham Bain Collection, LC-DIG-ggbain-37602",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Full-length portrait of William H. Woodin standing against a rail in a heavy overcoat, holding his hat in one hand and a furled umbrella and papers in the other; 'W.H. WOODIN' is written on the negative itself (Bain News Service glass negative, no date recorded on caption card)",
-   "narration_line": "E15_37 — Secretary Woodin took one look and put it away.",
+   "narration_line": "E15_37 \u2014 Secretary Woodin took one look and put it away.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -616,14 +616,14 @@
    "asset_id": "doc-eo-6073",
    "src": "assets/doc-eo-6073.jpg",
    "content_class": "document",
-   "credit": "Executive Order 6073 in Documents and Statements Pertaining to the Banking Emergency, Part I, p. 7 · Federal Reserve Bank of St. Louis (FRASER)",
+   "credit": "Executive Order 6073 in Documents and Statements Pertaining to the Banking Emergency, Part I, p. 7 \u00b7 Federal Reserve Bank of St. Louis (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Printed page 7 of the GPO banking-emergency compilation (FRASER scan). 'On March 10, 1933, the President issued the following Executive order:' quoting the order opening 'By virtue of the authority vested in me by section 5(b) of the Act of October 6, 1917…' empowering the Secretary of the Treasury to permit member banks to perform their usual banking functions. Legible.",
-   "narration_line": "E15_38 — The next day, an executive order set the reopening procedure, and the examination itself began.",
+   "identity_as_read": "Printed page 7 of the GPO banking-emergency compilation (FRASER scan). 'On March 10, 1933, the President issued the following Executive order:' quoting the order opening 'By virtue of the authority vested in me by section 5(b) of the Act of October 6, 1917\u2026' empowering the Secretary of the Treasury to permit member banks to perform their usual banking functions. Legible.",
+   "narration_line": "E15_38 \u2014 The next day, an executive order set the reopening procedure, and the examination itself began.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-eo-6073",
     "checked_on": "2026-12-06"
    }
@@ -632,14 +632,14 @@
    "asset_id": "map-fed-districts",
    "src": "assets/map-fed-districts.jpg",
    "content_class": "map",
-   "credit": "Federal Reserve Banks districts map · Board of Governors of the Federal Reserve System",
+   "credit": "Federal Reserve Banks districts map \u00b7 Board of Governors of the Federal Reserve System",
    "license": "Public domain",
    "identity_as_read": "Official Federal Reserve map 'Federal Reserve Banks': United States colour-divided into the twelve Federal Reserve districts, numbered 1 Boston through 12 San Francisco, legend naming all twelve head-office cities. Fallback per brief: the 1930s FRASER printing was attempted repeatedly but FRASER PDF downloads timed out from this machine.",
-   "narration_line": "E15_39 — The twelve Reserve Banks went through their districts and sent Washington their lists.",
+   "narration_line": "E15_39 \u2014 The twelve Reserve Banks went through their districts and sent Washington their lists.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "map-fed-districts",
     "checked_on": "2026-12-06"
    }
@@ -650,8 +650,8 @@
    "content_class": "photograph",
    "credit": "Library of Congress, Prints & Photographs Division (LC-USZ62-23640)",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "The bookkeeper's and teller's department of the First National Bank of Somerville, New Jersey, 1908: a long bank office where clerks sit and stand at high desks writing in large open ledger books, a bound ledger lying on the counter in the right foreground, teller cages behind — ledger books on bank desks, the lists being compiled. Different photograph from photo-ledger-close and photo-ledgers.",
-   "narration_line": "E15_40 — Officials sorted the nation's banks into three classes.",
+   "identity_as_read": "The bookkeeper's and teller's department of the First National Bank of Somerville, New Jersey, 1908: a long bank office where clerks sit and stand at high desks writing in large open ledger books, a bound ledger lying on the counter in the right foreground, teller cages behind \u2014 ledger books on bank desks, the lists being compiled. Different photograph from photo-ledger-close and photo-ledgers.",
+   "narration_line": "E15_40 \u2014 Officials sorted the nation's banks into three classes.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -665,14 +665,14 @@
    "asset_id": "doc-frb-bulletin-3",
    "src": "assets/doc-frb-bulletin-3.jpg",
    "content_class": "document",
-   "credit": "Federal Reserve Bulletin, April 1933, p. 211 · Federal Reserve Board (FRASER)",
+   "credit": "Federal Reserve Bulletin, April 1933, p. 211 \u00b7 Federal Reserve Board (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 211, Review of the Month continuation: 'Effect on member banks in New York City' and 'Position of Federal Reserve banks' — the interior banks drawing on their New York correspondents, the reserve banks' combined reserves reduced to $416,000,000 by March 4, and the reopening of the banks on March 13 with the return flow of gold and currency.",
-   "narration_line": "E15_41 — Class A: sound — reopen at once.",
+   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 211, Review of the Month continuation: 'Effect on member banks in New York City' and 'Position of Federal Reserve banks' \u2014 the interior banks drawing on their New York correspondents, the reserve banks' combined reserves reduced to $416,000,000 by March 4, and the reopening of the banks on March 13 with the return flow of gold and currency.",
+   "narration_line": "E15_41 \u2014 Class A: sound \u2014 reopen at once.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-frb-bulletin-3",
     "checked_on": "2026-12-06"
    }
@@ -681,14 +681,14 @@
    "asset_id": "doc-license-list",
    "src": "assets/doc-license-list.jpg",
    "content_class": "document",
-   "credit": "Licensed banks list, circular of March 13, 1933 · Federal Reserve Bank of Dallas (FRASER)",
+   "credit": "Licensed banks list, circular of March 13, 1933 \u00b7 Federal Reserve Bank of Dallas (FRASER)",
    "license": "Public domain",
    "identity_as_read": "One-page circular headed 'FEDERAL RESERVE BANK OF DALLAS', dated March 13, 1933, 'To the Bank Addressed:': the Secretary of the Treasury has directed the Dallas bank to issue licenses for resumption of banking functions beginning Tuesday morning, March 14, 1933, followed by two columns of licensed banks, signed by Governor B. A. McKinney. Crisp and fully legible.",
-   "narration_line": "E15_42 — The Treasury read the lists and issued licenses where it approved.",
+   "narration_line": "E15_42 \u2014 The Treasury read the lists and issued licenses where it approved.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-license-list",
     "checked_on": "2026-12-06"
    }
@@ -700,7 +700,7 @@
    "credit": "Special Collections, University of Nevada, Reno Libraries, via Reno Historical (renohistorical.org, item 'Historic Reno Arch', image 'New slogan', dated ca. 1930)",
    "license": "Public domain (photograph dated ca. 1930, held by University of Nevada, Reno Libraries; no restrictions stated on the source page)",
    "identity_as_read": "Virginia Street, Reno, Nevada, looking along the street under the Reno arch lettered 'RENO / THE BIGGEST LITTLE CITY IN THE WORLD', with early-1930s cars, shopfronts, signs (jewellers, cafe, hotel) and pedestrians; handwritten caption in the image reads 'Virginia St.' and 'Reno, Nev.'. Dated ca. 1930 on the source page. Viewed and verified by the agent.",
-   "narration_line": "E15_43 — None of this began in March.",
+   "narration_line": "E15_43 \u2014 None of this began in March.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -717,7 +717,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, George Grantham Bain Collection, LC-DIG-ggbain-12146",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Head-and-shoulders bust portrait of a young George Wingfield in a dark suit and tie, facing the camera; 'GEO. WINGFIELD' is written on the negative itself (Bain News Service glass negative, between ca. 1910 and ca. 1915 per the LOC record)",
-   "narration_line": "E15_44 — On October 31, 1932, the managers of George Wingfield's twelve-bank chain told Nevada they could not meet withdrawals.",
+   "narration_line": "E15_44 \u2014 On October 31, 1932, the managers of George Wingfield's twelve-bank chain told Nevada they could not meet withdrawals.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -734,11 +734,11 @@
    "credit": "Nevada Historical Society, via Reno Historical (renohistorical.org, item 'Reno National Bank', image 'An architectural gem', dated ca. 1915)",
    "license": "Public domain (photograph dated ca. 1915, held by the Nevada Historical Society; no restrictions stated on the source page)",
    "identity_as_read": "Head-on facade of the Reno National Bank, Reno, Nevada: six Ionic columns, 'RENO NATIONAL BANK' incised in the frieze above them, window awnings, and the central entrance door standing open onto a dark interior; a pile of stones on the unpaved street in front. The building was built in 1915 for George Wingfield's bank chain (Wingfield's headquarters were on its second floor). Dated ca. 1915 on the source page. Viewed and verified by the agent.",
-   "narration_line": "E15_45 — The governor was out of the state; his lieutenant governor, Morley Griswold, proclaimed a holiday of twelve days from November 1.",
+   "narration_line": "E15_45 \u2014 The governor was out of the state; his lieutenant governor, Morley Griswold, proclaimed a holiday of twelve days from November 1.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-nevada-bank",
     "checked_on": "2026-12-06"
    }
@@ -750,11 +750,11 @@
    "credit": "Special Collections, University of Nevada, Reno Libraries, via Reno Historical (renohistorical.org, item 'Reno National Bank', image 'Pillar of the business district')",
    "license": "Public domain (early automobile-era photograph, ca. 1920s, held by University of Nevada, Reno Libraries; no restrictions stated on the source page)",
    "identity_as_read": "Corner view of the Reno National Bank, Reno, Nevada: a classical stone bank building with a row of tall Ionic columns along Virginia Street, awnings over the windows, shopfronts with striped awnings to the left, a man on a bicycle, pedestrians, a period car at right and street works in the foreground. A named bank building at street level, not a skyscraper portrait. Viewed and verified by the agent.",
-   "narration_line": "E15_46 — The Wingfield banks never reopened.",
+   "narration_line": "E15_46 \u2014 The Wingfield banks never reopened.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-bank-exterior",
     "checked_on": "2026-12-06"
    }
@@ -763,14 +763,14 @@
    "asset_id": "doc-occ-table",
    "src": "assets/doc-occ-table.jpg",
    "content_class": "document",
-   "credit": "Table 5, Commercial Bank Suspensions 1921–1933, in A Brief History of Deposit Insurance in the United States, ch. 3, p. 21 · Federal Deposit Insurance Corporation",
+   "credit": "Table 5, Commercial Bank Suspensions 1921\u20131933, in A Brief History of Deposit Insurance in the United States, ch. 3, p. 21 \u00b7 Federal Deposit Insurance Corporation",
    "license": "Public domain",
-   "identity_as_read": "Chapter 3 page (printed p. 21) carrying 'Table 5 — Commercial Bank Suspensions, 1921–1933' with yearly rows: 1930 — 1,350 suspensions; 1931 — 2,293; 1932 — 1,453; 1933 — 4,000, sourced to FDIC and Friedman and Schwartz. Clean typeset page, fully legible.",
-   "narration_line": "E15_47 — In 1930, more than thirteen hundred banks suspended.",
+   "identity_as_read": "Chapter 3 page (printed p. 21) carrying 'Table 5 \u2014 Commercial Bank Suspensions, 1921\u20131933' with yearly rows: 1930 \u2014 1,350 suspensions; 1931 \u2014 2,293; 1932 \u2014 1,453; 1933 \u2014 4,000, sourced to FDIC and Friedman and Schwartz. Clean typeset page, fully legible.",
+   "narration_line": "E15_47 \u2014 In 1930, more than thirteen hundred banks suspended.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-occ-table",
     "checked_on": "2026-12-06"
    }
@@ -779,10 +779,10 @@
    "asset_id": "doc-newspaper-mar21",
    "src": "assets/doc-newspaper-mar21.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 21, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 21, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'TUESDAY, MARCH 21, 1933'. Banking item: 'WOODIN APPROVES NEW DETROIT BANK — Institution Will Possess $25,000,000 Capital, Treasury Declares' with the report of the new Detroit institution formed from the Guardian group after the rescue failed.",
-   "narration_line": "E15_48 — Then came Detroit.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'TUESDAY, MARCH 21, 1933'. Banking item: 'WOODIN APPROVES NEW DETROIT BANK \u2014 Institution Will Possess $25,000,000 Capital, Treasury Declares' with the report of the new Detroit institution formed from the Guardian group after the rescue failed.",
+   "narration_line": "E15_48 \u2014 Then came Detroit.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -799,11 +799,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, 'Detroit skyline', 1929 (LC-DIG-ppmsca-15308)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "The Detroit skyline seen from across the Detroit River, with Windsor rooftops in the foreground, excursion steamers and a freighter on the river, and the downtown towers in the distance including the Guardian Building (stepped spire, centre) and the Penobscot Building. Library of Congress dates the photograph 1929. A wide skyline view, different from the already-sourced Guardian Building close shots. Viewed and verified by the agent.",
-   "narration_line": "E15_49 — In the small hours of February 14, after an all-night conference, Governor William Comstock closed every bank in Michigan for eight days.",
+   "narration_line": "E15_49 \u2014 In the small hours of February 14, after an all-night conference, Governor William Comstock closed every bank in Michigan for eight days.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-detroit",
     "checked_on": "2026-12-06"
    }
@@ -814,8 +814,8 @@
    "content_class": "photograph",
    "credit": "w_lemay, via Wikimedia Commons",
    "license": "CC BY-SA 2.0 (Wikimedia Commons)",
-   "identity_as_read": "Interior of the Guardian Building's banking hall, Detroit — specifically its south end wall: the great arched Michigan map mural (Mining, Fishing, Commerce, Manufacture, Agriculture, Lumbering) above the hall doorway, with a bank counter at lower left. It is a different photograph and a different view from photo-guardian-bldg. CAVEAT: modern colour photograph (2022, per EXIF) of the historic 1929 banking room, with modern EXIT signage and rate boards visible at the bottom; no period interior photograph was found (see failure note pattern for period interiors under photo-bank-interior).",
-   "narration_line": "E15_50 — The break came at a Detroit trust company.",
+   "identity_as_read": "Interior of the Guardian Building's banking hall, Detroit \u2014 specifically its south end wall: the great arched Michigan map mural (Mining, Fishing, Commerce, Manufacture, Agriculture, Lumbering) above the hall doorway, with a bank counter at lower left. It is a different photograph and a different view from photo-guardian-bldg. CAVEAT: modern colour photograph (2022, per EXIF) of the historic 1929 banking room, with modern EXIT signage and rate boards visible at the bottom; no period interior photograph was found (see failure note pattern for period interiors under photo-bank-interior).",
+   "narration_line": "E15_50 \u2014 The break came at a Detroit trust company.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -831,12 +831,12 @@
    "content_class": "photograph",
    "credit": "Andrew Jameson, via Wikimedia Commons",
    "license": "CC BY-SA 3.0",
-   "identity_as_read": "Exterior of the Guardian Building (originally Union Trust Building), Detroit: the full orange-brick Art Deco tower with its stepped spires, stone base and arched entrance, seen across a snowy street corner. CAVEAT: this is a modern colour photograph (taken 10 January 2010), not a period photograph — the building itself is the correct 1929 building, unchanged in form.",
-   "narration_line": "E15_51 — Its rescue carried one condition too many: Henry Ford had to leave his company's deposit — some seven and a half million dollars — behind the other creditors.",
+   "identity_as_read": "Exterior of the Guardian Building (originally Union Trust Building), Detroit: the full orange-brick Art Deco tower with its stepped spires, stone base and arched entrance, seen across a snowy street corner. CAVEAT: this is a modern colour photograph (taken 10 January 2010), not a period photograph \u2014 the building itself is the correct 1929 building, unchanged in form.",
+   "narration_line": "E15_51 \u2014 Its rescue carried one condition too many: Henry Ford had to leave his company's deposit \u2014 some seven and a half million dollars \u2014 behind the other creditors.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-guardian-bldg",
     "checked_on": "2026-12-06"
    }
@@ -848,11 +848,11 @@
    "credit": "Library of Congress, Prints & Photographs Division, Detroit Publishing Co., 'General Motors Building, Detroit, Michigan', 1921 (LC-DIG-cph-3c23097)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "The General Motors Building, Detroit: the long limestone headquarters block of four stepped towers with an arched ground floor, seen across a street corner with 1920s cars and bare winter trees; 'COPR. DETROIT PUBLISHING CO' visible at lower right. Library of Congress dates it 1921. Viewed and verified by the agent.",
-   "narration_line": "E15_52 — General Motors had agreed.",
+   "narration_line": "E15_52 \u2014 General Motors had agreed.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-gm-bldg",
     "checked_on": "2026-12-06"
    }
@@ -861,10 +861,10 @@
    "asset_id": "doc-newspaper-feb14",
    "src": "assets/doc-newspaper-feb14.jpg",
    "content_class": "document",
-   "credit": "The Bismarck Tribune front page, February 14, 1933 · Library of Congress, Chronicling America",
+   "credit": "The Bismarck Tribune front page, February 14, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Bismarck Tribune, dated 'TUESDAY, FEBRUARY 14, 1933'. Carries 'EIGHT-DAY HOLIDAY FOR BANKS ORDERED IN MICHIGAN STATE — Governor's Proclamation Is Issued At Conclusion of All-Night Conference — EMERGENCY IS DECLARED' with the Detroit AP story. Caveat: second lead under a North Dakota banner story; the Indianapolis Times Feb 14 1933 (Michigan story as lead) exists only on Hoosier State Chronicles (Veridian), not downloadable from this machine (Cloudflare).",
-   "narration_line": "E15_53 — Ford refused, and the rescue died on the table.",
+   "identity_as_read": "Front page of The Bismarck Tribune, dated 'TUESDAY, FEBRUARY 14, 1933'. Carries 'EIGHT-DAY HOLIDAY FOR BANKS ORDERED IN MICHIGAN STATE \u2014 Governor's Proclamation Is Issued At Conclusion of All-Night Conference \u2014 EMERGENCY IS DECLARED' with the Detroit AP story. Caveat: second lead under a North Dakota banner story; the Indianapolis Times Feb 14 1933 (Michigan story as lead) exists only on Hoosier State Chronicles (Veridian), not downloadable from this machine (Cloudflare).",
+   "narration_line": "E15_53 \u2014 Ford refused, and the rescue died on the table.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -880,12 +880,12 @@
    "content_class": "photograph",
    "credit": "Lomen Bros., Carpenter Collection, Library of Congress, Prints & Photographs Division (LC-DIG-ppmsc-01961)",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "A literal hoard of gold photographed at the Miners and Merchants Bank, Nome, Alaska, June 10, 1906 (in-frame caption: '$1,250,000 GOLD BULLION'): a pyramid of stacked gold bullion bricks, tied sacks in front — one lettered '$1,000 GOLD COIN' — and buckets of gold ore below. Period gold-hoarding context for the $1.8 BILLION card; a completely different photograph from photo-gold-coins and photo-gold-vault. Note the photograph is 1906, not 1933 — it is a gold-stock image, not a 1933 withdrawal scene.",
-   "narration_line": "E15_54 — In February and the first days of March, the public pulled one point eight billion dollars in gold and currency out of the banks — nearly two-thirds of it in the final week.",
+   "identity_as_read": "A literal hoard of gold photographed at the Miners and Merchants Bank, Nome, Alaska, June 10, 1906 (in-frame caption: '$1,250,000 GOLD BULLION'): a pyramid of stacked gold bullion bricks, tied sacks in front \u2014 one lettered '$1,000 GOLD COIN' \u2014 and buckets of gold ore below. Period gold-hoarding context for the $1.8 BILLION card; a completely different photograph from photo-gold-coins and photo-gold-vault. Note the photograph is 1906, not 1933 \u2014 it is a gold-stock image, not a 1933 withdrawal scene.",
+   "narration_line": "E15_54 \u2014 In February and the first days of March, the public pulled one point eight billion dollars in gold and currency out of the banks \u2014 nearly two-thirds of it in the final week.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-gold-hoard",
     "checked_on": "2026-12-06"
    }
@@ -897,7 +897,7 @@
    "credit": "Beyond My Ken, Wikimedia Commons (own work, 2015)",
    "license": "CC BY-SA 4.0",
    "identity_as_read": "Modern colour photograph of the Federal Reserve Bank of New York building from the west: the full rusticated stone fortress-like block with arched windows and iron-grilled ground-floor openings, street level with present-day cars, a yellow taxi and pedestrians. The building is the 33 Liberty Street headquarters; the photo itself is contemporary (2015).",
-   "narration_line": "E15_55 — On March 1, the New York Federal Reserve Bank's gold reserve fell below the forty percent the law required, and its president told Washington he would no longer take responsibility for running it.",
+   "narration_line": "E15_55 \u2014 On March 1, the New York Federal Reserve Bank's gold reserve fell below the forty percent the law required, and its president told Washington he would no longer take responsibility for running it.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -911,10 +911,10 @@
    "asset_id": "doc-newspaper-mar5",
    "src": "assets/doc-newspaper-mar5.jpg",
    "content_class": "document",
-   "credit": "Sunday Star front page, March 5, 1933 · Library of Congress, Chronicling America",
+   "credit": "Sunday Star front page, March 5, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
    "identity_as_read": "Front page of The Sunday Star, Washington, D.C., 'SUNDAY MORNING, MARCH 5, 1933'. Banner 'ROOSEVELT SPEEDS ACTION IN CRISIS'; headlines include 'ALL STATES ORDER BANKING HOLIDAYS OR CURBS ON CASH', 'Woodin Summons White House Parley of Reserve Officials and Business Leaders', 'ADMINISTRATION BEGINS TASK OF DRAFTING EMERGENCY LAWS' and 'HOOVER WILL STAY EAST WITHIN CALL'; centre photograph of President Roosevelt in the reviewing stand with Hoover beside him during the inaugural parade.",
-   "narration_line": "E15_56 — Hoover had begged Roosevelt to act: a ten-page handwritten letter on February 18 asked for a calming statement, and none came.",
+   "narration_line": "E15_56 \u2014 Hoover had begged Roosevelt to act: a ten-page handwritten letter on February 18 asked for a calming statement, and none came.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -931,7 +931,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, Miscellaneous Items in High Demand (LC-DIG-ppmsc-02897); reproduced by govinfo (U.S. Government Publishing Office) with the caption 'Chief Justice Charles Evans Hughes administering the oath of office to Franklin Delano Roosevelt on the east portico of the U.S. Capitol, March 4, 1933. Source: Library of Congress.'",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Roosevelt's inauguration, March 4, 1933: the inaugural platform on the Capitol's east portico, Franklin D. Roosevelt at the centre podium behind the balustrade's large presidential-seal eagle cartouche, a dense crowd of officials and guests behind him, garlands and bunting across the stand; the negative is hand-lettered '1933 / S. Roosevelt'.",
-   "narration_line": "E15_57 — On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused.",
+   "narration_line": "E15_57 \u2014 On March 3 he asked Roosevelt to join in closing the banks, and Roosevelt refused.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -945,10 +945,10 @@
    "asset_id": "photo-fdr-radio",
    "src": "assets/photo-fdr-radio.jpg",
    "content_class": "photograph",
-   "credit": "Franklin D. Roosevelt, fireside-chat broadcast, 30 Sep 1934 · National Archives and Records Administration",
+   "credit": "Franklin D. Roosevelt, fireside-chat broadcast, 30 Sep 1934 \u00b7 National Archives and Records Administration",
    "license": "Public domain (NARA, via Wikimedia Commons)",
-   "identity_as_read": "Landscape. Roosevelt in glasses, suit and tie, seated at a desk with papers and a water glass, facing a bank of CBS and NBC broadcast microphones — a fireside-chat-era radio address photograph, as viewed",
-   "narration_line": "E15_58 — On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
+   "identity_as_read": "Landscape. Roosevelt in glasses, suit and tie, seated at a desk with papers and a water glass, facing a bank of CBS and NBC broadcast microphones \u2014 a fireside-chat-era radio address photograph, as viewed",
+   "narration_line": "E15_58 \u2014 On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats: what had been done, and the order in which the banks would open.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -962,10 +962,10 @@
    "asset_id": "doc-newspaper-mar13",
    "src": "assets/doc-newspaper-mar13.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 13, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 13, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'MONDAY, MARCH 13, 1933'. Right-hand lead: 'MONEY FLOWING BACK TO BANKS AS MANY IN U.S. CENTERS OPEN — More Resume Tomorrow, With Those in Smaller Places Following Suit Wednesday', with 'ROOSEVELT ISSUES APPEAL FOR CONFIDENCE AND COURAGE' and 'D. C. BANKS AWAIT LICENSES TO OPEN' — the first reopening day as the capital's paper reported it.",
-   "narration_line": "E15_59b — And he said the sentence the whole week turned on: \"I can assure you that it is safer to keep your money in a reopened bank than under the mattress.\" On Monday, March 13, the doors opened in the twelve Federal Reserve Bank cities — licensed banks only, found sound on first examination.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'MONDAY, MARCH 13, 1933'. Right-hand lead: 'MONEY FLOWING BACK TO BANKS AS MANY IN U.S. CENTERS OPEN \u2014 More Resume Tomorrow, With Those in Smaller Places Following Suit Wednesday', with 'ROOSEVELT ISSUES APPEAL FOR CONFIDENCE AND COURAGE' and 'D. C. BANKS AWAIT LICENSES TO OPEN' \u2014 the first reopening day as the capital's paper reported it.",
+   "narration_line": "E15_63 \u2014 By Wednesday, about half the country's banks were open, holding most of its banking resources \u2014 the licensed member banks alone held about ninety percent of all member-bank deposits.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -979,14 +979,14 @@
    "asset_id": "photo-clearing-city",
    "src": "assets/photo-clearing-city.jpg",
    "content_class": "photograph",
-   "credit": "Tichnor Brothers, publisher · Boston Public Library, Tichnor Brothers Collection (Digital Commonwealth), item #74250",
+   "credit": "Tichnor Brothers, publisher \u00b7 Boston Public Library, Tichnor Brothers Collection (Digital Commonwealth), item #74250",
    "license": "Public domain",
-   "identity_as_read": "CANDIDATE — a period colour postcard print, not a straight photograph; coordinator decides. As viewed: 'Looking South on LaSalle Street. / Board of Trade in Background, Chicago' (captions printed on the card itself). The LaSalle Street canyon in Chicago's financial district looking south: tall bank/office buildings on both sides, a vertical 'NORTHERN TRUST BANK' sign at right, period (1930s) cars and pedestrians, and the 1930 Chicago Board of Trade Building (opened 1930, Ceres statue on top) closing the view in the background — so the view is necessarily 1930 or later. Boston Public Library / Digital Commonwealth dates the Tichnor Brothers card only broadly, circa 1930-circa 1945; no exact year is claimed. It is NOT New York / Wall Street (photo-banks-street already covers that). Linen-texture colour postcard, 2191x3366, sharp as viewed.",
-   "narration_line": "E15_60 — On Tuesday, the banks of the clearing-house cities.",
+   "identity_as_read": "CANDIDATE \u2014 a period colour postcard print, not a straight photograph; coordinator decides. As viewed: 'Looking South on LaSalle Street. / Board of Trade in Background, Chicago' (captions printed on the card itself). The LaSalle Street canyon in Chicago's financial district looking south: tall bank/office buildings on both sides, a vertical 'NORTHERN TRUST BANK' sign at right, period (1930s) cars and pedestrians, and the 1930 Chicago Board of Trade Building (opened 1930, Ceres statue on top) closing the view in the background \u2014 so the view is necessarily 1930 or later. Boston Public Library / Digital Commonwealth dates the Tichnor Brothers card only broadly, circa 1930-circa 1945; no exact year is claimed. It is NOT New York / Wall Street (photo-banks-street already covers that). Linen-texture colour postcard, 2191x3366, sharp as viewed.",
+   "narration_line": "E15_60 \u2014 On Tuesday, the banks of the clearing-house cities.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-clearing-city",
     "checked_on": "2026-12-06"
    }
@@ -998,11 +998,11 @@
    "credit": "Dorothea Lange, Farm Security Administration / Office of War Information, Library of Congress (LC-USF34-017844-E / LC-DIG-fsa-8b32247)",
    "license": "Public Domain (no known restrictions, per LOC rights advisory for FSA/OWI photographs)",
    "identity_as_read": "Storefront of the Empire Banking Co., Homerville, Georgia, July 1937: the bank's name and 'Private Bank - Not Incorporated / HOMERVILLE GA.' are painted on the front window, the door stands open into a dark banking room, a period car is reflected in the glass. A small-town main-street bank, photographed full-frame from the original negative (film border and negative number visible). LOC master TIFF.",
-   "narration_line": "E15_61 — On Wednesday, every remaining bank that held a license.",
+   "narration_line": "E15_60 \u2014 On Monday, March 13, the doors opened in the twelve Federal Reserve Bank cities \u2014 licensed banks only, found sound on first examination.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-smalltown-bank",
     "checked_on": "2026-12-06"
    }
@@ -1011,10 +1011,10 @@
    "asset_id": "doc-newspaper-mar15",
    "src": "assets/doc-newspaper-mar15.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 15, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 15, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'WEDNESDAY, MARCH 15, 1933'. Headlines: 'BANK REOPENING REVIVES TRADE AS MONEY FLOWS — Funds Continue to Swell Deposits After Record Day—Local Stock Exchange Resumes Tomorrow', 'BANKING OF NATION NEARLY NORMAL AS ACTIVITIES EXTEND — Every State in Union Has Financial Facilities', 'STOCKS PUSHED UP $1 TO $6 PER SHARE', 'BANKS IN NEARBY COUNTIES REOPEN'.",
-   "narration_line": "E15_62 — By Wednesday, about half the country's banks were open, holding most of its banking resources — the licensed member banks alone held about ninety percent of all member-bank deposits.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'WEDNESDAY, MARCH 15, 1933'. Headlines: 'BANK REOPENING REVIVES TRADE AS MONEY FLOWS \u2014 Funds Continue to Swell Deposits After Record Day\u2014Local Stock Exchange Resumes Tomorrow', 'BANKING OF NATION NEARLY NORMAL AS ACTIVITIES EXTEND \u2014 Every State in Union Has Financial Facilities', 'STOCKS PUSHED UP $1 TO $6 PER SHARE', 'BANKS IN NEARBY COUNTIES REOPEN'.",
+   "narration_line": "E15_64 \u2014 And the queues ran the wrong way: deposits came in faster than withdrawals went out. People stood in line to hand cash back.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1028,10 +1028,10 @@
    "asset_id": "doc-newspaper-mar16",
    "src": "assets/doc-newspaper-mar16.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 16, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 16, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'THURSDAY, MARCH 16, 1933'. Centre headline: 'BANKING SITUATION GROWING BRIGHTER — Progress Made in Reopening Nation's Institutions Cheers Officials'; also 'BANKS OF PHILADELPHIA REDEEM SCRIP IN CASH — Situation Rapidly Returning to Normal as Daily Bank Clearings Increase' and 'COMMODITIES RISE WITH STOCK LIST'.",
-   "narration_line": "E15_63 — And the queues ran the wrong way: deposits came in faster than withdrawals went out.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'THURSDAY, MARCH 16, 1933'. Centre headline: 'BANKING SITUATION GROWING BRIGHTER \u2014 Progress Made in Reopening Nation's Institutions Cheers Officials'; also 'BANKS OF PHILADELPHIA REDEEM SCRIP IN CASH \u2014 Situation Rapidly Returning to Normal as Daily Bank Clearings Increase' and 'COMMODITIES RISE WITH STOCK LIST'.",
+   "narration_line": "E15_79 \u2014 By the end of that year, just over fourteen thousand banks were still standing.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1047,8 +1047,8 @@
    "content_class": "photograph",
    "credit": "Library of Congress Prints and Photographs Division, digital ID ppmsca.03199 (via Wikimedia Commons)",
    "license": "Public domain",
-   "identity_as_read": "Black-and-white photograph of a crowded NYSE trading floor: traders in suits around numbered trading posts (posts '22' and '33' visible), one older trader centre raising a paper slip, paper litter across the floor, an overhead price board at top left. CAUTION: the LOC U9 file is a mid-century (post-war) news photograph, NOT verifiably early-1930s — two modern colour Highsmith LOC floor photos were tried and rejected as obviously contemporary; this is the closest period-style photographic match found, flagged for the parent agent's judgement.",
-   "narration_line": "E15_64 — On Wednesday, the New York Stock Exchange reopened too, after eleven days in the dark, and the Dow Jones average rose more than fifteen percent in a single session.",
+   "identity_as_read": "Black-and-white photograph of a crowded NYSE trading floor: traders in suits around numbered trading posts (posts '22' and '33' visible), one older trader centre raising a paper slip, paper litter across the floor, an overhead price board at top left. CAUTION: the LOC U9 file is a mid-century (post-war) news photograph, NOT verifiably early-1930s \u2014 two modern colour Highsmith LOC floor photos were tried and rejected as obviously contemporary; this is the closest period-style photographic match found, flagged for the parent agent's judgement.",
+   "narration_line": "E15_64 \u2014 On Wednesday, the New York Stock Exchange reopened too, after eleven days in the dark, and the Dow Jones average rose more than fifteen percent in a single session.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1065,7 +1065,7 @@
    "credit": "National Museum of American History, Smithsonian Institution (object nmah_703474, via Wikimedia Commons)",
    "license": "Public domain",
    "identity_as_read": "Museum photograph of Edison's Gold & Stock Telegraph Co. 'Universal Printer' stock ticker under its glass dome on a white background: the brass tape wheel at top with a strip of paper tape threaded through the mechanism, keyboard studs around the base, base lettering legibly 'GOLD & STOCK TELEGRAPH Co. / UNIVERSAL PRINTER / EDISON'S PATENT No 315'. A real machine photograph, not a render; no broker figure.",
-   "narration_line": "E15_65 — It is still the largest one-day percentage gain in the index's history.",
+   "narration_line": "E15_65 \u2014 It is still the largest one-day percentage gain in the index's history.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1082,11 +1082,11 @@
    "credit": "John Vachon, Farm Security Administration / Office of War Information, Library of Congress (LC-USF33-001466-M1 / LC-DIG-fsa-8a04542)",
    "license": "Public Domain (no known restrictions, per LOC rights advisory for FSA/OWI photographs)",
    "identity_as_read": "Calm small-town main street, Rice, Minnesota, September 1939: brick storefronts with awnings (grocery, feed store, Ben Franklin store), two period sedans, and two men beside a trailer loaded with melons in the foreground. Quiet, open-for-business street scene; no bank signage is legible in frame. LOC master TIFF.",
-   "narration_line": "E15_66 — The fear had taken three years to build.",
+   "narration_line": "E15_66 \u2014 The fear had taken three years to build.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-main-street",
     "checked_on": "2026-12-06"
    }
@@ -1097,12 +1097,12 @@
    "content_class": "photograph",
    "credit": "From 'Modern banking methods and practical bank bookkeeping' (1903), Internet Archive Book Images (via Wikimedia Commons)",
    "license": "No restrictions",
-   "identity_as_read": "A bank ledger page filling the whole frame: ruled columns headed 'Chks.' and 'Depts.' under handwritten day headings 'Jany 2.', 'Jany 3.', 'Jany 4.', 'Jany 5.', with dense handwritten figure entries and totals (5603.00, 4907.88). The year at the top centre legibly reads '1899' — a legible pre-1900 date on the page, flagged for production. Downloaded as the 2120px Commons version.",
-   "narration_line": "E15_67 — Now count what the examination counted.",
+   "identity_as_read": "A bank ledger page filling the whole frame: ruled columns headed 'Chks.' and 'Depts.' under handwritten day headings 'Jany 2.', 'Jany 3.', 'Jany 4.', 'Jany 5.', with dense handwritten figure entries and totals (5603.00, 4907.88). The year at the top centre legibly reads '1899' \u2014 a legible pre-1900 date on the page, flagged for production. Downloaded as the 2120px Commons version.",
+   "narration_line": "E15_67 \u2014 Now count what the examination counted.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-ledger-close",
     "checked_on": "2026-12-06"
    }
@@ -1111,14 +1111,14 @@
    "asset_id": "doc-newspaper-mar17",
    "src": "assets/doc-newspaper-mar17.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 17, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 17, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'FRIDAY, MARCH 17, 1933'. Items include 'GOLD HOARDERS TO FACE ACTION BY U.S. TREASURY AFTER TODAY — Names to Be Sent to Federal Officials Unless Metal Is Returned Before Deadline', 'HOUSE CONSIDERS BROADER BANK ACT — Federal Reserve Rights May Be Extended to Non-Member State Banks' and 'BANK OFFICER SUES FOR FUNDS IN BOX'.",
-   "narration_line": "E15_68 — Five days after the reopening ended, nearly eleven thousand of the nation's more than eighteen thousand banks had reopened.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'FRIDAY, MARCH 17, 1933'. Items include 'GOLD HOARDERS TO FACE ACTION BY U.S. TREASURY AFTER TODAY \u2014 Names to Be Sent to Federal Officials Unless Metal Is Returned Before Deadline', 'HOUSE CONSIDERS BROADER BANK ACT \u2014 Federal Reserve Rights May Be Extended to Non-Member State Banks' and 'BANK OFFICER SUES FOR FUNDS IN BOX'.",
+   "narration_line": "E15_68 \u2014 Five days after the reopening ended, nearly eleven thousand of the nation's more than eighteen thousand banks had reopened.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-newspaper-mar17",
     "checked_on": "2026-12-06"
    }
@@ -1130,7 +1130,7 @@
    "credit": "Museum of History and Industry, Seattle (MOHAI 4311, via Wikimedia Commons)",
    "license": "Public domain",
    "identity_as_read": "Bank customers in 1920s dress standing at a long teller counter inside a marble-columned savings-bank room, transacting with tellers behind glass partitions; a queue of customers recedes down the room, wall clock and pendant lamps visible. Captioned ca. 1923, Washington Mutual Savings Bank. NOTE: only 700x569 available from Commons/MOHAI, and the scene is a wide counter view rather than a tight close-up.",
-   "narration_line": "E15_69 — By the end of March, the Treasury's own count stood at twelve thousand, seven hundred and thirty-seven banks open again.",
+   "narration_line": "E15_69 \u2014 By the end of March, the Treasury's own count stood at twelve thousand, seven hundred and thirty-seven banks open again.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1144,14 +1144,14 @@
    "asset_id": "doc-frb-bulletin",
    "src": "assets/doc-frb-bulletin.jpg",
    "content_class": "document",
-   "credit": "Federal Reserve Bulletin, April 1933, p. 209 · Federal Reserve Board (FRASER)",
+   "credit": "Federal Reserve Bulletin, April 1933, p. 209 \u00b7 Federal Reserve Board (FRASER)",
    "license": "Public domain",
    "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, No. 4, printed page 209, 'REVIEW OF THE MONTH'. Body text on the reopening with side heads 'Return flow of currency', 'Licensed banks' (about 12,800 of 18,000 banks licensed by March 29) and 'Beginning of the crisis'. Clean, fully legible.",
-   "narration_line": "E15_70 — More than five thousand were member banks of the Federal Reserve; more than seven thousand were state banks outside it.",
+   "narration_line": "E15_70 \u2014 More than five thousand were member banks of the Federal Reserve; more than seven thousand were state banks outside it.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-frb-bulletin",
     "checked_on": "2026-12-06"
    }
@@ -1160,10 +1160,10 @@
    "asset_id": "doc-newspaper-mar25",
    "src": "assets/doc-newspaper-mar25.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 25, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 25, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'SATURDAY, MARCH 25, 1933'. Item (lower left): 'NEW DETROIT BANK TO GET OLD ASSETS — $12,000,000 Deposited in Institution on Opening Day' — deposits flowing into the reopened system's new institutions as the papers reported them in the reopening's second week.",
-   "narration_line": "E15_71 — By March 31, one point two billion dollars of deposits had returned — two-thirds of everything February had drained away.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'SATURDAY, MARCH 25, 1933'. Item (lower left): 'NEW DETROIT BANK TO GET OLD ASSETS \u2014 $12,000,000 Deposited in Institution on Opening Day' \u2014 deposits flowing into the reopened system's new institutions as the papers reported them in the reopening's second week.",
+   "narration_line": "E15_71 \u2014 By March 31, one point two billion dollars of deposits had returned \u2014 two-thirds of everything February had drained away.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1180,11 +1180,11 @@
    "credit": "U.S. National Archives and Records Administration (NARA 296609)",
    "license": "Public domain",
    "identity_as_read": "A vault room whose walls are built of stacked trapezoidal metal bars (gold bars) floor to ceiling on three sides, a concrete pillar centre-left, wooden sawhorse benches in the open floor space, a single bare bulb overhead. No people. Small stamped numbers on individual bars are visible but not legibly readable as dates.",
-   "narration_line": "E15_72 — And the gold came back: six hundred and thirty million dollars in coin and certificates, carried back to the Reserve Banks and the Treasury in those weeks.",
+   "narration_line": "E15_72 \u2014 And the gold came back: six hundred and thirty million dollars in coin and certificates, carried back to the Reserve Banks and the Treasury in those weeks.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-gold-vault",
     "checked_on": "2026-12-06"
    }
@@ -1196,7 +1196,7 @@
    "credit": "National Numismatic Collection, National Museum of American History, Smithsonian Institution (photograph via Wikimedia Commons)",
    "license": "Public domain",
    "identity_as_read": "Photograph of a real Saint-Gaudens double eagle, obverse and reverse side by side on black: obverse Liberty striding with torch and olive branch, 'LIBERTY' above, date legibly '1907' at lower right; reverse a flying eagle over the rising sun, 'UNITED STATES OF AMERICA / TWENTY DOLLARS' legible. Date 1907 is era-correct, no anachronism.",
-   "narration_line": "E15_73 — Carried back — not seized.",
+   "narration_line": "E15_73 \u2014 Carried back \u2014 not seized.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1210,14 +1210,14 @@
    "asset_id": "doc-newspaper-mar23",
    "src": "assets/doc-newspaper-mar23.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 23, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 23, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'THURSDAY, MARCH 23, 1933'. Item: 'CLOSED BANK HERE TO PAY DEPOSITORS — International Exchange to Distribute $69,908.55 on Monday' — a closed Washington bank in receivership paying its depositors; also 'SENATE MAY PROBE CASE OF HARRIMAN' (a failed bank's affairs).",
-   "narration_line": "E15_74 — Now the other side of the ledger.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'THURSDAY, MARCH 23, 1933'. Item: 'CLOSED BANK HERE TO PAY DEPOSITORS \u2014 International Exchange to Distribute $69,908.55 on Monday' \u2014 a closed Washington bank in receivership paying its depositors; also 'SENATE MAY PROBE CASE OF HARRIMAN' (a failed bank's affairs).",
+   "narration_line": "E15_74 \u2014 Now the other side of the ledger.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-newspaper-mar23",
     "checked_on": "2026-12-06"
    }
@@ -1226,10 +1226,10 @@
    "asset_id": "doc-newspaper-mar24",
    "src": "assets/doc-newspaper-mar24.jpg",
    "content_class": "document",
-   "credit": "Evening Star front page, March 24, 1933 · Library of Congress, Chronicling America",
+   "credit": "Evening Star front page, March 24, 1933 \u00b7 Library of Congress, Chronicling America",
    "license": "Public domain",
-   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'FRIDAY, MARCH 24, 1933'. Items: 'HARRIMAN BANK REPORT HELD IN TREASURY FOR SIX MONTHS — Examiner's Findings of Alleged Irregularities Delayed From July to December, Records Disclose' and 'MITCHELL INDICTED ON U.S. TAX CHARGE' (Charles E. Mitchell of National City Bank) — the failures' aftermath in print.",
-   "narration_line": "E15_75 — Nearly four thousand banks never reopened at all, or reopened only after reorganisation.",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'FRIDAY, MARCH 24, 1933'. Items: 'HARRIMAN BANK REPORT HELD IN TREASURY FOR SIX MONTHS \u2014 Examiner's Findings of Alleged Irregularities Delayed From July to December, Records Disclose' and 'MITCHELL INDICTED ON U.S. TAX CHARGE' (Charles E. Mitchell of National City Bank) \u2014 the failures' aftermath in print.",
+   "narration_line": "E15_75 \u2014 Nearly four thousand banks never reopened at all, or reopened only after reorganisation.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1246,11 +1246,11 @@
    "credit": "Russell Lee, U.S. Farm Security Administration/Office of War Information, Library of Congress, Prints & Photographs Division (LC-USF34-030324-D)",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "A classical white-columned bank building standing empty on a deserted small-town street, 'MERCHANTS & MINERS STATE BANK' lettered on its darkened windows and faded on the frieze, door shut, no customers: a suspended bank building. Northern Minnesota town, photographed 1937 (FSA). Visibly different photograph from photo-closed-bank (different building, town and photographer).",
-   "narration_line": "E15_77 — The year's count is a different ledger: about four thousand suspensions across all of 1933, most recorded by mid-March, in the collapse before the holiday.",
+   "narration_line": "E15_77 \u2014 The year's count is a different ledger: about four thousand suspensions across all of 1933, most recorded by mid-March, in the collapse before the holiday.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-suspended-bank",
     "checked_on": "2026-12-06"
    }
@@ -1261,8 +1261,8 @@
    "content_class": "photograph",
    "credit": "Irving Underhill, Library of Congress, Prints & Photographs Division (LC-USZ62-124940)",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "Wall Street at Broad Street, New York, 1929: the corner bank building of J.P. Morgan & Co. in the foreground, the steps and statue of Federal Hall at left, bank and office towers lining the street, period cars and pedestrians — a financial-district street of banks.",
-   "narration_line": "E15_78 — By the end of that year, just over fourteen thousand banks were still standing.",
+   "identity_as_read": "Wall Street at Broad Street, New York, 1929: the corner bank building of J.P. Morgan & Co. in the foreground, the steps and statue of Federal Hall at left, bank and office towers lining the street, period cars and pedestrians \u2014 a financial-district street of banks.",
+   "narration_line": "E15_65 \u2014 On Wednesday, the New York Stock Exchange reopened too, after eleven days in the dark, and the Dow Jones average rose more than fifteen percent in a single session.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1278,8 +1278,8 @@
    "content_class": "photograph",
    "credit": "New York World-Telegram staff photographer, Library of Congress, Prints & Photographs Division (LC-USZ62-130861)",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "A dense crowd of depositors in 1933 dress pressed against the iron gates of the Bowery Savings Bank, New York, while a uniformed policeman at the gate announces to them that the bank is closed; LOC's caption reads 'Like modern town criers, policemen boom the news to depositors that bank is closed', 1933 — depositors waiting outside a bank that is not open for normal business, the conservator-period beat. Not the same photograph as photo-bank-closed (the Cleveland Guardian Trust crowd) or any other queue in src-raw.",
-   "narration_line": "E15_79 — Between open and failed sat a third kind of bank: neither — held by conservators, paying out what it could, while its depositors waited years and took heavy losses.",
+   "identity_as_read": "A dense crowd of depositors in 1933 dress pressed against the iron gates of the Bowery Savings Bank, New York, while a uniformed policeman at the gate announces to them that the bank is closed; LOC's caption reads 'Like modern town criers, policemen boom the news to depositors that bank is closed', 1933 \u2014 depositors waiting outside a bank that is not open for normal business, the conservator-period beat. Not the same photograph as photo-bank-closed (the Cleveland Guardian Trust crowd) or any other queue in src-raw.",
+   "narration_line": "E15_79 \u2014 Between open and failed sat a third kind of bank: neither \u2014 held by conservators, paying out what it could, while its depositors waited years and took heavy losses.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1295,12 +1295,12 @@
    "content_class": "photograph",
    "credit": "Historic American Buildings Survey, Library of Congress (HABS CA-2185-17, Anglo and London Paris National Bank, San Francisco)",
    "license": "Public domain",
-   "identity_as_read": "A completely empty safe-deposit vault lobby: a heavy riveted rectangular vault door with a spoked wheel at left, a barred cage enclosure at right, a bare counter and empty floor — no people, no contents, reads clearly as empty. HABS negative border with 'HABS No. CA-2185-17' at top. Downloaded as the 3840px Commons version of the 5000px original.",
-   "narration_line": "E15_80 — What stood behind a reopened bank was not deposit insurance; insurance did not exist yet.",
+   "identity_as_read": "A completely empty safe-deposit vault lobby: a heavy riveted rectangular vault door with a spoked wheel at left, a barred cage enclosure at right, a bare counter and empty floor \u2014 no people, no contents, reads clearly as empty. HABS negative border with 'HABS No. CA-2185-17' at top. Downloaded as the 3840px Commons version of the 5000px original.",
+   "narration_line": "E15_80 \u2014 What stood behind a reopened bank was not deposit insurance; insurance did not exist yet.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-vault-empty",
     "checked_on": "2026-12-06"
    }
@@ -1309,14 +1309,14 @@
    "asset_id": "doc-license-cert",
    "src": "assets/doc-license-cert.jpg",
    "content_class": "document",
-   "credit": "Licence to Reopen form enclosed in Federal Reserve Bank of New York Circular No. 1178, March 12, 1933 · Federal Reserve Bank of St. Louis (FRASER)",
+   "credit": "Licence to Reopen form enclosed in Federal Reserve Bank of New York Circular No. 1178, March 12, 1933 \u00b7 Federal Reserve Bank of St. Louis (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Page 2 of FRBNY Circular No. 1178 (March 12, 1933), the enclosed licence form itself, headed 'LICENSE' in bold capitals: 'The ______ of ______ is hereby permitted to open on ______ 1933 its office(s) in the following place(s) ______ and to perform its usual banking functions except: (1) To the extent prohibited in the executive order of the President of the United States issued on March 10, 1933…; (2) To the extent limited or prohibited by any executive order of the President or by regulations of the Secretary of the Treasury. This license may be revoked in whole or in part by the Secretary of the Treasury at any time. Issued by direction of W. H. WOODIN, Secretary of the Treasury, Federal Reserve Bank of New York, By ______ Governor.' Below, the printed 'EXTRACT FROM EXECUTIVE ORDER OF THE PRESIDENT OF THE UNITED STATES, ISSUED ON MARCH 10, 1933' and the $10,000 / ten-year penalty note. The form is the blank Treasury licence form as issued (bank name, place and date lines unfilled — no filled example was found digitised); fetched as a full-resolution page image via FRASER's IIIF image service (dlcs.slf.digirati.io, item 15878, page 2) after FRASER's own PDF endpoint timed out repeatedly from this machine. 'Digitized for FRASER / Federal Reserve Bank of St. Louis' slug at foot. Sharp and fully legible, as viewed.",
-   "narration_line": "E15_81 — It was a license: an examiner had read the books, and the books had passed.",
+   "identity_as_read": "Page 2 of FRBNY Circular No. 1178 (March 12, 1933), the enclosed licence form itself, headed 'LICENSE' in bold capitals: 'The ______ of ______ is hereby permitted to open on ______ 1933 its office(s) in the following place(s) ______ and to perform its usual banking functions except: (1) To the extent prohibited in the executive order of the President of the United States issued on March 10, 1933\u2026; (2) To the extent limited or prohibited by any executive order of the President or by regulations of the Secretary of the Treasury. This license may be revoked in whole or in part by the Secretary of the Treasury at any time. Issued by direction of W. H. WOODIN, Secretary of the Treasury, Federal Reserve Bank of New York, By ______ Governor.' Below, the printed 'EXTRACT FROM EXECUTIVE ORDER OF THE PRESIDENT OF THE UNITED STATES, ISSUED ON MARCH 10, 1933' and the $10,000 / ten-year penalty note. The form is the blank Treasury licence form as issued (bank name, place and date lines unfilled \u2014 no filled example was found digitised); fetched as a full-resolution page image via FRASER's IIIF image service (dlcs.slf.digirati.io, item 15878, page 2) after FRASER's own PDF endpoint timed out repeatedly from this machine. 'Digitized for FRASER / Federal Reserve Bank of St. Louis' slug at foot. Sharp and fully legible, as viewed.",
+   "narration_line": "E15_81 \u2014 It was a license: an examiner had read the books, and the books had passed.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-license-cert",
     "checked_on": "2026-12-06"
    }
@@ -1325,14 +1325,14 @@
    "asset_id": "doc-stat-48-11n",
    "src": "assets/doc-stat-48-11n.jpg",
    "content_class": "document",
-   "credit": "Emergency Banking Act §11(n) amendment, 48 Stat. 2 · U.S. Government Printing Office (govinfo)",
+   "credit": "Emergency Banking Act \u00a711(n) amendment, 48 Stat. 2 \u00b7 U.S. Government Printing Office (govinfo)",
    "license": "Public domain",
-   "identity_as_read": "48 Stat. page 2, running head '73d CONGRESS. SESS. I. CH. 1. MARCH 9, 1933.' Carries Sec. 3 adding Federal Reserve Act §11(n): the Secretary of the Treasury may require delivery of 'any or all gold coin, gold bullion, and gold certificates' — margin notes 'Emergency impounding of gold' and 'Hoarding, etc., deemed an offense'. Note: in the Act as printed this amendment is Title I, Sec. 3. Fully legible.",
-   "narration_line": "E15_82 — One clause of the Act was never used that March, and it was not about banks.",
+   "identity_as_read": "48 Stat. page 2, running head '73d CONGRESS. SESS. I. CH. 1. MARCH 9, 1933.' Carries Sec. 3 adding Federal Reserve Act \u00a711(n): the Secretary of the Treasury may require delivery of 'any or all gold coin, gold bullion, and gold certificates' \u2014 margin notes 'Emergency impounding of gold' and 'Hoarding, etc., deemed an offense'. Note: in the Act as printed this amendment is Title I, Sec. 3. Fully legible.",
+   "narration_line": "E15_82 \u2014 One clause of the Act was never used that March, and it was not about banks.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-stat-48-11n",
     "checked_on": "2026-12-06"
    }
@@ -1344,7 +1344,7 @@
    "credit": "Library of Congress, Prints & Photographs Division, National Photo Company Collection, LC-DIG-npcc-00092",
    "license": "No known restrictions (Library of Congress)",
    "identity_as_read": "Ground-level view of the U.S. Treasury Building from across a wide empty street, showing the corner of the building with both colonnaded fronts, a horse-drawn carriage and a few pedestrians at the right (National Photo Company, 1918) - a different, lower and closer viewpoint than photo-treasury",
-   "narration_line": "E15_83 — In its first title, Congress had added a new power to the Federal Reserve Act — section 11(n).",
+   "narration_line": "E15_83 \u2014 In its first title, Congress had added a new power to the Federal Reserve Act \u2014 section 11(n).",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1358,10 +1358,10 @@
    "asset_id": "doc-gold-certificate",
    "src": "assets/doc-gold-certificate.jpg",
    "content_class": "document",
-   "credit": "1928 $20 gold certificate · Smithsonian National Museum of American History, National Numismatic Collection",
+   "credit": "1928 $20 gold certificate \u00b7 Smithsonian National Museum of American History, National Numismatic Collection",
    "license": "Public domain",
    "identity_as_read": "Series of 1928 $20 gold certificate, both sides: obverse with Andrew Jackson portrait, gold Treasury seal, 'TWENTY DOLLARS IN GOLD COIN PAYABLE TO THE BEARER ON DEMAND'; green reverse with the White House. Smithsonian NNC specimen photographed by Godot13; Commons file page states Public domain.",
-   "narration_line": "E15_84 — It empowered the Secretary of the Treasury to require any person to deliver all gold coin, bullion, and gold certificates to the Treasurer of the United States.",
+   "narration_line": "E15_84 \u2014 It empowered the Secretary of the Treasury to require any person to deliver all gold coin, bullion, and gold certificates to the Treasurer of the United States.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face": {
@@ -1377,12 +1377,12 @@
    "content_class": "photograph",
    "credit": "Library of Congress, Prints & Photographs Division, item 92519181",
    "license": "No known restrictions (Library of Congress)",
-   "identity_as_read": "NOT a dawn photograph: no period dawn view of the Capitol exists in the open sources searched (the only true dawn image is Carol M. Highsmith's 1980 colour sunrise). This is the brief's stated fallback — the Capitol's EAST front in daylight, a 1923 photographic print (LC-USZ62-40283): elevated view across the east plaza and bare winter trees to the full east front, dome centred, Washington Monument visible far left. Visibly different from the existing photo-capitol, which is a ground-level WEST-front view (Detroit Publishing Co. 'The Capitol, Washington, D.C.'). Sharp and complete, as viewed at full size. The design record should carry the reason: east-front daylight substituted for dawn because no openly licensed period dawn shot exists.",
-   "narration_line": "E15_85 — In March, the power slept.",
+   "identity_as_read": "NOT a dawn photograph: no period dawn view of the Capitol exists in the open sources searched (the only true dawn image is Carol M. Highsmith's 1980 colour sunrise). This is the brief's stated fallback \u2014 the Capitol's EAST front in daylight, a 1923 photographic print (LC-USZ62-40283): elevated view across the east plaza and bare winter trees to the full east front, dome centred, Washington Monument visible far left. Visibly different from the existing photo-capitol, which is a ground-level WEST-front view (Detroit Publishing Co. 'The Capitol, Washington, D.C.'). Sharp and complete, as viewed at full size. The design record should carry the reason: east-front daylight substituted for dawn because no openly licensed period dawn shot exists.",
+   "narration_line": "E15_85 \u2014 In March, the power slept.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-capitol-dawn",
     "checked_on": "2026-12-06"
    }
@@ -1391,14 +1391,14 @@
    "asset_id": "doc-frb-bulletin-4",
    "src": "assets/doc-frb-bulletin-4.jpg",
    "content_class": "document",
-   "credit": "Federal Reserve Bulletin, April 1933, p. 213 · Federal Reserve Board (FRASER)",
+   "credit": "Federal Reserve Bulletin, April 1933, p. 213 \u00b7 Federal Reserve Board (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 213: the gold-return narrative — 'Between March 4 and March 31, $260,000,000 of gold coin and $370,000,000 of gold certificates were returned to the Federal Reserve banks and the Treasury' — beside the printed text of the April 5 Executive Order forbidding the hoarding of gold coin, gold bullion and gold certificates.",
-   "narration_line": "E15_86 — The gold was walking back in on its own — six hundred and thirty million dollars of it — across the same counters it had fled a month before.",
+   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 213: the gold-return narrative \u2014 'Between March 4 and March 31, $260,000,000 of gold coin and $370,000,000 of gold certificates were returned to the Federal Reserve banks and the Treasury' \u2014 beside the printed text of the April 5 Executive Order forbidding the hoarding of gold coin, gold bullion and gold certificates.",
+   "narration_line": "E15_86 \u2014 The gold was walking back in on its own \u2014 six hundred and thirty million dollars of it \u2014 across the same counters it had fled a month before.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-frb-bulletin-4",
     "checked_on": "2026-12-06"
    }
@@ -1409,12 +1409,12 @@
    "content_class": "photograph",
    "credit": "United States Statutes at Large volumes (via Wikimedia Commons, transferred from en.wikipedia by Kelly)",
    "license": "CC BY-SA 3.0",
-   "identity_as_read": "A shelf of bound United States Statutes at Large volumes, spines filling the frame, red/black/green spine bands reading 'UNITED STATES STATUTES AT LARGE', '109TH CONGRESS', 'VOL. 119' and 'VOL. 120 / PUBLIC LAWS', with KF 50 U55 shelf labels. The spine years legibly read 2005 and 2006 — modern volumes of the series, flagged for production.",
-   "narration_line": "E15_87 — But a power written into law does not expire when the emergency fades.",
+   "identity_as_read": "A shelf of bound United States Statutes at Large volumes, spines filling the frame, red/black/green spine bands reading 'UNITED STATES STATUTES AT LARGE', '109TH CONGRESS', 'VOL. 119' and 'VOL. 120 / PUBLIC LAWS', with KF 50 U55 shelf labels. The spine years legibly read 2005 and 2006 \u2014 modern volumes of the series, flagged for production.",
+   "narration_line": "E15_87 \u2014 But a power written into law does not expire when the emergency fades.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-law-book",
     "checked_on": "2026-12-06"
    }
@@ -1425,12 +1425,12 @@
    "content_class": "photograph",
    "credit": "New York Federal Reserve Bank vault entrance (via Wikimedia Commons)",
    "license": "Public domain",
-   "identity_as_read": "The entrance corridor of the Federal Reserve Bank of New York gold vault: a ramp leading to a barred vault gate, flanked by two large spoked control wheels on pedestals and combination viewers on the walls. Distinct from photo-bank-vault (a circular door). CAUTION: only 800x534 available, and the Commons credit line traces to a commercial gold-dealer blog — licence is stated Public domain on the Commons page but the parent agent may want to re-verify provenance before use.",
-   "narration_line": "E15_88 — The banks had sat their examination, and most of them had passed.",
+   "identity_as_read": "The entrance corridor of the Federal Reserve Bank of New York gold vault: a ramp leading to a barred vault gate, flanked by two large spoked control wheels on pedestals and combination viewers on the walls. Distinct from photo-bank-vault (a circular door). CAUTION: only 800x534 available, and the Commons credit line traces to a commercial gold-dealer blog \u2014 licence is stated Public domain on the Commons page but the parent agent may want to re-verify provenance before use.",
+   "narration_line": "E15_88 \u2014 The banks had sat their examination, and most of them had passed.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "photo-gold-vault-door",
     "checked_on": "2026-12-06"
    }
@@ -1439,16 +1439,67 @@
    "asset_id": "doc-frb-bulletin-5",
    "src": "assets/doc-frb-bulletin-5.jpg",
    "content_class": "document",
-   "credit": "Federal Reserve Bulletin, April 1933, p. 216 · Federal Reserve Board (FRASER)",
+   "credit": "Federal Reserve Bulletin, April 1933, p. 216 \u00b7 Federal Reserve Board (FRASER)",
    "license": "Public domain",
-   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 216. Top-left table 'MEMBER BANKS LICENSED AND NOT LICENSED — MARCH 29, 1933' by Federal reserve district: totals 6,694 member banks, 5,387 licensed, 1,307 not licensed, with Dec. 31 1932 deposits of licensed and not licensed banks. Below and right: 'Regulations by the Secretary of the Treasury' Nos. 29-32 (Mar. 21-30) and 'Interpretations by the Secretary of the Treasury' from No. 12. Clean, fully legible. Substituted for doc-treasury-statement at S76 (design.md amendment A17).",
-   "narration_line": "E15_76 — You will hear it said that four thousand banks failed in the bank holiday.",
+   "identity_as_read": "Federal Reserve Bulletin, Vol. 19, April 1933, printed page 216. Top-left table 'MEMBER BANKS LICENSED AND NOT LICENSED \u2014 MARCH 29, 1933' by Federal reserve district: totals 6,694 member banks, 5,387 licensed, 1,307 not licensed, with Dec. 31 1932 deposits of licensed and not licensed banks. Below and right: 'Regulations by the Secretary of the Treasury' Nos. 29-32 (Mar. 21-30) and 'Interpretations by the Secretary of the Treasury' from No. 12. Clean, fully legible. Substituted for doc-treasury-statement at S76 (design.md amendment A17).",
+   "narration_line": "E15_76 \u2014 You will hear it said that four thousand banks failed in the bank holiday.",
    "verdict": "PASS",
    "audit_verdict": "PASS",
    "face_none": {
-    "checked_by": "coordinator pool audit — the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
     "identity_audit_ref": "doc-frb-bulletin-5",
     "checked_on": "2026-12-06"
+   }
+  },
+  {
+   "asset_id": "photo-fdr-profile",
+   "src": "assets/photo-fdr-profile.jpg",
+   "content_class": "photograph",
+   "credit": "Franklin D. Roosevelt, 1933 (Harris & Ewing) \u00b7 National Portrait Gallery, Smithsonian Institution",
+   "license": "CC0 (National Portrait Gallery, Smithsonian Institution, object S/NPG.84.298 \u2014 CC0 stated on the object page)",
+   "identity_as_read": "Franklin D. Roosevelt in right profile, seated at a desk with papers and a pen, head and torso in natural framing against a dark background, as viewed",
+   "narration_line": "E15_4 \u2014 Roosevelt had been president for thirty-six hours.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.5381,
+    "y0": 0.2061,
+    "x1": 0.7604,
+    "y1": 0.5091
+   }
+  },
+  {
+   "asset_id": "doc-newspaper-mar3",
+   "src": "assets/doc-newspaper-mar3.jpg",
+   "content_class": "document",
+   "credit": "Evening Star front page, March 3, 1933 \u00b7 Library of Congress, Chronicling America",
+   "license": "Public domain (Library of Congress, Chronicling America)",
+   "identity_as_read": "Front page of The Evening Star, Washington, D.C., dated 'FRIDAY, MARCH 3, 1933'. Banner headline 'INAUGURAL VISITORS THRONG CITY'; banking items 'Bank Situation Studied on Eve of Oath' and 'HOOVER WON'T GIVE BANK STATEMENT', as viewed",
+   "narration_line": "E15_13 \u2014 And the country had to believe it.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.6103,
+    "y0": 0.1765,
+    "x1": 0.645,
+    "y1": 0.214
+   }
+  },
+  {
+   "asset_id": "photo-fdr-first-chat",
+   "src": "assets/photo-fdr-first-chat.jpg",
+   "content_class": "photograph",
+   "credit": "Franklin D. Roosevelt broadcasting the first fireside chat, March 12, 1933 \u00b7 Franklin D. Roosevelt Library, National Archives",
+   "license": "Public domain (U.S. National Archives and Records Administration, NAID 6728517 \u2014 Unrestricted)",
+   "identity_as_read": "Franklin D. Roosevelt seated at his White House desk before a bank of network microphones, broadcasting the first fireside chat on the banking crisis, March 12, 1933, as catalogued (NAID 6728517)",
+   "narration_line": "E15_58 \u2014 On Sunday night, March 12, Roosevelt explained it all himself, in the first of his fireside chats.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4517,
+    "y0": 0.455,
+    "x1": 0.58,
+    "y1": 0.5834
    }
   }
  ]

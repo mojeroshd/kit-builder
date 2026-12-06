@@ -161,10 +161,19 @@ def build_spec(H):
     # ---- Exhibit ----
     S["S1"] = DP("doc-proc-2039",
                  "PROCLAMATION 2039 · MARCH 6, 1933")
-    S["S2"] = KSW(["E15_002", "E15_003", "E15_004"],
-                  "photo-bank-closed")
+    def _s2(s, e):
+        b = KSW(["E15_002", "E15_003", "E15_004"],
+                "photo-bank-closed", "lower")(s, e)
+        # A37: the statement rides the lower zone, over the
+        # crowd's emptiest band, and the camera stays gentle
+        # on the small 600x474 scan.
+        b["props"]["camera"] = {"scaleFrom": 1.0,
+                                "scaleTo": 1.08,
+                                "txFrom": -3.5, "txTo": 3.5}
+        return b
+    S["S2"] = _s2
     S["S3"] = KSW(["E15_005"], "photo-liberty-parade")
-    S["S4"] = KSW(["E15_006"], "photo-fdr-portrait")
+    S["S4"] = KSW(["E15_006"], "photo-fdr-profile")
     # S5's anchors are built inside the shot function
     # (anchors_for needs the shot start).
     def _s5(s, e):
@@ -177,7 +186,7 @@ def build_spec(H):
         return b
     S["S5"] = _s5
     # ---- Question ----
-    S["S6"] = KSW(["E15_010"], "photo-bank-run")
+    S["S6"] = KSW(["E15_010"], "photo-bank-run", "lower")
     S["S7"] = MS("map-usa-1933")
     def _s8(s, e):
         # Gate 4 part 2 (amendment A30): NOT the TimelineChart2
@@ -209,7 +218,7 @@ def build_spec(H):
     S["S10"] = KSG(["E15_015"], "photo-bank-run-2")
     S["S11"] = KSG(["E15_016"], "photo-failed-bank")
     S["S12"] = KSW(["E15_017"], "photo-ledgers")
-    S["S13"] = KSW(["E15_018"], "photo-crowd-street")
+    S["S13"] = KSW(["E15_018"], "doc-newspaper-mar3")
     # ---- Rules ----
     def _s14(s, e):
         # PhotoFull, not DocPage: the shot is 2.66 s, below the
@@ -282,7 +291,18 @@ def build_spec(H):
                   "LICENSED TO REOPEN · THE RESERVE BANKS' LISTS")
     # ---- Warning ----
     S["S43"] = KSW(["E15_057", "E15_058", "E15_059"], "photo-reno")
-    S["S44"] = KSW(["E15_060"], "photo-wingfield")
+    def _s44(s, e):
+        b = KSW(["E15_060"], "photo-wingfield", "lower")(s, e)
+        # A38: the Bain portrait is the only licensed image of
+        # Wingfield; it is shown at its natural framing with a
+        # gentle drift (no push toward the eyes the asset
+        # cannot support) and the statement rides the lower
+        # zone, off the eye line.
+        b["props"]["camera"] = {"scaleFrom": 1.02,
+                                "scaleTo": 1.08,
+                                "txFrom": -1.2, "txTo": 1.2}
+        return b
+    S["S44"] = _s44
     S["S45"] = KSW(["E15_061"], "photo-nevada-bank")
     S["S46"] = KSW(["E15_062"], "photo-bank-exterior")
     def _s47(s, e):
@@ -372,7 +392,8 @@ def build_spec(H):
     S["S55"] = _s55
     S["S56"] = DP("doc-newspaper-mar5",
                   "SUNDAY, MARCH 5, 1933 · THE TWO PRESIDENTS")
-    S["S57"] = KSG(["E15_076", "E15_077"], "photo-inauguration")
+    S["S57"] = KSG(["E15_076", "E15_077"], "photo-inauguration",
+                   "lower")
     # ---- Break ----
     S["S58"] = KSG(["E15_078"], "photo-fdr-radio")
     # S59a: the episode's only QuoteCard — asset-less (design
@@ -402,28 +423,28 @@ def build_spec(H):
     def _s59b(s, e):
         toks = H.cue_text("E15_079").split()
         b = H.ks_words_seg([("E15_079", _SPLIT, len(toks))],
-                           "doc-newspaper-mar13", s, e, "center")
-        b["props"]["focal"] = focal_for("doc-newspaper-mar13")
+                           "photo-smalltown-bank", s, e, "center")
+        b["props"]["focal"] = focal_for("photo-smalltown-bank")
         return b
     S["S59b"] = _s59b
     S["S60"] = KSW(["E15_080"], "photo-clearing-city")
-    S["S61"] = KSW(["E15_081"], "photo-smalltown-bank")
+    S["S61"] = KSW(["E15_081"], "photo-crowd-street")
     def _s62(s, e):
-        b = nc("doc-newspaper-mar15", 90, 0,
+        b = nc("doc-newspaper-mar13", 90, 0,
                "OF MEMBER-BANK DEPOSITS · BEHIND LICENSED BANKS",
                A("E15_082", "alone", "percent", 0, 90, s),
                s, e, unit="%", template="NumberCard2")
-        b["props"]["focal"] = focal_for("doc-newspaper-mar15")
+        b["props"]["focal"] = focal_for("doc-newspaper-mar13")
         b["props"]["value"]["claim"] = "C20"
         return b
     S["S62"] = _s62
-    S["S63"] = KSW(["E15_083", "E15_084"], "doc-newspaper-mar16")
+    S["S63"] = KSW(["E15_083", "E15_084"], "doc-newspaper-mar15")
     def _s64(s, e):
-        b = nc("photo-nyse", 15.34, 2,
+        b = nc("photo-banks-street", 15.34, 2,
                "THE DOW'S ONE-DAY RISE · MARCH 15",
                A("E15_085", "rose", "percent", 0, 15.34, s),
                s, e, prefix="+", unit="%", template="NumberCard2")
-        b["props"]["focal"] = focal_for("photo-nyse")
+        b["props"]["focal"] = focal_for("photo-banks-street")
         b["props"]["value"]["claim"] = "C25"
         b["props"]["value"]["value"] = 15.34
         b["props"]["value"]["valueText"] = "15.34%"
@@ -504,7 +525,7 @@ def build_spec(H):
         b["props"]["value"]["claim"] = "C26"
         return b
     S["S77"] = _s77
-    S["S78"] = KSW(["E15_103"], "photo-banks-street")
+    S["S78"] = KSW(["E15_103"], "doc-newspaper-mar16")
     S["S79"] = KSW(["E15_104"], "photo-conservator")
     S["S80"] = KSW(["E15_105"], "photo-vault-empty")
     S["S81"] = DP("doc-license-cert",

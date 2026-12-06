@@ -53,7 +53,7 @@
  },
  "photo-bank-closed": {
   "x": 0.86,
-  "y": 0.5575
+  "y": 0.85
  },
  "photo-bank-run-2": {
   "x": 0.2298,
@@ -61,7 +61,7 @@
  },
  "photo-bank-run": {
   "x": 0.093,
-  "y": 0.5828
+  "y": 0.99
  },
  "photo-banks-street": {
   "x": 0.5265,
@@ -101,7 +101,7 @@
  },
  "photo-fdr-radio": {
   "x": 0.3523,
-  "y": 0.1799
+  "y": 0.08
  },
  "photo-frbny": {
   "x": 0.254,
@@ -125,7 +125,7 @@
  },
  "photo-inauguration": {
   "x": 0.8022,
-  "y": 0.4229
+  "y": 0.58
  },
  "photo-jesse-jones": {
   "x": 0.5906,
@@ -164,8 +164,8 @@
   "y": 0.6439
  },
  "photo-union-guardian": {
-  "x": 0.1174,
-  "y": 0.6088
+  "x": 0.5,
+  "y": 0.3
  },
  "photo-wingfield": {
   "x": 0.5226,
@@ -174,5 +174,17 @@
  "photo-woodin": {
   "x": 0.4632,
   "y": 0.2149
+ },
+ "doc-newspaper-mar3": {
+  "x": 0.5,
+  "y": 0.16
+ },
+ "photo-fdr-profile": {
+  "x": 0.649,
+  "y": 0.4
+ },
+ "photo-fdr-first-chat": {
+  "x": 0.5159,
+  "y": 0.5005
  }
 }

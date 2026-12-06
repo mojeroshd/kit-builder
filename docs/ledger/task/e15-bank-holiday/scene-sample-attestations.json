@@ -1,0 +1,42 @@
+[
+ {
+  "rule": "D1",
+  "status": "done"
+ },
+ {
+  "rule": "D2",
+  "status": "done"
+ },
+ {
+  "rule": "D3",
+  "status": "done"
+ },
+ {
+  "rule": "D4",
+  "status": "done"
+ },
+ {
+  "rule": "D5",
+  "status": "done"
+ },
+ {
+  "rule": "D7",
+  "status": "done"
+ },
+ {
+  "rule": "D8",
+  "status": "done"
+ },
+ {
+  "rule": "D9",
+  "status": "done"
+ },
+ {
+  "rule": "D10",
+  "status": "done"
+ },
+ {
+  "rule": "D11",
+  "status": "done"
+ }
+]

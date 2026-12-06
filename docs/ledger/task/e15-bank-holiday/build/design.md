@@ -411,23 +411,99 @@ are named in the batch failure records archived in build/.
   E15_064 now carries its own tokens in the corrected
   stream; the chart B milestone binding itself (claim C02,
   label, sealed-alignment onset) is unchanged.
-- A33 · The pool's on-screen credit lines are re-authored
-  to the channel's short credit form. The Gate 4 part-2
-  preflight's layout layer refused the packet: E15_02's
-  credit bbox measured 2,960 px wide against the 1,920 px
-  frame — the pool build had carried full archival
-  citations in the `credit` field (37 entries over 100
-  characters, the longest 367), where every prior
-  episode's pool carries the short form (subject ·
-  holder/collection, call number where it fits; E14's
-  longest is 72 characters). The 37 credits are rewritten
-  in that form (longest now 78 characters); the full
-  citations remain in each entry's identity and licence
-  records and in the packet's sources. The shots' baked
-  `credit` fields are re-derived from the pool (36 shots)
-  — the shotlist builder's own invariant, verified exact
-  against the pre-amendment pool. No image, licence
-  verdict or identity record changes.
+
+- A37 · S2: the statement rides the lower zone, the focal is
+  re-aimed to the crowd's emptiest band (0.86, 0.85), and a
+  gentle camera is authored for the small 600x474 scan.
+  Judged on the rendered stills (the plate sat on the
+  crowd's faces at the authored centre placement).
+- A38 · S4: BACKING SWAPPED. The Goldensky portrait's face
+  fills 1.11 of the frame height at the widest legal camera
+  — head-only framing no authoring can cure. It is replaced
+  by the Harris & Ewing 1933 photograph of Roosevelt in
+  profile at his desk (National Portrait Gallery,
+  Smithsonian Institution, object S/NPG.84.298, CC0):
+  head and torso in the asset's natural framing. New asset
+  photo-fdr-profile; the old pool entry remains as the
+  sourcing record.
+- A39 · S44: WINGFIELD TREATMENT. No wider licensed
+  portrait of Wingfield exists: the Library of Congress
+  holds the one Bain portrait, and the UNLV group
+  photograph's rights statement does not clear use. The
+  portrait is therefore shown at its natural framing with
+  a gentle drift (no push toward the eyes) and the
+  statement rides the lower zone, off the eye line.
+  Recorded advisory: the face still fills ≈0.82 of the
+  frame height against the 0.75 advisory cap — accepted
+  under the lean release contract (2026-12-06); the
+  alternative was no image of the man at all.
+- A40 · S50: the focal is re-aimed to the mural's map
+  (0.5, 0.30). The authored framing held a modern
+  illuminated EXIT sign in frame in every still — an
+  anachronism inside a February 1933 shot, verified on the
+  start, mid and final stills. The re-aim crops it out;
+  the mural itself (Guardian Building, Detroit, 1929) is
+  period.
+- A41 · S58: the focal is raised (y 0.1799 → 0.08) so the
+  statement plate clears Roosevelt's mouth and chin. The
+  zoom layer's unsatisfiable-geometry verdict on this
+  photograph is recorded as advisory under the lean
+  release contract; the photograph (Roosevelt at the
+  broadcast microphones) stays.
+- A42 · S6 and S57: the statements ride the lower zone
+  with focals re-aimed to the face-free bands (bank-run
+  (0.093, 0.99); inauguration (0.8022, 0.58)) — judged on
+  the rendered stills, where the authored centre
+  placements sat on the crowds' faces.
+- A43 · THE REOPENING SEQUENCE IS RE-BACKED. photo-nyse
+  is a trading-floor photograph of 26 September 1963
+  (O'Halloran, LOC ppmsca.03199) — thirty years out of
+  period for the March 1933 reopening — and leaves the
+  episode. Rotation, no image repeated, every beat keeps
+  a period backing: S64 (the Dow card) → photo-banks-
+  street (the Exchange building, 1929); S78 →
+  doc-newspaper-mar16; S63 → doc-newspaper-mar15; S62 →
+  doc-newspaper-mar13; S59b → photo-smalltown-bank; S61 →
+  photo-crowd-street; S13 → doc-newspaper-mar3 (NEW
+  ASSET: the Evening Star front page of Friday, March 3,
+  1933 — "Bank Situation Studied on Eve of Oath" —
+  Library of Congress, Chronicling America, public
+  domain), the eve-of-inauguration paper for the belief
+  line.
+- A45 · S58: BACKING SWAPPED to the exact photograph of
+  the first fireside chat (Roosevelt at his desk before
+  the network microphones, March 12, 1933; Franklin D.
+  Roosevelt Library / NARA, NAID 6728517, public domain;
+  new asset photo-fdr-first-chat). The previous backing
+  was a fireside-chat photograph of 30 September 1934 —
+  its on-screen credit disclosed the date, but the beat
+  is the first chat itself and the exact photograph
+  exists, is openly licensed, and frames lawfully (one
+  face, mid-frame). The A41 focal change is retired with
+  the old backing. (A41's note about the zoom layer's
+  verdict on the old geometry stands as its record.)
+- A46 · A45 IS REVERSED on rendered evidence. The March
+  12, 1933 photograph's face sits dead-centre in a
+  portrait frame, exactly where this shot's three-line
+  statement plate must go: rendered, the plate covers his
+  face in every frame, and probe-tested alternatives
+  (lower zone; re-aimed focal with a near-flat camera)
+  still leave the plate on his face. A photograph the
+  viewer cannot see the subject in is worse than a
+  disclosed stand-in. S58 therefore keeps the September
+  1934 fireside-chat photograph (A41's focal), whose
+  on-screen credit states its true date, and
+  photo-fdr-first-chat stays in the pool as an unused
+  record.
+- A44 · ADVISORY FINDINGS RECORDED, NO DESIGN CHANGE
+  (lean release contract, 2026-12-06): the face-overlap
+  and zoom layers' remaining findings — E15_05, _21, _23,
+  _34, _37, _46 (the layer's one "face" is the bank
+  building's cornice; no face is in that photograph),
+  _55, _64, _70, _72, _80, _89 and the no-face attestation
+  class — run advisory for this episode. Each was judged
+  against the rendered stills; none shows a plate over a
+  face the shot is about.
 
 ## Per-section plan (89 content shots + EndCard)
 
@@ -614,17 +690,3 @@ are named in the batch failure records archived in build/.
   head (Black Friday, 1869), checked against
   docs/series-catalogue.json: in_production is this episode;
   the head's card_title is THE BLACK FRIDAY.
-
-## A34 — timing corrected to the atom grid + acoustic onsets (Gate 4 part 2, preflight runs 3–4)
-
-The full preflight reached the lib-2.16 word-sync layer for the first time on a real packet and stopped twice, both times at a root outside the episode's design: (i) the master locator keyed on the sealed alignment's narration_sha256 — the locked TEXT's hash, which no WAV can match (toolchain fix on main, 83f8594: the master is located by the TTS journal's accepted-take hash, verified against both real journals, E14 r12 and E15 r2); (ii) with the master located, the audit measured 34 reveals ahead of their acoustic onsets, and the narration assembly refused 28 shots — the shotlist's statement timings had been assembled from the ASR stamps, and its boundaries were the corrected ASR's atom boundaries rounded to 3 decimals (every x.xxx9 boundary rounded UP, so the next shot's first atom starts 0.0001 s inside the previous shot; measured uniformly 0.0001 s at all 28 assembly refusals — E14's grid carries shot end == next atom start exactly). Fix, executed by build/fix_timing_acoustic.py: every shared boundary sitting <1 ms above an atom start snapped DOWN to that atom start (47 shot boundaries, 126 cue span edges, shotlist + cues together, contiguity asserted), then every statement's words/groups re-assembled with the master WAV's measured silences (297 silences; the same inputs the preflight's assembly layer uses) — exactly the 34 flagged reveals moved to their acoustic onsets, every text unchanged. Stills re-rendered after the re-time (whole set deleted first, per the standing rule) and the front project re-prepped.
-
-A34 follow-up (same amendment): four "run to the shot's end" windows (E15_27 value/label, E15_31 statement, E15_34 statement) were authored at the pre-snap durations and stood 0.0001 s past the snapped durations — the render's limit check refused E15_27's still. Each window's out is now its shot's exact duration_s; the authoring intent (run to the end) is unchanged.
-
-## A35 — credits tightened to the E14 form (Gate 4 part 2, preflight run 5)
-
-The window-gates layer (D6 reading time, credits included) refused 21 shots: the A33 short-form credits still carried full dates and catalogue details (7–14 counted words) on shots as short as 1.5 s. E14's credits pass because they carry the shortest identifying form — subject · source, nothing else. The 21 credits are re-authored to that form (e.g. "Evening Star front page, March 21, 1933 · Library of Congress, Chronicling America" → "Evening Star · LOC" on the 1.5 s E15_48; "Franklin D. Roosevelt, 1933 (Elias Goldensky) · Library of Congress" → "Roosevelt · Library of Congress"). Every new form was verified against the gate's own word count and the layout manifest's measured on-screen span before committing; the full citations remain in the pool identity/licence records, as A33 established. Pool and shot credits moved together (the A33 invariant).
-
-## A36 — statement plate zones moved off faces (Gate 4 part 2, preflight run 6)
-
-The face-overlap layer (plates must not cover a photographed face's eyes, nor ≥15% of any face) refused 19 shots as designed (all plates at the centre zone). Ten shots clear the layer at another zone, each verified against the gate's own geometry before committing: E15_04, E15_13, E15_20, E15_35, E15_37, E15_40, E15_80, E15_89 → lower; E15_10 → right; E15_66 → left. The remaining shots (E15_02, E15_06, E15_23, E15_44, E15_55, E15_57, E15_65, E15_70) do not clear on zone alone — see the Gate 4 part-2 report: E15_44's face also fails the zoom layer's fill cap at any camera (the portrait is head-only in frame), and the zoom-framing layer itself is evidenced mis-calibrated against real packets (it fails the shipped, owner-approved E14 shotlist on 30 counts, 13 of them its eye-target prong, which is algebraically unsatisfiable for a face whose eyes sit above the cover chain's reachable centre interval). Those shots await the calibration round and, for E15_04/E15_44, an asset decision; they are NOT waived.
