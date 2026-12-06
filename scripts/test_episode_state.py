@@ -377,8 +377,15 @@ class RecordAndVerify(EpisodeStateFixture):
         self.assertEqual(rec['stages']['comparison']['date'], '2026-11-19')
 
     def test_verify_missing_stage_blocks(self):
+        # Date pinned (date-bomb repair, 2026-12-06): an
+        # undated topic record inherits the run date, and
+        # from 2026-12-06 the catalogue-pair mandate (round
+        # 4, E-F) fires on it before the leg under test.
+        # The fixture models a pre-mandate record, so it
+        # carries its date explicitly, like record_all.
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       attestations=attest('topic'))
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF')
         with self.assertRaisesRegex(ValueError, "'comparison' is not recorded"):
             E.verify_previous(self.state, 'text_lock')
 
@@ -476,8 +483,12 @@ class LibraryPin(EpisodeStateFixture):
             E.load(self.state)
 
     def test_no_pin_stays_absent(self):
+        # Date pinned (date-bomb repair, 2026-12-06): see
+        # test_verify_missing_stage_blocks — a pre-mandate
+        # fixture carries its date explicitly.
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       attestations=attest('topic'))
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF')
         rec = E.load(self.state)
         self.assertNotIn('library_version', rec)
 
@@ -487,8 +498,11 @@ class TextLockWiring(EpisodeStateFixture):
         from script_locks import text_lock
         script = self.dir / 'script.md'
         script.write_text('Narration words here.\n')
+        # Date pinned (date-bomb repair, 2026-12-06): see
+        # test_verify_missing_stage_blocks.
         E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       attestations=attest('topic'))
+                       '2026-11-19', attestations=attest('topic'),
+                       backfill_register='W-BF')
         with self.assertRaisesRegex(ValueError, "'comparison' is not recorded"):
             text_lock(script, 'a' * 64)
 
@@ -709,11 +723,22 @@ class StageRules(EpisodeStateFixture):
         self.assertEqual(E.load(self.state)['stage_rules'], E.RULES_MARKER)
 
     def test_record_without_attestations_blocks(self):
-        with self.assertRaisesRegex(ValueError, 'attestations list covering'):
+        # Clock pinned (date-bomb repair, 2026-12-06): the
+        # call under test carries no date, so it seals at
+        # the module clock; unpinned, the catalogue-pair
+        # mandate (round 4, E-F) fires ahead of the
+        # attestation leg from 2026-12-06. The pin holds
+        # the pre-mandate era the assertion models (see
+        # pinned_clock).
+        with pinned_clock(), self.assertRaisesRegex(
+                ValueError, 'attestations list covering'):
             E.record_stage(self.state, 'topic', 'plan.md', 'test')
 
     def test_incomplete_attestations_block(self):
-        with self.assertRaisesRegex(ValueError, 'must cover exactly'):
+        # Clock pinned (date-bomb repair, 2026-12-06): see
+        # test_record_without_attestations_blocks.
+        with pinned_clock(), self.assertRaisesRegex(
+                ValueError, 'must cover exactly'):
             E.record_stage(self.state, 'topic', 'plan.md', 'test',
                            attestations=attest('topic')[:-1])
 
@@ -1229,8 +1254,14 @@ class Waivers(EpisodeStateFixture):
     def test_one_renewal_row_is_allowed(self):
         self.write_register([
             register_row('W-OK'),
-            register_row('W-RENEW', reason='renewed reason',
-                         expires='2027-05-01'),
+            # No explicit horizon (date-bomb repair,
+            # 2026-12-06): a governed entry's waiver is
+            # judged on its first seal — the run date — so
+            # the shipped-style 2027-05-01 horizon this row
+            # once carried expired under it on that date.
+            # The renewal row takes register_row's
+            # never-expiring default, like W-OK.
+            register_row('W-RENEW', reason='renewed reason'),
             register_row('W-BF', rule='BACKFILL'),
         ])
         self.record_text_lock({'status': 'waived', 'waiver': 'W-RENEW'})
@@ -3615,7 +3646,15 @@ class D6StalenessWaiver(unittest.TestCase):
     binding only a subset is inert, exactly as if absent."""
 
     PRE = 'f' * 64
-    EXPIRES = '2027-03-03'
+    # Never-expiring (date-bomb repair, 2026-12-06): the
+    # staleness waiver is judged against date.today() at
+    # check time (_d6_staleness_waiver_row), so the
+    # shipped W7 row's 2027-03-03 horizon this fixture
+    # once mirrored became a fuse — every no-`today`
+    # test in this class died the day the calendar
+    # crossed it. The boundary tests below pass their
+    # own `today`, derived from this constant.
+    EXPIRES = '2999-01-01'
     RECORD_REL = 'docs/ledger/task/fx-ep/episode-state.json'
     BUNDLE_REL = 'docs/ledger/waivers/W7'
 
@@ -3772,7 +3811,7 @@ class D6StalenessWaiver(unittest.TestCase):
     def test_expiry_day_itself_still_waives(self):
         import datetime
         self.assertIsNotNone(self.waive(
-            today=datetime.date(2027, 3, 3)))
+            today=datetime.date.fromisoformat(self.EXPIRES)))
 
     def test_non_target_blocked_items_stand(self):
         pairs = self.blocked_pairs() + [
@@ -3836,7 +3875,8 @@ class D6StalenessWaiver(unittest.TestCase):
     def test_expired_no_waive(self):
         import datetime
         self.assertIsNone(self.waive(
-            today=datetime.date(2027, 3, 4)))
+            today=datetime.date.fromisoformat(self.EXPIRES)
+            + datetime.timedelta(days=1)))
 
     def test_wrong_episode_scope_no_waive(self):
         row = self.row()

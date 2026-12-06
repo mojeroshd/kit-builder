@@ -1942,7 +1942,12 @@ with tempfile.TemporaryDirectory() as td:
              "face": [520, 900, 60, 70]},
             {"shot_id": "R6N1", "kind": "no_face",
              "by": "coordinator", "note": "no face here",
-             "expires": "2027-01-01"}]
+             # Never-expiring, this file's live-row
+             # convention (date-bomb repair, 2026-12-06):
+             # the row is judged against the record's
+             # run-date seal, so the fixed 2027-01-01
+             # horizon it once carried became a fuse.
+             "expires": "2999-01-01"}]
     with _StubFaces({"paper.jpg": [dict(cut)]}):
         layer = _zoom(sl, man, td, rows)
     rec = _rec(layer, "R6N1")

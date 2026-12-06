@@ -513,9 +513,16 @@ class A1FaceFixtures(Fixture):
     """Row 1 — depiction receipts stand or fall."""
 
     FACE = {'x': 100, 'y': 100, 'w': 50, 'h': 50}
+    # The live adjudication pair (ROW + _adjudicated_entry)
+    # carries the never-expiring horizon (date-bomb repair,
+    # 2026-12-06): the record is sealed at the run clock and
+    # the row is judged against that seal, so the fixed
+    # 2027-01-01 horizon both once carried became a fuse.
+    # The deliberately expired control below overrides both
+    # to 2026-11-01 explicitly and is unaffected.
     ROW = {'shot_id': 'T_01', 'kind': 'depiction',
            'face': [100, 100, 50, 50], 'note': 'engraving',
-           'by': 'coordinator', 'expires': '2027-01-01'}
+           'by': 'coordinator', 'expires': '2999-01-01'}
 
     def _face_record(self, face_check, rows_marker):
         rec = tm.build_current_record(self.dir)
@@ -540,7 +547,7 @@ class A1FaceFixtures(Fixture):
     def _adjudicated_entry(self, **over):
         e = {'shot_id': 'T_01', 'face': dict(self.FACE),
              'coverage': 0.5, 'note': 'engraving',
-             'by': 'coordinator', 'expires': '2027-01-01'}
+             'by': 'coordinator', 'expires': '2999-01-01'}
         e.update(over)
         return e
 

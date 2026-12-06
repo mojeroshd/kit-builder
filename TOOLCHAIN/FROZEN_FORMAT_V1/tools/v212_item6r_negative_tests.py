@@ -27,6 +27,7 @@ PIL frames, synthetic manifests). Usage:
     python3 v212_item6r_negative_tests.py
 Exit code 0 when every expectation holds.
 """
+import datetime
 import hashlib
 import json
 import os
@@ -731,6 +732,21 @@ exit 0
                 "## Exceptions register\n\n"
                 "| ID | Rule | Path | Reason | Owner | Expires |\n"
                 "|----|------|------|--------|-------|---------|\n")
+            # Date-bomb repair (2026-12-06): the release's
+            # dates derive from the run date — the checker
+            # refuses a release whose expiry precedes
+            # date.today() and caps expiry at recorded_on
+            # + 90 days, so the fixed 2026-12-03 /
+            # 2027-03-03 pair this fixture once carried
+            # became a fuse with a 2027-03-04 deadline.
+            # Recorded today, expiring at the cap, the
+            # modelled live release is live on any run
+            # date. (The expired-release control below
+            # mutates the built dict to 2000-01-01 and is
+            # unaffected.)
+            recorded = datetime.date.today()
+            live_expiry = (recorded + datetime.timedelta(
+                days=90)).isoformat()
             release = {
                 "gate": "check_render",
                 "check_id": "A:T1_01:doc_zoom_centre",
@@ -752,8 +768,8 @@ exit 0
                 "sign_off": {"owner": "ACCEPT",
                              "voices": {s: "ACCEPT"
                                         for s in roster_seats}},
-                "recorded_on": "2026-12-03",
-                "expires": "2027-03-03"}
+                "recorded_on": recorded.isoformat(),
+                "expires": live_expiry}
             adj_doc = {"episode": "E99",
                        "releases": [release]}
             if adj_mutate:

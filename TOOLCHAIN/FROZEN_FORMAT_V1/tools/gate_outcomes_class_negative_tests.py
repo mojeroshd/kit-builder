@@ -38,6 +38,7 @@ at runtime).
 Usage: python3 gate_outcomes_class_negative_tests.py
 Exit code 0 when every expectation holds.
 """
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -159,6 +160,19 @@ def main() -> int:
                 "## Exceptions register\n\n"
                 "| ID | Rule | Path | Reason | Owner | Expires |\n"
                 "|----|------|------|--------|-------|---------|\n")
+            # Date-bomb repair (2026-12-06): the release's
+            # dates derive from the run date — the checker
+            # refuses a release whose expiry precedes
+            # date.today() and caps expiry at recorded_on
+            # + 90 days, so the fixed 2026-12-05 /
+            # 2027-03-05 pair this fixture once carried
+            # became a fuse with a 2027-03-06 deadline.
+            # Recorded today, expiring at the cap, the
+            # modelled live release is live on any run
+            # date.
+            recorded = datetime.date.today()
+            live_expiry = (recorded + datetime.timedelta(
+                days=90)).isoformat()
             centry = {
                 "class_key": "check_render:doc_zoom_centre:"
                              "centre-test-judged-pans",
@@ -183,8 +197,8 @@ def main() -> int:
                 "sign_off": {"owner": "ACCEPT",
                              "voices": {s: "ACCEPT"
                                         for s in seats}},
-                "recorded_on": "2026-12-05",
-                "expires": "2027-03-05"}
+                "recorded_on": recorded.isoformat(),
+                "expires": live_expiry}
             adj_doc = {"episode": "E99",
                        "gate_outcomes": [centry]}
             if adj_mutate:
