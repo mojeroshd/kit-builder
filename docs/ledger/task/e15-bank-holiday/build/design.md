@@ -411,6 +411,23 @@ are named in the batch failure records archived in build/.
   E15_064 now carries its own tokens in the corrected
   stream; the chart B milestone binding itself (claim C02,
   label, sealed-alignment onset) is unchanged.
+- A33 · The pool's on-screen credit lines are re-authored
+  to the channel's short credit form. The Gate 4 part-2
+  preflight's layout layer refused the packet: E15_02's
+  credit bbox measured 2,960 px wide against the 1,920 px
+  frame — the pool build had carried full archival
+  citations in the `credit` field (37 entries over 100
+  characters, the longest 367), where every prior
+  episode's pool carries the short form (subject ·
+  holder/collection, call number where it fits; E14's
+  longest is 72 characters). The 37 credits are rewritten
+  in that form (longest now 78 characters); the full
+  citations remain in each entry's identity and licence
+  records and in the packet's sources. The shots' baked
+  `credit` fields are re-derived from the pool (36 shots)
+  — the shotlist builder's own invariant, verified exact
+  against the pre-amendment pool. No image, licence
+  verdict or identity record changes.
 
 ## Per-section plan (89 content shots + EndCard)
 
