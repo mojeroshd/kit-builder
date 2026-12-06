@@ -518,7 +518,17 @@ are named in the batch failure records archived in build/.
   identity/licence records as A33 left them. The three
   assets new in 0f270f4 (doc-newspaper-mar3,
   photo-fdr-first-chat, photo-fdr-profile) keep their
-  credits — they were authored in the short form.
+  credits — they were authored in the short form. The
+  same regeneration had also re-lengthened the
+  shotlist's baked credits: 49 shots' credits no longer
+  matched their pool records (the validator's credit
+  binding), and are restored the same way — each shot's
+  credit set to its own asset's pool record, the
+  authoritative copy. After the restore the validator
+  reports exactly the five focal-face findings and
+  nothing else; 82 of 90 shot credits are byte-equal to
+  1915b34, the other eight belonging to shots whose
+  backing changed in the A38/A43 rounds.
 
 ## Per-section plan (89 content shots + EndCard)
 
