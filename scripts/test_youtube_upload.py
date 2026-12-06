@@ -1421,6 +1421,28 @@ class CatalogueBlockingTests(unittest.TestCase):
             self.assertNotIn("update_video_status",
                              calls)
 
+    def test_bare_year_label_blocks_before_visibility(self):
+        # Round 7 (re-attack A3): the entry's topic
+        # replaced by the bare year '1929' — its digits
+        # match the channel title 'The Crash of 1929'
+        # exactly, and before this round the comparison
+        # certified it (the number-link never required
+        # the name to carry a content token of its
+        # own). A bare number is not a name: the route
+        # must refuse before any visibility call.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            doc = json.loads(json.dumps(self.CATALOGUE))
+            doc["published"][0]["topic"] = "1929"
+            catalogue.write_text(json.dumps(doc))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(catalogue,
+                                       ["OLD1", "VID"])
+            self.assertIsNotNone(error)
+            self.assertIn("title_mismatches", str(error))
+            self.assertNotIn("update_video_status",
+                             calls)
+
     def test_rerun_after_block_is_not_wedged(self):
         # A blocked publication appended the episode;
         # once the channel disagreement is resolved the

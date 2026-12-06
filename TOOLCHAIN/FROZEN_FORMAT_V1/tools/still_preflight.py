@@ -1466,7 +1466,11 @@ def run_endcard_layer(shotlist, catalogue_path):
     (the queue excluding the in-production episode);
     (b2) no field of any card may name a queued episode
     beyond the head; (c) no field may name the
-    in-production episode's own topic (SELF_TEASE). The
+    in-production episode's own topic (SELF_TEASE);
+    (b4, round 7) the LAST card surface is a promise
+    surface whatever its template — a bare title
+    standing there must be the queue head, marker or
+    no marker. The
     scan reads every rendered text surface — card
     fields, statement text, captions — whether or not
     the shot carries a card. The
@@ -1564,6 +1568,7 @@ def run_endcard_layer(shotlist, catalogue_path):
             {"shot_id": card["shot_id"],
              "template": card["template"],
              "is_next": card["is_next"],
+             "is_closing": card.get("is_closing", False),
              "kicker": card["kicker"],
              "title": card["title"],
              "subline": card["subline"],

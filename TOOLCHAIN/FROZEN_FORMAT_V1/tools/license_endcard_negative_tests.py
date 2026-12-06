@@ -240,6 +240,163 @@ expect("round 5 control: prose after a marker word "
        and layer["cards"][0]["state"] == "PASS",
        json.dumps(layer["cards"]))
 
+# --- round 7: the closing surface ---------------------
+# (b3) triggers on the marker machinery's extraction,
+# so the same invented title BARE on a non-NEXT card
+# extracted nothing and passed — but only in the
+# CLOSING position is a bare title a promise. The
+# last card surface is a promise surface whatever
+# template stands there (prong (b4)); a bare title
+# mid-episode is content and keeps its PASS.
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE GLASS STEAGALL ACT"})]},
+    CAT)
+expect("round 7: a BARE invented title on a PhotoCard "
+       "in the CLOSING position FAILs "
+       "NOT_NEXT_IN_QUEUE (matched_field title)",
+       layer["status"] == "FAIL"
+       and "NOT_NEXT_IN_QUEUE"
+       in layer["cards"][0]["violations"]
+       and layer["cards"][0].get("matched_field")
+       == "title"
+       and layer["cards"][0].get("is_closing") is True,
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE TREASURY BUILDING"}),
+        card_shot("PhotoCard", {
+            "title": "THE GLASS STEAGALL ACT"})]},
+    CAT)
+expect("round 7: the bare invented title FAILs in "
+       "the closing position even after a plain card",
+       layer["status"] == "FAIL"
+       and layer["cards"][0]["state"] == "PASS"
+       and "NOT_NEXT_IN_QUEUE"
+       in layer["cards"][1]["violations"],
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE GLASS STEAGALL ACT"}),
+        {"shot_id": "S99", "template": "EndCard",
+         "props": {"card": {"kicker": "NEXT",
+                            "title": "THE BANK HOLIDAY"}}}]},
+    CAT)
+expect("round 7 control: the same bare title "
+       "MID-EPISODE keeps its PASS (content, not a "
+       "closing promise)",
+       layer["status"] == "PASS"
+       and layer["cards"][0]["state"] == "PASS"
+       and layer["cards"][0].get("is_closing") is False,
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE BANK HOLIDAY"})]},
+    CAT)
+expect("round 7 control: the head's own title bare "
+       "on a closing PhotoCard PASSes (it IS the "
+       "promise)",
+       layer["status"] == "PASS"
+       and layer["cards"][0]["state"] == "PASS",
+       json.dumps(layer["cards"]))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "THE 1929 CRASH"})]},
+    CAT)
+expect("round 7 control: a bare PUBLISHED title in "
+       "the closing position FAILs on prong (a) "
+       "alone — (b4) does not double-report it",
+       layer["status"] == "FAIL"
+       and layer["cards"][0]["violations"]
+       == ["ALREADY_PUBLISHED"],
+       json.dumps(layer["cards"]))
+
+# --- round 7, item 4: the woven reorder ---------------
+# The round-4 reorder kept the base's leading
+# article ("The Crime of 1873" -> "1873 THE CRIME"),
+# a phrase nobody writes; the natural woven form
+# drops the stopwords ("1873 CRIME") and the
+# alias-free E5 escaped prong (a) under it (E9's
+# "1971 CLOSING GOLD WINDOW" likewise). The woven
+# form now joins every name's derived forms.
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [card_shot("PhotoCard", {
+         "title": "1873 CRIME"})]},
+    CAT)
+expect("round 7 item 4: '1873 CRIME' on a non-NEXT "
+       "PhotoCard FAILs ALREADY_PUBLISHED, matched to "
+       "E5",
+       layer["status"] == "FAIL"
+       and "ALREADY_PUBLISHED"
+       in layer["cards"][0]["violations"]
+       and layer["cards"][0].get("matched_published")
+       == 5,
+       json.dumps(layer["cards"]))
+
+import endcard_check as _ec7
+import re as _re7
+_real_cat = _ec7.load_catalogue(CAT)
+_woven_bad = []
+for _entry, _names in _ec7._published_names(_real_cat):
+    for _n in _names:
+        if not _n:
+            continue
+        _m = _re7.match(r"^(?P<base>.+?)[,\s]+"
+                        r"(?:OF\s+)?(?P<year>\d{4})$",
+                        str(_n).rstrip(), _re7.IGNORECASE)
+        if not _m:
+            continue
+        _base = _m.group("base")
+        if _base.upper().endswith(" OF"):
+            _base = _base[:-3].rstrip()
+        _woven = _ec7.normalise(
+            f"{_m.group('year')} " + " ".join(
+                w for w in _base.split()
+                if _ec7.normalise(w)
+                not in _ec7._WOVEN_STOPWORDS))
+        _lay = sp.run_endcard_layer(
+            {"episode": "e15-bank-holiday",
+             "shots": [card_shot("PhotoCard",
+                                 {"title": _woven})]},
+            CAT)
+        _card = _lay["cards"][0] if _lay["cards"] else {}
+        if not (_card.get("state") == "FAIL"
+                and _card.get("matched_published")
+                == _entry.get("n")):
+            _woven_bad.append(
+                (_entry.get("n"), _n, _woven,
+                 _card.get("matched_published")))
+expect("round 7 item 4: EVERY published name's woven "
+       "form (year front, stopwords dropped) is "
+       "matched to its own episode over the whole "
+       "real catalogue",
+       not _woven_bad, repr(_woven_bad))
+
+layer = sp.run_endcard_layer(
+    {"episode": "e15-bank-holiday",
+     "shots": [{"shot_id": "S99", "template": "EndCard",
+                "props": {"card": {
+                    "kicker": "NEXT",
+                    "title": "THE BANK HOLIDAY",
+                    "subline": "In 1873, the mint "
+                               "stopped."}}}]},
+    CAT)
+expect("round 7 item 4 control: a bare year in prose "
+       "is not a woven form — the correct NEXT card "
+       "keeps its PASS",
+       layer["status"] == "PASS",
+       json.dumps(layer["cards"]))
+
 # ============================================================
 # ROUND 3 — licence exact matching (fix 3 + P3), episode
 # identity (fix 4 + P5), loose NEXT promises (P4).

@@ -307,6 +307,53 @@ expect("round 5: a fabricated ALIAS under a true "
        and out["title_mismatches"][0]["failed_names"]
        == ["The Gold Order"], str(out["title_mismatches"]))
 
+# ROUND 7 (2026-12-05) — a bare-number label is not a
+# name: '1929' planted as E1's topic passed on the
+# shared year alone, because the number-link written
+# for E7's paraphrased topic never required the name
+# to carry a content token of its own. The rule read
+# as 'the numbers match', not 'the name identifies
+# the episode'.
+YEAR_ONLY = _copy.deepcopy(REAL_CAT)
+YEAR_ONLY["published"][0]["topic"] = "1929"
+out = cc.compare_catalogue(YEAR_ONLY, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 7: a bare-year topic label ('1929') is "
+       "flagged, naming the label",
+       not out["ok"] and len(out["title_mismatches"]) == 1
+       and out["title_mismatches"][0]["failed_names"]
+       == ["1929"], str(out["title_mismatches"]))
+
+YEAR_ALIAS = _copy.deepcopy(REAL_CAT)
+YEAR_ALIAS["published"][0]["aliases"] = ["1929"]
+out = cc.compare_catalogue(YEAR_ALIAS, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 7: a bare-year ALIAS under a true topic "
+       "is flagged, naming the alias",
+       not out["ok"] and len(out["title_mismatches"]) == 1
+       and out["title_mismatches"][0]["failed_names"]
+       == ["1929"], str(out["title_mismatches"]))
+
+WRONG_YEAR = _copy.deepcopy(REAL_CAT)
+WRONG_YEAR["published"][0]["topic"] = "The Crash of 1931"
+out = cc.compare_catalogue(WRONG_YEAR, list(REAL_TITLES),
+                           uploaded_titles=REAL_TITLES)
+expect("round 7 control: a content-carrying name with "
+       "the WRONG year still refuses",
+       not out["ok"] and len(out["title_mismatches"]) == 1
+       and out["title_mismatches"][0]["failed_names"]
+       == ["The Crash of 1931"],
+       str(out["title_mismatches"]))
+
+E7_ENTRY = [e for e in REAL_CAT["published"]
+            if e["n"] == 7][0]
+expect("round 7 control: E7's topic 'Panic of 1857' "
+       "still meets its paraphrasing title on the "
+       "shared year (its own content token 'panic' "
+       "carried)",
+       cc._topic_matches_title(
+           E7_ENTRY, REAL_TITLES[E7_ENTRY["video_id"]]))
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} expectation(s) FAILED")

@@ -6643,5 +6643,155 @@ class RecordStageCatalogueBindingRound6(unittest.TestCase):
         self.assertIsNone(doc['in_production'])
 
 
+class RecordStageMarkingEraRound7(unittest.TestCase):
+    """Round 7 (re-attack NV-1/NV-2): the round-6
+    marking checks keyed their era on
+    `_parse_date(date)` — the bare name `date`, the
+    module's imported datetime.date CLASS — so the
+    era was detected only when the record's slug
+    yielded an episode number. A record whose slug
+    is mangled (e15_bank_holiday, ep15-bank-holiday)
+    or absent ('') marked `in_production` into a
+    SCRATCH catalogue and sealed, the canonical-path
+    and slug/topic checks skipped. The era now
+    judges the entry's own declared date (a date /
+    datetime instance handed by the caller is that
+    day, normalised to its ISO string), and an era
+    that cannot be determined at all takes the
+    strictest treatment — the round-6 publication /
+    seal polarity."""
+
+    CAT = RecordStageCatalogueBindingRound6.CAT
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.canon = self.base / 'series-catalogue.json'
+        self.canon.write_text(json.dumps(self.CAT))
+        self.scratch = self.base / 'scratch.json'
+        self.scratch.write_text(json.dumps(self.CAT))
+        self._orig_canon = E._canonical_catalogue_path
+        E._canonical_catalogue_path = lambda: self.canon
+        self.addCleanup(self._restore_canon)
+
+    def _restore_canon(self):
+        E._canonical_catalogue_path = self._orig_canon
+
+    def _packet(self, slug):
+        pdir = self.base / slug
+        pdir.mkdir()
+        (pdir / 'plan.md').write_text('topic plan')
+        return pdir / 'episode-state.json'
+
+    def _crafted_empty_slug_state(self):
+        pdir = self.base / 'pkt'
+        pdir.mkdir()
+        (pdir / 'plan.md').write_text('topic plan')
+        rec = {'schema': E.SCHEMA, 'episode': '',
+               'stages': {}, 'stage_rules': E.RULES_MARKER}
+        rec['state_sha256'] = E._seal(rec)
+        state = pdir / 'episode-state.json'
+        state.write_bytes(E._encode(rec))
+        return state
+
+    def _record(self, state, on, topic='The Bank Holiday, 1933',
+                path=None, clock='2026-12-06T10:00:00+00:00'):
+        kw = {}
+        if topic is not None:
+            kw = {'catalogue_topic': topic,
+                  'catalogue_path': str(path or self.scratch)}
+        with pinned_clock(clock):
+            return E.record_stage(
+                state, 'topic', 'plan.md', 'test', on,
+                attestations=attest('topic'), **kw)
+
+    def _scratch_marked(self):
+        return json.loads(
+            self.scratch.read_text())['in_production']
+
+    def test_mangled_slug_string_date_scratch_refused(self):
+        state = self._packet('e15_bank_holiday')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, '2026-12-06')
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
+
+    def test_mangled_slug_date_object_scratch_refused(self):
+        from datetime import date as _date
+        state = self._packet('e15_bank_holiday')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, _date(2026, 12, 6))
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
+
+    def test_ep_prefixed_slug_scratch_refused(self):
+        from datetime import date as _date
+        state = self._packet('ep15-bank-holiday')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, _date(2026, 12, 6))
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
+
+    def test_empty_slug_scratch_refused(self):
+        from datetime import date as _date
+        state = self._crafted_empty_slug_state()
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, _date(2026, 12, 6))
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
+
+    def test_mangled_slug_without_pair_demands_pair(self):
+        from datetime import date as _date
+        state = self._packet('e15_bank_holiday')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, _date(2026, 12, 6),
+                         topic=None)
+        self.assertIn('must mark the episode in '
+                      'production', str(cm.exception))
+
+    def test_date_object_records_against_canonical(self):
+        # The date-object caller is judged on the day
+        # it handed over, not refused for its shape:
+        # the marking lands in the canonical catalogue
+        # and the stored entry date is the ISO string.
+        from datetime import date as _date
+        state = self._packet('e15_bank_holiday')
+        rec = self._record(state, _date(2026, 12, 6),
+                           path=self.canon)
+        doc = json.loads(self.canon.read_text())
+        self.assertEqual(doc['in_production']['topic'],
+                         'The Bank Holiday, 1933')
+        self.assertEqual(rec['stages']['topic']['date'],
+                         '2026-12-06')
+
+    def test_parseable_slug_date_object_scratch_refused(self):
+        from datetime import date as _date
+        state = self._packet('e15-bank-holiday')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, _date(2026, 12, 6))
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
+
+    def test_identity_less_pre_era_date_keeps_fallback(self):
+        # The (k) fallback judges an identity-less
+        # record by its date: a pre-mandate date keeps
+        # the old behaviour exactly.
+        state = self._packet('bank-holiday')
+        self._record(state, '2026-12-05',
+                     clock='2026-12-05T10:00:00+00:00')
+        self.assertEqual(self._scratch_marked()['topic'],
+                         'The Bank Holiday, 1933')
+
+    def test_episode_key_governs_over_post_era_date(self):
+        # An e14 record declared on a post-mandate
+        # date is still judged by its episode number:
+        # not the marking era, old behaviour kept.
+        state = self._packet('e14-panic-1893')
+        self._record(state, '2026-12-06')
+        self.assertEqual(self._scratch_marked()['topic'],
+                         'The Bank Holiday, 1933')
+
+
 if __name__ == '__main__':
     unittest.main()

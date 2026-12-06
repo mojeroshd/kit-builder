@@ -60,6 +60,11 @@ THE FIX, in two parts:
      own — the union form let an entry's true aliases
      launder a fabricated topic (E1's topic replaced by
      'The Gold Order' passed on its aliases' tokens).
+     ROUND 7 (2026-12-05): a name must carry a content
+     token of its own — a bare-number label ('1929')
+     passed on the shared year alone, because the
+     number-link written for E7's paraphrased topic
+     never required the name to be a name.
 
 The live read-back (the channel's uploads list) is fetched
 by the publication step's existing YouTube route and handed
@@ -129,7 +134,19 @@ def _name_matches_title(name, title_tokens):
         the identity link (the recorded alias 'Ship of
         Gold' corroborates the same video);
       - a name carrying no linkable token (stopwords
-        only) matches nothing.
+        only) matches nothing;
+      - ROUND 7 (2026-12-05): a name must carry at
+        least one CONTENT (non-number) token of its
+        own to be a name at all. The number-link above
+        exists for a name whose own words the
+        marketing title paraphrases away ('Panic of
+        1857' — 'panic' is the name's own content);
+        a label that is ONLY a number ('1929' planted
+        on the Crash of 1929 entry) carries no content
+        at all — the shared year was the whole of its
+        claim, so the rule read as 'the numbers match'
+        instead of 'the name identifies the episode'.
+        A bare number is not a name and fails.
     Channel titles are marketing text — 'Why Did
     Jackson Kill America's Central Bank?' is the
     published title of the 'Jackson's Bank War'
@@ -151,6 +168,11 @@ def _name_matches_title(name, title_tokens):
     if numbers and not (numbers & title_numbers):
         return False
     content = tokens - _TITLE_STOPWORDS - numbers
+    if not content:
+        # Round 7: no content token of its own — a
+        # bare number (or stopwords alone) is not a
+        # name, however well its digits match.
+        return False
     return bool((content & title_tokens)
                 or (numbers & title_numbers))
 
