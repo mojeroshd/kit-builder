@@ -23173,6 +23173,14 @@
           "reason": "E15 Gate 4 defect (2026-12-05): the next cue's opening atom, misfiled by build_cues' millisecond span rounding, stole E15_064's opening match and left the cue wordless \u2014 the corrected-ASR derivation drops the stray slice and the cue's own timed tokens carry its stamps",
           "profile": "extended_active",
           "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
+    },
+    {
+          "id": "test_episode_build_path.EpisodeBuildPath.test_corrected_asr_early_opener_keeps_its_words",
+          "path": "tests/test_episode_build_path.py",
+          "status": "active",
+          "reason": "Gate fix round 8 (re-attack 4, J-NEW): a next-cue opener stamped 0.6/2/10 ms early escaped the old BOUNDARY_EPS rounding carve-out and its cue went wordless; the text-first ASR partition (one alignment of the sealed unit stream against the whole form stream) keeps every opener on its own atom",
+          "profile": "extended_active",
+          "profile_reason": "Retained active compatibility or integration coverage outside the pinned default baseline; run the extended profile and compare its known failures."
     }
   ],
   "research_pytest_root": "tests/role_tests/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/tests",
