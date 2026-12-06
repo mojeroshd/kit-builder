@@ -2188,7 +2188,9 @@ def public_override_notes(record, base=None):
     # Lean release contract (2026-12-06): advisory layer
     # verdicts are printed at read time too, so a non-PASS
     # verdict the seal read as advisory is never silent.
-    preflight, _errs = _bound_preflight(entry, base)
+    preflight, _errs = _bound_preflight(
+        entry, base, 'D6', 'the stage entry binds no '
+        'preflight record')
     if isinstance(preflight, dict):
         layers = preflight.get('layers')
         layers = layers if isinstance(layers, dict) else {}
