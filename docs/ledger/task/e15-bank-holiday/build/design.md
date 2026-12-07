@@ -677,6 +677,21 @@ are named in the batch failure records archived in build/.
   the asset's identity and licence records. The
   asset's pool narration line is re-pointed to
   E15_6, the line it now backs.
+  Render-data note (the minimal-diff rule): the
+  Gate 5 render data carries the original long
+  credits for 35 shots — it was built from the
+  pool-src-era path, while this packet's shotlist
+  carries the A35 tight forms; the checked film
+  therefore shows the long credits (the known
+  E15_02/E15_57 right-edge items). This round
+  does not widen its surface: the fix round's
+  render data is the Gate 5 data with only S6's
+  shot object replaced (the four fields above),
+  verified to differ from the Gate 5 data at S6
+  alone and bound by the re-run preflight. Every
+  other shot renders byte-identically to the
+  checked film; the divergence itself is a
+  between-episodes item, not fixed here.
 
 ## Per-section plan (89 content shots + EndCard)
 
