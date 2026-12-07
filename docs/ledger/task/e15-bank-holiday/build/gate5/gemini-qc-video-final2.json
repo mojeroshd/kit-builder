@@ -1,0 +1,20 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e15-bank-holiday",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 1,
+    "used_requests": 0
+  },
+  "passes": [
+    {
+      "name": "video",
+      "model": "gemini-3.8-flash",
+      "status": "error",
+      "requests": 0,
+      "findings": [],
+      "summary": "Gemini HTTP 503 during video pass: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    }
+  ],
+  "verdict": "INCOMPLETE"
+}

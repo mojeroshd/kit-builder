@@ -100,3 +100,19 @@ uploaded SHA-256 equals the checked film. Video id 8rJ3FRsYJVE,
 private. No scheduling, thumbnails, captions or Test & compare —
 those wait for the owner's viewing. Record:
 build/gate5/upload-record.json.
+
+## Cold-review re-check retry (2026-12-07) — still owed
+
+The owed gemini_qc re-check was retried on the delivered film
+(pull-a52/final.mp4, SHA-256 be372ef6…, the bytes uploaded as
+8rJ3FRsYJVE) with the identical invocation as pass 1: whole-file
+video pass, gemini-3.8-flash, budget 1. Three attempts were made
+(the round's cap); all three failed provider-side with HTTP 503
+("This model is currently experiencing high demand") at the
+generate step, 0 requests consumed each time. Verdict INCOMPLETE;
+report: build/gate5/gemini-qc-video-final2.json. Episode budget
+unchanged: 1 of 5 requests consumed (pass 1 only). The re-check
+remains owed when the model recovers; the duplication fix
+continues to rest on the recorded direct frame evidence (crowd
+photograph once at ~10 s under its own credit; Roosevelt at
+~40.6/42.8 s with his face clear of the plate).
