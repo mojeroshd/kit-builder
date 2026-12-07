@@ -1,0 +1,29 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e15-bank-holiday",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 1,
+    "used_requests": 1
+  },
+  "passes": [
+    {
+      "name": "video",
+      "model": "gemini-3.8-flash",
+      "status": "ok",
+      "requests": 1,
+      "findings": [
+        {
+          "type": "duplicate_visual",
+          "severity": "major",
+          "timestamp": "00:39",
+          "location": "Full frame image",
+          "description": "The exact same archival photograph of a crowd waiting outside a bank building is used twice with different source citations.",
+          "evidence": "Archival photo of crowd outside bank at 00:07 (credited as 'New York Times Paris Bureau photograph · National Archives (306-NT-443H-1)') appears again identically at 00:39 (credited as 'Franklin D. Roosevelt Library · National Archives (NAID 195559)')."
+        }
+      ],
+      "summary": "Checked the episode for text clipping, overflow, visual defects, and duplicate assets. Identified a reused crowd photograph at 00:39 that was previously shown at 00:07 under a different archive citation."
+    }
+  ],
+  "verdict": "FAIL"
+}

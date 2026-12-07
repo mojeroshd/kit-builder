@@ -1,0 +1,36 @@
+{
+ "check_render": "PASS \u2014 0 blocking outcomes (build/gate5/check_render-outcomes.json, overall PASS, exit 0; appearance audit clean).",
+ "cold_review": "First film (sha 4899b591): gemini_qc video pass 1 of 5 (gemini-3.8-flash) found ONE major defect \u2014 the same crowd photograph at ~00:10 and ~00:39 under two credits \u2014 which amendment A52 fixed. Re-check on this film: 5 attempts, all provider-side failures (1 network drop, 4x HTTP 503 high demand, 0 requests consumed; build/gate5/gemini-qc-video-a52.json, verdict INCOMPLETE). Under the E12 W6 waiver precedent the re-check proceeds on direct evidence: frames at ~10.2 s (crowd once, own credit), ~40.6 s and ~42.8 s (Roosevelt; face never covered by the plate) viewed by the coordinator; every chunk outside SegA 0-1 is byte-identical to the film the first pass reviewed. The gemini_qc re-check remains owed when the model recovers.",
+ "date": "2026-12-07",
+ "deliverable": {
+  "bytes": 738088407,
+  "duration_s": 593.37,
+  "file": "final.mp4",
+  "frames": 17801,
+  "location": "The film lives outside the packet (runtime/e15/full-render/pull-a52/final.mp4); the local copy's SHA-256 was verified slice-by-slice against the box (940/940 slices) and equals the box-measured hash in the run record's final_gates outcome.",
+  "resolution": "1920x1080",
+  "sha256": "be372ef68471a9d76dbc65c4e5dee4744608cd70379cfc4086a05c873d8713de"
+ },
+ "determinism": "Advisory FAIL, identical to the previous film: probes E15_83/84/88 (second-generation softness at shift (0,0)) and E15_89 (shift (0,260) push-in still/probe phase anomaly; film frames verified correct by eye in the first round). No E15_06 probe \u2014 the re-rendered shot reproduces its new key still.",
+ "episode": "E15 \u2014 The Bank Holiday, 1933",
+ "final_gates": "Blocking checks all PASS on the assembled film: frame_count 17801/17801, av_parity (video 593.37 s / audio 593.39 s), silence 0 events, black 0 events, loudness -14.74 LUFS (TP -1.0), media, sync_offset worst lag +0.0000 s. The suite's exit-1 comes from exactly one advisory item: flash \u2014 4 non-exempt flashes within 0.233 s at the E15_06->07 hard cut (edges 43.433-43.667 s), disproven as a strobe by the measured luma trace on the pulled film (monotone ramp 67.7->71.3, ONE step to ~135.9 at the cut, flat after).",
+ "inputs": {
+  "gates_inputs": "shotlist/manifest/preflight-record in the render inputs are hash-equal to the re-recorded Gate 4 record's bindings (preflight record file sha256 0fe0a8f6c516992d9c136f45c7ede017dff203fdd9af3c98f0c69916708be14b)",
+  "inputs_zip_sha256": "3c2501c2291bdba2d7068650992515fba7174db3faab4e75d1c6fd1cbda1c97b",
+  "keystills": "keystills.tgz sha256 4f95901f7f4a3374c82799c6f8247dfa90ab58020586cf77e9a54b42dd0e2ce1 (90 stills; only E15_06__final.png differs from the Gate 5 bundle)",
+  "preflight_record_sha256": "0fe0a8f6c516992d9c136f45c7ede017dff203fdd9af3c98f0c69916708be14b",
+  "render_data": "Gate 5 data.json with ONLY the E15_06 shot object replaced (amendment A52: asset photo-bank-run -> photo-fdr-first-chat, tight credit, focal (0.5159, 0.60)); surgical data sha256 1116416f3c0b4e302e2ce79f3cd2fa00899b41b05eb30bb70a44e85b574bde7f, machine-verified to differ from the Gate 5 data at E15_06 alone. The pre-existing packet-vs-render credit divergence is recorded in design amendment A52 as a between-episodes item.",
+  "segments": "SegA 6006 + SegB 5811 + SegC 5984 = 17801 frames"
+ },
+ "join": "Box driver (build/gate5/driver-full.sh): only SegA chunks 0-1 re-rendered (the A52 change); every other chunk carried forward on its chunk evidence. All 17 join_proof outcomes in the run record are PASS (packet identity, seams frame-exact, chunk contract, parameter sets, container, assembly).",
+ "recorded_by": "coordinator (Gate 5; lean release contract \u2014 six blocking checks)",
+ "render_route": "Boxes.dev box boxes-render-proj3-fork-ce64d1bb26b7 (project boxes-render-proj3), run dir /home/boxes/e15run. The Actions parity go-live proof is unfinished, so E15 rendered on the box; from E16 renders go to GitHub Actions first per the owner's 2026-12-06 ruling.",
+ "run_record": {
+  "artifact": "build/gate5/run-record.json",
+  "note": "The render_chunks run record as produced on the box, archived byte-exact. UNSIGNED \u2014 the box holds no seal key (expected box behaviour, as in prior rounds). Its gate_outcomes stand exactly as produced: 17 join_proof PASS, encode_floor PASS, check_render PASS, determinism_check FAIL (advisory), final_gates FAIL (the single advisory flash item). No outcome is edited or re-run away.",
+  "sha256": "ea2009674be7d0e8baca9a0ceb553be65e48cb82e0ea5ebba8b4b0f6805d3a13"
+ },
+ "setup_disclosure": "F2: the box driver installed packages (npm ci) during SETUP \u2014 including one re-run in this round after the fresh inputs extract wiped the box-side node_modules; the render itself installed nothing and fetched nothing.",
+ "stage": "full_render",
+ "status": "FULL RENDER COMPLETE 2026-12-07 on the Boxes.dev box, after fix round 2 (amendment A52). All blocking gates PASS. The film is uploaded PRIVATE for the owner's viewing (build/gate5/upload-record.json); no scheduling, thumbnails, captions or Test & compare \u2014 those wait for the owner's viewing."
+}

@@ -1,0 +1,73 @@
+{
+ "tool": "check_render",
+ "episode": "e15",
+ "run_date": "2026-12-07",
+ "overall": "PASS",
+ "exit_code": 0,
+ "artifact_sha256": {
+  "/home/boxes/e15run/out/SegA.mp4": "c332b874f8b330919bebe1bd561df5918c1e9a17011e8f5fa27989ff5d614f59",
+  "/home/boxes/e15run/out/SegB.mp4": "ce9e149f69b868458e7de34561ac6d12cf2cb7c5265dedc607bd255ea1a37f36",
+  "/home/boxes/e15run/out/SegC.mp4": "d3053b7ea82bc4793b5459e2ae1bbccf69e3fe2bf3b0601a201ef56b24bdc1cf"
+ },
+ "sections": {
+  "A": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [],
+ "incomplete": [],
+ "notes": []
+}
