@@ -621,6 +621,62 @@ are named in the batch failure records archived in build/.
   changed for it, and the scene_sample stage remains
   unrecorded until that machinery contradiction is
   resolved outside episode production.
+- A52 · S6 RE-BACKED — THE GATE 5 COLD REVIEW'S
+  DUPLICATE PHOTOGRAPH (2026-12-07; owner approved
+  option A, 2026-12-06). The finished film's cold
+  review flagged one major finding, confirmed by
+  frame and source inspection: S2's crowd
+  (photo-bank-closed, credited 306-NT-443H-1) and
+  S6's crowd (photo-bank-run, credited NAID 195559)
+  are ONE photograph — the 'SAFE DEPOSIT' window
+  lettering, the doorway grille and every face
+  identical; the two archive holdings are copies of
+  a single image at different resolutions/crops
+  (1920x1570 against 600x474), and the Gate 4
+  identity note that called NAID 195559 a distinct
+  photograph was wrong. The pool record for
+  photo-bank-run is corrected in this same round to
+  state exactly that — the proven fact only — and
+  the asset stands unused: an episode never repeats
+  an image. No openly licensed period
+  depositor-crowd photograph exists outside the
+  pool: every sourcing route was re-searched,
+  including a live NARA Catalog session (its only
+  other 1932–33 bank crowd is the American Union
+  Bank photograph already on screen at S10), and
+  the December 1930 Bank of United States crowd
+  was rejected on viewing — a tax-protest crowd,
+  the E15_65 wrong-period class. S6 therefore
+  takes the pool's unused photo-fdr-first-chat:
+  Roosevelt at the microphone bank, broadcasting
+  the first fireside chat, March 12, 1933 (FDR
+  Library / NARA, NAID 6728517, public domain).
+  The class change is the design, recorded as
+  such: the beat's line names the signer — 'by
+  the time Roosevelt signed, there was almost
+  nothing left to close' — so the crowd gives
+  way to the President who ordered the holiday.
+  The A45/A46 lesson governs the framing: at S58
+  this photograph failed because the centre-zone
+  plate covered Roosevelt's face in every frame;
+  here the statement rides the lower zone and
+  the shot's framing anchor (focal 0.5159, 0.60 —
+  inside the focal-face audit's expansion of the
+  recorded face box) puts the face in the upper
+  frame. Judged on the re-rendered stills (start,
+  mid, final, and the shot's literal last frame):
+  the face is fully visible in every frame, the
+  two-line plate's top edge passing below the
+  chin, the microphone bank in frame — the A46
+  failure does not recur. The credit is
+  re-authored to the A35 tight form for this
+  4.92 s shot (the window gates' credit-hold
+  rule, the A49 class): 'Roosevelt, March 1933 ·
+  FDR Library', in the pool record and the
+  shotlist together; the full citation stands in
+  the asset's identity and licence records. The
+  asset's pool narration line is re-pointed to
+  E15_6, the line it now backs.
 
 ## Per-section plan (89 content shots + EndCard)
 

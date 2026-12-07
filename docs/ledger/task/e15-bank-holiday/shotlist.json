@@ -502,15 +502,15 @@
      "out": 4.92
     },
     "focal": {
-     "x": 0.093,
-     "y": 0.91
+     "x": 0.5159,
+     "y": 0.6
     }
    },
-   "asset_id": "photo-bank-run",
+   "asset_id": "photo-fdr-first-chat",
    "asset": {
-    "file": "photo-bank-run.jpg"
+    "file": "photo-fdr-first-chat.jpg"
    },
-   "credit": "Franklin D. Roosevelt Library \u00b7 National Archives (NAID 195559)"
+   "credit": "Roosevelt, March 1933 \u00b7 FDR Library"
   },
   {
    "shot_id": "E15_07",

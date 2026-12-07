@@ -186,7 +186,9 @@ def build_spec(H):
         return b
     S["S5"] = _s5
     # ---- Question ----
-    S["S6"] = KSW(["E15_010"], "photo-bank-run", "lower")
+    # A52 (Gate 5 cold-review fix, owner-approved): S6
+    # re-backed with photo-fdr-first-chat — design.md A52.
+    S["S6"] = KSW(["E15_010"], "photo-fdr-first-chat", "lower")
     S["S7"] = MS("map-usa-1933")
     def _s8(s, e):
         # Gate 4 part 2 (amendment A30): NOT the TimelineChart2
