@@ -39,6 +39,45 @@ nothing else:
                             records the determinism
                             spot-check NOT_APPLICABLE without
                             one).
+  gates/audio-master.m4a    when --audio-master is given: the
+                            episode's audio master, at the one
+                            path the workflow's join looks for
+                            (render.yml passes --audio-master
+                            only when inputs/gates/
+                            audio-master.m4a exists). Until
+                            this entry existed the packager
+                            wrote no audio at all, so an
+                            Actions run could never assemble
+                            out/final.mp4 and its verdict step
+                            passed vacuously on segments only
+                            (parity build, 2026-12-07). An
+                            .m4a source is packaged byte-
+                            identical; any other source is
+                            transcoded once to AAC-LC 256k /
+                            48 kHz in an M4A container (the
+                            encode bake_master_audio itself
+                            produces from the decoded master),
+                            and the packaged file must probe
+                            as an M4A-family audio file or
+                            the build refuses.
+  gates/stills/<name>       when the preflight record binds
+                            determinism probes: every probe's
+                            key still, beside the record —
+                            the place determinism_check's
+                            relocatable chain looks (a
+                            `stills` directory beside the
+                            preflight record). Until this
+                            entry existed the package carried
+                            no stills, so a governed record's
+                            join on Actions had no resolvable
+                            stills and the determinism
+                            spot-check BLOCKED the join
+                            (parity build, 2026-12-07, from
+                            external audit 3). A probe whose
+                            still cannot be found — or whose
+                            bytes fail the record's bound
+                            key_still_sha256 — refuses the
+                            package here, not at the join.
   plan.json                 segments + frame counts from data.json,
                             plus the final_gates target when
                             --plan-frames names a single segment
@@ -80,7 +119,7 @@ against it before extraction (audit round 2, item 10).
 Usage:
   python3 tools/package_render_inputs.py --project DIR --out F.zip \
       [--shotlist F] [--manifest F] [--package-json F] \
-      [--plan-frames SEG=N]
+      [--audio-master F] [--plan-frames SEG=N]
 
 Preflight hash set (R4-B / R5-#26, post-E8 fix build): when a
 shotlist is packaged, the preflight record's FULL hash set —
@@ -96,6 +135,8 @@ before the self-hash landed carry no such field).
 import argparse
 import hashlib
 import json
+import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -154,6 +195,152 @@ def check_named_input(path, what):
     if not p.is_file():
         raise SystemExit(f"{what} not found: {p}")
     return p
+
+
+def _probe_audio(path):
+    """ffprobe facts about a candidate packaged audio master:
+    (format_name, audio codec) of its first audio stream, or
+    None when the file cannot be probed as audio at all.
+    Fails closed (SystemExit) when ffprobe itself is absent —
+    an --audio-master package must not ship on an unverified
+    master."""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_format",
+             "-show_streams", "-of", "json", str(path)],
+            capture_output=True, text=True)
+    except OSError as exc:
+        raise SystemExit(
+            f"cannot package an audio master: ffprobe is not "
+            f"available to verify it ({exc})")
+    if r.returncode != 0:
+        return None
+    try:
+        doc = json.loads(r.stdout)
+    except ValueError:
+        return None
+    audio = [s for s in doc.get("streams", [])
+             if s.get("codec_type") == "audio"]
+    if not audio:
+        return None
+    return ((doc.get("format") or {}).get("format_name", ""),
+            audio[0].get("codec_name", ""))
+
+
+def prepare_audio_master(src, workdir):
+    """Produce the file that ships as gates/audio-master.m4a
+    from the caller's master (parity build, 2026-12-07).
+
+    An .m4a source ships byte-identical. Any other source is
+    transcoded once to AAC-LC 256k / 48 kHz in an M4A
+    container — the encode render_chunks' bake produces from
+    the decoded master, so the packaged artifact is the
+    workflow's documented contract, not a container lie.
+    Either way the result must probe as an M4A-family audio
+    file (an .m4a-named WAV refuses here, by probe, not by
+    suffix trust). Returns the packaged file's path."""
+    src = Path(src)
+    if src.suffix.lower() == ".m4a":
+        candidate = src
+    else:
+        candidate = Path(workdir) / "audio-master.m4a"
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(src),
+             "-map", "0:a", "-c:a", "aac", "-profile:a",
+             "aac_low", "-b:a", "256k", "-ar", "48000",
+             str(candidate)],
+            capture_output=True, text=True)
+        if r.returncode != 0 or not candidate.is_file():
+            raise SystemExit(
+                f"audio master does not transcode to M4A: "
+                f"{src} ({(r.stderr or '').strip()[:200]})")
+    probe = _probe_audio(candidate)
+    if probe is None:
+        raise SystemExit(
+            f"audio master does not probe as an audio file: "
+            f"{src} — refusing to package an unverified master")
+    fmt, codec = probe
+    if not any(tag in fmt for tag in ("m4a", "mp4", "mov")) \
+            or codec not in ("aac", "alac"):
+        raise SystemExit(
+            f"audio master probes as format={fmt!r} "
+            f"codec={codec!r}, not an M4A-family audio file — "
+            "the packaged name gates/audio-master.m4a must be "
+            "true; supply an AAC/ALAC .m4a or a master the "
+            "packager can transcode")
+    return candidate
+
+
+def resolve_det_stills(record, record_path, explicit):
+    """The determinism key stills a preflight record's
+    probes bind, resolved with determinism_check's own
+    relocatable chain (parity build, 2026-12-07):
+    --stills-dir, the record's stills_dir, a `stills`
+    directory beside the record, the recorded dir's
+    basename beside the record, the record's stills
+    provenance dir (same two shapes). Returns a list of
+    (source path, arcname) — or [] when the record binds
+    no probes (the pre-era shape: the join's spot-check
+    records NOT_APPLICABLE and needs nothing). A record
+    WITH probes whose stills cannot be resolved, whose
+    key_still is not a plain file name, or whose bytes
+    fail the bound key_still_sha256 refuses here: such a
+    package would only BLOCK at a governed join."""
+    probes = record.get("probes")
+    if not isinstance(probes, list) or not probes:
+        return []
+    record_path = Path(record_path)
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    recorded = record.get("stills_dir")
+    if isinstance(recorded, str) and recorded:
+        candidates.append(Path(recorded).expanduser())
+        candidates.append(record_path.parent / "stills")
+        candidates.append(
+            record_path.parent / Path(recorded).name)
+    provenance = record.get("stills")
+    if isinstance(provenance, dict):
+        pdir = provenance.get("dir")
+        if isinstance(pdir, str) and pdir:
+            candidates.append(Path(pdir).expanduser())
+            candidates.append(
+                record_path.parent / Path(pdir).name)
+    candidates.append(record_path.parent / "stills")
+    src_dir = next((c for c in candidates if c.is_dir()),
+                   None)
+    if src_dir is None:
+        raise SystemExit(
+            "the preflight record binds determinism probes "
+            "but no stills directory resolves (looked in: "
+            + ", ".join(str(c) for c in candidates)
+            + ") — the package would carry no key stills "
+            "and a governed join would BLOCK on the "
+            "determinism spot-check; pass --stills-dir")
+    out = []
+    for probe in probes:
+        name = probe.get("key_still")
+        if not name or Path(name).name != name:
+            raise SystemExit(
+                f"a determinism probe binds a non-basename "
+                f"key_still: {name!r} — refusing to package")
+        src = src_dir / name
+        if src.is_symlink() or not src.is_file():
+            raise SystemExit(
+                f"determinism key still not found (or a "
+                f"symlink): {src} — the package would BLOCK "
+                "at the join's spot-check")
+        want = probe.get("key_still_sha256")
+        if isinstance(want, str) and want:
+            got = hashlib.sha256(src.read_bytes()).hexdigest()
+            if got != want:
+                raise SystemExit(
+                    f"determinism key still {src} does not "
+                    f"match the SHA-256 the preflight record "
+                    f"binds for it — refusing to package an "
+                    "altered reference set")
+        out.append((src, f"gates/stills/{name}"))
+    return out
 
 
 def derive_package_kind(pkg_ids, pkg_res, plan_ids):
@@ -488,6 +675,26 @@ def main() -> int:
     ap.add_argument("--pack", help="stills-pack pack.json the "
                     "preflight bound (pack_sha256 is verified "
                     "against it)")
+    ap.add_argument("--audio-master", help="the episode's audio "
+                    "master file: packaged at gates/"
+                    "audio-master.m4a, the path the render "
+                    "workflow's join passes to render_chunks "
+                    "--audio-master so an Actions run assembles "
+                    "the final film (parity build, 2026-12-07). "
+                    "An .m4a ships byte-identical; any other "
+                    "format is transcoded to AAC-LC M4A. Without "
+                    "it a full package is segments-only and "
+                    "cannot assemble a film.")
+    ap.add_argument("--stills-dir", help="directory holding "
+                    "the preflight record's determinism key "
+                    "stills (default: determinism_check's "
+                    "relocatable chain — the record's "
+                    "stills_dir, else a stills directory "
+                    "beside the record). The stills ship at "
+                    "gates/stills/ beside the packaged record "
+                    "so a governed join on Actions can run "
+                    "its spot-check (parity build, "
+                    "2026-12-07).")
     ap.add_argument("--preflight-record", help="still-preflight "
                     "record (tools/still_preflight.py); REQUIRED "
                     "when --shotlist is given — a full render may "
@@ -705,6 +912,45 @@ def main() -> int:
         print(f"INCOMPLETE: {exc}")
         return 3
 
+    # Audio master (parity build, 2026-12-07): prepared before
+    # the zip opens — a transcode lands in a temp dir that must
+    # outlive the write. A full (preflight-record) package
+    # WITHOUT a master is the segments-only shape that let an
+    # Actions run pass its verdict step with no film at all;
+    # it stays legal (mechanics runs use it) but is announced
+    # loudly, never silently.
+    audio_tmp = None
+    audio_pkg = None
+    audio_src_sha = None
+    if args.audio_master:
+        audio_src = check_named_input(args.audio_master,
+                                      "audio master")
+        audio_src_sha = hashlib.sha256(
+            audio_src.read_bytes()).hexdigest()
+        audio_tmp = tempfile.TemporaryDirectory()
+        audio_pkg = prepare_audio_master(audio_src,
+                                         audio_tmp.name)
+    elif args.preflight_record:
+        print("WARNING: packaging a full render WITHOUT "
+              "--audio-master — this package is segments-only: "
+              "the Actions join will assemble no final film "
+              "from it (parity build, 2026-12-07)")
+
+    # Determinism key stills (parity build, 2026-12-07):
+    # a record that binds probes must ship its key stills
+    # beside the packaged record, or a governed join has
+    # nothing to spot-check against and BLOCKS.
+    det_stills = []
+    if args.preflight_record:
+        rec_path = Path(args.preflight_record).expanduser()
+        try:
+            rec_doc = json.loads(rec_path.read_text())
+        except (OSError, ValueError) as exc:
+            raise SystemExit(
+                f"preflight record unreadable: {exc}")
+        det_stills = resolve_det_stills(rec_doc, rec_path,
+                                        args.stills_dir)
+
     out = Path(args.out).expanduser().resolve()
     written = []
     n_files = 0
@@ -758,6 +1004,12 @@ def main() -> int:
                                       "preflight record"),
                     "gates/preflight-record.json")
             written.append("gates/preflight-record.json")
+        if audio_pkg is not None:
+            z.write(audio_pkg, "gates/audio-master.m4a")
+            written.append("gates/audio-master.m4a")
+        for still_src, still_arc in det_stills:
+            z.write(still_src, still_arc)
+            written.append(still_arc)
         if args.samples:
             def _sha(p):
                 return (hashlib.sha256(Path(p).read_bytes())
@@ -800,6 +1052,18 @@ def main() -> int:
             "packaged zip holds entries outside the intended allowlist "
             f"(extra: {sorted(set(actual) - set(written))}, missing: "
             f"{sorted(set(written) - set(actual))}) — zip removed")
+    if audio_tmp is not None:
+        audio_pkg_sha = hashlib.sha256(
+            audio_pkg.read_bytes()).hexdigest()
+        audio_tmp.cleanup()
+        print(f"audio master packaged at gates/audio-master.m4a "
+              f"(source sha256 {audio_src_sha}, packaged sha256 "
+              f"{audio_pkg_sha})")
+    if det_stills:
+        print(f"determinism key stills packaged: "
+              f"{len(det_stills)} -> gates/stills/ (beside "
+              "the preflight record, where determinism_check "
+              "resolves them)")
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     print(f"packaged {n_files} project files + plan.json "
           f"({', '.join(s['id'] for s in plan['segments'])}) -> {out} "

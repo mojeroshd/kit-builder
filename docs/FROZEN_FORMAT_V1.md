@@ -1507,8 +1507,12 @@ which Remotion 4.0.534's render CLI silently ignores — the flag
 is `--frames` — and every "chunk" came back as a full segment;
 identical chunk file sizes exposed it, the join count would
 have caught it, and now the chunk check catches it at the
-source.) Modes `--plan` / `--chunk SEG:A-B` / `--join-only`
-are the Actions job shapes below. Every run writes its phase
+source.) Modes `--plan` / `--chunk SEG:A-B` / `--carry-only`
+are the Actions job shapes below. (Corrected 2026-12-07:
+this passage still named `--join-only`, the mode deleted
+in B17-7a and replaced by `--carry-only` in the v2.12
+item-3 phase-1 fix; the dated live-proof narrative further
+below keeps its original wording as history.) Every run writes its phase
 timings into the run record (`--record`, the same `phases`
 shape bake_grade writes): bake, bundle, render per chunk,
 render-wall, join per segment, gates per gate — the render
@@ -1577,7 +1581,7 @@ the package's data.json → one matrix job per chunk renders via
 the driver's `--chunk` mode on its own runner (concurrency
 from the runner's cores; chunk size defaults to 900 frames,
 bounding each job far under the 6-hour cap) → a join job joins
-with `--join-only`, verifies frame counts, runs check_render /
+with `--carry-only`, verifies frame counts, runs check_render /
 final_gates when the package declares them, uploads the
 finished segments + merged run record as artifacts, and puts
 the per-phase timings table in the run summary. Inputs ride a

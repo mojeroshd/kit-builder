@@ -19,7 +19,14 @@ What this driver does instead:
     ~= visible cores, split as JOBS processes x CONCURRENCY tabs
     (defaults: jobs = max(1, cores//2), concurrency = the rest of
     the budget; both overridable — the E6-proven setting on a
-    4-core box, 2x2, is exactly what the defaults produce);
+    4-core box, 2x2, is exactly what the defaults produce).
+    Since the 2026-12-07 parity round the encode determinism
+    pin (ENCODE_DETERMINISM at the pinned encode below) sits
+    on top of this: every render worker pins itself to one
+    CPU and renders run --concurrency=1, because the pinned
+    VBV encode is bit-repeatable only at one encoder thread
+    and Remotion offers no encoder-thread option — the
+    affinity mask is the lever, proven end-to-end;
   * joins each segment's chunks by ffmpeg stream-copy and proves
     the copy (v2.11, W1 — Batch 11): every chunk job verifies
     ITSELF (freshness, decoded frame count, dimensions, media
@@ -257,6 +264,10 @@ def run_render(cmd, dest, cwd=None, env=None):
     TAL_RENDER_HANG_SECONDS <= 0 disables the watchdog
     (plain run()); TAL_RENDER_WATCHDOG_POLL_SECONDS sets the
     poll interval (default 5)."""
+    # Encode determinism (2026-12-07): the render this
+    # spawns must inherit a one-CPU mask — see
+    # ENCODE_DETERMINISM at the pinned encode.
+    pin_render_thread()
     try:
         hang_s = float(os.environ.get(
             "TAL_RENDER_HANG_SECONDS", "600"))
@@ -1194,6 +1205,7 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         if all(a >= floor_kbps for a in measured.values()):
             continue
         before_min = min(measured.values())
+        _floor_t0 = time.perf_counter()
         # The buffer is sized from the shortest sub-floor
         # chunk (the chunk with the least time to catch up
         # is the binding one), clamped to [2 frames, 2 s]
@@ -1262,6 +1274,13 @@ def enforce_encode_floor(plan, dest_for, *, floor_kbps, fps,
         phases.append({
             "name": f"encode-floor:{seg_id}",
             "segment": seg_id,
+            # Parity round (2026-12-07): the phase now
+            # carries its seconds — these re-encodes are
+            # real join-side work and the record should
+            # show what they cost, not hide them inside
+            # the join's wall time.
+            "seconds": round(time.perf_counter()
+                             - _floor_t0, 3),
             "floor_kbps": floor_kbps,
             "min_before_kbps": round(before_min, 1),
             "target_kbps": landed[0],
@@ -1332,6 +1351,71 @@ ENCODE_BUFFER_SIZE = "31250k"
 ENCODE_PIXEL_FORMAT = "yuv420p"
 ENCODE_COLOR_SPACE = "bt709"
 ENCODE_X264_PRESET = "medium"
+
+# Encode determinism (parity round, 2026-12-07; external
+# audit 3, executed): the pinned encode above is NOT
+# repeatable under a multithreaded x264 — VBR + VBV
+# through the threaded lookahead races, so two encodes of
+# the same pixels on the same machine differ (measured on
+# real E12 SegA chunk frames, on BOTH the system ffmpeg
+# and Remotion's bundled FFmpeg n7.1: the threads-3 pair
+# hashes differ; audit 3 reproduced the Dec smoke's
+# 33.46 dB divergence by changing only the thread count).
+# At ONE encoder thread the same encodes are BIT-IDENTICAL
+# on both builds, with the bitrate envelope unchanged
+# (threads-1 output sat between the two threads-3 outputs;
+# PSNR against them 48.1 dB). Remotion 4.0.534 exposes NO
+# encoder-thread option (its only threads flag governs
+# OffthreadVideo decoding — verified in the installed
+# renderer), but the compositor's threading follows the
+# process's CPU affinity, and Remotion's own concurrency
+# validation counts affinity CPUs (both proven end-to-end
+# on the real CLI: taskset -c 0 + --concurrency=1 renders
+# are bit-identical across runs). So the pin is enforced
+# by construction: every render thread pins itself to ONE
+# assigned CPU before spawning (pin_render_thread, called
+# from run_render and the band-off wrapper), and the
+# driver forces --concurrency=1 for renders. Dropping the
+# VBV pair instead was measured equally deterministic but
+# rejected: it would break the spec/producer agreement
+# the Batch 16 Q6 test binds (maxrate 25000 / bufsize
+# 31250) to fix a threading problem by amputation.
+ENCODE_DETERMINISM = "threads-1"
+
+# The CPUs renders may pin to, captured before any
+# pinning (the process's own affinity mask at import).
+_RENDER_CPUS = sorted(os.sched_getaffinity(0)) \
+    if hasattr(os, "sched_getaffinity") else []
+_RENDER_CPU_LOCK = threading.Lock()
+_RENDER_CPU_SLOTS = {}
+_RENDER_CPU_NEXT = [0]
+
+
+def pin_render_thread():
+    """Pin the calling thread to its assigned single
+    render CPU (the ENCODE_DETERMINISM pin above): each
+    render thread takes the next CPU from the driver's
+    original mask, so parallel workers pin to DIFFERENT
+    single CPUs and every render subprocess inherits a
+    one-CPU mask. Returns the CPU, or None where affinity
+    is unavailable (the encode then follows the host's
+    default threading — the pre-pin behaviour, and the
+    reason this pin is Linux-only in practice)."""
+    if not _RENDER_CPUS:
+        return None
+    ident = threading.get_ident()
+    with _RENDER_CPU_LOCK:
+        cpu = _RENDER_CPU_SLOTS.get(ident)
+        if cpu is None:
+            cpu = _RENDER_CPUS[
+                _RENDER_CPU_NEXT[0] % len(_RENDER_CPUS)]
+            _RENDER_CPU_SLOTS[ident] = cpu
+            _RENDER_CPU_NEXT[0] += 1
+    try:
+        os.sched_setaffinity(0, {cpu})
+    except OSError:
+        return None
+    return cpu
 
 
 def render_command(remotion, serve_url, item, dest,
@@ -3487,6 +3571,34 @@ def band_off_plan(manifest, data):
 
 def produce_band_off_references(project, out, manifest_path,
                                 data, remotion):
+    """The band-off production under the encode
+    determinism pin (2026-12-07): the reference renders
+    below are real encodes, so they run under a one-CPU
+    mask like every chunk render (the calling thread's
+    mask is pinned for the call and restored after —
+    this runs on the join's main thread, whose other
+    work keeps its original mask)."""
+    saved = None
+    if _RENDER_CPUS:
+        try:
+            saved = os.sched_getaffinity(0)
+            os.sched_setaffinity(0, {_RENDER_CPUS[0]})
+        except OSError:
+            saved = None
+    try:
+        return _produce_band_off_references_inner(
+            project, out, manifest_path, data, remotion)
+    finally:
+        if saved is not None:
+            try:
+                os.sched_setaffinity(0, saved)
+            except OSError:
+                pass
+
+
+def _produce_band_off_references_inner(project, out,
+                                       manifest_path, data,
+                                       remotion):
     """Build the band-off variant of `project`, render
     the planned reference frames, and write
     out/band-off-segments.json (the file check_render
@@ -3965,6 +4077,25 @@ def main() -> int:
     cores = os.cpu_count() or 2
     jobs = args.jobs or max(1, cores // 2)
     concurrency = args.concurrency or max(1, cores // jobs)
+    if _RENDER_CPUS:
+        # Encode determinism (2026-12-07): renders run
+        # under a one-CPU mask per worker (pin_render_
+        # thread), and Remotion's concurrency validation
+        # counts affinity CPUs — a render under the mask
+        # must run --concurrency=1 or it refuses. The pin
+        # therefore forces concurrency 1 (an explicit
+        # --concurrency above 1 is overridden, loudly).
+        # The jobs default is unchanged (the proven
+        # worker count); each worker pins to its own CPU,
+        # and --jobs remains the operator's lever to trade
+        # memory for more parallel single-tab workers.
+        if args.concurrency and args.concurrency != 1:
+            print(f"encode determinism pin "
+                  f"({ENCODE_DETERMINISM}): --concurrency="
+                  f"{args.concurrency} is overridden to 1 — "
+                  "a render under a one-CPU mask validates "
+                  "against one CPU")
+        concurrency = 1
     remotion = project / "node_modules" / ".bin" / "remotion"
     if not remotion.exists():
         raise SystemExit(f"remotion CLI not found at {remotion} "
@@ -4685,14 +4816,38 @@ def main() -> int:
         # every banded shot escalates as UNDETERMINED
         # (INCOMPLETE blocks the seal) — the failure can
         # never silently become a borrowed-frame verdict.
+        # Parity round (2026-12-07): the band-off
+        # production is timed and recorded as its own
+        # phase. These are real renders the join performs
+        # (a variant bundle + one reference render per
+        # banded shot); until now their cost hid inside
+        # the gates:check_render phase and the run record
+        # showed no trace of them.
+        _bo_t0 = time.perf_counter()
+        _bo_status = "NOT_APPLICABLE"
+        _bo_count = 0
         try:
             _bo = produce_band_off_references(
                 project, out, args.manifest, data, remotion)
+            if _bo is not None:
+                _bo_status = "PASS"
+                try:
+                    _bo_count = len(json.loads(
+                        Path(_bo).read_text())["segments"])
+                except (OSError, ValueError, KeyError):
+                    _bo_count = 0
         except SystemExit as exc:
             _bo = None
+            _bo_status = "FAILED"
             print(f"band-off references NOT produced ({exc}) "
                   f"— check_render runs without them; banded "
                   f"shots will report UNDETERMINED")
+        now_phase(record_path, {
+            "name": "gates:band-off-references",
+            "seconds": round(time.perf_counter() - _bo_t0, 3),
+            "exit": 0 if _bo_status != "FAILED" else 1,
+            "outer": True, "outcome": _bo_status,
+            "references": _bo_count})
         if _bo is not None:
             cr_cmd += ["--band-off-segments", str(_bo)]
         # Batch 16 (Class A, C2): --spec reaches the

@@ -36,7 +36,7 @@ is not current-source execution approval. Do not fill in another reviewer's verd
 
 ## Intent
 
-AI2 delivers `04_REMOTION_EPISODE/` — full episode motion-graphics source. Operator renders locally or uses the optional manual GitHub Actions workflow documented in `GITHUB_ACTIONS_PERSIAN.md`.
+AI2 delivers `04_REMOTION_EPISODE/` — full episode motion-graphics source. The render route is the GitHub Actions workflow documented in `GITHUB_ACTIONS_PERSIAN.md` (standing route rule, owner 2026-12-06: Actions is the route during the trial phase; local and box renders are the fallback until the workflow is routine). Corrected 2026-12-07 (parity round): this line previously called the Actions workflow "optional manual", which inverted the standing rule.
 Different episodes ⇒ different code. New channel hosts explicitly author `authored-explanatory-svg@1` (`PRODUCTION_PROFILES.md`); `EPISODE_SKELETON/` is retained for exact dependency pins and legacy compatibility, not as a default cinema host. Empty template-only delivery is blocking.
 
 ## Two handoff states (ONE definition everywhere)

@@ -16,8 +16,18 @@
 # ROUTE: the render inputs (tools/package_render_inputs.py output)
 # ride a prerelease of THIS repo, so every download below uses the
 # job's built-in GITHUB_TOKEN — no other credential exists in this
-# workflow. The render uses no API keys; QC stays a gate, upload
-# stays local.
+# workflow. The render uses no API keys; QC stays a gate.
+# Standing route rule (owner, 2026-12-06; parity round
+# 2026-12-07): during the trial phase THIS workflow is the
+# render route — the boxes return only once the workflow is
+# routine. The join's outputs (segments, band-off references,
+# check_render outcomes, the run record, and the film itself)
+# upload as artifacts even on a red run, because the local
+# verify-and-sign bridge is the hand-off gate: it consumes
+# the film + record and itself refuses a record whose final
+# gate failed (the Batch 15 artifact-withholding this
+# replaces only stranded the bridge — see the 2026-12-07
+# parity DECISIONS entry).
 #
 # INTEGRITY (audit round 2, item 10): the dispatcher passes the
 # inputs zip's SHA-256 as the inputs_sha256 input (the packager
@@ -105,9 +115,18 @@ jobs:
         with:
           node-version: "24.11.1"
       - name: Install ffmpeg
+        # Parity round (2026-12-07): the version is PINNED.
+        # The driver's input fingerprint binds the resolved
+        # ffmpeg -version, so an unpinned apt install let an
+        # archive update between jobs change the fingerprint
+        # and refuse every chunk at the join. The pin is the
+        # ubuntu-24.04 archive's ffmpeg 6.1.1 build — the
+        # version every measured run used. If the archive
+        # stops serving it, this step fails LOUDLY at setup
+        # in every job; there is deliberately no fallback.
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -207,9 +226,18 @@ jobs:
         with:
           python-version: "3.13.9"
       - name: Install ffmpeg
+        # Parity round (2026-12-07): the version is PINNED.
+        # The driver's input fingerprint binds the resolved
+        # ffmpeg -version, so an unpinned apt install let an
+        # archive update between jobs change the fingerprint
+        # and refuse every chunk at the join. The pin is the
+        # ubuntu-24.04 archive's ffmpeg 6.1.1 build — the
+        # version every measured run used. If the archive
+        # stops serving it, this step fails LOUDLY at setup
+        # in every job; there is deliberately no fallback.
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -319,15 +347,31 @@ jobs:
   join:
     needs: render
     runs-on: ubuntu-24.04
+    # Parity round (2026-12-07): an explicit timeout. The
+    # join had none, so a hung join died silently at the
+    # 6 h platform cap with no record; the Dec projection
+    # for a full-episode join is ~3.6 h, so 300 minutes
+    # fails loudly with headroom instead of vanishing at
+    # the cap.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13.9"
       - name: Install ffmpeg
+        # Parity round (2026-12-07): the version is PINNED.
+        # The driver's input fingerprint binds the resolved
+        # ffmpeg -version, so an unpinned apt install let an
+        # archive update between jobs change the fingerprint
+        # and refuse every chunk at the join. The pin is the
+        # ubuntu-24.04 archive's ffmpeg 6.1.1 build — the
+        # version every measured run used. If the archive
+        # stops serving it, this step fails LOUDLY at setup
+        # in every job; there is deliberately no fallback.
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq 'ffmpeg=7:6.1.1-3ubuntu5'
       - name: Download render inputs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -656,11 +700,30 @@ jobs:
         # carry a final_gates:final PASS bound to THAT
         # file's SHA-256 — a FAIL, or a missing verdict,
         # fails the job here, before any upload of the film.
+        # Parity build (2026-12-07): the no-film exit below
+        # is no longer vacuous. A package that carried an
+        # audio master was dispatched to assemble a film;
+        # if the master is in the extracted inputs but no
+        # film exists, the run FAILED to produce its
+        # deliverable and fails here. The exit-0 path
+        # remains only for a package with no master at
+        # all — a segments-only mechanics run, which by
+        # design assembles nothing. (This check lives
+        # only in this workflow step, in both render.yml
+        # copies; the parity DECISIONS entry records it.)
         run: |
           python3 - <<'EOF'
           import hashlib, json, os, sys
           film = "out/final.mp4"
           if not os.path.exists(film):
+              if os.path.exists(
+                      "inputs/gates/audio-master.m4a"):
+                  print("an audio master was packaged, so "
+                        "this run was dispatched to assemble "
+                        "a final film, but out/final.mp4 "
+                        "does not exist — the deliverable is "
+                        "missing; failing the verdict")
+                  sys.exit(1)
               print("no final.mp4 in this run — nothing to verdict")
               sys.exit(0)
           sha = hashlib.sha256(open(film, "rb").read()).hexdigest()
@@ -681,10 +744,13 @@ jobs:
         # decision 2): the segments were produced and are
         # preserved even when a gate line blocks the run — one
         # failed or adjudicated line never again withholds
-        # every segment (the E8 join failure mode). The
-        # assembled film is NOT part of this always() upload
-        # (v2.11 Batch 15): it uploads only through the
-        # verdict-gated step below.
+        # every segment (the E8 join failure mode).
+        # Parity round (2026-12-07): the upload now also
+        # carries the hand-off evidence the local
+        # verify-and-sign bridge consumes — the band-off
+        # reference segments + their map and check_render's
+        # outcomes file. Without them an Actions run's
+        # output could not be consumed locally at all.
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -692,18 +758,33 @@ jobs:
           path: |
             out/*.mp4
             !out/final.mp4
+            out/band-off/*.mp4
+            out/band-off-segments.json
+            out/check_render-outcomes.json
             out/segments.json
             out/run-record.json
             out/run-record.timings.json
             out/timings.md
           retention-days: 7
       - name: Upload final film
-        # No unconditional run — this step runs only when every
-        # prior step succeeded, including the verdict step
-        # above. A film whose gate verdict failed (or was
-        # never recorded) is never uploaded past the gate.
+        # Parity round (2026-12-07) — supersedes the Batch
+        # 15 withholding below it in history: the film now
+        # uploads on ANY outcome, because the hand-off gate
+        # is the local verify-and-sign bridge, which takes
+        # the film + the run record and itself REFUSES to
+        # sign a record whose final_gates verdict failed or
+        # is missing. Withholding the artifact never gated
+        # anything — it only stranded the bridge (no signable
+        # record could even be attempted from Actions
+        # output) and stranded the parity checker, which
+        # needs the film file wherever the run landed. The
+        # verdict step above still fails the RUN on a
+        # missing or non-PASS verdict; what changed is only
+        # that the evidence survives the failure.
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: final-film
           path: out/final.mp4
           retention-days: 7
+          if-no-files-found: ignore

@@ -102,6 +102,33 @@ def main() -> int:
                "--video-bitrate" in cmd
                and cmd[cmd.index("--video-bitrate") + 1] == "9M",
                " ".join(cmd))
+        # Encode determinism (parity round, 2026-12-07):
+        # the VBV pair stays pinned (the Batch 16 Q6
+        # agreement is untouched) and repeatability comes
+        # from the threads-1 pin, not from dropping VBV.
+        expect("render_command still carries the VBV pair "
+               "(determinism is not bought by dropping it)",
+               "--max-rate" in cmd
+               and cmd[cmd.index("--max-rate") + 1] == "25M"
+               and "--buffer-size" in cmd
+               and cmd[cmd.index("--buffer-size") + 1]
+               == "31250k",
+               " ".join(cmd))
+        expect("the determinism pin is threads-1",
+               rc.ENCODE_DETERMINISM == "threads-1",
+               rc.ENCODE_DETERMINISM)
+        if hasattr(rc.os, "sched_getaffinity"):
+            saved = rc.os.sched_getaffinity(0)
+            try:
+                cpu = rc.pin_render_thread()
+                now = rc.os.sched_getaffinity(0)
+                expect("pin_render_thread pins the calling "
+                       "thread to exactly one CPU",
+                       cpu is not None and len(now) == 1
+                       and cpu in now,
+                       f"cpu={cpu} mask={now}")
+            finally:
+                rc.os.sched_setaffinity(0, saved)
 
         # The lowest-complexity fixture: a segment of two
         # black chunks. The plain ABR encode measures in
