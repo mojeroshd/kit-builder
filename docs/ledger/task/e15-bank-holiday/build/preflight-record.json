@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-06T11:29:12.740869+00:00",
+ "created": "2026-12-07T04:01:31.187712+00:00",
  "episode": 15,
- "shotlist_sha256": "76cc65a7b7b8ee13660d552b108bae8439e1578524411ae12bcc3955a48c5594",
- "data_sha256": "0100ee5566313d17392fed76fffcccf72240e02b056ab6499ea19eee2758e197",
- "pool_sha256": "d67177c17937fe9208e5be8ab370fb43371a206d6b0e6485bb8dbb499109e815",
+ "shotlist_sha256": "aa1aad7be1f553d72fc5bd5b52019f87a2aad467ebd8d0223feba2fbf8be0313",
+ "data_sha256": "25c719e6d388d0b61050398e32a13c3360f029472df59020b3d891305b903980",
+ "pool_sha256": "7b552fd2b94aa34bd78bfc63fa7b7d42e703fe150bcd1617e8fdc61d2489962e",
  "cues_sha256": "214863c36b6f60410544d7c95e6b56bd285b2b4d0d900b11cdfebf9a9ef555bb",
- "manifest_sha256": "35c4db6fa5f279e53dc7116fc343d7467a4f83f69b696b37162100050b208e30",
- "manifest_540p_sha256": "12361deda6c10014c4eebce6756d17fc8e4ca81bd84079beefce1285034e02e9",
- "pack_sha256": "ca5ab9b13e7e9c2317c1e1a55b2c101f39a080b90565d461afd3494f0fcb7ac0",
+ "manifest_sha256": "205e9aea9ed32004df4316c56722de5e7a23e4d6c9242a8e7071c792dbc844d3",
+ "manifest_540p_sha256": "20a2e8d13ec229215dc72296badc68572ba20f5d7fb795a85db7e51ee6823339",
+ "pack_sha256": "39f806d9032686913dc875084efe856424d7ab83c289da9474ecaded527eb8ec",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e15/scenes/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e15/scenes/stills",
  "fps": 30,
@@ -971,332 +971,57 @@
    },
    {
     "shot_id": "E15_06",
-    "state": "OUT_OF_SCOPE",
-    "asset": "photo-bank-run.jpg",
+    "state": "FAIL",
+    "asset": "photo-fdr-first-chat.jpg",
     "faces": [
      {
       "box": [
-       928.63232421875,
-       599.9003295898438,
-       43.597442626953125,
-       51.97221374511719
+       578.2084350585938,
+       738.8626708984375,
+       164.20567321777344,
+       208.50025939941406
       ],
       "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.05774403278912466,
-      "start_h_frac": 0.05004731693974248,
-      "asset_share": 0.03310332085676254,
-      "start_shows": [],
+      "dy": 0.4145494165697654,
+      "end_h_frac": 0.3474831534311512,
+      "start_h_frac": 0.3011670413547092,
+      "asset_share": 0.12838685923609242,
+      "start_shows": [
+       "top",
+       "bottom"
+      ],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
+      "violations": [
+       "EYE_TARGET"
+      ],
+      "is_target": true,
       "recorded": true,
       "incidental_findings": []
      },
      {
       "box": [
-       870.7667846679688,
-       598.1261596679688,
-       36.65296936035156,
-       43.819732666015625
+       231.04224310980905,
+       240.8016289605035,
+       19.310614267985017,
+       24.731044769287138
       ],
       "source": "detector",
       "dy": null,
-      "end_h_frac": 0.04868617088905143,
-      "start_h_frac": 0.04219677960431135,
-      "asset_share": 0.02791065774905454,
+      "end_h_frac": 0.04121635842963859,
+      "start_h_frac": 0.035722620222303644,
+      "asset_share": 0.015228475843157105,
       "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       1616.00341796875,
-       900.9536743164062,
-       77.84236907958984,
-       111.08511352539062
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.1234217666626994,
-      "start_h_frac": 0.10697085006148727,
-      "asset_share": 0.0707548493792297,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       727.3880004882812,
-       821.2554041544597,
-       68.61153411865234,
-       82.15466054280591
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.09127841726020158,
-      "start_h_frac": 0.07911189533751681,
-      "asset_share": 0.052327809262933705,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       43.60896428426107,
-       502.66438802083337,
-       35.169738133748375,
-       40.94448407491052
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.04549160908462462,
-      "start_h_frac": 0.03942802170176568,
-      "asset_share": 0.026079289219688228,
-      "start_shows": [],
-      "overflow_start_px": 16.086677144368544,
+      "overflow_start_px": null,
       "overflow_end_px": null,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       1102.3907470703125,
-       657.9046630859375,
-       49.166748046875,
-       68.04166030883789
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.07559808560721831,
-      "start_h_frac": 0.06552159881591797,
-      "asset_share": 0.04333863713938719,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       549.8623046875,
-       508.63301595052087,
-       33.260236740112305,
-       35.215199788411496
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.039126054187919874,
-      "start_h_frac": 0.03391093312958145,
-      "asset_share": 0.022430063559497768,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 32.69190325774218,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       956.6715698242188,
-       667.8907470703125,
-       48.04975891113281,
-       66.89577865600586
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.0743249470786559,
-      "start_h_frac": 0.06441815722430194,
-      "asset_share": 0.04260877621401647,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       126.83491516113281,
-       862.8733825683594,
-       102.93303044637045,
-       116.87615966796875
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.1298559424317041,
-      "start_h_frac": 0.11254741301359954,
-      "asset_share": 0.07444341380125398,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 16.725572856117992,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       404.8546346028646,
-       506.378173828125,
-       24.231794993082644,
-       26.785882314046262
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.029760611587826332,
-      "start_h_frac": 0.025793812598711215,
-      "asset_share": 0.017061071537609083,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": null,
-      "violations": [],
-      "is_target": false,
-      "recorded": false,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       42.3634033203125,
-       622.8372802734375,
-       44.63131332397461,
-       57.734230041503906
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.06414595477731945,
-      "start_h_frac": 0.055595925225151915,
-      "asset_share": 0.03677339493089421,
-      "start_shows": [],
-      "overflow_start_px": 17.382060546875053,
-      "overflow_end_px": null,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       771.1891479492188,
-       678.4434204101562,
-       46.79961013793945,
-       55.78739929199219
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.061982917059010934,
-      "start_h_frac": 0.0537211993182147,
-      "asset_share": 0.03553337534521795,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": false,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       962.6105346679688,
-       765.5765991210938,
-       78.40787124633789,
-       87.30362701416016
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.09699920664604751,
-      "start_h_frac": 0.08407015934696904,
-      "asset_share": 0.05560740574150328,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       1485.90966796875,
-       1030.8360595703125,
-       83.5149917602539,
-       99.11649322509766
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.11012396090729935,
-      "start_h_frac": 0.09544551199453849,
-      "asset_share": 0.06313152434719596,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       1101.9517822265625,
-       580.33642578125,
-       40.78288650512695,
-       51.01997756958008
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.05668604520343381,
-      "start_h_frac": 0.049130348770706746,
-      "asset_share": 0.03249680099973253,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 0.0,
-      "violations": [],
-      "is_target": false,
-      "recorded": true,
-      "incidental_findings": []
-     },
-     {
-      "box": [
-       648.4365336100261,
-       525.4894409179688,
-       42.057980855305914,
-       51.50844637552893
-      ],
-      "source": "detector",
-      "dy": null,
-      "end_h_frac": 0.05722876133412442,
-      "start_h_frac": 0.049600726139398234,
-      "asset_share": 0.032807927627725435,
-      "start_shows": [],
-      "overflow_start_px": 0.0,
-      "overflow_end_px": 12.465199087213932,
       "violations": [],
       "is_target": false,
       "recorded": false,
       "incidental_findings": []
      }
     ],
-    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.130 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
-    "scope_proven": true
+    "scope_reason": null,
+    "scope_proven": false
    },
    {
     "shot_id": "E15_07",
@@ -13785,7 +13510,7 @@
     "scope_proven": false
    }
   ],
-  "shots_engaged": 10,
+  "shots_engaged": 11,
   "violations": [
    {
     "shot_id": "E15_04",
@@ -13821,6 +13546,15 @@
     "end_h_frac": 0.24725642385044402,
     "asset_share": 0.1665895930751977,
     "overflow_start_px": 56.972303173828095,
+    "overflow_end_px": 0.0
+   },
+   {
+    "shot_id": "E15_06",
+    "rule": "EYE_TARGET",
+    "dy": 0.4145494165697654,
+    "end_h_frac": 0.3474831534311512,
+    "asset_share": 0.12838685923609242,
+    "overflow_start_px": 0.0,
     "overflow_end_px": 0.0
    },
    {
@@ -13967,7 +13701,7 @@
    }
   ],
   "untitled_endcards": 0,
-  "catalogue": "/home/hatch/workspace/studio-work/kit-wt-lean-e15/docs/series-catalogue.json",
+  "catalogue": "/home/hatch/workspace/studio-work/kit-wt-e15/docs/series-catalogue.json",
   "catalogue_sha256": "2bda9a779bb91d148f841d2ac0c66cb4644b265beb3bf76d301a643a407608cf"
  },
  "chart_plate_margin": {
@@ -13992,7 +13726,7 @@
   "state": "PASS",
   "scanned": [
    {
-    "file": "/home/hatch/workspace/studio-work/kit-wt-lean-e15/docs/ledger/task/e15-bank-holiday/build/samples.mp4",
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e15/docs/ledger/task/e15-bank-holiday/build/samples.mp4",
     "sha256": "c31a8838bf1f3d9370405fb8e5d1a997a67bb67600007ad2f337bfe50ffda804"
    },
    {
@@ -14009,7 +13743,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "98086f8b83c6b4235873695198fca3fcb6366fa2ab134dd8e6362baf5f2aef8c",
+  "records_sha256": "ffb8f67524f1eb28fd05e1d47d3434ff76af71c8c65f4552d677ee502009f054",
   "assets": [
    "doc-congressional-record.jpg",
    "doc-eo-6073.jpg",
@@ -14050,7 +13784,6 @@
    "photo-bank-exterior.jpg",
    "photo-bank-interior.jpg",
    "photo-bank-run-2.jpg",
-   "photo-bank-run.jpg",
    "photo-bank-vault.jpg",
    "photo-banks-street.jpg",
    "photo-capitol-dawn.jpg",
@@ -14065,6 +13798,7 @@
    "photo-examiner.jpg",
    "photo-failed-bank.jpg",
    "photo-fdr-desk.jpg",
+   "photo-fdr-first-chat.jpg",
    "photo-fdr-profile.jpg",
    "photo-fdr-radio.jpg",
    "photo-frbny.jpg",
@@ -14106,7 +13840,7 @@
    "photo-liberty-parade.jpg": 10,
    "photo-fdr-profile.jpg": 1,
    "photo-examiner.jpg": 3,
-   "photo-bank-run.jpg": 13,
+   "photo-fdr-first-chat.jpg": 1,
    "map-usa-1933.jpg": 1,
    "doc-newspaper-mar4.jpg": 2,
    "photo-capitol.jpg": 0,
@@ -14231,7 +13965,7 @@
   {
    "shot_id": "E15_06",
    "key_still": "E15_06__final.png",
-   "key_still_sha256": "ea6326aae32c081a181b029c987b5678210d768384130aa3bd39d6d636fda257",
+   "key_still_sha256": "94763bc70dfbaa7afcd35fe063187e2f3b0ca9b180a5c2df7b0a61274c44367f",
    "frame_in_shot": 147,
    "fps": 30
   },
@@ -18142,70 +17876,70 @@
    },
    {
     "shot_id": "E15_06",
-    "state": "FAIL",
+    "state": "PASS",
     "faces": [
      {
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 928.63,
-       "y": 599.9,
-       "w": 43.6,
-       "h": 51.97,
-       "score": 0.8844
+       "x": 578.21,
+       "y": 738.86,
+       "w": 164.21,
+       "h": 208.5,
+       "score": 0.9098
       },
       "review": false,
       "eye_path": "landmarks",
       "derivation": {
        "chain": "photo",
-       "cover_scale": 1.0,
+       "cover_scale": 1.5,
        "focal": [
-        0.093,
-        0.91
+        0.5159,
+        0.6
        ]
       },
       "protected": true,
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 904.34,
-        "y": 138.56,
-        "w": 45.34,
-        "h": 54.05
+        "x": 840.57,
+        "y": 284.88,
+        "w": 256.16,
+        "h": 325.26
        },
        "30": {
-        "x": 918.73,
-        "y": 116.91,
-        "w": 47.79,
-        "h": 56.97
+        "x": 851.52,
+        "y": 271.13,
+        "w": 269.97,
+        "h": 342.8
        },
        "60": {
-        "x": 933.59,
-        "y": 94.57,
-        "w": 50.31,
-        "h": 59.97
+        "x": 862.83,
+        "y": 256.92,
+        "w": 284.23,
+        "h": 360.9
        },
        "90": {
-        "x": 941.11,
-        "y": 83.26,
-        "w": 51.59,
-        "h": 61.5
+        "x": 868.55,
+        "y": 249.73,
+        "w": 291.45,
+        "h": 370.07
        },
        "120": {
-        "x": 944.25,
-        "y": 78.52,
-        "w": 52.12,
-        "h": 62.13
+        "x": 870.94,
+        "y": 246.73,
+        "w": 294.47,
+        "h": 373.91
        },
        "148": {
-        "x": 945.4,
-        "y": 76.8,
-        "w": 52.32,
-        "h": 62.37
+        "x": 871.82,
+        "y": 245.63,
+        "w": 295.57,
+        "h": 375.3
        }
       },
-      "max_width_px": 52.32,
-      "max_width_frac": 0.02725,
+      "max_width_px": 295.57,
+      "max_width_frac": 0.15394,
       "max_width_frame": 148,
       "max_coverage": 0.0
      },
@@ -18213,1263 +17947,53 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 870.77,
-       "y": 598.13,
-       "w": 36.65,
-       "h": 43.82,
-       "score": 0.8825
+       "x": 231.04,
+       "y": 240.8,
+       "w": 19.31,
+       "h": 24.73,
+       "score": 0.725
       },
       "review": false,
       "eye_path": "landmarks",
       "derivation": {
        "chain": "photo",
-       "cover_scale": 1.0,
+       "cover_scale": 1.5,
        "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 844.16,
-        "y": 136.72,
-        "w": 38.12,
-        "h": 45.57
-       },
-       "30": {
-        "x": 855.3,
-        "y": 114.97,
-        "w": 40.17,
-        "h": 48.03
-       },
-       "60": {
-        "x": 866.81,
-        "y": 92.52,
-        "w": 42.3,
-        "h": 50.57
-       },
-       "90": {
-        "x": 872.64,
-        "y": 81.16,
-        "w": 43.37,
-        "h": 51.85
-       },
-       "120": {
-        "x": 875.07,
-        "y": 76.4,
-        "w": 43.82,
-        "h": 52.39
-       },
-       "148": {
-        "x": 875.96,
-        "y": 74.67,
-        "w": 43.98,
-        "h": 52.58
-       }
-      },
-      "max_width_px": 43.98,
-      "max_width_frac": 0.02291,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 1616.0,
-       "y": 900.95,
-       "w": 77.84,
-       "h": 111.09,
-       "score": 0.882
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 1619.2,
-        "y": 451.66,
-        "w": 80.96,
-        "h": 115.53
-       },
-       "30": {
-        "x": 1672.14,
-        "y": 446.89,
-        "w": 85.32,
-        "h": 121.76
-       },
-       "60": {
-        "x": 1726.79,
-        "y": 441.97,
-        "w": 89.83,
-        "h": 128.19
-       },
-       "90": {
-        "x": 1754.46,
-        "y": 439.48,
-        "w": 92.11,
-        "h": 131.44
-       },
-       "120": {
-        "x": 1766.03,
-        "y": 438.44,
-        "w": 93.06,
-        "h": 132.81
-       },
-       "148": {
-        "x": 1770.24,
-        "y": 438.06,
-        "w": 93.41,
-        "h": 133.3
-       }
-      },
-      "max_width_px": 93.41,
-      "max_width_frac": 0.04865,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 727.39,
-       "y": 821.26,
-       "w": 68.61,
-       "h": 82.15,
-       "score": 0.8483
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 695.04,
-        "y": 368.77,
-        "w": 71.36,
-        "h": 85.44
-       },
-       "30": {
-        "x": 698.15,
-        "y": 359.54,
-        "w": 75.2,
-        "h": 90.05
-       },
-       "60": {
-        "x": 701.36,
-        "y": 350.0,
-        "w": 79.18,
-        "h": 94.8
-       },
-       "90": {
-        "x": 702.98,
-        "y": 345.18,
-        "w": 81.19,
-        "h": 97.21
-       },
-       "120": {
-        "x": 703.66,
-        "y": 343.16,
-        "w": 82.03,
-        "h": 98.22
-       },
-       "148": {
-        "x": 703.91,
-        "y": 342.43,
-        "w": 82.33,
-        "h": 98.59
-       }
-      },
-      "max_width_px": 82.33,
-      "max_width_frac": 0.04288,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 43.61,
-       "y": 502.66,
-       "w": 35.17,
-       "h": 40.94,
-       "score": 0.8293
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": -16.09,
-        "y": 37.43,
-        "w": 36.58,
-        "h": 42.58
-       },
-       "30": {
-        "x": -51.33,
-        "y": 10.34,
-        "w": 38.55,
-        "h": 44.88
-       },
-       "60": {
-        "x": -87.71,
-        "y": -17.64,
-        "w": 40.58,
-        "h": 47.25
-       },
-       "90": {
-        "x": -106.12,
-        "y": -31.8,
-        "w": 41.62,
-        "h": 48.45
-       },
-       "120": {
-        "x": -113.83,
-        "y": -37.73,
-        "w": 42.05,
-        "h": 48.95
-       },
-       "148": {
-        "x": -116.63,
-        "y": -39.88,
-        "w": 42.2,
-        "h": 49.13
-       }
-      },
-      "max_width_px": 42.2,
-      "max_width_frac": 0.02198,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 1102.39,
-       "y": 657.9,
-       "w": 49.17,
-       "h": 68.04,
-       "score": 0.8003
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 1085.05,
-        "y": 198.88,
-        "w": 51.13,
-        "h": 70.76
-       },
-       "30": {
-        "x": 1109.18,
-        "y": 180.49,
-        "w": 53.89,
-        "h": 74.58
-       },
-       "60": {
-        "x": 1134.1,
-        "y": 161.5,
-        "w": 56.74,
-        "h": 78.52
-       },
-       "90": {
-        "x": 1146.71,
-        "y": 151.89,
-        "w": 58.18,
-        "h": 80.51
-       },
-       "120": {
-        "x": 1151.99,
-        "y": 147.87,
-        "w": 58.78,
-        "h": 81.35
-       },
-       "148": {
-        "x": 1153.91,
-        "y": 146.41,
-        "w": 59.0,
-        "h": 81.65
-       }
-      },
-      "max_width_px": 59.0,
-      "max_width_frac": 0.03073,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 549.86,
-       "y": 508.63,
-       "w": 33.26,
-       "h": 35.22,
-       "score": 0.7529
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 510.42,
-        "y": 43.64,
-        "w": 34.59,
-        "h": 36.62
-       },
-       "30": {
-        "x": 503.57,
-        "y": 16.88,
-        "w": 36.46,
-        "h": 38.6
-       },
-       "60": {
-        "x": 496.5,
-        "y": -10.75,
-        "w": 38.38,
-        "h": 40.64
-       },
-       "90": {
-        "x": 492.92,
-        "y": -24.74,
-        "w": 39.36,
-        "h": 41.67
-       },
-       "120": {
-        "x": 491.42,
-        "y": -30.59,
-        "w": 39.76,
-        "h": 42.1
-       },
-       "148": {
-        "x": 490.87,
-        "y": -32.72,
-        "w": 39.91,
-        "h": 42.26
-       }
-      },
-      "max_width_px": 39.91,
-      "max_width_frac": 0.02079,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 956.67,
-       "y": 667.89,
-       "w": 48.05,
-       "h": 66.9,
-       "score": 0.7341
-      },
-      "review": false,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 933.5,
-        "y": 209.27,
-        "w": 49.97,
-        "h": 69.57
-       },
-       "30": {
-        "x": 949.46,
-        "y": 191.44,
-        "w": 52.67,
-        "h": 73.32
-       },
-       "60": {
-        "x": 965.94,
-        "y": 173.03,
-        "w": 55.45,
-        "h": 77.2
-       },
-       "90": {
-        "x": 974.29,
-        "y": 163.71,
-        "w": 56.86,
-        "h": 79.16
-       },
-       "120": {
-        "x": 977.78,
-        "y": 159.81,
-        "w": 57.45,
-        "h": 79.98
-       },
-       "148": {
-        "x": 979.05,
-        "y": 158.39,
-        "w": 57.66,
-        "h": 80.27
-       }
-      },
-      "max_width_px": 57.66,
-      "max_width_frac": 0.03003,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 126.83,
-       "y": 862.87,
-       "w": 102.93,
-       "h": 116.88,
-       "score": 0.7326
-      },
-      "review": false,
-      "eye_path": "band",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 70.47,
-        "y": 412.05,
-        "w": 107.05,
-        "h": 121.55
-       },
-       "30": {
-        "x": 39.9,
-        "y": 405.15,
-        "w": 112.82,
-        "h": 128.11
-       },
-       "60": {
-        "x": 8.34,
-        "y": 398.03,
-        "w": 118.78,
-        "h": 134.87
-       },
-       "90": {
-        "x": -7.64,
-        "y": 394.43,
-        "w": 121.8,
-        "h": 138.3
-       },
-       "120": {
-        "x": -14.33,
-        "y": 392.92,
-        "w": 123.06,
-        "h": 139.73
-       },
-       "148": {
-        "x": -16.76,
-        "y": 392.37,
-        "w": 123.52,
-        "h": 140.25
-       }
-      },
-      "max_width_px": 123.52,
-      "max_width_frac": 0.06433,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 404.85,
-       "y": 506.38,
-       "w": 24.23,
-       "h": 26.79,
-       "score": 0.6481
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
+        0.5159,
+        0.6
        ]
       },
       "protected": false,
       "violations": [],
       "derived_at": {},
-      "max_width_px": 29.08,
-      "max_width_frac": 0.01514,
+      "max_width_px": 34.76,
+      "max_width_frac": 0.0181,
       "max_width_frame": 148,
       "glance": {
-       "max_width_px": 29.08,
-       "max_width_frac": 0.01514
+       "max_width_px": 34.76,
+       "max_width_frac": 0.0181
       }
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 42.36,
-       "y": 622.84,
-       "w": 44.63,
-       "h": 57.73,
-       "score": 0.6165
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": -17.38,
-        "y": 162.41,
-        "w": 46.42,
-        "h": 60.04
-       },
-       "30": {
-        "x": -52.69,
-        "y": 142.05,
-        "w": 48.92,
-        "h": 63.28
-       },
-       "60": {
-        "x": -89.14,
-        "y": 121.04,
-        "w": 51.5,
-        "h": 66.62
-       },
-       "90": {
-        "x": -107.6,
-        "y": 110.4,
-        "w": 52.81,
-        "h": 68.32
-       },
-       "120": {
-        "x": -115.32,
-        "y": 105.94,
-        "w": 53.36,
-        "h": 69.02
-       },
-       "148": {
-        "x": -118.12,
-        "y": 104.32,
-        "w": 53.56,
-        "h": 69.28
-       }
-      },
-      "max_width_px": 53.56,
-      "max_width_frac": 0.02789,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 771.19,
-       "y": 678.44,
-       "w": 46.8,
-       "h": 55.79,
-       "score": 0.607
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 740.6,
-        "y": 220.25,
-        "w": 48.67,
-        "h": 58.02
-       },
-       "30": {
-        "x": 746.16,
-        "y": 203.0,
-        "w": 51.3,
-        "h": 61.15
-       },
-       "60": {
-        "x": 751.9,
-        "y": 185.2,
-        "w": 54.01,
-        "h": 64.38
-       },
-       "90": {
-        "x": 754.81,
-        "y": 176.19,
-        "w": 55.38,
-        "h": 66.01
-       },
-       "120": {
-        "x": 756.02,
-        "y": 172.42,
-        "w": 55.95,
-        "h": 66.7
-       },
-       "148": {
-        "x": 756.47,
-        "y": 171.05,
-        "w": 56.16,
-        "h": 66.94
-       }
-      },
-      "max_width_px": 56.16,
-      "max_width_frac": 0.02925,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 962.61,
-       "y": 765.58,
-       "w": 78.41,
-       "h": 87.3,
-       "score": 0.5765
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 939.67,
-        "y": 310.86,
-        "w": 81.54,
-        "h": 90.8
-       },
-       "30": {
-        "x": 955.97,
-        "y": 298.51,
-        "w": 85.94,
-        "h": 95.69
-       },
-       "60": {
-        "x": 972.8,
-        "y": 285.75,
-        "w": 90.48,
-        "h": 100.75
-       },
-       "90": {
-        "x": 981.31,
-        "y": 279.3,
-        "w": 92.78,
-        "h": 103.3
-       },
-       "120": {
-        "x": 984.88,
-        "y": 276.59,
-        "w": 93.74,
-        "h": 104.37
-       },
-       "148": {
-        "x": 986.17,
-        "y": 275.61,
-        "w": 94.09,
-        "h": 104.76
-       }
-      },
-      "max_width_px": 94.09,
-      "max_width_frac": 0.049,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 1485.91,
-       "y": 1030.84,
-       "w": 83.51,
-       "h": 99.12,
-       "score": 0.5526
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [
-       {
-        "rule": "landmark-eye",
-        "frame": 0,
-        "eye": 0,
-        "face": {
-         "x": 1485.91,
-         "y": 1030.84,
-         "w": 83.51,
-         "h": 99.12,
-         "score": 0.5526
-        },
-        "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
-        "member": {
-         "x": 1485.91,
-         "y": 1030.84,
-         "w": 83.51,
-         "h": 99.12,
-         "score": 0.5526
-        }
-       },
-       {
-        "rule": "area",
-        "frame": 148,
-        "coverage": 0.4891,
-        "face": {
-         "x": 1485.91,
-         "y": 1030.84,
-         "w": 83.51,
-         "h": 99.12,
-         "score": 0.5526
-        },
-        "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
-       }
-      ],
-      "derived_at": {
-       "0": {
-        "x": 1483.91,
-        "y": 586.73,
-        "w": 86.86,
-        "h": 103.08
-       },
-       "30": {
-        "x": 1529.55,
-        "y": 589.25,
-        "w": 91.54,
-        "h": 108.64
-       },
-       "60": {
-        "x": 1576.67,
-        "y": 591.85,
-        "w": 96.37,
-        "h": 114.38
-       },
-       "90": {
-        "x": 1600.52,
-        "y": 593.17,
-        "w": 98.82,
-        "h": 117.28
-       },
-       "120": {
-        "x": 1610.5,
-        "y": 593.72,
-        "w": 99.85,
-        "h": 118.5
-       },
-       "148": {
-        "x": 1614.13,
-        "y": 593.92,
-        "w": 100.22,
-        "h": 118.94
-       }
-      },
-      "max_width_px": 100.22,
-      "max_width_frac": 0.0522,
-      "max_width_frame": 148,
-      "max_coverage": 0.4891
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 1101.95,
-       "y": 580.34,
-       "w": 40.78,
-       "h": 51.02,
-       "score": 0.5472
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 1084.59,
-        "y": 118.21,
-        "w": 42.41,
-        "h": 53.06
-       },
-       "30": {
-        "x": 1108.7,
-        "y": 95.47,
-        "w": 44.7,
-        "h": 55.92
-       },
-       "60": {
-        "x": 1133.59,
-        "y": 71.99,
-        "w": 47.06,
-        "h": 58.88
-       },
-       "90": {
-        "x": 1146.19,
-        "y": 60.11,
-        "w": 48.26,
-        "h": 60.37
-       },
-       "120": {
-        "x": 1151.46,
-        "y": 55.13,
-        "w": 48.76,
-        "h": 61.0
-       },
-       "148": {
-        "x": 1153.38,
-        "y": 53.32,
-        "w": 48.94,
-        "h": 61.22
-       }
-      },
-      "max_width_px": 48.94,
-      "max_width_frac": 0.02549,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
-     },
-     {
-      "carrier": 0,
-      "source": "detector",
-      "raw": {
-       "x": 648.44,
-       "y": 525.49,
-       "w": 42.06,
-       "h": 51.51,
-       "score": 0.5382
-      },
-      "review": true,
-      "eye_path": "landmarks",
-      "derivation": {
-       "chain": "photo",
-       "cover_scale": 1.0,
-       "focal": [
-        0.093,
-        0.91
-       ]
-      },
-      "protected": true,
-      "violations": [],
-      "derived_at": {
-       "0": {
-        "x": 612.93,
-        "y": 61.17,
-        "w": 43.74,
-        "h": 53.57
-       },
-       "30": {
-        "x": 611.61,
-        "y": 35.35,
-        "w": 46.1,
-        "h": 56.46
-       },
-       "60": {
-        "x": 610.25,
-        "y": 8.7,
-        "w": 48.53,
-        "h": 59.44
-       },
-       "90": {
-        "x": 609.56,
-        "y": -4.79,
-        "w": 49.77,
-        "h": 60.95
-       },
-       "120": {
-        "x": 609.27,
-        "y": -10.44,
-        "w": 50.28,
-        "h": 61.58
-       },
-       "148": {
-        "x": 609.16,
-        "y": -12.49,
-        "w": 50.47,
-        "h": 61.81
-       }
-      },
-      "max_width_px": 50.47,
-      "max_width_frac": 0.02629,
-      "max_width_frame": 148,
-      "max_coverage": 0.0
      }
     ],
-    "violations": [
-     {
-      "shot_id": "E15_06",
-      "rule": "landmark-eye",
-      "frame": 0,
-      "eye": 0,
-      "face": {
-       "x": 1485.91,
-       "y": 1030.84,
-       "w": 83.51,
-       "h": 99.12,
-       "score": 0.5526
-      },
-      "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
-      "member": {
-       "x": 1485.91,
-       "y": 1030.84,
-       "w": 83.51,
-       "h": 99.12,
-       "score": 0.5526
-      }
-     },
-     {
-      "shot_id": "E15_06",
-      "rule": "area",
-      "frame": 148,
-      "coverage": 0.4891,
-      "face": {
-       "x": 1485.91,
-       "y": 1030.84,
-       "w": 83.51,
-       "h": 99.12,
-       "score": 0.5526
-      },
-      "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
-     }
-    ],
+    "violations": [],
     "adjudicated": [],
     "review_band": [
      {
       "carrier": 0,
       "raw": {
-       "x": 690.71,
-       "y": 482.37,
-       "w": 29.46,
-       "h": 32.34,
-       "score": 0.4978
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1645.45,
-       "y": 832.44,
-       "w": 74.25,
-       "h": 102.24,
-       "score": 0.4687
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 469.36,
-       "y": 485.19,
-       "w": 25.1,
-       "h": 29.55,
-       "score": 0.4143
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 752.26,
-       "y": 595.23,
-       "w": 32.79,
-       "h": 36.43,
-       "score": 0.4099
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 566.13,
-       "y": 602.41,
-       "w": 35.31,
-       "h": 43.88,
-       "score": 0.4062
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 511.08,
-       "y": 726.45,
-       "w": 65.14,
-       "h": 70.83,
-       "score": 0.3866
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 790.45,
-       "y": 613.05,
-       "w": 30.36,
-       "h": 41.36,
-       "score": 0.3784
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 896.51,
-       "y": 592.79,
-       "w": 36.76,
-       "h": 46.41,
-       "score": 0.3773
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 32.45,
-       "y": 440.3,
-       "w": 23.44,
-       "h": 31.01,
-       "score": 0.3704
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 651.14,
-       "y": 518.92,
-       "w": 27.89,
-       "h": 34.35,
-       "score": 0.3616
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 747.81,
-       "y": 547.24,
-       "w": 34.5,
-       "h": 42.63,
-       "score": 0.3573
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 445.5,
-       "y": 459.5,
-       "w": 32.03,
-       "h": 44.38,
-       "score": 0.3513
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 32.98,
-       "y": 422.25,
-       "w": 22.84,
-       "h": 28.27,
-       "score": 0.3452
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 466.82,
-       "y": 807.97,
-       "w": 72.9,
-       "h": 95.83,
-       "score": 0.3442
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 676.41,
-       "y": 716.26,
-       "w": 43.16,
-       "h": 55.21,
-       "score": 0.344
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 673.37,
-       "y": 569.12,
-       "w": 31.2,
-       "h": 42.26,
-       "score": 0.3367
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1147.22,
-       "y": 672.98,
-       "w": 30.68,
-       "h": 31.21,
-       "score": 0.3247
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 872.97,
-       "y": 511.82,
-       "w": 29.21,
-       "h": 36.95,
-       "score": 0.3158
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1261.61,
-       "y": 653.63,
-       "w": 49.44,
-       "h": 63.82,
-       "score": 0.3111
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1062.21,
-       "y": 743.29,
-       "w": 60.19,
-       "h": 66.92,
-       "score": 0.3084
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 131.66,
-       "y": 509.6,
-       "w": 31.93,
-       "h": 39.61,
-       "score": 0.3079
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1150.69,
-       "y": 632.46,
-       "w": 36.05,
-       "h": 45.97,
-       "score": 0.3056
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1810.48,
-       "y": 846.31,
-       "w": 69.82,
-       "h": 92.69,
-       "score": 0.302
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 441.23,
-       "y": 1092.31,
-       "w": 55.07,
-       "h": 77.43,
-       "score": 0.3012
+       "x": 845.79,
+       "y": 1172.25,
+       "w": 57.07,
+       "h": 69.11,
+       "score": 0.445
       }
      }
     ],
     "glance": [
      {
       "shot_id": "E15_06",
-      "max_width_px": 29.08,
-      "max_width_frac": 0.01514
+      "max_width_px": 34.76,
+      "max_width_frac": 0.0181
      }
     ],
     "cross_check_review": [],
@@ -51584,7 +50108,7 @@
    }
   ],
   "shots_checked": 88,
-  "subject_faces": 177,
+  "subject_faces": 163,
   "adjudicated": [],
   "violations": [
    {
@@ -51615,41 +50139,6 @@
     "stills": 2,
     "corroborated": true,
     "detail": "a face on the composited stills matches no face derived from a registered backing asset, corroborated in 2 probe stills"
-   },
-   {
-    "shot_id": "E15_06",
-    "rule": "landmark-eye",
-    "frame": 0,
-    "eye": 0,
-    "face": {
-     "x": 1485.91,
-     "y": 1030.84,
-     "w": 83.51,
-     "h": 99.12,
-     "score": 0.5526
-    },
-    "detail": "an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
-    "member": {
-     "x": 1485.91,
-     "y": 1030.84,
-     "w": 83.51,
-     "h": 99.12,
-     "score": 0.5526
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "rule": "area",
-    "frame": 148,
-    "coverage": 0.4891,
-    "face": {
-     "x": 1485.91,
-     "y": 1030.84,
-     "w": 83.51,
-     "h": 99.12,
-     "score": 0.5526
-    },
-    "detail": "the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
    },
    {
     "shot_id": "E15_10",
@@ -53484,343 +51973,13 @@
    },
    {
     "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 404.85,
-     "y": 506.38,
-     "w": 24.23,
-     "h": 26.79,
-     "score": 0.6481
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 42.36,
-     "y": 622.84,
-     "w": 44.63,
-     "h": 57.73,
-     "score": 0.6165
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 771.19,
-     "y": 678.44,
-     "w": 46.8,
-     "h": 55.79,
-     "score": 0.607
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 962.61,
-     "y": 765.58,
-     "w": 78.41,
-     "h": 87.3,
-     "score": 0.5765
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 1485.91,
-     "y": 1030.84,
-     "w": 83.51,
-     "h": 99.12,
-     "score": 0.5526
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 1101.95,
-     "y": 580.34,
-     "w": 40.78,
-     "h": 51.02,
-     "score": 0.5472
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "marginal",
-    "face": {
-     "x": 648.44,
-     "y": 525.49,
-     "w": 42.06,
-     "h": 51.51,
-     "score": 0.5382
-    }
-   },
-   {
-    "shot_id": "E15_06",
     "kind": "review_band",
     "face": {
-     "x": 690.71,
-     "y": 482.37,
-     "w": 29.46,
-     "h": 32.34,
-     "score": 0.4978
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1645.45,
-     "y": 832.44,
-     "w": 74.25,
-     "h": 102.24,
-     "score": 0.4687
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 469.36,
-     "y": 485.19,
-     "w": 25.1,
-     "h": 29.55,
-     "score": 0.4143
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 752.26,
-     "y": 595.23,
-     "w": 32.79,
-     "h": 36.43,
-     "score": 0.4099
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 566.13,
-     "y": 602.41,
-     "w": 35.31,
-     "h": 43.88,
-     "score": 0.4062
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 511.08,
-     "y": 726.45,
-     "w": 65.14,
-     "h": 70.83,
-     "score": 0.3866
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 790.45,
-     "y": 613.05,
-     "w": 30.36,
-     "h": 41.36,
-     "score": 0.3784
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 896.51,
-     "y": 592.79,
-     "w": 36.76,
-     "h": 46.41,
-     "score": 0.3773
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 32.45,
-     "y": 440.3,
-     "w": 23.44,
-     "h": 31.01,
-     "score": 0.3704
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 651.14,
-     "y": 518.92,
-     "w": 27.89,
-     "h": 34.35,
-     "score": 0.3616
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 747.81,
-     "y": 547.24,
-     "w": 34.5,
-     "h": 42.63,
-     "score": 0.3573
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 445.5,
-     "y": 459.5,
-     "w": 32.03,
-     "h": 44.38,
-     "score": 0.3513
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 32.98,
-     "y": 422.25,
-     "w": 22.84,
-     "h": 28.27,
-     "score": 0.3452
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 466.82,
-     "y": 807.97,
-     "w": 72.9,
-     "h": 95.83,
-     "score": 0.3442
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 676.41,
-     "y": 716.26,
-     "w": 43.16,
-     "h": 55.21,
-     "score": 0.344
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 673.37,
-     "y": 569.12,
-     "w": 31.2,
-     "h": 42.26,
-     "score": 0.3367
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1147.22,
-     "y": 672.98,
-     "w": 30.68,
-     "h": 31.21,
-     "score": 0.3247
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 872.97,
-     "y": 511.82,
-     "w": 29.21,
-     "h": 36.95,
-     "score": 0.3158
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1261.61,
-     "y": 653.63,
-     "w": 49.44,
-     "h": 63.82,
-     "score": 0.3111
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1062.21,
-     "y": 743.29,
-     "w": 60.19,
-     "h": 66.92,
-     "score": 0.3084
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 131.66,
-     "y": 509.6,
-     "w": 31.93,
-     "h": 39.61,
-     "score": 0.3079
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1150.69,
-     "y": 632.46,
-     "w": 36.05,
-     "h": 45.97,
-     "score": 0.3056
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 1810.48,
-     "y": 846.31,
-     "w": 69.82,
-     "h": 92.69,
-     "score": 0.302
-    }
-   },
-   {
-    "shot_id": "E15_06",
-    "kind": "review_band",
-    "face": {
-     "x": 441.23,
-     "y": 1092.31,
-     "w": 55.07,
-     "h": 77.43,
-     "score": 0.3012
+     "x": 845.79,
+     "y": 1172.25,
+     "w": 57.07,
+     "h": 69.11,
+     "score": 0.445
     }
    },
    {
@@ -61833,8 +59992,8 @@
    },
    {
     "shot_id": "E15_06",
-    "max_width_px": 29.08,
-    "max_width_frac": 0.01514
+    "max_width_px": 34.76,
+    "max_width_frac": 0.0181
    },
    {
     "shot_id": "E15_10",
@@ -62494,7 +60653,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e15/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 270,
-  "fingerprint": "c96aa53b9dd26d6c3e32a14edee84f956605b80e538b537451056931545aa47f",
+  "fingerprint": "da6f1cdbfd8ed7d8d161f30ecf489dc0fded628e99235f9f225696c3d836c785",
   "files": [
    {
     "name": "E15_01__final.png",
@@ -62558,15 +60717,15 @@
    },
    {
     "name": "E15_06__final.png",
-    "sha256": "ea6326aae32c081a181b029c987b5678210d768384130aa3bd39d6d636fda257"
+    "sha256": "94763bc70dfbaa7afcd35fe063187e2f3b0ca9b180a5c2df7b0a61274c44367f"
    },
    {
     "name": "E15_06__mid.png",
-    "sha256": "ff29cd3b7d19429e31dab14af62539e06c56ffcd94ab0964b8e1ae619da3f613"
+    "sha256": "61c8cfeadebc297c2ea55c99bd6828f36056433ce6bffa9339b5600204b0acf3"
    },
    {
     "name": "E15_06__start.png",
-    "sha256": "c6426a3e08e411ff3f1c5799e1ad2d09cd0c14396d43aa93c939535ecc02bee7"
+    "sha256": "bdd09614816888cac5e37aa24ed9cb97bd779f76cf1ea79a1dda70bbe0dc0b7f"
    },
    {
     "name": "E15_07__final.png",
@@ -63579,7 +61738,7 @@
   ]
  },
  "receipt": {
-  "run_id": "22bde4b53e157706",
+  "run_id": "c39778d7eba31a49",
   "tools": {
    "still_preflight.py": "7324e6991d11d3ed9a32d82085c33e8330f2868790e923edc000c5dc82975f4e",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -63603,7 +61762,7 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "0cdac1740db62da77eafeccefec4802873a11712",
+   "commit": "7269f00ef802d8a79334bc0024601a078974e4bb",
    "dirty": false
   },
   "exit_status": "complete"
@@ -63617,7 +61776,6 @@
    "validator": {
     "findings": [
      "E15_02: props.focal (0.86, 0.85) lies outside the recorded face box (0.84, 0.53)-(0.88, 0.60) expanded by 0.25 of its size \u2014 the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)",
-     "E15_06: props.focal (0.09, 0.91) lies outside the recorded face box (0.07, 0.56)-(0.12, 0.62) expanded by 0.25 of its size \u2014 the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)",
      "E15_13: props.focal (0.50, 0.16) lies outside the recorded face box (0.61, 0.18)-(0.65, 0.21) expanded by 0.25 of its size \u2014 the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)",
      "E15_50: the audited face (centre 0.12, 0.61 of the image) leaves the frame under the cover crop + camera (lands at 0.05, 1.15) \u2014 set props.focal toward the face or choose another asset (focal/face audit, root-fix build; the E1 Fisher class)",
      "E15_57: props.focal (0.80, 0.58) lies outside the recorded face box (0.79, 0.41)-(0.81, 0.45) expanded by 0.25 of its size \u2014 the crop is anchored away from the face the pool audit recorded (focal-face audit, post-E8 fix build; the E8_11 class)"
@@ -63627,8 +61785,6 @@
     "findings": [
      "E15_04: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E15_04: rule unregistered-face at frame 78 \u2014 a face on the composited stills matches no face derived from a registered backing asset, corroborated in 2 probe stills",
-     "E15_06: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
-     "E15_06: rule area at frame 148 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E15_10: rule landmark-eye at frame 17 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
      "E15_10: rule area at frame 104 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
      "E15_20: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
@@ -63690,6 +61846,7 @@
      "E15_05: rule FACE_OUT_OF_FRAME (dy=1.9836648439679205, end_h_frac=0.24732783778567005, asset_share=0.16663770838085462)",
      "E15_05: rule EYE_OUT_OF_FRAME (dy=1.9836648439679205, end_h_frac=0.24732783778567005, asset_share=0.16663770838085462)",
      "E15_05: rule EYE_TARGET_UNREACHABLE (dy=-1.338832508546647, end_h_frac=0.24725642385044402, asset_share=0.1665895930751977)",
+     "E15_06: rule EYE_TARGET (dy=0.4145494165697654, end_h_frac=0.3474831534311512, asset_share=0.12838685923609242)",
      "E15_21: rule EYE_TARGET_UNREACHABLE (dy=1.0773797666684166, end_h_frac=0.3034617207699287, asset_share=0.1294316053390503)",
      "E15_23: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.1659530122945826, asset_share=0.1135760848026021)",
      "E15_23: rule EYE_OUT_OF_FRAME (dy=None, end_h_frac=0.1659530122945826, asset_share=0.1135760848026021)",
@@ -63707,5 +61864,5 @@
    }
   }
  },
- "record_sha256": "95c2b7d8c564065ff97509500e1e762521b637d8cec1fbbc5019ccaafc11c394"
+ "record_sha256": "6358f3cd43ba46ddab3da634426e67a1e6192771b5f76170e4f8d47f45eeb9cd"
 }

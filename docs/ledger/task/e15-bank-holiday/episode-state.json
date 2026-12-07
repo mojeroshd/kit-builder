@@ -131,7 +131,7 @@
           "status": "done"
         }
       ],
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "factual_review": {
         "file_sha256": "c31a8838bf1f3d9370405fb8e5d1a997a67bb67600007ad2f337bfe50ffda804",
         "routes": [
@@ -143,10 +143,10 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "11a6f77370018269e9422eb397e589cc25944a9f362d583580b746b0c5309869"
+        "sha256": "c6b307a1eb6e0565427dc2a672c05526948a2998952010d8890e1646716aad56"
       },
       "prev_digest": "9953b9fffc6fd91471dfd04d461af92a90c44e10cf81efdff5d45284365db64f",
-      "recorded_by": "Agent (E15 scene_sample record, 2026-12-06)",
+      "recorded_by": "Agent (E15 scene_sample re-record - A52 fix round, 2026-12-07)",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
@@ -313,5 +313,5 @@
       "sha256": "828a1f27db9e8a0d8e03090cfe13d02c3aa41695ead3d56518be9a2133b6af7e"
     }
   },
-  "state_sha256": "be21c2cb58aedc957c52fe54853420771e6f291070d2ac0818e64b3ef56a5dfc"
+  "state_sha256": "c7fec4a4a9371008c660f04e6cb95dd644809484c6ef6fe1625c8111ad9e88b7"
 }

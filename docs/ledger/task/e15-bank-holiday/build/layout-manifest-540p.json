@@ -1498,7 +1498,7 @@
      "id": "E15_06:credit",
      "shot_id": "E15_06",
      "kind": "credit",
-     "text": "Franklin D. Roosevelt Library · National Archives (NAID 195559)",
+     "text": "Roosevelt, March 1933 · FDR Library",
      "fontKey": "garamond400",
      "fontSize": 13,
      "letterSpacing": 0.3,
@@ -1514,7 +1514,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 393.51,
+      "w": 234.57,
       "h": 25.97
      },
      "frames": {
@@ -1544,8 +1544,8 @@
       "txTo": 1.2
      },
      "focal": {
-      "x": 0.093,
-      "y": 0.91
+      "x": 0.5159,
+      "y": 0.6
      }
     },
     {
@@ -1717,7 +1717,7 @@
      "bbox": {
       "x": 31.68,
       "y": 491.9,
-      "w": 393.51,
+      "w": 234.57,
       "h": 25.97
      },
      "frames": {
