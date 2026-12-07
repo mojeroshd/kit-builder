@@ -478,7 +478,7 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   // Push-in (iteration -02; centre rule in iteration -04; visible
   // zoom restored in iteration -05): when the layout recorded a
   // zoom (target = props.focus, else the highlight band), the camera
-  // (image layer only — the band rides inside the same div) pushes in,
+  // (image layer only — the band rides inside the same wrapper) pushes in,
   // following the same baked spring as every other camera move. The
   // end state is computed by the layout engine and recorded as
   // doc.zoom, so the zoom that renders is the zoom the manifest
@@ -487,8 +487,16 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
   // so the push-in lands on the document's centre by construction;
   // the data aims it via props.crop (the presented excerpt), never
   // by re-aiming the zoom at an off-center rect.
-  let docTransform = `scale(${1 + 0.05 * p})`;
-  let docOrigin = '50% 50%';
+  // CAMERA AFFINE (doc-shake fix, 2026-12-07): the camera is kept as
+  // one affine in doc-view coordinates — a doc-local point q lands
+  // at (db.x + camBx + camScale * q.x, db.y + camBy + camScale * q.y)
+  // on screen — so the identical motion can be re-expressed on any
+  // element whose box sits at the doc box (see the render below).
+  // The legacy no-target drift (scale about the view centre) is the
+  // same affine with b = centre * (1 - scale).
+  let camScale = 1 + 0.05 * p;
+  let camBx = doc ? (doc.bbox.w / 2) * (1 - camScale) : 0;
+  let camBy = doc ? (doc.bbox.h / 2) * (1 - camScale) : 0;
   const crop = (doc as any)?.crop as { x0: number; y0: number; x1: number; y1: number } | undefined;
   // Iteration -05: the zoom target may be the highlight band (no
   // focus prop) — the transform keys on the recorded zoom alone.
@@ -504,8 +512,9 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
     const cyp = cam.from.cy + (cam.to.cy - cam.from.cy) * p;
     const tx = cxp - db.x - ox * zp;
     const ty = cyp - db.y - oy * zp;
-    docOrigin = '0 0';
-    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
+    camScale = zp;
+    camBx = tx;
+    camBy = ty;
   } else if (doc && zoom) {
     const db = doc.bbox;
     const ox = db.w / 2;
@@ -517,15 +526,48 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
     const cyp = fcy + (zoom.cy - fcy) * p;
     const tx = cxp - db.x - ox * zp;
     const ty = cyp - db.y - oy * zp;
-    docOrigin = '0 0';
-    docTransform = `translate(${tx}px, ${ty}px) scale(${zp})`;
+    camScale = zp;
+    camBx = tx;
+    camBy = ty;
   }
+  // DOC-SHAKE FIX (2026-12-07): the camera used to be a CSS
+  // transform on the wrapper div around the page image. On heavily
+  // downscaled scans (portrait pages shown at ~0.40x native) the
+  // rendered frames alternate between two resampling states of the
+  // downscaled image — a ±0.6–1.2 px 15 Hz square wave through the
+  // whole hold, worst on the side of the page farthest from the
+  // transform origin (owner report; measured on the E15 and E14
+  // films — the investigation is recorded with the E15 Gate 5
+  // notes). The states are per-render-page raster states of the
+  // transformed layer: a single-page render of the identical shot
+  // is bit-stable, and moving the transform onto the Img or
+  // pre-scaling the asset does NOT remove the alternation (both
+  // measured). What removes it is taking the image off the
+  // transformed-layer path entirely: the camera is now expressed
+  // as LAYOUT geometry — the wrapper is placed and sized by the
+  // affine (left/top = db + b, width/height = db * scale) and the
+  // image is painted into that box in normal flow, so every render
+  // page paints the identical sampling. The affine is the same, so
+  // every document point lands exactly where it landed before; the
+  // band rides inside the wrapper in doc-view percentages exactly
+  // as before (its one px-sized detail, the segment border, is
+  // scaled by camScale to keep its on-screen weight).
+  const dbv = doc?.bbox;
+  const wrapBox = dbv ? {
+    position: 'absolute' as const,
+    left: dbv.x + camBx, top: dbv.y + camBy,
+    width: dbv.w * camScale, height: dbv.h * camScale,
+  } : undefined;
   return (
     <AbsoluteFill style={{ background: '#0e0d0b' }}>
       {doc && shot.asset ? (
         <div style={{
-          ...box(doc), transform: docTransform, transformOrigin: docOrigin,
-          boxShadow: '0 10px 60px rgba(0,0,0,0.6)', overflow: 'hidden',
+          ...wrapBox,
+          // The shadow used to ride the transform, which scaled its
+          // offset and blur by the camera scale; the layout form
+          // scales them explicitly so the shadow on screen is the
+          // same at every point of the move.
+          boxShadow: `0 ${10 * camScale}px ${60 * camScale}px rgba(0,0,0,0.6)`, overflow: 'hidden',
         }}>
           <Img src={staticFile(`img/${shot.asset.file}`)} style={crop ? {
             // Excerpt crop (iteration -04): the full page is scaled so
@@ -556,7 +598,7 @@ export const DocPage: React.FC<{ shot: ShotData }> = ({ shot }) => {
                   width: `${(seg.w / band.bbox.w) * 100}%`,
                   height: `${(seg.h / band.bbox.h) * 100}%`,
                   background: 'rgba(201,170,115,0.30)',
-                  border: `${Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
+                  border: `${camScale * Math.max(2, doc.bbox.h * 0.004)}px solid rgba(201,170,115,0.95)`,
                   boxSizing: 'border-box',
                 }} />
               ))}
