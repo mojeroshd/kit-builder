@@ -1,0 +1,9 @@
+applying title: The Bank Holiday of 1933: 12,737 Banks Allowed to Reopen
+description bytes: 3830 | tags: 14
+metadata update HTTP 200
+tags not settled on first read-back; waiting 30 s
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/runtime/e15/package/publish_e15_phase2.py", line 63, in <module>
+    assert sn.get("tags") == tags, sn.get("tags")
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['1933', 'american history documentary', 'bank examination', 'bank holiday 1933', 'economic history', 'emergency banking act', 'fdr', 'federal reserve history', 'fireside chat', 'franklin d. roosevelt', 'great depression', 'money history', 'new deal', 'proclamation 2039']

@@ -1,0 +1,80 @@
+channel verified: UC60bHFNe0g4hlUEC1dyTdog
+--- playlists ---
+PLM0mXuLjdWnw already a member; skipping insert
+PLHmbfiC1TpXQ already a member; skipping insert
+--- before ---
+{
+  "title": "The Bank Holiday of 1933: 12,737 Banks Allowed to Reopen",
+  "description_sha256": "42687181b5167e233eda4ce1a7a708c473b175f6959540cef5d69034fe188531",
+  "description_bytes": 3830,
+  "tags": [
+    "1933",
+    "american history documentary",
+    "bank examination",
+    "bank holiday 1933",
+    "economic history",
+    "emergency banking act",
+    "fdr",
+    "federal reserve history",
+    "fireside chat",
+    "franklin d. roosevelt",
+    "great depression",
+    "money history",
+    "new deal",
+    "proclamation 2039"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+--- slot rule ---
+existing scheduled publishAts: ['2026-12-08T21:00:00Z']
+slot OK: 2026-12-10T21:00:00Z
+--- schedule ---
+sent: {"id": "8rJ3FRsYJVE", "status": {"privacyStatus": "private", "publishAt": "2026-12-10T21:00:00Z", "selfDeclaredMadeForKids": false}}
+--- after (read-back 1) ---
+{
+  "title": "The Bank Holiday of 1933: 12,737 Banks Allowed to Reopen",
+  "description_sha256": "42687181b5167e233eda4ce1a7a708c473b175f6959540cef5d69034fe188531",
+  "description_bytes": 3830,
+  "tags": [
+    "1933",
+    "american history documentary",
+    "bank examination",
+    "bank holiday 1933",
+    "economic history",
+    "emergency banking act",
+    "fdr",
+    "federal reserve history",
+    "fireside chat",
+    "franklin d. roosevelt",
+    "great depression",
+    "money history",
+    "new deal",
+    "proclamation 2039"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/runtime/e15/package/publish_e15_phase3.py", line 101, in <module>
+    assert post["publishAt"] == PUBLISH_AT, post
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'title': 'The Bank Holiday of 1933: 12,737 Banks Allowed to Reopen', 'description_sha256': '42687181b5167e233eda4ce1a7a708c473b175f6959540cef5d69034fe188531', 'description_bytes': 3830, 'tags': ['1933', 'american history documentary', 'bank examination', 'bank holiday 1933', 'economic history', 'emergency banking act', 'fdr', 'federal reserve history', 'fireside chat', 'franklin d. roosevelt', 'great depression', 'money history', 'new deal', 'proclamation 2039'], 'categoryId': '27', 'privacyStatus': 'private', 'publishAt': None, 'madeForKids': False, 'thumbnail_keys': ['default', 'high', 'maxres', 'medium', 'standard']}
