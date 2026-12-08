@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""FROZEN FORMAT — the MUSIC BED PICK: which bank track an
+episode's mix uses, chosen per episode from the channel bank
+(owner order 2026-12-06, in force from Episode 16).
+
+Episodes 1–15 all shipped with the same bed — EBB's "Density
+& Time" — because the bank's other eight tracks were never
+migrated out of the Studio release (the 2026-12-05 migration
+brought only EBB into kit-builder; see assets/music/README.md
+and DECISIONS 2026-12-07). The owner placed nine YouTube
+Audio Library tracks in the bank so the videos would NOT all
+sound the same, and ordered them used at random. The full
+bank now lives at TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/;
+this module is the pick the episode mix step consumes.
+
+The contract:
+
+  * The bank's own SHA256SUMS is the registry: every .mp3 it
+    names must be present beside it and hash to its recorded
+    value before any pick is made. A missing or altered track
+    is a hard failure, never a silent drop from the rotation
+    — a bank that does not verify does not get picked from.
+  * The pick is seeded by the episode id
+    (random.Random("music-bed:<episode>")): the SAME episode
+    always picks the SAME track, so a mix rebuilt in a fix
+    round keeps its music, while different episodes draw
+    independently across the nine. It is a recorded pick,
+    not a dice roll at render time.
+  * The mix build records the returned dict in its
+    mix-record.json (the "music_pick" field, beside the
+    human-readable "bed" line), so the sealed mix states
+    which track it used and the bytes' hash.
+
+This module only PICKS. Levels are untouched: the bed still
+runs at the approved REL -13.83 dB recipe (limits.json,
+tools/small_speaker_check.py).
+
+Usage:
+  python3 tools/music_bed.py --episode E16 [--bank DIR]
+                              [--out O]
+Writes the pick record as JSON (to --out, else stdout).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import sys
+from pathlib import Path
+
+BANK_REL = "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music"
+DEFAULT_BANK = Path(__file__).resolve().parents[1] / "assets" \
+    / "music"
+
+
+class MusicBedError(Exception):
+    """The bank does not verify; no pick may be made."""
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _registry(bank: Path) -> dict:
+    """{filename: sha256} for the .mp3 entries of the bank's
+    own SHA256SUMS — the bank's record of what it holds."""
+    sums = bank / "SHA256SUMS"
+    if not sums.is_file():
+        raise MusicBedError(f"bank has no SHA256SUMS: {bank}")
+    out = {}
+    for line in sums.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        sha, _, name = line.partition(" ")
+        name = name.strip().lstrip("*")
+        if name.endswith(".mp3"):
+            out[name] = sha.strip()
+    if not out:
+        raise MusicBedError(
+            f"bank SHA256SUMS names no .mp3 tracks: {sums}")
+    return out
+
+
+def _display_names(bank: Path) -> dict:
+    """{filename: "Artist - Title"} from the bank manifest's
+    original filenames (the upload-safe bank names flatten
+    the spaces); falls back to the filename stem."""
+    manifest = bank / "asset-bank-manifest.json"
+    names = {}
+    if manifest.is_file():
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        for asset in data.get("assets", []):
+            if asset.get("kind") == "music":
+                original = asset.get("original_filename") or ""
+                if original.endswith(".mp3"):
+                    original = original[:-4]
+                if original:
+                    names[asset["filename"]] = original
+    return names
+
+
+def verified_tracks(bank: Path) -> list:
+    """Every track the bank's SHA256SUMS names, verified
+    against the bytes on disk, sorted by filename. Raises
+    MusicBedError on the first missing or altered track."""
+    registry = _registry(bank)
+    names = _display_names(bank)
+    tracks = []
+    for filename in sorted(registry):
+        path = bank / filename
+        if not path.is_file():
+            raise MusicBedError(
+                f"bank track missing: {filename} (named by "
+                f"SHA256SUMS in {bank})")
+        digest = _sha256(path)
+        if digest != registry[filename]:
+            raise MusicBedError(
+                f"bank track hash mismatch: {filename} — "
+                f"SHA256SUMS records {registry[filename]}, "
+                f"the bytes hash to {digest}; refusing to "
+                f"pick from an unverified bank")
+        tracks.append({"file": filename,
+                       "name": names.get(
+                           filename,
+                           filename[:-4].replace("-", " ")),
+                       "sha256": digest,
+                       "path": str(path)})
+    return tracks
+
+
+def pick_track(episode: str, bank: Path = DEFAULT_BANK) -> dict:
+    """The episode's bed: a seeded draw over the verified
+    bank. Same episode -> same track, always."""
+    if not episode or not episode.strip():
+        raise MusicBedError("an episode id is required")
+    episode = episode.strip()
+    tracks = verified_tracks(bank)
+    chosen = random.Random(f"music-bed:{episode}").choice(tracks)
+    return {"episode": episode,
+            "track_file": chosen["file"],
+            "track_name": chosen["name"],
+            "track_sha256": chosen["sha256"],
+            "bank": BANK_REL,
+            "path": chosen["path"],
+            "seed": f"music-bed:{episode}",
+            "rotation_size": len(tracks)}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode", required=True,
+                    help="episode id the pick is for, e.g. E16")
+    ap.add_argument("--bank", default=None,
+                    help="bank directory (default: the "
+                         "toolchain's assets/music)")
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
+    bank = Path(args.bank) if args.bank else DEFAULT_BANK
+    try:
+        record = pick_track(args.episode, bank)
+    except MusicBedError as exc:
+        print(f"music_bed FAIL: {exc}", file=sys.stderr)
+        return 1
+    text = json.dumps(record, indent=1) + "\n"
+    if args.out:
+        Path(args.out).write_bytes(text.encode("utf-8"))
+    else:
+        sys.stdout.write(text)
+    print(f"music bed for {record['episode']}: "
+          f"{record['track_name']} ({record['track_file']})",
+          file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
