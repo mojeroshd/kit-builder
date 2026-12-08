@@ -151,3 +151,736 @@ def excused_layers(record):
             continue
         excused.append(layer)
     return excused
+
+
+# ---------------------------------------------------------------------
+# Stage 1 of the lean-contract migration (2026-12-08): the
+# central check registry + the category report.
+#
+# CHECK_REGISTRY names every production check in the settled
+# Step 0 inventory (93 checks; the inventory and its counting
+# rule — each named check once, at its home — are recorded in
+# docs/DECISIONS.md). Era-window-only rules (D13/D14, which
+# bind no current entry) are NOT registry entries: this
+# registry adopts the inventory's 93 convention explicitly.
+#
+# Registry id scheme: "<prefix>.<slug>", where the prefix
+# names the check's home surface:
+#   preflight.    a still_preflight.py layer
+#   validator.    an internal check of validate_shotlist.py
+#   focal_face.   one of the validator's 7 focal/face-family
+#                 checks (check_focal_face and its mandate /
+#                 contract sites in validate_shotlist.py)
+#   check_render. a check_render.py section (A-K)
+#   final_gates.  a final_gates.py gate
+#   stage.        a [machine] stage rule (docs/STAGE_RULES.md,
+#                 enforced by episode_state.py /
+#                 render_chunks.py)
+#   layer.        a still_preflight layer the lean contract
+#                 makes advisory (ADVISORY_LAYERS above)
+#   parity.       the film parity measurement
+#   tool.         a standalone tool (the asset-mix measurement
+#                 + the tools whose verdict no production
+#                 consumer reads)
+#
+# Entry fields:
+#   home         repo-relative path of the check's home file
+#   category     one of the six lean-contract categories, or
+#                None when the check belongs to no category
+#   role         core | subordinate | advisory | shadow |
+#                precondition | operational — the design
+#                class settled by the simplification round
+#   blocks_today whether the check's failure blocks a release
+#                TODAY, in the code as it stands. Recorded
+#                independently of role, because the two
+#                differ: stage.d15_asset_mix_cap and
+#                stage.f8_stills_pack_review are advisory by
+#                design consensus and still enforced by the
+#                seal today.
+#   note         the settled evidence for the entry
+#
+# The focal/face family's blocks_today records finding-level
+# behaviour per the inventory's per-site split: unstamped
+# findings block — but they block THROUGH the validator
+# layer, which the inventory counts once, at
+# preflight.validator. The inventory's settled blocking
+# total (74) therefore counts the family's force at the
+# validator entry, not per family entry.
+#
+# NOTHING consumes CHECK_REGISTRY or category_report yet, by
+# design: this stage records reality. Authority moves in a
+# later stage, proved on a real open episode.
+
+_TOOLS = 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/'
+
+CHECK_REGISTRY = {
+    # --- still_preflight layers (inventory 1-15) ---
+    'preflight.input_type': {
+        'home': _TOOLS + 'still_preflight.py', 'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Fails closed before any layer runs when an '
+                'input path has the wrong type; a precondition '
+                'of every later verdict.'},
+    'preflight.asr_binding': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'verify_asr_binding: the ASR, alignment and '
+                'log documents must bind to each other before '
+                'word-sync is judged.'},
+    'preflight.face_stage': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'run_face_stage: face detection over the pool; '
+                'the design-time framing evidence the face '
+                'checks judge.'},
+    'preflight.validator': {
+        'home': _TOOLS + 'still_preflight.py', 'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Umbrella layer: runs validate_shotlist.py; '
+                'its 33 internal checks and 7 focal/face '
+                'checks carry their own entries. A validator '
+                'FAIL blocks unless every finding is '
+                'focal/face-stamped (advisory_marking).'},
+    'preflight.layout': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Layout manifest at 1080p + 540p must build '
+                'and agree.'},
+    'preflight.geometry': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Derived-geometry check over the layout.'},
+    'preflight.word_sync': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'word_sync',
+        'role': 'core', 'blocks_today': True,
+        'note': 'word_sync_audit + acoustic_onsets, one layer '
+                '(the inventory counts it once): sealed '
+                'narration timing against acoustic onsets.'},
+    'preflight.assembly': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Narration assembly: sections assemble into '
+                'the sealed timeline word-sync judges.'},
+    'preflight.window_gates': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Sample window gates, including the D6 '
+                'text-hold sub-gate over the same sealed '
+                'shotlist (D6 is counted here, per the '
+                'inventory).'},
+    'preflight.chart_plate_margin': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Chart edge labels must sit fully inside the '
+                'plate (the chart_plate_margin standing '
+                'check).'},
+    'preflight.spec_parity': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Era-keyed: blocking for episodes >= 15 '
+                '(PARITY_FROM_EPISODE = 15); findings-only '
+                'earlier.'},
+    'preflight.stills_pack': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'The rendered stills pack must exist and '
+                'match the manifest.'},
+    'preflight.band_fit': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Highlight band fits the document text it '
+                'marks (one clean band).'},
+    'preflight.endcard': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'EndCard layer: the card names the next '
+                'unproduced backlog item, checked against '
+                'the catalogue.'},
+    'preflight.audio_denylist': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'The sealed narration must clear the audio '
+                'denylist.'},
+    # --- validator internal checks (inventory 16-48) ---
+    'validator.input_load': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Input/spec/contracts load: the validator '
+                'cannot judge what it cannot load.'},
+    'validator.episode_identity': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Episode identity binding of the packet '
+                'under judgement.'},
+    'validator.licence_allowlist': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'licence_record',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Every asset licence must be on the '
+                'allowlist, bound from the original source '
+                'page.'},
+    'validator.claim_value_binding': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'core', 'blocks_today': True,
+        'note': 'On-screen values bind to the claim ledger.'},
+    'validator.claim_coverage': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Every ledger claim is covered or accounted '
+                'for.'},
+    'validator.banned_claims_scan': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Banned claims never reach the screen.'},
+    'validator.duplicate_claim_ids': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Claim ids are unique.'},
+    'validator.narration_binding': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Narration binding of cues.'},
+    'validator.text_fidelity': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Rendered text is faithful to the sealed '
+                'narration text.'},
+    'validator.narration_coverage_tiling': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Narration coverage + timeline tiling.'},
+    'validator.duplicate_unknown_references': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Duplicate/unknown references refuse.'},
+    'validator.template_contracts': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Template contracts hold for every shot.'},
+    'validator.contract_aspect_envelope': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Contract aspect envelope.'},
+    'validator.barchart_ban_superseded': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Frozen BarChart ban + superseded templates '
+                'never render.'},
+    'validator.mechanism_bindings': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Mechanism bindings between claims and '
+                'shots.'},
+    'validator.value_valuetext_binding': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Value <-> valueText binding.'},
+    'validator.display_precision': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Display precision matches the bound value.'},
+    'validator.mandatory_by_condition': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Mandatory-by-condition fields are present '
+                'when their condition holds.'},
+    'validator.s6_plate_over_numeric': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'S6 plate-over-numeric gate.'},
+    'validator.dual_resolution': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Dual resolution (1080p + 540p) agreement.'},
+    'validator.rendered_string_audit': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Rendered-string audit: no production notes '
+                'or internal text on screen.'},
+    'validator.asset_existence': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'licence_record',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Asset existence/identity/no-reuse.'},
+    'validator.asset_binding_audit': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'licence_record',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Each shot binds the asset its pool record '
+                'audited.'},
+    'validator.real_backing_rule': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Real-backing rule for document shots.'},
+    'validator.credit_checks': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'licence_record',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'On-screen credits match the bound source.'},
+    'validator.document_content_policy': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Document-content policy for shown pages.'},
+    'validator.docpage_band_derivation': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'core', 'blocks_today': True,
+        'note': 'DocPage band derivation from the page '
+                'geometry.'},
+    'validator.mapshot_path_points': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'MapShot path points.'},
+    'validator.camera_limits': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Camera limits.'},
+    'validator.template_caps_totals': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Per-template caps + totals invariants.'},
+    'validator.endcard_position': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'EndCard position in the timeline.'},
+    'validator.first_reveal_offset': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'word_sync',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'First-reveal offset against the narration.'},
+    'validator.complexity_budgets': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Complexity budgets + static-first.'},
+    # --- check_render sections (inventory 49-59) ---
+    'check_render.a_manifest': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section A: render manifest.'},
+    'check_render.b_pixel_probe': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section B: pixel probe.'},
+    'check_render.c_black_screen': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section C: black-screen gate.'},
+    'check_render.d_highlight_proof': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section D: highlight proof. Yield record: '
+                'fired-but-always-false (a false-positive '
+                'history); kept blocking today under the '
+                'current-behaviour rule.'},
+    'check_render.e_photo_motion_floor': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section E: photo motion floor.'},
+    'check_render.f_credit_legibility': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section F: credit legibility.'},
+    'check_render.g_docpage_content_floor': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section G: DocPage content floor.'},
+    'check_render.h_centre_content_backstop': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section H: centre-content backstop.'},
+    'check_render.i_mapshot_route_registration': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section I: MapShot route registration.'},
+    'check_render.j_single_line_text': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section J: single-line text completeness.'},
+    'check_render.k_mech_proofs': {
+        'home': _TOOLS + 'check_render.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Section K: mech proofs.'},
+    # --- final_gates gates (inventory 60-67) ---
+    'final_gates.frame_count': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member; any failure '
+                'exits final_gates 1.'},
+    'final_gates.av_parity': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member; the parity bound '
+                'is the code constant AV_PARITY_MAX_ABS_S '
+                '(0.05 s).'},
+    'final_gates.silence': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member.'},
+    'final_gates.black': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member.'},
+    'final_gates.loudness': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member; the band is the '
+                'code constants LOUDNESS_MIN_LUFS / '
+                'LOUDNESS_MAX_LUFS (-15.5 / -14.5).'},
+    'final_gates.media': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member.'},
+    'final_gates.flash': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'core', 'blocks_today': True,
+        'note': 'Default CHECK_IDS member: a flash failure '
+                'fails the final_gates run today (exit 1). '
+                'The owner closed the flashing-light topic '
+                'on 2026-11-30 (report-only in owner terms); '
+                'blocks_today records the code, not the '
+                'ruling.'},
+    'final_gates.sync_offset': {
+        'home': _TOOLS + 'final_gates.py',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Non-default: runs only with --audio-master; '
+                'the 8 SYNC_* constants serve this gate.'},
+    # --- stage machine rules (inventory 68-74) ---
+    'stage.d12_samples_measurement': {
+        'home': 'docs/STAGE_RULES.md', 'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'note': 'D12 [machine]: samples measurement — one '
+                'window implementation, one completion '
+                'manifest the seal consumes.'},
+    'stage.d15_asset_mix_cap': {
+        'home': 'docs/STAGE_RULES.md', 'category': None,
+        'role': 'advisory', 'blocks_today': True,
+        'note': 'D15 [machine]: the asset-mix cap over '
+                'tool.asset_mix\u2019s measurement. Design '
+                'consensus: advisory; the seal still '
+                'enforces it today, so blocks_today=True.'},
+    'stage.d16_fresh_eyes_factual': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'final_viewing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'D16 [machine]: fresh-eyes factual pass on '
+                'the final film.'},
+    'stage.f7_final_film_cold_review': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'final_viewing',
+        'role': 'core', 'blocks_today': True,
+        'note': 'F7 [machine]: final-film cold review '
+                'record.'},
+    'stage.f8_stills_pack_review': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'final_viewing',
+        'role': 'advisory', 'blocks_today': True,
+        'note': 'F8 [machine]: stills-pack review record. '
+                'Design consensus: advisory; the seal still '
+                'enforces it today, so blocks_today=True.'},
+    'stage.v1_voice_synthesis_take_count': {
+        'home': 'docs/STAGE_RULES.md', 'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'note': 'V1 [machine]: voice synthesis take count '
+                '(episode_state MACHINE_RULES; front_audio '
+                'synthesis_ceiling). Missing from the '
+                'register\u2019s 91; settled into the 93 by '
+                'Step 0.'},
+    'stage.f9_join_determinism': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'F9 [machine]: join determinism spot-check '
+                '(render_chunks.py; era-keyed from '
+                '2026-12-06 / episode 15, '
+                'DETERMINISM_BLOCKING_FROM_EPISODE = 15). '
+                'Missing from the register\u2019s 91; '
+                'settled into the 93 by Step 0.'},
+    # --- advisory layers (inventory 75-76) ---
+    'layer.face_overlap': {
+        'home': _TOOLS + 'face_overlap.py',
+        'category': 'design_framing',
+        'role': 'advisory', 'blocks_today': False,
+        'note': 'ADVISORY_LAYERS member: executed and '
+                'reported, never blocking, under a '
+                'validated advisory marking.'},
+    'layer.zoom_framing': {
+        'home': _TOOLS + 'zoom_framing_check.py',
+        'category': 'design_framing',
+        'role': 'advisory', 'blocks_today': False,
+        'note': 'ADVISORY_LAYERS member: executed and '
+                'reported, never blocking, under a '
+                'validated advisory marking.'},
+    # --- focal/face family (inventory 77-83; the per-site
+    # split settled by Step 0 section (d)) ---
+    'focal_face.focal_range_shape': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'check_focal_face, first branch: a '
+                'malformed props.focal carries NO stamp — '
+                'blocking. Its force is exercised through '
+                'preflight.validator (counted there).'},
+    'focal_face.mapshot_dead_focal': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'check_focal_face, MapShot branch: dead '
+                'focal data carries no stamp — blocking, '
+                'through preflight.validator.'},
+    'focal_face.face_box_shape': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'advisory', 'blocks_today': True,
+        'note': 'SPLIT BY SITE: a malformed pool face box '
+                'inside check_focal_face is stamped '
+                '(focal/face audit) — advisory-eligible; '
+                'an invalid face box at the mandate site '
+                'carries no stamp — blocking. blocks_today '
+                '= True because one site blocks today, '
+                'through preflight.validator.'},
+    'focal_face.face_in_frame': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'advisory', 'blocks_today': True,
+        'note': 'SPLIT: the geometric finding (face leaves '
+                'the frame under cover crop + camera) and '
+                'the no-assets-dir finding are stamped — '
+                'advisory-eligible; the unreadable-image '
+                'finding carries no stamp — blocking, '
+                'through preflight.validator.'},
+    'focal_face.focal_face_proximity': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'advisory', 'blocks_today': False,
+        'note': 'Stamped (focal-face audit) at its only '
+                'site — advisory-eligible throughout; '
+                'never blocks on its own.'},
+    'focal_face.scoped_face_box_mandate': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Scoped-mandate function: no face box and '
+                'no face_none carries no stamp — '
+                'blocking, through preflight.validator.'},
+    'focal_face.contract_focal_required': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Template-contract check: a contract '
+                'requiring props.focal with none recorded '
+                'carries no stamp — blocking, through '
+                'preflight.validator.'},
+    # --- shadow + measurement (inventory 84-85) ---
+    'parity.film_parity_check': {
+        'home': _TOOLS + 'film_parity_check.py',
+        'category': 'render_integrity',
+        'role': 'shadow', 'blocks_today': False,
+        'note': 'No baked-in floor, no production consumer; '
+                'measures only (parity calibration in '
+                'progress).'},
+    'tool.asset_mix': {
+        'home': _TOOLS + 'asset_mix.py', 'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'Measurement only; its cap is '
+                'stage.d15_asset_mix_cap.'},
+    # --- tools with no production consumer of their
+    # verdict (inventory 86-93) ---
+    'tool.design_precheck': {
+        'home': _TOOLS + 'design_precheck.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+    'tool.catalogue_check': {
+        'home': _TOOLS + 'catalogue_check.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'CORRECTION to the register: catalogue_check '
+                'HAS a production consumer — youtube_upload.py '
+                'loads it (CATALOGUE_MANDATORY_FROM_EPISODE '
+                '= 15) and runs its state-machine half on '
+                'the set-visibility route. No check verdict '
+                'is consumed, so it stays operational.'},
+    'tool.docpage_readability': {
+        'home': _TOOLS + 'docpage_readability.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+    'tool.small_speaker_check': {
+        'home': _TOOLS + 'small_speaker_check.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+    'tool.unexpected_text_scan': {
+        'home': _TOOLS + 'unexpected_text_scan.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+    'tool.golden_diff': {
+        'home': _TOOLS + 'golden_diff.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+    'tool.music_bed': {
+        'home': _TOOLS + 'music_bed.py', 'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'Verification half: the hash-verified track '
+                'bank + seeded pick. First production use '
+                'is E16.'},
+    'tool.quota_guard': {
+        'home': _TOOLS + 'quota_guard.py', 'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'note': 'No production consumer of its verdict.'},
+}
+
+
+CATEGORIES = ('claim_binding', 'licence_record',
+              'design_framing', 'word_sync',
+              'render_integrity', 'final_viewing')
+_VERDICTS = frozenset({'PASS', 'FAIL', 'INCOMPLETE',
+                       'NOT_APPLICABLE'})
+_DECIDING_ROLES = frozenset({'core', 'subordinate'})
+_FINDING_ROLES = frozenset({'advisory', 'shadow'})
+
+
+def _class_outcome(member_ids, verdicts):
+    """The outcome of one deciding class: FAIL when any
+    member FAILs; INCOMPLETE when any member is missing or
+    INCOMPLETE and none FAIL (absence is never a pass);
+    PASS only when every member is present and PASS or
+    NOT_APPLICABLE."""
+    outcome = 'PASS'
+    for rid in member_ids:
+        verdict = verdicts.get(rid)
+        if verdict == 'FAIL':
+            return 'FAIL'
+        if verdict is None or verdict == 'INCOMPLETE':
+            outcome = 'INCOMPLETE'
+    return outcome
+
+
+def category_report(record_verdicts):
+    """The six lean-contract category outcomes for one
+    record's per-check verdicts.
+
+    `record_verdicts` maps registry id -> verdict, one of
+    PASS / FAIL / INCOMPLETE / NOT_APPLICABLE. An unknown
+    id or an invalid verdict raises ValueError — the
+    report fails closed rather than guessing.
+
+    A category is decided ONLY by its core/subordinate
+    members: FAIL if any of them FAILs; INCOMPLETE if any
+    is missing or INCOMPLETE and none FAIL; PASS only when
+    every one is present and PASS / NOT_APPLICABLE.
+    Advisory and shadow members never decide a category:
+    their FAILs are returned in `advisory_findings`.
+    Precondition members decide nothing either; they are
+    reported as one `preconditions` outcome under the same
+    absence-is-never-a-pass rule. Operational members are
+    not release checks and are ignored.
+
+    Nothing consumes this report yet (Stage 1 records
+    reality; authority moves in a later stage)."""
+    if not isinstance(record_verdicts, dict):
+        raise ValueError(
+            'record_verdicts must be a mapping of registry '
+            'id -> verdict')
+    for rid, verdict in record_verdicts.items():
+        if rid not in CHECK_REGISTRY:
+            raise ValueError(f'unknown registry id: {rid!r}')
+        if verdict not in _VERDICTS:
+            raise ValueError(
+                f'invalid verdict for {rid!r}: {verdict!r}')
+    categories = {}
+    for category in CATEGORIES:
+        members = [rid for rid, entry in CHECK_REGISTRY.items()
+                   if entry['category'] == category
+                   and entry['role'] in _DECIDING_ROLES]
+        categories[category] = _class_outcome(
+            members, record_verdicts)
+    preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
+                     if entry['role'] == 'precondition']
+    findings = [rid for rid, entry in CHECK_REGISTRY.items()
+                if entry['role'] in _FINDING_ROLES
+                and record_verdicts.get(rid) == 'FAIL']
+    return {'categories': categories,
+            'preconditions': _class_outcome(
+                preconditions, record_verdicts),
+            'advisory_findings': findings}
+
+
+def _report_cli(argv):
+    import json
+    import sys
+    if len(argv) != 2 or argv[0] != 'report':
+        print('usage: lean_contract.py report <record.json>',
+              file=sys.stderr)
+        return 2
+    with open(argv[1], encoding='utf-8') as fh:
+        verdicts = json.load(fh)
+    print(json.dumps(category_report(verdicts), indent=2,
+                     sort_keys=True))
+    return 0
+
+
+if __name__ == '__main__':
+    import sys
+    raise SystemExit(_report_cli(sys.argv[1:]))
