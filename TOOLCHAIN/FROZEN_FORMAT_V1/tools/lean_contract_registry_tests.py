@@ -22,19 +22,32 @@ not from the registry's own say-so):
     layer has a registry entry; the two layers this module
     itself names advisory (ADVISORY_LAYERS) record
     blocks_today=False and every other recorded layer True.
+  * youtube_upload.py is read as TEXT: _catalogue_step
+    composes its ok from compare_catalogue's verdict, and
+    cmd_set_visibility raises on a not-ok catalogue verdict
+    BEFORE the update_video_status call — the mechanical
+    derivation of tool.catalogue_check's blocks_today=True
+    (audit fix round, 2026-12-08: the Stage 1 note had
+    recorded that no verdict is consumed; the code consumes
+    it and blocks publication on it).
   * every registry entry's home file exists in the tree.
 
 What is ASSERTED (the settled inventory's accounting,
 recorded in the Step 0 inventory + docs/DECISIONS.md):
   * the 93-id list below is the inventory's enumeration,
     written out explicitly in this test's id scheme.
-  * the blocking count 74: entries with blocks_today=True
-    OUTSIDE the focal_face family number exactly 74. Six
+  * the blocking count 75: entries with blocks_today=True
+    OUTSIDE the focal_face family number exactly 75. Six
     focal_face entries also carry blocks_today=True at
     finding level (unstamped/split sites), but their force
     is exercised through preflight.validator, which the
     inventory counts once — so the family adds no second
-    count. Total blocks_today=True entries: 80.
+    count. Total blocks_today=True entries: 81. (The
+    Stage 1 landing recorded 74/80: it carried the Step 0
+    inventory's misreading of catalogue_check as
+    verdict-consumer-less. The audit fix round corrected
+    the entry and both counts; the correction is recorded
+    in docs/DECISIONS.md.)
 
 Usage: python3 tools/lean_contract_registry_tests.py
 Exit 0 when every expectation holds.
@@ -128,7 +141,7 @@ EXPECTED_IDS = [
     'focal_face.contract_focal_required',
     # shadow + measurement (inventory 84-85)
     'parity.film_parity_check', 'tool.asset_mix',
-    # no-consumer tools (inventory 86-93)
+    # standalone tools (inventory 86-93)
     'tool.design_precheck', 'tool.catalogue_check',
     'tool.docpage_readability', 'tool.small_speaker_check',
     'tool.unexpected_text_scan', 'tool.golden_diff',
@@ -181,6 +194,13 @@ def test_coverage():
                 and e['role'] == 'core']
         expect(f'(a) category {cat} has a core member',
                len(core) >= 1)
+        deciding = [rid for rid, e in REG.items()
+                    if e['category'] == cat
+                    and e['role'] in ('core', 'subordinate')]
+        expect(f'(a) category {cat} has at least one '
+               f'deciding (core/subordinate) member — a '
+               f'category outcome can never be a vacuous '
+               f'PASS', len(deciding) >= 1)
 
 
 def test_blocking_set():
@@ -189,12 +209,17 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 74 (the inventory total)',
-           len(counted) == 74, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 80 (74 counted + '
+           'family is exactly 75 (the corrected inventory '
+           'total)',
+           len(counted) == 75, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 81 (75 counted + '
            '6 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 80, f'got {len(blocking)}')
+           len(blocking) == 81, f'got {len(blocking)}')
+    expect('(b) catalogue_check is in the blocking set '
+           '(its comparison verdict gates publication — '
+           'see the [mech] probe below)',
+           'tool.catalogue_check' in blocking)
     expect('(b) V1 and F9 are in the blocking set',
            'stage.v1_voice_synthesis_take_count' in blocking
            and 'stage.f9_join_determinism' in blocking)
@@ -228,14 +253,47 @@ def test_blocking_set():
            'blocking core registry entry', fg)
     es_text = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
                'episode_state.py').read_text()
-    m = re.search(r'MACHINE_RULES\s*=\s*\{(.*?)\n\}',
-                  es_text, re.S)
-    rule_ids = set(re.findall(r"'([A-Z]\d+)'", m.group(1)))
+    # Bounded between the two table markers: the
+    # MACHINE_RULES literal closes on its last entry's
+    # line (no standalone closing brace), so a brace-
+    # bounded regex over-matches into ATTESTATION_RULES
+    # (audit fix round, 2026-12-08).
+    mr_lo = es_text.index('MACHINE_RULES = {')
+    mr_hi = es_text.index('ATTESTATION_RULES', mr_lo)
+    rule_ids = set(re.findall(r"'([A-Z]\d+)'",
+                              es_text[mr_lo:mr_hi]))
     expect('(b) [mech] MACHINE_RULES literal read from '
            'episode_state.py text names D12/D15/D16/F7/F8/'
            'V1/F9 (and D6/D13/D14)',
            {'D12', 'D15', 'D16', 'F7', 'F8', 'V1', 'F9',
             'D6', 'D13', 'D14'} <= rule_ids, str(rule_ids))
+    yu_text = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
+               'youtube_upload.py').read_text()
+    cs_lo = yu_text.index('def _catalogue_step')
+    cs_hi = yu_text.index('\ndef ', cs_lo + 1)
+    cs_seg = yu_text[cs_lo:cs_hi]
+    expect('(b) [mech] _catalogue_step composes its ok '
+           'from the append AND compare_catalogue\'s '
+           'verdict (the comparison verdict is consumed)',
+           'verdict["comparison"] = cc.compare_catalogue('
+           in cs_seg
+           and 'verdict["ok"] = bool(verdict.get('
+           '"appended"))' in cs_seg
+           and 'verdict["comparison"]["ok"]' in cs_seg)
+    sv_lo = yu_text.index('def cmd_set_visibility')
+    sv_hi = yu_text.index('\ndef ', sv_lo + 1)
+    sv_seg = yu_text[sv_lo:sv_hi]
+    gate = re.search(
+        r'if not catalogue_verdict\.get\("ok"\):\s*\n'
+        r'\s*raise UploadError', sv_seg)
+    expect('(b) [mech] cmd_set_visibility raises on a '
+           'not-ok catalogue verdict BEFORE the '
+           'update_video_status visibility change',
+           'catalogue_verdict = _catalogue_step(args, '
+           'token)' in sv_seg
+           and gate is not None
+           and sv_seg.index('update_video_status(')
+           > gate.start())
     stage_ok = all(
         REG[f'stage.{slug}']['blocks_today']
         for slug in ('d12_samples_measurement',
@@ -322,10 +380,18 @@ def test_category_report():
            lean_contract.category_report(v)['categories']
            ['final_viewing'] == 'INCOMPLETE')
     v = _all('NOT_APPLICABLE')
-    expect('(c) NOT_APPLICABLE counts as present and '
-           'passing',
+    expect('(c) NOT_APPLICABLE on deciding members makes '
+           'every category INCOMPLETE (a deciding fact '
+           'cannot be "not applicable")',
+           all(s == 'INCOMPLETE' for s in
+               lean_contract.category_report(v)
+               ['categories'].values()))
+    v = _all('PASS')
+    v['stage.f7_final_film_cold_review'] = 'NOT_APPLICABLE'
+    expect('(c) F7 NOT_APPLICABLE with all else PASS '
+           'makes final_viewing INCOMPLETE, not PASS',
            lean_contract.category_report(v)['categories']
-           ['licence_record'] == 'PASS')
+           ['final_viewing'] == 'INCOMPLETE')
     v = _all('PASS')
     v['layer.face_overlap'] = 'FAIL'
     v['focal_face.face_box_shape'] = 'FAIL'
@@ -360,6 +426,18 @@ def test_category_report():
             raised = True
         expect(f'(c) an unknown id / invalid verdict '
                f'fails closed: {list(bad)[0]}', raised)
+    try:
+        lean_contract.category_report(
+            {'preflight.geometry': ['PASS']})
+        raised, wrong_type = False, False
+    except ValueError:
+        raised, wrong_type = True, False
+    except TypeError:
+        raised, wrong_type = False, True
+    expect('(c) an unhashable verdict raises ValueError '
+           '(the documented failure), never a bare '
+           'TypeError from the membership test',
+           raised and not wrong_type)
     with tempfile.TemporaryDirectory() as td:
         rec = Path(td) / 'record.json'
         rec.write_text(json.dumps(

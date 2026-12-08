@@ -180,8 +180,11 @@ def excused_layers(record):
 #                 makes advisory (ADVISORY_LAYERS above)
 #   parity.       the film parity measurement
 #   tool.         a standalone tool (the asset-mix measurement
-#                 + the tools whose verdict no production
-#                 consumer reads)
+#                 + the standalone tools; of these,
+#                 catalogue_check's comparison verdict IS
+#                 consumed by its production route — see its
+#                 entry — and the other seven tools'
+#                 verdicts no production consumer reads)
 #
 # Entry fields:
 #   home         repo-relative path of the check's home file
@@ -204,8 +207,12 @@ def excused_layers(record):
 # findings block — but they block THROUGH the validator
 # layer, which the inventory counts once, at
 # preflight.validator. The inventory's settled blocking
-# total (74) therefore counts the family's force at the
-# validator entry, not per family entry.
+# total (75, as corrected by the audit fix round of
+# 2026-12-08 — the Stage 1 landing first recorded 74,
+# carrying the Step 0 inventory's misreading of
+# catalogue_check as verdict-consumer-less) therefore
+# counts the family's force at the validator entry, not
+# per family entry.
 #
 # NOTHING consumes CHECK_REGISTRY or category_report yet, by
 # design: this stage records reality. Authority moves in a
@@ -742,8 +749,9 @@ CHECK_REGISTRY = {
         'role': 'operational', 'blocks_today': False,
         'note': 'Measurement only; its cap is '
                 'stage.d15_asset_mix_cap.'},
-    # --- tools with no production consumer of their
-    # verdict (inventory 86-93) ---
+    # --- standalone tools (inventory 86-93): seven have
+    # no production consumer of their verdict;
+    # catalogue_check's verdict IS consumed (its entry) ---
     'tool.design_precheck': {
         'home': _TOOLS + 'design_precheck.py',
         'category': None,
@@ -752,13 +760,21 @@ CHECK_REGISTRY = {
     'tool.catalogue_check': {
         'home': _TOOLS + 'catalogue_check.py',
         'category': None,
-        'role': 'operational', 'blocks_today': False,
-        'note': 'CORRECTION to the register: catalogue_check '
-                'HAS a production consumer — youtube_upload.py '
-                'loads it (CATALOGUE_MANDATORY_FROM_EPISODE '
-                '= 15) and runs its state-machine half on '
-                'the set-visibility route. No check verdict '
-                'is consumed, so it stays operational.'},
+        'role': 'operational', 'blocks_today': True,
+        'note': 'CORRECTION (audit fix round, 2026-12-08; '
+                'supersedes the Stage 1 note, which said no '
+                'verdict is consumed): the consumer DOES '
+                'consume the comparison verdict. '
+                'youtube_upload.py loads catalogue_check; '
+                '_catalogue_step sets its verdict ok = '
+                'appended AND compare_catalogue(...)["ok"], '
+                'and cmd_set_visibility raises UploadError '
+                'BEFORE any visibility change when that '
+                'verdict is not ok. The step is mandatory '
+                'from episode 15 '
+                '(CATALOGUE_MANDATORY_FROM_EPISODE = 15) on '
+                'the set-visibility route — so a catalogue '
+                'mismatch blocks publication today.'},
     'tool.docpage_readability': {
         'home': _TOOLS + 'docpage_readability.py',
         'category': None,
@@ -801,18 +817,23 @@ _DECIDING_ROLES = frozenset({'core', 'subordinate'})
 _FINDING_ROLES = frozenset({'advisory', 'shadow'})
 
 
-def _class_outcome(member_ids, verdicts):
-    """The outcome of one deciding class: FAIL when any
+def _class_outcome(member_ids, verdicts, deciding=False):
+    """The outcome of one class of members: FAIL when any
     member FAILs; INCOMPLETE when any member is missing or
     INCOMPLETE and none FAIL (absence is never a pass);
-    PASS only when every member is present and PASS or
-    NOT_APPLICABLE."""
+    PASS only when every member is present and PASS. For
+    a DECIDING class (deciding=True — a category's core /
+    subordinate members) a member marked NOT_APPLICABLE
+    also makes the outcome INCOMPLETE: a deciding fact
+    cannot be "not applicable"."""
     outcome = 'PASS'
     for rid in member_ids:
         verdict = verdicts.get(rid)
         if verdict == 'FAIL':
             return 'FAIL'
         if verdict is None or verdict == 'INCOMPLETE':
+            outcome = 'INCOMPLETE'
+        elif deciding and verdict == 'NOT_APPLICABLE':
             outcome = 'INCOMPLETE'
     return outcome
 
@@ -828,8 +849,11 @@ def category_report(record_verdicts):
 
     A category is decided ONLY by its core/subordinate
     members: FAIL if any of them FAILs; INCOMPLETE if any
-    is missing or INCOMPLETE and none FAIL; PASS only when
-    every one is present and PASS / NOT_APPLICABLE.
+    is missing, INCOMPLETE or NOT_APPLICABLE and none
+    FAIL; PASS only when every one is present and PASS.
+    (A deciding member marked NOT_APPLICABLE makes its
+    category INCOMPLETE: a deciding fact cannot be "not
+    applicable".)
     Advisory and shadow members never decide a category:
     their FAILs are returned in `advisory_findings`.
     Precondition members decide nothing either; they are
@@ -844,9 +868,11 @@ def category_report(record_verdicts):
             'record_verdicts must be a mapping of registry '
             'id -> verdict')
     for rid, verdict in record_verdicts.items():
-        if rid not in CHECK_REGISTRY:
+        if not isinstance(rid, str) \
+                or rid not in CHECK_REGISTRY:
             raise ValueError(f'unknown registry id: {rid!r}')
-        if verdict not in _VERDICTS:
+        if not isinstance(verdict, str) \
+                or verdict not in _VERDICTS:
             raise ValueError(
                 f'invalid verdict for {rid!r}: {verdict!r}')
     categories = {}
@@ -855,7 +881,7 @@ def category_report(record_verdicts):
                    if entry['category'] == category
                    and entry['role'] in _DECIDING_ROLES]
         categories[category] = _class_outcome(
-            members, record_verdicts)
+            members, record_verdicts, deciding=True)
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
                      if entry['role'] == 'precondition']
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
