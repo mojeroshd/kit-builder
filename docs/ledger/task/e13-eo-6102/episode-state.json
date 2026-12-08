@@ -1,0 +1,297 @@
+{
+  "episode": "e13-eo-6102",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-02",
+      "prev_digest": "3633755f21143a19fcb13762999c33eff7ee1745bb7a8688abdb90a99890e73f",
+      "recorded_by": "Agent (E13 Gate 1 comparison re-record: preserved competitor descriptions bound)",
+      "sealed_on": "2026-12-02T23:41:06+00:00",
+      "sha256": "68ecce8a440c49be93549b5efda96224cc1e51ca8ece0a9a1279434bd54a9b76"
+    },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        },
+        {
+          "rule": "D12",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "bcd8ea8725a0fe0da0af7735c572e00ea3232cf4f756f5681bd7655e1289527c",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e13-eo-6102/cold-review-triage-samples.md",
+        "triage_sha256": "316d89ba08101ed7bc1a0dbaacd5061f3df1d80af980ba71008eca944af371e6"
+      },
+      "date": "2026-12-03",
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "preflight-record.json",
+        "sha256": "f83bc9e90425fae5d673e65d1ae3338606fda4c7bf2a4f1e5ab54b314a2670f2"
+      },
+      "prev_digest": "ead3dcb1f68ddd5ce4f242a98c65bcd58fb79a2e4745836551835b658b5a23f3",
+      "recorded_by": "coordinator",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "1b88d267f951af695c7c143137aba5b016c074e45b07e6f70f434b3d50a7c89d",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e13/docs/exceptions-register.json",
+          "sha256": "00393b572ed6b3a7e52b64b80bb7b23691e384763515818cb6cbf28af846b17f"
+        },
+        "face_status": "ADJUDICATED",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-03T05:11:31+00:00",
+      "sha256": "536cf9f127c523506613ef40e7c72c7ff4c0ff1047eb8bf742d7e1e212b8c0de",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 7,
+          "results": [
+            {
+              "qid": "Q-E13_09",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_20",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_33",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_34",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_41",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_44",
+              "verdict": "match"
+            },
+            {
+              "qid": "Q-E13_45",
+              "verdict": "match"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e13-eo-6102/stills-pack.json",
+        "pack_sha256": "6468fb79446676d940629960bdcbdbb409b8afa32e16afb972e6dbef65a2eecf",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e13-eo-6102/stills-triage.md",
+        "triage_sha256": "4f162ec3cd2c1fd00112f67877e84fe62701ed83740d739108991ddd305c84dc"
+      }
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-03",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "445e469e57b48c543234132c6091a619ed5460ccbcc72d6c339fd90029797c8e"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "2bde47fd140b7fb02471011ca8f2ba2a3d804ffb2f8dafd1fdc7213679aa744e"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "6d511b1693ee72c78dc3258f95fba6e400daa5e77531e06fd6e46168375926ab"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "30df8acda3cf6e24627500c13d182bfdb790a660606f1b08dcb0e6b0b8900f6c"
+          }
+        },
+        "reviewer": "Independent X1 story-craft sheet (x1-review.md) built from two parallel pre-lock red-team rounds — Xingchi Sol (13 findings) and Duck Opus 5.5 (17 findings), both FIX-THEN-LOCK; adjudication against claim-ledger.csv in build/redteam-adjudication.md (one material error caught by both: the C45 return figure first drafted as a withdrawal); changed material re-reviewed by Duck (x1-recheck.md): five further precision fixes applied, nine must-fix verdicts PASS, overall LOCK, 2026-12-02"
+      },
+      "prev_digest": "3613b781fc56fa06387aa574f04f831523c8a85bc16cd4fc0fc8da98e0e6cdc5",
+      "recorded_by": "Agent (E13 text lock)",
+      "sealed_on": "2026-12-03T00:01:06+00:00",
+      "sha256": "dac39084d5be4b9dea38f06b3f71ab15042ea4c235c3c0618a0d5c519ce26b13"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-02",
+      "prev_digest": null,
+      "recorded_by": "coordinator",
+      "sealed_on": "2026-12-02T23:40:05+00:00",
+      "sha256": "fd20412688a8f8d5c6537fa167bdb844851858c69c758d10eca1487be43838ff"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "bf01de32d183f6a373170bcfe239293a1dc8fc65392812145d69be48d14440ee"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "e439858566a219ce603be65acb43e3d357a548d5d9957f9bba30dd0a5351bae2"
+        },
+        "repair_requests": 0,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "382965e5ac8870ff9074ba3c991f1d30b7766f9aa9c5b39d48ec8b061600f343"
+        }
+      },
+      "date": "2026-12-03",
+      "prev_digest": "9886a363a5614f80d6ad300d1642fd30ad4492bfc68fba1b22579b00d02ccf14",
+      "recorded_by": "Agent (E13 voice)",
+      "sealed_on": "2026-12-03T00:08:59+00:00",
+      "sha256": "e439858566a219ce603be65acb43e3d357a548d5d9957f9bba30dd0a5351bae2"
+    }
+  },
+  "state_sha256": "371194ff4453d6d9fbb04f5f1d7ddfec2e647a0e6734a8faee350cd4af719e0f"
+}

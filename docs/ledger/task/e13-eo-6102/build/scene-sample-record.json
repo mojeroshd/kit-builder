@@ -1,0 +1,47 @@
+{
+ "attestation_notes": {
+  "D2_D3": "The episode carries one MapShot (E13_20, the 1914 Federal Reserve districts map). It draws NO route: the shot's declared 12-point polyline was frame-verified at the stills stage as a meaningless zigzag and the route was removed at the cold-review fix round (the MapShot contract allows a path-less shot end to end); the districts map carries the shot on its camera drift while the cues speak the flow. All data appears in the consistent ledger-card style (number cards and the two AnimatedLineChart charts).",
+  "audio": "The samples carry the sealed narration master ONLY (narration_master.wav, sha256 c813ef59c8a1a90fe99a764511c384621fa20ad4ced154ebd2bb504d4912cc94, verified against the shotlist's master_sha256 binding before rendering). No music bed and no sound effects are in the samples: the bed is scored and mixed at the full-render stage, so music audibility is not judged on this file."
+ },
+ "checklist": {
+  "black_empty_stretches": "PASS \u2014 ffmpeg blackdetect (d=0.5, pix_th=0.10) over the whole file: no black stretch >= 0.5 s. The QuoteCard E13_35 is a designed dust-matte with the quote and attribution fully revealed (frame-verified), not an empty stretch.",
+  "chart_finals_held": "PASS \u2014 both AnimatedLineChart shots draw on at a constant rate and land on a held final state: E13_33 final geometry identical at sample 39.2 s and 41.3 s (hold 2.76 s by design), E13_45 identical at 65.0 s and 67.7 s (hold 3.49 s); frame deltas between the paired finals are the backdrops' camera drift only (PSNR 37.5 dB / 33.3 dB). E13_45's dashed revaluation break and its 'Revalued to $35' note are placed clear.",
+  "counters": "PASS \u2014 E13_09 counts truly: $3,550,720 (sample 7.0 s) -> $723,552,751 (8.2 s) -> $760,000,000 (9.4 s), then holds the final value to the shot's end (verified at 10.4 s, 16.5 s, 18.6 s). No stepping, no vanishing.",
+  "mapshot_drift": "PASS \u2014 E13_20's camera drifts across the districts map (PSNR 11.1 dB between sample 20.0 s and 31.5 s frames) and no route line is drawn at any probed instant.",
+  "no_sfx": "PASS \u2014 by construction and by scan: the only audio in the file is the sealed narration master; there is nothing else to hear.",
+  "readable_text": "PASS \u2014 every sampled text is legible at 1920x1080: the reframed newspaper headline complete with margin, the number card and its label line, both chart titles/callouts/axis labels, the quote and its attribution, and all credits bottom-left with the gold bar.",
+  "text_timing_collisions": "PASS \u2014 in every extracted check frame the on-screen text sits inside its own shot window with no collisions; plates hug their text and no text is cut off at a frame edge."
+ },
+ "cold_review": {
+  "status": "DONE \u2014 Gemini-web video cold review of this exact file (2026-12-03, fixed cold prompt verbatim, excerpt map built before the review): no accepted defects; all findings rejected with frame/map evidence in cold-review-triage-samples.md (packet root). Two design points flagged to the owner at delivery: the unlabeled 1837/1971 chart points (kept) and the QuoteCard lead-in pacing."
+ },
+ "d15": {
+  "note": "Text-page flat backing 29.383% of runtime against the 40% cap (preflight asset_mix) \u2014 no waiver needed."
+ },
+ "date": "2026-12-03",
+ "deliverable": {
+  "duration_s": 70.09,
+  "excerpts": "the seven high-risk shots, each shown whole, in episode order: E13_05 (episode 41.24-45.62 s), E13_09 (72.06-86.54 s), E13_20 (191.38-204.96 s), E13_33 (323.79-332.99 s), E13_35 (338.53-353.21 s), E13_45 (438.12-449.74 s), E13_53 (497.66-499.74 s); excerpt map at build/samples-excerpt-map.md, written from the sealed shotlist BEFORE any video review",
+  "file": "e13-samples.mp4",
+  "fps": 30,
+  "frames": 2102,
+  "resolution": "1920x1080",
+  "review_encode": "e13-samples-review.mp4 (CRF 28 re-encode of the same file, for the web review routes and the GitHub release)",
+  "sha256": "bcd8ea8725a0fe0da0af7735c572e00ea3232cf4f756f5681bd7655e1289527c",
+  "size_bytes": 43260826
+ },
+ "episode": "E13 \u2014 EO 6102 (1933)",
+ "format_library": "Frozen Format v2.11 (library frozen 2026-11-29) + AnimatedLineChart, the v2.12 additive admission, live on this episode branch; shotlist is JSON data, template IDs only; 62 shots, 60 unique assets, no asset repeated",
+ "recorded_by": "samples build agent (Gate 4 scene-sample build)",
+ "stage": "scene_sample",
+ "stills_review": {
+  "status": "PASS \u2014 Gemini-web cold review of the 62-shot stills pack (21 sheets, 7 muted-probe questions, all 7 match with notes in stills-triage.md): two accepted defects (E13_05 framing, E13_20 route) fixed and re-rendered; pack rebuilt (pack_sha256 6468fb79446676d940629960bdcbdbb409b8afa32e16afb972e6dbef65a2eecf); bounded re-review of the two changed sheets completed \u2014 E13_20 confirmed fixed (no route, no title, as designed), E13_05 residual complaint rejected on the coordinator's frame comparison (see stills-triage.md)."
+ },
+ "verification": {
+  "audio_master": "narration_master.wav: 583.91 s, sha256 c813ef59c8a1a90fe99a764511c384621fa20ad4ced154ebd2bb504d4912cc94 \u2014 the sealed Gate 3 master, hash-verified against the shotlist binding in the build script before any frame rendered",
+  "face_layer": "PASS \u2014 61 backed shots, 43 protected faces, 8 adjudicated, 0 violations (bound preflight record)",
+  "samples_scan": "PASS \u2014 no black stretch >= 0.5 s (blackdetect, pix_th 0.10); two silences >= 1.0 s at -50 dB (sample 40.16-41.72 s across the E13_33/E13_35 join and 53.04-54.34 s inside E13_35) are natural pauses in the sealed narration master itself, not dropouts; samples measure -19.23 LUFS, TP +0.99 \u2014 the raw sealed narration level, since no mix exists at Gate 4; loudnorm to the episode target happens in the full-render mix",
+  "still_preflight": "PASS \u2014 bound preflight record b574f887500a87f7 (shotlist 46042293baf8\u2026, pack 6468fb794466\u2026): validator, layout, geometry, word-sync, assembly, window-gates, stills-pack, band-fit and face-overlap layers all PASS",
+  "validate_shotlist": "PASS \u2014 62 shots, 75 cues covered exactly once, 60 unique assets, all text within limits, all holds satisfy D6 (frozen validator, verbatim at the fix-round preflight)"
+ }
+}
