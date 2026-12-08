@@ -34,20 +34,42 @@ not from the registry's own say-so):
 
 What is ASSERTED (the settled inventory's accounting,
 recorded in the Step 0 inventory + docs/DECISIONS.md):
-  * the 93-id list below is the inventory's enumeration,
-    written out explicitly in this test's id scheme.
-  * the blocking count 75: entries with blocks_today=True
-    OUTSIDE the focal_face family number exactly 75. Six
+  * the 97-id list below is the inventory's enumeration
+    plus the four entries fix round 2 (2026-12-08) added
+    (see below), written out explicitly in this test's
+    id scheme.
+  * the blocking count 79: entries with blocks_today=True
+    OUTSIDE the focal_face family number exactly 79. Six
     focal_face entries also carry blocks_today=True at
     finding level (unstamped/split sites), but their force
     is exercised through preflight.validator, which the
     inventory counts once — so the family adds no second
-    count. Total blocks_today=True entries: 81. (The
+    count. Total blocks_today=True entries: 85. (The
     Stage 1 landing recorded 74/80: it carried the Step 0
     inventory's misreading of catalogue_check as
     verdict-consumer-less. The audit fix round corrected
-    the entry and both counts; the correction is recorded
-    in docs/DECISIONS.md.)
+    the entry and both counts \u2014 75/81; fix round 2 then
+    added the four entries below \u2014 79/85. Both
+    corrections are recorded in docs/DECISIONS.md.)
+  * fix round 2 additions: stage.a4_proof_narration (a
+    machine-enforced text_lock check the inventory missed
+    entirely \u2014 no STAGE_RULES line, not in
+    ATTESTATION_RULES) and the three preflight runner
+    guards (missing --narration, missing --alignment,
+    empty shotlist), which abort the run before any layer
+    runs. The mechanical layer extraction below stays
+    scoped to the record's layers dict: the guards are
+    not layers and claim no layer entry.
+  * the focal/face stamp match (fix round 2): the audit's
+    stamped findings are recognised by their EMISSION
+    SHAPE \u2014 validate_shotlist.py's check_focal_face ends
+    each stamped finding with a parenthesised group
+    opening with the stamp. The behavioural cases in
+    test_stamp_matching quote the four real emission
+    formats and the executed smuggling reproduction.
+  * the report CLI rejects a record whose JSON carries a
+    duplicated id (fix round 2): a duplicate silently kept
+    its last value, erasing a core FAIL behind a PASS.
 
 Usage: python3 tools/lean_contract_registry_tests.py
 Exit 0 when every expectation holds.
@@ -78,6 +100,11 @@ EXPECTED_IDS = [
     'preflight.spec_parity', 'preflight.stills_pack',
     'preflight.band_fit', 'preflight.endcard',
     'preflight.audio_denylist',
+    # preflight runner guards (fix round 2: not layers —
+    # they abort the run before any layer runs)
+    'preflight.missing_narration',
+    'preflight.missing_alignment',
+    'preflight.empty_shotlist',
     # validator internal checks (inventory 16-48)
     'validator.input_load', 'validator.episode_identity',
     'validator.licence_allowlist',
@@ -130,6 +157,9 @@ EXPECTED_IDS = [
     'stage.f8_stills_pack_review',
     'stage.v1_voice_synthesis_take_count',
     'stage.f9_join_determinism',
+    # A4 (fix round 2: in no prior count — no
+    # STAGE_RULES line, not in ATTESTATION_RULES)
+    'stage.a4_proof_narration',
     # advisory layers (inventory 75-76)
     'layer.face_overlap', 'layer.zoom_framing',
     # focal/face family (inventory 77-83)
@@ -160,11 +190,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 93 ids',
-           len(EXPECTED_IDS) == 93
-           and len(set(EXPECTED_IDS)) == 93)
-    expect('(a) the registry has exactly 93 entries',
-           len(REG) == 93, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 97 ids',
+           len(EXPECTED_IDS) == 97
+           and len(set(EXPECTED_IDS)) == 97)
+    expect('(a) the registry has exactly 97 entries',
+           len(REG) == 97, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -209,13 +239,28 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 75 (the corrected inventory '
-           'total)',
-           len(counted) == 75, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 81 (75 counted + '
+           'family is exactly 79 (the corrected inventory '
+           'total: 75 + A4 + the three preflight runner '
+           'guards, fix round 2)',
+           len(counted) == 79, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 85 (79 counted + '
            '6 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 81, f'got {len(blocking)}')
+           len(blocking) == 85, f'got {len(blocking)}')
+    expect('(b) A4 proof_narration is in the blocking set '
+           '(machine-enforced at text_lock for governed '
+           'entries)',
+           'stage.a4_proof_narration' in blocking)
+    guards = {'preflight.missing_narration',
+              'preflight.missing_alignment',
+              'preflight.empty_shotlist'}
+    expect('(b) the three preflight runner guards are in '
+           'the blocking set, as preconditions with no '
+           'category (they abort before any layer runs)',
+           guards <= blocking
+           and all(REG[g]['role'] == 'precondition'
+                   and REG[g]['category'] is None
+                   for g in guards))
     expect('(b) catalogue_check is in the blocking set '
            '(its comparison verdict gates publication — '
            'see the [mech] probe below)',
@@ -458,6 +503,104 @@ def test_category_report():
             capture_output=True, text=True)
         expect('(c) the CLI refuses bad usage with exit 2',
                r.returncode == 2)
+        # Fix round 2: a duplicated id in the record JSON
+        # silently kept its LAST value — a core FAIL
+        # followed by a PASS exited 0 with the category
+        # PASS. The CLI now rejects duplicates outright.
+        pairs = ', '.join(
+            f'"{rid}": "PASS"' for rid in REG
+            if rid != 'preflight.word_sync')
+        dup = Path(td) / 'dup.json'
+        dup.write_text('{"preflight.word_sync": "FAIL", '
+                       '"preflight.word_sync": "PASS", '
+                       + pairs + '}')
+        r = subprocess.run(
+            [sys.executable, '-B', str(HERE / 'lean_contract.py'),
+             'report', str(dup)],
+            capture_output=True, text=True)
+        expect('(c) the CLI rejects a record with a '
+               'duplicated id (a core FAIL can no longer '
+               'hide behind a later PASS)',
+               r.returncode != 0
+               and 'duplicat' in (r.stderr + r.stdout).lower(),
+               f'rc={r.returncode} out={r.stdout[:200]} '
+               f'err={r.stderr[:200]}')
+
+
+# The four genuine emission formats of the focal/face
+# audit, quoted from validate_shotlist.py's
+# check_focal_face (the audit's only stamped emitter):
+# every stamped finding ENDS with a parenthesised group
+# opening with the stamp.
+GENUINE_STAMPED = [
+    # validate_shotlist.py: malformed pool face box
+    'E99_01: pool face box is malformed {\'x0\': 0.1} \u2014 '
+    'expected numeric x0/y0/x1/y1 with 0 <= x0 < x1 <= 1 '
+    'and 0 <= y0 < y1 <= 1 (focal/face audit)',
+    # validate_shotlist.py: face box, no --assets-dir
+    'E99_01: pool records a face box for this asset but '
+    'no --assets-dir was given \u2014 the crop geometry '
+    'cannot be verified (focal/face audit, root-fix build)',
+    # validate_shotlist.py: face leaves the frame
+    'E99_50: the audited face (centre 0.12, 0.61 of the '
+    'image) leaves the frame under the cover crop + camera '
+    '(lands at 0.05, 1.15) \u2014 set props.focal toward the '
+    'face or choose another asset (focal/face audit, '
+    'root-fix build; the E1 Fisher class)',
+    # validate_shotlist.py: focal-face proximity
+    'E99_02: props.focal (0.86, 0.85) lies outside the '
+    'recorded face box (0.84, 0.53)-(0.88, 0.60) expanded '
+    'by 0.25 of its size \u2014 the crop is anchored away '
+    'from the face the pool audit recorded (focal-face '
+    'audit, post-E8 fix build; the E8_11 class)',
+]
+
+
+def _validator_record(findings):
+    return {
+        'advisory': {
+            'contract': lean_contract.LEAN_RELEASE_CONTRACT,
+            'layers': {'validator': {'findings': findings}}},
+        'layers': {'validator': 'FAIL'}}
+
+
+def test_stamp_matching():
+    for f in GENUINE_STAMPED:
+        expect('(e) a genuine stamped finding (emission '
+               f'shape) excuses the validator: ...{f[-45:]}',
+               'validator' in lean_contract.excused_layers(
+                   _validator_record([f])))
+    expect('(e) a marking of only genuine stamped '
+           'findings excuses the validator',
+           'validator' in lean_contract.excused_layers(
+               _validator_record(GENUINE_STAMPED)))
+    # The executed reproduction (external audit, fix
+    # round 2): the stamp smuggled inside a filename in a
+    # BLOCKING finding \u2014 excused by the old plain-
+    # substring test, refused by the anchored match.
+    smuggled = ('shot E99_01: asset file gone '
+                '(focal/face audit).jpg missing from pool '
+                '\u2014 blocking')
+    expect('(e) the stamp smuggled inside a filename does '
+           'NOT excuse a blocking finding',
+           'validator' not in lean_contract.excused_layers(
+               _validator_record([smuggled])))
+    prose = ('E99_01: the focal/face audit is not the '
+             'source of this failure')
+    expect('(e) the stamp as bare prose does NOT excuse',
+           'validator' not in lean_contract.excused_layers(
+               _validator_record([prose])))
+    mid = ('E99_01: a failure (focal/face audit) with '
+           'more text after the stamp group')
+    expect('(e) a stamp group that does not END the '
+           'finding does NOT excuse',
+           'validator' not in lean_contract.excused_layers(
+               _validator_record([mid])))
+    expect('(e) one smuggled finding among genuine ones '
+           'keeps the whole FAIL blocking',
+           'validator' not in lean_contract.excused_layers(
+               _validator_record(
+                   GENUINE_STAMPED + [smuggled])))
 
 
 def test_existing_behaviour():
@@ -496,6 +639,7 @@ def main():
     test_blocking_set()
     test_category_report()
     test_existing_behaviour()
+    test_stamp_matching()
     print()
     if fails:
         print(f'LEAN-CONTRACT REGISTRY TESTS: FAIL '

@@ -15,6 +15,17 @@ marking validates here — contract id, non-empty findings,
 the focal/face audit's stamp on every validator finding,
 findings covering the record's own sections.
 
+The validator's stamp is matched by its EMISSION SHAPE
+(fix round 2, 2026-12-08): the audit's only stamped
+emitter (validate_shotlist.py's check_focal_face) ends
+each stamped finding with a parenthesised group opening
+with the stamp. The original plain-substring test
+excused any finding whose text merely CONTAINED the
+stamp — a blocking finding naming an asset file
+"gone (focal/face audit).jpg" was excused, defeating
+the gate (external audit; executed reproduction in
+lean_contract_registry_tests.py).
+
 This module is the single definition, by design. It lives
 in the frozen tools so both directions can reach it
 without crossing the tree boundary either way: the
@@ -32,9 +43,35 @@ smoke). No checker logic, threshold or audit lives
 here: this module only reads a record's `advisory`
 section against the record's own sections."""
 
+import re
+
 LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
 ADVISORY_LAYERS = frozenset({'face_overlap', 'zoom_framing'})
 FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
+# The stamp as the audit actually emits it
+# (validate_shotlist.py, check_focal_face — the only
+# stamped emitter): a parenthesised group OPENING with
+# the stamp at the very END of the finding:
+#   "(focal/face audit)"
+#   "(focal/face audit, root-fix build)"
+#   "(focal/face audit, root-fix build; the E1 Fisher
+#    class)"
+#   "(focal-face audit, post-E8 fix build; the E8_11
+#    class)"
+# Anchored to that shape (fix round 2, 2026-12-08): the
+# stamp appearing anywhere else — inside a filename,
+# in prose, mid-finding — does not mark a finding.
+FOCAL_AUDIT_STAMP_RE = re.compile(
+    r'\((?:focal/face audit|focal-face audit)'
+    r'(?:,[^()]*)?\)$')
+
+
+def _focal_stamped(finding):
+    """Whether `finding` carries the focal/face audit's
+    stamp in its emitted shape (see FOCAL_AUDIT_STAMP_RE).
+    """
+    return bool(FOCAL_AUDIT_STAMP_RE.search(
+        finding.strip()))
 # The layers whose FAIL verdict can stand under a
 # validated advisory marking. The validator is eligible
 # only through its focal/face audit (advisory_marking
@@ -52,11 +89,15 @@ def advisory_marking(record, layer):
     for this layer, a non-empty findings list of non-empty
     strings. The validator additionally requires every
     listed finding to carry the focal/face audit's own
-    stamp — the audit's geometric judgements are the
-    advisory class; its absence shapes (a malformed focal,
-    a dead map focal, an unreadable image) carry no stamp
-    and stay blocking, as does every other validator
-    check."""
+    stamp in its emitted shape (a parenthesised group
+    opening with the stamp at the finding's end —
+    _focal_stamped) — the audit's geometric judgements
+    are the advisory class; its absence shapes (a
+    malformed focal, a dead map focal, an unreadable
+    image) carry no stamp and stay blocking, as does
+    every other validator check. A finding that merely
+    mentions the stamp — inside a filename or in
+    prose — is not stamped and stays blocking."""
     if not isinstance(record, dict):
         return None
     adv = record.get('advisory')
@@ -75,8 +116,7 @@ def advisory_marking(record, layer):
                        for f in findings):
         return None
     if layer == 'validator':
-        if not all(any(stamp in f for stamp in
-                       FOCAL_AUDIT_STAMPS) for f in findings):
+        if not all(_focal_stamped(f) for f in findings):
             return None
     elif layer not in ADVISORY_LAYERS:
         return None
@@ -160,9 +200,16 @@ def excused_layers(record):
 # CHECK_REGISTRY names every production check in the settled
 # Step 0 inventory (93 checks; the inventory and its counting
 # rule — each named check once, at its home — are recorded in
-# docs/DECISIONS.md). Era-window-only rules (D13/D14, which
-# bind no current entry) are NOT registry entries: this
-# registry adopts the inventory's 93 convention explicitly.
+# docs/DECISIONS.md), PLUS the four checks the inventory
+# missed, added by fix round 2 (2026-12-08): A4
+# proof_narration (machine-enforced at text_lock; in no
+# prior count — no STAGE_RULES line, not in
+# ATTESTATION_RULES) and the three preflight runner guards
+# (missing --narration, missing --alignment, empty
+# shotlist). The registry therefore holds 97 entries.
+# Era-window-only rules (D13/D14, which bind no current
+# entry) are NOT registry entries: this registry adopts
+# the inventory's convention explicitly.
 #
 # Registry id scheme: "<prefix>.<slug>", where the prefix
 # names the check's home surface:
@@ -175,7 +222,10 @@ def excused_layers(record):
 #   final_gates.  a final_gates.py gate
 #   stage.        a [machine] stage rule (docs/STAGE_RULES.md,
 #                 enforced by episode_state.py /
-#                 render_chunks.py)
+#                 render_chunks.py); A4 is the one stage
+#                 entry with no STAGE_RULES line — it
+#                 lives only in episode_state.py's code
+#                 (fix round 2)
 #   layer.        a still_preflight layer the lean contract
 #                 makes advisory (ADVISORY_LAYERS above)
 #   parity.       the film parity measurement
@@ -206,13 +256,15 @@ def excused_layers(record):
 # behaviour per the inventory's per-site split: unstamped
 # findings block — but they block THROUGH the validator
 # layer, which the inventory counts once, at
-# preflight.validator. The inventory's settled blocking
-# total (75, as corrected by the audit fix round of
-# 2026-12-08 — the Stage 1 landing first recorded 74,
-# carrying the Step 0 inventory's misreading of
-# catalogue_check as verdict-consumer-less) therefore
-# counts the family's force at the validator entry, not
-# per family entry.
+# preflight.validator. The settled blocking total (79,
+# as corrected by the audit fix rounds of 2026-12-08 —
+# the Stage 1 landing first recorded 74, carrying the
+# Step 0 inventory's misreading of catalogue_check as
+# verdict-consumer-less; fix round 1 corrected that entry,
+# 75; fix round 2 added A4 and the three preflight runner
+# guards, 79) therefore counts the family's force at the
+# validator entry, not per family entry. Per-entry
+# blocks_today=True totals 85.
 #
 # NOTHING consumes CHECK_REGISTRY or category_report yet, by
 # design: this stage records reality. Authority moves in a
@@ -321,6 +373,38 @@ CHECK_REGISTRY = {
         'role': 'subordinate', 'blocks_today': True,
         'note': 'The sealed narration must clear the audio '
                 'denylist.'},
+    # --- preflight runner guards (fix round 2: NOT layers
+    # — each aborts the run with PREFLIGHT INCOMPLETE /
+    # exit 3 BEFORE any layer runs and writes no record;
+    # unlisted by the Step 0 inventory) ---
+    'preflight.missing_narration': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Runner guard: no --narration supplied —'
+                'the narration-binding check cannot run and '
+                'no narration hash can be bound; the run '
+                'aborts INCOMPLETE (exit 3) before any layer '
+                'runs and writes no record (v2.11, Class '
+                'M1, F-39).'},
+    'preflight.missing_alignment': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Runner guard: no --alignment supplied —'
+                'the ASR stream cannot be bound to the '
+                'sealed narration alignment; the run aborts '
+                'INCOMPLETE (exit 3) before any layer runs '
+                'and writes no record (v2.12 item 9).'},
+    'preflight.empty_shotlist': {
+        'home': _TOOLS + 'still_preflight.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Runner guard: the shotlist carries no '
+                'shots — every layer would measure '
+                'nothing; the run aborts INCOMPLETE '
+                '(exit 3) before any layer runs and writes '
+                'no record (v2.11, Class M1, F-38).'},
     # --- validator internal checks (inventory 16-48) ---
     'validator.input_load': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -661,6 +745,34 @@ CHECK_REGISTRY = {
                 'DETERMINISM_BLOCKING_FROM_EPISODE = 15). '
                 'Missing from the register\u2019s 91; '
                 'settled into the 93 by Step 0.'},
+    'stage.a4_proof_narration': {
+        'home': _TOOLS + 'proof_narration.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'note': 'A4 [machine, code-only]: the narration '
+                'proof \u2014 US spelling, doubled words and '
+                'the grammar-slip classes \u2014 run by '
+                'episode_state.py (_proof_errors, via '
+                '_stage_check_proof) on the bound narration '
+                'at text_lock record AND verify; violations '
+                'block. Era-gated by PROOF_FROM (the '
+                'library 2.9 release date): earlier entries '
+                'verify exactly as before. In NO prior '
+                'count (fix round 2): no STAGE_RULES.md '
+                'line and not in ATTESTATION_RULES \u2014 '
+                'episode_state calls it rule A4\u2019s '
+                'mechanical half (v2.9, item 17). Category '
+                'is None, deliberately: the six categories '
+                'judge claims against sources, licences, '
+                'framing, speech-to-text sync, the render '
+                'and the final viewing, and the proof '
+                'judges none of those \u2014 it judges the '
+                'locked narration text\u2019s own spelling '
+                'and grammar, consulting no source and no '
+                'audio. Forcing it into claim_binding or '
+                'word_sync would misrecord what it checks; '
+                'the assignment is flagged for the '
+                'authority stage.'},
     # --- advisory layers (inventory 75-76) ---
     'layer.face_overlap': {
         'home': _TOOLS + 'face_overlap.py',
@@ -893,6 +1005,21 @@ def category_report(record_verdicts):
             'advisory_findings': findings}
 
 
+def _no_duplicate_keys(pairs):
+    """json object_pairs_hook (fix round 2, 2026-12-08):
+    a record carrying the same id twice is refused — a
+    plain dict load silently kept the LAST value, so a
+    core FAIL followed by a PASS reported PASS and
+    exited 0."""
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(
+                f'duplicate key in record JSON: {key!r}')
+        out[key] = value
+    return out
+
+
 def _report_cli(argv):
     import json
     import sys
@@ -901,7 +1028,13 @@ def _report_cli(argv):
               file=sys.stderr)
         return 2
     with open(argv[1], encoding='utf-8') as fh:
-        verdicts = json.load(fh)
+        try:
+            verdicts = json.load(
+                fh, object_pairs_hook=_no_duplicate_keys)
+        except ValueError as exc:
+            print(f'refusing the record: {exc}',
+                  file=sys.stderr)
+            return 2
     print(json.dumps(category_report(verdicts), indent=2,
                      sort_keys=True))
     return 0
