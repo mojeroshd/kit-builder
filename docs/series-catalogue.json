@@ -89,13 +89,21 @@
    "n": 13,
    "topic": "Executive Order 6102, 1933",
    "video_id": "C-9568b9wqU"
+  },
+  {
+   "n": 14,
+   "topic": "The Panic of 1893",
+   "aliases": [],
+   "video_id": "Mps-0B6Wbnc"
+  },
+  {
+   "n": 15,
+   "topic": "The Bank Holiday, 1933",
+   "aliases": [],
+   "video_id": "8rJ3FRsYJVE"
   }
  ],
  "queue": [
-  {
-   "card_title": "THE BANK HOLIDAY",
-   "topic": "The Bank Holiday, 1933"
-  },
   {
    "card_title": "THE PANIC OF 1837",
    "topic": "Panic of 1837"
@@ -126,7 +134,7 @@
   }
  ],
  "record": "series-catalogue",
- "updated": "2026-12-05",
+ "updated": "2026-12-08",
  "version": 1,
  "in_production": {
   "topic": "Black Friday, 1869",

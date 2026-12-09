@@ -1,0 +1,6197 @@
+{
+ "episode": "e16-black-friday",
+ "fps": 30,
+ "master_sha256": "611496f5d75c8e5d200305a23bb6edb98b9156f1d07c693c18d89094d746978f",
+ "shots": [
+  {
+   "shot_id": "E16_01",
+   "start": 0.0,
+   "end": 3.36,
+   "duration_s": 3.36,
+   "narration": {
+    "cue_id": "E16_001"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "\"One sixty \u2014 for any part of five millions!\"",
+     "words": [
+      {
+       "text": "\"One",
+       "at": 0.0
+      },
+      {
+       "text": "sixty",
+       "at": 0.0
+      },
+      {
+       "text": "\u2014",
+       "at": 0.0
+      },
+      {
+       "text": "for",
+       "at": 0.54
+      },
+      {
+       "text": "any",
+       "at": 1.04
+      },
+      {
+       "text": "part",
+       "at": 1.38
+      },
+      {
+       "text": "of",
+       "at": 1.68
+      },
+      {
+       "text": "five",
+       "at": 1.88
+      },
+      {
+       "text": "millions!\"",
+       "at": 2.2
+      }
+     ],
+     "zone": "center",
+     "out": 3.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-board",
+   "asset": {
+    "file": "photo-gold-board.jpg"
+   },
+   "credit": "The Gold Room bulletin board on Black Friday, September 24, 1869 \u00b7 Library of Congress (LCCN 2006685436)"
+  },
+  {
+   "shot_id": "E16_02",
+   "start": 3.36,
+   "end": 16.36,
+   "duration_s": 13.0,
+   "narration": {
+    "cue_id": "E16_001"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On the morning of Friday, September 24, 1869, Albert Speyers, James Fisk's broker, stood in New York's Gold Room and bid gold up the board: one forty-five, one fifty, one fifty-five.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.08
+      },
+      {
+       "text": "morning",
+       "at": 0.16
+      },
+      {
+       "text": "of",
+       "at": 0.42
+      },
+      {
+       "text": "Friday,",
+       "at": 0.54
+      },
+      {
+       "text": "September",
+       "at": 1.18
+      },
+      {
+       "text": "24,",
+       "at": 1.4
+      },
+      {
+       "text": "1869,",
+       "at": 2.61
+      },
+      {
+       "text": "Albert",
+       "at": 3.82
+      },
+      {
+       "text": "Speyers,",
+       "at": 4.2
+      },
+      {
+       "text": "James",
+       "at": 4.84
+      },
+      {
+       "text": "Fisk's",
+       "at": 5.16
+      },
+      {
+       "text": "broker,",
+       "at": 5.56
+      },
+      {
+       "text": "stood",
+       "at": 6.36
+      },
+      {
+       "text": "in",
+       "at": 6.52
+      },
+      {
+       "text": "New",
+       "at": 6.72
+      },
+      {
+       "text": "York's",
+       "at": 6.9
+      },
+      {
+       "text": "Gold",
+       "at": 7.22
+      },
+      {
+       "text": "Room",
+       "at": 7.52
+      },
+      {
+       "text": "and",
+       "at": 7.66
+      },
+      {
+       "text": "bid",
+       "at": 7.94
+      },
+      {
+       "text": "gold",
+       "at": 8.18
+      },
+      {
+       "text": "up",
+       "at": 8.5
+      },
+      {
+       "text": "the",
+       "at": 8.78
+      },
+      {
+       "text": "board:",
+       "at": 8.94
+      },
+      {
+       "text": "one",
+       "at": 9.8
+      },
+      {
+       "text": "forty-five,",
+       "at": 10.77
+      },
+      {
+       "text": "one",
+       "at": 10.86
+      },
+      {
+       "text": "fifty,",
+       "at": 10.86
+      },
+      {
+       "text": "one",
+       "at": 11.7
+      },
+      {
+       "text": "fifty-five.",
+       "at": 12.32
+      }
+     ],
+     "zone": "center",
+     "out": 13.0
+    },
+    "focal": {
+     "x": 0.1411,
+     "y": 0.3095
+    }
+   },
+   "asset_id": "photo-panic-floor",
+   "asset": {
+    "file": "photo-panic-floor.jpg"
+   },
+   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_03",
+   "start": 16.36,
+   "end": 23.92,
+   "duration_s": 7.56,
+   "narration": {
+    "cue_ids": [
+     "E16_002",
+     "E16_003"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The room had opened at one forty-three. Before noon, the dial touched one sixty-two and a half \u2014 the highest print of the day.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "room",
+       "at": 0.12
+      },
+      {
+       "text": "had",
+       "at": 0.3
+      },
+      {
+       "text": "opened",
+       "at": 0.44
+      },
+      {
+       "text": "at",
+       "at": 0.68
+      },
+      {
+       "text": "one",
+       "at": 0.98
+      },
+      {
+       "text": "forty-three.",
+       "at": 1.6
+      },
+      {
+       "text": "Before",
+       "at": 2.24
+      },
+      {
+       "text": "noon,",
+       "at": 2.46
+      },
+      {
+       "text": "the",
+       "at": 3.12
+      },
+      {
+       "text": "dial",
+       "at": 3.16
+      },
+      {
+       "text": "touched",
+       "at": 3.38
+      },
+      {
+       "text": "one",
+       "at": 3.72
+      },
+      {
+       "text": "sixty-two",
+       "at": 4.49
+      },
+      {
+       "text": "and",
+       "at": 4.58
+      },
+      {
+       "text": "a",
+       "at": 4.72
+      },
+      {
+       "text": "half",
+       "at": 4.8
+      },
+      {
+       "text": "\u2014",
+       "at": 4.8
+      },
+      {
+       "text": "the",
+       "at": 5.5
+      },
+      {
+       "text": "highest",
+       "at": 5.62
+      },
+      {
+       "text": "print",
+       "at": 5.96
+      },
+      {
+       "text": "of",
+       "at": 6.28
+      },
+      {
+       "text": "the",
+       "at": 6.54
+      },
+      {
+       "text": "day.",
+       "at": 6.66
+      }
+     ],
+     "zone": "center",
+     "out": 7.56
+    },
+    "focal": {
+     "x": 0.1268,
+     "y": 0.8115
+    }
+   },
+   "asset_id": "photo-gold-indicator",
+   "asset": {
+    "file": "photo-gold-indicator.jpg"
+   },
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD INDICATOR' \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_04",
+   "start": 23.92,
+   "end": 32.02,
+   "duration_s": 8.1,
+   "narration": {
+    "cue_ids": [
+     "E16_004",
+     "E16_005"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Shortly after noon, the word reached the floor: the Treasury was selling. Within about fifteen minutes, gold was back at one thirty-three.",
+     "words": [
+      {
+       "text": "Shortly",
+       "at": 0.0
+      },
+      {
+       "text": "after",
+       "at": 0.2
+      },
+      {
+       "text": "noon,",
+       "at": 0.66
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "word",
+       "at": 1.12
+      },
+      {
+       "text": "reached",
+       "at": 1.36
+      },
+      {
+       "text": "the",
+       "at": 1.62
+      },
+      {
+       "text": "floor:",
+       "at": 1.74
+      },
+      {
+       "text": "the",
+       "at": 2.48
+      },
+      {
+       "text": "Treasury",
+       "at": 2.58
+      },
+      {
+       "text": "was",
+       "at": 2.96
+      },
+      {
+       "text": "selling.",
+       "at": 3.32
+      },
+      {
+       "text": "Within",
+       "at": 4.42
+      },
+      {
+       "text": "about",
+       "at": 4.54
+      },
+      {
+       "text": "fifteen",
+       "at": 4.8
+      },
+      {
+       "text": "minutes,",
+       "at": 5.2
+      },
+      {
+       "text": "gold",
+       "at": 5.94
+      },
+      {
+       "text": "was",
+       "at": 6.06
+      },
+      {
+       "text": "back",
+       "at": 6.22
+      },
+      {
+       "text": "at",
+       "at": 6.5
+      },
+      {
+       "text": "one",
+       "at": 6.81
+      },
+      {
+       "text": "thirty-three.",
+       "at": 7.12
+      }
+     ],
+     "zone": "center",
+     "out": 8.1
+    },
+    "focal": {
+     "x": 0.6463,
+     "y": 0.6683
+    }
+   },
+   "asset_id": "photo-gold-room-b",
+   "asset": {
+    "file": "photo-gold-room-b.jpg"
+   },
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD ROOM' \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_05",
+   "start": 32.02,
+   "end": 37.94,
+   "duration_s": 5.92,
+   "narration": {
+    "cue_ids": [
+     "E16_006",
+     "E16_007",
+     "E16_008"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The decision behind it had been taken the night before. No army had moved. No law had changed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "decision",
+       "at": 0.12
+      },
+      {
+       "text": "behind",
+       "at": 0.46
+      },
+      {
+       "text": "it",
+       "at": 0.84
+      },
+      {
+       "text": "had",
+       "at": 1.08
+      },
+      {
+       "text": "been",
+       "at": 1.26
+      },
+      {
+       "text": "taken",
+       "at": 1.4
+      },
+      {
+       "text": "the",
+       "at": 1.7
+      },
+      {
+       "text": "night",
+       "at": 1.88
+      },
+      {
+       "text": "before.",
+       "at": 2.12
+      },
+      {
+       "text": "No",
+       "at": 3.1
+      },
+      {
+       "text": "army",
+       "at": 3.24
+      },
+      {
+       "text": "had",
+       "at": 3.52
+      },
+      {
+       "text": "moved.",
+       "at": 3.7
+      },
+      {
+       "text": "No",
+       "at": 4.36
+      },
+      {
+       "text": "law",
+       "at": 4.44
+      },
+      {
+       "text": "had",
+       "at": 4.74
+      },
+      {
+       "text": "changed.",
+       "at": 4.94
+      }
+     ],
+     "zone": "center",
+     "out": 5.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-washington",
+   "asset": {
+    "file": "photo-washington.jpg"
+   },
+   "credit": "U.S. Treasury Building, Washington \u00b7 New York Public Library (Langenheim stereoscopic view)"
+  },
+  {
+   "shot_id": "E16_06",
+   "start": 37.94,
+   "end": 46.44,
+   "duration_s": 8.5,
+   "narration": {
+    "cue_ids": [
+     "E16_009",
+     "E16_010"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One seller had entered a market with almost nothing left to sell. This is the arithmetic of the first Black Friday.",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "seller",
+       "at": 0.24
+      },
+      {
+       "text": "had",
+       "at": 0.62
+      },
+      {
+       "text": "entered",
+       "at": 0.82
+      },
+      {
+       "text": "a",
+       "at": 1.1
+      },
+      {
+       "text": "market",
+       "at": 1.24
+      },
+      {
+       "text": "with",
+       "at": 1.48
+      },
+      {
+       "text": "almost",
+       "at": 1.86
+      },
+      {
+       "text": "nothing",
+       "at": 2.1
+      },
+      {
+       "text": "left",
+       "at": 2.48
+      },
+      {
+       "text": "to",
+       "at": 2.8
+      },
+      {
+       "text": "sell.",
+       "at": 2.96
+      },
+      {
+       "text": "This",
+       "at": 3.86
+      },
+      {
+       "text": "is",
+       "at": 4.08
+      },
+      {
+       "text": "the",
+       "at": 4.52
+      },
+      {
+       "text": "arithmetic",
+       "at": 4.68
+      },
+      {
+       "text": "of",
+       "at": 4.98
+      },
+      {
+       "text": "the",
+       "at": 5.52
+      },
+      {
+       "text": "first",
+       "at": 5.68
+      },
+      {
+       "text": "Black",
+       "at": 5.92
+      },
+      {
+       "text": "Friday.",
+       "at": 6.2
+      }
+     ],
+     "zone": "center",
+     "out": 8.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-vault",
+   "asset": {
+    "file": "photo-treasury-vault.jpg"
+   },
+   "credit": "U.S. Treasury reserve vault, Cash Room \u00b7 Library of Congress (LCCN 2016852684)"
+  },
+  {
+   "shot_id": "E16_07",
+   "start": 46.44,
+   "end": 58.3,
+   "duration_s": 11.86,
+   "narration": {
+    "cue_ids": [
+     "E16_011",
+     "E16_012",
+     "E16_013"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$15,000,000",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 11.86,
+     "claim": "C22"
+    },
+    "label": {
+     "text": "ABOUT \u00b7 THE GOLD OUTSIDE THE VAULTS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 11.86
+    },
+    "focal": {
+     "x": 0.2774,
+     "y": 0.3122
+    }
+   },
+   "asset_id": "photo-gold-bars",
+   "asset": {
+    "file": "photo-gold-bars.jpg"
+   },
+   "credit": "San Francisco Mint basement, employees with gold ingots \u00b7 U.S. National Archives (NARA 296561)"
+  },
+  {
+   "shot_id": "E16_08",
+   "start": 58.3,
+   "end": 65.46,
+   "duration_s": 7.16,
+   "narration": {
+    "cue_id": "E16_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Jay Gould and James Fisk set out to buy it all, then name their price to everyone who owed gold they did not have.",
+     "words": [
+      {
+       "text": "Jay",
+       "at": 0.0
+      },
+      {
+       "text": "Gould",
+       "at": 0.64
+      },
+      {
+       "text": "and",
+       "at": 0.9
+      },
+      {
+       "text": "James",
+       "at": 1.18
+      },
+      {
+       "text": "Fisk",
+       "at": 1.6
+      },
+      {
+       "text": "set",
+       "at": 1.86
+      },
+      {
+       "text": "out",
+       "at": 2.2
+      },
+      {
+       "text": "to",
+       "at": 2.4
+      },
+      {
+       "text": "buy",
+       "at": 2.6
+      },
+      {
+       "text": "it",
+       "at": 2.74
+      },
+      {
+       "text": "all,",
+       "at": 2.9
+      },
+      {
+       "text": "then",
+       "at": 3.34
+      },
+      {
+       "text": "name",
+       "at": 3.72
+      },
+      {
+       "text": "their",
+       "at": 4.04
+      },
+      {
+       "text": "price",
+       "at": 4.24
+      },
+      {
+       "text": "to",
+       "at": 4.58
+      },
+      {
+       "text": "everyone",
+       "at": 4.74
+      },
+      {
+       "text": "who",
+       "at": 5.16
+      },
+      {
+       "text": "owed",
+       "at": 5.36
+      },
+      {
+       "text": "gold",
+       "at": 5.6
+      },
+      {
+       "text": "they",
+       "at": 6.0
+      },
+      {
+       "text": "did",
+       "at": 6.24
+      },
+      {
+       "text": "not",
+       "at": 6.4
+      },
+      {
+       "text": "have.",
+       "at": 6.58
+      }
+     ],
+     "zone": "lower",
+     "out": 7.16
+    },
+    "focal": {
+     "x": 0.4444,
+     "y": 0.2038
+    }
+   },
+   "asset_id": "photo-gould-a",
+   "asset": {
+    "file": "photo-gould-a.jpg"
+   },
+   "credit": "Jay Gould \u00b7 Library of Congress, Bain News Service (ggbain.03807)"
+  },
+  {
+   "shot_id": "E16_09",
+   "start": 65.46,
+   "end": 78.535,
+   "duration_s": 13.075,
+   "narration": {
+    "cue_ids": [
+     "E16_015",
+     "E16_016",
+     "E16_017"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$100,000,000",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 13.075,
+     "claim": "C04"
+    },
+    "label": {
+     "text": "ABOUT \u00b7 IN THE TREASURY'S VAULTS",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 13.075
+    },
+    "focal": {
+     "x": 0.4694,
+     "y": 0.4372
+    }
+   },
+   "asset_id": "photo-gold-vault",
+   "asset": {
+    "file": "photo-gold-vault.jpg"
+   },
+   "credit": "U.S. Treasury Cash Room vault \u00b7 Library of Congress (LCCN 2016852700)"
+  },
+  {
+   "shot_id": "E16_10",
+   "start": 78.535,
+   "end": 89.615,
+   "duration_s": 11.08,
+   "narration": {
+    "cue_ids": [
+     "E16_018",
+     "E16_019",
+     "E16_020"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So the corner was never only about gold. To corner the market, Gould first had to corner a decision: he had to make sure the Treasury did not sell. And the Treasury answered to one man.",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.36
+      },
+      {
+       "text": "corner",
+       "at": 0.46
+      },
+      {
+       "text": "was",
+       "at": 0.76
+      },
+      {
+       "text": "never",
+       "at": 1.16
+      },
+      {
+       "text": "only",
+       "at": 1.4
+      },
+      {
+       "text": "about",
+       "at": 1.72
+      },
+      {
+       "text": "gold.",
+       "at": 1.96
+      },
+      {
+       "text": "To",
+       "at": 2.9
+      },
+      {
+       "text": "corner",
+       "at": 3.06
+      },
+      {
+       "text": "the",
+       "at": 3.26
+      },
+      {
+       "text": "market,",
+       "at": 3.38
+      },
+      {
+       "text": "Gould",
+       "at": 4.1
+      },
+      {
+       "text": "first",
+       "at": 4.2
+      },
+      {
+       "text": "had",
+       "at": 4.7
+      },
+      {
+       "text": "to",
+       "at": 4.86
+      },
+      {
+       "text": "corner",
+       "at": 5.06
+      },
+      {
+       "text": "a",
+       "at": 5.26
+      },
+      {
+       "text": "decision:",
+       "at": 5.44
+      },
+      {
+       "text": "he",
+       "at": 6.36
+      },
+      {
+       "text": "had",
+       "at": 6.54
+      },
+      {
+       "text": "to",
+       "at": 6.6
+      },
+      {
+       "text": "make",
+       "at": 6.72
+      },
+      {
+       "text": "sure",
+       "at": 6.9
+      },
+      {
+       "text": "the",
+       "at": 7.08
+      },
+      {
+       "text": "Treasury",
+       "at": 7.26
+      },
+      {
+       "text": "did",
+       "at": 7.6
+      },
+      {
+       "text": "not",
+       "at": 7.86
+      },
+      {
+       "text": "sell.",
+       "at": 8.1
+      },
+      {
+       "text": "And",
+       "at": 8.42
+      },
+      {
+       "text": "the",
+       "at": 8.94
+      },
+      {
+       "text": "Treasury",
+       "at": 9.04
+      },
+      {
+       "text": "answered",
+       "at": 9.34
+      },
+      {
+       "text": "to",
+       "at": 9.72
+      },
+      {
+       "text": "one",
+       "at": 10.06
+      },
+      {
+       "text": "man.",
+       "at": 10.3
+      }
+     ],
+     "zone": "center",
+     "out": 11.08
+    },
+    "focal": {
+     "x": 0.9746,
+     "y": 0.7521
+    },
+    "camera": {
+     "scaleFrom": 1.01,
+     "scaleTo": 1.05,
+     "txFrom": 0.0,
+     "txTo": 0.0
+    }
+   },
+   "asset_id": "photo-wall-street",
+   "asset": {
+    "file": "photo-wall-street.jpg"
+   },
+   "credit": "View in Wall Street from Corner of Broad (1867) \u00b7 U.S. National Archives (NARA 513348)"
+  },
+  {
+   "shot_id": "E16_11",
+   "start": 89.615,
+   "end": 96.435,
+   "duration_s": 6.82,
+   "narration": {
+    "cue_ids": [
+     "E16_021",
+     "E16_022"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The real purchase of 1869 was not metal. It was access to the President of the United States.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "real",
+       "at": 0.26
+      },
+      {
+       "text": "purchase",
+       "at": 0.48
+      },
+      {
+       "text": "of",
+       "at": 0.78
+      },
+      {
+       "text": "1869",
+       "at": 0.92
+      },
+      {
+       "text": "was",
+       "at": 1.6
+      },
+      {
+       "text": "not",
+       "at": 1.9
+      },
+      {
+       "text": "metal.",
+       "at": 2.08
+      },
+      {
+       "text": "It",
+       "at": 2.78
+      },
+      {
+       "text": "was",
+       "at": 2.84
+      },
+      {
+       "text": "access",
+       "at": 2.98
+      },
+      {
+       "text": "to",
+       "at": 3.46
+      },
+      {
+       "text": "the",
+       "at": 3.68
+      },
+      {
+       "text": "President",
+       "at": 3.8
+      },
+      {
+       "text": "of",
+       "at": 4.08
+      },
+      {
+       "text": "the",
+       "at": 4.44
+      },
+      {
+       "text": "United",
+       "at": 4.54
+      },
+      {
+       "text": "States.",
+       "at": 4.78
+      }
+     ],
+     "zone": "lower",
+     "out": 6.82
+    },
+    "focal": {
+     "x": 0.5405,
+     "y": 0.3405
+    }
+   },
+   "asset_id": "photo-grant-a",
+   "asset": {
+    "file": "photo-grant-a.jpg"
+   },
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.05120)"
+  },
+  {
+   "shot_id": "E16_12",
+   "start": 96.435,
+   "end": 107.355,
+   "duration_s": 10.92,
+   "narration": {
+    "cue_ids": [
+     "E16_023",
+     "E16_024"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "After the Civil War, America ran on two moneys. The first was paper: four hundred and fifty million dollars of greenbacks, printed to pay for the war, legal tender at home, and not redeemable in gold.",
+     "words": [
+      {
+       "text": "After",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.1
+      },
+      {
+       "text": "Civil",
+       "at": 0.26
+      },
+      {
+       "text": "War,",
+       "at": 0.48
+      },
+      {
+       "text": "America",
+       "at": 1.16
+      },
+      {
+       "text": "ran",
+       "at": 1.32
+      },
+      {
+       "text": "on",
+       "at": 1.62
+      },
+      {
+       "text": "two",
+       "at": 1.84
+      },
+      {
+       "text": "moneys.",
+       "at": 2.1
+      },
+      {
+       "text": "The",
+       "at": 2.84
+      },
+      {
+       "text": "first",
+       "at": 2.96
+      },
+      {
+       "text": "was",
+       "at": 3.18
+      },
+      {
+       "text": "paper:",
+       "at": 3.36
+      },
+      {
+       "text": "four",
+       "at": 4.06
+      },
+      {
+       "text": "hundred",
+       "at": 4.06
+      },
+      {
+       "text": "and",
+       "at": 4.11
+      },
+      {
+       "text": "fifty",
+       "at": 4.11
+      },
+      {
+       "text": "million",
+       "at": 4.76
+      },
+      {
+       "text": "dollars",
+       "at": 5.14
+      },
+      {
+       "text": "of",
+       "at": 5.4
+      },
+      {
+       "text": "greenbacks,",
+       "at": 5.66
+      },
+      {
+       "text": "printed",
+       "at": 6.62
+      },
+      {
+       "text": "to",
+       "at": 6.84
+      },
+      {
+       "text": "pay",
+       "at": 7.02
+      },
+      {
+       "text": "for",
+       "at": 7.14
+      },
+      {
+       "text": "the",
+       "at": 7.28
+      },
+      {
+       "text": "war,",
+       "at": 7.4
+      },
+      {
+       "text": "legal",
+       "at": 7.98
+      },
+      {
+       "text": "tender",
+       "at": 8.22
+      },
+      {
+       "text": "at",
+       "at": 8.4
+      },
+      {
+       "text": "home,",
+       "at": 8.58
+      },
+      {
+       "text": "and",
+       "at": 8.98
+      },
+      {
+       "text": "not",
+       "at": 9.12
+      },
+      {
+       "text": "redeemable",
+       "at": 9.32
+      },
+      {
+       "text": "in",
+       "at": 9.78
+      },
+      {
+       "text": "gold.",
+       "at": 10.0
+      }
+     ],
+     "zone": "center",
+     "out": 10.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-greenback",
+   "asset": {
+    "file": "photo-greenback.jpg"
+   },
+   "credit": "$100 Legal Tender Note, Series 1862-63 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_13",
+   "start": 107.355,
+   "end": 111.415,
+   "duration_s": 4.06,
+   "narration": {
+    "cue_id": "E16_025"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The second was gold itself, the only money foreign trade would take.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "second",
+       "at": 0.12
+      },
+      {
+       "text": "was",
+       "at": 0.42
+      },
+      {
+       "text": "gold",
+       "at": 0.64
+      },
+      {
+       "text": "itself,",
+       "at": 0.88
+      },
+      {
+       "text": "the",
+       "at": 1.7
+      },
+      {
+       "text": "only",
+       "at": 1.84
+      },
+      {
+       "text": "money",
+       "at": 2.12
+      },
+      {
+       "text": "foreign",
+       "at": 2.38
+      },
+      {
+       "text": "trade",
+       "at": 2.7
+      },
+      {
+       "text": "would",
+       "at": 3.0
+      },
+      {
+       "text": "take.",
+       "at": 3.16
+      }
+     ],
+     "zone": "center",
+     "out": 4.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-coin-1869-rev",
+   "asset": {
+    "file": "photo-coin-1869-rev.jpg"
+   },
+   "credit": "Wikimedia Commons (U.S. federal government work)"
+  },
+  {
+   "shot_id": "E16_14",
+   "start": 111.415,
+   "end": 120.115,
+   "duration_s": 8.7,
+   "narration": {
+    "cue_id": "E16_026"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So gold traded like a stock, in the Gold Room of the New York Gold Exchange, at a price quoted in paper: the cost of one hundred dollars in gold coin.",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "gold",
+       "at": 0.12
+      },
+      {
+       "text": "traded",
+       "at": 0.34
+      },
+      {
+       "text": "like",
+       "at": 0.72
+      },
+      {
+       "text": "a",
+       "at": 0.92
+      },
+      {
+       "text": "stock,",
+       "at": 1.02
+      },
+      {
+       "text": "in",
+       "at": 1.72
+      },
+      {
+       "text": "the",
+       "at": 1.82
+      },
+      {
+       "text": "Gold",
+       "at": 1.92
+      },
+      {
+       "text": "Room",
+       "at": 2.2
+      },
+      {
+       "text": "of",
+       "at": 2.38
+      },
+      {
+       "text": "the",
+       "at": 2.54
+      },
+      {
+       "text": "New",
+       "at": 2.62
+      },
+      {
+       "text": "York",
+       "at": 2.78
+      },
+      {
+       "text": "Gold",
+       "at": 2.98
+      },
+      {
+       "text": "Exchange,",
+       "at": 3.24
+      },
+      {
+       "text": "at",
+       "at": 3.64
+      },
+      {
+       "text": "a",
+       "at": 4.34
+      },
+      {
+       "text": "price",
+       "at": 4.42
+      },
+      {
+       "text": "quoted",
+       "at": 4.68
+      },
+      {
+       "text": "in",
+       "at": 5.02
+      },
+      {
+       "text": "paper:",
+       "at": 5.22
+      },
+      {
+       "text": "the",
+       "at": 5.96
+      },
+      {
+       "text": "cost",
+       "at": 6.06
+      },
+      {
+       "text": "of",
+       "at": 6.36
+      },
+      {
+       "text": "one",
+       "at": 6.66
+      },
+      {
+       "text": "hundred",
+       "at": 6.66
+      },
+      {
+       "text": "dollars",
+       "at": 6.87
+      },
+      {
+       "text": "in",
+       "at": 6.96
+      },
+      {
+       "text": "gold",
+       "at": 7.56
+      },
+      {
+       "text": "coin.",
+       "at": 7.8
+      }
+     ],
+     "zone": "center",
+     "out": 8.7
+    },
+    "focal": {
+     "x": 0.5437,
+     "y": 0.1339
+    }
+   },
+   "asset_id": "photo-gold-room-c",
+   "asset": {
+    "file": "photo-gold-room-c.jpg"
+   },
+   "credit": "New York Stock Exchange building, Broad Street \u00b7 New York Public Library (Dennis Collection stereoscopic view)"
+  },
+  {
+   "shot_id": "E16_15",
+   "start": 120.115,
+   "end": 125.395,
+   "duration_s": 5.28,
+   "narration": {
+    "cue_id": "E16_027"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "At one thirty, a hundred dollars in gold cost a hundred and thirty in paper.",
+     "words": [
+      {
+       "text": "At",
+       "at": 0.0
+      },
+      {
+       "text": "one",
+       "at": 0.08
+      },
+      {
+       "text": "thirty,",
+       "at": 0.08
+      },
+      {
+       "text": "a",
+       "at": 0.62
+      },
+      {
+       "text": "hundred",
+       "at": 0.71
+      },
+      {
+       "text": "dollars",
+       "at": 1.25
+      },
+      {
+       "text": "in",
+       "at": 1.34
+      },
+      {
+       "text": "gold",
+       "at": 2.0
+      },
+      {
+       "text": "cost",
+       "at": 2.36
+      },
+      {
+       "text": "a",
+       "at": 2.94
+      },
+      {
+       "text": "hundred",
+       "at": 3.03
+      },
+      {
+       "text": "and",
+       "at": 3.08
+      },
+      {
+       "text": "thirty",
+       "at": 3.08
+      },
+      {
+       "text": "in",
+       "at": 3.7
+      },
+      {
+       "text": "paper.",
+       "at": 3.98
+      }
+     ],
+     "zone": "center",
+     "out": 5.28
+    },
+    "focal": {
+     "x": 0.4343,
+     "y": 0.2702
+    }
+   },
+   "asset_id": "photo-greenback-50",
+   "asset": {
+    "file": "photo-greenback-50.jpg"
+   },
+   "credit": "$50 Legal Tender Note, Series 1862 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_16",
+   "start": 125.395,
+   "end": 136.215,
+   "duration_s": 10.82,
+   "narration": {
+    "cue_ids": [
+     "E16_028",
+     "E16_029"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Through 1869 the quote moved roughly between one thirty and one forty-five. The mint price itself never moved: twenty dollars and sixty-seven cents an ounce.",
+     "words": [
+      {
+       "text": "Through",
+       "at": 0.0
+      },
+      {
+       "text": "1869",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 1.38
+      },
+      {
+       "text": "quote",
+       "at": 1.54
+      },
+      {
+       "text": "moved",
+       "at": 1.7
+      },
+      {
+       "text": "roughly",
+       "at": 2.06
+      },
+      {
+       "text": "between",
+       "at": 2.5
+      },
+      {
+       "text": "one",
+       "at": 3.01
+      },
+      {
+       "text": "thirty",
+       "at": 3.01
+      },
+      {
+       "text": "and",
+       "at": 3.52
+      },
+      {
+       "text": "one",
+       "at": 4.06
+      },
+      {
+       "text": "forty-five.",
+       "at": 4.51
+      },
+      {
+       "text": "The",
+       "at": 4.6
+      },
+      {
+       "text": "mint",
+       "at": 6.02
+      },
+      {
+       "text": "price",
+       "at": 6.24
+      },
+      {
+       "text": "itself",
+       "at": 6.5
+      },
+      {
+       "text": "never",
+       "at": 6.92
+      },
+      {
+       "text": "moved:",
+       "at": 7.36
+      },
+      {
+       "text": "twenty",
+       "at": 8.37
+      },
+      {
+       "text": "dollars",
+       "at": 9.02
+      },
+      {
+       "text": "and",
+       "at": 9.11
+      },
+      {
+       "text": "sixty-seven",
+       "at": 9.2
+      },
+      {
+       "text": "cents",
+       "at": 9.29
+      },
+      {
+       "text": "an",
+       "at": 9.38
+      },
+      {
+       "text": "ounce.",
+       "at": 9.9
+      }
+     ],
+     "zone": "center",
+     "out": 10.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-coin-1869",
+   "asset": {
+    "file": "photo-coin-1869.jpg"
+   },
+   "credit": "Wikimedia Commons (U.S. federal government work)"
+  },
+  {
+   "shot_id": "E16_17",
+   "start": 136.215,
+   "end": 148.69,
+   "duration_s": 12.475,
+   "narration": {
+    "cue_ids": [
+     "E16_030",
+     "E16_031"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the Treasury was the market's giant: about one hundred million dollars in gold, sold regularly by Secretary George Boutwell to buy back the war debt. Every sale pressed the price down.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.22
+      },
+      {
+       "text": "Treasury",
+       "at": 0.36
+      },
+      {
+       "text": "was",
+       "at": 0.7
+      },
+      {
+       "text": "the",
+       "at": 1.02
+      },
+      {
+       "text": "market's",
+       "at": 1.18
+      },
+      {
+       "text": "giant:",
+       "at": 1.56
+      },
+      {
+       "text": "about",
+       "at": 2.68
+      },
+      {
+       "text": "one",
+       "at": 3.01
+      },
+      {
+       "text": "hundred",
+       "at": 3.01
+      },
+      {
+       "text": "million",
+       "at": 3.34
+      },
+      {
+       "text": "dollars",
+       "at": 3.65
+      },
+      {
+       "text": "in",
+       "at": 3.74
+      },
+      {
+       "text": "gold,",
+       "at": 4.26
+      },
+      {
+       "text": "sold",
+       "at": 4.92
+      },
+      {
+       "text": "regularly",
+       "at": 5.0
+      },
+      {
+       "text": "by",
+       "at": 5.42
+      },
+      {
+       "text": "Secretary",
+       "at": 5.7
+      },
+      {
+       "text": "George",
+       "at": 6.16
+      },
+      {
+       "text": "Boutwell",
+       "at": 6.6
+      },
+      {
+       "text": "to",
+       "at": 7.0
+      },
+      {
+       "text": "buy",
+       "at": 7.555
+      },
+      {
+       "text": "back",
+       "at": 7.775
+      },
+      {
+       "text": "the",
+       "at": 7.995
+      },
+      {
+       "text": "war",
+       "at": 8.195
+      },
+      {
+       "text": "debt.",
+       "at": 8.415
+      },
+      {
+       "text": "Every",
+       "at": 9.455
+      },
+      {
+       "text": "sale",
+       "at": 9.715
+      },
+      {
+       "text": "pressed",
+       "at": 10.015
+      },
+      {
+       "text": "the",
+       "at": 10.295
+      },
+      {
+       "text": "price",
+       "at": 10.435
+      },
+      {
+       "text": "down.",
+       "at": 10.655
+      }
+     ],
+     "zone": "lower",
+     "out": 12.475
+    },
+    "focal": {
+     "x": 0.5758,
+     "y": 0.1738
+    }
+   },
+   "asset_id": "photo-boutwell-a",
+   "asset": {
+    "file": "photo-boutwell-a.jpg"
+   },
+   "credit": "George S. Boutwell \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03788)"
+  },
+  {
+   "shot_id": "E16_18",
+   "start": 148.69,
+   "end": 164.29,
+   "duration_s": 15.6,
+   "narration": {
+    "cue_id": "E16_032"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "PUBLIC CREDIT ACT \u00b7 MARCH 18, 1869",
+     "reveal": [
+      11.85,
+      12.65
+     ],
+     "out": 15.6
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6121,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-public-credit-act",
+   "asset": {
+    "file": "doc-public-credit-act.jpg"
+   },
+   "credit": "Public Credit Act, 16 Stat. 1 \u00b7 U.S. Statutes at Large, vol. 16 (Internet Archive; govinfo STATUTE-16)"
+  },
+  {
+   "shot_id": "E16_19",
+   "start": 164.29,
+   "end": 177.17,
+   "duration_s": 12.88,
+   "narration": {
+    "cue_ids": [
+     "E16_033",
+     "E16_034"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back. Everyone who has sold gold short must then come to you, at your price, or fail.",
+     "groups": [
+      {
+       "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back.",
+       "at": 0.0
+      },
+      {
+       "text": "Everyone who has sold gold short must then come to you, at your price, or fail.",
+       "at": 7.38
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.88
+    },
+    "focal": {
+     "x": 0.4743,
+     "y": 0.681
+    }
+   },
+   "asset_id": "photo-gold-room-e",
+   "asset": {
+    "file": "photo-gold-room-e.jpg"
+   },
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE LONG ROOM' \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_20",
+   "start": 177.17,
+   "end": 188.29,
+   "duration_s": 11.12,
+   "narration": {
+    "cue_id": "E16_035"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gould tested it in the spring of 1869: seven million dollars of purchases, the price up from one thirty-two into the low one forties \u2014 until Boutwell sold in May and knocked it back down.",
+     "words": [
+      {
+       "text": "Gould",
+       "at": 0.0
+      },
+      {
+       "text": "tested",
+       "at": 0.16
+      },
+      {
+       "text": "it",
+       "at": 0.48
+      },
+      {
+       "text": "in",
+       "at": 0.66
+      },
+      {
+       "text": "the",
+       "at": 0.8
+      },
+      {
+       "text": "spring",
+       "at": 0.94
+      },
+      {
+       "text": "of",
+       "at": 1.18
+      },
+      {
+       "text": "1869:",
+       "at": 1.3
+      },
+      {
+       "text": "seven",
+       "at": 2.76
+      },
+      {
+       "text": "million",
+       "at": 2.98
+      },
+      {
+       "text": "dollars",
+       "at": 3.36
+      },
+      {
+       "text": "of",
+       "at": 3.72
+      },
+      {
+       "text": "purchases,",
+       "at": 3.88
+      },
+      {
+       "text": "the",
+       "at": 4.6
+      },
+      {
+       "text": "price",
+       "at": 4.7
+      },
+      {
+       "text": "up",
+       "at": 4.94
+      },
+      {
+       "text": "from",
+       "at": 5.08
+      },
+      {
+       "text": "one",
+       "at": 5.52
+      },
+      {
+       "text": "thirty-two",
+       "at": 5.87
+      },
+      {
+       "text": "into",
+       "at": 5.96
+      },
+      {
+       "text": "the",
+       "at": 6.16
+      },
+      {
+       "text": "low",
+       "at": 6.38
+      },
+      {
+       "text": "one",
+       "at": 6.8
+      },
+      {
+       "text": "forties",
+       "at": 6.8
+      },
+      {
+       "text": "\u2014",
+       "at": 6.8
+      },
+      {
+       "text": "until",
+       "at": 7.22
+      },
+      {
+       "text": "Boutwell",
+       "at": 7.84
+      },
+      {
+       "text": "sold",
+       "at": 8.26
+      },
+      {
+       "text": "in",
+       "at": 8.66
+      },
+      {
+       "text": "May",
+       "at": 8.92
+      },
+      {
+       "text": "and",
+       "at": 9.16
+      },
+      {
+       "text": "knocked",
+       "at": 9.56
+      },
+      {
+       "text": "it",
+       "at": 9.78
+      },
+      {
+       "text": "back",
+       "at": 9.92
+      },
+      {
+       "text": "down.",
+       "at": 10.08
+      }
+     ],
+     "zone": "center",
+     "out": 11.12
+    },
+    "focal": {
+     "x": 0.7758,
+     "y": 0.7317
+    }
+   },
+   "asset_id": "photo-gold-room-f",
+   "asset": {
+    "file": "photo-gold-room-f.jpg"
+   },
+   "credit": "W. W. Fowler, Ten Years in Wall Street (1870), plate 'View of the Gold Room' \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_21",
+   "start": 188.29,
+   "end": 201.21,
+   "duration_s": 12.92,
+   "narration": {
+    "cue_ids": [
+     "E16_036",
+     "E16_037",
+     "E16_038"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The rehearsal taught Gould the lesson his corner would stand on: the buying worked. Only one thing in America could stop it \u2014 the Treasury's hundred million. So the machine needed a second part: an argument.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "rehearsal",
+       "at": 0.3
+      },
+      {
+       "text": "taught",
+       "at": 0.74
+      },
+      {
+       "text": "Gould",
+       "at": 1.16
+      },
+      {
+       "text": "the",
+       "at": 1.4
+      },
+      {
+       "text": "lesson",
+       "at": 1.56
+      },
+      {
+       "text": "his",
+       "at": 1.86
+      },
+      {
+       "text": "corner",
+       "at": 2.06
+      },
+      {
+       "text": "would",
+       "at": 2.36
+      },
+      {
+       "text": "stand",
+       "at": 2.54
+      },
+      {
+       "text": "on:",
+       "at": 2.78
+      },
+      {
+       "text": "the",
+       "at": 3.68
+      },
+      {
+       "text": "buying",
+       "at": 3.78
+      },
+      {
+       "text": "worked.",
+       "at": 4.04
+      },
+      {
+       "text": "Only",
+       "at": 5.12
+      },
+      {
+       "text": "one",
+       "at": 5.26
+      },
+      {
+       "text": "thing",
+       "at": 5.5
+      },
+      {
+       "text": "in",
+       "at": 5.72
+      },
+      {
+       "text": "America",
+       "at": 5.9
+      },
+      {
+       "text": "could",
+       "at": 6.24
+      },
+      {
+       "text": "stop",
+       "at": 6.46
+      },
+      {
+       "text": "it",
+       "at": 6.76
+      },
+      {
+       "text": "\u2014",
+       "at": 6.76
+      },
+      {
+       "text": "the",
+       "at": 7.52
+      },
+      {
+       "text": "Treasury's",
+       "at": 7.62
+      },
+      {
+       "text": "hundred",
+       "at": 7.97
+      },
+      {
+       "text": "million.",
+       "at": 8.32
+      },
+      {
+       "text": "So",
+       "at": 9.56
+      },
+      {
+       "text": "the",
+       "at": 9.72
+      },
+      {
+       "text": "machine",
+       "at": 9.82
+      },
+      {
+       "text": "needed",
+       "at": 10.06
+      },
+      {
+       "text": "a",
+       "at": 10.34
+      },
+      {
+       "text": "second",
+       "at": 10.52
+      },
+      {
+       "text": "part:",
+       "at": 10.74
+      },
+      {
+       "text": "an",
+       "at": 11.48
+      },
+      {
+       "text": "argument.",
+       "at": 11.58
+      }
+     ],
+     "zone": "center",
+     "out": 12.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-hoard",
+   "asset": {
+    "file": "photo-gold-hoard.jpg"
+   },
+   "credit": "Sacks of coin, San Francisco Mint \u00b7 U.S. National Archives (NARA 296610)"
+  },
+  {
+   "shot_id": "E16_22",
+   "start": 201.21,
+   "end": 213.21,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_id": "E16_039"
+   },
+   "template": "MapShot",
+   "props": {},
+   "asset_id": "map-erie",
+   "asset": {
+    "file": "map-erie.jpg"
+   },
+   "credit": "Map of the Erie Railway and its Connections (Colton, 1869) \u00b7 Library of Congress (98688655)"
+  },
+  {
+   "shot_id": "E16_23",
+   "start": 213.21,
+   "end": 218.685,
+   "duration_s": 5.475,
+   "narration": {
+    "cue_id": "E16_040"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On June 15, aboard a Boston steamer, Gould and Fisk put it to the President over supper.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "June",
+       "at": 0.12
+      },
+      {
+       "text": "15,",
+       "at": 0.3
+      },
+      {
+       "text": "aboard",
+       "at": 1.055
+      },
+      {
+       "text": "a",
+       "at": 1.155
+      },
+      {
+       "text": "Boston",
+       "at": 1.335
+      },
+      {
+       "text": "steamer,",
+       "at": 1.675
+      },
+      {
+       "text": "Gould",
+       "at": 2.555
+      },
+      {
+       "text": "and",
+       "at": 2.775
+      },
+      {
+       "text": "Fisk",
+       "at": 3.015
+      },
+      {
+       "text": "put",
+       "at": 3.195
+      },
+      {
+       "text": "it",
+       "at": 3.435
+      },
+      {
+       "text": "to",
+       "at": 3.555
+      },
+      {
+       "text": "the",
+       "at": 3.655
+      },
+      {
+       "text": "President",
+       "at": 3.795
+      },
+      {
+       "text": "over",
+       "at": 4.075
+      },
+      {
+       "text": "supper.",
+       "at": 4.415
+      }
+     ],
+     "zone": "center",
+     "out": 5.475
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-steamer",
+   "asset": {
+    "file": "photo-steamer.jpg"
+   },
+   "credit": "Fall River steamer Bristol in drydock \u00b7 New York Public Library (E. & H.T. Anthony stereoscopic view)"
+  },
+  {
+   "shot_id": "E16_24",
+   "start": 218.685,
+   "end": 229.825,
+   "duration_s": 11.14,
+   "narration": {
+    "cue_ids": [
+     "E16_041",
+     "E16_042"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gould later swore that Grant answered there was a fictitiousness about the country's prosperity, and the bubble might as well be tapped. It struck them, Gould testified, like a wet blanket.",
+     "words": [
+      {
+       "text": "Gould",
+       "at": 0.0
+      },
+      {
+       "text": "later",
+       "at": 0.2
+      },
+      {
+       "text": "swore",
+       "at": 0.46
+      },
+      {
+       "text": "that",
+       "at": 0.84
+      },
+      {
+       "text": "Grant",
+       "at": 1.02
+      },
+      {
+       "text": "answered",
+       "at": 1.34
+      },
+      {
+       "text": "there",
+       "at": 1.7
+      },
+      {
+       "text": "was",
+       "at": 2.12
+      },
+      {
+       "text": "a",
+       "at": 2.26
+      },
+      {
+       "text": "fictitiousness",
+       "at": 2.42
+      },
+      {
+       "text": "about",
+       "at": 3.26
+      },
+      {
+       "text": "the",
+       "at": 3.46
+      },
+      {
+       "text": "country's",
+       "at": 3.6
+      },
+      {
+       "text": "prosperity,",
+       "at": 4.0
+      },
+      {
+       "text": "and",
+       "at": 4.6
+      },
+      {
+       "text": "the",
+       "at": 5.08
+      },
+      {
+       "text": "bubble",
+       "at": 5.2
+      },
+      {
+       "text": "might",
+       "at": 5.46
+      },
+      {
+       "text": "as",
+       "at": 5.76
+      },
+      {
+       "text": "well",
+       "at": 5.98
+      },
+      {
+       "text": "be",
+       "at": 6.12
+      },
+      {
+       "text": "tapped.",
+       "at": 6.26
+      },
+      {
+       "text": "It",
+       "at": 7.64
+      },
+      {
+       "text": "struck",
+       "at": 7.78
+      },
+      {
+       "text": "them,",
+       "at": 8.04
+      },
+      {
+       "text": "Gould",
+       "at": 8.36
+      },
+      {
+       "text": "testified,",
+       "at": 8.52
+      },
+      {
+       "text": "like",
+       "at": 9.4
+      },
+      {
+       "text": "a",
+       "at": 9.5
+      },
+      {
+       "text": "wet",
+       "at": 9.64
+      },
+      {
+       "text": "blanket.",
+       "at": 9.8
+      }
+     ],
+     "zone": "lower",
+     "out": 11.14
+    },
+    "focal": {
+     "x": 0.4782,
+     "y": 0.2782
+    }
+   },
+   "asset_id": "photo-grant-b",
+   "asset": {
+    "file": "photo-grant-b.jpg"
+   },
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03890)"
+  },
+  {
+   "shot_id": "E16_25",
+   "start": 229.825,
+   "end": 234.325,
+   "duration_s": 4.5,
+   "narration": {
+    "cue_ids": [
+     "E16_043",
+     "E16_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The President had not been persuaded. The ring would reach him another way.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "President",
+       "at": 0.1
+      },
+      {
+       "text": "had",
+       "at": 0.46
+      },
+      {
+       "text": "not",
+       "at": 0.76
+      },
+      {
+       "text": "been",
+       "at": 0.96
+      },
+      {
+       "text": "persuaded.",
+       "at": 1.12
+      },
+      {
+       "text": "The",
+       "at": 2.28
+      },
+      {
+       "text": "ring",
+       "at": 2.44
+      },
+      {
+       "text": "would",
+       "at": 2.62
+      },
+      {
+       "text": "reach",
+       "at": 2.88
+      },
+      {
+       "text": "him",
+       "at": 3.1
+      },
+      {
+       "text": "another",
+       "at": 3.22
+      },
+      {
+       "text": "way.",
+       "at": 3.44
+      }
+     ],
+     "zone": "lower",
+     "out": 4.5
+    },
+    "focal": {
+     "x": 0.6029,
+     "y": 0.2751
+    }
+   },
+   "asset_id": "photo-gould-b",
+   "asset": {
+    "file": "photo-gould-b.jpg"
+   },
+   "credit": "Jay Gould, by Eastman Johnson \u00b7 Smithsonian National Portrait Gallery, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_26",
+   "start": 234.325,
+   "end": 244.605,
+   "duration_s": 10.28,
+   "narration": {
+    "cue_ids": [
+     "E16_045",
+     "E16_046"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The other way was family: Abel Corbin, a retired lobbyist who had married the President's younger sister at the start of 1869. Through him, the ring bought its insurance.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "other",
+       "at": 0.18
+      },
+      {
+       "text": "way",
+       "at": 0.34
+      },
+      {
+       "text": "was",
+       "at": 0.5
+      },
+      {
+       "text": "family:",
+       "at": 0.64
+      },
+      {
+       "text": "Abel",
+       "at": 1.52
+      },
+      {
+       "text": "Corbin,",
+       "at": 1.72
+      },
+      {
+       "text": "a",
+       "at": 2.46
+      },
+      {
+       "text": "retired",
+       "at": 2.48
+      },
+      {
+       "text": "lobbyist",
+       "at": 2.86
+      },
+      {
+       "text": "who",
+       "at": 3.32
+      },
+      {
+       "text": "had",
+       "at": 3.46
+      },
+      {
+       "text": "married",
+       "at": 3.56
+      },
+      {
+       "text": "the",
+       "at": 3.86
+      },
+      {
+       "text": "President's",
+       "at": 4.02
+      },
+      {
+       "text": "younger",
+       "at": 4.48
+      },
+      {
+       "text": "sister",
+       "at": 4.72
+      },
+      {
+       "text": "at",
+       "at": 5.04
+      },
+      {
+       "text": "the",
+       "at": 5.22
+      },
+      {
+       "text": "start",
+       "at": 5.34
+      },
+      {
+       "text": "of",
+       "at": 5.52
+      },
+      {
+       "text": "1869.",
+       "at": 5.64
+      },
+      {
+       "text": "Through",
+       "at": 7.28
+      },
+      {
+       "text": "him,",
+       "at": 7.44
+      },
+      {
+       "text": "the",
+       "at": 8.16
+      },
+      {
+       "text": "ring",
+       "at": 8.26
+      },
+      {
+       "text": "bought",
+       "at": 8.38
+      },
+      {
+       "text": "its",
+       "at": 8.68
+      },
+      {
+       "text": "insurance.",
+       "at": 8.84
+      }
+     ],
+     "zone": "lower",
+     "out": 10.28
+    },
+    "focal": {
+     "x": 0.4184,
+     "y": 0.2898
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-grant-c",
+   "asset": {
+    "file": "photo-grant-c.jpg"
+   },
+   "credit": "Ulysses S. Grant, full-length, 1869 \u00b7 Library of Congress (item 96522384)"
+  },
+  {
+   "shot_id": "E16_27",
+   "start": 244.605,
+   "end": 256.365,
+   "duration_s": 11.76,
+   "narration": {
+    "cue_id": "E16_047"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$1,500,000",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 11.76,
+     "claim": "C09"
+    },
+    "label": {
+     "text": "CARRIED IN CORBIN'S NAME",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 11.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-coins-b",
+   "asset": {
+    "file": "photo-gold-coins-b.jpg"
+   },
+   "credit": "1877 $50 Half Union gold pattern (J-1546) \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_28",
+   "start": 256.365,
+   "end": 262.705,
+   "duration_s": 6.34,
+   "narration": {
+    "cue_id": "E16_048"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Corbin helped place Daniel Butterfield as Assistant Treasurer in New York, astride the Treasury's gold orders.",
+     "words": [
+      {
+       "text": "Corbin",
+       "at": 0.05
+      },
+      {
+       "text": "helped",
+       "at": 0.05
+      },
+      {
+       "text": "place",
+       "at": 0.2
+      },
+      {
+       "text": "Daniel",
+       "at": 0.54
+      },
+      {
+       "text": "Butterfield",
+       "at": 0.92
+      },
+      {
+       "text": "as",
+       "at": 1.38
+      },
+      {
+       "text": "Assistant",
+       "at": 1.72
+      },
+      {
+       "text": "Treasurer",
+       "at": 2.2
+      },
+      {
+       "text": "in",
+       "at": 2.52
+      },
+      {
+       "text": "New",
+       "at": 2.74
+      },
+      {
+       "text": "York,",
+       "at": 2.94
+      },
+      {
+       "text": "astride",
+       "at": 3.62
+      },
+      {
+       "text": "the",
+       "at": 4.0
+      },
+      {
+       "text": "Treasury's",
+       "at": 4.28
+      },
+      {
+       "text": "gold",
+       "at": 4.78
+      },
+      {
+       "text": "orders.",
+       "at": 5.02
+      }
+     ],
+     "zone": "lower",
+     "out": 6.34
+    },
+    "focal": {
+     "x": 0.5149,
+     "y": 0.3549
+    }
+   },
+   "asset_id": "photo-butterfield",
+   "asset": {
+    "file": "photo-butterfield.jpg"
+   },
+   "credit": "Daniel Butterfield \u00b7 U.S. National Archives (NARA 528811)"
+  },
+  {
+   "shot_id": "E16_29",
+   "start": 262.705,
+   "end": 269.565,
+   "duration_s": 6.86,
+   "narration": {
+    "cue_id": "E16_049"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gould gave him a check for ten thousand dollars \u2014 more than his salary \u2014 to tip the ring off when the government sold.",
+     "words": [
+      {
+       "text": "Gould",
+       "at": 0.0
+      },
+      {
+       "text": "gave",
+       "at": 0.12
+      },
+      {
+       "text": "him",
+       "at": 0.36
+      },
+      {
+       "text": "a",
+       "at": 0.44
+      },
+      {
+       "text": "check",
+       "at": 0.6
+      },
+      {
+       "text": "for",
+       "at": 0.74
+      },
+      {
+       "text": "ten",
+       "at": 1.73
+      },
+      {
+       "text": "thousand",
+       "at": 1.73
+      },
+      {
+       "text": "dollars",
+       "at": 2.63
+      },
+      {
+       "text": "\u2014",
+       "at": 2.63
+      },
+      {
+       "text": "more",
+       "at": 2.72
+      },
+      {
+       "text": "than",
+       "at": 2.8
+      },
+      {
+       "text": "his",
+       "at": 3.0
+      },
+      {
+       "text": "salary",
+       "at": 3.12
+      },
+      {
+       "text": "\u2014",
+       "at": 3.12
+      },
+      {
+       "text": "to",
+       "at": 3.5
+      },
+      {
+       "text": "tip",
+       "at": 3.96
+      },
+      {
+       "text": "the",
+       "at": 4.22
+      },
+      {
+       "text": "ring",
+       "at": 4.4
+      },
+      {
+       "text": "off",
+       "at": 4.52
+      },
+      {
+       "text": "when",
+       "at": 4.76
+      },
+      {
+       "text": "the",
+       "at": 4.92
+      },
+      {
+       "text": "government",
+       "at": 5.06
+      },
+      {
+       "text": "sold.",
+       "at": 5.32
+      }
+     ],
+     "zone": "center",
+     "out": 6.86
+    },
+    "focal": {
+     "x": 0.2223,
+     "y": 0.1924
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-check-1869",
+   "asset": {
+    "file": "doc-check-1869.jpg"
+   },
+   "credit": "Smithsonian National Postal Museum (2011.2005.711)"
+  },
+  {
+   "shot_id": "E16_30",
+   "start": 269.565,
+   "end": 278.1253,
+   "duration_s": 8.56,
+   "narration": {
+    "cue_id": "E16_050"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The ring reached for the household itself: a half-million- dollar account in the President's secretary's name \u2014 Horace Porter refused it in writing \u2014",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "ring",
+       "at": 0.12
+      },
+      {
+       "text": "reached",
+       "at": 0.32
+      },
+      {
+       "text": "for",
+       "at": 0.68
+      },
+      {
+       "text": "the",
+       "at": 1.0
+      },
+      {
+       "text": "household",
+       "at": 1.2
+      },
+      {
+       "text": "itself:",
+       "at": 1.64
+      },
+      {
+       "text": "a",
+       "at": 3.18
+      },
+      {
+       "text": "half-million-",
+       "at": 3.24
+      },
+      {
+       "text": "dollar",
+       "at": 3.63
+      },
+      {
+       "text": "account",
+       "at": 4.02
+      },
+      {
+       "text": "in",
+       "at": 4.38
+      },
+      {
+       "text": "the",
+       "at": 4.62
+      },
+      {
+       "text": "President's",
+       "at": 4.8
+      },
+      {
+       "text": "secretary's",
+       "at": 5.16
+      },
+      {
+       "text": "name",
+       "at": 5.74
+      },
+      {
+       "text": "\u2014",
+       "at": 5.74
+      },
+      {
+       "text": "Horace",
+       "at": 6.42
+      },
+      {
+       "text": "Porter",
+       "at": 6.68
+      },
+      {
+       "text": "refused",
+       "at": 6.94
+      },
+      {
+       "text": "it",
+       "at": 7.42
+      },
+      {
+       "text": "in",
+       "at": 7.56
+      },
+      {
+       "text": "writing",
+       "at": 7.72
+      },
+      {
+       "text": "\u2014",
+       "at": 7.72
+      }
+     ],
+     "zone": "lower",
+     "out": 8.56
+    },
+    "focal": {
+     "x": 0.5898,
+     "y": 0.1872
+    }
+   },
+   "asset_id": "photo-porter",
+   "asset": {
+    "file": "photo-porter.jpg"
+   },
+   "credit": "Horace Porter \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00589)"
+  },
+  {
+   "shot_id": "E16_31",
+   "start": 278.1253,
+   "end": 285.36,
+   "duration_s": 7.235,
+   "narration": {
+    "cue_id": "E16_050"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and a half-interest in two hundred and fifty thousand dollars of bonds for Julia Grant, declined.",
+     "words": [
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.12
+      },
+      {
+       "text": "half-interest",
+       "at": 0.34
+      },
+      {
+       "text": "in",
+       "at": 1.02
+      },
+      {
+       "text": "two",
+       "at": 1.95
+      },
+      {
+       "text": "hundred",
+       "at": 1.95
+      },
+      {
+       "text": "and",
+       "at": 2.0
+      },
+      {
+       "text": "fifty",
+       "at": 2.0
+      },
+      {
+       "text": "thousand",
+       "at": 2.0
+      },
+      {
+       "text": "dollars",
+       "at": 2.79
+      },
+      {
+       "text": "of",
+       "at": 2.88
+      },
+      {
+       "text": "bonds",
+       "at": 3.44
+      },
+      {
+       "text": "for",
+       "at": 3.78
+      },
+      {
+       "text": "Julia",
+       "at": 4.2
+      },
+      {
+       "text": "Grant,",
+       "at": 4.62
+      },
+      {
+       "text": "declined.",
+       "at": 5.0
+      }
+     ],
+     "zone": "lower",
+     "out": 7.235
+    },
+    "focal": {
+     "x": 0.5288,
+     "y": 0.1351
+    }
+   },
+   "asset_id": "photo-julia-grant",
+   "asset": {
+    "file": "photo-julia-grant.jpg"
+   },
+   "credit": "Library of Congress, Brady-Handy Collection (LC-BH832-30384), via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_32",
+   "start": 285.36,
+   "end": 295.78,
+   "duration_s": 10.42,
+   "narration": {
+    "cue_id": "E16_051"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then, in early September, came the pause: Grant wrote that driving gold down would hurt the western farmers, and Boutwell suspended the Treasury's sales for the rest of September.",
+     "words": [
+      {
+       "text": "Then,",
+       "at": 0.0
+      },
+      {
+       "text": "in",
+       "at": 0.26
+      },
+      {
+       "text": "early",
+       "at": 0.56
+      },
+      {
+       "text": "September,",
+       "at": 0.9
+      },
+      {
+       "text": "came",
+       "at": 1.52
+      },
+      {
+       "text": "the",
+       "at": 1.66
+      },
+      {
+       "text": "pause:",
+       "at": 1.86
+      },
+      {
+       "text": "Grant",
+       "at": 3.2
+      },
+      {
+       "text": "wrote",
+       "at": 3.36
+      },
+      {
+       "text": "that",
+       "at": 3.58
+      },
+      {
+       "text": "driving",
+       "at": 3.74
+      },
+      {
+       "text": "gold",
+       "at": 4.16
+      },
+      {
+       "text": "down",
+       "at": 4.42
+      },
+      {
+       "text": "would",
+       "at": 4.64
+      },
+      {
+       "text": "hurt",
+       "at": 4.8
+      },
+      {
+       "text": "the",
+       "at": 5.04
+      },
+      {
+       "text": "western",
+       "at": 5.24
+      },
+      {
+       "text": "farmers,",
+       "at": 5.46
+      },
+      {
+       "text": "and",
+       "at": 6.34
+      },
+      {
+       "text": "Boutwell",
+       "at": 6.62
+      },
+      {
+       "text": "suspended",
+       "at": 6.96
+      },
+      {
+       "text": "the",
+       "at": 7.42
+      },
+      {
+       "text": "Treasury's",
+       "at": 7.62
+      },
+      {
+       "text": "sales",
+       "at": 8.06
+      },
+      {
+       "text": "for",
+       "at": 8.26
+      },
+      {
+       "text": "the",
+       "at": 8.46
+      },
+      {
+       "text": "rest",
+       "at": 8.6
+      },
+      {
+       "text": "of",
+       "at": 8.82
+      },
+      {
+       "text": "September.",
+       "at": 8.98
+      }
+     ],
+     "zone": "center",
+     "out": 10.42
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-building",
+   "asset": {
+    "file": "photo-treasury-building.jpg"
+   },
+   "credit": "U.S. Treasury Building, 1860 \u00b7 Library of Congress (00652417)"
+  },
+  {
+   "shot_id": "E16_33",
+   "start": 295.78,
+   "end": 299.56,
+   "duration_s": 3.78,
+   "narration": {
+    "cue_ids": [
+     "E16_052",
+     "E16_053"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A pause is not a promise. The ring read it as one.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "pause",
+       "at": 0.1
+      },
+      {
+       "text": "is",
+       "at": 0.3
+      },
+      {
+       "text": "not",
+       "at": 0.5
+      },
+      {
+       "text": "a",
+       "at": 0.66
+      },
+      {
+       "text": "promise.",
+       "at": 0.74
+      },
+      {
+       "text": "The",
+       "at": 1.9
+      },
+      {
+       "text": "ring",
+       "at": 2.08
+      },
+      {
+       "text": "read",
+       "at": 2.2
+      },
+      {
+       "text": "it",
+       "at": 2.4
+      },
+      {
+       "text": "as",
+       "at": 2.52
+      },
+      {
+       "text": "one.",
+       "at": 2.66
+      }
+     ],
+     "zone": "center",
+     "out": 3.78
+    },
+    "focal": {
+     "x": 0.3364,
+     "y": 0.3064
+    }
+   },
+   "asset_id": "photo-brokers-reading",
+   "asset": {
+    "file": "photo-brokers-reading.jpg"
+   },
+   "credit": "Library of Congress, Prints & Photographs Division (LC-USZ62-112561)"
+  },
+  {
+   "shot_id": "E16_34",
+   "start": 299.56,
+   "end": 308.08,
+   "duration_s": 8.52,
+   "narration": {
+    "cue_id": "E16_054"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gould's stake climbed from ten million dollars toward eighteen million \u2014 buying in size from September 2, Fisk heavily from the fifteenth.",
+     "words": [
+      {
+       "text": "Gould's",
+       "at": 0.0
+      },
+      {
+       "text": "stake",
+       "at": 0.32
+      },
+      {
+       "text": "climbed",
+       "at": 0.48
+      },
+      {
+       "text": "from",
+       "at": 0.78
+      },
+      {
+       "text": "ten",
+       "at": 1.04
+      },
+      {
+       "text": "million",
+       "at": 1.3
+      },
+      {
+       "text": "dollars",
+       "at": 1.49
+      },
+      {
+       "text": "toward",
+       "at": 1.58
+      },
+      {
+       "text": "eighteen",
+       "at": 2.22
+      },
+      {
+       "text": "million",
+       "at": 2.86
+      },
+      {
+       "text": "\u2014",
+       "at": 2.86
+      },
+      {
+       "text": "buying",
+       "at": 4.18
+      },
+      {
+       "text": "in",
+       "at": 4.42
+      },
+      {
+       "text": "size",
+       "at": 4.56
+      },
+      {
+       "text": "from",
+       "at": 4.76
+      },
+      {
+       "text": "September",
+       "at": 4.94
+      },
+      {
+       "text": "2,",
+       "at": 5.32
+      },
+      {
+       "text": "Fisk",
+       "at": 5.76
+      },
+      {
+       "text": "heavily",
+       "at": 6.28
+      },
+      {
+       "text": "from",
+       "at": 6.72
+      },
+      {
+       "text": "the",
+       "at": 6.98
+      },
+      {
+       "text": "fifteenth.",
+       "at": 7.12
+      }
+     ],
+     "zone": "center",
+     "out": 8.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-erie-cert",
+   "asset": {
+    "file": "doc-erie-cert.jpg"
+   },
+   "credit": "Erie Railroad Company common stock certificate, 1869 \u00b7 Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_35",
+   "start": 308.08,
+   "end": 322.8,
+   "duration_s": 14.72,
+   "narration": {
+    "cue_id": "E16_055"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "pan-v",
+    "caption": {
+     "text": "NEW-YORK TRIBUNE \u00b7 SEPTEMBER 8, 1869",
+     "reveal": [
+      11.37,
+      12.17
+     ],
+     "out": 14.72
+    },
+    "focus": {
+     "x0": 0.1154,
+     "y0": 0.1154,
+     "x1": 0.8846,
+     "y1": 0.8846
+    },
+    "docAspect": 0.7102,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-sep8",
+   "asset": {
+    "file": "doc-tribune-sep8.jpg"
+   },
+   "credit": "New-York Tribune, September 8, 1869, money market page \u00b7 Library of Congress, Chronicling America (sn83030214)"
+  },
+  {
+   "shot_id": "E16_36",
+   "start": 322.8,
+   "end": 333.46,
+   "duration_s": 10.66,
+   "narration": {
+    "cue_ids": [
+     "E16_056",
+     "E16_057"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On September 12, Grant wrote that the policy would hold \u2014 and Corbin was made to write urging him not to sell. That letter is where the corner began to die.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "September",
+       "at": 0.14
+      },
+      {
+       "text": "12,",
+       "at": 0.5
+      },
+      {
+       "text": "Grant",
+       "at": 1.52
+      },
+      {
+       "text": "wrote",
+       "at": 1.64
+      },
+      {
+       "text": "that",
+       "at": 1.88
+      },
+      {
+       "text": "the",
+       "at": 2.04
+      },
+      {
+       "text": "policy",
+       "at": 2.12
+      },
+      {
+       "text": "would",
+       "at": 2.52
+      },
+      {
+       "text": "hold",
+       "at": 2.74
+      },
+      {
+       "text": "\u2014",
+       "at": 2.74
+      },
+      {
+       "text": "and",
+       "at": 3.74
+      },
+      {
+       "text": "Corbin",
+       "at": 3.9
+      },
+      {
+       "text": "was",
+       "at": 4.12
+      },
+      {
+       "text": "made",
+       "at": 4.34
+      },
+      {
+       "text": "to",
+       "at": 4.6
+      },
+      {
+       "text": "write",
+       "at": 4.82
+      },
+      {
+       "text": "urging",
+       "at": 4.92
+      },
+      {
+       "text": "him",
+       "at": 5.24
+      },
+      {
+       "text": "not",
+       "at": 5.46
+      },
+      {
+       "text": "to",
+       "at": 5.76
+      },
+      {
+       "text": "sell.",
+       "at": 6.04
+      },
+      {
+       "text": "That",
+       "at": 7.36
+      },
+      {
+       "text": "letter",
+       "at": 7.6
+      },
+      {
+       "text": "is",
+       "at": 7.94
+      },
+      {
+       "text": "where",
+       "at": 8.22
+      },
+      {
+       "text": "the",
+       "at": 8.36
+      },
+      {
+       "text": "corner",
+       "at": 8.5
+      },
+      {
+       "text": "began",
+       "at": 8.78
+      },
+      {
+       "text": "to",
+       "at": 9.12
+      },
+      {
+       "text": "die.",
+       "at": 9.34
+      }
+     ],
+     "zone": "center",
+     "out": 10.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-washington-pa",
+   "asset": {
+    "file": "photo-washington-pa.jpg"
+   },
+   "credit": "Bird's-eye view of Washington, Pennsylvania (Fowler, 1897) \u00b7 Library of Congress (75696553)"
+  },
+  {
+   "shot_id": "E16_37",
+   "start": 333.46,
+   "end": 345.9,
+   "duration_s": 12.44,
+   "narration": {
+    "cue_ids": [
+     "E16_058",
+     "E16_059"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Corbin's letter reached Grant at Washington, Pennsylvania, mid-croquet-game. Grant read it, called it satisfactory, and gave no reply \u2014 until he learned of the account in his secretary's name.",
+     "words": [
+      {
+       "text": "Corbin's",
+       "at": 0.0
+      },
+      {
+       "text": "letter",
+       "at": 0.34
+      },
+      {
+       "text": "reached",
+       "at": 0.56
+      },
+      {
+       "text": "Grant",
+       "at": 0.88
+      },
+      {
+       "text": "at",
+       "at": 1.16
+      },
+      {
+       "text": "Washington,",
+       "at": 1.44
+      },
+      {
+       "text": "Pennsylvania,",
+       "at": 2.04
+      },
+      {
+       "text": "mid-croquet-game.",
+       "at": 3.06
+      },
+      {
+       "text": "Grant",
+       "at": 4.72
+      },
+      {
+       "text": "read",
+       "at": 4.84
+      },
+      {
+       "text": "it,",
+       "at": 5.04
+      },
+      {
+       "text": "called",
+       "at": 5.56
+      },
+      {
+       "text": "it",
+       "at": 5.72
+      },
+      {
+       "text": "satisfactory,",
+       "at": 5.82
+      },
+      {
+       "text": "and",
+       "at": 7.12
+      },
+      {
+       "text": "gave",
+       "at": 7.22
+      },
+      {
+       "text": "no",
+       "at": 7.42
+      },
+      {
+       "text": "reply",
+       "at": 7.54
+      },
+      {
+       "text": "\u2014",
+       "at": 7.54
+      },
+      {
+       "text": "until",
+       "at": 7.92
+      },
+      {
+       "text": "he",
+       "at": 8.84
+      },
+      {
+       "text": "learned",
+       "at": 9.36
+      },
+      {
+       "text": "of",
+       "at": 9.66
+      },
+      {
+       "text": "the",
+       "at": 9.88
+      },
+      {
+       "text": "account",
+       "at": 10.0
+      },
+      {
+       "text": "in",
+       "at": 10.28
+      },
+      {
+       "text": "his",
+       "at": 10.48
+      },
+      {
+       "text": "secretary's",
+       "at": 10.58
+      },
+      {
+       "text": "name.",
+       "at": 11.1
+      }
+     ],
+     "zone": "lower",
+     "out": 12.44
+    },
+    "focal": {
+     "x": 0.5198,
+     "y": 0.2891
+    }
+   },
+   "asset_id": "photo-grant-d",
+   "asset": {
+    "file": "photo-grant-d.jpg"
+   },
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00666)"
+  },
+  {
+   "shot_id": "E16_38",
+   "start": 345.9,
+   "end": 358.98,
+   "duration_s": 13.08,
+   "narration": {
+    "cue_ids": [
+     "E16_060",
+     "E16_061"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"very much annoyed by your speculations. You must close them as quick as you can.\"",
+     "reveal": [
+      0.45,
+      2.87
+     ],
+     "out": 13.08
+    },
+    "attribution": {
+     "text": "JULIA GRANT \u00b7 TO JENNIE CORBIN, SEPTEMBER 1869",
+     "reveal": [
+      4.87,
+      5.47
+     ],
+     "out": 13.08
+    }
+   }
+  },
+  {
+   "shot_id": "E16_39",
+   "start": 358.98,
+   "end": 360.74,
+   "duration_s": 1.76,
+   "narration": {
+    "cue_id": "E16_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gould read the letter.",
+     "words": [
+      {
+       "text": "Gould",
+       "at": 0.0
+      },
+      {
+       "text": "read",
+       "at": 0.16
+      },
+      {
+       "text": "the",
+       "at": 0.34
+      },
+      {
+       "text": "letter.",
+       "at": 0.48
+      }
+     ],
+     "zone": "lower",
+     "out": 1.76
+    },
+    "focal": {
+     "x": 0.4752,
+     "y": 0.2308
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-gould-c",
+   "asset": {
+    "file": "photo-gould-c.jpg"
+   },
+   "credit": "Jay Gould, seated \u00b7 Library of Congress (item 2005691512)"
+  },
+  {
+   "shot_id": "E16_40",
+   "start": 360.74,
+   "end": 374.255,
+   "duration_s": 13.515,
+   "narration": {
+    "cue_ids": [
+     "E16_063",
+     "E16_064"
+    ]
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"I am undone if that letter gets out.\"",
+     "reveal": [
+      0.3,
+      0.825
+     ],
+     "out": 13.515
+    },
+    "attribution": {
+     "text": "JAY GOULD \u00b7 TO ABEL CORBIN, SEPTEMBER 1869",
+     "reveal": [
+      2.825,
+      3.425
+     ],
+     "out": 13.515
+    }
+   }
+  },
+  {
+   "shot_id": "E16_41",
+   "start": 374.255,
+   "end": 386.655,
+   "duration_s": 12.4,
+   "narration": {
+    "cue_id": "E16_065"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$239,000,000",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 12.4,
+     "claim": "C19"
+    },
+    "label": {
+     "text": "NEARLY \u00b7 CLEARED IN ONE DAY \u00b7 SEPTEMBER 23",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 12.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-tribune-sep25",
+   "asset": {
+    "file": "doc-tribune-sep25.jpg"
+   },
+   "credit": "New-York Tribune, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030214)"
+  },
+  {
+   "shot_id": "E16_42",
+   "start": 386.655,
+   "end": 399.895,
+   "duration_s": 13.24,
+   "narration": {
+    "cue_ids": [
+     "E16_066",
+     "E16_067",
+     "E16_068"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Gold closed at one forty-four and a half. Fisk, who knew nothing, walked the floor offering to bet fifty thousand dollars that gold would reach two hundred. Gould, who knew, sold into the strength.",
+     "words": [
+      {
+       "text": "Gold",
+       "at": 0.0
+      },
+      {
+       "text": "closed",
+       "at": 0.24
+      },
+      {
+       "text": "at",
+       "at": 0.66
+      },
+      {
+       "text": "one",
+       "at": 1.24
+      },
+      {
+       "text": "forty-four",
+       "at": 1.82
+      },
+      {
+       "text": "and",
+       "at": 2.065
+      },
+      {
+       "text": "a",
+       "at": 2.31
+      },
+      {
+       "text": "half.",
+       "at": 2.555
+      },
+      {
+       "text": "Fisk,",
+       "at": 2.8
+      },
+      {
+       "text": "who",
+       "at": 3.2
+      },
+      {
+       "text": "knew",
+       "at": 3.52
+      },
+      {
+       "text": "nothing,",
+       "at": 3.64
+      },
+      {
+       "text": "walked",
+       "at": 4.42
+      },
+      {
+       "text": "the",
+       "at": 4.6
+      },
+      {
+       "text": "floor",
+       "at": 4.74
+      },
+      {
+       "text": "offering",
+       "at": 5.0
+      },
+      {
+       "text": "to",
+       "at": 5.32
+      },
+      {
+       "text": "bet",
+       "at": 5.5
+      },
+      {
+       "text": "fifty",
+       "at": 5.97
+      },
+      {
+       "text": "thousand",
+       "at": 5.97
+      },
+      {
+       "text": "dollars",
+       "at": 6.35
+      },
+      {
+       "text": "that",
+       "at": 6.44
+      },
+      {
+       "text": "gold",
+       "at": 6.98
+      },
+      {
+       "text": "would",
+       "at": 7.2
+      },
+      {
+       "text": "reach",
+       "at": 7.36
+      },
+      {
+       "text": "two",
+       "at": 7.62
+      },
+      {
+       "text": "hundred.",
+       "at": 7.62
+      },
+      {
+       "text": "Gould,",
+       "at": 9.12
+      },
+      {
+       "text": "who",
+       "at": 9.58
+      },
+      {
+       "text": "knew,",
+       "at": 10.06
+      },
+      {
+       "text": "sold",
+       "at": 10.96
+      },
+      {
+       "text": "into",
+       "at": 11.26
+      },
+      {
+       "text": "the",
+       "at": 11.44
+      },
+      {
+       "text": "strength.",
+       "at": 11.58
+      }
+     ],
+     "zone": "lower",
+     "out": 13.24
+    },
+    "focal": {
+     "x": 0.5291,
+     "y": 0.3114
+    }
+   },
+   "asset_id": "photo-fisk-a",
+   "asset": {
+    "file": "photo-fisk-a.jpg"
+   },
+   "credit": "James Fisk Jr. \u00b7 via Wikimedia Commons (carte-de-visite photograph)"
+  },
+  {
+   "shot_id": "E16_43",
+   "start": 399.895,
+   "end": 411.675,
+   "duration_s": 11.78,
+   "narration": {
+    "cue_id": "E16_069"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$4,000,000",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 11.78,
+     "claim": "C21"
+    },
+    "label": {
+     "text": "THE TREASURY WOULD SELL",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 11.78
+    },
+    "focal": {
+     "x": 0.4642,
+     "y": 0.3514
+    }
+   },
+   "asset_id": "photo-boutwell-b",
+   "asset": {
+    "file": "photo-boutwell-b.jpg"
+   },
+   "credit": "George S. Boutwell, full-length \u00b7 U.S. National Archives (NARA 527400)"
+  },
+  {
+   "shot_id": "E16_44",
+   "start": 411.675,
+   "end": 419.595,
+   "duration_s": 7.92,
+   "narration": {
+    "cue_id": "E16_070"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5004,
+     "y": 0.6956
+    }
+   },
+   "asset_id": "photo-gold-room-hero",
+   "asset": {
+    "file": "photo-gold-room-hero.jpg"
+   },
+   "credit": "Scene in the New York Gold Room, September 24, 1869 \u00b7 Library of Congress (LCCN 2004667828)"
+  },
+  {
+   "shot_id": "E16_45",
+   "start": 419.595,
+   "end": 430.315,
+   "duration_s": 10.72,
+   "narration": {
+    "cue_id": "E16_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "At the top, the Scottish banker James Brown was already selling: a million at one sixty-two, five million at one sixty \u2014 the crack began before the news landed.",
+     "words": [
+      {
+       "text": "At",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.18
+      },
+      {
+       "text": "top,",
+       "at": 0.28
+      },
+      {
+       "text": "the",
+       "at": 0.98
+      },
+      {
+       "text": "Scottish",
+       "at": 1.08
+      },
+      {
+       "text": "banker",
+       "at": 1.4
+      },
+      {
+       "text": "James",
+       "at": 1.66
+      },
+      {
+       "text": "Brown",
+       "at": 2.0
+      },
+      {
+       "text": "was",
+       "at": 2.34
+      },
+      {
+       "text": "already",
+       "at": 2.5
+      },
+      {
+       "text": "selling:",
+       "at": 2.78
+      },
+      {
+       "text": "a",
+       "at": 3.66
+      },
+      {
+       "text": "million",
+       "at": 4.02
+      },
+      {
+       "text": "at",
+       "at": 4.3
+      },
+      {
+       "text": "one",
+       "at": 4.813
+      },
+      {
+       "text": "sixty-two,",
+       "at": 5.237
+      },
+      {
+       "text": "five",
+       "at": 5.327
+      },
+      {
+       "text": "million",
+       "at": 5.84
+      },
+      {
+       "text": "at",
+       "at": 6.04
+      },
+      {
+       "text": "one",
+       "at": 6.29
+      },
+      {
+       "text": "sixty",
+       "at": 6.29
+      },
+      {
+       "text": "\u2014",
+       "at": 6.29
+      },
+      {
+       "text": "the",
+       "at": 7.6
+      },
+      {
+       "text": "crack",
+       "at": 7.76
+      },
+      {
+       "text": "began",
+       "at": 8.0
+      },
+      {
+       "text": "before",
+       "at": 8.46
+      },
+      {
+       "text": "the",
+       "at": 8.82
+      },
+      {
+       "text": "news",
+       "at": 9.02
+      },
+      {
+       "text": "landed.",
+       "at": 9.24
+      }
+     ],
+     "zone": "lower",
+     "out": 10.72
+    },
+    "focal": {
+     "x": 0.3838,
+     "y": 0.2102
+    }
+   },
+   "asset_id": "photo-brown",
+   "asset": {
+    "file": "photo-brown.jpg"
+   },
+   "credit": "James Brown in Eastman Johnson, The Brown Family (1869) \u00b7 National Gallery of Art, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_46",
+   "start": 430.315,
+   "end": 439.209,
+   "duration_s": 8.894,
+   "narration": {
+    "cue_ids": [
+     "E16_072",
+     "E16_073"
+    ]
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.288,
+     "y": 0.4009
+    }
+   },
+   "asset_id": "photo-telegraph",
+   "asset": {
+    "file": "photo-telegraph.jpg"
+   },
+   "credit": "U.S. Military Telegraph Corps, Richmond, 1865 \u00b7 U.S. National Archives (NARA 530484)"
+  },
+  {
+   "shot_id": "E16_47",
+   "start": 439.209,
+   "end": 447.529,
+   "duration_s": 8.32,
+   "narration": {
+    "cue_ids": [
+     "E16_074",
+     "E16_075"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The corner had needed the vault shut. It opened by a crack \u2014 and a crack was all it took.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "corner",
+       "at": 1.24
+      },
+      {
+       "text": "had",
+       "at": 1.62
+      },
+      {
+       "text": "needed",
+       "at": 2.2
+      },
+      {
+       "text": "the",
+       "at": 2.461
+      },
+      {
+       "text": "vault",
+       "at": 2.661
+      },
+      {
+       "text": "shut.",
+       "at": 2.901
+      },
+      {
+       "text": "It",
+       "at": 4.161
+      },
+      {
+       "text": "opened",
+       "at": 4.24
+      },
+      {
+       "text": "by",
+       "at": 4.52
+      },
+      {
+       "text": "a",
+       "at": 4.7
+      },
+      {
+       "text": "crack",
+       "at": 4.82
+      },
+      {
+       "text": "\u2014",
+       "at": 4.82
+      },
+      {
+       "text": "and",
+       "at": 5.401
+      },
+      {
+       "text": "a",
+       "at": 6.2
+      },
+      {
+       "text": "crack",
+       "at": 6.3
+      },
+      {
+       "text": "was",
+       "at": 6.461
+      },
+      {
+       "text": "all",
+       "at": 6.62
+      },
+      {
+       "text": "it",
+       "at": 6.74
+      },
+      {
+       "text": "took.",
+       "at": 6.841
+      }
+     ],
+     "zone": "center",
+     "out": 8.32
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-vault-door",
+   "asset": {
+    "file": "photo-vault-door.jpg"
+   },
+   "credit": "Interior of the Ocean National Bank vault, 1869 \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_48",
+   "start": 447.529,
+   "end": 449.249,
+   "duration_s": 1.72,
+   "narration": {
+    "cue_id": "E16_076"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now count the bill.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "count",
+       "at": 0.141
+      },
+      {
+       "text": "the",
+       "at": 0.341
+      },
+      {
+       "text": "bill.",
+       "at": 0.481
+      }
+     ],
+     "zone": "center",
+     "out": 1.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-nast-fall",
+   "asset": {
+    "file": "photo-nast-fall.jpg"
+   },
+   "credit": "Thomas Nast, 'What a fall was there, my countrymen!' \u00b7 Harper's Weekly, October 1869 \u00b7 Library of Congress (LCCN 97519098)"
+  },
+  {
+   "shot_id": "E16_49",
+   "start": 449.249,
+   "end": 460.329,
+   "duration_s": 11.08,
+   "narration": {
+    "cue_id": "E16_077"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By the morning of the break, Gould and Fisk between them held fifty to sixty million dollars of gold \u2014 three times everything visible in New York \u2014 with calls and commitments past one hundred million.",
+     "words": [
+      {
+       "text": "By",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.08
+      },
+      {
+       "text": "morning",
+       "at": 0.18
+      },
+      {
+       "text": "of",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 0.58
+      },
+      {
+       "text": "break,",
+       "at": 0.7
+      },
+      {
+       "text": "Gould",
+       "at": 1.16
+      },
+      {
+       "text": "and",
+       "at": 1.361
+      },
+      {
+       "text": "Fisk",
+       "at": 1.54
+      },
+      {
+       "text": "between",
+       "at": 1.58
+      },
+      {
+       "text": "them",
+       "at": 2.14
+      },
+      {
+       "text": "held",
+       "at": 2.361
+      },
+      {
+       "text": "fifty",
+       "at": 2.58
+      },
+      {
+       "text": "to",
+       "at": 2.96
+      },
+      {
+       "text": "sixty",
+       "at": 3.1
+      },
+      {
+       "text": "million",
+       "at": 3.46
+      },
+      {
+       "text": "dollars",
+       "at": 3.78
+      },
+      {
+       "text": "of",
+       "at": 4.1
+      },
+      {
+       "text": "gold",
+       "at": 4.24
+      },
+      {
+       "text": "\u2014",
+       "at": 4.24
+      },
+      {
+       "text": "three",
+       "at": 5.02
+      },
+      {
+       "text": "times",
+       "at": 5.28
+      },
+      {
+       "text": "everything",
+       "at": 5.64
+      },
+      {
+       "text": "visible",
+       "at": 6.04
+      },
+      {
+       "text": "in",
+       "at": 6.4
+      },
+      {
+       "text": "New",
+       "at": 6.56
+      },
+      {
+       "text": "York",
+       "at": 6.68
+      },
+      {
+       "text": "\u2014",
+       "at": 6.68
+      },
+      {
+       "text": "with",
+       "at": 7.5
+      },
+      {
+       "text": "calls",
+       "at": 7.6
+      },
+      {
+       "text": "and",
+       "at": 7.96
+      },
+      {
+       "text": "commitments",
+       "at": 8.14
+      },
+      {
+       "text": "past",
+       "at": 8.62
+      },
+      {
+       "text": "one",
+       "at": 9.02
+      },
+      {
+       "text": "hundred",
+       "at": 9.02
+      },
+      {
+       "text": "million.",
+       "at": 9.54
+      }
+     ],
+     "zone": "center",
+     "out": 11.08
+    },
+    "focal": {
+     "x": 0.2742,
+     "y": 0.7945
+    }
+   },
+   "asset_id": "photo-gold-bags",
+   "asset": {
+    "file": "photo-gold-bags.jpg"
+   },
+   "credit": "Frank Leslie's Illustrated Newspaper, July 31, 1869 \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_50",
+   "start": 460.329,
+   "end": 466.629,
+   "duration_s": 6.3,
+   "narration": {
+    "cue_ids": [
+     "E16_078",
+     "E16_079"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "-20%",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 6.3,
+     "claim": "C27",
+     "value": 20,
+     "valueText": "20%"
+    },
+    "label": {
+     "text": "STOCKS \u00b7 THE WEEK THAT FOLLOWED",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 6.3
+    },
+    "focal": {
+     "x": 0.2152,
+     "y": 0.3459
+    }
+   },
+   "asset_id": "photo-stock-board",
+   "asset": {
+    "file": "photo-stock-board.jpg"
+   },
+   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive"
+  },
+  {
+   "shot_id": "E16_51",
+   "start": 466.629,
+   "end": 473.269,
+   "duration_s": 6.64,
+   "narration": {
+    "cue_ids": [
+     "E16_080",
+     "E16_081"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Dozens of brokerage houses failed. The Gold Exchange Bank could not meet its obligations and was placed in receivership.",
+     "words": [
+      {
+       "text": "Dozens",
+       "at": 0.0
+      },
+      {
+       "text": "of",
+       "at": 0.32
+      },
+      {
+       "text": "brokerage",
+       "at": 0.541
+      },
+      {
+       "text": "houses",
+       "at": 0.981
+      },
+      {
+       "text": "failed.",
+       "at": 1.2
+      },
+      {
+       "text": "The",
+       "at": 2.28
+      },
+      {
+       "text": "Gold",
+       "at": 2.361
+      },
+      {
+       "text": "Exchange",
+       "at": 2.541
+      },
+      {
+       "text": "Bank",
+       "at": 2.981
+      },
+      {
+       "text": "could",
+       "at": 3.16
+      },
+      {
+       "text": "not",
+       "at": 3.34
+      },
+      {
+       "text": "meet",
+       "at": 3.5
+      },
+      {
+       "text": "its",
+       "at": 3.64
+      },
+      {
+       "text": "obligations",
+       "at": 3.76
+      },
+      {
+       "text": "and",
+       "at": 4.12
+      },
+      {
+       "text": "was",
+       "at": 4.5
+      },
+      {
+       "text": "placed",
+       "at": 4.6
+      },
+      {
+       "text": "in",
+       "at": 4.921
+      },
+      {
+       "text": "receivership.",
+       "at": 5.12
+      }
+     ],
+     "zone": "center",
+     "out": 6.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-herald-sep25-news",
+   "asset": {
+    "file": "doc-herald-sep25-news.jpg"
+   },
+   "credit": "New York Herald, September 25, 1869, news page \u00b7 Library of Congress, Chronicling America (sn83030313)"
+  },
+  {
+   "shot_id": "E16_52",
+   "start": 473.269,
+   "end": 479.669,
+   "duration_s": 6.4,
+   "narration": {
+    "cue_id": "E16_082"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On the Monday after, the courts issued twelve injunctions in a day, and the ring's settlements froze.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.101
+      },
+      {
+       "text": "Monday",
+       "at": 0.18
+      },
+      {
+       "text": "after,",
+       "at": 0.401
+      },
+      {
+       "text": "the",
+       "at": 1.12
+      },
+      {
+       "text": "courts",
+       "at": 1.221
+      },
+      {
+       "text": "issued",
+       "at": 1.421
+      },
+      {
+       "text": "twelve",
+       "at": 1.781
+      },
+      {
+       "text": "injunctions",
+       "at": 2.18
+      },
+      {
+       "text": "in",
+       "at": 2.721
+      },
+      {
+       "text": "a",
+       "at": 3.0
+      },
+      {
+       "text": "day,",
+       "at": 3.101
+      },
+      {
+       "text": "and",
+       "at": 3.361
+      },
+      {
+       "text": "the",
+       "at": 3.841
+      },
+      {
+       "text": "ring's",
+       "at": 3.96
+      },
+      {
+       "text": "settlements",
+       "at": 4.2
+      },
+      {
+       "text": "froze.",
+       "at": 4.601
+      }
+     ],
+     "zone": "center",
+     "out": 6.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-courthouse",
+   "asset": {
+    "file": "photo-courthouse.jpg"
+   },
+   "credit": "New York City Hall \u00b7 New York Public Library (Dennis Collection stereoscopic view)"
+  },
+  {
+   "shot_id": "E16_53",
+   "start": 479.669,
+   "end": 489.669,
+   "duration_s": 10.0,
+   "narration": {
+    "cue_ids": [
+     "E16_083",
+     "E16_084"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Fisk simply repudiated the contracts his brokers had made, and judges tied to Tammany Hall shielded both men. Neither Gould nor Fisk spent a day in jail.",
+     "words": [
+      {
+       "text": "Fisk",
+       "at": 0.05
+      },
+      {
+       "text": "simply",
+       "at": 0.05
+      },
+      {
+       "text": "repudiated",
+       "at": 0.381
+      },
+      {
+       "text": "the",
+       "at": 1.001
+      },
+      {
+       "text": "contracts",
+       "at": 1.12
+      },
+      {
+       "text": "his",
+       "at": 1.62
+      },
+      {
+       "text": "brokers",
+       "at": 1.781
+      },
+      {
+       "text": "had",
+       "at": 2.06
+      },
+      {
+       "text": "made,",
+       "at": 2.221
+      },
+      {
+       "text": "and",
+       "at": 2.3
+      },
+      {
+       "text": "judges",
+       "at": 3.381
+      },
+      {
+       "text": "tied",
+       "at": 3.701
+      },
+      {
+       "text": "to",
+       "at": 3.961
+      },
+      {
+       "text": "Tammany",
+       "at": 4.161
+      },
+      {
+       "text": "Hall",
+       "at": 4.381
+      },
+      {
+       "text": "shielded",
+       "at": 4.641
+      },
+      {
+       "text": "both",
+       "at": 5.12
+      },
+      {
+       "text": "men.",
+       "at": 5.321
+      },
+      {
+       "text": "Neither",
+       "at": 6.721
+      },
+      {
+       "text": "Gould",
+       "at": 6.901
+      },
+      {
+       "text": "nor",
+       "at": 7.141
+      },
+      {
+       "text": "Fisk",
+       "at": 7.461
+      },
+      {
+       "text": "spent",
+       "at": 7.761
+      },
+      {
+       "text": "a",
+       "at": 8.461
+      },
+      {
+       "text": "day",
+       "at": 8.601
+      },
+      {
+       "text": "in",
+       "at": 8.74
+      },
+      {
+       "text": "jail.",
+       "at": 8.901
+      }
+     ],
+     "zone": "center",
+     "out": 10.0
+    },
+    "focal": {
+     "x": 0.5356,
+     "y": 0.6231
+    }
+   },
+   "asset_id": "photo-tammany",
+   "asset": {
+    "file": "photo-tammany.jpg"
+   },
+   "credit": "Tammany Hall interior, 1868 \u00b7 Library of Congress (LCCN 2003680801)"
+  },
+  {
+   "shot_id": "E16_54",
+   "start": 489.669,
+   "end": 498.869,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "E16_085"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The farmers the crop theory was supposed to help paid for all of it: Chicago wheat fell from a dollar forty a bushel to seventy-seven cents.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.001
+      },
+      {
+       "text": "farmers",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 0.601
+      },
+      {
+       "text": "crop",
+       "at": 0.821
+      },
+      {
+       "text": "theory",
+       "at": 1.12
+      },
+      {
+       "text": "was",
+       "at": 1.421
+      },
+      {
+       "text": "supposed",
+       "at": 1.62
+      },
+      {
+       "text": "to",
+       "at": 1.901
+      },
+      {
+       "text": "help",
+       "at": 2.141
+      },
+      {
+       "text": "paid",
+       "at": 2.441
+      },
+      {
+       "text": "for",
+       "at": 2.8
+      },
+      {
+       "text": "all",
+       "at": 3.001
+      },
+      {
+       "text": "of",
+       "at": 3.341
+      },
+      {
+       "text": "it:",
+       "at": 3.481
+      },
+      {
+       "text": "Chicago",
+       "at": 4.381
+      },
+      {
+       "text": "wheat",
+       "at": 4.701
+      },
+      {
+       "text": "fell",
+       "at": 4.941
+      },
+      {
+       "text": "from",
+       "at": 5.261
+      },
+      {
+       "text": "a",
+       "at": 5.761
+      },
+      {
+       "text": "dollar",
+       "at": 5.927
+      },
+      {
+       "text": "forty",
+       "at": 6.094
+      },
+      {
+       "text": "a",
+       "at": 6.261
+      },
+      {
+       "text": "bushel",
+       "at": 6.441
+      },
+      {
+       "text": "to",
+       "at": 6.68
+      },
+      {
+       "text": "seventy-seven",
+       "at": 7.101
+      },
+      {
+       "text": "cents.",
+       "at": 7.8
+      }
+     ],
+     "zone": "lower",
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.49,
+     "y": 0.2265
+    }
+   },
+   "asset_id": "photo-wheat",
+   "asset": {
+    "file": "photo-wheat.jpg"
+   },
+   "credit": "Winslow Homer, In the Wheatfield (1873) \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_55",
+   "start": 498.869,
+   "end": 523.144,
+   "duration_s": 24.275,
+   "narration": {
+    "cue_ids": [
+     "E16_086",
+     "E16_087",
+     "E16_088"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$11-12M",
+     "reveal": [
+      0.5,
+      1.7
+     ],
+     "out": 24.275,
+     "claim": "C30",
+     "value": 11000000,
+     "valueText": "11,000,000"
+    },
+    "label": {
+     "text": "ESTIMATED \u00b7 THE PROFIT GOULD TOOK OUT",
+     "reveal": [
+      0.3,
+      1.0
+     ],
+     "out": 24.275
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-herald-sep25",
+   "asset": {
+    "file": "doc-herald-sep25.jpg"
+   },
+   "credit": "New York Herald, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030313)"
+  },
+  {
+   "shot_id": "E16_56",
+   "start": 523.144,
+   "end": 536.084,
+   "duration_s": 12.94,
+   "narration": {
+    "cue_id": "E16_089"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "HOUSE REPORT NO. 31 \u00b7 MARCH 1, 1870",
+     "reveal": [
+      8.79,
+      9.59
+     ],
+     "out": 12.94
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.5925,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-report-title",
+   "asset": {
+    "file": "doc-report-title.jpg"
+   },
+   "credit": "House Report No. 31, 41st Congress (Gold Panic Investigation) \u00b7 Internet Archive (Cornell copy, cu31924032442679)"
+  },
+  {
+   "shot_id": "E16_57",
+   "start": 536.084,
+   "end": 549.424,
+   "duration_s": 13.34,
+   "narration": {
+    "cue_ids": [
+     "E16_090",
+     "E16_091"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The attempts to compromise the President and his family, the committee found, had utterly failed. Gould was excoriated, Corbin condemned, Butterfield implicated as a double agent \u2014 and Grant was cleared.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "attempts",
+       "at": 0.1
+      },
+      {
+       "text": "to",
+       "at": 0.32
+      },
+      {
+       "text": "compromise",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 0.84
+      },
+      {
+       "text": "President",
+       "at": 1.14
+      },
+      {
+       "text": "and",
+       "at": 1.42
+      },
+      {
+       "text": "his",
+       "at": 1.8
+      },
+      {
+       "text": "family,",
+       "at": 1.98
+      },
+      {
+       "text": "the",
+       "at": 2.58
+      },
+      {
+       "text": "committee",
+       "at": 2.6
+      },
+      {
+       "text": "found,",
+       "at": 2.84
+      },
+      {
+       "text": "had",
+       "at": 3.6
+      },
+      {
+       "text": "utterly",
+       "at": 3.7
+      },
+      {
+       "text": "failed.",
+       "at": 4.12
+      },
+      {
+       "text": "Gould",
+       "at": 5.62
+      },
+      {
+       "text": "was",
+       "at": 5.78
+      },
+      {
+       "text": "excoriated,",
+       "at": 6.0
+      },
+      {
+       "text": "Corbin",
+       "at": 7.18
+      },
+      {
+       "text": "condemned,",
+       "at": 7.58
+      },
+      {
+       "text": "Butterfield",
+       "at": 8.72
+      },
+      {
+       "text": "implicated",
+       "at": 9.18
+      },
+      {
+       "text": "as",
+       "at": 9.76
+      },
+      {
+       "text": "a",
+       "at": 10.06
+      },
+      {
+       "text": "double",
+       "at": 10.18
+      },
+      {
+       "text": "agent",
+       "at": 10.38
+      },
+      {
+       "text": "\u2014",
+       "at": 10.38
+      },
+      {
+       "text": "and",
+       "at": 11.4
+      },
+      {
+       "text": "Grant",
+       "at": 11.58
+      },
+      {
+       "text": "was",
+       "at": 11.82
+      },
+      {
+       "text": "cleared.",
+       "at": 12.12
+      }
+     ],
+     "zone": "lower",
+     "out": 13.34
+    },
+    "focal": {
+     "x": 0.5354,
+     "y": 0.2278
+    }
+   },
+   "asset_id": "photo-garfield",
+   "asset": {
+    "file": "photo-garfield.jpg"
+   },
+   "credit": "James A. Garfield \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00949)"
+  },
+  {
+   "shot_id": "E16_58",
+   "start": 549.424,
+   "end": 553.284,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E16_092"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Henry Adams's essay fixed the story in the public mind.",
+     "words": [
+      {
+       "text": "Henry",
+       "at": 0.0
+      },
+      {
+       "text": "Adams's",
+       "at": 0.28
+      },
+      {
+       "text": "essay",
+       "at": 0.76
+      },
+      {
+       "text": "fixed",
+       "at": 1.16
+      },
+      {
+       "text": "the",
+       "at": 1.58
+      },
+      {
+       "text": "story",
+       "at": 1.82
+      },
+      {
+       "text": "in",
+       "at": 2.22
+      },
+      {
+       "text": "the",
+       "at": 2.38
+      },
+      {
+       "text": "public",
+       "at": 2.44
+      },
+      {
+       "text": "mind.",
+       "at": 2.78
+      }
+     ],
+     "zone": "lower",
+     "out": 3.86
+    },
+    "focal": {
+     "x": 0.5063,
+     "y": 0.3538
+    }
+   },
+   "asset_id": "photo-henry-adams",
+   "asset": {
+    "file": "photo-henry-adams.jpg"
+   },
+   "credit": "Henry Adams, 1858 \u00b7 Massachusetts Historical Society, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_59",
+   "start": 553.284,
+   "end": 559.204,
+   "duration_s": 5.92,
+   "narration": {
+    "cue_id": "E16_093"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Within three years Fisk was dead \u2014 shot by a rival, over a quarrel that had nothing to do with gold.",
+     "words": [
+      {
+       "text": "Within",
+       "at": 0.0
+      },
+      {
+       "text": "three",
+       "at": 0.1
+      },
+      {
+       "text": "years",
+       "at": 0.32
+      },
+      {
+       "text": "Fisk",
+       "at": 0.86
+      },
+      {
+       "text": "was",
+       "at": 1.0
+      },
+      {
+       "text": "dead",
+       "at": 1.16
+      },
+      {
+       "text": "\u2014",
+       "at": 1.16
+      },
+      {
+       "text": "shot",
+       "at": 1.9
+      },
+      {
+       "text": "by",
+       "at": 2.06
+      },
+      {
+       "text": "a",
+       "at": 2.32
+      },
+      {
+       "text": "rival,",
+       "at": 2.48
+      },
+      {
+       "text": "over",
+       "at": 2.74
+      },
+      {
+       "text": "a",
+       "at": 3.06
+      },
+      {
+       "text": "quarrel",
+       "at": 3.2
+      },
+      {
+       "text": "that",
+       "at": 3.5
+      },
+      {
+       "text": "had",
+       "at": 3.7
+      },
+      {
+       "text": "nothing",
+       "at": 3.88
+      },
+      {
+       "text": "to",
+       "at": 4.24
+      },
+      {
+       "text": "do",
+       "at": 4.48
+      },
+      {
+       "text": "with",
+       "at": 4.6
+      },
+      {
+       "text": "gold.",
+       "at": 4.74
+      }
+     ],
+     "zone": "lower",
+     "out": 5.92
+    },
+    "focal": {
+     "x": 0.5161,
+     "y": 0.2516
+    },
+    "camera": {
+     "scaleFrom": 1.0,
+     "scaleTo": 1.08,
+     "txFrom": -2.0,
+     "txTo": 2.0
+    }
+   },
+   "asset_id": "photo-fisk-b",
+   "asset": {
+    "file": "photo-fisk-b.jpg"
+   },
+   "credit": "James Fisk Jr., engraving \u00b7 Goodspeed, Life of Col. James Fisk Jr. (1872), via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_60",
+   "start": 559.204,
+   "end": 567.844,
+   "duration_s": 8.64,
+   "narration": {
+    "cue_id": "E16_094"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "$20.67",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.58,
+       "value": 0
+      },
+      {
+       "at": 4.04,
+       "value": 20.67
+      }
+     ],
+     "out": 8.64,
+     "claim": "C02"
+    },
+    "label": {
+     "text": "THE MINT PRICE \u00b7 AN OUNCE OF GOLD",
+     "reveal": [
+      2.58,
+      3.2800000000000002
+     ],
+     "out": 8.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle",
+   "asset": {
+    "file": "photo-double-eagle.jpg"
+   },
+   "credit": "1869 Liberty Head double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_61",
+   "start": 567.844,
+   "end": 582.944,
+   "duration_s": 15.1,
+   "narration": {
+    "cue_ids": [
+     "E16_095",
+     "E16_096"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What moved was the paper price \u2014 the market's daily answer to a question the country had not finished answering: what is a dollar worth, when it cannot be swapped for gold? In 1869, the Treasury answered by selling.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "moved",
+       "at": 0.14
+      },
+      {
+       "text": "was",
+       "at": 0.56
+      },
+      {
+       "text": "the",
+       "at": 0.9
+      },
+      {
+       "text": "paper",
+       "at": 1.1
+      },
+      {
+       "text": "price",
+       "at": 1.36
+      },
+      {
+       "text": "\u2014",
+       "at": 1.36
+      },
+      {
+       "text": "the",
+       "at": 2.28
+      },
+      {
+       "text": "market's",
+       "at": 2.44
+      },
+      {
+       "text": "daily",
+       "at": 2.76
+      },
+      {
+       "text": "answer",
+       "at": 3.06
+      },
+      {
+       "text": "to",
+       "at": 3.46
+      },
+      {
+       "text": "a",
+       "at": 3.66
+      },
+      {
+       "text": "question",
+       "at": 3.76
+      },
+      {
+       "text": "the",
+       "at": 4.14
+      },
+      {
+       "text": "country",
+       "at": 4.66
+      },
+      {
+       "text": "had",
+       "at": 4.96
+      },
+      {
+       "text": "not",
+       "at": 5.2
+      },
+      {
+       "text": "finished",
+       "at": 5.48
+      },
+      {
+       "text": "answering:",
+       "at": 5.84
+      },
+      {
+       "text": "what",
+       "at": 7.14
+      },
+      {
+       "text": "is",
+       "at": 7.32
+      },
+      {
+       "text": "a",
+       "at": 7.64
+      },
+      {
+       "text": "dollar",
+       "at": 7.76
+      },
+      {
+       "text": "worth,",
+       "at": 8.0
+      },
+      {
+       "text": "when",
+       "at": 8.32
+      },
+      {
+       "text": "it",
+       "at": 8.96
+      },
+      {
+       "text": "cannot",
+       "at": 9.08
+      },
+      {
+       "text": "be",
+       "at": 9.4
+      },
+      {
+       "text": "swapped",
+       "at": 9.62
+      },
+      {
+       "text": "for",
+       "at": 9.94
+      },
+      {
+       "text": "gold?",
+       "at": 10.2
+      },
+      {
+       "text": "In",
+       "at": 11.5
+      },
+      {
+       "text": "1869,",
+       "at": 11.64
+      },
+      {
+       "text": "the",
+       "at": 12.38
+      },
+      {
+       "text": "Treasury",
+       "at": 12.9
+      },
+      {
+       "text": "answered",
+       "at": 13.24
+      },
+      {
+       "text": "by",
+       "at": 13.72
+      },
+      {
+       "text": "selling.",
+       "at": 13.94
+      }
+     ],
+     "zone": "center",
+     "out": 15.1
+    },
+    "focal": {
+     "x": 0.5151,
+     "y": 0.1994
+    }
+   },
+   "asset_id": "photo-double-eagle-1933",
+   "asset": {
+    "file": "photo-double-eagle-1933.jpg"
+   },
+   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_62",
+   "start": 582.944,
+   "end": 585.804,
+   "duration_s": 2.86,
+   "narration": {
+    "cue_id": "E16_097"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The question outlived the corner and the committee.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "question",
+       "at": 0.12
+      },
+      {
+       "text": "outlived",
+       "at": 0.42
+      },
+      {
+       "text": "the",
+       "at": 0.9
+      },
+      {
+       "text": "corner",
+       "at": 1.16
+      },
+      {
+       "text": "and",
+       "at": 1.42
+      },
+      {
+       "text": "the",
+       "at": 1.7
+      },
+      {
+       "text": "committee.",
+       "at": 1.82
+      }
+     ],
+     "zone": "center",
+     "out": 2.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-1869b",
+   "asset": {
+    "file": "photo-treasury-1869b.jpg"
+   },
+   "credit": "J. Paul Getty Museum (84.XC.873.4995)"
+  },
+  {
+   "shot_id": "E16_63",
+   "start": 585.804,
+   "end": 597.48,
+   "duration_s": 11.676,
+   "narration": {
+    "cue_id": "E16_098"
+   },
+   "template": "PhotoFull",
+   "props": {
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-double-eagle-1933-rev",
+   "asset": {
+    "file": "photo-double-eagle-1933-rev.jpg"
+   },
+   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E16_64",
+   "start": 597.48,
+   "end": 603.98,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE PANIC OF 1837",
+     "subline": "The first great panic of the republic.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

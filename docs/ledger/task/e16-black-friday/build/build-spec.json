@@ -1,0 +1,10 @@
+{
+  "episode": "e16-black-friday",
+  "id_prefix": "E16",
+  "fps": 30,
+  "total_end": 597.48,
+  "endcard_hold": 6.5,
+  "master_sha256": "611496f5d75c8e5d200305a23bb6edb98b9156f1d07c693c18d89094d746978f",
+  "expect_words": 1671,
+  "expect_sentences": 98
+}

@@ -1,0 +1,788 @@
+{
+ "spans": [
+  {
+   "id": "E16_001",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "\"One sixty \u2014 for any part of five millions!\" On the morning of Friday, September 24, 1869, Albert Speyers, James Fisk's broker, stood in New York's Gold Room and bid gold up the board: one forty-five, one fifty, one fifty-five.",
+   "span_start": 0.0,
+   "span_end": 16.36
+  },
+  {
+   "id": "E16_002",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "The room had opened at one forty-three.",
+   "span_start": 16.36,
+   "span_end": 18.6
+  },
+  {
+   "id": "E16_003",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Before noon, the dial touched one sixty-two and a half \u2014 the highest print of the day.",
+   "span_start": 18.6,
+   "span_end": 23.92
+  },
+  {
+   "id": "E16_004",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Shortly after noon, the word reached the floor: the Treasury was selling.",
+   "span_start": 23.92,
+   "span_end": 28.34
+  },
+  {
+   "id": "E16_005",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Within about fifteen minutes, gold was back at one thirty-three.",
+   "span_start": 28.34,
+   "span_end": 32.02
+  },
+  {
+   "id": "E16_006",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "The decision behind it had been taken the night before.",
+   "span_start": 32.02,
+   "span_end": 35.12
+  },
+  {
+   "id": "E16_007",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "No army had moved.",
+   "span_start": 35.12,
+   "span_end": 36.38
+  },
+  {
+   "id": "E16_008",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "No law had changed.",
+   "span_start": 36.38,
+   "span_end": 37.94
+  },
+  {
+   "id": "E16_009",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "One seller had entered a market with almost nothing left to sell.",
+   "span_start": 37.94,
+   "span_end": 41.8
+  },
+  {
+   "id": "E16_010",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "This is the arithmetic of the first Black Friday.",
+   "span_start": 41.8,
+   "span_end": 46.44
+  },
+  {
+   "id": "E16_011",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Here is the puzzle of 1869.",
+   "span_start": 46.44,
+   "span_end": 48.88
+  },
+  {
+   "id": "E16_012",
+   "para": "Question",
+   "beat": "Question",
+   "text": "The gold in New York, outside the government's vaults, came to about fifteen million dollars.",
+   "span_start": 48.88,
+   "span_end": 54.04
+  },
+  {
+   "id": "E16_013",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Fifteen million is a fortune \u2014 and, for two rich men with credit, a buyable thing.",
+   "span_start": 54.04,
+   "span_end": 58.3
+  },
+  {
+   "id": "E16_014",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Jay Gould and James Fisk set out to buy it all, then name their price to everyone who owed gold they did not have.",
+   "span_start": 58.3,
+   "span_end": 65.46
+  },
+  {
+   "id": "E16_015",
+   "para": "Question",
+   "beat": "Question",
+   "text": "But a few streets away sat a second supply, nearly seven times larger, in the vaults of the United States Treasury.",
+   "span_start": 65.46,
+   "span_end": 72.455
+  },
+  {
+   "id": "E16_016",
+   "para": "Question",
+   "beat": "Question",
+   "text": "The Treasury sold gold routinely.",
+   "span_start": 72.455,
+   "span_end": 74.875
+  },
+  {
+   "id": "E16_017",
+   "para": "Question",
+   "beat": "Question",
+   "text": "One order from Washington could flood the room and break any corner.",
+   "span_start": 74.875,
+   "span_end": 78.535
+  },
+  {
+   "id": "E16_018",
+   "para": "Question",
+   "beat": "Question",
+   "text": "So the corner was never only about gold.",
+   "span_start": 78.535,
+   "span_end": 81.435
+  },
+  {
+   "id": "E16_019",
+   "para": "Question",
+   "beat": "Question",
+   "text": "To corner the market, Gould first had to corner a decision: he had to make sure the Treasury did not sell.",
+   "span_start": 81.435,
+   "span_end": 86.955
+  },
+  {
+   "id": "E16_020",
+   "para": "Question",
+   "beat": "Question",
+   "text": "And the Treasury answered to one man.",
+   "span_start": 86.955,
+   "span_end": 89.615
+  },
+  {
+   "id": "E16_021",
+   "para": "Question",
+   "beat": "Question",
+   "text": "The real purchase of 1869 was not metal.",
+   "span_start": 89.615,
+   "span_end": 92.395
+  },
+  {
+   "id": "E16_022",
+   "para": "Question",
+   "beat": "Question",
+   "text": "It was access to the President of the United States.",
+   "span_start": 92.395,
+   "span_end": 96.435
+  },
+  {
+   "id": "E16_023",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "After the Civil War, America ran on two moneys.",
+   "span_start": 96.435,
+   "span_end": 99.275
+  },
+  {
+   "id": "E16_024",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The first was paper: four hundred and fifty million dollars of greenbacks, printed to pay for the war, legal tender at home, and not redeemable in gold.",
+   "span_start": 99.275,
+   "span_end": 107.355
+  },
+  {
+   "id": "E16_025",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The second was gold itself, the only money foreign trade would take.",
+   "span_start": 107.355,
+   "span_end": 111.415
+  },
+  {
+   "id": "E16_026",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "So gold traded like a stock, in the Gold Room of the New York Gold Exchange, at a price quoted in paper: the cost of one hundred dollars in gold coin.",
+   "span_start": 111.415,
+   "span_end": 120.115
+  },
+  {
+   "id": "E16_027",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "At one thirty, a hundred dollars in gold cost a hundred and thirty in paper.",
+   "span_start": 120.115,
+   "span_end": 125.395
+  },
+  {
+   "id": "E16_028",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Through 1869 the quote moved roughly between one thirty and one forty-five.",
+   "span_start": 125.395,
+   "span_end": 129.995
+  },
+  {
+   "id": "E16_029",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The mint price itself never moved: twenty dollars and sixty-seven cents an ounce.",
+   "span_start": 129.995,
+   "span_end": 136.215
+  },
+  {
+   "id": "E16_030",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "And the Treasury was the market's giant: about one hundred million dollars in gold, sold regularly by Secretary George Boutwell to buy back the war debt.",
+   "span_start": 136.215,
+   "span_end": 145.67
+  },
+  {
+   "id": "E16_031",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Every sale pressed the price down.",
+   "span_start": 145.67,
+   "span_end": 148.69
+  },
+  {
+   "id": "E16_032",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "One more rule stood behind the rest: the first act Grant signed, the Public Credit Act of March 1869, pledged the United States to redeem its paper in coin \u2014 the road to January 1879, when the greenback would again be worth its face in gold.",
+   "span_start": 148.69,
+   "span_end": 164.29
+  },
+  {
+   "id": "E16_033",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back.",
+   "span_start": 164.29,
+   "span_end": 171.67
+  },
+  {
+   "id": "E16_034",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Everyone who has sold gold short must then come to you, at your price, or fail.",
+   "span_start": 171.67,
+   "span_end": 177.17
+  },
+  {
+   "id": "E16_035",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Gould tested it in the spring of 1869: seven million dollars of purchases, the price up from one thirty-two into the low one forties \u2014 until Boutwell sold in May and knocked it back down.",
+   "span_start": 177.17,
+   "span_end": 188.29
+  },
+  {
+   "id": "E16_036",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The rehearsal taught Gould the lesson his corner would stand on: the buying worked.",
+   "span_start": 188.29,
+   "span_end": 193.41
+  },
+  {
+   "id": "E16_037",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Only one thing in America could stop it \u2014 the Treasury's hundred million.",
+   "span_start": 193.41,
+   "span_end": 197.85
+  },
+  {
+   "id": "E16_038",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "So the machine needed a second part: an argument.",
+   "span_start": 197.85,
+   "span_end": 201.21
+  },
+  {
+   "id": "E16_039",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "To move the fall crops, Gould's side argued, gold had to be put up to one forty-five: dearer gold made American wheat cheaper abroad, and the wheat would move east on Gould's Erie Railroad.",
+   "span_start": 201.21,
+   "span_end": 213.21
+  },
+  {
+   "id": "E16_040",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "On June 15, aboard a Boston steamer, Gould and Fisk put it to the President over supper.",
+   "span_start": 213.21,
+   "span_end": 218.685
+  },
+  {
+   "id": "E16_041",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Gould later swore that Grant answered there was a fictitiousness about the country's prosperity, and the bubble might as well be tapped.",
+   "span_start": 218.685,
+   "span_end": 226.325
+  },
+  {
+   "id": "E16_042",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "It struck them, Gould testified, like a wet blanket.",
+   "span_start": 226.325,
+   "span_end": 229.825
+  },
+  {
+   "id": "E16_043",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The President had not been persuaded.",
+   "span_start": 229.825,
+   "span_end": 232.105
+  },
+  {
+   "id": "E16_044",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The ring would reach him another way.",
+   "span_start": 232.105,
+   "span_end": 234.325
+  },
+  {
+   "id": "E16_045",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The other way was family: Abel Corbin, a retired lobbyist who had married the President's younger sister at the start of 1869.",
+   "span_start": 234.325,
+   "span_end": 241.605
+  },
+  {
+   "id": "E16_046",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Through him, the ring bought its insurance.",
+   "span_start": 241.605,
+   "span_end": 244.605
+  },
+  {
+   "id": "E16_047",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Gould carried one and a half million dollars of gold in Corbin's name, at no risk to Corbin \u2014 fifteen thousand dollars to that account for every point the price rose.",
+   "span_start": 244.605,
+   "span_end": 256.365
+  },
+  {
+   "id": "E16_048",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Corbin helped place Daniel Butterfield as Assistant Treasurer in New York, astride the Treasury's gold orders.",
+   "span_start": 256.365,
+   "span_end": 262.705
+  },
+  {
+   "id": "E16_049",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Gould gave him a check for ten thousand dollars \u2014 more than his salary \u2014 to tip the ring off when the government sold.",
+   "span_start": 262.705,
+   "span_end": 269.565
+  },
+  {
+   "id": "E16_050",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The ring reached for the household itself: a half-million- dollar account in the President's secretary's name \u2014 Horace Porter refused it in writing \u2014 and a half-interest in two hundred and fifty thousand dollars of bonds for Julia Grant, declined.",
+   "span_start": 269.565,
+   "span_end": 285.36
+  },
+  {
+   "id": "E16_051",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Then, in early September, came the pause: Grant wrote that driving gold down would hurt the western farmers, and Boutwell suspended the Treasury's sales for the rest of September.",
+   "span_start": 285.36,
+   "span_end": 295.78
+  },
+  {
+   "id": "E16_052",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "A pause is not a promise.",
+   "span_start": 295.78,
+   "span_end": 297.68
+  },
+  {
+   "id": "E16_053",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The ring read it as one.",
+   "span_start": 297.68,
+   "span_end": 299.56
+  },
+  {
+   "id": "E16_054",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Gould's stake climbed from ten million dollars toward eighteen million \u2014 buying in size from September 2, Fisk heavily from the fifteenth.",
+   "span_start": 299.56,
+   "span_end": 308.08
+  },
+  {
+   "id": "E16_055",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The corner nearly died within days: on September 7 Gould's own associates sold off six million and gold fell from one thirty-seven to one thirty-four; Gould lost over a hundred thousand dollars, and Fisk talked him back in.",
+   "span_start": 308.08,
+   "span_end": 322.8
+  },
+  {
+   "id": "E16_056",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "On September 12, Grant wrote that the policy would hold \u2014 and Corbin was made to write urging him not to sell.",
+   "span_start": 322.8,
+   "span_end": 330.16
+  },
+  {
+   "id": "E16_057",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "That letter is where the corner began to die.",
+   "span_start": 330.16,
+   "span_end": 333.46
+  },
+  {
+   "id": "E16_058",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Corbin's letter reached Grant at Washington, Pennsylvania, mid-croquet-game.",
+   "span_start": 333.46,
+   "span_end": 338.18
+  },
+  {
+   "id": "E16_059",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Grant read it, called it satisfactory, and gave no reply \u2014 until he learned of the account in his secretary's name.",
+   "span_start": 338.18,
+   "span_end": 345.9
+  },
+  {
+   "id": "E16_060",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Julia Grant wrote to Jennie, the lobbyist's wife: the President was \"very much annoyed by your speculations.",
+   "span_start": 345.9,
+   "span_end": 352.76
+  },
+  {
+   "id": "E16_061",
+   "para": "Break",
+   "beat": "Break",
+   "text": "You must close them as quick as you can.\" The warning reached the Corbins on September 22.",
+   "span_start": 352.76,
+   "span_end": 358.98
+  },
+  {
+   "id": "E16_062",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Gould read the letter.",
+   "span_start": 358.98,
+   "span_end": 360.74
+  },
+  {
+   "id": "E16_063",
+   "para": "Break",
+   "beat": "Break",
+   "text": "\"Mr.",
+   "span_start": 360.74,
+   "span_end": 361.495
+  },
+  {
+   "id": "E16_064",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Corbin,\" he said, \"I am undone if that letter gets out.\" He offered Corbin a hundred thousand dollars to delay, refused to buy him out, told his partner nothing \u2014 and began to sell in secret.",
+   "span_start": 361.495,
+   "span_end": 374.255
+  },
+  {
+   "id": "E16_065",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Thursday, September 23, was the Gold Room's heaviest day yet: over three hundred million in contracts changed hands; the clearing house cleared nearly two hundred and forty million, against a usual seventy.",
+   "span_start": 374.255,
+   "span_end": 386.655
+  },
+  {
+   "id": "E16_066",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Gold closed at one forty-four and a half.",
+   "span_start": 386.655,
+   "span_end": 389.455
+  },
+  {
+   "id": "E16_067",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Fisk, who knew nothing, walked the floor offering to bet fifty thousand dollars that gold would reach two hundred.",
+   "span_start": 389.455,
+   "span_end": 395.775
+  },
+  {
+   "id": "E16_068",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Gould, who knew, sold into the strength.",
+   "span_start": 395.775,
+   "span_end": 399.895
+  },
+  {
+   "id": "E16_069",
+   "para": "Break",
+   "beat": "Break",
+   "text": "That evening in Washington, they settled it: Boutwell urged three million, Grant suggested five, and they agreed on four \u2014 if the rise went on, the Treasury would sell four million dollars of gold.",
+   "span_start": 399.895,
+   "span_end": 411.675
+  },
+  {
+   "id": "E16_070",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Friday morning, Speyers bid it up again \u2014 \"One sixty for any part of five millions!\" \u2014 and the dial touched one sixty-two and a half.",
+   "span_start": 411.675,
+   "span_end": 419.595
+  },
+  {
+   "id": "E16_071",
+   "para": "Break",
+   "beat": "Break",
+   "text": "At the top, the Scottish banker James Brown was already selling: a million at one sixty-two, five million at one sixty \u2014 the crack began before the news landed.",
+   "span_start": 419.595,
+   "span_end": 430.315
+  },
+  {
+   "id": "E16_072",
+   "para": "Break",
+   "beat": "Break",
+   "text": "At about twenty minutes to twelve, the Treasury's telegram went to New York.",
+   "span_start": 430.315,
+   "span_end": 434.635
+  },
+  {
+   "id": "E16_073",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Within about fifteen minutes of the word reaching the floor, gold was back at one thirty-three.",
+   "span_start": 434.635,
+   "span_end": 439.209
+  },
+  {
+   "id": "E16_074",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The corner had needed the vault shut.",
+   "span_start": 439.209,
+   "span_end": 443.369
+  },
+  {
+   "id": "E16_075",
+   "para": "Break",
+   "beat": "Break",
+   "text": "It opened by a crack \u2014 and a crack was all it took.",
+   "span_start": 443.369,
+   "span_end": 447.529
+  },
+  {
+   "id": "E16_076",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Now count the bill.",
+   "span_start": 447.529,
+   "span_end": 449.249
+  },
+  {
+   "id": "E16_077",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "By the morning of the break, Gould and Fisk between them held fifty to sixty million dollars of gold \u2014 three times everything visible in New York \u2014 with calls and commitments past one hundred million.",
+   "span_start": 449.249,
+   "span_end": 460.329
+  },
+  {
+   "id": "E16_078",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "One order had broken all of it.",
+   "span_start": 460.329,
+   "span_end": 463.409
+  },
+  {
+   "id": "E16_079",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "In the week that followed, stocks fell twenty percent.",
+   "span_start": 463.409,
+   "span_end": 466.629
+  },
+  {
+   "id": "E16_080",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Dozens of brokerage houses failed.",
+   "span_start": 466.629,
+   "span_end": 468.909
+  },
+  {
+   "id": "E16_081",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The Gold Exchange Bank could not meet its obligations and was placed in receivership.",
+   "span_start": 468.909,
+   "span_end": 473.269
+  },
+  {
+   "id": "E16_082",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "On the Monday after, the courts issued twelve injunctions in a day, and the ring's settlements froze.",
+   "span_start": 473.269,
+   "span_end": 479.669
+  },
+  {
+   "id": "E16_083",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Fisk simply repudiated the contracts his brokers had made, and judges tied to Tammany Hall shielded both men.",
+   "span_start": 479.669,
+   "span_end": 486.389
+  },
+  {
+   "id": "E16_084",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Neither Gould nor Fisk spent a day in jail.",
+   "span_start": 486.389,
+   "span_end": 489.669
+  },
+  {
+   "id": "E16_085",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The farmers the crop theory was supposed to help paid for all of it: Chicago wheat fell from a dollar forty a bushel to seventy-seven cents.",
+   "span_start": 489.669,
+   "span_end": 498.869
+  },
+  {
+   "id": "E16_086",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "And Gould, who had sold in secret while his partner bid the price up, came out ahead: his profit is commonly estimated at eleven to twelve million dollars.",
+   "span_start": 498.869,
+   "span_end": 509.189
+  },
+  {
+   "id": "E16_087",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "An estimate \u2014 no audited figure exists \u2014 but the direction is not in doubt.",
+   "span_start": 509.189,
+   "span_end": 514.984
+  },
+  {
+   "id": "E16_088",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The man who built the corner was out before it fell; the men left holding gold at the top were the ones who had believed him.",
+   "span_start": 514.984,
+   "span_end": 523.144
+  },
+  {
+   "id": "E16_089",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Congress counted it too: the House Committee on Banking and Currency, under James Garfield, reported on the first of March, 1870 \u2014 a conspiracy to force the price of gold artificially upward.",
+   "span_start": 523.144,
+   "span_end": 536.084
+  },
+  {
+   "id": "E16_090",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "The attempts to compromise the President and his family, the committee found, had utterly failed.",
+   "span_start": 536.084,
+   "span_end": 541.704
+  },
+  {
+   "id": "E16_091",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Gould was excoriated, Corbin condemned, Butterfield implicated as a double agent \u2014 and Grant was cleared.",
+   "span_start": 541.704,
+   "span_end": 549.424
+  },
+  {
+   "id": "E16_092",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Henry Adams's essay fixed the story in the public mind.",
+   "span_start": 549.424,
+   "span_end": 553.284
+  },
+  {
+   "id": "E16_093",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Within three years Fisk was dead \u2014 shot by a rival, over a quarrel that had nothing to do with gold.",
+   "span_start": 553.284,
+   "span_end": 559.204
+  },
+  {
+   "id": "E16_094",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "The mint price never moved through any of it: twenty dollars and sixty-seven cents an ounce, the price that would stand until 1933.",
+   "span_start": 559.204,
+   "span_end": 567.844
+  },
+  {
+   "id": "E16_095",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "What moved was the paper price \u2014 the market's daily answer to a question the country had not finished answering: what is a dollar worth, when it cannot be swapped for gold?",
+   "span_start": 567.844,
+   "span_end": 579.344
+  },
+  {
+   "id": "E16_096",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "In 1869, the Treasury answered by selling.",
+   "span_start": 579.344,
+   "span_end": 582.944
+  },
+  {
+   "id": "E16_097",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "The question outlived the corner and the committee.",
+   "span_start": 582.944,
+   "span_end": 585.804
+  },
+  {
+   "id": "E16_098",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "It would be asked again \u2014 in 1893, in 1907, and at last in 1933, when the government stopped selling gold to the market, and ordered the market's gold delivered to it instead.",
+   "span_start": 585.804,
+   "span_end": 597.48
+  }
+ ]
+}
