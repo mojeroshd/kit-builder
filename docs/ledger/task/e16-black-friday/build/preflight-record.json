@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-09T03:58:42.640420+00:00",
+ "created": "2026-12-09T04:14:59.693547+00:00",
  "episode": 16,
  "shotlist_sha256": "9260662bf8a99500c33a3fc6b467c7d8fa10a5dc54d6406e5231c3f828969c6c",
  "data_sha256": "de9f9ea615dd233e4cd2aea799432e28721d840243bb5b30ce8b28d2a5554137",
@@ -9,7 +9,7 @@
  "manifest_sha256": "a86543d0ba4f0eba08eb248cf4b668887a305766f2c2835084a1e197f81dff9f",
  "manifest_540p_sha256": "0fbef9ae5341c3f5a169366e2993746467962e204ed31f00a5b63c075d732953",
  "pack_sha256": "761362979eb2789e2792f7d0540b9332328156c537d70b5b5c8b2fff7d0752dc",
- "pack_dir": "/home/hatch/workspace/studio-work/kit-wt-e16/docs/ledger/task/e16-black-friday/build/preflight-work/stills-pack",
+ "pack_dir": "/home/hatch/workspace/studio-work/runtime/e16/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e16/scenes/stills",
  "fps": 30,
  "layers": {
@@ -8720,7 +8720,7 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e16/docs/ledger/task/e16-black-friday/build/samples.mp4",
-    "sha256": "075a0003a5d77bbbf52f3828b2f9d4b048bb2c9ef985f68202e24bab7e78f8cc"
+    "sha256": "4b2860a86baf0222929635280da941d15ce8e8beba28fe7ce314088839c51312"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e16/voice/candidates/P1-r2.wav",
@@ -47744,7 +47744,7 @@
   ]
  },
  "receipt": {
-  "run_id": "58b138cff9f9d030",
+  "run_id": "403b2abaf5184ede",
   "tools": {
    "still_preflight.py": "56600987283f848ecef0c87710c6070544ca4a7ffe38c2325f4f258b8bf96d20",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -47768,8 +47768,8 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "27271115b1d45f718918772d8a0e0fa0d08dc998",
-   "dirty": true
+   "commit": "c2e217f41dd31fb9f54242f871a3dab64bac77c7",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -47898,5 +47898,5 @@
    }
   }
  },
- "record_sha256": "53f7eafab4b6b941be8bd1b2320bf822447365ab68605cfd0bb7512b72a7cb48"
+ "record_sha256": "eee8d073b9571e835e2b19e02f14fc0a415fea9fa2ecbf3ef46368f1a46708ee"
 }
