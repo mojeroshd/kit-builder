@@ -1,0 +1,20 @@
+{
+ "channel_id": "UC60bHFNe0g4hlUEC1dyTdog",
+ "channel_verified_before_upload": true,
+ "channel_uploads_checked": 16,
+ "film_sha256_verified_immediately_before_upload": "186e6179c6ab6318b8f42073e33e65f74c199f3a942382d72d69047681869863",
+ "title_at_upload": "Black Friday 1869: 5 Million of Gold Against a 00 Million Vault",
+ "video_id": "RkHlOVcKutA",
+ "url": "https://www.youtube.com/watch?v=RkHlOVcKutA",
+ "readback": {
+  "privacyStatus": "private",
+  "title": "Black Friday 1869: $15 Million of Gold Against a $100 Million Vault",
+  "uploadStatus": "uploaded"
+ },
+ "not_set": "thumbnails, captions, Test & compare, scheduling \u2014 the publication package follows the owner's viewing",
+ "superseded_video_id": "jOTqKB00wLY",
+ "superseded_present_before_delete": true,
+ "superseded_deleted": true,
+ "superseded_verified_gone": true,
+ "title_repair": "The first insert carried a title missing its two dollar-one sequences (shell expansion of the launch command ate them); repaired the same day via videos.update (snippet only, privacy untouched) and verified by length + sha256 + equality against titles.md title 1."
+}
