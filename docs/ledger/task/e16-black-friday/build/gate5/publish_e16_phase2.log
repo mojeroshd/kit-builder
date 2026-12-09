@@ -1,0 +1,14 @@
+applying title: Black Friday 1869: $15 Million of Gold Against a $100 Million Vault
+description bytes: 3704 | tags: 14
+metadata update HTTP 200
+metadata read-back VERIFIED: title/description/tags exact, category 27, en/en, private, no publishAt, madeForKids false
+
+--- captions ---
+insert: null
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/runtime/e16/package/publish_e16_phase2.py", line 80, in <module>
+    ver = Y.verify_captions(token, VIDEO_ID, str(SRT))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/studio-work/kit-wt-e16/TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py", line 1187, in verify_captions
+    raise UploadError(
+youtube_upload.UploadError: caption read-back failed: no non-ASR English caption track is serving on the uploaded video

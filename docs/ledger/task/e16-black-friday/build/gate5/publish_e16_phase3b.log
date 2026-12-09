@@ -1,0 +1,77 @@
+channel verified: UC60bHFNe0g4hlUEC1dyTdog
+--- playlist membership re-check ---
+PLM0mXuLjdWnw membership items: 1
+PLHmbfiC1TpXQ membership items: 1
+--- before ---
+{
+  "title": "Black Friday 1869: $15 Million of Gold Against a $100 Million Vault",
+  "description_sha256": "0f6f4525ecd2e3732fd2b7920c495409116e76057682ea7cab58d2fc5d6e9792",
+  "description_bytes": 3704,
+  "tags": [
+    "american history documentary",
+    "black friday 1869",
+    "economic history",
+    "george boutwell",
+    "gold corner",
+    "gold panic of 1869",
+    "gold room",
+    "greenbacks",
+    "james fisk",
+    "jay gould",
+    "money history",
+    "treasury gold",
+    "ulysses s. grant",
+    "wall street history"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": null,
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+--- slot rule ---
+existing scheduled publishAts: ['2026-12-10T21:00:00Z']
+slot OK: 2026-12-12T21:00:00Z
+--- schedule ---
+sent: {"id": "RkHlOVcKutA", "status": {"privacyStatus": "private", "publishAt": "2026-12-12T21:00:00Z", "selfDeclaredMadeForKids": false}}
+--- after (read-back 1) ---
+{
+  "title": "Black Friday 1869: $15 Million of Gold Against a $100 Million Vault",
+  "description_sha256": "0f6f4525ecd2e3732fd2b7920c495409116e76057682ea7cab58d2fc5d6e9792",
+  "description_bytes": 3704,
+  "tags": [
+    "american history documentary",
+    "black friday 1869",
+    "economic history",
+    "george boutwell",
+    "gold corner",
+    "gold panic of 1869",
+    "gold room",
+    "greenbacks",
+    "james fisk",
+    "jay gould",
+    "money history",
+    "treasury gold",
+    "ulysses s. grant",
+    "wall street history"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-12T21:00:00Z",
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+SCHEDULE VERIFIED: publishAt 2026-12-12T21:00:00Z | privacyStatus private | title/description/tags/category/madeForKids/thumbnails unchanged
+PHASE 3B DONE

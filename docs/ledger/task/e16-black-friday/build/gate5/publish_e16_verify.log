@@ -1,0 +1,22 @@
+{
+  "title_exact": true,
+  "description_exact": true,
+  "description_sha256": "0f6f4525ecd2e3732fd2b7920c495409116e76057682ea7cab58d2fc5d6e9792",
+  "tags_set_equal": true,
+  "categoryId": "27",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-12T21:00:00Z",
+  "publishAt_ok": true,
+  "madeForKids": false,
+  "thumbnail_keys": [
+    "default",
+    "high",
+    "maxres",
+    "medium",
+    "standard"
+  ]
+}
+captions cue-by-cue match: 98 cues
+PLM0mXuLjdWnw membership items: 1
+PLHmbfiC1TpXQ membership items: 1
+FINAL VERIFY: all checks pass — scheduled 2026-12-12T21:00:00Z

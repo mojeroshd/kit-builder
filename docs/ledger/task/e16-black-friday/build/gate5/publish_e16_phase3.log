@@ -1,0 +1,11 @@
+channel verified: UC60bHFNe0g4hlUEC1dyTdog
+--- playlists ---
+PLM0mXuLjdWnw insert HTTP 200
+PLM0mXuLjdWnw membership read-back items: 1
+PLHmbfiC1TpXQ insert HTTP 200
+PLHmbfiC1TpXQ membership read-back items: 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/studio-work/runtime/e16/package/publish_e16_phase3.py", line 55, in <module>
+    assert n >= 1
+           ^^^^^^
+AssertionError
