@@ -1,0 +1,46 @@
+[
+  {
+    "asset_id": "doc-public-credit-act",
+    "status": "ok",
+    "file": "doc-public-credit-act.jpg",
+    "source_page_url": "https://archive.org/details/sim_united-states-united-states-statutes-at-large_1869-1871_16/page/n34/mode/1up",
+    "archive": "Internet Archive (United States Statutes at Large 1869-1871: Vol 16, identifier sim_united-states-united-states-statutes-at-large_1869-1871_16; leaf n34). Same volume also held by govinfo as STATUTE-16.",
+    "licence_verbatim": "Pursuant to Title 17 Section 105 of the United States Code, this file is not subject to copyright protection and is in the public domain. (govinfo metadata, STATUTE-16, for this volume)",
+    "date_note": "Printed page 1 of vol. 16 (16 Stat. 1): 'CHAP. I. — An Act to strengthen the public Credit', dated March 18, 1869, 'APPROVED, March 18, 1869', footer 'VOL. XVI. PUB.—1'. Visually verified on the downloaded image.",
+    "width": 2490,
+    "height": 4068
+  },
+  {
+    "asset_id": "doc-tribune-sep8",
+    "status": "ok",
+    "file": "doc-tribune-sep8.jpg",
+    "source_page_url": "https://www.loc.gov/resource/sn83030214/1869-09-08/ed-1/?sp=6",
+    "archive": "Library of Congress, Chronicling America (New-York Tribune, LCCN sn83030214, batch dlc_euclid_ver04, reel 00206530935, page file 0060; IIIF full-size service image — the largest the IIIF service delivers, pct:100 = full/full = 6514x9174; JP2 master is 8685x12232)",
+    "licence_verbatim": "The Library of Congress believes that the newspapers in Chronicling America are in the public domain or have no known copyright restrictions. Newspapers published in the United States more than 95 years ago are in the public domain in their entirety. Any newspapers in Chronicling America that were published less than 95 years ago are also believed to be in the public domain, but may contain some copyrighted third party materials. Researchers using newspapers published less than 95 years ago should be alert for modern content (for example, registered and renewed for copyright and published with notice) that may be copyrighted. Responsibility for making an independent legal assessment of an item and securing any necessary permissions ultimately rests with persons desiring to use the item. The NEH awardee responsible for producing each digital object is presented in the Chronicling America page display, below the page image – e.g. Image produced by the Library of Congress. For more information on current NDNP awardees, see https://www.loc.gov/ndnp/listawardees.html. For more information on Library of Congress policies and disclaimers regarding rights and reproductions, see https://www.loc.gov/homepage/legal.html",
+    "date_note": "Issue of Wednesday, September 8, 1869 (8 pages). This is image 6 of 8, the financial page headed 'THE MONEY MARKET — SALES AT THE STOCK EXCHANGE', carrying the report 'Tuesday, Sept. 7 — P.M. The Gold market has been comparatively quiet... The opening sales were made at 137, followed by a decline to 136 1/4, with sales afterward at 136 1/2, closing 136 5/8' — i.e. September 7's fall. Page identified by the issue's own OCR text (LOC text service) and visually verified (masthead 'NEW-YORK DAILY TRIBUNE, WEDNESDAY, SEPTEMBER 8, 1869' and THE MONEY MARKET column visible). Because the market page was identified, page 1 was not also taken.",
+    "width": 6514,
+    "height": 9174
+  },
+  {
+    "asset_id": "doc-report-title",
+    "status": "ok",
+    "file": "doc-report-title.jpg",
+    "source_page_url": "https://archive.org/details/cu31924032442679/page/n5/mode/1up",
+    "archive": "Internet Archive (Cornell University Library copy, identifier cu31924032442679; leaf n5). Also held by govinfo as H. Rept. 41-31, Serial Set 1436 (SERIALSET-01436_00_00-032-0031-0000) and by FRASER.",
+    "licence_verbatim": "There are no known copyright restrictions in the United States on the use of the text. (Cornell University Library statement printed in this copy, leaf n3: 'The original of this book is in the Cornell University Library. There are no known copyright restrictions in the United States on the use of the text.') U.S. House report, 1870 — public domain.",
+    "date_note": "Title/first page of the report (House reports carry no separate cover title page; this is the report's opening page): '41ST CONGRESS, 2d Session. HOUSE OF REPRESENTATIVES. REPORT No. 31. GOLD PANIC INVESTIGATION. March 1, 1870. — Ordered to be printed... Mr. GARFIELD, chairman of the Committee on Banking and Currency, made the following REPORT.' Visually verified. 1422x2400 (long side 2400px, above the 1500px minimum).",
+    "width": 1422,
+    "height": 2400
+  },
+  {
+    "asset_id": "doc-tribune-sep25",
+    "status": "ok",
+    "file": "doc-tribune-sep25.jpg",
+    "source_page_url": "https://www.loc.gov/resource/sn83030214/1869-09-25/ed-1/?sp=1",
+    "archive": "Library of Congress, Chronicling America (New-York Tribune, LCCN sn83030214, batch dlc_euclid_ver04, reel 00206530935, page file 0175; IIIF full-size service image, the largest the service delivers; JP2 master is 8788x12158)",
+    "licence_verbatim": "The Library of Congress believes that the newspapers in Chronicling America are in the public domain or have no known copyright restrictions. Newspapers published in the United States more than 95 years ago are in the public domain in their entirety. Any newspapers in Chronicling America that were published less than 95 years ago are also believed to be in the public domain, but may contain some copyrighted third party materials. Researchers using newspapers published less than 95 years ago should be alert for modern content (for example, registered and renewed for copyright and published with notice) that may be copyrighted. Responsibility for making an independent legal assessment of an item and securing any necessary permissions ultimately rests with persons desiring to use the item. The NEH awardee responsible for producing each digital object is presented in the Chronicling America page display, below the page image – e.g. Image produced by the Library of Congress. For more information on current NDNP awardees, see https://www.loc.gov/ndnp/listawardees.html. For more information on Library of Congress policies and disclaimers regarding rights and reproductions, see https://www.loc.gov/homepage/legal.html",
+    "date_note": "Page 1 of the issue of Saturday, September 25, 1869 (Vol. XXIX, No. 8,882) — the day after Black Friday (Sept. 24); page 1 carries the Washington item 'FOUR MILLIONS OF GOLD TO BE SOLD TO-DAY' among its news columns. Masthead visually verified. Fallback asset, as briefed.",
+    "width": 6591,
+    "height": 9119
+  }
+]

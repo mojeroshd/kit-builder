@@ -1,0 +1,200 @@
+[
+  {
+    "asset_id": "gould-a",
+    "status": "ok",
+    "file": "gould-a.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Jay_Gould_-_Bain_News_Service.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Bain News Service, digital ID ggbain.03807)",
+    "licence_verbatim": "Public domain \u2014 Commons file page licence: LicenseShortName 'Public domain', UsageTerms 'Public domain' (PD-old / work of a U.S. federal-era news photo, author died more than 70 years ago template family); image credited to LOC Prints & Photographs Division, digital ID ggbain.03807",
+    "date_note": "Bain News Service portrait of Jay Gould (1836-1892); Commons page gives no creation date for the photograph (Bain release); subject is the railroad financier Jay Gould",
+    "width": 3792,
+    "height": 5333
+  },
+  {
+    "asset_id": "gould-b",
+    "status": "ok",
+    "file": "gould-b.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Jay_Gould_by_Eastman_Johnson.jpg",
+    "archive": "Wikimedia Commons (original: Smithsonian National Portrait Gallery, Catalog of American Portraits; Grey Art Gallery, NYU)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-old-70-1923}}: 'This work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 70 years or fewer.' LicenseShortName 'Public domain'",
+    "date_note": "Oil-on-canvas portrait of Jay Gould by Eastman Johnson (1824-1906); National Portrait Gallery catalogue date given on the Commons page is 1896 (sitter Jay Gould, 27 May 1836 - 2 Dec 1892). Painting, not a photograph \u2014 used because the two other Gould photographs found at LOC (ggbain.03807 and LCCN91482972) proved to be the SAME photograph, so a third distinct image was required",
+    "width": 3000,
+    "height": 4000
+  },
+  {
+    "asset_id": "gould-c",
+    "status": "ok",
+    "file": "gould-c.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Jay_Gould,_three-quarter_length_portrait,_seated_LCCN2005691512.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, LCCN2005691512)",
+    "licence_verbatim": "LOC item 2005691512 rights_advisory (verbatim, fetched from https://www.loc.gov/item/2005691512/?fo=json): 'No known restrictions on publication.' Commons licence: Public domain ({{PD-old-70-1923}})",
+    "date_note": "LOC record date 1911-01-01 (date on the LOC item record for this photographic print; the photograph itself is of Jay Gould, who died in 1892, seated three-quarter length, a much younger Gould than gould-a/gould-b). Long side 1536px \u2014 largest copy Commons/LOC serves for this item",
+    "width": 1227,
+    "height": 1536
+  },
+  {
+    "asset_id": "fisk-a",
+    "status": "ok",
+    "file": "fisk-a.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:JimFisk.jpg",
+    "archive": "Wikimedia Commons",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-old}}: 'This work is in the public domain in its country of origin and other countries and areas where the copyright term is the author's life plus 100 years or fewer.' LicenseShortName 'Public domain'",
+    "date_note": "Photograph (carte-de-visite style, captioned 'JAMES FISK Jr.') of James Fisk (1835-1872), unknown photographer, dated 'mid-19th century' on the Commons page",
+    "width": 3224,
+    "height": 4979
+  },
+  {
+    "asset_id": "fisk-b",
+    "status": "ok",
+    "file": "fisk-b.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Fisk,_James.jpg",
+    "archive": "Wikimedia Commons (original: Goodspeed, J.W. (1872), The Life of Col. James Fisk, Jr.)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-old-70-1923}}; LicenseShortName 'Public domain', UsageTerms 'Public domain'",
+    "date_note": "Engraved portrait of James Fisk (1834-1872 per the book), published 1872 in Goodspeed's Life of Col. James Fisk, Jr.; captioned 'COL. JAMES FISK, JR.' Distinct image from fisk-a (engraving vs. photograph). Smaller file (991x1353) is the largest copy on the Commons file page",
+    "width": 991,
+    "height": 1353
+  },
+  {
+    "asset_id": "grant-a",
+    "status": "ok",
+    "file": "grant-a.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Brady-Handy_-_Ulysses_S._Grant.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Brady-Handy Collection, digital ID cwpbh.05120)",
+    "licence_verbatim": "Public domain \u2014 Commons file page: LicenseShortName 'Public domain', UsageTerms 'Public domain'; LOC Brady-Handy glass negative, 'This image is available from the United States Library of Congress's Prints and Photographs division under the digital ID cwpbh.05120'",
+    "date_note": "Wet collodion glass negative portrait of President Ulysses S. Grant, studio of Mathew Brady / Levin Handy, dated between 1865 and 1880 on the Commons page; seated, three-quarter length",
+    "width": 2996,
+    "height": 3944
+  },
+  {
+    "asset_id": "grant-b",
+    "status": "ok",
+    "file": "grant-b.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Ulysses_S._Grant_1870-1880.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Brady-Handy Collection, digital ID cwpbh.03890)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-Brady-Handy}}; LicenseShortName 'Public domain'; LOC digital ID cwpbh.03890",
+    "date_note": "Photograph of President Ulysses S. Grant by Mathew Brady, c.1870-1880 (Commons page dating); bust-length, different negative from grant-a (cwpbh.05120), grant-c and grant-d",
+    "width": 4087,
+    "height": 5473
+  },
+  {
+    "asset_id": "grant-c",
+    "status": "ok",
+    "file": "grant-c.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Ulysses_S._Grant_seated_portrait_Brady.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, digital ID cph.3a23082; LOC item 96522384)",
+    "licence_verbatim": "LOC item 96522384 rights_advisory (verbatim, fetched from https://www.loc.gov/item/96522384/?fo=json): 'No known restrictions on publication.' Commons licence: Public domain ({{PD-Brady}})",
+    "date_note": "LOC dates this item 1869: 'Ulysses S. Grant, full-length portrait, seated at table with books and top hat, facing right', photograph by Mathew B. Brady \u2014 a presidential-era (1869) full-length seated portrait, distinct from grant-a/b/d",
+    "width": 8408,
+    "height": 10265
+  },
+  {
+    "asset_id": "grant-d",
+    "status": "ok",
+    "file": "grant-d.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Ulysses_S_Grant_by_Brady_c1870-restored.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, digital ID cwpbh.00666)",
+    "licence_verbatim": "Public domain \u2014 Commons file page permission {{PD-US}} and LicenseShortName 'Public domain'; LOC-image digital ID cwpbh.00666",
+    "date_note": "Portrait photograph of President Ulysses S. Grant by Mathew Brady, c.1870 (Commons page: 'Ulysses S. Grant in 1870'); restored/cleaned version of the LOC cwpbh.00666 negative \u2014 a fourth distinct Grant negative",
+    "width": 2014,
+    "height": 2518
+  },
+  {
+    "asset_id": "corbin",
+    "status": "failed",
+    "file": null,
+    "source_page_url": null,
+    "archive": null,
+    "licence_verbatim": null,
+    "date_note": "No licensable portrait found \u2014 see batch-por-failures.txt for the full search record",
+    "width": null,
+    "height": null
+  },
+  {
+    "asset_id": "corbin-b",
+    "status": "failed",
+    "file": null,
+    "source_page_url": null,
+    "archive": null,
+    "licence_verbatim": null,
+    "date_note": "No second (and no first) licensable Corbin portrait exists in the searched archives \u2014 see batch-por-failures.txt",
+    "width": null,
+    "height": null
+  },
+  {
+    "asset_id": "boutwell-a",
+    "status": "ok",
+    "file": "boutwell-a.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:George_Boutwell,_Brady-Handy_photo_portrait,_ca1870-1880.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Brady-Handy Collection, digital ID cwpbh.03788)",
+    "licence_verbatim": "Public domain \u2014 Commons file page: LicenseShortName 'Public domain', UsageTerms 'Public domain'; LOC Brady-Handy digital ID cwpbh.03788",
+    "date_note": "George S. Boutwell, former Secretary of the Treasury, Brady-Handy photo portrait dated between c.1870 and c.1880 on the Commons page; seated portrait",
+    "width": 3008,
+    "height": 3568
+  },
+  {
+    "asset_id": "boutwell-b",
+    "status": "ok",
+    "file": "boutwell-b.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Hon._George_S._Boutwell,_Mass_-_NARA_-_527400.jpg",
+    "archive": "Wikimedia Commons (original: U.S. National Archives and Records Administration, NARA ID 527400; photograph by Mathew Brady)",
+    "licence_verbatim": "Public domain \u2014 Commons licence templates {{NARA-cooperation}} {{PD-USGov}}: work of the U.S. federal government / NARA; LicenseShortName 'Public domain'",
+    "date_note": "Hon. George S. Boutwell, Mass., photograph by Mathew Brady dated between c.1860 and c.1865 on the Commons page; full-length seated profile \u2014 a different negative from boutwell-a (cwpbh.03788). Note: the first candidate for this slot, NARA 526248, was rejected because the served file is an 8-frame contact strip, not a single portrait",
+    "width": 2289,
+    "height": 3000
+  },
+  {
+    "asset_id": "butterfield",
+    "status": "ok",
+    "file": "butterfield.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Gen._Daniel_Butterfield_-_NARA_-_528811.jpg",
+    "archive": "Wikimedia Commons (original: U.S. National Archives and Records Administration, NARA ID 528811; photograph by Mathew Brady)",
+    "licence_verbatim": "Public domain \u2014 Commons file page: LicenseShortName 'Public domain', UsageTerms 'Public domain' (NARA / Brady photograph)",
+    "date_note": "Gen. Daniel Butterfield in uniform, photograph by Mathew Benjamin Brady dated between c.1860 and c.1865 on the Commons page (Civil War-era Brady portrait; Butterfield was Assistant Treasurer in New York in 1869)",
+    "width": 2474,
+    "height": 3000
+  },
+  {
+    "asset_id": "porter",
+    "status": "ok",
+    "file": "porter.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Horace_Porter_-_Brady-Handy.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Brady-Handy Collection, digital ID cwpbh.00589)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-old}}; LicenseShortName 'Public domain'; LOC description 'Gen. Horace Porter, U.S.A.', Brady-Handy digital ID cwpbh.00589",
+    "date_note": "Horace Porter, photograph by Mathew Brady or Levin Handy dated between 1860 and 1875 on the Commons page; in uniform, period portrait from his years as Grant's secretary",
+    "width": 2816,
+    "height": 3488
+  },
+  {
+    "asset_id": "garfield",
+    "status": "ok",
+    "file": "garfield.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:General_James_Garfield_-_Brady-Handy.jpg",
+    "archive": "Wikimedia Commons (original: Library of Congress, Prints & Photographs Division, Brady-Handy Collection, digital ID cwpbh.00949)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-old-100}}; LicenseShortName 'Public domain'; LOC description 'Gen. James Garfield, U.S.A.'",
+    "date_note": "Gen. James A. Garfield in uniform, Brady-Handy photograph dated between 1855 and 1865 in the Commons metadata \u2014 the closest Brady-Handy Garfield portrait to 1869 available (the seated Brady-Handy portrait cwpbh.03744 is dated 1881, after the target period)",
+    "width": 2936,
+    "height": 4192
+  },
+  {
+    "asset_id": "henry-adams",
+    "status": "ok",
+    "file": "henry-adams.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Henry_Brooks_Adams,_Harvard_graduation_photo,_1858.jpg",
+    "archive": "Wikimedia Commons (original: Massachusetts Historical Society, Harvard College Class of 1858 photograph album)",
+    "licence_verbatim": "Public domain \u2014 Commons licence template {{PD-US}}; LicenseShortName 'Public domain', UsageTerms 'Public domain'",
+    "date_note": "Henry Brooks Adams, Harvard graduation photograph by George Kendall Warren, 1858 (oval album photograph, captioned 'Henry B. Adams. February 16, 1838. Quincy.'); chosen over the c.1885 Notman portrait because 1858 is closest to the 1859-1879 target window. Long side 1640px",
+    "width": 1073,
+    "height": 1640
+  },
+  {
+    "asset_id": "brown",
+    "status": "ok",
+    "file": "brown.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Eastman_Johnson,_The_Brown_Family,_1869,_NGA_56720.jpg",
+    "archive": "Wikimedia Commons (original: National Gallery of Art, Washington, object 56720)",
+    "licence_verbatim": "CC0 \u2014 Commons file page licence {{CC0}}: 'This file was donated to Wikimedia Commons as part of a project by the National Gallery of Art. Please see the Gallery's Open Access Policy.' LicenseShortName 'CC0'",
+    "date_note": "GROUP PORTRAIT, not a solo portrait: Eastman Johnson, 'The Brown Family', 1869 \u2014 James Brown (1791-1877) of Brown Brothers seated at left reading, with his second wife Eliza and grandson William Adams Brown (identity verified in the National Gallery of Art's own notes on this work). No solo portrait of this James Brown with a PD/CC licence was found on Wikimedia Commons or in LOC Pictures (see failures file note); this verified 1869 image of him was taken instead of substituting any other person",
+    "width": 4000,
+    "height": 3225
+  }
+]

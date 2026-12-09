@@ -1,0 +1,1257 @@
+{
+ "raw_asr_sha256": "a4d583ae325afe8802fe9548371a27d99618b3808531434cf834adb6f0e6a3b3",
+ "sealed_alignment_asr_sha256": "a4d583ae325afe8802fe9548371a27d99618b3808531434cf834adb6f0e6a3b3",
+ "item9_crosscheck": "PASS",
+ "dropped_forms": [
+  {
+   "cue": "E16_001",
+   "form": "hundred",
+   "at": 0.0
+  },
+  {
+   "cue": "E16_001",
+   "form": "twenty",
+   "at": 4.76
+  },
+  {
+   "cue": "E16_001",
+   "form": "fourth",
+   "at": 4.76
+  },
+  {
+   "cue": "E16_001",
+   "form": "one",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "thousand",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "eight",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "hundred",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "sixty",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "nine",
+   "at": 5.44
+  },
+  {
+   "cue": "E16_001",
+   "form": "spires",
+   "at": 7.56
+  },
+  {
+   "cue": "E16_001",
+   "form": "hundred",
+   "at": 13.16
+  },
+  {
+   "cue": "E16_001",
+   "form": "forty",
+   "at": 13.16
+  },
+  {
+   "cue": "E16_001",
+   "form": "five",
+   "at": 13.16
+  },
+  {
+   "cue": "E16_001",
+   "form": "hundred",
+   "at": 14.22
+  },
+  {
+   "cue": "E16_003",
+   "form": "hundred",
+   "at": 20.08
+  },
+  {
+   "cue": "E16_003",
+   "form": "sixty",
+   "at": 20.08
+  },
+  {
+   "cue": "E16_003",
+   "form": "two",
+   "at": 20.08
+  },
+  {
+   "cue": "E16_014",
+   "form": "owed",
+   "at": 63.2
+  },
+  {
+   "cue": "E16_021",
+   "form": "one",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_021",
+   "form": "thousand",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_021",
+   "form": "eight",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_021",
+   "form": "hundred",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_021",
+   "form": "sixty",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_021",
+   "form": "nine",
+   "at": 90.535
+  },
+  {
+   "cue": "E16_024",
+   "form": "of",
+   "at": 101.135
+  },
+  {
+   "cue": "E16_027",
+   "form": "hundred",
+   "at": 120.195
+  },
+  {
+   "cue": "E16_027",
+   "form": "one",
+   "at": 120.825
+  },
+  {
+   "cue": "E16_027",
+   "form": "one",
+   "at": 123.145
+  },
+  {
+   "cue": "E16_028",
+   "form": "one",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "thousand",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "eight",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "hundred",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "sixty",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "nine",
+   "at": 125.515
+  },
+  {
+   "cue": "E16_028",
+   "form": "hundred",
+   "at": 128.405
+  },
+  {
+   "cue": "E16_029",
+   "form": "point",
+   "at": 133.765
+  },
+  {
+   "cue": "E16_029",
+   "form": "six",
+   "at": 133.765
+  },
+  {
+   "cue": "E16_029",
+   "form": "seven",
+   "at": 133.765
+  },
+  {
+   "cue": "E16_030",
+   "form": "to",
+   "at": 142.77
+  },
+  {
+   "cue": "E16_032",
+   "form": "one",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "thousand",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "eight",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "hundred",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "sixty",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "nine",
+   "at": 153.45
+  },
+  {
+   "cue": "E16_032",
+   "form": "one",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_032",
+   "form": "thousand",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_032",
+   "form": "eight",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_032",
+   "form": "hundred",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_032",
+   "form": "seventy",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_032",
+   "form": "nine",
+   "at": 159.57
+  },
+  {
+   "cue": "E16_034",
+   "form": "short",
+   "at": 172.27
+  },
+  {
+   "cue": "E16_035",
+   "form": "one",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "thousand",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "eight",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "hundred",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "sixty",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "nine",
+   "at": 178.47
+  },
+  {
+   "cue": "E16_035",
+   "form": "hundred",
+   "at": 182.69
+  },
+  {
+   "cue": "E16_035",
+   "form": "thirty",
+   "at": 182.69
+  },
+  {
+   "cue": "E16_035",
+   "form": "two",
+   "at": 182.69
+  },
+  {
+   "cue": "E16_035",
+   "form": "in",
+   "at": 185.37
+  },
+  {
+   "cue": "E16_037",
+   "form": "one",
+   "at": 196.26
+  },
+  {
+   "cue": "E16_039",
+   "form": "hundred",
+   "at": 205.25
+  },
+  {
+   "cue": "E16_039",
+   "form": "forty",
+   "at": 205.25
+  },
+  {
+   "cue": "E16_039",
+   "form": "five",
+   "at": 205.25
+  },
+  {
+   "cue": "E16_040",
+   "form": "fifteen",
+   "at": 213.485
+  },
+  {
+   "cue": "E16_041",
+   "form": "there",
+   "at": 219.905
+  },
+  {
+   "cue": "E16_047",
+   "form": "point",
+   "at": 245.275
+  },
+  {
+   "cue": "E16_047",
+   "form": "five",
+   "at": 245.275
+  },
+  {
+   "cue": "E16_047",
+   "form": "corbyn's",
+   "at": 247.405
+  },
+  {
+   "cue": "E16_047",
+   "form": "corbyn",
+   "at": 249.745
+  },
+  {
+   "cue": "E16_050",
+   "form": "halfmilliondollar",
+   "at": 272.805
+  },
+  {
+   "cue": "E16_051",
+   "form": "botwell",
+   "at": 291.98
+  },
+  {
+   "cue": "E16_054",
+   "form": "second",
+   "at": 304.88
+  },
+  {
+   "cue": "E16_055",
+   "form": "seventh",
+   "at": 311.28
+  },
+  {
+   "cue": "E16_055",
+   "form": "hundred",
+   "at": 315.7
+  },
+  {
+   "cue": "E16_055",
+   "form": "thirty",
+   "at": 315.7
+  },
+  {
+   "cue": "E16_055",
+   "form": "seven",
+   "at": 315.7
+  },
+  {
+   "cue": "E16_055",
+   "form": "hundred",
+   "at": 316.91
+  },
+  {
+   "cue": "E16_055",
+   "form": "thirty",
+   "at": 316.91
+  },
+  {
+   "cue": "E16_055",
+   "form": "four",
+   "at": 316.91
+  },
+  {
+   "cue": "E16_055",
+   "form": "one",
+   "at": 319.57
+  },
+  {
+   "cue": "E16_056",
+   "form": "twelfth",
+   "at": 323.3
+  },
+  {
+   "cue": "E16_060",
+   "form": "ginny",
+   "at": 346.66
+  },
+  {
+   "cue": "E16_061",
+   "form": "corbyns",
+   "at": 356.54
+  },
+  {
+   "cue": "E16_063",
+   "form": "mister",
+   "at": 360.74
+  },
+  {
+   "cue": "E16_063",
+   "form": "corbyn",
+   "at": 360.88
+  },
+  {
+   "cue": "E16_064",
+   "form": "one",
+   "at": 366.205
+  },
+  {
+   "cue": "E16_065",
+   "form": "twenty",
+   "at": 375.015
+  },
+  {
+   "cue": "E16_065",
+   "form": "third",
+   "at": 375.015
+  },
+  {
+   "cue": "E16_065",
+   "form": "clearinghouse",
+   "at": 382.015
+  },
+  {
+   "cue": "E16_069",
+   "form": "foutwell",
+   "at": 402.375
+  },
+  {
+   "cue": "E16_070",
+   "form": "spires",
+   "at": 412.555
+  },
+  {
+   "cue": "E16_070",
+   "form": "hundred",
+   "at": 414.155
+  },
+  {
+   "cue": "E16_070",
+   "form": "million",
+   "at": 415.615
+  },
+  {
+   "cue": "E16_071",
+   "form": "one",
+   "at": 423.435
+  },
+  {
+   "cue": "E16_071",
+   "form": "hundred",
+   "at": 424.408
+  },
+  {
+   "cue": "E16_071",
+   "form": "sixty",
+   "at": 424.408
+  },
+  {
+   "cue": "E16_071",
+   "form": "two",
+   "at": 424.408
+  },
+  {
+   "cue": "E16_071",
+   "form": "hundred",
+   "at": 425.885
+  },
+  {
+   "cue": "E16_073",
+   "form": "reaching",
+   "at": 435.549
+  },
+  {
+   "cue": "E16_075",
+   "form": "crack",
+   "at": 443.689
+  },
+  {
+   "cue": "E16_081",
+   "form": "and",
+   "at": 470.349
+  },
+  {
+   "cue": "E16_082",
+   "form": "and",
+   "at": 476.149
+  },
+  {
+   "cue": "E16_085",
+   "form": "one",
+   "at": 495.429
+  },
+  {
+   "cue": "E16_085",
+   "form": "point",
+   "at": 495.429
+  },
+  {
+   "cue": "E16_085",
+   "form": "four",
+   "at": 495.429
+  },
+  {
+   "cue": "E16_085",
+   "form": "zero",
+   "at": 495.429
+  },
+  {
+   "cue": "E16_085",
+   "form": "seventy",
+   "at": 496.769
+  },
+  {
+   "cue": "E16_085",
+   "form": "seven",
+   "at": 496.769
+  },
+  {
+   "cue": "E16_088",
+   "form": "were",
+   "at": 519.644
+  },
+  {
+   "cue": "E16_089",
+   "form": "one",
+   "at": 530.144
+  },
+  {
+   "cue": "E16_089",
+   "form": "thousand",
+   "at": 530.144
+  },
+  {
+   "cue": "E16_089",
+   "form": "eight",
+   "at": 530.144
+  },
+  {
+   "cue": "E16_089",
+   "form": "hundred",
+   "at": 530.144
+  },
+  {
+   "cue": "E16_089",
+   "form": "seventy",
+   "at": 530.144
+  },
+  {
+   "cue": "E16_091",
+   "form": "corbyn",
+   "at": 543.344
+  },
+  {
+   "cue": "E16_092",
+   "form": "adams'",
+   "at": 549.704
+  },
+  {
+   "cue": "E16_094",
+   "form": "point",
+   "at": 561.784
+  },
+  {
+   "cue": "E16_094",
+   "form": "six",
+   "at": 561.784
+  },
+  {
+   "cue": "E16_094",
+   "form": "seven",
+   "at": 561.784
+  },
+  {
+   "cue": "E16_096",
+   "form": "one",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_096",
+   "form": "thousand",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_096",
+   "form": "eight",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_096",
+   "form": "hundred",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_096",
+   "form": "sixty",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_096",
+   "form": "nine",
+   "at": 579.484
+  },
+  {
+   "cue": "E16_097",
+   "form": "coroner",
+   "at": 584.104
+  },
+  {
+   "cue": "E16_098",
+   "form": "one",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "thousand",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "eight",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "hundred",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "ninety",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "three",
+   "at": 587.279
+  },
+  {
+   "cue": "E16_098",
+   "form": "one",
+   "at": 588.759
+  },
+  {
+   "cue": "E16_098",
+   "form": "thousand",
+   "at": 588.759
+  },
+  {
+   "cue": "E16_098",
+   "form": "nine",
+   "at": 588.759
+  },
+  {
+   "cue": "E16_098",
+   "form": "hundred",
+   "at": 588.759
+  },
+  {
+   "cue": "E16_098",
+   "form": "seven",
+   "at": 588.759
+  },
+  {
+   "cue": "E16_098",
+   "form": "one",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "thousand",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "nine",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "hundred",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "thirty",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "three",
+   "at": 590.839
+  },
+  {
+   "cue": "E16_098",
+   "form": "and",
+   "at": 593.899
+  }
+ ],
+ "out_of_span_matches": [
+  {
+   "cue": "E16_064",
+   "form": "he",
+   "at": 361.495
+  },
+  {
+   "cue": "E16_065",
+   "form": "thursday",
+   "at": 374.255
+  },
+  {
+   "cue": "E16_066",
+   "form": "gold",
+   "at": 386.655
+  },
+  {
+   "cue": "E16_067",
+   "form": "fisk",
+   "at": 389.455
+  },
+  {
+   "cue": "E16_068",
+   "form": "gould",
+   "at": 395.775
+  },
+  {
+   "cue": "E16_069",
+   "form": "that",
+   "at": 399.895
+  },
+  {
+   "cue": "E16_070",
+   "form": "friday",
+   "at": 411.675
+  },
+  {
+   "cue": "E16_071",
+   "form": "at",
+   "at": 419.595
+  },
+  {
+   "cue": "E16_072",
+   "form": "at",
+   "at": 430.315
+  },
+  {
+   "cue": "E16_073",
+   "form": "within",
+   "at": 434.635
+  },
+  {
+   "cue": "E16_098",
+   "form": "it",
+   "at": 585.804
+  }
+ ],
+ "interpolated_tokens": [
+  {
+   "cue": "E16_001",
+   "token": "24,"
+  },
+  {
+   "cue": "E16_001",
+   "token": "1869,"
+  },
+  {
+   "cue": "E16_001",
+   "token": "Speyers,"
+  },
+  {
+   "cue": "E16_001",
+   "token": "forty-five,"
+  },
+  {
+   "cue": "E16_001",
+   "token": "fifty-five."
+  },
+  {
+   "cue": "E16_002",
+   "token": "forty-three."
+  },
+  {
+   "cue": "E16_003",
+   "token": "sixty-two"
+  },
+  {
+   "cue": "E16_005",
+   "token": "thirty-three."
+  },
+  {
+   "cue": "E16_011",
+   "token": "1869."
+  },
+  {
+   "cue": "E16_014",
+   "token": "owed"
+  },
+  {
+   "cue": "E16_021",
+   "token": "1869"
+  },
+  {
+   "cue": "E16_023",
+   "token": "moneys."
+  },
+  {
+   "cue": "E16_024",
+   "token": "and"
+  },
+  {
+   "cue": "E16_024",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_024",
+   "token": "of"
+  },
+  {
+   "cue": "E16_026",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_027",
+   "token": "a"
+  },
+  {
+   "cue": "E16_027",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_027",
+   "token": "a"
+  },
+  {
+   "cue": "E16_027",
+   "token": "and"
+  },
+  {
+   "cue": "E16_028",
+   "token": "1869"
+  },
+  {
+   "cue": "E16_028",
+   "token": "forty-five."
+  },
+  {
+   "cue": "E16_029",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_029",
+   "token": "and"
+  },
+  {
+   "cue": "E16_029",
+   "token": "sixty-seven"
+  },
+  {
+   "cue": "E16_029",
+   "token": "cents"
+  },
+  {
+   "cue": "E16_030",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_030",
+   "token": "to"
+  },
+  {
+   "cue": "E16_032",
+   "token": "1869,"
+  },
+  {
+   "cue": "E16_032",
+   "token": "1879,"
+  },
+  {
+   "cue": "E16_034",
+   "token": "short"
+  },
+  {
+   "cue": "E16_035",
+   "token": "1869:"
+  },
+  {
+   "cue": "E16_035",
+   "token": "thirty-two"
+  },
+  {
+   "cue": "E16_035",
+   "token": "in"
+  },
+  {
+   "cue": "E16_039",
+   "token": "forty-five:"
+  },
+  {
+   "cue": "E16_040",
+   "token": "15,"
+  },
+  {
+   "cue": "E16_041",
+   "token": "there"
+  },
+  {
+   "cue": "E16_045",
+   "token": "1869."
+  },
+  {
+   "cue": "E16_047",
+   "token": "and"
+  },
+  {
+   "cue": "E16_047",
+   "token": "a"
+  },
+  {
+   "cue": "E16_047",
+   "token": "half"
+  },
+  {
+   "cue": "E16_047",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_047",
+   "token": "Corbin's"
+  },
+  {
+   "cue": "E16_047",
+   "token": "Corbin"
+  },
+  {
+   "cue": "E16_047",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_048",
+   "token": "Corbin"
+  },
+  {
+   "cue": "E16_049",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_050",
+   "token": "half-million-"
+  },
+  {
+   "cue": "E16_050",
+   "token": "dollar"
+  },
+  {
+   "cue": "E16_050",
+   "token": "and"
+  },
+  {
+   "cue": "E16_050",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_051",
+   "token": "Boutwell"
+  },
+  {
+   "cue": "E16_054",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_054",
+   "token": "2,"
+  },
+  {
+   "cue": "E16_055",
+   "token": "7"
+  },
+  {
+   "cue": "E16_055",
+   "token": "thirty-seven"
+  },
+  {
+   "cue": "E16_055",
+   "token": "thirty-four;"
+  },
+  {
+   "cue": "E16_055",
+   "token": "a"
+  },
+  {
+   "cue": "E16_055",
+   "token": "dollars,"
+  },
+  {
+   "cue": "E16_056",
+   "token": "12,"
+  },
+  {
+   "cue": "E16_058",
+   "token": "mid-croquet-game."
+  },
+  {
+   "cue": "E16_060",
+   "token": "Jennie,"
+  },
+  {
+   "cue": "E16_061",
+   "token": "Corbins"
+  },
+  {
+   "cue": "E16_061",
+   "token": "22."
+  },
+  {
+   "cue": "E16_063",
+   "token": "\"Mr."
+  },
+  {
+   "cue": "E16_064",
+   "token": "Corbin,\""
+  },
+  {
+   "cue": "E16_064",
+   "token": "a"
+  },
+  {
+   "cue": "E16_064",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_065",
+   "token": "23,"
+  },
+  {
+   "cue": "E16_065",
+   "token": "clearing"
+  },
+  {
+   "cue": "E16_065",
+   "token": "house"
+  },
+  {
+   "cue": "E16_065",
+   "token": "and"
+  },
+  {
+   "cue": "E16_066",
+   "token": "forty-four"
+  },
+  {
+   "cue": "E16_066",
+   "token": "and"
+  },
+  {
+   "cue": "E16_066",
+   "token": "a"
+  },
+  {
+   "cue": "E16_066",
+   "token": "half."
+  },
+  {
+   "cue": "E16_067",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_069",
+   "token": "Boutwell"
+  },
+  {
+   "cue": "E16_069",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_070",
+   "token": "Speyers"
+  },
+  {
+   "cue": "E16_070",
+   "token": "millions!\""
+  },
+  {
+   "cue": "E16_070",
+   "token": "sixty-two"
+  },
+  {
+   "cue": "E16_070",
+   "token": "and"
+  },
+  {
+   "cue": "E16_070",
+   "token": "a"
+  },
+  {
+   "cue": "E16_070",
+   "token": "half."
+  },
+  {
+   "cue": "E16_071",
+   "token": "a"
+  },
+  {
+   "cue": "E16_071",
+   "token": "sixty-two,"
+  },
+  {
+   "cue": "E16_073",
+   "token": "reaching"
+  },
+  {
+   "cue": "E16_073",
+   "token": "thirty-three."
+  },
+  {
+   "cue": "E16_075",
+   "token": "crack"
+  },
+  {
+   "cue": "E16_081",
+   "token": "and"
+  },
+  {
+   "cue": "E16_082",
+   "token": "and"
+  },
+  {
+   "cue": "E16_083",
+   "token": "Fisk"
+  },
+  {
+   "cue": "E16_085",
+   "token": "a"
+  },
+  {
+   "cue": "E16_085",
+   "token": "dollar"
+  },
+  {
+   "cue": "E16_085",
+   "token": "forty"
+  },
+  {
+   "cue": "E16_085",
+   "token": "seventy-seven"
+  },
+  {
+   "cue": "E16_086",
+   "token": "dollars."
+  },
+  {
+   "cue": "E16_088",
+   "token": "were"
+  },
+  {
+   "cue": "E16_089",
+   "token": "1870"
+  },
+  {
+   "cue": "E16_091",
+   "token": "Corbin"
+  },
+  {
+   "cue": "E16_092",
+   "token": "Adams's"
+  },
+  {
+   "cue": "E16_094",
+   "token": "dollars"
+  },
+  {
+   "cue": "E16_094",
+   "token": "and"
+  },
+  {
+   "cue": "E16_094",
+   "token": "sixty-seven"
+  },
+  {
+   "cue": "E16_094",
+   "token": "cents"
+  },
+  {
+   "cue": "E16_094",
+   "token": "1933."
+  },
+  {
+   "cue": "E16_096",
+   "token": "1869,"
+  },
+  {
+   "cue": "E16_097",
+   "token": "corner"
+  },
+  {
+   "cue": "E16_098",
+   "token": "1893,"
+  },
+  {
+   "cue": "E16_098",
+   "token": "1907,"
+  },
+  {
+   "cue": "E16_098",
+   "token": "1933,"
+  },
+  {
+   "cue": "E16_098",
+   "token": "and"
+  }
+ ],
+ "matched_tokens": 1528,
+ "tokens": 1641,
+ "entries": 1641,
+ "raw_entries": 1517
+}

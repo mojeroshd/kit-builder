@@ -1,0 +1,1016 @@
+{
+ "assets": [
+  {
+   "asset_id": "photo-gold-board",
+   "src": "assets/photo-gold-board.jpg",
+   "content_class": "photograph",
+   "credit": "The Gold Room bulletin board on Black Friday, September 24, 1869 \u00b7 Library of Congress (LCCN 2006685436)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the actual bulletin board of the New York Gold Room on Black Friday, September 24, 1869: chalked price columns headed 160 and 162, the day's prints in the clerks' hands, captioned in ink below 'BLACK FRIDAY' and signed by James A. Garfield as committee evidence. The board the bids were chalked on.",
+   "narration_line": "E16_001 \u2014 \"One sixty \u2014 for any part of five millions!\" On the morning of Friday, September 24, 1869, Albert Speyers, Jam",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-gold-board",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-gold-indicator",
+   "src": "assets/photo-gold-indicator.jpg",
+   "content_class": "photograph",
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD INDICATOR' \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraved plate from Medbery's 1870 Wall Street book, captioned THE GOLD INDICATOR: a dense street crowd packed along the Gold Exchange building's windows, watching the indicator inside \u2014 the dial whose prints the narration follows. Rotated upright from the sideways book scan at processing.",
+   "narration_line": "E16_002 \u2014 The room had opened at one forty-three.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.123,
+    "y0": 0.8061,
+    "x1": 0.1306,
+    "y1": 0.8204
+   }
+  },
+  {
+   "asset_id": "photo-gold-room-b",
+   "src": "assets/photo-gold-room-b.jpg",
+   "content_class": "photograph",
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD ROOM' \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraved plate from Medbery's 1870 book, captioned THE GOLD ROOM: the exchange interior in session, brokers massed on the floor beneath the gallery and the tall windows, the price board at the far end. Rotated upright from the sideways book scan at processing.",
+   "narration_line": "E16_004 \u2014 Shortly after noon, the word reached the floor: the Treasury was selling.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.6373,
+    "y0": 0.6566,
+    "x1": 0.6553,
+    "y1": 0.6874
+   }
+  },
+  {
+   "asset_id": "photo-washington",
+   "src": "assets/photo-washington.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Treasury Building, Washington \u00b7 New York Public Library (Langenheim stereoscopic view)",
+   "license": "Public domain",
+   "identity_as_read": "One view of a Langenheim stereoscopic card, archive-dated 1854-1860: the Treasury Building's long colonnade in Washington, D.C. Cropped to the single view at processing, the card's mount excluded.",
+   "narration_line": "E16_006 \u2014 The decision behind it had been taken the night before.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-washington",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-treasury-vault",
+   "src": "assets/photo-treasury-vault.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Treasury reserve vault, Cash Room \u00b7 Library of Congress (LCCN 2016852684)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph (1914) of the U.S. Treasurer's reserve vault in the Treasury Cash Room: shelves of boxed currency and coin, the boxes stencilled 20, 50, 100, 500 \u2014 the government's own store of money, the one seller's stock.",
+   "narration_line": "E16_009 \u2014 One seller had entered a market with almost nothing left to sell.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-treasury-vault",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-gold-bars",
+   "src": "assets/photo-gold-bars.jpg",
+   "content_class": "photograph",
+   "credit": "San Francisco Mint basement, employees with gold ingots \u00b7 U.S. National Archives (NARA 296561)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of San Francisco Mint employees at a work table stacked with gold ingots, sacks of coin beside them \u2014 federal gold in physical form, handled by the government's own men.",
+   "narration_line": "E16_011 \u2014 Here is the puzzle of 1869.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2623,
+    "y0": 0.2935,
+    "x1": 0.2925,
+    "y1": 0.3427
+   }
+  },
+  {
+   "asset_id": "photo-gould-a",
+   "src": "assets/photo-gould-a.jpg",
+   "content_class": "photograph",
+   "credit": "Jay Gould \u00b7 Library of Congress, Bain News Service (ggbain.03807)",
+   "license": "Public domain",
+   "identity_as_read": "Bain News Service portrait photograph of Jay Gould: standing, full dark beard, dark double-breasted coat, looking past the camera. The best-known photographic likeness of Gould.",
+   "narration_line": "E16_014 \u2014 Jay Gould and James Fisk set out to buy it all, then name their price to everyone who owed gold they did not h",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.314,
+    "y0": 0.1048,
+    "x1": 0.5747,
+    "y1": 0.3652
+   }
+  },
+  {
+   "asset_id": "photo-gold-vault",
+   "src": "assets/photo-gold-vault.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Treasury Cash Room vault \u00b7 Library of Congress (LCCN 2016852700)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph (1914) inside the Treasury's Cash Room vault: clerks at the counter, cages and shelves of bagged money behind them \u2014 the vault that held the second supply of gold.",
+   "narration_line": "E16_015 \u2014 But a few streets away sat a second supply, nearly seven times larger, in the vaults of the United States Trea",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4493,
+    "y0": 0.4099,
+    "x1": 0.4895,
+    "y1": 0.4818
+   }
+  },
+  {
+   "asset_id": "photo-wall-street",
+   "src": "assets/photo-wall-street.jpg",
+   "content_class": "photograph",
+   "credit": "View in Wall Street from Corner of Broad (1867) \u00b7 U.S. National Archives (NARA 513348)",
+   "license": "Public domain (U.S. National Archives)",
+   "identity_as_read": "Engraving published in Thirty Years' Progress of the United States (1867): Wall Street from the corner of Broad, the Sub-Treasury's columns at left, carriages and crowds in the street \u2014 the corner's own street in the ring's own years.",
+   "narration_line": "E16_018 \u2014 So the corner was never only about gold.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.9668,
+    "y0": 0.7409,
+    "x1": 0.9823,
+    "y1": 0.7705
+   }
+  },
+  {
+   "asset_id": "photo-grant-a",
+   "src": "assets/photo-grant-a.jpg",
+   "content_class": "photograph",
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.05120)",
+   "license": "Public domain",
+   "identity_as_read": "Brady-Handy studio portrait of President Ulysses S. Grant, seated, legs crossed, a watch chain across his waistcoat. A presidential portrait of the first year of his term.",
+   "narration_line": "E16_021 \u2014 The real purchase of 1869 was not metal.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4603,
+    "y0": 0.2729,
+    "x1": 0.6207,
+    "y1": 0.4509
+   }
+  },
+  {
+   "asset_id": "photo-greenback",
+   "src": "assets/photo-greenback.jpg",
+   "content_class": "photograph",
+   "credit": "$100 Legal Tender Note, Series 1862-63 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Smithsonian scan of the $100 Legal Tender Note of 1862-63 (Fr.167), obverse: the spread eagle, 'UNITED STATES' and 'One Hundred Dollars' \u2014 the paper money of the greenback system, cropped to the obverse at processing.",
+   "narration_line": "E16_023 \u2014 After the Civil War, America ran on two moneys.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-greenback",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-gold-room-c",
+   "src": "assets/photo-gold-room-c.jpg",
+   "content_class": "photograph",
+   "credit": "New York Stock Exchange building, Broad Street \u00b7 New York Public Library (Dennis Collection stereoscopic view)",
+   "license": "Public domain",
+   "identity_as_read": "One view of a Dennis Collection stereoscopic card: the Stock Exchange building's Broad Street frontage in the period \u2014 the house where gold traded like a stock. Cropped to the single view at processing.",
+   "narration_line": "E16_026 \u2014 So gold traded like a stock, in the Gold Room of the New York Gold Exchange, at a price quoted in paper: the c",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4177,
+    "y0": 0.0368,
+    "x1": 0.6697,
+    "y1": 0.2924
+   }
+  },
+  {
+   "asset_id": "photo-greenback-50",
+   "src": "assets/photo-greenback-50.jpg",
+   "content_class": "photograph",
+   "credit": "$50 Legal Tender Note, Series 1862 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Smithsonian scan of the $50 Legal Tender Note of 1862 (Fr.148a), obverse: Washington's portrait in the oval, 'FIFTY DOLLARS' \u2014 a second denomination of the same paper the gold quote was printed in. Cropped to the obverse at processing.",
+   "narration_line": "E16_027 \u2014 At one thirty, a hundred dollars in gold cost a hundred and thirty in paper.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3947,
+    "y0": 0.1773,
+    "x1": 0.4739,
+    "y1": 0.4218
+   }
+  },
+  {
+   "asset_id": "photo-boutwell-a",
+   "src": "assets/photo-boutwell-a.jpg",
+   "content_class": "photograph",
+   "credit": "George S. Boutwell \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03788)",
+   "license": "Public domain",
+   "identity_as_read": "Brady-Handy portrait of George S. Boutwell, Grant's Secretary of the Treasury, seated, long greying beard \u2014 the man who ran the Treasury's regular gold sales.",
+   "narration_line": "E16_030 \u2014 And the Treasury was the market's giant: about one hundred million dollars in gold, sold regularly by Secretar",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4758,
+    "y0": 0.0878,
+    "x1": 0.6758,
+    "y1": 0.3141
+   }
+  },
+  {
+   "asset_id": "doc-public-credit-act",
+   "src": "assets/doc-public-credit-act.jpg",
+   "content_class": "document",
+   "credit": "Public Credit Act, 16 Stat. 1 \u00b7 U.S. Statutes at Large, vol. 16 (Internet Archive; govinfo STATUTE-16)",
+   "license": "Public domain",
+   "identity_as_read": "The Public Credit Act as printed at 16 Statutes at Large 1: 'CHAP. I. \u2014 An Act to strengthen the public Credit', approved March 18, 1869 \u2014 the first act Grant signed, on the page itself.",
+   "narration_line": "E16_032 \u2014 One more rule stood behind the rest: the first act Grant signed, the Public Credit Act of March 1869, pledged ",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-public-credit-act",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-gold-room-e",
+   "src": "assets/photo-gold-room-e.jpg",
+   "content_class": "photograph",
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE LONG ROOM' \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraved plate from Medbery's 1870 book, captioned THE LONG ROOM: the Stock Exchange's long room in session, brokers at the rails and the gallery above \u2014 the machine's second room.",
+   "narration_line": "E16_033 \u2014 A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4635,
+    "y0": 0.6643,
+    "x1": 0.4851,
+    "y1": 0.7082
+   }
+  },
+  {
+   "asset_id": "photo-gold-room-f",
+   "src": "assets/photo-gold-room-f.jpg",
+   "content_class": "photograph",
+   "credit": "W. W. Fowler, Ten Years in Wall Street (1870), plate 'View of the Gold Room' \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraving from W. W. Fowler's Ten Years in Wall Street (1870): the New York Gold Room from the floor \u2014 the gallery and indicator board above, the fountain at the centre, the Western Union telegraph desk in front, brokers crowding the floor. The plate scans sideways in the book and is turned upright at processing.",
+   "narration_line": "E16_035 \u2014 Gould tested it in the spring of 1869: seven million dollars of purchases, the price up from one thirty-two in",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.7591,
+    "y0": 0.705,
+    "x1": 0.7925,
+    "y1": 0.7753
+   }
+  },
+  {
+   "asset_id": "photo-gold-hoard",
+   "src": "assets/photo-gold-hoard.jpg",
+   "content_class": "photograph",
+   "credit": "Sacks of coin, San Francisco Mint \u00b7 U.S. National Archives (NARA 296610)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of a wall of stacked coin sacks at the San Francisco Mint \u2014 coined money in bulk, the physical weight behind the Treasury's hundred million.",
+   "narration_line": "E16_036 \u2014 The rehearsal taught Gould the lesson his corner would stand on: the buying worked.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-gold-hoard",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "map-erie",
+   "src": "assets/map-erie.jpg",
+   "content_class": "map",
+   "credit": "Map of the Erie Railway and its Connections (Colton, 1869) \u00b7 Library of Congress (98688655)",
+   "license": "Public domain",
+   "identity_as_read": "Colton's 1869 map of the Erie Railway and its connections: the line west from New York across the southern tier to Lake Erie and the Chicago wheat country \u2014 the route of Gould's crop argument, printed the year of the corner.",
+   "narration_line": "E16_039 \u2014 To move the fall crops, Gould's side argued, gold had to be put up to one forty-five: dearer gold made America",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "map-erie",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-steamer",
+   "src": "assets/photo-steamer.jpg",
+   "content_class": "photograph",
+   "credit": "Fall River steamer Bristol in drydock \u00b7 New York Public Library (E. & H.T. Anthony stereoscopic view)",
+   "license": "Public domain",
+   "identity_as_read": "One view of an Anthony stereoscopic card, c.1860: the Fall River Line steamer Bristol's great stern in drydock \u2014 the class of Sound steamer aboard which Grant and Gould supped on June 15, 1869. Cropped to the single view at processing.",
+   "narration_line": "E16_040 \u2014 On June 15, aboard a Boston steamer, Gould and Fisk put it to the President over supper.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-steamer",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-grant-b",
+   "src": "assets/photo-grant-b.jpg",
+   "content_class": "photograph",
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03890)",
+   "license": "Public domain",
+   "identity_as_read": "Brady portrait of President Grant, c.1870-1880, seated with one hand inside his coat \u2014 a second, distinct presidential negative from photo-grant-a.",
+   "narration_line": "E16_041 \u2014 Gould later swore that Grant answered there was a fictitiousness about the country's prosperity, and the bubbl",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3365,
+    "y0": 0.172,
+    "x1": 0.6199,
+    "y1": 0.4515
+   }
+  },
+  {
+   "asset_id": "photo-gould-b",
+   "src": "assets/photo-gould-b.jpg",
+   "content_class": "photograph",
+   "credit": "Jay Gould, by Eastman Johnson \u00b7 Smithsonian National Portrait Gallery, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Eastman Johnson's oil portrait of Jay Gould: head and shoulders, the grey-flecked beard, dark coat against a dark ground \u2014 the painted likeness, distinct from both photographs in the pool.",
+   "narration_line": "E16_043 \u2014 The President had not been persuaded.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3857,
+    "y0": 0.1049,
+    "x1": 0.8202,
+    "y1": 0.5528
+   }
+  },
+  {
+   "asset_id": "photo-grant-c",
+   "src": "assets/photo-grant-c.jpg",
+   "content_class": "photograph",
+   "credit": "Ulysses S. Grant, full-length, 1869 \u00b7 Library of Congress (item 96522384)",
+   "license": "No known restrictions (Library of Congress)",
+   "identity_as_read": "Full-length Brady portrait of Grant seated at a table, dated 1869 by the Library of Congress \u2014 the President in the year of the corner, in the shot that introduces the family's way in (no openly licensed portrait of Abel Corbin exists; see the design amendments).",
+   "narration_line": "E16_045 \u2014 The other way was family: Abel Corbin, a retired lobbyist who had married the President's younger sister at th",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3743,
+    "y0": 0.2547,
+    "x1": 0.4626,
+    "y1": 0.3471
+   }
+  },
+  {
+   "asset_id": "photo-gold-coins-b",
+   "src": "assets/photo-gold-coins-b.jpg",
+   "content_class": "photograph",
+   "credit": "1877 $50 Half Union gold pattern (J-1546) \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Smithsonian photograph of the 1877 fifty-dollar Half Union gold pattern, obverse and reverse: Liberty's head and the heraldic eagle, 'FIFTY DOLLARS' on the reverse \u2014 United States gold coin at its largest, the metal Corbin's account was carried in.",
+   "narration_line": "E16_047 \u2014 Gould carried one and a half million dollars of gold in Corbin's name, at no risk to Corbin \u2014 fifteen thousand",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-gold-coins-b",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-butterfield",
+   "src": "assets/photo-butterfield.jpg",
+   "content_class": "photograph",
+   "credit": "Daniel Butterfield \u00b7 U.S. National Archives (NARA 528811)",
+   "license": "Public domain (U.S. National Archives)",
+   "identity_as_read": "Brady photograph of Daniel Butterfield in his general's uniform, c.1860-1865 \u2014 the former general Grant made Assistant Treasurer at New York, the ring's man inside the Sub-Treasury.",
+   "narration_line": "E16_048 \u2014 Corbin helped place Daniel Butterfield as Assistant Treasurer in New York, astride the Treasury's gold orders.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.436,
+    "y0": 0.2881,
+    "x1": 0.5937,
+    "y1": 0.464
+   }
+  },
+  {
+   "asset_id": "photo-porter",
+   "src": "assets/photo-porter.jpg",
+   "content_class": "photograph",
+   "credit": "Horace Porter \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00589)",
+   "license": "Public domain",
+   "identity_as_read": "Brady-Handy portrait of Horace Porter in uniform, dated 1860-1875 \u2014 Grant's secretary, whose own gold account he refused in writing.",
+   "narration_line": "E16_050 \u2014 The ring reached for the household itself: a half-million- dollar account in the President's secretary's name ",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4898,
+    "y0": 0.1003,
+    "x1": 0.6899,
+    "y1": 0.329
+   }
+  },
+  {
+   "asset_id": "photo-treasury-building",
+   "src": "assets/photo-treasury-building.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Treasury Building, 1860 \u00b7 Library of Congress (00652417)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the Treasury Building's east front in 1860, its colonnade complete over the broad steps \u2014 the administration's house in the ring's years.",
+   "narration_line": "E16_051 \u2014 Then, in early September, came the pause: Grant wrote that driving gold down would hurt the western farmers, a",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-treasury-building",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "doc-erie-cert",
+   "src": "assets/doc-erie-cert.jpg",
+   "content_class": "document",
+   "credit": "Erie Railroad Company common stock certificate, 1869 \u00b7 Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "An Erie Railroad Company share certificate of 1869, its vignette a train under steam, 'Common Capital Stock' in the engraved text \u2014 Gould's own road's paper, the vehicle his stake was built with.",
+   "narration_line": "E16_054 \u2014 Gould's stake climbed from ten million dollars toward eighteen million \u2014 buying in size from September 2, Fisk",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-erie-cert",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "doc-tribune-sep8",
+   "src": "assets/doc-tribune-sep8.jpg",
+   "content_class": "document",
+   "credit": "New-York Tribune, September 8, 1869, money market page \u00b7 Library of Congress, Chronicling America (sn83030214)",
+   "license": "Public domain (Library of Congress, Chronicling America)",
+   "identity_as_read": "The New-York Tribune's money-market page of Wednesday, September 8, 1869, headed THE MONEY MARKET, carrying Tuesday September 7's gold report in its own columns \u2014 the fall of September 7 in the next morning's print.",
+   "narration_line": "E16_055 \u2014 The corner nearly died within days: on September 7 Gould's own associates sold off six million and gold fell f",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-tribune-sep8",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-washington-pa",
+   "src": "assets/photo-washington-pa.jpg",
+   "content_class": "photograph",
+   "credit": "Bird's-eye view of Washington, Pennsylvania (Fowler, 1897) \u00b7 Library of Congress (75696553)",
+   "license": "Public domain",
+   "identity_as_read": "Fowler's 1897 bird's-eye view of Washington, Pennsylvania \u2014 the town where Grant was playing croquet when Julia's letter reached him. The earliest openly licensed view of the town; dated 1897 and credited as such.",
+   "narration_line": "E16_056 \u2014 On September 12, Grant wrote that the policy would hold \u2014 and Corbin was made to write urging him not to sell.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-washington-pa",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-grant-d",
+   "src": "assets/photo-grant-d.jpg",
+   "content_class": "photograph",
+   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00666)",
+   "license": "Public domain",
+   "identity_as_read": "Brady portrait of Grant, c.1870, bust length in a dark suit and bow tie \u2014 the fourth distinct Grant negative in the pool, for the letter's arrival.",
+   "narration_line": "E16_058 \u2014 Corbin's letter reached Grant at Washington, Pennsylvania, mid-croquet-game.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3703,
+    "y0": 0.1708,
+    "x1": 0.6692,
+    "y1": 0.4821
+   }
+  },
+  {
+   "asset_id": "photo-gould-c",
+   "src": "assets/photo-gould-c.jpg",
+   "content_class": "photograph",
+   "credit": "Jay Gould, seated \u00b7 Library of Congress (item 2005691512)",
+   "license": "No known restrictions (Library of Congress)",
+   "identity_as_read": "Photograph of a young, clean-shaven Jay Gould seated \u2014 Gould near the age he was in 1869 (thirty-three), distinct from the bearded likenesses. The Library's largest served copy is 1227x1536.",
+   "narration_line": "E16_062 \u2014 Gould read the letter.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3943,
+    "y0": 0.1657,
+    "x1": 0.556,
+    "y1": 0.337
+   }
+  },
+  {
+   "asset_id": "doc-tribune-sep25",
+   "src": "assets/doc-tribune-sep25.jpg",
+   "content_class": "document",
+   "credit": "New-York Tribune, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030214)",
+   "license": "Public domain (Library of Congress, Chronicling America)",
+   "identity_as_read": "Page one of the New-York Tribune of Saturday, September 25, 1869 \u2014 the morning-after paper, carrying the Washington item 'FOUR MILLIONS OF GOLD TO BE SOLD TO-DAY' among its columns.",
+   "narration_line": "E16_065 \u2014 Thursday, September 23, was the Gold Room's heaviest day yet: over three hundred million in contracts changed ",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-tribune-sep25",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-fisk-a",
+   "src": "assets/photo-fisk-a.jpg",
+   "content_class": "photograph",
+   "credit": "James Fisk Jr. \u00b7 via Wikimedia Commons (carte-de-visite photograph)",
+   "license": "Public domain",
+   "identity_as_read": "Carte-de-visite photograph of James Fisk Jr., captioned with his name beneath: heavy moustache, bow tie, the showman of the ring in his own years.",
+   "narration_line": "E16_066 \u2014 Gold closed at one forty-four and a half.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3999,
+    "y0": 0.2252,
+    "x1": 0.6583,
+    "y1": 0.452
+   }
+  },
+  {
+   "asset_id": "photo-boutwell-b",
+   "src": "assets/photo-boutwell-b.jpg",
+   "content_class": "photograph",
+   "credit": "George S. Boutwell, full-length \u00b7 U.S. National Archives (NARA 527400)",
+   "license": "Public domain (U.S. National Archives)",
+   "identity_as_read": "Brady full-length portrait of Boutwell seated in profile, c.1860-1865 \u2014 the second Boutwell likeness, backing the card that carries his order.",
+   "narration_line": "E16_069 \u2014 That evening in Washington, they settled it: Boutwell urged three million, Grant suggested five, and they agre",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4089,
+    "y0": 0.304,
+    "x1": 0.5196,
+    "y1": 0.4288
+   }
+  },
+  {
+   "asset_id": "photo-gold-room-hero",
+   "src": "assets/photo-gold-room-hero.jpg",
+   "content_class": "photograph",
+   "credit": "Scene in the New York Gold Room, September 24, 1869 \u00b7 Library of Congress (LCCN 2004667828)",
+   "license": "Public domain",
+   "identity_as_read": "Frank Leslie's Illustrated Newspaper engraving (October 9, 1869) of the Gold Room at the height of Black Friday: the floor a single mass of shouting brokers, arms up, the gallery crowded above \u2014 the era's own picture of the peak. (The same source image was also downloaded in another batch under the name 'brokers'; it enters the pool once, here.)",
+   "narration_line": "E16_070 \u2014 Friday morning, Speyers bid it up again \u2014 \"One sixty for any part of five millions!\" \u2014 and the dial touched on",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.478,
+    "y0": 0.668,
+    "x1": 0.5227,
+    "y1": 0.7407
+   }
+  },
+  {
+   "asset_id": "photo-brown",
+   "src": "assets/photo-brown.jpg",
+   "content_class": "photograph",
+   "credit": "James Brown in Eastman Johnson, The Brown Family (1869) \u00b7 National Gallery of Art, via Wikimedia Commons",
+   "license": "CC0 (National Gallery of Art \u2014 CC0 stated on the object page)",
+   "identity_as_read": "Detail of Eastman Johnson's The Brown Family (1869), cropped at processing to James Brown of Brown Brothers \u2014 the bald banker with glasses, reading a newspaper, his grandchild beside him; his identity is given in the National Gallery's own notes on the painting. The only licensable image of this James Brown found.",
+   "narration_line": "E16_071 \u2014 At the top, the Scottish banker James Brown was already selling: a million at one sixty-two, five million at o",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.301,
+    "y0": 0.1537,
+    "x1": 0.4666,
+    "y1": 0.3023
+   }
+  },
+  {
+   "asset_id": "photo-telegraph",
+   "src": "assets/photo-telegraph.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Military Telegraph Corps, Richmond, 1865 \u00b7 U.S. National Archives (NARA 530484)",
+   "license": "Public domain (U.S. National Archives)",
+   "identity_as_read": "Brady photograph of the U.S. Military Telegraph Corps' men posed in camp at Richmond, June 1865 \u2014 the corps whose wires and habits the commercial telegraph inherited; the order to sell travelled by such men's keys.",
+   "narration_line": "E16_072 \u2014 At about twenty minutes to twelve, the Treasury's telegram went to New York.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2725,
+    "y0": 0.3797,
+    "x1": 0.3035,
+    "y1": 0.4356
+   }
+  },
+  {
+   "asset_id": "photo-vault-door",
+   "src": "assets/photo-vault-door.jpg",
+   "content_class": "photograph",
+   "credit": "Interior of the Ocean National Bank vault, 1869 \u00b7 via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the interior of the Ocean National Bank's vault door, Manhattan, made at the time of its 1869 robbery: the great door swung open on its lattice of bolts \u2014 a bank vault opened, in the story's own year. Commons holds it at 864x978 only; recorded in the design amendments.",
+   "narration_line": "E16_074 \u2014 The corner had needed the vault shut.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-vault-door",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-nast-fall",
+   "src": "assets/photo-nast-fall.jpg",
+   "content_class": "photograph",
+   "credit": "Thomas Nast, 'What a fall was there, my countrymen!' \u00b7 Harper's Weekly, October 1869 \u00b7 Library of Congress (LCCN 97519098)",
+   "license": "Public domain",
+   "identity_as_read": "Thomas Nast's Harper's Weekly cartoon on the corner's collapse: Wall Street in ruins around a 'STREET REPAIRS' sign, the fallen gamblers among the barrels \u2014 the era's verdict on what one order had broken.",
+   "narration_line": "E16_076 \u2014 Now count the bill.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-nast-fall",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-stock-board",
+   "src": "assets/photo-stock-board.jpg",
+   "content_class": "photograph",
+   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraving captioned on the page 'THE NEW YORK STOCK EXCHANGE BOARD IN SESSION, SEPTEMBER 25, 1869': the chairman standing at the rostrum calling the list, the members in their seats with hands up \u2014 the board in session the morning after Black Friday, from Harper's Weekly of October 16, 1869.",
+   "narration_line": "E16_079 \u2014 In the week that followed, stocks fell twenty percent.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.194,
+    "y0": 0.3163,
+    "x1": 0.2364,
+    "y1": 0.3941
+   }
+  },
+  {
+   "asset_id": "doc-herald-sep25-news",
+   "src": "assets/doc-herald-sep25-news.jpg",
+   "content_class": "document",
+   "credit": "New York Herald, September 25, 1869, news page \u00b7 Library of Congress, Chronicling America (sn83030313)",
+   "license": "Public domain (Library of Congress, Chronicling America)",
+   "identity_as_read": "A news page of the New York Herald of Saturday, September 25, 1869 \u2014 the morning-after paper's own columns of the panic, its failures and its wreckage.",
+   "narration_line": "E16_080 \u2014 Dozens of brokerage houses failed.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-herald-sep25-news",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-courthouse",
+   "src": "assets/photo-courthouse.jpg",
+   "content_class": "photograph",
+   "credit": "New York City Hall \u00b7 New York Public Library (Dennis Collection stereoscopic view)",
+   "license": "Public domain",
+   "identity_as_read": "One view of a Dennis Collection stereoscopic card, c.1860-1870: New York's City Hall, where the city's courts sat \u2014 the building of the injunctions. Cropped to the single view at processing; the served copy is small (834x892) and is recorded in the design amendments.",
+   "narration_line": "E16_082 \u2014 On the Monday after, the courts issued twelve injunctions in a day, and the ring's settlements froze.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-courthouse",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-tammany",
+   "src": "assets/photo-tammany.jpg",
+   "content_class": "photograph",
+   "credit": "Tammany Hall interior, 1868 \u00b7 Library of Congress (LCCN 2003680801)",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the interior of the 1868 Tammany Hall on 14th Street, dressed with flags for the July 4, 1868 convention \u2014 the hall of the judges who shielded the ring.",
+   "narration_line": "E16_083 \u2014 Fisk simply repudiated the contracts his brokers had made, and judges tied to Tammany Hall shielded both men.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.5285,
+    "y0": 0.6147,
+    "x1": 0.5428,
+    "y1": 0.6368
+   }
+  },
+  {
+   "asset_id": "photo-wheat",
+   "src": "assets/photo-wheat.jpg",
+   "content_class": "photograph",
+   "credit": "Winslow Homer, In the Wheatfield (1873) \u00b7 via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Winslow Homer's 1873 painting In the Wheatfield: a girl standing in ripe wheat to her waist \u2014 the crop itself, whose price the corner moved.",
+   "narration_line": "E16_085 \u2014 The farmers the crop theory was supposed to help paid for all of it: Chicago wheat fell from a dollar forty a ",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4242,
+    "y0": 0.1899,
+    "x1": 0.5558,
+    "y1": 0.2861
+   }
+  },
+  {
+   "asset_id": "doc-herald-sep25",
+   "src": "assets/doc-herald-sep25.jpg",
+   "content_class": "document",
+   "credit": "New York Herald, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030313)",
+   "license": "Public domain (Library of Congress, Chronicling America)",
+   "identity_as_read": "The front page of the New York Herald of Saturday, September 25, 1869, its masthead and date line at the head \u2014 the morning-after paper in which the ring's winnings were first reckoned in print.",
+   "narration_line": "E16_086 \u2014 And Gould, who had sold in secret while his partner bid the price up, came out ahead: his profit is commonly e",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-herald-sep25",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "doc-report-title",
+   "src": "assets/doc-report-title.jpg",
+   "content_class": "document",
+   "credit": "House Report No. 31, 41st Congress (Gold Panic Investigation) \u00b7 Internet Archive (Cornell copy, cu31924032442679)",
+   "license": "Public domain",
+   "identity_as_read": "The opening page of House Report No. 31, 41st Congress, 2nd session: 'GOLD PANIC INVESTIGATION', March 1, 1870, Mr. Garfield, chairman \u2014 the committee's report as itself, its first page carrying the resolution that created it.",
+   "narration_line": "E16_089 \u2014 Congress counted it too: the House Committee on Banking and Currency, under James Garfield, reported on the fi",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "doc-report-title",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-garfield",
+   "src": "assets/photo-garfield.jpg",
+   "content_class": "photograph",
+   "credit": "James A. Garfield \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00949)",
+   "license": "Public domain",
+   "identity_as_read": "Brady-Handy portrait of James A. Garfield in uniform, full beard \u2014 the chairman of the committee that counted the corner.",
+   "narration_line": "E16_090 \u2014 The attempts to compromise the President and his family, the committee found, had utterly failed.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4097,
+    "y0": 0.1337,
+    "x1": 0.6611,
+    "y1": 0.3813
+   }
+  },
+  {
+   "asset_id": "photo-henry-adams",
+   "src": "assets/photo-henry-adams.jpg",
+   "content_class": "photograph",
+   "credit": "Henry Adams, 1858 \u00b7 Massachusetts Historical Society, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "George Kendall Warren's 1858 Harvard photograph of Henry Adams, the oval carte cropped at processing to the portrait: the young historian whose essay fixed the corner's story for good.",
+   "narration_line": "E16_092 \u2014 Henry Adams's essay fixed the story in the public mind.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4017,
+    "y0": 0.2863,
+    "x1": 0.6109,
+    "y1": 0.464
+   }
+  },
+  {
+   "asset_id": "photo-fisk-b",
+   "src": "assets/photo-fisk-b.jpg",
+   "content_class": "photograph",
+   "credit": "James Fisk Jr., engraving \u00b7 Goodspeed, Life of Col. James Fisk Jr. (1872), via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Engraved portrait of Fisk from Goodspeed's 1872 Life of Col. James Fisk, Jr., his name in the caption \u2014 the second Fisk likeness, from the biography rushed out after his death.",
+   "narration_line": "E16_093 \u2014 Within three years Fisk was dead \u2014 shot by a rival, over a quarrel that had nothing to do with gold.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3151,
+    "y0": 0.1094,
+    "x1": 0.7171,
+    "y1": 0.4835
+   }
+  },
+  {
+   "asset_id": "photo-double-eagle",
+   "src": "assets/photo-double-eagle.jpg",
+   "content_class": "photograph",
+   "credit": "1869 Liberty Head double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Smithsonian photograph of an 1869 Liberty Head twenty-dollar double eagle, obverse and reverse side by side: the date 1869 under Liberty's head, 'TWENTY D.' on the reverse \u2014 the coin whose mint price never moved.",
+   "narration_line": "E16_094 \u2014 The mint price never moved through any of it: twenty dollars and sixty-seven cents an ounce, the price that wo",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-double-eagle",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-panic-floor",
+   "src": "assets/photo-panic-floor.jpg",
+   "content_class": "photograph",
+   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraving captioned on the page 'SCENE IN THE GOLD ROOM, NEW YORK CITY, DURING THE INTENSE EXCITEMENT OF FRIDAY, SEPTEMBER 24, 1869': the packed Gold Room at the panic's height, brokers surging around the fountain, one man up on the fountain waving for silence.",
+   "narration_line": "E16_001 \u2014 \"One sixty \u2014 for any part of five millions!\" On the morning of Friday, September 24, 1869, Albert Speyers, Jam",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.1256,
+    "y0": 0.29,
+    "x1": 0.1566,
+    "y1": 0.3412
+   }
+  },
+  {
+   "asset_id": "photo-gold-bags",
+   "src": "assets/photo-gold-bags.jpg",
+   "content_class": "photograph",
+   "credit": "Frank Leslie's Illustrated Newspaper, July 31, 1869 \u00b7 Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Engraving captioned 'REMARKABLE SCENE AT THE U.S. SUB-TREASURY OFFICE, WALL STREET, NEW YORK \u2014 ACCOUNTANTS AT WORK TAKING STOCK': clerks counting and stacking gold coin at long tables, a cart loaded with coin bags, a five-thousand-dollar bag on the scales \u2014 the summer count of the government's gold, July 1869.",
+   "narration_line": "E16_077 \u2014 By the morning of the break, Gould and Fisk between them held fifty to sixty million dollars of gold \u2014 three t",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2565,
+    "y0": 0.7643,
+    "x1": 0.2919,
+    "y1": 0.8437
+   }
+  },
+  {
+   "asset_id": "photo-julia-grant",
+   "src": "assets/photo-julia-grant.jpg",
+   "content_class": "photograph",
+   "credit": "Library of Congress, Brady-Handy Collection (LC-BH832-30384), via Wikimedia Commons",
+   "license": "No known restrictions (Library of Congress)",
+   "identity_as_read": "Full-length portrait of Julia Dent Grant, the President's wife, by Brady/Handy (dated 1875-1880 on the Commons record): she stands in a dark silk dress beside a chair, a cameo at her throat.",
+   "narration_line": "E16_050 \u2014 The ring reached for the household itself: a half-million- dollar account in the President's secretary's name ",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4699,
+    "y0": 0.0943,
+    "x1": 0.5877,
+    "y1": 0.2018
+   }
+  },
+  {
+   "asset_id": "doc-check-1869",
+   "src": "assets/doc-check-1869.jpg",
+   "content_class": "document",
+   "credit": "Smithsonian National Postal Museum (2011.2005.711)",
+   "license": "Public domain",
+   "identity_as_read": "A filled bank check of the City Banking Company, Macon, Georgia, dated June 14, 1869: pay to the order of the Nassau Bank, New York, $182.12, drawn on the National City Bank of New York, cashier-signed, the orange two-cent revenue stamp at the left \u2014 a period check of the kind Gould handed Butterfield, not that check itself.",
+   "narration_line": "E16_049 \u2014 Gould gave him a check for ten thousand dollars \u2014 more than his salary \u2014 to tip the ring off when the governme",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2074,
+    "y0": 0.1626,
+    "x1": 0.2373,
+    "y1": 0.2409
+   }
+  },
+  {
+   "asset_id": "photo-coin-1869",
+   "src": "assets/photo-coin-1869.jpg",
+   "content_class": "photograph",
+   "credit": "Wikimedia Commons (U.S. federal government work)",
+   "license": "Public domain",
+   "identity_as_read": "Obverse of an 1869-S Liberty Head double eagle (twenty dollars, Type II): Liberty's coronet head with the date 1869 below \u2014 a gold coin of the corner's own year, photographed beside its reverse; the obverse is cropped out at processing.",
+   "narration_line": "E16_028 \u2014 Through 1869 the quote moved roughly between one thirty and one forty-five.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-coin-1869",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-coin-1869-rev",
+   "src": "assets/photo-coin-1869-rev.jpg",
+   "content_class": "photograph",
+   "credit": "Wikimedia Commons (U.S. federal government work)",
+   "license": "Public domain",
+   "identity_as_read": "Reverse of the same 1869-S Liberty Head double eagle: the heraldic eagle behind its shield, 'UNITED STATES OF AMERICA \u2014 TWENTY D.' around the rim.",
+   "narration_line": "E16_025 \u2014 The second was gold itself, the only money foreign trade would take.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-coin-1869-rev",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-treasury-1869b",
+   "src": "assets/photo-treasury-1869b.jpg",
+   "content_class": "photograph",
+   "credit": "J. Paul Getty Museum (84.XC.873.4995)",
+   "license": "CC0 (Getty Open Content Program)",
+   "identity_as_read": "Albumen photograph by John F. Jarvis (about 1875 on the Getty record): the United States Treasury Building in Washington from street level, its colonnade and entrance steps above a dirt street \u2014 the vault's house a few years after 1869.",
+   "narration_line": "E16_097 \u2014 The question outlived the corner and the committee.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-treasury-1869b",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-brokers-reading",
+   "src": "assets/photo-brokers-reading.jpg",
+   "content_class": "photograph",
+   "credit": "Library of Congress, Prints & Photographs Division (LC-USZ62-112561)",
+   "license": "No known restrictions (Library of Congress)",
+   "identity_as_read": "Engraving of 1861, 'Reading the war news in Broadway, New York': a crowd of men pressed around a posted 'Express War News' bulletin sheet, reading intently, a man with a newspaper at the right \u2014 New York reading posted news off a wall.",
+   "narration_line": "E16_052 \u2014 A pause is not a promise.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3186,
+    "y0": 0.2827,
+    "x1": 0.3542,
+    "y1": 0.345
+   }
+  },
+  {
+   "asset_id": "photo-double-eagle-1933-rev",
+   "src": "assets/photo-double-eagle-1933-rev.jpg",
+   "content_class": "photograph",
+   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Reverse of the 1933 Saint-Gaudens double eagle: the eagle in flight across the sun \u2014 the coin struck for 1933 and never issued, called back under the gold order and melted.",
+   "narration_line": "E16_098 \u2014 It would be asked again \u2014 in 1893, in 1907, and at last in 1933, when the government stopped selling gold to t",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": {
+    "checked_by": "coordinator pool audit \u2014 the image was viewed at sourcing and its YuNet enumeration in face-measurements.json records no face",
+    "identity_audit_ref": "photo-double-eagle-1933-rev",
+    "checked_on": "2026-12-08"
+   }
+  },
+  {
+   "asset_id": "photo-double-eagle-1933",
+   "src": "assets/photo-double-eagle-1933.jpg",
+   "content_class": "photograph",
+   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Smithsonian photograph of the 1933 Saint-Gaudens double eagle, obverse: Liberty striding with the torch and olive branch, dated 1933 \u2014 the coin of the year the question was asked for the last time.",
+   "narration_line": "E16_095 \u2014 What moved was the paper price \u2014 the market's daily answer to a question the country had not finished answerin",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4863,
+    "y0": 0.1711,
+    "x1": 0.544,
+    "y1": 0.2457
+   }
+  }
+ ]
+}

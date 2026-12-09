@@ -1,0 +1,167 @@
+[
+  {
+    "asset_id": "washington",
+    "status": "ok",
+    "file": "washington.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:U.S._Treasury_Building,_Washington,_D.C.,_by_Langenheim,_Loyd_%26_Co..jpg",
+    "archive": "New York Public Library (via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (NYPL): Created 1854-1860. Stereoscopic view of the U.S. Treasury Building, Washington, D.C., by Langenheim, Loyd & Co. Just before the 1859-1879 window; the period Treasury exterior as it stood on the eve of the Civil War era.",
+    "width": 2737,
+    "height": 1388
+  },
+  {
+    "asset_id": "treasury-building",
+    "status": "ok",
+    "file": "treasury-building.jpg",
+    "source_page_url": "https://www.loc.gov/pictures/item/00652417/",
+    "archive": "Library of Congress, Prints & Photographs Division",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1860. Construction of the United States Treasury Building, Washington, D.C., showing construction of the front steps and columns. Different view/era from 'washington' (construction view vs completed stereoscopic view).",
+    "width": 5100,
+    "height": 4077
+  },
+  {
+    "asset_id": "wall-street",
+    "status": "ok",
+    "file": "wall-street.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:%22View_in_Wall_Street_from_Corner_of_Broad.%22_New_York_-_NARA_-_513348.jpg",
+    "archive": "U.S. National Archives and Records Administration (NARA 513348, via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (NARA): Engraving from 'Thirty Years' Progress of the United States' (Hartford, Conn., 1867) - 'View in Wall Street from Corner of Broad', with the Sub-Treasury columns at left. Dated 1867, squarely in period.",
+    "width": 3000,
+    "height": 1853
+  },
+  {
+    "asset_id": "steamer",
+    "status": "ok",
+    "file": "steamer.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Steamer_%22Bristol%22_in_drydock_-_view_of_the_stern,_by_E._%26_H.T._Anthony_(Firm).jpg",
+    "archive": "New York Public Library (via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (NYPL): Created ca. 1860; coverage 1859?-1875?. E. & H.T. Anthony stereoscopic view of the stern of the Fall River Line side-wheel steamer 'Bristol' (the 1865 boat of the June 1869 Boston-steamer meeting) in drydock. It is a stern/drydock view, not the boat under way - no period view of Bristol under way was found openly licensed.",
+    "width": 2606,
+    "height": 1315
+  },
+  {
+    "asset_id": "gold-exchange",
+    "status": "ok",
+    "file": "gold-exchange.jpg",
+    "source_page_url": "https://www.loc.gov/pictures/item/2006685436/",
+    "archive": "Library of Congress, Prints & Photographs Division",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1869. Photograph of the bulletin board in the New York Gold Room (the Gold Exchange) on Black Friday, Sept. 24, 1869, captioned by James A. Garfield; used as evidence before the House Committee on Banking and Currency, 1870. NOTE: this is the Gold Room's own price board, not a building exterior - no period exterior/frontage view of the Gold Exchange building was found openly licensed at usable size; the Gold Room sat inside the Broad/New Street exchange complex.",
+    "width": 6371,
+    "height": 5558
+  },
+  {
+    "asset_id": "brokers",
+    "status": "ok",
+    "file": "brokers.jpg",
+    "source_page_url": "https://www.loc.gov/pictures/item/2004667828/",
+    "archive": "Library of Congress, Prints & Photographs Division",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1869. Wood engraving from Frank Leslie's Illustrated Newspaper (Oct. 1869): 'Scene in the New York Gold room during the excitement of September 24th, 1869' - a crowd of brokers/financiers in action on Black Friday. Verified visually.",
+    "width": 1536,
+    "height": 1073
+  },
+  {
+    "asset_id": "washington-pa",
+    "status": "ok",
+    "file": "washington-pa.jpg",
+    "source_page_url": "https://www.loc.gov/item/75696553/",
+    "archive": "Library of Congress, Geography & Map Division",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1897. T. M. Fowler bird's-eye-view panoramic map of Washington, Pennsylvania - the town where Grant was staying/playing croquet in September 1869. 19th-century view as requested; no 1860s-70s view of the town was found (see failures file for the searches) - this 1897 view is the earliest openly licensed town view located.",
+    "width": 11576,
+    "height": 6160
+  },
+  {
+    "asset_id": "telegraph",
+    "status": "ok",
+    "file": "telegraph.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Operators,_US_Military_Telegraph,_Richmond,_VA._June,_1865_-_NARA_-_530484.jpg",
+    "archive": "U.S. National Archives and Records Administration (NARA 530484, via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (NARA): June 1865, photograph by Mathew Brady - U.S. Military Telegraph operators at work, Richmond, VA. Period telegraph operators at their instruments, squarely in the 1860s.",
+    "width": 3000,
+    "height": 2384
+  },
+  {
+    "asset_id": "stock-exchange",
+    "status": "ok",
+    "file": "stock-exchange.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_1882.jpg",
+    "archive": "Library of Congress, Prints & Photographs Division (PGA, digital ID pga.01478, via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 26 September 1882, colour print by Hughson Hawley / Charles Hart, Lith. - the New York Stock Exchange's Broad Street building (the 1871 Renwick rebuild of the 1865 exchange building, as it stood through the period) with Drexel, Morgan & Co. at left. NOTE: 1882, three years past the 1869-1879 window, and an exterior rather than a floor interior - no openly licensed NYSE interior/floor image dated 1869-1879 was found at usable size (see failures file); this is the closest period view of the era's exchange building and is distinct from 'brokers'.",
+    "width": 3254,
+    "height": 4812
+  },
+  {
+    "asset_id": "failed-broker",
+    "status": "failed",
+    "file": null,
+    "source_page_url": null,
+    "archive": null,
+    "licence_verbatim": null,
+    "date_note": "No period image of a failed/empty/closed bank or broker's office found openly licensed - see batch-pho2-failures.txt.",
+    "width": null,
+    "height": null
+  },
+  {
+    "asset_id": "courthouse",
+    "status": "ok",
+    "file": "courthouse.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:City_Hall,_New_York,_from_Robert_N._Dennis_collection_of_stereoscopic_views_5.jpg",
+    "archive": "New York Public Library, Robert N. Dennis Collection of Stereoscopic Views (via Wikimedia Commons)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (NYPL): Created 1860?-1870?. Stereoscopic view of New York City Hall - the courthouse/civic seat of the era (the Tweed Courthouse behind it was under construction in 1861-1872). Period New York courthouse-district view.",
+    "width": 2568,
+    "height": 1352
+  },
+  {
+    "asset_id": "tammany",
+    "status": "ok",
+    "file": "tammany.jpg",
+    "source_page_url": "https://hdl.loc.gov/loc.pnp/pga.08088",
+    "archive": "Library of Congress, Prints & Photographs Division (Popular Graphic Arts)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1868. 'Interior view of Tammany Hall, decorated for the National Convention July 4th 1868' - the 1868 Tammany Hall on 14th Street (interior view; no period exterior of the 14th Street hall was found openly licensed at usable size).",
+    "width": 7386,
+    "height": 5424
+  },
+  {
+    "asset_id": "wheat",
+    "status": "ok",
+    "file": "wheat.jpg",
+    "source_page_url": "https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_In_the_Wheatfield_(1873).jpg",
+    "archive": "Wikimedia Commons (Winslow Homer, 1873)",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive: 1873. Winslow Homer, 'In the Wheatfield' (1873) - period wheat-harvest image. NOTE: a period photograph/engraving of the Chicago grain trade or a Chicago grain elevator dated 1860s-70s was not found openly licensed as a standalone file (only bound book PDFs); this 1873 Homer wheat image is the period wheat asset taken instead, per the brief's harvest-scene option.",
+    "width": 1862,
+    "height": 2880
+  },
+  {
+    "asset_id": "treasury-gold",
+    "status": "failed",
+    "file": null,
+    "source_page_url": null,
+    "archive": null,
+    "licence_verbatim": null,
+    "date_note": "No period (1859-1879) image of Treasury/Sub-Treasury gold found openly licensed - see batch-pho2-failures.txt.",
+    "width": null,
+    "height": null
+  },
+  {
+    "asset_id": "map-erie",
+    "status": "ok",
+    "file": "map-erie.jpg",
+    "source_page_url": "https://www.loc.gov/item/98688655/",
+    "archive": "Library of Congress, Geography & Map Division",
+    "licence_verbatim": "Public domain",
+    "date_note": "Archive (LOC): 1869. 'Map of the Erie Railway and its connections', G.W. & C.B. Colton & Co. for the Erie Railway - northeastern and north-central states, main line emphasised, New York toward the Great Lakes wheat country. Largest file offered (17,186 px long side). Priority target secured at full size.",
+    "width": 17186,
+    "height": 5386
+  }
+]

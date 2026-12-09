@@ -1,0 +1,903 @@
+{
+ "photo-boutwell-a": {
+  "raw_size": [
+   3008,
+   3568
+  ],
+  "raw_id": "boutwell-a",
+  "content_class": "photograph",
+  "out_size": [
+   2158,
+   2560
+  ]
+ },
+ "photo-boutwell-b": {
+  "raw_size": [
+   2289,
+   3000
+  ],
+  "raw_id": "boutwell-b",
+  "content_class": "photograph",
+  "out_size": [
+   1953,
+   2560
+  ]
+ },
+ "photo-brokers-reading": {
+  "raw_size": [
+   4096,
+   3276
+  ],
+  "raw_id": "brokers-reading",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2048
+  ]
+ },
+ "photo-brown": {
+  "raw_size": [
+   4000,
+   3225
+  ],
+  "raw_id": "brown",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   1440,
+   2193
+  ],
+  "out_size": [
+   1440,
+   2193
+  ]
+ },
+ "photo-butterfield": {
+  "raw_size": [
+   2474,
+   3000
+  ],
+  "raw_id": "butterfield",
+  "content_class": "photograph",
+  "out_size": [
+   2111,
+   2560
+  ]
+ },
+ "doc-check-1869": {
+  "raw_size": [
+   3000,
+   1466
+  ],
+  "raw_id": "check-1869",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   2560,
+   1251
+  ]
+ },
+ "photo-coin-1869": {
+  "raw_size": [
+   1206,
+   612
+  ],
+  "raw_id": "coin-1869",
+  "content_class": "coins",
+  "crop": "explicit",
+  "cropped_size": [
+   575,
+   588
+  ],
+  "out_size": [
+   575,
+   588
+  ]
+ },
+ "photo-courthouse": {
+  "raw_size": [
+   2568,
+   1352
+  ],
+  "raw_id": "courthouse",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   834,
+   892
+  ],
+  "out_size": [
+   834,
+   892
+  ]
+ },
+ "doc-herald-sep25-news": {
+  "raw_size": [
+   5910,
+   8296
+  ],
+  "raw_id": "doc-herald-sep25-news",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1824,
+   2560
+  ]
+ },
+ "doc-herald-sep25": {
+  "raw_size": [
+   5880,
+   8330
+  ],
+  "raw_id": "doc-herald-sep25",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1807,
+   2560
+  ]
+ },
+ "doc-public-credit-act": {
+  "raw_size": [
+   2490,
+   4068
+  ],
+  "raw_id": "doc-public-credit-act",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0005,
+   0.0,
+   0.0032
+  ],
+  "ink_worst_one_sided": 0.0032,
+  "out_size": [
+   1567,
+   2560
+  ]
+ },
+ "doc-report-title": {
+  "raw_size": [
+   1422,
+   2400
+  ],
+  "raw_id": "doc-report-title",
+  "content_class": "document",
+  "ink_margins": [
+   0.0534,
+   0.015,
+   0.0443,
+   0.0125
+  ],
+  "ink_worst_one_sided": 0.0534,
+  "out_size": [
+   1422,
+   2400
+  ]
+ },
+ "doc-tribune-sep25": {
+  "raw_size": [
+   6591,
+   9119
+  ],
+  "raw_id": "doc-tribune-sep25",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1850,
+   2560
+  ]
+ },
+ "doc-tribune-sep8": {
+  "raw_size": [
+   6514,
+   9174
+  ],
+  "raw_id": "doc-tribune-sep8",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ink_worst_one_sided": 0.0,
+  "out_size": [
+   1818,
+   2560
+  ]
+ },
+ "photo-double-eagle-1933": {
+  "raw_size": [
+   7421,
+   3750
+  ],
+  "raw_id": "double-eagle-1933",
+  "content_class": "coins",
+  "crop": "explicit",
+  "cropped_size": [
+   3577,
+   3674
+  ],
+  "out_size": [
+   2492,
+   2560
+  ]
+ },
+ "photo-double-eagle": {
+  "raw_size": [
+   1206,
+   612
+  ],
+  "raw_id": "double-eagle",
+  "content_class": "coins",
+  "out_size": [
+   1206,
+   612
+  ]
+ },
+ "doc-erie-cert": {
+  "raw_size": [
+   1292,
+   835
+  ],
+  "raw_id": "erie-cert",
+  "content_class": "document",
+  "ink_margins": [
+   0.0,
+   0.0,
+   0.0,
+   0.0132
+  ],
+  "ink_worst_one_sided": 0.0132,
+  "out_size": [
+   1292,
+   835
+  ]
+ },
+ "photo-fisk-a": {
+  "raw_size": [
+   3224,
+   4979
+  ],
+  "raw_id": "fisk-a",
+  "content_class": "photograph",
+  "out_size": [
+   1658,
+   2560
+  ]
+ },
+ "photo-fisk-b": {
+  "raw_size": [
+   991,
+   1353
+  ],
+  "raw_id": "fisk-b",
+  "content_class": "photograph",
+  "out_size": [
+   991,
+   1353
+  ]
+ },
+ "photo-garfield": {
+  "raw_size": [
+   2936,
+   4192
+  ],
+  "raw_id": "garfield",
+  "content_class": "photograph",
+  "out_size": [
+   1793,
+   2560
+  ]
+ },
+ "photo-gold-bags": {
+  "raw_size": [
+   4464,
+   6144
+  ],
+  "raw_id": "gold-bags",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   4018,
+   2298
+  ],
+  "out_size": [
+   2560,
+   1464
+  ]
+ },
+ "photo-gold-bars": {
+  "raw_size": [
+   3000,
+   2366
+  ],
+  "raw_id": "gold-bars",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2019
+  ]
+ },
+ "photo-gold-coins-b": {
+  "raw_size": [
+   7893,
+   4000
+  ],
+  "raw_id": "gold-coins-b",
+  "content_class": "coins",
+  "out_size": [
+   2560,
+   1297
+  ]
+ },
+ "photo-gold-board": {
+  "raw_size": [
+   6371,
+   5558
+  ],
+  "raw_id": "gold-exchange",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2233
+  ]
+ },
+ "photo-gold-hoard": {
+  "raw_size": [
+   2333,
+   3000
+  ],
+  "raw_id": "gold-hoard",
+  "content_class": "photograph",
+  "out_size": [
+   1991,
+   2560
+  ]
+ },
+ "photo-gold-indicator": {
+  "raw_size": [
+   1644,
+   2506
+  ],
+  "raw_id": "gold-indicator",
+  "content_class": "photograph",
+  "rotated": "cw90",
+  "crop": "explicit",
+  "cropped_size": [
+   2256,
+   1546
+  ],
+  "out_size": [
+   2256,
+   1546
+  ]
+ },
+ "photo-gold-room-b": {
+  "raw_size": [
+   1644,
+   2506
+  ],
+  "raw_id": "gold-room-b",
+  "content_class": "photograph",
+  "rotated": "cw90",
+  "crop": "explicit",
+  "cropped_size": [
+   2256,
+   1546
+  ],
+  "out_size": [
+   2256,
+   1546
+  ]
+ },
+ "photo-gold-room-c": {
+  "raw_size": [
+   2964,
+   2023
+  ],
+  "raw_id": "gold-room-c",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   949,
+   1153
+  ],
+  "out_size": [
+   949,
+   1153
+  ]
+ },
+ "photo-gold-room-e": {
+  "raw_size": [
+   1540,
+   2494
+  ],
+  "raw_id": "gold-room-e",
+  "content_class": "photograph",
+  "rotated": "ccw90",
+  "crop": "explicit",
+  "cropped_size": [
+   2244,
+   1448
+  ],
+  "out_size": [
+   2244,
+   1448
+  ]
+ },
+ "photo-gold-room-f": {
+  "raw_size": [
+   2378,
+   3860
+  ],
+  "raw_id": "gold-room-f",
+  "content_class": "photograph",
+  "rotated": "ccw90",
+  "crop": "explicit",
+  "cropped_size": [
+   3281,
+   1927
+  ],
+  "out_size": [
+   2560,
+   1504
+  ]
+ },
+ "photo-gold-room-hero": {
+  "raw_size": [
+   1536,
+   1073
+  ],
+  "raw_id": "gold-room-hero",
+  "content_class": "photograph",
+  "out_size": [
+   1536,
+   1073
+  ]
+ },
+ "photo-gold-vault": {
+  "raw_size": [
+   6941,
+   5329
+  ],
+  "raw_id": "gold-vault",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1965
+  ]
+ },
+ "photo-gould-a": {
+  "raw_size": [
+   3792,
+   5333
+  ],
+  "raw_id": "gould-a",
+  "content_class": "photograph",
+  "out_size": [
+   1820,
+   2560
+  ]
+ },
+ "photo-gould-b": {
+  "raw_size": [
+   3000,
+   4000
+  ],
+  "raw_id": "gould-b",
+  "content_class": "photograph",
+  "out_size": [
+   1920,
+   2560
+  ]
+ },
+ "photo-gould-c": {
+  "raw_size": [
+   1227,
+   1536
+  ],
+  "raw_id": "gould-c",
+  "content_class": "photograph",
+  "out_size": [
+   1227,
+   1536
+  ]
+ },
+ "photo-grant-a": {
+  "raw_size": [
+   2996,
+   3944
+  ],
+  "raw_id": "grant-a",
+  "content_class": "photograph",
+  "out_size": [
+   1945,
+   2560
+  ]
+ },
+ "photo-grant-b": {
+  "raw_size": [
+   4087,
+   5473
+  ],
+  "raw_id": "grant-b",
+  "content_class": "photograph",
+  "out_size": [
+   1912,
+   2560
+  ]
+ },
+ "photo-grant-c": {
+  "raw_size": [
+   8408,
+   10265
+  ],
+  "raw_id": "grant-c",
+  "content_class": "photograph",
+  "out_size": [
+   2097,
+   2560
+  ]
+ },
+ "photo-grant-d": {
+  "raw_size": [
+   2014,
+   2518
+  ],
+  "raw_id": "grant-d",
+  "content_class": "photograph",
+  "out_size": [
+   2014,
+   2518
+  ]
+ },
+ "photo-greenback-50": {
+  "raw_size": [
+   4500,
+   3897
+  ],
+  "raw_id": "greenback-50",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   4410,
+   1929
+  ],
+  "out_size": [
+   2560,
+   1120
+  ]
+ },
+ "photo-greenback": {
+  "raw_size": [
+   4500,
+   3810
+  ],
+  "raw_id": "greenback",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   4456,
+   1924
+  ],
+  "out_size": [
+   2560,
+   1105
+  ]
+ },
+ "photo-henry-adams": {
+  "raw_size": [
+   1073,
+   1640
+  ],
+  "raw_id": "henry-adams",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   945,
+   1460
+  ],
+  "out_size": [
+   945,
+   1460
+  ]
+ },
+ "photo-julia-grant": {
+  "raw_size": [
+   2232,
+   3408
+  ],
+  "raw_id": "julia-grant",
+  "content_class": "photograph",
+  "out_size": [
+   1677,
+   2560
+  ]
+ },
+ "map-erie": {
+  "raw_size": [
+   17186,
+   5386
+  ],
+  "raw_id": "map-erie",
+  "content_class": "map",
+  "crop": "explicit",
+  "cropped_size": [
+   16052,
+   5386
+  ],
+  "out_size": [
+   2560,
+   859
+  ]
+ },
+ "photo-nast-fall": {
+  "raw_size": [
+   3286,
+   4096
+  ],
+  "raw_id": "nast-fall",
+  "content_class": "photograph",
+  "out_size": [
+   2054,
+   2560
+  ]
+ },
+ "photo-porter": {
+  "raw_size": [
+   2816,
+   3488
+  ],
+  "raw_id": "porter",
+  "content_class": "photograph",
+  "out_size": [
+   2067,
+   2560
+  ]
+ },
+ "photo-steamer": {
+  "raw_size": [
+   2606,
+   1315
+  ],
+  "raw_id": "steamer",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   964,
+   999
+  ],
+  "out_size": [
+   964,
+   999
+  ]
+ },
+ "photo-tammany": {
+  "raw_size": [
+   7386,
+   5424
+  ],
+  "raw_id": "tammany",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1880
+  ]
+ },
+ "photo-telegraph": {
+  "raw_size": [
+   3000,
+   2384
+  ],
+  "raw_id": "telegraph",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   3000,
+   2253
+  ],
+  "out_size": [
+   2560,
+   1923
+  ]
+ },
+ "photo-treasury-1869b": {
+  "raw_size": [
+   4903,
+   3257
+  ],
+  "raw_id": "treasury-1869b",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1701
+  ]
+ },
+ "photo-treasury-building": {
+  "raw_size": [
+   5100,
+   4077
+  ],
+  "raw_id": "treasury-building",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   2046
+  ]
+ },
+ "photo-treasury-vault": {
+  "raw_size": [
+   5569,
+   7129
+  ],
+  "raw_id": "treasury-vault",
+  "content_class": "photograph",
+  "out_size": [
+   2000,
+   2560
+  ]
+ },
+ "photo-vault-door": {
+  "raw_size": [
+   864,
+   978
+  ],
+  "raw_id": "vault-door",
+  "content_class": "photograph",
+  "out_size": [
+   864,
+   978
+  ]
+ },
+ "photo-wall-street": {
+  "raw_size": [
+   3000,
+   1853
+  ],
+  "raw_id": "wall-street",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1581
+  ]
+ },
+ "photo-washington-pa": {
+  "raw_size": [
+   11576,
+   6160
+  ],
+  "raw_id": "washington-pa",
+  "content_class": "photograph",
+  "out_size": [
+   2560,
+   1362
+  ]
+ },
+ "photo-washington": {
+  "raw_size": [
+   2737,
+   1388
+  ],
+  "raw_id": "washington",
+  "content_class": "photograph",
+  "crop": "explicit",
+  "cropped_size": [
+   999,
+   930
+  ],
+  "out_size": [
+   999,
+   930
+  ]
+ },
+ "photo-wheat": {
+  "raw_size": [
+   1862,
+   2880
+  ],
+  "raw_id": "wheat",
+  "content_class": "photograph",
+  "out_size": [
+   1655,
+   2560
+  ]
+ },
+ "photo-panic-floor": {
+  "raw_size": [
+   8019,
+   11468
+  ],
+  "raw_id": "panic-floor",
+  "content_class": "photograph",
+  "derived": true,
+  "crop": "derived",
+  "cropped_size": [
+   7393,
+   4404
+  ],
+  "out_size": [
+   2560,
+   1525
+  ]
+ },
+ "photo-stock-board": {
+  "raw_size": [
+   8019,
+   11468
+  ],
+  "raw_id": "panic-floor",
+  "content_class": "photograph",
+  "derived": true,
+  "crop": "derived",
+  "cropped_size": [
+   4747,
+   3211
+  ],
+  "out_size": [
+   2560,
+   1732
+  ]
+ },
+ "photo-coin-1869-rev": {
+  "raw_size": [
+   1206,
+   612
+  ],
+  "raw_id": "coin-1869",
+  "content_class": "coins",
+  "derived": true,
+  "crop": "derived",
+  "cropped_size": [
+   579,
+   588
+  ],
+  "out_size": [
+   579,
+   588
+  ]
+ },
+ "photo-double-eagle-1933-rev": {
+  "raw_size": [
+   7421,
+   3750
+  ],
+  "raw_id": "double-eagle-1933",
+  "content_class": "coins",
+  "derived": true,
+  "crop": "derived",
+  "cropped_size": [
+   3599,
+   3674
+  ],
+  "out_size": [
+   2508,
+   2560
+  ]
+ }
+}

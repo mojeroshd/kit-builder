@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""E16 pool authoring: pool-src.json from the viewed assets.
+Identities are written from the coordinator's own viewing of
+each processed image (contact sheets + full-size checks,
+2026-12-08); face fields carry the YuNet principal face
+exactly as measured (the E15 convention: a face whenever the
+enumerator finds one, face_none only on zero detections).
+Credits name the holding archive and identifier as read on
+the original source page (batch metas)."""
+import json
+from pathlib import Path
+
+S = Path(__file__).resolve().parent
+cues = {c["id"]: c["text"] for c in
+        json.loads((S / "cues.json").read_text())["spans"]}
+fm = json.loads((S / "face-measurements.json").read_text())
+
+# asset_id: (first cue, content_class, credit, license, identity)
+A = {
+"photo-gold-board": ("E16_001", "photograph",
+  "The Gold Room bulletin board on Black Friday, September 24, 1869 · Library of Congress (LCCN 2006685436)",
+  "Public domain",
+  "Photograph of the actual bulletin board of the New York Gold Room on Black Friday, September 24, 1869: chalked price columns headed 160 and 162, the day's prints in the clerks' hands, captioned in ink below 'BLACK FRIDAY' and signed by James A. Garfield as committee evidence. The board the bids were chalked on."),
+"photo-gold-indicator": ("E16_002", "photograph",
+  "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD INDICATOR' · Internet Archive",
+  "Public domain",
+  "Engraved plate from Medbery's 1870 Wall Street book, captioned THE GOLD INDICATOR: a dense street crowd packed along the Gold Exchange building's windows, watching the indicator inside — the dial whose prints the narration follows. Rotated upright from the sideways book scan at processing."),
+"photo-gold-room-b": ("E16_004", "photograph",
+  "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD ROOM' · Internet Archive",
+  "Public domain",
+  "Engraved plate from Medbery's 1870 book, captioned THE GOLD ROOM: the exchange interior in session, brokers massed on the floor beneath the gallery and the tall windows, the price board at the far end. Rotated upright from the sideways book scan at processing."),
+"photo-washington": ("E16_006", "photograph",
+  "U.S. Treasury Building, Washington · New York Public Library (Langenheim stereoscopic view)",
+  "Public domain",
+  "One view of a Langenheim stereoscopic card, archive-dated 1854-1860: the Treasury Building's long colonnade in Washington, D.C. Cropped to the single view at processing, the card's mount excluded."),
+"photo-treasury-vault": ("E16_009", "photograph",
+  "U.S. Treasury reserve vault, Cash Room · Library of Congress (LCCN 2016852684)",
+  "Public domain",
+  "Photograph (1914) of the U.S. Treasurer's reserve vault in the Treasury Cash Room: shelves of boxed currency and coin, the boxes stencilled 20, 50, 100, 500 — the government's own store of money, the one seller's stock."),
+"photo-gold-bars": ("E16_011", "photograph",
+  "San Francisco Mint basement, employees with gold ingots · U.S. National Archives (NARA 296561)",
+  "Public domain",
+  "Photograph of San Francisco Mint employees at a work table stacked with gold ingots, sacks of coin beside them — federal gold in physical form, handled by the government's own men."),
+"photo-gould-a": ("E16_014", "photograph",
+  "Jay Gould · Library of Congress, Bain News Service (ggbain.03807)",
+  "Public domain",
+  "Bain News Service portrait photograph of Jay Gould: standing, full dark beard, dark double-breasted coat, looking past the camera. The best-known photographic likeness of Gould."),
+"photo-gold-vault": ("E16_015", "photograph",
+  "U.S. Treasury Cash Room vault · Library of Congress (LCCN 2016852700)",
+  "Public domain",
+  "Photograph (1914) inside the Treasury's Cash Room vault: clerks at the counter, cages and shelves of bagged money behind them — the vault that held the second supply of gold."),
+"photo-wall-street": ("E16_018", "photograph",
+  "View in Wall Street from Corner of Broad (1867) · U.S. National Archives (NARA 513348)",
+  "Public domain (U.S. National Archives)",
+  "Engraving published in Thirty Years' Progress of the United States (1867): Wall Street from the corner of Broad, the Sub-Treasury's columns at left, carriages and crowds in the street — the corner's own street in the ring's own years."),
+"photo-grant-a": ("E16_021", "photograph",
+  "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.05120)",
+  "Public domain",
+  "Brady-Handy studio portrait of President Ulysses S. Grant, seated, legs crossed, a watch chain across his waistcoat. A presidential portrait of the first year of his term."),
+"photo-greenback": ("E16_023", "photograph",
+  "$100 Legal Tender Note, Series 1862-63 · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Smithsonian scan of the $100 Legal Tender Note of 1862-63 (Fr.167), obverse: the spread eagle, 'UNITED STATES' and 'One Hundred Dollars' — the paper money of the greenback system, cropped to the obverse at processing."),
+"photo-gold-room-c": ("E16_026", "photograph",
+  "New York Stock Exchange building, Broad Street · New York Public Library (Dennis Collection stereoscopic view)",
+  "Public domain",
+  "One view of a Dennis Collection stereoscopic card: the Stock Exchange building's Broad Street frontage in the period — the house where gold traded like a stock. Cropped to the single view at processing."),
+"photo-greenback-50": ("E16_027", "photograph",
+  "$50 Legal Tender Note, Series 1862 · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Smithsonian scan of the $50 Legal Tender Note of 1862 (Fr.148a), obverse: Washington's portrait in the oval, 'FIFTY DOLLARS' — a second denomination of the same paper the gold quote was printed in. Cropped to the obverse at processing."),
+"photo-boutwell-a": ("E16_030", "photograph",
+  "George S. Boutwell · Library of Congress, Brady-Handy Collection (cwpbh.03788)",
+  "Public domain",
+  "Brady-Handy portrait of George S. Boutwell, Grant's Secretary of the Treasury, seated, long greying beard — the man who ran the Treasury's regular gold sales."),
+"doc-public-credit-act": ("E16_032", "document",
+  "Public Credit Act, 16 Stat. 1 · U.S. Statutes at Large, vol. 16 (Internet Archive; govinfo STATUTE-16)",
+  "Public domain",
+  "The Public Credit Act as printed at 16 Statutes at Large 1: 'CHAP. I. — An Act to strengthen the public Credit', approved March 18, 1869 — the first act Grant signed, on the page itself."),
+"photo-gold-room-e": ("E16_033", "photograph",
+  "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE LONG ROOM' · Internet Archive",
+  "Public domain",
+  "Engraved plate from Medbery's 1870 book, captioned THE LONG ROOM: the Stock Exchange's long room in session, brokers at the rails and the gallery above — the machine's second room."),
+"photo-gold-room-f": ("E16_035", "photograph",
+  "W. W. Fowler, Ten Years in Wall Street (1870), plate 'View of the Gold Room' · Internet Archive",
+  "Public domain",
+  "Engraving from W. W. Fowler's Ten Years in Wall Street (1870): the New York Gold Room from the floor — the gallery and indicator board above, the fountain at the centre, the Western Union telegraph desk in front, brokers crowding the floor. The plate scans sideways in the book and is turned upright at processing."),
+"photo-gold-hoard": ("E16_036", "photograph",
+  "Sacks of coin, San Francisco Mint · U.S. National Archives (NARA 296610)",
+  "Public domain",
+  "Photograph of a wall of stacked coin sacks at the San Francisco Mint — coined money in bulk, the physical weight behind the Treasury's hundred million."),
+"map-erie": ("E16_039", "map",
+  "Map of the Erie Railway and its Connections (Colton, 1869) · Library of Congress (98688655)",
+  "Public domain",
+  "Colton's 1869 map of the Erie Railway and its connections: the line west from New York across the southern tier to Lake Erie and the Chicago wheat country — the route of Gould's crop argument, printed the year of the corner."),
+"photo-steamer": ("E16_040", "photograph",
+  "Fall River steamer Bristol in drydock · New York Public Library (E. & H.T. Anthony stereoscopic view)",
+  "Public domain",
+  "One view of an Anthony stereoscopic card, c.1860: the Fall River Line steamer Bristol's great stern in drydock — the class of Sound steamer aboard which Grant and Gould supped on June 15, 1869. Cropped to the single view at processing."),
+"photo-grant-b": ("E16_041", "photograph",
+  "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.03890)",
+  "Public domain",
+  "Brady portrait of President Grant, c.1870-1880, seated with one hand inside his coat — a second, distinct presidential negative from photo-grant-a."),
+"photo-gould-b": ("E16_043", "photograph",
+  "Jay Gould, by Eastman Johnson · Smithsonian National Portrait Gallery, via Wikimedia Commons",
+  "Public domain",
+  "Eastman Johnson's oil portrait of Jay Gould: head and shoulders, the grey-flecked beard, dark coat against a dark ground — the painted likeness, distinct from both photographs in the pool."),
+"photo-grant-c": ("E16_045", "photograph",
+  "Ulysses S. Grant, full-length, 1869 · Library of Congress (item 96522384)",
+  "No known restrictions (Library of Congress)",
+  "Full-length Brady portrait of Grant seated at a table, dated 1869 by the Library of Congress — the President in the year of the corner, in the shot that introduces the family's way in (no openly licensed portrait of Abel Corbin exists; see the design amendments)."),
+"photo-gold-coins-b": ("E16_047", "photograph",
+  "1877 $50 Half Union gold pattern (J-1546) · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Smithsonian photograph of the 1877 fifty-dollar Half Union gold pattern, obverse and reverse: Liberty's head and the heraldic eagle, 'FIFTY DOLLARS' on the reverse — United States gold coin at its largest, the metal Corbin's account was carried in."),
+"photo-butterfield": ("E16_048", "photograph",
+  "Daniel Butterfield · U.S. National Archives (NARA 528811)",
+  "Public domain (U.S. National Archives)",
+  "Brady photograph of Daniel Butterfield in his general's uniform, c.1860-1865 — the former general Grant made Assistant Treasurer at New York, the ring's man inside the Sub-Treasury."),
+"photo-porter": ("E16_050", "photograph",
+  "Horace Porter · Library of Congress, Brady-Handy Collection (cwpbh.00589)",
+  "Public domain",
+  "Brady-Handy portrait of Horace Porter in uniform, dated 1860-1875 — Grant's secretary, whose own gold account he refused in writing."),
+"photo-treasury-building": ("E16_051", "photograph",
+  "U.S. Treasury Building, 1860 · Library of Congress (00652417)",
+  "Public domain",
+  "Photograph of the Treasury Building's east front in 1860, its colonnade complete over the broad steps — the administration's house in the ring's years."),
+"doc-erie-cert": ("E16_054", "document",
+  "Erie Railroad Company common stock certificate, 1869 · Wikimedia Commons",
+  "Public domain",
+  "An Erie Railroad Company share certificate of 1869, its vignette a train under steam, 'Common Capital Stock' in the engraved text — Gould's own road's paper, the vehicle his stake was built with."),
+"doc-tribune-sep8": ("E16_055", "document",
+  "New-York Tribune, September 8, 1869, money market page · Library of Congress, Chronicling America (sn83030214)",
+  "Public domain (Library of Congress, Chronicling America)",
+  "The New-York Tribune's money-market page of Wednesday, September 8, 1869, headed THE MONEY MARKET, carrying Tuesday September 7's gold report in its own columns — the fall of September 7 in the next morning's print."),
+"photo-washington-pa": ("E16_056", "photograph",
+  "Bird's-eye view of Washington, Pennsylvania (Fowler, 1897) · Library of Congress (75696553)",
+  "Public domain",
+  "Fowler's 1897 bird's-eye view of Washington, Pennsylvania — the town where Grant was playing croquet when Julia's letter reached him. The earliest openly licensed view of the town; dated 1897 and credited as such."),
+"photo-grant-d": ("E16_058", "photograph",
+  "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.00666)",
+  "Public domain",
+  "Brady portrait of Grant, c.1870, bust length in a dark suit and bow tie — the fourth distinct Grant negative in the pool, for the letter's arrival."),
+"photo-gould-c": ("E16_062", "photograph",
+  "Jay Gould, seated · Library of Congress (item 2005691512)",
+  "No known restrictions (Library of Congress)",
+  "Photograph of a young, clean-shaven Jay Gould seated — Gould near the age he was in 1869 (thirty-three), distinct from the bearded likenesses. The Library's largest served copy is 1227x1536."),
+"doc-tribune-sep25": ("E16_065", "document",
+  "New-York Tribune, September 25, 1869, front page · Library of Congress, Chronicling America (sn83030214)",
+  "Public domain (Library of Congress, Chronicling America)",
+  "Page one of the New-York Tribune of Saturday, September 25, 1869 — the morning-after paper, carrying the Washington item 'FOUR MILLIONS OF GOLD TO BE SOLD TO-DAY' among its columns."),
+"photo-fisk-a": ("E16_066", "photograph",
+  "James Fisk Jr. · via Wikimedia Commons (carte-de-visite photograph)",
+  "Public domain",
+  "Carte-de-visite photograph of James Fisk Jr., captioned with his name beneath: heavy moustache, bow tie, the showman of the ring in his own years."),
+"photo-boutwell-b": ("E16_069", "photograph",
+  "George S. Boutwell, full-length · U.S. National Archives (NARA 527400)",
+  "Public domain (U.S. National Archives)",
+  "Brady full-length portrait of Boutwell seated in profile, c.1860-1865 — the second Boutwell likeness, backing the card that carries his order."),
+"photo-gold-room-hero": ("E16_070", "photograph",
+  "Scene in the New York Gold Room, September 24, 1869 · Library of Congress (LCCN 2004667828)",
+  "Public domain",
+  "Frank Leslie's Illustrated Newspaper engraving (October 9, 1869) of the Gold Room at the height of Black Friday: the floor a single mass of shouting brokers, arms up, the gallery crowded above — the era's own picture of the peak. (The same source image was also downloaded in another batch under the name 'brokers'; it enters the pool once, here.)"),
+"photo-brown": ("E16_071", "photograph",
+  "James Brown in Eastman Johnson, The Brown Family (1869) · National Gallery of Art, via Wikimedia Commons",
+  "CC0 (National Gallery of Art — CC0 stated on the object page)",
+  "Detail of Eastman Johnson's The Brown Family (1869), cropped at processing to James Brown of Brown Brothers — the bald banker with glasses, reading a newspaper, his grandchild beside him; his identity is given in the National Gallery's own notes on the painting. The only licensable image of this James Brown found."),
+"photo-telegraph": ("E16_072", "photograph",
+  "U.S. Military Telegraph Corps, Richmond, 1865 · U.S. National Archives (NARA 530484)",
+  "Public domain (U.S. National Archives)",
+  "Brady photograph of the U.S. Military Telegraph Corps' men posed in camp at Richmond, June 1865 — the corps whose wires and habits the commercial telegraph inherited; the order to sell travelled by such men's keys."),
+"photo-vault-door": ("E16_074", "photograph",
+  "Interior of the Ocean National Bank vault, 1869 · via Wikimedia Commons",
+  "Public domain",
+  "Engraving of the interior of the Ocean National Bank's vault door, Manhattan, made at the time of its 1869 robbery: the great door swung open on its lattice of bolts — a bank vault opened, in the story's own year. Commons holds it at 864x978 only; recorded in the design amendments."),
+"photo-nast-fall": ("E16_076", "photograph",
+  "Thomas Nast, 'What a fall was there, my countrymen!' · Harper's Weekly, October 1869 · Library of Congress (LCCN 97519098)",
+  "Public domain",
+  "Thomas Nast's Harper's Weekly cartoon on the corner's collapse: Wall Street in ruins around a 'STREET REPAIRS' sign, the fallen gamblers among the barrels — the era's verdict on what one order had broken."),
+"photo-stock-board": ("E16_079", "photograph",
+  "Harper's Weekly, October 16, 1869 · Internet Archive",
+  "Public domain",
+  "Engraving captioned on the page 'THE NEW YORK STOCK EXCHANGE BOARD IN SESSION, SEPTEMBER 25, 1869': the chairman standing at the rostrum calling the list, the members in their seats with hands up — the board in session the morning after Black Friday, from Harper's Weekly of October 16, 1869."),
+"doc-herald-sep25-news": ("E16_080", "document",
+  "New York Herald, September 25, 1869, news page · Library of Congress, Chronicling America (sn83030313)",
+  "Public domain (Library of Congress, Chronicling America)",
+  "A news page of the New York Herald of Saturday, September 25, 1869 — the morning-after paper's own columns of the panic, its failures and its wreckage."),
+"photo-courthouse": ("E16_082", "photograph",
+  "New York City Hall · New York Public Library (Dennis Collection stereoscopic view)",
+  "Public domain",
+  "One view of a Dennis Collection stereoscopic card, c.1860-1870: New York's City Hall, where the city's courts sat — the building of the injunctions. Cropped to the single view at processing; the served copy is small (834x892) and is recorded in the design amendments."),
+"photo-tammany": ("E16_083", "photograph",
+  "Tammany Hall interior, 1868 · Library of Congress (LCCN 2003680801)",
+  "Public domain",
+  "Photograph of the interior of the 1868 Tammany Hall on 14th Street, dressed with flags for the July 4, 1868 convention — the hall of the judges who shielded the ring."),
+"photo-wheat": ("E16_085", "photograph",
+  "Winslow Homer, In the Wheatfield (1873) · via Wikimedia Commons",
+  "Public domain",
+  "Winslow Homer's 1873 painting In the Wheatfield: a girl standing in ripe wheat to her waist — the crop itself, whose price the corner moved."),
+"doc-herald-sep25": ("E16_086", "document",
+  "New York Herald, September 25, 1869, front page · Library of Congress, Chronicling America (sn83030313)",
+  "Public domain (Library of Congress, Chronicling America)",
+  "The front page of the New York Herald of Saturday, September 25, 1869, its masthead and date line at the head — the morning-after paper in which the ring's winnings were first reckoned in print."),
+"doc-report-title": ("E16_089", "document",
+  "House Report No. 31, 41st Congress (Gold Panic Investigation) · Internet Archive (Cornell copy, cu31924032442679)",
+  "Public domain",
+  "The opening page of House Report No. 31, 41st Congress, 2nd session: 'GOLD PANIC INVESTIGATION', March 1, 1870, Mr. Garfield, chairman — the committee's report as itself, its first page carrying the resolution that created it."),
+"photo-garfield": ("E16_090", "photograph",
+  "James A. Garfield · Library of Congress, Brady-Handy Collection (cwpbh.00949)",
+  "Public domain",
+  "Brady-Handy portrait of James A. Garfield in uniform, full beard — the chairman of the committee that counted the corner."),
+"photo-henry-adams": ("E16_092", "photograph",
+  "Henry Adams, 1858 · Massachusetts Historical Society, via Wikimedia Commons",
+  "Public domain",
+  "George Kendall Warren's 1858 Harvard photograph of Henry Adams, the oval carte cropped at processing to the portrait: the young historian whose essay fixed the corner's story for good."),
+"photo-fisk-b": ("E16_093", "photograph",
+  "James Fisk Jr., engraving · Goodspeed, Life of Col. James Fisk Jr. (1872), via Wikimedia Commons",
+  "Public domain",
+  "Engraved portrait of Fisk from Goodspeed's 1872 Life of Col. James Fisk, Jr., his name in the caption — the second Fisk likeness, from the biography rushed out after his death."),
+"photo-double-eagle": ("E16_094", "photograph",
+  "1869 Liberty Head double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Smithsonian photograph of an 1869 Liberty Head twenty-dollar double eagle, obverse and reverse side by side: the date 1869 under Liberty's head, 'TWENTY D.' on the reverse — the coin whose mint price never moved."),
+"photo-panic-floor": ("E16_001", "photograph",
+  "Harper's Weekly, October 16, 1869 · Internet Archive",
+  "Public domain",
+  "Engraving captioned on the page 'SCENE IN THE GOLD ROOM, NEW YORK CITY, DURING THE INTENSE EXCITEMENT OF FRIDAY, SEPTEMBER 24, 1869': the packed Gold Room at the panic's height, brokers surging around the fountain, one man up on the fountain waving for silence."),
+"photo-gold-bags": ("E16_077", "photograph",
+  "Frank Leslie's Illustrated Newspaper, July 31, 1869 · Internet Archive",
+  "Public domain",
+  "Engraving captioned 'REMARKABLE SCENE AT THE U.S. SUB-TREASURY OFFICE, WALL STREET, NEW YORK — ACCOUNTANTS AT WORK TAKING STOCK': clerks counting and stacking gold coin at long tables, a cart loaded with coin bags, a five-thousand-dollar bag on the scales — the summer count of the government's gold, July 1869."),
+"photo-julia-grant": ("E16_050", "photograph",
+  "Library of Congress, Brady-Handy Collection (LC-BH832-30384), via Wikimedia Commons",
+  "No known restrictions (Library of Congress)",
+  "Full-length portrait of Julia Dent Grant, the President's wife, by Brady/Handy (dated 1875-1880 on the Commons record): she stands in a dark silk dress beside a chair, a cameo at her throat."),
+"doc-check-1869": ("E16_049", "document",
+  "Smithsonian National Postal Museum (2011.2005.711)",
+  "Public domain",
+  "A filled bank check of the City Banking Company, Macon, Georgia, dated June 14, 1869: pay to the order of the Nassau Bank, New York, $182.12, drawn on the National City Bank of New York, cashier-signed, the orange two-cent revenue stamp at the left — a period check of the kind Gould handed Butterfield, not that check itself."),
+"photo-coin-1869": ("E16_028", "photograph",
+  "Wikimedia Commons (U.S. federal government work)",
+  "Public domain",
+  "Obverse of an 1869-S Liberty Head double eagle (twenty dollars, Type II): Liberty's coronet head with the date 1869 below — a gold coin of the corner's own year, photographed beside its reverse; the obverse is cropped out at processing."),
+"photo-coin-1869-rev": ("E16_025", "photograph",
+  "Wikimedia Commons (U.S. federal government work)",
+  "Public domain",
+  "Reverse of the same 1869-S Liberty Head double eagle: the heraldic eagle behind its shield, 'UNITED STATES OF AMERICA — TWENTY D.' around the rim."),
+"photo-treasury-1869b": ("E16_097", "photograph",
+  "J. Paul Getty Museum (84.XC.873.4995)",
+  "CC0 (Getty Open Content Program)",
+  "Albumen photograph by John F. Jarvis (about 1875 on the Getty record): the United States Treasury Building in Washington from street level, its colonnade and entrance steps above a dirt street — the vault's house a few years after 1869."),
+"photo-brokers-reading": ("E16_052", "photograph",
+  "Library of Congress, Prints & Photographs Division (LC-USZ62-112561)",
+  "No known restrictions (Library of Congress)",
+  "Engraving of 1861, 'Reading the war news in Broadway, New York': a crowd of men pressed around a posted 'Express War News' bulletin sheet, reading intently, a man with a newspaper at the right — New York reading posted news off a wall."),
+"photo-double-eagle-1933-rev": ("E16_098", "photograph",
+  "1933 Saint-Gaudens double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Reverse of the 1933 Saint-Gaudens double eagle: the eagle in flight across the sun — the coin struck for 1933 and never issued, called back under the gold order and melted."),
+"photo-double-eagle-1933": ("E16_095", "photograph",
+  "1933 Saint-Gaudens double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons",
+  "Public domain",
+  "Smithsonian photograph of the 1933 Saint-Gaudens double eagle, obverse: Liberty striding with the torch and olive branch, dated 1933 — the coin of the year the question was asked for the last time."),
+}
+
+# Principal-face override, one asset, documented: on the
+# Adams carte the largest-area YuNet detections are
+# low-score (<=0.54) false positives on the oval mount and
+# the photographer's script; the sitter's actual face is
+# the 0.93-score detection, verified by viewing. The pool
+# records that face, and focals.json is patched to match.
+PRINCIPAL_OVERRIDE = {
+    "photo-henry-adams": [0.4017, 0.2863, 0.6109, 0.464]}
+
+assets = []
+for aid, (cue, cls, credit, lic, ident) in A.items():
+    e = {"asset_id": aid, "src": f"assets/{aid}.jpg",
+         "content_class": cls, "credit": credit, "license": lic,
+         "identity_as_read": ident,
+         "narration_line": f"{cue} — {cues[cue][:110]}",
+         "verdict": "PASS", "audit_verdict": "PASS"}
+    recs = fm.get(aid, [])
+    if aid in PRINCIPAL_OVERRIDE:
+        b = PRINCIPAL_OVERRIDE[aid]
+        e["face"] = {"x0": b[0], "y0": b[1], "x1": b[2], "y1": b[3]}
+        assets.append(e)
+        continue
+    if recs:
+        best = max(recs, key=lambda r: (r["box_rel"][2] - r["box_rel"][0])
+                   * (r["box_rel"][3] - r["box_rel"][1]))
+        b = best["box_rel"]
+        e["face"] = {"x0": b[0], "y0": b[1], "x1": b[2], "y1": b[3]}
+    else:
+        e["face_none"] = {
+            "checked_by": "coordinator pool audit — the image was "
+                          "viewed at sourcing and its YuNet "
+                          "enumeration in face-measurements.json "
+                          "records no face",
+            "identity_audit_ref": aid,
+            "checked_on": "2026-12-08"}
+    assets.append(e)
+
+(S / "pool-src.json").write_text(json.dumps({"assets": assets}, indent=1))
+print("pool-src entries:", len(assets))
+print("with face:", sum(1 for a in assets if "face" in a),
+      "| face_none:", sum(1 for a in assets if "face_none" in a))
+
+# keep focals.json consistent with the override
+_fp = S / "focals.json"
+_foc = json.loads(_fp.read_text())
+for _aid, _b in PRINCIPAL_OVERRIDE.items():
+    _foc[_aid] = {"x": round((_b[0] + _b[2]) / 2, 4),
+                  "y": round(_b[1] + 0.38 * (_b[3] - _b[1]), 4)}
+_fp.write_text(json.dumps(_foc, indent=1))
+print("focals patched for:", ", ".join(PRINCIPAL_OVERRIDE))

@@ -1,0 +1,24 @@
+[
+ {
+  "asset_id": "treasury-1869b",
+  "status": "ok",
+  "file": "treasury-1869b.jpg",
+  "source_page_url": "https://www.getty.edu/art/collection/object/107GH8",
+  "archive": "J. Paul Getty Museum, Los Angeles (Getty Open Content Program), accession 84.XC.873.4995",
+  "licence_verbatim": "Images provided here are believed to be in the public domain and are available under CC0 through Getty's Open Content Program.",
+  "date_note": "Albumen silver print by John F. Jarvis, dated 'about 1875' on the Getty object record: street-level three-quarter view of the U.S. Treasury Building, Washington, D.C., dirt street and entrance steps in the foreground - a different view from the straight 1860 east-front elevation already held (photo-treasury-building)",
+  "width": 4903,
+  "height": 3257
+ },
+ {
+  "asset_id": "brokers-reading",
+  "status": "ok",
+  "file": "brokers-reading.jpg",
+  "source_page_url": "https://www.loc.gov/item/94515989/",
+  "archive": "Library of Congress, Prints & Photographs Division (LOT 4420-E; reproduction number LC-USZ62-112561)",
+  "licence_verbatim": "No known restrictions on publication.",
+  "date_note": "Engraving dated 1861 (LOC item date '[1861?]'; the print is inscribed 1861 and captioned 'Reading the war news in Broadway, New York - from a sketch by our special artist'): a crowd of men reading a posted 'Express War News' bulletin sheet on Broadway, New York, one man reading a newspaper at right",
+  "width": 4096,
+  "height": 3276
+ }
+]

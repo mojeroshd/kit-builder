@@ -1,0 +1,35 @@
+[
+ {
+  "asset_id": "julia-grant",
+  "status": "ok",
+  "file": "julia-grant.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Julia_Grant_-_Brady-Handy.jpg",
+  "archive": "Wikimedia Commons (Library of Congress Prints and Photographs Division, Brady-Handy Photograph Collection, LC-BH832-30384, hdl.loc.gov/loc.pnp/cwpbh.05123)",
+  "licence_verbatim": "This work is from the Brady-Handy collection at the Library of Congress. According to the Library, there are no known copyright restrictions on the use of this work.",
+  "date_note": "Julia Dent Grant (Mrs. U.S. Grant), full-length portrait by Mathew Brady / Levin C. Handy, dated between 1875 and 1880 on the Commons page (LOC Brady-Handy collection)",
+  "width": 2232,
+  "height": 3408
+ },
+ {
+  "asset_id": "check-1869",
+  "status": "ok",
+  "file": "check-1869.jpg",
+  "source_page_url": "https://www.si.edu/object/2c-eagle-revenue-stamped-bank-check:npm_2011.2005.711",
+  "archive": "Smithsonian Institution, National Postal Museum (object 2011.2005.711), via Smithsonian Open Access / IIIF (media NPM-2011_2005_711a, recto)",
+  "licence_verbatim": "This media is in the public domain (free of copyright restrictions). You can copy, modify, and distribute this work without contacting the Smithsonian.",
+  "date_note": "Filled bank check, City Banking Company of Macon, Georgia, dated June 14, 1869 (date read on the check and on the Smithsonian record): pay to the order of The Nassau Bank, New York, $182.12, drawn on The National City Bank, New York, signed by the cashier; orange 2-cent revenue stamp at left",
+  "width": 3000,
+  "height": 1466
+ },
+ {
+  "asset_id": "coin-1869",
+  "status": "ok",
+  "file": "coin-1869.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Liberty_Head_20_dollar_gold_piece_1869.JPG",
+  "archive": "Wikimedia Commons",
+  "licence_verbatim": "This work is in the public domain in the United States because it is a work prepared by an officer or employee of the United States Federal Government as part of that person's official duties under the terms of Title 17, Chapter 1, Section 105 of the US Code.",
+  "date_note": "1869-S Liberty Head double eagle ($20 gold, Type II with motto), photograph showing obverse (left, Liberty head, date 1869 read on the coin) and reverse (right) side by side on black ground",
+  "width": 1206,
+  "height": 612
+ }
+]

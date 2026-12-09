@@ -1,0 +1,48 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "c4aa26440517cac15874c367309aec626b325cf85a64c98721d3c67049dc3475",
+ "duration_s": 603.98,
+ "narration_sha256": "611496f5d75c8e5d200305a23bb6edb98b9156f1d07c693c18d89094d746978f",
+ "bed": "Maestro Tlakaelel - Jesse Gallagher (Maestro-Tlakaelel-Jesse-Gallagher.mp3, frozen bank), offset +0.80 s",
+ "music_pick": {
+  "episode": "E16",
+  "track_file": "Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+  "track_name": "Maestro Tlakaelel - Jesse Gallagher",
+  "track_sha256": "8ffac6bfc44b60ef6198805eb938e27ae2af5b7900b0b8a5a2eb451078dda183",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e16/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/Maestro-Tlakaelel-Jesse-Gallagher.mp3",
+  "seed": "music-bed:E16",
+  "rotation_size": 9
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -4.0,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -7.18,
+   "rel_on_mastered_wav": -6.44,
+   "lufs": -14.86,
+   "tp": -1.19
+  },
+  {
+   "iter": 2,
+   "gain_db": -14.57,
+   "rel_on_mastered_wav": -12.78,
+   "lufs": -14.83,
+   "tp": -1.19
+  },
+  {
+   "iter": 3,
+   "gain_db": -15.62,
+   "rel_on_mastered_wav": -13.39,
+   "lufs": -14.82,
+   "tp": -1.19
+  }
+ ],
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}
