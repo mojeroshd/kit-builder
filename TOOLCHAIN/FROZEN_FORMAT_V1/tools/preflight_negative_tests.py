@@ -333,6 +333,39 @@ def main() -> int:
                in r.stdout,
                r.stdout[-400:] + r.stderr[-400:])
 
+        # Door-check boundary (2026-12-08, E16 delivery
+        # blocker): the door sniffs only the first 8192 bytes.
+        # A multi-byte character split by that cut is OUR
+        # truncation, not the file's defect — a valid UTF-8
+        # narration whose em-dash straddles byte 8192 must be
+        # accepted. A genuinely non-UTF-8 head still refuses,
+        # and a short file that itself ends mid-character
+        # still refuses (its truncation is the file's own).
+        import still_preflight as _sp
+        dash = "\u2014".encode("utf-8")
+        strad = td / "narration-straddle.txt"
+        strad.write_bytes(b"a" * 8191 + dash
+                          + b" and the ledger goes on\n" * 40)
+        expect("GOOD input type: multi-byte char straddling "
+               "byte 8192 is accepted at the door",
+               _sp.input_type_error("narration", strad) is None,
+               str(_sp.input_type_error("narration", strad)))
+        badenc = td / "narration-latin1.txt"
+        badenc.write_bytes(b"plain text with a latin-1 "
+                           b"tail: caf\xe9\n" + b"x" * 9000)
+        _err = _sp.input_type_error("narration", badenc)
+        expect("BAD input type: non-UTF-8 bytes inside the "
+               "head still refused at the door",
+               _err is not None and "not UTF-8 text" in _err,
+               str(_err))
+        short = td / "narration-truncated.txt"
+        short.write_bytes(b"abc" + dash[:2])
+        _err = _sp.input_type_error("narration", short)
+        expect("BAD input type: short file ending "
+               "mid-character still refused at the door",
+               _err is not None and "not UTF-8 text" in _err,
+               str(_err))
+
     print()
     if fails:
         print(f"PREFLIGHT NEGATIVE TESTS: FAIL ({len(fails)})")
