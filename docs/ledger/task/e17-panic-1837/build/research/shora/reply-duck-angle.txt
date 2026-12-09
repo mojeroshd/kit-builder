@@ -1,0 +1,11 @@
+Duck.ai — Claude Opus 5.5 — E17 angle شورا reply (2026-12-09)
+Chat: https://duck.ai/?chatID=732b307e-0981-4206-8572-1d78f38738f9
+
+Choice: A as the frame, with B's vault as the clock and C as Act Two.
+
+Act One, the money moves (A + B): Debt paid off, then the Deposit Act, then Woodbury's January 3, 1837 certification of $37,468,859.97. New York's vault is the running clock: $7.2M, then $2.8M, then $1.5M. Cotton prices and the Bank of England come in as their own documented pressures on the same timeline, not as scenery. The act ends with the May 1837 suspension.
+Act Two, the government leaves the banks (C): Van Buren's September 4, 1837 message and the Independent Treasury. The Treasury's September 1837 accounting reveals the gap. Then the May 1838 resumption, the October 1839 second suspension (which New York and New England refused to join), and deflation to 1843.
+
+Reasons: (1) A tells the mechanism without making it the only cause — three pressures on the same reserves, unranked; B alone suggests the drain was the cause; C alone pushes the mechanism into backstory. (2) The synthesis takes both open grounds: the distribution mechanism (A) and Van Buren-as-protagonist + 1839 as second act (C). (3) The certified-vs-moved gap works best as a reveal (certify in Act One, accounting in Act Two); the two suspensions read clearest in sequence — 1837 general, 1839 regional, with New York's refusal bringing back the Act One vault.
+
+Caution: Keep three figures separate on screen: about $38M passed through New York reserves while the transfers were prepared, $37.47M was certified, and about $28.1M was moved. Each number needs its own label and its own source document every time it appears. The vault clock shows when the reserves drained, not why — every "because" must either name the competing explanations or not be said.

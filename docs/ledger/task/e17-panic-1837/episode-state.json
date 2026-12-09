@@ -1,0 +1,149 @@
+{
+  "episode": "e17-panic-1837",
+  "library_version": "lib-2.22",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-09",
+      "evidence": {
+        "files": {
+          "competitor_c1": {
+            "artifact": "transcripts/c1-tales-of-american-history-description.txt",
+            "sha256": "94b7b88f55678d829209362b4a4d1bef27691b3a9d78ea114769c9413242c7dd"
+          },
+          "competitor_c2": {
+            "artifact": "transcripts/c2-america-paid-off-debt-description.txt",
+            "sha256": "72525108c4c0112a1ac78077dfae50f01e4a2a3580215c9094033fdac09b71d0"
+          },
+          "competitor_c3": {
+            "artifact": "transcripts/c3-mr-headmaster-bank-war-description.txt",
+            "sha256": "2f54888e9fdf81749da153db90146d39bab8c5af431b36c4cebebd39faf138d5"
+          },
+          "competitor_c4": {
+            "artifact": "transcripts/c4-druid-deep-dive-summary.txt",
+            "sha256": "5773b170b475f0417ea14011ca74bcf2299c2e3c904451c7b31fd8838b57135b"
+          },
+          "competitor_c5": {
+            "artifact": "transcripts/c5-shocking-truth-description.txt",
+            "sha256": "a88122a495f02c154690cd8ad4e4c5b126b7ba216afe54dad893a27aa5b6a0fb"
+          },
+          "competitor_scan": {
+            "artifact": "competitors.md",
+            "sha256": "3b3e28626aef0aa8801da1fc75dccbe686cdfcc704acb175147850e738cd77b3"
+          }
+        },
+        "reviewer": "Gate 1 comparison (M1-M3): field scanned 2026-12-09 by two routes (web search; YouTube's own pages and publisher embeds); the five strongest competitors' full public descriptions or publisher companion/page text preserved in transcripts/ (retrieved 2026-12-09, before this record was written). No transcripts were retrievable through the routes used. Angle decided by شورا 2026-12-09: A-led synthesis, 'The Surplus'."
+      },
+      "prev_digest": "61b82b8c87249a24a4b09df52f9c8f81902f2aefde88a261ac18475c77f4f54f",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-09T23:07:02+00:00",
+      "sha256": "fda95752420ffa6a17f35a94750559a07f54b7e3d4aa69d89c944d13f5462b54"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-09",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "d2ec0fc26ffbb886b2ae782e50d9b7399c04c48c8c52b2418eddb6f4775c1017"
+          },
+          "independent_review": {
+            "artifact": "gate2-review-sheet.md",
+            "sha256": "051b31fa13285d6e4bc39f4ce1e9695d3a177a254ec89a02fd93d65651fe70a3"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "58081cb50a4f9ec8527e19a6c1f528e7d632a48de0e4b354971bbdbf5e98713c"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "541852617ee8d617f58c4d3f2665038f8153441de9d1b7179a81a455c5fdc0be"
+          }
+        },
+        "reviewer": "Independent Gate 2 review: lock review sheet gate2-review-sheet.md, built from the Gate 2 close-out (lock-checklist.md, 2026-12-09; the narration checked line by line against claims.md C01-C36 and narration-claims.md's usage map, spoken-figures plan and banned-claim log B1-B12). C02, C03 and C18 are bound but deliberately unused, with reasons recorded. Banned-claims sweep over the locked text: clean (B1, B2, B3, B4, B7, B11 and B12 met head-on in non-assertion form). A4 proof over the locked narration: run at packet build with proof-allowlist.txt."
+      },
+      "prev_digest": "041507e87501ea0f7fa8b0368bf688f785caf5965094b63b6b7d58f7e67c7ca3",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-09T23:08:03+00:00",
+      "sha256": "c719807deff639bc9efbe2d94d0f4490221dc22b013c81f943f358c716943ef0"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        },
+        {
+          "rule": "T5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-09",
+      "prev_digest": null,
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-09T23:07:00+00:00",
+      "sha256": "3f83898ff95f10cf6639f8409820b538c9ee52a84808f4554f7492980b700862"
+    }
+  },
+  "state_sha256": "1797c968ec63ce826d24336625cc1c16a07d152d39d8daff621866ccfb4b9aa1"
+}

@@ -1,0 +1,81 @@
+{
+ "episode": "e17-panic-1837",
+ "source": "Gate 1 banned list B1-B12 (claims.md section 3); handling per narration-claims.md banned-claim log (B1, B2, B3, B4, B7, B11 and B12 met head-on in the text in non-assertion form)",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "jackson caused the panic of 1837",
+   "negated_by": []
+  },
+  {
+   "id": "B1",
+   "match": "specie circular caused the panic",
+   "negated_by": []
+  },
+  {
+   "id": "B1",
+   "match": "bank of england caused the panic",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "the government gave the states $37 million",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "the government gave the states 37 million",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "van buren did nothing",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "the banks closed in may 1837",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "unemployment hit 10 percent",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "cotton fell to five cents",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "the panic began on may 10, 1837",
+   "negated_by": []
+  },
+  {
+   "id": "B8",
+   "match": "i killed the bank",
+   "negated_by": []
+  },
+  {
+   "id": "B9",
+   "match": "bank of england raised rates to punish america",
+   "negated_by": []
+  },
+  {
+   "id": "B10",
+   "match": "wildcat banks caused the panic",
+   "negated_by": []
+  },
+  {
+   "id": "B11",
+   "match": "nine states repudiated",
+   "negated_by": []
+  },
+  {
+   "id": "B12",
+   "match": "depression ran six unbroken years",
+   "negated_by": []
+  }
+ ]
+}

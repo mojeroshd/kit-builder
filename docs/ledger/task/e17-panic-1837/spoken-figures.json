@@ -1,0 +1,232 @@
+{
+ "figures": [
+  {
+   "claim": "C09",
+   "exact": "37,468,859.97",
+   "key": true,
+   "spoken": "thirty-seven million, four hundred sixty-eight thousand, eight hundred fifty-nine dollars and ninety-seven cents"
+  },
+  {
+   "claim": "C09",
+   "exact": "5,352,694.28",
+   "key": false,
+   "spoken": "more than five million dollars"
+  },
+  {
+   "claim": "C10",
+   "exact": "9,367,214.98",
+   "key": false,
+   "spoken": "more than nine million dollars"
+  },
+  {
+   "claim": "C04",
+   "exact": "95,000,000",
+   "key": false,
+   "spoken": "about ninety-five million dollars"
+  },
+  {
+   "claim": "C04",
+   "exact": "140,000,000",
+   "key": false,
+   "spoken": "more than a hundred and forty million"
+  },
+  {
+   "claim": "C04",
+   "exact": "324,000,000",
+   "key": false,
+   "spoken": "three hundred and twenty-four million"
+  },
+  {
+   "claim": "C04",
+   "exact": "457,000,000",
+   "key": false,
+   "spoken": "more than four hundred and fifty-seven million"
+  },
+  {
+   "claim": "C05",
+   "exact": "23",
+   "key": false,
+   "spoken": "twenty-three"
+  },
+  {
+   "claim": "C05",
+   "exact": "90",
+   "key": false,
+   "spoken": "about ninety"
+  },
+  {
+   "claim": "C08",
+   "exact": "5,000,000",
+   "key": false,
+   "spoken": "a reserve of five million dollars"
+  },
+  {
+   "claim": "C06",
+   "exact": "38,000,000",
+   "key": false,
+   "spoken": "about thirty-eight million dollars"
+  },
+  {
+   "claim": "C06",
+   "exact": "26,000,000",
+   "key": false,
+   "spoken": "some twenty-six million"
+  },
+  {
+   "claim": "C15",
+   "exact": "7,200,000",
+   "key": false,
+   "spoken": "seven point two million dollars"
+  },
+  {
+   "claim": "C15",
+   "exact": "2,800,000",
+   "key": false,
+   "spoken": "two point eight million"
+  },
+  {
+   "claim": "C15",
+   "exact": "1,500,000",
+   "key": false,
+   "spoken": "one point five million"
+  },
+  {
+   "claim": "C14",
+   "exact": "3,480,000",
+   "key": false,
+   "spoken": "nearly three and a half million dollars' worth"
+  },
+  {
+   "claim": "C16",
+   "exact": "7,800,000 GBP",
+   "key": false,
+   "spoken": "about eight million pounds"
+  },
+  {
+   "claim": "C16",
+   "exact": "4,000,000 GBP",
+   "key": false,
+   "spoken": "toward four million"
+  },
+  {
+   "claim": "C16",
+   "exact": "4.5%",
+   "key": false,
+   "spoken": "four and a half percent"
+  },
+  {
+   "claim": "C16",
+   "exact": "5%",
+   "key": false,
+   "spoken": "five percent"
+  },
+  {
+   "claim": "C19",
+   "exact": "300,000,000 pounds",
+   "key": false,
+   "spoken": "three hundred million pounds"
+  },
+  {
+   "claim": "C19",
+   "exact": "600,000,000 pounds",
+   "key": false,
+   "spoken": "over six hundred million"
+  },
+  {
+   "claim": "C19",
+   "exact": "18 cents",
+   "key": false,
+   "spoken": "about eighteen cents a pound"
+  },
+  {
+   "claim": "C19",
+   "exact": "10 cents",
+   "key": false,
+   "spoken": "below ten"
+  },
+  {
+   "claim": "C20",
+   "exact": "30%-40%",
+   "key": false,
+   "spoken": "thirty to forty percent"
+  },
+  {
+   "claim": "C22",
+   "exact": "600,000",
+   "key": false,
+   "spoken": "six hundred thousand dollars"
+  },
+  {
+   "claim": "C22",
+   "exact": "700,000",
+   "key": false,
+   "spoken": "seven hundred thousand"
+  },
+  {
+   "claim": "C10",
+   "exact": "27,063,430.80",
+   "key": false,
+   "spoken": "twenty-seven million dollars"
+  },
+  {
+   "claim": "C10",
+   "exact": "1,165,575.18",
+   "key": false,
+   "spoken": "another million and more"
+  },
+  {
+   "claim": "C11",
+   "exact": "28,100,000",
+   "key": false,
+   "spoken": "about twenty-eight point one million dollars"
+  },
+  {
+   "claim": "C28",
+   "exact": "10,000,000",
+   "key": false,
+   "spoken": "ten million dollars"
+  },
+  {
+   "claim": "C31",
+   "exact": "1,000,000 GBP",
+   "key": false,
+   "spoken": "nearly a million pounds in gold"
+  },
+  {
+   "claim": "C31",
+   "exact": "4%",
+   "key": false,
+   "spoken": "four percent"
+  },
+  {
+   "claim": "C32",
+   "exact": "4.2%",
+   "key": false,
+   "spoken": "barely four percent of its assets"
+  },
+  {
+   "claim": "C35",
+   "exact": "240,000,000",
+   "key": false,
+   "spoken": "two hundred and forty million dollars"
+  },
+  {
+   "claim": "C35",
+   "exact": "158,000,000",
+   "key": false,
+   "spoken": "a hundred and fifty-eight million"
+  },
+  {
+   "claim": "C35",
+   "exact": "194",
+   "key": false,
+   "spoken": "a hundred and ninety-four"
+  },
+  {
+   "claim": "C35",
+   "exact": "729",
+   "key": false,
+   "spoken": "seven hundred and twenty-nine"
+  }
+ ]
+}

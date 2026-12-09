@@ -1,0 +1,32 @@
+[
+ {
+  "claim_id": "C13",
+  "section": "Warning",
+  "source": "sources/specie-circular.md",
+  "text": "to discourage the ruinous extension of bank issues and bank credits"
+ },
+ {
+  "claim_id": "C24",
+  "section": "Break",
+  "source": "sources/niles-suspension-resolution.md",
+  "text": "as usual, in payment of debts, and in deposite"
+ },
+ {
+  "claim_id": "C27",
+  "section": "Ledger",
+  "source": "sources/van-buren-message.md",
+  "text": "overaction in all the departments of business"
+ },
+ {
+  "claim_id": "C27",
+  "section": "Ledger",
+  "source": "sources/van-buren-message.md",
+  "text": "excessive issues of bank paper"
+ },
+ {
+  "claim_id": "C27",
+  "section": "Ledger",
+  "source": "sources/van-buren-message.md",
+  "text": "officers of the Government"
+ }
+]
