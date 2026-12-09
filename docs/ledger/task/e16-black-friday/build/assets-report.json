@@ -71,6 +71,11 @@
   ],
   "raw_id": "check-1869",
   "content_class": "document",
+  "crop": "explicit",
+  "cropped_size": [
+   1062,
+   716
+  ],
   "ink_margins": [
    0.0,
    0.0,
@@ -79,8 +84,8 @@
   ],
   "ink_worst_one_sided": 0.0,
   "out_size": [
-   2560,
-   1251
+   1062,
+   716
   ]
  },
  "photo-coin-1869": {

@@ -138,6 +138,17 @@ CROP = {
     # the 1933 double eagle: the obverse only (Liberty,
     # dated 1933); the reverse is derived separately
     "photo-double-eagle-1933": (0.008, 0.01, 0.49, 0.99),
+    # the Butterfield check (Gate 5 cold-review fix,
+    # 2026-12-09): the filled face of the Macon check is
+    # legible under E16_049's narration of Gould's $10,000
+    # check to Butterfield and contradicts it ($182.12,
+    # Nassau Bank, June 14 1869). Crop to the check's own
+    # engraved vignette only — no bank header, date, payee
+    # or amount line survives. The verso is not used: it
+    # carries a legible PAID stamp date and the mirrored
+    # amount. Fractions of the raw frame (3000x1466 ->
+    # box px 28,28,1090,744 -> 1062x716 out).
+    "doc-check-1869": (0.0094, 0.0192, 0.3633, 0.5076),
     # rotated plates: page margins off
     "photo-gold-room-b": (0.05, 0.03, 0.95, 0.97),
     "photo-gold-room-e": (0.05, 0.03, 0.95, 0.97),
