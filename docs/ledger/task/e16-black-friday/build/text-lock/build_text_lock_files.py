@@ -44,7 +44,7 @@ for line in claims_md.splitlines():
 assert [r['claim_id'] for r in rows] == [f'C{i:02d}' for i in range(1, 35)], \
     [r['claim_id'] for r in rows]
 buf = io.StringIO()
-w = csv.DictWriter(buf, fieldnames=['claim_id', 'claim', 'source', 'status'])
+w = csv.DictWriter(buf, fieldnames=['claim_id', 'claim', 'source', 'status'], lineterminator='\n')
 w.writeheader()
 w.writerows(rows)
 (PACKET / 'claim-ledger.csv').write_text(buf.getvalue(), encoding='utf-8')
