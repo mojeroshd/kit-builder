@@ -1,0 +1,16 @@
+{
+ "tool": "check_render",
+ "source": "box run-record.json gate_outcomes (byte-exact copy in this directory)",
+ "outcomes": [
+  {
+   "gate": "check_render",
+   "check_id": "check_render:checker",
+   "section": "",
+   "outcome": "PASS",
+   "checker_sha256": "3206a265ecfcafbe4d186b733f0005d9c483173a044cd27dd88ff02f0f82765a",
+   "band_off_sha256": null,
+   "film_sha256": "c37b144e4016b6c59d51fffb4513a25621e9be31ac6d4d5e1afa187d3f7e7b92",
+   "detail": "checker identity bound by the driver: the canonical check_render.py and the film it judged (v2.12 item 6 hardening, fix 9)"
+  }
+ ]
+}

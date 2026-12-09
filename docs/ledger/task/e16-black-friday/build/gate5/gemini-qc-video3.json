@@ -1,0 +1,20 @@
+{
+  "tool": "gemini_qc",
+  "episode": "e16-black-friday",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 1,
+    "used_requests": 0
+  },
+  "passes": [
+    {
+      "name": "video",
+      "model": "gemini-3.8-flash",
+      "status": "error",
+      "requests": 0,
+      "findings": [],
+      "summary": "network error calling https://generativelanguage.googleapis.com/upload/v1beta/files: Remote end closed connection without response"
+    }
+  ],
+  "verdict": "INCOMPLETE"
+}
