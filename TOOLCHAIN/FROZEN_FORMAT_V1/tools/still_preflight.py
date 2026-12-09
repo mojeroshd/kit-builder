@@ -246,9 +246,25 @@ def input_type_error(flag: str, path):
                 f"input must be a text file")
     try:
         raw.decode("utf-8")
-    except UnicodeDecodeError:
-        return (f"--{flag} file is not UTF-8 text ({path}); this "
-                f"input must be a text file")
+    except UnicodeDecodeError as exc:
+        # A multi-byte character split by the 8192-byte cut is
+        # OUR truncation, not the file's defect (E16, 2026-12-08:
+        # the sealed narration's em-dash straddles byte 8192 and
+        # the door refused a valid file). The split is ours only
+        # when the file continues past the slice and the sole
+        # failure is the partial character at the very tail;
+        # every other decode failure is the file's own and the
+        # refusal below stands.
+        split_tail = False
+        if exc.reason == "unexpected end of data" \
+                and exc.start >= len(raw) - 3:
+            try:
+                split_tail = Path(path).stat().st_size > len(raw)
+            except OSError:
+                split_tail = False
+        if not split_tail:
+            return (f"--{flag} file is not UTF-8 text ({path}); "
+                    f"this input must be a text file")
     return None
 
 
