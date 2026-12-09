@@ -347,6 +347,15 @@ toolchain). The classes:
    eagle — the coin of the surrender itself — so the stage
    is complete without it.
 
+10. **QuoteCard attribution fit.** S34's quote is short, so
+   its plate is narrow: the full attribution "JAY GOULD ·
+   TO ABEL CORBIN, SEPTEMBER 1869" does not fit the plate
+   at the minimum type size (a render-time LimitError on
+   the first stills pass). The attribution reads "JAY
+   GOULD · TO ABEL CORBIN, 1869"; the month is carried by
+   the narration around the card. S32's longer quote takes
+   a wider plate and keeps its full attribution.
+
 Final state: **64 shots, 61 pool assets, every asset used
 exactly once, validator PASS** (98 cues covered exactly
 once; 46 statements and 2 quotes checked against the locked

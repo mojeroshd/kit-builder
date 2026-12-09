@@ -244,8 +244,7 @@ def build_spec(H):
                                    round(onset - 1.15, 3)],
                         "out": dur},
                     "attribution": {
-                        "text": "JAY GOULD · TO ABEL CORBIN, "
-                                "SEPTEMBER 1869",
+                        "text": "JAY GOULD · TO ABEL CORBIN, 1869",
                         "reveal": [round(onset + 0.85, 3),
                                    round(onset + 1.45, 3)],
                         "out": dur}}}
