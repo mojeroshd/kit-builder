@@ -1,0 +1,48 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=5pm6ckUG85Y
+Channel: Wax & Ink History
+Title: Why Is It Called Black Friday? America's First One Was a Gold Panic (1869)
+Published: 2026-11-18
+Views at retrieval: 102
+Duration: PT20M2S
+Retrieved: 2026-12-08 via YouTube Data API v3 (videos.list), verbatim public description
+---
+History of Black Friday: on 24 September 1869, gold in New York fell from 160 to 133 within about fifteen minutes.
+
+New York, 1869. Jay Gould and Jim Fisk set out to corner the city's gold. By Thursday the 23rd their ring held contracts for more than 100 million dollars of it, while not more than 15 million in real gold sat outside the government's vault. Then one short message from Washington ended the game. This is the true story of America's first Black Friday, who paid for it, and why the shopping name we use today has nothing to do with it.
+
+Money & Empires: true stories of money, power and the people behind them.
+
+Chapters:
+0:00 America's first Black Friday
+1:15 Paper and gold
+3:06 The plan
+6:10 The squeeze
+9:29 Friday
+13:35 Who paid?
+16:56 Afterwards
+17:48 Why "Black Friday"?
+
+Sources:
+- House Report No. 31, 41st Congress, 2nd session (1870), "Investigation into the Causes of the Gold Panic", testimony and report: https://archive.org/details/investigationin00garfgoog
+- George S. Boutwell, "Reminiscences of Sixty Years in Public Affairs", vol. 2 (1902): https://archive.org/details/reminiscencesofs02boutuoft
+- The Sun (New York), 25 September 1869, p. 1 (Chronicling America, Library of Congress)
+- The shopping name: Ben Zimmer (Vocabulary.com) on Bonnie Taylor-Blake's research; Arnold Zwicky (2014)
+
+Pictures and film (public domain, CC0 or no known restrictions, as stated by each source):
+- Library of Congress (public domain or no known restrictions), item numbers: 2004667828, 2005694643, 2006685436, 2007681631, 2016649616, 2016653275, 2016817990, 2017645157, 2017645325, 2017645332, 2017645376, 2017647729, 2017651564, 2017659376, 2017893311, 2018666401, 90712009, 90712364, 91482972, 96511373, 96522531, 97519098, 98518165, 2001695231, 2002695757, 2002706434, 2003668330, 2008676788, 96522558, 98688655 (Erie Railway map, 1869)
+- Library of Congress films, free to use: Bargain day, 14th Street (1905); Brooklyn Bridge from East River (1903)
+- Harper's Weekly, 16 Oct, 6 Nov and 20 Nov 1869 (Internet Archive)
+- The Metropolitan Museum of Art, Open Access, CC0: 269655, 366863, 381195
+- Currier & Ives, "Vanderbilt & Fisk" (1870); Brady studio portraits of Boutwell, Butterfield and Grant (Library of Congress, via Wikimedia Commons); Washington panorama, 1865 (LoC npcc.30369)
+- Flickr Commons, no known restrictions: SMU Central University Libraries (telegraph office, 1868); Internet Archive Book Images (1868)
+- Grand Opera House: "New York Illustrated" (Appleton, 1870) and NYPL Robert N. Dennis collection; Wall Street, "Valentine's Manual" (1866); New York and Brooklyn, Shannon & Rogers (1868); Julia Dent Grant, engraving (1868); Winslow Homer, "The Wheat Gatherer" (1867, Frye Art Museum); Elevator Alley, Buffalo ("Views of Old-Time Buffalo", 1916)
+- Map data: Natural Earth (public domain). Maps, charts and cards: Wax & Ink.
+
+Sound effects: Freesound, CC0 (Psykophobia 608996, IENBA 834338, bolkmar 424790). Clock tick, paper, telegraph clicks and stamp: made by Wax & Ink.
+
+How this video was made: research, script and edit by Wax & Ink. Narration uses an AI voice. The music is original and made with AI (vidIQ) for Wax & Ink. The Quill & Seal mascots were drawn with AI for Wax & Ink. Real people appear only in real period photos and prints.
+
+History, not financial advice.
+
+#blackfriday #history #financialhistory

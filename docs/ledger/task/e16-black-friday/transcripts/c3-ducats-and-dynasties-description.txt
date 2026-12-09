@@ -1,0 +1,32 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=tRXSHKaXYyA
+Channel: Ducats & Dynasties
+Title: The $4 Million Order That Broke the Gold Market
+Published: 2026-10-21
+Views at retrieval: 27
+Duration: PT12M11S
+Retrieved: 2026-12-08 via YouTube Data API v3 (videos.list), verbatim public description
+---
+New York, Friday 24 September 1869. A 22-year-old telegraph mechanic named Thomas Edison watches the gold indicator he maintains fall behind the market, while the price of gold climbs toward 160. Two railroad men, Jay Gould and Jim Fisk, are trying to corner America's gold, and they think they have the President on their side.
+
+This is the story of Black Friday 1869: why gold had a price at all after the greenbacks, how Gould and Fisk got close to Ulysses S. Grant through his new brother-in-law Abel Corbin, the $10,000 cheque to the Assistant Treasurer, a letter that told Gould it was over, and the single order from Washington to sell $4 million of Treasury gold. Gold fell from 160 into the 130s, brokers were ruined, and Gould walked away. Plus where the words corner, speculate, panic and lobbyist come from, and what the Gold Room has to do with how central banks defend a currency today.
+
+Who do you think knew in advance: Corbin, the Grants, or only Gould?
+
+Chapters:
+0:00 Edison and the gold indicator
+0:59 Why gold had a price at all
+2:24 Two men from the Erie
+3:26 The President's brother-in-law
+4:42 The lobbyist myth
+5:28 September: buying
+7:00 Black Friday
+8:44 Who paid
+10:08 From the Gold Room to today
+11:30 The night after
+
+Sources: Thomas Edison's notes on the gold indicator (Thomas A. Edison Papers, Rutgers, Vol. 2); Federal Reserve Bank of New York, Liberty Street Economics (2016) on the 1869 gold corner; House report of the Garfield committee (1870), as summarised in Wikipedia "Black Friday (1869)" and "Scandals of the Grant administration"; History.com "The Black Friday Gold Scandal"; Online Etymology Dictionary (corner, speculate, panic); Barry Popik on "lobbyist"; Edward Stiles Stokes (Fisk's death, 1872).
+
+Another market panic: why Isaac Newton bought back in: https://youtu.be/1AObs2dwFck
+
+#history #money #BlackFriday #JayGould #gold

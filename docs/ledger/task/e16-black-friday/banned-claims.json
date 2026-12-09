@@ -1,0 +1,87 @@
+{
+ "episode": "e16-black-friday",
+ "source": "Gate 1 banned list B1-B12 (claims.md section 3); handling per narration-claims.md banned-claim log (B1, B3, B6, B7 met head-on in the text in non-assertion form)",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "gold hit 200",
+   "negated_by": [
+    "offering to bet",
+    "bet fifty thousand"
+   ]
+  },
+  {
+   "id": "B1",
+   "match": "gold reached 200",
+   "negated_by": [
+    "offering to bet",
+    "bet fifty thousand"
+   ]
+  },
+  {
+   "id": "B2",
+   "match": "grant was in on the scheme",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "grant profited from the gold ring",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "grant promised gould",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "julia grant received $25,000",
+   "negated_by": []
+  },
+  {
+   "id": "B4",
+   "match": "julia grant received 25,000",
+   "negated_by": []
+  },
+  {
+   "id": "B5",
+   "match": "an ounce of gold rose to",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "grant ordered the sale on friday morning",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "made exactly $12 million",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "made exactly 12 million",
+   "negated_by": []
+  },
+  {
+   "id": "B8",
+   "match": "gould and fisk were ruined",
+   "negated_by": []
+  },
+  {
+   "id": "B11",
+   "match": "the panic caused a national depression",
+   "negated_by": []
+  },
+  {
+   "id": "B12",
+   "match": "boutwell sold $4 million of gold on his own authority",
+   "negated_by": []
+  },
+  {
+   "id": "B12",
+   "match": "boutwell sold four million of gold on his own authority",
+   "negated_by": []
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "competitor_c1": "transcripts/c1-archivum-description.txt",
+ "competitor_c2": "transcripts/c2-wax-and-ink-description.txt",
+ "competitor_c3": "transcripts/c3-ducats-and-dynasties-description.txt",
+ "competitor_c4": "transcripts/c4-ripplomics-description.txt",
+ "competitor_c5": "transcripts/c5-daily-dose-description.txt",
+ "competitor_scan": "competitors.md",
+ "raw_videos": "competitors/raw/videos.json",
+ "reviewer": "Gate 1 comparison (M1-M3): field scanned 2026-12-08 by two routes (web search; YouTube's own search results page); the five strongest competitors' full public descriptions preserved verbatim in transcripts/ (retrieved 2026-12-08 via YouTube Data API v3, before this record was written), raw API response preserved in competitors/raw/. No transcripts were retrievable through the routes used. Angle decided by شورا 2026-12-08: 'The Corner and the Vault'."
+}

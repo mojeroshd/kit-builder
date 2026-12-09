@@ -1,0 +1,31 @@
+TYPE: description
+Origin: https://www.youtube.com/watch?v=Vwv4r7G6w6s
+Channel: Ripplomics
+Title: Two Men Tried to Buy All of America's Gold in 1869
+Published: 2026-11-24
+Views at retrieval: 107
+Duration: PT8M44S
+Retrieved: 2026-12-08 via YouTube Data API v3 (videos.list), verbatim public description
+---
+On September 24, 1869, Jay Gould and Jim Fisk tried to corner America's gold market. For one week they controlled about three times the gold available in New York, until President Grant ordered the Treasury to sell $4 million in gold.
+This is the story of Black Friday 1869: the scheme, the President's brother-in-law, and the order that crashed the price of gold in minutes.
+
+0:00 Two Men, One Week
+0:39 Why Gold Had a Price
+1:50 Inside the Gold Ring
+3:27 Squeezing the Short Sellers
+4:19 The First Lady's Letter
+5:22 Black Friday, September 24
+6:29 Who Paid the Price
+7:22 How Close They Came
+
+Sources:
+- "Black Friday (1869)", Wikipedia (incl. H.W. Brands, The Money Men; Chernow, Grant)
+- Federal Reserve Bank of New York, Liberty Street Economics: "Crisis Chronicles: The Gold Panic of 1869, America's First Black Friday" (2016)
+- PBS American Experience, "Black Friday, September 24, 1869"
+- Britannica, "Black Friday (1869)"
+- History.com, "The Black Friday Gold Scandal"
+- U.S. House report on the gold panic investigation (Garfield committee), March 1, 1870
+Some figures vary by source (the peak price is given as 160 to 163.50; the ring's holdings as an estimated $50–60 million). Where they differ, the video says "by one estimate" or uses the more widely cited figure.
+
+#history #gold #blackfriday

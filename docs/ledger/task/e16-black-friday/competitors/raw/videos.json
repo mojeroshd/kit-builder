@@ -1,0 +1,417 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "hrMu349MdBM1I_qK5vH5_azoaBk",
+  "items": [
+    {
+      "kind": "youtube#video",
+      "etag": "_iYAl8brltnfmtEtXdGC6GTeI8A",
+      "id": "t-kQtlDM7-c",
+      "snippet": {
+        "publishedAt": "2026-10-20T23:30:36Z",
+        "channelId": "UC6WL1NNh24KQKOL4YnP8voQ",
+        "title": "Black Friday 1869: The Plot to Corner America's Gold",
+        "description": "A little before noon on Friday, September 24, 1869, a broker in the New York Gold Room shouted a bid nobody would forget: 160 for any part of five millions. For a few minutes, two men seemed to own all the gold in New York. Fifteen minutes later, it was over.\n\n▶ More from The Fall Files: https://www.youtube.com/playlist?list=PLeOyt5SjTMkc\n▶ Every ARCHIVUM documentary: https://www.youtube.com/playlist?list=PLNlp8kULCpJA\n🔔 Subscribe: https://www.youtube.com/@archivumfilms?sub_confirmation=1\n\nThis is the true story of Black Friday 1869 — the most daring attempt ever made to corner the money of a nation. Jay Gould, the silent railroad pirate who planned it. Jim Fisk, the loud showman who believed it. And Abel Corbin, President Ulysses S. Grant's brother-in-law, who sold them the one thing they could not buy anywhere else: access to the President. Told from the sworn testimony the conspirators gave to Congress in 1870.\n\nCHAPTERS\n0:00 Noon, September 24, 1869\n2:03 Part 1 - Paper and Gold\n4:56 Part 2 - The Spider\n7:54 Part 3 - Jubilee Jim\n10:04 Part 4 - The Brother-in-Law\n13:06 Part 5 - Supper on the Providence\n15:12 Part 6 - The Letter\n17:51 Interlude - All Right\n18:52 Part 7 - Enough Gold to Sink a Ship\n22:34 Part 8 - Mrs. Grant's Letter\n25:53 Part 9 - Black Friday\n29:36 Part 10 - The Back Door\n31:51 Part 11 - Who Paid\n34:00 Part 12 - The Committee\n36:50 The Lesson - Selling a Belief\n38:48 Epilogue - The President's Money\n\nSOURCES & ARCHIVES\nU.S. House of Representatives, Report No. 31, 41st Congress, 2nd Session, \"Investigation into the Causes of the Gold Panic\" (March 1, 1870), majority report and testimony - public domain.\nHenry Adams, \"The New York Gold Conspiracy\", Westminster Review (October 1870) - public domain.\nNewspapers 1869-1885 (public domain, via Internet Archive): New York Herald, Pittsburgh Weekly Gazette, Daily Evening Bulletin, Palmer Journal, Colorado Springs Gazette, Avalanche.\nPeriod photographs and engravings: Library of Congress (Brady-Handy, Bain News Service), Harper's Weekly, Frank Leslie's Illustrated Newspaper, Thomas Nast, U.S. National Archives, Wikimedia Commons (public domain and CC licenses).\nIMAGES\nFull credits for every photo and document shown are in the pinned comment.\n\nAI-generated illustrations are used only for symbolic scenes (objects, empty rooms); no real person is depicted by AI.\n\nMUSIC (CC BY / CC BY-SA, Jamendo):\nwhy by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/285616)\nRain Come Down by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/317516)\nIl Grande Valzer by Julien Allioux - CC BY-SA 2.0 FR (https://www.jamendo.com/track/975594)\nNaughty Waltz by Doc - CC BY 3.0 (https://www.jamendo.com/track/313669)\nAbstraction layers by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/151056)\nJaponais by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/151124)\nLA VALSE DES FEES ET DES LUTINS part 2 by Sam leopard - CC BY-SA 3.0 (https://www.jamendo.com/track/1504000)\nPokrov by Max Stival - CC BY 3.0 (https://www.jamendo.com/track/1525845)\nLost In The Forest by Waltteri - CC BY-SA 3.0 (https://www.jamendo.com/track/120405)\nLooking Glass by Waltteri - CC BY-SA 3.0 (https://www.jamendo.com/track/120409)\nSiJ - Walking On The Oaze by SiJ - CC BY-SA 3.0 (https://www.jamendo.com/track/1086941)\nIvo's rockin bassgitar by Mischapex - CC BY-SA 3.0 (https://www.jamendo.com/track/141800)\nIntro Aranjuez by Daniel Bautista - CC BY-SA 3.0 (https://www.jamendo.com/track/283540)\nMimir by Ivan Tregub (BER) - CC BY 3.0 (https://www.jamendo.com/track/1465664)\nbe loved by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/283809)\nHe's Alright by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/417122)\nA fine slice of emptiness by Arnaud Dromigny - CC BY-SA 2.0 FR (https://www.jamendo.com/track/715557)\nThe Gathering by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/260182)\nAmbigram by Vulturius - CC BY-SA 3.0 (https://www.jamendo.com/track/513472)\nRola Z by Renich - CC BY-SA 3.0 (https://www.jamendo.com/track/95713)\nFollow Me, Shooting Star by Panda In Shell - CC BY-SA 3.0 (https://www.jamendo.com/track/1041940)\nstars fall by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/285424)\n\nARCHIVUM - The Fall Files: how great fortunes fall, and why so many people believed.\n#BlackFriday1869 #JayGould #GildedAge",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/t-kQtlDM7-c/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/t-kQtlDM7-c/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/t-kQtlDM7-c/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/t-kQtlDM7-c/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/t-kQtlDM7-c/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Archivum",
+        "tags": [
+          "1869 gold panic",
+          "ARCHIVUM",
+          "Abel Corbin",
+          "Black Friday 1869",
+          "Erie Railroad",
+          "Gilded Age",
+          "Gold Room",
+          "James Garfield",
+          "Jay Gould",
+          "Jim Fisk",
+          "The Fall Files",
+          "Ulysses S. Grant",
+          "Wall Street history",
+          "documentary",
+          "financial history",
+          "financial scandal documentary",
+          "gold corner",
+          "history of money",
+          "market manipulation",
+          "robber barons"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Black Friday 1869: The Plot to Corner America's Gold",
+          "description": "A little before noon on Friday, September 24, 1869, a broker in the New York Gold Room shouted a bid nobody would forget: 160 for any part of five millions. For a few minutes, two men seemed to own all the gold in New York. Fifteen minutes later, it was over.\n\n▶ More from The Fall Files: https://www.youtube.com/playlist?list=PLeOyt5SjTMkc\n▶ Every ARCHIVUM documentary: https://www.youtube.com/playlist?list=PLNlp8kULCpJA\n🔔 Subscribe: https://www.youtube.com/@archivumfilms?sub_confirmation=1\n\nThis is the true story of Black Friday 1869 — the most daring attempt ever made to corner the money of a nation. Jay Gould, the silent railroad pirate who planned it. Jim Fisk, the loud showman who believed it. And Abel Corbin, President Ulysses S. Grant's brother-in-law, who sold them the one thing they could not buy anywhere else: access to the President. Told from the sworn testimony the conspirators gave to Congress in 1870.\n\nCHAPTERS\n0:00 Noon, September 24, 1869\n2:03 Part 1 - Paper and Gold\n4:56 Part 2 - The Spider\n7:54 Part 3 - Jubilee Jim\n10:04 Part 4 - The Brother-in-Law\n13:06 Part 5 - Supper on the Providence\n15:12 Part 6 - The Letter\n17:51 Interlude - All Right\n18:52 Part 7 - Enough Gold to Sink a Ship\n22:34 Part 8 - Mrs. Grant's Letter\n25:53 Part 9 - Black Friday\n29:36 Part 10 - The Back Door\n31:51 Part 11 - Who Paid\n34:00 Part 12 - The Committee\n36:50 The Lesson - Selling a Belief\n38:48 Epilogue - The President's Money\n\nSOURCES & ARCHIVES\nU.S. House of Representatives, Report No. 31, 41st Congress, 2nd Session, \"Investigation into the Causes of the Gold Panic\" (March 1, 1870), majority report and testimony - public domain.\nHenry Adams, \"The New York Gold Conspiracy\", Westminster Review (October 1870) - public domain.\nNewspapers 1869-1885 (public domain, via Internet Archive): New York Herald, Pittsburgh Weekly Gazette, Daily Evening Bulletin, Palmer Journal, Colorado Springs Gazette, Avalanche.\nPeriod photographs and engravings: Library of Congress (Brady-Handy, Bain News Service), Harper's Weekly, Frank Leslie's Illustrated Newspaper, Thomas Nast, U.S. National Archives, Wikimedia Commons (public domain and CC licenses).\nIMAGES\nFull credits for every photo and document shown are in the pinned comment.\n\nAI-generated illustrations are used only for symbolic scenes (objects, empty rooms); no real person is depicted by AI.\n\nMUSIC (CC BY / CC BY-SA, Jamendo):\nwhy by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/285616)\nRain Come Down by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/317516)\nIl Grande Valzer by Julien Allioux - CC BY-SA 2.0 FR (https://www.jamendo.com/track/975594)\nNaughty Waltz by Doc - CC BY 3.0 (https://www.jamendo.com/track/313669)\nAbstraction layers by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/151056)\nJaponais by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/151124)\nLA VALSE DES FEES ET DES LUTINS part 2 by Sam leopard - CC BY-SA 3.0 (https://www.jamendo.com/track/1504000)\nPokrov by Max Stival - CC BY 3.0 (https://www.jamendo.com/track/1525845)\nLost In The Forest by Waltteri - CC BY-SA 3.0 (https://www.jamendo.com/track/120405)\nLooking Glass by Waltteri - CC BY-SA 3.0 (https://www.jamendo.com/track/120409)\nSiJ - Walking On The Oaze by SiJ - CC BY-SA 3.0 (https://www.jamendo.com/track/1086941)\nIvo's rockin bassgitar by Mischapex - CC BY-SA 3.0 (https://www.jamendo.com/track/141800)\nIntro Aranjuez by Daniel Bautista - CC BY-SA 3.0 (https://www.jamendo.com/track/283540)\nMimir by Ivan Tregub (BER) - CC BY 3.0 (https://www.jamendo.com/track/1465664)\nbe loved by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/283809)\nHe's Alright by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/417122)\nA fine slice of emptiness by Arnaud Dromigny - CC BY-SA 2.0 FR (https://www.jamendo.com/track/715557)\nThe Gathering by Torley on Piano - CC BY-SA 3.0 (https://www.jamendo.com/track/260182)\nAmbigram by Vulturius - CC BY-SA 3.0 (https://www.jamendo.com/track/513472)\nRola Z by Renich - CC BY-SA 3.0 (https://www.jamendo.com/track/95713)\nFollow Me, Shooting Star by Panda In Shell - CC BY-SA 3.0 (https://www.jamendo.com/track/1041940)\nstars fall by Emorej - CC BY-SA 3.0 (https://www.jamendo.com/track/285424)\n\nARCHIVUM - The Fall Files: how great fortunes fall, and why so many people believed.\n#BlackFriday1869 #JayGould #GildedAge"
+        },
+        "defaultAudioLanguage": "en-US"
+      },
+      "contentDetails": {
+        "duration": "PT41M34S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "57",
+        "likeCount": "2",
+        "favoriteCount": "0",
+        "commentCount": "1"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "isRmZSHktN-uwB2TblQTF8ZtjlU",
+      "id": "5pm6ckUG85Y",
+      "snippet": {
+        "publishedAt": "2026-11-18T16:00:31Z",
+        "channelId": "UCxqEEKyXoM58FKjDAarOTPg",
+        "title": "Why Is It Called Black Friday? America's First One Was a Gold Panic (1869)",
+        "description": "History of Black Friday: on 24 September 1869, gold in New York fell from 160 to 133 within about fifteen minutes.\n\nNew York, 1869. Jay Gould and Jim Fisk set out to corner the city's gold. By Thursday the 23rd their ring held contracts for more than 100 million dollars of it, while not more than 15 million in real gold sat outside the government's vault. Then one short message from Washington ended the game. This is the true story of America's first Black Friday, who paid for it, and why the shopping name we use today has nothing to do with it.\n\nMoney & Empires: true stories of money, power and the people behind them.\n\nChapters:\n0:00 America's first Black Friday\n1:15 Paper and gold\n3:06 The plan\n6:10 The squeeze\n9:29 Friday\n13:35 Who paid?\n16:56 Afterwards\n17:48 Why \"Black Friday\"?\n\nSources:\n- House Report No. 31, 41st Congress, 2nd session (1870), \"Investigation into the Causes of the Gold Panic\", testimony and report: https://archive.org/details/investigationin00garfgoog\n- George S. Boutwell, \"Reminiscences of Sixty Years in Public Affairs\", vol. 2 (1902): https://archive.org/details/reminiscencesofs02boutuoft\n- The Sun (New York), 25 September 1869, p. 1 (Chronicling America, Library of Congress)\n- The shopping name: Ben Zimmer (Vocabulary.com) on Bonnie Taylor-Blake's research; Arnold Zwicky (2014)\n\nPictures and film (public domain, CC0 or no known restrictions, as stated by each source):\n- Library of Congress (public domain or no known restrictions), item numbers: 2004667828, 2005694643, 2006685436, 2007681631, 2016649616, 2016653275, 2016817990, 2017645157, 2017645325, 2017645332, 2017645376, 2017647729, 2017651564, 2017659376, 2017893311, 2018666401, 90712009, 90712364, 91482972, 96511373, 96522531, 97519098, 98518165, 2001695231, 2002695757, 2002706434, 2003668330, 2008676788, 96522558, 98688655 (Erie Railway map, 1869)\n- Library of Congress films, free to use: Bargain day, 14th Street (1905); Brooklyn Bridge from East River (1903)\n- Harper's Weekly, 16 Oct, 6 Nov and 20 Nov 1869 (Internet Archive)\n- The Metropolitan Museum of Art, Open Access, CC0: 269655, 366863, 381195\n- Currier & Ives, \"Vanderbilt & Fisk\" (1870); Brady studio portraits of Boutwell, Butterfield and Grant (Library of Congress, via Wikimedia Commons); Washington panorama, 1865 (LoC npcc.30369)\n- Flickr Commons, no known restrictions: SMU Central University Libraries (telegraph office, 1868); Internet Archive Book Images (1868)\n- Grand Opera House: \"New York Illustrated\" (Appleton, 1870) and NYPL Robert N. Dennis collection; Wall Street, \"Valentine's Manual\" (1866); New York and Brooklyn, Shannon & Rogers (1868); Julia Dent Grant, engraving (1868); Winslow Homer, \"The Wheat Gatherer\" (1867, Frye Art Museum); Elevator Alley, Buffalo (\"Views of Old-Time Buffalo\", 1916)\n- Map data: Natural Earth (public domain). Maps, charts and cards: Wax & Ink.\n\nSound effects: Freesound, CC0 (Psykophobia 608996, IENBA 834338, bolkmar 424790). Clock tick, paper, telegraph clicks and stamp: made by Wax & Ink.\n\nHow this video was made: research, script and edit by Wax & Ink. Narration uses an AI voice. The music is original and made with AI (vidIQ) for Wax & Ink. The Quill & Seal mascots were drawn with AI for Wax & Ink. Real people appear only in real period photos and prints.\n\nHistory, not financial advice.\n\n#blackfriday #history #financialhistory",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/5pm6ckUG85Y/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/5pm6ckUG85Y/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/5pm6ckUG85Y/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/5pm6ckUG85Y/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/5pm6ckUG85Y/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Wax & Ink History",
+        "tags": [
+          "wax and ink",
+          "history documentary",
+          "history explained",
+          "true story documentary",
+          "history of black friday",
+          "why is it called black friday",
+          "black friday",
+          "financial history",
+          "economic history",
+          "stock market history",
+          "gilded age history",
+          "gilded age",
+          "robber barons",
+          "ulysses s grant",
+          "market manipulation",
+          "gold market",
+          "money and empires"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en-US",
+        "localized": {
+          "title": "Why Is It Called Black Friday? America's First One Was a Gold Panic (1869)",
+          "description": "History of Black Friday: on 24 September 1869, gold in New York fell from 160 to 133 within about fifteen minutes.\n\nNew York, 1869. Jay Gould and Jim Fisk set out to corner the city's gold. By Thursday the 23rd their ring held contracts for more than 100 million dollars of it, while not more than 15 million in real gold sat outside the government's vault. Then one short message from Washington ended the game. This is the true story of America's first Black Friday, who paid for it, and why the shopping name we use today has nothing to do with it.\n\nMoney & Empires: true stories of money, power and the people behind them.\n\nChapters:\n0:00 America's first Black Friday\n1:15 Paper and gold\n3:06 The plan\n6:10 The squeeze\n9:29 Friday\n13:35 Who paid?\n16:56 Afterwards\n17:48 Why \"Black Friday\"?\n\nSources:\n- House Report No. 31, 41st Congress, 2nd session (1870), \"Investigation into the Causes of the Gold Panic\", testimony and report: https://archive.org/details/investigationin00garfgoog\n- George S. Boutwell, \"Reminiscences of Sixty Years in Public Affairs\", vol. 2 (1902): https://archive.org/details/reminiscencesofs02boutuoft\n- The Sun (New York), 25 September 1869, p. 1 (Chronicling America, Library of Congress)\n- The shopping name: Ben Zimmer (Vocabulary.com) on Bonnie Taylor-Blake's research; Arnold Zwicky (2014)\n\nPictures and film (public domain, CC0 or no known restrictions, as stated by each source):\n- Library of Congress (public domain or no known restrictions), item numbers: 2004667828, 2005694643, 2006685436, 2007681631, 2016649616, 2016653275, 2016817990, 2017645157, 2017645325, 2017645332, 2017645376, 2017647729, 2017651564, 2017659376, 2017893311, 2018666401, 90712009, 90712364, 91482972, 96511373, 96522531, 97519098, 98518165, 2001695231, 2002695757, 2002706434, 2003668330, 2008676788, 96522558, 98688655 (Erie Railway map, 1869)\n- Library of Congress films, free to use: Bargain day, 14th Street (1905); Brooklyn Bridge from East River (1903)\n- Harper's Weekly, 16 Oct, 6 Nov and 20 Nov 1869 (Internet Archive)\n- The Metropolitan Museum of Art, Open Access, CC0: 269655, 366863, 381195\n- Currier & Ives, \"Vanderbilt & Fisk\" (1870); Brady studio portraits of Boutwell, Butterfield and Grant (Library of Congress, via Wikimedia Commons); Washington panorama, 1865 (LoC npcc.30369)\n- Flickr Commons, no known restrictions: SMU Central University Libraries (telegraph office, 1868); Internet Archive Book Images (1868)\n- Grand Opera House: \"New York Illustrated\" (Appleton, 1870) and NYPL Robert N. Dennis collection; Wall Street, \"Valentine's Manual\" (1866); New York and Brooklyn, Shannon & Rogers (1868); Julia Dent Grant, engraving (1868); Winslow Homer, \"The Wheat Gatherer\" (1867, Frye Art Museum); Elevator Alley, Buffalo (\"Views of Old-Time Buffalo\", 1916)\n- Map data: Natural Earth (public domain). Maps, charts and cards: Wax & Ink.\n\nSound effects: Freesound, CC0 (Psykophobia 608996, IENBA 834338, bolkmar 424790). Clock tick, paper, telegraph clicks and stamp: made by Wax & Ink.\n\nHow this video was made: research, script and edit by Wax & Ink. Narration uses an AI voice. The music is original and made with AI (vidIQ) for Wax & Ink. The Quill & Seal mascots were drawn with AI for Wax & Ink. Real people appear only in real period photos and prints.\n\nHistory, not financial advice.\n\n#blackfriday #history #financialhistory"
+        },
+        "defaultAudioLanguage": "en-US"
+      },
+      "contentDetails": {
+        "duration": "PT20M2S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "true",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "102",
+        "likeCount": "4",
+        "favoriteCount": "0",
+        "commentCount": "1"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "EyZuVXiA0HcrFo-gnZN3dda-OKI",
+      "id": "tRXSHKaXYyA",
+      "snippet": {
+        "publishedAt": "2026-10-21T15:00:18Z",
+        "channelId": "UC_Zbm1Y_QfOQtNk62Gf9Iog",
+        "title": "The $4 Million Order That Broke the Gold Market",
+        "description": "New York, Friday 24 September 1869. A 22-year-old telegraph mechanic named Thomas Edison watches the gold indicator he maintains fall behind the market, while the price of gold climbs toward 160. Two railroad men, Jay Gould and Jim Fisk, are trying to corner America's gold, and they think they have the President on their side.\n\nThis is the story of Black Friday 1869: why gold had a price at all after the greenbacks, how Gould and Fisk got close to Ulysses S. Grant through his new brother-in-law Abel Corbin, the $10,000 cheque to the Assistant Treasurer, a letter that told Gould it was over, and the single order from Washington to sell $4 million of Treasury gold. Gold fell from 160 into the 130s, brokers were ruined, and Gould walked away. Plus where the words corner, speculate, panic and lobbyist come from, and what the Gold Room has to do with how central banks defend a currency today.\n\nWho do you think knew in advance: Corbin, the Grants, or only Gould?\n\nChapters:\n0:00 Edison and the gold indicator\n0:59 Why gold had a price at all\n2:24 Two men from the Erie\n3:26 The President's brother-in-law\n4:42 The lobbyist myth\n5:28 September: buying\n7:00 Black Friday\n8:44 Who paid\n10:08 From the Gold Room to today\n11:30 The night after\n\nSources: Thomas Edison's notes on the gold indicator (Thomas A. Edison Papers, Rutgers, Vol. 2); Federal Reserve Bank of New York, Liberty Street Economics (2016) on the 1869 gold corner; House report of the Garfield committee (1870), as summarised in Wikipedia \"Black Friday (1869)\" and \"Scandals of the Grant administration\"; History.com \"The Black Friday Gold Scandal\"; Online Etymology Dictionary (corner, speculate, panic); Barry Popik on \"lobbyist\"; Edward Stiles Stokes (Fisk's death, 1872).\n\nAnother market panic: why Isaac Newton bought back in: https://youtu.be/1AObs2dwFck\n\n#history #money #BlackFriday #JayGould #gold",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/tRXSHKaXYyA/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/tRXSHKaXYyA/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/tRXSHKaXYyA/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/tRXSHKaXYyA/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/tRXSHKaXYyA/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Ducats & Dynasties",
+        "tags": [
+          "Abel Corbin",
+          "Black Friday 1869",
+          "Black Friday gold",
+          "Daniel Butterfield",
+          "Ducats and Dynasties",
+          "George Boutwell",
+          "Gold Room New York",
+          "James Fisk",
+          "Jay Gould",
+          "Jim Fisk",
+          "Thomas Edison gold indicator",
+          "Ulysses S Grant scandal",
+          "cornering the market",
+          "economic history",
+          "financial history",
+          "financial panic history",
+          "gold corner 1869",
+          "gold standard history",
+          "greenbacks history",
+          "history of money",
+          "market manipulation history",
+          "wall street"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "The $4 Million Order That Broke the Gold Market",
+          "description": "New York, Friday 24 September 1869. A 22-year-old telegraph mechanic named Thomas Edison watches the gold indicator he maintains fall behind the market, while the price of gold climbs toward 160. Two railroad men, Jay Gould and Jim Fisk, are trying to corner America's gold, and they think they have the President on their side.\n\nThis is the story of Black Friday 1869: why gold had a price at all after the greenbacks, how Gould and Fisk got close to Ulysses S. Grant through his new brother-in-law Abel Corbin, the $10,000 cheque to the Assistant Treasurer, a letter that told Gould it was over, and the single order from Washington to sell $4 million of Treasury gold. Gold fell from 160 into the 130s, brokers were ruined, and Gould walked away. Plus where the words corner, speculate, panic and lobbyist come from, and what the Gold Room has to do with how central banks defend a currency today.\n\nWho do you think knew in advance: Corbin, the Grants, or only Gould?\n\nChapters:\n0:00 Edison and the gold indicator\n0:59 Why gold had a price at all\n2:24 Two men from the Erie\n3:26 The President's brother-in-law\n4:42 The lobbyist myth\n5:28 September: buying\n7:00 Black Friday\n8:44 Who paid\n10:08 From the Gold Room to today\n11:30 The night after\n\nSources: Thomas Edison's notes on the gold indicator (Thomas A. Edison Papers, Rutgers, Vol. 2); Federal Reserve Bank of New York, Liberty Street Economics (2016) on the 1869 gold corner; House report of the Garfield committee (1870), as summarised in Wikipedia \"Black Friday (1869)\" and \"Scandals of the Grant administration\"; History.com \"The Black Friday Gold Scandal\"; Online Etymology Dictionary (corner, speculate, panic); Barry Popik on \"lobbyist\"; Edward Stiles Stokes (Fisk's death, 1872).\n\nAnother market panic: why Isaac Newton bought back in: https://youtu.be/1AObs2dwFck\n\n#history #money #BlackFriday #JayGould #gold"
+        },
+        "defaultAudioLanguage": "en"
+      },
+      "contentDetails": {
+        "duration": "PT12M11S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "true",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "27",
+        "likeCount": "2",
+        "favoriteCount": "0",
+        "commentCount": "2"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "3PMoRxep05DLslP-NjL8TvxmRbY",
+      "id": "Vwv4r7G6w6s",
+      "snippet": {
+        "publishedAt": "2026-11-24T22:00:14Z",
+        "channelId": "UCF9dT5qNLg--9qhHg1CdK4g",
+        "title": "Two Men Tried to Buy All of America's Gold in 1869",
+        "description": "On September 24, 1869, Jay Gould and Jim Fisk tried to corner America's gold market. For one week they controlled about three times the gold available in New York, until President Grant ordered the Treasury to sell $4 million in gold.\nThis is the story of Black Friday 1869: the scheme, the President's brother-in-law, and the order that crashed the price of gold in minutes.\n\n0:00 Two Men, One Week\n0:39 Why Gold Had a Price\n1:50 Inside the Gold Ring\n3:27 Squeezing the Short Sellers\n4:19 The First Lady's Letter\n5:22 Black Friday, September 24\n6:29 Who Paid the Price\n7:22 How Close They Came\n\nSources:\n- \"Black Friday (1869)\", Wikipedia (incl. H.W. Brands, The Money Men; Chernow, Grant)\n- Federal Reserve Bank of New York, Liberty Street Economics: \"Crisis Chronicles: The Gold Panic of 1869, America's First Black Friday\" (2016)\n- PBS American Experience, \"Black Friday, September 24, 1869\"\n- Britannica, \"Black Friday (1869)\"\n- History.com, \"The Black Friday Gold Scandal\"\n- U.S. House report on the gold panic investigation (Garfield committee), March 1, 1870\nSome figures vary by source (the peak price is given as 160 to 163.50; the ring's holdings as an estimated $50–60 million). Where they differ, the video says \"by one estimate\" or uses the more widely cited figure.\n\n#history #gold #blackfriday",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/Vwv4r7G6w6s/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/Vwv4r7G6w6s/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/Vwv4r7G6w6s/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/Vwv4r7G6w6s/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/Vwv4r7G6w6s/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Ripplomics",
+        "tags": [
+          "Black Friday 1869",
+          "Jay Gould",
+          "Jim Fisk",
+          "gold corner",
+          "gold market crash",
+          "Ulysses S. Grant",
+          "gold price history",
+          "Gold Room",
+          "Gilded Age",
+          "robber barons",
+          "financial history",
+          "market manipulation",
+          "greenbacks",
+          "Wall Street history",
+          "Ripplomics"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Two Men Tried to Buy All of America's Gold in 1869",
+          "description": "On September 24, 1869, Jay Gould and Jim Fisk tried to corner America's gold market. For one week they controlled about three times the gold available in New York, until President Grant ordered the Treasury to sell $4 million in gold.\nThis is the story of Black Friday 1869: the scheme, the President's brother-in-law, and the order that crashed the price of gold in minutes.\n\n0:00 Two Men, One Week\n0:39 Why Gold Had a Price\n1:50 Inside the Gold Ring\n3:27 Squeezing the Short Sellers\n4:19 The First Lady's Letter\n5:22 Black Friday, September 24\n6:29 Who Paid the Price\n7:22 How Close They Came\n\nSources:\n- \"Black Friday (1869)\", Wikipedia (incl. H.W. Brands, The Money Men; Chernow, Grant)\n- Federal Reserve Bank of New York, Liberty Street Economics: \"Crisis Chronicles: The Gold Panic of 1869, America's First Black Friday\" (2016)\n- PBS American Experience, \"Black Friday, September 24, 1869\"\n- Britannica, \"Black Friday (1869)\"\n- History.com, \"The Black Friday Gold Scandal\"\n- U.S. House report on the gold panic investigation (Garfield committee), March 1, 1870\nSome figures vary by source (the peak price is given as 160 to 163.50; the ring's holdings as an estimated $50–60 million). Where they differ, the video says \"by one estimate\" or uses the more widely cited figure.\n\n#history #gold #blackfriday"
+        },
+        "defaultAudioLanguage": "en-US"
+      },
+      "contentDetails": {
+        "duration": "PT8M44S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "true",
+        "licensedContent": false,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "107",
+        "likeCount": "1",
+        "favoriteCount": "0",
+        "commentCount": "0"
+      }
+    },
+    {
+      "kind": "youtube#video",
+      "etag": "Eibmb9GKPoXu43YEbOikMu286RE",
+      "id": "YH6eqYEwEck",
+      "snippet": {
+        "publishedAt": "2023-08-18T11:00:23Z",
+        "channelId": "UCuYZAnKoZYXAKKpsi_-90Tg",
+        "title": "Black Friday Gold Scandal of 1869",
+        "description": "The Black Friday Gold Scandal of 1869 was a financial crisis caused by two investors attempting to corner the gold market, leading to a sharp increase in gold prices and subsequent economic turmoil.\n\nThe Daily Dose provides microlearning history documentaries like this one delivered to your inbox daily: https://dailydosedocumentary.com\n\nTeachers, check out our entire film catalog organized by curriculum and category here: bit.ly/dailydosedocumentary\n\nWe strive for accuracy and unbiased fairness, but if you spot something that doesn’t look right please submit a correction suggestion here: https://forms.gle/UtRUTvgMK3HZsyDJA\n\nLearn more: https://dailydosedocumentary.com/black-friday-gold-scandal/\nSubscribe for daily emails: https://subscribe.dailydosenow.com/\nBecome a Patron: https://patreon.com/dailydosenow\n\nFollow us on social media: \nTwitter: https://twitter.com/TheDailyDose18\nFacebook: https://www.facebook.com/thedailydosenow\nClick to subscribe on YouTube: https://www.youtube.com/c/DailyDoseDocumentary?sub_confirmation=1\n\n#documentary #history #biography\n\nToday's Daily Dose short history film covers the Black Friday Gold Market Crash of 1869, which financially crushed Americans from Wall Street to small farmers. The filmmaker has included the original voice over script to further assist your understanding: \n\nToday on The Daily Dose, The Black Friday Gold Scandal of 1869.\n\nKnown for their robber baron clout on Wall Street and their complete lack of scruples, Jay Gould and Jim Fisk, president and vice president respectively of the Erie Railroad, trailed a long list of prior shady deals, including the issuance of fraudulent stocks and bribing public officials and judges, all in an effort to line their pockets with untold riches. Dubbed the “Mephistopheles of Wall Street” for his ability to line his pockets, in early 1869, Gould devised a way to corner the gold market, enlisting Fisk in his scheme, who contributed some $7 million, and Abel Corbin, a former Washington bureaucrat who happened to be married to President Ulysses S. Grant’s sister. At the time of their scheme, gold remained the official currency for international trade, while the U.S. itself had gone off the gold standard in lieu of federally-backed Greenbacks, originally used to fund the Union’s Civil War efforts.\n\nAfter Corbin gained assurances from Grant that the nation’s leader had changed his mind of selling off some of the treasury’s gold to stabilize the Wall Street gold market, Gould and his fellow conspirators began secretly stockpiling gold during the late summer of 1869, driving prices trading on the New York Stock Exchange’s Gold Room from $100 a unit to $141 Greenbacks in August alone, trapping speculators and short-sellers in a sudden financial vise. \nBy late September, Grant had his wife send a letter to Corbin, demanding he cease and desist, while in true robber baron fashion, Gould began selling off his gold at an enormous profit, at the same time concealing his trades from his colluding partners.\n\nWith gold prices now topping $145 a unit, on September 24th, 1869, now known as Black Friday, Grant ordered the treasury department to sell $4 million in gold reserves, sending not only gold prices but Wall Street stocks in general into a precipitous downward tailspin, bankrupting or severely damaging many of Wall Street’s most venerable investment houses. Thousands of high rolling Wall Street speculators met with near-instant financial ruin, while foreign trade ceased altogether, further destroying many farmers when wheat and corn prices fell by 50 percent. Ripples from Black Friday depressed the U.S. economy for several years to come, at the same time casting a blight on the remainder of Grant’s tenure as president. Both Gould and Fisk would use their political connections to avoid even a day of jail time, and while exact numbers are hard to come by, Gould’s Black Friday profits netted him somewhere in the neighborhood of $12 million, or some $450 million in today’s currency, making the gold scandal of 1869, the first Black Friday in American history.\n\nAnd there you have it, the Black Friday Gold Scandal of 1869, today on The Daily Dose.",
+        "thumbnails": {
+          "default": {
+            "url": "https://i.ytimg.com/vi/YH6eqYEwEck/default.jpg",
+            "width": 120,
+            "height": 90
+          },
+          "medium": {
+            "url": "https://i.ytimg.com/vi/YH6eqYEwEck/mqdefault.jpg",
+            "width": 320,
+            "height": 180
+          },
+          "high": {
+            "url": "https://i.ytimg.com/vi/YH6eqYEwEck/hqdefault.jpg",
+            "width": 480,
+            "height": 360
+          },
+          "standard": {
+            "url": "https://i.ytimg.com/vi/YH6eqYEwEck/sddefault.jpg",
+            "width": 640,
+            "height": 480
+          },
+          "maxres": {
+            "url": "https://i.ytimg.com/vi/YH6eqYEwEck/maxresdefault.jpg",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "channelTitle": "Daily Dose Documentary",
+        "tags": [
+          "Black Friday Gold Scandal of 1869 daily dose documentary",
+          "Black Friday Gold Scandal of 1869",
+          "First Black Friday",
+          "us gold market crash of 1869",
+          "Jay Gould",
+          "Jim Fisk",
+          "robber barons",
+          "Wall Street manipulation",
+          "daily dose documentary",
+          "the daily dose",
+          "daily dose",
+          "dailydosenow.com",
+          "dailydosedocumentary.com"
+        ],
+        "categoryId": "27",
+        "liveBroadcastContent": "none",
+        "defaultLanguage": "en",
+        "localized": {
+          "title": "Black Friday Gold Scandal of 1869",
+          "description": "The Black Friday Gold Scandal of 1869 was a financial crisis caused by two investors attempting to corner the gold market, leading to a sharp increase in gold prices and subsequent economic turmoil.\n\nThe Daily Dose provides microlearning history documentaries like this one delivered to your inbox daily: https://dailydosedocumentary.com\n\nTeachers, check out our entire film catalog organized by curriculum and category here: bit.ly/dailydosedocumentary\n\nWe strive for accuracy and unbiased fairness, but if you spot something that doesn’t look right please submit a correction suggestion here: https://forms.gle/UtRUTvgMK3HZsyDJA\n\nLearn more: https://dailydosedocumentary.com/black-friday-gold-scandal/\nSubscribe for daily emails: https://subscribe.dailydosenow.com/\nBecome a Patron: https://patreon.com/dailydosenow\n\nFollow us on social media: \nTwitter: https://twitter.com/TheDailyDose18\nFacebook: https://www.facebook.com/thedailydosenow\nClick to subscribe on YouTube: https://www.youtube.com/c/DailyDoseDocumentary?sub_confirmation=1\n\n#documentary #history #biography\n\nToday's Daily Dose short history film covers the Black Friday Gold Market Crash of 1869, which financially crushed Americans from Wall Street to small farmers. The filmmaker has included the original voice over script to further assist your understanding: \n\nToday on The Daily Dose, The Black Friday Gold Scandal of 1869.\n\nKnown for their robber baron clout on Wall Street and their complete lack of scruples, Jay Gould and Jim Fisk, president and vice president respectively of the Erie Railroad, trailed a long list of prior shady deals, including the issuance of fraudulent stocks and bribing public officials and judges, all in an effort to line their pockets with untold riches. Dubbed the “Mephistopheles of Wall Street” for his ability to line his pockets, in early 1869, Gould devised a way to corner the gold market, enlisting Fisk in his scheme, who contributed some $7 million, and Abel Corbin, a former Washington bureaucrat who happened to be married to President Ulysses S. Grant’s sister. At the time of their scheme, gold remained the official currency for international trade, while the U.S. itself had gone off the gold standard in lieu of federally-backed Greenbacks, originally used to fund the Union’s Civil War efforts.\n\nAfter Corbin gained assurances from Grant that the nation’s leader had changed his mind of selling off some of the treasury’s gold to stabilize the Wall Street gold market, Gould and his fellow conspirators began secretly stockpiling gold during the late summer of 1869, driving prices trading on the New York Stock Exchange’s Gold Room from $100 a unit to $141 Greenbacks in August alone, trapping speculators and short-sellers in a sudden financial vise. \nBy late September, Grant had his wife send a letter to Corbin, demanding he cease and desist, while in true robber baron fashion, Gould began selling off his gold at an enormous profit, at the same time concealing his trades from his colluding partners.\n\nWith gold prices now topping $145 a unit, on September 24th, 1869, now known as Black Friday, Grant ordered the treasury department to sell $4 million in gold reserves, sending not only gold prices but Wall Street stocks in general into a precipitous downward tailspin, bankrupting or severely damaging many of Wall Street’s most venerable investment houses. Thousands of high rolling Wall Street speculators met with near-instant financial ruin, while foreign trade ceased altogether, further destroying many farmers when wheat and corn prices fell by 50 percent. Ripples from Black Friday depressed the U.S. economy for several years to come, at the same time casting a blight on the remainder of Grant’s tenure as president. Both Gould and Fisk would use their political connections to avoid even a day of jail time, and while exact numbers are hard to come by, Gould’s Black Friday profits netted him somewhere in the neighborhood of $12 million, or some $450 million in today’s currency, making the gold scandal of 1869, the first Black Friday in American history.\n\nAnd there you have it, the Black Friday Gold Scandal of 1869, today on The Daily Dose."
+        },
+        "defaultAudioLanguage": "en-US"
+      },
+      "contentDetails": {
+        "duration": "PT3M43S",
+        "dimension": "2d",
+        "definition": "hd",
+        "caption": "false",
+        "licensedContent": true,
+        "contentRating": {},
+        "projection": "rectangular"
+      },
+      "statistics": {
+        "viewCount": "3890",
+        "likeCount": "59",
+        "favoriteCount": "0",
+        "commentCount": "2"
+      }
+    }
+  ],
+  "pageInfo": {
+    "totalResults": 5,
+    "resultsPerPage": 5
+  }
+}

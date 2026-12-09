@@ -1,0 +1,7 @@
+{
+ "claim_ledger": "claim-ledger.csv",
+ "independent_review": "gate2-review-sheet.md",
+ "proof_allowlist": "proof-allowlist.txt",
+ "quotes_plan": "quotes-plan.json",
+ "reviewer": "Independent Gate 2 review: lock review sheet gate2-review-sheet.md, built from the Gate 2 close-out (lock-checklist.md, 2026-12-08; the narration checked line by line against claims.md C01-C34 and narration-claims.md's usage map, spoken-figures plan and banned-claim log B1-B12). The close-out's two findings were resolved at this lock by binding C33 (Chicago wheat, used in the Ledger) and C34 (Butterfield's resignation, bound but deliberately unused). Banned-claims sweep over the locked text: clean (B1, B3, B6, B7 met head-on in non-assertion form). A4 proof over the locked narration: PASS with proof-allowlist.txt (proper nouns only; no text change)."
+}

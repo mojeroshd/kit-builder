@@ -1,0 +1,244 @@
+{
+ "figures": [
+  {
+   "claim": "C21",
+   "exact": "4,000,000",
+   "key": true,
+   "spoken": "four million dollars"
+  },
+  {
+   "claim": "C01",
+   "exact": "450,000,000",
+   "key": false,
+   "spoken": "four hundred and fifty million dollars"
+  },
+  {
+   "claim": "C02",
+   "exact": "130",
+   "key": false,
+   "spoken": "one thirty"
+  },
+  {
+   "claim": "C02",
+   "exact": "145",
+   "key": false,
+   "spoken": "one forty-five"
+  },
+  {
+   "claim": "C02",
+   "exact": "20.67",
+   "key": false,
+   "spoken": "twenty dollars and sixty-seven cents"
+  },
+  {
+   "claim": "C04",
+   "exact": "100,000,000",
+   "key": false,
+   "spoken": "about one hundred million dollars"
+  },
+  {
+   "claim": "C05",
+   "exact": "7,000,000",
+   "key": false,
+   "spoken": "seven million dollars"
+  },
+  {
+   "claim": "C05",
+   "exact": "132",
+   "key": false,
+   "spoken": "one thirty-two"
+  },
+  {
+   "claim": "C06",
+   "exact": "145",
+   "key": false,
+   "spoken": "one forty-five"
+  },
+  {
+   "claim": "C09",
+   "exact": "1,500,000",
+   "key": false,
+   "spoken": "one and a half million dollars"
+  },
+  {
+   "claim": "C09",
+   "exact": "15,000",
+   "key": false,
+   "spoken": "fifteen thousand dollars"
+  },
+  {
+   "claim": "C10",
+   "exact": "10,000",
+   "key": false,
+   "spoken": "ten thousand dollars"
+  },
+  {
+   "claim": "C10",
+   "exact": "8,000",
+   "key": false,
+   "spoken": "spoken only as 'more than his salary'"
+  },
+  {
+   "claim": "C11",
+   "exact": "500,000",
+   "key": false,
+   "spoken": "a half-million-dollar account"
+  },
+  {
+   "claim": "C11",
+   "exact": "250,000",
+   "key": false,
+   "spoken": "two hundred and fifty thousand dollars"
+  },
+  {
+   "claim": "C13",
+   "exact": "10,000,000",
+   "key": false,
+   "spoken": "ten million dollars"
+  },
+  {
+   "claim": "C13",
+   "exact": "18,000,000",
+   "key": false,
+   "spoken": "eighteen million"
+  },
+  {
+   "claim": "C14",
+   "exact": "6,000,000",
+   "key": false,
+   "spoken": "six million"
+  },
+  {
+   "claim": "C14",
+   "exact": "137",
+   "key": false,
+   "spoken": "one thirty-seven"
+  },
+  {
+   "claim": "C14",
+   "exact": "134",
+   "key": false,
+   "spoken": "one thirty-four"
+  },
+  {
+   "claim": "C14",
+   "exact": "100,000",
+   "key": false,
+   "spoken": "over a hundred thousand dollars"
+  },
+  {
+   "claim": "C18",
+   "exact": "100,000",
+   "key": false,
+   "spoken": "a hundred thousand dollars"
+  },
+  {
+   "claim": "C19",
+   "exact": "325,000,000",
+   "key": false,
+   "spoken": "over three hundred million"
+  },
+  {
+   "claim": "C19",
+   "exact": "239,000,000",
+   "key": false,
+   "spoken": "nearly two hundred and forty million"
+  },
+  {
+   "claim": "C19",
+   "exact": "70,000,000",
+   "key": false,
+   "spoken": "a usual seventy"
+  },
+  {
+   "claim": "C20",
+   "exact": "144.5",
+   "key": false,
+   "spoken": "one forty-four and a half"
+  },
+  {
+   "claim": "C21",
+   "exact": "3,000,000",
+   "key": false,
+   "spoken": "three million"
+  },
+  {
+   "claim": "C21",
+   "exact": "5,000,000",
+   "key": false,
+   "spoken": "five"
+  },
+  {
+   "claim": "C22",
+   "exact": "15,000,000",
+   "key": false,
+   "spoken": "about fifteen million dollars"
+  },
+  {
+   "claim": "C22",
+   "exact": "50,000,000-60,000,000",
+   "key": false,
+   "spoken": "fifty to sixty million dollars"
+  },
+  {
+   "claim": "C22",
+   "exact": "100,000,000",
+   "key": false,
+   "spoken": "past one hundred million"
+  },
+  {
+   "claim": "C24",
+   "exact": "143",
+   "key": false,
+   "spoken": "one forty-three"
+  },
+  {
+   "claim": "C24",
+   "exact": "162.5",
+   "key": false,
+   "spoken": "one sixty-two and a half"
+  },
+  {
+   "claim": "C25",
+   "exact": "133",
+   "key": false,
+   "spoken": "one thirty-three"
+  },
+  {
+   "claim": "C26",
+   "exact": "1,000,000 at 162",
+   "key": false,
+   "spoken": "a million at one sixty-two"
+  },
+  {
+   "claim": "C26",
+   "exact": "5,000,000 at 160",
+   "key": false,
+   "spoken": "five million at one sixty"
+  },
+  {
+   "claim": "C27",
+   "exact": "20%",
+   "key": false,
+   "spoken": "twenty percent"
+  },
+  {
+   "claim": "C30",
+   "exact": "11,000,000-12,000,000 (estimate)",
+   "key": false,
+   "spoken": "eleven to twelve million dollars"
+  },
+  {
+   "claim": "C33",
+   "exact": "1.40",
+   "key": false,
+   "spoken": "a dollar forty"
+  },
+  {
+   "claim": "C33",
+   "exact": "0.77",
+   "key": false,
+   "spoken": "seventy-seven cents"
+  }
+ ]
+}
