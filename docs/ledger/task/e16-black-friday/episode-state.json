@@ -103,7 +103,7 @@
           "status": "done"
         }
       ],
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "factual_review": {
         "file_sha256": "4b2860a86baf0222929635280da941d15ce8e8beba28fe7ce314088839c51312",
         "routes": [
@@ -115,10 +115,10 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "ffa327581ba69f40921d372bd568e9e71560ebb50d2448dc3e52dfbc5f889c6d"
+        "sha256": "b46857349d9d4fbdf7b19ac0d8ae12e5168f001047fc40afd6c2d55c3f302e32"
       },
       "prev_digest": "c34be040ea0c7e7ec4fbfd87ac1b6dd69ab7af9ea816dd15a94cb3abc46f830a",
-      "recorded_by": "Agent (E16 scene_sample — credit-hold triage, full preflight PASS, samples rebuilt, 2026-12-08)",
+      "recorded_by": "Agent (E16 scene_sample amendment — Gate 5 cold-review check fix: doc-check-1869 cropped, full preflight PASS, 2026-12-09)",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
@@ -285,5 +285,5 @@
       "sha256": "07bc2f3ff80390bf3f9bba966e668239033771116cf9bc5c7b13292a13b16122"
     }
   },
-  "state_sha256": "8563a5f995b771050ab6695ab4d344fb675d949af94ce44bbe28deb166a98d91"
+  "state_sha256": "bf1561da98f77d24594f7a4246c5c027c63553ca9f31d0bb21556a152cc01e1f"
 }
