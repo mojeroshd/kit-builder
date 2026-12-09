@@ -1,0 +1,2 @@
+{"ts": "2026-12-09T23:09:29Z", "part": 1, "take": "main", "key": "API-Gemini.txt", "status": "DISPATCH", "spec_sha256": "69d3100316dd171c719311b88cc49e1e99cdf51855efa80053abb4b443519703", "chars": 10083, "words": 1748, "model": "gemini-3.8-flash-tts", "voice": "Charon", "style": "Investigative, conversational"}
+{"ts": "2026-12-09T23:10:47Z", "part": 1, "take": "main", "key": "API-Gemini.txt", "status": "OK", "bytes": 30193040, "sha256": "56c9031fc713d2bd05568a79bd1257ef60f4eaaadb0593f9ae3e53707821916d", "duration_s": 628.86}
