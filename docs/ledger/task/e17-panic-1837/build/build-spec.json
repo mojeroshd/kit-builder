@@ -1,0 +1,10 @@
+{
+ "episode": "e17-panic-1837",
+ "id_prefix": "E17",
+ "fps": 30,
+ "total_end": 628.86,
+ "endcard_hold": 6.5,
+ "master_sha256": "56c9031fc713d2bd05568a79bd1257ef60f4eaaadb0593f9ae3e53707821916d",
+ "expect_words": 1748,
+ "expect_sentences": 93
+}
