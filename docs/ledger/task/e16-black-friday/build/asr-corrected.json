@@ -1,0 +1,8207 @@
+[
+ {
+  "word": "\"One",
+  "start": 0.0,
+  "end": 0.0
+ },
+ {
+  "word": "sixty",
+  "start": 0.0,
+  "end": 0.54
+ },
+ {
+  "word": "for",
+  "start": 0.54,
+  "end": 1.04
+ },
+ {
+  "word": "any",
+  "start": 1.04,
+  "end": 1.38
+ },
+ {
+  "word": "part",
+  "start": 1.38,
+  "end": 1.68
+ },
+ {
+  "word": "of",
+  "start": 1.68,
+  "end": 1.88
+ },
+ {
+  "word": "five",
+  "start": 1.88,
+  "end": 2.2
+ },
+ {
+  "word": "millions!\"",
+  "start": 2.2,
+  "end": 3.14
+ },
+ {
+  "word": "On",
+  "start": 3.36,
+  "end": 3.44
+ },
+ {
+  "word": "the",
+  "start": 3.44,
+  "end": 3.52
+ },
+ {
+  "word": "morning",
+  "start": 3.52,
+  "end": 3.78
+ },
+ {
+  "word": "of",
+  "start": 3.78,
+  "end": 3.9
+ },
+ {
+  "word": "Friday,",
+  "start": 3.9,
+  "end": 4.54
+ },
+ {
+  "word": "September",
+  "start": 4.54,
+  "end": 4.76
+ },
+ {
+  "word": "24,",
+  "start": 4.76,
+  "end": 5.97
+ },
+ {
+  "word": "1869,",
+  "start": 5.97,
+  "end": 7.18
+ },
+ {
+  "word": "Albert",
+  "start": 7.18,
+  "end": 7.56
+ },
+ {
+  "word": "Speyers,",
+  "start": 7.56,
+  "end": 8.2
+ },
+ {
+  "word": "James",
+  "start": 8.2,
+  "end": 8.52
+ },
+ {
+  "word": "Fisk's",
+  "start": 8.52,
+  "end": 8.92
+ },
+ {
+  "word": "broker,",
+  "start": 8.92,
+  "end": 9.72
+ },
+ {
+  "word": "stood",
+  "start": 9.72,
+  "end": 9.88
+ },
+ {
+  "word": "in",
+  "start": 9.88,
+  "end": 10.08
+ },
+ {
+  "word": "New",
+  "start": 10.08,
+  "end": 10.26
+ },
+ {
+  "word": "York's",
+  "start": 10.26,
+  "end": 10.58
+ },
+ {
+  "word": "Gold",
+  "start": 10.58,
+  "end": 10.88
+ },
+ {
+  "word": "Room",
+  "start": 10.88,
+  "end": 11.02
+ },
+ {
+  "word": "and",
+  "start": 11.02,
+  "end": 11.3
+ },
+ {
+  "word": "bid",
+  "start": 11.3,
+  "end": 11.54
+ },
+ {
+  "word": "gold",
+  "start": 11.54,
+  "end": 11.86
+ },
+ {
+  "word": "up",
+  "start": 11.86,
+  "end": 12.14
+ },
+ {
+  "word": "the",
+  "start": 12.14,
+  "end": 12.3
+ },
+ {
+  "word": "board:",
+  "start": 12.3,
+  "end": 13.08
+ },
+ {
+  "word": "one",
+  "start": 13.16,
+  "end": 14.13
+ },
+ {
+  "word": "forty-five,",
+  "start": 14.13,
+  "end": 14.22
+ },
+ {
+  "word": "one",
+  "start": 14.22,
+  "end": 14.22
+ },
+ {
+  "word": "fifty,",
+  "start": 14.22,
+  "end": 15.06
+ },
+ {
+  "word": "one",
+  "start": 15.06,
+  "end": 15.68
+ },
+ {
+  "word": "fifty-five.",
+  "start": 15.68,
+  "end": 16.36
+ },
+ {
+  "word": "The",
+  "start": 16.36,
+  "end": 16.48
+ },
+ {
+  "word": "room",
+  "start": 16.48,
+  "end": 16.66
+ },
+ {
+  "word": "had",
+  "start": 16.66,
+  "end": 16.8
+ },
+ {
+  "word": "opened",
+  "start": 16.8,
+  "end": 17.04
+ },
+ {
+  "word": "at",
+  "start": 17.04,
+  "end": 17.34
+ },
+ {
+  "word": "one",
+  "start": 17.34,
+  "end": 17.96
+ },
+ {
+  "word": "forty-three.",
+  "start": 17.96,
+  "end": 18.6
+ },
+ {
+  "word": "Before",
+  "start": 18.6,
+  "end": 18.82
+ },
+ {
+  "word": "noon,",
+  "start": 18.82,
+  "end": 19.48
+ },
+ {
+  "word": "the",
+  "start": 19.48,
+  "end": 19.52
+ },
+ {
+  "word": "dial",
+  "start": 19.52,
+  "end": 19.74
+ },
+ {
+  "word": "touched",
+  "start": 19.74,
+  "end": 20.08
+ },
+ {
+  "word": "one",
+  "start": 20.08,
+  "end": 20.85
+ },
+ {
+  "word": "sixty-two",
+  "start": 20.85,
+  "end": 20.94
+ },
+ {
+  "word": "and",
+  "start": 20.94,
+  "end": 21.08
+ },
+ {
+  "word": "a",
+  "start": 21.08,
+  "end": 21.16
+ },
+ {
+  "word": "half",
+  "start": 21.16,
+  "end": 21.86
+ },
+ {
+  "word": "the",
+  "start": 21.86,
+  "end": 21.98
+ },
+ {
+  "word": "highest",
+  "start": 21.98,
+  "end": 22.32
+ },
+ {
+  "word": "print",
+  "start": 22.32,
+  "end": 22.64
+ },
+ {
+  "word": "of",
+  "start": 22.64,
+  "end": 22.9
+ },
+ {
+  "word": "the",
+  "start": 22.9,
+  "end": 23.02
+ },
+ {
+  "word": "day.",
+  "start": 23.02,
+  "end": 23.72
+ },
+ {
+  "word": "Shortly",
+  "start": 23.92,
+  "end": 24.12
+ },
+ {
+  "word": "after",
+  "start": 24.12,
+  "end": 24.58
+ },
+ {
+  "word": "noon,",
+  "start": 24.58,
+  "end": 24.96
+ },
+ {
+  "word": "the",
+  "start": 24.96,
+  "end": 25.04
+ },
+ {
+  "word": "word",
+  "start": 25.04,
+  "end": 25.28
+ },
+ {
+  "word": "reached",
+  "start": 25.28,
+  "end": 25.54
+ },
+ {
+  "word": "the",
+  "start": 25.54,
+  "end": 25.66
+ },
+ {
+  "word": "floor:",
+  "start": 25.66,
+  "end": 26.4
+ },
+ {
+  "word": "the",
+  "start": 26.4,
+  "end": 26.5
+ },
+ {
+  "word": "Treasury",
+  "start": 26.5,
+  "end": 26.88
+ },
+ {
+  "word": "was",
+  "start": 26.88,
+  "end": 27.24
+ },
+ {
+  "word": "selling.",
+  "start": 27.24,
+  "end": 27.9
+ },
+ {
+  "word": "Within",
+  "start": 28.34,
+  "end": 28.46
+ },
+ {
+  "word": "about",
+  "start": 28.46,
+  "end": 28.72
+ },
+ {
+  "word": "fifteen",
+  "start": 28.72,
+  "end": 29.12
+ },
+ {
+  "word": "minutes,",
+  "start": 29.12,
+  "end": 29.86
+ },
+ {
+  "word": "gold",
+  "start": 29.86,
+  "end": 29.98
+ },
+ {
+  "word": "was",
+  "start": 29.98,
+  "end": 30.14
+ },
+ {
+  "word": "back",
+  "start": 30.14,
+  "end": 30.42
+ },
+ {
+  "word": "at",
+  "start": 30.42,
+  "end": 30.73
+ },
+ {
+  "word": "one",
+  "start": 30.73,
+  "end": 31.04
+ },
+ {
+  "word": "thirty-three.",
+  "start": 31.04,
+  "end": 32.02
+ },
+ {
+  "word": "The",
+  "start": 32.02,
+  "end": 32.14
+ },
+ {
+  "word": "decision",
+  "start": 32.14,
+  "end": 32.48
+ },
+ {
+  "word": "behind",
+  "start": 32.48,
+  "end": 32.86
+ },
+ {
+  "word": "it",
+  "start": 32.86,
+  "end": 33.1
+ },
+ {
+  "word": "had",
+  "start": 33.1,
+  "end": 33.28
+ },
+ {
+  "word": "been",
+  "start": 33.28,
+  "end": 33.42
+ },
+ {
+  "word": "taken",
+  "start": 33.42,
+  "end": 33.72
+ },
+ {
+  "word": "the",
+  "start": 33.72,
+  "end": 33.9
+ },
+ {
+  "word": "night",
+  "start": 33.9,
+  "end": 34.14
+ },
+ {
+  "word": "before.",
+  "start": 34.14,
+  "end": 35.08
+ },
+ {
+  "word": "No",
+  "start": 35.12,
+  "end": 35.26
+ },
+ {
+  "word": "army",
+  "start": 35.26,
+  "end": 35.54
+ },
+ {
+  "word": "had",
+  "start": 35.54,
+  "end": 35.72
+ },
+ {
+  "word": "moved.",
+  "start": 35.72,
+  "end": 36.38
+ },
+ {
+  "word": "No",
+  "start": 36.38,
+  "end": 36.46
+ },
+ {
+  "word": "law",
+  "start": 36.46,
+  "end": 36.76
+ },
+ {
+  "word": "had",
+  "start": 36.76,
+  "end": 36.96
+ },
+ {
+  "word": "changed.",
+  "start": 36.96,
+  "end": 37.86
+ },
+ {
+  "word": "One",
+  "start": 37.94,
+  "end": 38.18
+ },
+ {
+  "word": "seller",
+  "start": 38.18,
+  "end": 38.56
+ },
+ {
+  "word": "had",
+  "start": 38.56,
+  "end": 38.76
+ },
+ {
+  "word": "entered",
+  "start": 38.76,
+  "end": 39.04
+ },
+ {
+  "word": "a",
+  "start": 39.04,
+  "end": 39.18
+ },
+ {
+  "word": "market",
+  "start": 39.18,
+  "end": 39.42
+ },
+ {
+  "word": "with",
+  "start": 39.42,
+  "end": 39.8
+ },
+ {
+  "word": "almost",
+  "start": 39.8,
+  "end": 40.04
+ },
+ {
+  "word": "nothing",
+  "start": 40.04,
+  "end": 40.42
+ },
+ {
+  "word": "left",
+  "start": 40.42,
+  "end": 40.74
+ },
+ {
+  "word": "to",
+  "start": 40.74,
+  "end": 40.9
+ },
+ {
+  "word": "sell.",
+  "start": 40.9,
+  "end": 41.66
+ },
+ {
+  "word": "This",
+  "start": 41.8,
+  "end": 42.02
+ },
+ {
+  "word": "is",
+  "start": 42.02,
+  "end": 42.46
+ },
+ {
+  "word": "the",
+  "start": 42.46,
+  "end": 42.62
+ },
+ {
+  "word": "arithmetic",
+  "start": 42.62,
+  "end": 42.92
+ },
+ {
+  "word": "of",
+  "start": 42.92,
+  "end": 43.46
+ },
+ {
+  "word": "the",
+  "start": 43.46,
+  "end": 43.62
+ },
+ {
+  "word": "first",
+  "start": 43.62,
+  "end": 43.86
+ },
+ {
+  "word": "Black",
+  "start": 43.86,
+  "end": 44.14
+ },
+ {
+  "word": "Friday.",
+  "start": 44.14,
+  "end": 44.92
+ },
+ {
+  "word": "Here",
+  "start": 46.44,
+  "end": 46.64
+ },
+ {
+  "word": "is",
+  "start": 46.64,
+  "end": 46.8
+ },
+ {
+  "word": "the",
+  "start": 46.8,
+  "end": 46.92
+ },
+ {
+  "word": "puzzle",
+  "start": 46.92,
+  "end": 47.18
+ },
+ {
+  "word": "of",
+  "start": 47.18,
+  "end": 47.32
+ },
+ {
+  "word": "1869.",
+  "start": 47.32,
+  "end": 48.88
+ },
+ {
+  "word": "The",
+  "start": 48.88,
+  "end": 49.0
+ },
+ {
+  "word": "gold",
+  "start": 49.0,
+  "end": 49.28
+ },
+ {
+  "word": "in",
+  "start": 49.28,
+  "end": 49.42
+ },
+ {
+  "word": "New",
+  "start": 49.42,
+  "end": 49.62
+ },
+ {
+  "word": "York,",
+  "start": 49.62,
+  "end": 50.14
+ },
+ {
+  "word": "outside",
+  "start": 50.14,
+  "end": 50.3
+ },
+ {
+  "word": "the",
+  "start": 50.3,
+  "end": 50.5
+ },
+ {
+  "word": "government's",
+  "start": 50.5,
+  "end": 50.9
+ },
+ {
+  "word": "vaults,",
+  "start": 50.9,
+  "end": 51.34
+ },
+ {
+  "word": "came",
+  "start": 51.34,
+  "end": 51.6
+ },
+ {
+  "word": "to",
+  "start": 51.6,
+  "end": 51.76
+ },
+ {
+  "word": "about",
+  "start": 51.76,
+  "end": 52.12
+ },
+ {
+  "word": "fifteen",
+  "start": 52.12,
+  "end": 52.48
+ },
+ {
+  "word": "million",
+  "start": 52.48,
+  "end": 52.82
+ },
+ {
+  "word": "dollars.",
+  "start": 52.82,
+  "end": 54.04
+ },
+ {
+  "word": "Fifteen",
+  "start": 54.04,
+  "end": 54.12
+ },
+ {
+  "word": "million",
+  "start": 54.12,
+  "end": 54.38
+ },
+ {
+  "word": "is",
+  "start": 54.38,
+  "end": 54.62
+ },
+ {
+  "word": "a",
+  "start": 54.62,
+  "end": 54.72
+ },
+ {
+  "word": "fortune",
+  "start": 54.72,
+  "end": 55.12
+ },
+ {
+  "word": "and,",
+  "start": 55.12,
+  "end": 55.66
+ },
+ {
+  "word": "for",
+  "start": 55.66,
+  "end": 55.78
+ },
+ {
+  "word": "two",
+  "start": 55.78,
+  "end": 55.98
+ },
+ {
+  "word": "rich",
+  "start": 55.98,
+  "end": 56.3
+ },
+ {
+  "word": "men",
+  "start": 56.3,
+  "end": 56.46
+ },
+ {
+  "word": "with",
+  "start": 56.46,
+  "end": 56.62
+ },
+ {
+  "word": "credit,",
+  "start": 56.62,
+  "end": 57.14
+ },
+ {
+  "word": "a",
+  "start": 57.14,
+  "end": 57.3
+ },
+ {
+  "word": "buyable",
+  "start": 57.3,
+  "end": 57.66
+ },
+ {
+  "word": "thing.",
+  "start": 57.66,
+  "end": 58.3
+ },
+ {
+  "word": "Jay",
+  "start": 58.3,
+  "end": 58.94
+ },
+ {
+  "word": "Gould",
+  "start": 58.94,
+  "end": 59.2
+ },
+ {
+  "word": "and",
+  "start": 59.2,
+  "end": 59.48
+ },
+ {
+  "word": "James",
+  "start": 59.48,
+  "end": 59.9
+ },
+ {
+  "word": "Fisk",
+  "start": 59.9,
+  "end": 60.16
+ },
+ {
+  "word": "set",
+  "start": 60.16,
+  "end": 60.5
+ },
+ {
+  "word": "out",
+  "start": 60.5,
+  "end": 60.7
+ },
+ {
+  "word": "to",
+  "start": 60.7,
+  "end": 60.9
+ },
+ {
+  "word": "buy",
+  "start": 60.9,
+  "end": 61.04
+ },
+ {
+  "word": "it",
+  "start": 61.04,
+  "end": 61.2
+ },
+ {
+  "word": "all,",
+  "start": 61.2,
+  "end": 61.64
+ },
+ {
+  "word": "then",
+  "start": 61.64,
+  "end": 62.02
+ },
+ {
+  "word": "name",
+  "start": 62.02,
+  "end": 62.34
+ },
+ {
+  "word": "their",
+  "start": 62.34,
+  "end": 62.54
+ },
+ {
+  "word": "price",
+  "start": 62.54,
+  "end": 62.88
+ },
+ {
+  "word": "to",
+  "start": 62.88,
+  "end": 63.04
+ },
+ {
+  "word": "everyone",
+  "start": 63.04,
+  "end": 63.46
+ },
+ {
+  "word": "who",
+  "start": 63.46,
+  "end": 63.66
+ },
+ {
+  "word": "owed",
+  "start": 63.66,
+  "end": 63.9
+ },
+ {
+  "word": "gold",
+  "start": 63.9,
+  "end": 64.3
+ },
+ {
+  "word": "they",
+  "start": 64.3,
+  "end": 64.54
+ },
+ {
+  "word": "did",
+  "start": 64.54,
+  "end": 64.7
+ },
+ {
+  "word": "not",
+  "start": 64.7,
+  "end": 64.88
+ },
+ {
+  "word": "have.",
+  "start": 64.88,
+  "end": 65.34
+ },
+ {
+  "word": "But",
+  "start": 65.46,
+  "end": 65.98
+ },
+ {
+  "word": "a",
+  "start": 65.98,
+  "end": 66.04
+ },
+ {
+  "word": "few",
+  "start": 66.04,
+  "end": 66.18
+ },
+ {
+  "word": "streets",
+  "start": 66.18,
+  "end": 66.46
+ },
+ {
+  "word": "away",
+  "start": 66.46,
+  "end": 66.88
+ },
+ {
+  "word": "sat",
+  "start": 66.88,
+  "end": 67.24
+ },
+ {
+  "word": "a",
+  "start": 67.24,
+  "end": 67.4
+ },
+ {
+  "word": "second",
+  "start": 67.4,
+  "end": 67.68
+ },
+ {
+  "word": "supply,",
+  "start": 67.68,
+  "end": 68.26
+ },
+ {
+  "word": "nearly",
+  "start": 68.26,
+  "end": 68.64
+ },
+ {
+  "word": "seven",
+  "start": 68.64,
+  "end": 69.0
+ },
+ {
+  "word": "times",
+  "start": 69.0,
+  "end": 69.38
+ },
+ {
+  "word": "larger,",
+  "start": 69.38,
+  "end": 69.92
+ },
+ {
+  "word": "in",
+  "start": 69.92,
+  "end": 70.26
+ },
+ {
+  "word": "the",
+  "start": 70.26,
+  "end": 70.42
+ },
+ {
+  "word": "vaults",
+  "start": 70.42,
+  "end": 70.6951
+ },
+ {
+  "word": "of",
+  "start": 70.6951,
+  "end": 70.9551
+ },
+ {
+  "word": "the",
+  "start": 70.9551,
+  "end": 71.0351
+ },
+ {
+  "word": "United",
+  "start": 71.0351,
+  "end": 71.2951
+ },
+ {
+  "word": "States",
+  "start": 71.2951,
+  "end": 71.4751
+ },
+ {
+  "word": "Treasury.",
+  "start": 71.4751,
+  "end": 72.4551
+ },
+ {
+  "word": "The",
+  "start": 72.4551,
+  "end": 72.9351
+ },
+ {
+  "word": "Treasury",
+  "start": 72.9351,
+  "end": 73.1951
+ },
+ {
+  "word": "sold",
+  "start": 73.1951,
+  "end": 73.4551
+ },
+ {
+  "word": "gold",
+  "start": 73.4551,
+  "end": 73.7151
+ },
+ {
+  "word": "routinely.",
+  "start": 73.7151,
+  "end": 74.8751
+ },
+ {
+  "word": "One",
+  "start": 74.8751,
+  "end": 75.0151
+ },
+ {
+  "word": "order",
+  "start": 75.0151,
+  "end": 75.2951
+ },
+ {
+  "word": "from",
+  "start": 75.2951,
+  "end": 75.4751
+ },
+ {
+  "word": "Washington",
+  "start": 75.4751,
+  "end": 75.8951
+ },
+ {
+  "word": "could",
+  "start": 75.8951,
+  "end": 76.2751
+ },
+ {
+  "word": "flood",
+  "start": 76.2751,
+  "end": 76.6151
+ },
+ {
+  "word": "the",
+  "start": 76.6151,
+  "end": 76.7751
+ },
+ {
+  "word": "room",
+  "start": 76.7751,
+  "end": 76.9751
+ },
+ {
+  "word": "and",
+  "start": 76.9751,
+  "end": 77.0751
+ },
+ {
+  "word": "break",
+  "start": 77.0751,
+  "end": 77.5151
+ },
+ {
+  "word": "any",
+  "start": 77.5151,
+  "end": 77.7951
+ },
+ {
+  "word": "corner.",
+  "start": 77.7951,
+  "end": 78.5351
+ },
+ {
+  "word": "So",
+  "start": 78.5351,
+  "end": 78.8951
+ },
+ {
+  "word": "the",
+  "start": 78.8951,
+  "end": 78.9951
+ },
+ {
+  "word": "corner",
+  "start": 78.9951,
+  "end": 79.2951
+ },
+ {
+  "word": "was",
+  "start": 79.2951,
+  "end": 79.6951
+ },
+ {
+  "word": "never",
+  "start": 79.6951,
+  "end": 79.9351
+ },
+ {
+  "word": "only",
+  "start": 79.9351,
+  "end": 80.2551
+ },
+ {
+  "word": "about",
+  "start": 80.2551,
+  "end": 80.4951
+ },
+ {
+  "word": "gold.",
+  "start": 80.4951,
+  "end": 81.4351
+ },
+ {
+  "word": "To",
+  "start": 81.4351,
+  "end": 81.5951
+ },
+ {
+  "word": "corner",
+  "start": 81.5951,
+  "end": 81.7951
+ },
+ {
+  "word": "the",
+  "start": 81.7951,
+  "end": 81.9151
+ },
+ {
+  "word": "market,",
+  "start": 81.9151,
+  "end": 82.6351
+ },
+ {
+  "word": "Gould",
+  "start": 82.6351,
+  "end": 82.7351
+ },
+ {
+  "word": "first",
+  "start": 82.7351,
+  "end": 83.1551
+ },
+ {
+  "word": "had",
+  "start": 83.2351,
+  "end": 83.3951
+ },
+ {
+  "word": "to",
+  "start": 83.3951,
+  "end": 83.5951
+ },
+ {
+  "word": "corner",
+  "start": 83.5951,
+  "end": 83.7951
+ },
+ {
+  "word": "a",
+  "start": 83.7951,
+  "end": 83.9751
+ },
+ {
+  "word": "decision:",
+  "start": 83.9751,
+  "end": 84.8951
+ },
+ {
+  "word": "he",
+  "start": 84.8951,
+  "end": 85.0751
+ },
+ {
+  "word": "had",
+  "start": 85.0751,
+  "end": 85.1351
+ },
+ {
+  "word": "to",
+  "start": 85.1351,
+  "end": 85.2551
+ },
+ {
+  "word": "make",
+  "start": 85.2551,
+  "end": 85.4351
+ },
+ {
+  "word": "sure",
+  "start": 85.4351,
+  "end": 85.6151
+ },
+ {
+  "word": "the",
+  "start": 85.6151,
+  "end": 85.7951
+ },
+ {
+  "word": "Treasury",
+  "start": 85.7951,
+  "end": 86.1351
+ },
+ {
+  "word": "did",
+  "start": 86.1351,
+  "end": 86.3951
+ },
+ {
+  "word": "not",
+  "start": 86.3951,
+  "end": 86.6351
+ },
+ {
+  "word": "sell.",
+  "start": 86.6351,
+  "end": 86.9551
+ },
+ {
+  "word": "And",
+  "start": 86.9551,
+  "end": 87.4751
+ },
+ {
+  "word": "the",
+  "start": 87.4751,
+  "end": 87.5751
+ },
+ {
+  "word": "Treasury",
+  "start": 87.5751,
+  "end": 87.8751
+ },
+ {
+  "word": "answered",
+  "start": 87.8751,
+  "end": 88.2551
+ },
+ {
+  "word": "to",
+  "start": 88.2551,
+  "end": 88.5951
+ },
+ {
+  "word": "one",
+  "start": 88.5951,
+  "end": 88.8351
+ },
+ {
+  "word": "man.",
+  "start": 88.8351,
+  "end": 89.6151
+ },
+ {
+  "word": "The",
+  "start": 89.6151,
+  "end": 89.8751
+ },
+ {
+  "word": "real",
+  "start": 89.8751,
+  "end": 90.0951
+ },
+ {
+  "word": "purchase",
+  "start": 90.0951,
+  "end": 90.3951
+ },
+ {
+  "word": "of",
+  "start": 90.3951,
+  "end": 90.5351
+ },
+ {
+  "word": "1869",
+  "start": 90.5351,
+  "end": 91.2151
+ },
+ {
+  "word": "was",
+  "start": 91.2151,
+  "end": 91.5151
+ },
+ {
+  "word": "not",
+  "start": 91.5151,
+  "end": 91.6951
+ },
+ {
+  "word": "metal.",
+  "start": 91.6951,
+  "end": 92.3951
+ },
+ {
+  "word": "It",
+  "start": 92.3951,
+  "end": 92.4551
+ },
+ {
+  "word": "was",
+  "start": 92.4551,
+  "end": 92.5951
+ },
+ {
+  "word": "access",
+  "start": 92.5951,
+  "end": 93.0751
+ },
+ {
+  "word": "to",
+  "start": 93.0751,
+  "end": 93.2951
+ },
+ {
+  "word": "the",
+  "start": 93.2951,
+  "end": 93.4151
+ },
+ {
+  "word": "President",
+  "start": 93.4151,
+  "end": 93.6951
+ },
+ {
+  "word": "of",
+  "start": 93.6951,
+  "end": 94.0551
+ },
+ {
+  "word": "the",
+  "start": 94.0551,
+  "end": 94.1551
+ },
+ {
+  "word": "United",
+  "start": 94.1551,
+  "end": 94.3951
+ },
+ {
+  "word": "States.",
+  "start": 94.3951,
+  "end": 96.4351
+ },
+ {
+  "word": "After",
+  "start": 96.4351,
+  "end": 96.5351
+ },
+ {
+  "word": "the",
+  "start": 96.5351,
+  "end": 96.6951
+ },
+ {
+  "word": "Civil",
+  "start": 96.6951,
+  "end": 96.9151
+ },
+ {
+  "word": "War,",
+  "start": 96.9151,
+  "end": 97.5951
+ },
+ {
+  "word": "America",
+  "start": 97.5951,
+  "end": 97.7551
+ },
+ {
+  "word": "ran",
+  "start": 97.7551,
+  "end": 98.0551
+ },
+ {
+  "word": "on",
+  "start": 98.0551,
+  "end": 98.2751
+ },
+ {
+  "word": "two",
+  "start": 98.2751,
+  "end": 98.5351
+ },
+ {
+  "word": "moneys.",
+  "start": 98.5351,
+  "end": 99.275
+ },
+ {
+  "word": "The",
+  "start": 99.2751,
+  "end": 99.3951
+ },
+ {
+  "word": "first",
+  "start": 99.3951,
+  "end": 99.6151
+ },
+ {
+  "word": "was",
+  "start": 99.6151,
+  "end": 99.7951
+ },
+ {
+  "word": "paper:",
+  "start": 99.7951,
+  "end": 100.4951
+ },
+ {
+  "word": "four",
+  "start": 100.4951,
+  "end": 100.4951
+ },
+ {
+  "word": "hundred",
+  "start": 100.4951,
+  "end": 100.5451
+ },
+ {
+  "word": "and",
+  "start": 100.5451,
+  "end": 100.5451
+ },
+ {
+  "word": "fifty",
+  "start": 100.5451,
+  "end": 101.1951
+ },
+ {
+  "word": "million",
+  "start": 101.1951,
+  "end": 101.5751
+ },
+ {
+  "word": "dollars",
+  "start": 101.5751,
+  "end": 101.8351
+ },
+ {
+  "word": "of",
+  "start": 101.8351,
+  "end": 102.0951
+ },
+ {
+  "word": "greenbacks,",
+  "start": 102.0951,
+  "end": 103.0551
+ },
+ {
+  "word": "printed",
+  "start": 103.0551,
+  "end": 103.2751
+ },
+ {
+  "word": "to",
+  "start": 103.2751,
+  "end": 103.4551
+ },
+ {
+  "word": "pay",
+  "start": 103.4551,
+  "end": 103.5751
+ },
+ {
+  "word": "for",
+  "start": 103.5751,
+  "end": 103.7151
+ },
+ {
+  "word": "the",
+  "start": 103.7151,
+  "end": 103.8351
+ },
+ {
+  "word": "war,",
+  "start": 103.8351,
+  "end": 104.4151
+ },
+ {
+  "word": "legal",
+  "start": 104.4151,
+  "end": 104.6551
+ },
+ {
+  "word": "tender",
+  "start": 104.6551,
+  "end": 104.8351
+ },
+ {
+  "word": "at",
+  "start": 104.8351,
+  "end": 105.0151
+ },
+ {
+  "word": "home,",
+  "start": 105.0151,
+  "end": 105.4151
+ },
+ {
+  "word": "and",
+  "start": 105.4151,
+  "end": 105.5551
+ },
+ {
+  "word": "not",
+  "start": 105.5551,
+  "end": 105.7551
+ },
+ {
+  "word": "redeemable",
+  "start": 105.7551,
+  "end": 106.2151
+ },
+ {
+  "word": "in",
+  "start": 106.2151,
+  "end": 106.4351
+ },
+ {
+  "word": "gold.",
+  "start": 106.4351,
+  "end": 106.7151
+ },
+ {
+  "word": "The",
+  "start": 107.3551,
+  "end": 107.4751
+ },
+ {
+  "word": "second",
+  "start": 107.4751,
+  "end": 107.7751
+ },
+ {
+  "word": "was",
+  "start": 107.7751,
+  "end": 107.9951
+ },
+ {
+  "word": "gold",
+  "start": 107.9951,
+  "end": 108.2351
+ },
+ {
+  "word": "itself,",
+  "start": 108.2351,
+  "end": 109.0551
+ },
+ {
+  "word": "the",
+  "start": 109.0551,
+  "end": 109.1951
+ },
+ {
+  "word": "only",
+  "start": 109.1951,
+  "end": 109.4751
+ },
+ {
+  "word": "money",
+  "start": 109.4751,
+  "end": 109.7351
+ },
+ {
+  "word": "foreign",
+  "start": 109.7351,
+  "end": 110.0551
+ },
+ {
+  "word": "trade",
+  "start": 110.0551,
+  "end": 110.3551
+ },
+ {
+  "word": "would",
+  "start": 110.3551,
+  "end": 110.5151
+ },
+ {
+  "word": "take.",
+  "start": 110.5151,
+  "end": 111.4151
+ },
+ {
+  "word": "So",
+  "start": 111.4151,
+  "end": 111.5351
+ },
+ {
+  "word": "gold",
+  "start": 111.5351,
+  "end": 111.7551
+ },
+ {
+  "word": "traded",
+  "start": 111.7551,
+  "end": 112.1351
+ },
+ {
+  "word": "like",
+  "start": 112.1351,
+  "end": 112.3351
+ },
+ {
+  "word": "a",
+  "start": 112.3351,
+  "end": 112.4351
+ },
+ {
+  "word": "stock,",
+  "start": 112.4351,
+  "end": 113.1351
+ },
+ {
+  "word": "in",
+  "start": 113.1351,
+  "end": 113.2351
+ },
+ {
+  "word": "the",
+  "start": 113.2351,
+  "end": 113.3351
+ },
+ {
+  "word": "Gold",
+  "start": 113.3351,
+  "end": 113.6151
+ },
+ {
+  "word": "Room",
+  "start": 113.6151,
+  "end": 113.7951
+ },
+ {
+  "word": "of",
+  "start": 113.7951,
+  "end": 113.9551
+ },
+ {
+  "word": "the",
+  "start": 113.9551,
+  "end": 114.0351
+ },
+ {
+  "word": "New",
+  "start": 114.0351,
+  "end": 114.1951
+ },
+ {
+  "word": "York",
+  "start": 114.1951,
+  "end": 114.3951
+ },
+ {
+  "word": "Gold",
+  "start": 114.3951,
+  "end": 114.6551
+ },
+ {
+  "word": "Exchange,",
+  "start": 114.6551,
+  "end": 115.0551
+ },
+ {
+  "word": "at",
+  "start": 115.0551,
+  "end": 115.7551
+ },
+ {
+  "word": "a",
+  "start": 115.7551,
+  "end": 115.8351
+ },
+ {
+  "word": "price",
+  "start": 115.8351,
+  "end": 116.0951
+ },
+ {
+  "word": "quoted",
+  "start": 116.0951,
+  "end": 116.4351
+ },
+ {
+  "word": "in",
+  "start": 116.4351,
+  "end": 116.6351
+ },
+ {
+  "word": "paper:",
+  "start": 116.6351,
+  "end": 117.3751
+ },
+ {
+  "word": "the",
+  "start": 117.3751,
+  "end": 117.4751
+ },
+ {
+  "word": "cost",
+  "start": 117.4751,
+  "end": 117.7751
+ },
+ {
+  "word": "of",
+  "start": 117.7751,
+  "end": 118.0751
+ },
+ {
+  "word": "one",
+  "start": 118.0751,
+  "end": 118.0751
+ },
+ {
+  "word": "hundred",
+  "start": 118.0751,
+  "end": 118.2851
+ },
+ {
+  "word": "dollars",
+  "start": 118.2851,
+  "end": 118.3751
+ },
+ {
+  "word": "in",
+  "start": 118.3751,
+  "end": 118.9751
+ },
+ {
+  "word": "gold",
+  "start": 118.9751,
+  "end": 119.2151
+ },
+ {
+  "word": "coin.",
+  "start": 119.2151,
+  "end": 120.1151
+ },
+ {
+  "word": "At",
+  "start": 120.1151,
+  "end": 120.1951
+ },
+ {
+  "word": "one",
+  "start": 120.1951,
+  "end": 120.1951
+ },
+ {
+  "word": "thirty,",
+  "start": 120.1951,
+  "end": 120.7351
+ },
+ {
+  "word": "a",
+  "start": 120.7351,
+  "end": 120.8251
+ },
+ {
+  "word": "hundred",
+  "start": 120.8251,
+  "end": 121.3651
+ },
+ {
+  "word": "dollars",
+  "start": 121.3651,
+  "end": 121.4551
+ },
+ {
+  "word": "in",
+  "start": 121.4551,
+  "end": 122.1151
+ },
+ {
+  "word": "gold",
+  "start": 122.1151,
+  "end": 122.4751
+ },
+ {
+  "word": "cost",
+  "start": 122.4751,
+  "end": 123.0551
+ },
+ {
+  "word": "a",
+  "start": 123.0551,
+  "end": 123.1451
+ },
+ {
+  "word": "hundred",
+  "start": 123.1451,
+  "end": 123.1951
+ },
+ {
+  "word": "and",
+  "start": 123.1951,
+  "end": 123.1951
+ },
+ {
+  "word": "thirty",
+  "start": 123.1951,
+  "end": 123.8151
+ },
+ {
+  "word": "in",
+  "start": 123.8151,
+  "end": 124.0951
+ },
+ {
+  "word": "paper.",
+  "start": 124.0951,
+  "end": 125.3951
+ },
+ {
+  "word": "Through",
+  "start": 125.3951,
+  "end": 125.5151
+ },
+ {
+  "word": "1869",
+  "start": 125.5151,
+  "end": 126.7751
+ },
+ {
+  "word": "the",
+  "start": 126.7751,
+  "end": 126.9351
+ },
+ {
+  "word": "quote",
+  "start": 126.9351,
+  "end": 127.0951
+ },
+ {
+  "word": "moved",
+  "start": 127.0951,
+  "end": 127.4551
+ },
+ {
+  "word": "roughly",
+  "start": 127.4551,
+  "end": 127.8951
+ },
+ {
+  "word": "between",
+  "start": 127.8951,
+  "end": 128.4051
+ },
+ {
+  "word": "one",
+  "start": 128.4051,
+  "end": 128.4051
+ },
+ {
+  "word": "thirty",
+  "start": 128.4051,
+  "end": 128.9151
+ },
+ {
+  "word": "and",
+  "start": 128.9151,
+  "end": 129.4551
+ },
+ {
+  "word": "one",
+  "start": 129.4551,
+  "end": 129.905
+ },
+ {
+  "word": "forty-five.",
+  "start": 129.905,
+  "end": 129.995
+ },
+ {
+  "word": "The",
+  "start": 129.9951,
+  "end": 131.4151
+ },
+ {
+  "word": "mint",
+  "start": 131.4151,
+  "end": 131.6351
+ },
+ {
+  "word": "price",
+  "start": 131.6351,
+  "end": 131.8951
+ },
+ {
+  "word": "itself",
+  "start": 131.8951,
+  "end": 132.3151
+ },
+ {
+  "word": "never",
+  "start": 132.3151,
+  "end": 132.7551
+ },
+ {
+  "word": "moved:",
+  "start": 132.7551,
+  "end": 133.7651
+ },
+ {
+  "word": "twenty",
+  "start": 133.7651,
+  "end": 134.4151
+ },
+ {
+  "word": "dollars",
+  "start": 134.4151,
+  "end": 134.5051
+ },
+ {
+  "word": "and",
+  "start": 134.5051,
+  "end": 134.5951
+ },
+ {
+  "word": "sixty-seven",
+  "start": 134.5951,
+  "end": 134.6851
+ },
+ {
+  "word": "cents",
+  "start": 134.6851,
+  "end": 134.7751
+ },
+ {
+  "word": "an",
+  "start": 134.7751,
+  "end": 135.2951
+ },
+ {
+  "word": "ounce.",
+  "start": 135.2951,
+  "end": 135.4551
+ },
+ {
+  "word": "And",
+  "start": 136.2151,
+  "end": 136.4351
+ },
+ {
+  "word": "the",
+  "start": 136.4351,
+  "end": 136.5751
+ },
+ {
+  "word": "Treasury",
+  "start": 136.5751,
+  "end": 136.9151
+ },
+ {
+  "word": "was",
+  "start": 136.9151,
+  "end": 137.2351
+ },
+ {
+  "word": "the",
+  "start": 137.2351,
+  "end": 137.3951
+ },
+ {
+  "word": "market's",
+  "start": 137.3951,
+  "end": 137.7751
+ },
+ {
+  "word": "giant:",
+  "start": 137.7751,
+  "end": 138.8951
+ },
+ {
+  "word": "about",
+  "start": 138.8951,
+  "end": 139.2251
+ },
+ {
+  "word": "one",
+  "start": 139.2251,
+  "end": 139.2251
+ },
+ {
+  "word": "hundred",
+  "start": 139.2251,
+  "end": 139.5551
+ },
+ {
+  "word": "million",
+  "start": 139.5551,
+  "end": 139.8651
+ },
+ {
+  "word": "dollars",
+  "start": 139.8651,
+  "end": 139.9551
+ },
+ {
+  "word": "in",
+  "start": 139.9551,
+  "end": 140.4751
+ },
+ {
+  "word": "gold,",
+  "start": 140.4751,
+  "end": 141.1351
+ },
+ {
+  "word": "sold",
+  "start": 141.1351,
+  "end": 141.2151
+ },
+ {
+  "word": "regularly",
+  "start": 141.2151,
+  "end": 141.6351
+ },
+ {
+  "word": "by",
+  "start": 141.6351,
+  "end": 141.9151
+ },
+ {
+  "word": "Secretary",
+  "start": 141.9151,
+  "end": 142.3151
+ },
+ {
+  "word": "George",
+  "start": 142.3751,
+  "end": 142.8151
+ },
+ {
+  "word": "Boutwell",
+  "start": 142.8151,
+  "end": 143.2151
+ },
+ {
+  "word": "to",
+  "start": 143.2151,
+  "end": 143.7702
+ },
+ {
+  "word": "buy",
+  "start": 143.7702,
+  "end": 143.9902
+ },
+ {
+  "word": "back",
+  "start": 143.9902,
+  "end": 144.2102
+ },
+ {
+  "word": "the",
+  "start": 144.2102,
+  "end": 144.4102
+ },
+ {
+  "word": "war",
+  "start": 144.4102,
+  "end": 144.6302
+ },
+ {
+  "word": "debt.",
+  "start": 144.6302,
+  "end": 145.6702
+ },
+ {
+  "word": "Every",
+  "start": 145.6702,
+  "end": 145.9302
+ },
+ {
+  "word": "sale",
+  "start": 145.9302,
+  "end": 146.2302
+ },
+ {
+  "word": "pressed",
+  "start": 146.2302,
+  "end": 146.5102
+ },
+ {
+  "word": "the",
+  "start": 146.5102,
+  "end": 146.6502
+ },
+ {
+  "word": "price",
+  "start": 146.6502,
+  "end": 146.8702
+ },
+ {
+  "word": "down.",
+  "start": 146.8702,
+  "end": 147.6502
+ },
+ {
+  "word": "One",
+  "start": 148.6902,
+  "end": 148.8302
+ },
+ {
+  "word": "more",
+  "start": 148.8302,
+  "end": 149.0502
+ },
+ {
+  "word": "rule",
+  "start": 149.0502,
+  "end": 149.2702
+ },
+ {
+  "word": "stood",
+  "start": 149.2702,
+  "end": 149.4702
+ },
+ {
+  "word": "behind",
+  "start": 149.4702,
+  "end": 149.8102
+ },
+ {
+  "word": "the",
+  "start": 149.8102,
+  "end": 149.9902
+ },
+ {
+  "word": "rest:",
+  "start": 149.9902,
+  "end": 150.9702
+ },
+ {
+  "word": "the",
+  "start": 150.9702,
+  "end": 151.0702
+ },
+ {
+  "word": "first",
+  "start": 151.0702,
+  "end": 151.3502
+ },
+ {
+  "word": "act",
+  "start": 151.3502,
+  "end": 151.6302
+ },
+ {
+  "word": "Grant",
+  "start": 151.6302,
+  "end": 151.9502
+ },
+ {
+  "word": "signed,",
+  "start": 151.9502,
+  "end": 152.5702
+ },
+ {
+  "word": "the",
+  "start": 152.5702,
+  "end": 152.6902
+ },
+ {
+  "word": "Public",
+  "start": 152.6902,
+  "end": 152.9502
+ },
+ {
+  "word": "Credit",
+  "start": 152.9502,
+  "end": 153.2502
+ },
+ {
+  "word": "Act",
+  "start": 153.2502,
+  "end": 153.5102
+ },
+ {
+  "word": "of",
+  "start": 153.5102,
+  "end": 153.6702
+ },
+ {
+  "word": "March",
+  "start": 153.6702,
+  "end": 153.9102
+ },
+ {
+  "word": "1869,",
+  "start": 153.9102,
+  "end": 155.3702
+ },
+ {
+  "word": "pledged",
+  "start": 155.3702,
+  "end": 155.6702
+ },
+ {
+  "word": "the",
+  "start": 155.6702,
+  "end": 155.8502
+ },
+ {
+  "word": "United",
+  "start": 155.8502,
+  "end": 156.1702
+ },
+ {
+  "word": "States",
+  "start": 156.1702,
+  "end": 156.4102
+ },
+ {
+  "word": "to",
+  "start": 156.4102,
+  "end": 156.5902
+ },
+ {
+  "word": "redeem",
+  "start": 156.5902,
+  "end": 156.9702
+ },
+ {
+  "word": "its",
+  "start": 156.9702,
+  "end": 157.2102
+ },
+ {
+  "word": "paper",
+  "start": 157.2102,
+  "end": 157.5302
+ },
+ {
+  "word": "in",
+  "start": 157.5302,
+  "end": 157.6702
+ },
+ {
+  "word": "coin",
+  "start": 157.6702,
+  "end": 158.5502
+ },
+ {
+  "word": "the",
+  "start": 158.5502,
+  "end": 158.7702
+ },
+ {
+  "word": "road",
+  "start": 158.7702,
+  "end": 158.9702
+ },
+ {
+  "word": "to",
+  "start": 158.9702,
+  "end": 159.1702
+ },
+ {
+  "word": "January",
+  "start": 159.1702,
+  "end": 159.5702
+ },
+ {
+  "word": "1879,",
+  "start": 159.5702,
+  "end": 160.8102
+ },
+ {
+  "word": "when",
+  "start": 160.8102,
+  "end": 160.9102
+ },
+ {
+  "word": "the",
+  "start": 160.9102,
+  "end": 161.1102
+ },
+ {
+  "word": "greenback",
+  "start": 161.1102,
+  "end": 161.4502
+ },
+ {
+  "word": "would",
+  "start": 161.4502,
+  "end": 161.6302
+ },
+ {
+  "word": "again",
+  "start": 161.6302,
+  "end": 161.9502
+ },
+ {
+  "word": "be",
+  "start": 161.9502,
+  "end": 162.1702
+ },
+ {
+  "word": "worth",
+  "start": 162.1702,
+  "end": 162.3902
+ },
+ {
+  "word": "its",
+  "start": 162.3902,
+  "end": 162.5702
+ },
+ {
+  "word": "face",
+  "start": 162.5702,
+  "end": 162.8302
+ },
+ {
+  "word": "in",
+  "start": 162.8302,
+  "end": 163.0502
+ },
+ {
+  "word": "gold.",
+  "start": 163.0502,
+  "end": 164.2902
+ },
+ {
+  "word": "A",
+  "start": 164.2902,
+  "end": 164.3702
+ },
+ {
+  "word": "corner",
+  "start": 164.3702,
+  "end": 164.6702
+ },
+ {
+  "word": "is",
+  "start": 164.6702,
+  "end": 164.8702
+ },
+ {
+  "word": "a",
+  "start": 164.8702,
+  "end": 164.9902
+ },
+ {
+  "word": "machine",
+  "start": 164.9902,
+  "end": 165.1702
+ },
+ {
+  "word": "with",
+  "start": 165.1702,
+  "end": 165.3302
+ },
+ {
+  "word": "two",
+  "start": 165.3302,
+  "end": 165.4902
+ },
+ {
+  "word": "moving",
+  "start": 165.4902,
+  "end": 165.7502
+ },
+ {
+  "word": "parts:",
+  "start": 165.7702,
+  "end": 166.8902
+ },
+ {
+  "word": "buy",
+  "start": 166.8902,
+  "end": 166.9702
+ },
+ {
+  "word": "the",
+  "start": 166.9702,
+  "end": 167.1302
+ },
+ {
+  "word": "supply,",
+  "start": 167.1302,
+  "end": 167.9902
+ },
+ {
+  "word": "quietly",
+  "start": 167.9902,
+  "end": 168.1502
+ },
+ {
+  "word": "and",
+  "start": 168.1502,
+  "end": 168.4102
+ },
+ {
+  "word": "on",
+  "start": 168.4102,
+  "end": 168.5102
+ },
+ {
+  "word": "credit",
+  "start": 168.5102,
+  "end": 169.4102
+ },
+ {
+  "word": "then",
+  "start": 169.4102,
+  "end": 169.5102
+ },
+ {
+  "word": "lend",
+  "start": 169.5102,
+  "end": 169.8302
+ },
+ {
+  "word": "none",
+  "start": 169.8302,
+  "end": 170.2702
+ },
+ {
+  "word": "of",
+  "start": 170.2702,
+  "end": 170.4102
+ },
+ {
+  "word": "it",
+  "start": 170.4102,
+  "end": 170.5302
+ },
+ {
+  "word": "back.",
+  "start": 170.5302,
+  "end": 171.6702
+ },
+ {
+  "word": "Everyone",
+  "start": 171.6702,
+  "end": 171.8702
+ },
+ {
+  "word": "who",
+  "start": 171.8702,
+  "end": 172.1302
+ },
+ {
+  "word": "has",
+  "start": 172.1302,
+  "end": 172.2102
+ },
+ {
+  "word": "sold",
+  "start": 172.2102,
+  "end": 172.4902
+ },
+ {
+  "word": "gold",
+  "start": 172.4902,
+  "end": 172.7502
+ },
+ {
+  "word": "short",
+  "start": 172.7502,
+  "end": 173.2102
+ },
+ {
+  "word": "must",
+  "start": 173.2102,
+  "end": 173.7102
+ },
+ {
+  "word": "then",
+  "start": 173.7102,
+  "end": 173.9502
+ },
+ {
+  "word": "come",
+  "start": 173.9502,
+  "end": 174.1302
+ },
+ {
+  "word": "to",
+  "start": 174.1302,
+  "end": 174.3302
+ },
+ {
+  "word": "you,",
+  "start": 174.3302,
+  "end": 174.6102
+ },
+ {
+  "word": "at",
+  "start": 174.6102,
+  "end": 175.1502
+ },
+ {
+  "word": "your",
+  "start": 175.1502,
+  "end": 175.3502
+ },
+ {
+  "word": "price,",
+  "start": 175.3502,
+  "end": 175.7502
+ },
+ {
+  "word": "or",
+  "start": 175.7502,
+  "end": 176.0502
+ },
+ {
+  "word": "fail.",
+  "start": 176.0502,
+  "end": 177.1702
+ },
+ {
+  "word": "Gould",
+  "start": 177.1702,
+  "end": 177.3302
+ },
+ {
+  "word": "tested",
+  "start": 177.3302,
+  "end": 177.6502
+ },
+ {
+  "word": "it",
+  "start": 177.6502,
+  "end": 177.8302
+ },
+ {
+  "word": "in",
+  "start": 177.8302,
+  "end": 177.9702
+ },
+ {
+  "word": "the",
+  "start": 177.9702,
+  "end": 178.1102
+ },
+ {
+  "word": "spring",
+  "start": 178.1102,
+  "end": 178.3502
+ },
+ {
+  "word": "of",
+  "start": 178.3502,
+  "end": 178.4702
+ },
+ {
+  "word": "1869:",
+  "start": 178.4702,
+  "end": 179.9302
+ },
+ {
+  "word": "seven",
+  "start": 179.9302,
+  "end": 180.1502
+ },
+ {
+  "word": "million",
+  "start": 180.1502,
+  "end": 180.5302
+ },
+ {
+  "word": "dollars",
+  "start": 180.5302,
+  "end": 180.8902
+ },
+ {
+  "word": "of",
+  "start": 180.8902,
+  "end": 181.0502
+ },
+ {
+  "word": "purchases,",
+  "start": 181.0502,
+  "end": 181.7702
+ },
+ {
+  "word": "the",
+  "start": 181.7702,
+  "end": 181.8702
+ },
+ {
+  "word": "price",
+  "start": 181.8702,
+  "end": 182.1102
+ },
+ {
+  "word": "up",
+  "start": 182.1102,
+  "end": 182.2502
+ },
+ {
+  "word": "from",
+  "start": 182.2502,
+  "end": 182.6902
+ },
+ {
+  "word": "one",
+  "start": 182.6902,
+  "end": 183.0402
+ },
+ {
+  "word": "thirty-two",
+  "start": 183.0402,
+  "end": 183.1302
+ },
+ {
+  "word": "into",
+  "start": 183.1302,
+  "end": 183.3302
+ },
+ {
+  "word": "the",
+  "start": 183.3302,
+  "end": 183.5502
+ },
+ {
+  "word": "low",
+  "start": 183.5502,
+  "end": 183.9702
+ },
+ {
+  "word": "one",
+  "start": 183.9702,
+  "end": 183.9702
+ },
+ {
+  "word": "forties",
+  "start": 183.9702,
+  "end": 184.3902
+ },
+ {
+  "word": "until",
+  "start": 184.3902,
+  "end": 185.0102
+ },
+ {
+  "word": "Boutwell",
+  "start": 185.0102,
+  "end": 185.4302
+ },
+ {
+  "word": "sold",
+  "start": 185.4302,
+  "end": 185.8302
+ },
+ {
+  "word": "in",
+  "start": 185.8302,
+  "end": 186.0902
+ },
+ {
+  "word": "May",
+  "start": 186.0902,
+  "end": 186.3302
+ },
+ {
+  "word": "and",
+  "start": 186.3302,
+  "end": 186.7302
+ },
+ {
+  "word": "knocked",
+  "start": 186.7302,
+  "end": 186.9502
+ },
+ {
+  "word": "it",
+  "start": 186.9502,
+  "end": 187.0902
+ },
+ {
+  "word": "back",
+  "start": 187.0902,
+  "end": 187.2502
+ },
+ {
+  "word": "down.",
+  "start": 187.2502,
+  "end": 188.2902
+ },
+ {
+  "word": "The",
+  "start": 188.2902,
+  "end": 188.5902
+ },
+ {
+  "word": "rehearsal",
+  "start": 188.5902,
+  "end": 189.0302
+ },
+ {
+  "word": "taught",
+  "start": 189.0302,
+  "end": 189.4502
+ },
+ {
+  "word": "Gould",
+  "start": 189.4502,
+  "end": 189.6902
+ },
+ {
+  "word": "the",
+  "start": 189.6902,
+  "end": 189.8502
+ },
+ {
+  "word": "lesson",
+  "start": 189.8502,
+  "end": 190.1502
+ },
+ {
+  "word": "his",
+  "start": 190.1502,
+  "end": 190.3502
+ },
+ {
+  "word": "corner",
+  "start": 190.3502,
+  "end": 190.6502
+ },
+ {
+  "word": "would",
+  "start": 190.6502,
+  "end": 190.8302
+ },
+ {
+  "word": "stand",
+  "start": 190.8302,
+  "end": 191.0702
+ },
+ {
+  "word": "on:",
+  "start": 191.0702,
+  "end": 191.8102
+ },
+ {
+  "word": "the",
+  "start": 191.9702,
+  "end": 192.0702
+ },
+ {
+  "word": "buying",
+  "start": 192.0702,
+  "end": 192.3302
+ },
+ {
+  "word": "worked.",
+  "start": 192.3302,
+  "end": 193.1302
+ },
+ {
+  "word": "Only",
+  "start": 193.4102,
+  "end": 193.5502
+ },
+ {
+  "word": "one",
+  "start": 193.5502,
+  "end": 193.7902
+ },
+ {
+  "word": "thing",
+  "start": 193.7902,
+  "end": 194.0102
+ },
+ {
+  "word": "in",
+  "start": 194.0102,
+  "end": 194.1902
+ },
+ {
+  "word": "America",
+  "start": 194.1902,
+  "end": 194.5302
+ },
+ {
+  "word": "could",
+  "start": 194.5302,
+  "end": 194.7502
+ },
+ {
+  "word": "stop",
+  "start": 194.7502,
+  "end": 195.0502
+ },
+ {
+  "word": "it",
+  "start": 195.0502,
+  "end": 195.8102
+ },
+ {
+  "word": "the",
+  "start": 195.8102,
+  "end": 195.9102
+ },
+ {
+  "word": "Treasury's",
+  "start": 195.9102,
+  "end": 196.2602
+ },
+ {
+  "word": "hundred",
+  "start": 196.2602,
+  "end": 196.6102
+ },
+ {
+  "word": "million.",
+  "start": 196.6102,
+  "end": 196.8702
+ },
+ {
+  "word": "So",
+  "start": 197.8502,
+  "end": 198.0102
+ },
+ {
+  "word": "the",
+  "start": 198.0102,
+  "end": 198.1102
+ },
+ {
+  "word": "machine",
+  "start": 198.1102,
+  "end": 198.3502
+ },
+ {
+  "word": "needed",
+  "start": 198.3502,
+  "end": 198.6302
+ },
+ {
+  "word": "a",
+  "start": 198.6302,
+  "end": 198.8102
+ },
+ {
+  "word": "second",
+  "start": 198.8102,
+  "end": 199.0302
+ },
+ {
+  "word": "part:",
+  "start": 199.0302,
+  "end": 199.7702
+ },
+ {
+  "word": "an",
+  "start": 199.7702,
+  "end": 199.8702
+ },
+ {
+  "word": "argument.",
+  "start": 199.8702,
+  "end": 200.1902
+ },
+ {
+  "word": "To",
+  "start": 201.2102,
+  "end": 201.3102
+ },
+ {
+  "word": "move",
+  "start": 201.3102,
+  "end": 201.5302
+ },
+ {
+  "word": "the",
+  "start": 201.5302,
+  "end": 201.6902
+ },
+ {
+  "word": "fall",
+  "start": 201.6902,
+  "end": 201.8502
+ },
+ {
+  "word": "crops,",
+  "start": 201.8502,
+  "end": 202.4702
+ },
+ {
+  "word": "Gould's",
+  "start": 202.4702,
+  "end": 202.7502
+ },
+ {
+  "word": "side",
+  "start": 202.7502,
+  "end": 202.8702
+ },
+ {
+  "word": "argued,",
+  "start": 202.8702,
+  "end": 203.5702
+ },
+ {
+  "word": "gold",
+  "start": 203.5702,
+  "end": 203.7502
+ },
+ {
+  "word": "had",
+  "start": 203.7502,
+  "end": 203.9102
+ },
+ {
+  "word": "to",
+  "start": 203.9102,
+  "end": 204.0302
+ },
+ {
+  "word": "be",
+  "start": 204.0302,
+  "end": 204.1502
+ },
+ {
+  "word": "put",
+  "start": 204.1502,
+  "end": 204.3102
+ },
+ {
+  "word": "up",
+  "start": 204.3102,
+  "end": 204.6702
+ },
+ {
+  "word": "to",
+  "start": 204.6702,
+  "end": 205.2502
+ },
+ {
+  "word": "one",
+  "start": 205.2502,
+  "end": 205.8302
+ },
+ {
+  "word": "forty-five:",
+  "start": 205.8302,
+  "end": 206.7902
+ },
+ {
+  "word": "dearer",
+  "start": 206.7902,
+  "end": 207.1102
+ },
+ {
+  "word": "gold",
+  "start": 207.1102,
+  "end": 207.5102
+ },
+ {
+  "word": "made",
+  "start": 207.5102,
+  "end": 207.7902
+ },
+ {
+  "word": "American",
+  "start": 207.7902,
+  "end": 208.3102
+ },
+ {
+  "word": "wheat",
+  "start": 208.3102,
+  "end": 208.6502
+ },
+ {
+  "word": "cheaper",
+  "start": 208.6502,
+  "end": 209.0502
+ },
+ {
+  "word": "abroad,",
+  "start": 209.0502,
+  "end": 210.0102
+ },
+ {
+  "word": "and",
+  "start": 210.0502,
+  "end": 210.1502
+ },
+ {
+  "word": "the",
+  "start": 210.1502,
+  "end": 210.2902
+ },
+ {
+  "word": "wheat",
+  "start": 210.2902,
+  "end": 210.4502
+ },
+ {
+  "word": "would",
+  "start": 210.4502,
+  "end": 210.5902
+ },
+ {
+  "word": "move",
+  "start": 210.5902,
+  "end": 210.7702
+ },
+ {
+  "word": "east",
+  "start": 210.7702,
+  "end": 211.0502
+ },
+ {
+  "word": "on",
+  "start": 211.0502,
+  "end": 211.2502
+ },
+ {
+  "word": "Gould's",
+  "start": 211.2502,
+  "end": 211.6102
+ },
+ {
+  "word": "Erie",
+  "start": 211.6102,
+  "end": 211.8102
+ },
+ {
+  "word": "Railroad.",
+  "start": 211.8102,
+  "end": 212.2702
+ },
+ {
+  "word": "On",
+  "start": 213.2102,
+  "end": 213.3302
+ },
+ {
+  "word": "June",
+  "start": 213.3302,
+  "end": 213.5102
+ },
+ {
+  "word": "15,",
+  "start": 213.5102,
+  "end": 214.2653
+ },
+ {
+  "word": "aboard",
+  "start": 214.2653,
+  "end": 214.3653
+ },
+ {
+  "word": "a",
+  "start": 214.3653,
+  "end": 214.5453
+ },
+ {
+  "word": "Boston",
+  "start": 214.5453,
+  "end": 214.8453
+ },
+ {
+  "word": "steamer,",
+  "start": 214.8853,
+  "end": 215.7653
+ },
+ {
+  "word": "Gould",
+  "start": 215.7653,
+  "end": 215.9853
+ },
+ {
+  "word": "and",
+  "start": 215.9853,
+  "end": 216.2253
+ },
+ {
+  "word": "Fisk",
+  "start": 216.2253,
+  "end": 216.4053
+ },
+ {
+  "word": "put",
+  "start": 216.4053,
+  "end": 216.6453
+ },
+ {
+  "word": "it",
+  "start": 216.6453,
+  "end": 216.7653
+ },
+ {
+  "word": "to",
+  "start": 216.7653,
+  "end": 216.8653
+ },
+ {
+  "word": "the",
+  "start": 216.8653,
+  "end": 217.0053
+ },
+ {
+  "word": "President",
+  "start": 217.0053,
+  "end": 217.2853
+ },
+ {
+  "word": "over",
+  "start": 217.2853,
+  "end": 217.6253
+ },
+ {
+  "word": "supper.",
+  "start": 217.6253,
+  "end": 218.6853
+ },
+ {
+  "word": "Gould",
+  "start": 218.6853,
+  "end": 218.8853
+ },
+ {
+  "word": "later",
+  "start": 218.8853,
+  "end": 219.1453
+ },
+ {
+  "word": "swore",
+  "start": 219.1453,
+  "end": 219.5253
+ },
+ {
+  "word": "that",
+  "start": 219.5253,
+  "end": 219.7053
+ },
+ {
+  "word": "Grant",
+  "start": 219.7053,
+  "end": 220.0253
+ },
+ {
+  "word": "answered",
+  "start": 220.0253,
+  "end": 220.3853
+ },
+ {
+  "word": "there",
+  "start": 220.3853,
+  "end": 220.8053
+ },
+ {
+  "word": "was",
+  "start": 220.8053,
+  "end": 220.9453
+ },
+ {
+  "word": "a",
+  "start": 220.9453,
+  "end": 221.1053
+ },
+ {
+  "word": "fictitiousness",
+  "start": 221.1053,
+  "end": 221.9453
+ },
+ {
+  "word": "about",
+  "start": 221.9453,
+  "end": 222.1453
+ },
+ {
+  "word": "the",
+  "start": 222.1453,
+  "end": 222.2853
+ },
+ {
+  "word": "country's",
+  "start": 222.2853,
+  "end": 222.6853
+ },
+ {
+  "word": "prosperity,",
+  "start": 222.6853,
+  "end": 223.2853
+ },
+ {
+  "word": "and",
+  "start": 223.2853,
+  "end": 223.7653
+ },
+ {
+  "word": "the",
+  "start": 223.7653,
+  "end": 223.8853
+ },
+ {
+  "word": "bubble",
+  "start": 223.8853,
+  "end": 224.1453
+ },
+ {
+  "word": "might",
+  "start": 224.1453,
+  "end": 224.4453
+ },
+ {
+  "word": "as",
+  "start": 224.4453,
+  "end": 224.6653
+ },
+ {
+  "word": "well",
+  "start": 224.6653,
+  "end": 224.8053
+ },
+ {
+  "word": "be",
+  "start": 224.8053,
+  "end": 224.9453
+ },
+ {
+  "word": "tapped.",
+  "start": 224.9453,
+  "end": 225.8253
+ },
+ {
+  "word": "It",
+  "start": 226.3253,
+  "end": 226.4653
+ },
+ {
+  "word": "struck",
+  "start": 226.4653,
+  "end": 226.7253
+ },
+ {
+  "word": "them,",
+  "start": 226.7253,
+  "end": 227.0453
+ },
+ {
+  "word": "Gould",
+  "start": 227.0453,
+  "end": 227.2053
+ },
+ {
+  "word": "testified,",
+  "start": 227.2053,
+  "end": 228.0853
+ },
+ {
+  "word": "like",
+  "start": 228.0853,
+  "end": 228.1853
+ },
+ {
+  "word": "a",
+  "start": 228.1853,
+  "end": 228.3253
+ },
+ {
+  "word": "wet",
+  "start": 228.3253,
+  "end": 228.4853
+ },
+ {
+  "word": "blanket.",
+  "start": 228.4853,
+  "end": 229.8253
+ },
+ {
+  "word": "The",
+  "start": 229.8253,
+  "end": 229.9253
+ },
+ {
+  "word": "President",
+  "start": 229.9253,
+  "end": 230.2853
+ },
+ {
+  "word": "had",
+  "start": 230.2853,
+  "end": 230.5853
+ },
+ {
+  "word": "not",
+  "start": 230.5853,
+  "end": 230.7853
+ },
+ {
+  "word": "been",
+  "start": 230.7853,
+  "end": 230.9453
+ },
+ {
+  "word": "persuaded.",
+  "start": 230.9453,
+  "end": 231.8653
+ },
+ {
+  "word": "The",
+  "start": 232.1053,
+  "end": 232.2653
+ },
+ {
+  "word": "ring",
+  "start": 232.2653,
+  "end": 232.4453
+ },
+ {
+  "word": "would",
+  "start": 232.4453,
+  "end": 232.7053
+ },
+ {
+  "word": "reach",
+  "start": 232.7053,
+  "end": 232.9253
+ },
+ {
+  "word": "him",
+  "start": 232.9253,
+  "end": 233.0453
+ },
+ {
+  "word": "another",
+  "start": 233.0453,
+  "end": 233.2653
+ },
+ {
+  "word": "way.",
+  "start": 233.2653,
+  "end": 234.3253
+ },
+ {
+  "word": "The",
+  "start": 234.3253,
+  "end": 234.5053
+ },
+ {
+  "word": "other",
+  "start": 234.5053,
+  "end": 234.6653
+ },
+ {
+  "word": "way",
+  "start": 234.6653,
+  "end": 234.8253
+ },
+ {
+  "word": "was",
+  "start": 234.8253,
+  "end": 234.9653
+ },
+ {
+  "word": "family:",
+  "start": 234.9653,
+  "end": 235.8453
+ },
+ {
+  "word": "Abel",
+  "start": 235.8453,
+  "end": 236.0453
+ },
+ {
+  "word": "Corbin,",
+  "start": 236.0453,
+  "end": 236.7853
+ },
+ {
+  "word": "a",
+  "start": 236.7853,
+  "end": 236.8053
+ },
+ {
+  "word": "retired",
+  "start": 236.8053,
+  "end": 237.1853
+ },
+ {
+  "word": "lobbyist",
+  "start": 237.1853,
+  "end": 237.6453
+ },
+ {
+  "word": "who",
+  "start": 237.6453,
+  "end": 237.7853
+ },
+ {
+  "word": "had",
+  "start": 237.7853,
+  "end": 237.8853
+ },
+ {
+  "word": "married",
+  "start": 237.8853,
+  "end": 238.1853
+ },
+ {
+  "word": "the",
+  "start": 238.1853,
+  "end": 238.3453
+ },
+ {
+  "word": "President's",
+  "start": 238.3453,
+  "end": 238.8053
+ },
+ {
+  "word": "younger",
+  "start": 238.8053,
+  "end": 239.0453
+ },
+ {
+  "word": "sister",
+  "start": 239.0453,
+  "end": 239.3653
+ },
+ {
+  "word": "at",
+  "start": 239.3653,
+  "end": 239.5453
+ },
+ {
+  "word": "the",
+  "start": 239.5453,
+  "end": 239.6653
+ },
+ {
+  "word": "start",
+  "start": 239.6653,
+  "end": 239.8453
+ },
+ {
+  "word": "of",
+  "start": 239.8453,
+  "end": 239.9653
+ },
+ {
+  "word": "1869.",
+  "start": 239.9653,
+  "end": 241.605
+ },
+ {
+  "word": "Through",
+  "start": 241.6053,
+  "end": 241.7653
+ },
+ {
+  "word": "him,",
+  "start": 241.7653,
+  "end": 242.4853
+ },
+ {
+  "word": "the",
+  "start": 242.4853,
+  "end": 242.5853
+ },
+ {
+  "word": "ring",
+  "start": 242.5853,
+  "end": 242.7053
+ },
+ {
+  "word": "bought",
+  "start": 242.7053,
+  "end": 243.0053
+ },
+ {
+  "word": "its",
+  "start": 243.0053,
+  "end": 243.1653
+ },
+ {
+  "word": "insurance.",
+  "start": 243.1653,
+  "end": 244.0053
+ },
+ {
+  "word": "Gould",
+  "start": 244.6053,
+  "end": 244.7453
+ },
+ {
+  "word": "carried",
+  "start": 244.7453,
+  "end": 245.2753
+ },
+ {
+  "word": "one",
+  "start": 245.2753,
+  "end": 245.5353
+ },
+ {
+  "word": "and",
+  "start": 245.5353,
+  "end": 245.6253
+ },
+ {
+  "word": "a",
+  "start": 245.6253,
+  "end": 245.7153
+ },
+ {
+  "word": "half",
+  "start": 245.7153,
+  "end": 245.8053
+ },
+ {
+  "word": "million",
+  "start": 245.8053,
+  "end": 246.1553
+ },
+ {
+  "word": "dollars",
+  "start": 246.1553,
+  "end": 246.2453
+ },
+ {
+  "word": "of",
+  "start": 246.2453,
+  "end": 246.8653
+ },
+ {
+  "word": "gold",
+  "start": 246.8653,
+  "end": 247.1653
+ },
+ {
+  "word": "in",
+  "start": 247.1653,
+  "end": 247.4053
+ },
+ {
+  "word": "Corbin's",
+  "start": 247.4053,
+  "end": 247.8053
+ },
+ {
+  "word": "name,",
+  "start": 247.8053,
+  "end": 248.0853
+ },
+ {
+  "word": "at",
+  "start": 248.0853,
+  "end": 248.6453
+ },
+ {
+  "word": "no",
+  "start": 248.6453,
+  "end": 249.0453
+ },
+ {
+  "word": "risk",
+  "start": 249.0453,
+  "end": 249.4853
+ },
+ {
+  "word": "to",
+  "start": 249.4853,
+  "end": 249.7453
+ },
+ {
+  "word": "Corbin",
+  "start": 249.7453,
+  "end": 251.0853
+ },
+ {
+  "word": "fifteen",
+  "start": 251.0853,
+  "end": 251.0853
+ },
+ {
+  "word": "thousand",
+  "start": 251.0853,
+  "end": 252.0553
+ },
+ {
+  "word": "dollars",
+  "start": 252.0553,
+  "end": 252.1453
+ },
+ {
+  "word": "to",
+  "start": 252.1453,
+  "end": 252.7453
+ },
+ {
+  "word": "that",
+  "start": 252.7453,
+  "end": 252.9053
+ },
+ {
+  "word": "account",
+  "start": 252.9053,
+  "end": 253.2053
+ },
+ {
+  "word": "for",
+  "start": 253.2053,
+  "end": 253.3853
+ },
+ {
+  "word": "every",
+  "start": 253.3853,
+  "end": 253.8053
+ },
+ {
+  "word": "point",
+  "start": 253.8053,
+  "end": 254.2253
+ },
+ {
+  "word": "the",
+  "start": 254.2253,
+  "end": 254.4253
+ },
+ {
+  "word": "price",
+  "start": 254.4253,
+  "end": 254.7453
+ },
+ {
+  "word": "rose.",
+  "start": 254.7453,
+  "end": 255.0453
+ },
+ {
+  "word": "Corbin",
+  "start": 256.415,
+  "end": 256.415
+ },
+ {
+  "word": "helped",
+  "start": 256.415,
+  "end": 256.5653
+ },
+ {
+  "word": "place",
+  "start": 256.5653,
+  "end": 256.9053
+ },
+ {
+  "word": "Daniel",
+  "start": 256.9053,
+  "end": 257.2853
+ },
+ {
+  "word": "Butterfield",
+  "start": 257.2853,
+  "end": 257.7453
+ },
+ {
+  "word": "as",
+  "start": 257.7453,
+  "end": 258.0853
+ },
+ {
+  "word": "Assistant",
+  "start": 258.0853,
+  "end": 258.5653
+ },
+ {
+  "word": "Treasurer",
+  "start": 258.5653,
+  "end": 258.8853
+ },
+ {
+  "word": "in",
+  "start": 258.8853,
+  "end": 259.1053
+ },
+ {
+  "word": "New",
+  "start": 259.1053,
+  "end": 259.3053
+ },
+ {
+  "word": "York,",
+  "start": 259.3053,
+  "end": 259.9853
+ },
+ {
+  "word": "astride",
+  "start": 259.9853,
+  "end": 260.3653
+ },
+ {
+  "word": "the",
+  "start": 260.3653,
+  "end": 260.6453
+ },
+ {
+  "word": "Treasury's",
+  "start": 260.6453,
+  "end": 261.1453
+ },
+ {
+  "word": "gold",
+  "start": 261.1453,
+  "end": 261.3853
+ },
+ {
+  "word": "orders.",
+  "start": 261.3853,
+  "end": 261.7053
+ },
+ {
+  "word": "Gould",
+  "start": 262.7053,
+  "end": 262.8253
+ },
+ {
+  "word": "gave",
+  "start": 262.8253,
+  "end": 263.0653
+ },
+ {
+  "word": "him",
+  "start": 263.0653,
+  "end": 263.1453
+ },
+ {
+  "word": "a",
+  "start": 263.1453,
+  "end": 263.3053
+ },
+ {
+  "word": "check",
+  "start": 263.3053,
+  "end": 263.4453
+ },
+ {
+  "word": "for",
+  "start": 263.4453,
+  "end": 264.4353
+ },
+ {
+  "word": "ten",
+  "start": 264.4353,
+  "end": 264.4353
+ },
+ {
+  "word": "thousand",
+  "start": 264.4353,
+  "end": 265.3353
+ },
+ {
+  "word": "dollars",
+  "start": 265.3353,
+  "end": 265.4253
+ },
+ {
+  "word": "more",
+  "start": 265.4253,
+  "end": 265.5053
+ },
+ {
+  "word": "than",
+  "start": 265.5053,
+  "end": 265.7053
+ },
+ {
+  "word": "his",
+  "start": 265.7053,
+  "end": 265.8253
+ },
+ {
+  "word": "salary",
+  "start": 265.8253,
+  "end": 266.2053
+ },
+ {
+  "word": "to",
+  "start": 266.2053,
+  "end": 266.6653
+ },
+ {
+  "word": "tip",
+  "start": 266.6653,
+  "end": 266.9253
+ },
+ {
+  "word": "the",
+  "start": 266.9253,
+  "end": 267.1053
+ },
+ {
+  "word": "ring",
+  "start": 267.1053,
+  "end": 267.2253
+ },
+ {
+  "word": "off",
+  "start": 267.2253,
+  "end": 267.4653
+ },
+ {
+  "word": "when",
+  "start": 267.4653,
+  "end": 267.6253
+ },
+ {
+  "word": "the",
+  "start": 267.6253,
+  "end": 267.7653
+ },
+ {
+  "word": "government",
+  "start": 267.7653,
+  "end": 268.0253
+ },
+ {
+  "word": "sold.",
+  "start": 268.0253,
+  "end": 268.8853
+ },
+ {
+  "word": "The",
+  "start": 269.5653,
+  "end": 269.6853
+ },
+ {
+  "word": "ring",
+  "start": 269.6853,
+  "end": 269.8853
+ },
+ {
+  "word": "reached",
+  "start": 269.8853,
+  "end": 270.2453
+ },
+ {
+  "word": "for",
+  "start": 270.2453,
+  "end": 270.5653
+ },
+ {
+  "word": "the",
+  "start": 270.5653,
+  "end": 270.7653
+ },
+ {
+  "word": "household",
+  "start": 270.7653,
+  "end": 271.2053
+ },
+ {
+  "word": "itself:",
+  "start": 271.2053,
+  "end": 271.8253
+ },
+ {
+  "word": "a",
+  "start": 272.7453,
+  "end": 272.8053
+ },
+ {
+  "word": "half-million-",
+  "start": 272.8053,
+  "end": 273.1953
+ },
+ {
+  "word": "dollar",
+  "start": 273.1953,
+  "end": 273.5853
+ },
+ {
+  "word": "account",
+  "start": 273.5853,
+  "end": 273.9453
+ },
+ {
+  "word": "in",
+  "start": 273.9453,
+  "end": 274.1853
+ },
+ {
+  "word": "the",
+  "start": 274.1853,
+  "end": 274.3653
+ },
+ {
+  "word": "President's",
+  "start": 274.3653,
+  "end": 274.7253
+ },
+ {
+  "word": "secretary's",
+  "start": 274.7253,
+  "end": 275.3053
+ },
+ {
+  "word": "name",
+  "start": 275.3053,
+  "end": 275.9853
+ },
+ {
+  "word": "Horace",
+  "start": 275.9853,
+  "end": 276.2453
+ },
+ {
+  "word": "Porter",
+  "start": 276.2453,
+  "end": 276.5053
+ },
+ {
+  "word": "refused",
+  "start": 276.5053,
+  "end": 276.9853
+ },
+ {
+  "word": "it",
+  "start": 276.9853,
+  "end": 277.1253
+ },
+ {
+  "word": "in",
+  "start": 277.1253,
+  "end": 277.2853
+ },
+ {
+  "word": "writing",
+  "start": 277.2853,
+  "end": 277.9853
+ },
+ {
+  "word": "and",
+  "start": 278.1253,
+  "end": 278.2453
+ },
+ {
+  "word": "a",
+  "start": 278.2453,
+  "end": 278.4653
+ },
+ {
+  "word": "half-interest",
+  "start": 278.4653,
+  "end": 279.1453
+ },
+ {
+  "word": "in",
+  "start": 279.1453,
+  "end": 280.0753
+ },
+ {
+  "word": "two",
+  "start": 280.0753,
+  "end": 280.0753
+ },
+ {
+  "word": "hundred",
+  "start": 280.0753,
+  "end": 280.1253
+ },
+ {
+  "word": "and",
+  "start": 280.1253,
+  "end": 280.1253
+ },
+ {
+  "word": "fifty",
+  "start": 280.1253,
+  "end": 280.1253
+ },
+ {
+  "word": "thousand",
+  "start": 280.1253,
+  "end": 280.9153
+ },
+ {
+  "word": "dollars",
+  "start": 280.9153,
+  "end": 281.0053
+ },
+ {
+  "word": "of",
+  "start": 281.0053,
+  "end": 281.5653
+ },
+ {
+  "word": "bonds",
+  "start": 281.5653,
+  "end": 281.9053
+ },
+ {
+  "word": "for",
+  "start": 281.9053,
+  "end": 282.3253
+ },
+ {
+  "word": "Julia",
+  "start": 282.3253,
+  "end": 282.7453
+ },
+ {
+  "word": "Grant,",
+  "start": 282.7453,
+  "end": 283.1253
+ },
+ {
+  "word": "declined.",
+  "start": 283.1253,
+  "end": 284.0053
+ },
+ {
+  "word": "Then,",
+  "start": 285.3604,
+  "end": 285.6204
+ },
+ {
+  "word": "in",
+  "start": 285.6204,
+  "end": 285.9204
+ },
+ {
+  "word": "early",
+  "start": 285.9204,
+  "end": 286.2604
+ },
+ {
+  "word": "September,",
+  "start": 286.2604,
+  "end": 286.8804
+ },
+ {
+  "word": "came",
+  "start": 286.8804,
+  "end": 287.0204
+ },
+ {
+  "word": "the",
+  "start": 287.0204,
+  "end": 287.2204
+ },
+ {
+  "word": "pause:",
+  "start": 287.2204,
+  "end": 288.2004
+ },
+ {
+  "word": "Grant",
+  "start": 288.5604,
+  "end": 288.7204
+ },
+ {
+  "word": "wrote",
+  "start": 288.7204,
+  "end": 288.9404
+ },
+ {
+  "word": "that",
+  "start": 288.9404,
+  "end": 289.1004
+ },
+ {
+  "word": "driving",
+  "start": 289.1004,
+  "end": 289.5204
+ },
+ {
+  "word": "gold",
+  "start": 289.5204,
+  "end": 289.7804
+ },
+ {
+  "word": "down",
+  "start": 289.7804,
+  "end": 290.0004
+ },
+ {
+  "word": "would",
+  "start": 290.0004,
+  "end": 290.1604
+ },
+ {
+  "word": "hurt",
+  "start": 290.1604,
+  "end": 290.4004
+ },
+ {
+  "word": "the",
+  "start": 290.4004,
+  "end": 290.6004
+ },
+ {
+  "word": "western",
+  "start": 290.6004,
+  "end": 290.8204
+ },
+ {
+  "word": "farmers,",
+  "start": 290.8204,
+  "end": 291.7004
+ },
+ {
+  "word": "and",
+  "start": 291.7004,
+  "end": 291.9804
+ },
+ {
+  "word": "Boutwell",
+  "start": 291.9804,
+  "end": 292.3204
+ },
+ {
+  "word": "suspended",
+  "start": 292.3204,
+  "end": 292.7804
+ },
+ {
+  "word": "the",
+  "start": 292.7804,
+  "end": 292.9804
+ },
+ {
+  "word": "Treasury's",
+  "start": 292.9804,
+  "end": 293.4204
+ },
+ {
+  "word": "sales",
+  "start": 293.4204,
+  "end": 293.6204
+ },
+ {
+  "word": "for",
+  "start": 293.6204,
+  "end": 293.8204
+ },
+ {
+  "word": "the",
+  "start": 293.8204,
+  "end": 293.9604
+ },
+ {
+  "word": "rest",
+  "start": 293.9604,
+  "end": 294.1804
+ },
+ {
+  "word": "of",
+  "start": 294.1804,
+  "end": 294.3404
+ },
+ {
+  "word": "September.",
+  "start": 294.3404,
+  "end": 295.2204
+ },
+ {
+  "word": "A",
+  "start": 295.7804,
+  "end": 295.8804
+ },
+ {
+  "word": "pause",
+  "start": 295.8804,
+  "end": 296.0804
+ },
+ {
+  "word": "is",
+  "start": 296.0804,
+  "end": 296.2804
+ },
+ {
+  "word": "not",
+  "start": 296.2804,
+  "end": 296.4404
+ },
+ {
+  "word": "a",
+  "start": 296.4404,
+  "end": 296.5204
+ },
+ {
+  "word": "promise.",
+  "start": 296.5204,
+  "end": 297.3204
+ },
+ {
+  "word": "The",
+  "start": 297.6804,
+  "end": 297.8604
+ },
+ {
+  "word": "ring",
+  "start": 297.8604,
+  "end": 297.9804
+ },
+ {
+  "word": "read",
+  "start": 297.9804,
+  "end": 298.1804
+ },
+ {
+  "word": "it",
+  "start": 298.1804,
+  "end": 298.3004
+ },
+ {
+  "word": "as",
+  "start": 298.3004,
+  "end": 298.4404
+ },
+ {
+  "word": "one.",
+  "start": 298.4404,
+  "end": 298.6004
+ },
+ {
+  "word": "Gould's",
+  "start": 299.5604,
+  "end": 299.8804
+ },
+ {
+  "word": "stake",
+  "start": 299.8804,
+  "end": 300.0404
+ },
+ {
+  "word": "climbed",
+  "start": 300.0404,
+  "end": 300.3404
+ },
+ {
+  "word": "from",
+  "start": 300.3404,
+  "end": 300.6004
+ },
+ {
+  "word": "ten",
+  "start": 300.6004,
+  "end": 300.8604
+ },
+ {
+  "word": "million",
+  "start": 300.8604,
+  "end": 301.0504
+ },
+ {
+  "word": "dollars",
+  "start": 301.0504,
+  "end": 301.1404
+ },
+ {
+  "word": "toward",
+  "start": 301.1404,
+  "end": 301.7804
+ },
+ {
+  "word": "eighteen",
+  "start": 301.7804,
+  "end": 302.4204
+ },
+ {
+  "word": "million",
+  "start": 302.4204,
+  "end": 302.8404
+ },
+ {
+  "word": "buying",
+  "start": 303.7404,
+  "end": 303.9804
+ },
+ {
+  "word": "in",
+  "start": 303.9804,
+  "end": 304.1204
+ },
+ {
+  "word": "size",
+  "start": 304.1204,
+  "end": 304.3204
+ },
+ {
+  "word": "from",
+  "start": 304.3204,
+  "end": 304.5004
+ },
+ {
+  "word": "September",
+  "start": 304.5004,
+  "end": 304.8804
+ },
+ {
+  "word": "2,",
+  "start": 304.8804,
+  "end": 305.3204
+ },
+ {
+  "word": "Fisk",
+  "start": 305.3204,
+  "end": 305.8404
+ },
+ {
+  "word": "heavily",
+  "start": 305.8404,
+  "end": 306.2804
+ },
+ {
+  "word": "from",
+  "start": 306.2804,
+  "end": 306.5404
+ },
+ {
+  "word": "the",
+  "start": 306.5404,
+  "end": 306.6804
+ },
+ {
+  "word": "fifteenth.",
+  "start": 306.6804,
+  "end": 307.1804
+ },
+ {
+  "word": "The",
+  "start": 308.0804,
+  "end": 308.3004
+ },
+ {
+  "word": "corner",
+  "start": 308.3004,
+  "end": 308.5804
+ },
+ {
+  "word": "nearly",
+  "start": 308.5804,
+  "end": 309.0004
+ },
+ {
+  "word": "died",
+  "start": 309.0004,
+  "end": 309.3404
+ },
+ {
+  "word": "within",
+  "start": 309.3404,
+  "end": 309.6004
+ },
+ {
+  "word": "days:",
+  "start": 309.6004,
+  "end": 310.5204
+ },
+ {
+  "word": "on",
+  "start": 310.8604,
+  "end": 310.9204
+ },
+ {
+  "word": "September",
+  "start": 310.9204,
+  "end": 311.2804
+ },
+ {
+  "word": "7",
+  "start": 311.2804,
+  "end": 311.8004
+ },
+ {
+  "word": "Gould's",
+  "start": 311.8004,
+  "end": 312.0404
+ },
+ {
+  "word": "own",
+  "start": 312.0404,
+  "end": 312.3804
+ },
+ {
+  "word": "associates",
+  "start": 312.3804,
+  "end": 312.8804
+ },
+ {
+  "word": "sold",
+  "start": 312.8804,
+  "end": 313.2204
+ },
+ {
+  "word": "off",
+  "start": 313.2204,
+  "end": 313.5304
+ },
+ {
+  "word": "six",
+  "start": 313.5304,
+  "end": 313.8404
+ },
+ {
+  "word": "million",
+  "start": 313.8404,
+  "end": 314.1604
+ },
+ {
+  "word": "and",
+  "start": 314.1604,
+  "end": 314.7604
+ },
+ {
+  "word": "gold",
+  "start": 314.7604,
+  "end": 314.9604
+ },
+ {
+  "word": "fell",
+  "start": 314.9604,
+  "end": 315.2004
+ },
+ {
+  "word": "from",
+  "start": 315.2004,
+  "end": 315.7004
+ },
+ {
+  "word": "one",
+  "start": 315.7004,
+  "end": 316.1104
+ },
+ {
+  "word": "thirty-seven",
+  "start": 316.1104,
+  "end": 316.2004
+ },
+ {
+  "word": "to",
+  "start": 316.2004,
+  "end": 316.9104
+ },
+ {
+  "word": "one",
+  "start": 316.9104,
+  "end": 317.6204
+ },
+ {
+  "word": "thirty-four;",
+  "start": 317.6204,
+  "end": 318.0404
+ },
+ {
+  "word": "Gould",
+  "start": 318.0404,
+  "end": 318.2004
+ },
+ {
+  "word": "lost",
+  "start": 318.2004,
+  "end": 318.4604
+ },
+ {
+  "word": "over",
+  "start": 318.4604,
+  "end": 319.4804
+ },
+ {
+  "word": "a",
+  "start": 319.4804,
+  "end": 319.5704
+ },
+ {
+  "word": "hundred",
+  "start": 319.5704,
+  "end": 319.5704
+ },
+ {
+  "word": "thousand",
+  "start": 319.5704,
+  "end": 320.5904
+ },
+ {
+  "word": "dollars,",
+  "start": 320.5904,
+  "end": 320.6804
+ },
+ {
+  "word": "and",
+  "start": 320.6804,
+  "end": 320.7404
+ },
+ {
+  "word": "Fisk",
+  "start": 320.7404,
+  "end": 321.0204
+ },
+ {
+  "word": "talked",
+  "start": 321.0204,
+  "end": 321.4004
+ },
+ {
+  "word": "him",
+  "start": 321.4004,
+  "end": 321.5204
+ },
+ {
+  "word": "back",
+  "start": 321.5204,
+  "end": 321.7004
+ },
+ {
+  "word": "in.",
+  "start": 321.7004,
+  "end": 322.4004
+ },
+ {
+  "word": "On",
+  "start": 322.8004,
+  "end": 322.9404
+ },
+ {
+  "word": "September",
+  "start": 322.9404,
+  "end": 323.3004
+ },
+ {
+  "word": "12,",
+  "start": 323.3004,
+  "end": 324.3204
+ },
+ {
+  "word": "Grant",
+  "start": 324.3204,
+  "end": 324.4404
+ },
+ {
+  "word": "wrote",
+  "start": 324.4404,
+  "end": 324.6804
+ },
+ {
+  "word": "that",
+  "start": 324.6804,
+  "end": 324.8404
+ },
+ {
+  "word": "the",
+  "start": 324.8404,
+  "end": 324.9204
+ },
+ {
+  "word": "policy",
+  "start": 324.9204,
+  "end": 325.3204
+ },
+ {
+  "word": "would",
+  "start": 325.3204,
+  "end": 325.5404
+ },
+ {
+  "word": "hold",
+  "start": 325.5404,
+  "end": 326.4204
+ },
+ {
+  "word": "and",
+  "start": 326.5404,
+  "end": 326.7004
+ },
+ {
+  "word": "Corbin",
+  "start": 326.7004,
+  "end": 326.9204
+ },
+ {
+  "word": "was",
+  "start": 326.9204,
+  "end": 327.1404
+ },
+ {
+  "word": "made",
+  "start": 327.1404,
+  "end": 327.4004
+ },
+ {
+  "word": "to",
+  "start": 327.4004,
+  "end": 327.6204
+ },
+ {
+  "word": "write",
+  "start": 327.6204,
+  "end": 327.7204
+ },
+ {
+  "word": "urging",
+  "start": 327.7204,
+  "end": 328.0404
+ },
+ {
+  "word": "him",
+  "start": 328.0404,
+  "end": 328.2604
+ },
+ {
+  "word": "not",
+  "start": 328.2604,
+  "end": 328.5604
+ },
+ {
+  "word": "to",
+  "start": 328.5604,
+  "end": 328.8404
+ },
+ {
+  "word": "sell.",
+  "start": 328.8404,
+  "end": 329.6604
+ },
+ {
+  "word": "That",
+  "start": 330.1604,
+  "end": 330.4004
+ },
+ {
+  "word": "letter",
+  "start": 330.4004,
+  "end": 330.7404
+ },
+ {
+  "word": "is",
+  "start": 330.7404,
+  "end": 331.0204
+ },
+ {
+  "word": "where",
+  "start": 331.0204,
+  "end": 331.1604
+ },
+ {
+  "word": "the",
+  "start": 331.1604,
+  "end": 331.3004
+ },
+ {
+  "word": "corner",
+  "start": 331.3004,
+  "end": 331.5804
+ },
+ {
+  "word": "began",
+  "start": 331.5804,
+  "end": 331.9204
+ },
+ {
+  "word": "to",
+  "start": 331.9204,
+  "end": 332.1404
+ },
+ {
+  "word": "die.",
+  "start": 332.1404,
+  "end": 332.4004
+ },
+ {
+  "word": "Corbin's",
+  "start": 333.4604,
+  "end": 333.8004
+ },
+ {
+  "word": "letter",
+  "start": 333.8004,
+  "end": 334.0204
+ },
+ {
+  "word": "reached",
+  "start": 334.0204,
+  "end": 334.3404
+ },
+ {
+  "word": "Grant",
+  "start": 334.3404,
+  "end": 334.6204
+ },
+ {
+  "word": "at",
+  "start": 334.6204,
+  "end": 334.9004
+ },
+ {
+  "word": "Washington,",
+  "start": 334.9004,
+  "end": 335.5004
+ },
+ {
+  "word": "Pennsylvania,",
+  "start": 335.5004,
+  "end": 336.5204
+ },
+ {
+  "word": "mid-croquet-game.",
+  "start": 336.5204,
+  "end": 338.18
+ },
+ {
+  "word": "Grant",
+  "start": 338.1804,
+  "end": 338.3004
+ },
+ {
+  "word": "read",
+  "start": 338.3004,
+  "end": 338.5004
+ },
+ {
+  "word": "it,",
+  "start": 338.5004,
+  "end": 339.0204
+ },
+ {
+  "word": "called",
+  "start": 339.0204,
+  "end": 339.1804
+ },
+ {
+  "word": "it",
+  "start": 339.1804,
+  "end": 339.2804
+ },
+ {
+  "word": "satisfactory,",
+  "start": 339.2804,
+  "end": 340.5804
+ },
+ {
+  "word": "and",
+  "start": 340.5804,
+  "end": 340.6804
+ },
+ {
+  "word": "gave",
+  "start": 340.6804,
+  "end": 340.8804
+ },
+ {
+  "word": "no",
+  "start": 340.8804,
+  "end": 341.0004
+ },
+ {
+  "word": "reply",
+  "start": 341.0004,
+  "end": 341.3204
+ },
+ {
+  "word": "until",
+  "start": 341.3804,
+  "end": 342.3004
+ },
+ {
+  "word": "he",
+  "start": 342.3004,
+  "end": 342.8204
+ },
+ {
+  "word": "learned",
+  "start": 342.8204,
+  "end": 343.1204
+ },
+ {
+  "word": "of",
+  "start": 343.1204,
+  "end": 343.3404
+ },
+ {
+  "word": "the",
+  "start": 343.3404,
+  "end": 343.4604
+ },
+ {
+  "word": "account",
+  "start": 343.4604,
+  "end": 343.7404
+ },
+ {
+  "word": "in",
+  "start": 343.7404,
+  "end": 343.9404
+ },
+ {
+  "word": "his",
+  "start": 343.9404,
+  "end": 344.0404
+ },
+ {
+  "word": "secretary's",
+  "start": 344.0404,
+  "end": 344.5604
+ },
+ {
+  "word": "name.",
+  "start": 344.5604,
+  "end": 345.3404
+ },
+ {
+  "word": "Julia",
+  "start": 345.9004,
+  "end": 346.1004
+ },
+ {
+  "word": "Grant",
+  "start": 346.1004,
+  "end": 346.2604
+ },
+ {
+  "word": "wrote",
+  "start": 346.2604,
+  "end": 346.4604
+ },
+ {
+  "word": "to",
+  "start": 346.4604,
+  "end": 346.6604
+ },
+ {
+  "word": "Jennie,",
+  "start": 346.6604,
+  "end": 347.4804
+ },
+ {
+  "word": "the",
+  "start": 347.4804,
+  "end": 347.5604
+ },
+ {
+  "word": "lobbyist's",
+  "start": 347.5604,
+  "end": 348.0004
+ },
+ {
+  "word": "wife:",
+  "start": 348.0004,
+  "end": 348.7804
+ },
+ {
+  "word": "the",
+  "start": 349.3004,
+  "end": 349.3204
+ },
+ {
+  "word": "President",
+  "start": 349.3204,
+  "end": 349.5404
+ },
+ {
+  "word": "was",
+  "start": 349.5404,
+  "end": 349.9204
+ },
+ {
+  "word": "\"very",
+  "start": 349.9204,
+  "end": 350.2404
+ },
+ {
+  "word": "much",
+  "start": 350.2404,
+  "end": 350.4604
+ },
+ {
+  "word": "annoyed",
+  "start": 350.4604,
+  "end": 350.8804
+ },
+ {
+  "word": "by",
+  "start": 350.8804,
+  "end": 351.1004
+ },
+ {
+  "word": "your",
+  "start": 351.1004,
+  "end": 351.2204
+ },
+ {
+  "word": "speculations.",
+  "start": 351.2204,
+  "end": 351.7804
+ },
+ {
+  "word": "You",
+  "start": 352.7604,
+  "end": 352.8404
+ },
+ {
+  "word": "must",
+  "start": 352.8404,
+  "end": 353.0404
+ },
+ {
+  "word": "close",
+  "start": 353.0404,
+  "end": 353.3804
+ },
+ {
+  "word": "them",
+  "start": 353.3804,
+  "end": 353.5804
+ },
+ {
+  "word": "as",
+  "start": 353.5804,
+  "end": 353.8004
+ },
+ {
+  "word": "quick",
+  "start": 353.8004,
+  "end": 354.0604
+ },
+ {
+  "word": "as",
+  "start": 354.0604,
+  "end": 354.2204
+ },
+ {
+  "word": "you",
+  "start": 354.2204,
+  "end": 354.3204
+ },
+ {
+  "word": "can.\"",
+  "start": 354.3204,
+  "end": 354.6204
+ },
+ {
+  "word": "The",
+  "start": 355.7604,
+  "end": 355.8804
+ },
+ {
+  "word": "warning",
+  "start": 355.8804,
+  "end": 356.1004
+ },
+ {
+  "word": "reached",
+  "start": 356.1004,
+  "end": 356.3404
+ },
+ {
+  "word": "the",
+  "start": 356.3404,
+  "end": 356.5404
+ },
+ {
+  "word": "Corbins",
+  "start": 356.5404,
+  "end": 356.8204
+ },
+ {
+  "word": "on",
+  "start": 356.8204,
+  "end": 357.0204
+ },
+ {
+  "word": "September",
+  "start": 357.0204,
+  "end": 357.4004
+ },
+ {
+  "word": "22.",
+  "start": 357.4004,
+  "end": 358.98
+ },
+ {
+  "word": "Gould",
+  "start": 358.9804,
+  "end": 359.1404
+ },
+ {
+  "word": "read",
+  "start": 359.1404,
+  "end": 359.3204
+ },
+ {
+  "word": "the",
+  "start": 359.3204,
+  "end": 359.4604
+ },
+ {
+  "word": "letter.",
+  "start": 359.4604,
+  "end": 359.6804
+ },
+ {
+  "word": "\"Mr.",
+  "start": 360.74,
+  "end": 361.495
+ },
+ {
+  "word": "Corbin,\"",
+  "start": 361.545,
+  "end": 361.545
+ },
+ {
+  "word": "he",
+  "start": 361.545,
+  "end": 361.5949
+ },
+ {
+  "word": "said,",
+  "start": 361.5949,
+  "end": 362.7149
+ },
+ {
+  "word": "\"I",
+  "start": 362.7149,
+  "end": 362.8549
+ },
+ {
+  "word": "am",
+  "start": 362.8549,
+  "end": 362.9749
+ },
+ {
+  "word": "undone",
+  "start": 362.9749,
+  "end": 363.3549
+ },
+ {
+  "word": "if",
+  "start": 363.3549,
+  "end": 363.6149
+ },
+ {
+  "word": "that",
+  "start": 363.6149,
+  "end": 363.7749
+ },
+ {
+  "word": "letter",
+  "start": 363.7749,
+  "end": 363.9749
+ },
+ {
+  "word": "gets",
+  "start": 363.9749,
+  "end": 364.1749
+ },
+ {
+  "word": "out.\"",
+  "start": 364.1749,
+  "end": 364.8949
+ },
+ {
+  "word": "He",
+  "start": 365.0149,
+  "end": 365.1349
+ },
+ {
+  "word": "offered",
+  "start": 365.1349,
+  "end": 365.4349
+ },
+ {
+  "word": "Corbin",
+  "start": 365.4349,
+  "end": 366.1149
+ },
+ {
+  "word": "a",
+  "start": 366.1149,
+  "end": 366.2049
+ },
+ {
+  "word": "hundred",
+  "start": 366.2049,
+  "end": 366.2049
+ },
+ {
+  "word": "thousand",
+  "start": 366.2049,
+  "end": 366.8849
+ },
+ {
+  "word": "dollars",
+  "start": 366.8849,
+  "end": 366.9749
+ },
+ {
+  "word": "to",
+  "start": 366.9749,
+  "end": 367.5749
+ },
+ {
+  "word": "delay,",
+  "start": 367.5749,
+  "end": 368.5549
+ },
+ {
+  "word": "refused",
+  "start": 368.5549,
+  "end": 368.7349
+ },
+ {
+  "word": "to",
+  "start": 368.7349,
+  "end": 368.9149
+ },
+ {
+  "word": "buy",
+  "start": 368.9149,
+  "end": 369.0749
+ },
+ {
+  "word": "him",
+  "start": 369.0749,
+  "end": 369.1749
+ },
+ {
+  "word": "out,",
+  "start": 369.1749,
+  "end": 369.8549
+ },
+ {
+  "word": "told",
+  "start": 369.8949,
+  "end": 370.0549
+ },
+ {
+  "word": "his",
+  "start": 370.0549,
+  "end": 370.2149
+ },
+ {
+  "word": "partner",
+  "start": 370.2149,
+  "end": 370.4949
+ },
+ {
+  "word": "nothing",
+  "start": 370.4949,
+  "end": 370.8949
+ },
+ {
+  "word": "and",
+  "start": 370.8949,
+  "end": 371.8349
+ },
+ {
+  "word": "began",
+  "start": 371.8349,
+  "end": 372.0549
+ },
+ {
+  "word": "to",
+  "start": 372.0549,
+  "end": 372.2349
+ },
+ {
+  "word": "sell",
+  "start": 372.2349,
+  "end": 372.4349
+ },
+ {
+  "word": "in",
+  "start": 372.4349,
+  "end": 372.5349
+ },
+ {
+  "word": "secret.",
+  "start": 372.5349,
+  "end": 372.8749
+ },
+ {
+  "word": "Thursday,",
+  "start": 374.2549,
+  "end": 374.7149
+ },
+ {
+  "word": "September",
+  "start": 374.7149,
+  "end": 375.0149
+ },
+ {
+  "word": "23,",
+  "start": 375.0149,
+  "end": 375.5949
+ },
+ {
+  "word": "was",
+  "start": 375.5949,
+  "end": 375.7549
+ },
+ {
+  "word": "the",
+  "start": 375.7549,
+  "end": 375.9349
+ },
+ {
+  "word": "Gold",
+  "start": 375.9349,
+  "end": 376.1749
+ },
+ {
+  "word": "Room's",
+  "start": 376.1749,
+  "end": 376.4549
+ },
+ {
+  "word": "heaviest",
+  "start": 376.4549,
+  "end": 376.9349
+ },
+ {
+  "word": "day",
+  "start": 376.9349,
+  "end": 377.1349
+ },
+ {
+  "word": "yet:",
+  "start": 377.1349,
+  "end": 377.9149
+ },
+ {
+  "word": "over",
+  "start": 378.1949,
+  "end": 378.5949
+ },
+ {
+  "word": "three",
+  "start": 378.5949,
+  "end": 378.5949
+ },
+ {
+  "word": "hundred",
+  "start": 378.5949,
+  "end": 378.9949
+ },
+ {
+  "word": "million",
+  "start": 378.9949,
+  "end": 379.4349
+ },
+ {
+  "word": "in",
+  "start": 379.4349,
+  "end": 379.6149
+ },
+ {
+  "word": "contracts",
+  "start": 379.6149,
+  "end": 380.1149
+ },
+ {
+  "word": "changed",
+  "start": 380.1149,
+  "end": 380.4749
+ },
+ {
+  "word": "hands;",
+  "start": 380.4749,
+  "end": 381.2949
+ },
+ {
+  "word": "the",
+  "start": 381.8949,
+  "end": 382.0149
+ },
+ {
+  "word": "clearing",
+  "start": 382.0149,
+  "end": 382.2449
+ },
+ {
+  "word": "house",
+  "start": 382.2449,
+  "end": 382.4749
+ },
+ {
+  "word": "cleared",
+  "start": 382.4749,
+  "end": 382.7349
+ },
+ {
+  "word": "nearly",
+  "start": 382.7349,
+  "end": 383.2449
+ },
+ {
+  "word": "two",
+  "start": 383.2449,
+  "end": 383.2449
+ },
+ {
+  "word": "hundred",
+  "start": 383.2449,
+  "end": 383.2949
+ },
+ {
+  "word": "and",
+  "start": 383.2949,
+  "end": 383.2949
+ },
+ {
+  "word": "forty",
+  "start": 383.2949,
+  "end": 383.7549
+ },
+ {
+  "word": "million,",
+  "start": 383.7549,
+  "end": 384.4349
+ },
+ {
+  "word": "against",
+  "start": 384.4349,
+  "end": 384.5949
+ },
+ {
+  "word": "a",
+  "start": 384.5949,
+  "end": 384.7949
+ },
+ {
+  "word": "usual",
+  "start": 384.7949,
+  "end": 385.1149
+ },
+ {
+  "word": "seventy.",
+  "start": 385.1149,
+  "end": 385.4349
+ },
+ {
+  "word": "Gold",
+  "start": 386.6549,
+  "end": 386.8949
+ },
+ {
+  "word": "closed",
+  "start": 386.8949,
+  "end": 387.3149
+ },
+ {
+  "word": "at",
+  "start": 387.3149,
+  "end": 387.8949
+ },
+ {
+  "word": "one",
+  "start": 387.8949,
+  "end": 388.4749
+ },
+ {
+  "word": "forty-four",
+  "start": 388.4749,
+  "end": 388.7199
+ },
+ {
+  "word": "and",
+  "start": 388.7199,
+  "end": 388.965
+ },
+ {
+  "word": "a",
+  "start": 388.965,
+  "end": 389.21
+ },
+ {
+  "word": "half.",
+  "start": 389.21,
+  "end": 389.4549
+ },
+ {
+  "word": "Fisk,",
+  "start": 389.4549,
+  "end": 389.8549
+ },
+ {
+  "word": "who",
+  "start": 389.8549,
+  "end": 390.1749
+ },
+ {
+  "word": "knew",
+  "start": 390.1749,
+  "end": 390.2949
+ },
+ {
+  "word": "nothing,",
+  "start": 390.2949,
+  "end": 391.0749
+ },
+ {
+  "word": "walked",
+  "start": 391.0749,
+  "end": 391.2549
+ },
+ {
+  "word": "the",
+  "start": 391.2549,
+  "end": 391.3949
+ },
+ {
+  "word": "floor",
+  "start": 391.3949,
+  "end": 391.6549
+ },
+ {
+  "word": "offering",
+  "start": 391.6549,
+  "end": 391.9749
+ },
+ {
+  "word": "to",
+  "start": 391.9749,
+  "end": 392.1549
+ },
+ {
+  "word": "bet",
+  "start": 392.1549,
+  "end": 392.6249
+ },
+ {
+  "word": "fifty",
+  "start": 392.6249,
+  "end": 392.6249
+ },
+ {
+  "word": "thousand",
+  "start": 392.6249,
+  "end": 393.0049
+ },
+ {
+  "word": "dollars",
+  "start": 393.0049,
+  "end": 393.0949
+ },
+ {
+  "word": "that",
+  "start": 393.0949,
+  "end": 393.6349
+ },
+ {
+  "word": "gold",
+  "start": 393.6349,
+  "end": 393.8549
+ },
+ {
+  "word": "would",
+  "start": 393.8549,
+  "end": 394.0149
+ },
+ {
+  "word": "reach",
+  "start": 394.0149,
+  "end": 394.2749
+ },
+ {
+  "word": "two",
+  "start": 394.2749,
+  "end": 394.2749
+ },
+ {
+  "word": "hundred.",
+  "start": 394.2749,
+  "end": 394.5349
+ },
+ {
+  "word": "Gould,",
+  "start": 395.7749,
+  "end": 396.2349
+ },
+ {
+  "word": "who",
+  "start": 396.2349,
+  "end": 396.7149
+ },
+ {
+  "word": "knew,",
+  "start": 396.7149,
+  "end": 397.6149
+ },
+ {
+  "word": "sold",
+  "start": 397.6149,
+  "end": 397.9149
+ },
+ {
+  "word": "into",
+  "start": 397.9149,
+  "end": 398.0949
+ },
+ {
+  "word": "the",
+  "start": 398.0949,
+  "end": 398.2349
+ },
+ {
+  "word": "strength.",
+  "start": 398.2349,
+  "end": 399.0149
+ },
+ {
+  "word": "That",
+  "start": 399.98,
+  "end": 400.1349
+ },
+ {
+  "word": "evening",
+  "start": 400.1349,
+  "end": 400.4149
+ },
+ {
+  "word": "in",
+  "start": 400.4149,
+  "end": 400.5549
+ },
+ {
+  "word": "Washington,",
+  "start": 400.5549,
+  "end": 401.2149
+ },
+ {
+  "word": "they",
+  "start": 401.2149,
+  "end": 401.3149
+ },
+ {
+  "word": "settled",
+  "start": 401.3149,
+  "end": 401.6149
+ },
+ {
+  "word": "it:",
+  "start": 401.6149,
+  "end": 401.7749
+ },
+ {
+  "word": "Boutwell",
+  "start": 401.7749,
+  "end": 402.6949
+ },
+ {
+  "word": "urged",
+  "start": 402.6949,
+  "end": 402.9649
+ },
+ {
+  "word": "three",
+  "start": 402.9649,
+  "end": 403.2349
+ },
+ {
+  "word": "million,",
+  "start": 403.2349,
+  "end": 403.8949
+ },
+ {
+  "word": "Grant",
+  "start": 403.8949,
+  "end": 404.0949
+ },
+ {
+  "word": "suggested",
+  "start": 404.0949,
+  "end": 404.5249
+ },
+ {
+  "word": "five,",
+  "start": 404.5249,
+  "end": 404.9549
+ },
+ {
+  "word": "and",
+  "start": 404.9549,
+  "end": 405.3149
+ },
+ {
+  "word": "they",
+  "start": 405.3149,
+  "end": 405.4549
+ },
+ {
+  "word": "agreed",
+  "start": 405.4549,
+  "end": 405.6549
+ },
+ {
+  "word": "on",
+  "start": 405.6549,
+  "end": 405.8649
+ },
+ {
+  "word": "four",
+  "start": 405.8649,
+  "end": 406.0749
+ },
+ {
+  "word": "if",
+  "start": 406.7349,
+  "end": 406.8949
+ },
+ {
+  "word": "the",
+  "start": 406.8949,
+  "end": 407.0949
+ },
+ {
+  "word": "rise",
+  "start": 407.0949,
+  "end": 407.3149
+ },
+ {
+  "word": "went",
+  "start": 407.3149,
+  "end": 407.4949
+ },
+ {
+  "word": "on,",
+  "start": 407.4949,
+  "end": 408.1949
+ },
+ {
+  "word": "the",
+  "start": 408.1949,
+  "end": 408.3149
+ },
+ {
+  "word": "Treasury",
+  "start": 408.3149,
+  "end": 408.6349
+ },
+ {
+  "word": "would",
+  "start": 408.6349,
+  "end": 408.8949
+ },
+ {
+  "word": "sell",
+  "start": 408.8949,
+  "end": 409.1849
+ },
+ {
+  "word": "four",
+  "start": 409.1849,
+  "end": 409.4749
+ },
+ {
+  "word": "million",
+  "start": 409.4749,
+  "end": 409.6849
+ },
+ {
+  "word": "dollars",
+  "start": 409.6849,
+  "end": 409.7749
+ },
+ {
+  "word": "of",
+  "start": 409.7749,
+  "end": 410.1749
+ },
+ {
+  "word": "gold.",
+  "start": 410.1749,
+  "end": 410.7949
+ },
+ {
+  "word": "Friday",
+  "start": 411.6749,
+  "end": 411.9149
+ },
+ {
+  "word": "morning,",
+  "start": 411.9149,
+  "end": 412.5549
+ },
+ {
+  "word": "Speyers",
+  "start": 412.5549,
+  "end": 412.7149
+ },
+ {
+  "word": "bid",
+  "start": 412.7149,
+  "end": 412.9349
+ },
+ {
+  "word": "it",
+  "start": 412.9349,
+  "end": 413.0149
+ },
+ {
+  "word": "up",
+  "start": 413.0149,
+  "end": 413.1349
+ },
+ {
+  "word": "again",
+  "start": 413.1349,
+  "end": 413.8949
+ },
+ {
+  "word": "\"One",
+  "start": 414.1549,
+  "end": 414.1549
+ },
+ {
+  "word": "sixty",
+  "start": 414.1549,
+  "end": 414.6549
+ },
+ {
+  "word": "for",
+  "start": 414.6549,
+  "end": 414.8149
+ },
+ {
+  "word": "any",
+  "start": 414.8149,
+  "end": 415.0349
+ },
+ {
+  "word": "part",
+  "start": 415.0349,
+  "end": 415.2549
+ },
+ {
+  "word": "of",
+  "start": 415.2549,
+  "end": 415.4349
+ },
+ {
+  "word": "five",
+  "start": 415.4349,
+  "end": 415.6149
+ },
+ {
+  "word": "millions!\"",
+  "start": 415.6149,
+  "end": 416.7349
+ },
+ {
+  "word": "and",
+  "start": 416.7349,
+  "end": 416.9149
+ },
+ {
+  "word": "the",
+  "start": 416.9149,
+  "end": 416.9749
+ },
+ {
+  "word": "dial",
+  "start": 416.9749,
+  "end": 417.2149
+ },
+ {
+  "word": "touched",
+  "start": 417.2149,
+  "end": 417.8849
+ },
+ {
+  "word": "one",
+  "start": 417.8849,
+  "end": 418.5549
+ },
+ {
+  "word": "sixty-two",
+  "start": 418.5549,
+  "end": 418.8149
+ },
+ {
+  "word": "and",
+  "start": 418.8149,
+  "end": 419.075
+ },
+ {
+  "word": "a",
+  "start": 419.075,
+  "end": 419.335
+ },
+ {
+  "word": "half.",
+  "start": 419.335,
+  "end": 419.5949
+ },
+ {
+  "word": "At",
+  "start": 419.5949,
+  "end": 419.7749
+ },
+ {
+  "word": "the",
+  "start": 419.7749,
+  "end": 419.8749
+ },
+ {
+  "word": "top,",
+  "start": 419.8749,
+  "end": 420.5749
+ },
+ {
+  "word": "the",
+  "start": 420.5749,
+  "end": 420.6749
+ },
+ {
+  "word": "Scottish",
+  "start": 420.6749,
+  "end": 420.9949
+ },
+ {
+  "word": "banker",
+  "start": 420.9949,
+  "end": 421.2549
+ },
+ {
+  "word": "James",
+  "start": 421.2549,
+  "end": 421.5949
+ },
+ {
+  "word": "Brown",
+  "start": 421.5949,
+  "end": 421.9349
+ },
+ {
+  "word": "was",
+  "start": 421.9349,
+  "end": 422.0949
+ },
+ {
+  "word": "already",
+  "start": 422.0949,
+  "end": 422.3749
+ },
+ {
+  "word": "selling:",
+  "start": 422.3749,
+  "end": 423.2549
+ },
+ {
+  "word": "a",
+  "start": 423.2549,
+  "end": 423.6149
+ },
+ {
+  "word": "million",
+  "start": 423.6149,
+  "end": 423.8949
+ },
+ {
+  "word": "at",
+  "start": 423.8949,
+  "end": 424.4083
+ },
+ {
+  "word": "one",
+  "start": 424.4083,
+  "end": 424.8316
+ },
+ {
+  "word": "sixty-two,",
+  "start": 424.8316,
+  "end": 424.9216
+ },
+ {
+  "word": "five",
+  "start": 424.9216,
+  "end": 425.4349
+ },
+ {
+  "word": "million",
+  "start": 425.4349,
+  "end": 425.6349
+ },
+ {
+  "word": "at",
+  "start": 425.6349,
+  "end": 425.8849
+ },
+ {
+  "word": "one",
+  "start": 425.8849,
+  "end": 425.8849
+ },
+ {
+  "word": "sixty",
+  "start": 425.8849,
+  "end": 426.1349
+ },
+ {
+  "word": "the",
+  "start": 427.1949,
+  "end": 427.3549
+ },
+ {
+  "word": "crack",
+  "start": 427.3549,
+  "end": 427.5949
+ },
+ {
+  "word": "began",
+  "start": 427.5949,
+  "end": 428.0549
+ },
+ {
+  "word": "before",
+  "start": 428.0549,
+  "end": 428.4149
+ },
+ {
+  "word": "the",
+  "start": 428.4149,
+  "end": 428.6149
+ },
+ {
+  "word": "news",
+  "start": 428.6149,
+  "end": 428.8349
+ },
+ {
+  "word": "landed.",
+  "start": 428.8349,
+  "end": 429.6149
+ },
+ {
+  "word": "At",
+  "start": 430.33,
+  "end": 430.4149
+ },
+ {
+  "word": "about",
+  "start": 430.4149,
+  "end": 430.5749
+ },
+ {
+  "word": "twenty",
+  "start": 430.5749,
+  "end": 430.8949
+ },
+ {
+  "word": "minutes",
+  "start": 430.8949,
+  "end": 431.1549
+ },
+ {
+  "word": "to",
+  "start": 431.1549,
+  "end": 431.3149
+ },
+ {
+  "word": "twelve,",
+  "start": 431.3149,
+  "end": 431.9149
+ },
+ {
+  "word": "the",
+  "start": 431.9149,
+  "end": 432.0349
+ },
+ {
+  "word": "Treasury's",
+  "start": 432.0349,
+  "end": 432.5349
+ },
+ {
+  "word": "telegram",
+  "start": 432.5349,
+  "end": 432.9149
+ },
+ {
+  "word": "went",
+  "start": 432.9149,
+  "end": 433.1349
+ },
+ {
+  "word": "to",
+  "start": 433.1349,
+  "end": 433.2749
+ },
+ {
+  "word": "New",
+  "start": 433.2749,
+  "end": 433.4349
+ },
+ {
+  "word": "York.",
+  "start": 433.4349,
+  "end": 433.6149
+ },
+ {
+  "word": "Within",
+  "start": 434.6349,
+  "end": 434.7749
+ },
+ {
+  "word": "about",
+  "start": 434.7749,
+  "end": 434.9949
+ },
+ {
+  "word": "fifteen",
+  "start": 434.9949,
+  "end": 435.3295
+ },
+ {
+  "word": "minutes",
+  "start": 435.3295,
+  "end": 435.6295
+ },
+ {
+  "word": "of",
+  "start": 435.6295,
+  "end": 435.7695
+ },
+ {
+  "word": "the",
+  "start": 435.7695,
+  "end": 435.8695
+ },
+ {
+  "word": "word",
+  "start": 435.8695,
+  "end": 436.0495
+ },
+ {
+  "word": "reaching",
+  "start": 436.0495,
+  "end": 436.3695
+ },
+ {
+  "word": "the",
+  "start": 436.3695,
+  "end": 436.5295
+ },
+ {
+  "word": "floor,",
+  "start": 436.5295,
+  "end": 437.7495
+ },
+ {
+  "word": "gold",
+  "start": 437.7495,
+  "end": 437.8495
+ },
+ {
+  "word": "was",
+  "start": 437.8495,
+  "end": 438.0295
+ },
+ {
+  "word": "back",
+  "start": 438.0295,
+  "end": 438.2695
+ },
+ {
+  "word": "at",
+  "start": 438.2695,
+  "end": 438.4295
+ },
+ {
+  "word": "one",
+  "start": 438.4295,
+  "end": 439.119
+ },
+ {
+  "word": "thirty-three.",
+  "start": 439.119,
+  "end": 439.209
+ },
+ {
+  "word": "The",
+  "start": 439.2095,
+  "end": 440.4495
+ },
+ {
+  "word": "corner",
+  "start": 440.4495,
+  "end": 440.8295
+ },
+ {
+  "word": "had",
+  "start": 440.8295,
+  "end": 441.4095
+ },
+ {
+  "word": "needed",
+  "start": 441.4095,
+  "end": 441.6695
+ },
+ {
+  "word": "the",
+  "start": 441.6695,
+  "end": 441.8695
+ },
+ {
+  "word": "vault",
+  "start": 441.8695,
+  "end": 442.1095
+ },
+ {
+  "word": "shut.",
+  "start": 442.1095,
+  "end": 443.3695
+ },
+ {
+  "word": "It",
+  "start": 443.3695,
+  "end": 443.4495
+ },
+ {
+  "word": "opened",
+  "start": 443.4495,
+  "end": 443.7295
+ },
+ {
+  "word": "by",
+  "start": 443.7295,
+  "end": 443.9095
+ },
+ {
+  "word": "a",
+  "start": 443.9095,
+  "end": 444.0295
+ },
+ {
+  "word": "crack",
+  "start": 444.0295,
+  "end": 444.6095
+ },
+ {
+  "word": "and",
+  "start": 444.6095,
+  "end": 445.4095
+ },
+ {
+  "word": "a",
+  "start": 445.4095,
+  "end": 445.5095
+ },
+ {
+  "word": "crack",
+  "start": 445.5095,
+  "end": 445.6695
+ },
+ {
+  "word": "was",
+  "start": 445.6695,
+  "end": 445.8295
+ },
+ {
+  "word": "all",
+  "start": 445.8295,
+  "end": 445.9495
+ },
+ {
+  "word": "it",
+  "start": 445.9495,
+  "end": 446.0495
+ },
+ {
+  "word": "took.",
+  "start": 446.0495,
+  "end": 447.5295
+ },
+ {
+  "word": "Now",
+  "start": 447.5295,
+  "end": 447.6695
+ },
+ {
+  "word": "count",
+  "start": 447.6695,
+  "end": 447.8695
+ },
+ {
+  "word": "the",
+  "start": 447.8695,
+  "end": 448.0095
+ },
+ {
+  "word": "bill.",
+  "start": 448.0095,
+  "end": 449.2495
+ },
+ {
+  "word": "By",
+  "start": 449.2495,
+  "end": 449.3295
+ },
+ {
+  "word": "the",
+  "start": 449.3295,
+  "end": 449.4295
+ },
+ {
+  "word": "morning",
+  "start": 449.4295,
+  "end": 449.7095
+ },
+ {
+  "word": "of",
+  "start": 449.7095,
+  "end": 449.8295
+ },
+ {
+  "word": "the",
+  "start": 449.8295,
+  "end": 449.9495
+ },
+ {
+  "word": "break,",
+  "start": 449.9495,
+  "end": 450.4095
+ },
+ {
+  "word": "Gould",
+  "start": 450.4095,
+  "end": 450.6095
+ },
+ {
+  "word": "and",
+  "start": 450.6095,
+  "end": 450.7895
+ },
+ {
+  "word": "Fisk",
+  "start": 450.7895,
+  "end": 450.8295
+ },
+ {
+  "word": "between",
+  "start": 450.8295,
+  "end": 451.3895
+ },
+ {
+  "word": "them",
+  "start": 451.3895,
+  "end": 451.6095
+ },
+ {
+  "word": "held",
+  "start": 451.6095,
+  "end": 451.8295
+ },
+ {
+  "word": "fifty",
+  "start": 451.8295,
+  "end": 452.2095
+ },
+ {
+  "word": "to",
+  "start": 452.2095,
+  "end": 452.3495
+ },
+ {
+  "word": "sixty",
+  "start": 452.3495,
+  "end": 452.7095
+ },
+ {
+  "word": "million",
+  "start": 452.7095,
+  "end": 453.0295
+ },
+ {
+  "word": "dollars",
+  "start": 453.0295,
+  "end": 453.3495
+ },
+ {
+  "word": "of",
+  "start": 453.3495,
+  "end": 453.4895
+ },
+ {
+  "word": "gold",
+  "start": 453.4895,
+  "end": 454.2695
+ },
+ {
+  "word": "three",
+  "start": 454.2695,
+  "end": 454.5295
+ },
+ {
+  "word": "times",
+  "start": 454.5295,
+  "end": 454.8895
+ },
+ {
+  "word": "everything",
+  "start": 454.8895,
+  "end": 455.2895
+ },
+ {
+  "word": "visible",
+  "start": 455.2895,
+  "end": 455.6495
+ },
+ {
+  "word": "in",
+  "start": 455.6495,
+  "end": 455.8095
+ },
+ {
+  "word": "New",
+  "start": 455.8095,
+  "end": 455.9295
+ },
+ {
+  "word": "York",
+  "start": 455.9295,
+  "end": 456.1495
+ },
+ {
+  "word": "with",
+  "start": 456.7495,
+  "end": 456.8495
+ },
+ {
+  "word": "calls",
+  "start": 456.8495,
+  "end": 457.2095
+ },
+ {
+  "word": "and",
+  "start": 457.2095,
+  "end": 457.3895
+ },
+ {
+  "word": "commitments",
+  "start": 457.3895,
+  "end": 457.8695
+ },
+ {
+  "word": "past",
+  "start": 457.8695,
+  "end": 458.2695
+ },
+ {
+  "word": "one",
+  "start": 458.2695,
+  "end": 458.2695
+ },
+ {
+  "word": "hundred",
+  "start": 458.2695,
+  "end": 458.7895
+ },
+ {
+  "word": "million.",
+  "start": 458.7895,
+  "end": 459.7695
+ },
+ {
+  "word": "One",
+  "start": 460.3295,
+  "end": 460.5895
+ },
+ {
+  "word": "order",
+  "start": 460.5895,
+  "end": 460.9095
+ },
+ {
+  "word": "had",
+  "start": 460.9095,
+  "end": 461.6095
+ },
+ {
+  "word": "broken",
+  "start": 461.6095,
+  "end": 461.8095
+ },
+ {
+  "word": "all",
+  "start": 461.8095,
+  "end": 462.0295
+ },
+ {
+  "word": "of",
+  "start": 462.0295,
+  "end": 462.1295
+ },
+ {
+  "word": "it.",
+  "start": 462.1295,
+  "end": 462.2495
+ },
+ {
+  "word": "In",
+  "start": 463.4095,
+  "end": 463.5295
+ },
+ {
+  "word": "the",
+  "start": 463.5295,
+  "end": 463.5695
+ },
+ {
+  "word": "week",
+  "start": 463.5695,
+  "end": 463.7095
+ },
+ {
+  "word": "that",
+  "start": 463.7095,
+  "end": 463.8495
+ },
+ {
+  "word": "followed,",
+  "start": 463.8495,
+  "end": 464.6695
+ },
+ {
+  "word": "stocks",
+  "start": 464.6695,
+  "end": 464.8695
+ },
+ {
+  "word": "fell",
+  "start": 464.8695,
+  "end": 465.0895
+ },
+ {
+  "word": "twenty",
+  "start": 465.0895,
+  "end": 465.0895
+ },
+ {
+  "word": "percent.",
+  "start": 465.0895,
+  "end": 465.8295
+ },
+ {
+  "word": "Dozens",
+  "start": 466.6295,
+  "end": 466.9495
+ },
+ {
+  "word": "of",
+  "start": 466.9495,
+  "end": 467.1695
+ },
+ {
+  "word": "brokerage",
+  "start": 467.1695,
+  "end": 467.6095
+ },
+ {
+  "word": "houses",
+  "start": 467.6095,
+  "end": 467.8295
+ },
+ {
+  "word": "failed.",
+  "start": 467.8295,
+  "end": 468.6695
+ },
+ {
+  "word": "The",
+  "start": 468.9095,
+  "end": 468.9895
+ },
+ {
+  "word": "Gold",
+  "start": 468.9895,
+  "end": 469.1695
+ },
+ {
+  "word": "Exchange",
+  "start": 469.1695,
+  "end": 469.6095
+ },
+ {
+  "word": "Bank",
+  "start": 469.6095,
+  "end": 469.7895
+ },
+ {
+  "word": "could",
+  "start": 469.7895,
+  "end": 469.9695
+ },
+ {
+  "word": "not",
+  "start": 469.9695,
+  "end": 470.1295
+ },
+ {
+  "word": "meet",
+  "start": 470.1295,
+  "end": 470.2695
+ },
+ {
+  "word": "its",
+  "start": 470.2695,
+  "end": 470.3895
+ },
+ {
+  "word": "obligations",
+  "start": 470.3895,
+  "end": 470.7495
+ },
+ {
+  "word": "and",
+  "start": 470.7495,
+  "end": 471.1295
+ },
+ {
+  "word": "was",
+  "start": 471.1295,
+  "end": 471.2295
+ },
+ {
+  "word": "placed",
+  "start": 471.2295,
+  "end": 471.5495
+ },
+ {
+  "word": "in",
+  "start": 471.5495,
+  "end": 471.7495
+ },
+ {
+  "word": "receivership.",
+  "start": 471.7495,
+  "end": 472.1895
+ },
+ {
+  "word": "On",
+  "start": 473.2695,
+  "end": 473.3695
+ },
+ {
+  "word": "the",
+  "start": 473.3695,
+  "end": 473.4495
+ },
+ {
+  "word": "Monday",
+  "start": 473.4495,
+  "end": 473.6695
+ },
+ {
+  "word": "after,",
+  "start": 473.6695,
+  "end": 474.3895
+ },
+ {
+  "word": "the",
+  "start": 474.3895,
+  "end": 474.4895
+ },
+ {
+  "word": "courts",
+  "start": 474.4895,
+  "end": 474.6895
+ },
+ {
+  "word": "issued",
+  "start": 474.6895,
+  "end": 475.0495
+ },
+ {
+  "word": "twelve",
+  "start": 475.0495,
+  "end": 475.4495
+ },
+ {
+  "word": "injunctions",
+  "start": 475.4495,
+  "end": 475.9895
+ },
+ {
+  "word": "in",
+  "start": 475.9895,
+  "end": 476.2695
+ },
+ {
+  "word": "a",
+  "start": 476.2695,
+  "end": 476.3695
+ },
+ {
+  "word": "day,",
+  "start": 476.3695,
+  "end": 476.6295
+ },
+ {
+  "word": "and",
+  "start": 476.6295,
+  "end": 477.1095
+ },
+ {
+  "word": "the",
+  "start": 477.1095,
+  "end": 477.2295
+ },
+ {
+  "word": "ring's",
+  "start": 477.2295,
+  "end": 477.4695
+ },
+ {
+  "word": "settlements",
+  "start": 477.4695,
+  "end": 477.8695
+ },
+ {
+  "word": "froze.",
+  "start": 477.8695,
+  "end": 478.7295
+ },
+ {
+  "word": "Fisk",
+  "start": 479.719,
+  "end": 479.719
+ },
+ {
+  "word": "simply",
+  "start": 479.719,
+  "end": 480.0495
+ },
+ {
+  "word": "repudiated",
+  "start": 480.0495,
+  "end": 480.6695
+ },
+ {
+  "word": "the",
+  "start": 480.6695,
+  "end": 480.7895
+ },
+ {
+  "word": "contracts",
+  "start": 480.7895,
+  "end": 481.2895
+ },
+ {
+  "word": "his",
+  "start": 481.2895,
+  "end": 481.4495
+ },
+ {
+  "word": "brokers",
+  "start": 481.4495,
+  "end": 481.7295
+ },
+ {
+  "word": "had",
+  "start": 481.7295,
+  "end": 481.8895
+ },
+ {
+  "word": "made,",
+  "start": 481.8895,
+  "end": 481.9695
+ },
+ {
+  "word": "and",
+  "start": 481.9695,
+  "end": 483.0495
+ },
+ {
+  "word": "judges",
+  "start": 483.0495,
+  "end": 483.3695
+ },
+ {
+  "word": "tied",
+  "start": 483.3695,
+  "end": 483.6295
+ },
+ {
+  "word": "to",
+  "start": 483.6295,
+  "end": 483.8295
+ },
+ {
+  "word": "Tammany",
+  "start": 483.8295,
+  "end": 484.0495
+ },
+ {
+  "word": "Hall",
+  "start": 484.0495,
+  "end": 484.3095
+ },
+ {
+  "word": "shielded",
+  "start": 484.3095,
+  "end": 484.7895
+ },
+ {
+  "word": "both",
+  "start": 484.7895,
+  "end": 484.9895
+ },
+ {
+  "word": "men.",
+  "start": 484.9895,
+  "end": 485.6895
+ },
+ {
+  "word": "Neither",
+  "start": 486.3895,
+  "end": 486.5695
+ },
+ {
+  "word": "Gould",
+  "start": 486.5695,
+  "end": 486.8095
+ },
+ {
+  "word": "nor",
+  "start": 486.8095,
+  "end": 487.1295
+ },
+ {
+  "word": "Fisk",
+  "start": 487.1295,
+  "end": 487.4295
+ },
+ {
+  "word": "spent",
+  "start": 487.4295,
+  "end": 488.1295
+ },
+ {
+  "word": "a",
+  "start": 488.1295,
+  "end": 488.2695
+ },
+ {
+  "word": "day",
+  "start": 488.2695,
+  "end": 488.4095
+ },
+ {
+  "word": "in",
+  "start": 488.4095,
+  "end": 488.5695
+ },
+ {
+  "word": "jail.",
+  "start": 488.5695,
+  "end": 489.2695
+ },
+ {
+  "word": "The",
+  "start": 489.6695,
+  "end": 489.7895
+ },
+ {
+  "word": "farmers",
+  "start": 489.7895,
+  "end": 490.2695
+ },
+ {
+  "word": "the",
+  "start": 490.2695,
+  "end": 490.4895
+ },
+ {
+  "word": "crop",
+  "start": 490.4895,
+  "end": 490.7895
+ },
+ {
+  "word": "theory",
+  "start": 490.7895,
+  "end": 491.0895
+ },
+ {
+  "word": "was",
+  "start": 491.0895,
+  "end": 491.2895
+ },
+ {
+  "word": "supposed",
+  "start": 491.2895,
+  "end": 491.5695
+ },
+ {
+  "word": "to",
+  "start": 491.5695,
+  "end": 491.8095
+ },
+ {
+  "word": "help",
+  "start": 491.8095,
+  "end": 492.1095
+ },
+ {
+  "word": "paid",
+  "start": 492.1095,
+  "end": 492.4695
+ },
+ {
+  "word": "for",
+  "start": 492.4695,
+  "end": 492.6695
+ },
+ {
+  "word": "all",
+  "start": 492.6695,
+  "end": 493.0095
+ },
+ {
+  "word": "of",
+  "start": 493.0095,
+  "end": 493.1495
+ },
+ {
+  "word": "it:",
+  "start": 493.1495,
+  "end": 493.2895
+ },
+ {
+  "word": "Chicago",
+  "start": 494.0495,
+  "end": 494.3695
+ },
+ {
+  "word": "wheat",
+  "start": 494.3695,
+  "end": 494.6095
+ },
+ {
+  "word": "fell",
+  "start": 494.6095,
+  "end": 494.9295
+ },
+ {
+  "word": "from",
+  "start": 494.9295,
+  "end": 495.4295
+ },
+ {
+  "word": "a",
+  "start": 495.4295,
+  "end": 495.5961
+ },
+ {
+  "word": "dollar",
+  "start": 495.5961,
+  "end": 495.7628
+ },
+ {
+  "word": "forty",
+  "start": 495.7628,
+  "end": 495.9295
+ },
+ {
+  "word": "a",
+  "start": 495.9295,
+  "end": 496.1095
+ },
+ {
+  "word": "bushel",
+  "start": 496.1095,
+  "end": 496.3495
+ },
+ {
+  "word": "to",
+  "start": 496.3495,
+  "end": 496.7695
+ },
+ {
+  "word": "seventy-seven",
+  "start": 496.7695,
+  "end": 497.4695
+ },
+ {
+  "word": "cents.",
+  "start": 497.4695,
+  "end": 497.9495
+ },
+ {
+  "word": "And",
+  "start": 498.8695,
+  "end": 499.0895
+ },
+ {
+  "word": "Gould,",
+  "start": 499.0895,
+  "end": 499.3495
+ },
+ {
+  "word": "who",
+  "start": 499.3495,
+  "end": 499.6495
+ },
+ {
+  "word": "had",
+  "start": 499.6495,
+  "end": 499.8495
+ },
+ {
+  "word": "sold",
+  "start": 499.8495,
+  "end": 500.2095
+ },
+ {
+  "word": "in",
+  "start": 500.2095,
+  "end": 500.3695
+ },
+ {
+  "word": "secret",
+  "start": 500.3695,
+  "end": 500.7095
+ },
+ {
+  "word": "while",
+  "start": 500.7095,
+  "end": 501.0695
+ },
+ {
+  "word": "his",
+  "start": 501.0695,
+  "end": 501.1895
+ },
+ {
+  "word": "partner",
+  "start": 501.1895,
+  "end": 501.5695
+ },
+ {
+  "word": "bid",
+  "start": 501.5695,
+  "end": 501.8295
+ },
+ {
+  "word": "the",
+  "start": 501.8295,
+  "end": 501.9695
+ },
+ {
+  "word": "price",
+  "start": 501.9695,
+  "end": 502.2495
+ },
+ {
+  "word": "up,",
+  "start": 502.2495,
+  "end": 503.0495
+ },
+ {
+  "word": "came",
+  "start": 503.0495,
+  "end": 503.1895
+ },
+ {
+  "word": "out",
+  "start": 503.1895,
+  "end": 503.3895
+ },
+ {
+  "word": "ahead:",
+  "start": 503.3895,
+  "end": 504.1695
+ },
+ {
+  "word": "his",
+  "start": 504.6295,
+  "end": 504.7695
+ },
+ {
+  "word": "profit",
+  "start": 504.7695,
+  "end": 505.1095
+ },
+ {
+  "word": "is",
+  "start": 505.1095,
+  "end": 505.3095
+ },
+ {
+  "word": "commonly",
+  "start": 505.3095,
+  "end": 505.7895
+ },
+ {
+  "word": "estimated",
+  "start": 505.7895,
+  "end": 506.2695
+ },
+ {
+  "word": "at",
+  "start": 506.2695,
+  "end": 506.6295
+ },
+ {
+  "word": "eleven",
+  "start": 506.6295,
+  "end": 506.9895
+ },
+ {
+  "word": "to",
+  "start": 506.9895,
+  "end": 507.3295
+ },
+ {
+  "word": "twelve",
+  "start": 507.3295,
+  "end": 507.6695
+ },
+ {
+  "word": "million",
+  "start": 507.6695,
+  "end": 508.4495
+ },
+ {
+  "word": "dollars.",
+  "start": 508.4495,
+  "end": 509.189
+ },
+ {
+  "word": "An",
+  "start": 509.1895,
+  "end": 509.3695
+ },
+ {
+  "word": "estimate",
+  "start": 509.3695,
+  "end": 510.0895
+ },
+ {
+  "word": "no",
+  "start": 510.0895,
+  "end": 510.3495
+ },
+ {
+  "word": "audited",
+  "start": 510.3495,
+  "end": 510.7095
+ },
+ {
+  "word": "figure",
+  "start": 510.7095,
+  "end": 511.1095
+ },
+ {
+  "word": "exists",
+  "start": 511.1095,
+  "end": 511.5495
+ },
+ {
+  "word": "but",
+  "start": 512.3495,
+  "end": 512.4695
+ },
+ {
+  "word": "the",
+  "start": 512.4695,
+  "end": 512.5695
+ },
+ {
+  "word": "direction",
+  "start": 512.5695,
+  "end": 512.944
+ },
+ {
+  "word": "is",
+  "start": 512.944,
+  "end": 513.364
+ },
+ {
+  "word": "not",
+  "start": 513.364,
+  "end": 513.624
+ },
+ {
+  "word": "in",
+  "start": 513.624,
+  "end": 513.784
+ },
+ {
+  "word": "doubt.",
+  "start": 513.784,
+  "end": 514.464
+ },
+ {
+  "word": "The",
+  "start": 514.984,
+  "end": 515.084
+ },
+ {
+  "word": "man",
+  "start": 515.084,
+  "end": 515.304
+ },
+ {
+  "word": "who",
+  "start": 515.304,
+  "end": 515.444
+ },
+ {
+  "word": "built",
+  "start": 515.444,
+  "end": 515.664
+ },
+ {
+  "word": "the",
+  "start": 515.664,
+  "end": 515.824
+ },
+ {
+  "word": "corner",
+  "start": 515.824,
+  "end": 516.084
+ },
+ {
+  "word": "was",
+  "start": 516.084,
+  "end": 516.384
+ },
+ {
+  "word": "out",
+  "start": 516.384,
+  "end": 516.624
+ },
+ {
+  "word": "before",
+  "start": 516.624,
+  "end": 516.924
+ },
+ {
+  "word": "it",
+  "start": 516.924,
+  "end": 517.164
+ },
+ {
+  "word": "fell;",
+  "start": 517.164,
+  "end": 517.944
+ },
+ {
+  "word": "the",
+  "start": 518.224,
+  "end": 518.324
+ },
+ {
+  "word": "men",
+  "start": 518.324,
+  "end": 518.504
+ },
+ {
+  "word": "left",
+  "start": 518.504,
+  "end": 518.784
+ },
+ {
+  "word": "holding",
+  "start": 518.784,
+  "end": 519.104
+ },
+ {
+  "word": "gold",
+  "start": 519.104,
+  "end": 519.504
+ },
+ {
+  "word": "at",
+  "start": 519.504,
+  "end": 519.744
+ },
+ {
+  "word": "the",
+  "start": 519.744,
+  "end": 519.864
+ },
+ {
+  "word": "top",
+  "start": 519.864,
+  "end": 520.164
+ },
+ {
+  "word": "were",
+  "start": 520.164,
+  "end": 520.664
+ },
+ {
+  "word": "the",
+  "start": 520.664,
+  "end": 520.804
+ },
+ {
+  "word": "ones",
+  "start": 520.804,
+  "end": 521.084
+ },
+ {
+  "word": "who",
+  "start": 521.084,
+  "end": 521.224
+ },
+ {
+  "word": "had",
+  "start": 521.224,
+  "end": 521.364
+ },
+ {
+  "word": "believed",
+  "start": 521.364,
+  "end": 521.704
+ },
+ {
+  "word": "him.",
+  "start": 521.704,
+  "end": 521.844
+ },
+ {
+  "word": "Congress",
+  "start": 523.144,
+  "end": 523.504
+ },
+ {
+  "word": "counted",
+  "start": 523.504,
+  "end": 523.824
+ },
+ {
+  "word": "it",
+  "start": 523.824,
+  "end": 523.984
+ },
+ {
+  "word": "too:",
+  "start": 523.984,
+  "end": 524.624
+ },
+ {
+  "word": "the",
+  "start": 525.044,
+  "end": 525.144
+ },
+ {
+  "word": "House",
+  "start": 525.144,
+  "end": 525.384
+ },
+ {
+  "word": "Committee",
+  "start": 525.384,
+  "end": 525.664
+ },
+ {
+  "word": "on",
+  "start": 525.664,
+  "end": 526.024
+ },
+ {
+  "word": "Banking",
+  "start": 526.024,
+  "end": 526.364
+ },
+ {
+  "word": "and",
+  "start": 526.364,
+  "end": 526.564
+ },
+ {
+  "word": "Currency,",
+  "start": 526.564,
+  "end": 526.604
+ },
+ {
+  "word": "under",
+  "start": 526.604,
+  "end": 527.204
+ },
+ {
+  "word": "James",
+  "start": 527.204,
+  "end": 527.644
+ },
+ {
+  "word": "Garfield,",
+  "start": 527.644,
+  "end": 528.024
+ },
+ {
+  "word": "reported",
+  "start": 528.024,
+  "end": 528.804
+ },
+ {
+  "word": "on",
+  "start": 528.804,
+  "end": 529.124
+ },
+ {
+  "word": "the",
+  "start": 529.124,
+  "end": 529.264
+ },
+ {
+  "word": "first",
+  "start": 529.264,
+  "end": 529.644
+ },
+ {
+  "word": "of",
+  "start": 529.644,
+  "end": 529.764
+ },
+ {
+  "word": "March,",
+  "start": 529.764,
+  "end": 530.144
+ },
+ {
+  "word": "1870",
+  "start": 530.144,
+  "end": 532.024
+ },
+ {
+  "word": "a",
+  "start": 532.024,
+  "end": 532.064
+ },
+ {
+  "word": "conspiracy",
+  "start": 532.064,
+  "end": 532.564
+ },
+ {
+  "word": "to",
+  "start": 532.564,
+  "end": 532.884
+ },
+ {
+  "word": "force",
+  "start": 532.884,
+  "end": 533.184
+ },
+ {
+  "word": "the",
+  "start": 533.184,
+  "end": 533.324
+ },
+ {
+  "word": "price",
+  "start": 533.324,
+  "end": 533.624
+ },
+ {
+  "word": "of",
+  "start": 533.624,
+  "end": 533.764
+ },
+ {
+  "word": "gold",
+  "start": 533.764,
+  "end": 534.044
+ },
+ {
+  "word": "artificially",
+  "start": 534.044,
+  "end": 534.864
+ },
+ {
+  "word": "upward.",
+  "start": 534.864,
+  "end": 535.724
+ },
+ {
+  "word": "The",
+  "start": 536.084,
+  "end": 536.184
+ },
+ {
+  "word": "attempts",
+  "start": 536.184,
+  "end": 536.404
+ },
+ {
+  "word": "to",
+  "start": 536.404,
+  "end": 536.544
+ },
+ {
+  "word": "compromise",
+  "start": 536.544,
+  "end": 536.924
+ },
+ {
+  "word": "the",
+  "start": 536.924,
+  "end": 537.224
+ },
+ {
+  "word": "President",
+  "start": 537.224,
+  "end": 537.504
+ },
+ {
+  "word": "and",
+  "start": 537.504,
+  "end": 537.884
+ },
+ {
+  "word": "his",
+  "start": 537.884,
+  "end": 538.064
+ },
+ {
+  "word": "family,",
+  "start": 538.064,
+  "end": 538.664
+ },
+ {
+  "word": "the",
+  "start": 538.664,
+  "end": 538.684
+ },
+ {
+  "word": "committee",
+  "start": 538.684,
+  "end": 538.924
+ },
+ {
+  "word": "found,",
+  "start": 538.924,
+  "end": 539.684
+ },
+ {
+  "word": "had",
+  "start": 539.684,
+  "end": 539.784
+ },
+ {
+  "word": "utterly",
+  "start": 539.784,
+  "end": 540.204
+ },
+ {
+  "word": "failed.",
+  "start": 540.204,
+  "end": 541.084
+ },
+ {
+  "word": "Gould",
+  "start": 541.704,
+  "end": 541.864
+ },
+ {
+  "word": "was",
+  "start": 541.864,
+  "end": 542.084
+ },
+ {
+  "word": "excoriated,",
+  "start": 542.084,
+  "end": 543.264
+ },
+ {
+  "word": "Corbin",
+  "start": 543.264,
+  "end": 543.664
+ },
+ {
+  "word": "condemned,",
+  "start": 543.664,
+  "end": 544.624
+ },
+ {
+  "word": "Butterfield",
+  "start": 544.804,
+  "end": 545.264
+ },
+ {
+  "word": "implicated",
+  "start": 545.264,
+  "end": 545.844
+ },
+ {
+  "word": "as",
+  "start": 545.844,
+  "end": 546.144
+ },
+ {
+  "word": "a",
+  "start": 546.144,
+  "end": 546.264
+ },
+ {
+  "word": "double",
+  "start": 546.264,
+  "end": 546.464
+ },
+ {
+  "word": "agent",
+  "start": 546.464,
+  "end": 547.284
+ },
+ {
+  "word": "and",
+  "start": 547.484,
+  "end": 547.664
+ },
+ {
+  "word": "Grant",
+  "start": 547.664,
+  "end": 547.904
+ },
+ {
+  "word": "was",
+  "start": 547.904,
+  "end": 548.204
+ },
+ {
+  "word": "cleared.",
+  "start": 548.204,
+  "end": 549.004
+ },
+ {
+  "word": "Henry",
+  "start": 549.424,
+  "end": 549.704
+ },
+ {
+  "word": "Adams's",
+  "start": 549.704,
+  "end": 550.184
+ },
+ {
+  "word": "essay",
+  "start": 550.184,
+  "end": 550.584
+ },
+ {
+  "word": "fixed",
+  "start": 550.584,
+  "end": 551.004
+ },
+ {
+  "word": "the",
+  "start": 551.004,
+  "end": 551.244
+ },
+ {
+  "word": "story",
+  "start": 551.244,
+  "end": 551.644
+ },
+ {
+  "word": "in",
+  "start": 551.644,
+  "end": 551.804
+ },
+ {
+  "word": "the",
+  "start": 551.804,
+  "end": 551.864
+ },
+ {
+  "word": "public",
+  "start": 551.864,
+  "end": 552.204
+ },
+ {
+  "word": "mind.",
+  "start": 552.204,
+  "end": 553.064
+ },
+ {
+  "word": "Within",
+  "start": 553.284,
+  "end": 553.384
+ },
+ {
+  "word": "three",
+  "start": 553.384,
+  "end": 553.604
+ },
+ {
+  "word": "years",
+  "start": 553.604,
+  "end": 554.144
+ },
+ {
+  "word": "Fisk",
+  "start": 554.144,
+  "end": 554.284
+ },
+ {
+  "word": "was",
+  "start": 554.284,
+  "end": 554.444
+ },
+ {
+  "word": "dead",
+  "start": 554.444,
+  "end": 555.184
+ },
+ {
+  "word": "shot",
+  "start": 555.184,
+  "end": 555.344
+ },
+ {
+  "word": "by",
+  "start": 555.344,
+  "end": 555.604
+ },
+ {
+  "word": "a",
+  "start": 555.604,
+  "end": 555.764
+ },
+ {
+  "word": "rival,",
+  "start": 555.764,
+  "end": 556.024
+ },
+ {
+  "word": "over",
+  "start": 556.024,
+  "end": 556.344
+ },
+ {
+  "word": "a",
+  "start": 556.344,
+  "end": 556.484
+ },
+ {
+  "word": "quarrel",
+  "start": 556.484,
+  "end": 556.784
+ },
+ {
+  "word": "that",
+  "start": 556.784,
+  "end": 556.984
+ },
+ {
+  "word": "had",
+  "start": 556.984,
+  "end": 557.164
+ },
+ {
+  "word": "nothing",
+  "start": 557.164,
+  "end": 557.524
+ },
+ {
+  "word": "to",
+  "start": 557.524,
+  "end": 557.764
+ },
+ {
+  "word": "do",
+  "start": 557.764,
+  "end": 557.884
+ },
+ {
+  "word": "with",
+  "start": 557.884,
+  "end": 558.024
+ },
+ {
+  "word": "gold.",
+  "start": 558.024,
+  "end": 558.324
+ },
+ {
+  "word": "The",
+  "start": 559.204,
+  "end": 559.364
+ },
+ {
+  "word": "mint",
+  "start": 559.364,
+  "end": 559.504
+ },
+ {
+  "word": "price",
+  "start": 559.504,
+  "end": 559.804
+ },
+ {
+  "word": "never",
+  "start": 559.804,
+  "end": 560.044
+ },
+ {
+  "word": "moved",
+  "start": 560.044,
+  "end": 560.384
+ },
+ {
+  "word": "through",
+  "start": 560.384,
+  "end": 560.604
+ },
+ {
+  "word": "any",
+  "start": 560.604,
+  "end": 560.844
+ },
+ {
+  "word": "of",
+  "start": 560.844,
+  "end": 561.004
+ },
+ {
+  "word": "it:",
+  "start": 561.004,
+  "end": 561.164
+ },
+ {
+  "word": "twenty",
+  "start": 561.784,
+  "end": 562.884
+ },
+ {
+  "word": "dollars",
+  "start": 562.884,
+  "end": 562.974
+ },
+ {
+  "word": "and",
+  "start": 562.974,
+  "end": 563.064
+ },
+ {
+  "word": "sixty-seven",
+  "start": 563.064,
+  "end": 563.154
+ },
+ {
+  "word": "cents",
+  "start": 563.154,
+  "end": 563.244
+ },
+ {
+  "word": "an",
+  "start": 563.244,
+  "end": 563.704
+ },
+ {
+  "word": "ounce,",
+  "start": 563.704,
+  "end": 563.904
+ },
+ {
+  "word": "the",
+  "start": 563.904,
+  "end": 564.644
+ },
+ {
+  "word": "price",
+  "start": 564.644,
+  "end": 564.884
+ },
+ {
+  "word": "that",
+  "start": 564.884,
+  "end": 565.064
+ },
+ {
+  "word": "would",
+  "start": 565.064,
+  "end": 565.184
+ },
+ {
+  "word": "stand",
+  "start": 565.184,
+  "end": 565.544
+ },
+ {
+  "word": "until",
+  "start": 565.544,
+  "end": 565.884
+ },
+ {
+  "word": "1933.",
+  "start": 565.884,
+  "end": 567.844
+ },
+ {
+  "word": "What",
+  "start": 567.844,
+  "end": 567.984
+ },
+ {
+  "word": "moved",
+  "start": 567.984,
+  "end": 568.404
+ },
+ {
+  "word": "was",
+  "start": 568.404,
+  "end": 568.744
+ },
+ {
+  "word": "the",
+  "start": 568.744,
+  "end": 568.944
+ },
+ {
+  "word": "paper",
+  "start": 568.944,
+  "end": 569.204
+ },
+ {
+  "word": "price",
+  "start": 569.204,
+  "end": 570.024
+ },
+ {
+  "word": "the",
+  "start": 570.124,
+  "end": 570.284
+ },
+ {
+  "word": "market's",
+  "start": 570.284,
+  "end": 570.604
+ },
+ {
+  "word": "daily",
+  "start": 570.604,
+  "end": 570.904
+ },
+ {
+  "word": "answer",
+  "start": 570.904,
+  "end": 571.304
+ },
+ {
+  "word": "to",
+  "start": 571.304,
+  "end": 571.504
+ },
+ {
+  "word": "a",
+  "start": 571.504,
+  "end": 571.604
+ },
+ {
+  "word": "question",
+  "start": 571.604,
+  "end": 571.984
+ },
+ {
+  "word": "the",
+  "start": 571.984,
+  "end": 572.504
+ },
+ {
+  "word": "country",
+  "start": 572.504,
+  "end": 572.804
+ },
+ {
+  "word": "had",
+  "start": 572.804,
+  "end": 573.044
+ },
+ {
+  "word": "not",
+  "start": 573.044,
+  "end": 573.324
+ },
+ {
+  "word": "finished",
+  "start": 573.324,
+  "end": 573.684
+ },
+ {
+  "word": "answering:",
+  "start": 573.684,
+  "end": 574.084
+ },
+ {
+  "word": "what",
+  "start": 574.984,
+  "end": 575.164
+ },
+ {
+  "word": "is",
+  "start": 575.164,
+  "end": 575.484
+ },
+ {
+  "word": "a",
+  "start": 575.484,
+  "end": 575.604
+ },
+ {
+  "word": "dollar",
+  "start": 575.604,
+  "end": 575.844
+ },
+ {
+  "word": "worth,",
+  "start": 575.844,
+  "end": 576.164
+ },
+ {
+  "word": "when",
+  "start": 576.164,
+  "end": 576.804
+ },
+ {
+  "word": "it",
+  "start": 576.804,
+  "end": 576.924
+ },
+ {
+  "word": "cannot",
+  "start": 576.924,
+  "end": 577.244
+ },
+ {
+  "word": "be",
+  "start": 577.244,
+  "end": 577.464
+ },
+ {
+  "word": "swapped",
+  "start": 577.464,
+  "end": 577.784
+ },
+ {
+  "word": "for",
+  "start": 577.784,
+  "end": 578.044
+ },
+ {
+  "word": "gold?",
+  "start": 578.044,
+  "end": 578.324
+ },
+ {
+  "word": "In",
+  "start": 579.344,
+  "end": 579.484
+ },
+ {
+  "word": "1869,",
+  "start": 579.484,
+  "end": 580.224
+ },
+ {
+  "word": "the",
+  "start": 580.224,
+  "end": 580.744
+ },
+ {
+  "word": "Treasury",
+  "start": 580.744,
+  "end": 581.084
+ },
+ {
+  "word": "answered",
+  "start": 581.084,
+  "end": 581.564
+ },
+ {
+  "word": "by",
+  "start": 581.564,
+  "end": 581.784
+ },
+ {
+  "word": "selling.",
+  "start": 581.784,
+  "end": 582.644
+ },
+ {
+  "word": "The",
+  "start": 582.944,
+  "end": 583.064
+ },
+ {
+  "word": "question",
+  "start": 583.064,
+  "end": 583.364
+ },
+ {
+  "word": "outlived",
+  "start": 583.364,
+  "end": 583.844
+ },
+ {
+  "word": "the",
+  "start": 583.844,
+  "end": 584.104
+ },
+ {
+  "word": "corner",
+  "start": 584.104,
+  "end": 584.364
+ },
+ {
+  "word": "and",
+  "start": 584.364,
+  "end": 584.644
+ },
+ {
+  "word": "the",
+  "start": 584.644,
+  "end": 584.764
+ },
+ {
+  "word": "committee.",
+  "start": 584.764,
+  "end": 585.044
+ },
+ {
+  "word": "It",
+  "start": 585.804,
+  "end": 585.904
+ },
+ {
+  "word": "would",
+  "start": 585.904,
+  "end": 586.004
+ },
+ {
+  "word": "be",
+  "start": 586.004,
+  "end": 586.104
+ },
+ {
+  "word": "asked",
+  "start": 586.104,
+  "end": 586.364
+ },
+ {
+  "word": "again",
+  "start": 586.364,
+  "end": 586.644
+ },
+ {
+  "word": "in",
+  "start": 587.1786,
+  "end": 587.2786
+ },
+ {
+  "word": "1893,",
+  "start": 587.2786,
+  "end": 588.7386
+ },
+ {
+  "word": "in",
+  "start": 588.7386,
+  "end": 588.7586
+ },
+ {
+  "word": "1907,",
+  "start": 588.7586,
+  "end": 590.0386
+ },
+ {
+  "word": "and",
+  "start": 590.0386,
+  "end": 590.1386
+ },
+ {
+  "word": "at",
+  "start": 590.1386,
+  "end": 590.4186
+ },
+ {
+  "word": "last",
+  "start": 590.4186,
+  "end": 590.6386
+ },
+ {
+  "word": "in",
+  "start": 590.6386,
+  "end": 590.8386
+ },
+ {
+  "word": "1933,",
+  "start": 590.8386,
+  "end": 592.2186
+ },
+ {
+  "word": "when",
+  "start": 592.2186,
+  "end": 592.3186
+ },
+ {
+  "word": "the",
+  "start": 592.3186,
+  "end": 592.4386
+ },
+ {
+  "word": "government",
+  "start": 592.4386,
+  "end": 592.7786
+ },
+ {
+  "word": "stopped",
+  "start": 592.7786,
+  "end": 593.2186
+ },
+ {
+  "word": "selling",
+  "start": 593.2186,
+  "end": 593.5986
+ },
+ {
+  "word": "gold",
+  "start": 593.5986,
+  "end": 593.8786
+ },
+ {
+  "word": "to",
+  "start": 593.8786,
+  "end": 594.0186
+ },
+ {
+  "word": "the",
+  "start": 594.0186,
+  "end": 594.1586
+ },
+ {
+  "word": "market,",
+  "start": 594.1586,
+  "end": 594.3986
+ },
+ {
+  "word": "and",
+  "start": 594.3986,
+  "end": 594.9186
+ },
+ {
+  "word": "ordered",
+  "start": 594.9186,
+  "end": 595.2386
+ },
+ {
+  "word": "the",
+  "start": 595.2386,
+  "end": 595.4186
+ },
+ {
+  "word": "market's",
+  "start": 595.4186,
+  "end": 595.7586
+ },
+ {
+  "word": "gold",
+  "start": 595.7586,
+  "end": 596.0586
+ },
+ {
+  "word": "delivered",
+  "start": 596.0586,
+  "end": 596.5186
+ },
+ {
+  "word": "to",
+  "start": 596.5186,
+  "end": 596.7186
+ },
+ {
+  "word": "it",
+  "start": 596.7186,
+  "end": 596.9386
+ },
+ {
+  "word": "instead.",
+  "start": 596.9386,
+  "end": 597.9586
+ }
+]

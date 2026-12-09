@@ -1253,5 +1253,25 @@
  "matched_tokens": 1528,
  "tokens": 1641,
  "entries": 1641,
- "raw_entries": 1517
+ "raw_entries": 1517,
+ "stamp_corrections": [
+  {
+   "atom_index": 1106,
+   "word": "That",
+   "cue": "E16_069",
+   "field": "start",
+   "old_start": 399.8949,
+   "new_start": 399.98,
+   "reason": "Gate 4 assembly triage (2026-12-08): the derived stamp sits at the head of the inter-sentence pause, 0.1 ms before the E16_42/E16_43 edge (399.895), so the assembly fresh-build's leftover scan charged the atom to E16_42 as speech that statement omits. Measured on the sealed master (P1-r2.wav) with the toolchain's own detector (acoustic_onsets, -42 dB, 10 ms frames): the pause runs 399.89-399.98; a 1 ms envelope scan crosses -42 dB at 399.982 and reaches full attack at 400.001. The word is spoken inside E16_43's span, so the stamp is corrected to the measured acoustic onset 399.98. The sealed narration, the master audio and the shot edges are untouched. Supersedes this log's out_of_span_matches entry for cue E16_069 form 'that'."
+  },
+  {
+   "atom_index": 1191,
+   "word": "At",
+   "cue": "E16_072",
+   "field": "start",
+   "old_start": 430.3149,
+   "new_start": 430.33,
+   "reason": "Gate 4 assembly triage (2026-12-08): the derived stamp sits at the head of the pause after 'landed.', 0.1 ms before the E16_45/E16_46 edge (430.315), so the assembly fresh-build's leftover scan charged the atom to E16_45. Measured on the sealed master (P1-r2.wav): the pause after 'landed.' runs to 430.27, where a 3 ms transient click (peak -32.9 dB, not the word) ends the toolchain's measured silence; the floor then holds until 430.329 and the word's attack rises from 430.330 (-40.7 dB) to full energy at 430.335-430.345. The word is spoken inside E16_46's span, so the stamp is corrected to the measured acoustic onset 430.33. The sealed narration, the master audio and the shot edges are untouched. Supersedes this log's out_of_span_matches entry for cue E16_072 form 'at'."
+  }
+ ]
 }
