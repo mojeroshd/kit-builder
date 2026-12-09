@@ -14,7 +14,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "\"One sixty \u2014 for any part of five millions!\"",
+     "text": "\"One sixty — for any part of five millions!\"",
      "words": [
       {
        "text": "\"One",
@@ -25,7 +25,7 @@
        "at": 0.0
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 0.0
       },
       {
@@ -65,7 +65,7 @@
    "asset": {
     "file": "photo-gold-board.jpg"
    },
-   "credit": "The Gold Room bulletin board on Black Friday, September 24, 1869 \u00b7 Library of Congress (LCCN 2006685436)"
+   "credit": "The Gold Room bulletin board on Black Friday, September 24, 1869 · Library of Congress (LCCN 2006685436)"
   },
   {
    "shot_id": "E16_02",
@@ -170,7 +170,7 @@
       },
       {
        "text": "up",
-       "at": 8.5
+       "at": 8.63
       },
       {
        "text": "the",
@@ -217,7 +217,7 @@
    "asset": {
     "file": "photo-panic-floor.jpg"
    },
-   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive"
+   "credit": "Harper's Weekly, October 16, 1869 · Internet Archive"
   },
   {
    "shot_id": "E16_03",
@@ -233,7 +233,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The room had opened at one forty-three. Before noon, the dial touched one sixty-two and a half \u2014 the highest print of the day.",
+     "text": "The room had opened at one forty-three. Before noon, the dial touched one sixty-two and a half — the highest print of the day.",
      "words": [
       {
        "text": "The",
@@ -253,7 +253,7 @@
       },
       {
        "text": "at",
-       "at": 0.68
+       "at": 0.86
       },
       {
        "text": "one",
@@ -304,7 +304,7 @@
        "at": 4.8
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 4.8
       },
       {
@@ -321,7 +321,7 @@
       },
       {
        "text": "of",
-       "at": 6.28
+       "at": 6.45
       },
       {
        "text": "the",
@@ -344,7 +344,7 @@
    "asset": {
     "file": "photo-gold-indicator.jpg"
    },
-   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD INDICATOR' \u00b7 Internet Archive"
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD INDICATOR' · Internet Archive"
   },
   {
    "shot_id": "E16_04",
@@ -463,7 +463,7 @@
    "asset": {
     "file": "photo-gold-room-b.jpg"
    },
-   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD ROOM' \u00b7 Internet Archive"
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE GOLD ROOM' · Internet Archive"
   },
   {
    "shot_id": "E16_05",
@@ -567,7 +567,7 @@
    "asset": {
     "file": "photo-washington.jpg"
    },
-   "credit": "U.S. Treasury Building, Washington \u00b7 New York Public Library (Langenheim stereoscopic view)"
+   "credit": "U.S. Treasury Building, Washington · New York Public Library (Langenheim stereoscopic view)"
   },
   {
    "shot_id": "E16_06",
@@ -682,7 +682,7 @@
    "asset": {
     "file": "photo-treasury-vault.jpg"
    },
-   "credit": "U.S. Treasury reserve vault, Cash Room \u00b7 Library of Congress (LCCN 2016852684)"
+   "credit": "U.S. Treasury reserve vault, Cash Room · Library of Congress (LCCN 2016852684)"
   },
   {
    "shot_id": "E16_07",
@@ -708,7 +708,7 @@
      "claim": "C22"
     },
     "label": {
-     "text": "ABOUT \u00b7 THE GOLD OUTSIDE THE VAULTS",
+     "text": "ABOUT · THE GOLD OUTSIDE THE VAULTS",
      "reveal": [
       0.3,
       1.0
@@ -724,7 +724,7 @@
    "asset": {
     "file": "photo-gold-bars.jpg"
    },
-   "credit": "San Francisco Mint basement, employees with gold ingots \u00b7 U.S. National Archives (NARA 296561)"
+   "credit": "San Francisco Mint basement, employees with gold ingots · U.S. National Archives (NARA 296561)"
   },
   {
    "shot_id": "E16_08",
@@ -741,7 +741,7 @@
      "words": [
       {
        "text": "Jay",
-       "at": 0.0
+       "at": 0.19
       },
       {
        "text": "Gould",
@@ -761,7 +761,7 @@
       },
       {
        "text": "set",
-       "at": 1.86
+       "at": 2.01
       },
       {
        "text": "out",
@@ -785,7 +785,7 @@
       },
       {
        "text": "then",
-       "at": 3.34
+       "at": 3.46
       },
       {
        "text": "name",
@@ -821,7 +821,7 @@
       },
       {
        "text": "they",
-       "at": 6.0
+       "at": 6.17
       },
       {
        "text": "did",
@@ -848,7 +848,7 @@
    "asset": {
     "file": "photo-gould-a.jpg"
    },
-   "credit": "Jay Gould \u00b7 Library of Congress, Bain News Service (ggbain.03807)"
+   "credit": "Jay Gould · Library of Congress, Bain News Service (ggbain.03807)"
   },
   {
    "shot_id": "E16_09",
@@ -874,7 +874,7 @@
      "claim": "C04"
     },
     "label": {
-     "text": "ABOUT \u00b7 IN THE TREASURY'S VAULTS",
+     "text": "ABOUT · IN THE TREASURY'S VAULTS",
      "reveal": [
       0.3,
       1.0
@@ -890,7 +890,7 @@
    "asset": {
     "file": "photo-gold-vault.jpg"
    },
-   "credit": "U.S. Treasury Cash Room vault \u00b7 Library of Congress (LCCN 2016852700)"
+   "credit": "U.S. Treasury Cash Room vault · Library of Congress (LCCN 2016852700)"
   },
   {
    "shot_id": "E16_10",
@@ -911,7 +911,7 @@
      "words": [
       {
        "text": "So",
-       "at": 0.0
+       "at": 0.105
       },
       {
        "text": "the",
@@ -1027,7 +1027,7 @@
       },
       {
        "text": "And",
-       "at": 8.42
+       "at": 8.725
       },
       {
        "text": "the",
@@ -1072,7 +1072,7 @@
    "asset": {
     "file": "photo-wall-street.jpg"
    },
-   "credit": "View in Wall Street from Corner of Broad (1867) \u00b7 U.S. National Archives (NARA 513348)"
+   "credit": "View in Wall Street from Corner of Broad (1867) · U.S. National Archives (NARA 513348)"
   },
   {
    "shot_id": "E16_11",
@@ -1175,7 +1175,7 @@
    "asset": {
     "file": "photo-grant-a.jpg"
    },
-   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.05120)"
+   "credit": "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.05120)"
   },
   {
    "shot_id": "E16_12",
@@ -1350,7 +1350,7 @@
    "asset": {
     "file": "photo-greenback.jpg"
    },
-   "credit": "$100 Legal Tender Note, Series 1862-63 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "$100 Legal Tender Note, Series 1862-63 · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_13",
@@ -1578,7 +1578,7 @@
    "asset": {
     "file": "photo-gold-room-c.jpg"
    },
-   "credit": "New York Stock Exchange building, Broad Street \u00b7 New York Public Library (Dennis Collection stereoscopic view)"
+   "credit": "New York Stock Exchange building, Broad Street · New York Public Library (Dennis Collection stereoscopic view)"
   },
   {
    "shot_id": "E16_15",
@@ -1666,7 +1666,7 @@
    "asset": {
     "file": "photo-greenback-50.jpg"
    },
-   "credit": "$50 Legal Tender Note, Series 1862 \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "$50 Legal Tender Note, Series 1862 · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_16",
@@ -1956,7 +1956,7 @@
    "asset": {
     "file": "photo-boutwell-a.jpg"
    },
-   "credit": "George S. Boutwell \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03788)"
+   "credit": "George S. Boutwell · Library of Congress, Brady-Handy Collection (cwpbh.03788)"
   },
   {
    "shot_id": "E16_18",
@@ -1970,7 +1970,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "PUBLIC CREDIT ACT \u00b7 MARCH 18, 1869",
+     "text": "PUBLIC CREDIT ACT · MARCH 18, 1869",
      "reveal": [
       11.85,
       12.65
@@ -1990,7 +1990,7 @@
    "asset": {
     "file": "doc-public-credit-act.jpg"
    },
-   "credit": "Public Credit Act, 16 Stat. 1 \u00b7 U.S. Statutes at Large, vol. 16 (Internet Archive; govinfo STATUTE-16)"
+   "credit": "Public Credit Act, 16 Stat. 1 · U.S. Statutes at Large, vol. 16 (Internet Archive; govinfo STATUTE-16)"
   },
   {
    "shot_id": "E16_19",
@@ -2006,10 +2006,10 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back. Everyone who has sold gold short must then come to you, at your price, or fail.",
+     "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit — then lend none of it back. Everyone who has sold gold short must then come to you, at your price, or fail.",
      "groups": [
       {
-       "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit \u2014 then lend none of it back.",
+       "text": "A corner is a machine with two moving parts: buy the supply, quietly and on credit — then lend none of it back.",
        "at": 0.0
       },
       {
@@ -2033,7 +2033,7 @@
    "asset": {
     "file": "photo-gold-room-e.jpg"
    },
-   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE LONG ROOM' \u00b7 Internet Archive"
+   "credit": "Medbery, Men and Mysteries of Wall Street (1870), plate 'THE LONG ROOM' · Internet Archive"
   },
   {
    "shot_id": "E16_20",
@@ -2046,7 +2046,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Gould tested it in the spring of 1869: seven million dollars of purchases, the price up from one thirty-two into the low one forties \u2014 until Boutwell sold in May and knocked it back down.",
+     "text": "Gould tested it in the spring of 1869: seven million dollars of purchases, the price up from one thirty-two into the low one forties — until Boutwell sold in May and knocked it back down.",
      "words": [
       {
        "text": "Gould",
@@ -2145,12 +2145,12 @@
        "at": 6.8
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 6.8
       },
       {
        "text": "until",
-       "at": 7.22
+       "at": 7.65
       },
       {
        "text": "Boutwell",
@@ -2201,7 +2201,7 @@
    "asset": {
     "file": "photo-gold-room-f.jpg"
    },
-   "credit": "W. W. Fowler, Ten Years in Wall Street (1870), plate 'View of the Gold Room' \u00b7 Internet Archive"
+   "credit": "W. W. Fowler, Ten Years in Wall Street (1870), plate 'View of the Gold Room' · Internet Archive"
   },
   {
    "shot_id": "E16_21",
@@ -2218,11 +2218,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The rehearsal taught Gould the lesson his corner would stand on: the buying worked. Only one thing in America could stop it \u2014 the Treasury's hundred million. So the machine needed a second part: an argument.",
+     "text": "The rehearsal taught Gould the lesson his corner would stand on: the buying worked. Only one thing in America could stop it — the Treasury's hundred million. So the machine needed a second part: an argument.",
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.12
       },
       {
        "text": "rehearsal",
@@ -2309,7 +2309,7 @@
        "at": 6.76
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 6.76
       },
       {
@@ -2377,7 +2377,7 @@
    "asset": {
     "file": "photo-gold-hoard.jpg"
    },
-   "credit": "Sacks of coin, San Francisco Mint \u00b7 U.S. National Archives (NARA 296610)"
+   "credit": "Sacks of coin, San Francisco Mint · U.S. National Archives (NARA 296610)"
   },
   {
    "shot_id": "E16_22",
@@ -2393,7 +2393,7 @@
    "asset": {
     "file": "map-erie.jpg"
    },
-   "credit": "Map of the Erie Railway and its Connections (Colton, 1869) \u00b7 Library of Congress (98688655)"
+   "credit": "Map of the Erie Railway and its Connections (Colton, 1869) · Library of Congress (98688655)"
   },
   {
    "shot_id": "E16_23",
@@ -2495,7 +2495,7 @@
    "asset": {
     "file": "photo-steamer.jpg"
    },
-   "credit": "Fall River steamer Bristol in drydock \u00b7 New York Public Library (E. & H.T. Anthony stereoscopic view)"
+   "credit": "Fall River steamer Bristol in drydock · New York Public Library (E. & H.T. Anthony stereoscopic view)"
   },
   {
    "shot_id": "E16_24",
@@ -2551,7 +2551,7 @@
       },
       {
        "text": "fictitiousness",
-       "at": 2.42
+       "at": 2.595
       },
       {
        "text": "about",
@@ -2650,7 +2650,7 @@
    "asset": {
     "file": "photo-grant-b.jpg"
    },
-   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.03890)"
+   "credit": "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.03890)"
   },
   {
    "shot_id": "E16_25",
@@ -2733,7 +2733,7 @@
    "asset": {
     "file": "photo-gould-b.jpg"
    },
-   "credit": "Jay Gould, by Eastman Johnson \u00b7 Smithsonian National Portrait Gallery, via Wikimedia Commons"
+   "credit": "Jay Gould, by Eastman Johnson · Smithsonian National Portrait Gallery, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_26",
@@ -2886,7 +2886,7 @@
    "asset": {
     "file": "photo-grant-c.jpg"
    },
-   "credit": "Ulysses S. Grant, full-length, 1869 \u00b7 Library of Congress (item 96522384)"
+   "credit": "Ulysses S. Grant, full-length, 1869 · Library of Congress (item 96522384)"
   },
   {
    "shot_id": "E16_27",
@@ -2924,7 +2924,7 @@
    "asset": {
     "file": "photo-gold-coins-b.jpg"
    },
-   "credit": "1877 $50 Half Union gold pattern (J-1546) \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "1877 $50 Half Union gold pattern (J-1546) · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_28",
@@ -3016,7 +3016,7 @@
    "asset": {
     "file": "photo-butterfield.jpg"
    },
-   "credit": "Daniel Butterfield \u00b7 U.S. National Archives (NARA 528811)"
+   "credit": "Daniel Butterfield · U.S. National Archives (NARA 528811)"
   },
   {
    "shot_id": "E16_29",
@@ -3029,7 +3029,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Gould gave him a check for ten thousand dollars \u2014 more than his salary \u2014 to tip the ring off when the government sold.",
+     "text": "Gould gave him a check for ten thousand dollars — more than his salary — to tip the ring off when the government sold.",
      "words": [
       {
        "text": "Gould",
@@ -3068,7 +3068,7 @@
        "at": 2.63
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 2.63
       },
       {
@@ -3088,12 +3088,12 @@
        "at": 3.12
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 3.12
       },
       {
        "text": "to",
-       "at": 3.5
+       "at": 3.915
       },
       {
        "text": "tip",
@@ -3154,7 +3154,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The ring reached for the household itself: a half-million- dollar account in the President's secretary's name \u2014 Horace Porter refused it in writing \u2014",
+     "text": "The ring reached for the household itself: a half-million- dollar account in the President's secretary's name — Horace Porter refused it in writing —",
      "words": [
       {
        "text": "The",
@@ -3221,7 +3221,7 @@
        "at": 5.74
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 5.74
       },
       {
@@ -3249,7 +3249,7 @@
        "at": 7.72
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 7.72
       }
      ],
@@ -3265,7 +3265,7 @@
    "asset": {
     "file": "photo-porter.jpg"
    },
-   "credit": "Horace Porter \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00589)"
+   "credit": "Horace Porter · Library of Congress, Brady-Handy Collection (cwpbh.00589)"
   },
   {
    "shot_id": "E16_31",
@@ -3342,7 +3342,7 @@
       },
       {
        "text": "declined.",
-       "at": 5.0
+       "at": 5.105
       }
      ],
      "zone": "lower",
@@ -3501,7 +3501,7 @@
    "asset": {
     "file": "photo-treasury-building.jpg"
    },
-   "credit": "U.S. Treasury Building, 1860 \u00b7 Library of Congress (00652417)"
+   "credit": "U.S. Treasury Building, 1860 · Library of Congress (00652417)"
   },
   {
    "shot_id": "E16_33",
@@ -3593,7 +3593,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Gould's stake climbed from ten million dollars toward eighteen million \u2014 buying in size from September 2, Fisk heavily from the fifteenth.",
+     "text": "Gould's stake climbed from ten million dollars toward eighteen million — buying in size from September 2, Fisk heavily from the fifteenth.",
      "words": [
       {
        "text": "Gould's",
@@ -3629,14 +3629,14 @@
       },
       {
        "text": "eighteen",
-       "at": 2.22
+       "at": 2.45
       },
       {
        "text": "million",
        "at": 2.86
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 2.86
       },
       {
@@ -3665,7 +3665,7 @@
       },
       {
        "text": "Fisk",
-       "at": 5.76
+       "at": 6.01
       },
       {
        "text": "heavily",
@@ -3697,7 +3697,7 @@
    "asset": {
     "file": "doc-erie-cert.jpg"
    },
-   "credit": "Erie Railroad Company common stock certificate, 1869 \u00b7 Wikimedia Commons"
+   "credit": "Erie Railroad Company common stock certificate, 1869 · Wikimedia Commons"
   },
   {
    "shot_id": "E16_35",
@@ -3711,7 +3711,7 @@
    "props": {
     "camera_move": "pan-v",
     "caption": {
-     "text": "NEW-YORK TRIBUNE \u00b7 SEPTEMBER 8, 1869",
+     "text": "NEW-YORK TRIBUNE · SEPTEMBER 8, 1869",
      "reveal": [
       11.37,
       12.17
@@ -3731,7 +3731,7 @@
    "asset": {
     "file": "doc-tribune-sep8.jpg"
    },
-   "credit": "New-York Tribune, September 8, 1869, money market page \u00b7 Library of Congress, Chronicling America (sn83030214)"
+   "credit": "New-York Tribune, September 8, 1869, money market page · Library of Congress, Chronicling America (sn83030214)"
   },
   {
    "shot_id": "E16_36",
@@ -3747,7 +3747,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "On September 12, Grant wrote that the policy would hold \u2014 and Corbin was made to write urging him not to sell. That letter is where the corner began to die.",
+     "text": "On September 12, Grant wrote that the policy would hold — and Corbin was made to write urging him not to sell. That letter is where the corner began to die.",
      "words": [
       {
        "text": "On",
@@ -3790,7 +3790,7 @@
        "at": 2.74
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 2.74
       },
       {
@@ -3831,7 +3831,7 @@
       },
       {
        "text": "to",
-       "at": 5.76
+       "at": 5.92
       },
       {
        "text": "sell.",
@@ -3886,7 +3886,7 @@
    "asset": {
     "file": "photo-washington-pa.jpg"
    },
-   "credit": "Bird's-eye view of Washington, Pennsylvania (Fowler, 1897) \u00b7 Library of Congress (75696553)"
+   "credit": "Bird's-eye view of Washington, Pennsylvania (Fowler, 1897) · Library of Congress (75696553)"
   },
   {
    "shot_id": "E16_37",
@@ -3902,7 +3902,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Corbin's letter reached Grant at Washington, Pennsylvania, mid-croquet-game. Grant read it, called it satisfactory, and gave no reply \u2014 until he learned of the account in his secretary's name.",
+     "text": "Corbin's letter reached Grant at Washington, Pennsylvania, mid-croquet-game. Grant read it, called it satisfactory, and gave no reply — until he learned of the account in his secretary's name.",
      "words": [
       {
        "text": "Corbin's",
@@ -3977,12 +3977,12 @@
        "at": 7.54
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 7.54
       },
       {
        "text": "until",
-       "at": 7.92
+       "at": 8.67
       },
       {
        "text": "he",
@@ -4033,7 +4033,7 @@
    "asset": {
     "file": "photo-grant-d.jpg"
    },
-   "credit": "Ulysses S. Grant \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00666)"
+   "credit": "Ulysses S. Grant · Library of Congress, Brady-Handy Collection (cwpbh.00666)"
   },
   {
    "shot_id": "E16_38",
@@ -4057,7 +4057,7 @@
      "out": 13.08
     },
     "attribution": {
-     "text": "JULIA GRANT \u00b7 TO JENNIE CORBIN, SEPTEMBER 1869",
+     "text": "JULIA GRANT · TO JENNIE CORBIN, SEPTEMBER 1869",
      "reveal": [
       4.87,
       5.47
@@ -4114,7 +4114,7 @@
    "asset": {
     "file": "photo-gould-c.jpg"
    },
-   "credit": "Jay Gould, seated \u00b7 Library of Congress (item 2005691512)"
+   "credit": "Jay Gould, seated · Library of Congress (item 2005691512)"
   },
   {
    "shot_id": "E16_40",
@@ -4138,7 +4138,7 @@
      "out": 13.515
     },
     "attribution": {
-     "text": "JAY GOULD \u00b7 TO ABEL CORBIN, 1869",
+     "text": "JAY GOULD · TO ABEL CORBIN, 1869",
      "reveal": [
       2.825,
       3.425
@@ -4167,7 +4167,7 @@
      "claim": "C19"
     },
     "label": {
-     "text": "NEARLY \u00b7 CLEARED IN ONE DAY \u00b7 SEPTEMBER 23",
+     "text": "NEARLY · CLEARED IN ONE DAY · SEPTEMBER 23",
      "reveal": [
       0.3,
       1.0
@@ -4184,7 +4184,7 @@
    "asset": {
     "file": "doc-tribune-sep25.jpg"
    },
-   "credit": "New-York Tribune, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030214)"
+   "credit": "New-York Tribune, September 25, 1869, front page · Library of Congress, Chronicling America (sn83030214)"
   },
   {
    "shot_id": "E16_42",
@@ -4229,11 +4229,11 @@
       },
       {
        "text": "a",
-       "at": 2.31
+       "at": 2.755
       },
       {
        "text": "half.",
-       "at": 2.555
+       "at": 2.755
       },
       {
        "text": "Fisk,",
@@ -4241,7 +4241,7 @@
       },
       {
        "text": "who",
-       "at": 3.2
+       "at": 3.405
       },
       {
        "text": "knew",
@@ -4317,7 +4317,7 @@
       },
       {
        "text": "who",
-       "at": 9.58
+       "at": 9.945
       },
       {
        "text": "knew,",
@@ -4352,7 +4352,7 @@
    "asset": {
     "file": "photo-fisk-a.jpg"
    },
-   "credit": "James Fisk Jr. \u00b7 via Wikimedia Commons (carte-de-visite photograph)"
+   "credit": "James Fisk Jr. · via Wikimedia Commons (carte-de-visite photograph)"
   },
   {
    "shot_id": "E16_43",
@@ -4390,7 +4390,7 @@
    "asset": {
     "file": "photo-boutwell-b.jpg"
    },
-   "credit": "George S. Boutwell, full-length \u00b7 U.S. National Archives (NARA 527400)"
+   "credit": "George S. Boutwell, full-length · U.S. National Archives (NARA 527400)"
   },
   {
    "shot_id": "E16_44",
@@ -4411,7 +4411,7 @@
    "asset": {
     "file": "photo-gold-room-hero.jpg"
    },
-   "credit": "Scene in the New York Gold Room, September 24, 1869 \u00b7 Library of Congress (LCCN 2004667828)"
+   "credit": "Scene in the New York Gold Room, September 24, 1869 · Library of Congress (LCCN 2004667828)"
   },
   {
    "shot_id": "E16_45",
@@ -4424,7 +4424,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "At the top, the Scottish banker James Brown was already selling: a million at one sixty-two, five million at one sixty \u2014 the crack began before the news landed.",
+     "text": "At the top, the Scottish banker James Brown was already selling: a million at one sixty-two, five million at one sixty — the crack began before the news landed.",
      "words": [
       {
        "text": "At",
@@ -4472,7 +4472,7 @@
       },
       {
        "text": "a",
-       "at": 3.66
+       "at": 3.835
       },
       {
        "text": "million",
@@ -4488,11 +4488,11 @@
       },
       {
        "text": "sixty-two,",
-       "at": 5.237
+       "at": 5.535
       },
       {
        "text": "five",
-       "at": 5.327
+       "at": 5.535
       },
       {
        "text": "million",
@@ -4511,7 +4511,7 @@
        "at": 6.29
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 6.29
       },
       {
@@ -4555,7 +4555,7 @@
    "asset": {
     "file": "photo-brown.jpg"
    },
-   "credit": "James Brown in Eastman Johnson, The Brown Family (1869) \u00b7 National Gallery of Art, via Wikimedia Commons"
+   "credit": "James Brown in Eastman Johnson, The Brown Family (1869) · National Gallery of Art, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_46",
@@ -4579,7 +4579,7 @@
    "asset": {
     "file": "photo-telegraph.jpg"
    },
-   "credit": "U.S. Military Telegraph Corps, Richmond, 1865 \u00b7 U.S. National Archives (NARA 530484)"
+   "credit": "U.S. Military Telegraph Corps, Richmond, 1865 · U.S. National Archives (NARA 530484)"
   },
   {
    "shot_id": "E16_47",
@@ -4595,11 +4595,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The corner had needed the vault shut. It opened by a crack \u2014 and a crack was all it took.",
+     "text": "The corner had needed the vault shut. It opened by a crack — and a crack was all it took.",
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.661
       },
       {
        "text": "corner",
@@ -4646,12 +4646,12 @@
        "at": 4.82
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 4.82
       },
       {
        "text": "and",
-       "at": 5.401
+       "at": 5.521
       },
       {
        "text": "a",
@@ -4696,7 +4696,7 @@
    "asset": {
     "file": "photo-vault-door.jpg"
    },
-   "credit": "Interior of the Ocean National Bank vault, 1869 \u00b7 via Wikimedia Commons"
+   "credit": "Interior of the Ocean National Bank vault, 1869 · via Wikimedia Commons"
   },
   {
    "shot_id": "E16_48",
@@ -4740,7 +4740,7 @@
    "asset": {
     "file": "photo-nast-fall.jpg"
    },
-   "credit": "Thomas Nast, 'What a fall was there, my countrymen!' \u00b7 Harper's Weekly, October 1869 \u00b7 Library of Congress (LCCN 97519098)"
+   "credit": "Thomas Nast, 'What a fall was there, my countrymen!' · Harper's Weekly, October 1869 · Library of Congress (LCCN 97519098)"
   },
   {
    "shot_id": "E16_49",
@@ -4753,7 +4753,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "By the morning of the break, Gould and Fisk between them held fifty to sixty million dollars of gold \u2014 three times everything visible in New York \u2014 with calls and commitments past one hundred million.",
+     "text": "By the morning of the break, Gould and Fisk between them held fifty to sixty million dollars of gold — three times everything visible in New York — with calls and commitments past one hundred million.",
      "words": [
       {
        "text": "By",
@@ -4832,7 +4832,7 @@
        "at": 4.24
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 4.24
       },
       {
@@ -4864,7 +4864,7 @@
        "at": 6.68
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 6.68
       },
       {
@@ -4912,7 +4912,7 @@
    "asset": {
     "file": "photo-gold-bags.jpg"
    },
-   "credit": "Frank Leslie's Illustrated Newspaper, July 31, 1869 \u00b7 Internet Archive"
+   "credit": "Frank Leslie's Illustrated Newspaper, July 31, 1869 · Internet Archive"
   },
   {
    "shot_id": "E16_50",
@@ -4939,7 +4939,7 @@
      "valueText": "20%"
     },
     "label": {
-     "text": "STOCKS \u00b7 THE WEEK THAT FOLLOWED",
+     "text": "STOCKS · THE WEEK THAT FOLLOWED",
      "reveal": [
       0.3,
       1.0
@@ -4955,7 +4955,7 @@
    "asset": {
     "file": "photo-stock-board.jpg"
    },
-   "credit": "Harper's Weekly, October 16, 1869 \u00b7 Internet Archive"
+   "credit": "Harper's Weekly, October 16, 1869 · Internet Archive"
   },
   {
    "shot_id": "E16_51",
@@ -5063,7 +5063,7 @@
    "asset": {
     "file": "doc-herald-sep25-news.jpg"
    },
-   "credit": "New York Herald, September 25, 1869, news page \u00b7 Library of Congress, Chronicling America (sn83030313)"
+   "credit": "New York Herald, September 25, 1869, news page · Library of Congress, Chronicling America (sn83030313)"
   },
   {
    "shot_id": "E16_52",
@@ -5128,7 +5128,7 @@
       },
       {
        "text": "and",
-       "at": 3.361
+       "at": 3.701
       },
       {
        "text": "the",
@@ -5165,7 +5165,7 @@
    "asset": {
     "file": "photo-courthouse.jpg"
    },
-   "credit": "New York City Hall \u00b7 New York Public Library (Dennis Collection stereoscopic view)"
+   "credit": "New York City Hall · New York Public Library (Dennis Collection stereoscopic view)"
   },
   {
    "shot_id": "E16_53",
@@ -5273,7 +5273,7 @@
       },
       {
        "text": "spent",
-       "at": 7.761
+       "at": 8.301
       },
       {
        "text": "a",
@@ -5304,7 +5304,7 @@
    "asset": {
     "file": "photo-tammany.jpg"
    },
-   "credit": "Tammany Hall interior, 1868 \u00b7 Library of Congress (LCCN 2003680801)"
+   "credit": "Tammany Hall interior, 1868 · Library of Congress (LCCN 2003680801)"
   },
   {
    "shot_id": "E16_54",
@@ -5357,7 +5357,7 @@
       },
       {
        "text": "paid",
-       "at": 2.441
+       "at": 2.621
       },
       {
        "text": "for",
@@ -5436,7 +5436,7 @@
    "asset": {
     "file": "photo-wheat.jpg"
    },
-   "credit": "Winslow Homer, In the Wheatfield (1873) \u00b7 via Wikimedia Commons"
+   "credit": "Winslow Homer, In the Wheatfield (1873) · via Wikimedia Commons"
   },
   {
    "shot_id": "E16_55",
@@ -5464,7 +5464,7 @@
      "valueText": "11,000,000"
     },
     "label": {
-     "text": "ESTIMATED \u00b7 THE PROFIT GOULD TOOK OUT",
+     "text": "ESTIMATED · THE PROFIT GOULD TOOK OUT",
      "reveal": [
       0.3,
       1.0
@@ -5481,7 +5481,7 @@
    "asset": {
     "file": "doc-herald-sep25.jpg"
    },
-   "credit": "New York Herald, September 25, 1869, front page \u00b7 Library of Congress, Chronicling America (sn83030313)"
+   "credit": "New York Herald, September 25, 1869, front page · Library of Congress, Chronicling America (sn83030313)"
   },
   {
    "shot_id": "E16_56",
@@ -5495,7 +5495,7 @@
    "props": {
     "camera_move": "push-in",
     "caption": {
-     "text": "HOUSE REPORT NO. 31 \u00b7 MARCH 1, 1870",
+     "text": "HOUSE REPORT NO. 31 · MARCH 1, 1870",
      "reveal": [
       8.79,
       9.59
@@ -5515,7 +5515,7 @@
    "asset": {
     "file": "doc-report-title.jpg"
    },
-   "credit": "House Report No. 31, 41st Congress (Gold Panic Investigation) \u00b7 Internet Archive (Cornell copy, cu31924032442679)"
+   "credit": "House Report No. 31, 41st Congress (Gold Panic Investigation) · Internet Archive (Cornell copy, cu31924032442679)"
   },
   {
    "shot_id": "E16_57",
@@ -5531,7 +5531,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The attempts to compromise the President and his family, the committee found, had utterly failed. Gould was excoriated, Corbin condemned, Butterfield implicated as a double agent \u2014 and Grant was cleared.",
+     "text": "The attempts to compromise the President and his family, the committee found, had utterly failed. Gould was excoriated, Corbin condemned, Butterfield implicated as a double agent — and Grant was cleared.",
      "words": [
       {
        "text": "The",
@@ -5587,7 +5587,7 @@
       },
       {
        "text": "utterly",
-       "at": 3.7
+       "at": 3.876
       },
       {
        "text": "failed.",
@@ -5638,7 +5638,7 @@
        "at": 10.38
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 10.38
       },
       {
@@ -5651,7 +5651,7 @@
       },
       {
        "text": "was",
-       "at": 11.82
+       "at": 12.016
       },
       {
        "text": "cleared.",
@@ -5670,7 +5670,7 @@
    "asset": {
     "file": "photo-garfield.jpg"
    },
-   "credit": "James A. Garfield \u00b7 Library of Congress, Brady-Handy Collection (cwpbh.00949)"
+   "credit": "James A. Garfield · Library of Congress, Brady-Handy Collection (cwpbh.00949)"
   },
   {
    "shot_id": "E16_58",
@@ -5738,7 +5738,7 @@
    "asset": {
     "file": "photo-henry-adams.jpg"
    },
-   "credit": "Henry Adams, 1858 \u00b7 Massachusetts Historical Society, via Wikimedia Commons"
+   "credit": "Henry Adams, 1858 · Massachusetts Historical Society, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_59",
@@ -5751,7 +5751,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Within three years Fisk was dead \u2014 shot by a rival, over a quarrel that had nothing to do with gold.",
+     "text": "Within three years Fisk was dead — shot by a rival, over a quarrel that had nothing to do with gold.",
      "words": [
       {
        "text": "Within",
@@ -5778,7 +5778,7 @@
        "at": 1.16
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.16
       },
       {
@@ -5856,7 +5856,7 @@
    "asset": {
     "file": "photo-fisk-b.jpg"
    },
-   "credit": "James Fisk Jr., engraving \u00b7 Goodspeed, Life of Col. James Fisk Jr. (1872), via Wikimedia Commons"
+   "credit": "James Fisk Jr., engraving · Goodspeed, Life of Col. James Fisk Jr. (1872), via Wikimedia Commons"
   },
   {
    "shot_id": "E16_60",
@@ -5885,7 +5885,7 @@
      "claim": "C02"
     },
     "label": {
-     "text": "THE MINT PRICE \u00b7 AN OUNCE OF GOLD",
+     "text": "THE MINT PRICE · AN OUNCE OF GOLD",
      "reveal": [
       2.58,
       3.2800000000000002
@@ -5901,7 +5901,7 @@
    "asset": {
     "file": "photo-double-eagle.jpg"
    },
-   "credit": "1869 Liberty Head double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "1869 Liberty Head double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_61",
@@ -5917,7 +5917,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "What moved was the paper price \u2014 the market's daily answer to a question the country had not finished answering: what is a dollar worth, when it cannot be swapped for gold? In 1869, the Treasury answered by selling.",
+     "text": "What moved was the paper price — the market's daily answer to a question the country had not finished answering: what is a dollar worth, when it cannot be swapped for gold? In 1869, the Treasury answered by selling.",
      "words": [
       {
        "text": "What",
@@ -5944,7 +5944,7 @@
        "at": 1.36
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.36
       },
       {
@@ -6005,7 +6005,7 @@
       },
       {
        "text": "is",
-       "at": 7.32
+       "at": 7.516
       },
       {
        "text": "a",
@@ -6021,7 +6021,7 @@
       },
       {
        "text": "when",
-       "at": 8.32
+       "at": 8.536
       },
       {
        "text": "it",
@@ -6088,7 +6088,7 @@
    "asset": {
     "file": "photo-double-eagle-1933.jpg"
    },
-   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "1933 Saint-Gaudens double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_62",
@@ -6169,7 +6169,7 @@
    "asset": {
     "file": "photo-double-eagle-1933-rev.jpg"
    },
-   "credit": "1933 Saint-Gaudens double eagle \u00b7 Smithsonian National Numismatic Collection, via Wikimedia Commons"
+   "credit": "1933 Saint-Gaudens double eagle · Smithsonian National Numismatic Collection, via Wikimedia Commons"
   },
   {
    "shot_id": "E16_64",
