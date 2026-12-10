@@ -3521,3 +3521,8 @@ provenance receipts has stood since 2026-11-19).
   ledger, Volcker four-rates + two-sided ledger, Bretton Woods
   balance-sheet not hotel retelling, 1873 loss-ledger, FDR
   revaluation accounting with the three gold pots separated).
+
+
+## 2026-12-10 — Council roster current state (audit fix)
+
+Seats: coordinator, Xingchi (Sol), Duck (Opus 5.5), Gemini (Neon for council/bottlenecks), Hark (via owner), Notion, ML.ai, Infinall (Fable/Astra, one voice family). Sim removed 2026-12-02; Lumosel removed after HTTP 403 paid-plans-only 2026-12-06. Active wording replaced: AGENT-DOCTRINE roster list and council_roster.json seats.

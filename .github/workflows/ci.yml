@@ -59,6 +59,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Skills archive hash check
+        run: sha256sum -c skills/SHA256SUMS
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
       - name: Install ffmpeg (acceptance prerequisite)

@@ -1,0 +1,20 @@
+{
+  "tool": "gemini_qc",
+  "episode": "cold-review-evals-pilot",
+  "budget": {
+    "planned_requests": 1,
+    "budget": 1,
+    "used_requests": 1
+  },
+  "passes": [
+    {
+      "name": "video",
+      "model": "gemini-3.5-flash",
+      "status": "ok",
+      "requests": 1,
+      "findings": [],
+      "summary": "The video clip was inspected for visual defects including text clipping, layout overflow, and graphic issues. No visual defects were found, and the clip is clean."
+    }
+  ],
+  "verdict": "PASS"
+}

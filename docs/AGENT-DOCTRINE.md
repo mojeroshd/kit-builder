@@ -95,8 +95,9 @@ files; this is the index and the commitment.
   bottleneck. Keys live in protected files OUTSIDE the repos
   (`~/workspace/user/files/`, 0600), never in a repo, chat, or log, and
   never pasted into an external AI. Current roster and routes are in the
-  agent's memory (ML.ai, Xingchi/Codex, Lumosel, Duck, Gemini, Qwen,
-  Sim). Every ML.ai use is disclosed to the owner.
+  agent's memory (Duck Opus 5.5, Gemini Neon, Sol via Xingchi/Codex, Hark via owner,
+  Infinall Fable/Astra as one voice family, ML.ai, Qwen; Sim removed
+  2026-12-02, Lumosel dead 2026-12-06). Every ML.ai use is disclosed to the owner.
 - **Periodic external debugging:** the agent has its own work audited by
   other AIs on its own initiative — an ML.ai audit automatically after
   every fix build, red-team rounds at milestones — and says so
