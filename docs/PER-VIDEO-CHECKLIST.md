@@ -42,6 +42,29 @@ orders, per-video checklist).
       single best pair ships (DECISIONS 2026-12-10).
 - [ ] **Angle + hook.** The episode's angle in one line and the
       opening hook, fed by the competitor/gap evidence above.
+- [ ] **Image stage — Arkivism searched.** At the image stage,
+      Arkivism (arkivism.com) is searched as the discovery
+      front-end before archive-by-archive hunting, and the pool
+      record states it explicitly: `arkivism_searched: Y/N`
+      (N only with the reason). Arkivism's public-domain label
+      is a pre-filter, never proof: every image's licence binds
+      from the ORIGINAL source page only, never from
+      Arkivism's label. Checked here as a standing item so it
+      cannot silently drop out of the image stage; evidence is
+      the pool record named when the images are made.
+- [ ] **Studio post-upload order.** Checked at upload/publication
+      as a standing item: base custom thumbnail FIRST, then
+      Test & compare, location United States, recording date on
+      publication day only (Studio rejects a future recording
+      date), guide comment posted and pinned — in that order,
+      verified by reopening the edit page. All Studio work is
+      the agent's; the owner is never asked to click these.
+- [ ] **Packs in GitHub.** Any evidence/design pack for external
+      agents is committed into the repo
+      (`docs/audit/<pack-name>/`); the prompt names the repo
+      path and commit and tells the agents to fetch the files
+      themselves. Pack files/zips are never sent to the owner
+      as chat attachments.
 - [ ] **Shorts plan.** The Short(s) planned from this episode:
       standalone moment, hook in the first 2 seconds, span on a
       caption-cue boundary, publish slot in the daily 16:20 ET

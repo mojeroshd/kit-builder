@@ -3689,6 +3689,12 @@ account during the test; no daily title churn; no topics outside
 the scored list until day-14 evidence) is untouched by this
 amendment. `docs/growth-30day-plan-2026-12-10.md` stop-list is
 amended in the same change.
+- active wording replaced: docs/growth-30day-plan-2026-12-10.md
+  stop-list item "No routine Reddit/Quora link posting" (struck
+  through and marked reversed by this entry; the daily human
+  browse wording stands unchanged). The superseded phrase is
+  banned by fixture in TOOLCHAIN/tests/test_rules_docs.py so it
+  cannot return to an active document as standing guidance.
 
 ## 2026-12-10 — Per-video checklist before text lock (owner order)
 

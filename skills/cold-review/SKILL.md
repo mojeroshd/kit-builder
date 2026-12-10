@@ -85,8 +85,13 @@ held final frame), MapShot (its completed route) and chart (its
 completed frame). The coordinator compares each answer with the
 expected reading recorded in questions.json; every mismatch is a
 triage item in the stills_review record, with a note. The route is
-Gemini web (mandatory, as for the video cold review); ChatGPT web
-may add a visual second opinion. The stills review never replaces
+any independent reviewer route actually run, recorded by name —
+no named route is mandatory. For the final film the agent makes
+ONE low-size review copy (480p small, about 17 MB for a
+ten-minute film), uploads that same copy to every reviewer
+itself, and brings back the results — never handing the owner a
+link or a prompt to run himself (owner order 2026-12-08). The
+stills review never replaces
 the video cold review — it runs BEFORE the render so the defects
 it catches cost stills, not a render.
 
@@ -99,7 +104,10 @@ it catches cost stills, not a render.
 ## The three routes
 
 Run the routes that apply to the sample. Each route is a different viewer with
-different limits; none substitutes for another.
+different limits; none substitutes for another. No named route is
+mandatory: any independent reviewer route actually run counts,
+recorded by name in `routes` (STAGE_RULES F7/F8). The routes below
+are the known options, not a required set.
 
 ### 1. Gemini web — sound + vision
 

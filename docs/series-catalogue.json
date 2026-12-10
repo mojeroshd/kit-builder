@@ -99,6 +99,12 @@
    "n": 14,
    "topic": "Panic of 1893",
    "video_id": "Mps-0B6Wbnc"
+  },
+  {
+   "aliases": [],
+   "n": 15,
+   "topic": "The Bank Holiday, 1933",
+   "video_id": "8rJ3FRsYJVE"
   }
  ],
  "queue": [
@@ -151,11 +157,6 @@
   }
  ],
  "scheduled": [
-  {
-   "n": 15,
-   "publish_date": "2026-12-10",
-   "topic": "The Bank Holiday, 1933"
-  },
   {
    "n": 16,
    "publish_date": "2026-12-12",

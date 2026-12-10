@@ -158,6 +158,16 @@ viewer's eye, not a proofreader's:
   or belongs to another era, issuer, or subject — is rejected before use, not
   explained after delivery.
 
+## Image sourcing — Arkivism first, licence from the original page
+
+- [ ] Was **Arkivism (arkivism.com) searched** as the discovery
+      front-end before archive-by-archive hunting, with
+      `arkivism_searched: Y/N` recorded in the pool record
+      (N only with the reason)?
+- [ ] Does every image's licence bind from the **ORIGINAL source
+      page only** — never from Arkivism's public-domain label,
+      which is a pre-filter, not proof?
+
 ## Thumbnails — dramatic scenes, agent-made in Google Flow, exact size
 
 Owner rule changed 2026-12-02: the **agent builds the thumbnail images
