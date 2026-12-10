@@ -193,7 +193,7 @@ Now settle the account. A decade later, the Funding Act
 of August 4, 1790 took the remaining Continental bills
 at a hundred paper dollars for one dollar in silver.
 But by then, most of the money was already gone from
-the story: a majority of all the bills ever issued had
+the story: a majority of all the bills ever issued have
 been redeemed by the states and burned, and only about
 three percent of the total was ever turned in under the
 1790 terms. By 1797, sixty-three percent of the whole

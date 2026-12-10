@@ -12,7 +12,7 @@ old check system is dropped and does not gate this lock.
 
 - Narration: narration.md, 1,733 words, eight sections.
 - Narration SHA-256:
-  `a3c7218b4eb87510abea92f32eafd40bfa75e3043b25ba9a92ec17267e168472`
+  `283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774`
 - Claim binding: narration-claims.md maps every figure, date
   and quotation to claims.md C01–C28 in confirmed/corrected
   form; C22 disputed, C23 corrected spoken form only.
@@ -49,3 +49,6 @@ debt cheaply. Checks re-run before narration resumed.
 Fifth wording-only amendment, same day: trap these tender
 laws; wage earner of 1778. Checks re-run before narration
 resumed.
+
+Sixth wording-only amendment, same day: bills ever issued
+have been redeemed. Checks re-run before narration resumed.
