@@ -83,7 +83,7 @@ it unblocks.
 
 - M1 — Fetch at most three competitor transcripts by agent retrieval and record origin, method, retrieval date and exact-file SHA-256 for each; involve the owner only when retrieval actually fails. [attestation] Source: docs/RULES.md [K25].
 - M2 — Record the comparison as content — covered angles, gaps, omissions, competitor errors and our truthful treatment difference; never treat titles or tone as the comparison. [attestation] Source: docs/RULES.md [K05].
-- M3 — Finish and record the comparison before any Text Lock is recorded. [attestation] Source: docs/RULES.md [K25]; AGENTS.md (episode state record).
+- M3 — Finish and record the comparison before any Text Lock is recorded. [attestation] Source: docs/RULES.md [K25]; AGENTS.md (episode state record). WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 
 ## Text (state stage: text_lock)
 
@@ -91,9 +91,9 @@ it unblocks.
 - X2 — Fix and re-review every FAIL and every independent-review watch item, or record an explicit waiver as a row in the Exceptions register (owner and expiry mandatory), before sealing the lock. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (story-craft review sheet); docs/LESSONS.md, L353.
 - X3 — Map every claim and number in the narration to the claim ledger; allow only declared roundings, verified against the precise sourced value. [attestation] Source: docs/DECISIONS.md, 2026-11-19 (declared roundings, option B); TOOLCHAIN/RULES/story_craft.md, sheet item 8.
 - X4 — Bind a duration plan to the actual script; never stretch, pad or speed the narration to hit a duration target. [attestation] Source: TOOLCHAIN/RULES/story_craft.md (adaptive duration, v17).
-- X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record).
+- X5 — Verify every verbatim quotation in the narration as an exact substring of its cited source. [attestation] Source: docs/RULES.md [K03] (source quotation for every claim; mechanical form proven in the Episode 6 Stage 1 record). WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 - X6 — Follow the locked story format: the narration follows docs/STORY_FORMAT.md — eight sections in order, shares within the flex rule, no section skipped without a row in the Exceptions register. Applies to text locks recorded on or after 2026-11-22. [attestation] Source: docs/STORY_FORMAT.md; docs/DECISIONS.md, 2026-11-22 (story format locked).
-- X7 — Declare every planned QuoteCard in the text_lock evidence as a 'quotes_plan' file (a JSON list of {text, source} entries); every planned quotation must be a contiguous passage of the locked narration, so a quote the narration does not speak fails at text lock, not at scene stage. The plan binding is required text-lock data whenever X7 binds the entry (its adoption date derives from the v2.10 release; there is no separate date trigger and no opt-in), and the declared passages are the quotations the gate verifies — against the locked narration here and against the source corpus under X5. [attestation] Source: docs/DECISIONS.md, 2026-11-25 (v2.10 fix round; lab F-QUOTE-1); v2.11 Class C, 2026-11-26.
+- X7 — Declare every planned QuoteCard in the text_lock evidence as a 'quotes_plan' file (a JSON list of {text, source} entries); every planned quotation must be a contiguous passage of the locked narration, so a quote the narration does not speak fails at text lock, not at scene stage. The plan binding is required text-lock data whenever X7 binds the entry (its adoption date derives from the v2.10 release; there is no separate date trigger and no opt-in), and the declared passages are the quotations the gate verifies — against the locked narration here and against the source corpus under X5. [attestation] Source: docs/DECISIONS.md, 2026-11-25 (v2.10 fix round; lab F-QUOTE-1); v2.11 Class C, 2026-11-26. WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 
 ## Voice (state stage: voice)
 
@@ -126,7 +126,7 @@ it unblocks.
 
 ## Full render (state stage: full_render)
 
-- F1 — Run the full render only after the internal gate-4 checks pass, with the recorded scene sample verified against the episode state. [attestation] Source: docs/RULES.md [C17]; docs/RULES.md [S29].
+- F1 — Run the full render only after the internal gate-4 checks pass, with the recorded scene sample verified against the episode state. [attestation] Source: docs/RULES.md [C17]; docs/RULES.md [S29]. WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 - F2 — Route the render through the guarded render entry point only; install nothing and fetch nothing from the network during a render. [attestation] Source: docs/RULES.md [S38]; docs/RULES.md [S40].
 - F3 — Render in timeline chunks; verify, hash and upload each chunk to a private prerelease before the next begins, and join the chunks by stream-copy concatenation. [attestation] Source: docs/RUNBOOK.md (full render, chunked path).
 - F4 — Deliver the accepted bytes without re-encoding; keep the render deterministic. [attestation] Source: docs/RULES.md [S29]; docs/CHANNEL.md.
@@ -138,13 +138,13 @@ it unblocks.
 
 ## Publication (state stage: final_package)
 
-- P1 — Upload as private with `publishAt` in the next free daily slot, 16:00 America/New_York; never upload directly as public, and publish at most one video per day. [attestation] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload).
-- P2 — Verify with `channels.list` that the upload token sees Time And Ledger before any upload; never upload with a token bound to another channel. [attestation] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352.
-- P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [attestation] Source: docs/RULES.md [S50]; docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351.
+- P1 — Upload as private with `publishAt` in the next free daily slot, 16:00 America/New_York; never upload directly as public, and publish at most one video per day. [attestation] Source: docs/RULES.md [C16]; docs/RUNBOOK.md (YouTube upload). WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
+- P2 — Verify with `channels.list` that the upload token sees Time And Ledger before any upload; never upload with a token bound to another channel. [attestation] Source: docs/RUNBOOK.md (OAuth picker rule); docs/LESSONS.md, L352. WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
+- P3 — Deliver captions as a separate `captions.srt`, never burned in, and verify the inserted captions track by read-back before claiming it exists. [attestation] Source: docs/RULES.md [S50]; docs/DECISIONS.md, 2026-11-10 (SRT in the publication package); docs/LESSONS.md, L351. WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 - P4 — Ship exactly three distinct, truthful title and thumbnail pairings with one recommendation; each thumbnail is a genuine decodable JPG or PNG, 16:9, at least 1280×720 and at most 2,000,000 bytes, never artificially enlarged. [attestation] Source: docs/RULES.md [K24]; TOOLCHAIN/RULES/thumbnail-policy.md.
 - P5 — Run the Gemini machine QC as the pre-publication check inside its code-enforced request budget; on HTTP 429 stop with the partial report. [attestation] Source: docs/DECISIONS.md, 2026-11-20 (Gemini machine QC); docs/RUNBOOK.md (Gemini machine QC).
 - P6 — Publish verified handoffs as versioned private GitHub releases; never replace an existing release. [attestation] Source: docs/RULES.md [K09].
-- P7 — Set the video language and the title/description language to English in the upload metadata. [attestation] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20).
+- P7 — Set the video language and the title/description language to English in the upload metadata. [attestation] Source: TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py (built-in defaults, 2026-11-20). WS5 (2026-12-10): machine-enforced; the attestation line is deleted from episode 18 (refused if present), earlier entries keep it.
 
 ## Exceptions register
 
