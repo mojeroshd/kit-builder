@@ -14,7 +14,7 @@
             "version": "4 (verified 4.5.4 from the vendored runtime install, 2026-12-05)"
         }
     },
-    "purpose": "The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the verify command below. If a pinned input changes, update this manifest in the same commit (C25).",
+    "purpose": "The single recorded environment for this repo (workflow audit 01, F3). A fresh sandbox follows scripts/bootstrap_sandbox.py with these values, then proves the result with the acceptance command below. If a pinned input changes, update this manifest in the same commit (C25).",
     "python": {
         "acquisition": "Any CPython 3.13. In the Muse sandbox: extract the python-build-standalone install_only tarball under the workspace runtime directory and use its python3 for every command below.",
         "note": "scripts/bootstrap_sandbox.py refuses other interpreters; the default suite is verified on 3.13 only. The system Python 3.12 in the delivery sandbox cannot run it.",
@@ -46,5 +46,5 @@
         "user": "non-root: TOOLCHAIN owner verification refuses euid 0, and the workspace must be readable/writable by that user",
         "verified_baseline": "2026-11-18, clean main 5fb64c7, CPython 3.13.18, non-root: 754 ran, 0 failures, 0 errors, 1 skipped, 36/36 suites passed"
     },
-    "verify": "python3 -B scripts/verify_environment.py [--deps <deps-dir>]"
+    "verify": "python3 -B TOOLCHAIN/run.py test"
 }

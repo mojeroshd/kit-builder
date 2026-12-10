@@ -3707,3 +3707,62 @@ evidenced nor explained does not pass text lock.
 ## 2026-12-10 — Council roster current state (audit fix)
 
 Seats: coordinator, Xingchi (Sol), Duck (Opus 5.5), Gemini (Neon for council/bottlenecks), Hark (via owner), Notion, ML.ai, Infinall (Fable/Astra, one voice family). Sim removed 2026-12-02; Lumosel removed after HTTP 403 paid-plans-only 2026-12-06. Active wording replaced: AGENT-DOCTRINE roster list and council_roster.json seats.
+
+## 2026-12-10 — Dead-cluster deletion round (workstream 11, fixer H)
+
+Owner order 2026-12-10. Every deletion below was grep-proved on
+5c6eaf89 first: no live imports or callers. Anything still referenced
+by live code was kept and is named as kept.
+
+- **Innertube comments collector (v1.3.1) — route deleted, package
+  kept.** The official YouTube Data API `commentThreads.list` route
+  is standing (entry above; CAPABILITIES competitor-comments), so
+  the Innertube comments fallback has no value to live-test: it is
+  not cleared (no shared quota ledger, continues after network
+  failure, undocumented API without express permission — RUNBOOK
+  comment collection order, updated in this round). Do not run the
+  collector's comments mode. The package itself was NOT deleted:
+  its transcript-import/native-gate half is referenced by live code
+  (research_bridge native transfer, owner-transcript tests,
+  distribution inventories modules.json/package-membership/
+  source-inventory, acceptance pins) — removing it is a separate,
+  larger change, reported to the coordinator.
+- **front_research/front_cli/v31 dispatch — live, kept whole.** The
+  front dispatch is the active front-half CLI (front_route, kit.py,
+  research_stage import it; every v31 module is reached from
+  front_cli). The quota transport yt_outlier depends on
+  (yt_outlier.quota, v31_quota check_caps, front_comments official
+  API route) is untouched.
+- **Deleted, no live references:** dispatch_runner, run_rollup,
+  quota_guard (tool.quota_guard registry entry removed, 127→126;
+  yt_outlier's own quota_guard function is unrelated),
+  contact_sheets (superseded by build_stills_pack), zone_scan,
+  time_one_chunk, lesson_routing (its --check passed today; nothing
+  runs it), classify_suite_inventory + classify_test_inventory
+  (+tests, +test-inventory-02 fixtures), trace_ep2_inventory,
+  provider_models_check (+README section), project_authority
+  (+test), verify_environment (environment-manifest verify line now
+  points at the acceptance command). Historical references remain
+  in ledger docs, CONTROL-PLAN (as-built record) and the v211 batch
+  suites, which CI and the acceptance boundary do not run.
+- **studio_status — live, kept.** front_route imports the SYSTEM
+  module; scripts/studio_status.py is its CLI wrapper.
+- **Lumosel — verified out of the roster.** council_roster.json
+  seats carry no Lumosel; active docs mention it only as dead/
+  removed (AGENT-DOCTRINE, roster entry above). Historical ledger
+  mentions stand.
+- **DownSub — provenance label only.** K25/RUNBOOK/stage_preflight
+  already label owner-supplied files `DownSub.com (owner-declared)`;
+  no agent route retrieves through it. Recorded in CAPABILITIES.
+- **doc_drift_check + shortcut_debt — kept, weekly cron.** Both run
+  clean today (doc_drift: 26 docs, 8 current / 10 stale / 8 can't
+  tell; shortcut_debt: 1 marker, 1 no-trigger). Cron
+  `weekly-doc-drift-shortcut-debt` runs them weekly against
+  origin/main and reports the stale/no-trigger counts.
+- **Routes recorded in CAPABILITIES:** Google Flow thumbnails and
+  commentThreads were already recorded (verified); Infinall route
+  and Daily Shorts upload added. Shorts tooling folded into the
+  gated youtube_upload binding as the `shorts` subcommand (the
+  runtime upload_shorts.py driver bypassed the WS4 gate proof and
+  hardcoded paths); dry-run against batch 1 reproduces its seven
+  publishAt values exactly.

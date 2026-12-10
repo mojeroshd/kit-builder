@@ -2495,6 +2495,134 @@ def cmd_set_visibility(args):
     return 0
 
 
+# --------------------------------------------------------------------------
+# Daily Shorts (owner order 2026-12-10): one Short per day at 16:20
+# America/New_York. This is the versioned home of the runtime
+# upload_shorts.py driver (batch 1, 2026-12-11..17, proven there);
+# that driver imported resumable_upload/update_video_status directly,
+# which the WS4 gate proof now refuses, so the route lives here as a
+# gated subcommand instead. Related video + location have no API and
+# stay Studio-only (daily-short-verify cron).
+# --------------------------------------------------------------------------
+
+SHORTS_CATEGORY_ID = 27
+SHORTS_PUBLISH_LOCAL = (16, 20)  # 16:20 America/New_York
+
+
+def short_publish_at(date_str):
+    """ISO publishAt (UTC) for 16:20 America/New_York on date_str."""
+    day = datetime.strptime(date_str, "%Y-%m-%d").date()
+    local = datetime(day.year, day.month, day.day,
+                     SHORTS_PUBLISH_LOCAL[0], SHORTS_PUBLISH_LOCAL[1],
+                     tzinfo=SLOT_TZ)
+    return local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def short_metadata(item, tags_by_episode):
+    """Insert metadata for one manifest item; tags copied from the
+    source episode (owner Shorts rule, 2026-12-10)."""
+    for field in ("file", "date", "episode", "episode_id", "title",
+                  "hook", "hashtags"):
+        if not item.get(field):
+            raise UploadError(
+                f"shorts manifest item missing {field!r}: {item!r}")
+    if item["episode_id"] not in tags_by_episode:
+        raise UploadError(
+            "no tags recorded for episode "
+            f"{item['episode_id']} ({item['file']})")
+    return {
+        "title": item["title"],
+        "description": (
+            f"{item['hook']}\n\nFull episode: "
+            f"https://www.youtube.com/watch?v={item['episode_id']}"
+            f"\n\n{item['hashtags']}"),
+        "tags": tags_by_episode[item["episode_id"]],
+    }
+
+
+def plan_shorts(manifest, results, batch_dir):
+    """[(item, action)] with action upload|skip; a manifest file
+    absent from the batch dir refuses (never upload a Short still
+    being encoded — batch 1 lesson, DECISIONS 2026-12-10)."""
+    plan = []
+    for item in manifest:
+        if item["file"] in results:
+            plan.append((item, "skip"))
+        elif not (Path(batch_dir) / item["file"]).is_file():
+            raise UploadError(
+                f"shorts file missing from batch dir: {item['file']}")
+        else:
+            plan.append((item, "upload"))
+    return plan
+
+
+def cmd_shorts(args):
+    batch = Path(args.batch_dir)
+    manifest = json.loads((batch / "manifest.json").read_text())
+    tags = json.loads(Path(args.tags).read_text())
+    results_path = batch / "uploaded.json"
+    results = (json.loads(results_path.read_text())
+               if results_path.exists() else {})
+    plan = plan_shorts(manifest, results, batch)
+    token = None
+    for item, action in plan:
+        meta = short_metadata(item, tags)
+        publish_at = short_publish_at(item["date"])
+        print(action, item["file"], publish_at, meta["title"])
+        if action == "skip" or args.dry_run:
+            continue
+        if token is None:
+            token = access_token(load_client(args.client), args.token)
+            verify_channel(token)
+        path = batch / item["file"]
+        body = build_video_body(meta, category_id=SHORTS_CATEGORY_ID)
+        video_id = resumable_upload(
+            token, body, str(path),
+            _gate=_mint_gate_proof("upload", _sha256_file(path)))
+        update_video_status(
+            token, video_id, publish_at=publish_at,
+            _gate=_mint_gate_proof("visibility", video_id))
+        # Recording date = publish day (API-supported).
+        rec = {"id": video_id, "recordingDetails": {
+            "recordingDate": f"{item['date']}T12:00:00.000Z"}}
+        code, _, _ = http_request(
+            "PUT", API_BASE + "/videos?part=recordingDetails",
+            {"Authorization": f"Bearer {token}",
+             "Content-Type": "application/json; charset=UTF-8"},
+            json.dumps(rec).encode())
+        if code != 200:
+            raise UploadError(
+                f"recordingDate update for {video_id} returned {code}")
+        results[item["file"]] = {
+            "id": video_id, "date": item["date"],
+            "title": item["title"], "episode": item["episode"],
+            "episode_id": item["episode_id"],
+            "publish_at_utc": publish_at, "recording_date_http": code}
+        results_path.write_text(json.dumps(results, indent=1))
+        print("uploaded", item["file"], video_id, publish_at)
+    if args.dry_run:
+        print("dry-run: no YouTube call made")
+        return 0
+    # Read-back verify every scheduled Short in the batch record.
+    if results:
+        if token is None:
+            token = access_token(load_client(args.client), args.token)
+            verify_channel(token)
+        ids = ",".join(v["id"] for v in results.values())
+        data = _api_get(
+            token,
+            f"/videos?part=snippet,status,recordingDetails&id={ids}",
+            http_request)
+        for v in sorted(data["items"],
+                        key=lambda x: x["status"].get("publishAt", "")):
+            print("VERIFY", v["id"], v["status"]["privacyStatus"],
+                  v["status"].get("publishAt"),
+                  v.get("recordingDetails", {}).get("recordingDate"),
+                  "|", v["snippet"]["title"])
+    return 0
+
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility under Gate-5 approval (set-visibility, bound to the sealed final_package record or to a Gate-5 ruling record).")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -2616,6 +2744,22 @@ def main(argv=None):
                                             "2026-11-19T21:00:00Z (must satisfy the daily-slot rule; "
                                             "the video stays private until YouTube flips it)")
     p.set_defaults(fn=cmd_set_visibility)
+
+    p = sub.add_parser("shorts", help="daily Shorts batch: private insert per "
+                                      "manifest item, schedule 16:20 America/New_York, "
+                                      "recording date = publish day, read-back verify "
+                                      "(owner order 2026-12-10; related video + location "
+                                      "stay Studio-only)")
+    p.add_argument("--batch-dir", required=True,
+                   help="directory holding manifest.json, the Short mp4s and "
+                        "uploaded.json (resume record)")
+    p.add_argument("--tags", required=True,
+                   help="JSON map episode_id -> tags, copied to each Short")
+    p.add_argument("--dry-run", action="store_true",
+                   help="print the plan; no YouTube call")
+    p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
+    p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
+    p.set_defaults(fn=cmd_shorts)
 
     args = parser.parse_args(argv)
     try:
