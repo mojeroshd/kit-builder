@@ -609,8 +609,9 @@ def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
                     http=None) -> dict:
     """Read-only checkpoint pull: full growth-plan metric set.
 
-    Each Analytics query runs separately, so a refusal (the known
-    403: token scope lacks yt-analytics.readonly) is recorded
+    Each Analytics query runs separately, so a refusal (e.g. an
+    HTTP 403 if the yt-analytics.readonly scope or Analytics API
+    access ever regresses; resolved 2026-12-10) is recorded
     per metric, not as one blanket failure, and metrics that do
     answer are kept. Thumbnail impressions, CTR, search
     impressions and Shorts viewed-vs-swiped have no Analytics API
