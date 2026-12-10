@@ -1687,7 +1687,7 @@ class UploadBindingTests(unittest.TestCase):
             calls, error, record = self._run_upload(
                 tmp, Path(tmp) / "no-such-state.json", video)
             self.assertIsNotNone(error)
-            self.assertIn("no checked file hash", str(error))
+            self.assertIn("seal hash", str(error))
             self.assertEqual(calls, [])
             self.assertIsNone(record)
 
@@ -1894,7 +1894,7 @@ class RulingRouteTests(unittest.TestCase):
 
     def _write_state(self, stages):
         state = {"schema": self.E.SCHEMA,
-                 "episode": "ruling-fixture",
+                 "episode": "e12-ruling-fixture",  # pre-flip legacy route
                  "stages": stages}
         state["state_sha256"] = self.E._seal(state)
         self.state.write_text(json.dumps(state))
@@ -1975,6 +1975,79 @@ class RulingRouteTests(unittest.TestCase):
             stages["final_package"]["sha256"])
         self.assertEqual(self.verified_stages,
                          ["final_package"])
+
+
+class FlipRouteTests(unittest.TestCase):
+    """FLIP (owner ruling 2026-12-10): episode 18+ is
+    decided by the lean six-category recompute; the
+    state record contributes hash-only identity. No
+    verify_stage rule-clean judgement, no package
+    QC/rights contract, no ruling substitute."""
+
+    def setUp(self):
+        system_py = (Path(__file__).resolve().parents[1]
+                     / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                     / "python")
+        sys.path.insert(0, str(system_py))
+        import episode_state as E
+        self.E = E
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = Path(self.tmp.name)
+        self.dir = d
+        self.video = d / "video.mp4"
+        self.video.write_bytes(b"flip film bytes")
+        self.video_sha = hashlib.sha256(
+            b"flip film bytes").hexdigest()
+        render_doc = {"deliverable": {"sha256": self.video_sha}}
+        (d / "full-render-record.json").write_text(
+            json.dumps(render_doc))
+        stages = {"full_render": {
+            "artifact": "full-render-record.json",
+            "sha256": hashlib.sha256(
+                json.dumps(render_doc).encode()).hexdigest(),
+            "date": "2026-12-20"}}
+        state = {"schema": E.SCHEMA,
+                 "episode": "e18-continental-dollar",
+                 "stages": stages}
+        state["state_sha256"] = E._seal(state)
+        self.state = d / "episode-state.json"
+        self.state.write_text(json.dumps(state))
+        # The old seal would refuse this packet (no
+        # final_package, no QC contract); prove the flip
+        # route never asks it.
+        self.verified = []
+        original = E.verify_stage
+        self.addCleanup(setattr, E, "verify_stage", original)
+        E.verify_stage = lambda path, stage: \
+            self.verified.append(stage)
+
+    def test_flip_era_hash_only_identity(self):
+        report = up.verify_state_record(self.state, self.video)
+        self.assertEqual(report["approval_route"],
+                         "lean_release_recompute")
+        self.assertEqual(report["video_sha256"], self.video_sha)
+        self.assertEqual(self.verified, [])
+        self.assertEqual(
+            up.checked_deliverable_sha256(self.state),
+            self.video_sha)
+        self.assertEqual(self.verified, [])
+
+    def test_flip_era_wrong_film_refuses(self):
+        other = self.dir / "other.mp4"
+        other.write_bytes(b"other bytes")
+        with self.assertRaisesRegex(up.UploadError,
+                                    "does not match"):
+            up.verify_state_record(self.state, other)
+
+    def test_flip_era_ruling_cannot_substitute(self):
+        ruling = self.dir / "ruling.json"
+        ruling.write_text(json.dumps(
+            {"ruling": {"owner": "x", "basis": "y"}}))
+        with self.assertRaisesRegex(
+                up.UploadError, "cannot approve a flip-era"):
+            up.verify_state_record(
+                self.state, self.video, ruling_path=ruling)
 
 
 class DefaultRepoTests(unittest.TestCase):
