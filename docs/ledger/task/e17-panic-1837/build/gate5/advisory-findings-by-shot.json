@@ -1,0 +1,218 @@
+{
+ "face_overlap": {
+  "count": 108,
+  "shots": {
+   "E17_01": [
+    "E17_01: rule area at frame 827 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_06": [
+    "E17_06: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_06: rule area at frame 105 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_07": [
+    "E17_07: rule landmark-eye at frame 102 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_07: rule area at frame 286 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_11": [
+    "E17_11: rule landmark-eye at frame 5 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_11: rule area at frame 303 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_12": [
+    "E17_12: rule landmark-eye at frame 252 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_12: rule area at frame 410 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_12: rule landmark-eye at frame 62 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_12: rule area at frame 410 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_12: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_12: rule area at frame 125 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_12: rule landmark-eye at frame 136 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_12: rule area at frame 410 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_17": [
+    "E17_17: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_17: rule area at frame 74 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_23": [
+    "E17_23: rule area at frame 172 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_25": [
+    "E17_25: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_25: rule area at frame 113 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_25: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_25: rule area at frame 113 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_25: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_25: rule area at frame 113 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_27": [
+    "E17_27: no_raw_backing"
+   ],
+   "E17_36": [
+    "E17_36: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_36: rule area at frame 174 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_36: rule area at frame 174 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_41": [
+    "E17_41: rule landmark-eye at frame 244 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_41: rule area at frame 248 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_41: rule landmark-eye at frame 244 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_41: rule area at frame 253 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_41: rule landmark-eye at frame 244 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_41: rule area at frame 244 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_42": [
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_42: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_42: rule area at frame 92 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_43": [
+    "E17_43: rule landmark-eye at frame 93 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_43: rule area at frame 208 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_43: rule landmark-eye at frame 61 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_43: rule area at frame 281 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_47": [
+    "E17_47: no_raw_backing"
+   ],
+   "E17_48": [
+    "E17_48: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_48: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_48: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_52": [
+    "E17_52: rule landmark-eye at frame 41 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_52: rule area at frame 265 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_53": [
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 116 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 116 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 71 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 84 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 23 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 71 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 116 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 1 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 42 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 19 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 0 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 86 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 116 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 2 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 2 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 4 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_53: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_53: rule area at frame 2 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_58": [
+    "E17_58: no_raw_backing"
+   ],
+   "E17_59": [
+    "E17_59: no_raw_backing"
+   ],
+   "E17_61": [
+    "E17_61: no_raw_backing"
+   ],
+   "E17_66": [
+    "E17_66: rule landmark-eye at frame 126 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_66: rule area at frame 131 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_66: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_66: rule area at frame 170 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_66: rule landmark-eye at frame 0 \u2014 an occluder covers an eye (disk / eye-band test, occluders dilated by the transform-error bound)",
+    "E17_66: rule area at frame 170 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)"
+   ],
+   "E17_67": [
+    "E17_67: rule area at frame 163 \u2014 the union of occluders covers >= 15% of the derived true box (visible portion when frame-cropped)",
+    "E17_67: rule unregistered-face at frame 122 \u2014 a face on the composited stills matches no face derived from a registered backing asset, corroborated in 2 probe stills"
+   ]
+  }
+ },
+ "zoom_framing": {
+  "count": 28,
+  "shots": {
+   "E17_01": [
+    "E17_01: rule EYE_TARGET (dy=0.5573667801278712, end_h_frac=0.4614771831723115, asset_share=0.19548252820968628)"
+   ],
+   "E17_06": [
+    "E17_06: rule EYE_TARGET_UNREACHABLE (dy=0.277192458508853, end_h_frac=0.3743997871907451, asset_share=0.3120180286873679)"
+   ],
+   "E17_11": [
+    "E17_11: rule FACE_OUT_OF_FRAME (dy=-1.1234971209795976, end_h_frac=0.3560213977032666, asset_share=0.09785329058455927)",
+    "E17_11: rule EYE_TARGET (dy=-1.1234971209795976, end_h_frac=0.3560213977032666, asset_share=0.09785329058455927)",
+    "E17_11: rule FACE_OUT_OF_FRAME (dy=-1.4309922083971645, end_h_frac=0.32653630489366836, asset_share=0.08974924579055772)"
+   ],
+   "E17_13": [
+    "E17_13: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.15873340733723362, asset_share=0.13228534130339928)",
+    "E17_13: rule EYE_OUT_OF_FRAME (dy=None, end_h_frac=0.15873340733723362, asset_share=0.13228534130339928)"
+   ],
+   "E17_15": [
+    "E17_15: rule FACE_OUT_OF_FRAME (dy=1.9393661295923381, end_h_frac=0.34318507061004644, asset_share=0.23441603183746337)",
+    "E17_15: rule EYE_OUT_OF_FRAME (dy=1.9393661295923381, end_h_frac=0.34318507061004644, asset_share=0.23441603183746337)",
+    "E17_15: rule EYE_TARGET (dy=1.9393661295923381, end_h_frac=0.34318507061004644, asset_share=0.23441603183746337)"
+   ],
+   "E17_22": [
+    "E17_22: rule EYE_TARGET_UNREACHABLE (dy=1.1868114052354353, end_h_frac=0.2954693556846329, asset_share=0.20771608090079452)"
+   ],
+   "E17_25": [
+    "E17_25: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.09793802492886382, asset_share=0.06477896539548682)",
+    "E17_25: rule FACE_OUT_OF_FRAME (dy=None, end_h_frac=0.10880492483925501, asset_share=0.07196663876099274)"
+   ],
+   "E17_36": [
+    "E17_36: rule EYE_TARGET (dy=0.6487917516108421, end_h_frac=0.22248678238323047, asset_share=0.07181934118270875)",
+    "E17_36: rule FACE_OUT_OF_FRAME (dy=1.7653421843405661, end_h_frac=0.5085366165209934, asset_share=0.16415700912475586)",
+    "E17_36: rule EYE_OUT_OF_FRAME (dy=1.7653421843405661, end_h_frac=0.5085366165209934, asset_share=0.16415700912475586)",
+    "E17_36: rule START_FACE_FILL (dy=-0.9586719550439654, end_h_frac=0.722632546651959, asset_share=0.23326776027679444)",
+    "E17_36: rule FACE_OUT_OF_FRAME (dy=-0.9586719550439654, end_h_frac=0.722632546651959, asset_share=0.23326776027679444)",
+    "E17_36: rule EYE_OUT_OF_FRAME (dy=-0.9586719550439654, end_h_frac=0.722632546651959, asset_share=0.23326776027679444)"
+   ],
+   "E17_40": [
+    "E17_40: rule EYE_TARGET (dy=0.8665645507157849, end_h_frac=0.39165573505090984, asset_share=0.13719433546066284)"
+   ],
+   "E17_48": [
+    "E17_48: rule EYE_TARGET_UNREACHABLE (dy=1.0282737939307365, end_h_frac=0.3114175405413298, asset_share=0.18405141377800224)"
+   ],
+   "E17_52": [
+    "E17_52: rule FACE_OUT_OF_FRAME (dy=0.3798149850593575, end_h_frac=0.6165307974388694, asset_share=0.24333854963604098)",
+    "E17_52: rule EYE_TARGET (dy=0.3798149850593575, end_h_frac=0.6165307974388694, asset_share=0.24333854963604098)"
+   ],
+   "E17_64": [
+    "E17_64: rule EYE_TARGET_UNREACHABLE (dy=1.1993583902025602, end_h_frac=0.43115435191531587, asset_share=0.2087123621990896)"
+   ],
+   "E17_67": [
+    "E17_67: rule START_FACE_FILL (dy=0.28971686415029796, end_h_frac=0.8974676274549079, asset_share=0.4032927989959717)",
+    "E17_67: rule FACE_OUT_OF_FRAME (dy=0.28971686415029796, end_h_frac=0.8974676274549079, asset_share=0.4032927989959717)",
+    "E17_67: rule EYE_TARGET (dy=0.28971686415029796, end_h_frac=0.8974676274549079, asset_share=0.4032927989959717)",
+    "E17_67: rule END_FACE_FILL (dy=0.28971686415029796, end_h_frac=0.8974676274549079, asset_share=0.4032927989959717)"
+   ]
+  }
+ }
+}

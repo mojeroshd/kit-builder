@@ -1,0 +1,204 @@
+{
+ "face_overlap": {
+  "E17_01": [
+   "area"
+  ],
+  "E17_06": [
+   "landmark-eye",
+   "area"
+  ],
+  "E17_07": [
+   "landmark-eye",
+   "area"
+  ],
+  "E17_11": [
+   "landmark-eye",
+   "area"
+  ],
+  "E17_12": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_17": [
+   "landmark-eye",
+   "area"
+  ],
+  "E17_23": [
+   "area"
+  ],
+  "E17_25": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_36": [
+   "landmark-eye",
+   "area",
+   "area"
+  ],
+  "E17_41": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_42": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_43": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_48": [
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_52": [
+   "landmark-eye",
+   "area"
+  ],
+  "E17_53": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "landmark-eye",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "landmark-eye",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_66": [
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area",
+   "landmark-eye",
+   "area"
+  ],
+  "E17_67": [
+   "area",
+   "unregistered-face"
+  ],
+  "?": [
+   "E17_27: no_raw_backing",
+   "E17_47: no_raw_backing",
+   "E17_58: no_raw_backing",
+   "E17_59: no_raw_backing",
+   "E17_61: no_raw_backing"
+  ]
+ },
+ "zoom_framing": {
+  "E17_01": [
+   "EYE_TARGET"
+  ],
+  "E17_06": [
+   "EYE_TARGET_UNREACHABLE"
+  ],
+  "E17_11": [
+   "FACE_OUT_OF_FRAME",
+   "EYE_TARGET",
+   "FACE_OUT_OF_FRAME"
+  ],
+  "E17_13": [
+   "FACE_OUT_OF_FRAME",
+   "EYE_OUT_OF_FRAME"
+  ],
+  "E17_15": [
+   "FACE_OUT_OF_FRAME",
+   "EYE_OUT_OF_FRAME",
+   "EYE_TARGET"
+  ],
+  "E17_22": [
+   "EYE_TARGET_UNREACHABLE"
+  ],
+  "E17_25": [
+   "FACE_OUT_OF_FRAME",
+   "FACE_OUT_OF_FRAME"
+  ],
+  "E17_36": [
+   "EYE_TARGET",
+   "FACE_OUT_OF_FRAME",
+   "EYE_OUT_OF_FRAME",
+   "START_FACE_FILL",
+   "FACE_OUT_OF_FRAME",
+   "EYE_OUT_OF_FRAME"
+  ],
+  "E17_40": [
+   "EYE_TARGET"
+  ],
+  "E17_48": [
+   "EYE_TARGET_UNREACHABLE"
+  ],
+  "E17_52": [
+   "FACE_OUT_OF_FRAME",
+   "EYE_TARGET"
+  ],
+  "E17_64": [
+   "EYE_TARGET_UNREACHABLE"
+  ],
+  "E17_67": [
+   "START_FACE_FILL",
+   "FACE_OUT_OF_FRAME",
+   "EYE_TARGET",
+   "END_FACE_FILL"
+  ]
+ }
+}

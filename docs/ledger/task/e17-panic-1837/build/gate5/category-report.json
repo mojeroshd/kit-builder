@@ -1,0 +1,15 @@
+{
+ "advisory_findings": [
+  "layer.face_overlap",
+  "layer.zoom_framing"
+ ],
+ "categories": {
+  "claim_binding": "INCOMPLETE",
+  "design_framing": "INCOMPLETE",
+  "final_viewing": "INCOMPLETE",
+  "licence_record": "INCOMPLETE",
+  "render_integrity": "FAIL",
+  "word_sync": "INCOMPLETE"
+ },
+ "preconditions": "INCOMPLETE"
+}

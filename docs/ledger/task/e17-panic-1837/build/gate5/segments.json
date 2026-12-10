@@ -1,0 +1,332 @@
+[
+ {
+  "video": "/home/runner/work/kit-builder/kit-builder/out/SegA.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E17_01",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E17_02",
+    "start_frame": 827
+   },
+   {
+    "shot_id": "E17_03",
+    "start_frame": 1011
+   },
+   {
+    "shot_id": "E17_04",
+    "start_frame": 1339
+   },
+   {
+    "shot_id": "E17_05",
+    "start_frame": 1605
+   },
+   {
+    "shot_id": "E17_06",
+    "start_frame": 1793
+   },
+   {
+    "shot_id": "E17_07",
+    "start_frame": 2003
+   },
+   {
+    "shot_id": "E17_08",
+    "start_frame": 2289
+   },
+   {
+    "shot_id": "E17_09",
+    "start_frame": 2596
+   },
+   {
+    "shot_id": "E17_10",
+    "start_frame": 2956
+   },
+   {
+    "shot_id": "E17_11",
+    "start_frame": 3118
+   },
+   {
+    "shot_id": "E17_12",
+    "start_frame": 3424
+   },
+   {
+    "shot_id": "E17_13",
+    "start_frame": 3835
+   },
+   {
+    "shot_id": "E17_14",
+    "start_frame": 4137
+   },
+   {
+    "shot_id": "E17_15",
+    "start_frame": 4318
+   },
+   {
+    "shot_id": "E17_16",
+    "start_frame": 4871
+   },
+   {
+    "shot_id": "E17_17",
+    "start_frame": 5101
+   },
+   {
+    "shot_id": "E17_18",
+    "start_frame": 5274
+   },
+   {
+    "shot_id": "E17_19",
+    "start_frame": 5594
+   },
+   {
+    "shot_id": "E17_20",
+    "start_frame": 5799
+   },
+   {
+    "shot_id": "E17_21",
+    "start_frame": 6086
+   },
+   {
+    "shot_id": "E17_22",
+    "start_frame": 6180
+   }
+  ]
+ },
+ {
+  "video": "/home/runner/work/kit-builder/kit-builder/out/SegB.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E17_23",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E17_24",
+    "start_frame": 172
+   },
+   {
+    "shot_id": "E17_25",
+    "start_frame": 768
+   },
+   {
+    "shot_id": "E17_26",
+    "start_frame": 882
+   },
+   {
+    "shot_id": "E17_27",
+    "start_frame": 1274
+   },
+   {
+    "shot_id": "E17_28",
+    "start_frame": 1437
+   },
+   {
+    "shot_id": "E17_29",
+    "start_frame": 1721
+   },
+   {
+    "shot_id": "E17_30",
+    "start_frame": 1902
+   },
+   {
+    "shot_id": "E17_31",
+    "start_frame": 2153
+   },
+   {
+    "shot_id": "E17_32",
+    "start_frame": 2468
+   },
+   {
+    "shot_id": "E17_33",
+    "start_frame": 2592
+   },
+   {
+    "shot_id": "E17_34",
+    "start_frame": 2665
+   },
+   {
+    "shot_id": "E17_35",
+    "start_frame": 2866
+   },
+   {
+    "shot_id": "E17_36",
+    "start_frame": 3080
+   },
+   {
+    "shot_id": "E17_37",
+    "start_frame": 3254
+   },
+   {
+    "shot_id": "E17_38",
+    "start_frame": 3648
+   },
+   {
+    "shot_id": "E17_39",
+    "start_frame": 4027
+   },
+   {
+    "shot_id": "E17_40",
+    "start_frame": 4254
+   },
+   {
+    "shot_id": "E17_41",
+    "start_frame": 4471
+   },
+   {
+    "shot_id": "E17_42",
+    "start_frame": 4827
+   },
+   {
+    "shot_id": "E17_43",
+    "start_frame": 4919
+   },
+   {
+    "shot_id": "E17_44",
+    "start_frame": 5200
+   },
+   {
+    "shot_id": "E17_45",
+    "start_frame": 5517
+   },
+   {
+    "shot_id": "E17_46",
+    "start_frame": 5725
+   },
+   {
+    "shot_id": "E17_47",
+    "start_frame": 5803
+   },
+   {
+    "shot_id": "E17_48",
+    "start_frame": 6079
+   }
+  ]
+ },
+ {
+  "video": "/home/runner/work/kit-builder/kit-builder/out/SegC.mp4",
+  "fps": 30,
+  "shots": [
+   {
+    "shot_id": "E17_49",
+    "start_frame": 0
+   },
+   {
+    "shot_id": "E17_50",
+    "start_frame": 206
+   },
+   {
+    "shot_id": "E17_51",
+    "start_frame": 398
+   },
+   {
+    "shot_id": "E17_52",
+    "start_frame": 652
+   },
+   {
+    "shot_id": "E17_53",
+    "start_frame": 917
+   },
+   {
+    "shot_id": "E17_54",
+    "start_frame": 1033
+   },
+   {
+    "shot_id": "E17_55",
+    "start_frame": 1277
+   },
+   {
+    "shot_id": "E17_56",
+    "start_frame": 1620
+   },
+   {
+    "shot_id": "E17_57",
+    "start_frame": 1770
+   },
+   {
+    "shot_id": "E17_58",
+    "start_frame": 1877
+   },
+   {
+    "shot_id": "E17_59",
+    "start_frame": 2028
+   },
+   {
+    "shot_id": "E17_60",
+    "start_frame": 2128
+   },
+   {
+    "shot_id": "E17_61",
+    "start_frame": 2303
+   },
+   {
+    "shot_id": "E17_62",
+    "start_frame": 2411
+   },
+   {
+    "shot_id": "E17_63",
+    "start_frame": 2572
+   },
+   {
+    "shot_id": "E17_64",
+    "start_frame": 2800
+   },
+   {
+    "shot_id": "E17_65",
+    "start_frame": 3018
+   },
+   {
+    "shot_id": "E17_66",
+    "start_frame": 3236
+   },
+   {
+    "shot_id": "E17_67",
+    "start_frame": 3406
+   },
+   {
+    "shot_id": "E17_68",
+    "start_frame": 3650
+   },
+   {
+    "shot_id": "E17_69",
+    "start_frame": 3762
+   },
+   {
+    "shot_id": "E17_70",
+    "start_frame": 4028
+   },
+   {
+    "shot_id": "E17_71",
+    "start_frame": 4148
+   },
+   {
+    "shot_id": "E17_72",
+    "start_frame": 4438
+   },
+   {
+    "shot_id": "E17_73",
+    "start_frame": 4662
+   },
+   {
+    "shot_id": "E17_74",
+    "start_frame": 4834
+   },
+   {
+    "shot_id": "E17_75",
+    "start_frame": 4946
+   },
+   {
+    "shot_id": "E17_76",
+    "start_frame": 5443
+   },
+   {
+    "shot_id": "E17_77",
+    "start_frame": 5859
+   },
+   {
+    "shot_id": "E17_78",
+    "start_frame": 6044
+   }
+  ]
+ }
+]

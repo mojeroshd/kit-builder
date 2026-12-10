@@ -1,0 +1,672 @@
+{
+ "run_record_sha256": "02675450a48c20f4b5e9036ef1bb29287059d304386442f9788afa586f4e016f",
+ "phases": [
+  {
+   "name": "bundle",
+   "seconds": 11.655,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-000000-000899.mp4",
+   "seconds": 130.028,
+   "segment": "SegA",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.975,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-001800-002699.mp4",
+   "seconds": 155.025,
+   "segment": "SegA",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.155,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-002700-003599.mp4",
+   "seconds": 150.028,
+   "segment": "SegA",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.882,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-003600-004499.mp4",
+   "seconds": 130.026,
+   "segment": "SegA",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.211,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-004500-005399.mp4",
+   "seconds": 135.029,
+   "segment": "SegA",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 9.049,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-005400-006299.mp4",
+   "seconds": 120.028,
+   "segment": "SegA",
+   "start": 5400,
+   "end": 6299,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.178,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-006300-006497.mp4",
+   "seconds": 45.015,
+   "segment": "SegA",
+   "start": 6300,
+   "end": 6497,
+   "frames": 198,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 13.341,
+   "outer": true
+  },
+  {
+   "name": "render:SegA-000900-001799.mp4",
+   "seconds": 195.046,
+   "segment": "SegA",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.508,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-000000-000899.mp4",
+   "seconds": 150.033,
+   "segment": "SegB",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 13.958,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-001800-002699.mp4",
+   "seconds": 155.031,
+   "segment": "SegB",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.608,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-002700-003599.mp4",
+   "seconds": 140.027,
+   "segment": "SegB",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.057,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-003600-004499.mp4",
+   "seconds": 150.025,
+   "segment": "SegB",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.761,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-004500-005399.mp4",
+   "seconds": 145.025,
+   "segment": "SegB",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 8.872,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-005400-006299.mp4",
+   "seconds": 105.022,
+   "segment": "SegB",
+   "start": 5400,
+   "end": 6299,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 13.538,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-006300-006322.mp4",
+   "seconds": 10.015,
+   "segment": "SegB",
+   "start": 6300,
+   "end": 6322,
+   "frames": 23,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.534,
+   "outer": true
+  },
+  {
+   "name": "render:SegB-000900-001799.mp4",
+   "seconds": 130.025,
+   "segment": "SegB",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.949,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-000000-000899.mp4",
+   "seconds": 140.032,
+   "segment": "SegC",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 11.329,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-001800-002699.mp4",
+   "seconds": 130.025,
+   "segment": "SegC",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 9.026,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-002700-003599.mp4",
+   "seconds": 120.031,
+   "segment": "SegC",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 10.835,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-003600-004499.mp4",
+   "seconds": 130.026,
+   "segment": "SegC",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 13.815,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-004500-005399.mp4",
+   "seconds": 190.034,
+   "segment": "SegC",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 12.324,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-005400-006238.mp4",
+   "seconds": 130.031,
+   "segment": "SegC",
+   "start": 5400,
+   "end": 6238,
+   "frames": 839,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "bundle",
+   "seconds": 12.329,
+   "outer": true
+  },
+  {
+   "name": "render:SegC-000900-001799.mp4",
+   "seconds": 160.032,
+   "segment": "SegC",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "stale_cleared": false,
+   "carried": false
+  },
+  {
+   "name": "render:SegA-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-005400-006299.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 5400,
+   "end": 6299,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegA-006300-006497.mp4",
+   "seconds": 0.0,
+   "segment": "SegA",
+   "start": 6300,
+   "end": 6497,
+   "frames": 198,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-005400-006299.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 5400,
+   "end": 6299,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegB-006300-006322.mp4",
+   "seconds": 0.0,
+   "segment": "SegB",
+   "start": 6300,
+   "end": 6322,
+   "frames": 23,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-000000-000899.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 0,
+   "end": 899,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-000900-001799.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 900,
+   "end": 1799,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-001800-002699.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 1800,
+   "end": 2699,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-002700-003599.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 2700,
+   "end": 3599,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-003600-004499.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 3600,
+   "end": 4499,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-004500-005399.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 4500,
+   "end": 5399,
+   "frames": 900,
+   "carried": true
+  },
+  {
+   "name": "render:SegC-005400-006238.mp4",
+   "seconds": 0.0,
+   "segment": "SegC",
+   "start": 5400,
+   "end": 6238,
+   "frames": 839,
+   "carried": true
+  },
+  {
+   "name": "render-wall",
+   "seconds": 0.286,
+   "outer": true,
+   "chunks": 23
+  },
+  {
+   "name": "encode-floor:SegB",
+   "segment": "SegB",
+   "seconds": 695.685,
+   "floor_kbps": 8000.0,
+   "min_before_kbps": 7374.3,
+   "target_kbps": 10000,
+   "bufsize_kbps": 20000,
+   "min_after_kbps": 10021.9,
+   "chunks": 8
+  },
+  {
+   "name": "encode-floor:SegC",
+   "segment": "SegC",
+   "seconds": 664.846,
+   "floor_kbps": 8000.0,
+   "min_before_kbps": 6568.5,
+   "target_kbps": 10000,
+   "bufsize_kbps": 20000,
+   "min_after_kbps": 9929.0,
+   "chunks": 7
+  },
+  {
+   "name": "join:SegA",
+   "seconds": 141.941,
+   "frames": 6498
+  },
+  {
+   "name": "join-proof:SegA",
+   "seconds": 141.329,
+   "checks": 5
+  },
+  {
+   "name": "join-span:SegA",
+   "seconds": 142.135,
+   "outer": true
+  },
+  {
+   "name": "join:SegB",
+   "seconds": 154.435,
+   "frames": 6323
+  },
+  {
+   "name": "join-proof:SegB",
+   "seconds": 153.738,
+   "checks": 5
+  },
+  {
+   "name": "join-span:SegB",
+   "seconds": 154.647,
+   "outer": true
+  },
+  {
+   "name": "join:SegC",
+   "seconds": 154.919,
+   "frames": 6239
+  },
+  {
+   "name": "join-proof:SegC",
+   "seconds": 154.285,
+   "checks": 5
+  },
+  {
+   "name": "join-span:SegC",
+   "seconds": 155.128,
+   "outer": true
+  },
+  {
+   "name": "assembly",
+   "outer": true,
+   "seconds": 30.698,
+   "outcome": "PASS"
+  },
+  {
+   "name": "gates:determinism_check",
+   "seconds": 856.494,
+   "exit": 1,
+   "outer": true,
+   "outcome": "FAIL"
+  },
+  {
+   "name": "gates:band-off-references",
+   "seconds": 0.005,
+   "exit": 0,
+   "outer": true,
+   "outcome": "NOT_APPLICABLE",
+   "references": 0
+  },
+  {
+   "name": "gates:check_render",
+   "seconds": 831.306,
+   "outer": true,
+   "exit": 1
+  },
+  {
+   "name": "gates:final_gates",
+   "seconds": 5974.089,
+   "outer": true,
+   "exit": 1
+  },
+  {
+   "name": "join-wall",
+   "seconds": 8681.209,
+   "outer": true
+  }
+ ],
+ "runner_image": {
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1"
+ }
+}

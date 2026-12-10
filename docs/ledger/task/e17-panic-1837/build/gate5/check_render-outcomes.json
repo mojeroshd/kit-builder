@@ -1,0 +1,78 @@
+{
+ "tool": "check_render",
+ "episode": "e17",
+ "run_date": "2026-12-10",
+ "overall": "FAIL",
+ "exit_code": 1,
+ "artifact_sha256": {
+  "/home/runner/work/kit-builder/kit-builder/out/SegA.mp4": "8e362b50651be4edb1b7f37761c9e22260d7ba0d80d88e21c39fed9f2d40a656",
+  "/home/runner/work/kit-builder/kit-builder/out/SegB.mp4": "4c1ba83d7827a9729b7abb8148872ffccabfd88cb2221c0e26ca1cec63068fd0",
+  "/home/runner/work/kit-builder/kit-builder/out/SegC.mp4": "ee5b3910136750452b9509f23222e2b0906c7d4faf2c26688ea3ac4eb9acf986"
+ },
+ "sections": {
+  "A": {
+   "outcome": "FAIL",
+   "fail": 1,
+   "adjudicated": 0
+  },
+  "B": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "C": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "D": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "E": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "F": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "G": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "H": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "I": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "J": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  },
+  "K": {
+   "outcome": "PASS",
+   "fail": 0,
+   "adjudicated": 0
+  }
+ },
+ "adjudicated": [],
+ "failures": [
+  {
+   "check_id": "A:E17_01:plate_lead",
+   "line": "E17_01: plate E17_01:value-plate reaches full opacity at frame 343 but element E17_01:value-label it backs (id-paired) lands at frame 578 \u2014 the plate leads this element by 7.83s, over plate_max_lead_s 0.3 (plate-lead gate, per-element; post-E8 fix build)"
+  }
+ ],
+ "incomplete": [],
+ "notes": []
+}
