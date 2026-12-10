@@ -202,14 +202,22 @@ def test_coverage():
                sorted(set(REG) - set(EXPECTED_IDS))))
     fields = {'home', 'category', 'role', 'blocks_today',
               'note'}
+    optional = {'stages', 'disposition'}
     roles = {'core', 'subordinate', 'advisory', 'shadow',
              'precondition', 'operational'}
+    stages = {'topic', 'comparison', 'text_lock', 'voice',
+              'scene_sample', 'full_render', 'final_package'}
     bad = [rid for rid, e in REG.items()
-           if set(e) != fields
+           if not fields <= set(e) <= fields | optional
            or e['role'] not in roles
            or e['category'] not in
            set(lean_contract.CATEGORIES) | {None}
            or not isinstance(e['blocks_today'], bool)
+           or ('stages' in e and not (
+               isinstance(e['stages'], tuple)
+               and set(e['stages']) <= stages))
+           or ('disposition' in e and e['disposition'] not in
+               {'carve_out', 'bookkeeping'})
            or not (ROOT / e['home']).is_file()]
     expect('(a) every entry is well-formed and its home '
            'file exists', not bad, str(bad[:5]))
@@ -425,18 +433,28 @@ def test_category_report():
            lean_contract.category_report(v)['categories']
            ['final_viewing'] == 'INCOMPLETE')
     v = _all('NOT_APPLICABLE')
-    expect('(c) NOT_APPLICABLE on deciding members makes '
-           'every category INCOMPLETE (a deciding fact '
-           'cannot be "not applicable")',
-           all(s == 'INCOMPLETE' for s in
+    expect('(c) NOT_APPLICABLE on deciding members is '
+           'accepted as satisfied — NA semantics aligned '
+           'with the seal and check_runner at the '
+           'migration round (2026-12-10) — and every such '
+           'member is NAMED in na_members, never silently '
+           'absorbed',
+           all(s == 'PASS' for s in
                lean_contract.category_report(v)
-               ['categories'].values()))
+               ['categories'].values())
+           and lean_contract.category_report(v)
+           ['na_members']['final_viewing'] ==
+           ['stage.f7_final_film_cold_review'])
     v = _all('PASS')
     v['stage.f7_final_film_cold_review'] = 'NOT_APPLICABLE'
+    rep = lean_contract.category_report(v)
     expect('(c) F7 NOT_APPLICABLE with all else PASS '
-           'makes final_viewing INCOMPLETE, not PASS',
-           lean_contract.category_report(v)['categories']
-           ['final_viewing'] == 'INCOMPLETE')
+           'leaves final_viewing PASS and names F7 in '
+           'na_members',
+           rep['categories']['final_viewing'] == 'PASS'
+           and rep['na_members'] ==
+           {'final_viewing':
+            ['stage.f7_final_film_cold_review']})
     v = _all('PASS')
     v['layer.face_overlap'] = 'FAIL'
     v['focal_face.face_box_shape'] = 'FAIL'
@@ -462,6 +480,71 @@ def test_category_report():
            rep['preconditions'] == 'INCOMPLETE'
            and all(s == 'PASS'
                    for s in rep['categories'].values()))
+    # --- migration round (2026-12-10): no invisible
+    # blockers, carve-outs, stage scoping, release
+    # predicate ---
+    v = _all('PASS')
+    v['stage.a4_proof_narration'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) A4 FAIL alone (red-team verdict 3\u2019s '
+           'executed case): the six categories stay PASS '
+           'but the carve-out is VISIBLE in non_category '
+           'and release_ready refuses',
+           all(s == 'PASS'
+               for s in rep['categories'].values())
+           and rep['non_category']
+           ['stage.a4_proof_narration'] ==
+           {'disposition': 'carve_out', 'verdict': 'FAIL'}
+           and not lean_contract.release_ready(rep),
+           str(rep))
+    v = _all('PASS')
+    v['tool.catalogue_check'] = 'FAIL'
+    rep = lean_contract.category_report(v)
+    expect('(c) catalogue FAIL is reported as '
+           'bookkeeping and does NOT gate release_ready '
+           '(decided disposition, 2026-12-10)',
+           rep['non_category']['tool.catalogue_check'] ==
+           {'disposition': 'bookkeeping', 'verdict': 'FAIL'}
+           and lean_contract.release_ready(rep), str(rep))
+    v = _all('PASS')
+    rep = lean_contract.category_report(v)
+    expect('(c) an all-PASS record is release_ready',
+           lean_contract.release_ready(rep))
+    v = _all('PASS')
+    del v['stage.a4_proof_narration']
+    rep = lean_contract.category_report(v)
+    expect('(c) a MISSING carve-out verdict reads '
+           'INCOMPLETE and refuses release_ready '
+           '(absence is never a pass)',
+           rep['non_category']
+           ['stage.a4_proof_narration']['verdict'] ==
+           'INCOMPLETE'
+           and not lean_contract.release_ready(rep))
+    v = {rid: 'PASS' for rid in
+         lean_contract.CHECK_REGISTRY
+         if rid.startswith(('validator.', 'preflight.',
+                            'focal_face.', 'stage.d12',
+                            'stage.d16', 'stage.a4'))}
+    rep = lean_contract.category_report(
+        v, stage='scene_sample')
+    expect('(c) a scene_sample-scoped report: '
+           'final_viewing is NOT_RUN (the film does not '
+           'exist yet), never INCOMPLETE or PASS',
+           rep['categories']['final_viewing'] == 'NOT_RUN',
+           str(rep['categories']))
+    expect('(c) the same scene_sample record without a '
+           'stage reads final_viewing INCOMPLETE \u2014 the '
+           'stage-blindness the round fixed',
+           lean_contract.category_report(v)['categories']
+           ['final_viewing'] == 'INCOMPLETE')
+    expect('(c) D12 now decides render_integrity: a '
+           'scene_sample record missing D12 reads '
+           'render_integrity INCOMPLETE',
+           lean_contract.category_report(
+               {k: x for k, x in v.items()
+                if k != 'stage.d12_samples_measurement'},
+               stage='scene_sample')['categories']
+           ['render_integrity'] == 'INCOMPLETE')
     for bad in ({'nope.nope': 'PASS'},
                 {'preflight.geometry': 'MEH'}):
         try:
