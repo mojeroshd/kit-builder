@@ -137,9 +137,12 @@ are working targets from the four answers, not YouTube benchmarks.
 
 ## Stop-list (recorded 2026-12-10)
 
-- No routine Reddit/Quora link posting (near-zero referral,
-  ban risk). Daily human browse stays silent/read-only per owner
-  order 2026-12-09. Genuine answers only, where permitted.
+- ~~No routine Reddit/Quora link posting~~ — **reversed by owner
+  order 2026-12-10 («برش گردان، ادامه بده»): Quora/Reddit seeding
+  is restored** under the browse-wait-post human protocol
+  (genuine, permitted participation only). Daily human browse
+  stands unchanged, silent/read-only per owner order 2026-12-09.
+  See DECISIONS 2026-12-10 stop-list amendment.
 - No owner/agent views on the channel account during the test
   (returning-viewer signal is already distorted).
 - No daily title/thumbnail churn; judge a package only after
