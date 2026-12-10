@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """WS5 attestation deletions — real-path negative tests.
 
-The seven machine-covered rules (M3, X7, F1, P1, P2,
-P3, P7) lose their attestation line from episode 18:
+The six machine-covered rules (M3, F1, P1, P2,
+P3, P7; X5/X7 restored by red-team landed 1) lose their attestation line from episode 18:
 not demanded, refused if present. Earlier episodes keep
 the attestation form exactly as sealed. Driven through
 episode_state.stage_rule_errors, the seal's own surface.
@@ -61,6 +61,8 @@ class ConvertedAttestations(unittest.TestCase):
         for stage, rules in \
                 E.CONVERTED_ATTESTATION_RULES.items():
             with self.subTest(stage=stage):
+                if not rules:
+                    continue
                 errs = attestation_errors(
                     'e17-fixture', stage,
                     attest(stage, drop=rules))

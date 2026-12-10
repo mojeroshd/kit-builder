@@ -466,7 +466,13 @@ def excused_layers(record):
 # prior count — no STAGE_RULES line, not in
 # ATTESTATION_RULES) and the three preflight runner guards
 # (missing --narration, missing --alignment, empty
-# shotlist). The registry therefore holds 97 entries.
+# shotlist). The registry held 97 entries then; WS2-WS6 conversions,
+# shadow checks and the face_box_shape site split
+# (red-team landed 1, sixth verdict) bring it to 127
+# entries, 111 with blocks_today=True. The counts are
+# pinned by lean_contract_registry_tests.py (AST
+# duplicate-key test: a duplicated dict key would
+# silently drop an entry).
 # Era-window-only rules (D13/D14, which bind no current
 # entry) are NOT registry entries: this registry adopts
 # the inventory's convention explicitly.
@@ -524,7 +530,7 @@ def excused_layers(record):
 # 75; fix round 2 added A4 and the three preflight runner
 # guards, 79) therefore counts the family's force at the
 # validator entry, not per family entry. Per-entry
-# blocks_today=True totals 85.
+# blocks_today=True totals 85 (111 after WS2-WS6).
 #
 # Consumers today (WS5 inventory, 2026-12-10):
 # release_check recomputes category_report/release_ready
@@ -833,6 +839,11 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
         'role': 'subordinate', 'blocks_today': True,
+        'na_allowed': 'no MapShot in the shotlist — '
+                      'nothing to judge (vacuity, '
+                      'derived by the validator runner; '
+                      'writer/consumer alignment, '
+                      'red-team landed 1 seventh verdict F)',
         'note': 'MapShot path points.'},
     'validator.camera_limits': {
         'home': _TOOLS + 'validate_shotlist.py',
@@ -1138,13 +1149,23 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
         'role': 'advisory', 'blocks_today': True,
-        'note': 'SPLIT BY SITE: a malformed pool face box '
-                'inside check_focal_face is stamped '
-                '(focal/face audit) — advisory-eligible; '
-                'an invalid face box at the mandate site '
-                'carries no stamp — blocking. blocks_today '
-                '= True because one site blocks today, '
-                'through preflight.validator.'},
+        'note': 'Advisory site only (split by site, '
+                'red-team landed 1 sixth verdict): a '
+                'malformed pool face box inside '
+                'check_focal_face, kind '
+                'focal_face_advisory. The mandate site '
+                'is focal_face.face_box_shape_mandate — '
+                'one id no longer covers both, so the '
+                'eligible set names only advisory sites.'},
+    'focal_face.face_box_shape_mandate': {
+        'home': _TOOLS + 'validate_shotlist.py',
+        'category': 'design_framing',
+        'role': 'subordinate', 'blocks_today': True,
+        'note': 'Blocking site: an invalid face box at '
+                'the scoped face-box mandate '
+                '(check_face_record) carries no advisory '
+                'kind and blocks through '
+                'preflight.validator.'},
     'focal_face.face_in_frame': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'design_framing',
@@ -1260,7 +1281,7 @@ CHECK_REGISTRY = {
         'category': None,
         'role': 'operational', 'blocks_today': True,
         'disposition': 'carve_out',
-        'note': 'Attestation set exact-coverage/shape + na bans (episode_state.py:6920-7031). The 44 rules themselves: 7 machine (deleted from ep18, WS5; X5 restored by red-team landed 1 until stage.x5_exact_quote decides), 25 mixed/kept, 12 pure-human checklist (docs/audit/migration-ws5-dispositions-2026-12-10.md). Carve-out: gates release_ready until flip replaces it.'},
+        'note': 'Attestation set exact-coverage/shape + na bans (episode_state.py:6920-7031). The 44 rules themselves: 6 machine deleted from ep18 (WS5); X5+X7 restored by red-team landed 1 until stage.x5_exact_quote decides, 25 mixed/kept, 12 pure-human checklist (docs/audit/migration-ws5-dispositions-2026-12-10.md). Carve-out: gates release_ready until flip replaces it.'},
     'stage.exceptions_register': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
@@ -1572,6 +1593,14 @@ def category_report(record_verdicts, stage=None):
 
     Nothing consumes this report yet (Stage 1 records
     reality; authority moves at the migration flip)."""
+    if stage is not None and stage not in (
+            'topic', 'comparison', 'text_lock', 'voice',
+            'scene_sample', 'full_render',
+            'final_package'):
+        # Seventh verdict J: an unvalidated stage name
+        # (a typo) scoped every deciding member out and
+        # read NOT_RUN/PASS.
+        raise ValueError(f'unknown stage: {stage!r}')
     if not isinstance(record_verdicts, dict):
         raise ValueError(
             'record_verdicts must be a mapping of registry '
@@ -1586,6 +1615,11 @@ def category_report(record_verdicts, stage=None):
                 f'invalid verdict for {rid!r}: {verdict!r}')
 
     def in_stage(rid, entry):
+        # Neon verdict: an explicit FAIL is never
+        # stage-dropped — a D12 FAIL at final_package
+        # decides even though D12 runs at scene_sample.
+        if record_verdicts.get(rid) == 'FAIL':
+            return True
         stages = _entry_stages(rid, entry)
         return stage is None or stages is None \
             or stage in stages
@@ -1689,6 +1723,22 @@ def _no_duplicate_keys(pairs):
     return out
 
 
+def flip_blockers():
+    """Checks that must gain a producer + disposition
+    before the authority flip (Neon verdict): every
+    blocks_today=True shadow/advisory entry without a
+    disposition, plus every producer-less gating id.
+    The flip refuses while this is non-empty — a
+    blocking check must never stop blocking because
+    its flip row never landed."""
+    out = [rid for rid, entry in CHECK_REGISTRY.items()
+           if entry['blocks_today']
+           and entry['role'] in ('advisory', 'shadow')
+           and not entry.get('disposition')]
+    out += sorted(NO_PRODUCER_GATING_IDS)
+    return sorted(set(out))
+
+
 def merge_check_verdicts(*maps):
     """Merge producers' per-check verdict maps into one.
 
@@ -1707,7 +1757,8 @@ def merge_check_verdicts(*maps):
             if rid not in CHECK_REGISTRY:
                 raise ValueError(
                     f'unknown registry id: {rid!r}')
-            if verdict not in _VERDICTS:
+            if not isinstance(verdict, str) \
+                    or verdict not in _VERDICTS:
                 raise ValueError(
                     f'invalid verdict for {rid!r}: '
                     f'{verdict!r}')
@@ -1790,6 +1841,47 @@ PRODUCER_CHECK_IDS = tuple(sorted(
     if rid.startswith(('preflight.', 'layer.', 'validator.',
                        'focal_face.'))))
 
+# Gating ids with NO producer emitting a hash-bound
+# verdict record (red-team landed 1, seventh verdict A:
+# 21 of 85 gating ids). Their verdicts could only be
+# declared, so release_check reads them INCOMPLETE —
+# never silently declarable — except the two with a
+# derivable producer record: stage.f7 (derived from
+# the release record's cold_pass/owner_view, validated
+# against the film hash) and check_render.* (the
+# outcomes document check_render.py writes). The rest
+# name the producer work the flip still owes.
+NO_PRODUCER_GATING_IDS = frozenset({
+    'check_render.a_manifest',
+    'check_render.b_pixel_probe',
+    'check_render.c_black_screen',
+    'check_render.d_highlight_proof',
+    'check_render.e_photo_motion_floor',
+    'check_render.f_credit_legibility',
+    'check_render.g_docpage_content_floor',
+    'check_render.h_centre_content_backstop',
+    'check_render.i_mapshot_route_registration',
+    'check_render.j_single_line_text',
+    'check_render.k_mech_proofs',
+    'stage.d12_samples_measurement',
+    'stage.d16_fresh_eyes_factual',
+    'stage.f7_final_film_cold_review',
+    'stage.a4_proof_narration',
+    'stage.record_integrity',
+    'stage.attestation_coverage',
+    'stage.seal_trust_bindings',
+    'stage.adjudication_release',
+    'upload.package_metadata',
+    'render.preflight_binding',
+})
+# Of those, the ones release_check cannot derive from
+# a producer record today: a declared verdict for any
+# of these reads INCOMPLETE at release.
+UNDERIVED_GATING_IDS = frozenset(
+    rid for rid in NO_PRODUCER_GATING_IDS
+    if not rid.startswith('check_render.')
+    and rid != 'stage.f7_final_film_cold_review')
+
 
 def producer_verdict_problems(record):
     """WS4: validate a preflight record's WS3 check_verdicts
@@ -1806,6 +1898,19 @@ def producer_verdict_problems(record):
             or 'check_verdicts' not in record:
         return []
     problems = []
+    # F5 (sixth verdict): one loader discipline for
+    # every shape — a check_verdicts record carrying
+    # unmapped/findings/incomplete rows is refused
+    # exactly as the verdicts document is. The writer
+    # emits none of these keys; their presence is a
+    # forged or corrupted record.
+    for field in ('unmapped', 'findings', 'incomplete'):
+        rows = record.get(field)
+        if rows:
+            problems.append(
+                f'check_verdicts record carries {field} '
+                f'rows ({rows!r}) — refused, as in the '
+                'verdicts document shape')
     conflicts = record.get('check_verdict_conflicts')
     if conflicts:
         problems.append(
@@ -1815,6 +1920,19 @@ def producer_verdict_problems(record):
         merged = merge_check_verdicts(verdicts)
     except ValueError as exc:
         return problems + [str(exc)]
+    # Seventh verdict J: chunk jobs checked only the
+    # record's shape — mutated FAIL verdicts exited 0.
+    # A FAIL/INCOMPLETE producer verdict is a problem
+    # here, except the advisory focal ids whose FAIL
+    # the lean contract excuses by design.
+    for rid, verdict in sorted(merged.items()):
+        if verdict == 'FAIL' and rid not in \
+                ADVISORY_FINDING_CHECK_IDS:
+            problems.append(
+                f'check_verdicts {rid} is FAIL')
+        elif verdict == 'INCOMPLETE':
+            problems.append(
+                f'check_verdicts {rid} is INCOMPLETE')
     missing = [rid for rid in PRODUCER_CHECK_IDS
                if rid not in merged]
     extra = [rid for rid in merged
@@ -1845,9 +1963,10 @@ def _report_cli(argv):
             print(f'refusing the record: {exc}',
                   file=sys.stderr)
             return 2
-    print(json.dumps(category_report(verdicts), indent=2,
-                     sort_keys=True))
-    return 0
+    report = category_report(verdicts)
+    print(json.dumps(report, indent=2, sort_keys=True))
+    # Seventh verdict J: the report CLI exited 0 on FAIL.
+    return 0 if release_ready(report) else 1
 
 
 if __name__ == '__main__':

@@ -212,18 +212,14 @@ class ResumableTests(unittest.TestCase):
                 up.update_video_status(
                     "token", "VID9", privacy_status="public",
                     http=forbidden)
-            # A proof bound to other bytes/video refuses too.
+            # A constructed proof is a forgery and
+            # refuses at construction (seventh verdict I).
             with self.assertRaisesRegex(
-                    up.UploadError, "gated route"):
-                up.resumable_upload(
-                    "token", body, video, http=forbidden,
-                    _gate=up._GateProof("upload", "0" * 64))
+                    up.UploadError, "forgery"):
+                up._GateProof("upload", "0" * 64)
             with self.assertRaisesRegex(
-                    up.UploadError, "gated route"):
-                up.update_video_status(
-                    "token", "VID9", privacy_status="public",
-                    http=forbidden,
-                    _gate=up._GateProof("visibility", "OTHER"))
+                    up.UploadError, "forgery"):
+                up._GateProof("visibility", "OTHER")
 
     def test_full_flow_with_resume(self):
         calls = []
@@ -1312,7 +1308,7 @@ class CatalogueBlockingTests(unittest.TestCase):
                                           uploaded_ids)
 
     def run_visibility_on(self, catalogue, uploaded_ids,
-                          episode=None, with_catalogue=True):
+                          episode="e17-panic-1837", with_catalogue=True):
         import contextlib
         import io
         import types
@@ -1717,9 +1713,24 @@ class UploadBindingTests(unittest.TestCase):
             client="client.json", token="token.json")
         error = None
         out = io.StringIO()
+        real_verify = up.verify_state_record
+
+        def verify_with_identity(*a, **k):
+            # Real seal verification; only the route
+            # identity is declared pre-mandate — unknown
+            # identity now mandates the release recompute
+            # (fail closed) and these tests judge the
+            # sealed route's hash binding.
+            report = real_verify(*a, **k)
+            report["episode"] = "e14-fixture"
+            return report
+
         with mock.patch.object(up, "load_client", return_value={}), \
                 mock.patch.object(up, "access_token",
                                   return_value="tok"), \
+                mock.patch.object(
+                    up, "verify_state_record",
+                    side_effect=verify_with_identity), \
                 mock.patch.object(
                     up, "verify_channel",
                     side_effect=recorder("verify_channel")), \

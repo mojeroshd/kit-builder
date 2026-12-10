@@ -638,7 +638,15 @@ ATTESTATION_RULES = {
 # construction). From episode 18 their attestation line is
 # deleted: not demanded, and refused if present (the D6
 # pattern) — never keep both declaration and check.
-# X5 is NOT deleted (red-team landed 1): its conversion
+# X5 and X7 are NOT deleted (red-team landed 1,
+# seventh verdict C): the x5 conversion is shadow and
+# does not decide until the flip, _quote_errors never
+# consults the cited source, and an empty/omitting
+# plan seals a made-up quotation — deleting either
+# attestation at E18 loses coverage before the
+# replacement decides. Both stay demanded until
+# stage.x5_exact_quote decides. (Superseded text
+# follows for the record:) X5 is NOT deleted: its conversion
 # (stage.x5_exact_quote) is shadow and does not decide
 # until the flip, and the old _quote_errors half never
 # consults the cited source — deleting the attestation
@@ -653,7 +661,7 @@ ATTESTATION_RULES = {
 CONVERTED_ATTESTATION_FROM_EPISODE = 18
 CONVERTED_ATTESTATION_RULES = {
     'comparison': ('M3',),
-    'text_lock': ('X7',),
+    'text_lock': (),
     'full_render': ('F1',),
     'final_package': ('P1', 'P2', 'P3', 'P7'),
 }
@@ -7527,6 +7535,34 @@ def _tts_journal_errors(entry, base, record=None,
                 'vocabulary cannot be counted (V1; v2.12 item 6, '
                 'Decision 2)')
             continue
+        # Seventh verdict J: a journal re-bound with
+        # voice "Puck" passed because only hashes were
+        # compared. Route fields, when the journal
+        # carries them, must be the settled channel
+        # route (Charon, gemini-*-tts, the settled
+        # style); absent fields keep the sealed form.
+        if row.get('voice') is not None \
+                and row['voice'] != 'Charon':
+            errors.append(
+                "stage 'voice' tts_journal line "
+                + str(lineno) + ' names voice '
+                + repr(row['voice'])
+                + ", not the settled channel voice "
+                "'Charon' (V3)")
+        if row.get('model') is not None and not re.fullmatch(
+                r'gemini-[\w.-]+-tts', str(row['model'])):
+            errors.append(
+                "stage 'voice' tts_journal line "
+                + str(lineno) + ' names model '
+                + repr(row['model'])
+                + ', not the Gemini TTS route (V3)')
+        if row.get('style') is not None and row['style'] \
+                != 'Investigative, conversational':
+            errors.append(
+                "stage 'voice' tts_journal line "
+                + str(lineno) + ' names style '
+                + repr(row['style'])
+                + ', not the settled style (V3)')
         if row.get('status') == 'DISPATCH':
             # Attempt discipline (Decision 2): a DISPATCH row
             # without OK is an attempt, not a synthesis — it

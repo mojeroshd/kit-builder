@@ -170,16 +170,63 @@ def _verdicts_from_doc(doc, what, binding):
             raise ReleaseRefused(
                 f"{what}: {exc}") from exc
         return dict(parsed["verdicts"])
+    if doc.get("tool") == "check_render" \
+            and isinstance(doc.get("sections"), dict):
+        # Seventh verdict A: check_render's outcomes
+        # document is its producer record — section
+        # outcomes map to registry ids, bound to the
+        # packet like every verdict document.
+        out = {}
+        for sec, row in doc["sections"].items():
+            rid = next(
+                (r for r in lc.CHECK_REGISTRY
+                 if r.startswith(
+                     f"check_render.{sec.lower()}_")),
+                None)
+            if rid is None or not isinstance(row, dict):
+                raise ReleaseRefused(
+                    f"{what}: unknown check_render "
+                    f"section {sec!r}")
+            outcome = row.get("outcome")
+            out[rid] = {
+                "PASS": "PASS", "FAIL": "FAIL",
+                "INCOMPLETE": "INCOMPLETE",
+                "BLOCKED": "INCOMPLETE",
+                "ADJUDICATED": "INCOMPLETE",
+                "NOT_APPLICABLE": "NOT_APPLICABLE",
+            }.get(outcome)
+            if out[rid] is None:
+                raise ReleaseRefused(
+                    f"{what}: check_render section {sec} "
+                    f"outcome {outcome!r} is not a verdict")
+        return lc.merge_check_verdicts(out)
     if "check_verdicts" in doc:
+        # F5: unmapped/findings/incomplete refuse in
+        # this shape exactly as in the verdicts shape.
+        for field in ("unmapped", "findings",
+                      "incomplete"):
+            if doc.get(field):
+                raise ReleaseRefused(
+                    f"{what} carries {field} rows "
+                    f"({doc[field]!r}) — refused in "
+                    "every verdict-document shape")
         conflicts = doc.get("check_verdict_conflicts")
         if conflicts:
             raise ReleaseRefused(
                 f"{what} records verdict conflicts "
                 f"({conflicts!r}) — refused, never last-wins")
         try:
-            return lc.merge_check_verdicts(doc["check_verdicts"])
+            verdicts = lc.merge_check_verdicts(
+                doc["check_verdicts"])
         except ValueError as exc:
             raise ReleaseRefused(f"{what}: {exc}") from exc
+        # F: an advisory-only validator FAIL under a
+        # validated marking excuses at release exactly
+        # as at the seal/render consumers.
+        if verdicts.get("preflight.validator") == "FAIL" \
+                and "validator" in lc.excused_layers(doc):
+            verdicts["preflight.validator"] = "PASS"
+        return verdicts
     raise ReleaseRefused(
         f"{what} is neither a producer verdict document "
         "nor a preflight record — a plain verdict map is "
@@ -339,6 +386,7 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
     verdicts = {}
+    duplicates = []
     m = re.search(r"^checks: (.+)$", out, re.M)
     if m:
         for pair in m.group(1).split():
@@ -346,12 +394,19 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
             rid = f"final_gates.{name}"
             if rid in lc.CHECK_REGISTRY \
                     and verdict in ("PASS", "FAIL"):
+                # Duck verdict: name=verdict pairs were
+                # last-wins; a duplicate pair refuses.
+                if rid in verdicts:
+                    duplicates.append(rid)
                 verdicts[rid] = verdict
+            else:
+                duplicates.append(pair)
     sha_m = re.search(r"^file_sha256=([0-9a-f]{64})$", out, re.M)
     return {
         "verdicts": verdicts,
         "exit_code": proc.returncode,
         "file_sha256": sha_m.group(1) if sha_m else None,
+        "duplicate_checks": duplicates,
         "output": out,
     }
 
@@ -428,6 +483,47 @@ def release_check(release_path, film_path, verdict_paths,
         film_sha = digest.hexdigest()
 
         problems = _release_record_problems(release, film_sha)
+        # G: final_gates inputs come from the packet by
+        # hash, not the caller's choice.
+        fg = release.get("final_gates") \
+            if isinstance(release, dict) else None
+        if not isinstance(fg, dict) \
+                or fg.get("plan_frames") != plan_frames:
+            problems.append(
+                "release record final_gates.plan_frames "
+                f"{(fg or {}).get('plan_frames')!r} does "
+                f"not equal the plan_frames judged "
+                f"({plan_frames!r}) — the packet names "
+                "the frame count, not the caller")
+        audio_sha = None
+        if audio_master and Path(audio_master).is_file():
+            audio_sha = hashlib.sha256(
+                Path(audio_master).read_bytes()).hexdigest()
+        if not isinstance(fg, dict) \
+                or not _SHA256.match(
+                    str(fg.get("audio_master_sha256", ""))) \
+                or fg.get("audio_master_sha256") != audio_sha:
+            problems.append(
+                "audio master does not hash to the "
+                "release record's "
+                "final_gates.audio_master_sha256 — the "
+                "packet names the master by hash, not "
+                "the caller")
+        # A: gating ids with no producer read INCOMPLETE;
+        # a declared PASS for one is declaration, not
+        # evidence. F7 derives from the validated
+        # cold_pass/owner_view record.
+        for rid in sorted(lc.UNDERIVED_GATING_IDS):
+            if verdicts.get(rid) == "PASS":
+                problems.append(
+                    f"{rid} has no producer emitting a "
+                    "hash-bound verdict; its declared "
+                    "PASS reads INCOMPLETE at release")
+            verdicts[rid] = "INCOMPLETE"
+        f7_ok = not _release_record_problems(
+            release, film_sha)
+        verdicts["stage.f7_final_film_cold_review"] = \
+            "PASS" if f7_ok else "INCOMPLETE"
 
         runner = final_gates_runner or run_final_gates
         gates = runner(snapshot, plan_frames,
@@ -451,6 +547,12 @@ def release_check(release_path, film_path, verdict_paths,
                 + ", ".join(missing_gates)
                 + " (sync_offset needs --audio-master) — "
                 "absence is never a pass")
+        if gates.get("duplicate_checks"):
+            problems.append(
+                "final_gates output carries duplicate or "
+                "malformed check pairs "
+                f"({gates['duplicate_checks']!r}) — "
+                "refused, never last-wins")
         failed_gates = [rid for rid, v in gate_verdicts.items()
                         if v != "PASS"]
         if failed_gates or gates.get("exit_code") != 0:

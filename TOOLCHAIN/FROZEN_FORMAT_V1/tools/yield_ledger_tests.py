@@ -147,7 +147,7 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
                "--assets-dir", str(tmp / "assets"),
                "--stills-dir", str(tmp / "stills"),
                "--out", str(tmp / "preflight-record.json"),
-               *extra]
+               "--source", "replay", *extra]
         return subprocess.run(cmd, capture_output=True,
                               text=True, timeout=120)
 
@@ -431,7 +431,7 @@ class EligibilityHardeningTests(unittest.TestCase):
             ["minutes"])
         line = self._eligibility_line(
             records, check="validator.licence_allowlist")
-        self.assertIn("HOLD (minutes unknown)", line)
+        self.assertIn("EXEMPT (claim/licence)", line)
         line = self._eligibility_line(
             records, check="preflight.word_sync")
         self.assertIn("| eligible |", line)

@@ -362,7 +362,8 @@ def run_preflight(td, narration=None, shotlist=None):
            "--assets-dir", assets, "--stills-dir", stills,
            "--asr-words", td / "asr-words.json",
            "--alignment", td / "narration-alignment.json",
-           "--out", td / "preflight-record.json"]
+           "--out", td / "preflight-record.json",
+           "--source", "replay"]
     if narration is not None:
         cmd += ["--narration", narration]
     r = run(cmd)

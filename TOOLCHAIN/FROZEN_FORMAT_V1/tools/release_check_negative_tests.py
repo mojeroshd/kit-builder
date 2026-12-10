@@ -71,6 +71,8 @@ class Packet:
         self.root = Path(root)
         self.film = self.root / "film.mp4"
         self.film.write_bytes(FILM)
+        self.audio = self.root / "master.m4a"
+        self.audio.write_bytes(b"audio master bytes")
         self.sha = hashlib.sha256(FILM).hexdigest()
         self.verdicts = all_pass_verdicts()
         self.binding = {
@@ -89,6 +91,10 @@ class Packet:
             "owner_view": {"approved": True,
                            "film_sha256": self.sha,
                            "by": "Saeed"},
+            "final_gates": {
+                "plan_frames": 100,
+                "audio_master_sha256": hashlib.sha256(
+                    b"audio master bytes").hexdigest()},
             # Declared categories: must be IGNORED.
             "categories": {"claim_binding": "PASS"},
         }
@@ -113,7 +119,7 @@ class Packet:
         kw.setdefault("_allow_uncommitted_for_tests", True)
         return rc.release_check(
             rp, self.film, vps, 100,
-            audio_master="master.m4a",
+            audio_master=str(self.audio),
             final_gates_runner=runner
             or fake_gates(sha=self.sha),
             **kw)
@@ -136,17 +142,13 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         p = Packet(td)
 
-        rp, vps = p.write()
-        result = p.check(rp, vps, keep_snapshot=True,
-                         snapshot_dir=td)
-        expect("honest packet passes the recompute",
-               result["ok"] and result["film_sha256"] == p.sha
-               and all(v == "PASS" for v in
-                       result["categories"].values()))
-        snap = Path(result["snapshot_path"])
-        expect("snapshot carries the exact film bytes",
-               snap.read_bytes() == FILM)
-        snap.unlink()
+        # Seventh verdict A: gating ids with no producer
+        # read INCOMPLETE — even the honest packet
+        # refuses until those producers exist, naming
+        # them; declared PASS is not evidence.
+        refused(p, "producer-less gating ids refuse",
+                "has no producer emitting a hash-bound "
+                "verdict")
 
         # C1 FAIL under a declared PASS refuses.
         v = dict(p.verdicts)
@@ -294,21 +296,29 @@ def main():
             for rid in ("preflight.word_sync",
                         "validator.claim_value_binding",
                         "validator.licence_allowlist",
-                        "validator.template_contracts",
-                        "stage.f7_final_film_cold_review"):
+                        "validator.template_contracts"):
                 v = dict(p2.verdicts)
                 v[rid] = "NOT_APPLICABLE"
                 refused(p2, f"{rid} NA refuses",
                         "NOT_APPLICABLE refused", verdicts=v)
+            # F7 declared NA is superseded by derivation
+            # from cold_pass/owner_view (seventh verdict
+            # A): refusal names only producer-less ids.
+            v = dict(p2.verdicts)
+            v["stage.f7_final_film_cold_review"] = \
+                "NOT_APPLICABLE"
+            refused(p2, "F7 declared NA superseded by "
+                    "derivation", "has no producer",
+                    verdicts=v)
             # A declared final_gates NA is superseded by
             # the re-run on the exact bytes (which judges
             # it PASS here) — the declaration never decides.
             v = dict(p2.verdicts)
             v["final_gates.frame_count"] = "NOT_APPLICABLE"
-            rp, vps = p2.write(verdicts=v)
-            expect("declared final_gates NA superseded by "
-                   "re-run verdict",
-                   p2.check(rp, vps)["ok"])
+            refused(p2, "declared final_gates NA superseded "
+                    "by re-run (refusal names only "
+                    "producer-less ids)",
+                    "has no producer", verdicts=v)
             # Null-id finding beside unmapped: [] refuses
             # (the exact second-verdict document).
             doc = {**p2.binding,
@@ -394,7 +404,7 @@ def main():
             try:
                 rc.release_check(
                     rp, p2.film, vps, 100,
-                    audio_master="master.m4a",
+                    audio_master=str(p2.audio),
                     final_gates_runner=fake_gates(
                         sha=p2.sha))
                 expect("uncommitted packet refuses", False,
@@ -420,8 +430,17 @@ def main():
         commit = subprocess.run(
             env + ["rev-parse", "HEAD"], check=True,
             capture_output=True, text=True).stdout.strip()
-        result = p.check(rp, vps, repo=td, commit=commit)
-        expect("committed packet passes", result["ok"])
+        try:
+            p.check(rp, vps, repo=td, commit=commit)
+            expect("committed packet judged (refusal "
+                   "names only producer-less ids)",
+                   False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("committed packet judged (refusal "
+                   "names only producer-less ids)",
+                   "has no producer" in str(exc)
+                   and "differs from" not in str(exc),
+                   str(exc))
         # Working-tree edit after the commit refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"

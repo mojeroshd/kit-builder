@@ -461,7 +461,7 @@ def checked_deliverable_sha256(state_path):
 
 
 def _verify_package_contents(package, digest, stages, *,
-                               doc_label):
+                               doc_label, episode_num=None):
     """The approval document's content contract (R4-D and
     the 2026-11-22 audit items I/J), shared by BOTH
     approval routes: the sealed final-package record and
@@ -571,6 +571,16 @@ def _verify_package_contents(package, digest, stages, *,
     # check does not fire: those record generations bind rights at
     # the pool/scene stage instead.
     assets = package.get("assets")
+    if (episode_num is not None and episode_num >= 18) \
+            and not (isinstance(assets, list) and assets):
+        # G: rights_status skipped with no assets list.
+        # From E18 (or unknown identity) the list is
+        # required evidence, not an optional section.
+        raise UploadError(
+            f"refusing: the {doc_label} carries no "
+            "assets list — per-asset rights_status "
+            "cannot be verified (from episode 18 the "
+            "list is required)")
     if isinstance(assets, list):
         for asset in assets:
             if isinstance(asset, dict):
@@ -704,7 +714,9 @@ def verify_state_record(state_path, video_path, ruling_path=None):
                 f"{exc}") from exc
         doc_label = "final-package record"
     qc_status, repairs = _verify_package_contents(
-        package, digest, stages, doc_label=doc_label)
+        package, digest, stages, doc_label=doc_label,
+        episode_num=_episode_number_from_slug(
+            record.get("episode")))
     return {"video_sha256": digest,
             "checked_sha256": sealed_digest,
             "episode": record.get("episode"),
@@ -1012,6 +1024,20 @@ MAX_CHUNK_TRANSPORT_FAILURES = 3
 _TRANSPORT_ERRORS = (OSError, http.client.HTTPException)
 
 
+_GATE_TOKEN = object()
+
+
+def _mint_gate_proof(kind, binding):
+    """Mint a proof — called only from the cmd paths
+    after their verifications (seventh verdict I).
+    Residual, recorded honestly: same-process code is
+    trusted; a driver importing this module can reach
+    private names. Keeping the token out of the
+    episode-building process is flip-era architecture,
+    not an in-process fix."""
+    return _GateProof(kind, binding, _token=_GATE_TOKEN)
+
+
 class _GateProof:
     """WS4 (2026-12-10): the capability the gated compositions
     issue after their verifications pass. E16/E17 were
@@ -1023,23 +1049,32 @@ class _GateProof:
     driver reaching for the private stream functions is
     visibly off-route; nothing in the repo does.)"""
 
-    __slots__ = ("kind", "binding")
+    __slots__ = ("kind", "binding", "_used")
 
-    def __init__(self, kind, binding):
+    def __init__(self, kind, binding, _token=None):
+        if _token is not _GATE_TOKEN:
+            raise UploadError(
+                "refusing: gate proofs are minted only "
+                "by the gated cmd paths after their "
+                "verifications — a constructed proof is "
+                "a forgery (seventh verdict I)")
         self.kind = kind
         self.binding = binding
+        self._used = False
 
 
 def _require_gate(proof, kind, binding, what):
     if not isinstance(proof, _GateProof) \
             or proof.kind != kind \
-            or proof.binding != binding:
+            or proof.binding != binding \
+            or proof._used:
         raise UploadError(
             f"refusing: {what} called without the gated "
             "route's proof — uploads and visibility changes "
             "run only through cmd_upload / cmd_set_visibility "
             "after their verifications (WS4; the "
             "upload-driver bypass is closed)")
+    proof._used = True  # single-use
 
 
 def resumable_upload(token, video_body, video_path,
@@ -1765,7 +1800,7 @@ def _cmd_upload_bound(args, body, snapshot, upload_sha256,
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
     video_id = resumable_upload(
         token, body, snapshot,
-        _gate=_GateProof("upload", checked_sha256))
+        _gate=_mint_gate_proof("upload", checked_sha256))
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
     print("privacy: private (viewing draft). Viewing is not approval; "
@@ -2192,6 +2227,25 @@ def cmd_set_visibility(args):
         _approval_doc(args.state, ruling))
     captions_bound = bound is not None \
         or up_rec.get("captions_sha256") is not None
+    _era18 = _ep_num is not None and _ep_num >= \
+        RELEASE_RECOMPUTE_FROM_EPISODE
+    if _era18 and not captions_bound:
+        # G: captions checked only when a hash was bound
+        # — from E18 (or unknown identity) an unbound
+        # caption state refuses; P3's machine half must
+        # actually run.
+        raise UploadError(
+            "refusing: no caption hash is bound for "
+            "this episode — from episode 18 captions "
+            "must be bound and read back before any "
+            "visibility change (P3)")
+    if _era18 and not args.publish_at:
+        # G: --publish skipped the 16:00 slot rule.
+        raise UploadError(
+            "refusing: immediate publish skips the "
+            "16:00 daily-slot rule — from episode 18 "
+            "publication is by --publish-at in the "
+            "free slot only (P1)")
     caption_binding = None
     if captions_bound:
         # Class U + B17-3: caption verification is
@@ -2284,14 +2338,14 @@ def cmd_set_visibility(args):
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,
-            _gate=_GateProof("visibility", args.video_id))
+            _gate=_mint_gate_proof("visibility", args.video_id))
         print(f"scheduled: the video stays private until "
               f"{args.publish_at} (UTC); YouTube flips it to public "
               "then.")
     else:
         sent = update_video_status(
             token, args.video_id, privacy_status="public",
-            _gate=_GateProof("visibility", args.video_id))
+            _gate=_mint_gate_proof("visibility", args.video_id))
         print("published: the video is now public.")
     status_sent = sent["status"]
     record = {

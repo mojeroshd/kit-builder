@@ -5,7 +5,8 @@
 Governing: migration implementation plan WS5 + red-team synthesis
 (verdict 6 attacks 6/8/11, verdict 8 points 4/5/8). Registry rows
 landed in `lean_contract.CHECK_REGISTRY` (97 → 102 conversions →
-126 with these dispositions) BEFORE `episode_state.py` was touched
+127 with these dispositions
+and the face_box_shape site split) BEFORE `episode_state.py` was touched
 for deletions. Absence is never a pass: a category member without
 a verdict producer is `shadow` (reported, not deciding) until its
 producer emits; trust/attestation/adjudication are named
@@ -48,8 +49,9 @@ recalibrate, never retired on current record).
 
 ## Attestation rules (44) — classes
 
-Machine-covered (8): M3, X5, X7, F1, P1, P2, P3, P7 — attestation
-deleted from episode 18 (era-gated; sealed entries keep their
+Machine-covered (6): M3, F1, P1, P2, P3, P7 — attestation
+deleted from episode 18 (X5/X7 deletions reversed by
+red-team landed 1 until stage.x5_exact_quote decides) (era-gated; sealed entries keep their
 form), each with the machine check named in STAGE_RULES and a
 real-path negative test. Pure-human (12): T1, T3, T4, M2, X6,
 V7, D1, D2, D3, D8, D10, F5 — stay as the named human checklist;

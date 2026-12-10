@@ -268,5 +268,63 @@ class LegacyShapeFence(unittest.TestCase):
                          lc.excused_layers(record))
 
 
+class SixthSeventhVerdicts(unittest.TestCase):
+    def test_check_verdicts_unmapped_refused(self):
+        problems = lc.producer_verdict_problems({
+            'check_verdicts': {},
+            'unmapped': ['untagged defect']})
+        self.assertTrue(any('unmapped' in p
+                            for p in problems))
+
+    def test_face_box_mandate_not_advisory(self):
+        self.assertNotIn(
+            'focal_face.face_box_shape_mandate',
+            lc.ADVISORY_FINDING_CHECK_IDS)
+        self.assertFalse(lc.finding_advisory_eligible({
+            'check_id': 'focal_face.face_box_shape_mandate',
+            'kind': 'focal_face_advisory',
+            'text': 'invalid face box'}))
+
+    def test_licence_crafted_refuse_real_pass(self):
+        for lic in ('Public domain (unconfirmed)',
+                    'CC BY 4.0 (fair use)',
+                    'CC BY 4.0 (not for resale)'):
+            self.assertIsNone(vs._license_family(lic), lic)
+        for lic in (
+                'CC0 (National Gallery of Art \u2014 CC0 '
+                'stated on the object page)',
+                'Public Domain (no known restrictions, '
+                'per LOC rights advisory for FSA/OWI '
+                'photographs)'):
+            self.assertIsNotNone(
+                vs._license_family(lic), lic)
+
+    def test_stage_filter_never_drops_explicit_fail(self):
+        verdicts = {rid: 'PASS'
+                    for rid in lc.CHECK_REGISTRY}
+        verdicts['stage.d12_samples_measurement'] = 'FAIL'
+        report = lc.category_report(
+            verdicts, stage='final_package')
+        self.assertEqual(
+            report['categories']['render_integrity'],
+            'FAIL')
+
+    def test_flip_blockers_named(self):
+        blockers = lc.flip_blockers()
+        self.assertIn('stage.f9_join_determinism',
+                      blockers)
+        self.assertIn('stage.d12_samples_measurement',
+                      blockers)
+
+    def test_gate_proof_forgery_refuses(self):
+        with self.assertRaises(Y.UploadError):
+            Y._GateProof('upload', '0' * 64)
+
+    def test_x7_attestation_kept_e18(self):
+        self.assertNotIn(
+            'X7',
+            E.CONVERTED_ATTESTATION_RULES['text_lock'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

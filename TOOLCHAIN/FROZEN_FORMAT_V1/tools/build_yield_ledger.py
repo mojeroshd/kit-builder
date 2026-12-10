@@ -69,6 +69,14 @@ Usage:
 
 --records accepts run-log files and directories (searched
 recursively for preflight-runs.jsonl).
+
+Recorded flip-era hardening (seventh verdict H, not
+built now): hash-chaining run records and a CI ledger
+rebuild. Reason: run records live in episode packets,
+not in this repo's CI checkout, so a CI rebuild cannot
+see the evidence stream it would verify; chaining
+belongs with the flip's producer-record design, when
+records are committed packet artefacts.
 """
 import argparse
 import json
@@ -214,10 +222,20 @@ def _record_checks(rec):
                     else None)
             else:
                 seconds_by_id[rid] = secs
-        return {rid: (verdict, seconds_by_id.get(rid))
+        judged_by_id = {}
+        for layer, entry in checks.items():
+            rid = LAYER_CHECK_IDS.get(layer)
+            if rid is not None and isinstance(entry, dict) \
+                    and isinstance(entry.get("judged"), int):
+                judged_by_id[rid] = entry["judged"]
+        return {rid: (verdict, seconds_by_id.get(rid),
+                      judged_by_id.get(rid))
                 for rid, verdict in verdicts.items()}
     return {name: ((entry or {}).get("verdict"),
-                   _valid_seconds((entry or {}).get("seconds")))
+                   _valid_seconds((entry or {}).get("seconds")),
+                   (entry or {}).get("judged")
+                   if isinstance((entry or {}).get("judged"),
+                                 int) else None)
             for name, entry in checks.items()}
 
 
@@ -267,8 +285,14 @@ def aggregate(records, confirmations):
         ep = _episode_key(rec)
         target = replay if rec.get("source") == "replay" \
             else prod
-        for name, (verdict, seconds) in \
+        completed = rec.get("exit_status") in (None, "PASS") \
+            and not rec.get("crashed")
+        for name, (verdict, seconds, judged) in \
                 _record_checks(rec).items():
+            # H: a check that judged zero items is
+            # NOT_APPLICABLE, not a PASS exposure.
+            if verdict == "PASS" and judged == 0:
+                verdict = "NOT_APPLICABLE"
             row = target.setdefault(ep, {}).setdefault(name, {
                 "verdicts": {v: 0 for v in VERDICTS},
                 "other_verdicts": {},
@@ -285,7 +309,12 @@ def aggregate(records, confirmations):
             else:
                 row["other_verdicts"][verdict] = \
                     row["other_verdicts"].get(verdict, 0) + 1
-            if verdict in ("PASS", "FAIL"):
+            # H: aborted runs are not exposures — a PASS
+            # in a run that stopped early judged a
+            # prefix, not the episode. A FAIL still
+            # counts (it is the catch candidate).
+            if verdict == "FAIL" or (
+                    verdict == "PASS" and completed):
                 row["exposures"] += 1
                 row["judged"] += 1
                 if ep is not None:
@@ -300,6 +329,11 @@ def aggregate(records, confirmations):
                         row["confirmed_catches"] += 1
                     elif judgement == "approved_exception":
                         row["approved_exceptions"] += 1
+                        # Neon: a shipped-defect FAIL is not
+                        # evidence the check may retire —
+                        # it is not an exposure.
+                        row["exposures"] -= 1
+                        row["judged"] -= 1
                     elif judgement is False:
                         row["confirmed_not_catches"] += 1
                     elif target is prod:
@@ -448,9 +482,21 @@ def render(prod, replay, n_records, n_skipped):
                   "| Confirmed catches | Unconfirmed FAILs "
                   "| Approved exceptions | Verdict |",
                   "|---|---|---|---|---|---|---|---|"]
+        try:
+            import lean_contract as _lc
+            _registry = _lc.CHECK_REGISTRY
+        except Exception:
+            _registry = {}
         for name in sorted(totals, key=_check_sort):
             t = totals[name]
-            if n_skipped:
+            _cat = (_registry.get(name) or {}).get(
+                "category")
+            if _cat in ("claim_binding",
+                        "licence_record"):
+                # Neon: claim/licence rows print EXEMPT,
+                # never eligible.
+                verdict = "EXEMPT (claim/licence)"
+            elif n_skipped:
                 verdict = ("HOLD (incomplete evidence "
                            "stream: skipped records)")
             elif t["exposures"] < 5:
@@ -481,15 +527,39 @@ def main():
                     help="run-log files and/or directories "
                          "searched recursively for "
                          + RUN_LOG_NAME)
-    ap.add_argument("--confirmations", default=None,
+    ap.add_argument("--confirmations", required=True,
                     help="JSON list of human catch judgements: "
                          "[{\"run_id\": ..., \"check\": ..., "
                          "\"catch\": true|false}]")
+    ap.add_argument("--historical-catches", default=None,
+                    help="committed JSON list of pre-ledger "
+                         "confirmed catches [{episode, "
+                         "check, note}] — the entry route "
+                         "for E14-E17 catches no run record "
+                         "carries (H)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     records, skipped = load_records(a.records)
     confirmations = load_confirmations(a.confirmations)
     prod, replay = aggregate(records, confirmations)
+    if a.historical_catches:
+        hist = json.loads(Path(
+            a.historical_catches).read_text(
+                encoding="utf-8"))
+        for row in hist:
+            ep, name = row["episode"], row["check"]
+            cell = prod.setdefault(ep, {}).setdefault(
+                name, {
+                    "verdicts": {v: 0 for v in VERDICTS},
+                    "other_verdicts": {}, "runs": 0,
+                    "exposures": 0, "seconds": 0.0,
+                    "timed": 0, "judged": 0,
+                    "confirmed_catches": 0,
+                    "unconfirmed_fails": 0,
+                    "confirmed_not_catches": 0,
+                    "approved_exceptions": 0,
+                    "episodes": set(), "minutes": None})
+            cell["confirmed_catches"] += 1
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(prod, replay, len(records), skipped),

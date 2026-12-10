@@ -165,7 +165,9 @@ EXPECTED_IDS = [
     # focal/face family (inventory 77-83)
     'focal_face.focal_range_shape',
     'focal_face.mapshot_dead_focal',
-    'focal_face.face_box_shape', 'focal_face.face_in_frame',
+    'focal_face.face_box_shape',
+    'focal_face.face_box_shape_mandate',
+    'focal_face.face_in_frame',
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
     'focal_face.contract_focal_required',
@@ -208,11 +210,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 126 ids',
-           len(EXPECTED_IDS) == 126
-           and len(set(EXPECTED_IDS)) == 126)
-    expect('(a) the registry has exactly 126 entries',
-           len(REG) == 126, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 127 ids',
+           len(EXPECTED_IDS) == 127
+           and len(set(EXPECTED_IDS)) == 127)
+    expect('(a) the registry has exactly 127 entries',
+           len(REG) == 127, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -262,6 +264,57 @@ def test_coverage():
                f'PASS', len(deciding) >= 1)
 
 
+def test_registry_ast_and_producers():
+    # F9 (sixth verdict): a duplicated dict key would
+    # silently drop an entry — AST-count the literal.
+    import ast
+    tree = ast.parse((HERE / 'lean_contract.py')
+                     .read_text())
+    keys = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name)
+                and t.id == 'CHECK_REGISTRY'
+                for t in node.targets):
+            keys = [k.value for k in node.value.keys]
+    expect('(f9) registry literal has 127 unique keys',
+           len(keys) == 127 and len(set(keys)) == 127,
+           f'{len(keys)} keys')
+    # A (seventh verdict): producer-less gating ids are
+    # pinned and named, never silently declarable.
+    expect('(a) no-producer gating set is the pinned 21',
+           len(lean_contract.NO_PRODUCER_GATING_IDS) == 21
+           and lean_contract.NO_PRODUCER_GATING_IDS
+           <= set(REG))
+    expect('(a) underived gating set excludes F7 and '
+           'check_render (derivable producer records)',
+           not any(r.startswith('check_render.')
+                   for r in
+                   lean_contract.UNDERIVED_GATING_IDS)
+           and 'stage.f7_final_film_cold_review' not in
+           lean_contract.UNDERIVED_GATING_IDS)
+    # Duck verdict: dispositions doc vs registry for
+    # the six named entries.
+    six = {
+        'stage.topic_catalogue_marking':
+            ('operational', None, 'bookkeeping'),
+        'stage.voice_alignment_binding':
+            ('shadow', 'word_sync', None),
+        'upload.qc_block':
+            ('shadow', 'final_viewing', None),
+        'upload.repair_note':
+            ('operational', None, 'bookkeeping'),
+        'upload.release_record':
+            ('shadow', 'final_viewing', None),
+        'render.preflight_binding':
+            ('precondition', None, None),
+    }
+    expect('(duck) dispositions six agree with registry',
+           all((REG[k]['role'], REG[k]['category'],
+                REG[k].get('disposition')) == v
+               for k, v in six.items()))
+
+
 def test_blocking_set():
     blocking = {rid for rid, e in REG.items()
                 if e['blocks_today']}
@@ -272,10 +325,10 @@ def test_blocking_set():
            'total: 75 + A4 + the three preflight runner '
            'guards, fix round 2)',
            len(counted) == 104, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 110 (104 counted + '
-           '6 focal/face finding-level, exercised through '
+    expect('(b) total blocks_today=True is 111 (104 counted + '
+           '7 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 110, f'got {len(blocking)}')
+           len(blocking) == 111, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -303,13 +356,14 @@ def test_blocking_set():
                  'parity.film_parity_check'} & blocking))
     focal_true = {rid for rid in blocking
                   if rid.startswith('focal_face.')}
-    expect('(b) the focal/face split: 6 of 7 entries carry '
+    expect('(b) the focal/face split: 7 of 8 entries carry '
            'finding-level blocks_today=True; only '
            'focal_face_proximity is False throughout',
            focal_true == {
                'focal_face.focal_range_shape',
                'focal_face.mapshot_dead_focal',
                'focal_face.face_box_shape',
+               'focal_face.face_box_shape_mandate',
                'focal_face.face_in_frame',
                'focal_face.scoped_face_box_mandate',
                'focal_face.contract_focal_required'},
@@ -504,7 +558,8 @@ def test_category_report():
             if e.get('na_allowed')} == {
                'preflight.audio_denylist',
                'stage.x5_exact_quote',
-               'stage.v3_tts_route'})
+               'stage.v3_tts_route',
+               'validator.mapshot_path_points'})
     # blocks_today advisory/shadow entries decide until
     # their flip row lands (red-team landed 1).
     expect('(c) the blocking_today set is pinned: every '
@@ -670,9 +725,10 @@ def test_category_report():
             [sys.executable, '-B', str(HERE / 'lean_contract.py'),
              'report', str(rec)],
             capture_output=True, text=True)
-        out = json.loads(r.stdout) if r.returncode == 0 else {}
-        expect('(c) the CLI prints the report JSON',
-               r.returncode == 0
+        out = json.loads(r.stdout) if r.stdout else {}
+        expect('(c) the CLI prints the report JSON and '
+               'exits nonzero on FAIL (seventh verdict J)',
+               r.returncode == 1
                and out.get('categories', {}).get(
                    'licence_record') == 'FAIL'
                and out.get('preconditions') == 'INCOMPLETE',
@@ -815,6 +871,7 @@ def test_existing_behaviour():
 
 def main():
     test_coverage()
+    test_registry_ast_and_producers()
     test_blocking_set()
     test_category_report()
     test_existing_behaviour()

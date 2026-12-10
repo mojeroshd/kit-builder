@@ -191,9 +191,39 @@ expect("v3 wrong alignment fails",
 expect("v3 routeless rows are INCOMPLETE",
        cc.v3_tts_route([{"status": "DISPATCH"}])[0],
        "INCOMPLETE")
-expect("v3 owner-manual is named NOT_APPLICABLE",
-       cc.v3_tts_route([], owner_manual=True)[0],
+expect("v3 owner-manual with evidence is NA",
+       cc.v3_tts_route(
+           [], owner_manual=True,
+           owner_manual_evidence={
+               "by": "Saeed",
+               "narration_sha256": "a" * 64})[0],
        "NOT_APPLICABLE")
+expect("v3 owner-manual flag alone is INCOMPLETE",
+       cc.v3_tts_route([], owner_manual=True)[0],
+       "INCOMPLETE")
+expect("v3 unrecorded alignment route is INCOMPLETE",
+       cc.v3_tts_route([ROW])[0], "INCOMPLETE")
+# Duck verdict: x3 bag-of-numbers + coarse rounding.
+expect("x3 designated values only, no bag",
+       cc.ledger_values_from_csv(
+           "id,claim,claim_value\n"
+           "C1,founded in 2000 with 500 men,42\n"),
+       [42.0])
+expect("x3 coarse rounding does not bind",
+       cc.x3_narration_numbers(
+           "It cost $2 billion.", [1.6e9])[0], "FAIL")
+expect("x5 elided negation truncation fails",
+       cc.x5_exact_quote(
+           [{"text": "...approve the plan",
+             "source": "report"}],
+           {"report": "We did not approve the plan."})[0],
+       "FAIL")
+expect("t5 reworded duplicate fails",
+       cc.t5_catalogue(
+           {"queue": [], "published": [
+               {"topic": "The Panic of 1837",
+                "aliases": []}]},
+           "Panic of 1837 revisited")[0], "FAIL")
 
 # P2
 expect("p2 exact channel passes",
@@ -219,6 +249,37 @@ expect("x5 shadow FAIL does not decide claim_binding",
        report["categories"]["claim_binding"], "PASS")
 expect("x5 shadow FAIL is reported as a finding",
        cc.X5_ID in report["advisory_findings"], True)
+
+# Neon verdict assertions.
+expect("x3 unscaled token does not bind scaled value",
+       cc.x3_narration_numbers(
+           "It cost $2.5.", cc.ledger_values_from_csv(
+               "id,claim,claim_value\n"
+               "C1,cost,$2.5 billion\n"))[0], "FAIL")
+expect("x3 sign binds",
+       cc.x3_narration_numbers("-15% fell", [15])[0],
+       "FAIL")
+expect("x3 lowercase suffix binds",
+       cc.x3_narration_numbers(
+           "It cost $999b.", [999e9])[0], "PASS")
+expect("x3 Kansas is not a scale suffix",
+       cc._figures_in("$100 Kansas")[0][1], 100.0)
+expect("x3 empty narration INCOMPLETE",
+       cc.x3_narration_numbers("", [100])[0],
+       "INCOMPLETE")
+expect("t5 non-dict entry INCOMPLETE",
+       cc.t5_catalogue(
+           {"queue": ["x"], "published": []},
+           "Topic")[0], "INCOMPLETE")
+# _emit round-trip through the release loader.
+import io as _io
+import contextlib as _ctx
+_buf = _io.StringIO()
+with _ctx.redirect_stdout(_buf):
+    cc._emit(cc.X3_ID, "FAIL", ["figure binds nothing"])
+_doc = lc.load_verdicts_doc(_buf.getvalue())
+expect("conversion _emit round-trips load_verdicts_doc",
+       _doc["verdicts"], {cc.X3_ID: "FAIL"})
 
 print("conversion_checks_negative_tests: "
       + ("ALL PASS" if not fails else f"{len(fails)} FAIL"))
