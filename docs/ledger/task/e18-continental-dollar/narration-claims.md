@@ -25,7 +25,8 @@ facts only (B6), the losers are named throughout
   ninety-five million" is arithmetic on C15
   ($200,000,000 − $5,000,000), declared here; it is
   the episode question, stated in the Question and
-  cashed out in the Ledger.
+  cashed out in the Ledger as a loss taken by holders,
+  not as a literal sum collected or pocketed.
 - **Derived figure:** "ninety-seven and a half cents
   of every dollar" is arithmetic on the forty-for-one
   rate (C14): one fortieth retained.
