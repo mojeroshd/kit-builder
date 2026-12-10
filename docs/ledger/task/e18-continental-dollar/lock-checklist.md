@@ -10,9 +10,9 @@ applied, then checks re-run.
 Owner ruling, 2026-12-10: new six-category system only; the
 old check system is dropped and does not gate this lock.
 
-- Narration: narration.md, 1,732 words, eight sections.
+- Narration: narration.md, 1,735 words, eight sections.
 - Narration SHA-256:
-  `5b0bab66790cc32f38225b3bd47f0be024edd6dbd465c06159cedc4268ab94dd`
+  `ba54e397051be51efe9e46ffb2fefbeea1b51f12c327f8310c02130c40834e26`
 - Claim binding: narration-claims.md maps every figure, date
   and quotation to claims.md C01–C28 in confirmed/corrected
   form; C22 disputed, C23 corrected spoken form only.
@@ -25,3 +25,11 @@ old check system is dropped and does not gate this lock.
 
 Next stage: narration, single whole take, gemini-3.8-flash-tts,
 voice Charon, style exactly "Investigative, conversational."
+
+Lock amendment, 2026-12-10 (narration stage): after 21 whole-take
+attempts, eleven wording-only substitutions removed proven
+speech traps without changing any claim, figure, date or
+quotation: a promise; issued/first issue/whole issue;
+colonies in confederation; lender; drop in value (twice);
+that admission; balance of causes; completed Constitution.
+Checks re-run on the amended text before narration resumed.

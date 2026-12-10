@@ -63,10 +63,10 @@ how it worked, who it paid, and who paid for it.
 
 ## Rules
 
-Start with the promise, because there was one. On
+Start with a promise, because there was one. On
 the twenty-second of June, 1775, Congress
-emitted two million dollars in bills of credit for the
-defense of America. The twelve confederated colonies
+issued two million dollars in bills of credit for the
+defense of America. The twelve colonies in confederation
 were pledged for their redemption, each colony to sink
 its share in four annual payments beginning in
 November 1779. The bill itself promised the bearer
@@ -87,7 +87,7 @@ of an ordinary holder: a claim on taxes the separate
 states had yet to levy, in a war whose outcome nobody
 could promise. The bill asked him to wait — four annual
 payments, beginning more than four years after the
-first emission. While he waited, the war had to be
+first issue. While he waited, the war had to be
 paid for now.
 
 ## Machine
@@ -129,8 +129,8 @@ whole story, and never the only cause. And see the
 trap the tender laws built. The longer a man held the
 paper, the more of the tax he paid; so everyone spent
 it as fast as he could. Refusing it could cost a
-creditor his whole debt; accepting it cost him the
-fall in value while it sat in his hands. There was no
+lender his whole debt; accepting it cost him the
+drop in value while it sat in his hands. There was no
 safe way to hold the Revolution's money — only a
 choice of which loss to take.
 
@@ -150,7 +150,7 @@ The currency, he wrote: "This Currency as we manage
 it is a wonderful Machine" — one that, when too much
 was issued, paid itself off by depreciation. Depreciation, he said, was
 "a Kind of imperceptible Tax," paid by everyone in the
-fall of value between receiving and paying. Hardest
+drop in value between receiving and paying. Hardest
 hit, in his words: "salary men, widows, and orphans."
 The signal was not hidden. It was printed in prices. A salary fixed in
 paper, a widow's income fixed in paper — neither could
@@ -166,11 +166,11 @@ for one, and a smaller new currency was to be issued on
 state funds. Two days later, the day Madison wrote,
 Congress asked the states to revise the laws forcing
 people to take the old bills for debts — to stand the
-coercion down with the confession. Hold the two facts together, because
+coercion down with that admission. Hold the two facts together, because
 the order matters. The market had already reached
 forty-two and a half before the vote; the vote ratified
 a collapse, it did not start one. Historians still
-disagree about the weighting: whether the sheer volume
+disagree about the balance of causes: whether the sheer volume
 of printing did the greater damage, or whether
 credibility broke when Congress changed the terms,
 above all in the 1780 vote. That
@@ -193,11 +193,11 @@ Now settle the account. A decade later, the Funding Act
 of August 4, 1790 took the remaining Continental bills
 at a hundred paper dollars for one dollar in silver.
 But by then, most of the money was already gone from
-the story: a majority of all the bills ever emitted had
+the story: a majority of all the bills ever issued had
 been redeemed by the states and burned, and only about
 three percent of the total was ever turned in under the
 1790 terms. By 1797, sixty-three percent of the whole
-emission is accounted for as state remittances sent in
+issue is accounted for as state remittances sent in
 to be destroyed. Hamilton's own reckoning, in 1790, put
 about eighty million dollars face still outstanding —
 about two million in silver at forty for one.
@@ -231,7 +231,7 @@ Before that settlement, on the sixteenth of August, 1787, the Convention struck 
 "and emit bills" from Congress's borrowing power, nine
 states to two. Ellsworth called it "a favorable moment
 to shut and bar the door against paper money." And the
-finished Constitution barred the states outright: no
+completed Constitution barred the states outright: no
 state shall "emit Bills of Credit," or make anything
 but gold and silver coin a tender for debts. But a
 government at war
