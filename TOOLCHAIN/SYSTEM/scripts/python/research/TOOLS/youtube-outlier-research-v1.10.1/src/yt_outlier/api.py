@@ -466,6 +466,23 @@ class YouTubeAPI:
             },
         )
 
+    def comment_threads(self, video_id: str, max_results: int = 50):
+        """Top comments for one video (commentThreads.list, 1 quota unit).
+
+        Standing comment-mining route (docs/CAPABILITIES.md); cost and
+        bucket come from quota.SAFE_QUOTA_COSTS like every other endpoint.
+        """
+        return self.request(
+            "commentThreads",
+            {
+                "part": "snippet",
+                "videoId": video_id,
+                "order": "relevance",
+                "maxResults": max_results,
+                "textFormat": "plainText",
+            },
+        )
+
     def captions(self, video_id: str):
         return self.request(
             "captions", {"part": "snippet", "videoId": video_id}, authorized=True
