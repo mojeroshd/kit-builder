@@ -514,7 +514,7 @@ class _V8:
     def __init__(self):
         self.items = []
 
-    def add(self, msg):
+    def add(self, msg, **_kw):
         self.items.append(msg)
 
 

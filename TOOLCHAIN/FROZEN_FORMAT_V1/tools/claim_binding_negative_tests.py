@@ -66,10 +66,10 @@ class V:
         self.items = []
         self.incomplete = []
 
-    def add(self, msg):
+    def add(self, msg, **_kw):
         self.items.append(msg)
 
-    def add_incomplete(self, msg):
+    def add_incomplete(self, msg, **_kw):
         self.incomplete.append(msg)
 
 
@@ -163,7 +163,10 @@ def alc_shotlist(points):
         "chart": {"reveal": [0.4, 4.4], "out": 8, "unit": "$",
                   "points": points},
     }
-    return {"shots": [{
+    # WS3: claim-bound data judged against a real ledger
+    # must declare its episode identity (missing identity
+    # aborts); e14 keeps coverage/banned era checks off.
+    return {"episode": "e14-fixture", "shots": [{
         "shot_id": "T-ALC", "template": "AnimatedLineChart",
         "start": 0.0, "end": 8.0, "duration_s": 8.0,
         "narration": {"cue_id": "C01"}, "asset_id": "A1",
@@ -226,7 +229,9 @@ with tempfile.TemporaryDirectory() as td:
            "without --claims are INCOMPLETE, never a pass",
            rc != 0 and "INCOMPLETE" in out, out[-400:])
 
-    rc, out = run_validator(td, alc_shotlist(POINTS),
+    lab_shotlist = alc_shotlist(POINTS)
+    del lab_shotlist["episode"]
+    rc, out = run_validator(td, lab_shotlist,
                             with_claims=False)
     expect("end-to-end: an episode-less fixture's bindings "
            "without --claims do not raise the incomplete "

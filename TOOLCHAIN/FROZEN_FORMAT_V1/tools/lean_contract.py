@@ -76,9 +76,49 @@ FOCAL_AUDIT_STAMP_RE = re.compile(
 def _focal_stamped(finding):
     """Whether `finding` carries the focal/face audit's
     stamp in its emitted shape (see FOCAL_AUDIT_STAMP_RE).
+    Legacy string findings only (sealed records written
+    before WS3); new findings carry a structural kind.
     """
     return bool(FOCAL_AUDIT_STAMP_RE.search(
         finding.strip()))
+
+
+# WS3 honest producer (2026-12-10): a finding's advisory
+# eligibility is decided on its emitter-set structural
+# `kind` + registry `check_id`, NEVER on message text.
+# The stamp in the text is now only a human-readable
+# label; a filename or shot id that happens to contain
+# the stamp words cannot steer the verdict (K3), and the
+# writer/consumer shape disagreement verdict 8 proved is
+# deleted with the writer's private stamp copy.
+ADVISORY_FINDING_KIND = 'focal_face_advisory'
+ADVISORY_FINDING_CHECK_IDS = frozenset({
+    'focal_face.face_box_shape',
+    'focal_face.face_in_frame',
+    'focal_face.focal_face_proximity',
+})
+
+
+def finding_advisory_eligible(finding):
+    """Whether one validator finding is advisory-eligible.
+
+    A structured finding ({check_id, kind, text}) is
+    eligible only when the EMITTER set kind to
+    ADVISORY_FINDING_KIND at an advisory-eligible check
+    site; its text is never consulted. A legacy string
+    finding (sealed pre-WS3 records) keeps the stamp
+    shape test so history is judged as it was written.
+    Anything else — missing kind, unknown id, wrong
+    shape — is blocking."""
+    if isinstance(finding, dict):
+        return finding.get('kind') == ADVISORY_FINDING_KIND \
+            and finding.get('check_id') \
+            in ADVISORY_FINDING_CHECK_IDS \
+            and isinstance(finding.get('text'), str) \
+            and bool(finding['text'].strip())
+    if isinstance(finding, str):
+        return _focal_stamped(finding)
+    return False
 # The layers whose FAIL verdict can stand under a
 # validated advisory marking. The validator is eligible
 # only through its focal/face audit (advisory_marking
@@ -118,14 +158,20 @@ def advisory_marking(record, layer):
     if not isinstance(marking, dict):
         return None
     findings = marking.get('findings')
-    if not isinstance(findings, list) or not findings \
-            or not all(isinstance(f, str) and f.strip()
-                       for f in findings):
+    if not isinstance(findings, list) or not findings:
         return None
     if layer == 'validator':
-        if not all(_focal_stamped(f) for f in findings):
+        # WS3: eligibility on the emitter-set kind +
+        # check_id (finding_advisory_eligible); legacy
+        # string findings keep the stamp shape test.
+        if not all(finding_advisory_eligible(f)
+                   for f in findings):
             return None
-    elif layer not in ADVISORY_LAYERS:
+    elif layer in ADVISORY_LAYERS:
+        if not all(isinstance(f, str) and f.strip()
+                   for f in findings):
+            return None
+    else:
         return None
     return marking
 
@@ -151,12 +197,33 @@ def validator_advisory_covers(record, marking):
     section = record.get('validator')
     if not isinstance(section, dict) or marking is None:
         return False
-    violations = section.get('violations')
     findings = marking.get('findings')
+    structured = section.get('findings')
+    if isinstance(structured, list) and structured:
+        # WS3 record: the marking must account for the
+        # record's own structured findings exactly
+        # (check_id + kind + text multiset) and every one
+        # must be kind-eligible. Count equality is the
+        # coverage rule face/zoom already had.
+        if not isinstance(findings, list) \
+                or len(findings) != len(structured):
+            return False
+        def key(f):
+            if not isinstance(f, dict):
+                return None
+            return (f.get('check_id'), f.get('kind'),
+                    f.get('text'))
+        if sorted(map(key, findings), key=repr) \
+                != sorted(map(key, structured), key=repr):
+            return False
+        return all(finding_advisory_eligible(f)
+                   for f in structured)
+    violations = section.get('violations')
     if not isinstance(violations, list) or not violations \
             or not all(isinstance(v, str) and v.strip()
                        for v in violations) \
-            or not isinstance(findings, list):
+            or not isinstance(findings, list) \
+            or not all(isinstance(f, str) for f in findings):
         return False
     if sorted(findings) != sorted(violations):
         return False
@@ -1205,6 +1272,73 @@ def _no_duplicate_keys(pairs):
                 f'duplicate key in record JSON: {key!r}')
         out[key] = value
     return out
+
+
+def merge_check_verdicts(*maps):
+    """Merge producers' per-check verdict maps into one.
+
+    WS3 (K5): a duplicate id is REFUSED, never last-wins —
+    a FAIL followed by a PASS must not release. Unknown
+    ids and invalid verdicts raise too: the merged map is
+    exactly what category_report judges, so it fails
+    closed at construction."""
+    out = {}
+    for verdicts in maps:
+        if not isinstance(verdicts, dict):
+            raise ValueError(
+                'check verdicts must be a mapping of '
+                'registry id -> verdict')
+        for rid, verdict in verdicts.items():
+            if rid not in CHECK_REGISTRY:
+                raise ValueError(
+                    f'unknown registry id: {rid!r}')
+            if verdict not in _VERDICTS:
+                raise ValueError(
+                    f'invalid verdict for {rid!r}: '
+                    f'{verdict!r}')
+            if rid in out:
+                raise ValueError(
+                    f'duplicate verdict for {rid!r}: '
+                    f'{out[rid]!r} then {verdict!r} — '
+                    'refused, never last-wins')
+            out[rid] = verdict
+    return out
+
+
+def load_verdicts_doc(text):
+    """Parse a producer verdict document (the validator's
+    --verdicts-out JSON) with duplicate keys refused at
+    every level, then validate its shape: {verdicts:
+    {registry id: verdict}, findings: [{check_id, kind,
+    text}], incomplete: [...], unmapped: [text]}.
+    Returns the document; raises ValueError on any doubt
+    — the consumer fails closed."""
+    import json
+    doc = json.loads(text,
+                     object_pairs_hook=_no_duplicate_keys)
+    if not isinstance(doc, dict):
+        raise ValueError('verdict document is not an object')
+    verdicts = doc.get('verdicts')
+    merge_check_verdicts(verdicts)  # validates ids/verdicts
+    for field in ('findings', 'incomplete'):
+        rows = doc.get(field)
+        if not isinstance(rows, list) or not all(
+                isinstance(r, dict)
+                and isinstance(r.get('text'), str)
+                and r['text'].strip()
+                and (r.get('check_id') is None
+                     or r.get('check_id') in CHECK_REGISTRY)
+                and isinstance(r.get('kind'), str)
+                for r in rows):
+            raise ValueError(
+                f'verdict document {field} is malformed')
+    unmapped = doc.get('unmapped')
+    if not isinstance(unmapped, list) or not all(
+            isinstance(u, str) and u.strip()
+            for u in unmapped):
+        raise ValueError(
+            'verdict document unmapped is malformed')
+    return doc
 
 
 def _report_cli(argv):

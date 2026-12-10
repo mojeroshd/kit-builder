@@ -170,6 +170,7 @@ import chart_plate_margin as cpm  # noqa: E402  (lib-2.16 label reserve)
 import check_runner as cr  # noqa: E402  (v2.11 status model)
 import endcard_check as ec  # noqa: E402  (2026-12-04 root-fix layer)
 import face_overlap as fo  # noqa: E402  (v2.10 item B layer)
+import lean_contract as lc  # noqa: E402  (WS3 honest producer)
 import narration_assembly as na  # noqa: E402  (v2.9 assembly layer)
 import spec_parity_check as spc  # noqa: E402  (programme item (h): spec <-> manifest parity)
 import window_gates  # noqa: E402  (the window-gates contract)
@@ -245,6 +246,55 @@ RUN_LAYERS = [
 # packet) means the check fired and found divergences the era
 # does not enforce — a firing, recorded as FAIL with the raw
 # spelling preserved beside it.
+# WS3 honest producer (2026-12-10): every registry id this
+# tool owns — preflight.* and layer.* — gets a verdict in
+# the run record and the seal record; a layer that never
+# ran reads INCOMPLETE / not_run, never absent. The owned
+# set derives from the registry itself, so count equality
+# cannot drift. layout + layout_540p are two executions of
+# ONE registry check (preflight.layout): their verdicts
+# merge FAIL-first, explicitly — never last-wins.
+LAYER_CHECK_IDS = {
+    "input_gate": "preflight.input_type",
+    "asr_binding": "preflight.asr_binding",
+    "face_stage": "preflight.face_stage",
+    "validator": "preflight.validator",
+    "layout": "preflight.layout",
+    "layout_540p": "preflight.layout",
+    "geometry": "preflight.geometry",
+    "word_sync": "preflight.word_sync",
+    "assembly": "preflight.assembly",
+    "window_gates": "preflight.window_gates",
+    "chart_plate_margin": "preflight.chart_plate_margin",
+    "spec_parity": "preflight.spec_parity",
+    "stills_pack": "preflight.stills_pack",
+    "band_fit": "preflight.band_fit",
+    "face_overlap": "layer.face_overlap",
+    "zoom_framing": "layer.zoom_framing",
+    "endcard": "preflight.endcard",
+    "audio_denylist": "preflight.audio_denylist",
+}
+OWNED_CHECK_IDS = tuple(sorted(
+    rid for rid in lc.CHECK_REGISTRY
+    if rid.startswith(("preflight.", "layer."))))
+# The validator subprocess owns validator.* + focal_face.*;
+# its verdict document merges into this run's record.
+VALIDATOR_CHECK_IDS = tuple(sorted(
+    rid for rid in lc.CHECK_REGISTRY
+    if rid.startswith(("validator.", "focal_face."))))
+_VERDICT_RANK = {"FAIL": 3, "INCOMPLETE": 2,
+                 "NOT_APPLICABLE": 1, "PASS": 0}
+
+
+def _merge_layer_verdict(old, new):
+    """Two executions of one registry check (layout at two
+    resolutions): the worse verdict stands."""
+    if old is None:
+        return new
+    return old if _VERDICT_RANK.get(old, 2) >= \
+        _VERDICT_RANK.get(new, 2) else new
+
+
 _RUN_VERDICT_MAP = {"PASS": "PASS", "FAIL": "FAIL",
                     "INCOMPLETE": "INCOMPLETE",
                     "NO_AUDIO": "NOT_APPLICABLE",
@@ -275,6 +325,8 @@ class RunRecorder:
         self.started = datetime.now(timezone.utc)
         self._t0 = time.monotonic()
         self._verdicts = {}   # layer -> (verdict, raw, seconds)
+        self._check_verdicts = {}  # registry id -> verdict
+        self._check_conflicts = []
         self._begun = {}      # layer -> monotonic start
         self.current = None
         self.finished = False
@@ -290,6 +342,48 @@ class RunRecorder:
         self._verdicts[layer] = (_run_verdict(raw), raw, seconds)
         if self.current == layer:
             self.current = None
+
+    def check_verdict(self, check_id, verdict):
+        """Record one registry-id verdict (guard exits, the
+        validator's document). A duplicate verdict for one
+        id is REFUSED — recorded as a conflict and read
+        INCOMPLETE, never last-wins (WS3)."""
+        if check_id in self._check_verdicts and \
+                self._check_verdicts[check_id] != verdict:
+            self._check_conflicts.append(check_id)
+            self._check_verdicts[check_id] = "INCOMPLETE"
+            return
+        self._check_verdicts[check_id] = verdict
+
+    def absorb_check_verdicts(self, verdicts):
+        for rid, verdict in (verdicts or {}).items():
+            self.check_verdict(rid, verdict)
+
+    def owned_check_verdicts(self):
+        """Registry-id verdicts for every id this tool owns
+        plus the validator's, from layer verdicts and the
+        explicit check verdicts. Ids with no verdict are
+        absent here and named by check_not_run()."""
+        out = {}
+        for layer, (verdict, _raw, _sec) in \
+                self._verdicts.items():
+            rid = LAYER_CHECK_IDS.get(layer)
+            if rid is not None:
+                out[rid] = _merge_layer_verdict(
+                    out.get(rid), verdict)
+        for rid, verdict in self._check_verdicts.items():
+            if rid in out and out[rid] != verdict:
+                out[rid] = "INCOMPLETE"
+                if rid not in self._check_conflicts:
+                    self._check_conflicts.append(rid)
+            else:
+                out[rid] = verdict
+        return out
+
+    def check_not_run(self):
+        have = self.owned_check_verdicts()
+        return [rid for rid in OWNED_CHECK_IDS
+                + VALIDATOR_CHECK_IDS if rid not in have]
 
     def absorb(self, layers):
         """Fill verdicts from the seal record's layers dict
@@ -384,6 +478,14 @@ class RunRecorder:
                 "checks": checks,
                 "not_run": [layer for layer in RUN_LAYERS
                             if layer not in self._verdicts],
+                # WS3: one verdict per owned registry id
+                # (this tool's + the validator's); ids the
+                # run never reached are named, not absent.
+                "check_verdicts":
+                    self.owned_check_verdicts(),
+                "check_not_run": self.check_not_run(),
+                "check_verdict_conflicts":
+                    sorted(set(self._check_conflicts)),
             }
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.path, "a", encoding="utf-8") as fh:
@@ -763,79 +865,47 @@ def run(cmd):
 # `advisory` section naming the contract, and continues
 # the run; the seal (episode_state.py) re-validates the
 # marking — contract id, non-empty findings, and for the
-# validator the focal/face audit's own stamp on every
-# finding — before reading any verdict as advisory. The
-# constants below are duplicated in the seal by design
-# (the frozen tools never import the SYSTEM tree); the
-# seal's copy is the one that decides.
+# validator every finding's emitter-set kind — before
+# reading any verdict as advisory (WS3: kind, never
+# message text).
 LEAN_RELEASE_CONTRACT = "lean-release-contract/2026-12-06"
-FOCAL_AUDIT_STAMPS = ("focal/face audit", "focal-face audit")
-# The stamp's EMISSION SHAPE, identical to the consumer's
-# predicate (lean_contract.FOCAL_AUDIT_STAMP_RE): a
-# parenthesised group opening with the stamp at the very
-# END of the finding, qualifier in the emitter's shape.
-# The writer once tested by plain substring, so it could
-# produce a record the seal refuses ('gone (focal/face
-# audit).jpg' — writer True, consumer False; placement
-# synthesis C1, executed). Writer and consumer now apply
-# the same anchored shape; the corpus pins both
-# (adversarial_corpus_negative_tests.py).
-import re as _re_stamp  # noqa: E402
-FOCAL_AUDIT_STAMP_RE = _re_stamp.compile(
-    r"\((?:focal/face audit|focal-face audit)"
-    r"(?:, [^()]*[^\s(),])?\)$")
+# WS3 (2026-12-10): the private focal/face stamp copy that
+# lived here is DELETED. Advisory eligibility is decided
+# on the finding's emitter-set structural kind in the
+# validator's verdict document (lean_contract.
+# finding_advisory_eligible) — never on message text, so
+# a filename or shot id carrying stamp-shaped text cannot
+# steer a blocking finding into advisory (K3, executed).
 
 
-def _validator_violations(stdout):
-    """The violation lines of a validator FAIL run: the
-    '  - ...' lines under the 'VALIDATOR FAIL (N
-    violations):' header, cross-checked against the
-    header's own count. The seal classifies validator
-    output textually the same way (its INCOMPLETE test);
-    this parse is the writer's half of that idiom.
-    Returns None when the output does not carry the FAIL
-    shape or the counts disagree — any doubt fails
-    closed."""
-    import re as _re
-    lines = (stdout or "").splitlines()
-    head, want = None, None
-    for i, ln in enumerate(lines):
-        m = _re.match(r"VALIDATOR FAIL \((\d+) violations?\):",
-                      ln)
-        if m:
-            head, want = i, int(m.group(1))
-            break
-    if head is None:
+def _load_validator_doc(path):
+    """The validator's structured verdict document, or
+    None on any doubt (missing, unparseable, duplicate
+    keys, unknown ids) — the caller fails closed."""
+    try:
+        return lc.load_verdicts_doc(
+            Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return None
-    out = []
-    for ln in lines[head + 1:]:
-        s = ln.strip()
-        if s.startswith("- "):
-            out.append(s[2:].strip())
-        elif s:
-            break
-    if not out or len(out) != want:
-        return None
-    return out
 
 
-def _focal_advisory_findings(stdout):
-    """The validator's findings when — and only when —
-    its FAIL is entirely the focal/face audit's stamped
-    geometric judgements: the parsed violation list, or
-    None. An INCOMPLETE marker anywhere in the output, an
-    unparseable output, or one unstamped violation (a
-    claim, licence or contract failure; the audit's own
-    absence shapes) leaves the FAIL blocking."""
-    if "VALIDATOR INCOMPLETE" in (stdout or ""):
+def _validator_advisory_findings(doc):
+    """The validator's structured findings when — and only
+    when — its FAIL is entirely kind-eligible focal/face
+    geometric judgements: the findings list, or None. An
+    incomplete, an unmapped finding, a missing document,
+    or one blocking-kind finding (a claim, licence or
+    contract failure; the audit's own absence shapes)
+    leaves the FAIL blocking."""
+    if not doc or doc.get("incomplete") or doc.get("unmapped"):
         return None
-    violations = _validator_violations(stdout)
-    if not violations:
+    findings = doc.get("findings") or []
+    if not findings:
         return None
-    if not all(FOCAL_AUDIT_STAMP_RE.search(v.strip())
-               for v in violations):
+    if not all(lc.finding_advisory_eligible(f)
+               for f in findings):
         return None
-    return list(violations)
+    return list(findings)
 
 
 def _face_advisory_findings(face_check):
@@ -2197,6 +2267,8 @@ def _main_run(holder) -> int:
             continue
         _err = input_type_error(_flag, _path)
         if _err is not None:
+            recorder.check_verdict(
+                "preflight.input_type", "INCOMPLETE")
             print(f"PREFLIGHT INCOMPLETE: {_err} — the run "
                   "cannot start on a wrong-type input")
             print("no preflight record written — the full render "
@@ -2213,6 +2285,8 @@ def _main_run(holder) -> int:
     # empty input, and never a validator FAIL for a check
     # that was never the data's fault.
     if a.narration is None:
+        recorder.check_verdict(
+            "preflight.missing_narration", "INCOMPLETE")
         print("PREFLIGHT INCOMPLETE: --narration was not "
               "supplied, so the narration-binding check cannot "
               "run and no narration hash can be bound into "
@@ -2221,6 +2295,8 @@ def _main_run(holder) -> int:
               "must not start")
         return cr.EXIT_INCOMPLETE
     if a.alignment is None:
+        recorder.check_verdict(
+            "preflight.missing_alignment", "INCOMPLETE")
         print("PREFLIGHT INCOMPLETE: --alignment was not "
               "supplied, so the ASR stream the word-sync layer "
               "would audit cannot be bound to the sealed "
@@ -2235,6 +2311,8 @@ def _main_run(holder) -> int:
     except (OSError, ValueError):
         _early_shots = None  # the layers below fail closed
     if isinstance(_early_shots, list) and not _early_shots:
+        recorder.check_verdict(
+            "preflight.empty_shotlist", "INCOMPLETE")
         print("PREFLIGHT INCOMPLETE: the shotlist carries no "
               "shots — every layer would measure nothing "
               "(v2.11, Class M1, F-38)")
@@ -2243,6 +2321,10 @@ def _main_run(holder) -> int:
         return cr.EXIT_INCOMPLETE
 
     recorder.verdict("input_gate", "PASS")
+    for _guard in ("preflight.missing_narration",
+                   "preflight.missing_alignment",
+                   "preflight.empty_shotlist"):
+        recorder.check_verdict(_guard, "PASS")
 
     # --- ASR-stream binding (v2.12 item 9): the stream the
     # word-sync layer will audit is verified against the
@@ -2320,6 +2402,8 @@ def _main_run(holder) -> int:
     advisory_layers = {}
     validator_status = "PASS"
     validator_violations = []
+    validator_findings = []
+    validator_doc = None
 
     # --- face stage (fix-design v2 A6): face enumeration runs
     # BEFORE layout — the records the placement machinery and
@@ -2381,9 +2465,11 @@ def _main_run(holder) -> int:
               f"face(s) recorded)")
         recorder.verdict("face_stage", "PASS")
 
+    _verdicts_p = work / "validator-verdicts.json"
     vcmd = [sys.executable, VALIDATOR, "--shotlist", shotlist_p,
             "--pool", a.pool, "--cues", a.cues,
-            "--assets-dir", a.assets_dir]
+            "--assets-dir", a.assets_dir,
+            "--verdicts-out", str(_verdicts_p)]
     if a.narration:
         vcmd += ["--narration", a.narration]
     # Root-fix batch 2, item 1: bind claim-carrying elements to
@@ -2413,6 +2499,17 @@ def _main_run(holder) -> int:
         vcmd += ["--banned", _banned_p]
     recorder.begin("validator")
     r = run(vcmd)
+    # WS3: the structured verdict document is the record
+    # of what the validator judged — merged into the run
+    # record on every outcome. A missing/unparseable
+    # document on a validator failure fails closed below;
+    # on a PASS it still merges (or its absence reads
+    # INCOMPLETE in check_not_run, never a silent pass).
+    validator_doc = _load_validator_doc(_verdicts_p)
+    if validator_doc is not None:
+        recorder.absorb_check_verdicts(
+            validator_doc["verdicts"])
+        validator_findings = list(validator_doc["findings"])
     if r.returncode != 0:
         # v2.11 (Class M1): a validator run that is INCOMPLETE
         # only (checks that could not run, no violations)
@@ -2425,25 +2522,32 @@ def _main_run(holder) -> int:
             print("no preflight record written — the full "
                   "render must not start")
             return cr.EXIT_INCOMPLETE
-        # Lean release contract (2026-12-06): a validator
-        # FAIL whose violations are ALL the focal/face
-        # audit's stamped geometric judgements is advisory
-        # — the real verdict and the findings are recorded
-        # and the run continues. Any other validator FAIL
-        # (claim binding, licences, contracts, the audit's
-        # own absence shapes) stops the run as before.
-        _vfindings = _focal_advisory_findings(r.stdout)
+        # Lean release contract (2026-12-06) + WS3: a
+        # validator FAIL whose findings are ALL
+        # kind-eligible focal/face geometric judgements
+        # is advisory — the real verdict and the
+        # structured findings are recorded and the run
+        # continues. Eligibility rides on the emitter-set
+        # kind, never message text. Any other validator
+        # FAIL (claim binding, licences, contracts, the
+        # audit's own absence shapes, an unmapped finding,
+        # a missing verdict document) stops the run.
+        _vfindings = _validator_advisory_findings(
+            validator_doc)
         if _vfindings is None:
             return fail("validator", r)
         validator_status = "FAIL"
-        validator_violations = list(_vfindings)
+        validator_violations = [f["text"]
+                                for f in _vfindings]
+        validator_findings = list(_vfindings)
         recorder.verdict("validator", "FAIL")
-        advisory_layers["validator"] = {"findings": _vfindings}
+        advisory_layers["validator"] = {
+            "findings": _vfindings}
         print("preflight: validator FAIL — ADVISORY under "
               "the lean release contract (2026-12-06); the "
               "findings are the focal/face audit's alone:")
         for _f in _vfindings:
-            print(f"  - {_f}")
+            print(f"  - {_f['text']}")
         print("preflight: continuing — the advisory "
               "findings are recorded in the preflight "
               "record, not blocking")
@@ -3418,7 +3522,15 @@ def _main_run(holder) -> int:
         # way it already does for face_check/zoom_framing.
         # Empty on a validator PASS.
         "validator": {"status": validator_status,
-                      "violations": validator_violations},
+                      "violations": validator_violations,
+                      # WS3: structured findings (check_id
+                      # + emitter-set kind) and the
+                      # per-check verdicts, so the seal
+                      # decides eligibility on kind and
+                      # count equality, never text.
+                      "findings": validator_findings,
+                      "verdicts": (validator_doc or {})
+                      .get("verdicts", {})},
         "endcard": endcard,
         "chart_plate_margin": chart_plate_margin_rec,
         "spec_parity": spec_parity_rec,
@@ -3489,6 +3601,11 @@ def _main_run(holder) -> int:
     # missed, so a successful run's log line carries the same
     # verdicts the seal record carries.
     recorder.absorb(record["layers"])
+    # WS3: one verdict per owned registry id in the seal
+    # record itself (this tool's + the validator's).
+    record["check_verdicts"] = \
+        recorder.owned_check_verdicts()
+    record["check_not_run"] = recorder.check_not_run()
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     # K2a (W-01): the record is hash-bound (record_sha256 over

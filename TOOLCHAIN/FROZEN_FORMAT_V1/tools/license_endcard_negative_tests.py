@@ -56,10 +56,10 @@ class V:
         self.items = []
         self.incomplete = []
 
-    def add(self, msg):
+    def add(self, msg, **_kw):
         self.items.append(msg)
 
-    def add_incomplete(self, msg):
+    def add_incomplete(self, msg, **_kw):
         self.incomplete.append(msg)
 
 
