@@ -3489,3 +3489,35 @@ section; raw evidence
   E19 on. Cadence unchanged by owner ruling 2026-12-10: three
   long-form per week plus Shorts/topic/title work — the
   one-per-week advice assumed a solo creator.
+
+## 2026-12-10 — Competitor step upgraded: transcripts required (owner rebuke)
+
+Owner ruling 2026-12-10: he provided the YouTube API, Gemini and
+competitor tools; transcripts are freely obtainable; analysing
+competitor coverage from descriptions/chapters only was
+insufficient. This amends the competitor standing rule recorded
+earlier today (which said "no transcript downloads — K25 stands";
+that reading was wrong — the agent-fetched transcript route with
+provenance receipts has stood since 2026-11-19).
+
+- **Standing rule (amended).** Every topic audit, before text lock,
+  includes: (1) top competitor videos for the target query,
+  (2) **their transcripts** (captions fetched agent-side; VTT +
+  clean text + SHA-256 manifest stored with the audit evidence;
+  a video with no captions is recorded as transcript-unavailable,
+  never analysed from its description as if spoken), (3) top
+  comments via the official YouTube Data API, (4) a content-gap
+  row built from spoken content — claims, exact numbers, sources
+  named in speech vs absent, unsupported/dubious assertions, hook
+  and structure, what is missing — and (5) audience wants fed into
+  the angle. The comparison stage consumes this table.
+- **First transcript run.** Same 24 videos as the comment run:
+  23/24 transcripts obtained; `U5IyUFqUN88` ("Century of
+  Enslavement", 153k views) has no captions at all. Record:
+  `docs/growth-30day-plan-2026-12-10.md`, transcript-upgrade
+  section; evidence
+  `runtime/growth/competitor-intel-2026-12-10/transcripts/`.
+  Topic order unchanged; angles sharpened (Greenbacks four-hands
+  ledger, Volcker four-rates + two-sided ledger, Bretton Woods
+  balance-sheet not hotel retelling, 1873 loss-ledger, FDR
+  revaluation accounting with the three gold pots separated).

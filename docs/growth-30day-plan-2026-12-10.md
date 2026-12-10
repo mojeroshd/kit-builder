@@ -250,3 +250,108 @@ New order after E18: 1 Greenbacks, 2 Volcker shock, 3 Bretton
 Woods, 4 Panic of 1873, 5 First Bank 1791, 6 FDR gold price 1934,
 7 Panic of 1819, 8 Cross of Gold, 9 Petrodollar, 10 S&L crisis.
 EndCard names must follow this order from E19 on.
+
+### Transcript upgrade (2026-12-10, owner rebuke)
+
+Owner ruling: transcripts are freely obtainable with the tools he
+provided; descriptions/chapters-only coverage was insufficient. The
+same 24 videos were re-analysed from actual spoken content.
+**23/24 transcripts obtained** (captions fetched agent-side, VTT +
+clean text + SHA-256 manifest in
+`runtime/growth/competitor-intel-2026-12-10/transcripts/`). The one
+without captions, recorded plainly: `U5IyUFqUN88` "Century of
+Enslavement" (153,278 views, 90 min) — no automatic captions, no
+subtitles; description/comments only, spoken content unverified.
+
+What descriptions hid, per query:
+
+- **Cross-cutting.** Median competitor 20.4 min / 3,154 words; only
+  5/23 ≤10.5 min — our 10 min is shorter than three-quarters of the
+  field. Hooks: 16/23 person/scene/object cold open, 5/23
+  present-day stakes, 2/23 definition/problem; nobody opens with a
+  textbook definition. 18/23 name a statute in speech, only 7/23
+  name a data institution, almost none cite a document/archive in
+  narration — "here is the document, here is what it says" is
+  unoccupied. 14/23 make an explicit then→now connection; both Jay
+  Cooke videos make none. Endings: viewer question 10/23, next-video
+  tease 12/23, subscribe CTA 13/23, all three ~6/23. Exact-figure
+  density: Volcker cluster 21.4/1k words, Bretton Woods 2.4 exact
+  vs 13.7 vague, Panic of 1873 4.6 vs 14.4 — 19th-century topics
+  default to round numbers; the ledger figures exist in primary
+  records, competitors just don't fetch them. Craft and demand are
+  uncorrelated: the best hooks sit at 115–146 views, the 414k winner
+  opens "18.6%. Not a typo."
+- **Greenbacks.** Field leader is Legends & Ledgers (180 views):
+  one-note device, two-door gold design, Gold Room arithmetic,
+  household incidence, Mitchell/Kessel-Alchian disagreement, 1879
+  non-run ($11.5m redeemed). HPB (3,701) has the systems correction
+  — borrowing ~two-thirds, taxes ~one-fifth — but no source named
+  for the split. Nobody reconciles $450m authorised vs $347m
+  outstanding 1878; 1864 low given as under-50¢, 35¢, and ~52¢ by
+  three videos; nobody explains tax receivability vs customs gold
+  door clearly, demand notes, fractional currency, or regional
+  discount. Our angle stands and sharpens: one $100 payment in July
+  1864 through four hands, financing shares with denominator +
+  source, U.S. Notes ≠ today's Fed notes (two competitors conflate
+  them on screen).
+- **Volcker.** The 414k winner is present-day finance, not history:
+  zero primary sources named, entire 2026 frame asserted, mortgage
+  pain "almost $1,600" with no loan size. Giantonomics (12 views)
+  is the content leader: separates the four "20%" rates (daily
+  22.36%, monthly ~19%, prime 21.5%, mortgage 18.63%), includes the
+  failed 1980 easing, names the Fed transcript. Debt definitions
+  collide unreconciled: $1tn→$40tn vs 25%→97% of GDP (public) vs
+  commenters' 20%→130% (gross). Winners (savers, peak-yield bond
+  buyers, duration gains) still unledgered. Angle stands: 6 Oct
+  1979 transcript open, one mortgage + one S&L balance sheet + one
+  T-bill, four rates separated, fiscal dominance stated as
+  maturity + interest/GDP, not debt total.
+- **Bretton Woods.** Most saturated narrative; strongest competitors
+  already combine Keynes/White + Triffin + who-paid. The 47k
+  44-minute film omits Triffin, de Gaulle, gold pool and 1960s
+  claim mechanics almost entirely (1.3 exact figures/1k). Nobody
+  gives quota/vote shares, sterling balances by holder, Eurodollars,
+  or dated current shares (reserves/invoicing/FX) — the oil
+  question commenters ask is answered by none. Angle narrows: one
+  French dollar claim in 1960 traced to the treaty clause and to
+  de Gaulle's redemption; post-1971 persistence with dated shares.
+  Not another hotel-conference retelling.
+- **Panic of 1873.** Weakest demand confirmed from inside: 186
+  total views, 3 comments, none genuine. Two Jay Cooke retellings +
+  one Coinage-Act film where the panic is a 2-minute chapter whose
+  causal spine contradicts itself (silver dollar not circulating
+  since 1840s, yet deleting it "contracted" money in 1873).
+  Unsourced figures repeat across videos (25% NYC unemployment,
+  18,000 businesses). Nobody ledgers recovery: Cooke depositors,
+  NP bondholders, Freedman's savers — cents on the dollar, when.
+  Nobody integrates Feb coinage vs Sept panic honestly. Quality-gap
+  play only: "Who got paid when Jay Cooke failed?" or "1873
+  happened twice."
+- **Gold revaluation (FDR 1934, topic 6).** Saturated: EO 6102,
+  $20.67→$35, Campbell, lucky-number 21¢, $2.8bn, $2bn ESF, Perry.
+  The accounting fact nobody states: the $2.8bn was booked on ALL
+  Treasury gold (pre-1933 stock + surrendered + mined/foreign
+  purchases), not citizens' gold alone; none separates the three
+  pots. Campbell outcome contradicted across videos; one winner
+  figure ($82bn today) rests on an apparently invented person
+  presented as documented. Modern revaluation mechanics ($42.22
+  statutory, gold certificates, who books the gain) explained by
+  none. Angle: revaluation accounting as protagonist, "gold
+  revaluation" verbatim in title (our only proven search term; no
+  competitor title carries it), three pots on screen, comments
+  answered in-film (jailed? loophole? again?).
+- **Fed / Nixon (already covered E3/E12, E9).** Neither respectable
+  Fed transcript answers the query — both are Morgan biographies,
+  Fed design is a 2-minute epilogue; ownership/6% dividend/money
+  creation is monopolised by the no-captions conspiracy incumbent.
+  Nixon winner (166k) opens on the viewer's grocery bill with a
+  false premise ("every dollar backed by gold until 1971"); the
+  rigorous debunks (3–27 views) offer no replacement payoff.
+  Lesson for packaging, not new episodes: grievance framing WITH
+  receipts; myth-busting alone does not travel.
+
+**Order/angle verdict:** topic order unchanged (Greenbacks, Volcker,
+Bretton Woods, Panic of 1873, First Bank, FDR gold price, Panic of
+1819, Cross of Gold, Petrodollar, S&L) — transcripts confirm it.
+Angles sharpened as above; Bretton Woods narrowed to balance-sheet,
+1873 to loss-ledger, FDR to revaluation accounting.
