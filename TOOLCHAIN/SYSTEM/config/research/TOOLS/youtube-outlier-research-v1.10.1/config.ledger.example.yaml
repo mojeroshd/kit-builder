@@ -80,6 +80,8 @@ quota:
     videos.list: 1
     channels.list: 1
     playlistItems.list: 1
+    commentThreads.list: 1
+    comments.list: 1
     captions.list: 50
 runtime:
   request_timeout_seconds: 30
