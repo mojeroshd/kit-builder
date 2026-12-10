@@ -3538,3 +3538,168 @@ Owner ruling, 2026-12-10, verbatim: «به خاطر سهمیه فعلا مشکل
 - **Never-list (while public, every release asset is public).** These may never enter a public release or the repo: credentials, tokens, API keys or the seal key in any form; the owner's non-public personal data; unreleased episode film, narration audio or script packages. A checkpoint or handoff containing any of those stays local until the repo is private again (docs/RULES.md K09).
 - **Prose brought to the flipped reality in the same sweep.** RULES C03/C16/A15 and the STAGE_RULES era gates now state the six-category release decision from Episode 18, the nineteen advisory checks, and the owner's approval bound to the film hash; the retired named-web-route cold-review mandates (F7/F8) are removed — the independent cold pass on the exact file is what is required. Cadence in C16/P1: three long videos per week (Tue/Thu/Sat 16:00 America/New_York) plus one Short daily at 16:20 America/New_York; the one-video-per-day cap is removed. Voice cap is one number everywhere: one whole take, up to 10 attempts, then rotate to the next Gemini key. Sound: no sound effects, horn motif banned, music bed covers the whole film. K01/K08 describe the current end-to-end kit pipeline (pool, shot list, guarded render, scheduled publication) instead of forbidding it. S26/CHANNEL name Playfair Display, the face the render loads. PROJECT.md is rewritten to the current roadmap state (its Episode 2 current step was dead text; preserved in git history). C22/A14 agree: plain short Persian final-result reporting to the owner, ids and hashes only in English briefs, ledgers and commits.
 - active wording replaced: docs/RULES.md C16/C17/C22/C38/A05/A15/K01/K06/K08/K09/S26/S27/S47, docs/STAGE_RULES.md header/V1/D1/D13/D14/F3/F7/F8/P1/P6, docs/RUNBOOK.md current-route/cold-review/checkpoint/cadence lines, docs/CHANNEL.md narration/typography/sound/operations, docs/AGENT-DOCTRINE.md owner section, docs/ADVISOR_HANDOFF.md standing duties, PROJECT.md whole roadmap. Superseded phrases removed and banned by fixture in TOOLCHAIN/tests/test_rules_docs.py: "one video per day", "within the daily cap", "next free daily slot", "repository must be private", "Both repos stay private", "versioned private GitHub releases", "the Gemini web route is mandatory", "the ChatGPT web route is required", "up to two synthesis requests", "at most five synthesis requests", "Bodoni Moda", "tie sparse varied sound effects", "SFX varied, sparse", "do not render or publish video", "Do not deliver an image or asset list", "DONE_WITH_CONCERNS", "The owner approves the locked script".
+## 2026-11-30 — Search-first growth strategy adopted (backfill, recorded 2026-12-10); strengthened 2026-12-10: demand evidence is a Gate-1 required artifact, minimum-impressions rule for Test & Compare
+
+Backfill: this decision was taken 2026-11-30 (شورا 5/5, adopt with
+amendments, owner confirmed) and lived only in memory until the
+2026-12-10 audit found it missing from this record. Recorded now
+without changing its content; the 2026-12-10 strengthening below is
+new and dated as such.
+
+- **Search-first strategy (2026-11-30).** Topics are chosen
+  search-first: a researched 12-topic backlog is kept ready so
+  production never idles waiting for research, and titles are
+  query-first — written around the exact query a viewer types, not
+  around the episode's internal name for its subject. One Short per
+  week at adoption (superseded 2026-12-10 by daily Shorts, recorded
+  above); link seeding in permitted places after Episode 11
+  publishes; catalogue repackage of the back catalogue; continue
+  this channel, no fresh channel; promotional commenting under
+  other videos ruled out (YouTube treats it as spam).
+- **Demand evidence is a Gate-1 required artifact (2026-12-10
+  strengthening).** No topic locks at Gate 1 without recorded
+  demand evidence for its exact target query: YouTube autocomplete
+  completions for the query stem, Google Trends direction for the
+  query, and outlier evidence (small-channel videos on the query
+  with views far above their subscriber base), each recorded with
+  date and source in the topic audit before text lock. A topic
+  whose demand evidence is missing or negative is recorded as
+  such and does not lock on editorial enthusiasm alone. The
+  2026-12-10 demand audit (25 candidates scored, entry above) is
+  the first run under this rule; its autocomplete/Trends leg was
+  still open at recording and remains a Gate-1 step, not an
+  optional extra.
+- **Minimum-impressions rule for Test & Compare (2026-12-10).**
+  Start a Test & Compare only when the video can plausibly gather
+  at least **3,000 impressions within the test window** (about
+  1,000 impressions per variant across three variants). Below
+  that, publish the single best title/thumbnail pair and spend
+  the effort on the next video instead. Reasoning: at CTRs of
+  2–4%, 1,000 impressions per variant yields roughly 20–40 clicks
+  per variant — the smallest count at which a real CTR difference
+  between variants can begin to separate from noise; a few
+  hundred impressions total cannot resolve any plausible
+  difference, so the test consumes the packaging decision without
+  returning evidence, and (recorded 2026-12-10, entry above) it
+  also locks the title against API correction while it runs. The
+  channel baseline at adoption is 489 impressions in 28 days
+  channel-wide, so new uploads are below the threshold until
+  impressions grow; tests already running are left to finish or
+  be ended deliberately in Studio, not churned. The threshold is
+  a working rule, revisited when channel impressions change by an
+  order of magnitude.
+
+## 2026-12-10 — December owner orders landed in the record: agent-made Flow thumbnails, Studio steps are the agent's, music covers the whole film, one review copy, packs live in GitHub, competitor audit shape
+
+Audit finding 2026-12-10: the orders below were settled with the
+owner during December but lived only in memory/standing files, so
+repo text (thumbnail policy, channel-taste skill) still described
+the superseded arrangements. Each order is recorded with its own
+date; this entry lands them, it does not re-decide them.
+
+- **(a) Thumbnails are made by the agent in Google Flow (owner
+  rule changed 2026-12-02, superseding the 2026-11-30 owner-made
+  rule and the 2026-11-10/2026-11-19 arrangements recorded
+  above).** Route: flow.google.com, signed in as
+  jungelmangels@gmail.com (Pro; account changed 2026-12-04 after
+  kokojamboooai's Pro was deactivated). New Project; model Nano
+  Banana 2.1; aspect 16:9; outputs x4 (the x2 default must be
+  changed). Every thumbnail prompt contains the phrase "YouTube
+  Thumbnail" at its start or within its text (owner rule
+  2026-11-30, still in force). Per episode: 3 titles + 3
+  thumbnails; one prompt per thumbnail at x4 = 12 images in one
+  project; prompts queued back-to-back without waiting for each
+  render; Download Project exports one zip; the agent picks the
+  best image per thumbnail and re-rolls or revises the prompt if
+  none of the four fit (generation is free on this account,
+  verified 2026-12-02). The agent typesets the text itself,
+  crisp, at exactly 1280×720. The owner no longer renders
+  thumbnails himself. `TOOLCHAIN/RULES/thumbnail-policy.md` and
+  the channel-taste skill are corrected to this arrangement in
+  the same change; the measurable contract there (exactly three
+  JPG/PNG, 16:9, at least 1280×720, at most 2,000,000 bytes) is
+  unchanged.
+- **(b) Studio steps are the agent's (owner grant 2026-12-03).**
+  The agent's Google account kokojamboooai@gmail.com holds EDITOR
+  access to the channel; all YouTube Studio work is the agent's,
+  never a click asked of the owner. Standing order of operations
+  per video: set the **base custom thumbnail FIRST, then**
+  configure Test & Compare (uploading the base thumbnail after
+  configuring the test wiped options 2 and 3, learned
+  2026-12-07; verify by reopening the edit page); location
+  **United States**; recording date set **on publication day
+  only** (Studio rejects a future recording date, learned
+  2026-12-07 — never block the Studio step on it); guide comment
+  posted **and pinned** by the agent. Test & Compare itself is
+  started only under the minimum-impressions rule recorded in
+  the entry above.
+- **(c) Music bed covers the whole film, from Episode 18 (owner
+  rule 2026-12-10, on approving E17).** E17's 6.5 s silent
+  EndCard tail ships as-is for that episode only. From E18 on,
+  when a music track ends, the NEXT rotation track is placed on
+  the timeline; the bed never runs out before the film ends.
+- **(d) One review copy for all AI reviewers (owner order
+  2026-12-08).** For cold review of a finished film the agent
+  makes ONE low-size copy — 480p small, about 17 MB for a
+  ten-minute film — and uses that same copy for every AI
+  reviewer; the agent itself uploads it to the reviewers and
+  brings back their results, never handing the owner a link or a
+  prompt to run himself. Basis: E15's 47 MB copy worked for
+  Gemini and ChatGPT but Qwen refused it repeatedly; the 17 MB
+  copy worked for all three. The cold-review skill carries this
+  rule from the same change.
+- **(e) Packs live in GitHub, never as chat attachments (owner
+  order 2026-12-10: «از این به بعد دیگه فایل برای من نفرست. داخل
+  همون گیت‌هاب بزار و داخل پرامپت بگو که خود ایجنت‌ها برش دارن.
+  همیشه یادت باشه!»).** Every evidence/design pack for external
+  agents is committed into the repo (kit-builder,
+  `docs/audit/<pack-name>/`) and the prompt names the repo path
+  and commit and tells the agents to fetch the files themselves.
+  Pack files and zips are not attached to the owner again. First
+  instance: migration red-team pack at
+  `docs/audit/migration-redteam-pack-2026-12-10/` on main @
+  ace6a67.
+- **(f) Competitor audit shape (standing rule, entries above
+  dated 2026-12-10, clarified here).** Before text lock, every
+  topic audit carries competitor transcripts, top comments, and
+  a content-gap table built from spoken content. There is **no
+  three-video cap** on the competitor set: the set is the top
+  competitor videos for the target query, sized by the query's
+  real competition (the first runs used 24 videos across 7
+  queries), with the bounded request count recorded in the
+  audit. Any older text capping competitor analysis at three
+  videos is superseded by this shape.
+
+## 2026-12-10 — Stop-list amended: Quora/Reddit seeding restored (owner order); daily human browse stands
+
+The growth stop-list recorded earlier today said "No routine
+Reddit/Quora link posting". The owner reversed that item the same
+day, verbatim: «برش گردان، ادامه بده» — bring it back, continue
+it. Seeding on Reddit and Quora is restored under the standing
+human protocol: browse first, wait about ten minutes, then post;
+never log in and post immediately; genuine, permitted
+participation only, profiles and activity reading human, nothing
+fabricated; promotional commenting under other videos remains
+ruled out. The daily human browse stands unchanged (owner order
+2026-12-09: about one minute total, 2–3 read-only pages on each
+of Reddit and Quora daily, no posting/commenting/voting/
+following during the browse itself, silent on normal runs). The
+rest of the stop-list (no owner/agent views on the channel
+account during the test; no daily title churn; no topics outside
+the scored list until day-14 evidence) is untouched by this
+amendment. `docs/growth-30day-plan-2026-12-10.md` stop-list is
+amended in the same change.
+
+## 2026-12-10 — Per-video checklist before text lock (owner order)
+
+Owner order 2026-12-10: before text lock, the agent presents a
+per-video checklist and every item is either done-with-evidence
+or explicitly not-done with the reason — no silent gaps. The
+checklist home is `docs/PER-VIDEO-CHECKLIST.md`; its items:
+topic + exact query + demand evidence (Gate-1 artifact, entry
+above); competitor comments read (with transcripts and the
+content-gap table); content gap stated; 3 query-first titles;
+3 thumbnails (agent-made in Google Flow, order (a) above, or
+their prompts/plan recorded where images follow text lock);
+angle + hook; Shorts plan. A checklist with an item neither
+evidenced nor explained does not pass text lock.

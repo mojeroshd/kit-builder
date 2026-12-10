@@ -150,23 +150,34 @@ viewer's eye, not a proofreader's:
   or belongs to another era, issuer, or subject — is rejected before use, not
   explained after delivery.
 
-## Thumbnails — dramatic scenes, owner's first, exact size
+## Thumbnails — dramatic scenes, agent-made in Google Flow, exact size
+
+Owner rule changed 2026-12-02: the **agent builds the thumbnail images
+itself in Google Flow**; the owner no longer renders them. (The older
+owner's-own-creation-first rule is superseded — do not apply it.)
 
 - [ ] Is the thumbnail a **dramatic AI-generated scene** (faces, story moment,
       motion) rather than a plain document / photo composite?
-- [ ] Is it **the owner's own creation first**? Agent-generated thumbnails are
-      **only the fallback** for when the owner is unavailable or has provided
-      none.
-- [ ] Has the chosen image been **polished to exactly 1280×720**, with crisp text?
-- [ ] If an image has a defect the owner can re-render, has he been **told
-      explicitly** so he can re-render that same image — never silently accepted,
-      substituted, or worked around?
+- [ ] Was it made by the agent in **Google Flow** (flow.google.com,
+      jungelmangels@gmail.com): New Project, model **Nano Banana 2.1**,
+      aspect **16:9**, outputs **x4** (change the x2 default)?
+- [ ] Does every prompt contain the phrase **"YouTube Thumbnail"** (at its
+      start or within its text)?
+- [ ] Per episode: **3 prompts × x4 = 12 images** in one project, prompts
+      queued back-to-back, Download Project zip, best image picked per
+      thumbnail — and if none of the four fit, the prompt re-rolled or
+      revised (generation is free), never a defective image silently accepted?
+- [ ] Has the chosen image been **typeset by the agent to exactly 1280×720**,
+      with crisp text?
 
 ## Sound — judged with every visual delivery
 
 Included because a "visual" delivery is judged with sound on:
 
 - [ ] Is the sound **narration + the approved music recipe only**?
+- [ ] Does the **music bed cover the whole film** (owner rule 2026-12-10,
+      from E18)? When a track ends, the next rotation track is placed on the
+      timeline — no silent tail.
 - [ ] Is there **no sound effect** anywhere in the sample? SFX are removed.
 - [ ] Is the **horn motif absent**? It is banned forever, not merely unused.
 
