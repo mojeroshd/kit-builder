@@ -1,0 +1,104 @@
+# Episode 17 — The Panic of 1837: titles, thumbnail prompts, typeset plan
+
+Runtime prep only (Gate 5 packaging). Three title alternatives, each
+paired with its own thumbnail concept, per the channel contract:
+three genuinely different angles from the same episode, each title
+read together with its thumbnail as one complementary promise.
+Banned claims B1–B12 (packet banned-claims.json) bind titles and
+thumbnail text too; qualifiers are never dropped. In particular:
+no single cause crowned for the panic (B1); the certified figure
+is labelled certified and never stated as delivered (B2); Van
+Buren is shown acting (B3); suspension is never called closure
+(B4); no unemployment figure (B5); no cotton price (B6); no date
+presented as the panic's start (B7); no quotation (B8); no motive
+assigned to the Bank of England (B9); no wildcats (B10); no
+repudiation count (B11); no depression span claimed (B12).
+
+Angles:
+1. The certified figure — the exact surplus on paper, and the
+   banks that could not carry it: $37,468,859.97 (C09).
+2. The vault clock — New York's coin draining on the
+   distribution's schedule: $7.2M → $1.5M (C15).
+3. The divorce — Van Buren's answer: the government keeps its
+   own money, no banks at all (C26–C29).
+
+---
+
+## Pair 1 — the certified figure
+
+**Title (★ Recommended):** "The Panic of 1837: $37,468,859.97 — The Certified Surplus the Banks Could Not Carry"
+
+Title 1 of titles.md (Gate 2), the شورا angle ("The Surplus")
+carried in the main story number itself, labelled with its exact
+status: certified (C09). "Could not carry" is the Ledger's
+arithmetic — the system moved about $28.1M of it and stopped
+(C10, C11) — not a claim that the surplus caused the panic (B1).
+The thumbnail text states the figure with its qualifier —
+certified on paper — never as what the states received (B2).
+
+**Thumbnail prompt (Google Flow, Nano Banana 2.1, 16:9, x4):**
+"YouTube Thumbnail, 16:9 — an 1837 United States Treasury office at night: an enormous bound ledger and a tall blank paper certificate on a clerk's desk, surrounded by towers of gold coins that dwarf the desk, dramatic candlelight, deep shadows, period-photograph look, dark background with clear quiet space at the top for a title. No text, no letters, no numbers anywhere in the image."
+
+**Typeset plan:** lines "$37,468,859.97" / "CERTIFIED ON PAPER".
+Anchor top-center, max_width 1100.
+
+## Pair 2 — the vault clock
+
+**Title:** "The Panic of 1837: $7.2 Million to $1.5 Million — The Drain on New York's Vault"
+
+Both endpoints are the claim's own figures (C15, Rousseau): New
+York's deposit banks' specie, September 1, 1836 to May 1, 1837.
+The title asserts a drain, which is the record, and no single
+cause for it (B1). The thumbnail carries the vault the coin
+drained out of, and repeats the two endpoints as its text.
+
+**Thumbnail prompt (Google Flow, Nano Banana 2.1, 16:9, x4):**
+"YouTube Thumbnail, 16:9 — inside a massive 1836 New York bank vault: shelves on the left stacked high with gold coins running down to a nearly empty shelf and bare stone floor on the right, one shaft of cold light falling across the emptiness, period-photograph look, dark, clear quiet space at the top for a title. No text, no letters, no numbers anywhere in the image."
+
+**Typeset plan:** lines "$7.2 MILLION" / "TO $1.5 MILLION".
+Anchor top-left, max_width 900.
+
+## Pair 3 — the divorce
+
+**Title:** "The Panic of 1837: The President Who Answered a Banking Collapse by Divorcing the Government From Banks"
+
+Act 2 as the hook: Van Buren's answer — the extra session, the
+withheld instalment, and the Independent Treasury proposal of
+September 4, 1837 (C26–C29). Asserts the response the record
+shows; the opposite of the banned inaction story (B3). The
+thumbnail text is the divorce in one line — the government keeps
+its own money — and nothing stronger.
+
+**Thumbnail prompt (Google Flow, Nano Banana 2.1, 16:9, x4):**
+"YouTube Thumbnail, 16:9 — a stern 1837 American president with side whiskers in a black frock coat, seated at a desk and turning his back on a group of pleading bankers in top hats while a heavy iron Treasury vault door closes between them, gaslight, dark wood panelling, period-photograph look, clear quiet space at the top for a title. No text, no letters, no numbers anywhere in the image."
+
+**Typeset plan:** lines "THE GOVERNMENT" / "KEEPS ITS OWN MONEY".
+Anchor top-center, max_width 900.
+
+---
+
+## Typeset method (all three pairs — E13/E14/E15/E16 route, standing style)
+
+- Source images: the agent's Google Flow renders (Nano Banana
+  2.1, 16:9, x4 per prompt = 12 images); pick the best of each
+  four at full size; re-roll free if none fits.
+- Text set afterwards, never inside the generated image:
+  NotoSansDisplay-Black (/usr/share/fonts/truetype/noto/
+  NotoSansDisplay-Black.ttf), white fill with black stroke
+  (stroke width = font size // 10), fit from 150 pt down until
+  every line fits its max_width, line height 1.04 × size, top
+  margin 34 px; anchor follows the picked frame's quiet zone.
+- Output: exact 1280×720 JPG, quality 92, one per pair
+  (T1.jpg / T2.jpg / T3.jpg), each ≤ 2,000,000 bytes.
+- Check the actual files at 320×180 and 160×90 before packaging:
+  legibility, no clipping, no overlap with the subject.
+
+---
+
+## Flow round + picks
+
+PENDING — generation is a separate step after this package.
+The three prompts above are entered back-to-back in one Flow
+project (jungelmangels, Nano Banana 2.1, 16:9, x4 = 12 images);
+picks, rejections and the typeset outputs are recorded here
+when that step runs.
