@@ -97,24 +97,54 @@ docs/PER-VIDEO-CHECKLIST.md.
   HTML; bounded retries are built in. Trends stays a Gate-1 step —
   it is scripted now, not a fiction step.
 
-### Analytics checkpoint pull — BLOCKED on scope (executed 2026-12-10)
+### Analytics checkpoint pull — full metric set; Analytics API BLOCKED on scope (executed 2026-12-10)
 
 - **Entry:** `scripts/analytics_checkpoint.py --video-id ID
-  --checkpoint-day 7|14|30 --out DIR` refreshes the existing OAuth
-  token and queries the YouTube Analytics API read-only.
+  --checkpoint-day 7|14|30 --out DIR [--studio-json FILE]
+  [--end-date YYYY-MM-DD]` refreshes the existing OAuth token,
+  pulls the full growth-plan metric set (below), merges the Studio
+  read, and writes per-target verdicts vs the day-7/14/30 targets
+  in docs/growth-30day-plan-2026-12-10.md (baseline 2026-12-10:
+  50 views, 489 impressions, CTR 2.3%, 0 new / 60 total
+  subscribers). Each Analytics query runs separately: a refusal is
+  recorded per metric (`status: blocked`, HTTP status, blocker,
+  exact Studio field), never as one blanket failure, and a target
+  whose input is missing verdicts `not_evaluable` — no proxy is
+  substituted (search views ≠ search impressions;
+  engagedViews/views ≠ Shorts viewed-vs-swiped).
 - **Blocker, executed:** 2026-12-10 the pull was refused HTTP 403
   `insufficientPermissions` — the token's scopes are
   `youtube.force-ssl` + `youtube.upload` only;
-  `yt-analytics.readonly` is missing. The script records this
-  blocker in its dated output and will work unchanged if a token
-  with the analytics scope is ever granted (owner consent needed;
-  not obtainable agent-side).
-- **Until then:** the day-7/14/30 checkpoint crons
+  `yt-analytics.readonly` is missing (owner consent needed; not
+  obtainable agent-side). The script works unchanged if that scope
+  is ever granted.
+- **Metric coverage** (API = YouTube Analytics API once scoped;
+  today every Analytics row is 403-blocked and Studio-filled):
+
+  | Metric | Analytics API | Studio fallback (exact field) |
+  |---|---|---|
+  | views / watch minutes / avg view duration (7/14/28 d) | `views,estimatedMinutesWatched,averageViewDuration` | Analytics > Overview, range: Views / Watch time (hours) cards (`views_28d`, `watch_time_hours_28d`) |
+  | subscribers gained/lost, new since baseline | `subscribersGained,subscribersLost` | Analytics > Audience, 2026-12-11..checkpoint: Subscribers net change (`new_subscribers_since_baseline`) |
+  | subscribers total | Data API `channels.list?part=statistics&mine=true` (answers under force-ssl today) | Analytics > Audience: Subscribers total (`subscribers_total`) |
+  | traffic sources, search views/week | `insightTrafficSourceType` × views | Analytics > Reach, 7 d, traffic-source table: YouTube search row, Views (`search_views_7d`) |
+  | search terms + count | `insightTrafficSourceDetail` filtered `YT_SEARCH` | Analytics > Reach: YouTube search terms table, every term (`search_terms` list) |
+  | top video views 28 d | `video` dimension × views, sort -views | Analytics > Content, 28 d: Top content top Views (`top_video_views_28d`) |
+  | Shorts views/engaged views (context only) | `video` × `views,engagedViews`, filter `creatorContentType==shorts` | Content > Shorts views column |
+  | impressions 7/14/28 d | **no API metric** (`studio_only`) | Analytics > Reach, range: Impressions card (`impressions_7d/14d/28d`) |
+  | CTR 28 d | **no API metric** (`studio_only`) | Analytics > Reach, 28 d: Impressions click-through rate card, % as shown (`ctr_28d_pct`) |
+  | search impressions 7 d + baseline week | **no API metric** (`studio_only`) | Analytics > Reach, traffic-source table: YouTube search row, Impressions (`search_impressions_7d`; baseline week 2026-12-04..10 = `baseline_search_impressions_7d` — never recorded, day-7 target is `not_evaluable` without it) |
+  | Shorts viewed-vs-swiped (median) | **no API metric** (`studio_only`) | Per Short: Content > Shorts > open Short > Analytics: Viewed vs swiped away viewed % (`shorts_viewed_vs_swiped_pct` list; script takes the median) |
+
+- **Checkpoint procedure:** the day-7/14/30 crons
   (`growth-checkpoint-day7` 2026-12-17, `-day14` 2026-12-24,
-  `-day30` 2027-01-09) must read the checkpoint numbers in YouTube
-  Studio (editor-access account) and record them; running the
-  script first is still useful as the dated blocker record. Do not
-  report Analytics API numbers that were never pulled.
+  `-day30` 2027-01-09) read the Studio fields above (editor-access
+  account) into one JSON object, run the script with
+  `--studio-json`, and report its `evaluation` verdicts. Studio
+  values fill only missing/blocked/studio-only metrics; an API
+  value is never overwritten. Do not report Analytics API numbers
+  that were never pulled. Offline proof:
+  `scripts/test_analytics_checkpoint.py` (fixture responses,
+  403-per-metric, Studio merge, target verdicts).
 
 ## Production
 

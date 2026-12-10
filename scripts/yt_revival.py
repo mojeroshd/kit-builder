@@ -495,48 +495,375 @@ TOKEN_FILE = _env_path("YOUTUBE_OAUTH_TOKEN_FILE",
 CLIENT_FILE = _env_path("YOUTUBE_OAUTH_CLIENT_FILE",
                         WORKSPACE / "user" / "files" / "YouTube-OAuth-Client.json")
 
+# Growth-plan baseline (docs/growth-30day-plan-2026-12-10.md, Studio
+# read 2026-12-10, last 28 days) and checkpoint targets. The baseline
+# holds NO search-impressions figure for the baseline week, so the
+# day-7 search-impressions target needs that number supplied from
+# Studio (baseline_search_impressions_7d) or it is not_evaluable.
+GROWTH_BASELINE = {"date": "2026-12-10", "window_days": 28, "views": 50,
+                   "impressions": 489, "ctr_pct": 2.3,
+                   "new_subscribers": 0, "subscribers_total": 60,
+                   "search_views": 18, "search_terms": ["gold revaluation"]}
+
+# Exact Studio fields for every metric the Analytics API cannot give
+# (thumbnail impressions / CTR / search impressions / Shorts
+# viewed-vs-swiped have no Analytics API metric at all) and for any
+# metric a 403 blocks. The checkpoint cron reads these in Studio
+# (editor account), writes them as one JSON object, and passes it
+# with --studio-json; keys are the studio_key names below.
+STUDIO_FIELDS = {
+    "impressions_7d": "Studio > Analytics > Reach, custom range = checkpoint 7 days: 'Impressions' card",
+    "impressions_14d": "Studio > Analytics > Reach, custom range = checkpoint 14 days: 'Impressions' card",
+    "impressions_28d": "Studio > Analytics > Reach, last 28 days: 'Impressions' card",
+    "ctr_28d_pct": "Studio > Analytics > Reach, last 28 days: 'Impressions click-through rate' card, percent as shown (e.g. 4.2)",
+    "search_impressions_7d": "Studio > Analytics > Reach, custom range = checkpoint 7 days, traffic-source table: 'YouTube search' row, Impressions column",
+    "baseline_search_impressions_7d": "Studio > Analytics > Reach, custom range 2026-12-04..2026-12-10, traffic-source table: 'YouTube search' row, Impressions column",
+    "search_views_7d": "Studio > Analytics > Reach, custom range = checkpoint 7 days, traffic-source table: 'YouTube search' row, Views column",
+    "search_terms": "Studio > Analytics > Reach, checkpoint range: 'YouTube search terms' table, every term listed (JSON list of strings)",
+    "subscribers_total": "Studio > Analytics > Audience, checkpoint range: 'Subscribers' card total (or channel page subscriber count)",
+    "new_subscribers_since_baseline": "Studio > Analytics > Audience, custom range 2026-12-11..checkpoint date: 'Subscribers' card net change",
+    "shorts_viewed_vs_swiped_pct": "Per Short: Studio > Content > Shorts > open Short > Analytics: 'Viewed vs swiped away' viewed percent; JSON list, one number per Short in the window (median computed by the script)",
+    "top_video_views_28d": "Studio > Analytics > Content, last 28 days: top row of 'Top content' Views column",
+    "views_28d": "Studio > Analytics > Overview, last 28 days: 'Views' card",
+    "watch_time_hours_28d": "Studio > Analytics > Overview, last 28 days: 'Watch time (hours)' card",
+}
+
+
+def _rows(report: dict) -> list[dict]:
+    """Analytics API report -> list of {column: value} dicts."""
+    cols = [c["name"] for c in report.get("columnHeaders", [])]
+    return [dict(zip(cols, row)) for row in report.get("rows", [])]
+
+
+def evaluate_checkpoint(checkpoint_day: int, m: dict) -> list[dict]:
+    """Pure verdicts vs the growth-plan day-7/14/30 targets.
+
+    `m` is the flat metric map (values or None). A target whose
+    input is missing is not_evaluable with the reason — never a
+    guessed pass, and no proxy metric is substituted (search views
+    do not stand in for search impressions; engagedViews/views does
+    not stand in for Shorts viewed-vs-swiped)."""
+    def verdict(name, observed, threshold, ok=None, reason=None):
+        if observed is None or ok is None:
+            return {"target": name, "observed": observed,
+                    "threshold": threshold, "verdict": "not_evaluable",
+                    "reason": reason or "metric missing (API blocked and no Studio value supplied)"}
+        return {"target": name, "observed": observed,
+                "threshold": threshold,
+                "verdict": "pass" if ok else "fail"}
+
+    out = []
+    if checkpoint_day == 7:
+        cur, base = m.get("search_impressions_7d"), m.get("baseline_search_impressions_7d")
+        if cur is None or base is None:
+            out.append(verdict(
+                "search impressions >= 2x baseline week", cur,
+                "2x baseline week",
+                reason=("baseline-week search impressions were never recorded "
+                        "(2026-12-10 baseline holds total impressions only); "
+                        "supply baseline_search_impressions_7d from Studio"
+                        if base is None else
+                        "search_impressions_7d missing (Studio-only metric)")))
+        elif base == 0:
+            out.append(verdict("search impressions >= 2x baseline week", cur,
+                               "2x baseline week",
+                               reason="baseline-week search impressions = 0; a 2x ratio is undefined"))
+        else:
+            out.append(verdict("search impressions >= 2x baseline week", cur,
+                               2 * base, cur >= 2 * base))
+        n = m.get("search_terms_count")
+        out.append(verdict(">= 5 distinct search terms", n, 5,
+                           None if n is None else n >= 5))
+    elif checkpoint_day == 14:
+        v = m.get("impressions_14d")
+        out.append(verdict(">= 1,500 impressions / 14 days", v, 1500,
+                           None if v is None else v >= 1500))
+        v = m.get("search_views_7d")
+        out.append(verdict("search views >= 15 / week", v, 15,
+                           None if v is None else v >= 15))
+        v = m.get("shorts_median_viewed_vs_swiped_pct")
+        out.append(verdict("Shorts median viewed-vs-swiped >= 55%", v, 55,
+                           None if v is None else v >= 55,
+                           reason="Shorts viewed-vs-swiped is Studio-only; supply shorts_viewed_vs_swiped_pct"))
+    elif checkpoint_day == 30:
+        v = m.get("impressions_28d")
+        out.append(verdict(">= 5,000 impressions / 28 days", v, 5000,
+                           None if v is None else v >= 5000))
+        v = m.get("ctr_28d_pct")
+        out.append(verdict("CTR >= 4%", v, 4.0,
+                           None if v is None else v >= 4.0))
+        v = m.get("new_subscribers_since_baseline")
+        out.append(verdict(">= 25 new subscribers since 2026-12-10 baseline", v, 25,
+                           None if v is None else v >= 25))
+        v = m.get("top_video_views_28d")
+        out.append(verdict(">= 1 video > 150 views (28-day window)", v, ">150",
+                           None if v is None else v > 150))
+    else:
+        raise ValueError(f"checkpoint_day must be 7, 14 or 30, got {checkpoint_day}")
+    return out
+
 
 def analytics_entry(video_id: str, out: Path, checkpoint_day: int,
-                    token_file: Path = TOKEN_FILE, client_file: Path = CLIENT_FILE) -> dict:
-    """Read-only YouTube Analytics pull for a day-7/14/30 checkpoint.
+                    token_file: Path = TOKEN_FILE, client_file: Path = CLIENT_FILE,
+                    studio: dict | None = None, end_date: str | None = None,
+                    http=None) -> dict:
+    """Read-only checkpoint pull: full growth-plan metric set.
 
-    Executed attempt, honest outcome: refreshes the existing OAuth token
-    and queries the Analytics API. If the token's scope lacks
-    yt-analytics.readonly the API refuses; that blocker is recorded in
-    the dated output instead of a fiction step (checkpoints then read
-    Studio — see docs/CAPABILITIES.md).
-    """
-    import requests
+    Each Analytics query runs separately, so a refusal (the known
+    403: token scope lacks yt-analytics.readonly) is recorded
+    per metric, not as one blanket failure, and metrics that do
+    answer are kept. Thumbnail impressions, CTR, search
+    impressions and Shorts viewed-vs-swiped have no Analytics API
+    metric; they are recorded studio_only with the exact Studio
+    field (STUDIO_FIELDS) and filled from `studio` (the cron's
+    Studio read, --studio-json) when supplied. Studio values fill
+    only missing/blocked/studio-only metrics; an API value is never
+    overwritten (a differing Studio value is kept alongside).
+    `http` is injectable for offline tests (requests-shaped)."""
+    from datetime import date, timedelta
+    import statistics
+
+    if checkpoint_day not in (7, 14, 30):
+        raise ValueError(f"checkpoint_day must be 7, 14 or 30, got {checkpoint_day}")
+    if http is None:
+        import requests as http
+    end = date.fromisoformat(end_date) if end_date else date.fromisoformat(today())
+    base = date.fromisoformat(GROWTH_BASELINE["date"])
+
+    def window(days: int) -> tuple[str, str]:
+        return ((end - timedelta(days=days - 1)).isoformat(), end.isoformat())
 
     token = json.loads(Path(token_file).read_text(encoding="utf-8"))
     scopes = (token.get("scope") or "").split()
-    doc = {"schema": "timeledger.analytics-checkpoint.v1", "date": today(),
+    doc = {"schema": "timeledger.analytics-checkpoint.v2", "date": today(),
            "observed_at": stamp(), "video_id": video_id,
-           "checkpoint_day": checkpoint_day, "token_scopes": scopes}
+           "checkpoint_day": checkpoint_day, "window_end": end.isoformat(),
+           "baseline": GROWTH_BASELINE, "token_scopes": scopes,
+           "queries": {}, "metrics": {}}
+    metrics: dict[str, dict] = doc["metrics"]
+
+    def set_metric(name, value, source, status="ok", **extra):
+        metrics[name] = {"value": value, "source": source, "status": status,
+                         **extra}
+
+    def block_metric(name, http_status, blocker):
+        metrics[name] = {"value": None, "source": None, "status": "blocked",
+                         "http_status": http_status, "blocker": blocker,
+                         "studio_key": name if name in STUDIO_FIELDS else None,
+                         "studio_field": STUDIO_FIELDS.get(name)}
+
     client = json.loads(Path(client_file).read_text(encoding="utf-8"))
     client = client.get("installed") or client.get("web") or client
-    r = requests.post("https://oauth2.googleapis.com/token", timeout=25, data={
+    r = http.post("https://oauth2.googleapis.com/token", timeout=25, data={
         "client_id": client["client_id"], "client_secret": client["client_secret"],
         "refresh_token": token["refresh_token"], "grant_type": "refresh_token"})
     if r.status_code != 200:
-        doc.update(status="blocked", blocker=f"token refresh HTTP {r.status_code}")
-        write_json(Path(out) / f"analytics-day{checkpoint_day}-{today()}.json", doc)
-        return doc
-    access = r.json()["access_token"]
-    end = today()
-    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", timeout=25,
-                     headers={"Authorization": f"Bearer {access}"},
-                     params={"ids": "channel==MINE", "startDate": "2020-01-01",
-                             "endDate": end, "metrics": "views,estimatedMinutesWatched",
-                             "filters": f"video=={video_id}"})
-    if r.status_code == 200:
-        doc.update(status="ok", report=r.json())
+        doc.update(status="blocked",
+                   blocker=f"token refresh HTTP {r.status_code}")
+        # Still record every metric's state + Studio fallback, and
+        # still evaluate whatever Studio supplied.
+        access = None
     else:
-        doc.update(status="blocked", http_status=r.status_code,
-                   blocker=("Analytics API refused the pull"
-                            + (f"; token scope lacks {ANALYTICS_SCOPE}"
-                               if ANALYTICS_SCOPE not in scopes else "")
-                            + f": {r.text[:300]}"),
-                   fallback="read the checkpoint numbers in YouTube Studio")
+        access = r.json()["access_token"]
+
+    def query(name, metric_names, start, finish, **params):
+        """One Analytics reports.query; returns rows or None (blocked
+        recorded per metric)."""
+        if access is None:
+            for mn in metric_names:
+                block_metric(mn, None, doc["blocker"])
+            doc["queries"][name] = {"status": "blocked", "blocker": doc["blocker"]}
+            return None
+        r = http.get("https://youtubeanalytics.googleapis.com/v2/reports",
+                     timeout=25, headers={"Authorization": f"Bearer {access}"},
+                     params={"ids": "channel==MINE", "startDate": start,
+                             "endDate": finish, **params})
+        if r.status_code != 200:
+            blocker = ("Analytics API refused the pull"
+                       + (f"; token scope lacks {ANALYTICS_SCOPE}"
+                          if ANALYTICS_SCOPE not in scopes else "")
+                       + f": {r.text[:300]}")
+            for mn in metric_names:
+                block_metric(mn, r.status_code, blocker)
+            doc["queries"][name] = {"status": "blocked",
+                                    "http_status": r.status_code,
+                                    "blocker": blocker, "params": params,
+                                    "startDate": start, "endDate": finish}
+            return None
+        doc["queries"][name] = {"status": "ok", "params": params,
+                                "startDate": start, "endDate": finish,
+                                "report": r.json()}
+        return _rows(r.json())
+
+    # Channel totals per window (views / watch time / subscribers).
+    for days in (7, 14, 28):
+        start, finish = window(days)
+        rows = query(f"channel_totals_{days}d",
+                     [f"views_{days}d", f"watch_minutes_{days}d",
+                      f"subscribers_gained_{days}d", f"subscribers_lost_{days}d"],
+                     start, finish,
+                     metrics="views,estimatedMinutesWatched,averageViewDuration,"
+                             "subscribersGained,subscribersLost")
+        if rows is not None:
+            row = rows[0] if rows else {}
+            set_metric(f"views_{days}d", row.get("views", 0), "analytics_api")
+            set_metric(f"watch_minutes_{days}d",
+                       row.get("estimatedMinutesWatched", 0), "analytics_api")
+            set_metric(f"average_view_duration_{days}d_s",
+                       row.get("averageViewDuration"), "analytics_api")
+            set_metric(f"subscribers_gained_{days}d",
+                       row.get("subscribersGained", 0), "analytics_api")
+            set_metric(f"subscribers_lost_{days}d",
+                       row.get("subscribersLost", 0), "analytics_api")
+
+    # Subscribers since baseline (day after the baseline read).
+    rows = query("subscribers_since_baseline",
+                 ["new_subscribers_since_baseline"],
+                 (base + timedelta(days=1)).isoformat(), end.isoformat(),
+                 metrics="subscribersGained,subscribersLost")
+    if rows is not None:
+        row = rows[0] if rows else {}
+        set_metric("new_subscribers_since_baseline",
+                   row.get("subscribersGained", 0) - row.get("subscribersLost", 0),
+                   "analytics_api",
+                   detail="subscribersGained - subscribersLost since 2026-12-11")
+
+    # Traffic sources + search terms (7d for the weekly targets, 28d context).
+    for days in (7, 28):
+        start, finish = window(days)
+        rows = query(f"traffic_sources_{days}d", [f"search_views_{days}d"],
+                     start, finish, dimensions="insightTrafficSourceType",
+                     metrics="views,estimatedMinutesWatched", sort="-views")
+        if rows is not None:
+            by_type = {row.get("insightTrafficSourceType"): row.get("views", 0)
+                       for row in rows}
+            set_metric(f"traffic_source_views_{days}d", by_type, "analytics_api")
+            set_metric(f"search_views_{days}d", by_type.get("YT_SEARCH", 0),
+                       "analytics_api")
+        rows = query(f"search_terms_{days}d", [f"search_terms_{days}d"],
+                     start, finish, dimensions="insightTrafficSourceDetail",
+                     metrics="views",
+                     filters="insightTrafficSourceType==YT_SEARCH",
+                     sort="-views", maxResults=25)
+        if rows is not None:
+            terms = [{"term": row.get("insightTrafficSourceDetail"),
+                      "views": row.get("views", 0)} for row in rows]
+            set_metric(f"search_terms_{days}d", terms, "analytics_api")
+            if days == 7:
+                set_metric("search_terms_count", len(terms), "analytics_api")
+
+    # Top videos (day-30 >150 views) + Shorts context. Viewed-vs-
+    # swiped itself is Studio-only; engagedViews is recorded as
+    # context and explicitly NOT substituted for it.
+    start, finish = window(28)
+    rows = query("top_videos_28d", ["top_video_views_28d"], start, finish,
+                 dimensions="video",
+                 metrics="views,estimatedMinutesWatched,subscribersGained",
+                 sort="-views", maxResults=25)
+    if rows is not None:
+        set_metric("top_videos_28d",
+                   [{"video_id": row.get("video"), "views": row.get("views", 0)}
+                    for row in rows], "analytics_api")
+        set_metric("top_video_views_28d",
+                   max((row.get("views", 0) for row in rows), default=0),
+                   "analytics_api")
+    rows = query("shorts_28d", ["shorts_views_28d"], start, finish,
+                 dimensions="video",
+                 metrics="views,engagedViews,averageViewPercentage",
+                 filters="creatorContentType==shorts",
+                 sort="-views", maxResults=50)
+    if rows is not None:
+        set_metric("shorts_28d",
+                   [{"video_id": row.get("video"), "views": row.get("views", 0),
+                     "engaged_views": row.get("engagedViews")}
+                    for row in rows], "analytics_api",
+                   detail="context only; engagedViews/views is not viewed-vs-swiped")
+
+    # The focus video, lifetime (the original v1 pull, kept).
+    rows = query("focus_video", ["focus_video_views"], "2020-01-01",
+                 end.isoformat(),
+                 metrics="views,estimatedMinutesWatched,averageViewDuration,"
+                         "subscribersGained",
+                 filters=f"video=={video_id}")
+    if rows is not None:
+        row = rows[0] if rows else {}
+        set_metric("focus_video_views", row.get("views", 0), "analytics_api")
+        set_metric("focus_video_watch_minutes",
+                   row.get("estimatedMinutesWatched", 0), "analytics_api")
+        doc["report"] = doc["queries"]["focus_video"]["report"]
+
+    # Subscriber total via Data API (works under youtube.force-ssl,
+    # unlike the Analytics queries above).
+    if access is None:
+        block_metric("subscribers_total", None, doc["blocker"])
+    else:
+        r = http.get("https://www.googleapis.com/youtube/v3/channels",
+                     timeout=25, headers={"Authorization": f"Bearer {access}"},
+                     params={"part": "statistics", "mine": "true"})
+        if r.status_code == 200:
+            items = r.json().get("items", [])
+            total = (items[0].get("statistics", {}).get("subscriberCount")
+                     if items else None)
+            set_metric("subscribers_total",
+                       int(total) if total is not None else None, "data_api")
+        else:
+            block_metric("subscribers_total", r.status_code,
+                         f"Data API channels.list refused: {r.text[:300]}")
+
+    # Studio-only metrics: no Analytics API metric exists.
+    for name in ("impressions_7d", "impressions_14d", "impressions_28d",
+                 "ctr_28d_pct", "search_impressions_7d",
+                 "baseline_search_impressions_7d",
+                 "shorts_median_viewed_vs_swiped_pct"):
+        key = ("shorts_viewed_vs_swiped_pct"
+               if name == "shorts_median_viewed_vs_swiped_pct" else name)
+        metrics[name] = {"value": None, "source": None, "status": "studio_only",
+                         "blocker": "no YouTube Analytics API metric for this; Studio only",
+                         "studio_key": key, "studio_field": STUDIO_FIELDS[key]}
+
+    # Merge the Studio read: fills missing/blocked/studio-only only.
+    studio = studio or {}
+    doc["studio_supplied_keys"] = sorted(studio)
+    for key, value in studio.items():
+        if key == "shorts_viewed_vs_swiped_pct":
+            vals = [float(v) for v in value]
+            if vals:
+                set_metric("shorts_median_viewed_vs_swiped_pct",
+                           statistics.median(vals), "studio",
+                           detail=f"median of {len(vals)} Shorts viewed-vs-swiped %",
+                           per_short_pct=vals)
+            continue
+        if key == "search_terms":
+            if metrics.get("search_terms_count", {}).get("value") is None:
+                set_metric("search_terms_count", len(value), "studio",
+                           detail="distinct terms in Studio search-terms table")
+                set_metric("search_terms_studio", list(value), "studio")
+            continue
+        if key == "watch_time_hours_28d":
+            key, value = "watch_minutes_28d", round(float(value) * 60)
+        existing = metrics.get(key)
+        if existing and existing.get("value") is not None:
+            existing["studio_value"] = value  # API wins; disagreement visible
+        else:
+            set_metric(key, value, "studio")
+    # New subscribers fallback: total minus baseline total.
+    if metrics.get("new_subscribers_since_baseline", {}).get("value") is None:
+        total = metrics.get("subscribers_total", {}).get("value")
+        if total is not None:
+            set_metric("new_subscribers_since_baseline",
+                       total - GROWTH_BASELINE["subscribers_total"],
+                       metrics["subscribers_total"]["source"],
+                       detail="subscribers_total - baseline total 60")
+
+    flat = {name: m.get("value") for name, m in metrics.items()}
+    doc["evaluation"] = evaluate_checkpoint(checkpoint_day, flat)
+    if "status" not in doc:
+        blocked = [n for n, m in metrics.items() if m["status"] == "blocked"]
+        doc["status"] = "partial" if blocked else "ok"
+        if blocked:
+            doc["blocked_metrics"] = blocked
+            doc["fallback"] = ("read the blocked/studio_only metrics in YouTube "
+                               "Studio (exact fields per metric) and re-run with "
+                               "--studio-json")
     write_json(Path(out) / f"analytics-day{checkpoint_day}-{today()}.json", doc)
     return doc
