@@ -2,6 +2,14 @@
 
 Visual owner verdicts belong in the [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md). This append-only register records Kit and Phase 1 decisions. An entry is evidence of only its stated scope, never a replacement for a hash-bound gate receipt.
 
+Entry template (mandatory from 2026-12-10, audit root-cause fix): every new
+entry that reverses or replaces standing wording carries a line
+`active wording replaced:` naming each file/rule whose active text changed
+and the superseded phrases removed, and the same change adds those phrases
+as banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py` so the old
+wording cannot silently return to an active document. An entry without that
+line has not finished replacing the old wording.
+
 # Owner decisions
 
 ## Project goal (standing)
@@ -3521,3 +3529,12 @@ provenance receipts has stood since 2026-11-19).
   ledger, Volcker four-rates + two-sided ledger, Bretton Woods
   balance-sheet not hotel retelling, 1873 loss-ledger, FDR
   revaluation accounting with the three gold pots separated).
+
+## 2026-12-10 — Repository visibility: public only while the Actions quota requires it; audit prose sweep (owner ruling)
+
+Owner ruling, 2026-12-10, verbatim: «به خاطر سهمیه فعلا مشکلی با عموم بودن ندارم ولی هر موقع سهمیه ریست شد خصوصی کار می‌کنیم» — no problem with the repo being public for now because of the quota; when the quota resets, work private again.
+
+- **Visibility rule.** The repository is public only while the GitHub Actions quota requires it (public-repo Actions minutes are unlimited; the private free allowance was exhausted and no card is on file). **Trigger: when the quota resets, the repo returns to private.** Public is a quota expedient, never the standing state. No active rule hard-gates work on the repo being private while this ruling stands; the former `PRIVATE=true` release gate is removed.
+- **Never-list (while public, every release asset is public).** These may never enter a public release or the repo: credentials, tokens, API keys or the seal key in any form; the owner's non-public personal data; unreleased episode film, narration audio or script packages. A checkpoint or handoff containing any of those stays local until the repo is private again (docs/RULES.md K09).
+- **Prose brought to the flipped reality in the same sweep.** RULES C03/C16/A15 and the STAGE_RULES era gates now state the six-category release decision from Episode 18, the nineteen advisory checks, and the owner's approval bound to the film hash; the retired named-web-route cold-review mandates (F7/F8) are removed — the independent cold pass on the exact file is what is required. Cadence in C16/P1: three long videos per week (Tue/Thu/Sat 16:00 America/New_York) plus one Short daily at 16:20 America/New_York; the one-video-per-day cap is removed. Voice cap is one number everywhere: one whole take, up to 10 attempts, then rotate to the next Gemini key. Sound: no sound effects, horn motif banned, music bed covers the whole film. K01/K08 describe the current end-to-end kit pipeline (pool, shot list, guarded render, scheduled publication) instead of forbidding it. S26/CHANNEL name Playfair Display, the face the render loads. PROJECT.md is rewritten to the current roadmap state (its Episode 2 current step was dead text; preserved in git history). C22/A14 agree: plain short Persian final-result reporting to the owner, ids and hashes only in English briefs, ledgers and commits.
+- active wording replaced: docs/RULES.md C16/C17/C22/C38/A05/A15/K01/K06/K08/K09/S26/S27/S47, docs/STAGE_RULES.md header/V1/D1/D13/D14/F3/F7/F8/P1/P6, docs/RUNBOOK.md current-route/cold-review/checkpoint/cadence lines, docs/CHANNEL.md narration/typography/sound/operations, docs/AGENT-DOCTRINE.md owner section, docs/ADVISOR_HANDOFF.md standing duties, PROJECT.md whole roadmap. Superseded phrases removed and banned by fixture in TOOLCHAIN/tests/test_rules_docs.py: "one video per day", "within the daily cap", "next free daily slot", "repository must be private", "Both repos stay private", "versioned private GitHub releases", "the Gemini web route is mandatory", "the ChatGPT web route is required", "up to two synthesis requests", "at most five synthesis requests", "Bodoni Moda", "tie sparse varied sound effects", "SFX varied, sparse", "do not render or publish video", "Do not deliver an image or asset list", "DONE_WITH_CONCERNS", "The owner approves the locked script".

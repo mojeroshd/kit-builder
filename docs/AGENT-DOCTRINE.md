@@ -155,7 +155,7 @@ files; this is the index and the commitment.
 - Speak to him in Persian — simple, short, direct, answer first, no
   jargon; gloss an unavoidable term in one breath. Milestones only, no
   piecemeal progress pings. He has no credit card: never propose
-  card-requiring sign-ups or billing. Both repos stay private. Never
+  card-requiring sign-ups or billing. Repo visibility follows the owner ruling of 2026-12-10: public only while the GitHub Actions quota requires it, private again when the quota resets; the K09 never-list (credentials, owner personal data, unreleased episode film/audio/script packages) never enters a public release. Never
   remind him to be logged into GitHub. Deliverable links go in code
   blocks. His own manual steps are only YouTube Studio's A/B Test &
   compare and the video location — flagged once per episode at
