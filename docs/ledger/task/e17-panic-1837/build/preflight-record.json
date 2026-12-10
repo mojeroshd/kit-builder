@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-10T01:28:34.686827+00:00",
+ "created": "2026-12-10T01:37:18.952973+00:00",
  "episode": 17,
  "shotlist_sha256": "0905f2d63492fe2944a3f548024a05296e88396268b7e57dff1f08ecbf95c20d",
  "data_sha256": null,
@@ -7494,6 +7494,10 @@
  "audio_denylist": {
   "state": "PASS",
   "scanned": [
+   {
+    "file": "/home/hatch/workspace/studio-work/kit-wt-e17/docs/ledger/task/e17-panic-1837/build/samples.mp4",
+    "sha256": "6af391c44579656e0ced9ce2f4ab8aa5c887fbf2cc3ab39c4a7953af55a36a9f"
+   },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e17/voice/candidates/P1-main.wav",
     "sha256": "56c9031fc713d2bd05568a79bd1257ef60f4eaaadb0593f9ae3e53707821916d"
@@ -43685,7 +43689,7 @@
   ]
  },
  "receipt": {
-  "run_id": "29dc4afdad9ca886",
+  "run_id": "d69a0fcae9fd0fa0",
   "tools": {
    "still_preflight.py": "56600987283f848ecef0c87710c6070544ca4a7ffe38c2325f4f258b8bf96d20",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -43709,8 +43713,8 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "02ee443904ecf03c7741c355842cb4550ea47bfa",
-   "dirty": true
+   "commit": "4b66a91e10d178c36817e30717852d9e5ca27e1b",
+   "dirty": false
   },
   "exit_status": "complete"
  },
@@ -43866,5 +43870,5 @@
    }
   }
  },
- "record_sha256": "dbd514536793bb53a69d1519ffbba1218d915ffad6b1861d991e099409122148"
+ "record_sha256": "afd20327014a9e0e8722db1c9131933c3b8e3d150512961a54323778882b12ee"
 }
