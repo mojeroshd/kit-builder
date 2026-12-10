@@ -56,9 +56,10 @@ Rules: verbatim narration; finite, non-negative, ordered timestamps; full covera
 6. **v4.2 transitions:** neighbouring windows overlap by half a transition on each side, centred on the narration
    boundary, so the cut still lands on the word; the visible window starts `lead` frames early and its
    `buildFrames` are shifted by the same lead. Timing files and spans are unchanged.
-7. **v4.2 SFX:** `public/sfx/*.wav` hits mount at window boundaries per `cinema.json` (`sfx` or the default for the
-   transition) when `withAudio` is true and `cinema.sfx.enabled`; level `cinema.sfx.volume` (default 0.22, keep
-   them under the voice). SFX never change timing. Set `"enabled": false` to render a clean narration-only mix.
+7. **No sound effects (docs/RULES.md [S27]):** sound is narration plus music only — no SFX of any kind, and the
+   horn motif is banned forever. The music bed covers the whole film: when a track ends, the next rotation track
+   is placed on the timeline (owner rule, 2026-12-10). No `public/sfx/` hits mount at window boundaries or
+   anywhere else; a mix carrying sound effects is a defect, not a variant.
 
 HOLD = extend the active window. BUILD = continue it and morph one locked element. Non-adjacent re-entry is unsupported.
 

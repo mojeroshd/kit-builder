@@ -105,10 +105,12 @@ docs/PER-VIDEO-CHECKLIST.md.
 - **Blocker, executed:** 2026-12-10 the pull was refused HTTP 403
   `insufficientPermissions` — the token's scopes are
   `youtube.force-ssl` + `youtube.upload` only;
-  `yt-analytics.readonly` is missing. The script records this
-  blocker in its dated output and will work unchanged if a token
-  with the analytics scope is ever granted (owner consent needed;
-  not obtainable agent-side).
+  `yt-analytics.readonly` is missing. The dated blocker record is
+  committed at `docs/evidence/analytics-blocker-2026-12-10.json`
+  (no credentials). The script records this blocker in its dated
+  output and will work unchanged if a token with the analytics
+  scope is ever granted (owner consent needed; not obtainable
+  agent-side).
 - **Until then:** the day-7/14/30 checkpoint crons
   (`growth-checkpoint-day7` 2026-12-17, `-day14` 2026-12-24,
   `-day30` 2027-01-09) must read the checkpoint numbers in YouTube

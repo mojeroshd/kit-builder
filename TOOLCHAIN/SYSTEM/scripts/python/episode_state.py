@@ -8338,6 +8338,24 @@ RELOCATION_RULE = 'RELOCATION'
 RELOCATION_SEALED_BEFORE = '2026-12-03'
 
 
+def _relocation_artifact_matches(named, sealed):
+    """Whether a register binding names the sealed artifact.
+
+    Exact string equality, or the repository-relative form: a
+    non-absolute `named` that is a whole path-component suffix
+    of the sealed absolute string (verifier item 6 — the
+    register carries repo-relative paths, never one machine's
+    absolute paths). A bare filename suffix with a partial
+    component never matches."""
+    if not isinstance(named, str) or not named:
+        return False
+    if named == sealed:
+        return True
+    if Path(named).is_absolute() or '..' in Path(named).parts:
+        return False
+    return sealed.endswith('/' + named)
+
+
 def _relocation_binding(record, entry, base, record_path,
                         field, binding):
     """The coded relocation exception for one voice binding
@@ -8356,8 +8374,12 @@ def _relocation_binding(record, entry, base, record_path,
       authority — judges applicable to THIS record at the
       voice stage on the entry's applicability date;
     - that row's `bindings` list names THIS field with the
-      binding's exact sealed artifact string and recorded
-      SHA-256, and names a packet-relative replacement path;
+      binding's sealed artifact — either the exact sealed
+      string, or its repository-relative form (the register
+      carries no machine absolute paths; a relative artifact
+      matches only as a whole path-component suffix of the
+      sealed absolute string) — and recorded SHA-256, and
+      names a packet-relative replacement path;
     - the replacement resolves inside the packet (containment
       via _artifact_path), its bytes hash to the recorded
       SHA-256, and it is the very file _find_packet_file_by_hash
@@ -8407,7 +8429,8 @@ def _relocation_binding(record, entry, base, record_path,
         for item in bindings:
             if not isinstance(item, dict) \
                     or item.get('field') != field \
-                    or item.get('artifact') != binding['artifact'] \
+                    or not _relocation_artifact_matches(
+                        item.get('artifact'), binding['artifact']) \
                     or item.get('sha256') != binding['sha256'] \
                     or not isinstance(item.get('path'), str):
                 continue

@@ -3512,17 +3512,23 @@ class VoiceRelocation(EpisodeStateFixture):
                             path=self.record_rel)
 
     def relocation_row(self, **overrides):
+        # Verifier item 6: the register names bindings by
+        # repository-relative artifact path (a whole-component
+        # suffix of the sealed absolute string), never by one
+        # machine's absolute path, and carries a real expiry.
         row = {'id': 'W-REL', 'rule': 'RELOCATION',
                'path': self.record_rel + ' (voice stage only)',
                'reason': 'fixture relocation reason',
-               'owner': 'Nikita', 'expires': '2999-01-01',
+               'owner': 'Nikita', 'expires': '2027-03-02',
                'bindings': [
                    {'field': 'tts_journal',
-                    'artifact': self.journal_abs,
+                    'artifact': '/'.join(
+                        Path(self.journal_abs).parts[-2:]),
                     'sha256': self._sha('tts-journal.jsonl'),
                     'path': 'tts-journal.jsonl'},
                    {'field': 'narration_alignment',
-                    'artifact': self.alignment_abs,
+                    'artifact': '/'.join(
+                        Path(self.alignment_abs).parts[-2:]),
                     'sha256': self._sha('alignment.json'),
                     'path': 'alignment.json'}]}
         row.update(overrides)
@@ -3638,6 +3644,18 @@ class VoiceRelocation(EpisodeStateFixture):
         entry = self.entry()
         entry['sealed_on'] = '2026-12-05T10:00:00+00:00'
         errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_wrong_relative_artifact_stays_blocked(self):
+        # A relative artifact that is not a whole-component
+        # suffix of the sealed absolute string names a
+        # different file and confers no exception.
+        row = self.relocation_row()
+        row['bindings'][0]['artifact'] = (
+            'other-episode/tts-journal.jsonl')
+        self.write_register([self.bf_row(), row])
+        errs = self.errors(self.entry())
         self.assertTrue(any('tts_journal' in x and 'escapes' in x
                             for x in errs), errs)
 

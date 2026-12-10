@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""v2.11 Batch 13 — W4 roll-up + W5 (one deliverable spec) +
+"""v2.11 Batch 13 — W5 (one deliverable spec) +
 W6 (control plan), ERRATA E-6, PM-B9-3 decoupling, encode
 pinning, OQ-11 flash/caption legs.
 
 Fixtures drive the real CLIs end-to-end (the Batch 8 rule):
-final_gates.py, check_render.py, run_rollup.py,
+final_gates.py, check_render.py,
 render_chunks (module seam), the five PM-B9-3 suites'
 path rule, and the control plan's gate<->row mapping.
+
+Removed 2026-12-10 (verifier item 7): the dispatch_runner / run_rollup fixtures — both tools were deleted in the dead-cluster round (deac89f3, no live code imports or invokes them), so fixtures driving them can only fail on a missing file. The remaining fixtures are unchanged.
 
 Run: python3 scripts/test_v211_batch13.py
 Exit 0 = all fixtures pass.
@@ -602,157 +604,6 @@ def b13_6(td):
 
 
 # ----------------------------------------------------------------
-def _record(rc_mod, task_id, kind, attempt, outcome, cause=None,
-            episode_s=10.0):
-    # attempts of one task start in distinct hours so
-    # run_id (sha of task+artifact+started) is unique
-    # per attempt, as in production.
-    started = f"2026-11-27T{13 + attempt:02d}:00:00Z"
-    finished = f"2026-11-27T{13 + attempt:02d}:00:10Z"
-    rec = {
-        "schema": "tal-run-record", "schema_version": 1,
-        "task_id": task_id, "kind": kind,
-        "artifact_sha256": "a" * 64,
-        "inputs_sha256": {},
-        "attempt": attempt, "rerun_cause": cause,
-        "ready_at": started, "started_at": started,
-        "finished_at": finished, "wall_s": episode_s,
-        "outcome": outcome, "phases": [],
-        "host": {"route": "local", "box": None,
-                 "workflow_run": None},
-    }
-    if kind == "join":
-        rec["uninstrumented_s"] = 0.0
-    canon = json.dumps(
-        {"task_id": task_id, "artifact_sha256": "a" * 64,
-         "started_at": started},
-        sort_keys=True, separators=(",", ":")).encode()
-    import hashlib
-    rec["run_id"] = hashlib.sha256(canon).hexdigest()
-    rec["record_sha256"] = rc_mod.record_self_hash(rec)
-    return rec
-
-
-def _write_rec(td, name, rec):
-    p = Path(td) / name
-    p.write_text(json.dumps(rec, indent=1))
-    return p
-
-
-def rollup(*paths):
-    cmd = [sys.executable, str(TOOLS / "run_rollup.py")]
-    cmd += [str(p) for p in paths]
-    return run(cmd)
-
-
-def b13_7(td):
-    rc_mod = load_module("render_chunks_for_hash",
-                         TOOLS / "render_chunks.py")
-    d = Path(td) / "recs"
-    d.mkdir()
-    recs = [
-        _record(rc_mod, "e99/voice", "stage", 1, "PASS"),
-        _record(rc_mod, "e99/voice", "stage", 2, "PASS",
-                cause="defect"),
-        _record(rc_mod, "e99/music", "stage", 1, "FAIL"),
-        _record(rc_mod, "e99/music", "stage", 2, "PASS",
-                cause="operator"),
-        _record(rc_mod, "e99/art", "stage", 1, "PASS"),
-        _record(rc_mod, "gates:check_render", "check", 1,
-                "PASS"),
-    ]
-    for i, rec in enumerate(recs):
-        _write_rec(d, f"r{i}.json", rec)
-    out = Path(td) / "report.json"
-    r = run([sys.executable, str(TOOLS / "run_rollup.py"),
-             str(d), "--out", str(out)])
-    expect("B13-7 roll-up exits 0 on a valid set",
-           r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
-    rep = json.loads(out.read_text()) if out.exists() else {}
-    st = rep.get("stages", {})
-    ep = rep.get("episodes", {})
-    expect("B13-7 first-pass yield per stage (hand-computed)",
-           st.get("voice", {}).get("first_pass_yield") == 1.0
-           and st.get("music", {}).get("first_pass_yield") == 0.0
-           and st.get("art", {}).get("first_pass_yield") == 1.0
-           and st.get("voice", {}).get("total_attempts") == 2,
-           json.dumps(st)[:300])
-    expect("B13-7 escaped-defect rate per episode "
-           "(hand-computed)",
-           abs(ep.get("e99", {}).get("escaped_defect_rate", -1)
-               - 1 / 3) < 1e-9
-           and ep.get("e99", {}).get("escaped_defects") == 1,
-           json.dumps(ep)[:300])
-    expect("B13-7 report names its population",
-           len(rep.get("population", [])) == 6,
-           json.dumps(rep.get("population"))[:200])
-    # format-break plants: each rejected by name, exit 1
-    plants = []
-    bad = _record(rc_mod, "e99/voice", "stage", 1, "PASS")
-    del bad["outcome"]
-    plants.append(("missing required field", bad, "outcome"))
-    bad = _record(rc_mod, "e99/voice", "stage", 1, "PASS")
-    bad["schema_version"] = 99
-    bad["record_sha256"] = rc_mod.record_self_hash(bad)
-    plants.append(("schema_version 99", bad, "schema_version"))
-    bad = _record(rc_mod, "e99/voice", "stage", 2, "PASS",
-                  cause=None)
-    plants.append(("attempt 2 with null rerun_cause", bad,
-                   "rerun_cause"))
-    bad = _record(rc_mod, "e99/voice", "stage", 1, "PASS")
-    bad["wall_s"] = 999.0
-    bad["record_sha256"] = rc_mod.record_self_hash(bad)
-    plants.append(("wall_s disagrees with stamps", bad,
-                   "wall_s"))
-    for name, rec, needle in plants:
-        pd = Path(td) / ("plant-" + name.split()[0])
-        pd.mkdir(exist_ok=True)
-        _write_rec(pd, "bad.json", rec)
-        r = rollup(pd)
-        expect(f"B13-7 plant rejected: {name}",
-               r.returncode == 1 and "bad.json" in r.stdout
-               and needle in r.stdout,
-               r.stdout[-300:])
-    r = rollup(Path(td) / "empty-dir")
-    expect("B13-7 no records -> INCOMPLETE exit 3",
-           r.returncode == 3, f"rc={r.returncode}")
-
-
-def b13_8(td):
-    rc_mod = load_module("render_chunks_for_hash8",
-                         TOOLS / "render_chunks.py")
-    d = Path(td) / "contra"
-    d.mkdir()
-    a = _record(rc_mod, "e99/voice", "stage", 1, "PASS")
-    b = _record(rc_mod, "e99/voice", "stage", 1, "FAIL")
-    b["started_at"] = "2026-11-27T15:00:00Z"
-    b["finished_at"] = "2026-11-27T15:00:10Z"
-    b["ready_at"] = b["started_at"]
-    import hashlib
-    canon = json.dumps(
-        {"task_id": b["task_id"],
-         "artifact_sha256": b["artifact_sha256"],
-         "started_at": b["started_at"]},
-        sort_keys=True, separators=(",", ":")).encode()
-    b["run_id"] = hashlib.sha256(canon).hexdigest()
-    b["record_sha256"] = rc_mod.record_self_hash(b)
-    _write_rec(d, "one.json", a)
-    _write_rec(d, "two.json", b)
-    r = rollup(d)
-    expect("B13-8 contradictory records FAIL validation "
-           "naming both", r.returncode == 1
-           and "one.json" in r.stdout
-           and "two.json" in r.stdout, r.stdout[-300:])
-    d2 = Path(td) / "dupe"
-    d2.mkdir()
-    _write_rec(d2, "one.json", a)
-    _write_rec(d2, "two.json", a)
-    r = rollup(d2)
-    expect("B13-8 identical duplicates validate (control)",
-           r.returncode == 0, r.stdout[-300:])
-
-
-# ----------------------------------------------------------------
 FIVE = [
     ROOT / "scripts" / "test_v211_batch1.py",
     ROOT / "scripts" / "test_v211_batch5.py",
@@ -899,8 +750,6 @@ def main():
         b13_4(td, gain)
         b13_5(td, gain)
         b13_6(td)
-        b13_7(td)
-        b13_8(td)
         b13_9(td)
         b13_10()
     print()

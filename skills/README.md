@@ -54,4 +54,4 @@ future agent already has them. Only custom skills — the ones that exist solely
 because this project installed or adapted them — belong in this archive.
 
 
-`skills/SHA256SUMS` pins the mirrored cold-review and channel-taste folders (evals media .mp4 excluded — gitignored, not in repo); CI runs `sha256sum -c`. Honest limitation: CI cannot see the live workspace, so this catches archive-side drift only; live-side edits must re-copy and re-hash in the same change.
+`skills/SHA256SUMS` pins every tracked file under `skills/` except the manifest itself (evals media .mp4 excluded — gitignored, not in repo); CI runs `sha256sum -c` and `scripts/test_skills_archive.py`, which fails if the manifest ever covers only part of the archive again. Honest limitation: CI cannot see the live workspace, so this catches archive-side drift only; live-side edits must re-copy and re-hash in the same change.

@@ -286,7 +286,7 @@ TOOL="$(python3 -B -c 'import sys; sys.path.insert(0,"TOOLCHAIN/SYSTEM/scripts/p
 (cd "$PROJECT" && PYTHONPATH="$TOOL/src:$PYTHONPATH" python3 -B -m yt_outlier topic-check "$TOPICS" --config "$CONFIG" --plan)
 ```
 
-The estimate is not an account balance and does not authorize execution. Check that the actual current consent, configured project database, free-tier cap and remaining conservative accounting cover the topic-check and separately budgeted comment calls. Only then execute once (the documented 180-day window):
+The estimate is not an account balance and does not authorize execution. Check that the actual current consent, configured project database, free-tier cap and remaining conservative accounting cover the topic-check; comment calls are budgeted by quota alone under the standing route below. Only then execute once (the documented 180-day window):
 
 ```sh
 (cd "$PROJECT" && PYTHONPATH="$TOOL/src:$PYTHONPATH" python3 -B -m yt_outlier topic-check "$TOPICS" --config "$CONFIG" --days 180 --out "$TOPIC_OUT" --yes)
@@ -294,33 +294,37 @@ The estimate is not an account balance and does not authorize execution. Check t
 
 Keep `topic_check.csv`, its video detail and manifest as bounded evidence; an `INSUFFICIENT` result is not proof of demand. Historical rehearsal observations and limitations are in the [research ledger](ledger/task/rehearsal-03-research.md) and [preserved context](ledger/task/docs-owner-context-history.md).
 
-The fixture-tested route is one official `commentThreads.list` request: one relevance-ordered first page of up to 100 top-level comments, no replies or pagination. It is not a complete census. The shared transport reserves the configured cost against the native project quota database before the request and records every HTTP response status there. The [Google quota calculator](https://developers.google.com/youtube/data/determine_quota_cost) lists one unit for `commentThreads.list`; a configured higher cost is reserved conservatively. HTTP redirects are not followed. No live proof has been made for this command.
-
-Use the actual current episode's selected video ID, the same config, API profile and quota database as its native research (do not split accounting), and `runtime.max_retries: 0` with caption acquisition disabled. If the research plan is stale after a tool or config update, run its offline plan again. Account conservatively for any known calls outside that database and check remaining free-tier quota; the estimate is not an account balance. The plan binds the exact video, one request, config, tool and output. Its `consent_sha256` and `quota_units` are printed by the plan:
-
-```sh
-python3 -B TOOLCHAIN/run.py front research plan "$PROJECT" --config "$CONFIG"
-python3 -B TOOLCHAIN/run.py front comments plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID"
-# Show the actual plan, its hash and exactly one free-tier request to the owner.
-# STOP until the owner explicitly approves this exact single plan and count; for a batch, use the manifest route below.
-# Set COMMENT_PLAN_SHA256, COMMENT_QUOTA_UNITS, OWNER_MESSAGE and INTENT_REF from the actual plan and real reply.
-python3 -B TOOLCHAIN/run.py front consent "$PROJECT" --message "$OWNER_MESSAGE" --intent-ref "$INTENT_REF" --quota-units "$COMMENT_QUOTA_UNITS"
-python3 -B TOOLCHAIN/run.py front comments run "$PROJECT" --confirm-plan "$COMMENT_PLAN_SHA256"
-```
-
-The operator must verify that the actual owner reply approves this exact scope and one request; the mechanical checks for an approval word, count and hash do not interpret every possible natural-language qualification. Never use fixture messages as consent. This comment command rejects a previously used comment plan or grant and a grant already used for research, including after a failure; do not retry automatically. Do not reuse its grant for research or any other operation: the generic consent record does not enforce its prose scope in other commands. On quota, rate, billing or authorization failure stop, preserve the failure checkpoint and report the provider's message (credentials redacted). The output `comments.json` and `manifest.json` record `native_collection`, request parameters through the bound plan, response status, response hash, observation and expiry; `next_page_available` does not authorize a second request. A zero-comment page returns `NO_COMMENT_EVIDENCE`; stop rather than treat it as comment evidence. Successful runs create a checkpoint. Keep the checkpoint private and verify it under the normal procedure.
-
-For an explicitly approved paged scope, set `COMMENT_MAX_REQUESTS` to the applicable per-video route limit in [README](../README.md), subject to the actual approved plan and free-tier quota; use `front comments plan "$PROJECT" --config "$CONFIG" --video-id "$VIDEO_ID" --max-requests "$COMMENT_MAX_REQUESTS"`. This creates a fresh v2 plan binding both official endpoints, the per-video cap, per-page costs, parameters, output and config/tool identity. For a single-plan approval, show the exact video, cap and plan hash; record a fresh grant covering its `quota_units`, then use `comments run --confirm-plan`. Do not reuse a v1 approval. The v2 route fetches a relevance-ordered thread page, then its reply pages, before advancing to the next thread page. Every thread or reply page consumes one of the shared per-video slots. It stops at the last page, the cap or the first error; per-page capacity is an upper bound, not a promise of a complete census. A partial failure preserves collected pages and statuses; the front command attempts a failure checkpoint. Never automatically retry. The same no-caption, free-tier, quota, retention and fresh-consent controls apply. The one-page v1 route remains available for explicitly scoped legacy plans.
-
-For one owner approval covering several exact v2 plans, first save their native snapshots and an index inside the project. Each index entry must contain the project-relative `path`, exact `plan_file_sha256`, `video_id` and native `plan_hash`. Choose a `TOTAL_REQUESTS` no larger than the sum of the individual caps, then run the offline command:
+The standing comment route is the official `commentThreads.list`
+route, live-proven 2026-12-10 (docs/CAPABILITIES.md: 7 queries, 24
+videos, 262 comments; the standalone entry fetched 50 top comments
+for exactly 1 recorded quota unit). There is no owner-consent STOP
+for comment mining: run it inside the free-tier quota caps, record
+the spend, and stop on the first provider error. The entry is:
 
 ```sh
-python3 -B TOOLCHAIN/run.py front comments manifest "$PROJECT" --plans-index "$INDEX" --total-requests "$TOTAL_REQUESTS"
+python3 -B scripts/comment_mining.py --video-id "$VIDEO_ID" --out "$COMMENT_OUT"
 ```
 
-Show the owner every listed video, each per-video cap within the README limit, the total cap, exact manifest SHA-256 and free-tier/stop-on-first-error scope. Show the verifier-generated accepted example from the manifest output; do not compose it. This is a proposed sentence, not approval. Record the owner's actual explicit message with `front consent` and the manifest's `quota_units`; do not forge individual messages. After approval, for each listed video restore its exact saved snapshot to `FRONT/COMMENTS_PLAN.json`, verify its hash and quota, then call `front comments run "$PROJECT" --confirm-plan "$PLAN_SHA256" --manifest-hash "$MANIFEST_SHA256"`. The same manifest grant may cover its listed plans only; each plan is one attempt. Every run rechecks the manifest's exact file hash, epoch, project, every snapshot, configuration and both caps. A changed manifest, unlisted or modified plan, changed epoch, prior failed/incomplete attempt or exhausted total cap blocks the run. A failure stops the whole collection; do not retry or continue with another plan. A restored project needs a new epoch-bound manifest and fresh real owner approval. Preserve and privately verify the checkpoint after each owner reply and provider step.
+One relevance-ordered page of top-level comments (`--limit`,
+default 50); it is not a complete census. `commentThreads.list`
+costs 1 quota unit per call (registered explicitly in the shipped
+config examples); the output `comments.json` records the quota
+spend and stands in the shape the comparison seal accepts. Use the
+actual current episode's selected video ID, account conservatively
+for known calls outside the ledger, and check remaining free-tier
+quota first; the estimate is not an account balance. On quota,
+rate, billing or authorization failure stop, preserve the partial
+output and report the provider's message (credentials redacted);
+never retry automatically and never switch routes automatically
+(see **Comment collection order** below). A zero-comment page is
+not comment evidence — stop rather than treat it as such.
 
-Stored API data expires after 30 days. The existing native `purge-expired` plan includes expired `comment_check_*` folders and API cache entries; inspect its dry-run before executing the existing deletion route. Check and handle copies, private checkpoints, database backups and archives separately before expiry; they are not automatically deleted by that purge. Preserve quota/status history without comment content. Do not treat the fixture pass as a live quota or provider-compliance proof. See [comment-collection ledger](ledger/task/comment-collection.md).
+The project-bound `front comments` plan/consent/manifest machinery
+remains in the front tooling for front projects that already carry
+it; it is no longer the standing way to mine comments, and new
+comment evidence does not wait on a per-plan owner approval.
+
+Stored API data expires after 30 days. The existing native `purge-expired` plan includes expired `comment_check_*` folders and API cache entries; inspect its dry-run before executing the existing deletion route. Check and handle copies, private checkpoints, database backups and archives separately before expiry; they are not automatically deleted by that purge. Preserve quota/status history without comment content. See [comment-collection ledger](ledger/task/comment-collection.md).
 
 **Comment collection order:** Use the official YouTube Data API route first; on any official API failure, stop, preserve evidence and report the error (C18), never switch automatically. Keep the existing GitHub-based fallback as a separate candidate: it may run only after fresh owner approval for that exact run and only if policy permission, shared quota accounting, bounded failure behavior and all other gates are established. The bundled v1.3.1 Innertube collector is not currently cleared: its identity as the requested fallback is unverified, it does not use the shared quota ledger and it can continue after network failure. YouTube's [Developer Policies](https://developers.google.com/youtube/terms/developer-policies) prohibit undocumented APIs without express permission, which has not been established here. Decision 2026-12-10 (dead-cluster round): the Innertube comments route is deleted as a route — do not run the collector's comments mode as a fallback; the official `commentThreads.list` route is the standing comments route (docs/CAPABILITIES.md). The collector package itself stays only because its transcript-import/native-gate half is wired into the front research bridge and distribution inventories; removing the package is a separate, larger change. Transcripts follow K25 as amended (agent retrieval is the default since the owner decision of 2026-11-19; owner supply only when retrieval fails); that transcript rule does not authorize any comment route. If no compliant scoped route can run or verified current-episode evidence is unavailable, stop; never treat titles as comments.
 

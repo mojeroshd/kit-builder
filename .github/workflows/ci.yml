@@ -61,6 +61,11 @@ jobs:
           python-version: "3.13"
       - name: Skills archive hash check
         run: sha256sum -c skills/SHA256SUMS
+      - name: Skills archive coverage suite (verifier item 3)
+        # The manifest once pinned only 2 of 19 skill folders,
+        # so sha256sum -c read as full coverage while verifying
+        # a fraction; this suite fails on partial coverage.
+        run: python3 -B scripts/test_skills_archive.py
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
       - name: Install ffmpeg (acceptance prerequisite)
