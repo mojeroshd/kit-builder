@@ -1,3 +1,5 @@
+> Historical record: growth 30-day plan execution log, 2026-12-10; active rules are in docs/RULES.md.
+
 # Growth 30-day plan — executed days 1–3 (2026-12-10)
 
 Four external answers converged 2026-12-10 (owner-forwarded ×2, Duck
