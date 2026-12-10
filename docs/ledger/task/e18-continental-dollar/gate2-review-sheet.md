@@ -52,6 +52,6 @@ Locked text: 1,735 words, eight sections (Exhibit 115 ·
 Question 94 · Rules 240 · Machine 388 · Warning 192 ·
 Break 252 · Ledger 327 · Echo 127).
 Narration SHA-256:
-`ba54e397051be51efe9e46ffb2fefbeea1b51f12c327f8310c02130c40834e26`
+`90a8b806645fb031e81e627640864bfdf141043d0cd45a31aad7e4e96d09a76f`
 
 Verdict for the lock: PASS.

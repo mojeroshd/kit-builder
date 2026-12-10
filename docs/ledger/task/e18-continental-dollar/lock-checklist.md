@@ -12,7 +12,7 @@ old check system is dropped and does not gate this lock.
 
 - Narration: narration.md, 1,735 words, eight sections.
 - Narration SHA-256:
-  `ba54e397051be51efe9e46ffb2fefbeea1b51f12c327f8310c02130c40834e26`
+  `90a8b806645fb031e81e627640864bfdf141043d0cd45a31aad7e4e96d09a76f`
 - Claim binding: narration-claims.md maps every figure, date
   and quotation to claims.md C01–C28 in confirmed/corrected
   form; C22 disputed, C23 corrected spoken form only.
@@ -33,3 +33,8 @@ quotation: a promise; issued/first issue/whole issue;
 colonies in confederation; lender; drop in value (twice);
 that admission; balance of causes; completed Constitution.
 Checks re-run on the amended text before narration resumed.
+
+Second wording-only amendment, same day, after further
+whole-take evidence: the lender; issue was accounted for;
+Hamilton's own calculation. No claim, figure, date or
+quotation changed. Checks re-run before narration resumed.

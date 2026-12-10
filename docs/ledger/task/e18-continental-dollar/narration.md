@@ -128,7 +128,7 @@ whole mass." One pressure among several — not the
 whole story, and never the only cause. And see the
 trap the tender laws built. The longer a man held the
 paper, the more of the tax he paid; so everyone spent
-it as fast as he could. Refusing it could cost a
+it as fast as he could. Refusing it could cost the
 lender his whole debt; accepting it cost him the
 drop in value while it sat in his hands. There was no
 safe way to hold the Revolution's money — only a
@@ -197,8 +197,8 @@ the story: a majority of all the bills ever issued had
 been redeemed by the states and burned, and only about
 three percent of the total was ever turned in under the
 1790 terms. By 1797, sixty-three percent of the whole
-issue is accounted for as state remittances sent in
-to be destroyed. Hamilton's own reckoning, in 1790, put
+issue was accounted for as state remittances sent in
+to be destroyed. Hamilton's own calculation, in 1790, put
 about eighty million dollars face still outstanding —
 about two million in silver at forty for one.
 So who paid? The holders paid: everyone who took the
