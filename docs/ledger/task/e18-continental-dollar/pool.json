@@ -83,7 +83,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Oil portrait of John Adams (Gilbert Stuart, c.1800-1815, painted after the story era) in black coat and white cravat, white hair, dark background.",
    "narration_line": "E18_016 \u2014 John Adams understood what rested on it.",
-   "credit": "Gilbert Stuart, John Adams, c. 1800-1815, \u00b7 Wikimedia Commons",
+   "credit": "Gilbert Stuart, John",
    "content_class": "photograph",
    "license": "CC0",
    "face": {
@@ -269,7 +269,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Later engraving of an 18th-century courtroom: judges on a raised bench, a standing advocate addressing a crowded court (the Zenger trial subject).",
    "narration_line": "E18_041 \u2014 Early on, law tried to freeze the value in place.",
-   "credit": "Andrew Hamilton defending John Peter Zenger \u00b7 Miscellaneous Items in",
+   "credit": "Andrew Hamilton defending",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -717,7 +717,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Birch engraving 'SECOND STREET North from Market St. & CHRIST CHURCH, PHILADELPHIA': shopfronts and houses along a street with riders and pedestrians \u2014 no price board shown.",
    "narration_line": "E18_052 \u2014 The price of the paper tells the story before any vote does.",
-   "credit": "Second Street north from Market Birch's \u00b7 Wikimedia Commons",
+   "credit": "Second Street north",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -772,7 +772,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Museum photograph of the Great Seal die/medallion c.1782: bronze eagle with shield, arrows and olive branch, 'UNITED STATES OF AMERICA' around the rim.",
    "narration_line": "E18_066 \u2014 Then Congress made it official.",
-   "credit": "Great Seal of the United States, \u00b7 Wikimedia Commons",
+   "credit": "Great Seal of",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -854,7 +854,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Later painting (1883) of a canvas-covered Conestoga wagon drawn by horses through a green valley past farmhouses.",
    "narration_line": "E18_062 \u2014 Hardest hit, in his words: \"salary men, widows, and orphans.\" The signal was not hidden.",
-   "credit": "Conestoga Wagon 1883 \u00b7 Wikimedia Commons",
+   "credit": "Conestoga Wagon 1883",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -876,7 +876,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Engraving of Federal Hall and Trinity Church, New York, in 1789: the columned Federal Hall on Wall Street with figures in the street.",
    "narration_line": "E18_080 \u2014 Now settle the account.",
-   "credit": "Federal Hall, Wall Street and Trinity \u00b7 Wikimedia Commons",
+   "credit": "Federal Hall, Wall",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -909,7 +909,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Oval miniature-style portrait of George Washington in blue military coat with buff facings and blue sash, grey hair, on a pale ground.",
    "narration_line": "E18_059 \u2014 Washington wrote in April 1779 that \"a waggon load of money will scarcely purchase a waggon load of provision.\" And Franklin, the same month, named the mechanism itself.",
-   "credit": "Charles Willson Peale - Portrait of",
+   "credit": "Charles Willson Peale",
    "content_class": "photograph",
    "license": "Public domain",
    "face": {
