@@ -66,10 +66,10 @@ class V:
         self.items = []
         self.incomplete = []
 
-    def add(self, msg):
+    def add(self, msg, **_kw):
         self.items.append(msg)
 
-    def add_incomplete(self, msg):
+    def add_incomplete(self, msg, **_kw):
         self.incomplete.append(msg)
 
 
@@ -202,18 +202,50 @@ for finding in STAMP_ATTACKS:
            f"{finding[:52]!r}",
            not lc._focal_stamped(finding))
 
-# Writer/consumer agreement on every corpus entry: the
-# writer (still_preflight._focal_advisory_findings) must
-# never produce a marking the consumer refuses, nor
-# refuse one the consumer would excuse.
+# Writer/consumer agreement (WS3): the writer
+# (still_preflight._validator_advisory_findings) decides
+# on the finding's emitter-set kind, never its text.
+# Every stamp-attack string carried as a BLOCKING-kind
+# finding must stay blocking however stamp-shaped its
+# text; a genuine kind-eligible finding excuses whatever
+# its text says.
+def _doc(findings, incomplete=(), unmapped=()):
+    return {"verdicts": {}, "findings": findings,
+            "incomplete": list(incomplete),
+            "unmapped": list(unmapped)}
+
+
 for finding in REAL_STAMPS + STAMP_ATTACKS:
-    stdout = ("VALIDATOR FAIL (1 violations):\n"
-              f"  - {finding}\n")
-    writer = sp._focal_advisory_findings(stdout)
-    expect(f"writer/consumer agree: {finding[:44]!r}",
-           (writer is not None) == lc._focal_stamped(finding),
-           f"writer={writer is not None} "
-           f"consumer={lc._focal_stamped(finding)}")
+    doc = _doc([{"check_id": "validator.asset_existence",
+                 "kind": "blocking", "text": finding}])
+    expect(f"writer: blocking kind never excuses: "
+           f"{finding[:44]!r}",
+           sp._validator_advisory_findings(doc) is None)
+genuine = {"check_id": "focal_face.face_in_frame",
+           "kind": "focal_face_advisory",
+           "text": "E16_06 face leaves the frame"}
+expect("writer: kind-eligible finding excuses on kind alone",
+       sp._validator_advisory_findings(_doc([genuine]))
+       == [genuine])
+expect("writer: kind-eligible id with blocking kind blocks",
+       sp._validator_advisory_findings(_doc(
+           [{**genuine, "kind": "blocking"}])) is None)
+expect("writer: advisory kind on a blocking id blocks",
+       sp._validator_advisory_findings(_doc(
+           [{**genuine,
+             "check_id": "validator.claim_value_binding"}]))
+       is None)
+expect("writer: incomplete beside eligible blocks",
+       sp._validator_advisory_findings(_doc(
+           [genuine],
+           incomplete=[{"check_id": None,
+                        "kind": "incomplete",
+                        "text": "did not run"}])) is None)
+expect("writer: unmapped beside eligible blocks",
+       sp._validator_advisory_findings(_doc(
+           [genuine], unmapped=["mystery"])) is None)
+expect("writer: missing document blocks",
+       sp._validator_advisory_findings(None) is None)
 
 # ============================================================
 # validator_advisory_covers (B2) + excused_layers

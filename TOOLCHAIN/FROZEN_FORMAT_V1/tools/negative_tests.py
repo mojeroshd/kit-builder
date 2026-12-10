@@ -893,11 +893,17 @@ def main() -> int:
               f"rule named: {'asset-binding audit' in out} (want exit 1 + rule)")
         if not ok:
             fails.append(f"binding audit: validator did not reject as expected:\n{out}")
+        # WS3 (K6): props.asset_override is a shotlist
+        # self-waiver and no longer waives the binding
+        # verdict — the same defect with an override
+        # recorded still blocks.
         rc, out = run_validator3(binding_shotlist("Y9", "fixture: deliberate atmospheric reuse"),
                                  "cues_y.json")
-        print(f"GOOD asset binding with a recorded override: validator exit {rc} (want 0)")
-        if rc != 0:
-            fails.append(f"binding override rejected:\n{out}")
+        ok = rc == 1 and "asset-binding audit" in out
+        print(f"BAD asset binding with a recorded override (self-waiver removed): validator exit {rc}, "
+              f"rule named: {'asset-binding audit' in out} (want exit 1 + rule)")
+        if not ok:
+            fails.append(f"binding override still waives:\n{out}")
 
         # Focal range + face geometry.
         focal_shot = binding_shotlist("X9")

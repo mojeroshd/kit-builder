@@ -92,6 +92,11 @@ jobs:
         # their own explicit step, like the registry suite —
         # a suite no CI step runs is not a suite.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/yield_ledger_tests.py
+      - name: Honest-producer suite (WS3)
+        # WS3 (2026-12-10): per-check verdict emission,
+        # kind-based advisory eligibility, self-waiver
+        # removal — explicit step, same lesson as above.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/honest_producer_negative_tests.py
       - name: Unit suites (REQUIRED — episode_state, youtube_upload)
         run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
       - name: Provide offline Zod 4 (acceptance prerequisite)

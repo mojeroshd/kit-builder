@@ -68,7 +68,8 @@ Root-fix build additions (2026-11-23; shora #3 Stage A, lesson L382):
     (the E1 '· locked text' leak class)
   * ASSET-BINDING AUDIT: a shot's asset must be the asset the pool
     audited for the shot's narration line — by cue id or content
-    overlap — or declare props.asset_override (the E1 FDR class)
+    overlap (the E1 FDR class; the props.asset_override
+    self-waiver was removed at WS3, 2026-12-10)
   * FOCAL / FACE GEOMETRY: props.focal is range-checked; when the
     pool records a face box, the cover + camera geometry must keep
     the face in frame at both ends of the move (the E1 Fisher class)
@@ -171,7 +172,7 @@ CREDIT_DENYLIST = ("police", "sheriff", "fire department", "fire dept",
 #     written once at audit time). A shot using the asset must cover
 #     that line — by cue id when the pool line names its sentence
 #     ids, else by content-word overlap with the covered cues' text
-#     — or declare props.asset_override with the reason. E1's
+#     (props.asset_override waived this until WS3). E1's
 #     shotlist assigned three pool-audited FDR photos to lines they
 #     were never audited for; the pool audit alone could not see it.
 # (d) FOCAL / FACE GEOMETRY: props.focal is range-checked here
@@ -243,7 +244,7 @@ def check_rendered_strings(v, shot_id: str, props: dict):
                 if pat.search(node):
                     v.add(f"{shot_id}: rendered string at {path} {node!r} carries "
                           f"{why} — production annotations never reach the screen "
-                          f"(rendered-string audit, root-fix build)")
+                          f"(rendered-string audit, root-fix build)", check_id='validator.rendered_string_audit')
                     return
         elif isinstance(node, dict):
             for k, val in node.items():
@@ -259,14 +260,16 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
                         entry: dict, cue_ids: list, cues: dict,
                         synthetic: bool = False):
     """The shot's asset must be the asset the pool audited for the
-    shot's narration line (or carry a recorded override)."""
+    shot's narration line. WS3 (K6, 2026-12-10): the shotlist
+    self-waiver props.asset_override no longer waives this
+    blocking verdict — a divergence declared inside the data
+    under judgement is not evidence; rebind the asset or
+    re-audit the pool entry."""
     if tpl not in BINDING_TEMPLATES or not entry:
         return
     line = (entry.get("narration_line") or "").strip()
     if not line:
         return  # no audited line recorded — nothing to bind against
-    if (props.get("asset_override") or "").strip():
-        return  # a recorded override: the divergence is declared
     head = line.split("—")[0]
     target_ids = set(_re.findall(r"[A-Z]\d+_[A-Z]\d+", head))
     if target_ids and set(cue_ids) & target_ids:
@@ -307,8 +310,8 @@ def check_asset_binding(v, shot_id: str, tpl: str, props: dict,
           f"shotlist assignment diverge (the E1 FDR class): the two lines share "
           f"{len(shared)} content word(s) {sorted(shared)}, below the "
           f"{required}-word binding threshold (v2.7, "
-          f"harvest-5 F27); rebind the asset or record props.asset_override "
-          f"with the reason (asset-binding audit, root-fix build)")
+          f"harvest-5 F27); rebind the asset or re-audit the pool "
+          f"entry (asset-binding audit, root-fix build)", check_id='validator.asset_binding_audit')
 
 
 def check_focal_face(v, shot_id: str, tpl: str, props: dict,
@@ -319,7 +322,7 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
         if not isinstance(focal, dict) \
                 or not all(isinstance(focal.get(k), (int, float))
                            and 0 <= focal[k] <= 1 for k in ("x", "y")):
-            v.add(f"{shot_id}: props.focal must be {{x, y}} with both in [0, 1]")
+            v.add(f"{shot_id}: props.focal must be {{x, y}} with both in [0, 1]", check_id='focal_face.focal_range_shape')
             return
     if tpl == "MapShot" and focal is not None \
             and (focal.get("x") != 0.5 or focal.get("y") != 0.5):
@@ -342,7 +345,7 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
               f"render — the map template centre-crops and "
               f"applies no focal; declare the centre "
               f"{{x: 0.5, y: 0.5}} or no focal (gate fix "
-              f"round 8)")
+              f"round 8)", check_id='focal_face.mapshot_dead_focal')
         return
     if tpl not in FOCAL_TEMPLATES or not entry:
         return
@@ -357,12 +360,12 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
         v.add(f"{shot_id}: pool face box is malformed {face!r} "
               f"— expected numeric x0/y0/x1/y1 with "
               f"0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1 "
-              f"(focal/face audit)")
+              f"(focal/face audit)", check_id='focal_face.face_box_shape', kind='focal_face_advisory')
         return
     if not assets_dir:
         v.add(f"{shot_id}: pool records a face box for this asset but no "
               f"--assets-dir was given — the crop geometry cannot be "
-              f"verified (focal/face audit, root-fix build)")
+              f"verified (focal/face audit, root-fix build)", check_id='focal_face.face_in_frame', kind='focal_face_advisory')
         return
     try:
         from PIL import Image
@@ -370,7 +373,7 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
             iw, ih = im.size
     except Exception as exc:  # unreadable image: fail closed
         v.add(f"{shot_id}: cannot read the asset image for the face "
-              f"geometry check: {exc}")
+              f"geometry check: {exc}", check_id='focal_face.face_in_frame')
         return
     # Cover-fit visible rect (image-relative), anchored at the focal
     # point (centre by default), then the backdrop camera (layout's
@@ -404,7 +407,7 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                   f"the image) leaves the frame under the cover crop + camera "
                   f"(lands at {u:.2f}, {w:.2f}) — set props.focal toward the "
                   f"face or choose another asset (focal/face audit, root-fix "
-                  f"build; the E1 Fisher class)")
+                  f"build; the E1 Fisher class)", check_id='focal_face.face_in_frame', kind='focal_face_advisory')
             return
     # FOCAL-FACE PROXIMITY (post-E8 fix build, R4-E half): the
     # face-in-frame check above proves the face survives the crop;
@@ -431,7 +434,7 @@ def check_focal_face(v, shot_id: str, tpl: str, props: dict,
                   f"{FACE_NEAR_FRAC:.2f} of its size — the crop is "
                   f"anchored away from the face the pool audit "
                   f"recorded (focal-face audit, post-E8 fix build; "
-                  f"the E8_11 class)")
+                  f"the E8_11 class)", check_id='focal_face.focal_face_proximity', kind='focal_face_advisory')
 
 
 # ------------------------------------------------------------------
@@ -525,7 +528,7 @@ def check_face_record(v, shot_id: str, asset_id: str, entry: dict):
             v.add(f"{shot_id}: pool entry {asset_id} records a face "
                   f"box that is not a valid image-relative rect "
                   f"{face!r} — record {{x0, y0, x1, y1}} inside "
-                  f"[0, 1] (face-box mandate, post-E8 fix build)")
+                  f"[0, 1] (face-box mandate, post-E8 fix build)", check_id='focal_face.face_box_shape')
         return
     fn = entry.get("face_none")
     if fn is None:
@@ -534,7 +537,7 @@ def check_face_record(v, shot_id: str, asset_id: str, entry: dict):
               f"with neither a face box nor a face_none record — "
               f"record the face box at pool audit, or a verified "
               f"face_none bound to the identity audit (face-box "
-              f"mandate, post-E8 fix build; synthesis decision 5)")
+              f"mandate, post-E8 fix build; synthesis decision 5)", check_id='focal_face.scoped_face_box_mandate')
         return
     problems = []
     if not isinstance(fn, dict):
@@ -559,7 +562,7 @@ def check_face_record(v, shot_id: str, asset_id: str, entry: dict):
               f"UNVERIFIED face_none record ({'; '.join(problems)}) — "
               f"a 'no face present' claim is verified against the "
               f"identity audit at pool audit, never merely declared "
-              f"(face-box mandate, post-E8 fix build)")
+              f"(face-box mandate, post-E8 fix build)", check_id='focal_face.scoped_face_box_mandate')
 
 
 def check_path_points(v, shot_id: str, props: dict, contracts: dict):
@@ -574,7 +577,7 @@ def check_path_points(v, shot_id: str, props: dict, contracts: dict):
     if not isinstance(points, list) or len(points) < 2:
         v.add(f"{shot_id}: props.path.points must be a list of at "
               f"least 2 [x, y] points (path-points audit, post-E8 "
-              f"fix build)")
+              f"fix build)", check_id='validator.mapshot_path_points')
         return
     lo, hi = -margin, 1 + margin
     for i, p in enumerate(points):
@@ -583,7 +586,7 @@ def check_path_points(v, shot_id: str, props: dict, contracts: dict):
                 for c in p)):
             v.add(f"{shot_id}: path point {i} {p!r} is not an "
                   f"[x, y] pair of numbers (path-points audit, "
-                  f"post-E8 fix build)")
+                  f"post-E8 fix build)", check_id='validator.mapshot_path_points')
             continue
         if not (lo <= p[0] <= hi and lo <= p[1] <= hi):
             v.add(f"{shot_id}: path point {i} ({p[0]}, {p[1]}) lies "
@@ -591,7 +594,7 @@ def check_path_points(v, shot_id: str, props: dict, contracts: dict):
                   f"contract-declared margin {margin} "
                   f"(contracts.json MapShot.path_points_margin) — "
                   f"the route would draw off the map (path-points "
-                  f"audit, post-E8 fix build; R6-F10)")
+                  f"audit, post-E8 fix build; R6-F10)", check_id='validator.mapshot_path_points')
 
 
 def check_contract_fields(v, shot: dict, sid: str, tpl: str,
@@ -600,32 +603,32 @@ def check_contract_fields(v, shot: dict, sid: str, tpl: str,
     if c is None:
         v.add(f"{sid}: template {tpl} declares no contract in "
               f"src/contracts.json — an uncontracted template is "
-              f"outside the tested envelope (stability build)")
+              f"outside the tested envelope (stability build)", check_id='validator.template_contracts')
         return
     for f in contracts.get("shot_required_fields", []):
         if shot.get(f) is None:
             v.add(f"{sid}: {tpl} contract requires shot field "
                   f"{f!r} — the tested envelope is complete data, "
-                  f"not defaults (stability build)")
+                  f"not defaults (stability build)", check_id='validator.template_contracts')
     for p in c.get("required_props", []):
         if props.get(p) is None:
             v.add(f"{sid}: {tpl} contract requires props.{p} — "
                   f"the layout engine throws on its absence at "
                   f"render time; the envelope rejects it here "
-                  f"(stability build)")
+                  f"(stability build)", check_id='validator.template_contracts')
     asset_c = c.get("asset") or {}
     has_asset = bool(shot.get("asset_id")
                      or (shot.get("asset") or {}).get("file"))
     if asset_c.get("required") and not has_asset:
         v.add(f"{sid}: {tpl} contract requires an asset "
-              f"(stability build)")
+              f"(stability build)", check_id='validator.template_contracts')
     if has_asset and asset_c.get("focal_required") \
             and props.get("focal") is None:
         v.add(f"{sid}: {tpl} contract requires a recorded "
               f"props.focal for its photo backing — a cover crop "
               f"with no recorded focal point is outside the "
               f"tested envelope (stability build; the E7_29 "
-              f"headless-portrait class)")
+              f"headless-portrait class)", check_id='focal_face.contract_focal_required')
 
 
 def check_contract_aspect(v, sid: str, tpl: str, props: dict,
@@ -649,7 +652,7 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
             v.add(f"{sid}: props.docAspect must be a number, "
                   f"got {da!r} — a non-numeric value skips the "
                   f"aspect checks here and is coerced by the "
-                  f"renderer (v2.9, harvest-7 audit-5 B-F5)")
+                  f"renderer (v2.9, harvest-7 audit-5 B-F5)", check_id='validator.contract_aspect_envelope')
         else:
             aspect, source = float(da), "props.docAspect"
             # The declared aspect must be the asset's REAL
@@ -679,14 +682,14 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
                         f"compared against the asset's real "
                         f"aspect — the asset file "
                         f"{entry.get('file', '')!r} could not "
-                        f"be opened (v2.11, Class M1, F-35)")
+                        f"be opened (v2.11, Class M1, F-35)", check_id='validator.contract_aspect_envelope')
             if real is not None \
                     and abs(aspect - real) > max(0.01, 0.015 * real):
                 v.add(f"{sid}: props.docAspect {aspect:.3f} does "
                       f"not match the asset's real aspect "
                       f"{real:.3f} — the page would render "
                       f"stretched or squashed (v2.9, harvest-7 "
-                      f"audit-5 B-F5)")
+                      f"audit-5 B-F5)", check_id='validator.contract_aspect_envelope')
     elif entry.get("width") and entry.get("height"):
         aspect = entry["width"] / entry["height"]
         source = "the pool record's width/height"
@@ -709,12 +712,12 @@ def check_contract_aspect(v, sid: str, tpl: str, props: dict,
                 f"measured — the asset file "
                 f"{entry.get('file', '')!r} could not be "
                 f"opened, so the envelope check did not run "
-                f"(v2.11, Class M1, F-35)")
+                f"(v2.11, Class M1, F-35)", check_id='validator.contract_aspect_envelope')
     if aspect is not None and not (amin <= aspect <= amax):
         v.add(f"{sid}: {tpl} asset aspect {aspect:.3f} (from "
               f"{source}) is outside the contract envelope "
               f"[{amin}, {amax}] — an asset shape the edge grid "
-              f"never exercised (stability build)")
+              f"never exercised (stability build)", check_id='validator.contract_aspect_envelope')
 
 
 def words(text: str) -> int:
@@ -817,7 +820,7 @@ def check_value_text_binding(v, shot_id, props):
                         f"not render its value {num} — the shared "
                         f"formatter (src/format.mjs) cannot "
                         f"reproduce the declared text from the "
-                        f"value (value↔valueText binding)")
+                        f"value (value↔valueText binding)", check_id='validator.value_valuetext_binding')
             for k, val in node.items():
                 walk(val, f"{path}{k}.")
         elif isinstance(node, list):
@@ -827,24 +830,169 @@ def check_value_text_binding(v, shot_id, props):
     walk(props, "")
 
 
+# WS3 honest producer (lean-contract migration,
+# 2026-12-10): every finding carries the registry
+# check_id attached AT THE CALL SITE and an emitter-set
+# structural kind; the verdict for every registry id
+# this validator owns is emitted (PASS / FAIL /
+# INCOMPLETE / NOT_APPLICABLE), a check that never ran
+# reads INCOMPLETE, and an unmapped finding fails the
+# producer closed, named. Message text never steers a
+# verdict (K2/K3/K5).
+VALIDATOR_CHECK_IDS = (
+    'validator.input_load',
+    'validator.episode_identity',
+    'validator.licence_allowlist',
+    'validator.claim_value_binding',
+    'validator.claim_coverage',
+    'validator.banned_claims_scan',
+    'validator.duplicate_claim_ids',
+    'validator.narration_binding',
+    'validator.text_fidelity',
+    'validator.narration_coverage_tiling',
+    'validator.duplicate_unknown_references',
+    'validator.template_contracts',
+    'validator.contract_aspect_envelope',
+    'validator.barchart_ban_superseded',
+    'validator.mechanism_bindings',
+    'validator.value_valuetext_binding',
+    'validator.display_precision',
+    'validator.mandatory_by_condition',
+    'validator.s6_plate_over_numeric',
+    'validator.dual_resolution',
+    'validator.rendered_string_audit',
+    'validator.asset_existence',
+    'validator.asset_binding_audit',
+    'validator.real_backing_rule',
+    'validator.credit_checks',
+    'validator.document_content_policy',
+    'validator.docpage_band_derivation',
+    'validator.mapshot_path_points',
+    'validator.camera_limits',
+    'validator.template_caps_totals',
+    'validator.endcard_position',
+    'validator.first_reveal_offset',
+    'validator.complexity_budgets',
+    'focal_face.focal_range_shape',
+    'focal_face.mapshot_dead_focal',
+    'focal_face.face_box_shape',
+    'focal_face.face_in_frame',
+    'focal_face.focal_face_proximity',
+    'focal_face.scoped_face_box_mandate',
+    'focal_face.contract_focal_required',
+)
+
+
 class Violations:
     def __init__(self):
-        self.items = []
+        self.findings = []    # {check_id, kind, text}
         # v2.10 (harvest-8 M1): checks that could not run at
         # all. An incomplete is NOT a violation — the data may
         # be fine — but a run with incompletes is not a PASS:
         # it exits non-zero and says so under its own heading,
         # so a skipped check can never again read as a pass.
-        self.incomplete = []
+        self.incomplete_findings = []
+        self._ran = set()
+        self._crashed = set()
+        self._not_applicable = set()
+        self._current = None
 
-    def add(self, msg):
-        self.items.append(msg)
+    @property
+    def items(self):
+        return [f["text"] for f in self.findings]
 
-    def add_incomplete(self, msg):
-        self.incomplete.append(msg)
+    @property
+    def incomplete(self):
+        return [f["text"] for f in self.incomplete_findings]
+
+    def _resolve(self, check_id):
+        return check_id if check_id is not None \
+            else self._current
+
+    def add(self, msg, check_id=None, kind="blocking"):
+        self.findings.append({
+            "check_id": self._resolve(check_id),
+            "kind": kind, "text": msg})
+
+    def add_incomplete(self, msg, check_id=None):
+        self.incomplete_findings.append({
+            "check_id": self._resolve(check_id),
+            "kind": "incomplete", "text": msg})
+
+    def ran(self, check_id):
+        """Mark a check as having judged content."""
+        self._ran.add(check_id)
+
+    def not_applicable(self, check_id):
+        """Mark a check era-/scope-inapplicable this run —
+        recorded as NOT_APPLICABLE, never silently absent."""
+        self._not_applicable.add(check_id)
+
+    def check(self, check_id):
+        """Context manager around one check's execution:
+        marks it ran; a crash inside marks it crashed
+        (verdict INCOMPLETE) and re-raises — the checks
+        after it never ran and read INCOMPLETE too (K2)."""
+        outer = self
+
+        class _Ctx:
+            def __enter__(self):
+                outer._ran.add(check_id)
+                self._prev = outer._current
+                outer._current = check_id
+                return outer
+
+            def __exit__(self, exc_type, exc, tb):
+                outer._current = self._prev
+                if exc_type is not None:
+                    outer._crashed.add(check_id)
+                return False
+
+        return _Ctx()
+
+    def unmapped(self):
+        """Findings with no call-site check_id — the
+        producer fails closed naming them."""
+        return [f["text"] for f in
+                self.findings + self.incomplete_findings
+                if f["check_id"] is None]
+
+    def verdicts(self):
+        """One verdict per owned registry id. FAIL when a
+        finding names it; INCOMPLETE when it crashed, was
+        incomplete, or never ran; NOT_APPLICABLE when
+        marked so and clean; PASS only when it ran clean.
+        Count equality: the map's keys are exactly
+        VALIDATOR_CHECK_IDS."""
+        failed = {f["check_id"] for f in self.findings}
+        incomplete = {f["check_id"]
+                      for f in self.incomplete_findings}
+        out = {}
+        for rid in VALIDATOR_CHECK_IDS:
+            if rid in failed:
+                out[rid] = "FAIL"
+            elif rid in incomplete or rid in self._crashed \
+                    or (rid not in self._ran
+                        and rid not in self._not_applicable):
+                out[rid] = "INCOMPLETE"
+            elif rid in self._not_applicable:
+                out[rid] = "NOT_APPLICABLE"
+            else:
+                out[rid] = "PASS"
+        return out
+
+    def verdicts_doc(self):
+        return {
+            "kind": "validator_verdicts",
+            "schema": 1,
+            "verdicts": self.verdicts(),
+            "findings": self.findings,
+            "incomplete": self.incomplete_findings,
+            "unmapped": self.unmapped(),
+        }
 
     def __bool__(self):
-        return bool(self.items)
+        return bool(self.findings)
 
 
 def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limits: dict):
@@ -852,23 +1000,23 @@ def check_chart_window(v: Violations, shot_id: str, chart, duration: float, limi
     sane bounds, the chart lives at least the D6 floor, and the
     completed chart rests >= the static-first minimum."""
     if chart is None:
-        v.add(f"{shot_id}: chart template missing its chart/flow props")
+        v.add(f"{shot_id}: chart template missing its chart/flow props", check_id='validator.template_caps_totals')
         return
     reveal = chart.get("reveal") or []
     out = chart.get("out")
     if len(reveal) != 2 or out is None:
-        v.add(f"{shot_id}: chart missing reveal/out window")
+        v.add(f"{shot_id}: chart missing reveal/out window", check_id='validator.template_caps_totals')
         return
     rs, re_ = reveal
     if not (0 <= rs < re_ <= out <= duration + 1e-6):
-        v.add(f"{shot_id}: chart window reveal={reveal} out={out} outside shot duration {duration}")
+        v.add(f"{shot_id}: chart window reveal={reveal} out={out} outside shot duration {duration}", check_id='validator.template_caps_totals')
         return
     lim_g = limits["global"]
     if out - rs < lim_g["min_hold_s"] - 1e-6:
-        v.add(f"{shot_id}: chart lives {out - rs:.2f}s < {lim_g['min_hold_s']}s floor")
+        v.add(f"{shot_id}: chart lives {out - rs:.2f}s < {lim_g['min_hold_s']}s floor", check_id='validator.template_caps_totals')
     sf = (limits.get("complexity") or {}).get("static_first_min_complete_s", 0.3)
     if out - re_ < sf - 1e-6:
-        v.add(f"{shot_id}: completed chart rests {out - re_:.2f}s < static-first minimum {sf}s")
+        v.add(f"{shot_id}: completed chart rests {out - re_:.2f}s < static-first minimum {sf}s", check_id='validator.template_caps_totals')
 
 
 # ------------------------------------------------------------------
@@ -1189,7 +1337,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             v.add(f"{label}: LABFIX-A1 incomplete-binding: a bound "
                   f"element must carry ALL of cue/anchor/"
                   f"anchor_onset_s/reveal — it carries only "
-                  f"{present} (fix-design v2, A1)")
+                  f"{present} (fix-design v2, A1)", check_id='validator.mechanism_bindings')
             continue
         cue_id, anchor = el.get("cue"), el.get("anchor")
         onset, reveal = el.get("anchor_onset_s"), el.get("reveal")
@@ -1207,7 +1355,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                   f"fields have the wrong shape — cue/anchor must "
                   f"be strings, anchor_onset_s a number, reveal a "
                   f"[start, end] pair with end > start "
-                  f"(fix-design v2, A1)")
+                  f"(fix-design v2, A1)", check_id='validator.mechanism_bindings')
             continue
         onset = float(onset)
         r_start, r_end = float(reveal[0]), float(reveal[1])
@@ -1215,7 +1363,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             v.add(f"{label}: LABFIX-A1 unknown-cue: binding names "
                   f"cue {cue_id!r}, which is not one of this "
                   f"shot's narration cues {shot_cues} with a "
-                  f"recorded span (fix-design v2, A1)")
+                  f"recorded span (fix-design v2, A1)", check_id='validator.mechanism_bindings')
             continue
         cue = cues[cue_id]
         # A1 deictic rejection: an anchor with no non-deictic
@@ -1229,7 +1377,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                   f"{anchor!r} is deictic only — narration for a "
                   f"mechanism element must name what it shows; a "
                   f"deictic span is unanchorable (fix-design v2, "
-                  f"A1/ND-27)")
+                  f"A1/ND-27)", check_id='validator.mechanism_bindings')
             continue
         # A1 anchor subsequence: the anchor's canonical tokens
         # must appear, in order and contiguously, inside the
@@ -1239,7 +1387,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
         if not _is_subsequence(a_stream, c_stream):
             v.add(f"{label}: LABFIX-A1 anchor-not-in-cue: anchor "
                   f"{anchor!r} is not a word span of cue "
-                  f"{cue_id}'s locked text (fix-design v2, A1)")
+                  f"{cue_id}'s locked text (fix-design v2, A1)", check_id='validator.mechanism_bindings')
             continue
         # A1 exclusivity: one (cue, anchor) keys ONE element in
         # the whole shotlist.
@@ -1250,7 +1398,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                   f"anchor {anchor!r} on cue {cue_id} already "
                   f"keys the element at {prev_sid} {prev_path} — "
                   f"an anchor span may key exactly one element "
-                  f"in the shotlist (fix-design v2, A1/ND-21)")
+                  f"in the shotlist (fix-design v2, A1/ND-21)", check_id='validator.mechanism_bindings')
         else:
             seen_anchors[key] = (sid, path)
         # A1 numeric / label correspondence.
@@ -1278,7 +1426,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                       f"normalizes to the element's value "
                       f"{value} (tools/number_normalizer.py) — "
                       f"the element is bound to the wrong words "
-                      f"(fix-design v2, A1)")
+                      f"(fix-design v2, A1)", check_id='validator.mechanism_bindings')
         else:
             el_label = el.get("label") or el.get("name") \
                 or el.get("text") or ""
@@ -1288,7 +1436,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                 v.add(f"{label}: LABFIX-A1 anchor-label-mismatch: "
                       f"anchor {anchor!r} shares fewer than 2 "
                       f"content words with the element's label "
-                      f"{el_label!r} (fix-design v2, A1)")
+                      f"{el_label!r} (fix-design v2, A1)", check_id='validator.mechanism_bindings')
         # A1 direction/sign: a direction word in the anchor and
         # a declared delta must agree in sign.
         delta = el.get("delta")
@@ -1301,7 +1449,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                 v.add(f"{label}: LABFIX-A1 anchor-sign-mismatch: "
                       f"anchor {anchor!r} carries a direction "
                       f"word but the element's delta is {delta} "
-                      f"(fix-design v2, A1/ND-23)")
+                      f"(fix-design v2, A1/ND-23)", check_id='validator.mechanism_bindings')
         valid.append((el, cue_id, cue, onset, r_start, r_end))
         per_cue.setdefault(cue_id, []).append(
             (r_start, r_end))
@@ -1311,7 +1459,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
             v.add(f"{sid}: LABFIX-A12 elements-per-cue-cap: cue "
                   f"{cue_id} carries {len(spans)} bound elements "
                   f"> the cap of {MECH_ELEMENTS_PER_CUE_CAP} "
-                  f"(fix-design v2, A12)")
+                  f"(fix-design v2, A12)", check_id='validator.mechanism_bindings')
     # A2 per-element timing + the group min-reveal.
     for el, cue_id, cue, onset, r_start, r_end in valid:
         cue_rel_start = cue["span_start"] - shot_start
@@ -1323,25 +1471,25 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                   f"anchor_onset_s {onset:.2f}s, outside the "
                   f"cue's shot-relative window "
                   f"[{cue_rel_start:.2f}, {cue_rel_end:.2f}] "
-                  f"(fix-design v2, A2)")
+                  f"(fix-design v2, A2)", check_id='validator.mechanism_bindings')
         if r_start < onset - MECH_EARLY_TOL_S - 1e-9:
             v.add(f"{sid}: LABFIX-A2 reveal-early: element bound "
                   f"to cue {cue_id} starts at {r_start:.2f}s, "
                   f"more than MECH_EARLY_TOL_S "
                   f"({MECH_EARLY_TOL_S}s) before its anchor "
-                  f"onset {onset:.2f}s (fix-design v2, A2)")
+                  f"onset {onset:.2f}s (fix-design v2, A2)", check_id='validator.mechanism_bindings')
         if r_start > onset + late_tol + 1e-9:
             v.add(f"{sid}: LABFIX-A2 reveal-late: element bound "
                   f"to cue {cue_id} starts at {r_start:.2f}s, "
                   f"later than its anchor onset {onset:.2f}s + "
                   f"the word-sync late tolerance {late_tol}s — "
                   f"an element may not start at its cue's end "
-                  f"(fix-design v2, A2)")
+                  f"(fix-design v2, A2)", check_id='validator.mechanism_bindings')
         if r_end - r_start > MECH_DRAW_CAP_S + 1e-9:
             v.add(f"{sid}: LABFIX-A2 draw-over-cap: element "
                   f"bound to cue {cue_id} draws over "
                   f"{r_end - r_start:.2f}s > MECH_DRAW_CAP_S "
-                  f"({MECH_DRAW_CAP_S}s) (fix-design v2, A2)")
+                  f"({MECH_DRAW_CAP_S}s) (fix-design v2, A2)", check_id='validator.mechanism_bindings')
     for cue_id, spans in per_cue.items():
         if len(spans) == 1:
             draw = spans[0][1] - spans[0][0]
@@ -1350,7 +1498,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                       f"element bound to cue {cue_id} draws in "
                       f"{draw:.2f}s < MECH_MIN_REVEAL_S "
                       f"({MECH_MIN_REVEAL_S}s) (fix-design v2, "
-                      f"A12)")
+                      f"A12)", check_id='validator.mechanism_bindings')
         else:
             span = max(e for _, e in spans) \
                 - min(s for s, _ in spans)
@@ -1360,7 +1508,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                       f"spans {span:.2f}s < MECH_MIN_REVEAL_S "
                       f"({MECH_MIN_REVEAL_S}s) — the group is "
                       f"checked as one proof group (fix-design "
-                      f"v2, A12)")
+                      f"v2, A12)", check_id='validator.mechanism_bindings')
     # A2 per-shot lateness budget over element completion:
     # sum of max(0, reveal_end - cue_end) across bound elements.
     lateness = 0.0
@@ -1372,7 +1520,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
               f"complete {lateness:.2f}s past their cue ends in "
               f"total > MECH_SHOT_LATENESS_BUDGET_S "
               f"({MECH_SHOT_LATENESS_BUDGET_S}s) (fix-design v2, "
-              f"A2)")
+              f"A2)", check_id='validator.mechanism_bindings')
     # A12 freeze / tail bounds (bound elements only).
     if valid:
         ordered = sorted(valid, key=lambda t: t[4])
@@ -1392,7 +1540,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                       f"to {gap_end:.2f}s while narration is "
                       f"being spoken > MECH_FREEZE_MAX_S "
                       f"({MECH_FREEZE_MAX_S}s) (fix-design v2, "
-                      f"A12/ND-28)")
+                      f"A12/ND-28)", check_id='validator.mechanism_bindings')
         last_end = max(t[5] for t in valid)
         if duration - last_end > MECH_TAIL_MAX_S + 1e-9 and any(
                 ce > last_end + MECH_TAIL_MAX_S
@@ -1402,7 +1550,7 @@ def check_mechanism_bindings(v, shot, cues, late_tol,
                   f"and narration continues "
                   f"{duration - last_end:.2f}s beyond it with "
                   f"no later visual beat > MECH_TAIL_MAX_S "
-                  f"({MECH_TAIL_MAX_S}s) (fix-design v2, A12)")
+                  f"({MECH_TAIL_MAX_S}s) (fix-design v2, A12)", check_id='validator.mechanism_bindings')
 
 
 def check_superseded(v, shots, ep_num, table):
@@ -1421,7 +1569,7 @@ def check_superseded(v, shots, ep_num, table):
                       f"{tpl} is superseded by {successor} from "
                       f"episode {from_ep} — this shotlist is "
                       f"episode {ep_num}; use {successor} "
-                      f"(fix-design v2, A3)")
+                      f"(fix-design v2, A3)", check_id='validator.barchart_ban_superseded')
 
 
 def _parse_value_text(text):
@@ -2093,7 +2241,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                   f"resolve to any row of the episode claim "
                   f"ledger — a plotted value bound to a claim "
                   f"that does not exist (root-fix batch 2, "
-                  f"item 1)")
+                  f"item 1)", check_id='validator.claim_value_binding')
             continue
         st = (status or {}).get(cid, "")
         if st and _status_head(st) not in \
@@ -2108,14 +2256,14 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                   f"verification round 2, item 5 — the "
                   f"deny-list this replaces omitted the "
                   f"recorded status 'superseded', which "
-                  f"bound clean)")
+                  f"bound clean)", check_id='validator.claim_value_binding')
             continue
         value, vtext = _element_display_number(el)
         if value is None:
             v.add(f"{label}: carries a claim binding but no "
                   f"readable numeric value/valueText — the "
                   f"binding cannot be verified (root-fix "
-                  f"batch 2, item 1)")
+                  f"batch 2, item 1)", check_id='validator.claim_value_binding')
             continue
         if designated_mode:
             if designated is None:
@@ -2132,7 +2280,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                       f"bound row must designate the "
                       f"value(s) it binds (round-3 fix 1; "
                       f"value sets: designated-mode "
-                      f"value-set fix)")
+                      f"value-set fix)", check_id='validator.claim_value_binding')
                 continue
             candidates = sorted(dv)
         else:
@@ -2151,7 +2299,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                       f"{vtext if vtext is not None else value!r} "
                       f"is a value claim {cid} SUPERSEDES — "
                       f"the row's correction replaced it, so "
-                      f"it validates nothing (round-3 P10)")
+                      f"it validates nothing (round-3 P10)", check_id='validator.claim_value_binding')
                 continue
             candidates = [n for n in ledger[cid]
                           if n not in sup]
@@ -2164,7 +2312,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                   f" — the plotted value must equal the "
                   f"ledger row's value at the displayed "
                   f"precision (root-fix batch 2, item 1; "
-                  f"round-3 fix 1/P10)")
+                  f"round-3 fix 1/P10)", check_id='validator.claim_value_binding')
             continue
         # Verification round, item 3 — the QUALIFIER
         # binding: when the row states THIS value as a
@@ -2194,7 +2342,7 @@ def check_claim_bindings(v, shot, ledger, designated=None,
                       f"({' / '.join(forms)}) — an exact "
                       f"count, or a weaker form, "
                       f"misstates a qualified value "
-                      f"(verification round, item 3)")
+                      f"(verification round, item 3)", check_id='validator.claim_value_binding')
     return len(bound)
 
 
@@ -2359,7 +2507,7 @@ def check_claim_coverage(v, shot):
             f"figure(s) carry no claim id ({paths}) — "
             f"from episode {CLAIM_COVERAGE_FROM_EPISODE} "
             f"every on-screen figure is bound to a claim "
-            f"ledger row (round-3 fix 1b)")
+            f"ledger row (round-3 fix 1b)", check_id='validator.claim_coverage')
     return len(uncovered)
 
 
@@ -3052,7 +3200,7 @@ def check_banned_claims(v, sources, patterns,
                       f"{p['match']!r} — the episode's Gate 1 "
                       f"banned list forbids this assertion "
                       f"(root-fix batch 2, item 2; round-3 "
-                      f"fix 5)")
+                      f"fix 5)", check_id='validator.banned_claims_scan')
     return len(patterns)
 
 
@@ -3333,7 +3481,7 @@ def _episode_number_checked(v, shotlist):
             "episode-scoped requirement (claim ledger, "
             "licence completeness, template bans, banned "
             "scan) keys on that identity and cannot be "
-            "certified without it")
+            "certified without it", check_id='validator.episode_identity')
     else:
         v.add(
             "episode identity (round-3 fix 4): the "
@@ -3343,7 +3491,7 @@ def _episode_number_checked(v, shotlist):
             f"declare episode {from_ids} — the identity "
             "contradicts itself; the episode-scoped "
             "requirements engage with the shot ids' "
-            "number")
+            "number", check_id='validator.episode_identity')
     return from_ids
 
 
@@ -3384,9 +3532,11 @@ def check_license_allowlist(v, pool, shotlist=None,
         else _episode_number(shotlist)
     completeness = ep_num is not None and \
         ep_num >= LICENSE_COMPLETENESS_FROM_EPISODE
+    _missing_licence = 0
     for aid, entry in assets.items():
         lic = (entry or {}).get("license")
         if not str(lic or "").strip():
+            _missing_licence += 1
             if completeness:
                 v.add(f"pool asset {aid}: license is "
                       f"missing — from episode "
@@ -3394,7 +3544,7 @@ def check_license_allowlist(v, pool, shotlist=None,
                       f"on, every pool asset must carry its "
                       f"D4 license (unproven rights may not "
                       f"reach the screen; root-fix batch 2, "
-                      f"item 5)")
+                      f"item 5)", check_id='validator.licence_allowlist')
             continue
         fam = _license_family(lic)
         if fam is None or fam not in _LICENSE_ALLOWLIST:
@@ -3404,7 +3554,20 @@ def check_license_allowlist(v, pool, shotlist=None,
                   f"generated in-house special case) — "
                   f"unproven or non-commercial rights may "
                   f"not reach the screen (root-fix batch 2, "
-                  f"item 5)")
+                  f"item 5)", check_id='validator.licence_allowlist')
+    if _missing_licence and ep_num is None and \
+            not (pool or {}).get("synthetic"):
+        # WS3: licence completeness keys on the episode
+        # identity; with no identity it must not switch
+        # off silently over a real pool — the run aborts
+        # INCOMPLETE naming the missing identity.
+        v.add_incomplete(
+            "episode identity is missing: "
+            f"{_missing_licence} pool asset(s) record no "
+            "license and the shotlist declares no episode "
+            "identity, so licence completeness cannot "
+            "engage (WS3 honest producer)",
+            check_id='validator.episode_identity')
 
 
 def check_display_precision(v, shot):
@@ -3482,7 +3645,7 @@ def check_display_precision(v, shot):
               f"mix unit suffixes {sorted(units)} — a chart "
               f"renders at one common precision or splits into "
               f"two shots; it never mixes units (fix-design v2, "
-              f"A4/ND-29)")
+              f"A4/ND-29)", check_id='validator.display_precision')
     for comp_pairs, total_value, total_text in rows:
         if not isinstance(total_text, str):
             continue  # (b) skipped silently: no precision
@@ -3514,7 +3677,7 @@ def check_display_precision(v, shot):
                           f"total's claim precision of {prec} "
                           f"decimals ({total_text!r}) — "
                           f"components are shown at the claim's "
-                          f"precision (fix-design v2, A4)")
+                          f"precision (fix-design v2, A4)", check_id='validator.display_precision')
             core = _display_core(cval, ctxt)
             if core is None:
                 ok = False
@@ -3540,7 +3703,7 @@ def check_display_precision(v, shot):
                       f"declared residual element "
                       f"({{'valueText': ...}} on the chart/flow "
                       f"prop), never redistributed into "
-                      f"components (fix-design v2, A4)")
+                      f"components (fix-design v2, A4)", check_id='validator.display_precision')
 
 
 def check_mandatory_by_condition(v, shot, cues):
@@ -3562,7 +3725,7 @@ def check_mandatory_by_condition(v, shot, cues):
                   f"beat is narrated) but the chart prop carries "
                   f"no 'states' list with >= 2 entries — the "
                   f"second state is mandatory when the narration "
-                  f"carries the beat (fix-design v2, A10/M13)")
+                  f"carries the beat (fix-design v2, A10/M13)", check_id='validator.mandatory_by_condition')
     if tpl == "ShareDonut2" and prop is not None:
         segs = [sg for sg in (prop.get("segments") or [])
                 if isinstance(sg, dict)
@@ -3599,7 +3762,7 @@ def check_mandatory_by_condition(v, shot, cues):
                       f"proper subset of the donut's segments — "
                       f"the punchline figure is narrated but the "
                       f"chart prop carries no 'callout' to "
-                      f"display it (fix-design v2, A10/M10)")
+                      f"display it (fix-design v2, A10/M10)", check_id='validator.mandatory_by_condition')
 
 
 def check_s6_gate(v, shot, pool):
@@ -3638,7 +3801,7 @@ def check_s6_gate(v, shot, pool):
           f"its text block, under the chart plate's data area — "
           f"declare plate_treatment 'covers_data_area' on the "
           f"chart/flow prop or choose another backing "
-          f"(fix-design v2, A10/S6)")
+          f"(fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
 
 
 def derivation_tuple():
@@ -3706,7 +3869,7 @@ def check_dual_resolution(v, shotlist_path, shots):
             f"{'found' if script.exists() else 'MISSING'} — a "
             f"caption-carrying chart shot cannot be cleared "
             f"without the layout's own fit at both resolutions "
-            f"(fix-design v2, A7)")
+            f"(fix-design v2, A7)", check_id='validator.dual_resolution')
         return
     try:
         doc = json.loads(Path(shotlist_path).read_text())
@@ -3715,7 +3878,7 @@ def check_dual_resolution(v, shotlist_path, shots):
             f"LABFIX-A7 dual-resolution envelope did not run: "
             f"the shotlist could not be re-read for per-shot "
             f"builds ({type(exc).__name__}: {exc}) "
-            f"(fix-design v2, A7)")
+            f"(fix-design v2, A7)", check_id='validator.dual_resolution')
         return
     for s in targets:
         sid = s.get("shot_id")
@@ -3736,7 +3899,7 @@ def check_dual_resolution(v, shotlist_path, shots):
                     f"LABFIX-A7 dual-resolution envelope did "
                     f"not run for {sid} at {w}x{h}: "
                     f"{type(exc).__name__}: {exc} "
-                    f"(fix-design v2, A7)")
+                    f"(fix-design v2, A7)", check_id='validator.dual_resolution')
                 continue
             if r.returncode == 0:
                 continue
@@ -3747,7 +3910,7 @@ def check_dual_resolution(v, shotlist_path, shots):
                   f"caption-scaffold shot at {w}x{h} — a "
                   f"caption-path text field must fit at BOTH "
                   f"1920x1080 and 960x540 ({first}) "
-                  f"(fix-design v2, A7)")
+                  f"(fix-design v2, A7)", check_id='validator.dual_resolution')
 
 
 # ------------------------------------------------------------------
@@ -3767,7 +3930,7 @@ def check_dual_resolution(v, shotlist_path, shots):
 # ADJUDICATED DATA, never a silent exception class: each surface
 # difference must be covered by an adjudication entry naming the
 # token index and both surface forms — in the shot's
-# props.fidelity_adjudications or in the --fidelity-adjudications
+# the --fidelity-adjudications
 # file (the route back-tests use against sealed data).
 # ------------------------------------------------------------------
 
@@ -4098,12 +4261,15 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                       f"on-screen text cannot be checked against "
                       f"the locked narration; removing a cue's text "
                       f"must never silently disable the check "
-                      f"(v2.9, harvest-7 A-F5)")
+                      f"(v2.9, harvest-7 A-F5)", check_id='validator.text_fidelity')
             continue
         locked_text = " ".join(cues[c]["text"] for c in scope_ids)
         locked_toks = locked_text.split()
-        adj = list(props.get("fidelity_adjudications") or []) \
-            + list(extra_adj.get(s["shot_id"]) or [])
+        # WS3 (K6, 2026-12-10): props.fidelity_adjudications
+        # inside the shotlist is a self-waiver and no longer
+        # excuses a difference; only the external
+        # adjudications file (extra_adj) adjudicates.
+        adj = list(extra_adj.get(s["shot_id"]) or [])
         # Anchor data (v2.9, item 3): where the shot's OWN
         # cues sit inside the joined scope, in token indices,
         # and the fraction of them the shot's time window
@@ -4145,7 +4311,7 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                       f"words {exp0:.0f}..{exp1:.0f} of it; "
                       f"the text belongs to another part of "
                       f"the narration (the chiastic-reversal "
-                      f"shape; v2.9, harvest-7 audit-2 F1)")
+                      f"shape; v2.9, harvest-7 audit-2 F1)", check_id='validator.text_fidelity')
 
         def negation_check(j0, span, label):
             # A quote must not drop a negation that governs
@@ -4160,7 +4326,7 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                       f"{bad!r} of its locked "
                       f"sentence; a quotation may not "
                       f"reverse the sentence's meaning "
-                      f"(v2.9, harvest-7 audit-2 F1 class)")
+                      f"(v2.9, harvest-7 audit-2 F1 class)", check_id='validator.text_fidelity')
 
         def report_diffs(shown_toks, sub_l, groups, label):
             excused_at = set()
@@ -4177,8 +4343,8 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                     v.add(f"{sid}: text fidelity — {label} token "
                           f"{i} {stok!r} differs from the locked "
                           f"narration {ltok!r} ({kind}); fix the "
-                          f"text or record a fidelity "
-                          f"adjudication (v2.7 A3)")
+                          f"text or record it in the external fidelity "
+                          f"adjudication (v2.7 A3)", check_id='validator.text_fidelity')
 
         # v2.9 (audit-4 F10): divergence messages quote the
         # shot's OWN cue, not the joined scope's first cue —
@@ -4195,7 +4361,7 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
                       f"{shown_toks[:6]}… vs its own cue "
                       f"{own_toks[:6]}…); on-screen text comes "
                       f"from the locked narration, never from ASR "
-                      f"(v2.7 A3)")
+                      f"(v2.7 A3)", check_id='validator.text_fidelity')
             else:
                 j0, groups = found
                 span = max((g[1][-1] for g in groups), default=-1) + 1
@@ -4209,7 +4375,7 @@ def check_text_fidelity(v: Violations, shots, cues, extra_adj):
             if found is None:
                 v.add(f"{sid}: text fidelity — quote text is not "
                       f"a contiguous passage of the locked "
-                      f"narration for its cues (v2.7 A3)")
+                      f"narration for its cues (v2.7 A3)", check_id='validator.text_fidelity')
             else:
                 j0, groups = found
                 span = max((g[1][-1] for g in groups), default=-1) + 1
@@ -4337,7 +4503,7 @@ def check_band_derived(v: Violations, shot_id: str,
         v.add(f"{shot_id}: props.passage is malformed "
               f"{passage!r} — the passage naming must be "
               f"{{'lines': [first, last]}} with inventory "
-              f"indices (v2.11, Class I)")
+              f"indices (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     first, last = int(lines_idx[0]), int(lines_idx[1])
     tb = (entry or {}).get("text_block")
@@ -4345,14 +4511,14 @@ def check_band_derived(v: Violations, shot_id: str,
         v.add(f"{shot_id}: banded DocPage asset carries no "
               f"measured text_block — measure the whole page "
               f"at pool stage (tools/measure_text_block.py) "
-              f"and record it in the pool (v2.11, Class I)")
+              f"and record it in the pool (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     if mod is None:
         v.add_incomplete(
             f"{shot_id}: the band derivation could not run "
             f"— the shared measurer "
             f"(tools/measure_text_block.py) could not be "
-            f"loaded (v2.11, Class I)")
+            f"loaded (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     region = tb.get("region")
     if tb.get("tool") != mod.TOOL_ID \
@@ -4365,14 +4531,14 @@ def check_band_derived(v: Violations, shot_id: str,
             f"measurement by the current measurer (tool "
             f"{tb.get('tool')!r}, region {region!r}); "
             f"re-measure the whole page with "
-            f"tools/measure_text_block.py (v2.11, Class I)")
+            f"tools/measure_text_block.py (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     if last >= len(tb["line_boxes"]):
         v.add(f"{shot_id}: props.passage names lines "
               f"[{first}, {last}] but the pool inventory "
               f"records {len(tb['line_boxes'])} lines — the "
               f"naming names no lines of this page "
-              f"(v2.11, Class I)")
+              f"(v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     # The recorded block's sliced-edge status, from the ONE
     # derivation (Class G's adapter): a passage line the
@@ -4383,7 +4549,7 @@ def check_band_derived(v: Violations, shot_id: str,
         v.add_incomplete(
             f"{shot_id}: text_block sliced-edge status "
             f"could not be derived — the shared measurer "
-            f"could not be loaded (v2.11, Class G)")
+            f"could not be loaded (v2.11, Class G)", check_id='validator.docpage_band_derivation')
         sliced = []
     if sliced:
         frame = mod.FRAME
@@ -4400,7 +4566,7 @@ def check_band_derived(v: Violations, shot_id: str,
                     f"the measurement frame on a sliced "
                     f"edge ({', '.join(sliced)}) — its "
                     f"full ink cannot be certified "
-                    f"(v2.11, Class I)")
+                    f"(v2.11, Class I)", check_id='validator.docpage_band_derivation')
                 return
     # The recorded derivation: shape first (a malformed
     # record is authored data, refused as such).
@@ -4426,21 +4592,21 @@ def check_band_derived(v: Violations, shot_id: str,
         v.add(f"{shot_id}: props.band_derived is malformed "
               f"or inconsistent — the record is produced by "
               f"tools/measure_text_block.py --passage, not "
-              f"written or adjusted by hand (v2.11, Class I)")
+              f"written or adjusted by hand (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     if not assets_dir or not (entry or {}).get("file"):
         v.add_incomplete(
             f"{shot_id}: band derivation NOT VERIFIED — no "
             f"--assets-dir (or no pool file for the asset), "
             f"so the recorded band was not re-derived from "
-            f"the bound page (v2.11, Class I; M1 pattern)")
+            f"the bound page (v2.11, Class I; M1 pattern)", check_id='validator.docpage_band_derivation')
         return
     fpath = Path(assets_dir) / entry["file"]
     if not fpath.is_file():
         v.add_incomplete(
             f"{shot_id}: band derivation NOT VERIFIED — "
             f"the asset file {entry['file']} could not be "
-            f"read to re-derive the band (v2.11, Class I)")
+            f"read to re-derive the band (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     # Provenance (kept from the deleted band-fit check,
     # v2.9 item 7): a block whose recorded source hash
@@ -4460,7 +4626,7 @@ def check_band_derived(v: Violations, shot_id: str,
                 f"not be verified — the asset file "
                 f"{entry['file']} could not be read to "
                 f"compare against the block's recorded "
-                f"source hash (v2.11, Class I)")
+                f"source hash (v2.11, Class I)", check_id='validator.docpage_band_derivation')
             return
         if got_hash != want_hash:
             v.add(f"{shot_id}: text_block provenance — "
@@ -4468,7 +4634,7 @@ def check_band_derived(v: Violations, shot_id: str,
                   f"source hash does not match the bound "
                   f"asset file, so the block was not "
                   f"measured from this asset (v2.9, "
-                  f"harvest-7 audit-5 B-F2)")
+                  f"harvest-7 audit-5 B-F2)", check_id='validator.docpage_band_derivation')
             return
     # Ingest completeness (Class G's check, consumed here):
     # the recorded inventory must account for the page's
@@ -4479,7 +4645,7 @@ def check_band_derived(v: Violations, shot_id: str,
     except ValueError as e:
         v.add_incomplete(
             f"{shot_id}: ingest completeness could not "
-            f"run — {e} (v2.11, Class G)")
+            f"run — {e} (v2.11, Class G)", check_id='validator.docpage_band_derivation')
         return
     if not ok:
         v.add(f"{shot_id}: the pool line inventory "
@@ -4489,7 +4655,7 @@ def check_band_derived(v: Violations, shot_id: str,
               f"inventory is not this page's measurement "
               f"and the passage naming is ungrounded "
               f"(v2.11, Class G completeness, consumed by "
-              f"Class I)")
+              f"Class I)", check_id='validator.docpage_band_derivation')
         return
     view = [crop["x0"], crop["y0"], crop["x1"], crop["y1"]] \
         if crop else None
@@ -4501,33 +4667,33 @@ def check_band_derived(v: Violations, shot_id: str,
         v.add_incomplete(
             f"{shot_id}: the band for the named passage "
             f"cannot be derived from the bound page — {e} "
-            f"(v2.11, Class I)")
+            f"(v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     if derived is None:
         v.add(f"{shot_id}: banded DocPage carries no "
               f"props.band_derived record — the band is "
               f"derived by tools/measure_text_block.py "
               f"--passage at episode build and recorded; "
-              f"it is never authored (v2.11, Class I)")
+              f"it is never authored (v2.11, Class I)", check_id='validator.docpage_band_derivation')
         return
     if derived != want:
         v.add(f"{shot_id}: props.band_derived does not "
               f"match the derivation from the bound page — "
               f"the band derives from the page's measured "
               f"ink (passage, inventory, crop) and is never "
-              f"authored or adjusted (v2.11, Class I)")
+              f"authored or adjusted (v2.11, Class I)", check_id='validator.docpage_band_derivation')
 
 
 def _str_check(v: Violations, shot_id: str, value, max_chars: int, label: str):
     if not isinstance(value, str) or not value.strip():
-        v.add(f"{shot_id}: {label} missing text")
+        v.add(f"{shot_id}: {label} missing text", check_id='validator.template_caps_totals')
     elif len(value) > max_chars:
-        v.add(f"{shot_id}: {label} over {max_chars} chars")
+        v.add(f"{shot_id}: {label} over {max_chars} chars", check_id='validator.template_caps_totals')
 
 
 def _num_check(v: Violations, shot_id: str, value, label: str):
     if not isinstance(value, (int, float)) or isinstance(value, bool):
-        v.add(f"{shot_id}: {label} must be a number")
+        v.add(f"{shot_id}: {label} must be a number", check_id='validator.template_caps_totals')
 
 
 def check_window(v: Violations, shot_id: str, label: str, prop, duration: float, limits_g):
@@ -4543,20 +4709,20 @@ def check_window(v: Violations, shot_id: str, label: str, prop, duration: float,
     # validator PASS must mean the builder will not reject the
     # same data on these grounds.
     if not isinstance(text, str) or not text.strip():
-        v.add(f"{shot_id}: {label} missing text")
+        v.add(f"{shot_id}: {label} missing text", check_id='validator.template_caps_totals')
         text = ""
     reveal = prop.get("reveal") or []
     out = prop.get("out")
     if len(reveal) != 2 or out is None:
-        v.add(f"{shot_id}: {label} missing reveal/out window")
+        v.add(f"{shot_id}: {label} missing reveal/out window", check_id='validator.template_caps_totals')
         return
     rs, re_ = reveal
     if not (0 <= rs < re_ <= out <= duration + 1e-6):
-        v.add(f"{shot_id}: {label} window reveal={reveal} out={out} outside shot duration {duration}")
+        v.add(f"{shot_id}: {label} window reveal={reveal} out={out} outside shot duration {duration}", check_id='validator.template_caps_totals')
         return
     need = max(limits_g["min_hold_s"], words(text) / limits_g["hold_words_per_second"])
     if out - re_ < need - 1e-6:
-        v.add(f"{shot_id}: {label} hold {out - re_:.2f}s < required {need:.2f}s (D6)")
+        v.add(f"{shot_id}: {label} hold {out - re_:.2f}s < required {need:.2f}s (D6)", check_id='validator.template_caps_totals')
 
 
 def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
@@ -4568,7 +4734,7 @@ def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
     so a design-time verdict is the validator's own."""
     val = props.get("value") or {}
     if isinstance(val.get("text"), str) and len(val["text"]) > L["value_max_chars"]:
-        v.add(f"{sid}: value over {L['value_max_chars']} chars")
+        v.add(f"{sid}: value over {L['value_max_chars']} chars", check_id='validator.template_caps_totals')
     # G1/G4 (v2.6): the builder requires the value's
     # text (textWindow 'value'), and a counting value's
     # text must carry a number to count to — a
@@ -4576,37 +4742,37 @@ def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
     # the builder.
     if not isinstance(val.get("text"), str) \
             or not val.get("text", "").strip():
-        v.add(f"{sid}: value missing text")
+        v.add(f"{sid}: value missing text", check_id='validator.template_caps_totals')
     elif (val.get("anchors") or val.get("count")) \
             and parse_declared_text(val["text"]) is None:
         v.add(f"{sid}: counting value text "
               f"{val['text']!r} carries no number to "
-              f"count to")
+              f"count to", check_id='validator.template_caps_totals')
     gates = limits.get("gates") or {}
     if val.get("steps"):
         v.add(f"{sid}: value.steps was removed in format v1.2 — stepped values read as a "
-              f"broken counter; use value.anchors (continuous count)")
+              f"broken counter; use value.anchors (continuous count)", check_id='validator.template_caps_totals')
     anchors = val.get("anchors")
     if anchors:
         if len(anchors) < 2:
-            v.add(f"{sid}: value.anchors needs at least 2 anchors")
+            v.add(f"{sid}: value.anchors needs at least 2 anchors", check_id='validator.template_caps_totals')
         ats = [a.get("at") for a in anchors]
         vals = [a.get("value") for a in anchors]
         if any(a is None or not (0 <= a <= dur) for a in ats):
-            v.add(f"{sid}: anchor time outside the shot: {ats}")
+            v.add(f"{sid}: anchor time outside the shot: {ats}", check_id='validator.template_caps_totals')
         if any(not isinstance(x, (int, float)) for x in vals):
-            v.add(f"{sid}: anchor values must be numbers: {vals}")
+            v.add(f"{sid}: anchor values must be numbers: {vals}", check_id='validator.template_caps_totals')
         if ats == sorted(ats) and len(ats) >= 2 and \
                 ats[-1] - ats[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
             v.add(f"{sid}: anchored count span {ats[-1] - ats[0]:.2f}s < "
-                  f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+                  f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)", check_id='validator.template_caps_totals')
         out = val.get("out")
         if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-            v.add(f"{sid}: anchored value out must follow the last anchor")
+            v.add(f"{sid}: anchored value out must follow the last anchor", check_id='validator.template_caps_totals')
         elif ats:
             need = max(lim_g["min_hold_s"], words(val.get("text", "")) / lim_g["hold_words_per_second"])
             if out - ats[0] < need - 1e-6:
-                v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)")
+                v.add(f"{sid}: anchored value span {out - ats[0]:.2f}s < required {need:.2f}s (D6)", check_id='validator.template_caps_totals')
         # Final-value hold (iteration -05): after the last
         # anchor the value rests fully visible for its D6
         # reading time (value + label) before fade/shot end.
@@ -4617,17 +4783,17 @@ def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
                             (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
             if dur - ats[-1] < need_hold - 1e-6:
                 v.add(f"{sid}: final value holds {dur - ats[-1]:.2f}s to shot end < "
-                      f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                      f"required {need_hold:.2f}s (final-value hold, iteration -05)", check_id='validator.template_caps_totals')
             if out is not None and out - ats[-1] < need_hold - 1e-6:
                 v.add(f"{sid}: final value holds {out - ats[-1]:.2f}s to its fade < "
-                      f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                      f"required {need_hold:.2f}s (final-value hold, iteration -05)", check_id='validator.template_caps_totals')
     else:
         check_window(v, sid, "value", val, dur, lim_g)
         if val.get("count"):
             rev = val.get("reveal") or []
             if len(rev) == 2 and rev[1] - rev[0] < gates.get("count_min_window_s", 1.2) - 1e-6:
                 v.add(f"{sid}: count window {rev[1] - rev[0]:.2f}s < "
-                      f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)")
+                      f"{gates.get('count_min_window_s', 1.2)}s minimum (counter flicker rule)", check_id='validator.template_caps_totals')
             if len(rev) == 2:
                 lab_t = (props.get("label") or {}).get("text", "")
                 need_hold = max(lim_g["min_hold_s"],
@@ -4635,15 +4801,15 @@ def check_numbercard_design(v, sid, props, dur, L, lim_g, limits):
                                 (words(lab_t) / lim_g["hold_words_per_second"]) if lab_t else 0)
                 if dur - rev[1] < need_hold - 1e-6:
                     v.add(f"{sid}: final counted value holds {dur - rev[1]:.2f}s to shot end < "
-                          f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                          f"required {need_hold:.2f}s (final-value hold, iteration -05)", check_id='validator.template_caps_totals')
                 outv = val.get("out")
                 if outv is not None and outv - rev[1] < need_hold - 1e-6:
                     v.add(f"{sid}: final counted value holds {outv - rev[1]:.2f}s to its fade < "
-                          f"required {need_hold:.2f}s (final-value hold, iteration -05)")
+                          f"required {need_hold:.2f}s (final-value hold, iteration -05)", check_id='validator.template_caps_totals')
     lab = props.get("label")
     if lab:
         if isinstance(lab.get("text"), str) and len(lab["text"]) > L["label_max_chars"]:
-            v.add(f"{sid}: value label over {L['label_max_chars']} chars")
+            v.add(f"{sid}: value label over {L['label_max_chars']} chars", check_id='validator.template_caps_totals')
         check_window(v, sid, "value-label", lab, dur, lim_g)
 
 
@@ -4658,19 +4824,19 @@ def check_statement_design(v, sid, props, dur, L, lim_g, limits):
         # G6: a non-string statement text would crash
         # the word/length checks below; name it and
         # check the rest against an empty text.
-        v.add(f"{sid}: statement missing text")
+        v.add(f"{sid}: statement missing text", check_id='validator.template_caps_totals')
         st = {**st, "text": ""}
     if st.get("zone", "center") not in ("center", "left", "right", "lower"):
-        v.add(f"{sid}: statement.zone must be center, left, right or lower")
+        v.add(f"{sid}: statement.zone must be center, left, right or lower", check_id='validator.template_caps_totals')
     if words(st.get("text", "")) > L["statement_max_words"]:
-        v.add(f"{sid}: statement over {L['statement_max_words']} words")
+        v.add(f"{sid}: statement over {L['statement_max_words']} words", check_id='validator.template_caps_totals')
     if len(st.get("text", "")) > L["statement_max_chars"]:
-        v.add(f"{sid}: statement over {L['statement_max_chars']} chars")
+        v.add(f"{sid}: statement over {L['statement_max_chars']} chars", check_id='validator.template_caps_totals')
     wlist = st.get("words")
     if wlist:
         joined = " ".join(w["text"] for w in wlist)
         if joined != st["text"]:
-            v.add(f"{sid}: kinetic words do not concatenate to the statement text")
+            v.add(f"{sid}: kinetic words do not concatenate to the statement text", check_id='validator.template_caps_totals')
         # Token integrity (iteration -03): the renderer maps
         # data words to rendered tokens by index; a multi-token
         # entry silently shifts every later word and leaves the
@@ -4678,23 +4844,23 @@ def check_statement_design(v, sid, props, dur, L, lim_g, limits):
         tokens = st["text"].split()
         if len(wlist) != len(tokens):
             v.add(f"{sid}: kinetic words has {len(wlist)} entries for {len(tokens)} rendered "
-                  f"tokens — one entry per token, no multi-token entries")
+                  f"tokens — one entry per token, no multi-token entries", check_id='validator.template_caps_totals')
         else:
             for i, (w, t) in enumerate(zip(wlist, tokens)):
                 if w["text"] != t:
-                    v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}")
+                    v.add(f"{sid}: kinetic words[{i}] {w['text']!r} != rendered token {t!r}", check_id='validator.template_caps_totals')
                     break
         ats = [w["at"] for w in wlist]
         if ats != sorted(ats):
-            v.add(f"{sid}: kinetic word times not non-decreasing")
+            v.add(f"{sid}: kinetic word times not non-decreasing", check_id='validator.template_caps_totals')
         if any(not (0 <= a <= dur) for a in ats):
-            v.add(f"{sid}: kinetic word time outside the shot")
+            v.add(f"{sid}: kinetic word time outside the shot", check_id='validator.template_caps_totals')
         out = st.get("out")
         if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-            v.add(f"{sid}: word-by-word statement out must follow the last word")
+            v.add(f"{sid}: word-by-word statement out must follow the last word", check_id='validator.template_caps_totals')
         elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
                 "static_first_min_complete_s", 0.3) - 1e-6:
-            v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)")
+            v.add(f"{sid}: completed statement rests < static-first minimum (word-by-word tail rule)", check_id='validator.template_caps_totals')
     elif st.get("groups"):
         # Groups mode (root-fix build, 2026-11-23): the
         # window is derived from the first group's onset in
@@ -4712,7 +4878,7 @@ def check_statement_design(v, sid, props, dur, L, lim_g, limits):
         groups = st["groups"]
         joined = " ".join(g["text"] for g in groups)
         if joined != st["text"]:
-            v.add(f"{sid}: kinetic groups do not concatenate to the statement text")
+            v.add(f"{sid}: kinetic groups do not concatenate to the statement text", check_id='validator.template_caps_totals')
         tokens = st["text"].split()
         ti = 0
         partition_ok = True
@@ -4724,18 +4890,18 @@ def check_statement_design(v, sid, props, dur, L, lim_g, limits):
             ti += len(gt)
         if not partition_ok or ti != len(tokens):
             v.add(f"{sid}: kinetic groups do not partition the statement's "
-                  f"tokens — group boundaries must fall on token boundaries")
+                  f"tokens — group boundaries must fall on token boundaries", check_id='validator.template_caps_totals')
         ats = [g["at"] for g in groups]
         if ats != sorted(ats):
-            v.add(f"{sid}: kinetic group times not increasing")
+            v.add(f"{sid}: kinetic group times not increasing", check_id='validator.template_caps_totals')
         if any(not (0 <= a <= dur) for a in ats):
-            v.add(f"{sid}: kinetic group time outside the shot")
+            v.add(f"{sid}: kinetic group time outside the shot", check_id='validator.template_caps_totals')
         out = st.get("out")
         if out is None or not (ats and out > ats[-1] and out <= dur + 1e-6):
-            v.add(f"{sid}: groups statement out must follow the last group")
+            v.add(f"{sid}: groups statement out must follow the last group", check_id='validator.template_caps_totals')
         elif ats and out - (ats[-1] + 0.25) < (limits.get("complexity") or {}).get(
                 "static_first_min_complete_s", 0.3) - 1e-6:
-            v.add(f"{sid}: completed statement rests < static-first minimum (groups tail rule)")
+            v.add(f"{sid}: completed statement rests < static-first minimum (groups tail rule)", check_id='validator.template_caps_totals')
         # NOTE: a declared statement.reveal is NOT checked
         # against the onsets here — in groups mode the field
         # is inert (the layout engine derives the window
@@ -4760,10 +4926,10 @@ def check_endcard_design(v, sid, props, dur, L, lim_g):
     card = props.get("card") or {}
     if isinstance(card.get("title"), str) \
             and len(card["title"]) > L["title_max_chars"]:
-        v.add(f"{sid}: endcard title over {L['title_max_chars']} chars")
+        v.add(f"{sid}: endcard title over {L['title_max_chars']} chars", check_id='validator.template_caps_totals')
     if isinstance(card.get("subline"), str) \
             and len(card["subline"]) > L["subline_max_chars"]:
-        v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars")
+        v.add(f"{sid}: endcard subline over {L['subline_max_chars']} chars", check_id='validator.template_caps_totals')
     check_window(v, sid, "endcard", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
     # G2 (v2.6): the subline is a real text element on
     # the card's window (layout: endcard-subline, same
@@ -4777,7 +4943,7 @@ def check_endcard_design(v, sid, props, dur, L, lim_g):
     if sub is not None:
         if not isinstance(sub, str) \
                 or (sub != "" and not sub.strip()):
-            v.add(f"{sid}: endcard-subline missing text")
+            v.add(f"{sid}: endcard-subline missing text", check_id='validator.template_caps_totals')
         elif sub.strip():
             check_window(v, sid, "endcard-subline",
                          {"text": sub,
@@ -4869,17 +5035,17 @@ def check_complexity(v, s, sid, tpl, props, asset_id, limits):
         text_total = texts + has_credit
         focal = texts - (1 if tpl == "EndCard" else 0)  # the fixed NEXT kicker is not focal content
         if total > cx["max_elements_per_shot"]:
-            v.add(f"{sid}: complexity — {total} elements over budget {cx['max_elements_per_shot']} (split, don't cram)")
+            v.add(f"{sid}: complexity — {total} elements over budget {cx['max_elements_per_shot']} (split, don't cram)", check_id='validator.complexity_budgets')
         if text_total > cx["max_text_elements_per_shot"]:
-            v.add(f"{sid}: complexity — {text_total} text elements over budget {cx['max_text_elements_per_shot']}")
+            v.add(f"{sid}: complexity — {text_total} text elements over budget {cx['max_text_elements_per_shot']}", check_id='validator.complexity_budgets')
         if focal > cx["max_focal_text_per_shot"]:
-            v.add(f"{sid}: complexity — {focal} focal text elements over budget {cx['max_focal_text_per_shot']}")
+            v.add(f"{sid}: complexity — {focal} focal text elements over budget {cx['max_focal_text_per_shot']}", check_id='validator.complexity_budgets')
         if windows:
             complete_at = max(w[0] for w in windows)
             gone_at = min(w[1] for w in windows)
             if complete_at > gone_at - cx["static_first_min_complete_s"]:
                 v.add(f"{sid}: static-first — no instant where all text is fully revealed together "
-                      f"(complete at {complete_at:.2f}s, first exit {gone_at:.2f}s)")
+                      f"(complete at {complete_at:.2f}s, first exit {gone_at:.2f}s)", check_id='validator.complexity_budgets')
 
 
 def _print_incomplete(v: Violations):
@@ -4915,13 +5081,28 @@ def main() -> int:
             IndexError) as exc:
         v.add(f"malformed input: {type(exc).__name__}: {exc} "
               f"— the shotlist data is not well-formed; fix the "
-              f"data, not the validator (v2.6, red-team G6)")
+              f"data, not the validator (v2.6, red-team G6)", check_id='validator.input_load')
         print(f"VALIDATOR FAIL ({len(v.items)} violations):")
         for item in v.items:
             print(f"  - {item}")
         if v.incomplete:
             _print_incomplete(v)
         return 1
+    finally:
+        # WS3: the structured verdict document is written
+        # on EVERY exit the accumulator survives — a crash
+        # mid-check still emits verdicts (crashed and
+        # unreached checks INCOMPLETE, never absent).
+        _vout = getattr(v, "_verdicts_out", None)
+        if _vout:
+            try:
+                Path(_vout).write_text(
+                    json.dumps(v.verdicts_doc(), indent=1,
+                               sort_keys=True) + "\n")
+            except OSError as exc:
+                print(f"validate_shotlist: cannot write "
+                      f"--verdicts-out {_vout}: {exc}",
+                      file=sys.stderr)
 
 
 def _main_inner(v: Violations) -> int:
@@ -4968,7 +5149,15 @@ def _main_inner(v: Violations) -> int:
     ap.add_argument("--limits", default=str(Path(__file__).resolve().parent.parent / "src" / "limits.json"))
     ap.add_argument("--spec", default=str(Path(__file__).resolve().parent.parent / "src" / "deliverable-spec.json"))
     ap.add_argument("--contracts", default=str(Path(__file__).resolve().parent.parent / "src" / "contracts.json"))
+    ap.add_argument("--verdicts-out",
+                    help="WS3 honest producer: write the "
+                         "structured per-check verdict "
+                         "document (registry id -> verdict, "
+                         "findings with check_id + kind) "
+                         "to this path on every exit")
     args = ap.parse_args()
+    v._verdicts_out = args.verdicts_out
+    v.ran('validator.input_load')
 
     shotlist = json.loads(Path(args.shotlist).read_text())
     pool = json.loads(Path(args.pool).read_text())
@@ -4978,9 +5167,13 @@ def _main_inner(v: Violations) -> int:
     # every episode-scoped check below (licence
     # completeness, the BarChart ban, claim binding and
     # coverage, the banned scan's era rule).
-    _ep_num = _episode_number_checked(v, shotlist)
-    check_license_allowlist(v, pool, shotlist,
-                            episode_num=_ep_num)
+    with v.check('validator.episode_identity'):
+        _ep_num = _episode_number_checked(v, shotlist)
+    if _ep_num is None:
+        v.not_applicable('validator.episode_identity')
+    with v.check('validator.licence_allowlist'):
+        check_license_allowlist(v, pool, shotlist,
+                                episode_num=_ep_num)
     cues_doc = json.loads(Path(args.cues).read_text())
     limits = json.loads(Path(args.limits).read_text())
     # A15 promotion: the mechanism constants follow the limits
@@ -4995,6 +5188,8 @@ def _main_inner(v: Violations) -> int:
         print("validate_shotlist: the loaded limits file carries "
               "no 'mech' section — the A15 mechanism constants "
               "are unpromoted (fix-design v2, A15) — failing closed")
+        v.add("limits file carries no 'mech' section",
+              check_id='validator.input_load')
         return 1
     MECH_EARLY_TOL_S = _mech_doc["early_tol_s"]
     MECH_DRAW_CAP_S = _mech_doc["draw_cap_s"]
@@ -5018,6 +5213,8 @@ def _main_inner(v: Violations) -> int:
         print(f"validate_shotlist: cannot read contracts "
               f"{args.contracts}: {exc} — failing closed "
               f"(stability build)")
+        v.add(f"cannot read contracts {args.contracts}: {exc}",
+              check_id='validator.input_load')
         return 1
     # Root-fix batch 2, item 1: the claim ledger, when supplied,
     # is evidence — an unreadable or misshapen one fails closed
@@ -5038,12 +5235,16 @@ def _main_inner(v: Violations) -> int:
             print(f"validate_shotlist: cannot read the claim "
                   f"ledger {args.claims}: {exc} — failing "
                   f"closed (root-fix batch 2, item 1)")
+            v.add(f"cannot read the claim ledger "
+                  f"{args.claims}: {exc}",
+                  check_id='validator.input_load')
             return 1
+        v.ran('validator.duplicate_claim_ids')
         for _dup in _claims_dups:
             v.add(f"claim ledger: claim id {_dup!r} is "
                   f"declared by more than one row — a binding "
                   f"to it is ambiguous (root-fix batch 2, "
-                  f"item 1)")
+                  f"item 1)", check_id='validator.duplicate_claim_ids')
     if args.claim_designations:
         # Designated-mode value sets: the designations
         # sidecar for a ledger that predates the
@@ -5055,6 +5256,8 @@ def _main_inner(v: Violations) -> int:
                   "--claim-designations requires --claims "
                   "(the designations designate rows OF a "
                   "ledger) — failing closed")
+            v.add("--claim-designations requires --claims",
+                  check_id='validator.input_load')
             return 1
         try:
             _claims_designated = load_claim_designations(
@@ -5064,6 +5267,9 @@ def _main_inner(v: Violations) -> int:
                   f"claim designations "
                   f"{args.claim_designations}: {exc} — "
                   f"failing closed")
+            v.add(f"cannot use the claim designations "
+                  f"{args.claim_designations}: {exc}",
+                  check_id='validator.input_load')
             return 1
     if args.claims and _ep_num is not None and \
             _ep_num >= CLAIM_DESIGNATED_FROM_EPISODE \
@@ -5078,7 +5284,7 @@ def _main_inner(v: Violations) -> int:
             "cannot run in designated mode: the claim "
             "ledger carries no claim_value column and "
             "no designations sidecar was supplied, so "
-            "no row designates the value(s) it binds")
+            "no row designates the value(s) it binds", check_id='validator.claim_value_binding')
     # Root-fix batch 2, item 2: the banned-claims list, when
     # supplied, is Gate 1 evidence — unreadable fails closed.
     _banned = None
@@ -5092,6 +5298,9 @@ def _main_inner(v: Violations) -> int:
                   f"banned-claims file {args.banned}: {exc} "
                   f"— failing closed (root-fix batch 2, "
                   f"item 2)")
+            v.add(f"cannot read the banned-claims file "
+                  f"{args.banned}: {exc}",
+                  check_id='validator.input_load')
             return 1
     elif _ep_num is not None and _ep_num >= \
             BANNED_RECORDS_FROM_EPISODE:
@@ -5105,7 +5314,7 @@ def _main_inner(v: Violations) -> int:
             "banned-claims scan (root-fix batch 2, item 2) "
             "did not run: no --banned file was supplied, "
             "so no on-screen text was verified against "
-            "the episode's Gate 1 banned list")
+            "the episode's Gate 1 banned list", check_id='validator.banned_claims_scan')
     lim_t = limits["templates"]
     # Lab template-fix (fix-design v2, Stage 2): successor
     # names resolve their limits from their original's entry —
@@ -5120,6 +5329,7 @@ def _main_inner(v: Violations) -> int:
     # passed by construction. When the sealed narration is
     # supplied, every cue's text must reproduce it, in order.
     if args.narration:
+        v.ran('validator.narration_binding')
         narr = " ".join(
             Path(args.narration).read_text().split())
         cursor = 0
@@ -5133,7 +5343,7 @@ def _main_inner(v: Violations) -> int:
                       f"found, in order, in the sealed narration "
                       f"— the cues file is not a faithful copy "
                       f"of the narration it was authored from "
-                      f"(v2.9, harvest-7 audit-5 A-F4)")
+                      f"(v2.9, harvest-7 audit-5 A-F4)", check_id='validator.narration_binding')
             else:
                 cursor = i + len(t)
     else:
@@ -5147,7 +5357,7 @@ def _main_inner(v: Violations) -> int:
             "narration fidelity (A-F4) did not run: "
             "--narration was not supplied, so the cues are "
             "unverified against the sealed narration "
-            "(v2.11, Class M1, F-31)")
+            "(v2.11, Class M1, F-31)", check_id='validator.narration_binding')
     shots = shotlist.get("shots", [])
     if not shots:
         # v2.11 (Class M1, F-32): an empty shotlist gives every
@@ -5155,7 +5365,7 @@ def _main_inner(v: Violations) -> int:
         # never a vacuous pass.
         v.add_incomplete(
             "the shotlist carries no shots — no per-shot "
-            "check measured anything (v2.11, Class M1, F-32)")
+            "check measured anything (v2.11, Class M1, F-32)", check_id='validator.input_load')
 
     # Structural pre-check (v2.6, red-team G6): the coverage
     # and per-shot loops index the timing keys directly; a
@@ -5164,7 +5374,7 @@ def _main_inner(v: Violations) -> int:
     # every other check run — its cues then honestly report as
     # uncovered.
     if not isinstance(shots, list):
-        v.add("shotlist 'shots' is not a list")
+        v.add("shotlist 'shots' is not a list", check_id='validator.template_caps_totals')
         shots = []
     well_formed = []
     for i, s in enumerate(shots):
@@ -5172,14 +5382,14 @@ def _main_inner(v: Violations) -> int:
         if not isinstance(label, str):
             label = f"shots[{i}]"
         if not isinstance(s, dict):
-            v.add(f"{label}: shot is not an object")
+            v.add(f"{label}: shot is not an object", check_id='validator.input_load')
             continue
         bad = [k for k in ("start", "end", "duration_s")
                if not isinstance(s.get(k), (int, float))
                or isinstance(s.get(k), bool)]
         if bad:
             v.add(f"{label}: shot timing field(s) "
-                  f"{', '.join(bad)} missing or not a number")
+                  f"{', '.join(bad)} missing or not a number", check_id='validator.input_load')
             continue
         well_formed.append(s)
     shots = well_formed
@@ -5208,7 +5418,7 @@ def _main_inner(v: Violations) -> int:
                 v.add(f"{s.get('shot_id')}: BarChart is banned from Episode 13 onward "
                       f"(this shotlist declares episode {_ep_raw!r}) — the frozen "
                       f"BarChart's flat slabs carry no comparison; use AnimatedLineChart, "
-                      f"the documents themselves, or number cards (v2.12)")
+                      f"the documents themselves, or number cards (v2.12)", check_id='validator.barchart_ban_superseded')
 
     # ---- Lab template-fix programme, Stage 1 (fix-design v2):
     # A3 superseded refusals (beside the BarChart ban, same
@@ -5217,27 +5427,56 @@ def _main_inner(v: Violations) -> int:
     # the A7 dual-resolution envelope. The word-sync late
     # tolerance comes from the loaded deliverable spec — the
     # ONE tolerance the word-sync machinery already uses.
-    check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
+    with v.check('validator.barchart_ban_superseded'):
+        check_superseded(v, shots, _ep_num, SUPERSEDED_TEMPLATES)
     _late_tol = (_spec.get("word_sync") or {}).get(
         "late_tolerance_s", 0.2)
     _seen_anchors = {}
     _n_claim_bound = 0
     for s in shots:
-        check_mechanism_bindings(v, s, cues, _late_tol,
-                                 _seen_anchors)
-        check_display_precision(v, s)
-        check_mandatory_by_condition(v, s, cues)
-        check_s6_gate(v, s, pool)
-        _n_claim_bound += check_claim_bindings(
-            v, s, _claims_ledger,
-            designated=_claims_designated,
-            status=_claims_status,
-            superseded=_claims_superseded,
-            episode_num=_ep_num,
-            qualifiers=_claims_qualifiers)
+        with v.check('validator.mechanism_bindings'):
+            check_mechanism_bindings(v, s, cues, _late_tol,
+                                     _seen_anchors)
+        with v.check('validator.display_precision'):
+            check_display_precision(v, s)
+        with v.check('validator.mandatory_by_condition'):
+            check_mandatory_by_condition(v, s, cues)
+        with v.check('validator.s6_plate_over_numeric'):
+            check_s6_gate(v, s, pool)
+        with v.check('validator.claim_value_binding'):
+            _n_claim_bound += check_claim_bindings(
+                v, s, _claims_ledger,
+                designated=_claims_designated,
+                status=_claims_status,
+                superseded=_claims_superseded,
+                episode_num=_ep_num,
+                qualifiers=_claims_qualifiers)
         if _ep_num is not None and _ep_num >= \
                 CLAIM_COVERAGE_FROM_EPISODE:
-            check_claim_coverage(v, s)
+            with v.check('validator.claim_coverage'):
+                check_claim_coverage(v, s)
+    if _ep_num is None and _n_claim_bound \
+            and _claims_ledger is not None:
+        # WS3: a missing episode identity ABORTS — claim
+        # coverage keys on the identity and must not switch
+        # off silently on claim-bound data judged against
+        # a real ledger. (The episode-less edge-grid shape
+        # — claim ids as grammar data, no ledger in
+        # existence — keeps its recorded convention; its
+        # claim_coverage verdict reads NOT_APPLICABLE,
+        # never silently absent.)
+        v.add_incomplete(
+            "episode identity is missing: "
+            f"{_n_claim_bound} element(s) carry claim ids "
+            "but the shotlist declares no episode identity, "
+            "so claim coverage and licence completeness "
+            "cannot engage (WS3 honest producer)",
+            check_id='validator.episode_identity')
+    if _claims_ledger is None and not _n_claim_bound:
+        v.not_applicable('validator.claim_value_binding')
+        v.not_applicable('validator.duplicate_claim_ids')
+    if _ep_num is None or _ep_num < CLAIM_COVERAGE_FROM_EPISODE:
+        v.not_applicable('validator.claim_coverage')
     if _claims_ledger is None and _n_claim_bound \
             and _ep_num is not None:
         # The A-F4/F-31 discipline, applied to claim bindings
@@ -5258,7 +5497,7 @@ def _main_inner(v: Violations) -> int:
             f"did not run: {_n_claim_bound} element(s) carry "
             f"claim ids but --claims was not supplied, so no "
             f"plotted value was verified against the claim "
-            f"ledger")
+            f"ledger", check_id='validator.claim_value_binding')
     if _banned is not None:
         # Item 2 scan sources: the sealed narration (the
         # whitespace-joined copy the A-F4 binding already
@@ -5303,24 +5542,31 @@ def _main_inner(v: Violations) -> int:
                     f"{s.get('shot_id') or 'shot'} "
                     f"(displayed, joined, swapped)",
                     " ".join(reversed(_strings))))
-        check_banned_claims(
-            v, _sources, _banned,
-            refutations=_banned_refutations,
-            episode_num=_ep_num,
-            narration_text=_narr_text,
-            # Round 8 (re-attack 3, I4): the position map
-            # the record-mode excuse binds — the cue
-            # stream in order and each shot's cue ids, so
-            # a covered occurrence excuses only the cue
-            # that carries it and the shots bound to that
-            # cue, never an identical twin elsewhere.
-            cue_texts=[(_cid, _span["text"])
-                       for _cid, _span in cues.items()
-                       if _span.get("text")],
-            shot_cues={_s.get("shot_id"): _shot_cue_ids(_s)
-                       for _s in shots
-                       if _s.get("shot_id")})
-    check_dual_resolution(v, args.shotlist, shots)
+        with v.check('validator.banned_claims_scan'):
+            check_banned_claims(
+                v, _sources, _banned,
+                refutations=_banned_refutations,
+                episode_num=_ep_num,
+                narration_text=_narr_text,
+                # Round 8 (re-attack 3, I4): the position map
+                # the record-mode excuse binds — the cue
+                # stream in order and each shot's cue ids, so
+                # a covered occurrence excuses only the cue
+                # that carries it and the shots bound to that
+                # cue, never an identical twin elsewhere.
+                cue_texts=[(_cid, _span["text"])
+                           for _cid, _span in cues.items()
+                           if _span.get("text")],
+                shot_cues={_s.get("shot_id"): _shot_cue_ids(_s)
+                           for _s in shots
+                           if _s.get("shot_id")})
+    if _banned is None and not (_ep_num is not None and _ep_num
+                                >= BANNED_RECORDS_FROM_EPISODE):
+        v.not_applicable('validator.banned_claims_scan')
+    with v.check('validator.dual_resolution'):
+        check_dual_resolution(v, args.shotlist, shots)
+    v.ran('validator.narration_coverage_tiling')
+    v.ran('validator.duplicate_unknown_references')
 
     # Stability build: the contract set must cover every template
     # the format knows — a template added to limits.json without
@@ -5331,11 +5577,11 @@ def _main_inner(v: Violations) -> int:
               f"for template(s) "
               f"{sorted(set(lim_t) - _contract_templates)} — every "
               f"template in limits.json must carry a tested "
-              f"envelope (stability build)")
+              f"envelope (stability build)", check_id='validator.template_contracts')
 
     ids = [s.get("shot_id") for s in shots]
     if len(ids) != len(set(ids)):
-        v.add("duplicate shot_id in shot list")
+        v.add("duplicate shot_id in shot list", check_id='validator.duplicate_unknown_references')
 
     # ---- narration coverage + tiling ----
     # A cue is covered exactly once; consecutive shots sharing a cue_id
@@ -5362,17 +5608,17 @@ def _main_inner(v: Violations) -> int:
         silent_endcard = (not cue_ids and s.get("template") == "EndCard"
                           and s is shots[-1])
         if not silent_endcard and (not cue_ids or any(c not in cues for c in cue_ids)):
-            v.add(f"{s.get('shot_id')}: unknown cue_id(s) {cue_ids}")
+            v.add(f"{s.get('shot_id')}: unknown cue_id(s) {cue_ids}", check_id='validator.duplicate_unknown_references')
             continue
         if len(cue_ids) > 1:
             # a merged shot: must span exactly from the first cue's start
             # to the last cue's end, over consecutive cues
             idxs = [cue_order.index(c) for c in cue_ids]
             if idxs != list(range(idxs[0], idxs[0] + len(idxs))):
-                v.add(f"{s['shot_id']}: cue_ids {cue_ids} are not consecutive")
+                v.add(f"{s['shot_id']}: cue_ids {cue_ids} are not consecutive", check_id='validator.narration_coverage_tiling')
             if abs(s["start"] - cues[cue_ids[0]]["span_start"]) > 0.02 or \
                     abs(s["end"] - cues[cue_ids[-1]]["span_end"]) > 0.02:
-                v.add(f"{s['shot_id']}: merged shot does not span its cues exactly")
+                v.add(f"{s['shot_id']}: merged shot does not span its cues exactly", check_id='validator.narration_coverage_tiling')
             # Per-cue span sanity (v2.7, harvest-5 F1/F2): the outer
             # span check alone let a zero-length cue (span (6,6)) and
             # an inverted intermediate cue (9,5) pass inside a merged
@@ -5387,7 +5633,7 @@ def _main_inner(v: Violations) -> int:
                     v.add(f"{s['shot_id']}: merged cue {cid} has a "
                           f"non-positive span [{cspan['span_start']}, "
                           f"{cspan['span_end']}) — a merged shot tiles "
-                          f"over real cue spans only (v2.7, harvest-5 F1/F2)")
+                          f"over real cue spans only (v2.7, harvest-5 F1/F2)", check_id='validator.narration_coverage_tiling')
                 if j:
                     prev = cues[cue_ids[j - 1]]
                     if abs(cspan["span_start"] - prev["span_end"]) > 0.02:
@@ -5395,32 +5641,32 @@ def _main_inner(v: Violations) -> int:
                               f"in order — cue {cid} starts "
                               f"{cspan['span_start']} but cue "
                               f"{cue_ids[j - 1]} ends {prev['span_end']} "
-                              f"(v2.7, harvest-5 F1/F2)")
+                              f"(v2.7, harvest-5 F1/F2)", check_id='validator.narration_coverage_tiling')
             group_covered.update(cue_ids)
         elif cue_ids:
             cue = cues[cue_ids[0]]
             if s["start"] < cue["span_start"] - 0.02 or s["end"] > cue["span_end"] + 0.02:
                 v.add(f"{s['shot_id']}: shot [{s['start']}, {s['end']}) lies outside cue span "
-                      f"[{cue['span_start']}, {cue['span_end']})")
+                      f"[{cue['span_start']}, {cue['span_end']})", check_id='validator.narration_coverage_tiling')
             cue_segments.setdefault(cue_ids[0], []).append((s["start"], s["end"]))
         if prev_end is not None and abs(s["start"] - prev_end) > 0.02:
-            v.add(f"{s['shot_id']}: timeline gap/overlap — starts {s['start']} after previous end {prev_end}")
+            v.add(f"{s['shot_id']}: timeline gap/overlap — starts {s['start']} after previous end {prev_end}", check_id='validator.narration_coverage_tiling')
         prev_end = s["end"]
         if abs(s["duration_s"] - (s["end"] - s["start"])) > 0.02:
-            v.add(f"{s['shot_id']}: duration_s != end-start")
+            v.add(f"{s['shot_id']}: duration_s != end-start", check_id='validator.narration_coverage_tiling')
     for cue_id, cue in cues.items():
         if cue_id in group_covered:
             continue
         segs = sorted(cue_segments.get(cue_id, []))
         if not segs:
-            v.add(f"narration coverage broken: cue {cue_id} is not covered by any shot")
+            v.add(f"narration coverage broken: cue {cue_id} is not covered by any shot", check_id='validator.narration_coverage_tiling')
             continue
         tiles = (abs(segs[0][0] - cue["span_start"]) <= 0.02
                  and abs(segs[-1][1] - cue["span_end"]) <= 0.02
                  and all(abs(segs[i][1] - segs[i + 1][0]) <= 0.02 for i in range(len(segs) - 1)))
         if not tiles:
             v.add(f"narration coverage broken: cue {cue_id} segments {segs} do not tile "
-                  f"[{cue['span_start']}, {cue['span_end']}) exactly")
+                  f"[{cue['span_start']}, {cue['span_end']}) exactly", check_id='validator.narration_coverage_tiling')
 
     # ---- v2.7 A3: build-time text fidelity (statements/quotes
     # vs the locked narration; see check_text_fidelity) ----
@@ -5428,7 +5674,8 @@ def _main_inner(v: Violations) -> int:
     if args.fidelity_adjudications:
         extra_adj = json.loads(
             Path(args.fidelity_adjudications).read_text())
-    fidelity_stats = check_text_fidelity(v, shots, cues, extra_adj)
+    with v.check('validator.text_fidelity'):
+        fidelity_stats = check_text_fidelity(v, shots, cues, extra_adj)
 
     # ---- per-shot template / asset / text checks ----
     used_assets = {}
@@ -5436,11 +5683,25 @@ def _main_inner(v: Violations) -> int:
     prev_doc = None  # (shot_id, effective camera move) when the
     # previous shot in the list was a DocPage — the adjacency rule
     # below compares against it.
+    if shots:
+        # WS3: the inline per-shot checks below judge
+        # every shot; mark them ran so a clean run reads
+        # PASS, never INCOMPLETE-by-absence.
+        for _rid in ('validator.asset_existence',
+                     'validator.real_backing_rule',
+                     'validator.credit_checks',
+                     'validator.document_content_policy',
+                     'validator.camera_limits',
+                     'validator.template_caps_totals',
+                     'validator.docpage_band_derivation',
+                     'validator.endcard_position',
+                     'validator.first_reveal_offset'):
+            v.ran(_rid)
     for idx, s in enumerate(shots):
         sid = s.get("shot_id")
         tpl = s.get("template")
         if tpl not in lim_t:
-            v.add(f"{sid}: unknown template {tpl}")
+            v.add(f"{sid}: unknown template {tpl}", check_id='validator.template_contracts')
             continue
         dur = s["duration_s"]
         props = s.get("props") or {}
@@ -5457,22 +5718,24 @@ def _main_inner(v: Violations) -> int:
                 v.add(f"{sid}: DocPage camera move '{move}' repeats the adjacent "
                       f"previous document shot {prev_doc[0]} — consecutive document "
                       f"shots must vary the camera move (owner amendment 2026-11-24; "
-                      f"docs/DECISIONS.md)")
+                      f"docs/DECISIONS.md)", check_id='validator.camera_limits')
             prev_doc = (sid, move)
         else:
             prev_doc = None
         # Stability build: the template contract (required
         # fields / props / focal) is checked for every shot.
-        check_contract_fields(v, s, sid, tpl, props, contracts)
+        with v.check('validator.template_contracts'):
+            v.ran('focal_face.contract_focal_required')
+            check_contract_fields(v, s, sid, tpl, props, contracts)
         asset_id = s.get("asset_id")
         if tpl in ASSET_REQUIRED and not asset_id:
-            v.add(f"{sid}: {tpl} requires an asset")
+            v.add(f"{sid}: {tpl} requires an asset", check_id='validator.asset_existence')
         # credit-fit: the credit text is on-screen content
         credit = s.get("credit") or ""
         for bad in CREDIT_DENYLIST:
             if bad in credit.lower():
                 v.add(f"{sid}: credit {credit!r} names an unrelated modern institution "
-                      f"({bad!r}) — credit-fit rule (iteration -02)")
+                      f"({bad!r}) — credit-fit rule (iteration -02)", check_id='validator.credit_checks')
         # Format v2.0 (flaw F6): credit TEXT defects that shipped
         # on E6 — a production note rendered as a credit, a raw
         # Wikimedia category string, an HTML entity pasted into
@@ -5480,48 +5743,48 @@ def _main_inner(v: Violations) -> int:
         # below compares the string itself.
         if "generated in-house" in credit.lower():
             v.add(f"{sid}: credit {credit!r} is a production note, not a credit — "
-                  f"name the source or the channel (format v2.0)")
+                  f"name the source or the channel (format v2.0)", check_id='validator.credit_checks')
         if credit.lower().startswith("category:"):
-            v.add(f"{sid}: credit {credit!r} is a raw category string, not a credit (format v2.0)")
+            v.add(f"{sid}: credit {credit!r} is a raw category string, not a credit (format v2.0)", check_id='validator.credit_checks')
         if "&amp;" in credit or "&#" in credit:
             v.add(f"{sid}: credit {credit!r} contains an HTML entity — credits are "
-                  f"plain text bound to the pool record (format v2.0)")
+                  f"plain text bound to the pool record (format v2.0)", check_id='validator.credit_checks')
         # Format v2.0 (flaw F6a): a chart's credit names its DATA
         # SOURCE and renders from props.source; a chart shot
         # carries no free-text credit at all.
         if tpl in CHART_TEMPLATES:
             if credit:
                 v.add(f"{sid}: chart shots carry no free-text credit — the credit "
-                      f"renders from props.source, the data source (format v2.0)")
+                      f"renders from props.source, the data source (format v2.0)", check_id='validator.credit_checks')
             src = (props.get("source") or "").strip()
             if not src:
                 v.add(f"{sid}: chart template requires props.source — the data "
-                      f"source the on-screen credit names (format v2.0)")
+                      f"source the on-screen credit names (format v2.0)", check_id='validator.credit_checks')
             elif "generated in-house" in src.lower():
                 v.add(f"{sid}: chart source {src!r} names no data source — "
-                      f"'generated in-house' is a production note (format v2.0)")
+                      f"'generated in-house' is a production note (format v2.0)", check_id='validator.credit_checks')
         entry = None
         if asset_id:
             if asset_id in used_assets:
-                v.add(f"{sid}: asset {asset_id} already used by {used_assets[asset_id]} (no-repeat rule)")
+                v.add(f"{sid}: asset {asset_id} already used by {used_assets[asset_id]} (no-repeat rule)", check_id='validator.asset_existence')
             used_assets[asset_id] = sid
             entry = pool.get("assets", {}).get(asset_id)
             if entry is None:
-                v.add(f"{sid}: asset {asset_id} not in pool manifest")
+                v.add(f"{sid}: asset {asset_id} not in pool manifest", check_id='validator.asset_existence')
             else:
                 if entry.get("verdict") != "PASS":
-                    v.add(f"{sid}: asset {asset_id} verdict is {entry.get('verdict')}, not PASS")
+                    v.add(f"{sid}: asset {asset_id} verdict is {entry.get('verdict')}, not PASS", check_id='validator.asset_existence')
                 if args.assets_dir:
                     f = Path(args.assets_dir) / entry.get("file", "")
                     if not f.exists():
-                        v.add(f"{sid}: asset file missing on disk: {f}")
+                        v.add(f"{sid}: asset file missing on disk: {f}", check_id='validator.asset_existence')
                 if tpl in REAL_BACKING_REQUIRED:
                     if (entry.get("license") or "").strip().lower() == "generated in-house":
                         v.add(f"{sid}: {tpl} backing {asset_id} is a generated matte — "
-                              f"a real photo/document is required (black-screen rule)")
+                              f"a real photo/document is required (black-screen rule)", check_id='validator.real_backing_rule')
                     if not (entry.get("narration_line") or "").strip():
                         v.add(f"{sid}: {tpl} backing {asset_id} has no pool narration_line — "
-                              f"the per-line fit must be recorded (asset-fit rule)")
+                              f"the per-line fit must be recorded (asset-fit rule)", check_id='validator.real_backing_rule')
                 # Credit binding (format v2.0, flaw F6b): a credited
                 # shot's credit must EQUAL the pool entry's recorded
                 # credit for its asset. The pool credit is written
@@ -5535,11 +5798,11 @@ def _main_inner(v: Violations) -> int:
                     if not pc:
                         v.add(f"{sid}: pool entry {asset_id} records no credit — the "
                               f"on-screen credit is bound to the pool record; write it "
-                              f"once at sourcing (format v2.0)")
+                              f"once at sourcing (format v2.0)", check_id='validator.credit_checks')
                     elif credit != pc:
                         v.add(f"{sid}: credit {credit!r} does not match the pool record "
                               f"{pc!r} for {asset_id} — credits are bound to the pool "
-                              f"(format v2.0)")
+                              f"(format v2.0)", check_id='validator.credit_checks')
                 # Document-content policy (format v2.0, flaw F4):
                 # an asset the identity audit classed as document
                 # content (a page or note whose text IS the visual)
@@ -5552,51 +5815,62 @@ def _main_inner(v: Violations) -> int:
                         v.add(f"{sid}: asset {asset_id} is document-class content shown "
                               f"in {tpl} with no highlight declaration — declare "
                               f"props.band_none with the reason, or present the page "
-                              f"as a DocPage with a band (format v2.0)")
+                              f"as a DocPage with a band (format v2.0)", check_id='validator.document_content_policy')
                 # Root-fix build (2026-11-23), Stage A(c)+(d): the
                 # asset-binding audit and the focal/face geometry.
                 _nar = s.get("narration") or {}
                 _cue_ids = _nar.get("cue_ids") or ([_nar["cue_id"]] if _nar.get("cue_id") else [])
-                check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues,
-                                    synthetic=pool.get("synthetic") is True)
-                check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
-                check_contract_aspect(v, sid, tpl, props, entry,
-                                      contracts, args.assets_dir,
-                                      synthetic=pool.get("synthetic") is True)
+                with v.check('validator.asset_binding_audit'):
+                    check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues,
+                                        synthetic=pool.get("synthetic") is True)
+                with v.check('focal_face.face_in_frame'):
+                    v.ran('focal_face.focal_range_shape')
+                    v.ran('focal_face.mapshot_dead_focal')
+                    v.ran('focal_face.face_box_shape')
+                    v.ran('focal_face.focal_face_proximity')
+                    check_focal_face(v, sid, tpl, props, entry, args.assets_dir)
+                with v.check('validator.contract_aspect_envelope'):
+                    check_contract_aspect(v, sid, tpl, props, entry,
+                                          contracts, args.assets_dir,
+                                          synthetic=pool.get("synthetic") is True)
                 # Post-E8 fix build: the scoped face-box mandate
                 # for photo-subject assets (synthesis decision 5).
-                check_face_record(v, sid, asset_id, entry)
+                with v.check('focal_face.scoped_face_box_mandate'):
+                    v.ran('focal_face.face_box_shape')
+                    check_face_record(v, sid, asset_id, entry)
         # Root-fix build (2026-11-23), Stage A(b): every rendered
         # string is deny-listed before any render.
-        check_rendered_strings(v, sid, props)
+        with v.check('validator.rendered_string_audit'):
+            check_rendered_strings(v, sid, props)
         # v2.6 (red-team G3): the value<->valueText formatter
         # binding, checked here as the builder checks it.
-        check_value_text_binding(v, sid, props)
+        with v.check('validator.value_valuetext_binding'):
+            check_value_text_binding(v, sid, props)
         L = lim_t[tpl]
         cam = props.get("camera")
         if cam:
             for k in ("scaleFrom", "scaleTo"):
                 if not isinstance(cam.get(k), (int, float)) or not (1.0 <= cam[k] <= 1.4):
-                    v.add(f"{sid}: camera.{k} must be within [1.0, 1.4]")
+                    v.add(f"{sid}: camera.{k} must be within [1.0, 1.4]", check_id='validator.camera_limits')
             for k in ("txFrom", "txTo"):
                 if cam.get(k) is not None and not (-10 <= cam[k] <= 10):
-                    v.add(f"{sid}: camera.{k} must stay within +/-10% of frame width")
+                    v.add(f"{sid}: camera.{k} must stay within +/-10% of frame width", check_id='validator.camera_limits')
         if tpl == "PhotoFull":
             cap = props.get("caption")
             if cap:
                 if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
-                    v.add(f"{sid}: caption over {L['caption_max_chars']} chars")
+                    v.add(f"{sid}: caption over {L['caption_max_chars']} chars", check_id='validator.template_caps_totals')
                 check_window(v, sid, "caption", cap, dur, lim_g)
         elif tpl == "PhotoCard":
             card = props.get("card") or {}
             if isinstance(card.get("title"), str) and len(card["title"]) > L["title_max_chars"]:
-                v.add(f"{sid}: card title over {L['title_max_chars']} chars")
+                v.add(f"{sid}: card title over {L['title_max_chars']} chars", check_id='validator.template_caps_totals')
             if isinstance(card.get("subline"), str) and len(card["subline"]) > L["subline_max_chars"]:
-                v.add(f"{sid}: card subline over {L['subline_max_chars']} chars")
+                v.add(f"{sid}: card subline over {L['subline_max_chars']} chars", check_id='validator.template_caps_totals')
             if card.get("anchor", "bottom") not in ("bottom", "top"):
-                v.add(f"{sid}: card.anchor must be 'bottom' or 'top'")
+                v.add(f"{sid}: card.anchor must be 'bottom' or 'top'", check_id='validator.template_caps_totals')
             if card.get("side") not in (None, "left", "right"):
-                v.add(f"{sid}: card.side must be 'left' or 'right'")
+                v.add(f"{sid}: card.side must be 'left' or 'right'", check_id='validator.template_caps_totals')
             check_window(v, sid, "card", {"text": card.get("title", ""), "reveal": card.get("reveal"), "out": card.get("out")}, dur, lim_g)
             # G2 (v2.6): the PhotoCard subline rides the card's
             # window as its own element (layout: card-subline)
@@ -5607,7 +5881,7 @@ def _main_inner(v: Violations) -> int:
             if sub is not None:
                 if not isinstance(sub, str) \
                         or (sub != "" and not sub.strip()):
-                    v.add(f"{sid}: card-subline missing text")
+                    v.add(f"{sid}: card-subline missing text", check_id='validator.template_caps_totals')
                 elif sub.strip():
                     check_window(v, sid, "card-subline",
                                  {"text": sub,
@@ -5617,7 +5891,7 @@ def _main_inner(v: Violations) -> int:
             cap = props.get("caption")
             if cap:
                 if isinstance(cap.get("text"), str) and len(cap["text"]) > L["caption_max_chars"]:
-                    v.add(f"{sid}: doc caption over {L['caption_max_chars']} chars")
+                    v.add(f"{sid}: doc caption over {L['caption_max_chars']} chars", check_id='validator.template_caps_totals')
                 check_window(v, sid, "caption", cap, dur, lim_g)
             # The crop is read before the band (v2.9, item 1;
             # v2.11 Class I): the band derivation's view is
@@ -5630,9 +5904,9 @@ def _main_inner(v: Violations) -> int:
                 if shape:
                     v.add(f"{sid}: crop geometry malformed — "
                           f"{shape} (v2.7 fix round 1, "
-                          f"harvest-7 §1)")
+                          f"harvest-7 §1)", check_id='validator.docpage_band_derivation')
                 elif not (0 <= crop["x0"] < crop["x1"] <= 1 and 0 <= crop["y0"] < crop["y1"] <= 1):
-                    v.add(f"{sid}: crop geometry outside image or degenerate")
+                    v.add(f"{sid}: crop geometry outside image or degenerate", check_id='validator.docpage_band_derivation')
                 else:
                     crop_ok = crop
             # v2.11 (Class I): the authorable band rectangle
@@ -5646,21 +5920,22 @@ def _main_inner(v: Violations) -> int:
                       f"from the passage's measured ink: name "
                       f"the passage in props.passage and "
                       f"record the derivation in "
-                      f"props.band_derived")
+                      f"props.band_derived", check_id='validator.docpage_band_derivation')
             if "bandWindow" in props:
                 v.add(f"{sid}: props.bandWindow is deleted "
                       f"(v2.11, Class I) — the band's draw "
                       f"window derives from the camera "
                       f"landing and is judged on the manifest "
-                      f"(window_gates, check_render)")
+                      f"(window_gates, check_render)", check_id='validator.docpage_band_derivation')
             passage = props.get("passage")
             band = passage is not None
             if band:
-                check_band_derived(
-                    v, sid, passage,
-                    props.get("band_derived"), entry,
-                    crop=crop_ok,
-                    assets_dir=args.assets_dir)
+                with v.check('validator.docpage_band_derivation'):
+                    check_band_derived(
+                        v, sid, passage,
+                        props.get("band_derived"), entry,
+                        crop=crop_ok,
+                        assets_dir=args.assets_dir)
             focus = props.get("focus")
             focus_ok = False
             if focus:
@@ -5668,19 +5943,19 @@ def _main_inner(v: Violations) -> int:
                 if shape:
                     v.add(f"{sid}: focus geometry malformed — "
                           f"{shape} (v2.7 fix round 1, "
-                          f"harvest-7 §1)")
+                          f"harvest-7 §1)", check_id='validator.docpage_band_derivation')
                 elif not (0 <= focus["x0"] < focus["x1"] <= 1 and 0 <= focus["y0"] < focus["y1"] <= 1):
-                    v.add(f"{sid}: focus geometry outside image or degenerate")
+                    v.add(f"{sid}: focus geometry outside image or degenerate", check_id='validator.docpage_band_derivation')
                 else:
                     focus_ok = True
             if not band and not focus:
                 v.add(f"{sid}: DocPage needs a highlight band (props.passage) or a push-in focus — "
-                      f"an unmarked full page renders too small to read (iteration -02)")
+                      f"an unmarked full page renders too small to read (iteration -02)", check_id='validator.docpage_band_derivation')
             if not band and not props.get("band_none"):
                 v.add(f"{sid}: DocPage without a highlight band must declare "
                       f"props.band_none with the reason (document-as-evidence: the "
                       f"narration quotes no line from this page) — an undeclared "
-                      f"absence can hide a silently dropped band (v1.9)")
+                      f"absence can hide a silently dropped band (v1.9)", check_id='validator.docpage_band_derivation')
             # Visible-zoom centre rule (iteration -05): the zoom
             # target (focus, else band) must be centred in the view —
             # the layout engine enforces the 1.5–2.0 end zoom and
@@ -5701,7 +5976,7 @@ def _main_inner(v: Violations) -> int:
                 if abs(tcx - 0.5) > tol or abs(tcy - 0.5) > tol:
                     v.add(f"{sid}: DocPage zoom target centre ({tcx:.3f}, {tcy:.3f}) is not the "
                           f"view centre — crop the excerpt so the spoken lines sit at its centre "
-                          f"(visible-zoom rule, iteration -05)")
+                          f"(visible-zoom rule, iteration -05)", check_id='validator.docpage_band_derivation')
             # Land-and-hold mirror (iteration -06): the layout engine
             # computes the landing time as min(max zoom window,
             # duration - holdNeed) with holdNeed = the D6 reading
@@ -5717,7 +5992,7 @@ def _main_inner(v: Violations) -> int:
             if dur - need_hold < min_win - 1e-6:
                 v.add(f"{sid}: DocPage shot too short for a visible push-in + reading hold: "
                       f"{dur:.2f}s shot, hold {need_hold:.2f}s leaves a "
-                      f"{dur - need_hold:.2f}s zoom window < {min_win}s minimum (iteration -06)")
+                      f"{dur - need_hold:.2f}s zoom window < {min_win}s minimum (iteration -06)", check_id='validator.docpage_band_derivation')
             # Band draw-on (iteration -06; derivation v2.11
             # Class I): the draw window is no longer authored
             # data to mirror — it derives from the camera
@@ -5727,19 +6002,21 @@ def _main_inner(v: Violations) -> int:
         elif tpl == "MapShot":
             # Post-E8 fix build (R6-F10): path points are bounded
             # by the unit square + the contract-declared margin.
-            check_path_points(v, sid, props, contracts)
+            with v.check('validator.mapshot_path_points'):
+                check_path_points(v, sid, props, contracts)
             label = props.get("label")
             if label:
                 if isinstance(label.get("text"), str) and len(label["text"]) > L["label_max_chars"]:
-                    v.add(f"{sid}: map label over {L['label_max_chars']} chars")
+                    v.add(f"{sid}: map label over {L['label_max_chars']} chars", check_id='validator.template_caps_totals')
                 check_window(v, sid, "label", label, dur, lim_g)
         elif tpl in NUMBERCARD_TEMPLATES:
-            check_numbercard_design(v, sid, props, dur, L, lim_g, limits)
+            with v.check('validator.template_caps_totals'):
+                check_numbercard_design(v, sid, props, dur, L, lim_g, limits)
         elif tpl == "QuoteCard":
             q = props.get("quote") or {}
             if isinstance(q.get("text"), str) \
                     and len(q["text"]) > L["quote_max_chars"]:
-                v.add(f"{sid}: quote over {L['quote_max_chars']} chars")
+                v.add(f"{sid}: quote over {L['quote_max_chars']} chars", check_id='validator.template_caps_totals')
             check_window(v, sid, "quote", q, dur, lim_g)
             a = props.get("attribution")
             if a is not None:
@@ -5748,9 +6025,9 @@ def _main_inner(v: Violations) -> int:
                 # passed here on length alone.
                 if not isinstance(a.get("text"), str) \
                         or not a.get("text", "").strip():
-                    v.add(f"{sid}: attribution missing text")
+                    v.add(f"{sid}: attribution missing text", check_id='validator.template_caps_totals')
                 elif len(a["text"]) > L["attribution_max_chars"]:
-                    v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars")
+                    v.add(f"{sid}: attribution over {L['attribution_max_chars']} chars", check_id='validator.template_caps_totals')
                 # v2.7 (harvest-6 RT-05): the attribution is a
                 # D6-bearing text in layout (textWindow
                 # 'attribution'), but the validator never ran
@@ -5767,12 +6044,14 @@ def _main_inner(v: Violations) -> int:
                         else {**q, "text": a["text"]}
                     check_window(v, sid, "attribution", eff, dur, lim_g)
         elif tpl == "KineticStatement":
-            check_statement_design(v, sid, props, dur, L, lim_g, limits)
+            with v.check('validator.template_caps_totals'):
+                check_statement_design(v, sid, props, dur, L, lim_g, limits)
         elif tpl == "EndCard":
             endcards += 1
             if idx != len(shots) - 1:
-                v.add(f"{sid}: EndCard is not the last shot")
-            check_endcard_design(v, sid, props, dur, L, lim_g)
+                v.add(f"{sid}: EndCard is not the last shot", check_id='validator.endcard_position')
+            with v.check('validator.template_caps_totals'):
+                check_endcard_design(v, sid, props, dur, L, lim_g)
         elif tpl in CHART_TEMPLATES:
             # Format v1.4 chart family: mirror of the layout engine's
             # rules, including the totals invariants (a chart whose
@@ -5780,14 +6059,14 @@ def _main_inner(v: Violations) -> int:
             title = props.get("title")
             if title:
                 if isinstance(title.get("text"), str) and len(title["text"]) > L["title_max_chars"]:
-                    v.add(f"{sid}: chart title over {L['title_max_chars']} chars")
+                    v.add(f"{sid}: chart title over {L['title_max_chars']} chars", check_id='validator.template_caps_totals')
                 check_window(v, sid, "chart-title", title, dur, lim_g)
             if tpl in ("MoneyFlow", "MoneyFlow2"):
                 flow = props.get("flow") or {}
                 check_chart_window(v, sid, flow, dur, limits)
                 srcs = flow.get("sources") or []
                 if not (L["min_sources"] <= len(srcs) <= L["max_sources"]):
-                    v.add(f"{sid}: MoneyFlow needs {L['min_sources']}..{L['max_sources']} sources")
+                    v.add(f"{sid}: MoneyFlow needs {L['min_sources']}..{L['max_sources']} sources", check_id='validator.template_caps_totals')
                 total_sum = 0.0
                 for i, x in enumerate(srcs):
                     _str_check(v, sid, x.get("label"), L["label_max_chars"], f"flow source {i} label")
@@ -5795,7 +6074,7 @@ def _main_inner(v: Violations) -> int:
                     _num_check(v, sid, x.get("value"), f"flow source {i} value")
                     if isinstance(x.get("value"), (int, float)):
                         if x["value"] <= 0:
-                            v.add(f"{sid}: flow source {i} value must be > 0")
+                            v.add(f"{sid}: flow source {i} value must be > 0", check_id='validator.template_caps_totals')
                         total_sum += x["value"]
                 tgt = flow.get("target") or {}
                 _str_check(v, sid, tgt.get("label"), L["target_max_chars"], "flow target label")
@@ -5804,27 +6083,27 @@ def _main_inner(v: Violations) -> int:
                 if isinstance(tgt.get("value"), (int, float)) and srcs:
                     tol = L["totals_tolerance_frac"] * max(1.0, abs(tgt["value"]))
                     if abs(total_sum - tgt["value"]) > tol:
-                        v.add(f"{sid}: {tpl} totals invariant — sources sum {total_sum} != target {tgt['value']}")
+                        v.add(f"{sid}: {tpl} totals invariant — sources sum {total_sum} != target {tgt['value']}", check_id='validator.template_caps_totals')
             else:
                 chart = props.get("chart") or {}
                 check_chart_window(v, sid, chart, dur, limits)
                 if tpl == "BarChart":
                     bars = chart.get("bars") or []
                     if not (L["min_bars"] <= len(bars) <= L["max_bars"]):
-                        v.add(f"{sid}: BarChart needs {L['min_bars']}..{L['max_bars']} bars")
+                        v.add(f"{sid}: BarChart needs {L['min_bars']}..{L['max_bars']} bars", check_id='validator.template_caps_totals')
                     for i, b in enumerate(bars):
                         _str_check(v, sid, b.get("label"), L["label_max_chars"], f"bar {i} label")
                         _str_check(v, sid, b.get("valueText"), L["value_max_chars"], f"bar {i} valueText")
                         _num_check(v, sid, b.get("value"), f"bar {i} value")
                         if isinstance(b.get("value"), (int, float)) and b["value"] < 0:
-                            v.add(f"{sid}: bar {i} value must be >= 0 (signed bridges are WaterfallChart)")
+                            v.add(f"{sid}: bar {i} value must be >= 0 (signed bridges are WaterfallChart)", check_id='validator.template_caps_totals')
                     hl = chart.get("highlight")
                     if hl is not None and hl not in [b.get("label") for b in bars]:
-                        v.add(f"{sid}: BarChart highlight {hl!r} is not a bar label")
+                        v.add(f"{sid}: BarChart highlight {hl!r} is not a bar label", check_id='validator.template_caps_totals')
                 elif tpl == "LineChart":
                     pts = chart.get("points") or []
                     if not (L["min_points"] <= len(pts) <= L["max_points"]):
-                        v.add(f"{sid}: LineChart needs {L['min_points']}..{L['max_points']} points")
+                        v.add(f"{sid}: LineChart needs {L['min_points']}..{L['max_points']} points", check_id='validator.template_caps_totals')
                     for i, p in enumerate(pts):
                         _str_check(v, sid, p.get("label"), L["label_max_chars"], f"point {i} label")
                         _num_check(v, sid, p.get("value"), f"point {i} value")
@@ -5833,23 +6112,23 @@ def _main_inner(v: Violations) -> int:
                     vals = [p.get("value") for p in pts if isinstance(p.get("value"), (int, float))]
                     if len(vals) == len(pts) and vals:
                         if max(vals) == min(vals):
-                            v.add(f"{sid}: LineChart of a flat series says nothing — use NumberCard")
+                            v.add(f"{sid}: LineChart of a flat series says nothing — use NumberCard", check_id='validator.template_caps_totals')
                         else:
                             peak = vals.index(max(vals))
                             for i in {0, peak, len(pts) - 1}:
                                 if not pts[i].get("valueText"):
-                                    v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout")
+                                    v.add(f"{sid}: LineChart point {i} (first/peak/last) needs a valueText callout", check_id='validator.template_caps_totals')
                 elif tpl in ("DualLineChart", "DualLineChart2"):
                     series = chart.get("series") or []
                     if len(series) != 2:
-                        v.add(f"{sid}: {tpl} needs exactly 2 series")
+                        v.add(f"{sid}: {tpl} needs exactly 2 series", check_id='validator.template_caps_totals')
                     label_axes = []
                     for si, ser in enumerate(series):
                         _str_check(v, sid, ser.get("name"), L["label_max_chars"], f"series {si} name")
                         pts = ser.get("points") or []
                         label_axes.append([p.get("label") for p in pts])
                         if not (L["min_points"] <= len(pts) <= L["max_points"]):
-                            v.add(f"{sid}: DualLineChart series {si} needs {L['min_points']}..{L['max_points']} points")
+                            v.add(f"{sid}: DualLineChart series {si} needs {L['min_points']}..{L['max_points']} points", check_id='validator.template_caps_totals')
                         for i, p in enumerate(pts):
                             _str_check(v, sid, p.get("label"), L["label_max_chars"], f"series {si} point {i} label")
                             _num_check(v, sid, p.get("value"), f"series {si} point {i} value")
@@ -5860,13 +6139,13 @@ def _main_inner(v: Violations) -> int:
                             peak = vals.index(max(vals))
                             for i in {0, peak, len(pts) - 1}:
                                 if not pts[i].get("valueText"):
-                                    v.add(f"{sid}: {tpl} series {si} point {i} (first/peak/last) needs a valueText callout")
+                                    v.add(f"{sid}: {tpl} series {si} point {i} (first/peak/last) needs a valueText callout", check_id='validator.template_caps_totals')
                     if len(label_axes) == 2 and label_axes[0] != label_axes[1]:
-                        v.add(f"{sid}: {tpl} series must share one label axis")
+                        v.add(f"{sid}: {tpl} series must share one label axis", check_id='validator.template_caps_totals')
                     all_vals = [p.get("value") for ser in series for p in (ser.get("points") or [])
                                 if isinstance(p.get("value"), (int, float))]
                     if all_vals and max(all_vals) == min(all_vals):
-                        v.add(f"{sid}: {tpl} of two flat series says nothing")
+                        v.add(f"{sid}: {tpl} of two flat series says nothing", check_id='validator.template_caps_totals')
                 elif tpl == "AnimatedLineChart":
                     # v2.12 template expansion: the validator mirror
                     # of src/animated-line-chart.mjs — the same
@@ -5894,69 +6173,69 @@ def _main_inner(v: Violations) -> int:
                         # band_none is a declaration, not a
                         # visual prop; the layout ignores it.
                         if key not in ("source", "title", "caption", "chart", "focal", "camera", "band_none"):
-                            v.add(f"{sid}: AnimatedLineChart undeclared prop {key!r} — strict grammar (the contract declares source/title/caption/chart only)")
+                            v.add(f"{sid}: AnimatedLineChart undeclared prop {key!r} — strict grammar (the contract declares source/title/caption/chart only)", check_id='validator.template_caps_totals')
                     for key in chart:
                         if key not in ("points", "reveal", "out", "unit"):
-                            v.add(f"{sid}: AnimatedLineChart undeclared chart key {key!r} — strict grammar: the axis is derived (zero-anchored) and motion is the draw only; an axis override or extra motion is outside the contract")
+                            v.add(f"{sid}: AnimatedLineChart undeclared chart key {key!r} — strict grammar: the axis is derived (zero-anchored) and motion is the draw only; an axis override or extra motion is outside the contract", check_id='validator.template_caps_totals')
                     pts = chart.get("points") or []
                     if not (L["min_points"] <= len(pts) <= L["max_points"]):
-                        v.add(f"{sid}: AnimatedLineChart needs {L['min_points']}..{L['max_points']} points — a two-point line is a slope, not a series")
+                        v.add(f"{sid}: AnimatedLineChart needs {L['min_points']}..{L['max_points']} points — a two-point line is a slope, not a series", check_id='validator.template_caps_totals')
                     prev_x = None
                     solid_idx = []
                     for i, p in enumerate(pts):
                         if not isinstance(p, dict):
-                            v.add(f"{sid}: AnimatedLineChart point {i} is not an object")
+                            v.add(f"{sid}: AnimatedLineChart point {i} is not an object", check_id='validator.template_caps_totals')
                             continue
                         for key in p:
                             if key not in ("x", "label", "value", "valueText", "claim", "breakFromPrevious"):
-                                v.add(f"{sid}: AnimatedLineChart point {i}: undeclared key {key!r} — strict grammar")
+                                v.add(f"{sid}: AnimatedLineChart point {i}: undeclared key {key!r} — strict grammar", check_id='validator.template_caps_totals')
                         x = p.get("x")
                         if isinstance(x, (int, float)) and not isinstance(x, bool):
                             if prev_x is not None and x <= prev_x:
-                                v.add(f"{sid}: AnimatedLineChart point {i} x={x} is not strictly increasing")
+                                v.add(f"{sid}: AnimatedLineChart point {i} x={x} is not strictly increasing", check_id='validator.template_caps_totals')
                             prev_x = x
                         else:
-                            v.add(f"{sid}: AnimatedLineChart point {i} x must be a finite number")
+                            v.add(f"{sid}: AnimatedLineChart point {i} x must be a finite number", check_id='validator.template_caps_totals')
                         if p.get("label") is not None:
                             _str_check(v, sid, p.get("label"), L["label_max_chars"], f"point {i} label")
                         val = p.get("value")
                         if val is not None:
                             _num_check(v, sid, val, f"point {i} value")
                             if not (isinstance(p.get("claim"), str) and p.get("claim")):
-                                v.add(f"{sid}: AnimatedLineChart point {i} carries a value but no claim id — every plotted value is bound to a claim-ledger id")
+                                v.add(f"{sid}: AnimatedLineChart point {i} carries a value but no claim id — every plotted value is bound to a claim-ledger id", check_id='validator.claim_value_binding')
                             if p.get("valueText") is not None:
                                 _str_check(v, sid, p.get("valueText"), L["value_max_chars"], f"point {i} valueText")
                             solid_idx.append(i)
                         brk = p.get("breakFromPrevious")
                         if brk is not None:
                             if not isinstance(brk, dict):
-                                v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious must be an object")
+                                v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious must be an object", check_id='validator.template_caps_totals')
                             else:
                                 for key in brk:
                                     if key not in ("kind", "note"):
-                                        v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious: undeclared key {key!r}")
+                                        v.add(f"{sid}: AnimatedLineChart point {i} breakFromPrevious: undeclared key {key!r}", check_id='validator.template_caps_totals')
                                 _str_check(v, sid, brk.get("note"), L["note_max_chars"], f"point {i} break note")
                                 if i == 0:
-                                    v.add(f"{sid}: AnimatedLineChart point 0 cannot declare breakFromPrevious — there is no previous segment")
+                                    v.add(f"{sid}: AnimatedLineChart point 0 cannot declare breakFromPrevious — there is no previous segment", check_id='validator.template_caps_totals')
                     if pts:
                         if pts[0].get("label") is None:
-                            v.add(f"{sid}: AnimatedLineChart the first point must carry an axis label")
+                            v.add(f"{sid}: AnimatedLineChart the first point must carry an axis label", check_id='validator.template_caps_totals')
                         if pts[-1].get("label") is None:
-                            v.add(f"{sid}: AnimatedLineChart the last point must carry an axis label")
+                            v.add(f"{sid}: AnimatedLineChart the last point must carry an axis label", check_id='validator.template_caps_totals')
                     svals = [pts[i].get("value") for i in solid_idx
                              if isinstance(pts[i].get("value"), (int, float))]
                     if len(svals) == len(solid_idx) and svals:
                         if max(svals) == min(svals):
-                            v.add(f"{sid}: AnimatedLineChart of a flat series says nothing — use NumberCard")
+                            v.add(f"{sid}: AnimatedLineChart of a flat series says nothing — use NumberCard", check_id='validator.template_caps_totals')
                         else:
                             peak_i = solid_idx[svals.index(max(svals))]
                             for i in {solid_idx[0], peak_i, solid_idx[-1]}:
                                 if not pts[i].get("valueText"):
-                                    v.add(f"{sid}: AnimatedLineChart point {i} (first/peak/last) needs a valueText callout")
+                                    v.add(f"{sid}: AnimatedLineChart point {i} (first/peak/last) needs a valueText callout", check_id='validator.template_caps_totals')
                     _rev = chart.get("reveal") or []
                     if len(_rev) == 2 and isinstance(chart.get("out"), (int, float)):
                         if chart["out"] - _rev[1] < L["min_final_hold_s"] - 1e-6:
-                            v.add(f"{sid}: AnimatedLineChart final state holds {chart['out'] - _rev[1]:.2f}s < {L['min_final_hold_s']}s — the completed chart must rest (expansion gate: final state holds >= 2s)")
+                            v.add(f"{sid}: AnimatedLineChart final state holds {chart['out'] - _rev[1]:.2f}s < {L['min_final_hold_s']}s — the completed chart must rest (expansion gate: final state holds >= 2s)", check_id='validator.template_caps_totals')
                 elif tpl == "WaterfallChart":
                     start = chart.get("start") or {}
                     _str_check(v, sid, start.get("label"), L["label_max_chars"], "waterfall start label")
@@ -5964,7 +6243,7 @@ def _main_inner(v: Violations) -> int:
                     _num_check(v, sid, start.get("value"), "waterfall start value")
                     steps = chart.get("steps") or []
                     if not (1 <= len(steps) <= L["max_steps"]):
-                        v.add(f"{sid}: WaterfallChart needs 1..{L['max_steps']} steps")
+                        v.add(f"{sid}: WaterfallChart needs 1..{L['max_steps']} steps", check_id='validator.template_caps_totals')
                     for i, st in enumerate(steps):
                         _str_check(v, sid, st.get("label"), L["label_max_chars"], f"waterfall step {i} label")
                         _str_check(v, sid, st.get("valueText"), L["value_max_chars"], f"waterfall step {i} valueText")
@@ -5979,13 +6258,13 @@ def _main_inner(v: Violations) -> int:
                             end = start["value"] + sum(st["value"] for st in steps)
                             tol = L["totals_tolerance_frac"] * max(1.0, abs(tot["value"]))
                             if abs(end - tot["value"]) > tol:
-                                v.add(f"{sid}: WaterfallChart bridge does not close — start + steps = {end}, total says {tot['value']}")
+                                v.add(f"{sid}: WaterfallChart bridge does not close — start + steps = {end}, total says {tot['value']}", check_id='validator.template_caps_totals')
                 elif tpl == "SlopeChart":
                     _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "slope beforeLabel")
                     _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "slope afterLabel")
                     lines = chart.get("lines") or []
                     if not (L["min_lines"] <= len(lines) <= L["max_lines"]):
-                        v.add(f"{sid}: SlopeChart needs {L['min_lines']}..{L['max_lines']} lines")
+                        v.add(f"{sid}: SlopeChart needs {L['min_lines']}..{L['max_lines']} lines", check_id='validator.template_caps_totals')
                     for i, ln in enumerate(lines):
                         _str_check(v, sid, ln.get("label"), L["label_max_chars"], f"slope line {i} label")
                         _str_check(v, sid, ln.get("beforeText"), L["value_max_chars"], f"slope line {i} beforeText")
@@ -5994,7 +6273,7 @@ def _main_inner(v: Violations) -> int:
                         _num_check(v, sid, ln.get("after"), f"slope line {i} after")
                     hl = chart.get("highlight")
                     if hl is not None and hl not in [ln.get("label") for ln in lines]:
-                        v.add(f"{sid}: SlopeChart highlight {hl!r} is not a line label")
+                        v.add(f"{sid}: SlopeChart highlight {hl!r} is not a line label", check_id='validator.template_caps_totals')
                 elif tpl == "AreaCompare":
                     for key in ("before", "after"):
                         d = chart.get(key) or {}
@@ -6002,20 +6281,20 @@ def _main_inner(v: Violations) -> int:
                         _str_check(v, sid, d.get("valueText"), L["value_max_chars"], f"area {key} valueText")
                         _num_check(v, sid, d.get("value"), f"area {key} value")
                         if isinstance(d.get("value"), (int, float)) and d["value"] <= 0:
-                            v.add(f"{sid}: area {key} value must be > 0")
+                            v.add(f"{sid}: area {key} value must be > 0", check_id='validator.template_caps_totals')
                     b, a = (chart.get("before") or {}).get("value"), (chart.get("after") or {}).get("value")
                     if isinstance(b, (int, float)) and isinstance(a, (int, float)) and b > 0 and a > 0:
                         if max(b, a) / min(b, a) > L["max_ratio"]:
-                            v.add(f"{sid}: AreaCompare ratio over {L['max_ratio']} — the small magnitude vanishes; use BarChart")
+                            v.add(f"{sid}: AreaCompare ratio over {L['max_ratio']} — the small magnitude vanishes; use BarChart", check_id='validator.template_caps_totals')
                     cap = props.get("caption")
                     if cap:
                         if len(cap.get("text", "")) > L["caption_max_chars"]:
-                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars", check_id='validator.template_caps_totals')
                         check_window(v, sid, "chart-caption", cap, dur, lim_g)
                 elif tpl == "ShareDonut":
                     segs = chart.get("segments") or []
                     if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
-                        v.add(f"{sid}: ShareDonut needs {L['min_segments']}..{L['max_segments']} segments")
+                        v.add(f"{sid}: ShareDonut needs {L['min_segments']}..{L['max_segments']} segments", check_id='validator.template_caps_totals')
                     seg_sum = 0.0
                     for i, sg in enumerate(segs):
                         _str_check(v, sid, sg.get("label"), L["label_max_chars"], f"donut segment {i} label")
@@ -6023,7 +6302,7 @@ def _main_inner(v: Violations) -> int:
                         _num_check(v, sid, sg.get("value"), f"donut segment {i} value")
                         if isinstance(sg.get("value"), (int, float)):
                             if sg["value"] <= 0:
-                                v.add(f"{sid}: donut segment {i} value must be > 0")
+                                v.add(f"{sid}: donut segment {i} value must be > 0", check_id='validator.template_caps_totals')
                             seg_sum += sg["value"]
                     tot = chart.get("total") or {}
                     _str_check(v, sid, tot.get("valueText"), L["total_max_chars"], "donut total valueText")
@@ -6032,10 +6311,10 @@ def _main_inner(v: Violations) -> int:
                     if isinstance(tot.get("value"), (int, float)) and segs:
                         tol = L["totals_tolerance_frac"] * abs(tot["value"])
                         if abs(seg_sum - tot["value"]) > tol:
-                            v.add(f"{sid}: ShareDonut totals invariant — segments sum {seg_sum} != declared total {tot['value']}")
+                            v.add(f"{sid}: ShareDonut totals invariant — segments sum {seg_sum} != declared total {tot['value']}", check_id='validator.template_caps_totals')
                     hl = chart.get("highlight")
                     if hl is not None and hl not in [sg.get("label") for sg in segs]:
-                        v.add(f"{sid}: ShareDonut highlight {hl!r} is not a segment label")
+                        v.add(f"{sid}: ShareDonut highlight {hl!r} is not a segment label", check_id='validator.template_caps_totals')
                 elif tpl == "TimeBreakdown":
                     _str_check(v, sid, chart.get("beforeLabel"), L["head_max_chars"], "breakdown beforeLabel")
                     _str_check(v, sid, chart.get("afterLabel"), L["head_max_chars"], "breakdown afterLabel")
@@ -6043,7 +6322,7 @@ def _main_inner(v: Violations) -> int:
                     _num_check(v, sid, chart.get("afterTotal"), "breakdown afterTotal")
                     segs = chart.get("segments") or []
                     if not (L["min_segments"] <= len(segs) <= L["max_segments"]):
-                        v.add(f"{sid}: TimeBreakdown needs {L['min_segments']}..{L['max_segments']} segments")
+                        v.add(f"{sid}: TimeBreakdown needs {L['min_segments']}..{L['max_segments']} segments", check_id='validator.template_caps_totals')
                     sum_b = sum(sg["before"] for sg in segs if isinstance(sg.get("before"), (int, float)))
                     sum_a = sum(sg["after"] for sg in segs if isinstance(sg.get("after"), (int, float)))
                     for i, sg in enumerate(segs):
@@ -6054,9 +6333,9 @@ def _main_inner(v: Violations) -> int:
                         _num_check(v, sid, sg.get("after"), f"breakdown segment {i} after")
                     bt, at = chart.get("beforeTotal"), chart.get("afterTotal")
                     if isinstance(bt, (int, float)) and abs(sum_b - bt) > L["totals_tolerance_frac"] * abs(bt):
-                        v.add(f"{sid}: TimeBreakdown totals invariant — before segments sum {sum_b} != beforeTotal {bt}")
+                        v.add(f"{sid}: TimeBreakdown totals invariant — before segments sum {sum_b} != beforeTotal {bt}", check_id='validator.template_caps_totals')
                     if isinstance(at, (int, float)) and abs(sum_a - at) > L["totals_tolerance_frac"] * abs(at):
-                        v.add(f"{sid}: TimeBreakdown totals invariant — after segments sum {sum_a} != afterTotal {at}")
+                        v.add(f"{sid}: TimeBreakdown totals invariant — after segments sum {sum_a} != afterTotal {at}", check_id='validator.template_caps_totals')
                 elif tpl == "UnitGrid":
                     _num_check(v, sid, chart.get("total"), "unit grid total")
                     _num_check(v, sid, chart.get("highlighted"), "unit grid highlighted")
@@ -6066,15 +6345,15 @@ def _main_inner(v: Violations) -> int:
                         import math as _math
                         n = _math.isqrt(int(tot)) if float(tot).is_integer() else 0
                         if not float(tot).is_integer() or n * n != int(tot) or not (16 <= tot <= 100):
-                            v.add(f"{sid}: UnitGrid total must be a perfect square 16..100 (got {tot})")
+                            v.add(f"{sid}: UnitGrid total must be a perfect square 16..100 (got {tot})", check_id='validator.template_caps_totals')
                     hl = chart.get("highlighted")
                     if isinstance(hl, (int, float)) and isinstance(tot, (int, float)):
                         if not float(hl).is_integer() or not (0 <= hl <= tot):
-                            v.add(f"{sid}: UnitGrid highlighted must be an integer 0..total")
+                            v.add(f"{sid}: UnitGrid highlighted must be an integer 0..total", check_id='validator.template_caps_totals')
                     cap = props.get("caption")
                     if cap:
                         if len(cap.get("text", "")) > L["caption_max_chars"]:
-                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars")
+                            v.add(f"{sid}: chart caption over {L['caption_max_chars']} chars", check_id='validator.template_caps_totals')
                         check_window(v, sid, "chart-caption", cap, dur, lim_g)
                 elif tpl == "TimelineChart":
                     import re as _re
@@ -6087,25 +6366,25 @@ def _main_inner(v: Violations) -> int:
                     axis = chart.get("axis") or {}
                     a0, a1 = _mi(axis.get("from")), _mi(axis.get("to"))
                     if a0 is None or a1 is None or not a1 > a0:
-                        v.add(f"{sid}: TimelineChart axis is empty or malformed")
+                        v.add(f"{sid}: TimelineChart axis is empty or malformed", check_id='validator.template_caps_totals')
                     evs = chart.get("events") or []
                     if not (1 <= len(evs) <= L["max_events"]):
-                        v.add(f"{sid}: TimelineChart needs 1..{L['max_events']} events")
+                        v.add(f"{sid}: TimelineChart needs 1..{L['max_events']} events", check_id='validator.template_caps_totals')
                     for i, ev in enumerate(evs):
                         _str_check(v, sid, ev.get("label"), L["label_max_chars"], f"timeline event {i} label")
                         f, t = _mi(ev.get("from")), _mi(ev.get("to"))
                         if f is None or t is None or not t > f:
-                            v.add(f"{sid}: timeline event {i} ends before it starts or is malformed")
+                            v.add(f"{sid}: timeline event {i} ends before it starts or is malformed", check_id='validator.template_caps_totals')
                         elif a0 is not None and a1 is not None and (f < a0 or t > a1 + 1):
-                            v.add(f"{sid}: timeline event {i} lies outside the axis")
+                            v.add(f"{sid}: timeline event {i} lies outside the axis", check_id='validator.template_caps_totals')
                     miles = chart.get("milestones") or []
                     if len(miles) > L["max_milestones"]:
-                        v.add(f"{sid}: TimelineChart allows at most {L['max_milestones']} milestones")
+                        v.add(f"{sid}: TimelineChart allows at most {L['max_milestones']} milestones", check_id='validator.template_caps_totals')
                     for i, mstone in enumerate(miles):
                         _str_check(v, sid, mstone.get("label"), L["milestone_max_chars"], f"timeline milestone {i} label")
                         at = _mi(mstone.get("at"))
                         if at is None or (a0 is not None and a1 is not None and not (a0 <= at <= a1)):
-                            v.add(f"{sid}: timeline milestone {i} lies outside the axis or is malformed")
+                            v.add(f"{sid}: timeline milestone {i} lies outside the axis or is malformed", check_id='validator.template_caps_totals')
 
         # ---- first-reveal offset (iteration -02) ----
         # A shot whose full-frame element is a real image is never empty.
@@ -6141,16 +6420,25 @@ def _main_inner(v: Violations) -> int:
                 firsts.append(st["reveal"][0])
             max_off = first_reveal_max_off
             if not firsts:
-                v.add(f"{sid}: no real-image backing and no text element — empty shot")
+                v.add(f"{sid}: no real-image backing and no text element — empty shot", check_id='validator.first_reveal_offset')
             elif min(firsts) > max_off + 1e-6:
                 v.add(f"{sid}: first text reveals at {min(firsts):.2f}s with no real-image backing "
-                      f"(> {max_off}s first-reveal offset)")
+                      f"(> {max_off}s first-reveal offset)", check_id='validator.first_reveal_offset')
 
         # ---- complexity budgets + static-first contract ----
-        check_complexity(v, s, sid, tpl, props, asset_id, limits)
+        with v.check('validator.complexity_budgets'):
+            check_complexity(v, s, sid, tpl, props, asset_id, limits)
     if endcards > 1:
-        v.add("more than one EndCard")
+        v.add("more than one EndCard", check_id='validator.endcard_position')
 
+    if v.unmapped():
+        # WS3 fail-closed: a finding with no call-site
+        # check_id is unmapped — named, never absorbed.
+        v.add_incomplete(
+            "unmapped violation(s) with no registry "
+            "check_id (honest-producer failure): "
+            + "; ".join(v.unmapped()),
+            check_id='validator.input_load')
     if v:
         print(f"VALIDATOR FAIL ({len(v.items)} violations):")
         for item in v.items:
