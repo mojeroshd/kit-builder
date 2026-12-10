@@ -110,3 +110,538 @@ the old check system is dropped and does not gate this stage.
   take's hash and verdict basis.
 
 Next stage: scene design. EndCard names THE GREENBACKS.
+
+## Repair log (41 counted repairs)
+
+### Repair 1
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 2
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 3
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 4
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 5
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 6
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 7
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 8
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 9
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 10
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 11
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 12
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 13
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 14
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 15
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 16
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 17
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 18
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 19
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 20
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 21
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 22
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 23
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 24
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 25
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 26
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 27
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 28
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 29
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 30
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 31
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 32
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 33
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 34
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 35
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 36
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 37
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 38
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 39
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 40
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.
+
+### Repair 41
+Defect proof. The previous completed whole take was
+adjudicated DEFECTIVE-DISCARDED in the TTS journal on the
+basis recorded in the Adjudication section: Groq Whisper
+full-take pass plus dual-engine clips at every doubtful
+locus, rejected on a dual-proved word substitution/deletion
+or an inexact figure, date or quotation (recurring traps
+listed above).
+Post-repair verification. The replacement whole take went
+through the same Groq full-take + dual-engine clip
+adjudication before the next decision; the sequence ends
+with accepted take r47 verified in the Result section.

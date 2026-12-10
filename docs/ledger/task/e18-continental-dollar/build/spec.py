@@ -238,7 +238,7 @@ def build_spec(H):
         "S44": QC("E18_047", "operated",
                   "\"This operated significantly in "
                   "depreciating the whole mass.\"",
-                  "BENJAMIN FRANKLIN · LATER"),
+                  "FRANKLIN · LATER"),
         "S45": KSEG("photo-franklin", [("E18_047", 14, None)],
                     zone="lower"),
         "S46": KSW("photo-bread-shop", ["E18_048", "E18_049"]),
@@ -258,16 +258,16 @@ def build_spec(H):
         "S52": QC("E18_059", "waggon",
                   "\"scarcely purchase a waggon load of "
                   "provision\"",
-                  "GEORGE WASHINGTON · APRIL 1779"),
+                  "WASHINGTON · APRIL 1779"),
         "S53": KSEG("photo-letter-writing",
                     [("E18_059", 19, None)]),
         "S54": QC("E18_060", "wonderful",
                   "\"This Currency as we manage it is a "
                   "wonderful Machine\"",
-                  "BENJAMIN FRANKLIN · APRIL 22, 1779"),
+                  "FRANKLIN · APRIL 1779"),
         "S55": QC("E18_061", "imperceptible",
                   "\"a Kind of imperceptible Tax\"",
-                  "BENJAMIN FRANKLIN · APRIL 22, 1779"),
+                  "FRANKLIN · APRIL 1779"),
         "S56": KSEG("photo-widow", [("E18_062", 0, 10)]),
 "S57": KSG("photo-supplier-wagon", [
             ("The signal was not hidden.", "E18_062", "signal")],

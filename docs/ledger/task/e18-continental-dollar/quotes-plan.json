@@ -3,7 +3,7 @@
   "claim_id": "C15",
   "section": "Exhibit",
   "source": "sources/madison-1780.md",
-  "text": "the 200,000,000 of Dollars now in circulation into a real debt of 5,000,000 by establishing the exchange at 40 for 1"
+  "text": "the 200,000,000 of Dollars now in circulation"
  },
  {
   "claim_id": "C02",
@@ -64,11 +64,5 @@
   "section": "Echo",
   "source": "sources/ellsworth-1787.md",
   "text": "a favorable moment to shut and bar the door against paper money"
- },
- {
-  "claim_id": "C26",
-  "section": "Echo",
-  "source": "sources/constitution.md",
-  "text": "emit Bills of Credit"
  }
 ]

@@ -1,0 +1,165 @@
+{
+  "episode": "e18-continental-dollar",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "prev_digest": "ab99faa49e0988b8454a82207b2d6a08d020ed856ebc116fb6c36c5c15785b50",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:22:50+00:00",
+      "sha256": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "cac422b1a5e056666ec96d1259b1f4ef52a6e1e6dd2ba201fcf38ad8505d44f1"
+          },
+          "independent_review": {
+            "artifact": "gate2-review-sheet.md",
+            "sha256": "82d85dd0bc857da4d7337bc0d4d82244fc18f75a87bd45fca2742d31cd679d91"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "4ffb291491d0b220118424895839ff27cadca24289f27f5cd3a20df654c9b74d"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "9e2027f2e8680e6c06c20b5c5ea8cf554e80d3d5eb0a45b09ff46f54a285682e"
+          }
+        },
+        "reviewer": "Gate 2 review sheet + claim ledger bound by hash; x3/x5 PASS in lock-checklist.md"
+      },
+      "prev_digest": "021050eda6ef51cbeea6e55235cc6210d5ecac7345ed2598eb23fc88f4cd92f7",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:30:14+00:00",
+      "sha256": "283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        },
+        {
+          "rule": "T5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "prev_digest": null,
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:22:48+00:00",
+      "sha256": "0243ec03e94ccf14974570d451ac66bb2be7dc8756372a7ffd06f69b63490803"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "5601a5397e11ac00072d86378bcf934a041b53c16d8fedad7b1534572af559fd"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "a1672de02c5e51e50d745236fbcaced9ab616c5eac29da2fef7f6f4294a0a47d"
+        },
+        "repair_requests": 41,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "build/voice/tts-journal.jsonl",
+          "sha256": "ff9adc6c79dec020de5ea1a44a59ced03a3fb34323028756d44ef017da53590b"
+        }
+      },
+      "date": "2026-12-10",
+      "prev_digest": "1348f0e4a5848a250777b733b6849edd3b6af83f1f93287568766040e63addf9",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:46:41+00:00",
+      "sha256": "a1672de02c5e51e50d745236fbcaced9ab616c5eac29da2fef7f6f4294a0a47d"
+    }
+  },
+  "state_sha256": "2493fde8338415fc25fff6526d659d63a2f789297d4aefb38f29a58a65cab057"
+}
