@@ -1,0 +1,15 @@
+{
+ "blocker": "Analytics API refused the pull; token scope lacks yt-analytics.readonly: insufficientPermissions",
+ "date": "2026-12-10",
+ "entry": "scripts/analytics_checkpoint.py --video-id ID --checkpoint-day 7|14|30 --out DIR",
+ "fallback": "read the checkpoint numbers in YouTube Studio",
+ "http_status": 403,
+ "missing_scope": "yt-analytics.readonly",
+ "provenance": "Dated blocker record of the executed 2026-12-10 pull, as recorded in docs/CAPABILITIES.md (Analytics checkpoint pull — BLOCKED on scope). Committed 2026-12-10 as the referenced evidence artifact (verifier item 9); the script's own dated output was not previously in the repo. No credentials, tokens, or video IDs are recorded here — none were in the CAPABILITIES record, and none are invented to fill this file.",
+ "schema": "timeledger.analytics-checkpoint.v1",
+ "status": "blocked",
+ "token_scopes": [
+  "youtube.force-ssl",
+  "youtube.upload"
+ ]
+}
