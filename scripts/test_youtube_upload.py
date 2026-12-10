@@ -410,6 +410,16 @@ class BoundaryTests(unittest.TestCase):
         import episode_state as E
         self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
         os.environ[E.TEST_SENTINEL_ENV] = "1"
+        # Hermetic catalogue (audit fix 2026-12-10): fixtures
+        # must not inherit the real E18 production marking.
+        self._cat_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._cat_tmp.cleanup)
+        cat = Path(self._cat_tmp.name) / "series-catalogue.json"
+        cat.write_text(json.dumps({"published": [], "queue": [
+            {"topic": "Fixture Topic",
+             "card_title": "FIXTURE"}]}), encoding="utf-8")
+        self._old_catalogue = os.environ.get(E.CATALOGUE_ENV)
+        os.environ[E.CATALOGUE_ENV] = str(cat)
         self._prev_clock = E._set_clock_for_tests(
             lambda: datetime(2026, 11, 25, 12, 0,
                              tzinfo=timezone.utc))
@@ -422,6 +432,10 @@ class BoundaryTests(unittest.TestCase):
             os.environ.pop(E.TEST_SENTINEL_ENV, None)
         else:
             os.environ[E.TEST_SENTINEL_ENV] = self._old_sentinel
+        if self._old_catalogue is None:
+            os.environ.pop(E.CATALOGUE_ENV, None)
+        else:
+            os.environ[E.CATALOGUE_ENV] = self._old_catalogue
 
     def fake_api(self, channel_id=None, publish_ats=(), track_kind="standard",
                  served_cues=("One.", "Two.")):
