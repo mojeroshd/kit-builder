@@ -7845,6 +7845,63 @@ class AuditSeals(EpisodeStateFixture):
         self.assertTrue(any('still stands in the queue' in e
                             for e in
                             E.catalogue_consistency_errors(both)))
+        # Freshness (verifier verdict 2026-12-10): the
+        # internal check alone passed E15 standing as
+        # scheduled after it published. With a channel
+        # read-back mapping supplied, that shape flags.
+        read_back = {e['video_id']: 'published'
+                     for e in real['published']}
+        self.assertEqual(
+            E.catalogue_consistency_errors(
+                real, channel_read_back=read_back), [])
+        stale = json.loads(json.dumps(real))
+        last = stale['published'].pop()
+        stale['scheduled'].insert(0, {
+            'n': last['n'], 'topic': last['topic'],
+            'publish_date': '2026-12-10'})
+        # Internal consistency alone cannot see it...
+        self.assertEqual(
+            E.catalogue_consistency_errors(stale), [])
+        # ...the read-back can: the channel shows the
+        # video published, no published entry claims it.
+        errs = E.catalogue_consistency_errors(
+            stale, channel_read_back=read_back)
+        self.assertTrue(any(last['video_id'] in e
+                            and 'stale catalogue' in e
+                            for e in errs), errs)
+        # A published entry the channel does not show as
+        # published flags; an empty read-back is not a
+        # pass; a non-mapping read-back fails closed.
+        missing = dict(read_back)
+        missing[last['video_id']] = 'private'
+        errs = E.catalogue_consistency_errors(
+            real, channel_read_back=missing)
+        self.assertTrue(any('not shown as published' in e
+                            for e in errs), errs)
+        self.assertTrue(E.catalogue_consistency_errors(
+            real, channel_read_back={}))
+        self.assertTrue(any('not a mapping' in e for e in
+                            E.catalogue_consistency_errors(
+                                real,
+                                channel_read_back=['x'])))
+        # A scheduled entry carrying a video_id the
+        # channel already shows published flags by name.
+        sched_live = json.loads(json.dumps(real))
+        sched_live['scheduled'][0]['video_id'] = 'VIDX'
+        errs = E.catalogue_consistency_errors(
+            sched_live,
+            channel_read_back=dict(read_back, VIDX={
+                'status': 'public'}))
+        self.assertTrue(any('already published on the '
+                            'channel read-back' in e
+                            for e in errs), errs)
+        # Scheduled numbering / duplication is internal.
+        bad_sched = json.loads(json.dumps(real))
+        bad_sched['scheduled'][0]['n'] += 5
+        self.assertTrue(any('scheduled entries must be '
+                            'numbered' in e for e in
+                            E.catalogue_consistency_errors(
+                                bad_sched)))
 
 
 if __name__ == '__main__':

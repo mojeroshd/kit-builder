@@ -383,6 +383,23 @@ SUPERSEDED_PHRASES = (
     'tie sparse varied sound effects', 'SFX varied, sparse',
     'do not render or publish video', 'Do not deliver an image or asset list',
     'DONE_WITH_CONCERNS', 'The owner approves the locked script',
+    # Verifier verdict 2026-12-10: the RUNBOOK's legacy
+    # three-competitor cap, and the seeding stop-list item
+    # the owner reversed the same day (DECISIONS entry
+    # carries the 'active wording replaced:' line).
+    'Select at most three competitor videos',
+    'at most three competitor videos',
+    'No routine Reddit/Quora link posting',
+)
+
+# Named-route mandates banned from the skills archive too
+# (verifier verdict 2026-12-10: cold-review mandated
+# Gemini web for the F8 stills review; F7/F8 say any
+# independent reviewer route actually run counts).
+SKILL_BANNED_PHRASES = (
+    'Gemini web (mandatory',
+    'the Gemini web route is mandatory',
+    'the ChatGPT web route is required',
 )
 
 
@@ -616,6 +633,55 @@ class RulesDocumentation(unittest.TestCase):
         for guidance in ('supply the requested full English competitor transcripts',
                          'when transcripts are missing, ask the owner'):
             self.assertEqual([], obsolete_guidance_regressions('example.md', 'active', 'status', guidance))
+        # Verifier verdict 2026-12-10: the RUNBOOK carries
+        # the uncapped competitor audit order (not the
+        # legacy three-video cap) and the publication
+        # read-back duty; Arkivism sits in the image-stage
+        # checklist proper, licence from the original page.
+        runbook = ' '.join((ROOT / 'docs/RUNBOOK.md')
+                           .read_text(encoding='utf-8').split())
+        self.assertIn('uncapped competitor audit', runbook)
+        self.assertIn('no three-video cap', runbook)
+        self.assertIn('Publication verification supplies the '
+                      'channel read-back', runbook)
+        self.assertIn('channel_read_back=', runbook)
+        checklist = ' '.join(
+            (ROOT / 'docs/PER-VIDEO-CHECKLIST.md')
+            .read_text(encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', checklist)
+        self.assertIn('licence binds from the ORIGINAL '
+                      'source page only', checklist)
+        stage_rules = ' '.join(
+            (ROOT / 'docs/STAGE_RULES.md')
+            .read_text(encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', stage_rules)
+        self.assertIn("never from Arkivism's label",
+                      stage_rules)
+        # Studio post-upload order + packs-in-GitHub in
+        # all three homes (verifier verdict 2026-12-10).
+        for name, text in (('RUNBOOK', runbook),
+                           ('STAGE_RULES', stage_rules),
+                           ('CHECKLIST', checklist)):
+            for phrase in ('base custom thumbnail FIRST',
+                           'location United States',
+                           'recording date on publication '
+                           'day only',
+                           'guide comment posted and pinned',
+                           'docs/audit/<pack-name>/',
+                           'never as chat attachments'
+                           if name != 'CHECKLIST' else
+                           'never sent to the owner'):
+                self.assertIn(phrase, text, f'{name}: {phrase}')
+        taste = ' '.join((ROOT / 'skills/channel-taste/'
+                          'SKILL.md').read_text(
+                              encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', taste)
+        self.assertIn('ORIGINAL source page only', taste)
+        cold = ' '.join((ROOT / 'skills/cold-review/'
+                         'SKILL.md').read_text(
+                             encoding='utf-8').split())
+        self.assertIn('no named route is mandatory', cold)
+        self.assertIn('480p', cold)
 
     def test_agent_entry_points_to_both_sources(self):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
@@ -796,6 +862,12 @@ class RulesDocumentation(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertTrue(superseded_phrase_errors(
                     {'docs/RULES.md': 'prefix ' + phrase + ' suffix'}))
+        for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+            text = skill.read_text(encoding='utf-8')
+            for phrase in SKILL_BANNED_PHRASES:
+                self.assertNotIn(
+                    phrase.lower(), text.lower(),
+                    f'{phrase!r} in {skill}')
         decisions = (ROOT / 'docs/DECISIONS.md').read_text(encoding='utf-8')
         self.assertIn('`active wording replaced:`', decisions)
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',

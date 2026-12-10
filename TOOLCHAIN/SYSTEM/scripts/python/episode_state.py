@@ -2028,26 +2028,48 @@ def _comparison_evidence_errors(entry, base=None,
             for p in problems]
 
 
-def catalogue_consistency_errors(catalogue):
-    """Internal-consistency verdicts for the series
-    catalogue (audit finding 8b; owner order,
+def catalogue_consistency_errors(catalogue,
+                                 channel_read_back=None):
+    """Consistency verdicts for the series catalogue
+    (audit finding 8b; owner order, 2026-12-10;
+    freshness extension, external verifier verdict
     2026-12-10).
 
     The catalogue is the EndCard gate's independent
     truth, maintained by hand at topic/publication; a
     stale edit (a published episode still heading the
-    queue) certifies a wrong NEXT card. This check
-    judges the document against ITSELF only — no episode
+    queue) certifies a wrong NEXT card. No episode
     numbers are hardcoded, so it stays true as the
     catalogue advances: published entries numbered
-    1..N in order with unique topics and video ids; the
-    queue non-empty (its head is the next unproduced
+    1..N in order with unique topics and video ids;
+    scheduled entries numbered consecutively after the
+    published run, no scheduled/in-production topic
+    already published (topic or alias) or queued, and
+    no topic in two places at once; the queue
+    non-empty (its head is the next unproduced
     episode), every queued topic carrying its card
-    title, no queued or in-production topic already
-    published (topic or alias), and no topic in two
-    places at once. Freshness against the channel
-    itself remains compare_catalogue's read-back job at
-    publication.
+    title.
+
+    Freshness: internal consistency alone compares the
+    catalogue to itself — E15 stayed 'scheduled' after
+    it published and every internal check passed. When
+    `channel_read_back` is supplied it is judged too:
+    a mapping {video_id: status} (status 'published'/
+    'public', 'scheduled', 'private', …; a value may
+    also be a mapping carrying 'status'/'privacy')
+    read back from the channel at publication
+    verification (docs/RUNBOOK.md, publication
+    verification). A published entry the read-back
+    does not show as published, a channel-published
+    video no published entry claims (the stale
+    'scheduled' shape), and a scheduled/in-production
+    entry whose video is already published are each
+    flagged. channel_read_back=None means no read-back
+    was performed and only the internal verdicts run —
+    absence of a read-back is never itself a pass on
+    freshness; the caller that claims freshness must
+    supply the mapping (an empty mapping flags every
+    published entry as missing).
     """
     if not isinstance(catalogue, dict):
         return ['series catalogue is not a JSON object']
@@ -2147,6 +2169,131 @@ def catalogue_consistency_errors(catalogue):
                     + ' still stands in the queue — the '
                     'queue head is then not the next '
                     'unproduced episode')
+    scheduled = catalogue.get('scheduled')
+    if scheduled is None:
+        scheduled = []
+    if not isinstance(scheduled, list):
+        errors.append('series catalogue scheduled is not '
+                      'a list')
+        scheduled = []
+    seen_scheduled = {}
+    for offset, entry in enumerate(scheduled):
+        want_n = len(published) + offset + 1
+        if not isinstance(entry, dict):
+            errors.append('scheduled entry ' + str(offset)
+                          + ' is not an object')
+            continue
+        if entry.get('n') != want_n:
+            errors.append(
+                'scheduled entries must be numbered '
+                'consecutively after the published run; '
+                'entry ' + str(offset) + ' carries n='
+                + repr(entry.get('n')) + ', expected '
+                + str(want_n))
+        topic = norm(entry.get('topic'))
+        if not topic:
+            errors.append('scheduled entry ' + str(offset)
+                          + ' carries no topic')
+            continue
+        if topic in published_names:
+            errors.append(
+                'scheduled entry ' + repr(entry.get('topic'))
+                + ' is already published (published entry '
+                + str(published_names[topic]) + ') — a '
+                'published episode still standing as '
+                'scheduled is a stale catalogue')
+        if topic in seen_queue:
+            errors.append(
+                'scheduled entry ' + repr(entry.get('topic'))
+                + ' still stands in the queue')
+        if topic in seen_scheduled:
+            errors.append('scheduled topic '
+                          + repr(entry.get('topic'))
+                          + ' appears twice as scheduled')
+        seen_scheduled[topic] = offset
+        vid = entry.get('video_id')
+        if isinstance(vid, str) and vid.strip() \
+                and vid in seen_ids:
+            errors.append(
+                'video_id ' + vid + ' is claimed by '
+                'published entry ' + str(seen_ids[vid])
+                + ' and scheduled entry '
+                + repr(entry.get('topic')))
+    if isinstance(current, dict) \
+            and current.get('n') is not None \
+            and current.get('n') != len(published) \
+            + len(scheduled) + 1:
+        errors.append(
+            'in_production carries n='
+            + repr(current.get('n')) + ', expected '
+            + str(len(published) + len(scheduled) + 1)
+            + ' (after the published and scheduled runs)')
+    if isinstance(current, dict) \
+            and norm(current.get('topic')) in seen_scheduled:
+        errors.append(
+            'in_production topic '
+            + repr(current.get('topic'))
+            + ' also stands as scheduled')
+    if channel_read_back is not None:
+        if not isinstance(channel_read_back, dict):
+            errors.append(
+                'channel read-back is not a mapping '
+                '{video_id: status} — freshness cannot '
+                'be verified from it')
+        else:
+            def read_status(value):
+                if isinstance(value, dict):
+                    value = value.get('status') \
+                        or value.get('privacy') \
+                        or value.get('privacy_status')
+                return value.strip().lower() \
+                    if isinstance(value, str) else ''
+            live = {vid for vid, value
+                    in channel_read_back.items()
+                    if read_status(value)
+                    in ('published', 'public')}
+            for entry in published:
+                if not isinstance(entry, dict):
+                    continue
+                vid = entry.get('video_id')
+                if isinstance(vid, str) and vid.strip() \
+                        and vid not in live:
+                    errors.append(
+                        'published entry '
+                        + str(entry.get('n')) + ' ('
+                        + str(entry.get('topic')) + ', '
+                        + vid + ') is not shown as '
+                        'published by the channel '
+                        'read-back — catalogue/channel '
+                        'mismatch')
+            for vid in sorted(live):
+                if vid not in seen_ids:
+                    errors.append(
+                        'channel read-back shows ' + str(vid)
+                        + ' published but no published '
+                        'catalogue entry claims it — a '
+                        'stale catalogue (an episode '
+                        'published on the channel still '
+                        'standing as scheduled or '
+                        'unrecorded)')
+            for label, entries in (
+                    ('scheduled', scheduled),
+                    ('in_production',
+                     [current] if isinstance(current, dict)
+                     else [])):
+                for entry in entries:
+                    if not isinstance(entry, dict):
+                        continue
+                    vid = entry.get('video_id')
+                    if isinstance(vid, str) \
+                            and vid in live:
+                        errors.append(
+                            label + ' entry '
+                            + repr(entry.get('topic'))
+                            + ' (' + vid + ') is already '
+                            'published on the channel '
+                            'read-back — move it to '
+                            'published')
     if _parse_date(catalogue.get('updated')) is None:
         errors.append('series catalogue carries no parseable '
                       'updated date')

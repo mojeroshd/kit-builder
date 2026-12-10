@@ -120,6 +120,22 @@ expect("the append adds the entry with its video_id",
        str(new["published"][-1]))
 expect("the append removes the topic from the queue",
        new["queue"] == [], str(new["queue"]))
+SCHED_CAT = {"published": [
+                 {"n": 14, "topic": "Panic of 1893",
+                  "aliases": [], "video_id": "VID14"}],
+             "scheduled": [
+                 {"n": 15, "topic": "The Bank Holiday, 1933",
+                  "publish_date": "2026-12-10"},
+                 {"n": 16, "topic": "Black Friday, 1869",
+                  "publish_date": "2026-12-12"}],
+             "queue": []}
+sched_new = cc.append_published(
+    SCHED_CAT, "The Bank Holiday, 1933", "VID15")
+expect("the append removes the topic from scheduled "
+       "(E15 stayed scheduled after publishing)",
+       [s["n"] for s in sched_new["scheduled"]] == [16]
+       and sched_new["published"][-1]["n"] == 15,
+       str(sched_new))
 expect("the append does not mutate the input",
        len(CAT["published"]) == 2 and len(CAT["queue"]) == 1)
 
@@ -240,7 +256,7 @@ expect("without titles the comparison is id-only "
 import json as _json  # noqa: E402
 
 ROOT = HERE.parents[2]
-REAL_CAT = _json.loads(
+_FULL_CAT = _json.loads(
     (ROOT / "docs" / "series-catalogue.json")
     .read_text())
 REAL_TITLES = {
@@ -271,6 +287,18 @@ REAL_TITLES = {
     "C-9568b9wqU": "Executive Order 6102: The Day "
                    "America Had to Hand Over Its Gold",
 }
+# The recorded-title control covers exactly the entries
+# whose channel titles were read back and recorded above
+# (E1-E13). Later published entries (E14 on) carry no
+# recorded title here — inventing one would fake the
+# read-back; their freshness is judged at publication
+# verification against the live channel read-back
+# (episode_state.catalogue_consistency_errors with
+# channel_read_back; docs/RUNBOOK.md).
+REAL_CAT = dict(_FULL_CAT)
+REAL_CAT["published"] = [
+    e for e in _FULL_CAT["published"]
+    if e.get("video_id") in REAL_TITLES]
 out = cc.compare_catalogue(REAL_CAT, list(REAL_TITLES),
                            uploaded_titles=REAL_TITLES)
 expect("the real catalogue (E1-E13) passes against "
