@@ -88,3 +88,28 @@ append E17 to docs/series-catalogue.json on episode/e17
 is running; set the Studio recording date to 2026-12-15
 and verify by reopening the edit page; then one short
 plain-Persian report to the owner.
+
+## Studio steps — DONE 2026-12-10 (verified by reopening the edit page)
+
+- Metadata saved: title 1 exact; description read back
+  character-for-character against publication-package.md;
+  the 14 package tags exact (263/500).
+- Captions: captions.srt uploaded as English (United
+  States) and published in the subtitle editor.
+- Playlists: added to "Gold & Silver" and
+  "Panics & Crashes" (read-back: 2 playlists).
+- Base thumbnail T1.jpg uploaded FIRST and saved.
+- Test & compare saved with the three pairs; it starts
+  at publication (Studio shows it ineligible while the
+  video is not yet public — expected).
+- TITLE 3 TRIM (coordinator-approved at the Studio
+  step): the package title 3 is 103 characters, over
+  YouTube's 100-character limit; Studio refused to save
+  the test. Saved form (99 characters): "The Panic of
+  1837: The President Who Answered a Banking Collapse by
+  Divorcing Government From Banks" — "the" removed
+  before "Government"; meaning unchanged. The packet
+  title above remains the Gate-2 candidate of record.
+- Location: United States. Schedule read back:
+  public Tue 2026-12-15 16:00 ET. Recording date: none
+  (set on publication day by the verification job).
