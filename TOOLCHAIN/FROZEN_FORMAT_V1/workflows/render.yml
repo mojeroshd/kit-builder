@@ -17,6 +17,16 @@
 # ride a prerelease of THIS repo, so every download below uses the
 # job's built-in GITHUB_TOKEN — no other credential exists in this
 # workflow. The render uses no API keys; QC stays a gate.
+# PRIVACY (owner decision 2026-12-10, delete-now + delete-after-
+# render): while this repo is public (Actions-quota expedient),
+# the inputs prerelease and every film artifact are publicly
+# downloadable, which the K09 never-list forbids for unreleased
+# film/narration/script. Exposure is therefore bounded to the
+# render window: artifacts retain 1 day (the minimum), the
+# cleanup job below deletes the inputs prerelease when the join
+# ends (any outcome; a re-run re-uploads inputs), and the agent
+# deletes the run's artifacts immediately after pulling the film
+# locally (RUNBOOK). Audit packs are exempt by design.
 # Standing route rule (owner, 2026-12-06; parity round
 # 2026-12-07): during the trial phase THIS workflow is the
 # render route — the boxes return only once the workflow is
@@ -372,7 +382,7 @@ jobs:
             out/${{ env.PADDED }}.mp4.evidence.json
             out/${{ env.PADDED }}.mp4.pkthashes
             out/timing.json
-          retention-days: 7
+          retention-days: 1
 
   join:
     needs: render
@@ -804,7 +814,7 @@ jobs:
             out/run-record.json
             out/run-record.timings.json
             out/timings.md
-          retention-days: 7
+          retention-days: 1
       - name: Upload final film
         # Parity round (2026-12-07) — supersedes the Batch
         # 15 withholding below it in history: the film now
@@ -825,5 +835,26 @@ jobs:
         with:
           name: final-film
           path: out/final.mp4
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore
+
+  cleanup:
+    # Privacy (owner 2026-12-10): delete the inputs prerelease as
+    # soon as the join ends, any outcome, so unreleased
+    # narration/script is public only for the render window.
+    # Film artifacts retain 1 day and are deleted by the agent
+    # right after the local pull (they cannot be deleted here:
+    # the local verify-and-sign bridge still needs them).
+    needs: join
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Delete render inputs prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_TAG: ${{ inputs.inputs_tag }}
+        run: |
+          gh release delete "$INPUTS_TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes \
+            || echo "inputs prerelease $INPUTS_TAG already gone"
