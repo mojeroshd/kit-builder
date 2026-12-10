@@ -174,6 +174,19 @@ EXPECTED_IDS = [
     'stage.x5_exact_quote', 'stage.x3_narration_numbers',
     'stage.t5_catalogue_maintenance', 'stage.v3_tts_route',
     'stage.p2_channel_identity',
+    # WS5 dispositions: un-inventoried refusal groups
+    'stage.record_integrity', 'stage.attestation_coverage',
+    'stage.exceptions_register', 'stage.closed_packet_list',
+    'stage.topic_catalogue_marking', 'stage.text_lock_evidence',
+    'stage.x7_quote_plan', 'stage.tts_journal_binding',
+    'stage.voice_alignment_binding', 'stage.voice_repair_log',
+    'stage.seal_trust_bindings', 'stage.adjudication_release',
+    'upload.package_metadata', 'upload.publish_slot',
+    'upload.qc_block', 'upload.rights_status',
+    'upload.repair_note', 'upload.caption_binding',
+    'upload.release_record', 'render.preflight_binding',
+    'render.chunk_evidence', 'render.encode_floor',
+    'render.join_proof', 'render.assembly',
     # shadow + measurement (inventory 84-85)
     'parity.film_parity_check', 'tool.asset_mix',
     # standalone tools (inventory 86-93)
@@ -195,11 +208,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 102 ids',
-           len(EXPECTED_IDS) == 102
-           and len(set(EXPECTED_IDS)) == 102)
-    expect('(a) the registry has exactly 102 entries',
-           len(REG) == 102, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 126 ids',
+           len(EXPECTED_IDS) == 126
+           and len(set(EXPECTED_IDS)) == 126)
+    expect('(a) the registry has exactly 126 entries',
+           len(REG) == 126, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -252,14 +265,14 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 80 (the corrected inventory '
+           'family is exactly 104 (the corrected inventory '
            'total: 75 + A4 + the three preflight runner '
            'guards, fix round 2)',
-           len(counted) == 80, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 86 (80 counted + '
+           len(counted) == 104, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 110 (104 counted + '
            '6 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 86, f'got {len(blocking)}')
+           len(blocking) == 110, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',

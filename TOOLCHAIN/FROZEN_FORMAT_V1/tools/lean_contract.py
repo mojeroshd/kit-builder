@@ -1079,6 +1079,142 @@ CHECK_REGISTRY = {
                 'Ledger); registered so the fact is '
                 'reported as a precondition verdict, not '
                 'only enforced inside the upload route.'},
+    # --- WS5 dispositions (2026-12-10): every
+    # un-inventoried refusal group gets a row BEFORE
+    # episode_state.py is touched. Grouped by mechanism;
+    # full inventory in docs/audit/
+    # migration-ws5-dispositions-2026-12-10.md. Category
+    # members without a verdict producer are shadow;
+    # trust/attestation/adjudication are named carve-outs;
+    # scheduling/register/catalogue are bookkeeping.
+    'stage.record_integrity': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Seal record load/schema/self-hash, artifact path containment, previous-stage + every-artifact re-hash, prev_digest chain (episode_state.py:743-912,8450-8660). Producer: error list, no registry verdict yet.'},
+    'stage.attestation_coverage': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'carve_out',
+        'note': 'Attestation set exact-coverage/shape + na bans (episode_state.py:6920-7031). The 44 rules themselves: 8 machine (deleted from ep18, WS5), 24 mixed, 12 pure-human checklist (docs/audit/migration-ws5-dispositions-2026-12-10.md). Carve-out: gates release_ready until flip replaces it.'},
+    'stage.exceptions_register': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': 'Waiver register structure/applicability (episode_state.py:1199-1450). Bookkeeping: reported, never a release fact.'},
+    'stage.closed_packet_list': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': 'Closed-packets list integrity + closed rewrite refusal (episode_state.py:1307,8420,9075). Step 0 idempotent: E13 already listed, E15 not closed until publication verifies.'},
+    'stage.topic_catalogue_marking': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': 'Topic catalogue marking refusals incl. start_production (episode_state.py:8834-9300, catalogue_check.py:400). Bookkeeping with T5.'},
+    'stage.text_lock_evidence': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': 'claim_binding',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Text-lock evidence binding + content schemas (episode_state.py:7033-7300,7908). Shadow: error-list producer, no registry verdict yet.'},
+    'stage.x7_quote_plan': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': 'claim_binding',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'X7 quote plan: declared quotes contiguous in locked narration, no dropped governing negation (episode_state.py:8234). Machine today via seal; shadow in report until producer emits verdict.'},
+    'stage.tts_journal_binding': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': 'word_sync',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'TTS journal binding + take counts vs recorded counts (episode_state.py:7293). Beside V1 take-count (advisory) and V3 route (shadow).'},
+    'stage.voice_alignment_binding': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': 'word_sync',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Sealed narration alignment binding: hash, internal consistency, narration/ASR chains (episode_state.py:7511).'},
+    'stage.voice_repair_log': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': 'word_sync',
+        'role': 'advisory', 'blocks_today': True,
+        'note': 'Repair log binding/sections/journal cross-count (episode_state.py:7734). Proof presence machine, proof truth human.'},
+    'stage.seal_trust_bindings': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'carve_out',
+        'note': 'Bound-preflight trust complex: D6/D15 resolution, input/self hashes, receipt, staleness, face derivation, root-fix bindings, full_render + final_gates bindings (episode_state.py:2089-6400). Largest unregistered block; one entry, not split per sub-check. Carve-out gates release_ready.'},
+    'stage.adjudication_release': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'carve_out',
+        'note': 'Named-FAIL adjudication release + class binding (episode_state.py:5976-6400). Carve-out: a released FAIL must stay visible.'},
+    'upload.package_metadata': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Publication package titles/description/tags presence + YouTube limits (youtube_upload.py:131).'},
+    'upload.publish_slot': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': '16:00 America/New_York daily slot, one per day (youtube_upload.py:316). Scheduling bookkeeping, not a release fact (P1 machine half).'},
+    'upload.qc_block': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': 'final_viewing',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Gemini QC block: status, pass record, budget accounting, verdict FAIL, deliverable hash (youtube_upload.py:460-565). Shadow until verdict producer.'},
+    'upload.rights_status': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': 'licence_record',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Per-asset rights_status declared and acceptable; absent/unreviewed refuses (youtube_upload.py:566-596). Shadow until verdict producer.'},
+    'upload.repair_note': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': 'repair_note required at >=10 repairs (youtube_upload.py:597). Bookkeeping.'},
+    'upload.caption_binding': {
+        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
+        'category': 'word_sync',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Caption hash binding + alignment chain + SRT validation vs locked narration + insert/read-back (youtube_upload.py:1199-1700). Shadow until verdict producer.'},
+    'upload.release_record': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check.py',
+        'category': 'final_viewing',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Release record: cold_pass PASS independent of cutter/owner, owner_view approved, both hash-bound (release_check.py:161-265, WS4). Shadow in report; release_check already enforces from E18.'},
+    'render.preflight_binding': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'Render-route preflight binding + package verify-inputs in every job (render_chunks.py:3823-4023, package_render_inputs.py:415, render.yml).'},
+    'render.chunk_evidence': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
+        'category': 'render_integrity',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Chunk evidence carry/load bindings: spec/input/env/plan/file/frame/dims/codec (render_chunks.py:1599,4155-4400).'},
+    'render.encode_floor': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
+        'category': 'render_integrity',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Encode-floor bitrate: unmeasurable/filler/frames-dims/below-floor refusals (render_chunks.py:1185).'},
+    'render.join_proof': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
+        'category': 'render_integrity',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Join proof: packet-identity, seams, chunk-contract, parameter sets, container (render_chunks.py:2502). Gate outcomes exist, no registry id until now.'},
+    'render.assembly': {
+        'home': 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py',
+        'category': 'render_integrity',
+        'role': 'shadow', 'blocks_today': True,
+        'note': 'Assembly: gate-trio binding, segment dims, concat/mux, audio bake refusals (render_chunks.py:3078-3300).'},
     # --- shadow + measurement (inventory 84-85) ---
     'parity.film_parity_check': {
         'home': _TOOLS + 'film_parity_check.py',
