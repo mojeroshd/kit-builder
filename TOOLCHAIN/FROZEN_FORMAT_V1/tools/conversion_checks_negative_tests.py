@@ -271,15 +271,60 @@ expect("t5 non-dict entry INCOMPLETE",
        cc.t5_catalogue(
            {"queue": ["x"], "published": []},
            "Topic")[0], "INCOMPLETE")
-# _emit round-trip through the release loader.
+# _emit round-trip through the release loader, bound.
 import io as _io
 import contextlib as _ctx
+import json as _json
+_BINDING = {"episode": 18, "inputs_sha256": "a" * 64,
+            "tool_commit": "c8de212"}
 _buf = _io.StringIO()
 with _ctx.redirect_stdout(_buf):
-    cc._emit(cc.X3_ID, "FAIL", ["figure binds nothing"])
+    cc._emit(cc.X3_ID, "FAIL", ["figure binds nothing"],
+             binding=_BINDING)
 _doc = lc.load_verdicts_doc(_buf.getvalue())
 expect("conversion _emit round-trips load_verdicts_doc",
        _doc["verdicts"], {cc.X3_ID: "FAIL"})
+expect("conversion _emit carries the packet binding",
+       {k: _doc[k] for k in _BINDING}, _BINDING)
+# Unbound / malformed-binding emission refuses.
+for _bad in (None, {}, {**_BINDING, "episode": 0},
+             {**_BINDING, "inputs_sha256": "xyz"},
+             {**_BINDING, "tool_commit": " "}):
+    try:
+        with _ctx.redirect_stdout(_io.StringIO()):
+            cc._emit(cc.X3_ID, "PASS", [], binding=_bad)
+        expect(f"conversion _emit refuses binding {_bad!r}",
+               "accepted", "refused")
+    except ValueError:
+        expect(f"conversion _emit refuses binding {_bad!r}",
+               "refused", "refused")
+# CLI: binding args are required and emitted.
+import tempfile as _tf
+from pathlib import Path as _P
+with _tf.TemporaryDirectory() as _td:
+    _resp = _P(_td) / "channels.json"
+    _resp.write_text(_json.dumps(
+        {"items": [{"id": cc.EXPECTED_CHANNEL_ID}]}))
+    _buf = _io.StringIO()
+    with _ctx.redirect_stdout(_buf):
+        _rc = cc.main(["p2", "--channels-response",
+                       str(_resp), "--episode", "18",
+                       "--inputs-sha256", "a" * 64,
+                       "--tool-commit", "c8de212"])
+    _doc = _json.loads(_buf.getvalue())
+    expect("conversion CLI p2 bound PASS",
+           (_rc, _doc["verdicts"],
+            _doc["episode"], _doc["inputs_sha256"],
+            _doc["tool_commit"]),
+           (0, {cc.P2_ID: "PASS"}, 18, "a" * 64, "c8de212"))
+    try:
+        with _ctx.redirect_stderr(_io.StringIO()):
+            cc.main(["p2", "--channels-response", str(_resp)])
+        expect("conversion CLI without binding refuses",
+               "accepted", "refused")
+    except SystemExit:
+        expect("conversion CLI without binding refuses",
+               "refused", "refused")
 
 print("conversion_checks_negative_tests: "
       + ("ALL PASS" if not fails else f"{len(fails)} FAIL"))

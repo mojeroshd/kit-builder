@@ -149,8 +149,73 @@ def _release_binding(release):
             "tool_commit": commit}
 
 
+_GATING_EVIDENCE = {
+    # registry id -> evidence hash field the gating
+    # producer document must carry for a PASS to count:
+    # the producer names the bytes it judged, or the
+    # verdict is a declaration wearing its kind.
+    **{rid: "state_sha256"
+       for rid in lc.GATING_PRODUCER_IDS
+       if rid.startswith("stage.")},
+    "upload.package_metadata": "package_sha256",
+    "render.preflight_binding": "render_inputs_sha256",
+}
+
+
+def _producer_origin(doc, verdicts, what):
+    """Which producer a verdict document is, by its kind.
+
+    The gating-producers document owns exactly
+    GATING_PRODUCER_IDS (count equality — the producer
+    always emits all nine, INCOMPLETE where an input is
+    missing, so a partial document is not its output)
+    and must carry the evidence hash for every PASS.
+    The conversion document owns only conversion ids.
+    Any other document is generic: its verdicts for
+    producer-owned ids are declarations and read
+    INCOMPLETE at release (see release_check)."""
+    kind = doc.get("kind")
+    if kind == "gating_verdicts":
+        if doc.get("schema") != 1 \
+                or set(verdicts) != lc.GATING_PRODUCER_IDS:
+            raise ReleaseRefused(
+                f"{what} claims kind gating_verdicts but "
+                "does not carry schema 1 and exactly the "
+                "nine gating-producer ids — not the "
+                "producer's output")
+        evidence = doc.get("evidence")
+        if not isinstance(evidence, dict):
+            raise ReleaseRefused(
+                f"{what} is a gating_verdicts document "
+                "with no evidence hashes — the bytes "
+                "judged are unnamed")
+        for rid, verdict in sorted(verdicts.items()):
+            field = _GATING_EVIDENCE[rid]
+            if verdict == "PASS" and not _SHA256.match(
+                    str(evidence.get(field, ""))):
+                raise ReleaseRefused(
+                    f"{what}: {rid} PASS carries no "
+                    f"evidence.{field} hash — a PASS over "
+                    "unnamed bytes is declaration")
+        return "gating"
+    if kind == "conversion_verdicts":
+        if doc.get("schema") != 1 \
+                or not verdicts \
+                or not set(verdicts) \
+                <= lc.CONVERSION_PRODUCER_IDS:
+            raise ReleaseRefused(
+                f"{what} claims kind conversion_verdicts "
+                "but carries ids conversion_checks.py "
+                "does not own — not the producer's output")
+        return "conversion"
+    return "generic"
+
+
 def _verdicts_from_doc(doc, what, binding):
-    """One verdict document -> {registry id: verdict}.
+    """One verdict document -> ({registry id: verdict},
+    origin). Origin names the producer shape the
+    document proved: 'gating', 'conversion',
+    'check_render', 'preflight' or 'generic'.
 
     Accepted shapes (the producers that exist): the WS3
     producer document {verdicts, findings, incomplete,
@@ -169,7 +234,8 @@ def _verdicts_from_doc(doc, what, binding):
         except ValueError as exc:
             raise ReleaseRefused(
                 f"{what}: {exc}") from exc
-        return dict(parsed["verdicts"])
+        verdicts = dict(parsed["verdicts"])
+        return verdicts, _producer_origin(doc, verdicts, what)
     if doc.get("tool") == "check_render" \
             and isinstance(doc.get("sections"), dict):
         # Seventh verdict A: check_render's outcomes
@@ -199,7 +265,7 @@ def _verdicts_from_doc(doc, what, binding):
                 raise ReleaseRefused(
                     f"{what}: check_render section {sec} "
                     f"outcome {outcome!r} is not a verdict")
-        return lc.merge_check_verdicts(out)
+        return lc.merge_check_verdicts(out), 'check_render'
     if "check_verdicts" in doc:
         # F5: unmapped/findings/incomplete refuse in
         # this shape exactly as in the verdicts shape.
@@ -226,7 +292,7 @@ def _verdicts_from_doc(doc, what, binding):
         if verdicts.get("preflight.validator") == "FAIL" \
                 and "validator" in lc.excused_layers(doc):
             verdicts["preflight.validator"] = "PASS"
-        return verdicts
+        return verdicts, 'preflight'
     raise ReleaseRefused(
         f"{what} is neither a producer verdict document "
         "nor a preflight record — a plain verdict map is "
@@ -450,14 +516,18 @@ def release_check(release_path, film_path, verdict_paths,
         "release record")
     binding = _release_binding(release)
     maps = []
+    origins = {}
     for vp in verdict_paths:
         doc = _load_json(
             _read_committed(repo, commit, vp,
                             f"verdict document {vp}")
             .decode("utf-8"),
             f"verdict document {vp}")
-        maps.append(_verdicts_from_doc(
-            doc, f"verdict document {vp}", binding))
+        verdict_map, origin = _verdicts_from_doc(
+            doc, f"verdict document {vp}", binding)
+        maps.append(verdict_map)
+        for rid in verdict_map:
+            origins[rid] = origin
     try:
         verdicts = lc.merge_check_verdicts(*maps)
     except ValueError as exc:
@@ -509,10 +579,37 @@ def release_check(release_path, film_path, verdict_paths,
                 "final_gates.audio_master_sha256 — the "
                 "packet names the master by hash, not "
                 "the caller")
-        # A: gating ids with no producer read INCOMPLETE;
-        # a declared PASS for one is declaration, not
+        # A: producer-owned ids count only from their
+        # producer's document. The nine gating ids
+        # (gating_producers.py) and the conversion ids
+        # (conversion_checks.py, incl. the deciding P2
+        # precondition) declared in any other document
+        # read INCOMPLETE — a declared PASS is not
         # evidence. F7 derives from the validated
-        # cold_pass/owner_view record.
+        # cold_pass/owner_view record. No underived
+        # gating id remains (UNDERIVED_GATING_IDS is
+        # empty); the loop stays as the named rule.
+        for rid, want_origin in (
+                [(r, "gating")
+                 for r in sorted(lc.GATING_PRODUCER_IDS)]
+                + [(r, "conversion")
+                   for r in sorted(
+                       lc.CONVERSION_PRODUCER_IDS)]):
+            if rid in verdicts \
+                    and origins.get(rid) != want_origin \
+                    and verdicts[rid] != "FAIL":
+                # A declared FAIL stands (the safe
+                # direction; an explicit FAIL is never
+                # stage- or origin-dropped). PASS and
+                # NOT_APPLICABLE outside the producer
+                # document are declarations.
+                if verdicts[rid] == "PASS":
+                    problems.append(
+                        f"{rid} PASS was declared outside "
+                        f"its producer's {want_origin} "
+                        "document; it reads INCOMPLETE "
+                        "at release")
+                verdicts[rid] = "INCOMPLETE"
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(

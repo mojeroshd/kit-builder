@@ -281,18 +281,36 @@ def test_registry_ast_and_producers():
            len(keys) == 127 and len(set(keys)) == 127,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
-    # pinned and named, never silently declarable.
-    expect('(a) no-producer gating set is the pinned 21',
-           len(lean_contract.NO_PRODUCER_GATING_IDS) == 21
+    # pinned and named, never silently declarable. The
+    # nine underived ids gained the gating producer
+    # 2026-12-10; what remains producer-less is
+    # check_render.* + F7, both derivable from producer
+    # records, so the underived set is empty.
+    expect('(a) no-producer gating set is the pinned 12',
+           len(lean_contract.NO_PRODUCER_GATING_IDS) == 12
            and lean_contract.NO_PRODUCER_GATING_IDS
            <= set(REG))
-    expect('(a) underived gating set excludes F7 and '
-           'check_render (derivable producer records)',
-           not any(r.startswith('check_render.')
-                   for r in
-                   lean_contract.UNDERIVED_GATING_IDS)
-           and 'stage.f7_final_film_cold_review' not in
-           lean_contract.UNDERIVED_GATING_IDS)
+    expect('(a) gating producer owns the nine formerly '
+           'underived ids, disjoint from producer-less',
+           len(lean_contract.GATING_PRODUCER_IDS) == 9
+           and lean_contract.GATING_PRODUCER_IDS <= set(REG)
+           and not lean_contract.GATING_PRODUCER_IDS
+           & lean_contract.NO_PRODUCER_GATING_IDS)
+    expect('(a) conversion producer owns its five ids',
+           len(lean_contract.CONVERSION_PRODUCER_IDS) == 5
+           and lean_contract.CONVERSION_PRODUCER_IDS
+           <= set(REG))
+    expect('(a) underived gating set is empty (every '
+           'gating id has a producer or a derivable '
+           'producer record)',
+           lean_contract.UNDERIVED_GATING_IDS == frozenset())
+    expect('(a) flip blockers shrink by the nine '
+           'produced ids: 40 -> 31, none of the nine '
+           'named',
+           len(lean_contract.flip_blockers()) == 31
+           and not lean_contract.GATING_PRODUCER_IDS
+           & set(lean_contract.flip_blockers()),
+           str(lean_contract.flip_blockers()))
     # Duck verdict: dispositions doc vs registry for
     # the six named entries.
     six = {
