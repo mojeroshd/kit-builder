@@ -44,7 +44,9 @@ def all_pass_verdicts():
     for rid, entry in lc.CHECK_REGISTRY.items():
         if entry["role"] in ("core", "subordinate",
                              "precondition") \
-                or entry.get("disposition") == "carve_out":
+                or entry.get("disposition") == "carve_out" \
+                or (entry["blocks_today"]
+                    and not entry.get("disposition")):
             if rid.startswith("final_gates."):
                 continue
             out[rid] = "PASS"
@@ -71,7 +73,14 @@ class Packet:
         self.film.write_bytes(FILM)
         self.sha = hashlib.sha256(FILM).hexdigest()
         self.verdicts = all_pass_verdicts()
+        self.binding = {
+            "episode": 18,
+            "inputs_sha256": "a" * 64,
+            "tool_commit": "c8de212",
+        }
         self.release = {
+            **self.binding,
+            "owner": {"by": "Saeed"},
             "film": {"sha256": self.sha},
             "cutter": {"by": "agent"},
             "cold_pass": {"verdict": "PASS",
@@ -92,7 +101,8 @@ class Packet:
         vp = self.root / "verdicts.json"
         vp.write_text(verdict_text if verdict_text is not None
                       else json.dumps(
-                          {"verdicts": verdicts
+                          {**self.binding,
+                           "verdicts": verdicts
                            if verdicts is not None
                            else self.verdicts,
                            "findings": [], "incomplete": [],
@@ -100,10 +110,12 @@ class Packet:
         return rp, [vp]
 
     def check(self, rp, vps, runner=None, **kw):
+        kw.setdefault("_allow_uncommitted_for_tests", True)
         return rc.release_check(
             rp, self.film, vps, 100,
             audio_master="master.m4a",
-            final_gates_runner=runner or fake_gates(),
+            final_gates_runner=runner
+            or fake_gates(sha=self.sha),
             **kw)
 
 
@@ -262,12 +274,135 @@ def main():
             expect("duplicate across documents refuses",
                    "duplicate verdict" in str(exc), str(exc))
         # Unmapped finding refuses.
-        doc = {"verdicts": p.verdicts, "findings": [],
-               "incomplete": [],
+        doc = {**p.binding, "verdicts": p.verdicts,
+               "findings": [], "incomplete": [],
                "unmapped": ["gone (focal-face audit)"]}
         refused(p, "unmapped finding refuses",
                 "unmapped findings",
                 verdict_text=json.dumps(doc))
+
+        # Red-team landed 1: whole-registry NA refuses at
+        # the release level; each core NA in turn refuses.
+        with tempfile.TemporaryDirectory() as td2:
+            p2 = Packet(td2)
+            v = {rid: ("PASS" if e.get("disposition")
+                       == "carve_out"
+                       else "NOT_APPLICABLE")
+                 for rid, e in lc.CHECK_REGISTRY.items()}
+            refused(p2, "whole-registry NA document refuses",
+                    "NOT_APPLICABLE refused", verdicts=v)
+            for rid in ("preflight.word_sync",
+                        "validator.claim_value_binding",
+                        "validator.licence_allowlist",
+                        "validator.template_contracts",
+                        "stage.f7_final_film_cold_review"):
+                v = dict(p2.verdicts)
+                v[rid] = "NOT_APPLICABLE"
+                refused(p2, f"{rid} NA refuses",
+                        "NOT_APPLICABLE refused", verdicts=v)
+            # A declared final_gates NA is superseded by
+            # the re-run on the exact bytes (which judges
+            # it PASS here) — the declaration never decides.
+            v = dict(p2.verdicts)
+            v["final_gates.frame_count"] = "NOT_APPLICABLE"
+            rp, vps = p2.write(verdicts=v)
+            expect("declared final_gates NA superseded by "
+                   "re-run verdict",
+                   p2.check(rp, vps)["ok"])
+            # Null-id finding beside unmapped: [] refuses
+            # (the exact second-verdict document).
+            doc = {**p2.binding,
+                   "verdicts": {rid: "PASS" for rid in
+                                lc.CHECK_REGISTRY},
+                   "findings": [{"check_id": None,
+                                 "kind": "failure",
+                                 "text": "Blocking defect "
+                                         "found but "
+                                         "untagged"}],
+                   "incomplete": [], "unmapped": []}
+            refused(p2, "null-id finding refuses",
+                    "null or unknown check_id",
+                    verdict_text=json.dumps(doc))
+            # Incomplete row under a PASS verdict refuses.
+            doc = {**p2.binding, "verdicts": p2.verdicts,
+                   "findings": [],
+                   "incomplete": [{
+                       "check_id":
+                           "validator.licence_allowlist",
+                       "kind": "incomplete",
+                       "text": "licence check did not run"}],
+                   "unmapped": []}
+            refused(p2, "incomplete row under PASS refuses",
+                    "findings and verdicts disagree",
+                    verdict_text=json.dumps(doc))
+            # Finding under a PASS verdict refuses.
+            doc = {**p2.binding, "verdicts": p2.verdicts,
+                   "findings": [{
+                       "check_id":
+                           "validator.licence_allowlist",
+                       "kind": "failure",
+                       "text": "licence defect"}],
+                   "incomplete": [], "unmapped": []}
+            refused(p2, "finding under PASS refuses",
+                    "findings and verdicts disagree",
+                    verdict_text=json.dumps(doc))
+            # Plain verdict map is unbound declaration.
+            refused(p2, "plain verdict map refuses",
+                    "binds episode",
+                    verdict_text=json.dumps(p2.verdicts))
+            doc = {**p2.binding, **p2.verdicts}
+            refused(p2, "bound plain map still refuses",
+                    "plain verdict map",
+                    verdict_text=json.dumps(doc))
+            # Binding mismatches refuse.
+            for field, bad in (
+                    ("episode", 17),
+                    ("inputs_sha256", "b" * 64),
+                    ("tool_commit", "deadbee")):
+                doc = {**p2.binding, field: bad,
+                       "verdicts": p2.verdicts,
+                       "findings": [], "incomplete": [],
+                       "unmapped": []}
+                refused(p2, f"binding {field} mismatch "
+                        "refuses", "binds",
+                        verdict_text=json.dumps(doc))
+            # Owner identity binding.
+            refused(p2, "owner_view without by refuses",
+                    "names no approver",
+                    release=rel(owner_view={
+                        "approved": True,
+                        "film_sha256": p2.sha}))
+            refused(p2, "owner_view by another refuses",
+                    "does not equal the owner identity",
+                    release=rel(owner_view={
+                        "approved": True,
+                        "film_sha256": p2.sha,
+                        "by": "Someone Else"}))
+            # final_gates without file_sha256 refuses.
+            rp, vps = p2.write()
+            try:
+                p2.check(rp, vps,
+                         runner=fake_gates(sha=None))
+                expect("final_gates no file_sha256 refuses",
+                       False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect("final_gates no file_sha256 refuses",
+                       "no file_sha256" in str(exc),
+                       str(exc))
+            # No repo/commit refuses outside the test fence.
+            rp, vps = p2.write()
+            try:
+                rc.release_check(
+                    rp, p2.film, vps, 100,
+                    audio_master="master.m4a",
+                    final_gates_runner=fake_gates(
+                        sha=p2.sha))
+                expect("uncommitted packet refuses", False,
+                       "accepted")
+            except rc.ReleaseRefused as exc:
+                expect("uncommitted packet refuses",
+                       "committed packet bytes only"
+                       in str(exc), str(exc))
 
     # Committed-bytes binding: the packet judged is the
     # packet committed.

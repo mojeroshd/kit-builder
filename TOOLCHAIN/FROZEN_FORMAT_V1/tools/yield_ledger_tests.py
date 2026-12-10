@@ -271,8 +271,13 @@ class BuilderTests(unittest.TestCase):
             records, {("r2", "word_sync"): False})
         self.assertEqual(
             prod[15]["word_sync"]["confirmed_catches"], 0)
+        # A human judgement of "not a catch" is confirmed
+        # evidence, not silence: it is not unconfirmed.
         self.assertEqual(
-            prod[15]["word_sync"]["unconfirmed_fails"], 1)
+            prod[15]["word_sync"]["unconfirmed_fails"], 0)
+        self.assertEqual(
+            prod[15]["word_sync"]["confirmed_not_catches"],
+            1)
 
     def test_missing_timing_renders_unknown_never_zero(self):
         records = [
@@ -314,6 +319,122 @@ class BuilderTests(unittest.TestCase):
             records, skipped = byl.load_records([tmp])
             self.assertEqual(len(records), 1)
             self.assertEqual(skipped, 2)
+
+
+class EligibilityHardeningTests(unittest.TestCase):
+    """Red-team landed 1: silence must never read eligible."""
+
+    def _eligibility_line(self, records, conf=None,
+                          skipped=0, check="validator"):
+        prod, replay = byl.aggregate(records, conf or {})
+        text = byl.render(prod, replay, len(records),
+                          skipped)
+        return [ln for ln in text.splitlines()
+                if ln.startswith(f"| {check} |")][-1]
+
+    def _five(self, **kw):
+        return [_record(f"r{i}", 10 + i, "production",
+                        {"validator": _entry(
+                            kw.get("verdict", "PASS"),
+                            kw.get("seconds", 60.0))})
+                for i in range(5)]
+
+    def test_honest_five_episodes_eligible(self):
+        self.assertIn("| eligible |",
+                      self._eligibility_line(self._five()))
+
+    def test_unconfirmed_fails_hold(self):
+        line = self._eligibility_line(
+            self._five(verdict="FAIL"))
+        self.assertIn("HOLD (unconfirmed FAIL)", line)
+
+    def test_same_episode_reruns_hold(self):
+        records = [_record("r0", 18, "production",
+                           {"validator": _entry("FAIL", 60.0)})]
+        records += [_record(f"r{i}", 18, "production",
+                            {"validator": _entry("PASS", 60.0)})
+                    for i in range(1, 5)]
+        line = self._eligibility_line(
+            records, {("r0", "validator"): False})
+        self.assertIn("HOLD (<5 distinct episodes)", line)
+
+    def test_duplicated_run_line_dedupes(self):
+        line = self._eligibility_line([self._five()[0]] * 5)
+        self.assertIn("HOLD (<5 real exposures)", line)
+
+    def test_conflicting_duplicate_run_refuses(self):
+        a = self._five()[0]
+        b = _record("r0", 11, "production",
+                    {"validator": _entry("FAIL", 60.0)})
+        with self.assertRaises(ValueError):
+            byl.aggregate([a, b], {})
+
+    def test_unknown_source_refuses(self):
+        for src in ("Replay", "replayed", "scratch", None,
+                    "REPLAY", "replai"):
+            records = [_record(f"r{i}", 10 + i, src,
+                               {"validator": _entry(
+                                   "PASS", 60.0)})
+                       for i in range(5)]
+            with self.assertRaises(ValueError, msg=repr(src)):
+                byl.aggregate(records, {})
+
+    def test_boolean_and_nonpositive_seconds_unknown(self):
+        for secs in (True, 0, -5):
+            line = self._eligibility_line(
+                self._five(seconds=secs))
+            self.assertIn("HOLD (minutes unknown)", line)
+
+    def test_skipped_lines_hold_everything(self):
+        line = self._eligibility_line(self._five(),
+                                      skipped=1)
+        self.assertIn("HOLD (incomplete evidence stream",
+                      line)
+
+    def test_duplicate_confirmation_refuses(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "c.json"
+            p.write_text(json.dumps([
+                {"run_id": "r0", "check": "validator",
+                 "catch": True},
+                {"run_id": "r0", "check": "validator",
+                 "catch": False}]))
+            with self.assertRaises(ValueError):
+                byl.load_confirmations(str(p))
+
+    def test_unknown_confirmation_refuses(self):
+        with self.assertRaises(ValueError):
+            byl.aggregate(
+                self._five(),
+                {("r0 ", "validator"): True})
+
+    def test_registry_id_aggregation_minutes_honest(self):
+        # check_verdicts records aggregate per registry id;
+        # layer seconds belong to the layer's own id only,
+        # sub-check minutes stay unknown.
+        records = []
+        for i in range(5):
+            rec = _record(
+                f"r{i}", 10 + i, "production",
+                {"validator": _entry("PASS", 120.0),
+                 "word_sync": _entry("PASS", 60.0)})
+            rec["check_verdicts"] = {
+                "preflight.validator": "PASS",
+                "preflight.word_sync": "PASS",
+                "validator.licence_allowlist": "PASS"}
+            records.append(rec)
+        prod, _ = byl.aggregate(records, {})
+        self.assertEqual(
+            prod[10]["preflight.word_sync"]["minutes"], 1.0)
+        self.assertIsNone(
+            prod[10]["validator.licence_allowlist"]
+            ["minutes"])
+        line = self._eligibility_line(
+            records, check="validator.licence_allowlist")
+        self.assertIn("HOLD (minutes unknown)", line)
+        line = self._eligibility_line(
+            records, check="preflight.word_sync")
+        self.assertIn("| eligible |", line)
 
 
 if __name__ == "__main__":

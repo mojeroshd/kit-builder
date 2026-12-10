@@ -985,6 +985,16 @@ class Violations:
         return {
             "kind": "validator_verdicts",
             "schema": 1,
+            # Packet binding (red-team landed 1): set by
+            # main() from the actual inputs; release_check
+            # refuses a document whose binding does not
+            # equal the release record's.
+            "episode": getattr(self, "_binding_episode",
+                               None),
+            "inputs_sha256": getattr(
+                self, "_binding_inputs_sha256", None),
+            "tool_commit": getattr(
+                self, "_binding_tool_commit", None),
             "verdicts": self.verdicts(),
             "findings": self.findings,
             "incomplete": self.incomplete_findings,
@@ -5171,6 +5181,13 @@ def _main_inner(v: Violations) -> int:
         _ep_num = _episode_number_checked(v, shotlist)
     if _ep_num is None:
         v.not_applicable('validator.episode_identity')
+    v._binding_episode = _ep_num
+    v._binding_inputs_sha256 = _hashlib.sha256(
+        Path(args.shotlist).read_bytes()
+        + Path(args.pool).read_bytes()
+        + Path(args.cues).read_bytes()).hexdigest()
+    v._binding_tool_commit = derivation_tuple().get(
+        "layout_version")
     with v.check('validator.licence_allowlist'):
         check_license_allowlist(v, pool, shotlist,
                                 episode_num=_ep_num)

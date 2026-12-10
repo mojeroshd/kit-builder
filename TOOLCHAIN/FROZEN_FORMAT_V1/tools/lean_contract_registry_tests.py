@@ -220,7 +220,7 @@ def test_coverage():
                sorted(set(REG) - set(EXPECTED_IDS))))
     fields = {'home', 'category', 'role', 'blocks_today',
               'note'}
-    optional = {'stages', 'disposition'}
+    optional = {'stages', 'disposition', 'na_allowed'}
     roles = {'core', 'subordinate', 'advisory', 'shadow',
              'precondition', 'operational'}
     stages = {'topic', 'comparison', 'text_lock', 'voice',
@@ -236,6 +236,9 @@ def test_coverage():
                and set(e['stages']) <= stages))
            or ('disposition' in e and e['disposition'] not in
                {'carve_out', 'bookkeeping'})
+           or ('na_allowed' in e and not (
+               isinstance(e['na_allowed'], str)
+               and e['na_allowed'].strip()))
            or not (ROOT / e['home']).is_file()]
     expect('(a) every entry is well-formed and its home '
            'file exists', not bad, str(bad[:5]))
@@ -450,29 +453,104 @@ def test_category_report():
            'INCOMPLETE',
            lean_contract.category_report(v)['categories']
            ['final_viewing'] == 'INCOMPLETE')
-    v = _all('NOT_APPLICABLE')
-    expect('(c) NOT_APPLICABLE on deciding members is '
-           'accepted as satisfied — NA semantics aligned '
-           'with the seal and check_runner at the '
-           'migration round (2026-12-10) — and every such '
-           'member is NAMED in na_members, never silently '
-           'absorbed',
-           all(s == 'PASS' for s in
-               lean_contract.category_report(v)
-               ['categories'].values())
-           and lean_contract.category_report(v)
-           ['na_members']['final_viewing'] ==
-           ['stage.f7_final_film_cold_review'])
+    # Red-team landed 1 (executed): NOT_APPLICABLE on a
+    # deciding member without a registry na_allowed
+    # grandfather entry is INCOMPLETE, never satisfied.
+    # The whole-registry NA map (carve-outs PASS) that
+    # previously read all-PASS + release_ready must refuse.
+    v = {rid: ('PASS' if e.get('disposition')
+               == 'carve_out' else 'NOT_APPLICABLE')
+         for rid, e in REG.items()}
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) whole-registry NOT_APPLICABLE refuses: '
+           'no category PASSes on unjudged content and '
+           'release_ready is False',
+           all(s != 'PASS'
+               for s in rep['categories'].values())
+           and not lean_contract.release_ready(rep)
+           and 'preflight.word_sync' in rep['na_refused'],
+           str(rep['categories']))
+    for rid in ('preflight.word_sync',
+                'validator.claim_value_binding',
+                'validator.licence_allowlist',
+                'validator.template_contracts',
+                'final_gates.frame_count',
+                'stage.f7_final_film_cold_review'):
+        v = _all('PASS')
+        v[rid] = 'NOT_APPLICABLE'
+        rep = lean_contract.category_report(
+            v, stage='final_package')
+        expect(f'(c) {rid} NOT_APPLICABLE alone refuses '
+               'release_ready (no na_allowed entry)',
+               not lean_contract.release_ready(rep)
+               and rid in rep['na_refused'], str(rep))
+    # Grandfathered NA still satisfies, and is named.
     v = _all('PASS')
-    v['stage.f7_final_film_cold_review'] = 'NOT_APPLICABLE'
-    rep = lean_contract.category_report(v)
-    expect('(c) F7 NOT_APPLICABLE with all else PASS '
-           'leaves final_viewing PASS and names F7 in '
-           'na_members',
-           rep['categories']['final_viewing'] == 'PASS'
-           and rep['na_members'] ==
-           {'final_viewing':
-            ['stage.f7_final_film_cold_review']})
+    v['stage.x5_exact_quote'] = 'NOT_APPLICABLE'
+    v['preflight.audio_denylist'] = 'NOT_APPLICABLE'
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) grandfathered NOT_APPLICABLE (era / '
+           'NO_AUDIO) satisfies and is named in '
+           'na_members, never in na_refused',
+           lean_contract.release_ready(rep)
+           and rep['na_members'].get('render_integrity')
+           == ['preflight.audio_denylist']
+           and rep['na_refused'] == [], str(rep))
+    expect('(c) the na_allowed set is exactly the '
+           'era/vacuous-scope checks the producers emit',
+           {rid for rid, e in REG.items()
+            if e.get('na_allowed')} == {
+               'preflight.audio_denylist',
+               'stage.x5_exact_quote',
+               'stage.v3_tts_route'})
+    # blocks_today advisory/shadow entries decide until
+    # their flip row lands (red-team landed 1).
+    expect('(c) the blocking_today set is pinned: every '
+           'blocks_today advisory/shadow/operational '
+           'entry without a disposition',
+           set(lean_contract.category_report(
+               _all('PASS'), stage='final_package')
+               ['blocking_today_members']) == {
+               'stage.d15_asset_mix_cap',
+               'stage.f8_stills_pack_review',
+               'stage.v1_voice_synthesis_take_count',
+               'stage.f9_join_determinism',
+               'focal_face.face_box_shape',
+               'focal_face.face_in_frame',
+               'stage.text_lock_evidence',
+               'stage.x7_quote_plan',
+               'stage.tts_journal_binding',
+               'stage.voice_alignment_binding',
+               'stage.voice_repair_log',
+               'upload.qc_block', 'upload.rights_status',
+               'upload.caption_binding',
+               'upload.release_record',
+               'render.chunk_evidence',
+               'render.encode_floor', 'render.join_proof',
+               'render.assembly'})
+    for rid in ('upload.rights_status', 'upload.qc_block',
+                'render.encode_floor',
+                'stage.f8_stills_pack_review'):
+        v = _all('PASS')
+        v[rid] = 'FAIL'
+        rep = lean_contract.category_report(
+            v, stage='final_package')
+        expect(f'(c) {rid} FAIL (blocks_today, shadow/'
+               'advisory) refuses release_ready until its '
+               'flip row lands',
+               rep['blocking_today'] == 'FAIL'
+               and not lean_contract.release_ready(rep))
+    v = _all('PASS')
+    del v['upload.rights_status']
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) a MISSING blocks_today shadow verdict '
+           'reads blocking_today INCOMPLETE (absence is '
+           'never a pass)',
+           rep['blocking_today'] == 'INCOMPLETE'
+           and not lean_contract.release_ready(rep))
     v = _all('PASS')
     v['layer.face_overlap'] = 'FAIL'
     v['focal_face.face_box_shape'] = 'FAIL'

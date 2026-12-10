@@ -3603,6 +3603,19 @@ def _main_run(holder) -> int:
     recorder.absorb(record["layers"])
     # WS3: one verdict per owned registry id in the seal
     # record itself (this tool's + the validator's).
+    # Red-team landed 1: structured-shape marker (legacy
+    # stamp path is closed-episode history only) + the
+    # packet binding release_check requires of every
+    # verdict document (episode above, inputs hash over
+    # the bound input hashes, tool commit from receipt).
+    record["record_shape"] = lc.RECORD_SHAPE_STRUCTURED
+    # Same definition as validate_shotlist's verdict
+    # document: sha256(shotlist || pool || cues bytes).
+    record["inputs_sha256"] = sha256_bytes(
+        shotlist_raw
+        + Path(a.pool).read_bytes()
+        + Path(a.cues).read_bytes())
+    record["tool_commit"] = git_commit
     record["check_verdicts"] = \
         recorder.owned_check_verdicts()
     record["check_not_run"] = recorder.check_not_run()

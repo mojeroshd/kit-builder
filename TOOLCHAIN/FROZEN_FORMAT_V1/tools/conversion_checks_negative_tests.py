@@ -64,6 +64,22 @@ expect("x5 unnamed source is INCOMPLETE",
        "INCOMPLETE")
 expect("x5 empty plan is NOT_APPLICABLE",
        cc.x5_exact_quote([], SRC)[0], "NOT_APPLICABLE")
+expect("x5 empty plan with on-screen QuoteCard fails",
+       cc.x5_exact_quote(
+           [], SRC,
+           on_screen_quotes=["We cannot meet."])[0],
+       "FAIL")
+expect("x5 fragment against its own negation fails",
+       cc.x5_exact_quote(
+           [{"text": "we will", "source": "s"}],
+           {"s": "we will not surrender"})[0], "FAIL")
+expect("x5 undeclared on-screen quote fails",
+       cc.x5_exact_quote(
+           [{"text": "We cannot meet the call within "
+                     "twenty-four hours.",
+             "source": "report"}], SRC,
+           on_screen_quotes=["A different line."])[0],
+       "FAIL")
 expect("x5 no plan is INCOMPLETE",
        cc.x5_exact_quote(None, SRC)[0], "INCOMPLETE")
 
@@ -103,6 +119,43 @@ expect("x3 ledger csv designated values read",
        41340181.0 in cc.ledger_values_from_csv(
            "claim_id,claim,claim_value\n"
            "C1,Reserve fell,$41,340,181\n"), True)
+
+# X3 prose corpus (red-team landed 1, executed): every
+# sentence must FAIL against a ledger stating only 100 —
+# the old scan skipped them all and read PASS.
+for _sentence in (
+        "Roosevelt took 5 million ounces",
+        "lost 1,200 depositors",
+        "paid 40% more",
+        "About 1500 banks failed",
+        "# Heading 9999 banks"):
+    expect(f"x3 prose figure binds or fails: {_sentence}",
+           cc.x3_narration_numbers(_sentence, [100])[0],
+           "FAIL")
+expect("x3 bare year in date position is not a figure",
+       cc.x3_narration_numbers(
+           "In 1933 banks closed.", [100])[0], "PASS")
+
+# Seeded known-FAIL canaries, one per shadow conversion
+# check: a shadow check that cannot FAIL would make
+# E18's shadow agreement empty evidence.
+expect("canary x5 known-FAIL fires",
+       cc.x5_exact_quote(
+           [{"text": "fabricated", "source": "report"}],
+           SRC)[0], "FAIL")
+expect("canary x3 known-FAIL fires",
+       cc.x3_narration_numbers(
+           "The vault held 777 ounces.", [100])[0], "FAIL")
+expect("canary v3 known-FAIL fires",
+       cc.v3_tts_route(
+           [{"status": "DISPATCH", "model": "other-tts",
+             "voice": "Puck", "style": "x"}])[0], "FAIL")
+expect("canary t5 known-FAIL fires",
+       cc.t5_catalogue(
+           {"queue": [{"topic": "X"}], "published": []},
+           "X")[0], "FAIL")
+expect("canary p2 known-FAIL fires",
+       cc.p2_channel_identity(["UCwrong"])[0], "FAIL")
 
 # T5
 CAT = {"queue": [{"topic": "Greenbacks, 1862"}],

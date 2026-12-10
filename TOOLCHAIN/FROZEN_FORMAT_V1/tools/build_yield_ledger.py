@@ -35,13 +35,28 @@ retirement or demotion lands without a completed row):
   reports their rows the same way regardless.
 - Eligibility is a NUMBER, not a judgement (red-team
   verdict 8, 2026-12-10): a check may be demoted or
-  retired only at >=5 real production exposures, each
-  with recorded minutes, and zero confirmed catches —
-  production AND retrospective (a confirmed catch on a
-  replay run counts). Fewer than five real exposures is
-  "insufficient evidence — hold", never "no catch —
-  retire". The per-check summary at the end of the ledger
-  states the verdict mechanically.
+  retired only at >=5 real production exposures across
+  >=5 DISTINCT episodes, each with recorded minutes,
+  zero confirmed catches (production AND retrospective)
+  and zero UNCONFIRMED production FAILs — silence about
+  a firing is not evidence it caught nothing (red-team
+  landed 1, executed: five unconfirmed FAILs, five
+  same-episode reruns, one duplicated run line, typo'd
+  sources and boolean seconds all read "eligible").
+  Duplicate run_ids dedupe (conflicting duplicates
+  refuse), unknown sources refuse, duplicate or unknown
+  confirmations refuse, and any skipped/malformed record
+  line holds every eligibility verdict: an incomplete
+  evidence stream proves nothing. Fewer than five real
+  exposures is "insufficient evidence — hold", never
+  "no catch — retire". The per-check summary at the end
+  of the ledger states the verdict mechanically.
+- Evidence aggregates per REGISTRY id when the run
+  record carries check_verdicts (WS3); legacy records
+  aggregate per layer as written. Per-id minutes exist
+  only where actually measured: a layer's seconds belong
+  to that layer's own registry id, never spread over
+  its sub-checks — unmeasured stays unknown.
 - A knowingly shipped, owner-approved defect is confirmed
   as "approved_exception": neither a catch nor a false
   fail, moving the ledger in neither direction.
@@ -72,6 +87,28 @@ CHECK_ORDER = [
     "zoom_framing", "endcard", "audio_denylist",
 ]
 UNKNOWN = "unknown"
+# still_preflight.LAYER_CHECK_IDS, mirrored: the only
+# layer->registry-id attribution of measured seconds.
+LAYER_CHECK_IDS = {
+    "input_gate": "preflight.input_type",
+    "asr_binding": "preflight.asr_binding",
+    "face_stage": "preflight.face_stage",
+    "validator": "preflight.validator",
+    "layout": "preflight.layout",
+    "layout_540p": "preflight.layout",
+    "geometry": "preflight.geometry",
+    "word_sync": "preflight.word_sync",
+    "assembly": "preflight.assembly",
+    "window_gates": "preflight.window_gates",
+    "chart_plate_margin": "preflight.chart_plate_margin",
+    "spec_parity": "preflight.spec_parity",
+    "stills_pack": "preflight.stills_pack",
+    "band_fit": "preflight.band_fit",
+    "face_overlap": "layer.face_overlap",
+    "zoom_framing": "layer.zoom_framing",
+    "endcard": "preflight.endcard",
+    "audio_denylist": "preflight.audio_denylist",
+}
 
 
 def load_records(paths):
@@ -122,7 +159,13 @@ def load_confirmations(path):
             raise ValueError(
                 "confirmation catch must be true, false or "
                 f"\"approved_exception\": {row!r}")
-        out[(row["run_id"], row["check"])] = value
+        key = (row["run_id"], row["check"])
+        if key in out:
+            raise ValueError(
+                f"duplicate confirmation for {key!r}: a "
+                "later judgement must not erase an earlier "
+                "confirmed catch (red-team landed 1)")
+        out[key] = value
     return out
 
 
@@ -131,30 +174,111 @@ def _episode_key(record):
     return ep if isinstance(ep, int) else None
 
 
+def _valid_seconds(value):
+    """Measured seconds, or None: booleans, non-positive
+    and non-finite values are not timing evidence
+    (seconds:true read as known minutes — red-team
+    landed 1)."""
+    if isinstance(value, bool) \
+            or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    if value <= 0 or value != value \
+            or value in (float("inf"), float("-inf")):
+        return None
+    return value
+
+
+def _record_checks(rec):
+    """{check name: (verdict, seconds)} for one run record.
+
+    A record carrying WS3 check_verdicts aggregates per
+    REGISTRY id; measured seconds attach only to the
+    layer's own registry id (LAYER_CHECK_IDS), every
+    other id's minutes stay unknown. A legacy record
+    aggregates its layer names as written."""
+    checks = rec.get("checks") or {}
+    verdicts = rec.get("check_verdicts")
+    if isinstance(verdicts, dict) and verdicts:
+        seconds_by_id = {}
+        for layer, entry in checks.items():
+            rid = LAYER_CHECK_IDS.get(layer)
+            if rid is None or not isinstance(entry, dict):
+                continue
+            secs = _valid_seconds(entry.get("seconds"))
+            if rid in seconds_by_id:
+                prev = seconds_by_id[rid]
+                seconds_by_id[rid] = (
+                    prev + secs
+                    if prev is not None and secs is not None
+                    else None)
+            else:
+                seconds_by_id[rid] = secs
+        return {rid: (verdict, seconds_by_id.get(rid))
+                for rid, verdict in verdicts.items()}
+    return {name: ((entry or {}).get("verdict"),
+                   _valid_seconds((entry or {}).get("seconds")))
+            for name, entry in checks.items()}
+
+
 def aggregate(records, confirmations):
     """Per (episode, check) tallies, split by source.
 
-    Returns {episode: {check: row}} for production runs and
-    the same shape for replay runs (verdict counts only).
-    A row: {verdicts: {v: n}, runs: n, exposures: n,
-    minutes: float|None, confirmed_catches: n,
-    unconfirmed_fails: n}."""
-    prod, replay = {}, {}
+    Returns {episode: {check: row}} for production runs
+    and the same shape for replay runs. Fail-closed on
+    the evidence stream itself (red-team landed 1): a
+    record whose source is not exactly "production" or
+    "replay" refuses (typos counted as production);
+    duplicate run_ids dedupe when identical and refuse
+    when conflicting; a confirmation naming an unknown
+    (run_id, check) refuses instead of being silently
+    ignored."""
+    seen = {}
+    unique = []
     for rec in records:
+        if rec.get("source") not in ("production", "replay"):
+            raise ValueError(
+                f"run record {rec.get('run_id')!r} carries "
+                f"source {rec.get('source')!r}, not exactly "
+                "'production' or 'replay' — refused, never "
+                "counted as production")
+        run_id = rec.get("run_id")
+        if run_id is not None and run_id in seen:
+            if seen[run_id] != rec:
+                raise ValueError(
+                    f"conflicting duplicate run_id "
+                    f"{run_id!r}: two different records "
+                    "claim one run — refused")
+            continue
+        if run_id is not None:
+            seen[run_id] = rec
+        unique.append(rec)
+    known = set()
+    for rec in unique:
+        for name in _record_checks(rec):
+            known.add((rec.get("run_id"), name))
+    for key in confirmations:
+        if key not in known:
+            raise ValueError(
+                f"confirmation references unknown run/check "
+                f"{key!r} — refused, never silently ignored")
+    prod, replay = {}, {}
+    for rec in unique:
         ep = _episode_key(rec)
         target = replay if rec.get("source") == "replay" \
             else prod
-        checks = rec.get("checks") or {}
-        for name, entry in checks.items():
+        for name, (verdict, seconds) in \
+                _record_checks(rec).items():
             row = target.setdefault(ep, {}).setdefault(name, {
                 "verdicts": {v: 0 for v in VERDICTS},
                 "other_verdicts": {},
                 "runs": 0, "exposures": 0,
                 "seconds": 0.0, "timed": 0, "judged": 0,
                 "confirmed_catches": 0, "unconfirmed_fails": 0,
+                "confirmed_not_catches": 0,
                 "approved_exceptions": 0,
+                "episodes": set(),
             })
-            verdict = (entry or {}).get("verdict")
             row["runs"] += 1
             if verdict in VERDICTS:
                 row["verdicts"][verdict] += 1
@@ -164,28 +288,25 @@ def aggregate(records, confirmations):
             if verdict in ("PASS", "FAIL"):
                 row["exposures"] += 1
                 row["judged"] += 1
-                seconds = (entry or {}).get("seconds")
-                if isinstance(seconds, (int, float)):
-                    row["seconds"] += float(seconds)
+                if ep is not None:
+                    row["episodes"].add(ep)
+                if seconds is not None:
+                    row["seconds"] += seconds
                     row["timed"] += 1
                 if verdict == "FAIL":
                     key = (rec.get("run_id"), name)
                     judgement = confirmations.get(key)
                     if judgement is True:
-                        # Production catch on prod rows,
-                        # retrospective catch on replay rows —
-                        # both count against retirement.
                         row["confirmed_catches"] += 1
                     elif judgement == "approved_exception":
                         row["approved_exceptions"] += 1
+                    elif judgement is False:
+                        row["confirmed_not_catches"] += 1
                     elif target is prod:
                         row["unconfirmed_fails"] += 1
     for table in (prod, replay):
         for checks in table.values():
             for row in checks.values():
-                # Minutes are known only when EVERY judged
-                # production run carried timing; a partial sum
-                # would understate, so it renders unknown.
                 row["minutes"] = (
                     round(row["seconds"] / 60.0, 2)
                     if row["judged"] and row["timed"]
@@ -289,8 +410,11 @@ def render(prod, replay, n_records, n_skipped):
         for name, row in checks.items():
             t = totals.setdefault(name, {
                 "exposures": 0, "minutes_known": True,
-                "catches": 0, "exceptions": 0})
+                "catches": 0, "exceptions": 0,
+                "episodes": set(), "unconfirmed": 0})
             t["exposures"] += row["exposures"]
+            t["episodes"] |= row.get("episodes") or set()
+            t["unconfirmed"] += row["unconfirmed_fails"]
             if row["exposures"] and row["minutes"] is None:
                 t["minutes_known"] = False
             t["catches"] += row["confirmed_catches"]
@@ -299,40 +423,54 @@ def render(prod, replay, n_records, n_skipped):
         for name, row in checks.items():
             t = totals.setdefault(name, {
                 "exposures": 0, "minutes_known": True,
-                "catches": 0, "exceptions": 0})
+                "catches": 0, "exceptions": 0,
+                "episodes": set(), "unconfirmed": 0})
             t["catches"] += row["confirmed_catches"]
             t["exceptions"] += row["approved_exceptions"]
     if totals:
         lines += ["## Demotion / retirement eligibility",
                   "",
                   "Eligible only at >=5 real production "
-                  "exposures with recorded minutes and zero "
-                  "confirmed catches (production + "
-                  "retrospective). Anything else is HOLD — "
+                  "exposures across >=5 distinct episodes "
+                  "with recorded minutes, zero confirmed "
+                  "catches (production + retrospective) "
+                  "and zero unconfirmed production FAILs; "
+                  "any skipped/malformed record line holds "
+                  "every verdict (incomplete evidence "
+                  "stream). Anything else is HOLD — "
                   "insufficient evidence is never read as "
                   "\"no catch\". Claim/licence checks are "
                   "exempt from the five-episode rule "
                   "regardless of this table.",
                   "",
-                  "| Check | Real exposures | Minutes known "
-                  "| Confirmed catches | Approved exceptions "
-                  "| Verdict |",
-                  "|---|---|---|---|---|---|"]
+                  "| Check | Real exposures | Distinct "
+                  "episodes | Minutes known "
+                  "| Confirmed catches | Unconfirmed FAILs "
+                  "| Approved exceptions | Verdict |",
+                  "|---|---|---|---|---|---|---|---|"]
         for name in sorted(totals, key=_check_sort):
             t = totals[name]
-            if t["exposures"] < 5:
+            if n_skipped:
+                verdict = ("HOLD (incomplete evidence "
+                           "stream: skipped records)")
+            elif t["exposures"] < 5:
                 verdict = "HOLD (<5 real exposures)"
+            elif len(t["episodes"]) < 5:
+                verdict = "HOLD (<5 distinct episodes)"
             elif not t["minutes_known"]:
                 verdict = "HOLD (minutes unknown)"
             elif t["catches"]:
                 verdict = "HOLD (confirmed catch)"
+            elif t["unconfirmed"]:
+                verdict = "HOLD (unconfirmed FAIL)"
             else:
                 verdict = "eligible"
             lines.append(
                 f"| {name} | {t['exposures']} "
+                f"| {len(t['episodes'])} "
                 f"| {'yes' if t['minutes_known'] else 'no'} "
-                f"| {t['catches']} | {t['exceptions']} "
-                f"| {verdict} |")
+                f"| {t['catches']} | {t['unconfirmed']} "
+                f"| {t['exceptions']} | {verdict} |")
         lines.append("")
     return "\n".join(lines)
 

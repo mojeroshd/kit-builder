@@ -46,6 +46,16 @@ section against the record's own sections."""
 import re
 
 LEAN_RELEASE_CONTRACT = 'lean-release-contract/2026-12-06'
+# WS3 structured record shape marker (red-team landed 1,
+# 2026-12-10): the current still_preflight writer stamps
+# every seal record with this shape id. Its presence is
+# what separates a NEW record (structured findings,
+# validator section required, FAIL-only advisory excuse)
+# from sealed pre-WS3 history, which keeps the legacy
+# stamp path exactly as written. A record without the
+# marker is judged as history; a record WITH it may not
+# fall back to legacy shapes.
+RECORD_SHAPE_STRUCTURED = 'ws3-structured/1'
 ADVISORY_LAYERS = frozenset({'face_overlap', 'zoom_framing'})
 FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
 # The stamp as the audit actually emits it
@@ -163,7 +173,13 @@ def advisory_marking(record, layer):
     if layer == 'validator':
         # WS3: eligibility on the emitter-set kind +
         # check_id (finding_advisory_eligible); legacy
-        # string findings keep the stamp shape test.
+        # string findings keep the stamp shape test ONLY
+        # on markerless (sealed-history) records — a
+        # new-shape record carrying string findings is
+        # malformed, not legacy (red-team landed 1).
+        if _new_shape(record) and not all(
+                    isinstance(f, dict) for f in findings):
+            return None
         if not all(finding_advisory_eligible(f)
                    for f in findings):
             return None
@@ -176,38 +192,97 @@ def advisory_marking(record, layer):
     return marking
 
 
+def _new_shape(record):
+    """A record is new-shape when it carries the writer's
+    marker, OR any WS3 structured field (check_verdicts /
+    validator.findings — omitting the marker must not
+    buy the legacy path back), OR it belongs to an
+    episode from the structured era (18+: legacy shape
+    is closed-episode history only)."""
+    if not isinstance(record, dict):
+        return False
+    if record.get('record_shape') == RECORD_SHAPE_STRUCTURED:
+        return True
+    if 'check_verdicts' in record:
+        return True
+    section = record.get('validator')
+    if isinstance(section, dict) \
+            and 'findings' in section:
+        return True
+    episode = record.get('episode')
+    if isinstance(episode, int) \
+            and not isinstance(episode, bool) \
+            and episode >= 18:
+        return True
+    if isinstance(episode, str):
+        m = re.match(r'e(\d+)(?![a-z0-9])',
+                     episode.strip().lower())
+        if m and int(m.group(1)) >= 18:
+            return True
+    return False
+
+
 def validator_advisory_covers(record, marking):
     """Whether a validator advisory marking's findings
-    account for the record's OWN validator section: the
-    marking's findings are exactly the record's recorded
-    validator violations (same multiset), and every one
-    carries the focal/face audit's stamp. This is the
-    coverage half the validator lacked while face and
-    zoom had theirs (migration red-team B2, 2026-12-10:
-    it lands BEFORE any second writer of records, so a
-    marking that lists only the stamped subset of a
-    record whose own violations include an unstamped
-    blocking finding excuses nothing).
+    account for the record's OWN validator section exactly.
 
-    A record with no validator section (written before
-    the writer recorded one) returns False here;
-    excused_layers keeps the legacy marking-only excuse
-    for exactly those records, so sealed history is
-    judged as it was written."""
-    section = record.get('validator')
-    if not isinstance(section, dict) or marking is None:
+    New-shape records (RECORD_SHAPE_STRUCTURED marker,
+    red-team landed 1): the validator section must be a
+    dict carrying a NON-EMPTY structured findings list;
+    an absent/null/list section, an empty findings list,
+    or string findings excuse nothing and never fall
+    through to the legacy text path. `violations`, when
+    present, must be exactly the texts derived from the
+    structured findings (writer/consumer agreement — a
+    second, divergent violation list is a second record
+    hiding inside the first).
+
+    Markerless records are sealed history: the legacy
+    string path (marking findings == recorded violations,
+    every one stamp-shaped) judges them as written. A
+    markerless record with no validator section returns
+    False here; excused_layers keeps its marking-only
+    excuse for exactly those records."""
+    section = record.get('validator') \
+        if isinstance(record, dict) else None
+    if marking is None:
         return False
     findings = marking.get('findings')
-    structured = section.get('findings')
-    if isinstance(structured, list) and structured:
-        # WS3 record: the marking must account for the
-        # record's own structured findings exactly
-        # (check_id + kind + text multiset) and every one
-        # must be kind-eligible. Count equality is the
-        # coverage rule face/zoom already had.
+    if _new_shape(record):
+        if not isinstance(section, dict):
+            return False
+        structured = section.get('findings')
+        if not isinstance(structured, list) \
+                or not structured \
+                or not all(isinstance(f, dict)
+                           for f in structured):
+            return False
+        if 'violations' in section:
+            derived = [f.get('text') for f in structured]
+            if section.get('violations') != derived:
+                return False
         if not isinstance(findings, list) \
                 or len(findings) != len(structured):
             return False
+
+        def key(f):
+            if not isinstance(f, dict):
+                return None
+            return (f.get('check_id'), f.get('kind'),
+                    f.get('text'))
+        if sorted(map(key, findings), key=repr) \
+                != sorted(map(key, structured), key=repr):
+            return False
+        return all(finding_advisory_eligible(f)
+                   for f in structured)
+    if not isinstance(section, dict):
+        return False
+    structured = section.get('findings')
+    if isinstance(structured, list) and structured:
+        if not isinstance(findings, list) \
+                or len(findings) != len(structured):
+            return False
+
         def key(f):
             if not isinstance(f, dict):
                 return None
@@ -230,16 +305,50 @@ def validator_advisory_covers(record, marking):
     return all(_focal_stamped(v) for v in violations)
 
 
+def _face_derived_findings(fc):
+    """The marking strings the writer derives from a
+    face_check section (still_preflight.
+    _face_advisory_findings, mirrored): one per violation
+    plus one per incomplete reason, content included."""
+    out = []
+    for v in fc.get('violations') or []:
+        if not isinstance(v, dict):
+            return None
+        out.append(
+            f"{v.get('shot_id')}: rule {v.get('rule')} at "
+            f"frame {v.get('frame')} \u2014 "
+            f"{v.get('detail', '')}")
+    for s in fc.get('shots') or []:
+        if not isinstance(s, dict):
+            return None
+        for r in s.get('incomplete_reasons') or []:
+            if not isinstance(r, dict):
+                return None
+            out.append(f"{s.get('shot_id')}: "
+                       f"{r.get('reason')}")
+    return out
+
+
 def face_advisory_covers(record, marking):
-    """Whether a face_overlap advisory marking's findings
-    account for the record's OWN face_check content: one
-    finding per recorded violation plus one per recorded
-    incomplete reason — the count the writer produces.
-    A marking listing fewer findings than the record's
-    face content carries excuses nothing."""
-    fc = record.get('face_check')
+    """Whether a face_overlap marking accounts for the
+    record's OWN face_check content. New-shape records:
+    the section status must be FAIL (an INCOMPLETE face
+    layer is absence, never an excused pass) and the
+    marking must equal the findings derived from the
+    section, content for content — count alone let any
+    same-length list excuse any violations (red-team
+    landed 1). Markerless history keeps the count rule
+    it was sealed under."""
+    fc = record.get('face_check') \
+        if isinstance(record, dict) else None
     if not isinstance(fc, dict) or marking is None:
         return False
+    findings = marking.get('findings')
+    if _new_shape(record):
+        if str(fc.get('status')).upper() != 'FAIL':
+            return False
+        derived = _face_derived_findings(fc)
+        return bool(derived) and findings == derived
     want = 0
     violations = fc.get('violations')
     if isinstance(violations, list):
@@ -249,62 +358,97 @@ def face_advisory_covers(record, marking):
             reasons = shot.get('incomplete_reasons')
             if isinstance(reasons, list):
                 want += len(reasons)
-    return want > 0 and len(marking.get('findings') or []) == want
+    return want > 0 and len(findings or []) == want
+
+
+def _zoom_derived_findings(section):
+    out = []
+    for v in section.get('violations') or []:
+        if not isinstance(v, dict):
+            return None
+        out.append(
+            f"{v.get('shot_id')}: rule {v.get('rule')} "
+            f"(dy={v.get('dy')}, "
+            f"end_h_frac={v.get('end_h_frac')}, "
+            f"asset_share={v.get('asset_share')})")
+    return out
 
 
 def zoom_advisory_covers(record, marking):
-    """Whether a zoom_framing advisory marking's findings
-    account for the record's OWN zoom section: on a FAIL
-    section, one finding per recorded violation — the
-    count the writer produces. An INCOMPLETE section's
-    reasons are free text; there the validated marking
-    plus the layer/section agreement the root-fix checks
-    already enforce is the evidence."""
-    section = record.get('zoom_framing')
+    """Whether a zoom_framing marking accounts for the
+    record's OWN zoom section. New-shape records: only a
+    FAIL section can be excused, and the marking must
+    equal the findings derived from its violations —
+    the old rule returned True for ANY non-FAIL status,
+    so an INCOMPLETE zoom layer (the check did not
+    judge) was excused by any marking: absence-as-pass
+    (red-team landed 1). Markerless history keeps the
+    rule it was sealed under."""
+    section = record.get('zoom_framing') \
+        if isinstance(record, dict) else None
     if not isinstance(section, dict) or marking is None:
         return False
+    findings = marking.get('findings')
+    if _new_shape(record):
+        if str(section.get('status')).upper() != 'FAIL':
+            return False
+        derived = _zoom_derived_findings(section)
+        return bool(derived) and findings == derived
     if str(section.get('status')).upper() == 'FAIL':
         violations = section.get('violations')
         want = len(violations) if isinstance(
             violations, list) else 0
-        return want > 0 and len(
-            marking.get('findings') or []) == want
+        return want > 0 and len(findings or []) == want
     return True
 
 
 def excused_layers(record):
     """The advisory-capable layers whose FAIL verdict in
-    `record` stands under a validated advisory marking —
-    the exact excuse the seal applies: the validator
-    through its marking (every finding stamped by the
-    focal/face audit) PLUS, when the record carries its
-    own validator section, findings covering that
-    section exactly (validator_advisory_covers; records
-    written before the section existed keep the
-    marking-only excuse), face_overlap and zoom_framing
-    through their marking PLUS findings covering the
-    record's own sections. A layer with no verdict, a
-    PASS verdict, an unmarked FAIL, or a marking whose
-    findings do not cover the record is never excused.
-    Window gates and the receipt exit_status are not
-    advisory-capable and are never excused here."""
+    `record` stands under a validated advisory marking.
+
+    New-shape records (marker present): the layer's own
+    recorded verdict must be FAIL, and the marking must
+    cover the record's own section exactly
+    (validator/face/zoom covers above) — a missing,
+    null or list validator section excuses nothing.
+    Markerless records are sealed history and keep the
+    legacy excuse exactly as written, including the
+    marking-only validator excuse for records written
+    before the validator section existed. Window gates
+    and the receipt exit_status are never excused."""
+    if not isinstance(record, dict):
+        return []
     excused = []
+    layers = record.get('layers')
     for layer in ('validator', 'face_overlap',
                   'zoom_framing'):
         marking = advisory_marking(record, layer)
         if marking is None:
             continue
-        if layer == 'validator' \
-                and isinstance(record.get('validator'), dict) \
-                and not validator_advisory_covers(
-                    record, marking):
-            continue
-        if layer == 'face_overlap' and not \
-                face_advisory_covers(record, marking):
-            continue
-        if layer == 'zoom_framing' and not \
-                zoom_advisory_covers(record, marking):
-            continue
+        if _new_shape(record):
+            if not isinstance(layers, dict) \
+                    or layers.get(layer) != 'FAIL':
+                continue
+            covers = {
+                'validator': validator_advisory_covers,
+                'face_overlap': face_advisory_covers,
+                'zoom_framing': zoom_advisory_covers,
+            }[layer]
+            if not covers(record, marking):
+                continue
+        else:
+            if layer == 'validator' \
+                    and isinstance(
+                        record.get('validator'), dict) \
+                    and not validator_advisory_covers(
+                        record, marking):
+                continue
+            if layer == 'face_overlap' and not \
+                    face_advisory_covers(record, marking):
+                continue
+            if layer == 'zoom_framing' and not \
+                    zoom_advisory_covers(record, marking):
+                continue
         excused.append(layer)
     return excused
 
@@ -494,6 +638,7 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'still_preflight.py',
         'category': 'render_integrity',
         'role': 'subordinate', 'blocks_today': True,
+        'na_allowed': 'NO_AUDIO: the episode presented no audio file to hash',
         'note': 'The sealed narration must clear the audio '
                 'denylist.'},
     # --- preflight runner guards (fix round 2: NOT layers
@@ -1044,6 +1189,7 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'claim_binding',
         'role': 'shadow', 'blocks_today': False,
+        'na_allowed': 'empty quotes plan AND no on-screen QuoteCard (conversion check enforces both)',
         'note': 'X5 conversion: every declared quote exact '
                 'in its CITED source (whitespace/quote-mark '
                 'folding only). episode_state._quote_errors '
@@ -1078,6 +1224,7 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'conversion_checks.py',
         'category': 'word_sync',
         'role': 'shadow', 'blocks_today': False,
+        'na_allowed': 'explicit owner-manual audio alternative, named',
         'note': 'V3 conversion: TTS journal DISPATCH rows '
                 'carry model/voice/style; judged against '
                 'the channel route (Gemini TTS, Charon, '
@@ -1325,21 +1472,30 @@ _FINDING_ROLES = frozenset({'advisory', 'shadow'})
 
 def _class_outcome(member_ids, verdicts):
     """The outcome of one class of members: FAIL when any
-    member FAILs; INCOMPLETE when any member is missing or
-    INCOMPLETE and none FAIL (absence is never a pass);
-    PASS only when every member is present and PASS or
-    NOT_APPLICABLE. NA semantics aligned with the live
-    consumers at the migration round (2026-12-10): the
-    seal and check_runner accept a member's NOT_APPLICABLE
-    as satisfied, so the report does the same — but the
-    members accepted that way are NAMED in the report's
-    `na_members`, never silently absorbed."""
+    member FAILs; INCOMPLETE when any member is missing,
+    INCOMPLETE, or NOT_APPLICABLE without a registry
+    `na_allowed` grandfather entry for that check, and
+    none FAIL (absence is never a pass); PASS only when
+    every member is present and PASS, or NOT_APPLICABLE
+    under its named grandfather entry (era predicates
+    and vacuous-scope checks — the registry names each
+    one and why). Red-team landed 1 (2026-12-10,
+    executed): the previous rule accepted ANY deciding
+    NOT_APPLICABLE as satisfied, so a verdict map with
+    every check NOT_APPLICABLE (carve-outs PASS) read
+    all six categories PASS and release_ready True —
+    unjudged content as a clean release. Grandfathered
+    NA members are still NAMED in `na_members`; refused
+    ones are named in `na_refused`."""
     outcome = 'PASS'
     for rid in member_ids:
         verdict = verdicts.get(rid)
         if verdict == 'FAIL':
             return 'FAIL'
         if verdict is None or verdict == 'INCOMPLETE':
+            outcome = 'INCOMPLETE'
+        elif verdict == 'NOT_APPLICABLE' and not \
+                CHECK_REGISTRY[rid].get('na_allowed'):
             outcome = 'INCOMPLETE'
     return outcome
 
@@ -1384,8 +1540,22 @@ def category_report(record_verdicts, stage=None):
     final_viewing simply because the film did not exist
     yet — executed finding, red-team verdict 3.)
 
-    Advisory and shadow members never decide a category:
-    their FAILs are returned in `advisory_findings`.
+    Advisory and shadow members do not decide a category
+    BY ROLE — but an advisory/shadow/operational entry
+    with blocks_today=True and no disposition still
+    blocks a release today in the live code (the seal
+    enforces D15/F8/V1, the upload route enforces
+    rights_status/qc_block, render_chunks enforces the
+    encode floor...), so it is DECIDING for
+    release_ready until its flip row lands: reported as
+    `blocking_today` under the same absence/NA rules
+    (red-team landed 1, executed: those entries FAILing
+    left release_ready True — they would have stopped
+    blocking at the flip with no row ever landing).
+    Their FAILs are also returned in
+    `advisory_findings` for visibility. Bookkeeping
+    entries are exempt by their settled disposition;
+    carve-outs gate separately below.
     Precondition members decide nothing either; they are
     reported as one `preconditions` outcome under the same
     absence-is-never-a-pass rule.
@@ -1422,6 +1592,7 @@ def category_report(record_verdicts, stage=None):
 
     categories = {}
     na_members = {}
+    na_refused = []
     for category in CATEGORIES:
         members = [rid for rid, entry in CHECK_REGISTRY.items()
                    if entry['category'] == category
@@ -1436,6 +1607,9 @@ def category_report(record_verdicts, stage=None):
               if record_verdicts.get(rid) == 'NOT_APPLICABLE']
         if na:
             na_members[category] = na
+        na_refused += [rid for rid in na
+                       if not CHECK_REGISTRY[rid]
+                       .get('na_allowed')]
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
                      if entry['role'] == 'precondition']
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
@@ -1449,25 +1623,51 @@ def category_report(record_verdicts, stage=None):
         non_category[rid] = {
             'disposition': disposition,
             'verdict': record_verdicts.get(rid, 'INCOMPLETE')}
+    na_refused += [
+        rid for rid in preconditions
+        if record_verdicts.get(rid) == 'NOT_APPLICABLE'
+        and not CHECK_REGISTRY[rid].get('na_allowed')]
+    blocking_today = [
+        rid for rid, entry in CHECK_REGISTRY.items()
+        if entry['blocks_today']
+        and entry['role'] in ('advisory', 'shadow',
+                              'operational')
+        and not entry.get('disposition')
+        and in_stage(rid, entry)]
+    na_refused += [
+        rid for rid in blocking_today
+        if record_verdicts.get(rid) == 'NOT_APPLICABLE'
+        and not CHECK_REGISTRY[rid].get('na_allowed')]
     return {'categories': categories,
             'preconditions': _class_outcome(
                 preconditions, record_verdicts),
+            'blocking_today': _class_outcome(
+                blocking_today, record_verdicts),
+            'blocking_today_members': blocking_today,
             'advisory_findings': findings,
             'non_category': non_category,
-            'na_members': na_members}
+            'na_members': na_members,
+            'na_refused': sorted(set(na_refused))}
 
 
 def release_ready(report):
     """The lean-contract release predicate over a
     category_report: every category PASS, preconditions
-    PASS, and every carve-out PASS. Bookkeeping entries
-    are reported, not gated (their disposition). This is
-    the predicate the authority flip will bind to the
-    upload route; until the flip it decides nothing."""
+    PASS, every blocks_today advisory/shadow/operational
+    entry PASS (deciding until its flip row lands), no
+    refused NOT_APPLICABLE, and every carve-out PASS.
+    Bookkeeping entries are reported, not gated. A
+    report missing the blocking_today outcome is not a
+    category_report this predicate can trust — absence
+    is never a pass."""
     if any(outcome != 'PASS'
            for outcome in report['categories'].values()):
         return False
     if report['preconditions'] != 'PASS':
+        return False
+    if report.get('blocking_today') != 'PASS':
+        return False
+    if report.get('na_refused'):
         return False
     return all(entry['verdict'] == 'PASS'
                for entry in report['non_category'].values()
@@ -1523,11 +1723,25 @@ def merge_check_verdicts(*maps):
 def load_verdicts_doc(text):
     """Parse a producer verdict document (the validator's
     --verdicts-out JSON) with duplicate keys refused at
-    every level, then validate its shape: {verdicts:
-    {registry id: verdict}, findings: [{check_id, kind,
-    text}], incomplete: [...], unmapped: [text]}.
-    Returns the document; raises ValueError on any doubt
-    — the consumer fails closed."""
+    every level, then validate its shape AND its internal
+    consistency: {verdicts: {registry id: verdict},
+    findings: [{check_id, kind, text}], incomplete: [...],
+    unmapped: [text]}.
+
+    Consistency (red-team landed 1, executed at the
+    release consumer): a finding/incomplete row with a
+    null check_id is refused outright — the producer's
+    own writer derives `unmapped` from exactly those
+    rows, so a null-id row beside `unmapped: []` is a
+    forged or corrupted document, and it previously
+    coexisted with all-PASS verdicts through
+    release_check. `unmapped` must equal the derived
+    null-id set (empty, since null ids refuse). Every
+    finding's check_id must carry a FAIL verdict and
+    every incomplete row's an INCOMPLETE verdict — a
+    blocking finding under a PASS verdict is the same
+    forgery in tagged form. Raises ValueError on any
+    doubt — the consumer fails closed."""
     import json
     doc = json.loads(text,
                      object_pairs_hook=_no_duplicate_keys)
@@ -1535,24 +1749,39 @@ def load_verdicts_doc(text):
         raise ValueError('verdict document is not an object')
     verdicts = doc.get('verdicts')
     merge_check_verdicts(verdicts)  # validates ids/verdicts
-    for field in ('findings', 'incomplete'):
+    for field, want in (('findings', 'FAIL'),
+                        ('incomplete', 'INCOMPLETE')):
         rows = doc.get(field)
         if not isinstance(rows, list) or not all(
                 isinstance(r, dict)
                 and isinstance(r.get('text'), str)
                 and r['text'].strip()
-                and (r.get('check_id') is None
-                     or r.get('check_id') in CHECK_REGISTRY)
+                and r.get('check_id') in CHECK_REGISTRY
                 and isinstance(r.get('kind'), str)
                 for r in rows):
             raise ValueError(
-                f'verdict document {field} is malformed')
+                f'verdict document {field} is malformed '
+                '(null or unknown check_id rows refuse — '
+                'an untagged finding fails closed)')
+        for r in rows:
+            if verdicts.get(r['check_id']) != want:
+                raise ValueError(
+                    f"verdict document {field} row for "
+                    f"{r['check_id']!r} stands under verdict "
+                    f"{verdicts.get(r['check_id'])!r}, not "
+                    f"{want} — findings and verdicts "
+                    'disagree, refused')
     unmapped = doc.get('unmapped')
     if not isinstance(unmapped, list) or not all(
             isinstance(u, str) and u.strip()
             for u in unmapped):
         raise ValueError(
             'verdict document unmapped is malformed')
+    if unmapped:
+        raise ValueError(
+            'verdict document carries unmapped findings '
+            f'({unmapped!r}) — a finding with no call-site '
+            'check id fails closed (WS3)')
     return doc
 
 
