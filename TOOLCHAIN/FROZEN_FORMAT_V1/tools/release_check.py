@@ -43,10 +43,11 @@ This module is the closure:
   the byte check), and owner_view.by must be present and
   equal the owner identity the packet records.
 
-Until the migration flip this gate is era-mandated on the
-publication route from episode 18 (youtube_upload.py); the
-sealed route keeps deciding for E15-E17, whose publications
-are already scheduled under it.
+FLIP (owner ruling 2026-12-10): this gate DECIDES the
+publication route from episode 18 (and unknown identity);
+the old seal decides nothing new. Pre-flip packets
+(E15-E17, already scheduled) keep the legacy hash-only
+route in youtube_upload.py.
 """
 import argparse
 import hashlib
@@ -594,7 +595,10 @@ def release_check(release_path, film_path, verdict_paths,
                  for r in sorted(lc.GATING_PRODUCER_IDS)]
                 + [(r, "conversion")
                    for r in sorted(
-                       lc.CONVERSION_PRODUCER_IDS)]):
+                       lc.CONVERSION_PRODUCER_IDS)]
+                + [(r, "check_render")
+                   for r in sorted(
+                       lc.CHECK_RENDER_PRODUCER_IDS)]):
             if rid in verdicts \
                     and origins.get(rid) != want_origin \
                     and verdicts[rid] != "FAIL":
@@ -692,8 +696,9 @@ def release_check(release_path, film_path, verdict_paths,
                 problems.append(
                     "blocks_today shadow/advisory entries "
                     f"recompute {report.get('blocking_today')}"
-                    ", not PASS — they decide until their "
-                    "flip row lands")
+                    ", not PASS — a blocker without a "
+                    "disposition decides (none remain "
+                    "after the flip)")
             if report.get("na_refused"):
                 problems.append(
                     "NOT_APPLICABLE refused for "
