@@ -409,6 +409,55 @@ def superseded_phrase_errors(documents):
             if phrase.lower() in text.lower()]
 
 
+# Reversal template, per entry (verifier item 5, 2026-12-10).
+# The DECISIONS header template (mandatory from 2026-12-10)
+# requires every entry that reverses/replaces standing wording
+# to carry an 'active wording replaced:' line; the old test only
+# proved the phrase exists SOMEWHERE in the file, so a reversal
+# entry could omit it and pass. Scope, deliberately: entries
+# whose entry date is AFTER 2026-12-10 bind — the
+# template arrived that day and 13 of its 14 entries legitimately
+# lack the line, and the append-only register is not retro-failed
+# (the era pattern used across the seals). The entry date is the
+# heading's FIRST date (a schedule range later in the heading is
+# not the entry date); a backfill heading naming a later
+# recorded/strengthened date binds by that date, so backdating
+# the decision date does not dodge the line. Undated entries bind
+# too, except the one standing entry that predates the template.
+# Within scope EVERY entry carries the line — a reversal names
+# each file/rule changed and the phrases removed (added above as
+# banned fixtures), a non-reversal writes 'none' — because a
+# marker-word scope ('reversal'/'superseded' in the text) is
+# dodged by simply not using the marker word.
+REVERSAL_TEMPLATE_FROM = '2026-12-10'
+REVERSAL_TEMPLATE_EXEMPT_HEADINGS = {'## Project goal (standing)'}
+
+
+def reversal_template_errors(decisions):
+    errors = []
+    parts = re.split(r'(?m)^(## .*)$', decisions)
+    for i in range(1, len(parts), 2):
+        heading = parts[i].strip()
+        body = parts[i + 1] if i + 1 < len(parts) else ''
+        if heading in REVERSAL_TEMPLATE_EXEMPT_HEADINGS:
+            continue
+        dates = re.findall(r'20\d\d-\d\d-\d\d', heading)
+        recorded = re.findall(
+            r'(?:recorded|strengthened) (20\d\d-\d\d-\d\d)',
+            heading)
+        entry_dates = dates[:1] + recorded
+        if entry_dates and max(entry_dates) \
+                <= REVERSAL_TEMPLATE_FROM:
+            continue
+        if not re.search(r'(?m)^- active wording replaced: \S',
+                         body):
+            errors.append(
+                'DECISIONS entry lacks the mandatory '
+                "'active wording replaced:' line (name each "
+                "file/rule changed, or 'none'): " + heading)
+    return errors
+
+
 def index_text():
     rows = [json.loads(line) for line in JOURNAL.read_text(encoding='utf-8').splitlines() if line.strip()]
     ids = [row['id'] for row in rows]
@@ -872,6 +921,40 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('`active wording replaced:`', decisions)
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
                       decisions)
+
+    def test_reversal_template_line_per_entry(self):
+        # The real register passes under the documented scope
+        # (entries after the 2026-12-10 template day; that
+        # day's entries are not retro-failed).
+        decisions = (ROOT / 'docs/DECISIONS.md').read_text(encoding='utf-8')
+        self.assertEqual([], reversal_template_errors(decisions))
+        # Fixture: a post-template reversal entry omitting the
+        # line fails — the omission the old somewhere-in-file
+        # check accepted.
+        omission = ('## 2026-12-11 — Cadence reversed\n\n'
+                    'The old cadence wording is superseded.\n')
+        self.assertTrue(reversal_template_errors(omission))
+        # The same entry carrying the line passes, as does a
+        # non-reversal entry writing 'none'.
+        self.assertEqual([], reversal_template_errors(
+            omission + '- active wording replaced: '
+            'docs/RULES.md C16.\n'))
+        self.assertEqual([], reversal_template_errors(
+            '## 2026-12-11 — A new topic chosen\n\n'
+            '- active wording replaced: none.\n'))
+        # A backfill heading recorded after the template day
+        # binds by its recording date, not its decision date.
+        self.assertTrue(reversal_template_errors(
+            '## 2026-11-30 — Old decision (backfill, '
+            'recorded 2026-12-11); wording superseded\n\n'
+            'Body.\n'))
+        # Template-day and earlier entries stay exempt, and
+        # an undated new entry cannot dodge by omitting its
+        # date.
+        self.assertEqual([], reversal_template_errors(
+            '## 2026-12-10 — THE FLIP\n\nSuperseded.\n'))
+        self.assertTrue(reversal_template_errors(
+            '## A reversal with no date\n\nSuperseded.\n'))
 
 
 if __name__ == '__main__':

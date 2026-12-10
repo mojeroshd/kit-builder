@@ -4922,6 +4922,18 @@ class EnforcementDrift(unittest.TestCase):
             return E.stage_rule_errors(record, stage, e, base=base)
 
         fired = {}
+        # T6: topic entry of episode 19 with no demand
+        # evidence bound (verifier item 4).
+        record19 = {'schema': E.SCHEMA,
+                    'episode': 'e19-fixture',
+                    'stage_rules': E.RULES_MARKER, 'stages': {}}
+        fired[('topic', 'T6')] = any(
+            'T6 demand evidence' in x for x in
+            E.stage_rule_errors(
+                record19, 'topic',
+                entry('topic', 'topic.md', '2026-12-10',
+                      '2026-12-10T09:00:00+00:00'),
+                base=base))
         # V1: voice entry with no counts at all.
         fired[('voice', 'V1')] = any(
             'synthesis_requests' in x for x in errs(
@@ -7902,6 +7914,148 @@ class AuditSeals(EpisodeStateFixture):
                             'numbered' in e for e in
                             E.catalogue_consistency_errors(
                                 bad_sched)))
+
+
+class DemandEvidenceGate(EpisodeStateFixture):
+    """Verifier item 4 (2026-12-10): from episode 19 the
+    topic seal refuses without dated, typed, hash-bound
+    autocomplete + Trends + outlier artifacts for the
+    exact target query (rule T6), or a T6 register waiver.
+    E18 (in production) and earlier are exempt."""
+
+    QUERY = 'what were greenbacks'
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e19-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'topic.md').write_text(
+            'topic brief\n', encoding='utf-8')
+
+    def _artifact(self, name, doc):
+        raw = (json.dumps(doc) + '\n').encode()
+        (self.packet / name).write_bytes(raw)
+        return {'artifact': name,
+                'sha256': hashlib.sha256(raw).hexdigest()}
+
+    def _evidence(self, **over):
+        docs = {
+            'autocomplete': {
+                'schema': 'timeledger.gate1-autocomplete.v1',
+                'date': '2026-12-10', 'query': 'what were',
+                'source': 'suggestqueries.google.com',
+                'suggestions': [self.QUERY]},
+            'trends': {
+                'schema': 'timeledger.gate1-trends.v1',
+                'date': '2026-12-10', 'query': self.QUERY,
+                'direction': 'flat', 'values': [10, 12]},
+            'outlier': {
+                'schema': 'timeledger.gate1-outlier.v1',
+                'date': '2026-12-10', 'query': self.QUERY,
+                'videos': [{'video_id': 'x'}],
+                'small_channel_outliers': []},
+        }
+        docs.update(over)
+        evidence = {'query': self.QUERY}
+        for kind, doc in docs.items():
+            if doc is not None:
+                evidence[kind] = self._artifact(
+                    kind + '-2026-12-10.json', doc)
+        return evidence
+
+    def _errors(self, entry, episode='e19-fixture'):
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(
+            record, 'topic', entry, base=self.packet,
+            record_path=self.state)
+
+    def _entry(self, evidence=None):
+        raw = (self.packet / 'topic.md').read_bytes()
+        entry = {'artifact': 'topic.md',
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': '2026-12-10', 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': attest('topic')}
+        if evidence is not None:
+            entry['demand_evidence'] = evidence
+        return entry
+
+    def test_no_demand_evidence_refuses(self):
+        errs = self._errors(self._entry())
+        self.assertTrue(any('T6 demand evidence' in e
+                            and 'no demand_evidence' in e
+                            for e in errs), errs)
+
+    def test_missing_each_artifact_refuses(self):
+        for kind in ('autocomplete', 'trends', 'outlier'):
+            with self.subTest(kind=kind):
+                errs = self._errors(self._entry(
+                    self._evidence(**{kind: None})))
+                self.assertTrue(any(
+                    'no ' + kind + ' artifact' in e
+                    for e in errs), errs)
+
+    def test_complete_demand_evidence_passes(self):
+        self.assertEqual(
+            self._errors(self._entry(self._evidence())), [])
+
+    def test_register_waiver_passes(self):
+        doc = json.loads(
+            self.register_path.read_text(encoding='utf-8'))
+        rel = self.state.resolve().relative_to(
+            self.register_path.resolve().parents[1]).as_posix()
+        doc['exceptions'].append(register_row(
+            'W-T6', rule='T6',
+            path=rel + ' (topic stage only)'))
+        self.register_path.write_text(json.dumps(doc),
+                                      encoding='utf-8')
+        self.assertEqual(self._errors(self._entry()), [])
+
+    def test_pre_e19_and_identityless_exempt(self):
+        for episode in ('e18-fixture', 'e17-fixture',
+                        'fixture'):
+            errs = self._errors(self._entry(),
+                                episode=episode)
+            self.assertFalse(any('T6' in e for e in errs),
+                             (episode, errs))
+
+    def test_attack_shapes_refuse(self):
+        # Hash drift after binding.
+        evidence = self._evidence()
+        (self.packet / 'trends-2026-12-10.json').write_text(
+            '{}', encoding='utf-8')
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('trends artifact SHA-256' in e
+                            for e in errs), errs)
+        # Untyped artifact (right hash, wrong schema).
+        evidence = self._evidence(trends={
+            'schema': 'notes', 'date': '2026-12-10',
+            'query': self.QUERY, 'direction': 'flat',
+            'values': [1]})
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('not typed' in e for e in errs),
+                        errs)
+        # Evidence for a different query.
+        evidence = self._evidence(outlier={
+            'schema': 'timeledger.gate1-outlier.v1',
+            'date': '2026-12-10', 'query': 'panic of 1873',
+            'videos': [], 'small_channel_outliers': []})
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('not the exact target query'
+                            in e for e in errs), errs)
+        # Undated / postdated evidence.
+        for day in ('not-a-date', '2026-12-11'):
+            evidence = self._evidence(autocomplete={
+                'schema':
+                    'timeledger.gate1-autocomplete.v1',
+                'date': day, 'query': 'what were',
+                'suggestions': []})
+            errs = self._errors(self._entry(evidence))
+            self.assertTrue(any('autocomplete artifact' in e
+                                and 'date' in e
+                                for e in errs), (day, errs))
 
 
 if __name__ == '__main__':

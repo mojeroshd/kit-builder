@@ -153,6 +153,8 @@ EXPECTED_IDS = [
     # stage machine rules (inventory 68-74)
     'stage.d12_samples_measurement', 'stage.d15_asset_mix_cap',
     'stage.d16_fresh_eyes_factual',
+    # M1 comparison evidence (verifier item 8)
+    'stage.m1_comparison_evidence',
     'stage.f7_final_film_cold_review',
     'stage.f8_stills_pack_review',
     'stage.v1_voice_synthesis_take_count',
@@ -210,11 +212,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 126 ids',
-           len(EXPECTED_IDS) == 126
-           and len(set(EXPECTED_IDS)) == 126)
-    expect('(a) the registry has exactly 126 entries',
-           len(REG) == 126, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 127 ids',
+           len(EXPECTED_IDS) == 127
+           and len(set(EXPECTED_IDS)) == 127)
+    expect('(a) the registry has exactly 127 entries',
+           len(REG) == 127, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -277,12 +279,13 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 126 unique keys',
-           len(keys) == 126 and len(set(keys)) == 126,
+    expect('(f9) registry literal has 127 unique keys',
+           len(keys) == 127 and len(set(keys)) == 127,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
-    # nine underived ids gained the gating producer
+    # nine underived ids gained the gating producer, plus
+    # stage.m1_comparison_evidence (verifier item 8)
     # 2026-12-10; what remains producer-less is
     # check_render.* + F7, both derivable from producer
     # records, so the underived set is empty.
@@ -292,9 +295,10 @@ def test_registry_ast_and_producers():
            lean_contract.NO_PRODUCER_GATING_IDS == frozenset()
            and len(lean_contract.CHECK_RENDER_PRODUCER_IDS) == 11
            and len(lean_contract.DERIVED_GATING_IDS) == 12)
-    expect('(a) gating producer owns the nine formerly '
-           'underived ids, disjoint from producer-less',
-           len(lean_contract.GATING_PRODUCER_IDS) == 9
+    expect('(a) gating producer owns the ten ids (nine '
+           'formerly underived + M1), disjoint from '
+           'producer-less',
+           len(lean_contract.GATING_PRODUCER_IDS) == 10
            and lean_contract.GATING_PRODUCER_IDS <= set(REG)
            and not lean_contract.GATING_PRODUCER_IDS
            & lean_contract.NO_PRODUCER_GATING_IDS)
@@ -338,13 +342,13 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 87 after the flip (104 minus '
+           'family is exactly 88 after the flip + M1 (104 minus '
            'the 17 non-focal advisory/shadow blockers)',
-           len(counted) == 87, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 92 after the '
-           'flip (111 minus the nineteen advisory/shadow '
+           len(counted) == 88, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 93 after the '
+           'flip + M1 (111 minus the nineteen advisory/shadow '
            'blockers)',
-           len(blocking) == 92, f'got {len(blocking)}')
+           len(blocking) == 93, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',

@@ -8,7 +8,14 @@ entry that reverses or replaces standing wording carries a line
 and the superseded phrases removed, and the same change adds those phrases
 as banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py` so the old
 wording cannot silently return to an active document. An entry without that
-line has not finished replacing the old wording.
+line has not finished replacing the old wording. Machine scope
+(`reversal_template_errors` in that test file, verifier item 5): every entry
+whose entry date (the heading's first date, or a recorded/strengthened date
+a backfill heading names) is after 2026-12-10, and every undated entry
+except the standing project-goal
+entry carries the line, naming each file/rule changed or writing
+`active wording replaced: none` when nothing was replaced; entries dated
+2026-12-10 or earlier are not retro-failed.
 
 # Owner decisions
 
