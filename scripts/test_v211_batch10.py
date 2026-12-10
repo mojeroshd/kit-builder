@@ -540,20 +540,22 @@ class Batch10Fixtures(unittest.TestCase):
     # B10-6 ------------------------------------------------------
     def test_b10_6_scheduled_visibility_change(self):
         state, video = build_state(Path(self.tmp.name) / "ep")
+        # Tue 2026-12-01 16:00 ET: the long lane is Tue/Thu/Sat
+        # (2026-11-30 was a Monday — refused since the lane split).
         rc, _ = run_cli(
             self.visibility_argv(state, video, "--publish-at",
-                                 "2026-11-30T21:00:00Z"),
+                                 "2026-12-01T21:00:00Z"),
             self.transport)
         self.assertEqual(rc, 0)
         self.assertEqual(len(self.transport.update_calls), 1)
         status = self.transport.update_calls[0]["status"]
         self.assertEqual(status["privacyStatus"], "private")
-        self.assertEqual(status["publishAt"], "2026-11-30T21:00:00Z")
-        # a publishAt off the daily slot refuses before any update
+        self.assertEqual(status["publishAt"], "2026-12-01T21:00:00Z")
+        # a publishAt off the long-lane slot refuses before any update
         transport = FakeTransport()
         rc, _ = run_cli(
             self.visibility_argv(state, video, "--publish-at",
-                                 "2026-11-30T20:00:00Z"),
+                                 "2026-12-01T20:00:00Z"),
             transport)
         self.assertEqual(rc, 2)
         self.assertEqual(transport.update_calls, [])
