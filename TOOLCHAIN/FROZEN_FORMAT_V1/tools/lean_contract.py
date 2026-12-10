@@ -692,15 +692,29 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
         'role': 'subordinate', 'blocks_today': True,
-        'note': 'Non-default: runs only with --audio-master; '
-                'the 8 SYNC_* constants serve this gate.'},
+        'note': 'Runs only with --audio-master — and every '
+                'production call passes it (migration '
+                'red-team verdict 5, executed 2026-12-10: '
+                'with audio shifted 0.4 s, av_parity passes '
+                'at 0.0000 s while this gate fails 8 of 8 '
+                'windows; it is the ONLY audio-position '
+                'check). The 8 SYNC_* constants serve this '
+                'gate. NOT retired.'},
     # --- stage machine rules (inventory 68-74) ---
     'stage.d12_samples_measurement': {
-        'home': 'docs/STAGE_RULES.md', 'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'render_integrity',
+        'role': 'subordinate', 'blocks_today': True,
+        'stages': ('scene_sample',),
         'note': 'D12 [machine]: samples measurement — one '
                 'window implementation, one completion '
-                'manifest the seal consumes.'},
+                'manifest the seal consumes. Categorised '
+                'render_integrity DECIDING at the migration '
+                'round (2026-12-10, in-house position: the '
+                'sample\u2019s measured conformance is that '
+                'stage\u2019s render-integrity fact; external '
+                'audits said advisory — disagreement '
+                'recorded in the placement synthesis).'},
     'stage.d15_asset_mix_cap': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': True,
@@ -710,14 +724,20 @@ CHECK_REGISTRY = {
                 'enforces it today, so blocks_today=True.'},
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
-        'category': 'final_viewing',
+        'category': 'claim_binding',
         'role': 'subordinate', 'blocks_today': True,
         'note': 'D16 [machine]: fresh-eyes factual pass on '
-                'the final film.'},
+                'the final film. Relabelled final_viewing '
+                '\u2192 claim_binding at the migration round '
+                '(2026-12-10; placement audit #3, '
+                'uncontradicted: what it judges is whether '
+                'the film\u2019s claims bind to their '
+                'sources).'},
     'stage.f7_final_film_cold_review': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
         'role': 'core', 'blocks_today': True,
+        'stages': ('full_render', 'final_package'),
         'note': 'F7 [machine]: final-film cold review '
                 'record.'},
     'stage.f8_stills_pack_review': {
@@ -729,26 +749,43 @@ CHECK_REGISTRY = {
                 'enforces it today, so blocks_today=True.'},
     'stage.v1_voice_synthesis_take_count': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'role': 'advisory', 'blocks_today': True,
         'note': 'V1 [machine]: voice synthesis take count '
                 '(episode_state MACHINE_RULES; front_audio '
                 'synthesis_ceiling). Missing from the '
                 'register\u2019s 91; settled into the 93 by '
-                'Step 0.'},
+                'Step 0. Placement (2026-12-09 synthesis, '
+                'multi-audit weight): ADVISORY — the take '
+                'count is an operational fact, not one of '
+                'the six release facts; the seal still '
+                'enforces it today, so blocks_today=True '
+                'until the authority flip reroutes the '
+                'consumer.'},
     'stage.f9_join_determinism': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
-        'role': 'subordinate', 'blocks_today': True,
+        'role': 'shadow', 'blocks_today': True,
+        'stages': ('full_render', 'final_package'),
         'note': 'F9 [machine]: join determinism spot-check '
                 '(render_chunks.py; era-keyed from '
                 '2026-12-06 / episode 15, '
                 'DETERMINISM_BLOCKING_FROM_EPISODE = 15). '
                 'Missing from the register\u2019s 91; '
-                'settled into the 93 by Step 0.'},
+                'settled into the 93 by Step 0. Disposition '
+                'at the migration round (2026-12-10): '
+                'SHADOW + recalibrate, never retired on '
+                'its current record (49/76 probes over '
+                'threshold on E14 with no wrong content; '
+                'E11\u2013E13 NOT_APPLICABLE). The era-keyed '
+                'consumer in render_chunks is unchanged '
+                'until the authority flip; the constant is '
+                'NOT deleted before this disposition '
+                'lands in the consumer.'},
     'stage.a4_proof_narration': {
         'home': _TOOLS + 'proof_narration.py',
         'category': None,
         'role': 'operational', 'blocks_today': True,
+        'disposition': 'carve_out',
         'note': 'A4 [machine, code-only]: the narration '
                 'proof \u2014 US spelling, doubled words and '
                 'the grammar-slip classes \u2014 run by '
@@ -772,7 +809,14 @@ CHECK_REGISTRY = {
                 'audio. Forcing it into claim_binding or '
                 'word_sync would misrecord what it checks; '
                 'the assignment is flagged for the '
-                'authority stage.'},
+                'authority stage. Migration round '
+                '(2026-12-10): named CARVE-OUT — it stays '
+                'blocking and is REPORTED by '
+                'category_report (never silently '
+                'invisible); the release predicate '
+                'requires it PASS. Settled at the flip '
+                'by yield evidence (the captions-surface '
+                'question), not by vote.'},
     # --- advisory layers (inventory 75-76) ---
     'layer.face_overlap': {
         'home': _TOOLS + 'face_overlap.py',
@@ -873,6 +917,7 @@ CHECK_REGISTRY = {
         'home': _TOOLS + 'catalogue_check.py',
         'category': None,
         'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
         'note': 'CORRECTION (audit fix round, 2026-12-08; '
                 'supersedes the Stage 1 note, which said no '
                 'verdict is consumed): the consumer DOES '
@@ -886,7 +931,17 @@ CHECK_REGISTRY = {
                 'from episode 15 '
                 '(CATALOGUE_MANDATORY_FROM_EPISODE = 15) on '
                 'the set-visibility route — so a catalogue '
-                'mismatch blocks publication today.'},
+                'mismatch blocks publication today. '
+                'Migration round (2026-12-10): disposition '
+                'BOOKKEEPING (placement synthesis + '
+                'executed red-team verdict 6: catalogue '
+                'reconciliation is a post-release channel '
+                'operation, not one of the six release '
+                'facts). It stays named and REPORTED; at '
+                'the authority flip its consumer stops '
+                'gating visibility. The coordinator\u2019s '
+                '2026-12-09 keep-blocking recommendation '
+                'is superseded; the owner may overrule.'},
     'tool.docpage_readability': {
         'home': _TOOLS + 'docpage_readability.py',
         'category': None,
@@ -929,15 +984,17 @@ _DECIDING_ROLES = frozenset({'core', 'subordinate'})
 _FINDING_ROLES = frozenset({'advisory', 'shadow'})
 
 
-def _class_outcome(member_ids, verdicts, deciding=False):
+def _class_outcome(member_ids, verdicts):
     """The outcome of one class of members: FAIL when any
     member FAILs; INCOMPLETE when any member is missing or
     INCOMPLETE and none FAIL (absence is never a pass);
-    PASS only when every member is present and PASS. For
-    a DECIDING class (deciding=True — a category's core /
-    subordinate members) a member marked NOT_APPLICABLE
-    also makes the outcome INCOMPLETE: a deciding fact
-    cannot be "not applicable"."""
+    PASS only when every member is present and PASS or
+    NOT_APPLICABLE. NA semantics aligned with the live
+    consumers at the migration round (2026-12-10): the
+    seal and check_runner accept a member's NOT_APPLICABLE
+    as satisfied, so the report does the same — but the
+    members accepted that way are NAMED in the report's
+    `na_members`, never silently absorbed."""
     outcome = 'PASS'
     for rid in member_ids:
         verdict = verdicts.get(rid)
@@ -945,12 +1002,25 @@ def _class_outcome(member_ids, verdicts, deciding=False):
             return 'FAIL'
         if verdict is None or verdict == 'INCOMPLETE':
             outcome = 'INCOMPLETE'
-        elif deciding and verdict == 'NOT_APPLICABLE':
-            outcome = 'INCOMPLETE'
     return outcome
 
 
-def category_report(record_verdicts):
+def _entry_stages(rid, entry):
+    """The episode stages at which an entry can run, or
+    None when it can run at any stage. An entry may carry
+    an explicit 'stages' tuple; the check_render and
+    final_gates families are bound to the render stages
+    by prefix (they judge the rendered film, which does
+    not exist before full_render)."""
+    stages = entry.get('stages')
+    if stages is not None:
+        return stages
+    if rid.startswith(('check_render.', 'final_gates.')):
+        return ('full_render', 'final_package')
+    return None
+
+
+def category_report(record_verdicts, stage=None):
     """The six lean-contract category outcomes for one
     record's per-check verdicts.
 
@@ -961,20 +1031,38 @@ def category_report(record_verdicts):
 
     A category is decided ONLY by its core/subordinate
     members: FAIL if any of them FAILs; INCOMPLETE if any
-    is missing, INCOMPLETE or NOT_APPLICABLE and none
-    FAIL; PASS only when every one is present and PASS.
-    (A deciding member marked NOT_APPLICABLE makes its
-    category INCOMPLETE: a deciding fact cannot be "not
-    applicable".)
+    is missing or INCOMPLETE and none FAIL; PASS only
+    when every one is present and PASS (or NOT_APPLICABLE
+    — see _class_outcome; those members are named in
+    `na_members`).
+
+    `stage` scopes the report to one episode stage: a
+    deciding member that cannot run at that stage is
+    NOT_RUN — excluded from its category, never counted
+    INCOMPLETE and never PASS. (Before the migration
+    round the report was stage-blind: a scene_sample
+    record read INCOMPLETE on render_integrity and
+    final_viewing simply because the film did not exist
+    yet — executed finding, red-team verdict 3.)
+
     Advisory and shadow members never decide a category:
     their FAILs are returned in `advisory_findings`.
     Precondition members decide nothing either; they are
     reported as one `preconditions` outcome under the same
-    absence-is-never-a-pass rule. Operational members are
-    not release checks and are ignored.
+    absence-is-never-a-pass rule.
+
+    Entries carrying a `disposition` are reported in
+    `non_category`, each with its verdict (missing =
+    INCOMPLETE): a carve-out (stage.a4_proof_narration)
+    stays blocking and gates release_ready; bookkeeping
+    (tool.catalogue_check) is reported but does not gate.
+    No blocks_today entry is invisible to this report:
+    every other operational entry is measurement-only
+    (blocks_today False) by registry construction, and
+    the registry tests pin that invariant.
 
     Nothing consumes this report yet (Stage 1 records
-    reality; authority moves in a later stage)."""
+    reality; authority moves at the migration flip)."""
     if not isinstance(record_verdicts, dict):
         raise ValueError(
             'record_verdicts must be a mapping of registry '
@@ -987,22 +1075,64 @@ def category_report(record_verdicts):
                 or verdict not in _VERDICTS:
             raise ValueError(
                 f'invalid verdict for {rid!r}: {verdict!r}')
+
+    def in_stage(rid, entry):
+        stages = _entry_stages(rid, entry)
+        return stage is None or stages is None \
+            or stage in stages
+
     categories = {}
+    na_members = {}
     for category in CATEGORIES:
         members = [rid for rid, entry in CHECK_REGISTRY.items()
                    if entry['category'] == category
-                   and entry['role'] in _DECIDING_ROLES]
-        categories[category] = _class_outcome(
-            members, record_verdicts, deciding=True)
+                   and entry['role'] in _DECIDING_ROLES
+                   and in_stage(rid, entry)]
+        if stage is not None and not members:
+            categories[category] = 'NOT_RUN'
+        else:
+            categories[category] = _class_outcome(
+                members, record_verdicts)
+        na = [rid for rid in members
+              if record_verdicts.get(rid) == 'NOT_APPLICABLE']
+        if na:
+            na_members[category] = na
     preconditions = [rid for rid, entry in CHECK_REGISTRY.items()
                      if entry['role'] == 'precondition']
     findings = [rid for rid, entry in CHECK_REGISTRY.items()
                 if entry['role'] in _FINDING_ROLES
                 and record_verdicts.get(rid) == 'FAIL']
+    non_category = {}
+    for rid, entry in CHECK_REGISTRY.items():
+        disposition = entry.get('disposition')
+        if disposition is None:
+            continue
+        non_category[rid] = {
+            'disposition': disposition,
+            'verdict': record_verdicts.get(rid, 'INCOMPLETE')}
     return {'categories': categories,
             'preconditions': _class_outcome(
                 preconditions, record_verdicts),
-            'advisory_findings': findings}
+            'advisory_findings': findings,
+            'non_category': non_category,
+            'na_members': na_members}
+
+
+def release_ready(report):
+    """The lean-contract release predicate over a
+    category_report: every category PASS, preconditions
+    PASS, and every carve-out PASS. Bookkeeping entries
+    are reported, not gated (their disposition). This is
+    the predicate the authority flip will bind to the
+    upload route; until the flip it decides nothing."""
+    if any(outcome != 'PASS'
+           for outcome in report['categories'].values()):
+        return False
+    if report['preconditions'] != 'PASS':
+        return False
+    return all(entry['verdict'] == 'PASS'
+               for entry in report['non_category'].values()
+               if entry['disposition'] == 'carve_out')
 
 
 def _no_duplicate_keys(pairs):
