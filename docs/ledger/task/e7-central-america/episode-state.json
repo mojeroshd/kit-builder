@@ -58,7 +58,7 @@
         }
       ],
       "date": "2026-11-24",
-      "prev_digest": "dd5c4fcee43562e3ac1a502f4385a20fe7146a59d9bf0747d798b651fc376ef5",
+      "prev_digest": "ba58052116d4c81408007613092641f61bae448897eb59e7d09361949eb094bf",
       "recorded_by": "Agent (coordinator)",
       "sealed_on": "2026-11-24",
       "sha256": "f3ad7298079386ae9ef10e60b2346740ab3a5061fff58c603343b4be79d8d6ba"
@@ -165,7 +165,7 @@
           "gemini-web"
         ],
         "triage_ref": "docs/ledger/task/e7-central-america/stills-triage.md",
-        "triage_sha256": "4e2a1df4efbcb9b1a7369a382f226e057a0f2fe6960042ae74daacfa1c619e56"
+        "triage_sha256": "f3d2011dfd8bf017c9de755c078960089ed22e834536ed2de2d5f73f60de0577"
       }
     },
     "scene_sample": {
@@ -357,5 +357,5 @@
       "sha256": "ca9ccf67997631101f04df89699ebfd69a628fa3cd1278640d958bb6e385ef68"
     }
   },
-  "state_sha256": "e8587d33f7ed51db8f8d4045bb7e52310dd2272a15ff93bf148a5666238b9f7c"
+  "state_sha256": "2ea4ad055f8a207ce659b475fa52011d1df2a4a9ad72647d7b7f7c7d3d9c6fc2"
 }
