@@ -2580,7 +2580,7 @@ def section_u(td):
     up.access_token = lambda c, t: "tok"
     up.verify_channel = lambda tok: None
     up.load_client = lambda c: {}
-    up.resumable_upload = lambda tok, body, v: \
+    up.resumable_upload = lambda tok, body, v, **kw: \
         calls.append("upload") or "VID1"
     up.insert_captions = lambda tok, vid, s: \
         calls.append("captions")

@@ -130,8 +130,9 @@ def run_cli(argv, transport):
     refuses the invocation."""
     real_upload = up.resumable_upload
 
-    def upload_wrapper(token, body, path, http=None):
-        return real_upload(token, body, path, http=http or transport)
+    def upload_wrapper(token, body, path, http=None, _gate=None):
+        return real_upload(token, body, path,
+                           http=http or transport, _gate=_gate)
 
     out = io.StringIO()
     with mock.patch.object(up, "access_token", return_value="tok"), \
@@ -374,6 +375,21 @@ class Batch10Fixtures(unittest.TestCase):
             "client_id": "cid", "client_secret": "sec"}}))
         self.video = base / "video.mp4"
         self.video.write_bytes(b"x" * 10)
+        # WS4: --state is required on upload; the honest
+        # fixture state binds this video as the checked
+        # deliverable (the B10-2 construction).
+        video_sha = hashlib.sha256(b"x" * 10).hexdigest()
+        (base / "full-render-record.json").write_text(
+            json.dumps({"deliverable": {"sha256": video_sha}}))
+        state_doc = {
+            "schema": E.SCHEMA, "episode": "b10-fixture",
+            "stages": {"full_render": {
+                "artifact": "full-render-record.json",
+                "sha256": _sha(
+                    base / "full-render-record.json")}}}
+        state_doc["state_sha256"] = E._seal(state_doc)
+        self.state = base / "episode-state.json"
+        self.state.write_text(json.dumps(state_doc))
         self.transport = FakeTransport()
 
     def tearDown(self):
@@ -388,6 +404,7 @@ class Batch10Fixtures(unittest.TestCase):
     def upload_argv(self, *extra):
         return ["upload", "--package", str(self.package),
                 "--video", str(self.video),
+                "--state", str(self.state),
                 "--client", str(self.client),
                 "--token", str(Path(self.tmp.name) / "token.json"),
                 *extra]
@@ -550,7 +567,7 @@ class Batch10Fixtures(unittest.TestCase):
             raise AssertionError("http called despite the guard")
 
         with self.assertRaisesRegex(up.UploadError, "publishAt"):
-            up.resumable_upload("token", body, self.video,
+            up._resumable_upload_stream("token", body, self.video,
                                 http=forbidden)
 
 

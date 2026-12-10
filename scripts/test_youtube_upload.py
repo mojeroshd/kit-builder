@@ -146,7 +146,7 @@ class PublishAtTests(unittest.TestCase):
         for bad in ("2026-11-19 21:00:00", "19/11/2026", "2026-13-40T99:99:99Z",
                     "2026-11-19T21:00:00+01:00", ""):
             with self.assertRaisesRegex(up.UploadError, "publishAt"):
-                up.update_video_status("token", "VID9", publish_at=bad,
+                up._update_video_status_call("token", "VID9", publish_at=bad,
                                        http=forbidden)
 
     def test_publish_at_reaches_update_body(self):
@@ -158,7 +158,7 @@ class PublishAtTests(unittest.TestCase):
             sent.update(json.loads(body))
             return 200, {}, json.dumps({"id": "VID9"}).encode()
 
-        up.update_video_status("token", "VID9",
+        up._update_video_status_call("token", "VID9",
                                publish_at="2026-11-19T21:00:00Z",
                                http=fake_http)
         self.assertEqual(sent["method"], "PUT")
@@ -191,6 +191,40 @@ class ResumableTests(unittest.TestCase):
         with self.assertRaisesRegex(up.UploadError, "Range"):
             up.parse_range_offset("items=0-9")
 
+    def test_direct_calls_without_gate_proof_refuse(self):
+        # WS4: the upload-driver bypass is closed — the
+        # public upload/visibility calls refuse without the
+        # gated compositions' proof, before any request.
+        def forbidden(*a, **k):
+            raise AssertionError("http called despite the gate")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "v.mp4"
+            video.write_bytes(b"0123456789")
+            body = up.build_video_body(
+                up.parse_publication_package(PACKAGE))
+            with self.assertRaisesRegex(
+                    up.UploadError, "gated route"):
+                up.resumable_upload("token", body, video,
+                                    http=forbidden)
+            with self.assertRaisesRegex(
+                    up.UploadError, "gated route"):
+                up.update_video_status(
+                    "token", "VID9", privacy_status="public",
+                    http=forbidden)
+            # A proof bound to other bytes/video refuses too.
+            with self.assertRaisesRegex(
+                    up.UploadError, "gated route"):
+                up.resumable_upload(
+                    "token", body, video, http=forbidden,
+                    _gate=up._GateProof("upload", "0" * 64))
+            with self.assertRaisesRegex(
+                    up.UploadError, "gated route"):
+                up.update_video_status(
+                    "token", "VID9", privacy_status="public",
+                    http=forbidden,
+                    _gate=up._GateProof("visibility", "OTHER"))
+
     def test_full_flow_with_resume(self):
         calls = []
         state = {"received": 0}
@@ -210,7 +244,7 @@ class ResumableTests(unittest.TestCase):
             video = Path(tmp) / "v.mp4"
             video.write_bytes(b"0123456789")
             body = up.build_video_body(up.parse_publication_package(PACKAGE))
-            video_id = up.resumable_upload("token", body, video, http=fake_http)
+            video_id = up._resumable_upload_stream("token", body, video, http=fake_http)
         self.assertEqual(video_id, "VID123")
         sent = json.loads(calls[0][3])
         self.assertEqual(sent["status"]["privacyStatus"], "private")
@@ -240,7 +274,7 @@ class ResumableTests(unittest.TestCase):
             video = Path(tmp) / "v.mp4"
             video.write_bytes(b"0123456789")
             body = up.build_video_body(up.parse_publication_package(PACKAGE))
-            video_id = up.resumable_upload("token", body, video, http=fake_http)
+            video_id = up._resumable_upload_stream("token", body, video, http=fake_http)
         self.assertEqual(video_id, "VID7")
         self.assertEqual(ranges, ["bytes 0-9/10", "bytes 0-9/10", "bytes 4-9/10"])
 
@@ -258,7 +292,7 @@ class ResumableTests(unittest.TestCase):
             video.write_bytes(b"0123456789")
             body = up.build_video_body(up.parse_publication_package(PACKAGE))
             with self.assertRaisesRegex(up.UploadError, "failed"):
-                up.resumable_upload("token", body, video, http=fake_http)
+                up._resumable_upload_stream("token", body, video, http=fake_http)
         self.assertEqual(attempts["put"], up.MAX_CHUNK_TRANSPORT_FAILURES + 1)
 
 
@@ -884,10 +918,10 @@ class UploadOrderingTests(unittest.TestCase):
     (CE-B10-2): the viewing upload is channel binding, then the
     resumable upload — there is NO approval verification on this
     path (verify_state_record gates only the visibility change).
-    Since migration step 5 the upload DOES carry an identity
-    binding when --state is named (the file must be the sealed
-    full_render deliverable — UploadBindingTests); these args
-    pass no state, so that leg is inert here. The args namespace
+    Since WS4 --state is required and the upload carries the
+    identity binding (the snapshot must hash to the sealed
+    full_render deliverable — UploadBindingTests); the
+    identity leg is doubled here. The args namespace
     carries exactly the current fields, so a read of a removed
     field (approved / publish_at) errors instead of passing
     silently. A channel failure must mean the upload callable
@@ -918,13 +952,16 @@ class UploadOrderingTests(unittest.TestCase):
             args = types.SimpleNamespace(
                 package=str(package), video=str(video),
                 captions=None, thumbnail=None, title=None,
-                state=None, alignment=None,
+                state="state.json", alignment=None,
                 category_id=up.DEFAULT_CATEGORY_ID,
                 client="client.json", token="token.json",
                 record_out=None)
             with mock.patch.object(up, "load_client", return_value={}), \
                     mock.patch.object(up, "access_token",
                                       return_value="tok"), \
+                    mock.patch.object(
+                        up, "checked_deliverable_sha256",
+                        return_value=up._sha256_file(video)), \
                     mock.patch.object(up, "verify_channel",
                                       side_effect=recorder("verify_channel")), \
                     mock.patch.object(
@@ -1026,6 +1063,10 @@ class VisibilityOrderingTests(unittest.TestCase):
                              # catalogue mandate.
                              "episode": "e14-panic-1893",
                              "qc_status": "ok",
+                             # Dated in the catalogue-mandate
+                             # era, before the WS4 release-
+                             # recompute era (E18 / 2026-12-16).
+                             "final_package_date": "2026-12-10",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
                         up, "update_video_status",
@@ -1187,6 +1228,7 @@ class VisibilityOrderingTests(unittest.TestCase):
                              # pre-mandate record.
                              "episode": "e14-panic-1893",
                              "qc_status": "ok",
+                             "final_package_date": "2026-12-10",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
                         up, "verify_channel",
@@ -1327,6 +1369,7 @@ class CatalogueBlockingTests(unittest.TestCase):
                              "video_sha256": "a" * 64,
                              "checked_sha256": "a" * 64,
                              "qc_status": "ok",
+                             "final_package_date": "2026-12-10",
                              "final_package_sha256": "b" * 64})), \
                     mock.patch.object(
                         up, "verify_channel",
@@ -1513,6 +1556,22 @@ class CatalogueBlockingTests(unittest.TestCase):
                     with_catalogue=False)
             self.assertIsNone(error)
             self.assertIn("update_video_status", calls)
+
+    def test_e18_without_release_recompute_refuses(self):
+        # WS4: from episode 18 the release recompute is
+        # mandatory on this route — declarations alone
+        # never publish.
+        with tempfile.TemporaryDirectory() as tmp:
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps(self.CATALOGUE))
+            calls, error, _out, _doc = \
+                self.run_visibility_on(
+                    catalogue, ["OLD1", "VID"],
+                    episode="e18-continental-dollar")
+            self.assertIsNotNone(error)
+            self.assertIn("release recompute is mandatory",
+                          str(error))
+            self.assertNotIn("update_video_status", calls)
 
     def test_unparseable_slug_without_catalogue_refuses(self):
         # Round 6 (re-attack A classes 3+4): an absent

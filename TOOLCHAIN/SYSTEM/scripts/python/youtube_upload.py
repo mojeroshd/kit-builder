@@ -10,7 +10,10 @@ can do different things:
   the full video goes to YouTube private FIRST, for the owner's
   viewing, before any approval exists — approval comes from
   watching. It therefore takes no approval input at all: there is no
-  --approved, no --state and no --publish-at on this command.
+  --approved and no --publish-at on this command. --state IS
+  required (WS4): identity, not approval — the streamed
+  snapshot must hash to the checked file the sealed
+  full_render record binds.
   privacyStatus is forced "private" IN the insert call: there is no
   CLI option, environment variable or metadata field that can change
   it, build_video_body() emits nothing else (and carries no
@@ -1006,7 +1009,51 @@ MAX_CHUNK_TRANSPORT_FAILURES = 3
 _TRANSPORT_ERRORS = (OSError, http.client.HTTPException)
 
 
-def resumable_upload(token, video_body, video_path, http=http_request):
+class _GateProof:
+    """WS4 (2026-12-10): the capability the gated compositions
+    issue after their verifications pass. E16/E17 were
+    uploaded by runtime drivers importing resumable_upload
+    directly, bypassing the identity/caption checks — the
+    public upload and visibility calls now refuse without a
+    proof bound to the exact file hash / video id, so the
+    gated route is the only route this module offers. (A
+    driver reaching for the private stream functions is
+    visibly off-route; nothing in the repo does.)"""
+
+    __slots__ = ("kind", "binding")
+
+    def __init__(self, kind, binding):
+        self.kind = kind
+        self.binding = binding
+
+
+def _require_gate(proof, kind, binding, what):
+    if not isinstance(proof, _GateProof) \
+            or proof.kind != kind \
+            or proof.binding != binding:
+        raise UploadError(
+            f"refusing: {what} called without the gated "
+            "route's proof — uploads and visibility changes "
+            "run only through cmd_upload / cmd_set_visibility "
+            "after their verifications (WS4; the "
+            "upload-driver bypass is closed)")
+
+
+def resumable_upload(token, video_body, video_path,
+                     http=http_request, _gate=None):
+    """The gated upload call: requires the proof cmd_upload
+    issues after the identity (and caption) checks, bound
+    to the checked file's SHA-256. The snapshot cmd_upload
+    streams hashes to exactly that value."""
+    _require_gate(_gate, "upload",
+                  _sha256_file(video_path)
+                  if Path(video_path).is_file() else None,
+                  "resumable_upload")
+    return _resumable_upload_stream(
+        token, video_body, video_path, http=http)
+
+
+def _resumable_upload_stream(token, video_body, video_path, http=http_request):
     assert_private(video_body)
     video_path = Path(video_path)
     size = video_path.stat().st_size
@@ -1073,6 +1120,19 @@ def resumable_upload(token, video_body, video_path, http=http_request):
 
 
 def update_video_status(token, video_id, *, privacy_status=None,
+                        publish_at=None, http=None, _gate=None):
+    """The gated visibility call: requires the proof
+    cmd_set_visibility issues after every verification
+    (seal, identity, captions, catalogue, release
+    recompute where era-mandated), bound to the video id."""
+    _require_gate(_gate, "visibility", video_id,
+                  "update_video_status")
+    return _update_video_status_call(
+        token, video_id, privacy_status=privacy_status,
+        publish_at=publish_at, http=http)
+
+
+def _update_video_status_call(token, video_id, *, privacy_status=None,
                         publish_at=None, http=None):
     """The ONE visibility-change call (videos.update, status part only).
 
@@ -1611,20 +1671,46 @@ def cmd_upload(args):
     live in cmd_set_visibility.
 
     One identity check DOES ride on this command (architecture
-    migration step 5; audit-6 attack #1): when --state names the
-    episode's state record, the file about to be uploaded must be
-    the checked file — the deliverable the sealed full_render
-    record binds — verified by SHA-256 before any network traffic.
-    That is identity, not approval (no final_package or ruling is
-    read here); without --state the upload is unbound, its record
-    says so (checked_sha256: null), and set-visibility will refuse
-    to schedule it."""
+    migration step 5; audit-6 attack #1; WS4 2026-12-10):
+    --state is REQUIRED — the file about to be uploaded must
+    be the checked file, the deliverable the sealed
+    full_render record binds, verified by SHA-256 before any
+    network traffic. That is identity, not approval (no
+    final_package or ruling is read here). The unbound
+    upload is deleted: E16/E17 reached YouTube through
+    runtime upload-drivers that skipped this binding, so the
+    gated route is now the only route — the bytes streamed
+    are an immutable snapshot whose hash was just verified,
+    and resumable_upload refuses without this command's
+    gate proof."""
+    if not getattr(args, "state", None):
+        raise UploadError(
+            "refusing: upload requires --state (the "
+            "episode's sealed state record) — the uploaded "
+            "bytes must bind to the checked file; the "
+            "unbound upload route is closed (WS4)")
     metadata = parse_publication_package(Path(args.package).read_text(encoding="utf-8"), args.title)
     body = build_video_body(metadata, args.category_id)
-    checked_sha256 = None
-    upload_sha256 = _sha256_file(args.video)
-    if getattr(args, "state", None):
-        checked_sha256 = checked_deliverable_sha256(args.state)
+    checked_sha256 = checked_deliverable_sha256(args.state)
+    # Immutable snapshot: hash while copying, verify against
+    # the checked hash, stream the snapshot — the bytes
+    # uploaded are the bytes verified, even if the source
+    # file is swapped mid-upload.
+    import tempfile
+    _fd, _snap = tempfile.mkstemp(
+        prefix="upload-snapshot-", suffix=".mp4")
+    snapshot = Path(_snap)
+    try:
+        digest = hashlib.sha256()
+        with open(_fd, "wb") as out, \
+                Path(args.video).open("rb") as src:
+            while True:
+                chunk = src.read(1024 * 1024)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                out.write(chunk)
+        upload_sha256 = digest.hexdigest()
         if upload_sha256 != checked_sha256:
             raise UploadError(
                 "refusing: the file about to be uploaded "
@@ -1635,9 +1721,19 @@ def cmd_upload(args):
                 "re-rendered file is never uploaded under "
                 "the checked file's identity (migration "
                 "step 5)")
-        print("upload bound to the checked file: the file's "
-              "SHA-256 equals the sealed full_render "
-              "deliverable hash.")
+        print("upload bound to the checked file: the "
+              "snapshot's SHA-256 equals the sealed "
+              "full_render deliverable hash.")
+        return _cmd_upload_bound(
+            args, body, snapshot, upload_sha256,
+            checked_sha256)
+    finally:
+        if snapshot.exists():
+            snapshot.unlink()
+
+
+def _cmd_upload_bound(args, body, snapshot, upload_sha256,
+                      checked_sha256):
     caption_binding = None
     if args.captions:
         # Class U: the caption checks run BEFORE any
@@ -1654,7 +1750,7 @@ def cmd_upload(args):
                 "as the sealed final_package record binds "
                 "them (v2.11 Batch 16, Class U)")
         caption_binding = verify_caption_binding(
-            args.state, args.video, args.captions,
+            args.state, snapshot, args.captions,
             args.alignment)
         print("captions verified against the sealed "
               "final_package record (hash bound) and "
@@ -1664,7 +1760,9 @@ def cmd_upload(args):
     token = access_token(client, args.token)
     verify_channel(token)
     print(f"channel verified: Time And Ledger ({EXPECTED_CHANNEL_ID})")
-    video_id = resumable_upload(token, body, args.video)
+    video_id = resumable_upload(
+        token, body, snapshot,
+        _gate=_GateProof("upload", checked_sha256))
     print(f"video id: {video_id}")
     print(f"Studio: https://studio.youtube.com/video/{video_id}/edit")
     print("privacy: private (viewing draft). Viewing is not approval; "
@@ -1716,6 +1814,18 @@ def cmd_upload(args):
                        + "\n", encoding="utf-8")
         print(f"upload record written: {out}")
     return 0
+
+
+def _release_check_module():
+    """Load the frozen release_check module (WS4 recompute)."""
+    import importlib.util
+    tools_dir = Path(__file__).resolve().parents[3] \
+        / "FROZEN_FORMAT_V1" / "tools"
+    spec = importlib.util.spec_from_file_location(
+        "release_check", tools_dir / "release_check.py")
+    rc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rc)
+    return rc
 
 
 def _catalogue_check_module():
@@ -1832,6 +1942,21 @@ CATALOGUE_MANDATORY_FROM_EPISODE = 15
 #: as before; one dated in the era is held to it, and
 #: an undatable one takes the strict polarity.
 CATALOGUE_MANDATORY_FROM = "2026-12-05"
+#: WS4 (2026-12-10): from this episode the release
+#: recompute (release_check: categories recomputed from
+#: the packet's per-check verdicts at the committed
+#: commit, final_gates re-run on the exact film bytes,
+#: independent cold pass + owner approval bound to the
+#: same hash) is MANDATORY on the set-visibility route.
+#: E15-E17 publish under the sealed route they were
+#: scheduled with (the migration flip is E18's shadow
+#: run); from E18 declarations alone never publish.
+RELEASE_RECOMPUTE_FROM_EPISODE = 18
+#: Date half of the pair, same pattern as the catalogue
+#: mandate: an identity-less record dated on/after the
+#: day after E17's scheduled publication is held to the
+#: recompute; undatable takes the strict polarity.
+RELEASE_RECOMPUTE_FROM = "2026-12-16"
 
 
 def _episode_number_from_slug(slug):
@@ -1839,6 +1964,65 @@ def _episode_number_from_slug(slug):
         return None
     m = re.match(r"e(\d+)\b", slug.strip().lower())
     return int(m.group(1)) if m else None
+
+
+def _release_recompute_step(args, report):
+    """Run the WS4 release recompute for this publication.
+    Era-mandated from RELEASE_RECOMPUTE_FROM_EPISODE (the
+    catalogue-mandate pattern); supplying any release
+    argument opts an earlier episode in, and then the
+    whole set is required. Returns the recompute result
+    or None when the sealed route alone decides."""
+    ep_num = _episode_number_from_slug(report.get("episode"))
+    if ep_num is not None:
+        mandate = ep_num >= RELEASE_RECOMPUTE_FROM_EPISODE
+    else:
+        fp_date = report.get("final_package_date")
+        mandate = not (isinstance(fp_date, str)
+                       and fp_date[:10]
+                       < RELEASE_RECOMPUTE_FROM)
+    supplied = any(getattr(args, name, None) for name in
+                   ("release", "verdicts", "plan_frames",
+                    "audio_master", "repo", "commit"))
+    if not mandate and not supplied:
+        return None
+    missing = [flag for flag, value in (
+        ("--release", getattr(args, "release", None)),
+        ("--verdicts", getattr(args, "verdicts", None)),
+        ("--plan-frames", getattr(args, "plan_frames", None)),
+        ("--audio-master",
+         getattr(args, "audio_master", None)),
+        ("--repo", getattr(args, "repo", None)),
+        ("--commit", getattr(args, "commit", None)),
+    ) if not value]
+    if missing:
+        raise UploadError(
+            "refusing: the release recompute is mandatory "
+            f"from episode {RELEASE_RECOMPUTE_FROM_EPISODE} "
+            "(WS4) and this invocation is missing "
+            + ", ".join(missing)
+            + " — declarations alone never publish")
+    rc = _release_check_module()
+    try:
+        result = rc.release_check(
+            args.release, args.video, args.verdicts,
+            args.plan_frames,
+            audio_master=args.audio_master,
+            repo=args.repo, commit=args.commit)
+    except rc.ReleaseRefused as exc:
+        raise UploadError(f"refusing: {exc}") from exc
+    if result["film_sha256"] != report["video_sha256"]:
+        raise UploadError(
+            "refusing: the release recompute judged film "
+            f"{result['film_sha256']}, not the sealed "
+            f"deliverable {report['video_sha256']}")
+    print("release recompute verified: six categories, "
+          "preconditions and carve-outs PASS from the "
+          "packet verdicts at the committed commit; "
+          "final_gates PASS on the exact film bytes; "
+          "independent cold pass and owner approval bound "
+          "to the same hash.")
+    return result
 
 
 def cmd_set_visibility(args):
@@ -1950,6 +2134,7 @@ def cmd_set_visibility(args):
             f"it (verification round 2, item 9; absent or "
             f"unparseable episode identity is judged by "
             f"the sealed entry's date, gate fix round 6)")
+    release_result = _release_recompute_step(args, report)
     try:
         up_rec = json.loads(Path(
             args.upload_record).read_text(
@@ -2089,14 +2274,17 @@ def cmd_set_visibility(args):
                               _scheduled_publish_ats(token, http_request))
         print(f"slot verified: {args.publish_at} is the free 16:00 "
               "America/New_York slot for its date")
-        sent = update_video_status(token, args.video_id,
-                                   publish_at=args.publish_at)
+        sent = update_video_status(
+            token, args.video_id,
+            publish_at=args.publish_at,
+            _gate=_GateProof("visibility", args.video_id))
         print(f"scheduled: the video stays private until "
               f"{args.publish_at} (UTC); YouTube flips it to public "
               "then.")
     else:
-        sent = update_video_status(token, args.video_id,
-                                   privacy_status="public")
+        sent = update_video_status(
+            token, args.video_id, privacy_status="public",
+            _gate=_GateProof("visibility", args.video_id))
         print("published: the video is now public.")
     status_sent = sent["status"]
     record = {
@@ -2111,6 +2299,13 @@ def cmd_set_visibility(args):
         "thumbnail_sha256": thumbnail_sha256,
         "status": status_sent,
     }
+    if release_result is not None:
+        record["release_recompute"] = {
+            "film_sha256": release_result["film_sha256"],
+            "commit": release_result["commit"],
+            "categories": release_result["categories"],
+            "cold_pass_by": release_result["cold_pass_by"],
+        }
     if catalogue_verdict is not None:
         # Round 4, W3: the verdict was computed BEFORE
         # the visibility change (above) and blocked it on
@@ -2165,11 +2360,11 @@ def main(argv=None):
     p.add_argument("--package", required=True)
     p.add_argument("--video", required=True)
     p.add_argument("--captions")
-    p.add_argument("--state", help="the episode's episode-state.json — binds the upload to the "
-                                    "checked file (the sealed full_render deliverable; a mismatch "
-                                    "refuses before any network call, migration step 5) and is "
-                                    "required with --captions: captions upload only as the sealed "
-                                    "final_package record binds them (Batch 16, Class U)")
+    p.add_argument("--state", required=True,
+                   help="the episode's episode-state.json — REQUIRED (WS4): binds "
+                        "the upload to the checked file (the sealed full_render "
+                        "deliverable; a mismatch refuses before any network call). "
+                        "The unbound upload route is closed")
     p.add_argument("--alignment", help="the sealed narration alignment JSON "
                                        "(narration-alignment/1, hash-bound by the sealed voice "
                                        "entry) — required with --captions")
@@ -2217,6 +2412,18 @@ def main(argv=None):
     p.add_argument("--catalogue-topic", help="the episode's topic exactly as it should "
                                               "appear in the catalogue's published list "
                                               "(required with --catalogue)")
+    p.add_argument("--release", help="release.json in the packet (WS4 release recompute; "
+                                     "mandatory from episode 18, with --verdicts, "
+                                     "--plan-frames, --audio-master, --repo and --commit)")
+    p.add_argument("--verdicts", action="append",
+                   help="a producer verdict document in the packet (repeatable; WS4)")
+    p.add_argument("--plan-frames", type=int,
+                   help="the plan frame count final_gates re-runs against (WS4)")
+    p.add_argument("--audio-master",
+                   help="the audio master the film was assembled from (WS4 sync leg)")
+    p.add_argument("--repo", help="repository holding the packet (WS4)")
+    p.add_argument("--commit",
+                   help="commit the packet bytes must match (WS4)")
     p.add_argument("--thumbnail", help="the custom thumbnail image: set on the still-private, "
                                        "still-unscheduled draft BEFORE the visibility change — "
                                        "thumbnails.set after publishAt is set is refused by "

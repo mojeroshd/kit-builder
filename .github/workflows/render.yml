@@ -136,6 +136,15 @@ jobs:
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
         run: |
+          case "$EXPECTED_SHA256" in
+            *[!0-9a-f]*|"")
+              echo "::error::inputs_sha256 is not a SHA-256 hex digest — refusing to extract"
+              exit 1 ;;
+          esac
+          if [ "${#EXPECTED_SHA256}" -ne 64 ]; then
+            echo "::error::inputs_sha256 is not 64 hex characters — refusing to extract"
+            exit 1
+          fi
           actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
           if [ "$actual" != "$EXPECTED_SHA256" ]; then
             echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
@@ -144,6 +153,12 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Verify the gate record derives from the package
+        # WS4 (2026-12-10, verdict 5 A5): chunk jobs run the
+        # gate too — the join was the only job verifying the
+        # packaged gate record, so a chunk rendered from an
+        # ungated package and only the join refused it.
+        run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/package_render_inputs.py --verify-inputs inputs
       - name: Validate plan.json
         env:
           PLAN_JSON: inputs/plan.json
@@ -247,6 +262,15 @@ jobs:
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
         run: |
+          case "$EXPECTED_SHA256" in
+            *[!0-9a-f]*|"")
+              echo "::error::inputs_sha256 is not a SHA-256 hex digest — refusing to extract"
+              exit 1 ;;
+          esac
+          if [ "${#EXPECTED_SHA256}" -ne 64 ]; then
+            echo "::error::inputs_sha256 is not 64 hex characters — refusing to extract"
+            exit 1
+          fi
           actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
           if [ "$actual" != "$EXPECTED_SHA256" ]; then
             echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"
@@ -255,6 +279,12 @@ jobs:
           echo "render inputs SHA-256 verified: $actual"
       - name: Extract render inputs
         run: unzip -q dl/render-inputs*.zip -d inputs
+      - name: Verify the gate record derives from the package
+        # WS4 (2026-12-10, verdict 5 A5): chunk jobs run the
+        # gate too — the join was the only job verifying the
+        # packaged gate record, so a chunk rendered from an
+        # ungated package and only the join refused it.
+        run: python3 TOOLCHAIN/FROZEN_FORMAT_V1/tools/package_render_inputs.py --verify-inputs inputs
       - name: Validate plan.json
         env:
           PLAN_JSON: inputs/plan.json
@@ -381,6 +411,15 @@ jobs:
         env:
           EXPECTED_SHA256: ${{ inputs.inputs_sha256 }}
         run: |
+          case "$EXPECTED_SHA256" in
+            *[!0-9a-f]*|"")
+              echo "::error::inputs_sha256 is not a SHA-256 hex digest — refusing to extract"
+              exit 1 ;;
+          esac
+          if [ "${#EXPECTED_SHA256}" -ne 64 ]; then
+            echo "::error::inputs_sha256 is not 64 hex characters — refusing to extract"
+            exit 1
+          fi
           actual="$(sha256sum dl/render-inputs*.zip | cut -d' ' -f1)"
           if [ "$actual" != "$EXPECTED_SHA256" ]; then
             echo "::error::render inputs SHA-256 mismatch: got $actual, expected $EXPECTED_SHA256 — refusing to extract"

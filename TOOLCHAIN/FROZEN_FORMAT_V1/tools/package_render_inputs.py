@@ -446,6 +446,19 @@ def verify_inputs(inputs):
                   'fails its own record_sha256 self-hash — '
                   'refusing')
             return 1
+        # WS4: the WS3 producer shape (check_verdicts) is
+        # accepted and validated — count equality over the
+        # producer-owned ids, no conflicts — in every render
+        # job, not only at the join (verdict 5 A5).
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import lean_contract as _lc
+        _problems = _lc.producer_verdict_problems(rec)
+        if _problems:
+            print('inputs verification: the preflight '
+                  'record check_verdicts are malformed: '
+                  + '; '.join(_problems) + ' — refusing')
+            return 1
         if not sl_p.is_file() or rec.get('shotlist_sha256') \
                 != hashlib.sha256(sl_p.read_bytes()).hexdigest():
             print('inputs verification: the preflight record '

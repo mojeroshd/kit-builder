@@ -1341,6 +1341,51 @@ def load_verdicts_doc(text):
     return doc
 
 
+PRODUCER_CHECK_IDS = tuple(sorted(
+    rid for rid in CHECK_REGISTRY
+    if rid.startswith(('preflight.', 'layer.', 'validator.',
+                       'focal_face.'))))
+
+
+def producer_verdict_problems(record):
+    """WS4: validate a preflight record's WS3 check_verdicts
+    shape for the render consumers (package_render_inputs
+    --verify-inputs in every render job, and the join in
+    render_chunks). A record carrying the field must carry
+    exactly the producer-owned id set (count equality —
+    absence is never a pass), valid verdicts, and no
+    recorded conflicts. A legacy record without the field
+    is judged as written (sealed history); the new shape is
+    accepted, never refused for being new, and never
+    trusted unvalidated."""
+    if not isinstance(record, dict) \
+            or 'check_verdicts' not in record:
+        return []
+    problems = []
+    conflicts = record.get('check_verdict_conflicts')
+    if conflicts:
+        problems.append(
+            f'check_verdict_conflicts recorded: {conflicts!r}')
+    verdicts = record.get('check_verdicts')
+    try:
+        merged = merge_check_verdicts(verdicts)
+    except ValueError as exc:
+        return problems + [str(exc)]
+    missing = [rid for rid in PRODUCER_CHECK_IDS
+               if rid not in merged]
+    extra = [rid for rid in merged
+             if rid not in PRODUCER_CHECK_IDS]
+    if missing:
+        problems.append(
+            'check_verdicts missing producer ids: '
+            + ', '.join(missing))
+    if extra:
+        problems.append(
+            'check_verdicts carries ids the producer does '
+            'not own: ' + ', '.join(extra))
+    return problems
+
+
 def _report_cli(argv):
     import json
     import sys
