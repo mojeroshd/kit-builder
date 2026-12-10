@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Staged migration design: documentary toolchain onto the lean release contract
 
 Repo `mojeroshd/kit-builder` at `08ec3d09f6fa0c9dcd51315dd32f2de39ff40291`. Read-only design. Sources: register.md, the DECISIONS extract, PACK-CONTENTS.md, and repo files at the pinned commit (`lean_contract.py`, `closed-packets.json`, `exceptions-register.json`, `RULES.md`).

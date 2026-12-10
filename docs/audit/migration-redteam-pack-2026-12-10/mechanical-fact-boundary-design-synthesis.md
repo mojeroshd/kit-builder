@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Mechanical Fact Boundary design — coordinator synthesis, 2026-12-09
 
 Source: ~/workspace/user/files/Mechanical-Fact-Boundary-Classification-Conversion-Design.md

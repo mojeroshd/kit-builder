@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Placement audit synthesis — 2026-12-09
 
 Two audits of CHECK_REGISTRY placement (main @ e9376e4), run the same day:

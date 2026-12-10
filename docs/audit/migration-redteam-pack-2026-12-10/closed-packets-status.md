@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Step 0 — Closed packets: status, E13 closure, and plain hash manifests
 
 - Verified at main **9461d356d5719d4236b898fed649d107adb05ab9** (2026-12-08).

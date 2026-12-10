@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Follow-up audit (weaknesses after the lean contract) — coordinator synthesis, 2026-12-09
 
 Source: ~/workspace/user/files/Follow-Up-Audit-Kit-Builder-Weaknesses-After-Lean-Contract.md

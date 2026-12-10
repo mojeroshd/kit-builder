@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Step 0 — Yield-ledger baseline (from the register's fired-evidence ONLY)
 
 - Source: `check-register-2026-12-07/register.md` §2.6 (fired evidence) and §8

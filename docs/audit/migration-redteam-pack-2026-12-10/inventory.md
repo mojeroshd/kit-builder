@@ -1,3 +1,5 @@
+> Historical record: migration red-team evidence pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Step 0 — Inventory (settled counts, direct counting/reading)
 
 - Repo: mojeroshd/kit-builder
