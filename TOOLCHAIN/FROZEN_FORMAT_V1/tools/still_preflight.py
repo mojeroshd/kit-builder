@@ -133,6 +133,17 @@ Usage:
   python3 tools/still_preflight.py --verify-record R
 Exit 0 and the record written when every layer passes;
 exit 1 (and NO record) on the first failing layer.
+
+WS2 (2026-12-10): the seal record above is still written
+only on a full pass — but every run, pass or fail, now also
+appends one line to an append-only run log (JSONL;
+preflight-runs.jsonl beside --out, or --run-log): the
+per-layer verdicts and timings the yield ledger is built
+from (tools/build_yield_ledger.py). A failing preflight
+used to leave no trace of the layers that ran before the
+failure (red-team finding Y1); now it leaves exactly one
+run record, and the layers it never reached are named
+not_run in it, never passed.
 --asr-words is required: without ASR word timings the
 word-sync layer cannot run, and the preflight fails closed.
 --verify-record recomputes the record's self-hash
@@ -141,9 +152,11 @@ word-sync layer cannot run, and the preflight fails closed.
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -199,6 +212,188 @@ def _engaged_episode(shotlist):
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+# --- WS2 yield-ledger run records (lean-contract migration,
+# 2026-12-10; red-team finding Y1) ---
+#
+# Until WS2, a FAILING preflight wrote no record at all: the
+# run stopped at the first failing layer and every verdict the
+# earlier layers had produced — including catches by blocking
+# checks — vanished, so the yield ledger could never see them
+# (the recorded case: word-sync's 34 E15 early reveals counted
+# 0). The seal record above keeps its exact semantics (written
+# only on a full pass; the render gates key on it). BESIDE it,
+# every run now appends ONE line to an append-only run log
+# (JSONL): per-layer verdicts in the ledger vocabulary
+# (PASS / FAIL / INCOMPLETE / NOT_APPLICABLE), per-layer
+# seconds, the run's input hashes and this tool's own hash,
+# and the run's source (production | replay). A layer the run
+# never reached is listed under not_run — never as a pass.
+# tools/build_yield_ledger.py reconciles these logs into
+# docs/ledger/yield-ledger.md.
+RUN_LOG_NAME = "preflight-runs.jsonl"
+RUN_LAYERS = [
+    "input_gate", "asr_binding", "face_stage", "validator",
+    "layout", "layout_540p", "geometry", "word_sync",
+    "assembly", "window_gates", "chart_plate_margin",
+    "spec_parity", "stills_pack", "band_fit", "face_overlap",
+    "zoom_framing", "endcard", "audio_denylist",
+]
+# The layers' own verdict spellings, normalised into the
+# ledger vocabulary. FINDINGS (spec-parity on a pre-era
+# packet) means the check fired and found divergences the era
+# does not enforce — a firing, recorded as FAIL with the raw
+# spelling preserved beside it.
+_RUN_VERDICT_MAP = {"PASS": "PASS", "FAIL": "FAIL",
+                    "INCOMPLETE": "INCOMPLETE",
+                    "NO_AUDIO": "NOT_APPLICABLE",
+                    "FINDINGS": "FAIL"}
+
+
+def _run_verdict(raw):
+    return _RUN_VERDICT_MAP.get(raw, raw)
+
+
+class RunRecorder:
+    """One run's yield-ledger record, appended on EVERY exit.
+
+    main() drives it with begin()/verdict() at the layer
+    boundaries; finish() is called by the main() wrapper with
+    the run's exit code. When a run stops inside a layer that
+    never recorded a verdict, that layer carries the run's own
+    exit verdict (FAIL for exit 1, INCOMPLETE for exit 3) —
+    the layer in progress when the run stopped is the layer
+    that stopped it. finish() never raises: a run-log failure
+    must not change the preflight's own verdict or exit code.
+    """
+
+    def __init__(self, path, source, args):
+        self.path = Path(path)
+        self.source = source
+        self.args = args
+        self.started = datetime.now(timezone.utc)
+        self._t0 = time.monotonic()
+        self._verdicts = {}   # layer -> (verdict, raw, seconds)
+        self._begun = {}      # layer -> monotonic start
+        self.current = None
+        self.finished = False
+
+    def begin(self, layer):
+        self.current = layer
+        self._begun[layer] = time.monotonic()
+
+    def verdict(self, layer, raw):
+        start = self._begun.get(layer)
+        seconds = (None if start is None
+                   else round(time.monotonic() - start, 3))
+        self._verdicts[layer] = (_run_verdict(raw), raw, seconds)
+        if self.current == layer:
+            self.current = None
+
+    def absorb(self, layers):
+        """Fill verdicts from the seal record's layers dict
+        (success path): any layer the explicit notes missed
+        takes the record's own verdict, without timing."""
+        for name, raw in (layers or {}).items():
+            if name in RUN_LAYERS and name not in self._verdicts:
+                self._verdicts[name] = (_run_verdict(raw), raw,
+                                        None)
+
+    def _input_hashes(self):
+        out = {}
+        for key, path in (("shotlist", self.args.shotlist),
+                          ("pool", self.args.pool),
+                          ("cues", self.args.cues),
+                          ("narration", self.args.narration),
+                          ("asr_words", self.args.asr_words)):
+            sha = None
+            if path:
+                try:
+                    sha = sha256_bytes(Path(path).read_bytes())
+                except OSError:
+                    sha = None
+            out[key + "_sha256"] = sha
+        return out
+
+    def _episode(self):
+        try:
+            doc = json.loads(
+                Path(self.args.shotlist).read_bytes())
+            return _engaged_episode(doc)
+        except (OSError, ValueError, AttributeError):
+            return None
+
+    def finish(self, exit_code, crashed=False):
+        if self.finished:
+            return
+        self.finished = True
+        try:
+            status = ("PASS" if exit_code == 0 else
+                      "INCOMPLETE" if exit_code
+                      == cr.EXIT_INCOMPLETE else "FAIL")
+            failed_layer = None
+            if status != "PASS" and self.current is not None:
+                layer = self.current
+                if layer not in self._verdicts:
+                    start = self._begun.get(layer)
+                    seconds = (None if start is None else
+                               round(time.monotonic() - start,
+                                     3))
+                    self._verdicts[layer] = (status, status,
+                                             seconds)
+                failed_layer = layer
+            checks = {}
+            for layer in RUN_LAYERS:
+                if layer not in self._verdicts:
+                    continue
+                verdict, raw, seconds = self._verdicts[layer]
+                entry = {"verdict": verdict, "seconds": seconds,
+                         # A FAIL is a CANDIDATE catch only; it
+                         # counts as a catch in the ledger when
+                         # a human confirms it there. Editing
+                         # content to please a checker is not a
+                         # catch (yield-ledger rule, WS2).
+                         "catch": "unconfirmed"}
+                if raw != verdict:
+                    entry["raw_verdict"] = raw
+                checks[layer] = entry
+            inputs = self._input_hashes()
+            record = {
+                "kind": "preflight_run",
+                "schema": 1,
+                "run_id": hashlib.sha256(
+                    (self.started.isoformat()
+                     + str(os.getpid())).encode()
+                    + (inputs["shotlist_sha256"] or "")
+                    .encode()).hexdigest()[:16],
+                "started": self.started.isoformat(),
+                "finished": datetime.now(timezone.utc)
+                .isoformat(),
+                "duration_s": round(
+                    time.monotonic() - self._t0, 3),
+                "source": self.source,
+                "episode": self._episode(),
+                "exit_status": status,
+                "exit_code": exit_code,
+                "crashed": crashed,
+                "failed_layer": failed_layer,
+                "inputs": inputs,
+                "tool_sha256": sha256_bytes(
+                    Path(__file__).resolve().read_bytes()),
+                "checks": checks,
+                "not_run": [layer for layer in RUN_LAYERS
+                            if layer not in self._verdicts],
+            }
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, sort_keys=True)
+                         + "\n")
+        except Exception as exc:  # never mask the run's verdict
+            print(f"preflight: WARNING — the yield-ledger run "
+                  f"record could not be appended to {self.path} "
+                  f"({exc}); the run's own verdict is unchanged",
+                  file=sys.stderr)
 
 
 _BINARY_LABELS = (
@@ -1810,6 +2005,25 @@ def run_endcard_layer(shotlist, catalogue_path):
 
 
 def main() -> int:
+    """Wrapper (WS2): whatever _main_run returns — or however
+    it dies — the run's yield-ledger record is appended first.
+    A crash is recorded as a FAIL with crashed=true rather
+    than vanishing like the pre-WS2 failures did."""
+    holder = {}
+    try:
+        rc = _main_run(holder)
+    except BaseException:
+        rec = holder.get("recorder")
+        if rec is not None:
+            rec.finish(1, crashed=True)
+        raise
+    rec = holder.get("recorder")
+    if rec is not None:
+        rec.finish(rc)
+    return rc
+
+
+def _main_run(holder) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--shotlist")
     ap.add_argument("--pool")
@@ -1910,6 +2124,18 @@ def main() -> int:
                          "refuses a project whose data.json "
                          "differs (v2.11 Batch 15, §H F1)")
     ap.add_argument("--verify-record", default=None)
+    ap.add_argument("--source", choices=("production", "replay"),
+                    default="production",
+                    help="the run's source for the yield-ledger "
+                         "run record (WS2): production runs are "
+                         "the ledger's evidence; replay runs are "
+                         "recorded separately and never counted "
+                         "as exposures")
+    ap.add_argument("--run-log", default=None,
+                    help="append-only yield-ledger run log "
+                         "(JSONL) for this run's record (WS2); "
+                         "default: " + RUN_LOG_NAME + " beside "
+                         "--out")
     a = ap.parse_args()
 
     if a.verify_record:
@@ -1930,6 +2156,16 @@ def main() -> int:
         ap.error("missing required arguments: "
                  + ", ".join("--" + m.replace("_", "-")
                              for m in missing))
+
+    # WS2: from here on, EVERY exit path is a recorded run —
+    # the wrapper appends the record with the exit code this
+    # body returns (see RunRecorder).
+    recorder = RunRecorder(
+        Path(a.run_log) if a.run_log
+        else Path(a.out).parent / RUN_LOG_NAME,
+        a.source, a)
+    holder["recorder"] = recorder
+    recorder.begin("input_gate")
 
     # Input type check (2026-12-05): the text/JSON inputs are
     # type-checked at the door, before any layer runs — a binary
@@ -1992,6 +2228,8 @@ def main() -> int:
               "must not start")
         return cr.EXIT_INCOMPLETE
 
+    recorder.verdict("input_gate", "PASS")
+
     # --- ASR-stream binding (v2.12 item 9): the stream the
     # word-sync layer will audit is verified against the
     # sealed narration alignment BEFORE any layer consumes
@@ -2005,6 +2243,7 @@ def main() -> int:
     asr_raw = None
     asr_binding = None
     if a.asr_words:
+        recorder.begin("asr_binding")
         asr_raw = Path(a.asr_words).read_bytes()
         try:
             alignment_doc = json.loads(
@@ -2046,6 +2285,7 @@ def main() -> int:
         print(f"preflight: asr-binding PASS ({_mode}: the "
               f"consumed stream chains to the sealed master "
               f"{_master_sha[:12]}…)")
+        recorder.verdict("asr_binding", "PASS")
 
     shotlist_p = Path(a.shotlist)
     out_p = Path(a.out)
@@ -2082,6 +2322,7 @@ def main() -> int:
         _fs_shotlist, _fs_pool = None, None
     face_stage = None
     if _fs_shotlist is not None:
+        recorder.begin("face_stage")
         try:
             _fs_records, _fs_dispositions = run_face_stage(
                 _fs_shotlist, _fs_pool, a.assets_dir)
@@ -2123,6 +2364,7 @@ def main() -> int:
               f"{len(_fs_records)} backing asset(s) before "
               f"layout ({sum(len(r['faces']) for r in _fs_records.values())} "
               f"face(s) recorded)")
+        recorder.verdict("face_stage", "PASS")
 
     vcmd = [sys.executable, VALIDATOR, "--shotlist", shotlist_p,
             "--pool", a.pool, "--cues", a.cues,
@@ -2154,6 +2396,7 @@ def main() -> int:
         Path(shotlist_p).resolve().parent / "banned-claims.json")
     if Path(_banned_p).is_file():
         vcmd += ["--banned", _banned_p]
+    recorder.begin("validator")
     r = run(vcmd)
     if r.returncode != 0:
         # v2.11 (Class M1): a validator run that is INCOMPLETE
@@ -2178,6 +2421,7 @@ def main() -> int:
         if _vfindings is None:
             return fail("validator", r)
         validator_status = "FAIL"
+        recorder.verdict("validator", "FAIL")
         advisory_layers["validator"] = {"findings": _vfindings}
         print("preflight: validator FAIL — ADVISORY under "
               "the lean release contract (2026-12-06); the "
@@ -2189,12 +2433,15 @@ def main() -> int:
               "record, not blocking")
     else:
         print("preflight: validator PASS")
+        recorder.verdict("validator", "PASS")
 
     manifest_p = work / "manifest.json"
+    recorder.begin("layout")
     r = run(["node", MANIFEST, shotlist_p, manifest_p])
     if r.returncode != 0:
         return fail("layout/manifest", r)
     print("preflight: layout PASS")
+    recorder.verdict("layout", "PASS")
 
     # --- 540p layout pass (v2.10, lab F-CHART-2): layout
     # feasibility is resolution-dependent — label sizes floor
@@ -2204,23 +2451,28 @@ def main() -> int:
     # The manifest gate now runs at both resolutions and the
     # 540p manifest's hash is bound into the record.
     manifest540_p = work / "manifest-540p.json"
+    recorder.begin("layout_540p")
     r = run(["node", MANIFEST, shotlist_p, manifest540_p,
              "960", "540"])
     if r.returncode != 0:
         return fail("layout/manifest-540p", r)
     print("preflight: layout PASS at 960x540 (v2.10, D3)")
+    recorder.verdict("layout_540p", "PASS")
 
+    recorder.begin("geometry")
     r = run(["node", GEOMETRY, shotlist_p,
              "--assets-dir", a.assets_dir])
     if r.returncode != 0:
         return fail("geometry", r)
     print("preflight: geometry PASS")
+    recorder.verdict("geometry", "PASS")
 
     # --- word-sync layer (R7-F3): word reveals vs the ASR
     # spoken onsets, word_sync_audit.py's own logic and its
     # limits.json tolerances. A FAIL fails the preflight;
     # there is no bypass flag, and a missing --asr-words
     # fails closed — the layer cannot be skipped.
+    recorder.begin("word_sync")
     if not a.asr_words:
         print("PREFLIGHT FAIL at word-sync: --asr-words is "
               "required (the episode's ASR word timings); the "
@@ -2472,6 +2724,7 @@ def main() -> int:
           f"words in {stats['words_mode_shots']} words-mode shots, "
           f"{stats['acoustic_checked']} reveal(s) verified "
           f"against acoustic onsets)")
+    recorder.verdict("word_sync", "PASS")
 
     # --- assembly layer (v2.9, item 20; harvest-7 audit-4):
     # A1's narration-bound assembly had NO production consumer
@@ -2482,6 +2735,7 @@ def main() -> int:
     # + the ASR timings: the text sequence must match exactly
     # (the E9 scramble was a text-order defect) and timings
     # must agree within a frame.
+    recorder.begin("assembly")
     try:
         assembled = na.assemble_shotlist(shotlist_doc, asr_words,
                                          variants,
@@ -2546,12 +2800,14 @@ def main() -> int:
         return 1
     print(f"preflight: assembly PASS ({len(assembled)} "
           f"statement(s) re-assembled in narration order)")
+    recorder.verdict("assembly", "PASS")
 
     # --- window-gates layer (R5-#15/#16, corrected plate
     # logic): the limits.json window gates over the manifest
     # the layout layer just built. Any failing gate fails
     # the preflight; the full section lands in the record.
     manifest_doc = json.loads(manifest_p.read_bytes())
+    recorder.begin("window_gates")
     wg = window_gates.compute(shotlist_doc, manifest_doc, limits,
                               spec=_spec_ws)
     # v2.11 (Class M1, F-42): an INCOMPLETE gate (it measured
@@ -2583,6 +2839,7 @@ def main() -> int:
     print("preflight: window-gates PASS ("
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
+    recorder.verdict("window_gates", "PASS")
 
     # --- chart-plate-margin layer (lib-2.16): every chart
     # label/callout box on an enforced kind (DualLineChart2 —
@@ -2593,6 +2850,7 @@ def main() -> int:
     # plate's left edge, the first callouts flush at 36 px)
     # is this layer's red case, proven on E14's sealed
     # manifest.
+    recorder.begin("chart_plate_margin")
     _cpm_margin = (limits.get("mech") or {}).get(
         "chart_label_plate_margin_px_at_1080")
     if _cpm_margin is None:
@@ -2622,6 +2880,7 @@ def main() -> int:
     print(f"preflight: chart-plate-margin PASS ({cpm_checked} "
           f"enforced label(s) measured, margin "
           f"{_cpm_margin}px at 1080)")
+    recorder.verdict("chart_plate_margin", "PASS")
 
     # --- spec-parity layer (programme item (h)): every
     # display field the shot data carries must appear in
@@ -2634,6 +2893,7 @@ def main() -> int:
     # from episode 15 (the episode-number era keying);
     # earlier packets are named as findings in the record
     # and never re-judged.
+    recorder.begin("spec_parity")
     sp_divergences, sp_checked = spc.check(shotlist_doc,
                                            manifest_doc)
     sp_ep = spc.episode_number(shotlist_doc)
@@ -2647,6 +2907,7 @@ def main() -> int:
         "status": ("PASS" if not sp_divergences else
                    "FAIL" if sp_enforced else "FINDINGS"),
     }
+    recorder.verdict("spec_parity", spec_parity_rec["status"])
     if sp_divergences and sp_enforced:
         print(f"PREFLIGHT FAIL at spec-parity: "
               f"{len(sp_divergences)} divergence(s) "
@@ -2679,6 +2940,7 @@ def main() -> int:
           f"subject {mix['text_subject_pct']:.1f}%)")
 
     pack_dir = work / "stills-pack"
+    recorder.begin("stills_pack")
     r = run([sys.executable, PACKER, "--manifest", manifest_p,
              "--shotlist", shotlist_p, "--cues", a.cues,
              "--stills-dir", a.stills_dir, "--out", pack_dir])
@@ -2705,6 +2967,7 @@ def main() -> int:
         print("PREFLIGHT FAIL: the pack's input hashes do not "
               "match the shotlist/manifest this run produced")
         return 1
+    recorder.verdict("stills_pack", "PASS")
 
     shotlist = json.loads(shotlist_raw)
     ids = [s["shot_id"] for s in shotlist["shots"]]
@@ -2729,6 +2992,7 @@ def main() -> int:
     # into run_band_layer — banded keyed on props.passage,
     # boundary contact sheets in the pack) ---
     env = manifest_doc.get("env") or {}
+    recorder.begin("band_fit")
     band_fit, band_fail = run_band_layer(
         shotlist, manifest_doc, pack_dir, by_shot, env)
     if band_fail is not None:
@@ -2736,6 +3000,7 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    recorder.verdict("band_fit", "PASS")
     if band_fit:
         print(f"preflight: band-fit crops verified "
               f"({len(band_fit)} banded shot(s), edge strips "
@@ -2771,6 +3036,7 @@ def main() -> int:
                 chosen[mid_path] = frames_total // 2
         probe_stills[sid_] = sorted(
             chosen.items(), key=lambda kv: kv[1])
+    recorder.begin("face_overlap")
     try:
         face_check = run_face_layer(
             shotlist, manifest_doc, Path(a.assets_dir),
@@ -2790,6 +3056,7 @@ def main() -> int:
     # finding.) The seal re-validates the marking against
     # this record's own face_check content before reading
     # the verdict as advisory.
+    recorder.verdict("face_overlap", face_check["status"])
     if face_check["status"] == "FAIL":
         print("preflight: face-overlap FAIL — ADVISORY "
               "under the lean release contract (2026-12-06):")
@@ -2868,6 +3135,7 @@ def main() -> int:
                  (_b["x1"] - _b["x0"]) * _iw,
                  (_b["y1"] - _b["y0"]) * _ih]
                 for _b in _faces]
+    recorder.begin("zoom_framing")
     zoom_check = run_zoom_layer(shotlist, manifest_doc,
                                 Path(a.assets_dir), face_rows,
                                 env, a.fps,
@@ -2880,6 +3148,7 @@ def main() -> int:
     # their findings and the run continues. The writer
     # soundness check below still guards a PASS verdict.
     if zoom_check["status"] == "FAIL":
+        recorder.verdict("zoom_framing", "FAIL")
         print("preflight: zoom-framing FAIL — ADVISORY "
               "under the lean release contract (2026-12-06):")
         for v in zoom_check["violations"]:
@@ -2893,6 +3162,7 @@ def main() -> int:
               "are recorded in the preflight record as "
               "advisory, not blocking")
     elif zoom_check["status"] == "INCOMPLETE":
+        recorder.verdict("zoom_framing", "INCOMPLETE")
         print("preflight: zoom-framing INCOMPLETE — "
               "ADVISORY under the lean release contract "
               "(2026-12-06):")
@@ -2929,6 +3199,7 @@ def main() -> int:
               f"({zoom_check['shots_engaged']} engaged "
               f"shot(s), {len(zoom_check['shots'])} photo "
               f"carrier(s) recorded)")
+        recorder.verdict("zoom_framing", "PASS")
 
     # --- EndCard layer (2026-12-04 root fix): the closing
     # NEXT card vs the series catalogue + production queue
@@ -2938,6 +3209,7 @@ def main() -> int:
     catalogue_path = Path(a.series_catalogue) \
         if a.series_catalogue else \
         HERE.parents[2] / "docs" / "series-catalogue.json"
+    recorder.begin("endcard")
     endcard = run_endcard_layer(shotlist, catalogue_path)
     if endcard["status"] == "FAIL":
         print("PREFLIGHT FAIL at endcard:")
@@ -2965,6 +3237,7 @@ def main() -> int:
     print(f"preflight: endcard PASS "
           f"(state {endcard['state']}, "
           f"{len(endcard['cards'])} titled card(s))")
+    recorder.verdict("endcard", "PASS")
 
     # --- Audio-denylist layer (root-fix batch 2, item 6):
     # the banned horn sting, refused by content hash over
@@ -2974,6 +3247,7 @@ def main() -> int:
     _audio_targets = [Path(a.shotlist).resolve().parent]
     if a.audio_file:
         _audio_targets += [Path(x) for x in a.audio_file]
+    recorder.begin("audio_denylist")
     audio_deny = ad.scan_paths(_audio_targets)
     audio_deny["tool"] = "audio_denylist"
     if audio_deny["state"] == "FAIL":
@@ -2990,6 +3264,7 @@ def main() -> int:
         print("no preflight record written — the full render "
               "must not start")
         return 1
+    recorder.verdict("audio_denylist", audio_deny["state"])
     print(f"preflight: audio-denylist "
           f"{audio_deny['state']} "
           f"({len(audio_deny['scanned'])} audio file(s) "
@@ -3190,6 +3465,11 @@ def main() -> int:
         record["advisory"] = {
             "contract": LEAN_RELEASE_CONTRACT,
             "layers": advisory_layers}
+    # WS2: the run record's checks mirror this record's own
+    # layers — absorb fills any layer the boundary notes
+    # missed, so a successful run's log line carries the same
+    # verdicts the seal record carries.
+    recorder.absorb(record["layers"])
     seal_record(record)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     # K2a (W-01): the record is hash-bound (record_sha256 over
