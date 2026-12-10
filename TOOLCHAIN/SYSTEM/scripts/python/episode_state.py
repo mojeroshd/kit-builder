@@ -7016,10 +7016,15 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # it (None for the pre-system and fragment records,
     # whose eras keep the date key — see _era_reached).
     ep_num = _record_episode_number(record)
+    # FLIP (owner ruling 2026-12-10): from episode 18
+    # D15/F8/V1/F9 are advisory — measured and reported
+    # by their producers, never stage-blocking errors.
+    # D12/D16/F7 stay deciding inside the six categories.
+    flip_era = ep_num is not None and ep_num >= 18
     errors = []
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
-    if stage == 'voice' and _machine_rule_binds(
+    if stage == 'voice' and not flip_era and _machine_rule_binds(
             'voice', 'V1', app_date, ep_num=ep_num):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
@@ -7069,7 +7074,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base,
                                           ep_num=ep_num))
-    if stage in STILLS_REVIEW_STAGES:
+    if stage in STILLS_REVIEW_STAGES and not (
+            flip_era and stage == 'full_render'):
+        # F8 advisory from episode 18 (flip); D14's
+        # historical scene_sample window is untouched.
         errors.extend(_stills_review_errors(stage, entry, base=base,
                                             ep_num=ep_num))
     if stage == 'scene_sample':
@@ -7087,8 +7095,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             record_path=record_path, episode=record.get('episode')))
         # D15 machine enforcement runs on the same path, so an
         # over-cap mix blocks the full_render transition too.
-        errors.extend(_d15_machine_errors(
-            entry, base=base, record_path=record_path))
+        if not flip_era:
+            errors.extend(_d15_machine_errors(
+                entry, base=base, record_path=record_path))
         # D12 measurement (v2.12 item 6 remainder): for
         # entries in the measurement era the samples are
         # probed, not attested — the check self-gates on
@@ -7122,8 +7131,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # gate (F9) — the join's normalised spot-check must
         # be recorded PASS in the render record for entries
         # of its era (see _f9_determinism_errors).
-        errors.extend(_f9_determinism_errors(entry, base,
-                                             ep_num=ep_num))
+        if not flip_era:
+            errors.extend(_f9_determinism_errors(
+                entry, base, ep_num=ep_num))
     errors.extend(_attestation_coverage_errors(
         record, stage, entry,
         record_path=record_path, ep_num=ep_num,

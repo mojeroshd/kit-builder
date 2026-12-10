@@ -432,6 +432,85 @@ def sealed_deliverable_sha256(state_path, record):
     return values.pop()
 
 
+#: FLIP (owner ruling 2026-12-10, verbatim in
+#: docs/DECISIONS.md): from episode 18 the lean
+#: six-category recompute (release_check) DECIDES the
+#: release/upload route; the old seal decides nothing
+#: new. Pre-flip packets keep the legacy sealed route
+#: (hash-only verifiable, already scheduled).
+FLIP_FROM_EPISODE = 18
+FLIP_FROM_DATE = "2026-12-16"
+
+
+def _flip_era(record):
+    """True when this packet is decided by the new
+    system: episode >= FLIP_FROM_EPISODE, or identity
+    unknown and dated in/after the flip era (undatable
+    takes the strict polarity). A known pre-flip
+    episode, or an identity-less record dated before
+    the flip, stays on the legacy sealed route — where
+    the release recompute is still mandatory for
+    unknown identity in cmd_set_visibility, so the
+    forged-old-date shape cannot publish on the seal
+    alone."""
+    ep = _episode_number_from_slug(
+        (record or {}).get("episode"))
+    if ep is not None:
+        return ep >= FLIP_FROM_EPISODE
+    stages = (record or {}).get("stages", {})
+    for stage in ("final_package", "full_render"):
+        date = stages.get(stage, {}).get("date")
+        if isinstance(date, str) and date[:10]:
+            return date[:10] >= FLIP_FROM_DATE
+    return True
+
+
+def _load_state_record(state_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import episode_state as state_mod
+    try:
+        return state_mod, state_mod.load(Path(state_path))
+    except ValueError as exc:
+        raise UploadError(
+            f"refusing: the episode state record does "
+            f"not verify its seal hash: {exc}") from exc
+
+
+def _hash_only_report(state_path, video_path, record):
+    """Flip-era identity report: the record's seal hash
+    verifies (episode_state.load), the video bytes hash
+    to the deliverable the full_render entry binds, and
+    nothing else is judged here — the six-category
+    recompute decides (cmd_set_visibility requires it).
+    No verify_stage rule-clean judgement, no package
+    QC/rights contract: those were the old dozens."""
+    stages = record.get("stages", {})
+    digest = _sha256_file(video_path)
+    sealed_digest = sealed_deliverable_sha256(
+        state_path, record)
+    if digest != sealed_digest:
+        raise UploadError(
+            "refusing: the video file's SHA-256 does not "
+            "match the deliverable hash the full_render "
+            "entry resolves to — the upload must be the "
+            "exact checked render")
+    return {"video_sha256": digest,
+            "checked_sha256": sealed_digest,
+            "episode": record.get("episode"),
+            "final_package_date":
+                stages.get("final_package", {}).get("date"),
+            "approval_route": "lean_release_recompute",
+            "ruling_sha256": None,
+            "final_package_sha256":
+                stages.get("final_package", {}).get("sha256"),
+            "repair_requests":
+                stages.get("voice", {}).get("checks", {})
+                .get("repair_requests"),
+            "qc_status": "advisory after the flip; the "
+                         "independent cold pass and owner "
+                         "approval decide final viewing"}
+
+
 def checked_deliverable_sha256(state_path):
     """The recorded hash of the checked file (architecture
     migration step 5 — the upload-hash binding): the
@@ -446,17 +525,21 @@ def checked_deliverable_sha256(state_path):
     when that record carries no deliverable hash — a
     missing recorded hash is a refusal, never a pass
     (INV-1)."""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import episode_state as state_mod
     state_path = Path(state_path)
-    try:
-        state_mod.verify_stage(state_path, "full_render")
-        record = state_mod.load(state_path)
-    except ValueError as exc:
-        raise UploadError(
-            f"refusing: the episode state record does not "
-            f"verify its full_render stage, so no checked "
-            f"file hash can be read from it: {exc}") from exc
+    state_mod, record = _load_state_record(state_path)
+    if not _flip_era(record):
+        # Legacy packet: the sealed route as before.
+        try:
+            state_mod.verify_stage(state_path, "full_render")
+        except ValueError as exc:
+            raise UploadError(
+                f"refusing: the episode state record does "
+                f"not verify its full_render stage, so no "
+                f"checked file hash can be read from it: "
+                f"{exc}") from exc
+    # Flip era: hash-only identity (seal hash verified
+    # by load, deliverable resolved by hash); the old
+    # stage rules do not gate the upload.
     return sealed_deliverable_sha256(state_path, record)
 
 
@@ -618,9 +701,17 @@ def _verify_package_contents(package, digest, stages, *,
 
 
 def verify_state_record(state_path, video_path, ruling_path=None):
-    """Bind the upload to the episode's sealed state record.
+    """Bind the upload to the episode's state record.
 
-    Two approval routes, one content contract
+    FLIP (owner ruling 2026-12-10): a flip-era packet
+    (episode 18+, see _flip_era) gets the hash-only
+    identity report — seal hash + deliverable hash —
+    and the lean six-category recompute decides in
+    cmd_set_visibility. The old seal's rule-clean
+    judgement and package contract decide nothing new;
+    a Gate-5 ruling cannot substitute for the
+    recompute. Pre-flip packets keep the two legacy
+    approval routes below, one content contract
     (_verify_package_contents):
 
     * SEALED (default): the final_package stage must verify
@@ -645,15 +736,22 @@ def verify_state_record(state_path, video_path, ruling_path=None):
     the repair count and the QC status for the upload
     report.
     """
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import episode_state as state_mod
     state_path = Path(state_path)
     ruling = ruling_path is not None
+    state_mod, record = _load_state_record(state_path)
+    if _flip_era(record):
+        if ruling:
+            raise UploadError(
+                "refusing: a Gate-5 ruling record cannot "
+                "approve a flip-era episode — from episode "
+                "18 the lean six-category recompute "
+                "decides (owner ruling 2026-12-10)")
+        return _hash_only_report(state_path, video_path,
+                                 record)
     try:
         state_mod.verify_stage(
             state_path, "full_render" if ruling
             else "final_package")
-        record = state_mod.load(state_path)
     except ValueError as exc:
         raise UploadError(
             f"refusing: the episode state record does not verify: {exc}"
@@ -1986,9 +2084,10 @@ CATALOGUE_MANDATORY_FROM = "2026-12-05"
 #: commit, final_gates re-run on the exact film bytes,
 #: independent cold pass + owner approval bound to the
 #: same hash) is MANDATORY on the set-visibility route.
-#: E15-E17 publish under the sealed route they were
-#: scheduled with (the migration flip is E18's shadow
-#: run); from E18 declarations alone never publish.
+#: FLIP (owner ruling 2026-12-10): from E18 this
+#: recompute is the ONLY release decision; E15-E17
+#: publish under the legacy sealed route they were
+#: scheduled with. Declarations alone never publish.
 RELEASE_RECOMPUTE_FROM_EPISODE = 18
 #: Date half of the pair, same pattern as the catalogue
 #: mandate: an identity-less record dated on/after the
@@ -2010,8 +2109,9 @@ def _release_recompute_step(args, report):
     Era-mandated from RELEASE_RECOMPUTE_FROM_EPISODE (the
     catalogue-mandate pattern); supplying any release
     argument opts an earlier episode in, and then the
-    whole set is required. Returns the recompute result
-    or None when the sealed route alone decides."""
+    whole set is required. Returns the recompute result,
+    or None only for a pre-flip packet on the legacy
+    sealed route."""
     ep_num = _episode_number_from_slug(report.get("episode"))
     if ep_num is not None:
         mandate = ep_num >= RELEASE_RECOMPUTE_FROM_EPISODE
@@ -2131,9 +2231,16 @@ def cmd_set_visibility(args):
               f"full_render deliverable)")
     else:
         report = verify_state_record(args.state, args.video)
-        print(f"approval verified: the sealed final_package record "
-              f"(sha256 {report['final_package_sha256']}) binds this "
-              f"file (SHA-256 matches the sealed deliverable)")
+        if report.get("approval_route") == \
+                "lean_release_recompute":
+            print("identity verified hash-only (flip era): "
+                  "seal hash and deliverable hash bind "
+                  "this file; the lean six-category "
+                  "recompute decides below")
+        else:
+            print(f"approval verified: the sealed final_package record "
+                  f"(sha256 {report['final_package_sha256']}) binds this "
+                  f"file (SHA-256 matches the sealed deliverable)")
     # Verification round 2, item 9: from episode
     # CATALOGUE_MANDATORY_FROM_EPISODE the catalogue step
     # is mandatory on this route — a set/confirm of a
@@ -2308,15 +2415,27 @@ def cmd_set_visibility(args):
         # visibility record below.
         catalogue_verdict = _catalogue_step(args, token)
         if not catalogue_verdict.get("ok"):
-            raise UploadError(
-                "refusing: the series catalogue does not "
-                "verify against the channel — publication "
-                "is blocked before any visibility change "
-                f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
-        print(f"catalogue verified: "
-              f"{catalogue_verdict['topic']!r} appended as "
-              f"published ({args.video_id}) and the "
-              f"catalogue matches the channel's uploads")
+            if report.get("approval_route") == \
+                    "lean_release_recompute":
+                # FLIP: catalogue is bookkeeping — the
+                # append ran, the disagreement is
+                # reported and bound into the record,
+                # it does not decide the release.
+                print("catalogue advisory (flip era, "
+                      "bookkeeping): "
+                      + json.dumps(catalogue_verdict,
+                                   ensure_ascii=False))
+            else:
+                raise UploadError(
+                    "refusing: the series catalogue does not "
+                    "verify against the channel — publication "
+                    "is blocked before any visibility change "
+                    f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
+        else:
+            print(f"catalogue verified: "
+                  f"{catalogue_verdict['topic']!r} appended as "
+                  f"published ({args.video_id}) and the "
+                  f"catalogue matches the channel's uploads")
     thumbnail_sha256 = None
     if getattr(args, "thumbnail", None):
         # Programme item (b): the custom thumbnail is set

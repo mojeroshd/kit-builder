@@ -139,9 +139,26 @@ class Packet:
                  "verdicts": conversion, "findings": [],
                  "incomplete": [], "unmapped": []}))
             docs.append(cp)
+        # check_render verdicts ride in check_render.py's
+        # outcomes document (flip, 2026-12-10: a declared
+        # check_render PASS reads INCOMPLETE).
+        cr = {r: all_v[r]
+              for r in lc.CHECK_RENDER_PRODUCER_IDS
+              if r in all_v}
+        if cr:
+            sections = {}
+            for rid, verdict in cr.items():
+                sec = rid.split('.')[1].split('_')[0].upper()
+                sections[sec] = {"outcome": verdict}
+            crp = self.root / "check-render.json"
+            crp.write_text(json.dumps(
+                {**self.binding, "tool": "check_render",
+                 "sections": sections}))
+            docs.append(crp)
         generic = {r: v for r, v in all_v.items()
                    if r not in lc.GATING_PRODUCER_IDS
-                   and r not in lc.CONVERSION_PRODUCER_IDS}
+                   and r not in lc.CONVERSION_PRODUCER_IDS
+                   and r not in lc.CHECK_RENDER_PRODUCER_IDS}
         vp = self.root / "verdicts.json"
         vp.write_text(json.dumps(
             {**self.binding, "verdicts": generic,
@@ -191,6 +208,19 @@ def main():
                 "declared outside its producer",
                 verdict_text=json.dumps(
                     {**p.binding, "verdicts": p.verdicts,
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
+        # FLIP: check_render PASS declared in a generic
+        # document refuses — only the outcomes document
+        # is evidence.
+        refused(p, "declared check_render PASS refuses",
+                "check_render.a_manifest PASS was declared "
+                "outside its producer",
+                verdict_text=json.dumps(
+                    {**p.binding,
+                     "verdicts": {
+                         r: "PASS" for r in
+                         lc.CHECK_RENDER_PRODUCER_IDS},
                      "findings": [], "incomplete": [],
                      "unmapped": []}))
         # A gating document missing an id is not the
@@ -512,7 +542,8 @@ def main():
         subprocess.run(env + ["add", "release.json",
                               "verdicts.json",
                               "gating-verdicts.json",
-                              "conversion-verdicts.json"],
+                              "conversion-verdicts.json",
+                              "check-render.json"],
                        check=True)
         subprocess.run(env + ["-c", "user.email=t@t",
                               "-c", "user.name=t",

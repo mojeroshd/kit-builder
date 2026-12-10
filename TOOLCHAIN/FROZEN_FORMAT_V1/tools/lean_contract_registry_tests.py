@@ -237,7 +237,7 @@ def test_coverage():
                isinstance(e['stages'], tuple)
                and set(e['stages']) <= stages))
            or ('disposition' in e and e['disposition'] not in
-               {'carve_out', 'bookkeeping'})
+               {'carve_out', 'bookkeeping', 'advisory'})
            or ('na_allowed' in e and not (
                isinstance(e['na_allowed'], str)
                and e['na_allowed'].strip()))
@@ -286,10 +286,12 @@ def test_registry_ast_and_producers():
     # 2026-12-10; what remains producer-less is
     # check_render.* + F7, both derivable from producer
     # records, so the underived set is empty.
-    expect('(a) no-producer gating set is the pinned 12',
-           len(lean_contract.NO_PRODUCER_GATING_IDS) == 12
-           and lean_contract.NO_PRODUCER_GATING_IDS
-           <= set(REG))
+    expect('(a) no-producer gating set is empty after '
+           'the flip (check_render.* + F7 resolved as '
+           'derived producer records)',
+           lean_contract.NO_PRODUCER_GATING_IDS == frozenset()
+           and len(lean_contract.CHECK_RENDER_PRODUCER_IDS) == 11
+           and len(lean_contract.DERIVED_GATING_IDS) == 12)
     expect('(a) gating producer owns the nine formerly '
            'underived ids, disjoint from producer-less',
            len(lean_contract.GATING_PRODUCER_IDS) == 9
@@ -304,12 +306,9 @@ def test_registry_ast_and_producers():
            'gating id has a producer or a derivable '
            'producer record)',
            lean_contract.UNDERIVED_GATING_IDS == frozenset())
-    expect('(a) flip blockers shrink by the nine '
-           'produced ids: 40 -> 31, none of the nine '
-           'named',
-           len(lean_contract.flip_blockers()) == 31
-           and not lean_contract.GATING_PRODUCER_IDS
-           & set(lean_contract.flip_blockers()),
+    expect('(a) flip blockers are empty after the flip '
+           '(owner ruling 2026-12-10): 31 -> 0',
+           lean_contract.flip_blockers() == [],
            str(lean_contract.flip_blockers()))
     # Duck verdict: dispositions doc vs registry for
     # the six named entries.
@@ -317,13 +316,13 @@ def test_registry_ast_and_producers():
         'stage.topic_catalogue_marking':
             ('operational', None, 'bookkeeping'),
         'stage.voice_alignment_binding':
-            ('shadow', 'word_sync', None),
+            ('shadow', 'word_sync', 'advisory'),
         'upload.qc_block':
-            ('shadow', 'final_viewing', None),
+            ('shadow', 'final_viewing', 'advisory'),
         'upload.repair_note':
             ('operational', None, 'bookkeeping'),
         'upload.release_record':
-            ('shadow', 'final_viewing', None),
+            ('shadow', 'final_viewing', 'advisory'),
         'render.preflight_binding':
             ('precondition', None, None),
     }
@@ -339,14 +338,13 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 104 (the corrected inventory '
-           'total: 75 + A4 + the three preflight runner '
-           'guards, fix round 2)',
-           len(counted) == 104, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 111 (104 counted + '
-           '7 focal/face finding-level, exercised through '
-           'preflight.validator)',
-           len(blocking) == 111, f'got {len(blocking)}')
+           'family is exactly 87 after the flip (104 minus '
+           'the 17 non-focal advisory/shadow blockers)',
+           len(counted) == 87, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 92 after the '
+           'flip (111 minus the nineteen advisory/shadow '
+           'blockers)',
+           len(blocking) == 92, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -365,24 +363,27 @@ def test_blocking_set():
            '(its comparison verdict gates publication — '
            'see the [mech] probe below)',
            'tool.catalogue_check' in blocking)
-    expect('(b) V1 and F9 are in the blocking set',
-           'stage.v1_voice_synthesis_take_count' in blocking
-           and 'stage.f9_join_determinism' in blocking)
+    expect('(b) V1 and F9 left the blocking set at the '
+           'flip (advisory disposition, run and report)',
+           'stage.v1_voice_synthesis_take_count' not in blocking
+           and 'stage.f9_join_determinism' not in blocking
+           and REG['stage.v1_voice_synthesis_take_count']
+           .get('disposition') == 'advisory'
+           and REG['stage.f9_join_determinism']
+           .get('disposition') == 'advisory')
     expect('(b) face_overlap / zoom_framing / film parity '
            'do not block',
            not ({'layer.face_overlap', 'layer.zoom_framing',
                  'parity.film_parity_check'} & blocking))
     focal_true = {rid for rid in blocking
                   if rid.startswith('focal_face.')}
-    expect('(b) the focal/face split: 7 of 8 entries carry '
-           'finding-level blocks_today=True; only '
-           'focal_face_proximity is False throughout',
+    expect('(b) the focal/face split after the flip: the '
+           '5 mandate-site entries still block; face_box_shape '
+           'and face_in_frame (advisory sites) do not',
            focal_true == {
                'focal_face.focal_range_shape',
                'focal_face.mapshot_dead_focal',
-               'focal_face.face_box_shape',
                'focal_face.face_box_shape_mandate',
-               'focal_face.face_in_frame',
                'focal_face.scoped_face_box_mandate',
                'focal_face.contract_focal_required'},
            str(sorted(focal_true)))
@@ -429,28 +430,36 @@ def test_blocking_set():
     sv_lo = yu_text.index('def cmd_set_visibility')
     sv_hi = yu_text.index('\ndef ', sv_lo + 1)
     sv_seg = yu_text[sv_lo:sv_hi]
+    # FLIP: catalogue is bookkeeping for flip-era
+    # episodes (advisory print, bound into the record);
+    # the legacy route still raises before visibility.
     gate = re.search(
-        r'if not catalogue_verdict\.get\("ok"\):\s*\n'
-        r'\s*raise UploadError', sv_seg)
-    expect('(b) [mech] cmd_set_visibility raises on a '
-           'not-ok catalogue verdict BEFORE the '
-           'update_video_status visibility change',
+        r'if not catalogue_verdict\.get\("ok"\):', sv_seg)
+    expect('(b) [mech] catalogue step runs BEFORE the '
+           'update_video_status visibility change; legacy '
+           'route raises on not-ok, flip route reports '
+           'advisory (bookkeeping)',
            'catalogue_verdict = _catalogue_step(args, '
            'token)' in sv_seg
            and gate is not None
+           and 'catalogue advisory (flip era' in sv_seg
+           and 'raise UploadError' in sv_seg[gate.start():]
            and sv_seg.index('update_video_status(')
            > gate.start())
     stage_ok = all(
         REG[f'stage.{slug}']['blocks_today']
         for slug in ('d12_samples_measurement',
-                     'd15_asset_mix_cap',
                      'd16_fresh_eyes_factual',
-                     'f7_final_film_cold_review',
+                     'f7_final_film_cold_review')) and all(
+        REG[f'stage.{slug}'].get('disposition') == 'advisory'
+        and not REG[f'stage.{slug}']['blocks_today']
+        for slug in ('d15_asset_mix_cap',
                      'f8_stills_pack_review',
                      'v1_voice_synthesis_take_count',
                      'f9_join_determinism'))
-    expect('(b) [mech] every counted stage rule has a '
-           'blocking registry entry', stage_ok)
+    expect('(b) [mech] counted stage rules: D12/D16/F7 '
+           'block (deciding in the six); D15/F8/V1/F9 are '
+           'advisory after the flip', stage_ok)
     tree = ast.parse((HERE / 'still_preflight.py').read_text())
     layer_keys = None
     for node in ast.walk(tree):
@@ -578,31 +587,13 @@ def test_category_report():
                'stage.x5_exact_quote',
                'stage.v3_tts_route',
                'validator.mapshot_path_points'})
-    # blocks_today advisory/shadow entries decide until
-    # their flip row lands (red-team landed 1).
-    expect('(c) the blocking_today set is pinned: every '
-           'blocks_today advisory/shadow/operational '
-           'entry without a disposition',
-           set(lean_contract.category_report(
+    # FLIP (owner ruling 2026-12-10): no advisory/shadow
+    # entry blocks release any more.
+    expect('(c) the blocking_today set is empty after '
+           'the flip',
+           lean_contract.category_report(
                _all('PASS'), stage='final_package')
-               ['blocking_today_members']) == {
-               'stage.d15_asset_mix_cap',
-               'stage.f8_stills_pack_review',
-               'stage.v1_voice_synthesis_take_count',
-               'stage.f9_join_determinism',
-               'focal_face.face_box_shape',
-               'focal_face.face_in_frame',
-               'stage.text_lock_evidence',
-               'stage.x7_quote_plan',
-               'stage.tts_journal_binding',
-               'stage.voice_alignment_binding',
-               'stage.voice_repair_log',
-               'upload.qc_block', 'upload.rights_status',
-               'upload.caption_binding',
-               'upload.release_record',
-               'render.chunk_evidence',
-               'render.encode_floor', 'render.join_proof',
-               'render.assembly'})
+               ['blocking_today_members'] == [])
     for rid in ('upload.rights_status', 'upload.qc_block',
                 'render.encode_floor',
                 'stage.f8_stills_pack_review'):
@@ -610,20 +601,27 @@ def test_category_report():
         v[rid] = 'FAIL'
         rep = lean_contract.category_report(
             v, stage='final_package')
-        expect(f'(c) {rid} FAIL (blocks_today, shadow/'
-               'advisory) refuses release_ready until its '
-               'flip row lands',
-               rep['blocking_today'] == 'FAIL'
-               and not lean_contract.release_ready(rep))
+        expect(f'(c) {rid} FAIL (advisory after the flip) '
+               'is reported and does NOT refuse '
+               'release_ready',
+               rep['blocking_today'] == 'PASS'
+               and lean_contract.release_ready(rep)
+               and rid in rep['advisory_findings']
+               and rep['non_category'][rid] ==
+               {'disposition': 'advisory',
+                'verdict': 'FAIL'})
     v = _all('PASS')
     del v['upload.rights_status']
     rep = lean_contract.category_report(
         v, stage='final_package')
-    expect('(c) a MISSING blocks_today shadow verdict '
-           'reads blocking_today INCOMPLETE (absence is '
-           'never a pass)',
-           rep['blocking_today'] == 'INCOMPLETE'
-           and not lean_contract.release_ready(rep))
+    expect('(c) a MISSING advisory verdict is reported '
+           'INCOMPLETE in non_category and does not gate '
+           'release_ready after the flip',
+           rep['blocking_today'] == 'PASS'
+           and rep['non_category']['upload.rights_status']
+           == {'disposition': 'advisory',
+               'verdict': 'INCOMPLETE'}
+           and lean_contract.release_ready(rep))
     v = _all('PASS')
     v['layer.face_overlap'] = 'FAIL'
     v['focal_face.face_box_shape'] = 'FAIL'

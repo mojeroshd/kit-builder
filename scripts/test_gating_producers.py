@@ -323,7 +323,7 @@ class GatingProducers(unittest.TestCase):
                         b'audio bytes')}}
             rp = root / 'release.json'
             rp.write_text(json.dumps(release))
-            generic, conversion = {}, {}
+            generic, conversion, sections = {}, {}, {}
             for rid, entry in lc.CHECK_REGISTRY.items():
                 if entry['role'] in ('core', 'subordinate',
                                      'precondition') \
@@ -337,6 +337,12 @@ class GatingProducers(unittest.TestCase):
                         continue
                     if rid in lc.CONVERSION_PRODUCER_IDS:
                         conversion[rid] = 'PASS'
+                    elif rid in lc.CHECK_RENDER_PRODUCER_IDS:
+                        # Flip: only the outcomes document
+                        # is evidence for check_render.
+                        sec = rid.split('.')[1] \
+                            .split('_')[0].upper()
+                        sections[sec] = {'outcome': 'PASS'}
                     else:
                         generic[rid] = 'PASS'
             gp = root / 'verdicts.json'
@@ -358,8 +364,12 @@ class GatingProducers(unittest.TestCase):
                             for rid in rc.FINAL_GATES_IDS},
                         'exit_code': 0,
                         'file_sha256': film_sha, 'output': ''}
+            crp = root / 'check-render.json'
+            crp.write_text(json.dumps(
+                {**BINDING, 'tool': 'check_render',
+                 'sections': sections}))
             result = rc.release_check(
-                rp, film, [gating, gp, cp], 100,
+                rp, film, [gating, gp, cp, crp], 100,
                 audio_master=str(audio),
                 final_gates_runner=runner,
                 _allow_uncommitted_for_tests=True)
