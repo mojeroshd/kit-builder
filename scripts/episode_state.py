@@ -6,7 +6,7 @@ Usage:
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
-      [--factual-review FILE]
+      [--factual-review FILE] [--demand-evidence FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
@@ -17,10 +17,12 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
 stage requires --synthesis-requests (the planned main takes:
-exactly 1 under the single-take rule from 2026-11-29, at most 5
-pieces split at real breath points under the legacy ceiling,
-rule [K06] as amended 2026-11-22 and 2026-12-02) and
---repair-requests (whole-piece regenerations for
+exactly 1 whole take under the single-take rule from
+2026-11-29 — up to 10 whole-take attempts per episode, then
+rotate to the next Gemini key; the legacy multi-piece
+ceiling judges only pre-single-take entries — rule [K06] as
+amended 2026-11-22 and 2026-12-02) and
+--repair-requests (whole-take regenerations for
 proven defects, counted separately from the cap; when above 0,
 --repair-log must reference the repair log), and every stage
 requires --attestations, a JSON file holding one
@@ -73,6 +75,13 @@ a JSON file holding the entry's factual_review record
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
 the triage-resolution mechanism; episodes begun before the date
 (E14 and earlier) are never retro-blocked.
+A topic stage of episode 19 or later additionally requires
+--demand-evidence, a JSON file holding the entry's
+demand_evidence record {query, autocomplete, trends, outlier}
+— each artifact {artifact, sha256} binding the dated, typed
+Gate-1 script output for the exact target query (rule T6;
+E18 and earlier are exempt), or an exceptions-register row
+waiving T6 for the record.
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -121,6 +130,7 @@ def main(argv=None):
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
     r.add_argument('--factual-review')
+    r.add_argument('--demand-evidence')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
     r.add_argument('--preflight')
@@ -207,6 +217,11 @@ def main(argv=None):
             if a.factual_review is not None:
                 factual_review = json.loads(
                     Path(a.factual_review).read_text(encoding='utf-8'))
+            demand_evidence = None
+            if a.demand_evidence is not None:
+                demand_evidence = json.loads(
+                    Path(a.demand_evidence).read_text(
+                        encoding='utf-8'))
             byte_source = None
             if a.byte_source is not None:
                 byte_source = json.loads(
@@ -226,6 +241,7 @@ def main(argv=None):
                                  cold_review=cold_review,
                                  stills_review=stills_review,
                                  factual_review=factual_review,
+                                 demand_evidence=demand_evidence,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
                                  backfill_register=a.backfill_register,

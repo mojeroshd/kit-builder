@@ -554,6 +554,21 @@ COLD_REVIEW_ROUTE = 'gemini-web'
 # under either check, and a record carrying no episode
 # identity cannot prove it stands in this era.
 AUDIT_SEAL_FROM_EPISODE = 18
+# Gate-1 demand evidence (external verifier verdict,
+# 2026-12-10, item 4; policy docs/DECISIONS.md 2026-12-10
+# demand-evidence strengthening + docs/PER-VIDEO-CHECKLIST.md):
+# the demand policy was prose only — a topic could seal with
+# no autocomplete / Trends / outlier artifact recorded. From
+# this episode the topic seal machine-checks the three typed,
+# dated, hash-bound artifacts (rule T6, see
+# _demand_evidence_errors), or an exceptions-register row
+# waiving T6 for this record's topic stage. Episode-keyed
+# only: E18 is in production under the prose policy and is
+# exempt; every earlier entry is never re-judged, and a
+# record carrying no episode identity cannot prove it stands
+# in this era (the AUDIT_SEAL_FROM_EPISODE pattern).
+DEMAND_EVIDENCE_FROM_EPISODE = 19
+DEMAND_EVIDENCE_RULE = 'T6'
 # The stills-review gate (owner decision, 2026-11-23) applies to
 # scene_sample / full_render entries dated on or after this date;
 # earlier entries verify exactly as before. The cutoff is the day
@@ -611,7 +626,8 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # on/after D12_MEASUREMENT_FROM are measured; earlier
 # entries keep D12 as an attestation (see
 # _d12_machine_errors and the attestation assembly).
-MACHINE_RULES = {'voice': ('V1',),
+MACHINE_RULES = {'topic': ('T6',),
+                 'voice': ('V1',),
                  'scene_sample': ('D6', 'D12', 'D13', 'D14',
                                   'D15', 'D16'),
                  'full_render': ('F7', 'F8', 'F9')}
@@ -2026,6 +2042,170 @@ def _comparison_evidence_errors(entry, base=None,
             'waiving M1 for this record (docs/STAGE_RULES.md, '
             'M1; audit finding 1, owner order 2026-12-10)'
             for p in problems]
+
+
+# ------------------------------------------------------------------
+# Gate-1 demand evidence (verifier item 4; rule T6). The
+# demand policy (DECISIONS 2026-12-10) required dated
+# autocomplete + Trends + outlier evidence before a topic
+# locks, but nothing machine-checked it: the topic seal
+# attested T1-T5 and the evidence lived in prose. From
+# DEMAND_EVIDENCE_FROM_EPISODE the topic entry must bind the
+# three artifacts the Gate-1 scripts already write
+# (scripts/gate1_autocomplete.py / gate1_trends.py /
+# gate1_outlier.py, typed schemas below) by path + SHA-256
+# in entry['demand_evidence'], each artifact dated, typed
+# and recorded for the entry's exact target query — or an
+# exceptions-register row waiving T6 for this record's topic
+# stage. Existence and integrity only, never quality: an
+# empty suggestions list is recorded negative evidence, and
+# whether negative evidence may lock stays the human /
+# waiver decision the policy names.
+# ------------------------------------------------------------------
+
+_DEMAND_EVIDENCE_KINDS = {
+    'autocomplete': ('timeledger.gate1-autocomplete.v1',
+                     'suggestions'),
+    'trends': ('timeledger.gate1-trends.v1', 'values'),
+    'outlier': ('timeledger.gate1-outlier.v1', 'videos'),
+}
+
+
+def _demand_evidence_errors(entry, base=None,
+                            record_path=None, ep_num=None):
+    """The topic seal's demand-evidence check (rule T6).
+
+    Era: DEMAND_EVIDENCE_FROM_EPISODE and later only,
+    judged on the record's episode identity; E18 (in
+    production) and every earlier entry are exempt, as is
+    an identity-less record. An applicable register row
+    waiving T6 for this record's topic stage stands in
+    place of all three artifacts.
+    """
+    if ep_num is None or ep_num < DEMAND_EVIDENCE_FROM_EPISODE:
+        return []
+    by_id, register_errors = _load_register()
+    if register_errors:
+        return ["stage 'topic' T6 demand evidence cannot be "
+                'judged: the exceptions register is '
+                'defective: ' + '; '.join(register_errors)
+                + ' (docs/STAGE_RULES.md, T6)']
+    for row_id in sorted(by_id or {}):
+        if (by_id[row_id] or {}).get('rule') \
+                != DEMAND_EVIDENCE_RULE:
+            continue
+        _row, problems, _errs = _applicable_rows(
+            row_id, DEMAND_EVIDENCE_RULE, record_path,
+            'topic', _applicability_date(entry))
+        if not problems:
+            return []
+    prefix = "stage 'topic' T6 demand evidence: "
+    suffix = (' — from episode '
+              + str(DEMAND_EVIDENCE_FROM_EPISODE)
+              + ' the topic seal requires dated, typed, '
+              'hash-bound autocomplete + Trends + outlier '
+              'artifacts for the exact target query, or an '
+              'exceptions-register row waiving T6 for this '
+              'record (docs/STAGE_RULES.md, T6; '
+              'docs/DECISIONS.md, 2026-12-10 demand '
+              'evidence)')
+    evidence = entry.get('demand_evidence') \
+        if isinstance(entry, dict) else None
+    if not isinstance(evidence, dict):
+        return [prefix + 'the topic entry carries no '
+                'demand_evidence record {query, autocomplete, '
+                'trends, outlier}' + suffix]
+    problems = []
+    query = evidence.get('query')
+    if not isinstance(query, str) or not query.strip():
+        problems.append('demand_evidence records no exact '
+                        'target query')
+        query = ''
+    query = query.strip()
+    entry_date = _applicability_date(entry)
+    for kind, (schema, content_field) in \
+            _DEMAND_EVIDENCE_KINDS.items():
+        binding = evidence.get(kind)
+        if not isinstance(binding, dict):
+            problems.append(
+                'no ' + kind + ' artifact is bound '
+                '(demand_evidence.' + kind
+                + ' {artifact, sha256})')
+            continue
+        artifact = binding.get('artifact')
+        path = _packet_file(base, artifact) \
+            if isinstance(artifact, str) else None
+        if path is None:
+            problems.append(
+                kind + ' artifact ' + repr(artifact)
+                + ' is not a preserved packet file')
+            continue
+        raw = path.read_bytes()
+        if binding.get('sha256') != _digest(raw):
+            problems.append(
+                kind + ' artifact SHA-256 does not match '
+                'the preserved bytes')
+            continue
+        try:
+            doc = json.loads(raw.decode('utf-8'))
+        except (UnicodeDecodeError, ValueError) as exc:
+            problems.append(kind + ' artifact is unreadable: '
+                            + str(exc))
+            continue
+        if not isinstance(doc, dict) \
+                or doc.get('schema') != schema:
+            problems.append(
+                kind + ' artifact is not typed ' + schema
+                + ' (the Gate-1 script output shape)')
+            continue
+        day = _parse_date(doc.get('date'))
+        if day is None:
+            problems.append(
+                kind + ' artifact records no parseable date')
+        elif entry_date is not None and day > entry_date:
+            problems.append(
+                kind + ' artifact is dated ' + str(day)
+                + ', after the topic entry — demand '
+                'evidence is recorded before the topic '
+                'locks, not after')
+        doc_query = doc.get('query')
+        if not isinstance(doc_query, str) \
+                or not doc_query.strip():
+            problems.append(kind + ' artifact records no '
+                            'query')
+        elif query:
+            # Trends / outlier judge the exact target
+            # query; autocomplete judges its stem, so the
+            # stem must prefix the exact query.
+            stem = doc_query.strip().casefold()
+            exact = query.casefold()
+            if kind == 'autocomplete':
+                if not exact.startswith(stem):
+                    problems.append(
+                        'autocomplete stem ' + repr(doc_query)
+                        + ' does not prefix the exact target '
+                        'query ' + repr(query))
+            elif stem != exact:
+                problems.append(
+                    kind + ' artifact was recorded for '
+                    + repr(doc_query) + ', not the exact '
+                    'target query ' + repr(query))
+        if not isinstance(doc.get(content_field), list):
+            problems.append(
+                kind + ' artifact carries no ' + content_field
+                + ' list — the recorded result itself is '
+                'missing')
+        if kind == 'trends' and not (
+                isinstance(doc.get('direction'), str)
+                and doc['direction'].strip()):
+            problems.append(
+                'trends artifact records no direction')
+        if kind == 'outlier' and not isinstance(
+                doc.get('small_channel_outliers'), list):
+            problems.append(
+                'outlier artifact carries no '
+                'small_channel_outliers list')
+    return [prefix + p + suffix for p in problems]
 
 
 def catalogue_consistency_errors(catalogue):
@@ -7493,6 +7673,13 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base,
                                           ep_num=ep_num))
+    if stage == 'topic':
+        # Verifier item 4: dated autocomplete + Trends +
+        # outlier artifacts (or a T6 register waiver) from
+        # DEMAND_EVIDENCE_FROM_EPISODE; era-gated inside.
+        errors.extend(_demand_evidence_errors(
+            entry, base=base, record_path=record_path,
+            ep_num=ep_num))
     if stage == 'comparison':
         # Audit finding 1: typed transcript + comments
         # artifacts (or an M1 register waiver) from
@@ -9286,7 +9473,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  stills_review=None, byte_source=None, evidence=None,
                  backfill_register=None, preflight=None,
                  library_version=None, factual_review=None,
-                 catalogue_topic=None, catalogue_path=None):
+                 catalogue_topic=None, catalogue_path=None,
+                 demand_evidence=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -9625,6 +9813,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['stills_review'] = stills_review
     if factual_review is not None:
         entry['factual_review'] = factual_review
+    if demand_evidence is not None:
+        entry['demand_evidence'] = demand_evidence
     if byte_source is not None:
         if not isinstance(byte_source, dict) \
                 or not byte_source.get('repo') \
@@ -9657,7 +9847,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
     for label, structure in (('checks', checks),
                              ('cold_review', cold_review),
                              ('stills_review', stills_review),
-                             ('factual_review', factual_review)):
+                             ('factual_review', factual_review),
+                             ('demand_evidence',
+                              demand_evidence)):
         absolute = _absolute_binding_paths(structure)
         if absolute:
             raise ValueError(
