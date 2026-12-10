@@ -52,6 +52,7 @@ CLASSIFICATION = {
     'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
+    'docs/growth-30day-plan-2026-12-10.md': ('active', 'growth plan, baseline and checkpoints'),
     'docs/CONTROL-PLAN.md': ('contract', 'failure-mode control plan'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
     'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),
