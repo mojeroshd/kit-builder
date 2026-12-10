@@ -26,6 +26,10 @@ through which route, and where it stops working. Last updated 2026-12-10.
   never substitute description text for spoken content. Transcripts
   are required for competitor analysis — descriptions/chapters alone
   were ruled insufficient by the owner 2026-12-10.
+- **DownSub is a provenance label only.** It names the owner's own
+  retrieval method for files he supplies when agent retrieval fails
+  (labelled `owner_supplied`, K25); no agent route retrieves through
+  DownSub, and the label is not independent authentication.
 
 ### Competitor comments (YouTube Data API `commentThreads.list`)
 
@@ -141,6 +145,29 @@ through which route, and where it stops working. Last updated 2026-12-10.
   publication day. Set the base custom thumbnail before configuring
   Test & Compare; uploading it afterwards wipes options 2 and 3.
 
+### Daily Shorts upload (youtube_upload `shorts` subcommand)
+
+- **Capability:** one Short per day at 16:20 America/New_York,
+  private insert then scheduled `publishAt`, recording date =
+  publish day, read-back verified; resume-safe via `uploaded.json`.
+- **Route:** `scripts/youtube_upload.py shorts --batch-dir DIR
+  --tags TAGS.json [--dry-run]` — manifest items carry file, date,
+  episode, episode_id, title, hook, hashtags; tags are copied from
+  the source episode; category 27; description carries the
+  full-episode link. Folded into the gated youtube_upload binding
+  2026-12-10 (the runtime driver it replaces called the gated upload
+  calls directly, which the WS4 gate proof refuses).
+- **Proven:** batch 1 uploaded and scheduled 2026-12-11→17
+  (DECISIONS 2026-12-10, publishAt read-back verified); the
+  subcommand's dry-run against that batch reproduces its seven
+  publishAt values exactly.
+- **Limits:** related video and location have no API — Studio-only,
+  set by the daily-short-verify cron. Never upload a Short file
+  still being encoded (batch 1 lost two uploads that way);
+  ffprobe-verify duration/dimensions/audio first. Publish time is
+  computed in America/New_York, so EDT days publish 20:20Z, not
+  the EST 21:20Z.
+
 ### Publication checklist — playlist read-back
 
 - After an episode is added to its playlist(s), **read the membership
@@ -154,3 +181,22 @@ through which route, and where it stops working. Last updated 2026-12-10.
   (E2/E4/E6, E6), read-back verified; every episode E1–E17 is in
   ≥1 playlist. Playlists-before/after evidence:
   `runtime/growth/audit-2026-12-10/`.
+
+## Consultation routes
+
+### Infinall (Fable 5.2 / GPT-6.2 Astra, one voice family)
+
+- **Capability:** external consultation/audit answers from Fable 5.2
+  and GPT-6.2 Astra for شورا rounds, coding and reviews.
+- **Route:** owner-provided Infinall account, signed in through the
+  Secure Vault with an owner-relayed one-time code when needed.
+  The two models return near-identical answers, so they count as
+  ONE voice family in شورا, never two independent voices.
+- **Proven:** provided 2026-12-03; access restored 2026-12-09 and
+  Fable 5.2 answered the Episode 17 شورا round the same day.
+- **Limits:** both models are live under a promotional unlimited
+  tier that may end without notice — re-verify before planning a
+  round around them. No GitHub connector exists on Infinall; never
+  paste the production GitHub token there. Lumosel is out of the
+  roster (HTTP 403 paid-plans-only, 2026-12-06; DECISIONS roster
+  entry 2026-12-10) — do not route consultations to it.
