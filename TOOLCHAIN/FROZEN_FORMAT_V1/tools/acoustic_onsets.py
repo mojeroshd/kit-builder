@@ -110,6 +110,56 @@ def accepted_master_sha256(journal_bytes):
     return hashes.pop() if len(hashes) == 1 else None
 
 
+def locate_master(journal_bytes, search_roots):
+    """The narration master WAV file: the one file under
+    `search_roots` (files or directories, searched
+    recursively, symlinked directories followed) whose
+    SHA-256 equals the journal's accepted-master hash
+    (accepted_master_sha256). Returns the Path, or None
+    when the journal names no single master or no file
+    under the roots matches — the caller fails closed
+    (INCOMPLETE), never passes unmeasured.
+
+    The hash is the identity, so the search may be wide:
+    any .wav/.wave file (suffix matched case-insensitively
+    — a master saved as 'Master.Wav' is still the master)
+    under the roots is a candidate, and only an exact
+    hash match is accepted. Extracted from still_preflight
+    at WS6 (2026-12-10) so the locator is testable on its
+    own; still_preflight supplies the packet directory
+    plus any --audio-file assets as roots (the E15 master
+    lives in the episode runtime, not the packet, and is
+    reached through --audio-file)."""
+    import hashlib
+    import os
+    want = accepted_master_sha256(journal_bytes)
+    if not want:
+        return None
+    candidates = []
+    for root in search_roots:
+        root = Path(root)
+        if root.is_file():
+            if root.suffix.lower() in (".wav", ".wave"):
+                candidates.append(root)
+        elif root.is_dir():
+            for dirpath, _dirnames, filenames in os.walk(
+                    root, followlinks=True):
+                for name in filenames:
+                    if Path(name).suffix.lower() in (
+                            ".wav", ".wave"):
+                        candidates.append(
+                            Path(dirpath) / name)
+    for cand in sorted(set(candidates)):
+        try:
+            digest = hashlib.sha256(
+                cand.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        if digest == want:
+            return cand
+    return None
+
+
 def silence_intervals_from_wav(path, threshold_db=DEFAULT_THRESHOLD_DB,
                                min_silence_s=DEFAULT_MIN_SILENCE_S):
     """[(start_s, end_s), ...] of measured silence in a PCM

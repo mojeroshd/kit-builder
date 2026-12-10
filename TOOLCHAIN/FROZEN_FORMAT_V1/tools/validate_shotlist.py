@@ -3116,10 +3116,46 @@ _LICENSE_ENUMERATED = {
 #: carrying any of these refuses. Word-boundary matching
 #: keeps real provenance clean: 'National Numismatic
 #: Collection' carries no 'nc' token.
+#:
+#: WS6 (migration round, 2026-12-10) — the qualifier
+#: vocabulary and its matching, made explicit because a
+#: bypass presents as zero catches (red-team verdict 6,
+#: attack 5): the parenthetical is matched after
+#: separator normalisation ('_', '/' and '-' read as
+#: spaces, so 'non_commercial', 'not-cleared' and
+#: 'unverified_rights' cannot slip the word boundaries),
+#: and the vocabulary covers the rights statements a
+#: provenance note never carries — copyright, reserved,
+#: restricted, proprietary, permission, editorial,
+#: commercial in any form, derivatives, reuse, rights,
+#: licence/license, 'only'. A parenthetical carrying
+#: non-ASCII text refuses outright: real provenance in
+#: every pool to hand is ASCII (institution, photographer,
+#: year), and a homoglyph qualifier ('noncommerciаl'
+#: with a Cyrillic а) is not provenance.
 _LICENSE_PAREN_FORBIDDEN = _re.compile(
-    r"\b(noncommercial|non-commercial|nc|nd|probably|"
-    r"pending|unverified|uncertain|uncertainty|claim|"
-    r"claims|unknown|unclear|not cleared)\b")
+    r"\b(noncommercial|non commercial|nc|nd|"
+    r"noderivatives|no derivatives|derivative|"
+    r"derivatives|probably|pending|unverified|"
+    r"uncertain|uncertainty|claim|claims|unknown|"
+    r"unclear|not cleared|copyright|reserved|"
+    r"restricted|restriction|restrictions|proprietary|"
+    r"permission|editorial|commercial|reuse|rights|"
+    r"licence|license|only|private|confidential|"
+    r"watermark)\b")
+
+
+def _license_paren_is_provenance(paren):
+    """Whether a trailing parenthetical is provenance
+    (who holds / made / carries the work) rather than a
+    rights or uncertainty qualifier — see
+    _LICENSE_PAREN_FORBIDDEN. ASCII only, matched after
+    separator normalisation."""
+    if not paren.isascii():
+        return False
+    norm = _re.sub(r"[_\-/]+", " ", paren)
+    norm = " ".join(norm.split())
+    return not _LICENSE_PAREN_FORBIDDEN.search(norm)
 
 
 def _license_family(lic):
@@ -3150,8 +3186,26 @@ def _license_family(lic):
     admitted invented versions ('CC BY 9.9'). Anything
     else — extra words, a second parenthetical, a
     qualifier like 'claim, unverified' or 'NoDerivatives'
-    spelled out — is not an identifier and fails."""
-    t = " ".join(str(lic or "").split()).lower()
+    spelled out — is not an identifier and fails.
+
+    Semantics, stated once (WS6, 2026-12-10): the match
+    is EXACT-token after NORMALISATION (NFKC, format
+    characters stripped, case folded, whitespace
+    collapsed, '-'/'_'/dash variants read as token
+    separators in the head) and QUALIFIER-AWARE (the one
+    trailing parenthetical must be provenance under
+    _license_paren_is_provenance; a rights or
+    uncertainty qualifier anywhere refuses). It is never
+    a prefix or substring match: a string that merely
+    CARRIES an allowlisted token ('CC BY 4.0 (all rights
+    reserved)', 'CC BY THIS IS NOT A LICENSE') is not
+    that licence. The enumerated prose statements match
+    the full normalised string exactly and nothing else."""
+    import unicodedata as _ud
+    raw = _ud.normalize("NFKC", str(lic or ""))
+    raw = "".join(c for c in raw
+                  if _ud.category(c) != "Cf")
+    t = " ".join(raw.split()).lower()
     if not t:
         return None
     if t in _LICENSE_ENUMERATED:
@@ -3159,11 +3213,11 @@ def _license_family(lic):
     head = t
     if t.endswith(")") and " (" in t:
         paren = t[t.rindex(" (") + 2:-1]
-        if _LICENSE_PAREN_FORBIDDEN.search(paren):
+        if not _license_paren_is_provenance(paren):
             return None  # the parenthetical carries a
             # rights or uncertainty statement, not
             # provenance (verification round 2, item 1
-            # extended)
+            # extended; WS6 qualifier vocabulary)
         head = t[:t.rindex(" (")]
         if "(" in head or ")" in head:
             return None  # a second provenance group is
