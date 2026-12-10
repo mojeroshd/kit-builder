@@ -29,7 +29,18 @@ This module is the closure:
   and never the owner (verdict 6 attack 11 — E15's only
   confirmed production catch came from the independent
   pass). owner_view.approved must be the boolean true.
-  Both bind the film hash.
+  Both bind the film hash. The final cold-review evidence
+  is thus enforced here, independently of the stage seal:
+  any declared stage.f7 verdict is overwritten by the
+  derivation from this validated record.
+- Comparison evidence (verifier item 8): stage.m1_
+  comparison_evidence is a deciding claim_binding member
+  whose verdict counts only from the gating producer's
+  document, where it is recomputed from the packet's
+  typed transcript + comments artifacts (or M1 waiver) —
+  missing comparison evidence blocks release even if the
+  comparison stage sealed before the check existed or
+  the artifacts were deleted after sealing.
 - Duplicate or unknown check ids refuse (merge_check_verdicts
   / load_verdicts_doc, WS3); a missing field refuses; a hash
   mismatch refuses. Absence is never a pass.
@@ -168,7 +179,7 @@ def _producer_origin(doc, verdicts, what):
 
     The gating-producers document owns exactly
     GATING_PRODUCER_IDS (count equality — the producer
-    always emits all nine, INCOMPLETE where an input is
+    always emits all ten, INCOMPLETE where an input is
     missing, so a partial document is not its output)
     and must carry the evidence hash for every PASS.
     The conversion document owns only conversion ids.
@@ -182,7 +193,7 @@ def _producer_origin(doc, verdicts, what):
             raise ReleaseRefused(
                 f"{what} claims kind gating_verdicts but "
                 "does not carry schema 1 and exactly the "
-                "nine gating-producer ids — not the "
+                "ten gating-producer ids — not the "
                 "producer's output")
         evidence = doc.get("evidence")
         if not isinstance(evidence, dict):
@@ -581,7 +592,7 @@ def release_check(release_path, film_path, verdict_paths,
                 "packet names the master by hash, not "
                 "the caller")
         # A: producer-owned ids count only from their
-        # producer's document. The nine gating ids
+        # producer's document. The ten gating ids
         # (gating_producers.py) and the conversion ids
         # (conversion_checks.py, incl. the deciding P2
         # precondition) declared in any other document

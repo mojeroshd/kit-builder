@@ -228,7 +228,7 @@ def main():
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
         del gating["stage.record_integrity"]
         refused(p, "partial gating document refuses",
-                "exactly the nine gating-producer ids",
+                "exactly the ten gating-producer ids",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
                      "schema": 1,
@@ -372,6 +372,45 @@ def main():
                 release=rel(cold_pass={
                     "verdict": "PASS",
                     "film_sha256": p.sha, "by": "saeed"}))
+        # Verifier item 8: comparison + final cold-review
+        # evidence enforced at release, independently of
+        # the stage seal. A declared F7 PASS cannot stand
+        # in for the missing cold_pass record (derivation
+        # overwrites the declaration).
+        v = dict(p.verdicts)
+        v["stage.f7_final_film_cold_review"] = "PASS"
+        refused(p, "declared F7 PASS without cold_pass "
+                "refuses", "no cold_pass",
+                release=rel(cold_pass=None), verdicts=v)
+        # Missing comparison evidence: the producer's
+        # INCOMPLETE (artifacts absent) refuses by name,
+        # and its FAIL fails claim_binding — neither
+        # releases on the comparison seal's say-so.
+        v = dict(p.verdicts)
+        v["stage.m1_comparison_evidence"] = "INCOMPLETE"
+        refused(p, "comparison evidence INCOMPLETE refuses",
+                "stage.m1_comparison_evidence recomputes "
+                "INCOMPLETE", verdicts=v)
+        v = dict(p.verdicts)
+        v["stage.m1_comparison_evidence"] = "FAIL"
+        refused(p, "comparison evidence FAIL refuses",
+                "category claim_binding recomputes FAIL",
+                verdicts=v)
+        v = dict(p.verdicts)
+        del v["stage.m1_comparison_evidence"]
+        refused(p, "comparison evidence absent refuses",
+                "exactly the ten gating-producer ids",
+                verdicts=v)
+        refused(p, "declared comparison PASS refuses",
+                "stage.m1_comparison_evidence PASS was "
+                "declared outside its producer",
+                verdict_text=json.dumps(
+                    {**p.binding,
+                     "verdicts": {
+                         "stage.m1_comparison_evidence":
+                             "PASS"},
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
 
         # Duplicate / unknown ids refuse.
         dup = ('{"verdicts": {"validator.claim_value_binding"'
