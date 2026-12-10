@@ -132,6 +132,22 @@ class EpisodeStateFixture(unittest.TestCase):
             encoding='utf-8')
         os.environ[E.REGISTER_ENV] = str(self.register_path)
         self.addCleanup(self._restore_register_env)
+        # Hermetic catalogue (audit fix 2026-12-10): the round-8
+        # era check reads the canonical catalogue; fixtures must
+        # not inherit the real production marking (E18 in
+        # production broke 12 tests). Classes modelling a marked
+        # production override _canonical_catalogue_path themselves.
+        self._fixture_catalogue = self.dir / 'series-catalogue.json'
+        self._fixture_catalogue.write_text(json.dumps(
+            {'published': [], 'queue': [
+                {'topic': 'Fixture Topic',
+                 'card_title': 'FIXTURE'}]}), encoding='utf-8')
+        self._orig_canon_fixture = E._canonical_catalogue_path
+        E._canonical_catalogue_path = \
+            lambda: self._fixture_catalogue
+        self._old_catalogue_env = os.environ.get(E.CATALOGUE_ENV)
+        os.environ[E.CATALOGUE_ENV] = str(self._fixture_catalogue)
+        self.addCleanup(self._restore_canon_fixture)
         self.state = self.dir / 'episode-state.json'
         for name in ('plan.md', 'comparison.md', 'lock.json', 'voice.mp3',
                      'sample.mp4', 'full.mp4', 'package.zip'):
@@ -357,6 +373,13 @@ class EpisodeStateFixture(unittest.TestCase):
             os.environ.pop(E.REGISTER_ENV, None)
         else:
             os.environ[E.REGISTER_ENV] = self._old_register_env
+
+    def _restore_canon_fixture(self):
+        E._canonical_catalogue_path = self._orig_canon_fixture
+        if self._old_catalogue_env is None:
+            os.environ.pop(E.CATALOGUE_ENV, None)
+        else:
+            os.environ[E.CATALOGUE_ENV] = self._old_catalogue_env
 
     def record_all(self):
         E.record_stage(self.state, 'topic', 'plan.md', 'test', '2026-11-19',

@@ -4120,11 +4120,20 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
     return blocked, fails
 
 
+CATALOGUE_ENV = 'EPISODE_STATE_SERIES_CATALOGUE'
+
+
 def _canonical_catalogue_path():
     """The series catalogue the seal trusts:
     docs/series-catalogue.json at the repository root
     (this file lives at TOOLCHAIN/SYSTEM/scripts/
-    python/)."""
+    python/). Fixture catalogues are honoured only with
+    the test sentinel set (same pattern as the register),
+    so unit fixtures never inherit the real production
+    marking (audit fix 2026-12-10)."""
+    override = os.environ.get(CATALOGUE_ENV)
+    if override and os.environ.get(TEST_SENTINEL_ENV):
+        return Path(override)
     return Path(__file__).resolve().parents[4] / 'docs' / \
         'series-catalogue.json'
 
