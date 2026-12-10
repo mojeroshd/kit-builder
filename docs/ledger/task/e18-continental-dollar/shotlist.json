@@ -69,7 +69,7 @@
    "asset": {
     "file": "photo-independence-hall.jpg"
    },
-   "credit": "The state-house in Philadelphia 1776 - engraved by J. Serz. LCCN2009633693 \u00b7 Serz, John, approximately 1810-approximately 1878, engraver via Wikimedia Commons"
+   "credit": "The state-house in Philadelphia 1776 - · Serz, John, approximately"
   },
   {
    "shot_id": "E18_02",
@@ -114,7 +114,7 @@
    "asset": {
     "file": "photo-note-1779.jpg"
    },
-   "credit": "Continental Currency $70 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons"
+   "credit": "Continental Currency $70 banknote obverse (January · Wikimedia Commons"
   },
   {
    "shot_id": "E18_03",
@@ -144,7 +144,7 @@
    "asset": {
     "file": "photo-madison.jpg"
    },
-   "credit": "MADISON, James-President (BEP engraved portrait) \u00b7 The Bureau of Engraving and Printing via Wikimedia Commons"
+   "credit": "MADISON, James-President (BEP engraved portrait) · Wikimedia Commons"
   },
   {
    "shot_id": "E18_04",
@@ -174,7 +174,7 @@
      "prefix": "$"
     },
     "label": {
-     "text": "200,000,000 IN CIRCULATION \u00b7 THE REAL DEBT",
+     "text": "200,000,000 IN CIRCULATION · THE REAL DEBT",
      "reveal": [
       5.04,
       5.74
@@ -190,7 +190,7 @@
    "asset": {
     "file": "photo-note-1776.jpg"
    },
-   "credit": "1776 Continental Currency \u00b7 Continental Congress, United States of America (Life time: n.a.) via Wikimedia Commons"
+   "credit": "1776 Continental Currency · Wikimedia Commons"
   },
   {
    "shot_id": "E18_05",
@@ -217,7 +217,7 @@
      ],
      "out": 6.76,
      "claim": "C15",
-     "unit": "\u00a2"
+     "unit": "¢"
     },
     "label": {
      "text": "THE LOSS IN EVERY DOLLAR",
@@ -236,7 +236,7 @@
    "asset": {
     "file": "photo-continental-coin.jpg"
    },
-   "credit": "Continental Dollar, 1776, pewter \u00b7 National Museum of American History via Wikimedia Commons"
+   "credit": "Continental Dollar, 1776, pewter · Wikimedia Commons"
   },
   {
    "shot_id": "E18_06",
@@ -347,7 +347,7 @@
    "asset": {
     "file": "photo-door-barred.jpg"
    },
-   "credit": "Goal (i.e., Gaol?), in Walnut Street, Philadelphia LCCN2002718887 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+   "credit": "Goal (i.e., Gaol?), in Walnut Street, · Miscellaneous Items in"
   },
   {
    "shot_id": "E18_07",
@@ -393,7 +393,7 @@
    "asset": {
     "file": "photo-archive-bundles.jpg"
    },
-   "credit": "Virginia paper money. 8 dollars (NYPL b11868620-5339328) \u00b7 Scan by NYPL via Wikimedia Commons"
+   "credit": "Virginia paper money. 8 dollars (NYPL · Wikimedia Commons"
   },
   {
    "shot_id": "E18_08",
@@ -473,7 +473,7 @@
    "asset": {
     "file": "photo-money-chest.jpg"
    },
-   "credit": "Chest MET cdi55-61-14 \u00b7 via Wikimedia Commons"
+   "credit": "Chest MET cdi55-61-14 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_09",
@@ -486,7 +486,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "America fought the war under a Congress with no power to tax \u2014 and paid for it with a tax nobody voted for.",
+     "text": "America fought the war under a Congress with no power to tax — and paid for it with a tax nobody voted for.",
      "words": [
       {
        "text": "America",
@@ -537,12 +537,12 @@
        "at": 2.5
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 2.5
       },
       {
        "text": "and",
-       "at": 3.56
+       "at": 3.69
       },
       {
        "text": "paid",
@@ -593,7 +593,7 @@
    "asset": {
     "file": "photo-declaration.jpg"
    },
-   "credit": "Declaration of Independence (1819), by John Trumbull \u00b7 John Trumbull via Wikimedia Commons"
+   "credit": "Declaration of Independence (1819), by John · Wikimedia Commons"
   },
   {
    "shot_id": "E18_10",
@@ -610,7 +610,7 @@
      "words": [
       {
        "text": "It",
-       "at": 0.0
+       "at": 0.62
       },
       {
        "text": "was",
@@ -666,7 +666,7 @@
       },
       {
        "text": "between",
-       "at": 5.2
+       "at": 5.83
       },
       {
        "text": "the",
@@ -690,7 +690,7 @@
       },
       {
        "text": "and",
-       "at": 7.2
+       "at": 7.51
       },
       {
        "text": "the",
@@ -725,12 +725,12 @@
    "asset": {
     "file": "photo-market-crowd.jpg"
    },
-   "credit": "The Covt- Garden Morning Frolick (BM 1860,0623.29 2) \u00b7 via Wikimedia Commons"
+   "credit": "The Covt- Garden Morning Frolick (BM · Wikimedia Commons"
   },
   {
    "shot_id": "E18_11",
    "start": 70.22,
-   "end": 77.786,
+   "end": 77.7862,
    "duration_s": 7.566,
    "narration": {
     "cue_id": "E18_011"
@@ -742,7 +742,7 @@
      "words": [
       {
        "text": "This",
-       "at": 0.0
+       "at": 0.61
       },
       {
        "text": "is",
@@ -762,7 +762,7 @@
       },
       {
        "text": "how",
-       "at": 2.4
+       "at": 2.99
       },
       {
        "text": "it",
@@ -786,7 +786,7 @@
       },
       {
        "text": "and",
-       "at": 5.526
+       "at": 5.79
       },
       {
        "text": "who",
@@ -817,12 +817,12 @@
    "asset": {
     "file": "photo-note-back.jpg"
    },
-   "credit": "Continental Currency one-third dollar banknote reverse (February 17, 1776) \u00b7 University of Notre Dame archves. via Wikimedia Commons"
+   "credit": "Continental Currency one-third dollar banknote reverse · University of Notre"
   },
   {
    "shot_id": "E18_12",
-   "start": 77.786,
-   "end": 80.826,
+   "start": 77.7862,
+   "end": 80.8262,
    "duration_s": 3.04,
    "narration": {
     "cue_id": "E18_012"
@@ -850,7 +850,7 @@
       },
       {
        "text": "because",
-       "at": 1.06
+       "at": 1.194
       },
       {
        "text": "there",
@@ -877,12 +877,12 @@
    "asset": {
     "file": "photo-quill-ink.jpg"
    },
-   "credit": "Pen, quill (AM 609201-5) \u00b7 Unknown author Unknown author via Wikimedia Commons"
+   "credit": "Pen, quill (AM 609201-5) · Wikimedia Commons"
   },
   {
    "shot_id": "E18_13",
-   "start": 80.826,
-   "end": 88.726,
+   "start": 80.8262,
+   "end": 88.7262,
    "duration_s": 7.9,
    "narration": {
     "cue_id": "E18_013"
@@ -907,7 +907,7 @@
      "prefix": "$"
     },
     "label": {
-     "text": "BILLS OF CREDIT \u00b7 JUNE 22, 1775",
+     "text": "BILLS OF CREDIT · JUNE 22, 1775",
      "reveal": [
       3.1,
       3.8
@@ -923,12 +923,12 @@
    "asset": {
     "file": "photo-note-1775.jpg"
    },
-   "credit": "Continental Currency $3 banknote obverse (May 10, 1775) \u00b7 University of Notre Dame via Wikimedia Commons"
+   "credit": "Continental Currency $3 banknote obverse (May · Wikimedia Commons"
   },
   {
    "shot_id": "E18_14",
-   "start": 88.726,
-   "end": 98.446,
+   "start": 88.7262,
+   "end": 98.4462,
    "duration_s": 9.72,
    "narration": {
     "cue_id": "E18_014"
@@ -1047,11 +1047,11 @@
    "asset": {
     "file": "photo-map-colonies.jpg"
    },
-   "credit": "Mitchell Map-06full2 \u00b7 John Mitchell via Wikimedia Commons"
+   "credit": "Mitchell Map-06full2 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_15",
-   "start": 98.446,
+   "start": 98.4462,
    "end": 107.2862,
    "duration_s": 8.84,
    "narration": {
@@ -1081,12 +1081,12 @@
    "asset": {
     "file": "doc-continental-bill.jpg"
    },
-   "credit": "Recto The United Colonies 8 dollars 1776 urn-3 HBS.Baker.AC 1083694 \u00b7 Hall, David (1714-1772) producer ; Sellers, William (1725-1804) producer ; United States. Continental Congress., associa via Wikimedia Commons"
+   "credit": "Recto The United Colonies 8 dollars · Hall, David (1714-1772)"
   },
   {
    "shot_id": "E18_16",
    "start": 107.2862,
-   "end": 111.366,
+   "end": 111.3662,
    "duration_s": 4.08,
    "narration": {
     "cue_id": "E18_015"
@@ -1095,57 +1095,17 @@
    "props": {
     "statement": {
      "text": "That is not a slogan; it is a dated promise to pay.",
-     "words": [
+     "groups": [
       {
-       "text": "That",
+       "text": "That is not a slogan; it is a dated promise to pay.",
        "at": 0.0
-      },
-      {
-       "text": "is",
-       "at": 0.12
-      },
-      {
-       "text": "not",
-       "at": 0.28
-      },
-      {
-       "text": "a",
-       "at": 0.44
-      },
-      {
-       "text": "slogan;",
-       "at": 0.58
-      },
-      {
-       "text": "it",
-       "at": 1.28
-      },
-      {
-       "text": "is",
-       "at": 1.78
-      },
-      {
-       "text": "a",
-       "at": 1.9
-      },
-      {
-       "text": "dated",
-       "at": 2.06
-      },
-      {
-       "text": "promise",
-       "at": 2.32
-      },
-      {
-       "text": "to",
-       "at": 2.7
-      },
-      {
-       "text": "pay.",
-       "at": 2.88
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 4.08
     },
     "focal": {
@@ -1157,12 +1117,12 @@
    "asset": {
     "file": "photo-spanish-dollar.jpg"
    },
-   "credit": "Spanish Silver 8 Reales Coin Pieces \u00b7 Mexico City Mint via Wikimedia Commons"
+   "credit": "Spanish Silver 8 Reales Coin Pieces · Wikimedia Commons"
   },
   {
    "shot_id": "E18_17",
-   "start": 111.366,
-   "end": 113.986,
+   "start": 111.3662,
+   "end": 113.9862,
    "duration_s": 2.62,
    "narration": {
     "cue_id": "E18_016"
@@ -1187,11 +1147,11 @@
    "asset": {
     "file": "photo-adams.jpg"
    },
-   "credit": "Gilbert Stuart, John Adams, c. 1800-1815, NGA 42933 \u00b7 Gilbert Stuart via Wikimedia Commons"
+   "credit": "Gilbert Stuart, John Adams, c. 1800-1815, · Wikimedia Commons"
   },
   {
    "shot_id": "E18_18",
-   "start": 113.986,
+   "start": 113.9862,
    "end": 121.2862,
    "duration_s": 7.3,
    "narration": {
@@ -1208,7 +1168,7 @@
      "out": 7.3
     },
     "attribution": {
-     "text": "JOHN ADAMS \u00b7 JULY 1776",
+     "text": "JOHN ADAMS · JULY 1776",
      "reveal": [
       0.55,
       0.85
@@ -1220,7 +1180,7 @@
   {
    "shot_id": "E18_19",
    "start": 121.2862,
-   "end": 124.746,
+   "end": 124.7462,
    "duration_s": 3.46,
    "narration": {
     "cue_id": "E18_017"
@@ -1229,58 +1189,35 @@
    "props": {
     "statement": {
      "text": "But look at the machinery under the promise.",
-     "words": [
+     "groups": [
       {
-       "text": "But",
+       "text": "But look at the machinery under the promise.",
        "at": 0.0
-      },
-      {
-       "text": "look",
-       "at": 0.14
-      },
-      {
-       "text": "at",
-       "at": 0.52
-      },
-      {
-       "text": "the",
-       "at": 0.64
-      },
-      {
-       "text": "machinery",
-       "at": 0.76
-      },
-      {
-       "text": "under",
-       "at": 1.16
-      },
-      {
-       "text": "the",
-       "at": 1.74
-      },
-      {
-       "text": "promise.",
-       "at": 1.94
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 3.46
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "photo-congress-room",
+   "asset_id": "doc-letter-manuscript",
    "asset": {
-    "file": "photo-congress-room.jpg"
+    "file": "doc-letter-manuscript.jpg"
    },
-   "credit": "Congress voting independence \u00b7 Robert Edge Pine / Edward Savage via Wikimedia Commons"
+   "credit": "George Washington to Nicholas Cooke, 6"
   },
   {
    "shot_id": "E18_20",
-   "start": 124.746,
-   "end": 128.826,
+   "start": 124.7462,
+   "end": 128.8262,
    "duration_s": 4.08,
    "narration": {
     "cue_ids": [
@@ -1342,12 +1279,12 @@
    "asset": {
     "file": "photo-printing-press.jpg"
    },
-   "credit": "Verklarende tekening van het interieur van een drukkerij, RP-P-1905-5370 \u00b7 Rijksmuseum via Wikimedia Commons"
+   "credit": "Verklarende tekening van het interieur van · Wikimedia Commons"
   },
   {
    "shot_id": "E18_21",
-   "start": 128.826,
-   "end": 135.346,
+   "start": 128.8262,
+   "end": 135.3462,
    "duration_s": 6.52,
    "narration": {
     "cue_id": "E18_020"
@@ -1355,7 +1292,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "It could only ask the states for money \u2014 requisitions, which the states often failed to pay in full.",
+     "text": "It could only ask the states for money — requisitions, which the states often failed to pay in full.",
      "words": [
       {
        "text": "It",
@@ -1390,7 +1327,7 @@
        "at": 1.52
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.52
       },
       {
@@ -1446,12 +1383,12 @@
    "asset": {
     "file": "photo-state-house.jpg"
    },
-   "credit": "Capitol of Maryland in Annapolis, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834729 \u00b7 Allen & Ginter / August Gast via Wikimedia Commons"
+   "credit": "Capitol of Maryland in Annapolis, from"
   },
   {
    "shot_id": "E18_22",
-   "start": 135.346,
-   "end": 140.746,
+   "start": 135.3462,
+   "end": 140.7462,
    "duration_s": 5.4,
    "narration": {
     "cue_ids": [
@@ -1537,12 +1474,12 @@
    "asset": {
     "file": "photo-ledger-book.jpg"
    },
-   "credit": "Account Book of Thomas Mister Wellcome L0025336 \u00b7 via Wikimedia Commons"
+   "credit": "Account Book of Thomas Mister Wellcome · Wikimedia Commons"
   },
   {
    "shot_id": "E18_23",
-   "start": 140.746,
-   "end": 147.706,
+   "start": 140.7462,
+   "end": 147.7062,
    "duration_s": 6.96,
    "narration": {
     "cue_id": "E18_023"
@@ -1649,12 +1586,12 @@
    "asset": {
     "file": "photo-philadelphia-1776.jpg"
    },
-   "credit": "Arch Street Ferry, Philadelphia, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 3ArchStFerry-000002 \u00b7 William Russell Birch via Wikimedia Commons"
+   "credit": "Arch Street Ferry, Philadelphia, by William"
   },
   {
    "shot_id": "E18_24",
-   "start": 147.706,
-   "end": 156.712,
+   "start": 147.7062,
+   "end": 156.7124,
    "duration_s": 9.006,
    "narration": {
     "cue_id": "E18_024"
@@ -1789,12 +1726,12 @@
    "asset": {
     "file": "photo-farm-family.jpg"
    },
-   "credit": "Christian Wilhelm Ernst Dietrich, gen. Dietricy (1712 - 1774) - Farmer Family in Front of their House - 1749 - Gem\u00e4ldegalerie \u00b7 Christian Wilhelm Ernst Dietrich via Wikimedia Commons"
+   "credit": "Christian Wilhelm Ernst Dietrich, gen. Dietricy"
   },
   {
    "shot_id": "E18_25",
-   "start": 156.712,
-   "end": 166.732,
+   "start": 156.7124,
+   "end": 166.7324,
    "duration_s": 10.02,
    "narration": {
     "cue_ids": [
@@ -1805,7 +1742,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The bill asked him to wait \u2014 four annual payments, beginning more than four years after the first issue. While he waited, the war had to be paid for now.",
+     "text": "The bill asked him to wait — four annual payments, beginning more than four years after the first issue. While he waited, the war had to be paid for now.",
      "words": [
       {
        "text": "The",
@@ -1832,7 +1769,7 @@
        "at": 1.0
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.0
       },
       {
@@ -1940,12 +1877,12 @@
    "asset": {
     "file": "photo-camp.jpg"
    },
-   "credit": "The March to Valley Forge William Trego \u00b7 William B. T. Trego via Wikimedia Commons"
+   "credit": "The March to Valley Forge William · Wikimedia Commons"
   },
   {
    "shot_id": "E18_26",
-   "start": 166.732,
-   "end": 171.292,
+   "start": 166.7324,
+   "end": 171.2924,
    "duration_s": 4.56,
    "narration": {
     "cue_ids": [
@@ -1989,13 +1926,13 @@
    "asset": {
     "file": "photo-print-shop.jpg"
    },
-   "credit": "Imprimerie en lettres, l'op\u00e9ration de la casse - AB s. LCCN2006691774 \u00b7 Diderot, Denis, 1713-1784.; Alembert, Jean Le Rond d', 1717-1783.; Mouchon, Pierre, 1733-1797. via Wikimedia Commons"
+   "credit": "Imprimerie en lettres, l'opération de la · Diderot, Denis, 1713-1784.;"
   },
   {
    "shot_id": "E18_27",
-   "start": 171.292,
-   "end": 176.152,
-   "duration_s": 4.86,
+   "start": 171.2924,
+   "end": 176.202,
+   "duration_s": 4.91,
    "narration": {
     "cue_ids": [
      "E18_029",
@@ -2017,17 +1954,17 @@
        "value": 13000000
       }
      ],
-     "out": 4.86,
+     "out": 4.91,
      "claim": "C03",
      "prefix": "$"
     },
     "label": {
-     "text": "1776 \u00b7 THEN 1777",
+     "text": "1776 · THEN 1777",
      "reveal": [
       0.0,
       0.7
      ],
-     "out": 4.86
+     "out": 4.91
     },
     "focal": {
      "x": 0.5,
@@ -2038,13 +1975,13 @@
    "asset": {
     "file": "photo-bank-counter.jpg"
    },
-   "credit": "David Teniers the younger - The Money Changer - 1919.7 - Yale University Art Gallery \u00b7 David Teniers the Younger via Wikimedia Commons"
+   "credit": "David Teniers the younger - The"
   },
   {
    "shot_id": "E18_28",
-   "start": 176.152,
-   "end": 181.132,
-   "duration_s": 4.98,
+   "start": 176.202,
+   "end": 181.1324,
+   "duration_s": 4.93,
    "narration": {
     "cue_id": "E18_031"
    },
@@ -2055,25 +1992,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.05,
+       "at": 0.0,
        "value": 0
       },
       {
-       "at": 2.86,
+       "at": 2.81,
        "value": 63000000
       }
      ],
-     "out": 4.98,
+     "out": 4.93,
      "claim": "C03",
      "prefix": "$"
     },
     "label": {
-     "text": "1778 \u00b7 AND 1779",
+     "text": "PRINTED THAT YEAR",
      "reveal": [
-      0.05,
-      0.75
+      0.0,
+      0.7
      ],
-     "out": 4.98
+     "out": 4.93
     },
     "focal": {
      "x": 0.5,
@@ -2084,12 +2021,12 @@
    "asset": {
     "file": "photo-coin-scale.jpg"
    },
-   "credit": "Money weight balance, German. 1754 Wellcome M0014002 \u00b7 via Wikimedia Commons"
+   "credit": "Money weight balance, German. 1754 Wellcome · Wikimedia Commons"
   },
   {
    "shot_id": "E18_29",
-   "start": 181.132,
-   "end": 186.072,
+   "start": 181.1324,
+   "end": 186.0724,
    "duration_s": 4.94,
    "narration": {
     "cue_id": "E18_032"
@@ -2130,12 +2067,12 @@
    "asset": {
     "file": "photo-battle.jpg"
    },
-   "credit": "Battle of Lexington, 1775 \u00b7 Godefroy, Fran\u00e7ois, 1743?-1819 via Wikimedia Commons"
+   "credit": "Battle of Lexington, 1775 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_30",
-   "start": 186.072,
-   "end": 190.572,
+   "start": 186.0724,
+   "end": 190.5724,
    "duration_s": 4.5,
    "narration": {
     "cue_id": "E18_033"
@@ -2210,12 +2147,12 @@
    "asset": {
     "file": "photo-river-ferry.jpg"
    },
-   "credit": "Grays Ferry Washington reception 1789 vLOC 30580v \u00b7 Charles Willson Peale / James Trenchard via Wikimedia Commons"
+   "credit": "Grays Ferry Washington reception 1789 vLOC · Wikimedia Commons"
   },
   {
    "shot_id": "E18_31",
-   "start": 190.572,
-   "end": 195.972,
+   "start": 190.5724,
+   "end": 195.9724,
    "duration_s": 5.4,
    "narration": {
     "cue_id": "E18_034"
@@ -2294,12 +2231,12 @@
    "asset": {
     "file": "photo-note-1778.jpg"
    },
-   "credit": "Continental $50 note 1778 \u00b7 Francis Hopkinson (original note) via Wikimedia Commons"
+   "credit": "Continental $50 note 1778 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_32",
-   "start": 195.972,
-   "end": 200.872,
+   "start": 195.9724,
+   "end": 200.8724,
    "duration_s": 4.9,
    "narration": {
     "cue_ids": [
@@ -2385,12 +2322,12 @@
    "asset": {
     "file": "photo-soldier.jpg"
    },
-   "credit": "The American Soldier 1781 \u00b7 H. Charles McBarron, Jr. via Wikimedia Commons"
+   "credit": "The American Soldier 1781 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_33",
-   "start": 200.872,
-   "end": 204.912,
+   "start": 200.8724,
+   "end": 204.9124,
    "duration_s": 4.04,
    "narration": {
     "cue_ids": [
@@ -2409,7 +2346,7 @@
       },
       {
        "text": "He spends it for less than it bought when he took it.",
-       "at": 1.36
+       "at": 1.838
       }
      ],
      "zone": "center",
@@ -2428,12 +2365,12 @@
    "asset": {
     "file": "photo-merchant-shop.jpg"
    },
-   "credit": "William Hogarth - Beer Street \u00b7 William Hogarth/Samuel Davenport via Wikimedia Commons"
+   "credit": "William Hogarth - Beer Street · Wikimedia Commons"
   },
   {
    "shot_id": "E18_34",
-   "start": 204.912,
-   "end": 212.812,
+   "start": 204.9124,
+   "end": 212.8124,
    "duration_s": 7.9,
    "narration": {
     "cue_ids": [
@@ -2448,7 +2385,7 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.408
       },
       {
        "text": "difference",
@@ -2468,7 +2405,7 @@
       },
       {
        "text": "it",
-       "at": 1.86
+       "at": 2.288
       },
       {
        "text": "paid",
@@ -2488,7 +2425,7 @@
       },
       {
        "text": "Multiply",
-       "at": 3.46
+       "at": 3.898
       },
       {
        "text": "that",
@@ -2555,12 +2492,12 @@
    "asset": {
     "file": "photo-harbor-ships.jpg"
    },
-   "credit": "The City and Port of Philadelphia, on the River Delaware from Kensington, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 5PortofPhiladelphiadet-000002 \u00b7 William Russell Birch via Wikimedia Commons"
+   "credit": "The City and Port of Philadelphia,"
   },
   {
    "shot_id": "E18_35",
-   "start": 212.812,
-   "end": 215.812,
+   "start": 212.8124,
+   "end": 215.8124,
    "duration_s": 3.0,
    "narration": {
     "cue_id": "E18_041"
@@ -2572,7 +2509,7 @@
      "words": [
       {
        "text": "Early",
-       "at": 0.0
+       "at": 0.238
       },
       {
        "text": "on,",
@@ -2623,13 +2560,13 @@
    "asset": {
     "file": "photo-court-debt.jpg"
    },
-   "credit": "Andrew Hamilton defending John Peter Zenger in court, 1734-5 LCCN2006687175 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+   "credit": "Andrew Hamilton defending John Peter Zenger · Miscellaneous Items in"
   },
   {
    "shot_id": "E18_36",
-   "start": 215.812,
+   "start": 215.8124,
    "end": 224.1186,
-   "duration_s": 8.307,
+   "duration_s": 8.306,
    "narration": {
     "cue_id": "E18_042"
    },
@@ -2641,22 +2578,22 @@
       0.05,
       0.6
      ],
-     "out": 8.307
+     "out": 8.306
     },
     "attribution": {
-     "text": "CONGRESS \u00b7 JANUARY 1776",
+     "text": "CONGRESS · JANUARY 1776",
      "reveal": [
       0.55,
       0.85
      ],
-     "out": 8.307
+     "out": 8.306
     }
    }
   },
   {
    "shot_id": "E18_37",
    "start": 224.1186,
-   "end": 232.879,
+   "end": 232.8786,
    "duration_s": 8.76,
    "narration": {
     "cue_id": "E18_042"
@@ -2665,85 +2602,17 @@
    "props": {
     "statement": {
      "text": "The states made the bills legal tender; in Pennsylvania, from January 1777, refusing them meant forfeiting the debt itself.",
-     "words": [
+     "groups": [
       {
-       "text": "The",
+       "text": "The states made the bills legal tender; in Pennsylvania, from January 1777, refusing them meant forfeiting the debt itself.",
        "at": 0.0
-      },
-      {
-       "text": "states",
-       "at": 0.14
-      },
-      {
-       "text": "made",
-       "at": 0.42
-      },
-      {
-       "text": "the",
-       "at": 0.96
-      },
-      {
-       "text": "bills",
-       "at": 1.1
-      },
-      {
-       "text": "legal",
-       "at": 1.28
-      },
-      {
-       "text": "tender;",
-       "at": 1.64
-      },
-      {
-       "text": "in",
-       "at": 2.84
-      },
-      {
-       "text": "Pennsylvania,",
-       "at": 2.9
-      },
-      {
-       "text": "from",
-       "at": 3.72
-      },
-      {
-       "text": "January",
-       "at": 3.94
-      },
-      {
-       "text": "1777,",
-       "at": 4.34
-      },
-      {
-       "text": "refusing",
-       "at": 5.88
-      },
-      {
-       "text": "them",
-       "at": 6.1
-      },
-      {
-       "text": "meant",
-       "at": 6.3
-      },
-      {
-       "text": "forfeiting",
-       "at": 6.46
-      },
-      {
-       "text": "the",
-       "at": 6.92
-      },
-      {
-       "text": "debt",
-       "at": 7.1
-      },
-      {
-       "text": "itself.",
-       "at": 7.26
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 8.76
     },
     "focal": {
@@ -2755,12 +2624,12 @@
    "asset": {
     "file": "photo-philadelphia-market.jpg"
    },
-   "credit": "High Street Market, Philadelphia (NYPL b12349150-420831) \u00b7 Scan by NYPL via Wikimedia Commons"
+   "credit": "High Street Market, Philadelphia (NYPL b12349150-420831) · Wikimedia Commons"
   },
   {
    "shot_id": "E18_38",
-   "start": 232.879,
-   "end": 242.079,
+   "start": 232.8786,
+   "end": 242.0786,
    "duration_s": 9.2,
    "narration": {
     "cue_ids": [
@@ -2783,7 +2652,7 @@
       },
       {
        "text": "could",
-       "at": 0.38
+       "at": 0.801
       },
       {
        "text": "be",
@@ -2898,11 +2767,11 @@
    "asset": {
     "file": "photo-handshake-deal.jpg"
    },
-   "credit": "Gezicht op de Beurs te Rotterdam, RP-P-AO-13-19 \u00b7 Rijksmuseum via Wikimedia Commons"
+   "credit": "Gezicht op de Beurs te Rotterdam, · Wikimedia Commons"
   },
   {
    "shot_id": "E18_39",
-   "start": 242.079,
+   "start": 242.0786,
    "end": 247.9386,
    "duration_s": 5.86,
    "narration": {
@@ -2912,65 +2781,17 @@
    "props": {
     "statement": {
      "text": "From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals,",
-     "words": [
+     "groups": [
       {
-       "text": "From",
+       "text": "From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals,",
        "at": 0.0
-      },
-      {
-       "text": "1776",
-       "at": 0.14
-      },
-      {
-       "text": "a",
-       "at": 1.62
-      },
-      {
-       "text": "press",
-       "at": 1.64
-      },
-      {
-       "text": "aboard",
-       "at": 1.86
-      },
-      {
-       "text": "HMS",
-       "at": 2.02
-      },
-      {
-       "text": "Phoenix",
-       "at": 2.54
-      },
-      {
-       "text": "in",
-       "at": 2.8
-      },
-      {
-       "text": "New",
-       "at": 3.04
-      },
-      {
-       "text": "York",
-       "at": 3.2
-      },
-      {
-       "text": "harbor",
-       "at": 3.38
-      },
-      {
-       "text": "printed",
-       "at": 3.62
-      },
-      {
-       "text": "counterfeit",
-       "at": 4.02
-      },
-      {
-       "text": "Continentals,",
-       "at": 4.58
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.86
     },
     "focal": {
@@ -2982,7 +2803,7 @@
    "asset": {
     "file": "photo-warship.jpg"
    },
-   "credit": "The Phoenix and the Rose engaged by the enemy's fire ships and galleys on Aug. 16, 1776, 08-16-1776 - NARA - 532907 \u00b7 After Dominic Serres via Wikimedia Commons"
+   "credit": "The Phoenix and the Rose engaged"
   },
   {
    "shot_id": "E18_40",
@@ -2996,53 +2817,17 @@
    "props": {
     "statement": {
      "text": "and by April 1777 an advertisement in occupied New York offered:",
-     "words": [
+     "groups": [
       {
-       "text": "and",
+       "text": "and by April 1777 an advertisement in occupied New York offered:",
        "at": 0.0
-      },
-      {
-       "text": "by",
-       "at": 0.08
-      },
-      {
-       "text": "April",
-       "at": 0.16
-      },
-      {
-       "text": "1777",
-       "at": 0.42
-      },
-      {
-       "text": "an",
-       "at": 1.84
-      },
-      {
-       "text": "advertisement",
-       "at": 1.92
-      },
-      {
-       "text": "in",
-       "at": 2.46
-      },
-      {
-       "text": "occupied",
-       "at": 2.64
-      },
-      {
-       "text": "New",
-       "at": 3.06
-      },
-      {
-       "text": "York",
-       "at": 3.28
-      },
-      {
-       "text": "offered:",
-       "at": 3.48
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 4.4
     },
     "focal": {
@@ -3054,7 +2839,7 @@
    "asset": {
     "file": "photo-ny-harbor.jpg"
    },
-   "credit": "View of the Narrows between Long Island & Staaten Island with our fleet at anchor & Lord Howe coming in-taken from the height above the Waterg. Place Staaten Island. 12th July 1776 (NYPL Hades-1847065-ps spn 319) \u00b7 Scan by NYPL via Wikimedia Commons"
+   "credit": "View of the Narrows between Long"
   },
   {
    "shot_id": "E18_41",
@@ -3075,7 +2860,7 @@
      "out": 7.16
     },
     "attribution": {
-     "text": "NEW YORK \u00b7 APRIL 1777",
+     "text": "NEW YORK · APRIL 1777",
      "reveal": [
       0.55,
       0.85
@@ -3087,7 +2872,7 @@
   {
    "shot_id": "E18_42",
    "start": 259.4986,
-   "end": 266.939,
+   "end": 266.9386,
    "duration_s": 7.44,
    "narration": {
     "cue_id": "E18_045"
@@ -3096,85 +2881,17 @@
    "props": {
     "statement": {
      "text": "How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
-     "words": [
+     "groups": [
       {
-       "text": "How",
+       "text": "How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
        "at": 0.0
-      },
-      {
-       "text": "much",
-       "at": 0.1
-      },
-      {
-       "text": "fake",
-       "at": 0.28
-      },
-      {
-       "text": "paper",
-       "at": 0.48
-      },
-      {
-       "text": "circulated,",
-       "at": 0.76
-      },
-      {
-       "text": "nobody",
-       "at": 1.7
-      },
-      {
-       "text": "knows;",
-       "at": 1.88
-      },
-      {
-       "text": "the",
-       "at": 2.67
-      },
-      {
-       "text": "estimates",
-       "at": 2.76
-      },
-      {
-       "text": "are",
-       "at": 3.2
-      },
-      {
-       "text": "disputed,",
-       "at": 3.44
-      },
-      {
-       "text": "and",
-       "at": 4.58
-      },
-      {
-       "text": "this",
-       "at": 4.7
-      },
-      {
-       "text": "episode",
-       "at": 4.88
-      },
-      {
-       "text": "will",
-       "at": 5.32
-      },
-      {
-       "text": "not",
-       "at": 5.52
-      },
-      {
-       "text": "invent",
-       "at": 5.72
-      },
-      {
-       "text": "a",
-       "at": 6.12
-      },
-      {
-       "text": "total.",
-       "at": 6.3
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.44
     },
     "focal": {
@@ -3182,16 +2899,16 @@
      "y": 0.4
     }
    },
-   "asset_id": "photo-counterfeit-note",
+   "asset_id": "photo-archive-boxes",
    "asset": {
-    "file": "photo-counterfeit-note.jpg"
+    "file": "photo-archive-boxes.jpg"
    },
-   "credit": "Continental Currency $30 banknote obverse (November 2, 1776) \u00b7 University of Notre Dame via Wikimedia Commons"
+   "credit": "General view of the box storage · Wikimedia Commons"
   },
   {
    "shot_id": "E18_43",
-   "start": 266.939,
-   "end": 273.219,
+   "start": 266.9386,
+   "end": 273.2186,
    "duration_s": 6.28,
    "narration": {
     "cue_id": "E18_046"
@@ -3227,7 +2944,7 @@
       },
       {
        "text": "every",
-       "at": 1.78
+       "at": 2.381
       },
       {
        "text": "doubtful",
@@ -3278,11 +2995,11 @@
    "asset": {
     "file": "photo-street-ny-1780.jpg"
    },
-   "credit": "Washington's grand entry into New York, Nov. 25th, 1783 \u00b7 Alphonse Bigot / Thomas S. Sinclair via Wikimedia Commons"
+   "credit": "Washington's grand entry into New York, · Wikimedia Commons"
   },
   {
    "shot_id": "E18_44",
-   "start": 273.219,
+   "start": 273.2186,
    "end": 278.7186,
    "duration_s": 5.5,
    "narration": {
@@ -3299,7 +3016,7 @@
      "out": 5.5
     },
     "attribution": {
-     "text": "FRANKLIN \u00b7 LATER",
+     "text": "FRANKLIN · LATER",
      "reveal": [
       0.55,
       0.85
@@ -3311,75 +3028,21 @@
   {
    "shot_id": "E18_45",
    "start": 278.7186,
-   "end": 283.879,
+   "end": 283.8786,
    "duration_s": 5.16,
    "narration": {
     "cue_id": "E18_047"
    },
-   "template": "KineticStatement",
+   "template": "PhotoCard",
    "props": {
-    "statement": {
-     "text": "One pressure among several \u2014 not the whole story, and never the only cause.",
-     "words": [
-      {
-       "text": "One",
-       "at": 0.0
-      },
-      {
-       "text": "pressure",
-       "at": 0.54
-      },
-      {
-       "text": "among",
-       "at": 0.94
-      },
-      {
-       "text": "several",
-       "at": 1.24
-      },
-      {
-       "text": "\u2014",
-       "at": 1.24
-      },
-      {
-       "text": "not",
-       "at": 1.86
-      },
-      {
-       "text": "the",
-       "at": 2.4
-      },
-      {
-       "text": "whole",
-       "at": 2.54
-      },
-      {
-       "text": "story,",
-       "at": 2.72
-      },
-      {
-       "text": "and",
-       "at": 3.12
-      },
-      {
-       "text": "never",
-       "at": 3.48
-      },
-      {
-       "text": "the",
-       "at": 3.92
-      },
-      {
-       "text": "only",
-       "at": 4.12
-      },
-      {
-       "text": "cause.",
-       "at": 4.4
-      }
+    "card": {
+     "title": "BENJAMIN FRANKLIN",
+     "reveal": [
+      0.05,
+      0.75
      ],
-     "zone": "lower",
-     "out": 5.16
+     "out": 5.16,
+     "subline": "ONE PRESSURE AMONG SEVERAL"
     },
     "focal": {
      "x": 0.525,
@@ -3390,12 +3053,12 @@
    "asset": {
     "file": "photo-franklin.jpg"
    },
-   "credit": "Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project \u00b7 Joseph-Siffred Duplessis via Wikimedia Commons"
+   "credit": "Joseph Siffrein Duplessis - Benjamin Franklin · Wikimedia Commons"
   },
   {
    "shot_id": "E18_46",
-   "start": 283.879,
-   "end": 293.539,
+   "start": 283.8786,
+   "end": 293.5386,
    "duration_s": 9.66,
    "narration": {
     "cue_ids": [
@@ -3410,7 +3073,7 @@
      "words": [
       {
        "text": "And",
-       "at": 0.0
+       "at": 0.311
       },
       {
        "text": "see",
@@ -3442,7 +3105,7 @@
       },
       {
        "text": "The",
-       "at": 2.72
+       "at": 3.191
       },
       {
        "text": "longer",
@@ -3498,7 +3161,7 @@
       },
       {
        "text": "so",
-       "at": 6.62
+       "at": 7.041
       },
       {
        "text": "everyone",
@@ -3545,12 +3208,12 @@
    "asset": {
     "file": "photo-bread-shop.jpg"
    },
-   "credit": "Gabri\u00ebl Metsu (1629-1667), A Baker Blowing his Horn, c.1660-3. \u00b7 Gabriel Metsu via Wikimedia Commons"
+   "credit": "Gabriël Metsu (1629-1667), A Baker Blowing · Wikimedia Commons"
   },
   {
    "shot_id": "E18_47",
-   "start": 293.539,
-   "end": 299.365,
+   "start": 293.5386,
+   "end": 299.3648,
    "duration_s": 5.826,
    "narration": {
     "cue_id": "E18_050"
@@ -3562,7 +3225,7 @@
      "groups": [
       {
        "text": "Refusing it could cost the lender his whole debt;",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "accepting it cost him the drop in value while it sat in his hands.",
@@ -3585,12 +3248,12 @@
    "asset": {
     "file": "photo-clerk-writing.jpg"
    },
-   "credit": "William Hogarth - Industry and Idleness, Plate 4; The Industrious 'Prentice a Favourite, and entrusted by his Master \u00b7 William Hogarth via Wikimedia Commons"
+   "credit": "William Hogarth - Industry and Idleness,"
   },
   {
    "shot_id": "E18_48",
-   "start": 299.365,
-   "end": 306.825,
+   "start": 299.3648,
+   "end": 306.8248,
    "duration_s": 7.46,
    "narration": {
     "cue_id": "E18_051"
@@ -3598,11 +3261,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "There was no safe way to hold the Revolution's money \u2014 only a choice of which loss to take.",
+     "text": "There was no safe way to hold the Revolution's money — only a choice of which loss to take.",
      "words": [
       {
        "text": "There",
-       "at": 0.0
+       "at": 0.825
       },
       {
        "text": "was",
@@ -3641,7 +3304,7 @@
        "at": 3.02
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 3.02
       },
       {
@@ -3689,12 +3352,12 @@
    "asset": {
     "file": "photo-winter-camp.jpg"
    },
-   "credit": "Valley Forge prayer \u00b7 John C. McRae via Wikimedia Commons"
+   "credit": "Valley Forge prayer · Wikimedia Commons"
   },
   {
    "shot_id": "E18_49",
-   "start": 306.825,
-   "end": 310.065,
+   "start": 306.8248,
+   "end": 310.0648,
    "duration_s": 3.24,
    "narration": {
     "cue_id": "E18_052"
@@ -3706,7 +3369,7 @@
      "groups": [
       {
        "text": "The price of the paper tells the story",
-       "at": -0.0
+       "at": 0.105
       },
       {
        "text": "before any vote does.",
@@ -3729,12 +3392,12 @@
    "asset": {
     "file": "photo-price-board.jpg"
    },
-   "credit": "Second Street north from Market Birch's Views Plate 15 \u00b7 Drawn and engraved by W. Birch & Son. via Wikimedia Commons"
+   "credit": "Second Street north from Market Birch's · Wikimedia Commons"
   },
   {
    "shot_id": "E18_50",
-   "start": 310.065,
-   "end": 334.845,
+   "start": 310.0648,
+   "end": 334.8448,
    "duration_s": 24.78,
    "narration": {
     "cue_ids": [
@@ -3793,9 +3456,9 @@
       }
      ]
     },
-    "source": "BEZANSON \u00b7 PHILADELPHIA SERIES",
+    "source": "BEZANSON · PHILADELPHIA SERIES",
     "title": {
-     "text": "ONE SILVER DOLLAR \u2014 THE PHILADELPHIA PRICE",
+     "text": "ONE SILVER DOLLAR — THE PHILADELPHIA PRICE",
      "reveal": [
       0.25,
       0.95
@@ -3810,7 +3473,7 @@
   },
   {
    "shot_id": "E18_51",
-   "start": 334.845,
+   "start": 334.8448,
    "end": 337.0848,
    "duration_s": 2.24,
    "narration": {
@@ -3836,7 +3499,7 @@
    "asset": {
     "file": "photo-washington.jpg"
    },
-   "credit": "Charles Willson Peale - Portrait of George Washington - 1996.256 - Detroit Institute of Arts \u00b7 Charles Willson Peale via Wikimedia Commons"
+   "credit": "Charles Willson Peale - Portrait of"
   },
   {
    "shot_id": "E18_52",
@@ -3857,7 +3520,7 @@
      "out": 5.04
     },
     "attribution": {
-     "text": "WASHINGTON \u00b7 APRIL 1779",
+     "text": "WASHINGTON · APRIL 1779",
      "reveal": [
       0.55,
       0.85
@@ -3869,7 +3532,7 @@
   {
    "shot_id": "E18_53",
    "start": 342.1248,
-   "end": 345.605,
+   "end": 345.6048,
    "duration_s": 3.48,
    "narration": {
     "cue_id": "E18_059"
@@ -3878,45 +3541,17 @@
    "props": {
     "statement": {
      "text": "And Franklin, the same month, named the mechanism itself.",
-     "words": [
+     "groups": [
       {
-       "text": "And",
+       "text": "And Franklin, the same month, named the mechanism itself.",
        "at": 0.0
-      },
-      {
-       "text": "Franklin,",
-       "at": 0.18
-      },
-      {
-       "text": "the",
-       "at": 0.52
-      },
-      {
-       "text": "same",
-       "at": 0.66
-      },
-      {
-       "text": "month,",
-       "at": 0.86
-      },
-      {
-       "text": "named",
-       "at": 1.48
-      },
-      {
-       "text": "the",
-       "at": 1.58
-      },
-      {
-       "text": "mechanism",
-       "at": 1.72
-      },
-      {
-       "text": "itself.",
-       "at": 1.94
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 3.48
     },
     "focal": {
@@ -3928,12 +3563,12 @@
    "asset": {
     "file": "photo-letter-writing.jpg"
    },
-   "credit": "Man Writing a Letter by Gabri\u00ebl Metsu \u00b7 Gabriel Metsu via Wikimedia Commons"
+   "credit": "Man Writing a Letter by Gabriël · Wikimedia Commons"
   },
   {
    "shot_id": "E18_54",
-   "start": 345.605,
-   "end": 355.665,
+   "start": 345.6048,
+   "end": 355.6648,
    "duration_s": 10.06,
    "narration": {
     "cue_id": "E18_060"
@@ -3949,7 +3584,7 @@
      "out": 10.06
     },
     "attribution": {
-     "text": "FRANKLIN \u00b7 APRIL 1779",
+     "text": "FRANKLIN · APRIL 1779",
      "reveal": [
       0.55,
       0.85
@@ -3960,8 +3595,8 @@
   },
   {
    "shot_id": "E18_55",
-   "start": 355.665,
-   "end": 364.005,
+   "start": 355.6648,
+   "end": 364.0048,
    "duration_s": 8.34,
    "narration": {
     "cue_id": "E18_061"
@@ -3977,7 +3612,7 @@
      "out": 8.34
     },
     "attribution": {
-     "text": "FRANKLIN \u00b7 APRIL 1779",
+     "text": "FRANKLIN · APRIL 1779",
      "reveal": [
       0.55,
       0.85
@@ -3988,7 +3623,7 @@
   },
   {
    "shot_id": "E18_56",
-   "start": 364.005,
+   "start": 364.0048,
    "end": 369.7247,
    "duration_s": 5.72,
    "narration": {
@@ -3998,49 +3633,17 @@
    "props": {
     "statement": {
      "text": "Hardest hit, in his words: \"salary men, widows, and orphans.\"",
-     "words": [
+     "groups": [
       {
-       "text": "Hardest",
+       "text": "Hardest hit, in his words: \"salary men, widows, and orphans.\"",
        "at": 0.0
-      },
-      {
-       "text": "hit,",
-       "at": 0.3
-      },
-      {
-       "text": "in",
-       "at": 0.86
-      },
-      {
-       "text": "his",
-       "at": 0.98
-      },
-      {
-       "text": "words:",
-       "at": 1.1
-      },
-      {
-       "text": "\"salary",
-       "at": 1.9
-      },
-      {
-       "text": "men,",
-       "at": 2.57
-      },
-      {
-       "text": "widows,",
-       "at": 3.24
-      },
-      {
-       "text": "and",
-       "at": 3.58
-      },
-      {
-       "text": "orphans.\"",
-       "at": 4.32
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.72
     },
     "focal": {
@@ -4052,12 +3655,12 @@
    "asset": {
     "file": "photo-widow.jpg"
    },
-   "credit": "British (English) School - Portrait of an Unknown Woman, Wrongly Known as 'The Widow' (probably Anne Conyngham, Mrs David Butle - 216397 - National Trust \u00b7 anonymous via Wikimedia Commons"
+   "credit": "British (English) School - Portrait of"
   },
   {
    "shot_id": "E18_57",
    "start": 369.7247,
-   "end": 371.365,
+   "end": 371.3647,
    "duration_s": 1.64,
    "narration": {
     "cue_id": "E18_062"
@@ -4069,7 +3672,7 @@
      "groups": [
       {
        "text": "The signal was not hidden.",
-       "at": 0.38
+       "at": 0.305
       }
      ],
      "zone": "center",
@@ -4088,12 +3691,12 @@
    "asset": {
     "file": "photo-supplier-wagon.jpg"
    },
-   "credit": "Conestoga Wagon 1883 \u00b7 Photo Ad Meskens of painting by Newbold Hough Trotter (1827-1898) via Wikimedia Commons"
+   "credit": "Conestoga Wagon 1883 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_58",
-   "start": 371.365,
-   "end": 381.165,
+   "start": 371.3647,
+   "end": 381.1647,
    "duration_s": 9.8,
    "narration": {
     "cue_ids": [
@@ -4104,11 +3707,11 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "It was printed in prices. A salary fixed in paper, a widow's income fixed in paper \u2014 neither could reprice itself the way a merchant could raise his prices.",
+     "text": "It was printed in prices. A salary fixed in paper, a widow's income fixed in paper — neither could reprice itself the way a merchant could raise his prices.",
      "words": [
       {
        "text": "It",
-       "at": 0.0
+       "at": 0.605
       },
       {
        "text": "was",
@@ -4171,12 +3774,12 @@
        "at": 5.24
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 5.24
       },
       {
        "text": "neither",
-       "at": 5.54
+       "at": 5.865
       },
       {
        "text": "could",
@@ -4235,12 +3838,12 @@
    "asset": {
     "file": "photo-wagon-load.jpg"
    },
-   "credit": "Thomas Gainsborough 001 \u00b7 Thomas Gainsborough via Wikimedia Commons"
+   "credit": "Thomas Gainsborough 001 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_59",
-   "start": 381.165,
-   "end": 384.725,
+   "start": 381.1647,
+   "end": 384.7247,
    "duration_s": 3.56,
    "narration": {
     "cue_id": "E18_065"
@@ -4299,12 +3902,12 @@
    "asset": {
     "file": "photo-farm-field.jpg"
    },
-   "credit": "The Harvesters \u00b7 Pieter Bruegel the Elder via Wikimedia Commons"
+   "credit": "The Harvesters · Wikimedia Commons"
   },
   {
    "shot_id": "E18_60",
-   "start": 384.725,
-   "end": 387.345,
+   "start": 384.7247,
+   "end": 387.3447,
    "duration_s": 2.62,
    "narration": {
     "cue_id": "E18_066"
@@ -4347,12 +3950,12 @@
    "asset": {
     "file": "photo-seal.jpg"
    },
-   "credit": "Great Seal of the United States, c. 1782 - National Museum of American History - DSC05352 \u00b7 Daderot via Wikimedia Commons"
+   "credit": "Great Seal of the United States, · Wikimedia Commons"
   },
   {
    "shot_id": "E18_61",
-   "start": 387.345,
-   "end": 396.905,
+   "start": 387.3447,
+   "end": 396.9047,
    "duration_s": 9.56,
    "narration": {
     "cue_id": "E18_067"
@@ -4364,7 +3967,7 @@
      "count": true,
      "anchors": [
       {
-       "at": -0.0,
+       "at": 0.0,
        "value": 0
       },
       {
@@ -4376,9 +3979,9 @@
      "claim": "C14"
     },
     "label": {
-     "text": "CALLED IN \u00b7 FORTY FOR ONE",
+     "text": "CALLED IN · FORTY FOR ONE",
      "reveal": [
-      -0.0,
+      0.0,
       0.7
      ],
      "out": 9.56
@@ -4392,12 +3995,12 @@
    "asset": {
     "file": "photo-note-1777.jpg"
    },
-   "credit": "Continental Currency $7 banknote obverse (February 26, 1777) \u00b7 University of Notre Dame via Wikimedia Commons"
+   "credit": "Continental Currency $7 banknote obverse (February · Wikimedia Commons"
   },
   {
    "shot_id": "E18_62",
-   "start": 396.905,
-   "end": 407.625,
+   "start": 396.9047,
+   "end": 407.6247,
    "duration_s": 10.72,
    "narration": {
     "cue_id": "E18_068"
@@ -4405,7 +4008,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Two days later, the day Madison wrote, Congress asked the states to revise the laws forcing people to take the old bills for debts \u2014 to stand the coercion down with that admission.",
+     "text": "Two days later, the day Madison wrote, Congress asked the states to revise the laws forcing people to take the old bills for debts — to stand the coercion down with that admission.",
      "words": [
       {
        "text": "Two",
@@ -4504,12 +4107,12 @@
        "at": 6.52
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 6.52
       },
       {
        "text": "to",
-       "at": 6.84
+       "at": 7.595
       },
       {
        "text": "stand",
@@ -4546,19 +4149,18 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "doc-letter-manuscript",
+   "asset_id": "photo-congress-room",
    "asset": {
-    "file": "doc-letter-manuscript.jpg"
+    "file": "photo-congress-room.jpg"
    },
-   "credit": "George Washington to Nicholas Cooke, 6 April 1776 (044bf58d-1b4b-4663-9349-47234ddd4b0d) \u00b7 George Washington (1732-1799) via Wikimedia Commons"
+   "credit": "Congress voting independence · Wikimedia Commons"
   },
   {
    "shot_id": "E18_63",
-   "start": 407.625,
-   "end": 418.685,
+   "start": 407.6247,
+   "end": 418.6847,
    "duration_s": 11.06,
    "narration": {
     "cue_ids": [
@@ -4708,12 +4310,12 @@
    "asset": {
     "file": "photo-liberty-bell.jpg"
    },
-   "credit": "Libert Bell engraving 1901 \u00b7 Unknown engraver via Wikimedia Commons"
+   "credit": "Libert Bell engraving 1901 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_64",
-   "start": 418.685,
-   "end": 430.985,
+   "start": 418.6847,
+   "end": 430.9847,
    "duration_s": 12.3,
    "narration": {
     "cue_id": "E18_071"
@@ -4725,7 +4327,7 @@
      "groups": [
       {
        "text": "Historians still disagree about the balance of causes:",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "whether the sheer volume of printing did the greater damage,",
@@ -4733,7 +4335,7 @@
       },
       {
        "text": "or whether credibility broke when Congress changed the terms, above all in the 1780 vote.",
-       "at": 6.36
+       "at": 6.02
       }
      ],
      "zone": "center",
@@ -4752,12 +4354,12 @@
    "asset": {
     "file": "photo-flag-1777.jpg"
    },
-   "credit": "Betsy Ross 1777 cph.3g09905FXD \u00b7 Jean Leon Gerome Ferris via Wikimedia Commons"
+   "credit": "Betsy Ross 1777 cph.3g09905FXD · Wikimedia Commons"
   },
   {
    "shot_id": "E18_65",
-   "start": 430.985,
-   "end": 436.985,
+   "start": 430.9847,
+   "end": 436.9847,
    "duration_s": 6.0,
    "narration": {
     "cue_ids": [
@@ -4855,12 +4457,12 @@
    "asset": {
     "file": "photo-tax-office.jpg"
    },
-   "credit": "Twee tollenaars, RP-P-OB-17.720 \u00b7 Rijksmuseum via Wikimedia Commons"
+   "credit": "Twee tollenaars, RP-P-OB-17.720 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_66",
-   "start": 436.985,
-   "end": 440.625,
+   "start": 436.9847,
+   "end": 440.6247,
    "duration_s": 3.64,
    "narration": {
     "cue_id": "E18_074"
@@ -4872,7 +4474,7 @@
      "count": true,
      "anchors": [
       {
-       "at": -0.0,
+       "at": 0.0,
        "value": 40
       },
       {
@@ -4886,7 +4488,7 @@
     "label": {
      "text": "HUNDRED FOR ONE",
      "reveal": [
-      -0.0,
+      0.0,
       0.7
      ],
      "out": 3.64
@@ -4900,12 +4502,12 @@
    "asset": {
     "file": "photo-fugio-cent.jpg"
    },
-   "credit": "Monnaie - Etats-Unis, 1 cent, New Haven ou New York, 1787 - btv1b11336428n (2 of 2) \u00b7 New Haven (Etats-Unis ; atelier mon\u00e9taire). Atelier mon\u00e9taire pr\u00e9sum\u00e9 New York (Etats-Unis ; atelier mon\u00e9taire). Atelier via Wikimedia Commons"
+   "credit": "Monnaie - Etats-Unis, 1 cent, New · New Haven (Etats-Unis"
   },
   {
    "shot_id": "E18_67",
-   "start": 440.625,
-   "end": 444.425,
+   "start": 440.6247,
+   "end": 444.4245,
    "duration_s": 3.8,
    "narration": {
     "cue_id": "E18_075"
@@ -4917,11 +4519,11 @@
      "groups": [
       {
        "text": "By May 1781 they had ceased to circulate",
-       "at": -0.0
+       "at": 0.0
       },
       {
        "text": "as money at all.",
-       "at": 2.779
+       "at": 2.78
       }
      ],
      "zone": "center",
@@ -4940,12 +4542,12 @@
    "asset": {
     "file": "photo-empty-purse.jpg"
    },
-   "credit": "A Rake's Progress, Plate 7 (BM 1868,0822.1535) \u00b7 via Wikimedia Commons"
+   "credit": "A Rake's Progress, Plate 7 (BM · Wikimedia Commons"
   },
   {
    "shot_id": "E18_68",
-   "start": 444.425,
-   "end": 450.685,
+   "start": 444.4245,
+   "end": 450.6845,
    "duration_s": 6.26,
    "narration": {
     "cue_id": "E18_076"
@@ -4953,47 +4555,47 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The phrase that grew out of the experience \u2014 \"not worth a continental\" \u2014 outlived the currency by generations.",
+     "text": "The phrase that grew out of the experience — \"not worth a continental\" — outlived the currency by generations.",
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.195
       },
       {
        "text": "phrase",
-       "at": 0.579
+       "at": 0.58
       },
       {
        "text": "that",
-       "at": 0.979
+       "at": 0.98
       },
       {
        "text": "grew",
-       "at": 1.159
+       "at": 1.16
       },
       {
        "text": "out",
-       "at": 1.299
+       "at": 1.3
       },
       {
        "text": "of",
-       "at": 1.459
+       "at": 1.46
       },
       {
        "text": "the",
-       "at": 1.539
+       "at": 1.54
       },
       {
        "text": "experience",
-       "at": 1.639
+       "at": 1.64
       },
       {
-       "text": "\u2014",
-       "at": 1.639
+       "text": "—",
+       "at": 1.64
       },
       {
        "text": "\"not",
-       "at": 2.459
+       "at": 2.46
       },
       {
        "text": "worth",
@@ -5008,7 +4610,7 @@
        "at": 3.26
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 3.26
       },
       {
@@ -5017,15 +4619,15 @@
       },
       {
        "text": "the",
-       "at": 4.579
+       "at": 4.58
       },
       {
        "text": "currency",
-       "at": 4.739
+       "at": 4.74
       },
       {
        "text": "by",
-       "at": 5.079
+       "at": 5.08
       },
       {
        "text": "generations.",
@@ -5044,12 +4646,12 @@
    "asset": {
     "file": "photo-church-town.jpg"
    },
-   "credit": "Arch Street, with the Second Presbyterian Church. Philadelphia LCCN2002718867 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+   "credit": "Arch Street, with the Second Presbyterian · Miscellaneous Items in"
   },
   {
    "shot_id": "E18_69",
-   "start": 450.685,
-   "end": 461.345,
+   "start": 450.6845,
+   "end": 461.3445,
    "duration_s": 10.66,
    "narration": {
     "cue_id": "E18_077"
@@ -5078,12 +4680,12 @@
    "asset": {
     "file": "doc-scale-1780.jpg"
    },
-   "credit": "Treasury report Doc. No. 107 (1828), depreciation table under the June 28, 1780 resolution \u00b7 U.S. Government via Internet Archive"
+   "credit": "Treasury report Doc. No. 107 (1828), · U.S. Government via"
   },
   {
    "shot_id": "E18_70",
-   "start": 461.345,
-   "end": 470.545,
+   "start": 461.3445,
+   "end": 470.5445,
    "duration_s": 9.2,
    "narration": {
     "cue_ids": [
@@ -5098,27 +4700,27 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.476
       },
       {
        "text": "government",
-       "at": 0.599
+       "at": 0.6
       },
       {
        "text": "that",
-       "at": 0.819
+       "at": 0.82
       },
       {
        "text": "issued",
-       "at": 1.019
+       "at": 1.02
       },
       {
        "text": "the",
-       "at": 1.319
+       "at": 1.32
       },
       {
        "text": "money",
-       "at": 1.499
+       "at": 1.5
       },
       {
        "text": "was",
@@ -5126,83 +4728,83 @@
       },
       {
        "text": "now",
-       "at": 1.899
+       "at": 1.9
       },
       {
        "text": "keeping",
-       "at": 2.079
+       "at": 2.08
       },
       {
        "text": "the",
-       "at": 2.419
+       "at": 2.42
       },
       {
        "text": "official",
-       "at": 2.619
+       "at": 2.62
       },
       {
        "text": "record",
-       "at": 2.919
+       "at": 2.92
       },
       {
        "text": "of",
-       "at": 3.259
+       "at": 3.26
       },
       {
        "text": "its",
-       "at": 3.439
+       "at": 3.44
       },
       {
        "text": "own",
-       "at": 3.559
+       "at": 3.56
       },
       {
        "text": "promise",
-       "at": 3.759
+       "at": 3.76
       },
       {
        "text": "shrinking.",
-       "at": 4.099
+       "at": 4.1
       },
       {
        "text": "The",
-       "at": 5.379
+       "at": 5.38
       },
       {
        "text": "ledger",
-       "at": 5.539
+       "at": 5.54
       },
       {
        "text": "of",
-       "at": 5.719
+       "at": 5.72
       },
       {
        "text": "the",
-       "at": 5.959
+       "at": 5.96
       },
       {
        "text": "tax,",
-       "at": 6.059
+       "at": 6.06
       },
       {
        "text": "written",
-       "at": 6.839
+       "at": 6.84
       },
       {
        "text": "by",
-       "at": 7.099
+       "at": 7.1
       },
       {
        "text": "the",
-       "at": 7.379
+       "at": 7.38
       },
       {
        "text": "tax",
-       "at": 7.499
+       "at": 7.5
       },
       {
        "text": "collector.",
-       "at": 7.739
+       "at": 7.74
       }
      ],
      "zone": "center",
@@ -5217,12 +4819,12 @@
    "asset": {
     "file": "photo-ledger-book-2.jpg"
    },
-   "credit": "Account-book of Thomas Mister Wellcome L0050229 \u00b7 via Wikimedia Commons"
+   "credit": "Account-book of Thomas Mister Wellcome L0050229 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_71",
-   "start": 470.545,
-   "end": 472.125,
+   "start": 470.5445,
+   "end": 472.1245,
    "duration_s": 1.58,
    "narration": {
     "cue_id": "E18_080"
@@ -5238,15 +4840,15 @@
       },
       {
        "text": "settle",
-       "at": 0.139
+       "at": 0.14
       },
       {
        "text": "the",
-       "at": 0.399
+       "at": 0.4
       },
       {
        "text": "account.",
-       "at": 0.599
+       "at": 0.6
       }
      ],
      "zone": "center",
@@ -5261,12 +4863,12 @@
    "asset": {
     "file": "photo-treasury-1790.jpg"
    },
-   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 LCCN2003680940 \u00b7 Popular Graphic Arts via Wikimedia Commons"
+   "credit": "Federal Hall, Wall Street and Trinity · Wikimedia Commons"
   },
   {
    "shot_id": "E18_72",
-   "start": 472.125,
-   "end": 481.005,
+   "start": 472.1245,
+   "end": 481.0045,
    "duration_s": 8.88,
    "narration": {
     "cue_id": "E18_081"
@@ -5278,7 +4880,7 @@
      "count": true,
      "anchors": [
       {
-       "at": -0.0,
+       "at": 0.0,
        "value": 0
       },
       {
@@ -5290,9 +4892,9 @@
      "claim": "C18"
     },
     "label": {
-     "text": "PAPER DOLLARS FOR ONE IN SILVER \u00b7 1790",
+     "text": "PAPER DOLLARS FOR ONE IN SILVER · 1790",
      "reveal": [
-      -0.0,
+      0.0,
       0.7
      ],
      "out": 8.88
@@ -5307,13 +4909,13 @@
    "asset": {
     "file": "doc-funding-act.jpg"
    },
-   "credit": "An act making provision for the debt of the United States, 1790 \u00b7 Library of Congress via Internet Archive"
+   "credit": "An act making provision for the · Library of Congress"
   },
   {
    "shot_id": "E18_73",
-   "start": 481.005,
+   "start": 481.0045,
    "end": 488.7845,
-   "duration_s": 7.779,
+   "duration_s": 7.78,
    "narration": {
     "cue_id": "E18_082"
    },
@@ -5321,126 +4923,18 @@
    "props": {
     "statement": {
      "text": "But by then, most of the money was already gone from the story: a majority of all the bills ever issued have been redeemed by the states and burned,",
-     "words": [
+     "groups": [
       {
-       "text": "But",
+       "text": "But by then, most of the money was already gone from the story: a majority of all the bills ever issued have been redeemed by the states and burned,",
        "at": 0.0
-      },
-      {
-       "text": "by",
-       "at": 0.12
-      },
-      {
-       "text": "then,",
-       "at": 0.219
-      },
-      {
-       "text": "most",
-       "at": 0.8
-      },
-      {
-       "text": "of",
-       "at": 0.92
-      },
-      {
-       "text": "the",
-       "at": 1.04
-      },
-      {
-       "text": "money",
-       "at": 1.139
-      },
-      {
-       "text": "was",
-       "at": 1.3
-      },
-      {
-       "text": "already",
-       "at": 1.48
-      },
-      {
-       "text": "gone",
-       "at": 1.779
-      },
-      {
-       "text": "from",
-       "at": 2.06
-      },
-      {
-       "text": "the",
-       "at": 2.24
-      },
-      {
-       "text": "story:",
-       "at": 2.399
-      },
-      {
-       "text": "a",
-       "at": 3.36
-      },
-      {
-       "text": "majority",
-       "at": 3.459
-      },
-      {
-       "text": "of",
-       "at": 3.74
-      },
-      {
-       "text": "all",
-       "at": 3.92
-      },
-      {
-       "text": "the",
-       "at": 4.12
-      },
-      {
-       "text": "bills",
-       "at": 4.279
-      },
-      {
-       "text": "ever",
-       "at": 4.54
-      },
-      {
-       "text": "issued",
-       "at": 4.86
-      },
-      {
-       "text": "have",
-       "at": 5.219
-      },
-      {
-       "text": "been",
-       "at": 5.48
-      },
-      {
-       "text": "redeemed",
-       "at": 5.62
-      },
-      {
-       "text": "by",
-       "at": 6.019
-      },
-      {
-       "text": "the",
-       "at": 6.26
-      },
-      {
-       "text": "states",
-       "at": 6.459
-      },
-      {
-       "text": "and",
-       "at": 6.68
-      },
-      {
-       "text": "burned,",
-       "at": 6.899
       }
      ],
      "zone": "center",
-     "out": 7.779
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 7.78
     },
     "focal": {
      "x": 0.5,
@@ -5451,13 +4945,13 @@
    "asset": {
     "file": "photo-burning-paper.jpg"
    },
-   "credit": "PSM V88 D106 Destruction process of old paper money \u00b7 Unknown author Unknown author via Wikimedia Commons"
+   "credit": "PSM V88 D106 Destruction process of · Wikimedia Commons"
   },
   {
    "shot_id": "E18_74",
    "start": 488.7845,
-   "end": 493.925,
-   "duration_s": 5.141,
+   "end": 493.9245,
+   "duration_s": 5.14,
    "narration": {
     "cue_id": "E18_082"
    },
@@ -5476,7 +4970,7 @@
        "value": 3
       }
      ],
-     "out": 5.141,
+     "out": 5.14,
      "claim": "C19",
      "unit": "%"
     },
@@ -5486,23 +4980,23 @@
       0.0,
       0.7
      ],
-     "out": 5.141
+     "out": 5.14
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
    },
-   "asset_id": "photo-archive-boxes",
+   "asset_id": "photo-counterfeit-note",
    "asset": {
-    "file": "photo-archive-boxes.jpg"
+    "file": "photo-counterfeit-note.jpg"
    },
-   "credit": "General view of the box storage area, London Museum Stores \u00b7 Maggie Jones via Wikimedia Commons"
+   "credit": "Continental Currency $30 banknote obverse (November · Wikimedia Commons"
   },
   {
    "shot_id": "E18_75",
-   "start": 493.925,
-   "end": 501.705,
+   "start": 493.9245,
+   "end": 501.7045,
    "duration_s": 7.78,
    "narration": {
     "cue_id": "E18_083"
@@ -5514,11 +5008,11 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.889,
+       "at": 0.89,
        "value": 0
       },
       {
-       "at": 2.279,
+       "at": 2.28,
        "value": 63
       }
      ],
@@ -5527,10 +5021,10 @@
      "unit": "%"
     },
     "label": {
-     "text": "ACCOUNTED FOR BY 1797 \u00b7 SENT IN TO BE DESTROYED",
+     "text": "ACCOUNTED FOR BY 1797 · SENT IN TO BE DESTROYED",
      "reveal": [
-      0.889,
-      1.589
+      0.89,
+      1.5899999999999999
      ],
      "out": 7.78
     },
@@ -5543,11 +5037,11 @@
    "asset": {
     "file": "photo-ship-cargo.jpg"
    },
-   "credit": "Dock Scene at a British Port RMG BHC0845 \u00b7 Jacob Knijff via Wikimedia Commons"
+   "credit": "Dock Scene at a British Port · Wikimedia Commons"
   },
   {
    "shot_id": "E18_76",
-   "start": 501.705,
+   "start": 501.7045,
    "end": 504.5645,
    "duration_s": 2.86,
    "narration": {
@@ -5573,12 +5067,12 @@
    "asset": {
     "file": "photo-hamilton.jpg"
    },
-   "credit": "John Trumbull - Alexander Hamilton - Google Art Project \u00b7 John Trumbull via Wikimedia Commons"
+   "credit": "John Trumbull - Alexander Hamilton - · Wikimedia Commons"
   },
   {
    "shot_id": "E18_77",
    "start": 504.5645,
-   "end": 509.705,
+   "end": 509.7045,
    "duration_s": 5.14,
    "narration": {
     "cue_id": "E18_084"
@@ -5619,12 +5113,12 @@
    "asset": {
     "file": "photo-gold-coins-2.jpg"
    },
-   "credit": "Brasher Doubloon, 1787 - National Museum of American History - DSC00238 \u00b7 Daderot via Wikimedia Commons"
+   "credit": "Brasher Doubloon, 1787 - National Museum · Wikimedia Commons"
   },
   {
    "shot_id": "E18_78",
-   "start": 509.705,
-   "end": 511.845,
+   "start": 509.7045,
+   "end": 511.8445,
    "duration_s": 2.14,
    "narration": {
     "cue_id": "E18_085"
@@ -5651,9 +5145,9 @@
   },
   {
    "shot_id": "E18_79",
-   "start": 511.845,
+   "start": 511.8445,
    "end": 516.4244,
-   "duration_s": 4.579,
+   "duration_s": 4.58,
    "narration": {
     "cue_id": "E18_086"
    },
@@ -5668,7 +5162,7 @@
       },
       {
        "text": "at one value and spent it at a lower one,",
-       "at": 2.639
+       "at": 2.64
       }
      ],
      "zone": "center",
@@ -5676,7 +5170,7 @@
       0.05,
       0.9
      ],
-     "out": 4.579
+     "out": 4.58
     },
     "focal": {
      "x": 0.535,
@@ -5687,12 +5181,12 @@
    "asset": {
     "file": "photo-street-crowd.jpg"
    },
-   "credit": "The Enraged Musician, after William Hogarth \u00b7 Wellcome Collection via Wikimedia Commons"
+   "credit": "The Enraged Musician, after William Hogarth · Wikimedia Commons"
   },
   {
    "shot_id": "E18_80",
    "start": 516.4244,
-   "end": 526.504,
+   "end": 526.5044,
    "duration_s": 10.08,
    "narration": {
     "cue_id": "E18_086"
@@ -5701,101 +5195,17 @@
    "props": {
     "statement": {
      "text": "salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
-     "words": [
+     "groups": [
       {
-       "text": "salary",
-       "at": 0.0
-      },
-      {
-       "text": "men,",
-       "at": 0.69
-      },
-      {
-       "text": "widows",
-       "at": 1.38
-      },
-      {
-       "text": "and",
-       "at": 1.82
-      },
-      {
-       "text": "orphans",
-       "at": 1.94
-      },
-      {
-       "text": "hardest,",
-       "at": 2.38
-      },
-      {
-       "text": "soldiers",
-       "at": 3.36
-      },
-      {
-       "text": "and",
-       "at": 3.7
-      },
-      {
-       "text": "suppliers",
-       "at": 3.96
-      },
-      {
-       "text": "paid",
-       "at": 4.6
-      },
-      {
-       "text": "in",
-       "at": 4.98
-      },
-      {
-       "text": "falling",
-       "at": 5.16
-      },
-      {
-       "text": "money,",
-       "at": 5.4
-      },
-      {
-       "text": "creditors",
-       "at": 6.5
-      },
-      {
-       "text": "forced",
-       "at": 6.9
-      },
-      {
-       "text": "by",
-       "at": 7.24
-      },
-      {
-       "text": "tender",
-       "at": 7.44
-      },
-      {
-       "text": "laws",
-       "at": 7.8
-      },
-      {
-       "text": "to",
-       "at": 8.1
-      },
-      {
-       "text": "accept",
-       "at": 8.32
-      },
-      {
-       "text": "it",
-       "at": 8.68
-      },
-      {
-       "text": "at",
-       "at": 8.82
-      },
-      {
-       "text": "face.",
-       "at": 8.98
+       "text": "salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
+       "at": 0.506
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 10.08
     },
     "focal": {
@@ -5807,12 +5217,12 @@
    "asset": {
     "file": "photo-holders-crowd.jpg"
    },
-   "credit": "Southwark Fair, 1734, by William Hogarth \u00b7 Wikimedia Commons"
+   "credit": "Southwark Fair, 1734, by William Hogarth · Wikimedia Commons"
   },
   {
    "shot_id": "E18_81",
-   "start": 526.504,
-   "end": 537.004,
+   "start": 526.5044,
+   "end": 537.0044,
    "duration_s": 10.5,
    "narration": {
     "cue_ids": [
@@ -5823,7 +5233,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Who gained? The war effort gained \u2014 the bills carried about seventy-seven percent of Congress's spending \u2014 and debtors gained, settling old obligations in cheapened paper.",
+     "text": "Who gained? The war effort gained — the bills carried about seventy-seven percent of Congress's spending — and debtors gained, settling old obligations in cheapened paper.",
      "words": [
       {
        "text": "Who",
@@ -5835,7 +5245,7 @@
       },
       {
        "text": "The",
-       "at": 0.98
+       "at": 1.216
       },
       {
        "text": "war",
@@ -5850,7 +5260,7 @@
        "at": 1.9
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 1.9
       },
       {
@@ -5890,7 +5300,7 @@
        "at": 5.18
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 5.18
       },
       {
@@ -5942,12 +5352,12 @@
    "asset": {
     "file": "photo-federal-hall.jpg"
    },
-   "credit": "Federal Hall, Wall Street, 1789 \u00b7 Cornelius Tiebout, artist and engraver of the original; this copy engraved by Hatch & Smillie and printed by J. &. G. Ne via Wikimedia Commons"
+   "credit": "Federal Hall, Wall Street, 1789 · Cornelius Tiebout, artist"
   },
   {
    "shot_id": "E18_82",
-   "start": 537.004,
-   "end": 545.784,
+   "start": 537.0044,
+   "end": 545.7844,
    "duration_s": 8.78,
    "narration": {
     "cue_ids": [
@@ -6070,13 +5480,13 @@
    "asset": {
     "file": "map-usa-1783.jpg"
    },
-   "credit": "A map of the United States of America agreeable to the peace of 1783. LOC 74696218 \u00b7 Darton, William; Guthrie, William via Wikimedia Commons"
+   "credit": "A map of the United States · Darton, William; Guthrie"
   },
   {
    "shot_id": "E18_83",
-   "start": 545.784,
-   "end": 555.304,
-   "duration_s": 9.52,
+   "start": 545.7844,
+   "end": 554.3844,
+   "duration_s": 8.6,
    "narration": {
     "cue_id": "E18_091"
    },
@@ -6199,7 +5609,7 @@
       }
      ],
      "zone": "center",
-     "out": 9.52
+     "out": 8.6
     },
     "focal": {
      "x": 0.5,
@@ -6211,13 +5621,13 @@
    "asset": {
     "file": "doc-newspaper-1777.jpg"
    },
-   "credit": "THE PROVIDENCE GAZETTE AND COUNTRY JOURNAL August 9 1777 p 1 \u00b7 John Carter via Wikimedia Commons"
+   "credit": "THE PROVIDENCE GAZETTE AND COUNTRY JOURNAL · Wikimedia Commons"
   },
   {
    "shot_id": "E18_84",
-   "start": 555.304,
-   "end": 564.804,
-   "duration_s": 9.5,
+   "start": 554.3844,
+   "end": 564.8044,
+   "duration_s": 10.42,
    "narration": {
     "cue_ids": [
      "E18_092",
@@ -6235,135 +5645,135 @@
       },
       {
        "text": "hundred",
-       "at": 0.0
+       "at": 0.46
       },
       {
        "text": "and",
-       "at": 0.0
+       "at": 0.74
       },
       {
        "text": "ninety-five",
-       "at": 0.0
+       "at": 0.83
       },
       {
        "text": "million",
-       "at": 0.0
+       "at": 0.92
       },
       {
        "text": "was",
-       "at": 0.24
+       "at": 1.16
       },
       {
        "text": "not",
-       "at": 0.48
+       "at": 1.4
       },
       {
        "text": "stolen",
-       "at": 0.76
+       "at": 1.68
       },
       {
        "text": "in",
-       "at": 1.2
+       "at": 2.12
       },
       {
        "text": "a",
-       "at": 1.5
+       "at": 2.42
       },
       {
        "text": "night,",
-       "at": 1.64
+       "at": 2.56
       },
       {
        "text": "and",
-       "at": 2.14
+       "at": 3.06
       },
       {
        "text": "no",
-       "at": 2.26
-      },
-      {
-       "text": "one",
-       "at": 2.54
-      },
-      {
-       "text": "pocketed",
-       "at": 2.7
-      },
-      {
-       "text": "it.",
        "at": 3.18
       },
       {
-       "text": "The",
-       "at": 3.98
+       "text": "one",
+       "at": 3.46
       },
       {
-       "text": "loss",
+       "text": "pocketed",
+       "at": 3.62
+      },
+      {
+       "text": "it.",
        "at": 4.1
       },
       {
+       "text": "The",
+       "at": 4.9
+      },
+      {
+       "text": "loss",
+       "at": 5.02
+      },
+      {
        "text": "was",
-       "at": 4.34
+       "at": 5.26
       },
       {
        "text": "taken,",
-       "at": 4.52
+       "at": 5.44
       },
       {
        "text": "a",
-       "at": 5.34
+       "at": 6.26
       },
       {
        "text": "slice",
-       "at": 5.5
-      },
-      {
-       "text": "at",
-       "at": 5.84
-      },
-      {
-       "text": "a",
-       "at": 6.04
-      },
-      {
-       "text": "time,",
-       "at": 6.12
-      },
-      {
-       "text": "by",
        "at": 6.42
       },
       {
+       "text": "at",
+       "at": 6.76
+      },
+      {
+       "text": "a",
+       "at": 6.96
+      },
+      {
+       "text": "time,",
+       "at": 7.04
+      },
+      {
+       "text": "by",
+       "at": 7.34
+      },
+      {
        "text": "people",
-       "at": 6.56
+       "at": 7.48
       },
       {
        "text": "holding",
-       "at": 6.9
+       "at": 7.82
       },
       {
        "text": "the",
-       "at": 7.3
+       "at": 8.22
       },
       {
        "text": "money",
-       "at": 7.5
+       "at": 8.42
       },
       {
        "text": "as",
-       "at": 7.72
+       "at": 8.64
       },
       {
        "text": "it",
-       "at": 7.96
+       "at": 8.88
       },
       {
        "text": "fell.",
-       "at": 8.1
+       "at": 9.02
       }
      ],
      "zone": "center",
-     "out": 9.5
+     "out": 10.42
     },
     "focal": {
      "x": 0.5,
@@ -6374,12 +5784,12 @@
    "asset": {
     "file": "photo-note-1779-2.jpg"
    },
-   "credit": "Continental Currency $80 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons"
+   "credit": "Continental Currency $80 banknote obverse (January · Wikimedia Commons"
   },
   {
    "shot_id": "E18_85",
-   "start": 564.804,
-   "end": 578.624,
+   "start": 564.8044,
+   "end": 578.6244,
    "duration_s": 13.82,
    "narration": {
     "cue_ids": [
@@ -6557,12 +5967,12 @@
    "asset": {
     "file": "photo-capitol-later.jpg"
    },
-   "credit": "Washington in 1800 LCCN90716106 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+   "credit": "Washington in 1800 LCCN90716106 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_86",
-   "start": 578.624,
-   "end": 584.904,
+   "start": 578.6244,
+   "end": 584.9044,
    "duration_s": 6.28,
    "narration": {
     "cue_ids": [
@@ -6585,7 +5995,7 @@
       },
       {
        "text": "at",
-       "at": 0.42
+       "at": 0.606
       },
       {
        "text": "the",
@@ -6660,12 +6070,12 @@
    "asset": {
     "file": "photo-convention.jpg"
    },
-   "credit": "Scene at the Signing of the Constitution of the United States \u00b7 Howard Chandler Christy via Wikimedia Commons"
+   "credit": "Scene at the Signing of the · Wikimedia Commons"
   },
   {
    "shot_id": "E18_87",
-   "start": 584.904,
-   "end": 595.744,
+   "start": 584.9044,
+   "end": 595.7443,
    "duration_s": 10.84,
    "narration": {
     "cue_id": "E18_098"
@@ -6681,7 +6091,7 @@
       },
       {
        "text": "\"and emit bills\" from Congress's borrowing power, nine states to two.",
-       "at": 5.62
+       "at": 5.54
       }
      ],
      "zone": "center",
@@ -6700,11 +6110,11 @@
    "asset": {
     "file": "photo-convention-room.jpg"
    },
-   "credit": "ASSEMBLY ROOM, WEST WALL - Independence Hall Complex, Independence Hall, 500 Chestnut Street, Philadelphia, Philadelphia County, PA HABS PA,51-PHILA,6-76 \u00b7 Boucher, Jack E. via Wikimedia Commons"
+   "credit": "ASSEMBLY ROOM, WEST WALL - Independence"
   },
   {
    "shot_id": "E18_88",
-   "start": 595.744,
+   "start": 595.7443,
    "end": 601.2242,
    "duration_s": 5.48,
    "narration": {
@@ -6730,12 +6140,12 @@
    "asset": {
     "file": "photo-ellsworth.jpg"
    },
-   "credit": "Oliver Ellsworth, by Ralph Earl (1785) \u00b7 Ralph Earl via Wikimedia Commons"
+   "credit": "Oliver Ellsworth, by Ralph Earl (1785) · Wikimedia Commons"
   },
   {
    "shot_id": "E18_89",
    "start": 601.2242,
-   "end": 610.804,
+   "end": 610.8043,
    "duration_s": 9.58,
    "narration": {
     "cue_id": "E18_099"
@@ -6764,12 +6174,12 @@
    "asset": {
     "file": "doc-constitution.jpg"
    },
-   "credit": "United States Constitution broadside printed by John Carter Rhode Island Providence 1 \u00b7 government of the United States of America via Wikimedia Commons"
+   "credit": "United States Constitution broadside printed by · government of the"
   },
   {
    "shot_id": "E18_90",
-   "start": 610.804,
-   "end": 617.184,
+   "start": 610.8043,
+   "end": 617.1843,
    "duration_s": 6.38,
    "narration": {
     "cue_id": "E18_100"
@@ -6884,12 +6294,12 @@
    "asset": {
     "file": "photo-soldier-2.jpg"
    },
-   "credit": "ContinentalArmy LeffertsWatercolor \u00b7 Charles M. Lefferts via Wikimedia Commons"
+   "credit": "ContinentalArmy LeffertsWatercolor · Wikimedia Commons"
   },
   {
    "shot_id": "E18_91",
-   "start": 617.184,
-   "end": 623.724,
+   "start": 617.1843,
+   "end": 623.7242,
    "duration_s": 6.54,
    "narration": {
     "cue_id": "E18_101"
@@ -6897,7 +6307,7 @@
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The next file is the Greenbacks \u2014 the Civil War currency that reopened the federal door the Continental had closed.",
+     "text": "The next file is the Greenbacks — the Civil War currency that reopened the federal door the Continental had closed.",
      "words": [
       {
        "text": "The",
@@ -6924,7 +6334,7 @@
        "at": 0.84
       },
       {
-       "text": "\u2014",
+       "text": "—",
        "at": 0.84
       },
       {
@@ -6992,11 +6402,11 @@
    "asset": {
     "file": "photo-greenback.jpg"
    },
-   "credit": "US-$1-LT-1862-Fr-16c \u00b7 National Museum of American History via Wikimedia Commons"
+   "credit": "US-$1-LT-1862-Fr-16c · Wikimedia Commons"
   },
   {
    "shot_id": "E18_92",
-   "start": 623.724,
+   "start": 623.7242,
    "end": 629.49,
    "duration_s": 5.766,
    "narration": {
@@ -7035,7 +6445,7 @@
    "asset": {
     "file": "photo-independence-hall-2.jpg"
    },
-   "credit": "State-House Birch's Views Plate 21 \u00b7 Drawn & Engraved by W. Birch & Son. via Wikimedia Commons"
+   "credit": "State-House Birch's Views Plate 21 · Wikimedia Commons"
   },
   {
    "shot_id": "E18_93",

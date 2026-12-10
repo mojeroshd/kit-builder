@@ -33,7 +33,17 @@ def build_spec(H):
 
     def KSEG(asset, slices, zone="center"):
         def f(s, e):
-            r = H.ks_words_seg(slices, asset, s, e, zone=zone)
+            groups, texts = [], []
+            for cue, i0, i1 in slices:
+                toks = H.cue_text(cue).split()
+                seg = toks[i0:i1]
+                texts.append(" ".join(seg))
+                g = (" ".join(seg), cue, seg[0])
+                if i0 > 0:
+                    g = g + (toks[i0 - 1],)
+                groups.append(g)
+            r = H.ks_groups(" ".join(texts), groups, asset, s, e,
+                            zone=zone)
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -179,7 +189,7 @@ def build_spec(H):
                   "\"The Continental Currency is the great "
                   "Pillar, which Supports our Cause.\"",
                   "JOHN ADAMS · JULY 1776"),
-        "S19": KSEG("photo-congress-room", [("E18_017", 16, None)]),
+        "S19": KSEG("doc-letter-manuscript", [("E18_017", 16, None)]),
         "S20": KSW("photo-printing-press",
                    ["E18_018", "E18_019"]),
         "S21": KSW("photo-state-house", ["E18_020"]),
@@ -198,7 +208,7 @@ def build_spec(H):
                     ("E18_030", "million", "end", 13000000)],
                    prefix="$"),
         "S28": NC2("photo-coin-scale", 63000000, 0,
-                   "1778 · AND 1779", "C03",
+                   "PRINTED THAT YEAR", "C03",
                    [("E18_031", "Sixty-three", "at", 0),
                     ("E18_031", "again", "end", 63000000)],
                    prefix="$"),
@@ -232,15 +242,15 @@ def build_spec(H):
                   "Congress-Notes, for the Price of the Paper "
                   "per Ream\"",
                   "NEW YORK · APRIL 1777"),
-        "S42": KSEG("photo-counterfeit-note",
+        "S42": KSEG("photo-archive-boxes",
                     [("E18_045", 47, None)]),
         "S43": KSW("photo-street-ny-1780", ["E18_046"]),
         "S44": QC("E18_047", "operated",
                   "\"This operated significantly in "
                   "depreciating the whole mass.\"",
                   "FRANKLIN · LATER"),
-        "S45": KSEG("photo-franklin", [("E18_047", 14, None)],
-                    zone="lower"),
+        "S45": PC("photo-franklin", "BENJAMIN FRANKLIN",
+                  "ONE PRESSURE AMONG SEVERAL"),
         "S46": KSW("photo-bread-shop", ["E18_048", "E18_049"]),
         "S47": KSG("photo-clerk-writing", [
             ("Refusing it could cost the lender his whole debt;",
@@ -279,7 +289,7 @@ def build_spec(H):
                    "CALLED IN · FORTY FOR ONE", "C14",
                    [("E18_067", "On", "at", 0),
                     ("E18_067", "one,", "end", 40)]),
-        "S62": KSW("doc-letter-manuscript", ["E18_068"]),
+        "S62": KSW("photo-congress-room", ["E18_068"]),
         "S63": KSW("photo-liberty-bell",
                    ["E18_069", "E18_070"]),
         "S64": KSG("photo-flag-1777", [
@@ -289,7 +299,7 @@ def build_spec(H):
              "greater damage,", "E18_071", "whether"),
             ("or whether credibility broke when Congress "
              "changed the terms, above all in the 1780 vote.",
-             "E18_071", "credibility")]),
+             "E18_071", "or", "damage,")]),
         "S65": KSW("photo-tax-office", ["E18_072", "E18_073"]),
         "S66": NC2("photo-fugio-cent", 100, 0,
                    "HUNDRED FOR ONE", "C06",
@@ -311,7 +321,7 @@ def build_spec(H):
                     ("E18_081", "hundred", "end", 100)]),
         "S73": KSEG("photo-burning-paper",
                     [("E18_082", 0, 29)]),
-        "S74": NC2("photo-archive-boxes", 3, 0,
+        "S74": NC2("photo-counterfeit-note", 3, 0,
                    "TURNED IN UNDER THE 1790 TERMS", "C19",
                    [("E18_082", "and", "at", 0, 28),
                     ("E18_082", "total", "end", 3)],
