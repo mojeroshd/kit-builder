@@ -1,0 +1,56 @@
+{
+ "episode": "e18-continental-dollar",
+ "source": "Gate 1 banned list B1-B10 (claims.md section 3)",
+ "patterns": [
+  {
+   "id": "B1",
+   "match": "worthless from the start",
+   "negated_by": []
+  },
+  {
+   "id": "B1",
+   "match": "backed by nothing",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "$241 million",
+   "negated_by": []
+  },
+  {
+   "id": "B2",
+   "match": "241,552,780",
+   "negated_by": []
+  },
+  {
+   "id": "B3",
+   "match": "counterfeiting caused the collapse",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "hamilton repudiated",
+   "negated_by": []
+  },
+  {
+   "id": "B6",
+   "match": "paid it in full",
+   "negated_by": []
+  },
+  {
+   "id": "B7",
+   "match": "nobody paid for the war",
+   "negated_by": []
+  },
+  {
+   "id": "B9",
+   "match": "wallpaper",
+   "negated_by": []
+  },
+  {
+   "id": "B10",
+   "match": "hyperinflation",
+   "negated_by": []
+  }
+ ]
+}
