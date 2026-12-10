@@ -3451,3 +3451,41 @@ Four external answers converged (owner-forwarded ×2, Duck Opus 5.5, Gemini Neon
 - **Shorts.** Cron `daily-short-verify` body updated: batch 2+ cuts are 25–40 s, hook in first 2 seconds, no CTA ending.
 - **Checkpoints.** Day 7: search impressions ≥2×, ≥5 search terms. Day 14: ≥1,500 impressions/14 d, search ≥15 views/week, Shorts median viewed ≥55%. Day 30: ≥5,000 impressions/28 d, CTR ≥4%, ≥25 new subs, ≥1 video >150 views.
 - **Stop-list.** No routine Reddit/Quora link posting (daily human browse stays silent/read-only); no owner/agent views on the channel account during the test; no daily title churn (judge after ≥100–200 impressions, same source); no topics outside the scored list until day-14 evidence (E18 finishes).
+
+## 2026-12-10 — Competitor comment mining + content-gap table is a standing step in every topic audit
+
+Owner asked 2026-12-10 whether competitors' comments are analysed
+and content gaps found; the honest answer was no — the comparison
+stage existed per episode, comment mining did not. Built same day
+(record: `docs/growth-30day-plan-2026-12-10.md`, competitor
+section; raw evidence
+`runtime/growth/competitor-intel-2026-12-10/raw.json`).
+
+- **Standing rule.** Every topic audit, before text lock, includes:
+  (1) top competitor videos for the episode's target query,
+  (2) their top comments via the official YouTube Data API
+  `commentThreads.list` (order=relevance, bounded request count
+  recorded in the audit; no Innertube, no scraping, no transcript
+  downloads — K25 stands), (3) a content-gap row — what top videos
+  cover, what they miss, what our primary-source angle adds — and
+  (4) audience wants/requests/corrections from comments fed into
+  the angle. The comparison stage consumes this table; a topic
+  with no comment evidence (competitors at ≤4 comments) is
+  recorded as such, never dressed up.
+- **First run evidence.** 7 queries, 24 videos, 262 comments.
+  Comment volume exists only where distribution happened (5 videos
+  carry nearly all of it); 19 of 24 competitors sit at ≤4 comments.
+  Audience wants, ranked: present-day stakes/then-vs-now ledger;
+  who-paid/who-got-rich with a tracked object; documented moral
+  verdict (distrust pre-installed — answer with paper trail, never
+  conspiracy); invited personal memory; clarity + format hygiene
+  (background music and AI voice are the named complaints);
+  fact-check precision and next-topic requests.
+- **Re-ranking applied.** After E18: Greenbacks, Volcker shock
+  (4→2, proven news-hook demand), Bretton Woods, Panic of 1873
+  (2→4, weakest evidence), First Bank 1791, FDR gold price 1934
+  (8→6, chains "gold revaluation"), Panic of 1819, Cross of Gold,
+  Petrodollar, S&L crisis. EndCard names follow this order from
+  E19 on. Cadence unchanged by owner ruling 2026-12-10: three
+  long-form per week plus Shorts/topic/title work — the
+  one-per-week advice assumed a solo creator.

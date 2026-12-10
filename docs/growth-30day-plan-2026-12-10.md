@@ -146,3 +146,107 @@ are working targets from the four answers, not YouTube benchmarks.
   ≥100–200 impressions from the same traffic source.
 - No new long-form topics outside the scored list until day-14
   evidence; E18 (in production) finishes.
+
+## Competitor comment mining + content gaps (2026-12-10)
+
+Owner asked whether competitors' comments and content gaps are
+analysed; honest answer was no — comparison stage existed, comment
+mining did not. Built same day; standing step recorded in
+DECISIONS 2026-12-10. Raw evidence:
+`runtime/growth/competitor-intel-2026-12-10/raw.json`.
+
+Method as executed: 7 target queries (`what were greenbacks`,
+`panic of 1873 explained`, `bretton woods explained`,
+`volcker shock explained`, `gold revaluation`,
+`why was the federal reserve created`, `nixon shock explained`),
+24 competitor videos from web search + the demand audit's
+competitors.json, top comments via official YouTube Data API
+`commentThreads.list` (order=relevance, maxResults=50; 262 comments
+fetched, ~26 quota units incl. one batched `videos.list`), coverage
+from descriptions/chapters. No transcripts downloaded (K25).
+
+First finding is the shape of the data: 19 of 24 videos have ≤4
+comments, mostly the channel's own pinned question. Comment volume
+exists only where distribution already happened — five videos carry
+nearly all of it: Volcker news-hook (Mr.Marble, 414,655 views, 146
+comments), gold-revaluation who-got-rich (Sound as a Dollar,
+267,697 / 268), Nixon (Secret State Files, 165,982 / 232), Fed
+conspiracy incumbent (153,278 / 638), Bretton Woods (The
+Declassified Past, 47,406 / 81). Pure history explainers at our
+size get 3–500 views and silence; the audience's wants below are
+read from the distributed five plus praise/complaints on the small
+ones. Competitor lengths run 8–51 min (median ~20); our 10 min is
+the short end — an advantage only if density holds.
+
+### What viewers actually want (theme counts over 262 comments)
+
+1. **Present-day stakes — "could it happen again, what does it mean
+   for my money now" (38 comments, the largest theme).** Top
+   Volcker comment: debt was 20% of GDP in 1980, 130% today, so a
+   repeat is impossible. Nixon and Bretton commenters jump straight
+   to today's $40T debt and today's gold price. The one mega
+   outlier in the niche is a news hook ("The Fed Is About to Repeat
+   1980"). Every episode needs an explicit then-vs-now ledger
+   chapter, not a closing sentence.
+2. **Who paid / who got rich, with ordinary people named (14, but
+   the top-liked comments on the gold video).** "The rules are set
+   by the people in power and common folks always the ones bearing
+   the cost" (72 likes). The two-coins framing — one surrendered,
+   one hidden, tracked 41 years — is praised by name. Our
+   incidence-ledger angle is what this audience rewards; it must be
+   the spine, with a tracked object/number, not a summary.
+3. **A moral verdict backed by documents — and distrust arrives
+   pre-installed (17).** Top comments call confiscation criminal,
+   "never trust the government", Fed = enslavement, Rothschilds.
+   Viewers come to confirm, and reward the video that shows the
+   paper trail. We do not do conspiracy; the gap we can own is the
+   documented version of their suspicion: exact amounts, exact
+   beneficiaries, primary sources on screen. Misconceptions to
+   correct on screen, never repeat: total confiscation with no
+   loopholes, secret petrodollar pact, Wizard-of-Oz allegory,
+   "backed by nothing" for 1971 domestic dollars.
+4. **Their own memory, invited (14).** Volcker commenters tell
+   mortgage/CD/first-house stories at length; a pinned "what rate
+   do you remember?" is the small channels' only working comment
+   format. End each episode + Short with one memory question tied
+   to the episode's number.
+5. **Clarity, and format hygiene (praise 10, complaints 5 — but
+   complaints rank top where they appear).** "Best explanation I've
+   ever seen" is the praise that repeats. "No background music
+   please" drew 30 likes on the Volcker outlier; AI voice + music
+   and "a little too long, some repetition" are the named
+   complaints. Our settled narration/music rules already answer
+   this; density at 10 min is the differentiator vs 20–44 min
+   competitors.
+6. **Fact-checking and next-topic requests (corrections 9,
+   questions/requests 39 incl. pinned prompts).** Viewers correct
+   the collectors' loophole (1954 Humphrey proclamation), note the
+   coffee-can coin could have been sold abroad, ask where Friedman
+   is, request Glass-Steagall and a credit/debt explainer.
+   Precision is visible to this audience; comment requests feed
+   the topic list.
+
+### Content-gap table (per query)
+
+| Query | Top videos cover | They miss | Our primary-source angle |
+|---|---|---|---|
+| what were greenbacks | Legal Tender Act, Chase's face on the $1, Confederate contrast, National Banking Acts, resumption 1879 | Quantified incidence: gold-premium path vs wages/prices, the customs/interest "two doors" mechanics, who gained at resumption | Incidence ledger: premium chart counting to the 1864 peak, wage/price pair, exact emission totals; 10 min vs Legends & Ledgers' 20 (same who-bears-loss framing, 180 views — direct competitor, beat on density + documents) |
+| panic of 1873 explained | Jay Cooke, Northern Pacific bonds, NYSE 10-day closure, long depression | Depositor-level losses, Freedman's Bank, wage cuts → 1877 strike, Vienna link quantified; panic conflated with Crime of 1873 | Who-paid ledger (depositors, workers) + explicit panic≠coinage-act split, chaining our E5 |
+| bretton woods explained | Keynes vs White, bancor, IMF/World Bank, Triffin, 1971 end | Mechanics of who could actually claim gold and how much moved; why the dollar stayed after 1971 (commenters ask about oil) | Gold-stock flow ledger 1944–71, claim mechanics on documents, post-1971 persistence without the secret-pact myth |
+| volcker shock explained | 20% rates, 18.63% mortgage, who-paid list, S&L trap | The winners: savers/CD holders (comment nostalgia is loud), debt/GDP then-vs-now as a chapter, farmers | Two-sided ledger — crushed AND paid — with then-vs-now debt chapter; news-hook title variant ready |
+| gold revaluation | $20.67→$35, $2.8B Treasury gain, ESF, who-got-rich (saturated; 268k outlier) | How the $35 price was actually picked (Morgenthau diary), prosecution count, collectors' loophole, what ESF did next | Price-setting mechanism from the diary + loophole/prosecution record; chains our only recorded search term, distinct from E13 |
+| why was the federal reserve created | Panic 1907, Morgan's library, Jekyll Island; conspiracy incumbents own the comments | Clearinghouse alternative, Aldrich vs Glass plans, share-ownership mechanics | Already covered E3/E12 — do not remake; use as playlist chain only |
+| nixon shock explained | Triffin, Camp David, "temporary", Smithsonian/float | Wage–productivity chart misuse, who gained from the float | Already covered E9 — do not remake; myth-flagging Shorts only |
+
+### Re-ranking from this evidence
+
+Greenbacks stays next (EndCard chain). Changes: **Volcker 4→2**
+(only query with a small-channel mega-outlier and a live present-day
+hook; comment demand proven), **FDR gold price 8→6** (gold
+who-got-rich demand proven at 268k views; chains "gold
+revaluation"), **Panic of 1873 2→4** (weakest evidence in the set:
+top video 139 views, 1 comment — no demonstrated audience yet).
+New order after E18: 1 Greenbacks, 2 Volcker shock, 3 Bretton
+Woods, 4 Panic of 1873, 5 First Bank 1791, 6 FDR gold price 1934,
+7 Panic of 1819, 8 Cross of Gold, 9 Petrodollar, 10 S&L crisis.
+EndCard names must follow this order from E19 on.
