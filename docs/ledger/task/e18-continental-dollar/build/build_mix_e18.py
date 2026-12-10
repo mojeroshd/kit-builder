@@ -113,11 +113,11 @@ def loudnorm_two_pass_wav(src, dst):
     for k in range(4):
         probe = subprocess.run(
             ["ffmpeg", "-y", "-i", str(cur), "-af",
-             "loudnorm=I=-14.5:TP=-1.2:LRA=11:print_format=json",
+             "loudnorm=I=-14.5:TP=-1.6:LRA=11:print_format=json",
              "-f", "null", "-"], capture_output=True, text=True)
         meas = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",
                                     probe.stderr).group(0))
-        args = (f"loudnorm=I={LOUDNORM_TARGET}:TP=-1.2:LRA=11"
+        args = (f"loudnorm=I={LOUDNORM_TARGET}:TP=-1.6:LRA=11"
                 f":measured_I={meas['input_i']}"
                 f":measured_TP={meas['input_tp']}"
                 f":measured_LRA={meas['input_lra']}"

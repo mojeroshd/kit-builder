@@ -199,7 +199,29 @@ def thumb_stats(a, b):
     return float(d.mean()), float((d > THUMB_DELTA).mean() * 100)
 
 
+def _blur121(gray):
+    """One separable [1,2,1]/4 pass (sigma ~0.7 px). Edge
+    structure is judged at this scale, never at single-pixel
+    scale: the grade bakes film grain into photo assets
+    (limits.json grade, photo grain_sigma 5.0), the preflight
+    still preserves that grain pixel-for-pixel, and the H.264
+    encode smooths it away — so on soft content (E18_17's
+    portrait, E18_71's engraving, 2026-12-10) grain pixels
+    were most of the edge union and identical content
+    measured 33-37% edge disagreement while block means and
+    thumbnail agreed (blk 0.8/0.00%, thumb 1.4/0.00%). After
+    one blur pass the same pairs measure 1.0% / 2.5%: real
+    structure (glyphs, crops, swapped assets) is wider than
+    the grain and still disagrees — the PLANT fixtures in
+    determinism_negative_tests.py prove it, plus the GRAIN
+    fixture that reproduces this class."""
+    a = np.asarray(gray, dtype=np.float64)
+    a = (np.roll(a, 1, 1) + 2 * a + np.roll(a, -1, 1)) / 4
+    return (np.roll(a, 1, 0) + 2 * a + np.roll(a, -1, 0)) / 4
+
+
 def _edges(gray):
+    gray = _blur121(gray)
     gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
     gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
     return (gx + gy) > EDGE_GRADIENT
