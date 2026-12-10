@@ -67,6 +67,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from episode_slug import episode_number_of_slug as _shared_episode_number_of_slug  # noqa: E402
+
 PRIVACY_STATUS = "private"  # the only status this tool will ever send
 API_BASE = "https://www.googleapis.com/youtube/v3"
 # The one channel this tool may ever upload to (Time And Ledger).
@@ -1960,10 +1963,11 @@ RELEASE_RECOMPUTE_FROM = "2026-12-16"
 
 
 def _episode_number_from_slug(slug):
-    if not isinstance(slug, str):
-        return None
-    m = re.match(r"e(\d+)\b", slug.strip().lower())
-    return int(m.group(1)) if m else None
+    """Shared parser (episode_slug.py): one identity for
+    seal and upload route — 'e18_bank-holiday' is 18 in
+    both (the old local regex returned None and the
+    recompute mandate fell back to the date rule)."""
+    return _shared_episode_number_of_slug(slug)
 
 
 def _release_recompute_step(args, report):
@@ -1977,10 +1981,13 @@ def _release_recompute_step(args, report):
     if ep_num is not None:
         mandate = ep_num >= RELEASE_RECOMPUTE_FROM_EPISODE
     else:
-        fp_date = report.get("final_package_date")
-        mandate = not (isinstance(fp_date, str)
-                       and fp_date[:10]
-                       < RELEASE_RECOMPUTE_FROM)
+        # Fail CLOSED (red-team landed 1): an episode
+        # number that cannot be extracted must not fall
+        # back to the date rule — a non-standard slug
+        # plus a forged old final_package_date is exactly
+        # the hole that fallback opens. Unknown identity
+        # mandates the recompute.
+        mandate = True
     supplied = any(getattr(args, name, None) for name in
                    ("release", "verdicts", "plan_frames",
                     "audio_master", "repo", "commit"))

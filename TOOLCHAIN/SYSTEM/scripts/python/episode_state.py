@@ -215,6 +215,9 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from episode_slug import episode_number_of_slug as _shared_episode_number_of_slug  # noqa: E402
+
 # Injectable clock (v2.12, item 2): every wall-clock read in this
 # module goes through _now()/_today(). Production always reads
 # the real clock — the CLI exposes no clock control, and a
@@ -626,18 +629,23 @@ ATTESTATION_RULES = {
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
 }
-# WS5 attestation deletions (2026-12-10): the eight rules
+# WS5 attestation deletions (2026-12-10): the rules
 # whose fact a machine check already enforces — M3
-# (previous-stage chain), X5 (_quote_errors + the WS5
-# cited-source conversion), X7 (_quote_plan_errors), F1
+# (previous-stage chain), X7 (_quote_plan_errors), F1
 # (previous-stage + preflight binding), P1 (private-only
 # insert + 16:00 slot), P2 (verify_channel), P3 (caption
 # binding + read-back), P7 (English defaults by
 # construction). From episode 18 their attestation line is
 # deleted: not demanded, and refused if present (the D6
 # pattern) — never keep both declaration and check.
+# X5 is NOT deleted (red-team landed 1): its conversion
+# (stage.x5_exact_quote) is shadow and does not decide
+# until the flip, and the old _quote_errors half never
+# consults the cited source — deleting the attestation
+# at E18 would lose coverage before the replacement
+# decides. It stays demanded until x5 decides.
 # Earlier entries keep the attestation form exactly as
-# sealed. The other 36 stay: 12 pure-human (T1, T3, T4,
+# sealed. The other 37 stay: 12 pure-human (T1, T3, T4,
 # M2, X6, V7, D1, D2, D3, D8, D10, F5 — the named human
 # checklist) and 24 mixed with a human residue; deleting
 # those on hope is refused (disposition record:
@@ -645,7 +653,7 @@ ATTESTATION_RULES = {
 CONVERTED_ATTESTATION_FROM_EPISODE = 18
 CONVERTED_ATTESTATION_RULES = {
     'comparison': ('M3',),
-    'text_lock': ('X5', 'X7'),
+    'text_lock': ('X7',),
     'full_render': ('F1',),
     'final_package': ('P1', 'P2', 'P3', 'P7'),
 }
@@ -1554,6 +1562,82 @@ def _resolve_triage(base, triage):
     return None
 
 
+
+STRUCTURED_TRIAGE_FROM_EPISODE = 18
+
+
+def _structured_triage_errors(text, want_sha, stage, rule):
+    """F7 structured triage (red-team landed 1, executed):
+    free text containing the word ACCEPTED passed while
+    recording "Disposition: NOT FIXED" — the word issued
+    the verdict. From episode 18 the triage file is a
+    JSON document {schema: 1, film_sha256, findings:
+    [{id, disposition, ...}]}: every finding carries a
+    stable id and an explicit disposition; ACCEPTED
+    requires fix evidence AND re-verification bound to
+    the same film hash; REJECTED requires its evidence;
+    any other disposition (NOT FIXED, open, deferred...)
+    refuses. An empty findings list is a clean review,
+    stated structurally. Free text issues no verdict."""
+    prefix = ("stage '" + stage + "' cold_review.triage_ref "
+              "structured triage (docs/STAGE_RULES.md, "
+              + rule + "): ")
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return [prefix + "not a JSON document — free-text "
+                "triage issues no verdict from episode "
+                + str(STRUCTURED_TRIAGE_FROM_EPISODE)]
+    if not isinstance(doc, dict) or doc.get('schema') != 1:
+        return [prefix + "schema must be 1"]
+    errors = []
+    if doc.get('film_sha256') != want_sha:
+        errors.append(prefix + "film_sha256 does not bind "
+                      "the reviewed film hash")
+    findings = doc.get('findings')
+    if not isinstance(findings, list):
+        return errors + [prefix + "findings must be a list"]
+    seen = set()
+    for f in findings:
+        if not isinstance(f, dict):
+            errors.append(prefix + "finding is not an object")
+            continue
+        fid = f.get('id')
+        if not isinstance(fid, str) or not fid.strip():
+            errors.append(prefix + "finding carries no "
+                          "stable id")
+            continue
+        if fid in seen:
+            errors.append(prefix + "duplicate finding id "
+                          + repr(fid))
+        seen.add(fid)
+        disposition = f.get('disposition')
+        if disposition == 'ACCEPTED':
+            if not (isinstance(f.get('fix_evidence'), str)
+                    and f['fix_evidence'].strip()):
+                errors.append(
+                    prefix + "finding " + fid + " ACCEPTED "
+                    "without fix_evidence")
+            if f.get('reverified_film_sha256') != want_sha:
+                errors.append(
+                    prefix + "finding " + fid + " ACCEPTED "
+                    "without re-verification bound to the "
+                    "same film hash")
+        elif disposition == 'REJECTED':
+            if not (isinstance(f.get('evidence'), str)
+                    and f['evidence'].strip()):
+                errors.append(
+                    prefix + "finding " + fid + " REJECTED "
+                    "without evidence")
+        else:
+            errors.append(
+                prefix + "finding " + fid + " disposition "
+                + repr(disposition) + " is not ACCEPTED or "
+                "REJECTED — an unfixed accepted finding "
+                "does not pass")
+    return errors
+
+
 def _cold_review_errors(stage, entry, base=None, ep_num=None):
     """The cold-review gate (owner decision, 2026-11-22).
 
@@ -1632,7 +1716,11 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None):
                 '(docs/STAGE_RULES.md, ' + rule + ')')
         else:
             text = resolved.read_text(encoding='utf-8', errors='replace')
-            if not re.search(r'ACCEPTED|REJECTED', text):
+            if ep_num is not None and ep_num >= \
+                    STRUCTURED_TRIAGE_FROM_EPISODE:
+                errors.extend(_structured_triage_errors(
+                    text, want_sha, stage, rule))
+            elif not re.search(r'ACCEPTED|REJECTED', text):
                 errors.append(
                     "stage '" + stage + "' cold_review.triage_ref '" +
                     triage + "' holds no structured triage (no ACCEPTED / "
@@ -2568,21 +2656,9 @@ AUDIO_SEAL_FROM_EPISODE = 15
 
 
 def _episode_number_of_slug(slug):
-    """The episode number an episode slug declares
-    ('e15-bank-holiday' -> 15), or None. Round 8
-    (re-attack 3, H5/H6): the separator after the
-    number may be a hyphen, an underscore or a space —
-    the old form required a word boundary after the
-    digits, and '_' is a word character, so
-    'e15_bank_holiday' yielded NO identity and every
-    episode-keyed mandate fell back to the date key,
-    where a pre-era declared date switched them off
-    inside the backfill window. A digit run glued to a
-    letter ('e15bank') still declares nothing."""
-    if not isinstance(slug, str):
-        return None
-    m = re.match(r"e(\d+)(?![a-z0-9])", slug.strip().lower())
-    return int(m.group(1)) if m else None
+    """Shared parser (episode_slug.py): the seal and the
+    upload route must read one identity from a slug."""
+    return _shared_episode_number_of_slug(slug)
 
 
 def _record_episode_number(record):

@@ -3776,10 +3776,16 @@ def check_mandatory_by_condition(v, shot, cues):
 
 
 def check_s6_gate(v, shot, pool):
-    """S6 gate (A10): a chart shot whose backing's pool record
-    shows numeric content in its text block is refused unless
-    the chart/flow prop declares plate_treatment
-    'covers_data_area'."""
+    """S6 gate (A10): a chart shot whose backing's pool
+    record shows numeric content in its text block is
+    refused. The shotlist's own plate_treatment
+    'covers_data_area' declaration is NOT evidence and
+    no longer exits the gate (red-team landed 1: the
+    third self-waiver — no renderer consumes the
+    declaration, and no plate geometry is available at
+    this surface to derive coverage from, so the
+    declaration is refused as evidence; choose a
+    non-numeric backing)."""
     sid = shot.get("shot_id")
     tpl = shot.get("template")
     if tpl not in CHART_TEMPLATES \
@@ -3801,17 +3807,12 @@ def check_s6_gate(v, shot, pool):
                 break
     if not numeric:
         return
-    prop = _chart_prop(shot) or {}
-    props = shot.get("props") or {}
-    if prop.get("plate_treatment") == "covers_data_area" \
-            or props.get("plate_treatment") == "covers_data_area":
-        return
     v.add(f"{sid}: LABFIX-S6 plate-over-numeric: backing "
           f"{asset_id}'s pool record shows numeric content in "
           f"its text block, under the chart plate's data area — "
-          f"declare plate_treatment 'covers_data_area' on the "
-          f"chart/flow prop or choose another backing "
-          f"(fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
+          f"choose another backing (a plate_treatment "
+          f"declaration in the shotlist is not evidence of "
+          f"coverage) (fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
 
 
 def derivation_tuple():

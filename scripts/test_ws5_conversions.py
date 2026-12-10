@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WS5 attestation deletions — real-path negative tests.
 
-The eight machine-covered rules (M3, X5, X7, F1, P1, P2,
+The seven machine-covered rules (M3, X7, F1, P1, P2,
 P3, P7) lose their attestation line from episode 18:
 not demanded, refused if present. Earlier episodes keep
 the attestation form exactly as sealed. Driven through
@@ -73,7 +73,8 @@ class ConvertedAttestations(unittest.TestCase):
 
     def test_unconverted_rules_still_demanded_e18(self):
         # X3 (mixed) missing at E18 still blocks: only the
-        # eight machine-covered lines were deleted.
+        # machine-covered lines were deleted (X5 restored by
+        # red-team landed 1 until its conversion decides).
         errs = attestation_errors(
             'e18-fixture', 'text_lock',
             attest('text_lock', drop=('X5', 'X7', 'X3')))
