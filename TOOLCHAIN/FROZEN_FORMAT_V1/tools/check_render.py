@@ -2074,7 +2074,19 @@ def _run(args) -> int:
             # contained text elements and the id-paired ones —
             # exactly tools/window_gates.py's pairing (the shared
             # data-level contract), with the stem derived the same
-            # way (first "-plate" removed). The v2.5 form ran the
+            # way (first "-plate" removed). That includes
+            # window_gates' own-plate exclusion (v2.7 RT-07): a
+            # text carrying its OWN plate ("<text-id>-plate"
+            # exists) is backed by that plate, never by another
+            # plate sharing its id prefix — NumberCard's
+            # value-plate must not claim value-label, which has
+            # value-label-plate. This pass lacked the exclusion
+            # and false-failed E18_04 at the render join
+            # (2026-12-10, run 48647188602: plate-lead 4.60 s
+            # against a label its own plate backed on time)
+            # while preflight's window_gates passed the same
+            # manifest — consumer drift, closed here. The v2.5
+            # form ran the
             # contained pairing inside the hug loop and SKIPPED
             # this id-paired pass entirely for any plate that had
             # a contained kid, so a late id-paired element outside
@@ -2084,10 +2096,15 @@ def _run(args) -> int:
             # group (post-E8 fix build rule, unchanged).
             stem = (e["id"].replace("-plate", "", 1)
                     if "-plate" in e["id"] else e["id"])
+            plate_ids = {x["id"] for x in els
+                         if x["kind"] == "plate"}
             kids = {}
             for t in els:
                 if t["kind"] != "text":
                     continue
+                if t["id"] + "-plate" in plate_ids \
+                        and t["id"] + "-plate" != e["id"]:
+                    continue  # backed by its own plate
                 tb = t["bbox"]
                 contained = (
                     tb["x"] >= pb["x"] - 1 and tb["y"] >= pb["y"] - 1

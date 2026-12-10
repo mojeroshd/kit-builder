@@ -20,7 +20,9 @@ carries no verdict literals:
                  whole-file average video bitrate floor, the
                  audio contract, faststart, no edit lists
   * flash:       the OQ-11 item 5 operational check
-                 (tools/flash_check.py, both legs)
+                 (tools/flash_check.py, both legs) —
+                 ADVISORY/report-only per owner ruling
+                 2026-11-30 (see ADVISORY_CHECKS)
 
 Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--spec deliverable-spec.json]
@@ -44,6 +46,20 @@ import deliverable_spec  # noqa: E402
 
 CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
              "loudness", "media", "flash")
+
+# Owner ruling 2026-11-30: the flashing-light topic is
+# CLOSED — flash is report-only (advisory), never a release
+# blocker. The measurement still runs and its verdict is
+# printed (flash=ADVISORY-FAIL with the detail), but it does
+# not enter the fail list and cannot fail the join — the
+# lean-contract advisory marking (registry:
+# final_gates.flash, role advisory, blocks_today False),
+# applied at the producer the way a0c9feaa applied it to
+# the advisory preflight layers. Every other gate is
+# unchanged and still fail-closed. First application:
+# E18 render run 48647188602, flash edges at 11.667-11.967 s
+# blocked the join against the ruling.
+ADVISORY_CHECKS = frozenset({"flash"})
 
 # v2.11 Batch 17 (B17-4): the A/V parity bound and the
 # loudness band are CODE CONSTANTS at the settled
@@ -1264,10 +1280,19 @@ def main() -> int:
           f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps "
           f"flashes={fstats.get('flashes')}")
     print("checks: " + " ".join(
-        f"{c}=FAIL" if checks[c] else f"{c}=PASS"
+        f"{c}=ADVISORY-FAIL" if checks[c]
+        and c in ADVISORY_CHECKS
+        else f"{c}=FAIL" if checks[c] else f"{c}=PASS"
         for c in check_ids))
     print(timing_line())
-    fails = [x for cid in check_ids for x in checks[cid]]
+    for cid in check_ids:
+        if cid in ADVISORY_CHECKS:
+            for x in checks[cid]:
+                print(f"ADVISORY (owner ruling 2026-11-30, "
+                      f"report-only, does not block): {x}")
+    fails = [x for cid in check_ids
+             if cid not in ADVISORY_CHECKS
+             for x in checks[cid]]
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

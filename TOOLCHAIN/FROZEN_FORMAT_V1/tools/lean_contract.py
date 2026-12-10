@@ -975,13 +975,19 @@ CHECK_REGISTRY = {
     'final_gates.flash': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
-        'note': 'Default CHECK_IDS member: a flash failure '
-                'fails the final_gates run today (exit 1). '
-                'The owner closed the flashing-light topic '
-                'on 2026-11-30 (report-only in owner terms); '
-                'blocks_today records the code, not the '
-                'ruling.'},
+        'role': 'advisory', 'blocks_today': False,
+        'disposition': 'advisory',
+        'note': 'Default CHECK_IDS member, ADVISORY since '
+                '2026-12-10: the owner closed the '
+                'flashing-light topic on 2026-11-30 '
+                '(report-only), but a flash failure still '
+                'failed final_gates and blocked the E18 '
+                'render join (run 48647188602). '
+                'final_gates.ADVISORY_CHECKS now records '
+                'the verdict (flash=ADVISORY-FAIL + detail) '
+                'without entering the fail list; the '
+                'measurement still runs. No other gate '
+                'changed.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',

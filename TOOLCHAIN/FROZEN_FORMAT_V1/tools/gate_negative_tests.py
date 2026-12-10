@@ -306,7 +306,8 @@ def main() -> int:
                r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
 
         def numbercard_manifest(plate_from, value_from, displaced=False,
-                                orphan=False):
+                                orphan=False, label_from=None,
+                                label_plate=False):
             els = [
                 {"id": "G5:photo", "kind": "photo", "plate": False,
                  "bbox": {"x": 0, "y": 0, "w": 960, "h": 540},
@@ -343,7 +344,19 @@ def main() -> int:
                      "fontSize": 17,
                      "bbox": {"x": 271.54, "y": ly, "w": 416.92,
                               "h": 22.19},
-                     "frames": {"from": value_from, "to": 522}}]
+                     "frames": {"from": label_from
+                                if label_from is not None
+                                else value_from, "to": 522}}]
+                if label_plate:
+                    els.append(
+                        {"id": "G5:value-label-plate",
+                         "kind": "plate", "plate": True,
+                         "frosted": True,
+                         "bbox": {"x": 259.54, "y": ly - 7,
+                                  "w": 440.92, "h": 36.19},
+                         "frames": {"from": (label_from or
+                                             value_from) - 5,
+                                    "to": 522}})
             return {"env": env960,
                     "shots": [{"shot_id": "G5", "elements": els}]}
 
@@ -374,6 +387,27 @@ def main() -> int:
         r = run_check(numbercard_sl, numbercard_manifest(198, 202))
         expect("check_render accepts the corrected E7 NumberCard timings",
                r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
+
+        # E18_04 (2026-12-10): value plate + value land early,
+        # the label lands ~4.6 s later WITH its own plate on
+        # time. window_gates' own-plate exclusion (v2.7 RT-07)
+        # passes this; check_render lacked it and false-failed
+        # the render join. The label is backed by its own
+        # plate, never by value-plate's id prefix.
+        r = run_check(numbercard_sl,
+                      numbercard_manifest(10, 14, label_from=152,
+                                          label_plate=True))
+        expect("check_render plate-lead: late label with its own "
+               "plate is not value-plate's kid (E18_04)",
+               r.returncode == 0, r.stdout[-300:] + r.stderr[-200:])
+        # Same late label WITHOUT its own plate: value-plate
+        # still claims it by id prefix and the gate fires.
+        r = run_check(numbercard_sl,
+                      numbercard_manifest(10, 14, label_from=152))
+        expect("check_render plate-lead: late label without its "
+               "own plate still fires",
+               r.returncode == 1 and "plate-lead" in r.stdout,
+               r.stdout[-300:] + r.stderr[-200:])
 
     print("GATE NEGATIVE TESTS: " + ("FAIL" if failures else "PASS"))
     return 1 if failures else 0

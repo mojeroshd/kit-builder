@@ -48,6 +48,11 @@ Programme item (g), lib-2.17 — the normalised model:
   PLANT-HASH a still altered after the record bound its
        sha256 -> FAIL (altered reference, refused before
        comparison)
+  GRAIN a still carrying fine baked-grain texture the
+       encode smoothed away (E18_17/E18_71, 2026-12-10:
+       identical content, edge disagreement 33-37% at
+       single-pixel scale, blk/thumb agreeing) -> PASS
+       (edge structure judged after one [1,2,1] blur)
 
 Usage: python3 tools/determinism_negative_tests.py
 Exit 0 when every expectation holds.
@@ -365,6 +370,33 @@ def main() -> int:
                "still is refused as a different crop",
                r.returncode == 1 and "different crop"
                in r.stdout,
+               r.stdout[-500:] + r.stderr[-300:])
+
+        # GRAIN (E18, 2026-12-10): the still carries fine
+        # texture (the grade's baked grain / engraving lines)
+        # that the encode smooths away. Same structure, same
+        # block means; at single-pixel scale the texture lines
+        # are ~96% of the edge union and the old metric
+        # false-failed identical content. Edge structure is
+        # judged after one [1,2,1] blur, so this passes —
+        # while PLANT-NUMBER / PLANT-CROP above still fail.
+        yy, xx = np.mgrid[0:H, 0:W]
+        base = 120 + 40 * np.sin(xx / 60) + 30 * np.cos(yy / 45)
+        base[70:110, 40:280] = 30
+        grain_still = base.copy()
+        region = np.zeros_like(base, dtype=bool)
+        region[10:170, 20:300] = True
+        grain_still[region] -= 7
+        grain_still[:, ::6] += 45
+        grain_film = Image.fromarray(
+            np.clip(base, 0, 255).astype(np.uint8)).convert("RGB")
+        grain_ref = Image.fromarray(
+            np.clip(grain_still, 0, 255).astype(np.uint8)
+        ).convert("RGB")
+        r = mini_fixture("grain", grain_film, grain_ref)
+        expect("GRAIN determinism: fine baked texture smoothed "
+               "by the encode is not a content change",
+               r.returncode == 0,
                r.stdout[-500:] + r.stderr[-300:])
 
         # BAD: a genuinely different still is still caught.

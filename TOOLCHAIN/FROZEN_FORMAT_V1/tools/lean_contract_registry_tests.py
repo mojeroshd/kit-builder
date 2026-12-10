@@ -338,13 +338,23 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 87 after the flip (104 minus '
-           'the 17 non-focal advisory/shadow blockers)',
-           len(counted) == 87, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 92 after the '
-           'flip (111 minus the nineteen advisory/shadow '
-           'blockers)',
-           len(blocking) == 92, f'got {len(blocking)}')
+           'family is exactly 86 after the flip and the '
+           'flash advisory demotion (104 minus the 17 '
+           'non-focal advisory/shadow blockers minus '
+           'final_gates.flash, owner ruling 2026-11-30)',
+           len(counted) == 86, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 91 after the '
+           'flip and the flash advisory demotion (111 '
+           'minus the nineteen advisory/shadow blockers '
+           'minus final_gates.flash)',
+           len(blocking) == 91, f'got {len(blocking)}')
+    expect('(b) final_gates.flash is advisory and does not '
+           'block (owner ruling 2026-11-30, applied '
+           '2026-12-10 after the E18 join)',
+           'final_gates.flash' not in blocking
+           and REG['final_gates.flash']['role'] == 'advisory'
+           and REG['final_gates.flash'].get('disposition')
+           == 'advisory')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -395,9 +405,14 @@ def test_blocking_set():
                'loudness', 'media', 'flash'})
     fg = all(REG[f'final_gates.{cid}']['blocks_today']
              and REG[f'final_gates.{cid}']['role'] == 'core'
-             for cid in final_gates.CHECK_IDS)
-    expect('(b) [mech] every default final gate has a '
-           'blocking core registry entry', fg)
+             for cid in final_gates.CHECK_IDS
+             if cid not in final_gates.ADVISORY_CHECKS)
+    expect('(b) [mech] every default final gate except the '
+           'advisory flash gate has a blocking core '
+           'registry entry', fg)
+    expect('(b) [mech] final_gates.ADVISORY_CHECKS is '
+           'exactly the flash gate',
+           final_gates.ADVISORY_CHECKS == {'flash'})
     es_text = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
                'episode_state.py').read_text()
     # Bounded between the two table markers: the
