@@ -1,3 +1,5 @@
+> Historical record: ML.ai fix-program verification pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Face/zoom authority calibration — executed 2026-12-10 (owner order, workstream 11, Fixer I)
 
 Question: may `face_overlap` and `zoom_framing_check` be promoted from

@@ -1,3 +1,5 @@
+> Historical record: ML.ai fix-program verification pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # ML.ai verification-audit prompt — fix program (2026-12-10)
 
 Paste this prompt into ML.ai (code.ml.ai, GitHub-connected). The account's

@@ -578,7 +578,7 @@ class RulesDocumentation(unittest.TestCase):
     def test_runbook_front_commands_match_cli_parser(self):
         resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## New-project', 1)[0]
         self.assertIn('newest full checkpoint of the latest stage', resume)
-        self.assertIn('newer task ledgers and private release assets', resume)
+        self.assertIn('newer task ledgers and release assets', resume)
         self.assertIn('all required owner attachments through the next owner stop', resume)
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:
@@ -606,7 +606,7 @@ class RulesDocumentation(unittest.TestCase):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('[K25] Competitor transcripts are retrieved by the agent', rules)
-        self.assertIn('at most three competitor videos', ' '.join(readme.split()))
+        self.assertIn('no three-video cap', ' '.join(readme.split()))
         self.assertIn('agent_fetched', readme)
         self.assertIn('owner_supplied', readme)
         self.assertNotIn('do not download them yourself', readme)

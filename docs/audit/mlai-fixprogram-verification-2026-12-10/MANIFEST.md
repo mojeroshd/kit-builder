@@ -1,3 +1,5 @@
+> Historical record: ML.ai fix-program verification pack, 2026-12-10; active rules are in docs/RULES.md.
+
 # Pack manifest — ML.ai fix-program verification (2026-12-10)
 
 Repo: `mojeroshd/kit-builder` (with an S). Base commit: main
