@@ -1,0 +1,6746 @@
+{
+ "episode": "e17-panic-1837",
+ "fps": 30,
+ "master_sha256": "56c9031fc713d2bd05568a79bd1257ef60f4eaaadb0593f9ae3e53707821916d",
+ "shots": [
+  {
+   "shot_id": "E17_01",
+   "start": 0.0,
+   "end": 27.56,
+   "duration_s": 27.56,
+   "narration": {
+    "cue_ids": [
+     "E17_001",
+     "E17_002"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "37,468,859",
+     "count": true,
+     "anchors": [
+      {
+       "at": 11.4,
+       "value": 0
+      },
+      {
+       "at": 19.28,
+       "value": 37468859
+      }
+     ],
+     "out": 27.56,
+     "claim": "C09",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "THE CERTIFIED SURPLUS · $37,468,859.97",
+     "reveal": [
+      19.28,
+      19.98
+     ],
+     "out": 27.56
+    },
+    "focal": {
+     "x": 0.53,
+     "y": 0.2619
+    }
+   },
+   "asset_id": "photo-woodbury",
+   "asset": {
+    "file": "photo-woodbury.jpg"
+   },
+   "credit": "Levi Woodbury, BEP engraved portrait · Bureau of Engraving and Printing via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_02",
+   "start": 27.56,
+   "end": 33.7,
+   "duration_s": 6.14,
+   "narration": {
+    "cue_id": "E17_003"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "No government had ever certified such a number, because no government had ever faced the problem behind it.",
+     "words": [
+      {
+       "text": "No",
+       "at": 0.0
+      },
+      {
+       "text": "government",
+       "at": 0.16
+      },
+      {
+       "text": "had",
+       "at": 0.52
+      },
+      {
+       "text": "ever",
+       "at": 0.7
+      },
+      {
+       "text": "certified",
+       "at": 0.94
+      },
+      {
+       "text": "such",
+       "at": 1.44
+      },
+      {
+       "text": "a",
+       "at": 1.74
+      },
+      {
+       "text": "number,",
+       "at": 1.86
+      },
+      {
+       "text": "because",
+       "at": 2.54
+      },
+      {
+       "text": "no",
+       "at": 2.76
+      },
+      {
+       "text": "government",
+       "at": 2.94
+      },
+      {
+       "text": "had",
+       "at": 3.26
+      },
+      {
+       "text": "ever",
+       "at": 3.44
+      },
+      {
+       "text": "faced",
+       "at": 3.66
+      },
+      {
+       "text": "the",
+       "at": 4.04
+      },
+      {
+       "text": "problem",
+       "at": 4.2
+      },
+      {
+       "text": "behind",
+       "at": 4.54
+      },
+      {
+       "text": "it.",
+       "at": 4.92
+      }
+     ],
+     "zone": "center",
+     "out": 6.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-woodbury-letter",
+   "asset": {
+    "file": "doc-woodbury-letter.jpg"
+   },
+   "credit": "House Doc. No. 62, 'Surplus Revenue', Jan. 3, 1837 · U.S. Government via govinfo"
+  },
+  {
+   "shot_id": "E17_03",
+   "start": 33.7,
+   "end": 44.62,
+   "duration_s": 10.92,
+   "narration": {
+    "cue_ids": [
+     "E17_004",
+     "E17_005"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Two years earlier, the United States had paid off its entire national debt — the only time in its history it has stood at zero. The money had kept coming anyway.",
+     "words": [
+      {
+       "text": "Two",
+       "at": 0.0
+      },
+      {
+       "text": "years",
+       "at": 0.12
+      },
+      {
+       "text": "earlier,",
+       "at": 0.38
+      },
+      {
+       "text": "the",
+       "at": 1.3
+      },
+      {
+       "text": "United",
+       "at": 1.34
+      },
+      {
+       "text": "States",
+       "at": 1.76
+      },
+      {
+       "text": "had",
+       "at": 1.92
+      },
+      {
+       "text": "paid",
+       "at": 2.1
+      },
+      {
+       "text": "off",
+       "at": 2.3
+      },
+      {
+       "text": "its",
+       "at": 2.46
+      },
+      {
+       "text": "entire",
+       "at": 2.68
+      },
+      {
+       "text": "national",
+       "at": 3.22
+      },
+      {
+       "text": "debt",
+       "at": 3.96
+      },
+      {
+       "text": "—",
+       "at": 3.96
+      },
+      {
+       "text": "the",
+       "at": 4.96
+      },
+      {
+       "text": "only",
+       "at": 5.08
+      },
+      {
+       "text": "time",
+       "at": 5.44
+      },
+      {
+       "text": "in",
+       "at": 5.7
+      },
+      {
+       "text": "its",
+       "at": 5.84
+      },
+      {
+       "text": "history",
+       "at": 5.94
+      },
+      {
+       "text": "it",
+       "at": 6.32
+      },
+      {
+       "text": "has",
+       "at": 6.68
+      },
+      {
+       "text": "stood",
+       "at": 6.84
+      },
+      {
+       "text": "at",
+       "at": 7.08
+      },
+      {
+       "text": "zero.",
+       "at": 7.36
+      },
+      {
+       "text": "The",
+       "at": 8.9
+      },
+      {
+       "text": "money",
+       "at": 9.08
+      },
+      {
+       "text": "had",
+       "at": 9.28
+      },
+      {
+       "text": "kept",
+       "at": 9.44
+      },
+      {
+       "text": "coming",
+       "at": 9.6
+      },
+      {
+       "text": "anyway.",
+       "at": 9.86
+      }
+     ],
+     "zone": "center",
+     "out": 10.92
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-1837",
+   "asset": {
+    "file": "photo-capitol-1837.jpg"
+   },
+   "credit": "The Capitol, Washington · Library of Congress"
+  },
+  {
+   "shot_id": "E17_04",
+   "start": 44.62,
+   "end": 53.5,
+   "duration_s": 8.88,
+   "narration": {
+    "cue_ids": [
+     "E17_006",
+     "E17_007"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And a law passed the summer before ordered it deposited with the states, in four instalments, across the coming year. The number was exact.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.14
+      },
+      {
+       "text": "law",
+       "at": 0.26
+      },
+      {
+       "text": "passed",
+       "at": 0.44
+      },
+      {
+       "text": "the",
+       "at": 0.76
+      },
+      {
+       "text": "summer",
+       "at": 0.9
+      },
+      {
+       "text": "before",
+       "at": 1.14
+      },
+      {
+       "text": "ordered",
+       "at": 1.52
+      },
+      {
+       "text": "it",
+       "at": 1.92
+      },
+      {
+       "text": "deposited",
+       "at": 2.06
+      },
+      {
+       "text": "with",
+       "at": 2.52
+      },
+      {
+       "text": "the",
+       "at": 3.14
+      },
+      {
+       "text": "states,",
+       "at": 3.3
+      },
+      {
+       "text": "in",
+       "at": 4.08
+      },
+      {
+       "text": "four",
+       "at": 4.18
+      },
+      {
+       "text": "instalments,",
+       "at": 4.56
+      },
+      {
+       "text": "across",
+       "at": 5.49
+      },
+      {
+       "text": "the",
+       "at": 5.78
+      },
+      {
+       "text": "coming",
+       "at": 5.98
+      },
+      {
+       "text": "year.",
+       "at": 6.2
+      },
+      {
+       "text": "The",
+       "at": 7.22
+      },
+      {
+       "text": "number",
+       "at": 7.36
+      },
+      {
+       "text": "was",
+       "at": 7.58
+      },
+      {
+       "text": "exact.",
+       "at": 7.78
+      }
+     ],
+     "zone": "center",
+     "out": 8.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-building",
+   "asset": {
+    "file": "photo-treasury-building.jpg"
+   },
+   "credit": "Construction of the U.S. Treasury Building · Library of Congress"
+  },
+  {
+   "shot_id": "E17_05",
+   "start": 53.5,
+   "end": 59.76,
+   "duration_s": 6.26,
+   "narration": {
+    "cue_ids": [
+     "E17_008",
+     "E17_009"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The machinery for moving it was banks. This is what happened when the money had to move.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "machinery",
+       "at": 0.12
+      },
+      {
+       "text": "for",
+       "at": 0.54
+      },
+      {
+       "text": "moving",
+       "at": 0.78
+      },
+      {
+       "text": "it",
+       "at": 1.12
+      },
+      {
+       "text": "was",
+       "at": 1.34
+      },
+      {
+       "text": "banks.",
+       "at": 1.6
+      },
+      {
+       "text": "This",
+       "at": 2.92
+      },
+      {
+       "text": "is",
+       "at": 3.08
+      },
+      {
+       "text": "what",
+       "at": 3.22
+      },
+      {
+       "text": "happened",
+       "at": 3.34
+      },
+      {
+       "text": "when",
+       "at": 4.05
+      },
+      {
+       "text": "the",
+       "at": 4.14
+      },
+      {
+       "text": "money",
+       "at": 4.26
+      },
+      {
+       "text": "had",
+       "at": 4.44
+      },
+      {
+       "text": "to",
+       "at": 4.6
+      },
+      {
+       "text": "move.",
+       "at": 4.74
+      }
+     ],
+     "zone": "center",
+     "out": 6.26
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-custom-house",
+   "asset": {
+    "file": "photo-custom-house.jpg"
+   },
+   "credit": "Custom House, late U.S. Bank, New York · Library of Congress"
+  },
+  {
+   "shot_id": "E17_06",
+   "start": 59.76,
+   "end": 66.76,
+   "duration_s": 7.0,
+   "narration": {
+    "cue_ids": [
+     "E17_010",
+     "E17_011",
+     "E17_012"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Here is the puzzle of 1837. A panic is supposed to begin with too little money. This one began with too much.",
+     "words": [
+      {
+       "text": "Here",
+       "at": 0.05
+      },
+      {
+       "text": "is",
+       "at": 0.05
+      },
+      {
+       "text": "the",
+       "at": 0.05
+      },
+      {
+       "text": "puzzle",
+       "at": 0.14
+      },
+      {
+       "text": "of",
+       "at": 0.46
+      },
+      {
+       "text": "1837.",
+       "at": 0.9
+      },
+      {
+       "text": "A",
+       "at": 2.43
+      },
+      {
+       "text": "panic",
+       "at": 2.52
+      },
+      {
+       "text": "is",
+       "at": 2.78
+      },
+      {
+       "text": "supposed",
+       "at": 2.94
+      },
+      {
+       "text": "to",
+       "at": 3.2
+      },
+      {
+       "text": "begin",
+       "at": 3.38
+      },
+      {
+       "text": "with",
+       "at": 3.64
+      },
+      {
+       "text": "too",
+       "at": 3.99
+      },
+      {
+       "text": "little",
+       "at": 4.12
+      },
+      {
+       "text": "money.",
+       "at": 4.4
+      },
+      {
+       "text": "This",
+       "at": 5.32
+      },
+      {
+       "text": "one",
+       "at": 5.44
+      },
+      {
+       "text": "began",
+       "at": 5.58
+      },
+      {
+       "text": "with",
+       "at": 5.82
+      },
+      {
+       "text": "too",
+       "at": 6.06
+      },
+      {
+       "text": "much.",
+       "at": 6.3
+      }
+     ],
+     "zone": "center",
+     "out": 7.0
+    },
+    "focal": {
+     "x": 0.1741,
+     "y": 0.422
+    }
+   },
+   "asset_id": "photo-gold-eagle",
+   "asset": {
+    "file": "photo-gold-eagle.jpg"
+   },
+   "credit": "1834 $5 gold coin, Classic Head · Smithsonian National Numismatic Collection"
+  },
+  {
+   "shot_id": "E17_07",
+   "start": 66.76,
+   "end": 76.308,
+   "duration_s": 9.548,
+   "narration": {
+    "cue_id": "E17_013"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The surplus was not a vault of gold in Washington; it was bookkeeping — balances scattered through state banks, lent out again, multiplied into paper.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.41
+      },
+      {
+       "text": "surplus",
+       "at": 0.52
+      },
+      {
+       "text": "was",
+       "at": 0.9
+      },
+      {
+       "text": "not",
+       "at": 1.12
+      },
+      {
+       "text": "a",
+       "at": 1.34
+      },
+      {
+       "text": "vault",
+       "at": 1.64
+      },
+      {
+       "text": "of",
+       "at": 1.78
+      },
+      {
+       "text": "gold",
+       "at": 2.0
+      },
+      {
+       "text": "in",
+       "at": 2.32
+      },
+      {
+       "text": "Washington;",
+       "at": 2.54
+      },
+      {
+       "text": "it",
+       "at": 3.16
+      },
+      {
+       "text": "was",
+       "at": 3.56
+      },
+      {
+       "text": "bookkeeping",
+       "at": 3.7
+      },
+      {
+       "text": "—",
+       "at": 3.7
+      },
+      {
+       "text": "balances",
+       "at": 4.88
+      },
+      {
+       "text": "scattered",
+       "at": 5.168
+      },
+      {
+       "text": "through",
+       "at": 5.628
+      },
+      {
+       "text": "state",
+       "at": 5.848
+      },
+      {
+       "text": "banks,",
+       "at": 6.168
+      },
+      {
+       "text": "lent",
+       "at": 6.848
+      },
+      {
+       "text": "out",
+       "at": 6.928
+      },
+      {
+       "text": "again,",
+       "at": 7.128
+      },
+      {
+       "text": "multiplied",
+       "at": 7.648
+      },
+      {
+       "text": "into",
+       "at": 8.028
+      },
+      {
+       "text": "paper.",
+       "at": 8.348
+      }
+     ],
+     "zone": "center",
+     "out": 9.548
+    },
+    "focal": {
+     "x": 0.1228,
+     "y": 0.4881
+    }
+   },
+   "asset_id": "photo-banknotes-pile",
+   "asset": {
+    "file": "photo-banknotes-pile.jpg"
+   },
+   "credit": "Destruction of old paper money · Popular Science Monthly"
+  },
+  {
+   "shot_id": "E17_08",
+   "start": 76.308,
+   "end": 86.548,
+   "duration_s": 10.24,
+   "narration": {
+    "cue_id": "E17_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "To pay the states, those balances had to be gathered and shipped — and the gold and silver beneath them drawn out of New York, whose banks held the reserves the whole country's paper rested on.",
+     "words": [
+      {
+       "text": "To",
+       "at": 0.0
+      },
+      {
+       "text": "pay",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 0.28
+      },
+      {
+       "text": "states,",
+       "at": 0.5
+      },
+      {
+       "text": "those",
+       "at": 1.08
+      },
+      {
+       "text": "balances",
+       "at": 1.18
+      },
+      {
+       "text": "had",
+       "at": 1.6
+      },
+      {
+       "text": "to",
+       "at": 1.82
+      },
+      {
+       "text": "be",
+       "at": 1.94
+      },
+      {
+       "text": "gathered",
+       "at": 2.04
+      },
+      {
+       "text": "and",
+       "at": 2.38
+      },
+      {
+       "text": "shipped",
+       "at": 2.66
+      },
+      {
+       "text": "—",
+       "at": 2.66
+      },
+      {
+       "text": "and",
+       "at": 3.48
+      },
+      {
+       "text": "the",
+       "at": 3.6
+      },
+      {
+       "text": "gold",
+       "at": 3.72
+      },
+      {
+       "text": "and",
+       "at": 3.96
+      },
+      {
+       "text": "silver",
+       "at": 4.08
+      },
+      {
+       "text": "beneath",
+       "at": 4.34
+      },
+      {
+       "text": "them",
+       "at": 4.66
+      },
+      {
+       "text": "drawn",
+       "at": 4.9
+      },
+      {
+       "text": "out",
+       "at": 5.14
+      },
+      {
+       "text": "of",
+       "at": 5.42
+      },
+      {
+       "text": "New",
+       "at": 5.54
+      },
+      {
+       "text": "York,",
+       "at": 5.72
+      },
+      {
+       "text": "whose",
+       "at": 6.38
+      },
+      {
+       "text": "banks",
+       "at": 6.48
+      },
+      {
+       "text": "held",
+       "at": 6.76
+      },
+      {
+       "text": "the",
+       "at": 6.96
+      },
+      {
+       "text": "reserves",
+       "at": 7.16
+      },
+      {
+       "text": "the",
+       "at": 7.44
+      },
+      {
+       "text": "whole",
+       "at": 7.66
+      },
+      {
+       "text": "country's",
+       "at": 7.86
+      },
+      {
+       "text": "paper",
+       "at": 8.3
+      },
+      {
+       "text": "rested",
+       "at": 8.6
+      },
+      {
+       "text": "on.",
+       "at": 8.96
+      }
+     ],
+     "zone": "center",
+     "out": 10.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ny-bank-interior",
+   "asset": {
+    "file": "photo-ny-bank-interior.jpg"
+   },
+   "credit": "Main banking hall, Anglo and London Paris National Bank · Library of Congress"
+  },
+  {
+   "shot_id": "E17_09",
+   "start": 86.548,
+   "end": 98.548,
+   "duration_s": 12.0,
+   "narration": {
+    "cue_id": "E17_015"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Three other pressures were closing on the same stock of coin: an order that public land be paid for in gold and silver; a Bank of England raising its price for money; and a cotton price beginning to slide.",
+     "groups": [
+      {
+       "text": "Three other pressures were closing on the same stock of coin:",
+       "at": 0.0
+      },
+      {
+       "text": "an order that public land be paid for in gold and silver;",
+       "at": 3.3
+      },
+      {
+       "text": "a Bank of England raising its price for money;",
+       "at": 6.48
+      },
+      {
+       "text": "and a cotton price beginning to slide.",
+       "at": 9.02
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-merchants-exchange",
+   "asset": {
+    "file": "photo-merchants-exchange.jpg"
+   },
+   "credit": "New York Merchants' Exchange · Library of Congress"
+  },
+  {
+   "shot_id": "E17_10",
+   "start": 98.548,
+   "end": 103.948,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_ids": [
+     "E17_016",
+     "E17_017"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Historians argue over which mattered most. The figures show them arriving together, at one vault.",
+     "words": [
+      {
+       "text": "Historians",
+       "at": 0.0
+      },
+      {
+       "text": "argue",
+       "at": 0.32
+      },
+      {
+       "text": "over",
+       "at": 0.66
+      },
+      {
+       "text": "which",
+       "at": 0.88
+      },
+      {
+       "text": "mattered",
+       "at": 1.08
+      },
+      {
+       "text": "most.",
+       "at": 1.34
+      },
+      {
+       "text": "The",
+       "at": 2.46
+      },
+      {
+       "text": "figures",
+       "at": 2.58
+      },
+      {
+       "text": "show",
+       "at": 2.82
+      },
+      {
+       "text": "them",
+       "at": 3.0
+      },
+      {
+       "text": "arriving",
+       "at": 3.14
+      },
+      {
+       "text": "together,",
+       "at": 3.48
+      },
+      {
+       "text": "at",
+       "at": 3.84
+      },
+      {
+       "text": "one",
+       "at": 4.26
+      },
+      {
+       "text": "vault.",
+       "at": 4.52
+      }
+     ],
+     "zone": "center",
+     "out": 5.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-construction",
+   "asset": {
+    "file": "photo-treasury-construction.jpg"
+   },
+   "credit": "The Treasury Building under construction · Library of Congress"
+  },
+  {
+   "shot_id": "E17_11",
+   "start": 103.948,
+   "end": 114.148,
+   "duration_s": 10.2,
+   "narration": {
+    "cue_ids": [
+     "E17_018",
+     "E17_019"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "So the question is not who stole the money. It is what happens to a paper banking system when the country's largest pile of money has to move through the city that can least spare its gold.",
+     "words": [
+      {
+       "text": "So",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.12
+      },
+      {
+       "text": "question",
+       "at": 0.22
+      },
+      {
+       "text": "is",
+       "at": 0.48
+      },
+      {
+       "text": "not",
+       "at": 0.68
+      },
+      {
+       "text": "who",
+       "at": 0.88
+      },
+      {
+       "text": "stole",
+       "at": 1.08
+      },
+      {
+       "text": "the",
+       "at": 1.44
+      },
+      {
+       "text": "money.",
+       "at": 1.6
+      },
+      {
+       "text": "It",
+       "at": 2.56
+      },
+      {
+       "text": "is",
+       "at": 2.66
+      },
+      {
+       "text": "what",
+       "at": 2.78
+      },
+      {
+       "text": "happens",
+       "at": 2.98
+      },
+      {
+       "text": "to",
+       "at": 3.34
+      },
+      {
+       "text": "a",
+       "at": 3.56
+      },
+      {
+       "text": "paper",
+       "at": 3.7
+      },
+      {
+       "text": "banking",
+       "at": 4.04
+      },
+      {
+       "text": "system",
+       "at": 4.38
+      },
+      {
+       "text": "when",
+       "at": 4.932
+      },
+      {
+       "text": "the",
+       "at": 5.26
+      },
+      {
+       "text": "country's",
+       "at": 5.36
+      },
+      {
+       "text": "largest",
+       "at": 5.72
+      },
+      {
+       "text": "pile",
+       "at": 6.12
+      },
+      {
+       "text": "of",
+       "at": 6.4
+      },
+      {
+       "text": "money",
+       "at": 6.56
+      },
+      {
+       "text": "has",
+       "at": 6.82
+      },
+      {
+       "text": "to",
+       "at": 7.06
+      },
+      {
+       "text": "move",
+       "at": 7.22
+      },
+      {
+       "text": "through",
+       "at": 7.44
+      },
+      {
+       "text": "the",
+       "at": 7.64
+      },
+      {
+       "text": "city",
+       "at": 7.8
+      },
+      {
+       "text": "that",
+       "at": 8.02
+      },
+      {
+       "text": "can",
+       "at": 8.2
+      },
+      {
+       "text": "least",
+       "at": 8.4
+      },
+      {
+       "text": "spare",
+       "at": 8.6
+      },
+      {
+       "text": "its",
+       "at": 8.86
+      },
+      {
+       "text": "gold.",
+       "at": 8.98
+      }
+     ],
+     "zone": "center",
+     "out": 10.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-writing-desk",
+   "asset": {
+    "file": "photo-writing-desk.jpg"
+   },
+   "credit": "Antique cabinet and writing desk · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_12",
+   "start": 114.148,
+   "end": 127.828,
+   "duration_s": 13.68,
+   "narration": {
+    "cue_id": "E17_020"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Since 1833 the government's money had not sat in a national bank; it sat in state banks chosen by the Treasury — the pet banks, twenty-three at first and about ninety by 1836 — and they lent the federal balances out.",
+     "words": [
+      {
+       "text": "Since",
+       "at": 0.0
+      },
+      {
+       "text": "1833",
+       "at": 0.22
+      },
+      {
+       "text": "the",
+       "at": 1.48
+      },
+      {
+       "text": "government's",
+       "at": 1.56
+      },
+      {
+       "text": "money",
+       "at": 1.92
+      },
+      {
+       "text": "had",
+       "at": 2.08
+      },
+      {
+       "text": "not",
+       "at": 2.28
+      },
+      {
+       "text": "sat",
+       "at": 2.42
+      },
+      {
+       "text": "in",
+       "at": 2.68
+      },
+      {
+       "text": "a",
+       "at": 2.9
+      },
+      {
+       "text": "national",
+       "at": 3.0
+      },
+      {
+       "text": "bank;",
+       "at": 3.36
+      },
+      {
+       "text": "it",
+       "at": 3.95
+      },
+      {
+       "text": "sat",
+       "at": 4.04
+      },
+      {
+       "text": "in",
+       "at": 4.32
+      },
+      {
+       "text": "state",
+       "at": 4.5
+      },
+      {
+       "text": "banks",
+       "at": 4.86
+      },
+      {
+       "text": "chosen",
+       "at": 5.16
+      },
+      {
+       "text": "by",
+       "at": 5.56
+      },
+      {
+       "text": "the",
+       "at": 5.94
+      },
+      {
+       "text": "Treasury",
+       "at": 6.12
+      },
+      {
+       "text": "—",
+       "at": 6.12
+      },
+      {
+       "text": "the",
+       "at": 6.932
+      },
+      {
+       "text": "pet",
+       "at": 6.98
+      },
+      {
+       "text": "banks,",
+       "at": 7.28
+      },
+      {
+       "text": "twenty-three",
+       "at": 8.04
+      },
+      {
+       "text": "at",
+       "at": 8.32
+      },
+      {
+       "text": "first",
+       "at": 8.54
+      },
+      {
+       "text": "and",
+       "at": 8.8
+      },
+      {
+       "text": "about",
+       "at": 9.0
+      },
+      {
+       "text": "ninety",
+       "at": 9.24
+      },
+      {
+       "text": "by",
+       "at": 9.78
+      },
+      {
+       "text": "1836",
+       "at": 10.04
+      },
+      {
+       "text": "—",
+       "at": 10.04
+      },
+      {
+       "text": "and",
+       "at": 10.84
+      },
+      {
+       "text": "they",
+       "at": 11.64
+      },
+      {
+       "text": "lent",
+       "at": 11.8
+      },
+      {
+       "text": "the",
+       "at": 12.04
+      },
+      {
+       "text": "federal",
+       "at": 12.22
+      },
+      {
+       "text": "balances",
+       "at": 12.54
+      },
+      {
+       "text": "out.",
+       "at": 13.0
+      }
+     ],
+     "zone": "center",
+     "out": 13.68
+    },
+    "focal": {
+     "x": 0.3688,
+     "y": 0.5243
+    }
+   },
+   "asset_id": "photo-bank-monster",
+   "asset": {
+    "file": "photo-bank-monster.jpg"
+   },
+   "credit": "General Jackson slaying the many-headed monster · Library of Congress"
+  },
+  {
+   "shot_id": "E17_13",
+   "start": 127.828,
+   "end": 137.9081,
+   "duration_s": 10.08,
+   "narration": {
+    "cue_id": "E17_021"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "140,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.62,
+       "value": 0
+      },
+      {
+       "at": 4.26,
+       "value": 95000000
+      },
+      {
+       "at": 4.8,
+       "value": 140000000
+      }
+     ],
+     "out": 10.08,
+     "claim": "C04",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "MORE THAN · NOTES",
+     "reveal": [
+      2.62,
+      3.3200000000000003
+     ],
+     "out": 10.08
+    },
+    "focal": {
+     "x": 0.3944,
+     "y": 0.644
+    }
+   },
+   "asset_id": "photo-banknote",
+   "asset": {
+    "file": "photo-banknote.jpg"
+   },
+   "credit": "$20 note, Bank of Bennington, Vermont · Harvard Baker Library"
+  },
+  {
+   "shot_id": "E17_14",
+   "start": 137.9081,
+   "end": 143.928,
+   "duration_s": 6.02,
+   "narration": {
+    "cue_id": "E17_021"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "457,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.78,
+       "value": 324000000
+      },
+      {
+       "at": 4.42,
+       "value": 457000000
+      }
+     ],
+     "out": 6.02,
+     "claim": "C04",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "MORE THAN · LOANS",
+     "reveal": [
+      1.78,
+      2.48
+     ],
+     "out": 6.02
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-first-bank",
+   "asset": {
+    "file": "photo-first-bank.jpg"
+   },
+   "credit": "First Bank of the United States, Philadelphia · Library of Congress"
+  },
+  {
+   "shot_id": "E17_15",
+   "start": 143.928,
+   "end": 162.356,
+   "duration_s": 18.428,
+   "narration": {
+    "cue_id": "E17_022"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "AN ACT TO REGULATE THE DEPOSITES OF THE PUBLIC MONEY",
+     "reveal": [
+      13.328,
+      14.128
+     ],
+     "out": 18.428
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6512,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-deposit-act",
+   "asset": {
+    "file": "doc-deposit-act.jpg"
+   },
+   "credit": "Deposit Act of June 23, 1836, 5 Stat. 55 · U.S. Statutes at Large via govinfo"
+  },
+  {
+   "shot_id": "E17_16",
+   "start": 162.356,
+   "end": 170.036,
+   "duration_s": 7.68,
+   "narration": {
+    "cue_id": "E17_023"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The shares followed each state's representation in Congress; the payments would come quarterly, in January, April, July and October.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "shares",
+       "at": 0.2
+      },
+      {
+       "text": "followed",
+       "at": 0.44
+      },
+      {
+       "text": "each",
+       "at": 0.8
+      },
+      {
+       "text": "state's",
+       "at": 1.04
+      },
+      {
+       "text": "representation",
+       "at": 1.34
+      },
+      {
+       "text": "in",
+       "at": 1.98
+      },
+      {
+       "text": "Congress;",
+       "at": 2.14
+      },
+      {
+       "text": "the",
+       "at": 3.02
+      },
+      {
+       "text": "payments",
+       "at": 3.08
+      },
+      {
+       "text": "would",
+       "at": 3.44
+      },
+      {
+       "text": "come",
+       "at": 3.984
+      },
+      {
+       "text": "quarterly,",
+       "at": 4.2
+      },
+      {
+       "text": "in",
+       "at": 4.62
+      },
+      {
+       "text": "January,",
+       "at": 5.06
+      },
+      {
+       "text": "April,",
+       "at": 5.38
+      },
+      {
+       "text": "July",
+       "at": 6.0
+      },
+      {
+       "text": "and",
+       "at": 6.3
+      },
+      {
+       "text": "October.",
+       "at": 6.44
+      }
+     ],
+     "zone": "center",
+     "out": 7.68
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-senate-declaration",
+   "asset": {
+    "file": "photo-senate-declaration.jpg"
+   },
+   "credit": "Declaration of the Senate, presidential election results · National Archives"
+  },
+  {
+   "shot_id": "E17_17",
+   "start": 170.036,
+   "end": 175.8161,
+   "duration_s": 5.78,
+   "narration": {
+    "cue_id": "E17_024"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And keep three figures apart, because the story lives in their difference: the surplus certified on paper;",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "keep",
+       "at": 0.12
+      },
+      {
+       "text": "three",
+       "at": 0.32
+      },
+      {
+       "text": "figures",
+       "at": 0.54
+      },
+      {
+       "text": "apart,",
+       "at": 0.84
+      },
+      {
+       "text": "because",
+       "at": 1.1
+      },
+      {
+       "text": "the",
+       "at": 1.66
+      },
+      {
+       "text": "story",
+       "at": 1.8
+      },
+      {
+       "text": "lives",
+       "at": 2.14
+      },
+      {
+       "text": "in",
+       "at": 2.48
+      },
+      {
+       "text": "their",
+       "at": 2.6
+      },
+      {
+       "text": "difference:",
+       "at": 2.72
+      },
+      {
+       "text": "the",
+       "at": 3.74
+      },
+      {
+       "text": "surplus",
+       "at": 3.86
+      },
+      {
+       "text": "certified",
+       "at": 4.34
+      },
+      {
+       "text": "on",
+       "at": 4.72
+      },
+      {
+       "text": "paper;",
+       "at": 4.9
+      }
+     ],
+     "zone": "center",
+     "out": 5.78
+    },
+    "focal": {
+     "x": 0.5727,
+     "y": 0.3667
+    }
+   },
+   "asset_id": "photo-scales",
+   "asset": {
+    "file": "photo-scales.jpg"
+   },
+   "credit": "A woman with a pair of scales, by Pieter de Hooch · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_18",
+   "start": 175.8161,
+   "end": 186.476,
+   "duration_s": 10.66,
+   "narration": {
+    "cue_id": "E17_024"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "the transfers ordered to prepare the ground — about thirty-eight million dollars of balances shifted between banks; and what would actually reach the states, a third figure nobody yet knew.",
+     "words": [
+      {
+       "text": "the",
+       "at": 0.0
+      },
+      {
+       "text": "transfers",
+       "at": 0.04
+      },
+      {
+       "text": "ordered",
+       "at": 0.6
+      },
+      {
+       "text": "to",
+       "at": 1.0
+      },
+      {
+       "text": "prepare",
+       "at": 1.22
+      },
+      {
+       "text": "the",
+       "at": 1.56
+      },
+      {
+       "text": "ground",
+       "at": 1.68
+      },
+      {
+       "text": "—",
+       "at": 1.68
+      },
+      {
+       "text": "about",
+       "at": 2.48
+      },
+      {
+       "text": "thirty-eight",
+       "at": 2.84
+      },
+      {
+       "text": "million",
+       "at": 3.2
+      },
+      {
+       "text": "dollars",
+       "at": 3.53
+      },
+      {
+       "text": "of",
+       "at": 3.62
+      },
+      {
+       "text": "balances",
+       "at": 4.06
+      },
+      {
+       "text": "shifted",
+       "at": 4.46
+      },
+      {
+       "text": "between",
+       "at": 4.8
+      },
+      {
+       "text": "banks;",
+       "at": 5.16
+      },
+      {
+       "text": "and",
+       "at": 6.08
+      },
+      {
+       "text": "what",
+       "at": 6.24
+      },
+      {
+       "text": "would",
+       "at": 6.36
+      },
+      {
+       "text": "actually",
+       "at": 6.52
+      },
+      {
+       "text": "reach",
+       "at": 6.96
+      },
+      {
+       "text": "the",
+       "at": 7.3
+      },
+      {
+       "text": "states,",
+       "at": 7.5
+      },
+      {
+       "text": "a",
+       "at": 8.2
+      },
+      {
+       "text": "third",
+       "at": 8.28
+      },
+      {
+       "text": "figure",
+       "at": 8.52
+      },
+      {
+       "text": "nobody",
+       "at": 8.78
+      },
+      {
+       "text": "yet",
+       "at": 9.1
+      },
+      {
+       "text": "knew.",
+       "at": 9.42
+      }
+     ],
+     "zone": "center",
+     "out": 10.66
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-partners-desk",
+   "asset": {
+    "file": "photo-partners-desk.jpg"
+   },
+   "credit": "Sir Rowland Hill's desk · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_19",
+   "start": 186.476,
+   "end": 193.296,
+   "duration_s": 6.82,
+   "narration": {
+    "cue_ids": [
+     "E17_025",
+     "E17_026"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now watch the machine run. A state's share had to be standing in the right bank, in the right state, before each instalment fell due.",
+     "groups": [
+      {
+       "text": "Now watch the machine run.",
+       "at": 0.0
+      },
+      {
+       "text": "A state's share had to be standing in the right bank, in the right state,",
+       "at": 1.94
+      },
+      {
+       "text": "before each instalment fell due.",
+       "at": 5.04
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "map-usa-1840",
+   "asset": {
+    "file": "map-usa-1840.jpg"
+   },
+   "credit": "Map of the United States of North America by David H. Burr, 1839 · Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_20",
+   "start": 193.296,
+   "end": 202.8561,
+   "duration_s": 9.56,
+   "narration": {
+    "cue_id": "E17_027"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "38,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 6.8,
+       "value": 0
+      },
+      {
+       "at": 8.22,
+       "value": 38000000
+      }
+     ],
+     "out": 9.56,
+     "claim": "C06",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "ABOUT · SHIFTED BALANCES",
+     "reveal": [
+      6.8,
+      7.5
+     ],
+     "out": 9.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-plan",
+   "asset": {
+    "file": "photo-bank-plan.jpg"
+   },
+   "credit": "Second Bank of the United States, plan of the 2nd story · Library of Congress"
+  },
+  {
+   "shot_id": "E17_21",
+   "start": 202.8561,
+   "end": 205.996,
+   "duration_s": 3.14,
+   "narration": {
+    "cue_id": "E17_027"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "26,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.54,
+       "value": 26000000
+      }
+     ],
+     "out": 3.14,
+     "claim": "C06",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "BY THE NEW YEAR",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 3.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-mint-philadelphia",
+   "asset": {
+    "file": "photo-mint-philadelphia.jpg"
+   },
+   "credit": "U.S. Mint, Philadelphia · Library of Congress"
+  },
+  {
+   "shot_id": "E17_22",
+   "start": 205.996,
+   "end": 216.616,
+   "duration_s": 10.62,
+   "narration": {
+    "cue_ids": [
+     "E17_028",
+     "E17_029"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The orders ran downhill to one place. New York's deposit banks were the hub of the system: they held the largest federal balances, and their coin underpinned the country's paper.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.434
+      },
+      {
+       "text": "orders",
+       "at": 0.54
+      },
+      {
+       "text": "ran",
+       "at": 0.82
+      },
+      {
+       "text": "downhill",
+       "at": 1.12
+      },
+      {
+       "text": "to",
+       "at": 1.58
+      },
+      {
+       "text": "one",
+       "at": 1.78
+      },
+      {
+       "text": "place.",
+       "at": 1.98
+      },
+      {
+       "text": "New",
+       "at": 2.964
+      },
+      {
+       "text": "York's",
+       "at": 3.16
+      },
+      {
+       "text": "deposit",
+       "at": 3.42
+      },
+      {
+       "text": "banks",
+       "at": 3.76
+      },
+      {
+       "text": "were",
+       "at": 4.04
+      },
+      {
+       "text": "the",
+       "at": 4.2
+      },
+      {
+       "text": "hub",
+       "at": 4.34
+      },
+      {
+       "text": "of",
+       "at": 4.64
+      },
+      {
+       "text": "the",
+       "at": 4.76
+      },
+      {
+       "text": "system:",
+       "at": 4.88
+      },
+      {
+       "text": "they",
+       "at": 5.734
+      },
+      {
+       "text": "held",
+       "at": 5.86
+      },
+      {
+       "text": "the",
+       "at": 6.06
+      },
+      {
+       "text": "largest",
+       "at": 6.24
+      },
+      {
+       "text": "federal",
+       "at": 6.68
+      },
+      {
+       "text": "balances,",
+       "at": 7.0
+      },
+      {
+       "text": "and",
+       "at": 7.954
+      },
+      {
+       "text": "their",
+       "at": 8.06
+      },
+      {
+       "text": "coin",
+       "at": 8.18
+      },
+      {
+       "text": "underpinned",
+       "at": 8.52
+      },
+      {
+       "text": "the",
+       "at": 8.94
+      },
+      {
+       "text": "country's",
+       "at": 9.12
+      },
+      {
+       "text": "paper.",
+       "at": 9.44
+      }
+     ],
+     "zone": "center",
+     "out": 10.62
+    },
+    "focal": {
+     "x": 0.4995,
+     "y": 0.212
+    }
+   },
+   "asset_id": "photo-archive-docs",
+   "asset": {
+    "file": "photo-archive-docs.jpg"
+   },
+   "credit": "Researchers at the Dallas Municipal Archives · Library of Congress"
+  },
+  {
+   "shot_id": "E17_23",
+   "start": 216.616,
+   "end": 222.344,
+   "duration_s": 5.728,
+   "narration": {
+    "cue_id": "E17_030"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Every transfer that moved a balance out of New York took coin with it, or called coin after it.",
+     "words": [
+      {
+       "text": "Every",
+       "at": 0.154
+      },
+      {
+       "text": "transfer",
+       "at": 0.508
+      },
+      {
+       "text": "that",
+       "at": 1.098
+      },
+      {
+       "text": "moved",
+       "at": 1.188
+      },
+      {
+       "text": "a",
+       "at": 1.388
+      },
+      {
+       "text": "balance",
+       "at": 1.588
+      },
+      {
+       "text": "out",
+       "at": 1.888
+      },
+      {
+       "text": "of",
+       "at": 2.028
+      },
+      {
+       "text": "New",
+       "at": 2.128
+      },
+      {
+       "text": "York",
+       "at": 2.308
+      },
+      {
+       "text": "took",
+       "at": 2.468
+      },
+      {
+       "text": "coin",
+       "at": 2.728
+      },
+      {
+       "text": "with",
+       "at": 3.088
+      },
+      {
+       "text": "it,",
+       "at": 3.308
+      },
+      {
+       "text": "or",
+       "at": 3.448
+      },
+      {
+       "text": "called",
+       "at": 3.908
+      },
+      {
+       "text": "coin",
+       "at": 4.208
+      },
+      {
+       "text": "after",
+       "at": 4.508
+      },
+      {
+       "text": "it.",
+       "at": 4.808
+      }
+     ],
+     "zone": "center",
+     "out": 5.728
+    },
+    "focal": {
+     "x": 0.2752,
+     "y": 0.213
+    }
+   },
+   "asset_id": "photo-vault-transfer",
+   "asset": {
+    "file": "photo-vault-transfer.jpg"
+   },
+   "credit": "Transfer of money from the Treasurer's vault · Library of Congress"
+  },
+  {
+   "shot_id": "E17_24",
+   "start": 222.344,
+   "end": 242.224,
+   "duration_s": 19.88,
+   "narration": {
+    "cue_ids": [
+     "E17_031",
+     "E17_032",
+     "E17_033",
+     "E17_034",
+     "E17_035"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "reveal": [
+      0.4,
+      15.0
+     ],
+     "out": 19.88,
+     "unit": "$M",
+     "points": [
+      {
+       "x": 1836.667,
+       "label": "SEP 1 '36",
+       "value": 7.2,
+       "valueText": "$7.2M",
+       "claim": "C15"
+      },
+      {
+       "x": 1837.167,
+       "label": "MAR 1 '37",
+       "value": 2.8,
+       "valueText": "$2.8M",
+       "claim": "C15"
+      },
+      {
+       "x": 1837.333,
+       "label": "MAY 1 '37",
+       "value": 1.5,
+       "valueText": "$1.5M",
+       "claim": "C15"
+      }
+     ]
+    },
+    "source": "ROUSSEAU · JOURNAL OF ECONOMIC HISTORY",
+    "title": {
+     "text": "NEW YORK'S COIN — THE VAULT CLOCK",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 19.88
+    }
+   },
+   "asset_id": "photo-treasury-vault",
+   "asset": {
+    "file": "photo-treasury-vault.jpg"
+   }
+  },
+  {
+   "shot_id": "E17_25",
+   "start": 242.224,
+   "end": 246.004,
+   "duration_s": 3.78,
+   "narration": {
+    "cue_id": "E17_036"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But the distribution was not the only hand on the vault.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.12
+      },
+      {
+       "text": "distribution",
+       "at": 0.24
+      },
+      {
+       "text": "was",
+       "at": 0.58
+      },
+      {
+       "text": "not",
+       "at": 1.06
+      },
+      {
+       "text": "the",
+       "at": 1.22
+      },
+      {
+       "text": "only",
+       "at": 1.4
+      },
+      {
+       "text": "hand",
+       "at": 1.66
+      },
+      {
+       "text": "on",
+       "at": 2.0
+      },
+      {
+       "text": "the",
+       "at": 2.14
+      },
+      {
+       "text": "vault.",
+       "at": 2.26
+      }
+     ],
+     "zone": "center",
+     "out": 3.78
+    },
+    "focal": {
+     "x": 0.6529,
+     "y": 0.4975
+    }
+   },
+   "asset_id": "photo-pet-cartoon",
+   "asset": {
+    "file": "photo-pet-cartoon.jpg"
+   },
+   "credit": "'Uncle Sam's pet pups!' · Library of Congress"
+  },
+  {
+   "shot_id": "E17_26",
+   "start": 246.004,
+   "end": 259.084,
+   "duration_s": 13.08,
+   "narration": {
+    "cue_ids": [
+     "E17_037",
+     "E17_038"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Two more drains opened on the same coin. The first was the Specie Circular, issued that July: after August 15, 1836, the land offices would take only gold and silver for public land.",
+     "words": [
+      {
+       "text": "Two",
+       "at": 0.0
+      },
+      {
+       "text": "more",
+       "at": 0.16
+      },
+      {
+       "text": "drains",
+       "at": 0.42
+      },
+      {
+       "text": "opened",
+       "at": 0.78
+      },
+      {
+       "text": "on",
+       "at": 1.18
+      },
+      {
+       "text": "the",
+       "at": 1.44
+      },
+      {
+       "text": "same",
+       "at": 1.6
+      },
+      {
+       "text": "coin.",
+       "at": 1.78
+      },
+      {
+       "text": "The",
+       "at": 2.88
+      },
+      {
+       "text": "first",
+       "at": 3.0
+      },
+      {
+       "text": "was",
+       "at": 3.26
+      },
+      {
+       "text": "the",
+       "at": 3.54
+      },
+      {
+       "text": "Specie",
+       "at": 3.78
+      },
+      {
+       "text": "Circular,",
+       "at": 4.08
+      },
+      {
+       "text": "issued",
+       "at": 5.28
+      },
+      {
+       "text": "that",
+       "at": 5.48
+      },
+      {
+       "text": "July:",
+       "at": 5.66
+      },
+      {
+       "text": "after",
+       "at": 6.5
+      },
+      {
+       "text": "August",
+       "at": 6.64
+      },
+      {
+       "text": "15,",
+       "at": 6.98
+      },
+      {
+       "text": "1836,",
+       "at": 7.35
+      },
+      {
+       "text": "the",
+       "at": 7.72
+      },
+      {
+       "text": "land",
+       "at": 8.9
+      },
+      {
+       "text": "offices",
+       "at": 9.18
+      },
+      {
+       "text": "would",
+       "at": 9.52
+      },
+      {
+       "text": "take",
+       "at": 9.78
+      },
+      {
+       "text": "only",
+       "at": 9.98
+      },
+      {
+       "text": "gold",
+       "at": 10.36
+      },
+      {
+       "text": "and",
+       "at": 10.74
+      },
+      {
+       "text": "silver",
+       "at": 11.0
+      },
+      {
+       "text": "for",
+       "at": 11.3
+      },
+      {
+       "text": "public",
+       "at": 11.6
+      },
+      {
+       "text": "land.",
+       "at": 11.92
+      }
+     ],
+     "zone": "center",
+     "out": 13.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "map-public-lands",
+   "asset": {
+    "file": "map-public-lands.jpg"
+   },
+   "credit": "Map showing the lands assigned to emigrant Indians west of Arkansas & Missouri, 1836 · Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_27",
+   "start": 259.084,
+   "end": 264.5042,
+   "duration_s": 5.42,
+   "narration": {
+    "cue_id": "E17_039"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"to discourage the ruinous extension of bank issues and bank credits\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 5.42
+    },
+    "attribution": {
+     "text": "SPECIE CIRCULAR · JULY 11, 1836",
+     "reveal": [
+      1.85,
+      2.45
+     ],
+     "out": 5.42
+    }
+   }
+  },
+  {
+   "shot_id": "E17_28",
+   "start": 264.5042,
+   "end": 273.984,
+   "duration_s": 9.48,
+   "narration": {
+    "cue_id": "E17_039"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "3,480,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 4.66,
+       "value": 0
+      },
+      {
+       "at": 6.64,
+       "value": 3480000
+      }
+     ],
+     "out": 9.48,
+     "claim": "C14",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "NEARLY · LAND RECEIPTS",
+     "reveal": [
+      4.66,
+      5.36
+     ],
+     "out": 9.48
+    },
+    "focal": {
+     "x": 0.3841,
+     "y": 0.7904
+    }
+   },
+   "asset_id": "photo-western-land",
+   "asset": {
+    "file": "photo-western-land.jpg"
+   },
+   "credit": "The Oregon Trail, by Albert Bierstadt · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_29",
+   "start": 273.984,
+   "end": 280.024,
+   "duration_s": 6.04,
+   "narration": {
+    "cue_id": "E17_040"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What the Circular did was pull coin westward to the land offices — away from New York.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.08
+      },
+      {
+       "text": "Circular",
+       "at": 0.26
+      },
+      {
+       "text": "did",
+       "at": 0.46
+      },
+      {
+       "text": "was",
+       "at": 0.9
+      },
+      {
+       "text": "pull",
+       "at": 1.46
+      },
+      {
+       "text": "coin",
+       "at": 1.8
+      },
+      {
+       "text": "westward",
+       "at": 2.14
+      },
+      {
+       "text": "to",
+       "at": 2.74
+      },
+      {
+       "text": "the",
+       "at": 2.92
+      },
+      {
+       "text": "land",
+       "at": 3.08
+      },
+      {
+       "text": "offices",
+       "at": 3.32
+      },
+      {
+       "text": "—",
+       "at": 3.32
+      },
+      {
+       "text": "away",
+       "at": 4.34
+      },
+      {
+       "text": "from",
+       "at": 4.52
+      },
+      {
+       "text": "New",
+       "at": 4.8
+      },
+      {
+       "text": "York.",
+       "at": 5.02
+      }
+     ],
+     "zone": "center",
+     "out": 6.04
+    },
+    "focal": {
+     "x": 0.6207,
+     "y": 0.4049
+    }
+   },
+   "asset_id": "photo-buffalo-street",
+   "asset": {
+    "file": "photo-buffalo-street.jpg"
+   },
+   "credit": "Main Street, Buffalo · Library of Congress"
+  },
+  {
+   "shot_id": "E17_30",
+   "start": 280.024,
+   "end": 288.392,
+   "duration_s": 8.368,
+   "narration": {
+    "cue_id": "E17_041"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "4.0",
+     "count": true,
+     "anchors": [
+      {
+       "at": 5.2,
+       "value": 7.8
+      },
+      {
+       "at": 6.84,
+       "value": 4.0
+      }
+     ],
+     "out": 8.368,
+     "claim": "C16",
+     "prefix": "£"
+    },
+    "label": {
+     "text": "ENGLAND'S BULLION",
+     "reveal": [
+      5.2,
+      5.9
+     ],
+     "out": 8.368
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-of-england",
+   "asset": {
+    "file": "photo-bank-of-england.jpg"
+   },
+   "credit": "Bank of England and Royal Exchange, London · Library of Congress"
+  },
+  {
+   "shot_id": "E17_31",
+   "start": 288.392,
+   "end": 298.892,
+   "duration_s": 10.5,
+   "narration": {
+    "cue_id": "E17_042"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "5.0",
+     "count": true,
+     "anchors": [
+      {
+       "at": 2.32,
+       "value": 4
+      },
+      {
+       "at": 2.37,
+       "value": 4.5
+      },
+      {
+       "at": 4.24,
+       "value": 5
+      }
+     ],
+     "out": 10.5,
+     "claim": "C16",
+     "unit": "%"
+    },
+    "label": {
+     "text": "THE BANK RATE",
+     "reveal": [
+      2.32,
+      3.0199999999999996
+     ],
+     "out": 10.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-london-boe",
+   "asset": {
+    "file": "photo-london-boe.jpg"
+   },
+   "credit": "The Bank of England, London · Rijksmuseum"
+  },
+  {
+   "shot_id": "E17_32",
+   "start": 298.892,
+   "end": 303.012,
+   "duration_s": 4.12,
+   "narration": {
+    "cue_id": "E17_043"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The boom's fuel — British credit — was being called home.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "boom's",
+       "at": 0.14
+      },
+      {
+       "text": "fuel",
+       "at": 0.34
+      },
+      {
+       "text": "—",
+       "at": 0.34
+      },
+      {
+       "text": "British",
+       "at": 1.02
+      },
+      {
+       "text": "credit",
+       "at": 1.28
+      },
+      {
+       "text": "—",
+       "at": 1.28
+      },
+      {
+       "text": "was",
+       "at": 1.96
+      },
+      {
+       "text": "being",
+       "at": 2.06
+      },
+      {
+       "text": "called",
+       "at": 2.28
+      },
+      {
+       "text": "home.",
+       "at": 2.6
+      }
+     ],
+     "zone": "center",
+     "out": 4.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-storm-sea",
+   "asset": {
+    "file": "photo-storm-sea.jpg"
+   },
+   "credit": "Sailing ship and steamer in a stormy sea · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_33",
+   "start": 303.012,
+   "end": 305.452,
+   "duration_s": 2.44,
+   "narration": {
+    "cue_id": "E17_044"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And underneath everything sat cotton.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "underneath",
+       "at": 0.1
+      },
+      {
+       "text": "everything",
+       "at": 0.42
+      },
+      {
+       "text": "sat",
+       "at": 0.9
+      },
+      {
+       "text": "cotton.",
+       "at": 1.26
+      }
+     ],
+     "zone": "center",
+     "out": 2.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-cotton-press",
+   "asset": {
+    "file": "photo-cotton-press.jpg"
+   },
+   "credit": "Cotton press · Library of Congress"
+  },
+  {
+   "shot_id": "E17_34",
+   "start": 305.452,
+   "end": 312.1522,
+   "duration_s": 6.7,
+   "narration": {
+    "cue_id": "E17_045"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "600,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.24,
+       "value": 300000000
+      },
+      {
+       "at": 4.54,
+       "value": 600000000
+      }
+     ],
+     "out": 6.7,
+     "claim": "C19",
+     "unit": " LB"
+    },
+    "label": {
+     "text": "OVER · COTTON PRODUCTION",
+     "reveal": [
+      3.24,
+      3.9400000000000004
+     ],
+     "out": 6.7
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ny-harbor",
+   "asset": {
+    "file": "photo-ny-harbor.jpg"
+   },
+   "credit": "Steam tugs Columbus and Alert · Library of Congress"
+  },
+  {
+   "shot_id": "E17_35",
+   "start": 312.1522,
+   "end": 319.272,
+   "duration_s": 7.12,
+   "narration": {
+    "cue_id": "E17_045"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "10",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.22,
+       "value": 18
+      },
+      {
+       "at": 4.54,
+       "value": 10
+      }
+     ],
+     "out": 7.12,
+     "claim": "C19",
+     "unit": "¢"
+    },
+    "label": {
+     "text": "BELOW · NEW ORLEANS PRICE",
+     "reveal": [
+      1.22,
+      1.92
+     ],
+     "out": 7.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-exchange-philadelphia",
+   "asset": {
+    "file": "photo-exchange-philadelphia.jpg"
+   },
+   "credit": "Philadelphia Exchange · Library of Congress"
+  },
+  {
+   "shot_id": "E17_36",
+   "start": 319.272,
+   "end": 325.072,
+   "duration_s": 5.8,
+   "narration": {
+    "cue_id": "E17_046"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In the first months of 1837, the price in England fell another thirty to forty percent.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.1
+      },
+      {
+       "text": "first",
+       "at": 0.22
+      },
+      {
+       "text": "months",
+       "at": 0.44
+      },
+      {
+       "text": "of",
+       "at": 0.7
+      },
+      {
+       "text": "1837,",
+       "at": 0.8
+      },
+      {
+       "text": "the",
+       "at": 1.94
+      },
+      {
+       "text": "price",
+       "at": 2.02
+      },
+      {
+       "text": "in",
+       "at": 2.3
+      },
+      {
+       "text": "England",
+       "at": 2.42
+      },
+      {
+       "text": "fell",
+       "at": 2.72
+      },
+      {
+       "text": "another",
+       "at": 2.96
+      },
+      {
+       "text": "thirty",
+       "at": 3.28
+      },
+      {
+       "text": "to",
+       "at": 3.7
+      },
+      {
+       "text": "forty",
+       "at": 3.84
+      },
+      {
+       "text": "percent.",
+       "at": 4.24
+      }
+     ],
+     "zone": "center",
+     "out": 5.8
+    },
+    "focal": {
+     "x": 0.5133,
+     "y": 0.3572
+    }
+   },
+   "asset_id": "photo-almanac",
+   "asset": {
+    "file": "photo-almanac.jpg"
+   },
+   "credit": "Davy Crockett's Almanack, 1836 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_37",
+   "start": 325.072,
+   "end": 338.212,
+   "duration_s": 13.14,
+   "narration": {
+    "cue_ids": [
+     "E17_047",
+     "E17_048",
+     "E17_049"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Which pressure weighed most — the distribution, the Circular, London, cotton — is argued to this day. The vault did not weigh them. It held a million and a half dollars, and two instalments were still to come.",
+     "words": [
+      {
+       "text": "Which",
+       "at": 0.0
+      },
+      {
+       "text": "pressure",
+       "at": 0.12
+      },
+      {
+       "text": "weighed",
+       "at": 0.44
+      },
+      {
+       "text": "most",
+       "at": 0.62
+      },
+      {
+       "text": "—",
+       "at": 0.62
+      },
+      {
+       "text": "the",
+       "at": 1.34
+      },
+      {
+       "text": "distribution,",
+       "at": 1.44
+      },
+      {
+       "text": "the",
+       "at": 2.32
+      },
+      {
+       "text": "Circular,",
+       "at": 2.42
+      },
+      {
+       "text": "London,",
+       "at": 2.94
+      },
+      {
+       "text": "cotton",
+       "at": 3.86
+      },
+      {
+       "text": "—",
+       "at": 3.86
+      },
+      {
+       "text": "is",
+       "at": 4.58
+      },
+      {
+       "text": "argued",
+       "at": 4.68
+      },
+      {
+       "text": "to",
+       "at": 5.06
+      },
+      {
+       "text": "this",
+       "at": 5.32
+      },
+      {
+       "text": "day.",
+       "at": 5.52
+      },
+      {
+       "text": "The",
+       "at": 6.6
+      },
+      {
+       "text": "vault",
+       "at": 6.76
+      },
+      {
+       "text": "did",
+       "at": 6.92
+      },
+      {
+       "text": "not",
+       "at": 7.14
+      },
+      {
+       "text": "weigh",
+       "at": 7.36
+      },
+      {
+       "text": "them.",
+       "at": 7.48
+      },
+      {
+       "text": "It",
+       "at": 8.38
+      },
+      {
+       "text": "held",
+       "at": 8.48
+      },
+      {
+       "text": "a",
+       "at": 8.72
+      },
+      {
+       "text": "million",
+       "at": 8.84
+      },
+      {
+       "text": "and",
+       "at": 9.16
+      },
+      {
+       "text": "a",
+       "at": 9.34
+      },
+      {
+       "text": "half",
+       "at": 9.4
+      },
+      {
+       "text": "dollars,",
+       "at": 9.6
+      },
+      {
+       "text": "and",
+       "at": 9.88
+      },
+      {
+       "text": "two",
+       "at": 10.68
+      },
+      {
+       "text": "instalments",
+       "at": 10.88
+      },
+      {
+       "text": "were",
+       "at": 11.38
+      },
+      {
+       "text": "still",
+       "at": 11.56
+      },
+      {
+       "text": "to",
+       "at": 11.8
+      },
+      {
+       "text": "come.",
+       "at": 11.98
+      }
+     ],
+     "zone": "center",
+     "out": 13.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-vault-doorway",
+   "asset": {
+    "file": "photo-vault-doorway.jpg"
+   },
+   "credit": "First Bank of the United States, doorway · Library of Congress"
+  },
+  {
+   "shot_id": "E17_38",
+   "start": 338.212,
+   "end": 350.852,
+   "duration_s": 12.64,
+   "narration": {
+    "cue_ids": [
+     "E17_050",
+     "E17_051"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The break came in waves, the first far from New York. On March 4, 1837, Hermann, Briggs and Company of New Orleans — cotton factors whose advances the crop would no longer repay — failed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "break",
+       "at": 0.08
+      },
+      {
+       "text": "came",
+       "at": 0.34
+      },
+      {
+       "text": "in",
+       "at": 0.58
+      },
+      {
+       "text": "waves,",
+       "at": 0.74
+      },
+      {
+       "text": "the",
+       "at": 1.668
+      },
+      {
+       "text": "first",
+       "at": 1.78
+      },
+      {
+       "text": "far",
+       "at": 2.04
+      },
+      {
+       "text": "from",
+       "at": 2.26
+      },
+      {
+       "text": "New",
+       "at": 2.46
+      },
+      {
+       "text": "York.",
+       "at": 2.6
+      },
+      {
+       "text": "On",
+       "at": 3.5
+      },
+      {
+       "text": "March",
+       "at": 3.64
+      },
+      {
+       "text": "4,",
+       "at": 3.88
+      },
+      {
+       "text": "1837,",
+       "at": 4.5
+      },
+      {
+       "text": "Hermann,",
+       "at": 5.448
+      },
+      {
+       "text": "Briggs",
+       "at": 5.74
+      },
+      {
+       "text": "and",
+       "at": 6.14
+      },
+      {
+       "text": "Company",
+       "at": 6.32
+      },
+      {
+       "text": "of",
+       "at": 6.64
+      },
+      {
+       "text": "New",
+       "at": 6.84
+      },
+      {
+       "text": "Orleans",
+       "at": 7.0
+      },
+      {
+       "text": "—",
+       "at": 7.0
+      },
+      {
+       "text": "cotton",
+       "at": 7.72
+      },
+      {
+       "text": "factors",
+       "at": 7.96
+      },
+      {
+       "text": "whose",
+       "at": 8.4
+      },
+      {
+       "text": "advances",
+       "at": 8.64
+      },
+      {
+       "text": "the",
+       "at": 9.14
+      },
+      {
+       "text": "crop",
+       "at": 9.4
+      },
+      {
+       "text": "would",
+       "at": 9.68
+      },
+      {
+       "text": "no",
+       "at": 9.92
+      },
+      {
+       "text": "longer",
+       "at": 10.08
+      },
+      {
+       "text": "repay",
+       "at": 10.38
+      },
+      {
+       "text": "—",
+       "at": 10.38
+      },
+      {
+       "text": "failed.",
+       "at": 11.4
+      }
+     ],
+     "zone": "center",
+     "out": 12.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-closed-shop",
+   "asset": {
+    "file": "photo-closed-shop.jpg"
+   },
+   "credit": "B. D. Stewart Morocco Leather Manufactory · Library of Congress"
+  },
+  {
+   "shot_id": "E17_39",
+   "start": 350.852,
+   "end": 358.432,
+   "duration_s": 7.58,
+   "narration": {
+    "cue_id": "E17_052"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Their New York correspondents failed as the news arrived; by late March, every one of New Orleans' top ten cotton houses was down.",
+     "words": [
+      {
+       "text": "Their",
+       "at": 0.0
+      },
+      {
+       "text": "New",
+       "at": 0.12
+      },
+      {
+       "text": "York",
+       "at": 0.3
+      },
+      {
+       "text": "correspondents",
+       "at": 0.44
+      },
+      {
+       "text": "failed",
+       "at": 1.1
+      },
+      {
+       "text": "as",
+       "at": 1.42
+      },
+      {
+       "text": "the",
+       "at": 1.6
+      },
+      {
+       "text": "news",
+       "at": 1.72
+      },
+      {
+       "text": "arrived;",
+       "at": 1.9
+      },
+      {
+       "text": "by",
+       "at": 2.86
+      },
+      {
+       "text": "late",
+       "at": 2.96
+      },
+      {
+       "text": "March,",
+       "at": 3.2
+      },
+      {
+       "text": "every",
+       "at": 3.88
+      },
+      {
+       "text": "one",
+       "at": 4.1
+      },
+      {
+       "text": "of",
+       "at": 4.2
+      },
+      {
+       "text": "New",
+       "at": 4.34
+      },
+      {
+       "text": "Orleans'",
+       "at": 4.5
+      },
+      {
+       "text": "top",
+       "at": 4.92
+      },
+      {
+       "text": "ten",
+       "at": 5.16
+      },
+      {
+       "text": "cotton",
+       "at": 5.32
+      },
+      {
+       "text": "houses",
+       "at": 5.7
+      },
+      {
+       "text": "was",
+       "at": 5.9
+      },
+      {
+       "text": "down.",
+       "at": 6.16
+      }
+     ],
+     "zone": "center",
+     "out": 7.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-building-savannah",
+   "asset": {
+    "file": "photo-bank-building-savannah.jpg"
+   },
+   "credit": "U.S. Bank, old branch, Savannah · Library of Congress"
+  },
+  {
+   "shot_id": "E17_40",
+   "start": 358.432,
+   "end": 365.653,
+   "duration_s": 7.221,
+   "narration": {
+    "cue_id": "E17_053"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "March 4 was also inauguration day: Martin Van Buren took the oath, inheriting a crisis made under his predecessor.",
+     "words": [
+      {
+       "text": "March",
+       "at": 0.0
+      },
+      {
+       "text": "4",
+       "at": 0.12
+      },
+      {
+       "text": "was",
+       "at": 0.4
+      },
+      {
+       "text": "also",
+       "at": 0.8
+      },
+      {
+       "text": "inauguration",
+       "at": 1.101
+      },
+      {
+       "text": "day:",
+       "at": 1.741
+      },
+      {
+       "text": "Martin",
+       "at": 2.701
+      },
+      {
+       "text": "Van",
+       "at": 2.921
+      },
+      {
+       "text": "Buren",
+       "at": 3.181
+      },
+      {
+       "text": "took",
+       "at": 3.261
+      },
+      {
+       "text": "the",
+       "at": 3.621
+      },
+      {
+       "text": "oath,",
+       "at": 3.801
+      },
+      {
+       "text": "inheriting",
+       "at": 4.721
+      },
+      {
+       "text": "a",
+       "at": 4.901
+      },
+      {
+       "text": "crisis",
+       "at": 5.021
+      },
+      {
+       "text": "made",
+       "at": 5.381
+      },
+      {
+       "text": "under",
+       "at": 5.721
+      },
+      {
+       "text": "his",
+       "at": 6.001
+      },
+      {
+       "text": "predecessor.",
+       "at": 6.141
+      }
+     ],
+     "zone": "lower",
+     "out": 7.221
+    },
+    "focal": {
+     "x": 0.4973,
+     "y": 0.208
+    }
+   },
+   "asset_id": "photo-van-buren-a",
+   "asset": {
+    "file": "photo-van-buren-a.jpg"
+   },
+   "credit": "Martin Van Buren by G.P.A. Healy, 1858 · White House Collection via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_41",
+   "start": 365.653,
+   "end": 377.5132,
+   "duration_s": 11.86,
+   "narration": {
+    "cue_id": "E17_054"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "600,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 8.28,
+       "value": 0
+      },
+      {
+       "at": 9.96,
+       "value": 600000
+      }
+     ],
+     "out": 11.86,
+     "claim": "C22",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "MAY 8 · WITHDRAWN",
+     "reveal": [
+      8.28,
+      8.979999999999999
+     ],
+     "out": 11.86
+    },
+    "focal": {
+     "x": 0.7402,
+     "y": 0.6873
+    }
+   },
+   "asset_id": "photo-panic-crowd",
+   "asset": {
+    "file": "photo-panic-crowd.jpg"
+   },
+   "credit": "'The Times', Panic of 1837 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_42",
+   "start": 377.5132,
+   "end": 380.573,
+   "duration_s": 3.06,
+   "narration": {
+    "cue_id": "E17_054"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "700,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.78,
+       "value": 700000
+      }
+     ],
+     "out": 3.06,
+     "claim": "C22",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "MAY 9 · WITHDRAWN",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 3.06
+    },
+    "focal": {
+     "x": 0.2971,
+     "y": 0.6284
+    }
+   },
+   "asset_id": "photo-wall-street-crowd",
+   "asset": {
+    "file": "photo-wall-street-crowd.jpg"
+   },
+   "credit": "Crowd on Wall Street, New York · Library of Congress"
+  },
+  {
+   "shot_id": "E17_43",
+   "start": 380.573,
+   "end": 389.953,
+   "duration_s": 9.38,
+   "narration": {
+    "cue_ids": [
+     "E17_055",
+     "E17_056"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On May 10, New York's banks met and suspended specie payment: no more gold or silver on demand. Natchez had already gone, on May 4.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "May",
+       "at": 0.12
+      },
+      {
+       "text": "10,",
+       "at": 0.3
+      },
+      {
+       "text": "New",
+       "at": 1.1
+      },
+      {
+       "text": "York's",
+       "at": 1.28
+      },
+      {
+       "text": "banks",
+       "at": 1.54
+      },
+      {
+       "text": "met",
+       "at": 1.78
+      },
+      {
+       "text": "and",
+       "at": 2.167
+      },
+      {
+       "text": "suspended",
+       "at": 2.28
+      },
+      {
+       "text": "specie",
+       "at": 2.82
+      },
+      {
+       "text": "payment:",
+       "at": 3.24
+      },
+      {
+       "text": "no",
+       "at": 4.3
+      },
+      {
+       "text": "more",
+       "at": 4.44
+      },
+      {
+       "text": "gold",
+       "at": 4.62
+      },
+      {
+       "text": "or",
+       "at": 4.94
+      },
+      {
+       "text": "silver",
+       "at": 5.12
+      },
+      {
+       "text": "on",
+       "at": 5.42
+      },
+      {
+       "text": "demand.",
+       "at": 5.64
+      },
+      {
+       "text": "Natchez",
+       "at": 6.78
+      },
+      {
+       "text": "had",
+       "at": 7.1
+      },
+      {
+       "text": "already",
+       "at": 7.3
+      },
+      {
+       "text": "gone,",
+       "at": 7.52
+      },
+      {
+       "text": "on",
+       "at": 7.88
+      },
+      {
+       "text": "May",
+       "at": 8.2
+      },
+      {
+       "text": "4.",
+       "at": 8.38
+      }
+     ],
+     "zone": "center",
+     "out": 9.38
+    },
+    "focal": {
+     "x": 0.3865,
+     "y": 0.5159
+    }
+   },
+   "asset_id": "photo-farm-wagons",
+   "asset": {
+    "file": "photo-farm-wagons.jpg"
+   },
+   "credit": "'Andrew resolute' — farm produce wagons · Library of Congress"
+  },
+  {
+   "shot_id": "E17_44",
+   "start": 389.953,
+   "end": 400.513,
+   "duration_s": 10.56,
+   "narration": {
+    "cue_id": "E17_057"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Philadelphia and Baltimore followed on the eleventh, Boston on the twelfth, New Orleans on the thirteenth; within little over a week, nearly every bank in the United States had suspended.",
+     "words": [
+      {
+       "text": "Philadelphia",
+       "at": 0.0
+      },
+      {
+       "text": "and",
+       "at": 0.42
+      },
+      {
+       "text": "Baltimore",
+       "at": 0.74
+      },
+      {
+       "text": "followed",
+       "at": 1.16
+      },
+      {
+       "text": "on",
+       "at": 1.54
+      },
+      {
+       "text": "the",
+       "at": 1.72
+      },
+      {
+       "text": "eleventh,",
+       "at": 1.82
+      },
+      {
+       "text": "Boston",
+       "at": 2.78
+      },
+      {
+       "text": "on",
+       "at": 3.12
+      },
+      {
+       "text": "the",
+       "at": 3.3
+      },
+      {
+       "text": "twelfth,",
+       "at": 3.38
+      },
+      {
+       "text": "New",
+       "at": 4.2
+      },
+      {
+       "text": "Orleans",
+       "at": 4.3
+      },
+      {
+       "text": "on",
+       "at": 4.58
+      },
+      {
+       "text": "the",
+       "at": 4.8
+      },
+      {
+       "text": "thirteenth;",
+       "at": 4.88
+      },
+      {
+       "text": "within",
+       "at": 6.02
+      },
+      {
+       "text": "little",
+       "at": 6.18
+      },
+      {
+       "text": "over",
+       "at": 6.48
+      },
+      {
+       "text": "a",
+       "at": 6.72
+      },
+      {
+       "text": "week,",
+       "at": 6.9
+      },
+      {
+       "text": "nearly",
+       "at": 7.48
+      },
+      {
+       "text": "every",
+       "at": 7.54
+      },
+      {
+       "text": "bank",
+       "at": 7.96
+      },
+      {
+       "text": "in",
+       "at": 8.2
+      },
+      {
+       "text": "the",
+       "at": 8.34
+      },
+      {
+       "text": "United",
+       "at": 8.44
+      },
+      {
+       "text": "States",
+       "at": 8.66
+      },
+      {
+       "text": "had",
+       "at": 9.02
+      },
+      {
+       "text": "suspended.",
+       "at": 9.28
+      }
+     ],
+     "zone": "center",
+     "out": 10.56
+    },
+    "focal": {
+     "x": 0.9032,
+     "y": 0.283
+    }
+   },
+   "asset_id": "map-usa-1837",
+   "asset": {
+    "file": "map-usa-1837.jpg"
+   },
+   "credit": "United States of America, by H. S. Tanner, 1837 · New York Public Library"
+  },
+  {
+   "shot_id": "E17_45",
+   "start": 400.513,
+   "end": 407.453,
+   "duration_s": 6.94,
+   "narration": {
+    "cue_ids": [
+     "E17_058",
+     "E17_059",
+     "E17_060"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Only the State Bank of Missouri held out. But hear what suspension did not mean. The banks did not close.",
+     "words": [
+      {
+       "text": "Only",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.2
+      },
+      {
+       "text": "State",
+       "at": 0.38
+      },
+      {
+       "text": "Bank",
+       "at": 0.6
+      },
+      {
+       "text": "of",
+       "at": 0.78
+      },
+      {
+       "text": "Missouri",
+       "at": 0.88
+      },
+      {
+       "text": "held",
+       "at": 1.22
+      },
+      {
+       "text": "out.",
+       "at": 1.46
+      },
+      {
+       "text": "But",
+       "at": 2.56
+      },
+      {
+       "text": "hear",
+       "at": 2.66
+      },
+      {
+       "text": "what",
+       "at": 2.94
+      },
+      {
+       "text": "suspension",
+       "at": 3.12
+      },
+      {
+       "text": "did",
+       "at": 3.62
+      },
+      {
+       "text": "not",
+       "at": 3.9
+      },
+      {
+       "text": "mean.",
+       "at": 4.1
+      },
+      {
+       "text": "The",
+       "at": 5.1
+      },
+      {
+       "text": "banks",
+       "at": 5.18
+      },
+      {
+       "text": "did",
+       "at": 5.36
+      },
+      {
+       "text": "not",
+       "at": 5.6
+      },
+      {
+       "text": "close.",
+       "at": 5.78
+      }
+     ],
+     "zone": "center",
+     "out": 6.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ny-street",
+   "asset": {
+    "file": "photo-ny-street.jpg"
+   },
+   "credit": "Broadway, New York · New York Public Library"
+  },
+  {
+   "shot_id": "E17_46",
+   "start": 407.453,
+   "end": 410.0332,
+   "duration_s": 2.58,
+   "narration": {
+    "cue_id": "E17_061"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "New York's resolved to go on receiving each other's notes",
+     "words": [
+      {
+       "text": "New",
+       "at": 0.0
+      },
+      {
+       "text": "York's",
+       "at": 0.12
+      },
+      {
+       "text": "resolved",
+       "at": 0.5
+      },
+      {
+       "text": "to",
+       "at": 0.72
+      },
+      {
+       "text": "go",
+       "at": 0.9
+      },
+      {
+       "text": "on",
+       "at": 1.02
+      },
+      {
+       "text": "receiving",
+       "at": 1.16
+      },
+      {
+       "text": "each",
+       "at": 1.5
+      },
+      {
+       "text": "other's",
+       "at": 1.74
+      },
+      {
+       "text": "notes",
+       "at": 1.96
+      }
+     ],
+     "zone": "center",
+     "out": 2.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-niles-register",
+   "asset": {
+    "file": "doc-niles-register.jpg"
+   },
+   "credit": "Niles' Weekly Register, May 13, 1837, p. 162 · Internet Archive"
+  },
+  {
+   "shot_id": "E17_47",
+   "start": 410.0332,
+   "end": 419.233,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_id": "E17_061"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"as usual, in payment of debts, and in deposite\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 9.2
+    },
+    "attribution": {
+     "text": "THE NEW YORK BANKS · MAY 10, 1837",
+     "reveal": [
+      0.85,
+      1.45
+     ],
+     "out": 9.2
+    }
+   }
+  },
+  {
+   "shot_id": "E17_48",
+   "start": 419.233,
+   "end": 427.393,
+   "duration_s": 8.16,
+   "narration": {
+    "cue_id": "E17_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And stopped with it, mid-flight, was the distribution itself: the government's money sat locked inside the banks that had just suspended.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "stopped",
+       "at": 0.2
+      },
+      {
+       "text": "with",
+       "at": 0.38
+      },
+      {
+       "text": "it,",
+       "at": 0.62
+      },
+      {
+       "text": "mid-flight,",
+       "at": 1.06
+      },
+      {
+       "text": "was",
+       "at": 1.74
+      },
+      {
+       "text": "the",
+       "at": 1.82
+      },
+      {
+       "text": "distribution",
+       "at": 1.96
+      },
+      {
+       "text": "itself:",
+       "at": 2.46
+      },
+      {
+       "text": "the",
+       "at": 3.64
+      },
+      {
+       "text": "government's",
+       "at": 3.72
+      },
+      {
+       "text": "money",
+       "at": 4.08
+      },
+      {
+       "text": "sat",
+       "at": 4.36
+      },
+      {
+       "text": "locked",
+       "at": 4.68
+      },
+      {
+       "text": "inside",
+       "at": 5.02
+      },
+      {
+       "text": "the",
+       "at": 5.02
+      },
+      {
+       "text": "banks",
+       "at": 5.62
+      },
+      {
+       "text": "that",
+       "at": 5.92
+      },
+      {
+       "text": "had",
+       "at": 6.18
+      },
+      {
+       "text": "just",
+       "at": 6.32
+      },
+      {
+       "text": "suspended.",
+       "at": 6.52
+      }
+     ],
+     "zone": "center",
+     "out": 8.16
+    },
+    "focal": {
+     "x": 0.6559,
+     "y": 0.2509
+    }
+   },
+   "asset_id": "photo-bank-window",
+   "asset": {
+    "file": "photo-bank-window.jpg"
+   },
+   "credit": "Depositing at a bank teller's window · Library of Congress"
+  },
+  {
+   "shot_id": "E17_49",
+   "start": 427.393,
+   "end": 434.254,
+   "duration_s": 6.861,
+   "narration": {
+    "cue_ids": [
+     "E17_063",
+     "E17_064",
+     "E17_065"
+    ]
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "ANNUAL REPORT OF THE SECRETARY OF THE TREASURY",
+     "reveal": [
+      2.561,
+      3.361
+     ],
+     "out": 6.861
+    },
+    "focus": {
+     "x0": 0.1875,
+     "y0": 0.1875,
+     "x1": 0.8125,
+     "y1": 0.8125
+    },
+    "docAspect": 0.6043,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-treasury-report",
+   "asset": {
+    "file": "doc-treasury-report.jpg"
+   },
+   "credit": "Report on the Finances, September 1837 · U.S. Treasury via FRASER"
+  },
+  {
+   "shot_id": "E17_50",
+   "start": 434.254,
+   "end": 440.654,
+   "duration_s": 6.4,
+   "narration": {
+    "cue_id": "E17_066"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "27,063,430",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.03,
+       "value": 0
+      },
+      {
+       "at": 2.96,
+       "value": 27063430
+      }
+     ],
+     "out": 6.4,
+     "claim": "C10",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "ACKNOWLEDGED $27,063,430.80 · UNACKNOWLEDGED $1,165,575.18",
+     "reveal": [
+      1.03,
+      1.73
+     ],
+     "out": 6.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-archive-boxes",
+   "asset": {
+    "file": "photo-archive-boxes.jpg"
+   },
+   "credit": "Collection storage, archival boxes · Library of Congress"
+  },
+  {
+   "shot_id": "E17_51",
+   "start": 440.654,
+   "end": 449.134,
+   "duration_s": 8.48,
+   "narration": {
+    "cue_id": "E17_067"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "28,101,044",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.33,
+       "value": 0
+      },
+      {
+       "at": 4.1,
+       "value": 28101044
+      }
+     ],
+     "out": 8.48,
+     "claim": "C11",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "WHAT REACHED THE STATES · $28,101,044.91",
+     "reveal": [
+      1.33,
+      2.0300000000000002
+     ],
+     "out": 8.48
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-boardroom",
+   "asset": {
+    "file": "photo-boardroom.jpg"
+   },
+   "credit": "34th Street National Bank, New York · Library of Congress"
+  },
+  {
+   "shot_id": "E17_52",
+   "start": 449.134,
+   "end": 457.974,
+   "duration_s": 8.84,
+   "narration": {
+    "cue_id": "E17_068"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "9,367,214.98",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.53,
+       "value": 0
+      },
+      {
+       "at": 2.78,
+       "value": 9367214.98
+      }
+     ],
+     "out": 8.84,
+     "claim": "C09"
+    },
+    "label": {
+     "text": "THE FOURTH INSTALMENT · WITHHELD",
+     "reveal": [
+      1.53,
+      2.23
+     ],
+     "out": 8.84
+    },
+    "focal": {
+     "x": 0.5456,
+     "y": 0.2853
+    }
+   },
+   "asset_id": "photo-van-buren-b",
+   "asset": {
+    "file": "photo-van-buren-b.jpg"
+   },
+   "credit": "Martin Van Buren daguerreotype by Mathew Brady, c.1849 · Beinecke Library, Yale University via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_53",
+   "start": 457.974,
+   "end": 461.834,
+   "duration_s": 3.86,
+   "narration": {
+    "cue_id": "E17_069"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Hold the two figures together, and be exact about what they prove.",
+     "words": [
+      {
+       "text": "Hold",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "two",
+       "at": 0.28
+      },
+      {
+       "text": "figures",
+       "at": 0.44
+      },
+      {
+       "text": "together,",
+       "at": 0.76
+      },
+      {
+       "text": "and",
+       "at": 1.08
+      },
+      {
+       "text": "be",
+       "at": 1.62
+      },
+      {
+       "text": "exact",
+       "at": 1.72
+      },
+      {
+       "text": "about",
+       "at": 2.1
+      },
+      {
+       "text": "what",
+       "at": 2.32
+      },
+      {
+       "text": "they",
+       "at": 2.5
+      },
+      {
+       "text": "prove.",
+       "at": 2.64
+      }
+     ],
+     "zone": "center",
+     "out": 3.86
+    },
+    "focal": {
+     "x": 0.7228,
+     "y": 0.5572
+    }
+   },
+   "asset_id": "photo-senate-debate",
+   "asset": {
+    "file": "photo-senate-debate.jpg"
+   },
+   "credit": "The United States Senate, 1850 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_54",
+   "start": 461.834,
+   "end": 469.954,
+   "duration_s": 8.12,
+   "narration": {
+    "cue_id": "E17_070"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The gap does not prove the distribution caused the panic — London, the Circular and cotton were pressing on the same vault, and their weights are still argued.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "gap",
+       "at": 0.12
+      },
+      {
+       "text": "does",
+       "at": 0.3
+      },
+      {
+       "text": "not",
+       "at": 0.48
+      },
+      {
+       "text": "prove",
+       "at": 0.64
+      },
+      {
+       "text": "the",
+       "at": 0.9
+      },
+      {
+       "text": "distribution",
+       "at": 1.06
+      },
+      {
+       "text": "caused",
+       "at": 1.44
+      },
+      {
+       "text": "the",
+       "at": 2.08
+      },
+      {
+       "text": "panic",
+       "at": 2.22
+      },
+      {
+       "text": "—",
+       "at": 2.22
+      },
+      {
+       "text": "London,",
+       "at": 3.26
+      },
+      {
+       "text": "the",
+       "at": 3.86
+      },
+      {
+       "text": "Circular",
+       "at": 4.0
+      },
+      {
+       "text": "and",
+       "at": 4.26
+      },
+      {
+       "text": "cotton",
+       "at": 4.5
+      },
+      {
+       "text": "were",
+       "at": 4.76
+      },
+      {
+       "text": "pressing",
+       "at": 4.94
+      },
+      {
+       "text": "on",
+       "at": 5.26
+      },
+      {
+       "text": "the",
+       "at": 5.4
+      },
+      {
+       "text": "same",
+       "at": 5.5
+      },
+      {
+       "text": "vault,",
+       "at": 5.68
+      },
+      {
+       "text": "and",
+       "at": 6.306
+      },
+      {
+       "text": "their",
+       "at": 6.4
+      },
+      {
+       "text": "weights",
+       "at": 6.5
+      },
+      {
+       "text": "are",
+       "at": 6.7
+      },
+      {
+       "text": "still",
+       "at": 6.86
+      },
+      {
+       "text": "argued.",
+       "at": 7.02
+      }
+     ],
+     "zone": "center",
+     "out": 8.12
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-stereo",
+   "asset": {
+    "file": "photo-capitol-stereo.jpg"
+   },
+   "credit": "United States Capitol · Library of Congress"
+  },
+  {
+   "shot_id": "E17_55",
+   "start": 469.954,
+   "end": 481.394,
+   "duration_s": 11.44,
+   "narration": {
+    "cue_ids": [
+     "E17_071",
+     "E17_072"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What it proves is narrower: the machine stopped halfway. The law had ordered the largest movement of money in the republic's life, and the system built to carry it carried three quarters of it.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "it",
+       "at": 0.12
+      },
+      {
+       "text": "proves",
+       "at": 0.28
+      },
+      {
+       "text": "is",
+       "at": 0.56
+      },
+      {
+       "text": "narrower:",
+       "at": 0.78
+      },
+      {
+       "text": "the",
+       "at": 1.96
+      },
+      {
+       "text": "machine",
+       "at": 2.06
+      },
+      {
+       "text": "stopped",
+       "at": 2.38
+      },
+      {
+       "text": "halfway.",
+       "at": 2.88
+      },
+      {
+       "text": "The",
+       "at": 4.4
+      },
+      {
+       "text": "law",
+       "at": 4.52
+      },
+      {
+       "text": "had",
+       "at": 4.72
+      },
+      {
+       "text": "ordered",
+       "at": 4.9
+      },
+      {
+       "text": "the",
+       "at": 5.18
+      },
+      {
+       "text": "largest",
+       "at": 5.36
+      },
+      {
+       "text": "movement",
+       "at": 5.7
+      },
+      {
+       "text": "of",
+       "at": 6.0
+      },
+      {
+       "text": "money",
+       "at": 6.2
+      },
+      {
+       "text": "in",
+       "at": 6.4
+      },
+      {
+       "text": "the",
+       "at": 6.58
+      },
+      {
+       "text": "republic's",
+       "at": 6.72
+      },
+      {
+       "text": "life,",
+       "at": 7.1
+      },
+      {
+       "text": "and",
+       "at": 7.656
+      },
+      {
+       "text": "the",
+       "at": 8.1
+      },
+      {
+       "text": "system",
+       "at": 8.22
+      },
+      {
+       "text": "built",
+       "at": 8.48
+      },
+      {
+       "text": "to",
+       "at": 8.68
+      },
+      {
+       "text": "carry",
+       "at": 8.84
+      },
+      {
+       "text": "it",
+       "at": 9.04
+      },
+      {
+       "text": "carried",
+       "at": 9.676
+      },
+      {
+       "text": "three",
+       "at": 10.126
+      },
+      {
+       "text": "quarters",
+       "at": 10.28
+      },
+      {
+       "text": "of",
+       "at": 10.58
+      },
+      {
+       "text": "it.",
+       "at": 10.84
+      }
+     ],
+     "zone": "center",
+     "out": 11.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-dome",
+   "asset": {
+    "file": "photo-capitol-dome.jpg"
+   },
+   "credit": "U.S. Capitol, dome under construction, 1861 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_56",
+   "start": 481.394,
+   "end": 486.394,
+   "duration_s": 5.0,
+   "narration": {
+    "cue_id": "E17_073"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The government's own money was locked in suspended banks, uncollectable.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "government's",
+       "at": 0.12
+      },
+      {
+       "text": "own",
+       "at": 0.7
+      },
+      {
+       "text": "money",
+       "at": 0.9
+      },
+      {
+       "text": "was",
+       "at": 1.18
+      },
+      {
+       "text": "locked",
+       "at": 1.48
+      },
+      {
+       "text": "in",
+       "at": 1.9
+      },
+      {
+       "text": "suspended",
+       "at": 2.12
+      },
+      {
+       "text": "banks,",
+       "at": 2.54
+      },
+      {
+       "text": "uncollectable.",
+       "at": 3.38
+      }
+     ],
+     "zone": "center",
+     "out": 5.0
+    },
+    "focal": {
+     "x": 0.2113,
+     "y": 0.7136
+    }
+   },
+   "asset_id": "photo-congress-1860",
+   "asset": {
+    "file": "photo-congress-1860.jpg"
+   },
+   "credit": "The House of Representatives, 1860 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_57",
+   "start": 486.394,
+   "end": 489.954,
+   "duration_s": 3.56,
+   "narration": {
+    "cue_id": "E17_074"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Van Buren's answer came at the extra session of September 4.",
+     "words": [
+      {
+       "text": "Van",
+       "at": 0.0
+      },
+      {
+       "text": "Buren's",
+       "at": 0.32
+      },
+      {
+       "text": "answer",
+       "at": 0.58
+      },
+      {
+       "text": "came",
+       "at": 0.96
+      },
+      {
+       "text": "at",
+       "at": 1.32
+      },
+      {
+       "text": "the",
+       "at": 1.5
+      },
+      {
+       "text": "extra",
+       "at": 1.64
+      },
+      {
+       "text": "session",
+       "at": 2.06
+      },
+      {
+       "text": "of",
+       "at": 2.32
+      },
+      {
+       "text": "September",
+       "at": 2.52
+      },
+      {
+       "text": "4.",
+       "at": 2.84
+      }
+     ],
+     "zone": "center",
+     "out": 3.56
+    },
+    "focal": {
+     "x": 0.8643,
+     "y": 0.6264
+    }
+   },
+   "asset_id": "photo-white-house",
+   "asset": {
+    "file": "photo-white-house.jpg"
+   },
+   "credit": "'President's Levee', the White House · Library of Congress"
+  },
+  {
+   "shot_id": "E17_58",
+   "start": 489.954,
+   "end": 494.9941,
+   "duration_s": 5.04,
+   "narration": {
+    "cue_id": "E17_075"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"overaction in all the departments of business\"",
+     "reveal": [
+      0.09000000000000008,
+      0.6900000000000002
+     ],
+     "out": 5.04
+    },
+    "attribution": {
+     "text": "VAN BUREN · 1837",
+     "reveal": [
+      2.69,
+      3.29
+     ],
+     "out": 5.04
+    }
+   }
+  },
+  {
+   "shot_id": "E17_59",
+   "start": 494.9941,
+   "end": 498.3141,
+   "duration_s": 3.32,
+   "narration": {
+    "cue_id": "E17_075"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"excessive issues of bank paper\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 3.32
+    },
+    "attribution": {
+     "text": "VAN BUREN · 1837",
+     "reveal": [
+      0.6799999999999999,
+      1.13
+     ],
+     "out": 3.32
+    }
+   }
+  },
+  {
+   "shot_id": "E17_60",
+   "start": 498.3141,
+   "end": 504.1551,
+   "duration_s": 5.841,
+   "narration": {
+    "cue_id": "E17_075"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and proposed the divorce: the government would collect, keep and spend its own money through",
+     "groups": [
+      {
+       "text": "and proposed the divorce:",
+       "at": 0.0
+      },
+      {
+       "text": "the government would collect, keep and spend its own money through",
+       "at": 2.316
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.841
+    },
+    "focal": {
+     "x": 0.2113,
+     "y": 0.7136
+    }
+   },
+   "asset_id": "photo-congress-session",
+   "asset": {
+    "file": "photo-congress-session.jpg"
+   },
+   "credit": "Assembling of Congress, Hall of Representatives, 1860 · Library of Congress"
+  },
+  {
+   "shot_id": "E17_61",
+   "start": 504.1551,
+   "end": 507.755,
+   "duration_s": 3.6,
+   "narration": {
+    "cue_id": "E17_075"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"officers of the Government\"",
+     "reveal": [
+      0.05,
+      0.35
+     ],
+     "out": 3.6
+    },
+    "attribution": {
+     "text": "VAN BUREN · 1837",
+     "reveal": [
+      0.85,
+      1.45
+     ],
+     "out": 3.6
+    }
+   }
+  },
+  {
+   "shot_id": "E17_62",
+   "start": 507.755,
+   "end": 513.135,
+   "duration_s": 5.38,
+   "narration": {
+    "cue_id": "E17_076"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "10,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 3.32,
+       "value": 10000000
+      }
+     ],
+     "out": 5.38,
+     "claim": "C28",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "TREASURY NOTES AUTHORISED",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 5.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-1846",
+   "asset": {
+    "file": "photo-capitol-1846.jpg"
+   },
+   "credit": "The Capitol in 1846, daguerreotype by John Plumbe Jr. · Getty Museum (CC BY 4.0)"
+  },
+  {
+   "shot_id": "E17_63",
+   "start": 513.135,
+   "end": 520.715,
+   "duration_s": 7.58,
+   "narration": {
+    "cue_ids": [
+     "E17_077",
+     "E17_078"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The divorce would take three years of fighting. First, the country had to learn whether its banks would ever pay coin again.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "divorce",
+       "at": 0.1
+      },
+      {
+       "text": "would",
+       "at": 0.46
+      },
+      {
+       "text": "take",
+       "at": 0.7
+      },
+      {
+       "text": "three",
+       "at": 1.0
+      },
+      {
+       "text": "years",
+       "at": 1.36
+      },
+      {
+       "text": "of",
+       "at": 1.72
+      },
+      {
+       "text": "fighting.",
+       "at": 1.92
+      },
+      {
+       "text": "First,",
+       "at": 2.9
+      },
+      {
+       "text": "the",
+       "at": 3.26
+      },
+      {
+       "text": "country",
+       "at": 3.48
+      },
+      {
+       "text": "had",
+       "at": 3.74
+      },
+      {
+       "text": "to",
+       "at": 3.94
+      },
+      {
+       "text": "learn",
+       "at": 4.08
+      },
+      {
+       "text": "whether",
+       "at": 4.36
+      },
+      {
+       "text": "its",
+       "at": 4.62
+      },
+      {
+       "text": "banks",
+       "at": 4.78
+      },
+      {
+       "text": "would",
+       "at": 5.08
+      },
+      {
+       "text": "ever",
+       "at": 5.26
+      },
+      {
+       "text": "pay",
+       "at": 5.62
+      },
+      {
+       "text": "coin",
+       "at": 5.88
+      },
+      {
+       "text": "again.",
+       "at": 6.22
+      }
+     ],
+     "zone": "center",
+     "out": 7.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-senate-chamber",
+   "asset": {
+    "file": "photo-senate-chamber.jpg"
+   },
+   "credit": "Old Senate Chamber, U.S. Capitol · Library of Congress"
+  },
+  {
+   "shot_id": "E17_64",
+   "start": 520.715,
+   "end": 527.995,
+   "duration_s": 7.28,
+   "narration": {
+    "cue_id": "E17_079"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On May 10, 1838 — a year to the day — New York's banks resumed paying coin, and most of the country followed.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "May",
+       "at": 0.12
+      },
+      {
+       "text": "10,",
+       "at": 0.32
+      },
+      {
+       "text": "1838",
+       "at": 0.96
+      },
+      {
+       "text": "—",
+       "at": 0.96
+      },
+      {
+       "text": "a",
+       "at": 1.6
+      },
+      {
+       "text": "year",
+       "at": 1.78
+      },
+      {
+       "text": "to",
+       "at": 1.98
+      },
+      {
+       "text": "the",
+       "at": 2.12
+      },
+      {
+       "text": "day",
+       "at": 2.26
+      },
+      {
+       "text": "—",
+       "at": 2.26
+      },
+      {
+       "text": "New",
+       "at": 2.92
+      },
+      {
+       "text": "York's",
+       "at": 3.02
+      },
+      {
+       "text": "banks",
+       "at": 3.32
+      },
+      {
+       "text": "resumed",
+       "at": 3.6
+      },
+      {
+       "text": "paying",
+       "at": 4.0
+      },
+      {
+       "text": "coin,",
+       "at": 4.32
+      },
+      {
+       "text": "and",
+       "at": 5.12
+      },
+      {
+       "text": "most",
+       "at": 5.22
+      },
+      {
+       "text": "of",
+       "at": 5.44
+      },
+      {
+       "text": "the",
+       "at": 5.62
+      },
+      {
+       "text": "country",
+       "at": 5.68
+      },
+      {
+       "text": "followed.",
+       "at": 5.96
+      }
+     ],
+     "zone": "center",
+     "out": 7.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-shipment-coin",
+   "asset": {
+    "file": "photo-gold-shipment-coin.jpg"
+   },
+   "credit": "$10 Liberty Eagle gold coin, reverse · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_65",
+   "start": 527.995,
+   "end": 535.275,
+   "duration_s": 7.28,
+   "narration": {
+    "cue_id": "E17_080"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "1,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.76,
+       "value": 0
+      },
+      {
+       "at": 5.08,
+       "value": 1000000
+      }
+     ],
+     "out": 7.28,
+     "claim": "C31",
+     "prefix": "£"
+    },
+    "label": {
+     "text": "NEARLY · GOLD TO AMERICA",
+     "reveal": [
+      1.76,
+      2.46
+     ],
+     "out": 7.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-money-chest",
+   "asset": {
+    "file": "photo-money-chest.jpg"
+   },
+   "credit": "Iron money chest · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_66",
+   "start": 535.275,
+   "end": 540.935,
+   "duration_s": 5.66,
+   "narration": {
+    "cue_ids": [
+     "E17_081",
+     "E17_082"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Cotton rose; for a year it looked like recovery. It was a false dawn.",
+     "words": [
+      {
+       "text": "Cotton",
+       "at": 0.0
+      },
+      {
+       "text": "rose;",
+       "at": 0.18
+      },
+      {
+       "text": "for",
+       "at": 1.28
+      },
+      {
+       "text": "a",
+       "at": 1.4
+      },
+      {
+       "text": "year",
+       "at": 1.54
+      },
+      {
+       "text": "it",
+       "at": 2.12
+      },
+      {
+       "text": "looked",
+       "at": 2.16
+      },
+      {
+       "text": "like",
+       "at": 2.4
+      },
+      {
+       "text": "recovery.",
+       "at": 2.6
+      },
+      {
+       "text": "It",
+       "at": 3.86
+      },
+      {
+       "text": "was",
+       "at": 4.04
+      },
+      {
+       "text": "a",
+       "at": 4.22
+      },
+      {
+       "text": "false",
+       "at": 4.34
+      },
+      {
+       "text": "dawn.",
+       "at": 4.62
+      }
+     ],
+     "zone": "center",
+     "out": 5.66
+    },
+    "focal": {
+     "x": 0.4848,
+     "y": 0.303
+    }
+   },
+   "asset_id": "photo-winter-philadelphia",
+   "asset": {
+    "file": "photo-winter-philadelphia.jpg"
+   },
+   "credit": "Winter Scene in Philadelphia · The Metropolitan Museum of Art"
+  },
+  {
+   "shot_id": "E17_67",
+   "start": 540.935,
+   "end": 549.055,
+   "duration_s": 8.12,
+   "narration": {
+    "cue_id": "E17_083"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Nicholas Biddle's United States Bank of Pennsylvania — the old national bank under a state charter — had spent the recovery propping up cotton's price,",
+     "words": [
+      {
+       "text": "Nicholas",
+       "at": 0.0
+      },
+      {
+       "text": "Biddle's",
+       "at": 0.42
+      },
+      {
+       "text": "United",
+       "at": 0.7
+      },
+      {
+       "text": "States",
+       "at": 1.04
+      },
+      {
+       "text": "Bank",
+       "at": 1.42
+      },
+      {
+       "text": "of",
+       "at": 1.74
+      },
+      {
+       "text": "Pennsylvania",
+       "at": 1.84
+      },
+      {
+       "text": "—",
+       "at": 1.84
+      },
+      {
+       "text": "the",
+       "at": 2.74
+      },
+      {
+       "text": "old",
+       "at": 2.82
+      },
+      {
+       "text": "national",
+       "at": 2.92
+      },
+      {
+       "text": "bank",
+       "at": 3.62
+      },
+      {
+       "text": "under",
+       "at": 3.82
+      },
+      {
+       "text": "a",
+       "at": 4.06
+      },
+      {
+       "text": "state",
+       "at": 4.28
+      },
+      {
+       "text": "charter",
+       "at": 4.46
+      },
+      {
+       "text": "—",
+       "at": 4.46
+      },
+      {
+       "text": "had",
+       "at": 5.18
+      },
+      {
+       "text": "spent",
+       "at": 5.3
+      },
+      {
+       "text": "the",
+       "at": 5.58
+      },
+      {
+       "text": "recovery",
+       "at": 5.76
+      },
+      {
+       "text": "propping",
+       "at": 6.2
+      },
+      {
+       "text": "up",
+       "at": 6.64
+      },
+      {
+       "text": "cotton's",
+       "at": 6.9
+      },
+      {
+       "text": "price,",
+       "at": 7.28
+      }
+     ],
+     "zone": "lower",
+     "out": 8.12
+    },
+    "focal": {
+     "x": 0.5032,
+     "y": 0.2931
+    }
+   },
+   "asset_id": "photo-biddle",
+   "asset": {
+    "file": "photo-biddle.jpg"
+   },
+   "credit": "Nicholas Biddle · Appletons' Cyclopædia"
+  },
+  {
+   "shot_id": "E17_68",
+   "start": 549.055,
+   "end": 552.795,
+   "duration_s": 3.74,
+   "narration": {
+    "cue_id": "E17_083"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "4.2",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.44,
+       "value": 4.2
+      }
+     ],
+     "out": 3.74,
+     "claim": "C32",
+     "unit": "%"
+    },
+    "label": {
+     "text": "THE COIN SHARE",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 3.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-us-bank-philadelphia",
+   "asset": {
+    "file": "photo-us-bank-philadelphia.jpg"
+   },
+   "credit": "United States Bank, Philadelphia · Library of Congress"
+  },
+  {
+   "shot_id": "E17_69",
+   "start": 552.795,
+   "end": 561.675,
+   "duration_s": 8.88,
+   "narration": {
+    "cue_ids": [
+     "E17_084",
+     "E17_085"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On October 9, 1839, Philadelphia's banks suspended again, Biddle's at their head. Baltimore and then the South and West followed.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "October",
+       "at": 0.1
+      },
+      {
+       "text": "9,",
+       "at": 0.36
+      },
+      {
+       "text": "1839,",
+       "at": 1.19
+      },
+      {
+       "text": "Philadelphia's",
+       "at": 2.02
+      },
+      {
+       "text": "banks",
+       "at": 2.62
+      },
+      {
+       "text": "suspended",
+       "at": 2.76
+      },
+      {
+       "text": "again,",
+       "at": 3.24
+      },
+      {
+       "text": "Biddle's",
+       "at": 4.34
+      },
+      {
+       "text": "at",
+       "at": 4.58
+      },
+      {
+       "text": "their",
+       "at": 4.76
+      },
+      {
+       "text": "head.",
+       "at": 4.92
+      },
+      {
+       "text": "Baltimore",
+       "at": 5.84
+      },
+      {
+       "text": "and",
+       "at": 6.36
+      },
+      {
+       "text": "then",
+       "at": 6.64
+      },
+      {
+       "text": "the",
+       "at": 6.76
+      },
+      {
+       "text": "South",
+       "at": 6.94
+      },
+      {
+       "text": "and",
+       "at": 7.485
+      },
+      {
+       "text": "West",
+       "at": 7.62
+      },
+      {
+       "text": "followed.",
+       "at": 7.9
+      }
+     ],
+     "zone": "center",
+     "out": 8.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-second-bank",
+   "asset": {
+    "file": "photo-second-bank.jpg"
+   },
+   "credit": "U.S. Bank, Chestnut Street, Philadelphia · Library of Congress"
+  },
+  {
+   "shot_id": "E17_70",
+   "start": 561.675,
+   "end": 565.655,
+   "duration_s": 3.98,
+   "narration": {
+    "cue_id": "E17_086"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But the map had changed: New York and New England refused.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.18
+      },
+      {
+       "text": "map",
+       "at": 0.38
+      },
+      {
+       "text": "had",
+       "at": 0.62
+      },
+      {
+       "text": "changed:",
+       "at": 0.76
+      },
+      {
+       "text": "New",
+       "at": 1.8
+      },
+      {
+       "text": "York",
+       "at": 1.92
+      },
+      {
+       "text": "and",
+       "at": 2.2
+      },
+      {
+       "text": "New",
+       "at": 2.4
+      },
+      {
+       "text": "England",
+       "at": 2.56
+      },
+      {
+       "text": "refused.",
+       "at": 2.82
+      }
+     ],
+     "zone": "center",
+     "out": 3.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "map-usa-1836",
+   "asset": {
+    "file": "map-usa-1836.jpg"
+   },
+   "credit": "Mitchell's Map of the United States, 1836 · Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_71",
+   "start": 565.655,
+   "end": 575.336,
+   "duration_s": 9.681,
+   "narration": {
+    "cue_ids": [
+     "E17_087",
+     "E17_088"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The second suspension was not the first one repeated; it was one region's reckoning, and one bank's. Biddle's bank closed in February 1841.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "second",
+       "at": 0.14
+      },
+      {
+       "text": "suspension",
+       "at": 0.42
+      },
+      {
+       "text": "was",
+       "at": 0.86
+      },
+      {
+       "text": "not",
+       "at": 1.32
+      },
+      {
+       "text": "the",
+       "at": 1.52
+      },
+      {
+       "text": "first",
+       "at": 1.68
+      },
+      {
+       "text": "one",
+       "at": 1.96
+      },
+      {
+       "text": "repeated;",
+       "at": 2.16
+      },
+      {
+       "text": "it",
+       "at": 3.1
+      },
+      {
+       "text": "was",
+       "at": 3.18
+      },
+      {
+       "text": "one",
+       "at": 3.34
+      },
+      {
+       "text": "region's",
+       "at": 3.6
+      },
+      {
+       "text": "reckoning,",
+       "at": 4.12
+      },
+      {
+       "text": "and",
+       "at": 4.795
+      },
+      {
+       "text": "one",
+       "at": 5.02
+      },
+      {
+       "text": "bank's.",
+       "at": 5.34
+      },
+      {
+       "text": "Biddle's",
+       "at": 6.58
+      },
+      {
+       "text": "bank",
+       "at": 6.9
+      },
+      {
+       "text": "closed",
+       "at": 7.245
+      },
+      {
+       "text": "in",
+       "at": 7.52
+      },
+      {
+       "text": "February",
+       "at": 7.7
+      },
+      {
+       "text": "1841.",
+       "at": 8.18
+      }
+     ],
+     "zone": "center",
+     "out": 9.681
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-elevation",
+   "asset": {
+    "file": "photo-bank-elevation.jpg"
+   },
+   "credit": "Second Bank of the United States, elevation · Library of Congress"
+  },
+  {
+   "shot_id": "E17_72",
+   "start": 575.336,
+   "end": 582.796,
+   "duration_s": 7.46,
+   "narration": {
+    "cue_id": "E17_089"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "158,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.17,
+       "value": 240000000
+      },
+      {
+       "at": 5.81,
+       "value": 158000000
+      }
+     ],
+     "out": 7.46,
+     "claim": "C35",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "THE COUNTRY'S MONEY",
+     "reveal": [
+      3.17,
+      3.87
+     ],
+     "out": 7.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-empty-vault",
+   "asset": {
+    "file": "photo-empty-vault.jpg"
+   },
+   "credit": "Inside the Bank of Canada vault · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_73",
+   "start": 582.796,
+   "end": 588.516,
+   "duration_s": 5.72,
+   "narration": {
+    "cue_id": "E17_089"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "194",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.22,
+       "value": 194
+      }
+     ],
+     "out": 5.72,
+     "claim": "C35"
+    },
+    "label": {
+     "text": "OF 729 BANKS · GONE",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 5.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-fire-ruins",
+   "asset": {
+    "file": "photo-fire-ruins.jpg"
+   },
+   "credit": "Ruins after the Great Fire in New York, 1835 · New York Public Library"
+  },
+  {
+   "shot_id": "E17_74",
+   "start": 588.516,
+   "end": 592.276,
+   "duration_s": 3.76,
+   "narration": {
+    "cue_id": "E17_089"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and five states repudiated all or part of their debts.",
+     "words": [
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "five",
+       "at": 0.16
+      },
+      {
+       "text": "states",
+       "at": 0.46
+      },
+      {
+       "text": "repudiated",
+       "at": 0.76
+      },
+      {
+       "text": "all",
+       "at": 1.38
+      },
+      {
+       "text": "or",
+       "at": 1.8
+      },
+      {
+       "text": "part",
+       "at": 2.02
+      },
+      {
+       "text": "of",
+       "at": 2.32
+      },
+      {
+       "text": "their",
+       "at": 2.44
+      },
+      {
+       "text": "debts.",
+       "at": 2.56
+      }
+     ],
+     "zone": "center",
+     "out": 3.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-canal",
+   "asset": {
+    "file": "photo-canal.jpg"
+   },
+   "credit": "Delaware and Raritan Canal, Titusville · Library of Congress"
+  },
+  {
+   "shot_id": "E17_75",
+   "start": 592.276,
+   "end": 608.836,
+   "duration_s": 16.56,
+   "narration": {
+    "cue_id": "E17_090"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And the divorce outlived the wreckage: the Independent Treasury became law on July 4, 1840; repealed by the Whigs the following year and restored in 1846; and it kept the government's money in its own vaults until 1921.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "divorce",
+       "at": 0.26
+      },
+      {
+       "text": "outlived",
+       "at": 0.814
+      },
+      {
+       "text": "the",
+       "at": 1.26
+      },
+      {
+       "text": "wreckage:",
+       "at": 1.46
+      },
+      {
+       "text": "the",
+       "at": 2.4
+      },
+      {
+       "text": "Independent",
+       "at": 2.52
+      },
+      {
+       "text": "Treasury",
+       "at": 2.96
+      },
+      {
+       "text": "became",
+       "at": 3.32
+      },
+      {
+       "text": "law",
+       "at": 3.76
+      },
+      {
+       "text": "on",
+       "at": 4.08
+      },
+      {
+       "text": "July",
+       "at": 4.34
+      },
+      {
+       "text": "4,",
+       "at": 4.66
+      },
+      {
+       "text": "1840;",
+       "at": 5.56
+      },
+      {
+       "text": "repealed",
+       "at": 6.46
+      },
+      {
+       "text": "by",
+       "at": 6.68
+      },
+      {
+       "text": "the",
+       "at": 6.86
+      },
+      {
+       "text": "Whigs",
+       "at": 7.06
+      },
+      {
+       "text": "the",
+       "at": 7.22
+      },
+      {
+       "text": "following",
+       "at": 7.38
+      },
+      {
+       "text": "year",
+       "at": 7.72
+      },
+      {
+       "text": "and",
+       "at": 8.464
+      },
+      {
+       "text": "restored",
+       "at": 8.56
+      },
+      {
+       "text": "in",
+       "at": 8.98
+      },
+      {
+       "text": "1846;",
+       "at": 9.18
+      },
+      {
+       "text": "and",
+       "at": 10.1
+      },
+      {
+       "text": "it",
+       "at": 10.92
+      },
+      {
+       "text": "kept",
+       "at": 11.08
+      },
+      {
+       "text": "the",
+       "at": 11.42
+      },
+      {
+       "text": "government's",
+       "at": 11.62
+      },
+      {
+       "text": "money",
+       "at": 12.1
+      },
+      {
+       "text": "in",
+       "at": 12.4
+      },
+      {
+       "text": "its",
+       "at": 12.9
+      },
+      {
+       "text": "own",
+       "at": 13.164
+      },
+      {
+       "text": "vaults",
+       "at": 13.4
+      },
+      {
+       "text": "until",
+       "at": 14.214
+      },
+      {
+       "text": "1921.",
+       "at": 14.38
+      }
+     ],
+     "zone": "center",
+     "out": 16.56
+    },
+    "focal": {
+     "x": 0.2053,
+     "y": 0.8112
+    }
+   },
+   "asset_id": "photo-subtreasury",
+   "asset": {
+    "file": "photo-subtreasury.jpg"
+   },
+   "credit": "The Subtreasury, New York · Library of Congress"
+  },
+  {
+   "shot_id": "E17_76",
+   "start": 608.836,
+   "end": 622.696,
+   "duration_s": 13.86,
+   "narration": {
+    "cue_ids": [
+     "E17_091",
+     "E17_092"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "In 1837, suspension had been a collapse the government could only watch, its own money trapped inside. In 1933, suspension would return as a policy the government itself ordered.",
+     "words": [
+      {
+       "text": "In",
+       "at": 0.0
+      },
+      {
+       "text": "1837,",
+       "at": 0.1
+      },
+      {
+       "text": "suspension",
+       "at": 1.24
+      },
+      {
+       "text": "had",
+       "at": 1.68
+      },
+      {
+       "text": "been",
+       "at": 1.96
+      },
+      {
+       "text": "a",
+       "at": 2.22
+      },
+      {
+       "text": "collapse",
+       "at": 2.5
+      },
+      {
+       "text": "the",
+       "at": 3.324
+      },
+      {
+       "text": "government",
+       "at": 3.38
+      },
+      {
+       "text": "could",
+       "at": 3.62
+      },
+      {
+       "text": "only",
+       "at": 3.84
+      },
+      {
+       "text": "watch,",
+       "at": 4.04
+      },
+      {
+       "text": "its",
+       "at": 4.88
+      },
+      {
+       "text": "own",
+       "at": 5.06
+      },
+      {
+       "text": "money",
+       "at": 5.26
+      },
+      {
+       "text": "trapped",
+       "at": 5.62
+      },
+      {
+       "text": "inside.",
+       "at": 6.04
+      },
+      {
+       "text": "In",
+       "at": 7.374
+      },
+      {
+       "text": "1933,",
+       "at": 7.48
+      },
+      {
+       "text": "suspension",
+       "at": 9.04
+      },
+      {
+       "text": "would",
+       "at": 9.38
+      },
+      {
+       "text": "return",
+       "at": 9.66
+      },
+      {
+       "text": "as",
+       "at": 10.26
+      },
+      {
+       "text": "a",
+       "at": 10.76
+      },
+      {
+       "text": "policy",
+       "at": 10.86
+      },
+      {
+       "text": "the",
+       "at": 11.32
+      },
+      {
+       "text": "government",
+       "at": 11.5
+      },
+      {
+       "text": "itself",
+       "at": 11.82
+      },
+      {
+       "text": "ordered.",
+       "at": 12.46
+      }
+     ],
+     "zone": "center",
+     "out": 13.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-us-mint",
+   "asset": {
+    "file": "photo-us-mint.jpg"
+   },
+   "credit": "United States Mint, Philadelphia · Library of Congress"
+  },
+  {
+   "shot_id": "E17_77",
+   "start": 622.696,
+   "end": 628.86,
+   "duration_s": 6.164,
+   "narration": {
+    "cue_id": "E17_093"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A government's money has to sit somewhere; 1837 taught what happens when it sits in banks that cannot move it.",
+     "groups": [
+      {
+       "text": "A government's money has to sit somewhere; 1837",
+       "at": 0.0
+      },
+      {
+       "text": "taught what happens when it sits in banks that cannot move it.",
+       "at": 3.02
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 6.164
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-closed-australia",
+   "asset": {
+    "file": "photo-bank-closed-australia.jpg"
+   },
+   "credit": "Old ANZ Bank, Jamestown · Wikimedia Commons"
+  },
+  {
+   "shot_id": "E17_78",
+   "start": 628.86,
+   "end": 635.36,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE CONTINENTAL DOLLAR",
+     "subline": "The paper money of the revolution.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}

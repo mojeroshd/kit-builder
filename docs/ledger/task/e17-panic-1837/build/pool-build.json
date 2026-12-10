@@ -1,0 +1,259 @@
+{
+ "id_prefix": "E17",
+ "fragments": [
+  "frag-e4.json",
+  "frag-new-a.json",
+  "frag-self.json"
+ ],
+ "asset_cues": {
+  "doc-deposit-act": [
+   22
+  ],
+  "doc-niles-register": [
+   61
+  ],
+  "doc-treasury-report": [
+   63,
+   64,
+   65
+  ],
+  "doc-woodbury-letter": [
+   3
+  ],
+  "map-public-lands": [
+   37,
+   38
+  ],
+  "map-usa-1836": [
+   86
+  ],
+  "map-usa-1837": [
+   57
+  ],
+  "map-usa-1840": [
+   25,
+   26
+  ],
+  "photo-almanac": [
+   46
+  ],
+  "photo-archive-boxes": [
+   66
+  ],
+  "photo-archive-docs": [
+   28,
+   29
+  ],
+  "photo-bank-building-savannah": [
+   52
+  ],
+  "photo-bank-closed-australia": [
+   93
+  ],
+  "photo-bank-elevation": [
+   87,
+   88
+  ],
+  "photo-bank-monster": [
+   20
+  ],
+  "photo-bank-of-england": [
+   41
+  ],
+  "photo-bank-plan": [
+   27
+  ],
+  "photo-bank-window": [
+   62
+  ],
+  "photo-banknote": [
+   21
+  ],
+  "photo-banknotes-pile": [
+   13
+  ],
+  "photo-biddle": [
+   83
+  ],
+  "photo-boardroom": [
+   67
+  ],
+  "photo-buffalo-street": [
+   40
+  ],
+  "photo-canal": [
+   89
+  ],
+  "photo-capitol-1837": [
+   4,
+   5
+  ],
+  "photo-capitol-1846": [
+   76
+  ],
+  "photo-capitol-dome": [
+   71,
+   72
+  ],
+  "photo-capitol-stereo": [
+   70
+  ],
+  "photo-closed-shop": [
+   50,
+   51
+  ],
+  "photo-congress-1860": [
+   73
+  ],
+  "photo-congress-session": [
+   75
+  ],
+  "photo-cotton-press": [
+   44
+  ],
+  "photo-custom-house": [
+   8,
+   9
+  ],
+  "photo-empty-vault": [
+   89
+  ],
+  "photo-exchange-philadelphia": [
+   45
+  ],
+  "photo-farm-wagons": [
+   55,
+   56
+  ],
+  "photo-fire-ruins": [
+   89
+  ],
+  "photo-first-bank": [
+   21
+  ],
+  "photo-gold-eagle": [
+   10,
+   11,
+   12
+  ],
+  "photo-gold-shipment-coin": [
+   79
+  ],
+  "photo-london-boe": [
+   42
+  ],
+  "photo-merchants-exchange": [
+   15
+  ],
+  "photo-mint-philadelphia": [
+   27
+  ],
+  "photo-money-chest": [
+   80
+  ],
+  "photo-ny-bank-interior": [
+   14
+  ],
+  "photo-ny-harbor": [
+   45
+  ],
+  "photo-ny-street": [
+   58,
+   59,
+   60
+  ],
+  "photo-panic-crowd": [
+   54
+  ],
+  "photo-partners-desk": [
+   24
+  ],
+  "photo-pet-cartoon": [
+   36
+  ],
+  "photo-scales": [
+   24
+  ],
+  "photo-second-bank": [
+   84,
+   85
+  ],
+  "photo-senate-chamber": [
+   77,
+   78
+  ],
+  "photo-senate-debate": [
+   69
+  ],
+  "photo-senate-declaration": [
+   23
+  ],
+  "photo-storm-sea": [
+   43
+  ],
+  "photo-subtreasury": [
+   90
+  ],
+  "photo-treasury-building": [
+   6,
+   7
+  ],
+  "photo-treasury-construction": [
+   16,
+   17
+  ],
+  "photo-treasury-vault": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "photo-us-bank-philadelphia": [
+   83
+  ],
+  "photo-us-mint": [
+   91,
+   92
+  ],
+  "photo-van-buren-a": [
+   53
+  ],
+  "photo-van-buren-b": [
+   68
+  ],
+  "photo-vault-doorway": [
+   47,
+   48,
+   49
+  ],
+  "photo-vault-transfer": [
+   30
+  ],
+  "photo-wall-street-crowd": [
+   54
+  ],
+  "photo-western-land": [
+   39
+  ],
+  "photo-white-house": [
+   74
+  ],
+  "photo-winter-philadelphia": [
+   81,
+   82
+  ],
+  "photo-woodbury": [
+   1,
+   2
+  ],
+  "photo-writing-desk": [
+   18,
+   19
+  ]
+ },
+ "face_none": {
+  "checked_by": "E17 Gate 4 pool audit (contact sheets + face measurement)",
+  "checked_on": "2026-12-09"
+ }
+}

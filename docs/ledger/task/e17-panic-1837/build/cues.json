@@ -1,0 +1,748 @@
+{
+ "spans": [
+  {
+   "id": "E17_001",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "On January 3, 1837, the Secretary of the Treasury, Levi Woodbury, certified a number to Congress: the surplus of the United States, counted to the cent \u2014 thirty-seven million, four hundred sixty-eight thousand, eight hundred fifty-nine dollars and ninety-seven cents.",
+   "span_start": 0.0,
+   "span_end": 19.28
+  },
+  {
+   "id": "E17_002",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Behind the figure stood a table of shares, one for every state; New York's share alone ran to more than five million dollars.",
+   "span_start": 19.28,
+   "span_end": 27.56
+  },
+  {
+   "id": "E17_003",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "No government had ever certified such a number, because no government had ever faced the problem behind it.",
+   "span_start": 27.56,
+   "span_end": 33.7
+  },
+  {
+   "id": "E17_004",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "Two years earlier, the United States had paid off its entire national debt \u2014 the only time in its history it has stood at zero.",
+   "span_start": 33.7,
+   "span_end": 42.6
+  },
+  {
+   "id": "E17_005",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "The money had kept coming anyway.",
+   "span_start": 42.6,
+   "span_end": 44.62
+  },
+  {
+   "id": "E17_006",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "And a law passed the summer before ordered it deposited with the states, in four instalments, across the coming year.",
+   "span_start": 44.62,
+   "span_end": 51.84
+  },
+  {
+   "id": "E17_007",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "The number was exact.",
+   "span_start": 51.84,
+   "span_end": 53.5
+  },
+  {
+   "id": "E17_008",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "The machinery for moving it was banks.",
+   "span_start": 53.5,
+   "span_end": 56.42
+  },
+  {
+   "id": "E17_009",
+   "para": "Exhibit",
+   "beat": "Exhibit",
+   "text": "This is what happened when the money had to move.",
+   "span_start": 56.42,
+   "span_end": 59.76
+  },
+  {
+   "id": "E17_010",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Here is the puzzle of 1837.",
+   "span_start": 59.76,
+   "span_end": 61.98
+  },
+  {
+   "id": "E17_011",
+   "para": "Question",
+   "beat": "Question",
+   "text": "A panic is supposed to begin with too little money.",
+   "span_start": 61.98,
+   "span_end": 65.08
+  },
+  {
+   "id": "E17_012",
+   "para": "Question",
+   "beat": "Question",
+   "text": "This one began with too much.",
+   "span_start": 65.08,
+   "span_end": 66.76
+  },
+  {
+   "id": "E17_013",
+   "para": "Question",
+   "beat": "Question",
+   "text": "The surplus was not a vault of gold in Washington; it was bookkeeping \u2014 balances scattered through state banks, lent out again, multiplied into paper.",
+   "span_start": 66.76,
+   "span_end": 76.308
+  },
+  {
+   "id": "E17_014",
+   "para": "Question",
+   "beat": "Question",
+   "text": "To pay the states, those balances had to be gathered and shipped \u2014 and the gold and silver beneath them drawn out of New York, whose banks held the reserves the whole country's paper rested on.",
+   "span_start": 76.308,
+   "span_end": 86.548
+  },
+  {
+   "id": "E17_015",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Three other pressures were closing on the same stock of coin: an order that public land be paid for in gold and silver; a Bank of England raising its price for money; and a cotton price beginning to slide.",
+   "span_start": 86.548,
+   "span_end": 98.548
+  },
+  {
+   "id": "E17_016",
+   "para": "Question",
+   "beat": "Question",
+   "text": "Historians argue over which mattered most.",
+   "span_start": 98.548,
+   "span_end": 101.008
+  },
+  {
+   "id": "E17_017",
+   "para": "Question",
+   "beat": "Question",
+   "text": "The figures show them arriving together, at one vault.",
+   "span_start": 101.008,
+   "span_end": 103.948
+  },
+  {
+   "id": "E17_018",
+   "para": "Question",
+   "beat": "Question",
+   "text": "So the question is not who stole the money.",
+   "span_start": 103.948,
+   "span_end": 106.508
+  },
+  {
+   "id": "E17_019",
+   "para": "Question",
+   "beat": "Question",
+   "text": "It is what happens to a paper banking system when the country's largest pile of money has to move through the city that can least spare its gold.",
+   "span_start": 106.508,
+   "span_end": 114.148
+  },
+  {
+   "id": "E17_020",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "Since 1833 the government's money had not sat in a national bank; it sat in state banks chosen by the Treasury \u2014 the pet banks, twenty-three at first and about ninety by 1836 \u2014 and they lent the federal balances out.",
+   "span_start": 114.148,
+   "span_end": 127.828
+  },
+  {
+   "id": "E17_021",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The paper grew on top: notes in circulation rose from about ninety-five million dollars at the start of 1834 to more than a hundred and forty million by 1836, and loans from three hundred and twenty-four million to more than four hundred and fifty- seven million.",
+   "span_start": 127.828,
+   "span_end": 143.928
+  },
+  {
+   "id": "E17_022",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The Deposit Act of June 23, 1836 ordered that everything in the Treasury on January 1, 1837, above a reserve of five million dollars, be deposited with the states \u2014 deposited, not given: each state pledged its faith, by certificate, to repay whenever the Treasury called.",
+   "span_start": 143.928,
+   "span_end": 162.356
+  },
+  {
+   "id": "E17_023",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "The shares followed each state's representation in Congress; the payments would come quarterly, in January, April, July and October.",
+   "span_start": 162.356,
+   "span_end": 170.036
+  },
+  {
+   "id": "E17_024",
+   "para": "Rules",
+   "beat": "Rules",
+   "text": "And keep three figures apart, because the story lives in their difference: the surplus certified on paper; the transfers ordered to prepare the ground \u2014 about thirty-eight million dollars of balances shifted between banks; and what would actually reach the states, a third figure nobody yet knew.",
+   "span_start": 170.036,
+   "span_end": 186.476
+  },
+  {
+   "id": "E17_025",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Now watch the machine run.",
+   "span_start": 186.476,
+   "span_end": 188.416
+  },
+  {
+   "id": "E17_026",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "A state's share had to be standing in the right bank, in the right state, before each instalment fell due.",
+   "span_start": 188.416,
+   "span_end": 193.296
+  },
+  {
+   "id": "E17_027",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "So through the second half of 1836 the Treasury ordered its deposit banks to shift their balances across the country \u2014 about thirty-eight million dollars of transfers in all, some twenty-six million of it completed by the new year.",
+   "span_start": 193.296,
+   "span_end": 205.996
+  },
+  {
+   "id": "E17_028",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The orders ran downhill to one place.",
+   "span_start": 205.996,
+   "span_end": 208.556
+  },
+  {
+   "id": "E17_029",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "New York's deposit banks were the hub of the system: they held the largest federal balances, and their coin underpinned the country's paper.",
+   "span_start": 208.556,
+   "span_end": 216.616
+  },
+  {
+   "id": "E17_030",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "Every transfer that moved a balance out of New York took coin with it, or called coin after it.",
+   "span_start": 216.616,
+   "span_end": 222.344
+  },
+  {
+   "id": "E17_031",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The city's specie tells the story like a clock.",
+   "span_start": 222.344,
+   "span_end": 225.124
+  },
+  {
+   "id": "E17_032",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "On September 1, 1836, New York's deposit banks held seven point two million dollars of coin.",
+   "span_start": 225.124,
+   "span_end": 230.864
+  },
+  {
+   "id": "E17_033",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "By March 1, 1837, they held two point eight million.",
+   "span_start": 230.864,
+   "span_end": 234.104
+  },
+  {
+   "id": "E17_034",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "By May 1, one point five million.",
+   "span_start": 234.104,
+   "span_end": 237.044
+  },
+  {
+   "id": "E17_035",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "The vault was emptying on schedule \u2014 the distribution's schedule.",
+   "span_start": 237.044,
+   "span_end": 242.224
+  },
+  {
+   "id": "E17_036",
+   "para": "Machine",
+   "beat": "Machine",
+   "text": "But the distribution was not the only hand on the vault.",
+   "span_start": 242.224,
+   "span_end": 246.004
+  },
+  {
+   "id": "E17_037",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Two more drains opened on the same coin.",
+   "span_start": 246.004,
+   "span_end": 248.884
+  },
+  {
+   "id": "E17_038",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The first was the Specie Circular, issued that July: after August 15, 1836, the land offices would take only gold and silver for public land.",
+   "span_start": 248.884,
+   "span_end": 259.084
+  },
+  {
+   "id": "E17_039",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Its stated object was \"to discourage the ruinous extension of bank issues and bank credits.\" It did not starve them: land sales ran on strongly, nearly three and a half million dollars' worth in the first quarter of 1837 alone.",
+   "span_start": 259.084,
+   "span_end": 273.984
+  },
+  {
+   "id": "E17_040",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "What the Circular did was pull coin westward to the land offices \u2014 away from New York.",
+   "span_start": 273.984,
+   "span_end": 280.024
+  },
+  {
+   "id": "E17_041",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The second drain was London: through 1836 the Bank of England's bullion fell from about eight million pounds toward four million.",
+   "span_start": 280.024,
+   "span_end": 288.392
+  },
+  {
+   "id": "E17_042",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Twice that summer it raised its rate, to four and a half percent in July and five percent in September, and it refused the bills of the houses financing the American trade.",
+   "span_start": 288.392,
+   "span_end": 298.892
+  },
+  {
+   "id": "E17_043",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The boom's fuel \u2014 British credit \u2014 was being called home.",
+   "span_start": 298.892,
+   "span_end": 303.012
+  },
+  {
+   "id": "E17_044",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "And underneath everything sat cotton.",
+   "span_start": 303.012,
+   "span_end": 305.452
+  },
+  {
+   "id": "E17_045",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "American production had nearly doubled in six years, from three hundred million pounds to over six hundred million, and the price had slipped from about eighteen cents a pound at New Orleans to below ten by the end of 1836.",
+   "span_start": 305.452,
+   "span_end": 319.272
+  },
+  {
+   "id": "E17_046",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "In the first months of 1837, the price in England fell another thirty to forty percent.",
+   "span_start": 319.272,
+   "span_end": 325.072
+  },
+  {
+   "id": "E17_047",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "Which pressure weighed most \u2014 the distribution, the Circular, London, cotton \u2014 is argued to this day.",
+   "span_start": 325.072,
+   "span_end": 331.672
+  },
+  {
+   "id": "E17_048",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "The vault did not weigh them.",
+   "span_start": 331.672,
+   "span_end": 333.452
+  },
+  {
+   "id": "E17_049",
+   "para": "Warning",
+   "beat": "Warning",
+   "text": "It held a million and a half dollars, and two instalments were still to come.",
+   "span_start": 333.452,
+   "span_end": 338.212
+  },
+  {
+   "id": "E17_050",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The break came in waves, the first far from New York.",
+   "span_start": 338.212,
+   "span_end": 341.712
+  },
+  {
+   "id": "E17_051",
+   "para": "Break",
+   "beat": "Break",
+   "text": "On March 4, 1837, Hermann, Briggs and Company of New Orleans \u2014 cotton factors whose advances the crop would no longer repay \u2014 failed.",
+   "span_start": 341.712,
+   "span_end": 350.852
+  },
+  {
+   "id": "E17_052",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Their New York correspondents failed as the news arrived; by late March, every one of New Orleans' top ten cotton houses was down.",
+   "span_start": 350.852,
+   "span_end": 358.432
+  },
+  {
+   "id": "E17_053",
+   "para": "Break",
+   "beat": "Break",
+   "text": "March 4 was also inauguration day: Martin Van Buren took the oath, inheriting a crisis made under his predecessor.",
+   "span_start": 358.432,
+   "span_end": 365.653
+  },
+  {
+   "id": "E17_054",
+   "para": "Break",
+   "beat": "Break",
+   "text": "In New York the run found its spark inside the system itself \u2014 fraud uncovered in two of the city's own pet banks \u2014 and the noteholders came for their coin: six hundred thousand dollars withdrawn on May 8, seven hundred thousand on May 9.",
+   "span_start": 365.653,
+   "span_end": 380.573
+  },
+  {
+   "id": "E17_055",
+   "para": "Break",
+   "beat": "Break",
+   "text": "On May 10, New York's banks met and suspended specie payment: no more gold or silver on demand.",
+   "span_start": 380.573,
+   "span_end": 387.353
+  },
+  {
+   "id": "E17_056",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Natchez had already gone, on May 4.",
+   "span_start": 387.353,
+   "span_end": 389.953
+  },
+  {
+   "id": "E17_057",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Philadelphia and Baltimore followed on the eleventh, Boston on the twelfth, New Orleans on the thirteenth; within little over a week, nearly every bank in the United States had suspended.",
+   "span_start": 389.953,
+   "span_end": 400.513
+  },
+  {
+   "id": "E17_058",
+   "para": "Break",
+   "beat": "Break",
+   "text": "Only the State Bank of Missouri held out.",
+   "span_start": 400.513,
+   "span_end": 403.073
+  },
+  {
+   "id": "E17_059",
+   "para": "Break",
+   "beat": "Break",
+   "text": "But hear what suspension did not mean.",
+   "span_start": 403.073,
+   "span_end": 405.613
+  },
+  {
+   "id": "E17_060",
+   "para": "Break",
+   "beat": "Break",
+   "text": "The banks did not close.",
+   "span_start": 405.613,
+   "span_end": 407.453
+  },
+  {
+   "id": "E17_061",
+   "para": "Break",
+   "beat": "Break",
+   "text": "New York's resolved to go on receiving each other's notes \"as usual, in payment of debts, and in deposite.\" What stopped was not banking; it was the promise underneath the paper \u2014 coin on demand.",
+   "span_start": 407.453,
+   "span_end": 419.233
+  },
+  {
+   "id": "E17_062",
+   "para": "Break",
+   "beat": "Break",
+   "text": "And stopped with it, mid-flight, was the distribution itself: the government's money sat locked inside the banks that had just suspended.",
+   "span_start": 419.233,
+   "span_end": 427.393
+  },
+  {
+   "id": "E17_063",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Now count what actually moved.",
+   "span_start": 427.393,
+   "span_end": 429.693
+  },
+  {
+   "id": "E17_064",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "In September, the Treasury published its accounting.",
+   "span_start": 429.693,
+   "span_end": 432.294
+  },
+  {
+   "id": "E17_065",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Three instalments had been paid.",
+   "span_start": 432.294,
+   "span_end": 434.254
+  },
+  {
+   "id": "E17_066",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The states had acknowledged twenty-seven million dollars; another million and more transferred but not yet acknowledged.",
+   "span_start": 434.254,
+   "span_end": 440.654
+  },
+  {
+   "id": "E17_067",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "In all, about twenty-eight point one million dollars had reached the states \u2014 against the thirty-seven million and more certified on paper in January.",
+   "span_start": 440.654,
+   "span_end": 449.134
+  },
+  {
+   "id": "E17_068",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The fourth instalment, more than nine million dollars, Van Buren directed to be withheld; Congress postponed it that October, and it was never paid.",
+   "span_start": 449.134,
+   "span_end": 457.974
+  },
+  {
+   "id": "E17_069",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Hold the two figures together, and be exact about what they prove.",
+   "span_start": 457.974,
+   "span_end": 461.834
+  },
+  {
+   "id": "E17_070",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The gap does not prove the distribution caused the panic \u2014 London, the Circular and cotton were pressing on the same vault, and their weights are still argued.",
+   "span_start": 461.834,
+   "span_end": 469.954
+  },
+  {
+   "id": "E17_071",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "What it proves is narrower: the machine stopped halfway.",
+   "span_start": 469.954,
+   "span_end": 474.354
+  },
+  {
+   "id": "E17_072",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The law had ordered the largest movement of money in the republic's life, and the system built to carry it carried three quarters of it.",
+   "span_start": 474.354,
+   "span_end": 481.394
+  },
+  {
+   "id": "E17_073",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The government's own money was locked in suspended banks, uncollectable.",
+   "span_start": 481.394,
+   "span_end": 486.394
+  },
+  {
+   "id": "E17_074",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Van Buren's answer came at the extra session of September 4.",
+   "span_start": 486.394,
+   "span_end": 489.954
+  },
+  {
+   "id": "E17_075",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "He blamed the revulsion on \"overaction in all the departments of business,\" fed by \"excessive issues of bank paper,\" and proposed the divorce: the government would collect, keep and spend its own money through \"officers of the Government\" \u2014 no banks at all.",
+   "span_start": 489.954,
+   "span_end": 507.755
+  },
+  {
+   "id": "E17_076",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "Until the money could be collected, Congress authorised ten million dollars in Treasury notes.",
+   "span_start": 507.755,
+   "span_end": 513.135
+  },
+  {
+   "id": "E17_077",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "The divorce would take three years of fighting.",
+   "span_start": 513.135,
+   "span_end": 516.035
+  },
+  {
+   "id": "E17_078",
+   "para": "Ledger",
+   "beat": "Ledger",
+   "text": "First, the country had to learn whether its banks would ever pay coin again.",
+   "span_start": 516.035,
+   "span_end": 520.715
+  },
+  {
+   "id": "E17_079",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "On May 10, 1838 \u2014 a year to the day \u2014 New York's banks resumed paying coin, and most of the country followed.",
+   "span_start": 520.715,
+   "span_end": 527.995
+  },
+  {
+   "id": "E17_080",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "London eased: the Bank of England cut its rate back to four percent and shipped nearly a million pounds in gold to America.",
+   "span_start": 527.995,
+   "span_end": 535.275
+  },
+  {
+   "id": "E17_081",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Cotton rose; for a year it looked like recovery.",
+   "span_start": 535.275,
+   "span_end": 539.135
+  },
+  {
+   "id": "E17_082",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "It was a false dawn.",
+   "span_start": 539.135,
+   "span_end": 540.935
+  },
+  {
+   "id": "E17_083",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Nicholas Biddle's United States Bank of Pennsylvania \u2014 the old national bank under a state charter \u2014 had spent the recovery propping up cotton's price, while its coin thinned to barely four percent of its assets.",
+   "span_start": 540.935,
+   "span_end": 552.795
+  },
+  {
+   "id": "E17_084",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "On October 9, 1839, Philadelphia's banks suspended again, Biddle's at their head.",
+   "span_start": 552.795,
+   "span_end": 558.635
+  },
+  {
+   "id": "E17_085",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Baltimore and then the South and West followed.",
+   "span_start": 558.635,
+   "span_end": 561.675
+  },
+  {
+   "id": "E17_086",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "But the map had changed: New York and New England refused.",
+   "span_start": 561.675,
+   "span_end": 565.655
+  },
+  {
+   "id": "E17_087",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "The second suspension was not the first one repeated; it was one region's reckoning, and one bank's.",
+   "span_start": 565.655,
+   "span_end": 572.235
+  },
+  {
+   "id": "E17_088",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "Biddle's bank closed in February 1841.",
+   "span_start": 572.235,
+   "span_end": 575.336
+  },
+  {
+   "id": "E17_089",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "By 1843 the country's money had shrunk from two hundred and forty million dollars to a hundred and fifty-eight million; a hundred and ninety-four of the seven hundred and twenty-nine banks of 1837 were gone within five years; and five states repudiated all or part of their debts.",
+   "span_start": 575.336,
+   "span_end": 592.276
+  },
+  {
+   "id": "E17_090",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "And the divorce outlived the wreckage: the Independent Treasury became law on July 4, 1840; repealed by the Whigs the following year and restored in 1846; and it kept the government's money in its own vaults until 1921.",
+   "span_start": 592.276,
+   "span_end": 608.836
+  },
+  {
+   "id": "E17_091",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "In 1837, suspension had been a collapse the government could only watch, its own money trapped inside.",
+   "span_start": 608.836,
+   "span_end": 616.096
+  },
+  {
+   "id": "E17_092",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "In 1933, suspension would return as a policy the government itself ordered.",
+   "span_start": 616.096,
+   "span_end": 622.696
+  },
+  {
+   "id": "E17_093",
+   "para": "Echo",
+   "beat": "Echo",
+   "text": "A government's money has to sit somewhere; 1837 taught what happens when it sits in banks that cannot move it.",
+   "span_start": 622.696,
+   "span_end": 628.86
+  }
+ ]
+}

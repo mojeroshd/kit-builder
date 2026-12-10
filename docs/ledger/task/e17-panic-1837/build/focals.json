@@ -1,0 +1,106 @@
+{
+ "map-usa-1837": {
+  "x": 0.9032,
+  "y": 0.283
+ },
+ "photo-almanac": {
+  "x": 0.5133,
+  "y": 0.3572
+ },
+ "photo-archive-docs": {
+  "x": 0.4995,
+  "y": 0.212
+ },
+ "photo-bank-monster": {
+  "x": 0.3688,
+  "y": 0.5243
+ },
+ "photo-bank-window": {
+  "x": 0.6559,
+  "y": 0.2509
+ },
+ "photo-banknote": {
+  "x": 0.3944,
+  "y": 0.644
+ },
+ "photo-banknotes-pile": {
+  "x": 0.1228,
+  "y": 0.4881
+ },
+ "photo-biddle": {
+  "x": 0.5032,
+  "y": 0.2931
+ },
+ "photo-buffalo-street": {
+  "x": 0.6207,
+  "y": 0.4049
+ },
+ "photo-congress-1860": {
+  "x": 0.2113,
+  "y": 0.7136
+ },
+ "photo-congress-session": {
+  "x": 0.2113,
+  "y": 0.7136
+ },
+ "photo-farm-wagons": {
+  "x": 0.3865,
+  "y": 0.5159
+ },
+ "photo-gold-eagle": {
+  "x": 0.1741,
+  "y": 0.422
+ },
+ "photo-panic-crowd": {
+  "x": 0.7402,
+  "y": 0.6873
+ },
+ "photo-pet-cartoon": {
+  "x": 0.6529,
+  "y": 0.4975
+ },
+ "photo-scales": {
+  "x": 0.5727,
+  "y": 0.3667
+ },
+ "photo-senate-debate": {
+  "x": 0.7228,
+  "y": 0.5572
+ },
+ "photo-subtreasury": {
+  "x": 0.2053,
+  "y": 0.8112
+ },
+ "photo-van-buren-a": {
+  "x": 0.4973,
+  "y": 0.208
+ },
+ "photo-van-buren-b": {
+  "x": 0.5456,
+  "y": 0.2853
+ },
+ "photo-vault-transfer": {
+  "x": 0.2752,
+  "y": 0.213
+ },
+ "photo-wall-street-crowd": {
+  "x": 0.2971,
+  "y": 0.6284
+ },
+ "photo-western-land": {
+  "x": 0.3841,
+  "y": 0.7904
+ },
+ "photo-white-house": {
+  "x": 0.8643,
+  "y": 0.6264
+ },
+ "photo-winter-philadelphia": {
+  "x": 0.4848,
+  "y": 0.303
+ },
+ "photo-woodbury": {
+  "x": 0.53,
+  "y": 0.2619
+ }
+}

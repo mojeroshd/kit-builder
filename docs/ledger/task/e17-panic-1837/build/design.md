@@ -204,3 +204,80 @@ onsets. Samples carry the full mix (AETHER). The three money
 figures (about $38M transfers / $37,468,859.97 certified / about
 $28.1M moved) stay separate and labelled exactly as the locked
 text has them. Banned claims absent from every on-screen surface.
+
+## Amendments — final built design (Gate 4 build, 2026-12-09)
+
+The v1 shot plan above is superseded in numbering and in the spots
+below by `spec.py`, which is the authoritative plan. Final shape:
+**78 shots (77 content + EndCard), 72 assets, 20 counting
+NumberCards, 1 line chart, 2 DocPages, 5 QuoteCards, 49 statements.**
+Validator: PASS (78 shots, 93 cues covered exactly once, 72 unique
+assets, 49 statements + 5 quotes checked against the locked
+narration, 0 adjudicated differences).
+
+- **Hero card and the 12-character value cap.** The frozen
+  NumberCard value cap is 12 characters; "$37,468,859.97" is 14 and
+  cannot be a counting value text. The hero card therefore counts
+  0 → 37,468,859 (the dollar figure) and its label carries the exact
+  certified figure: "THE CERTIFIED SURPLUS · $37,468,859.97". The
+  same construction serves the $27,063,430.80 card (counts to
+  27,063,430; label carries the exact figure) and the $28,101,044.91
+  card (counts to 28,101,044; label carries the exact figure). The
+  fourth-instalment card counts to the exact **9,367,214.98**
+  including cents (12 characters without the $ prefix). This is a
+  forced deviation from the brief's literal "cents settle in the
+  counting value" for the three over-cap figures; the cents are
+  exact on screen in every case, in the label.
+- **Claim-ledger designations.** The ledger was converted to
+  claim_value-column mode (line-end additions only; all prior bytes
+  preserved) and the sidecar claim-designations.json was deleted.
+  C09/C10/C11 designate BOTH the exact figure and its dollar part,
+  so each counting value binds at its displayed precision.
+- **Hero covers cues 1+2.** The v1 New-York-share card (shot 2) is
+  dropped: the share is carried by the Woodbury letter's own table,
+  shown as the statement backing for cue 3 (shot E17_02). A second
+  card in the opening would have split the hero figure's breath.
+- **Ledger pair merged (cue 66).** Acknowledged and unacknowledged
+  are one accounting sentence; they ride ONE card (E17_50) counting
+  to $27,063,430, whose label carries both exact figures
+  ($27,063,430.80 acknowledged · $1,165,575.18 unacknowledged). The
+  moved total keeps its own card (E17_51, $28,101,044.91 in label).
+- **Statement splits follow the performance's own pauses.**
+  Cue 24 splits at the measured pause after "paper;" (token 17).
+  Cues 25+26 are three clause groups, the last starting at
+  "before". Cue 54 splits at token 38 with phrase-head anchors so
+  both day-cards satisfy the count span and final-hold minimums.
+  Cue 75's lead-in (tokens 19–33) is two clause groups split at the
+  narration's own pause after "divorce:". Cue 93 (the closing line)
+  is two clause groups. Design v1 had paraphrased cues 15 and 24;
+  the built statements use the locked texts verbatim.
+- **Treasury-note gap (cue 76).** No genuine 1837 US Treasury note
+  with a clean public-domain/CC0 source exists in reach: the only
+  Commons file titled "Treasury note" is a satirical cartoon of a
+  mock note, and the Smithsonian's open-access records need an API
+  key this environment does not have. The Treasury-notes card
+  therefore rides the 1846 Plumbe daguerreotype of the US Capitol
+  (CC BY). No substitute image is presented as the note itself.
+- **Anachronism removed.** The single gold-coin asset was a 1907
+  Saint-Gaudens double eagle (MCMVII legible) — 70 years too late
+  for 1837; removed from the pool entirely.
+- **Crops (originals preserved in assets-original/).** Writing
+  desk and partners' desk: right 12% off (edge faces removed).
+  Subtreasury photograph: right 15% off (corner pedestrian).
+  Capitol stereocard: left panel only. Vault-transfer photograph:
+  borders off. All other assets uncropped; the document ink-box
+  audit's worst one-sided blank margin is 0.010 — no document
+  crops needed.
+- **Assets added after v1** (all viewed in full; licences read on
+  the original source pages): Capitol 1846 daguerreotype (CC BY),
+  Subtreasury building 1915 (public domain), guards moving money
+  from the Treasurer's vault 1914 (public domain), Old Senate
+  Chamber (public domain), Treasury Building under construction,
+  US Mint Philadelphia engraving, Congress assembling 1860,
+  Capitol dome under construction (the last four from Episode 4's
+  sealed pool).
+- **Duration.** Narration 628.86 s; episode 635.36 s including the
+  6.5 s EndCard hold. An earlier +0.6 s tail-hold idea for the
+  closing line was reverted — cue 93 is solved by its clause-group
+  design instead, and the episode keeps the sealed narration's own
+  length.
