@@ -1,0 +1,6 @@
+film sha verified: ac13bfe875ad16d8573b56c4e1b7a1b2217ee641cafd39e82e16b23464176189
+channel verified: UC60bHFNe0g4hlUEC1dyTdog
+no E17 upload present among 16 channel uploads
+UPLOADED video_id=jcZus1fYLZM
+read-back: privacyStatus=private title='The Panic of 1837: $37,468,859.97 — The Certified Surplus the Banks Could Not Carry'
+READ-BACK OK: private, title exact
