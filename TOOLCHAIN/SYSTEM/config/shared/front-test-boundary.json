@@ -571,6 +571,14 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_rules_docs.RulesDocumentation.test_reversal_template_line_per_entry",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Reversal entries carry active-wording-replaced line per entry",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
       "id": "test_adaptive_duration_v17.AdaptiveDuration.test_reference_is_not_hard_floor_or_ceiling",
       "path": "tests/test_adaptive_duration_v17.py",
       "status": "active",
