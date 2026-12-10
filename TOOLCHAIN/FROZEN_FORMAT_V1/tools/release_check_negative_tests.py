@@ -104,16 +104,51 @@ class Packet:
         rp = self.root / "release.json"
         rp.write_text(json.dumps(
             release if release is not None else self.release))
+        if verdict_text is not None:
+            vp = self.root / "verdicts.json"
+            vp.write_text(verdict_text)
+            return rp, [vp]
+        # The honest packet: producer-owned ids ride in
+        # their producer's document (gating / conversion,
+        # bound + evidence hashes), the rest generic.
+        all_v = verdicts if verdicts is not None \
+            else self.verdicts
+        docs = []
+        gating = {r: all_v[r] for r in lc.GATING_PRODUCER_IDS
+                  if r in all_v}
+        if gating:
+            gp = self.root / "gating-verdicts.json"
+            gp.write_text(json.dumps(
+                {**self.binding, "kind": "gating_verdicts",
+                 "schema": 1,
+                 "evidence": {
+                     "state_sha256": "b" * 64,
+                     "package_sha256": "c" * 64,
+                     "render_inputs_sha256": "d" * 64},
+                 "verdicts": gating, "findings": [],
+                 "incomplete": [], "unmapped": []}))
+            docs.append(gp)
+        conversion = {r: all_v[r]
+                      for r in lc.CONVERSION_PRODUCER_IDS
+                      if r in all_v}
+        if conversion:
+            cp = self.root / "conversion-verdicts.json"
+            cp.write_text(json.dumps(
+                {**self.binding,
+                 "kind": "conversion_verdicts", "schema": 1,
+                 "verdicts": conversion, "findings": [],
+                 "incomplete": [], "unmapped": []}))
+            docs.append(cp)
+        generic = {r: v for r, v in all_v.items()
+                   if r not in lc.GATING_PRODUCER_IDS
+                   and r not in lc.CONVERSION_PRODUCER_IDS}
         vp = self.root / "verdicts.json"
-        vp.write_text(verdict_text if verdict_text is not None
-                      else json.dumps(
-                          {**self.binding,
-                           "verdicts": verdicts
-                           if verdicts is not None
-                           else self.verdicts,
-                           "findings": [], "incomplete": [],
-                           "unmapped": []}))
-        return rp, [vp]
+        vp.write_text(json.dumps(
+            {**self.binding, "verdicts": generic,
+             "findings": [], "incomplete": [],
+             "unmapped": []}))
+        docs.append(vp)
+        return rp, docs
 
     def check(self, rp, vps, runner=None, **kw):
         kw.setdefault("_allow_uncommitted_for_tests", True)
@@ -142,14 +177,67 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         p = Packet(td)
 
-        # Seventh verdict A: gating ids with no producer
-        # read INCOMPLETE — even the honest packet
-        # refuses until those producers exist, naming
-        # them; declared PASS is not evidence.
-        refused(p, "producer-less gating ids refuse",
-                "has no producer emitting a hash-bound "
-                "verdict")
+        # The complete honest packet passes: every
+        # gating id's verdict rides in its producer's
+        # bound document (2026-12-10 producers).
+        rp, vps = p.write()
+        result = p.check(rp, vps)
+        expect("complete honest packet releases ok",
+               result["ok"] is True, str(result))
+        # The same PASSes declared in ONE generic
+        # document refuse: producer-owned ids count only
+        # from their producer's document.
+        refused(p, "declared gating PASS refuses",
+                "declared outside its producer",
+                verdict_text=json.dumps(
+                    {**p.binding, "verdicts": p.verdicts,
+                     "findings": [], "incomplete": [],
+                     "unmapped": []}))
+        # A gating document missing an id is not the
+        # producer's output.
+        gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
+        del gating["stage.record_integrity"]
+        refused(p, "partial gating document refuses",
+                "exactly the nine gating-producer ids",
+                verdict_text=json.dumps(
+                    {**p.binding, "kind": "gating_verdicts",
+                     "schema": 1,
+                     "evidence": {"state_sha256": "b" * 64,
+                                  "package_sha256":
+                                      "c" * 64,
+                                  "render_inputs_sha256":
+                                      "d" * 64},
+                     "verdicts": gating, "findings": [],
+                     "incomplete": [], "unmapped": []}))
+        # A gating PASS without its evidence hash refuses.
+        gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
+        refused(p, "gating PASS without evidence refuses",
+                "carries no evidence",
+                verdict_text=json.dumps(
+                    {**p.binding, "kind": "gating_verdicts",
+                     "schema": 1, "evidence": {},
+                     "verdicts": gating, "findings": [],
+                     "incomplete": [], "unmapped": []}))
+        # Wrong binding on the gating document refuses.
+        refused(p, "gating document wrong binding refuses",
+                "binds episode",
+                verdict_text=json.dumps(
+                    {**p.binding, "episode": 17,
+                     "kind": "gating_verdicts", "schema": 1,
+                     "evidence": {"state_sha256": "b" * 64,
+                                  "package_sha256":
+                                      "c" * 64,
+                                  "render_inputs_sha256":
+                                      "d" * 64},
+                     "verdicts": gating, "findings": [],
+                     "incomplete": [], "unmapped": []}))
 
+        # A gating INCOMPLETE refuses by name even where
+        # stage scoping excludes the id (D12).
+        v = dict(p.verdicts)
+        v["stage.d12_samples_measurement"] = "INCOMPLETE"
+        refused(p, "gating INCOMPLETE refuses",
+                "could not judge this packet", verdicts=v)
         # C1 FAIL under a declared PASS refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"
@@ -303,22 +391,22 @@ def main():
                         "NOT_APPLICABLE refused", verdicts=v)
             # F7 declared NA is superseded by derivation
             # from cold_pass/owner_view (seventh verdict
-            # A): refusal names only producer-less ids.
+            # A): the honest packet still releases.
             v = dict(p2.verdicts)
             v["stage.f7_final_film_cold_review"] = \
                 "NOT_APPLICABLE"
-            refused(p2, "F7 declared NA superseded by "
-                    "derivation", "has no producer",
-                    verdicts=v)
+            rp, vps = p2.write(verdicts=v)
+            expect("F7 declared NA superseded by derivation",
+                   p2.check(rp, vps)["ok"] is True)
             # A declared final_gates NA is superseded by
             # the re-run on the exact bytes (which judges
             # it PASS here) — the declaration never decides.
             v = dict(p2.verdicts)
             v["final_gates.frame_count"] = "NOT_APPLICABLE"
-            refused(p2, "declared final_gates NA superseded "
-                    "by re-run (refusal names only "
-                    "producer-less ids)",
-                    "has no producer", verdicts=v)
+            rp, vps = p2.write(verdicts=v)
+            expect("declared final_gates NA superseded "
+                   "by re-run",
+                   p2.check(rp, vps)["ok"] is True)
             # Null-id finding beside unmapped: [] refuses
             # (the exact second-verdict document).
             doc = {**p2.binding,
@@ -422,7 +510,10 @@ def main():
         env = ["git", "-C", td]
         subprocess.run(env + ["init", "-q"], check=True)
         subprocess.run(env + ["add", "release.json",
-                              "verdicts.json"], check=True)
+                              "verdicts.json",
+                              "gating-verdicts.json",
+                              "conversion-verdicts.json"],
+                       check=True)
         subprocess.run(env + ["-c", "user.email=t@t",
                               "-c", "user.name=t",
                               "commit", "-qm", "packet"],
@@ -430,17 +521,9 @@ def main():
         commit = subprocess.run(
             env + ["rev-parse", "HEAD"], check=True,
             capture_output=True, text=True).stdout.strip()
-        try:
-            p.check(rp, vps, repo=td, commit=commit)
-            expect("committed packet judged (refusal "
-                   "names only producer-less ids)",
-                   False, "accepted")
-        except rc.ReleaseRefused as exc:
-            expect("committed packet judged (refusal "
-                   "names only producer-less ids)",
-                   "has no producer" in str(exc)
-                   and "differs from" not in str(exc),
-                   str(exc))
+        result = p.check(rp, vps, repo=td, commit=commit)
+        expect("committed complete packet releases ok",
+               result["ok"] is True, str(result))
         # Working-tree edit after the commit refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"

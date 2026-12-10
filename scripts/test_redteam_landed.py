@@ -313,8 +313,12 @@ class SixthSeventhVerdicts(unittest.TestCase):
         blockers = lc.flip_blockers()
         self.assertIn('stage.f9_join_determinism',
                       blockers)
-        self.assertIn('stage.d12_samples_measurement',
-                      blockers)
+        # D12 gained its producer 2026-12-10 and left
+        # the blocker list; the nine produced ids are
+        # named in GATING_PRODUCER_IDS instead.
+        self.assertNotIn('stage.d12_samples_measurement',
+                         blockers)
+        self.assertEqual(len(blockers), 31)
 
     def test_gate_proof_forgery_refuses(self):
         with self.assertRaises(Y.UploadError):

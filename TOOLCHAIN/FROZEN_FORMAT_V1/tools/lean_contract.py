@@ -1001,12 +1001,14 @@ CHECK_REGISTRY = {
                 'sample\u2019s measured conformance is that '
                 'stage\u2019s render-integrity fact; external '
                 'audits said advisory — disagreement '
-                'recorded in the placement synthesis). WS5: '
-                'producer emits no verdict; authority moves '
+                'recorded in the placement synthesis). '
+                'Producer (2026-12-10): gating_producers.py '
+                'emits the bound verdict from '
+                '_d12_machine_errors; authority still moves '
                 'only in the flip per-check atomic swap '
-                '(producer verdict + scene_sample consumer + '
-                'seal removal in one commit) — half a move '
-                'silently demotes a deciding check.'},
+                '(scene_sample consumer + seal removal in '
+                'one commit) — half a move silently demotes '
+                'a deciding check.'},
     'stage.d15_asset_mix_cap': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': True,
@@ -1275,7 +1277,7 @@ CHECK_REGISTRY = {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
         'role': 'precondition', 'blocks_today': True,
-        'note': 'Seal record load/schema/self-hash, artifact path containment, previous-stage + every-artifact re-hash, prev_digest chain (episode_state.py:743-912,8450-8660). Producer: error list, no registry verdict yet.'},
+        'note': 'Seal record load/schema/self-hash, artifact path containment, previous-stage + every-artifact re-hash, prev_digest chain (episode_state.py:743-912,8450-8660). Producer (2026-12-10): gating_producers.py emits the bound verdict from load + chain/date/receipt/all-artifacts errors.'},
     'stage.attestation_coverage': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,
@@ -1841,16 +1843,54 @@ PRODUCER_CHECK_IDS = tuple(sorted(
     if rid.startswith(('preflight.', 'layer.', 'validator.',
                        'focal_face.'))))
 
-# Gating ids with NO producer emitting a hash-bound
-# verdict record (red-team landed 1, seventh verdict A:
-# 21 of 85 gating ids). Their verdicts could only be
-# declared, so release_check reads them INCOMPLETE —
-# never silently declarable — except the two with a
-# derivable producer record: stage.f7 (derived from
-# the release record's cold_pass/owner_view, validated
-# against the film hash) and check_render.* (the
-# outcomes document check_render.py writes). The rest
-# name the producer work the flip still owes.
+# Gating ids whose producer is the gating-producers
+# document (TOOLCHAIN/SYSTEM/scripts/python/
+# gating_producers.py, 2026-12-10): the nine ids that
+# were producer-less and underived after red-team
+# landed 1 (seventh verdict A pinned 21 producer-less
+# gating ids; check_render.* and stage.f7 were the
+# derivable ones, these nine were not). The producer
+# runs the existing computations — episode_state's
+# seal/D12/D16/A4/attestation/trust/adjudication error
+# functions, youtube_upload.parse_publication_package,
+# package_render_inputs.verify_inputs — and emits ONE
+# bound verdict document (kind 'gating_verdicts')
+# carrying exactly this id set plus the evidence
+# hashes it judged. release_check accepts these ids
+# ONLY from that document shape; a verdict for one of
+# them declared in any other document reads
+# INCOMPLETE — never silently declarable.
+GATING_PRODUCER_IDS = frozenset({
+    'stage.d12_samples_measurement',
+    'stage.d16_fresh_eyes_factual',
+    'stage.a4_proof_narration',
+    'stage.record_integrity',
+    'stage.attestation_coverage',
+    'stage.seal_trust_bindings',
+    'stage.adjudication_release',
+    'upload.package_metadata',
+    'render.preflight_binding',
+})
+# Conversion-check ids whose producer is
+# conversion_checks.py (kind 'conversion_verdicts').
+# stage.p2_channel_identity is a deciding precondition,
+# so its verdict likewise counts only from the
+# producer document, bound to the packet.
+CONVERSION_PRODUCER_IDS = frozenset({
+    'stage.x5_exact_quote',
+    'stage.x3_narration_numbers',
+    'stage.t5_catalogue_maintenance',
+    'stage.v3_tts_route',
+    'stage.p2_channel_identity',
+})
+# Gating ids still with NO producer emitting a
+# hash-bound verdict record: check_render.* (the
+# outcomes document check_render.py writes is their
+# derivable producer record) and stage.f7 (derived
+# from the release record's cold_pass/owner_view,
+# validated against the film hash). They name the
+# producer work the flip still owes; flip_blockers()
+# keeps naming them.
 NO_PRODUCER_GATING_IDS = frozenset({
     'check_render.a_manifest',
     'check_render.b_pixel_probe',
@@ -1863,20 +1903,16 @@ NO_PRODUCER_GATING_IDS = frozenset({
     'check_render.i_mapshot_route_registration',
     'check_render.j_single_line_text',
     'check_render.k_mech_proofs',
-    'stage.d12_samples_measurement',
-    'stage.d16_fresh_eyes_factual',
     'stage.f7_final_film_cold_review',
-    'stage.a4_proof_narration',
-    'stage.record_integrity',
-    'stage.attestation_coverage',
-    'stage.seal_trust_bindings',
-    'stage.adjudication_release',
-    'upload.package_metadata',
-    'render.preflight_binding',
 })
-# Of those, the ones release_check cannot derive from
-# a producer record today: a declared verdict for any
-# of these reads INCOMPLETE at release.
+# Producer-less ids release_check cannot derive from
+# a producer record: none remain — the nine underived
+# ids gained the gating producer above, check_render
+# derives from its outcomes document and F7 from the
+# release record. Kept as the named empty set so the
+# release consumer's derivation rule stays explicit:
+# a declared verdict for an underived id would read
+# INCOMPLETE, and today there is no such id.
 UNDERIVED_GATING_IDS = frozenset(
     rid for rid in NO_PRODUCER_GATING_IDS
     if not rid.startswith('check_render.')

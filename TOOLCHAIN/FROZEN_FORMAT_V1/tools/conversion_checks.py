@@ -42,7 +42,13 @@ CLI: each subcommand prints a verdict document
 {"verdicts": {registry id: verdict}, "findings": [...]}
 for the shadow producer to merge (merge_check_verdicts
 refuses duplicates, so a shadow verdict can never
-overwrite a producer verdict silently).
+overwrite a producer verdict silently). Every
+subcommand REQUIRES the packet binding --episode,
+--inputs-sha256 and --tool-commit and emits it in the
+document (2026-12-10): release_check binds every
+verdict document to the release record, so an unbound
+conversion verdict was unusable evidence — and the
+deciding P2 precondition could only be declared.
 """
 import argparse
 import csv
@@ -587,12 +593,33 @@ def p2_channel_identity(channel_ids):
         f"not Time And Ledger ({EXPECTED_CHANNEL_ID})"]
 
 
+def _binding_problems(binding):
+    if not isinstance(binding, dict):
+        return "no packet binding supplied"
+    episode = binding.get("episode")
+    if isinstance(episode, bool) \
+            or not isinstance(episode, int) or episode <= 0:
+        return f"episode {episode!r} is not a positive int"
+    if not re.fullmatch(r"[0-9a-f]{64}",
+                        str(binding.get("inputs_sha256", ""))):
+        return "inputs_sha256 is not a SHA-256 hex digest"
+    commit = binding.get("tool_commit")
+    if not isinstance(commit, str) or not commit.strip():
+        return "tool_commit is missing"
+    return None
+
+
 def _emit(rid, verdict, findings, binding=None):
     """Emit the exact verdict-document schema
     load_verdicts_doc accepts (Neon: the old shape was
-    rejected on every run). Findings are structured
-    rows under the check's own id; INCOMPLETE findings
-    ride the incomplete channel."""
+    rejected on every run), carrying the packet binding
+    {episode, inputs_sha256, tool_commit} release_check
+    requires of every verdict document. Findings are
+    structured rows under the check's own id;
+    INCOMPLETE findings ride the incomplete channel.
+    A missing/malformed binding refuses emission: an
+    unbound verdict document is declaration, not
+    evidence."""
     rows = [{"check_id": rid,
              "kind": "incomplete"
              if verdict == "INCOMPLETE" else "failure",
@@ -605,8 +632,14 @@ def _emit(rid, verdict, findings, binding=None):
         else [],
         "unmapped": [],
     }
-    if binding:
-        doc.update(binding)
+    problem = _binding_problems(binding)
+    if problem:
+        raise ValueError(
+            "conversion verdict refused: " + problem
+            + " — every verdict document binds "
+            "{episode, inputs_sha256, tool_commit}")
+    doc.update({k: binding[k] for k in
+                ("episode", "inputs_sha256", "tool_commit")})
     print(json.dumps(doc, indent=2, sort_keys=True))
     return 0 if verdict in ("PASS", "NOT_APPLICABLE") else 1
 
@@ -614,8 +647,18 @@ def _emit(rid, verdict, findings, binding=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    bound = argparse.ArgumentParser(add_help=False)
+    bound.add_argument("--episode", type=int, required=True,
+                       help="episode number the verdict "
+                            "binds")
+    bound.add_argument("--inputs-sha256", required=True,
+                       help="packet inputs SHA-256 the "
+                            "release record binds")
+    bound.add_argument("--tool-commit", required=True,
+                       help="toolchain commit the release "
+                            "record binds")
 
-    p = sub.add_parser("x5")
+    p = sub.add_parser("x5", parents=[bound])
     p.add_argument("--plan", required=True)
     p.add_argument("--source", action="append", default=[],
                    help="NAME=PATH (repeatable)")
@@ -623,31 +666,37 @@ def main(argv=None):
                    help="shotlist JSON: on-screen QuoteCard "
                         "quotes must be declared in the plan")
 
-    p = sub.add_parser("x3")
+    p = sub.add_parser("x3", parents=[bound])
     p.add_argument("--narration", required=True)
     p.add_argument("--ledger", required=True)
     p.add_argument("--spoken-figures")
 
-    p = sub.add_parser("t5")
+    p = sub.add_parser("t5", parents=[bound])
     p.add_argument("--catalogue", required=True)
     p.add_argument("--topic", required=True)
     p.add_argument("--phase", default="committed",
                    choices=("committed", "published"))
 
-    p = sub.add_parser("v3")
+    p = sub.add_parser("v3", parents=[bound])
     p.add_argument("--journal", required=True)
     p.add_argument("--alignment-route")
     p.add_argument("--owner-manual", action="store_true")
     p.add_argument("--owner-manual-evidence",
                    help="JSON {by, narration_sha256}")
 
-    p = sub.add_parser("p2")
+    p = sub.add_parser("p2", parents=[bound])
     p.add_argument("--channels-response", required=True,
                    help="channels.list API response JSON; "
                         "a typed channel id proves "
                         "nothing (seventh verdict J)")
 
     args = ap.parse_args(argv)
+    binding = {"episode": args.episode,
+               "inputs_sha256": args.inputs_sha256,
+               "tool_commit": args.tool_commit}
+    problem = _binding_problems(binding)
+    if problem:
+        ap.error("packet binding refused: " + problem)
     if args.cmd == "x5":
         plan = json.loads(Path(args.plan).read_text(
             encoding="utf-8"))
@@ -667,7 +716,7 @@ def main(argv=None):
                 if isinstance(s, dict)
                 and s.get("template") == "QuoteCard"]
         return _emit(X5_ID, *x5_exact_quote(
-            plan, sources, on_screen_quotes=on_screen))
+            plan, sources, on_screen_quotes=on_screen), binding=binding)
     if args.cmd == "x3":
         spoken = None
         if args.spoken_figures:
@@ -681,12 +730,12 @@ def main(argv=None):
             ledger_values_from_csv(Path(args.ledger)
                                    .read_text(
                                        encoding="utf-8")),
-            spoken))
+            spoken), binding=binding)
     if args.cmd == "t5":
         return _emit(T5_ID, *t5_catalogue(
             json.loads(Path(args.catalogue).read_text(
                 encoding="utf-8")),
-            args.topic, args.phase))
+            args.topic, args.phase), binding=binding)
     if args.cmd == "v3":
         rows = [json.loads(ln) for ln in Path(args.journal)
                 .read_text(encoding="utf-8").splitlines()
@@ -695,7 +744,7 @@ def main(argv=None):
             if args.owner_manual_evidence else None
         return _emit(V3_ID, *v3_tts_route(
             rows, args.alignment_route, args.owner_manual,
-            owner_manual_evidence=ev))
+            owner_manual_evidence=ev), binding=binding)
     if args.cmd == "p2":
         doc = json.loads(Path(
             args.channels_response).read_text(
@@ -704,7 +753,7 @@ def main(argv=None):
                doc.get("items") or []
                if isinstance(item, dict)]
         return _emit(P2_ID, *p2_channel_identity(
-            ids or None))
+            ids or None), binding=binding)
     return 2
 
 
