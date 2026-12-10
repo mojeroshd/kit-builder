@@ -143,7 +143,7 @@ different limits; none substitutes for another.
 
 ### 4. Qwen web — sound + vision, short clips only
 
-- Route: chat.qwen.ai, account QwenUser8466 (job14s@atomicmail.io, email-code
+- Route: chat.qwen.ai, account QwenUser8466 (the ML.ai login account, email-code
   sign-up, 2026-11-25). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
   the fallback).
 - Verified 2026-11-25 on a 90-second clip of E9: it genuinely processes BOTH

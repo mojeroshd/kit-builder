@@ -31,7 +31,7 @@ orders, per-video checklist).
 - [ ] **3 query-first titles.** Three titles written around the
       exact query, each paired with its thumbnail angle.
 - [ ] **3 thumbnails.** Three thumbnails made by the agent in
-      Google Flow (jungelmangels@gmail.com, Nano Banana 2.1,
+      Google Flow (the Flow/Gemini Pro account, Nano Banana 2.1,
       16:9, x4; every prompt contains "YouTube Thumbnail";
       3 prompts = 12 images; best image per thumbnail picked;
       text typeset by the agent at exactly 1280×720) — or, where

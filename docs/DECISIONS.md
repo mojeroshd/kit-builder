@@ -747,7 +747,7 @@ Source: live Google OAuth consents and console attempts in the main Muse on 2026
 
 Scope and effect:
 
-- **Picker structure (never get this wrong again).** Google's account chooser lists the owner's Google Accounts by channel-style names, not by email. The entry for pedramabdollahica@gmail.com is **"What's going on?"**; select it FIRST, and only then does the brand-account list offer **"Your Money Your Life"** — the brand account of **Time And Ledger** (`UC60bHFNe0g4hlUEC1dyTdog`). Picking a different account entry binds the token to that account's channel: the first consent of 2026-11-19 bound "Sir Papion" (`UCxLUSU0MscxJirp2z3-7a_w`); that token was set aside (protected directory, backup filename) and is never used. The second consent, in the recorded order, verified by `channels.list` as `UC60bHFNe0g4hlUEC1dyTdog`.
+- **Picker structure (never get this wrong again).** Google's account chooser lists the owner's Google Accounts by channel-style names, not by email. The entry for the owner Google account is **"What's going on?"**; select it FIRST, and only then does the brand-account list offer **"Your Money Your Life"** — the brand account of **Time And Ledger** (`UC60bHFNe0g4hlUEC1dyTdog`). Picking a different account entry binds the token to that account's channel: the first consent of 2026-11-19 bound "Sir Papion" (`UCxLUSU0MscxJirp2z3-7a_w`); that token was set aside (protected directory, backup filename) and is never used. The second consent, in the recorded order, verified by `channels.list` as `UC60bHFNe0g4hlUEC1dyTdog`.
 - **Tooling fix.** `build_auth_url` in the YouTube uploader now uses `prompt="consent select_account"` (was `prompt="consent"`, which can skip the chooser), with its unit test updated; the `auth-url` command prints the picker order. After every `auth-exchange`, the token's channel is verified via `channels.list` before any upload.
 - **Personal mode is permanently closed for this channel.** A dedicated Personal-mode OAuth client was created and probe-verified as valid, and consent still failed with `client_user_mismatch` in every variant — picking either chooser name, with a login hint, and in a clean incognito session signed in as the creator. A Personal-mode client can only ever represent the creator's personal identity, never a brand-account channel, and Time And Ledger lives on a brand account. Never retry Personal mode for this channel.
 - **Publish app / Production is a dead end without an owned domain.** The Publish button is disabled: Branding is incomplete because the App Domain (homepage/privacy) fields require an owned domain, full verification also requires an owned domain, and github.io is explicitly rejected by Google's verification team. No permanent-free route exists for a brand channel.
@@ -760,7 +760,7 @@ Source: owner instructions in the main Muse on 2026-11-19 (20:10 CST), restating
 Scope and effect:
 
 - **GitHub-first recording.** Every hard-won experience is recorded in the GitHub repos — kit lessons via `scripts/append_lesson.py`, owner decisions in this file, procedures in `docs/RUNBOOK.md`, evidence in task ledgers — not only in agent memory. The agent may be lost permanently; memory-only records die with it. Gap admitted 2026-11-19: the day's three big lessons (the Wikimedia 429 recipe, the OAuth picker structure, the Personal-mode closure) existed only in agent memory and local research notes, not in GitHub; this entry and its companion changes close that gap.
-- **Search before blocker.** When a blocker appears, research the service's official documentation and credible sources BEFORE reporting it as blocked — including checking whether our own request shape (identity headers, pacing, parameters, account selection) violates the service's published rules. A limitation may be reported only after the search is genuinely exhausted, together with what was tried. Third instance the same day: the Wikimedia HTTP 429 was carried as a blocker for hours; its root cause was our own generic User-Agent (unidentified class, 10 req/min, progressive CDN-edge block) and the official recipe — descriptive User-Agent `TimeAndLedgerStudio/1.0 (https://www.youtube.com/@TimeAndLedger; pedramabdollahica@gmail.com)`, standard thumbnail widths only, concurrency 1, batched `imageinfo`, SHA-1 verification — is now in `docs/RUNBOOK.md`. The two earlier instances the same day (Publish-app wall, OAuth channel-binding wall) likewise had official solutions that surfaced only after searching.
+- **Search before blocker.** When a blocker appears, research the service's official documentation and credible sources BEFORE reporting it as blocked — including checking whether our own request shape (identity headers, pacing, parameters, account selection) violates the service's published rules. A limitation may be reported only after the search is genuinely exhausted, together with what was tried. Third instance the same day: the Wikimedia HTTP 429 was carried as a blocker for hours; its root cause was our own generic User-Agent (unidentified class, 10 req/min, progressive CDN-edge block) and the official recipe — descriptive User-Agent `TimeAndLedgerStudio/1.0 (https://www.youtube.com/@TimeAndLedger; the owner Google account)`, standard thumbnail widths only, concurrency 1, batched `imageinfo`, SHA-1 verification — is now in `docs/RUNBOOK.md`. The two earlier instances the same day (Publish-app wall, OAuth channel-binding wall) likewise had official solutions that surfaced only after searching.
 
 ## 2026-11-19 — Full autonomy: one video per day, produced and published without per-stage owner approvals
 
@@ -2017,8 +2017,8 @@ step — happens locally with the preflight record).
 ## 2026-11-24 — boxes.dev render capacity: manual checkpoint bypass adopted
 
 The channel holds three paid boxes.dev Pro accounts
-(aisoltankhanan@gmail.com, malemanedonya@gmail.com,
-baharkhan88880@gmail.com; 300 box-hours/month each). The
+(boxes.dev account 1, boxes.dev account 2,
+boxes.dev account 3; 300 box-hours/month each). The
 vendor's automated project setup (`dvb agent-init run`)
 stalls platform-wide at phase `remote_setup_running`, and
 `devboxes create` then fails with `restore_failed` —
@@ -2564,7 +2564,7 @@ additions section. Decisions worth naming here:
 ## 2026-11-25 — Cold-review routes: AI Studio fallback authorized; Qwen added for short clips; Kimi dropped (owner)
 
 - **Gemini routes (owner, 2026-11-25):** «مسیر جمینای رو هم از طریق وب و هم از طریق api میتونی انجام بدی. اگر نشد میتونیم از مسیر aistudio اقدام کنیم.» — when the Gemini API route fails on the provider's side (as it has since E9's scene stage: HTTP 503 on all four keys, zero requests consumed), the same Gemini review runs through **Google AI Studio** (aistudio.google.com, same Google account as the web route), recorded in stage records as `gemini-aistudio`, distinct from `gemini-api`. The web route remains the primary hear+see route.
-- **Qwen added as route 4** after live qualification (lesson L401): chat.qwen.ai, model Qwen3.5-Omni-Plus, sound + vision on short clips only — the product's upload path rejects a full episode file (~31 MB failed five times; a 90-second 1.8 MB clip passed). Owner authorized the account on job14s@atomicmail.io and an audio-only submission where video upload fails («اگر فقط فایل صوتی کارمون رو راه میندازه میتونی فقط صدا رو براشون ارسال کنی»).
+- **Qwen added as route 4** after live qualification (lesson L401): chat.qwen.ai, model Qwen3.5-Omni-Plus, sound + vision on short clips only — the product's upload path rejects a full episode file (~31 MB failed five times; a 90-second 1.8 MB clip passed). Owner authorized the account on the ML.ai login account and an audio-only submission where video upload fails («اگر فقط فایل صوتی کارمون رو راه میندازه میتونی فقط صدا رو براشون ارسال کنی»).
 - **Kimi dropped (owner, 2026-11-25):** «کیمی رو بی خیال شو» — no email sign-up exists (WeChat QR / phone / SSO only); the owner withdrew the route after an SMS code had been sent to his number but before it was used. No Kimi account was created.
 - **File slicing adopted for focused re-reviews** (lesson L402): Google's 2026-11-23 file-slicing controls (time offsets + content layers in the API and AI Studio) are the standard shape for changed-window re-reviews once wired into `scripts/gemini_qc.py`; first full reviews stay whole-file and cold.
 
@@ -3601,8 +3601,8 @@ date; this entry lands them, it does not re-decide them.
   rule changed 2026-12-02, superseding the 2026-11-30 owner-made
   rule and the 2026-11-10/2026-11-19 arrangements recorded
   above).** Route: flow.google.com, signed in as
-  jungelmangels@gmail.com (Pro; account changed 2026-12-04 after
-  kokojamboooai's Pro was deactivated). New Project; model Nano
+  the Flow/Gemini Pro account (Pro; account changed 2026-12-04 after
+  the agent account's Pro was deactivated). New Project; model Nano
   Banana 2.1; aspect 16:9; outputs x4 (the x2 default must be
   changed). Every thumbnail prompt contains the phrase "YouTube
   Thumbnail" at its start or within its text (owner rule
@@ -3620,7 +3620,7 @@ date; this entry lands them, it does not re-decide them.
   JPG/PNG, 16:9, at least 1280×720, at most 2,000,000 bytes) is
   unchanged.
 - **(b) Studio steps are the agent's (owner grant 2026-12-03).**
-  The agent's Google account kokojamboooai@gmail.com holds EDITOR
+  The agent Google account holds EDITOR
   access to the channel; all YouTube Studio work is the agent's,
   never a click asked of the owner. Standing order of operations
   per video: set the **base custom thumbnail FIRST, then**
@@ -3778,3 +3778,10 @@ by live code was kept and is named as kept.
 
 - **Rule.** The ML.ai unlimited window ends ~2026-12-24. Its standing job until then is verification audits of the fix program — one run per landed fix branch or merged round — and the owner is informed of every use (what was run, what came back). ML.ai runs in the browser by the main agent/owner; no token or API key is ever pasted there.
 - **Pack.** `docs/audit/mlai-fixprogram-verification-2026-12-10/` (PROMPT.md + MANIFEST.md + calibration evidence), file list at main 5c6eaf89, import closure machine-checked (23 modules, sizes verified). The prompt tells the agent to fetch from GitHub itself; nothing is attached or sent as a file.
+
+## 2026-12-10 — Public-repo privacy sweep: delete now + delete after render (owner decision)
+
+- **Finding.** While the repo is public for Actions quota, the render route's inputs prereleases (unreleased narration audio + script) and film artifacts were publicly downloadable — E17/E18 inputs and full films before publication, ~7 GB of older packs, plus personal account addresses in docs. This broke the K09 never-list in practice.
+- **Owner decision.** Delete now + delete-after-render (not box render, not immediate privatisation). Executed 2026-12-10: 30 releases deleted (e17/e18 inputs, parity/smoke inputs, sample packs, lab-v29, E1/E6/E7/E8/E9 inputs, segments); E17 run 48454769531 and E18 run 48647188602 artifacts deleted (48 artifacts); API read-back verified — only the three audit packs remain (final-redteam, recheck, audit-pack-v210, exempt by design), artifact counts 0.
+- **Standing rule.** Artifact retention 1 day; render.yml cleanup job deletes the inputs prerelease at join end (any outcome); agent deletes run artifacts right after the local film pull and verifies 0. Personal addresses scrubbed from HEAD docs to role names; git history still contains them until privatisation/history rewrite — recorded plainly, not claimed erased.
+- `active wording replaced:` RUNBOOK repo-visibility line extended with the render-privacy rule; render.yml header/retention/cleanup; personal addresses in DECISIONS/RUNBOOK/PER-VIDEO-CHECKLIST/skills/journal/ledger replaced by role names. Standing test: `test_public_repo_render_privacy_bounds` in `TOOLCHAIN/tests/test_rules_docs.py`.

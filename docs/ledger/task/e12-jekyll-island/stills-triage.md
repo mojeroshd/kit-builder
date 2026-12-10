@@ -194,7 +194,7 @@ on the current preflight PASS (shotlist bf6727030199…).
 # Gemini web route — stills cold review + triage (added 2026-12-01)
 
 Route: gemini.google.com, cloud browser Environment 1, account
-kokojamboooai@gmail.com (Pro) — session already signed in. Same pack
+the agent Google account (Pro) — session already signed in. Same pack
 (27 sheets, 79 shots), 6 batches in 6 new chats, verbatim stills cold
 prompt + the pack's 8 questions in every batch. Raw replies:
 `gemini-stills.md` in this folder. Chats: f39f0fe2f69ea818,
