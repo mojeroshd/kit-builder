@@ -95,6 +95,12 @@
    "topic": "The Panic of 1893",
    "aliases": [],
    "video_id": "Mps-0B6Wbnc"
+  },
+  {
+   "n": 15,
+   "topic": "The Bank Holiday, 1933",
+   "aliases": [],
+   "video_id": "8rJ3FRsYJVE"
   }
  ],
  "queue": [
@@ -134,9 +140,5 @@
  "record": "series-catalogue",
  "updated": "2026-12-05",
  "version": 1,
- "in_production": {
-  "topic": "The Bank Holiday, 1933",
-  "card_title": "THE BANK HOLIDAY",
-  "aliases": []
- }
+ "in_production": null
 }
