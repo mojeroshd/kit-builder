@@ -94,6 +94,7 @@ the stage-rules marker are grandfathered and record as before.
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -101,6 +102,72 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                        / 'TOOLCHAIN/SYSTEM/scripts/python'))
 import episode_state as E
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def yield_ledger_due(state_path, stage, repo_root=REPO_ROOT):
+    """Whether recording this stage is an EPISODE CLOSE that
+    must rebuild the yield ledger first (verifier item 7,
+    2026-12-10): the final_package record of a packet that
+    lives in the repo's docs/ledger/task/ tree. Test
+    packets in temp dirs are not episode closes and never
+    rewrite the committed ledger."""
+    if stage != 'final_package':
+        return False
+    try:
+        Path(state_path).resolve().relative_to(
+            (Path(repo_root) / 'docs' / 'ledger' / 'task')
+            .resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def rebuild_yield_ledger(packet_dir, repo_root=REPO_ROOT,
+                         records=None, confirmations=None,
+                         out=None, runner=None):
+    """Rebuild docs/ledger/yield-ledger.md from the run
+    records (the committed packets tree plus this packet,
+    identical duplicates deduped by the builder) with the
+    committed confirmations + historical-catches files.
+    Raises ValueError on any failure — at episode close a
+    ledger that cannot rebuild BLOCKS the final_package
+    record, so the close cannot skip it."""
+    repo_root = Path(repo_root)
+    builder = (repo_root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1'
+               / 'tools' / 'build_yield_ledger.py')
+    record_paths = [str(p) for p in (records or [])]
+    if not record_paths:
+        record_paths = [str(repo_root / 'docs' / 'ledger'
+                            / 'task'), str(packet_dir)]
+    conf = Path(confirmations) if confirmations else (
+        repo_root / 'docs' / 'ledger'
+        / 'yield-confirmations.json')
+    if not conf.is_file():
+        raise ValueError(
+            'yield ledger: confirmations file missing: '
+            f'{conf} — episode close refuses to rebuild '
+            'the ledger without the human-judgement file '
+            '(an empty JSON list is a valid, honest one)')
+    cmd = [sys.executable, '-B', str(builder),
+           '--records', *record_paths,
+           '--confirmations', str(conf),
+           '--out', str(out or (repo_root / 'docs' / 'ledger'
+                                / 'yield-ledger.md'))]
+    hist = (repo_root / 'docs' / 'ledger'
+            / 'historical-catches.json')
+    if hist.is_file():
+        cmd += ['--historical-catches', str(hist)]
+    run = runner or (lambda c: subprocess.run(
+        c, capture_output=True, text=True))
+    r = run(cmd)
+    if r.returncode != 0:
+        raise ValueError(
+            'yield ledger rebuild failed at episode close '
+            f'(exit {r.returncode}): '
+            + ((r.stdout or '') + (r.stderr or ''))[-500:])
+    return (r.stdout or '').strip()
 
 
 def main(argv=None):
@@ -137,6 +204,22 @@ def main(argv=None):
                    help='the series catalogue JSON to mark '
                         '(default: docs/series-catalogue.json at '
                         'the repository root)')
+    r.add_argument('--yield-records', nargs='+',
+                   help='final_package only: run-record files/'
+                        'dirs for the episode-close yield-'
+                        'ledger rebuild (default: docs/ledger/'
+                        'task plus this packet); supplying it '
+                        'forces the rebuild even for a packet '
+                        'outside the repo tree')
+    r.add_argument('--yield-confirmations',
+                   help='final_package only: confirmations '
+                        'JSON for the yield-ledger rebuild '
+                        '(default: docs/ledger/'
+                        'yield-confirmations.json)')
+    r.add_argument('--yield-ledger-out',
+                   help='final_package only: ledger output '
+                        'path (default: docs/ledger/'
+                        'yield-ledger.md)')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -221,6 +304,21 @@ def main(argv=None):
                 catalogue_path = str(
                     Path(__file__).resolve().parents[1]
                     / 'docs' / 'series-catalogue.json')
+            # Episode close (verifier item 7): the yield
+            # ledger rebuilds BEFORE the final_package
+            # record is written, and a failed rebuild
+            # blocks the record — the close cannot skip it.
+            # (Rebuilding first is safe even if the record
+            # then refuses on other grounds: the ledger is
+            # an evidence aggregate, not a seal.)
+            if a.stage == 'final_package' and (
+                    a.yield_records
+                    or yield_ledger_due(a.state, a.stage)):
+                print(rebuild_yield_ledger(
+                    Path(a.state).resolve().parent,
+                    records=a.yield_records,
+                    confirmations=a.yield_confirmations,
+                    out=a.yield_ledger_out))
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
