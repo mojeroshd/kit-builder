@@ -52,3 +52,6 @@ Product built-in skills (the skills that ship with the agent product itself, und
 `/opt/muse/skills/`) are **not** copied here: they ship with the product, so any
 future agent already has them. Only custom skills — the ones that exist solely
 because this project installed or adapted them — belong in this archive.
+
+
+`skills/SHA256SUMS` pins the mirrored cold-review and channel-taste folders (evals media .mp4 excluded — gitignored, not in repo); CI runs `sha256sum -c`. Honest limitation: CI cannot see the live workspace, so this catches archive-side drift only; live-side edits must re-copy and re-hash in the same change.

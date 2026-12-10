@@ -540,8 +540,20 @@ COLD_REVIEW_CUTOFF = '2026-11-22'
 # date binds; E5's predate it).
 COLD_REVIEW_FROM_EPISODE = 6
 COLD_REVIEW_STAGES = ('scene_sample', 'full_render')
-COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7'}
+COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7',
+                     'final_package': 'F7'}
 COLD_REVIEW_ROUTE = 'gemini-web'
+# Audit seals (owner order, 2026-12-10; findings 1 + 5a):
+# from this episode the comparison seal machine-checks its
+# typed transcript + comments artifacts (rule M1, see
+# _comparison_evidence_errors) and the final_package seal
+# machine-checks the F7 final cold-review evidence, as
+# full_render already did. Episode-keyed only (programme
+# item (k): no new date constants) — closed packets
+# E11-E17 and every earlier entry are never re-judged
+# under either check, and a record carrying no episode
+# identity cannot prove it stands in this era.
+AUDIT_SEAL_FROM_EPISODE = 18
 # The stills-review gate (owner decision, 2026-11-23) applies to
 # scene_sample / full_render entries dated on or after this date;
 # earlier entries verify exactly as before. The cutoff is the day
@@ -1646,7 +1658,8 @@ def _structured_triage_errors(text, want_sha, stage, rule):
     return errors
 
 
-def _cold_review_errors(stage, entry, base=None, ep_num=None):
+def _cold_review_errors(stage, entry, base=None, ep_num=None,
+                        record=None):
     """The cold-review gate (owner decision, 2026-11-22).
 
     A scene_sample / full_render entry dated on or after
@@ -1656,11 +1669,24 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None):
     applies (fail closed). Programme item (k): from
     COLD_REVIEW_FROM_EPISODE the episode key decides whenever
     the record carries an episode identity.
+
+    Audit finding 5a (owner order, 2026-12-10): from
+    AUDIT_SEAL_FROM_EPISODE the final_package seal stands
+    only with the same F7 evidence — the typed cold_review
+    artifact bound to the full_render film it packages —
+    so the package cannot seal over a film whose final
+    cold review was never recorded, even if the
+    full_render entry was sealed before this check
+    existed. Earlier final_package entries (E11-E17
+    included) are never re-judged under it.
     """
     rule = COLD_REVIEW_RULES[stage]
     entry_date = _applicability_date(entry)
-    if not _era_reached(entry_date, COLD_REVIEW_CUTOFF, ep_num,
-                        COLD_REVIEW_FROM_EPISODE, none=True):
+    if stage == 'final_package':
+        if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
+            return []
+    elif not _era_reached(entry_date, COLD_REVIEW_CUTOFF, ep_num,
+                          COLD_REVIEW_FROM_EPISODE, none=True):
         return []
     if stage == 'scene_sample' \
             and _sample_web_review_removed(entry, ep_num=ep_num):
@@ -1685,24 +1711,41 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None):
     if base is not None:
         media_sha, _media_file = _json_media(base, entry)
     want_sha = media_sha if media_sha is not None else entry.get('sha256')
+    if stage == 'final_package' and isinstance(record, dict):
+        # The reviewed file is the film being packaged: the
+        # full_render entry's media (or artifact) hash, not
+        # the package artifact's own hash.
+        full = (record.get('stages') or {}).get('full_render')
+        if isinstance(full, dict):
+            full_media = None
+            if base is not None:
+                full_media, _f = _json_media(base, full)
+            want_sha = full_media if full_media is not None \
+                else full.get('sha256')
     if review.get('file_sha256') != want_sha:
         errors.append(
             "stage '" + stage + "' cold_review.file_sha256 does not match "
-            + ('the media hash declared by the stage manifest'
+            + ('the full_render film hash this package ships'
+               if stage == 'final_package' else
+               'the media hash declared by the stage manifest'
                if media_sha is not None else
                "the stage artifact's recorded SHA-256") +
             " — the review must be "
             'of the exact delivered file, and a re-render invalidates it '
             '(docs/STAGE_RULES.md, ' + rule + ')')
     routes = review.get('routes')
-    if (not isinstance(routes, list)
-            or any(not isinstance(r, str) for r in routes)
-            or COLD_REVIEW_ROUTE not in routes):
+    flip_era = ep_num is not None and ep_num >= AUDIT_SEAL_FROM_EPISODE
+    if (not isinstance(routes, list) or not routes
+            or any(not isinstance(r, str) or not r.strip()
+                   for r in routes)
+            or (not flip_era and COLD_REVIEW_ROUTE not in routes)):
         errors.append(
             "stage '" + stage + "' cold_review.routes must list the "
-            'routes that ran and include ' + "'" + COLD_REVIEW_ROUTE + "'"
-            ' (the Gemini web route is mandatory) '
-            '(docs/STAGE_RULES.md, ' + rule + ')')
+            'independent routes that actually ran'
+            + ('' if flip_era else
+               ' and include ' + "'" + COLD_REVIEW_ROUTE + "'"
+               ' (the Gemini web route is mandatory pre-flip)')
+            + ' (docs/STAGE_RULES.md, ' + rule + ')')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -1735,7 +1778,12 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None):
                     'REJECTED finding verdicts) — the receipt must record '
                     'the verdict and evidence per finding '
                     '(docs/STAGE_RULES.md, ' + rule + ')')
-            if 'sealed_on' in entry:
+            if 'sealed_on' in entry or (
+                    ep_num is not None
+                    and ep_num >= AUDIT_SEAL_FROM_EPISODE):
+                # From the audit-seal era the triage hash is
+                # part of the typed artifact itself, sealed
+                # or not (finding 5a).
                 digest = _digest(resolved.read_bytes())
                 if review.get('triage_sha256') != digest:
                     errors.append(
@@ -1744,6 +1792,364 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None):
                         ' — the receipt stored in the record must be the '
                         'exact triage file (docs/STAGE_RULES.md, ' +
                         rule + ')')
+    return errors
+
+
+# ------------------------------------------------------------------
+# Comparison evidence (audit finding 1; owner order,
+# 2026-12-10; rule M1 + K05). M1 was attestation-only:
+# a comparison could seal declaring transcripts fetched
+# while the packet preserved none, or preserved public
+# descriptions misread as transcripts. From
+# AUDIT_SEAL_FROM_EPISODE the seal machine-checks the
+# packet itself: a TYPED transcript artifact — origin,
+# method, retrieval date and exact-file SHA-256 recorded
+# per transcript, the hash matching the preserved bytes —
+# AND a comments artifact, or an applicable
+# exceptions-register row waiving M1 for this record's
+# comparison stage. The two typed shapes are the ones
+# production already writes: the preserved-material
+# manifest (transcripts/manifest.json, programme item
+# (j)) extended with the M1 provenance fields, and the
+# transcript provenance document (research_stage's
+# ledger.agent/owner-transcript-provenance.v1).
+# ------------------------------------------------------------------
+
+_COMPARISON_PROVENANCE_PATHS = (
+    'transcripts/provenance.json',
+    'evidence/transcripts/provenance.json',
+    'transcript-provenance.json',
+    'evidence/transcript-provenance.json')
+_COMPARISON_COMMENTS_PATHS = (
+    'comments.json', 'comments.md', 'comments.txt',
+    'evidence/comments.json', 'evidence/comments.md',
+    'evidence/comments.txt')
+
+
+def _packet_file(base, rel):
+    """A packet-relative regular file, contained, or None."""
+    if base is None:
+        return None
+    root = Path(base).resolve()
+    cand = (root / rel).resolve()
+    if cand.is_file() and not cand.is_symlink() \
+            and cand.is_relative_to(root):
+        return cand
+    return None
+
+
+def _typed_transcript_problems(base):
+    """Problems with the packet's typed transcript
+    artifact; [] when at least one (no cap, owner order 2026-12-10)
+    transcript stands typed with origin/method/date/
+    SHA-256 recorded and hash-true."""
+    manifest = _packet_file(base, 'transcripts/manifest.json')
+    if manifest is not None:
+        try:
+            doc = json.loads(manifest.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            return ['transcripts/manifest.json is unreadable: '
+                    + str(exc)]
+        items = doc.get('items') if isinstance(doc, dict) else None
+        if not isinstance(items, list):
+            return ['transcripts/manifest.json holds no items list']
+        rows = [i for i in items if isinstance(i, dict)
+                and i.get('type') == 'transcript']
+        if not rows:
+            return ['transcripts/manifest.json types no item '
+                    'transcript — a preserved description is '
+                    'not a transcript']
+        problems = []
+        for row in rows:
+            name = row.get('file')
+            label = name if isinstance(name, str) and name \
+                else '<unnamed>'
+            for field, keys in (
+                    ('origin', ('origin',)),
+                    ('method', ('method', 'retrieval_method')),
+                    ('date', ('date', 'retrieval_date',
+                              'supply_date'))):
+                value = next((row.get(k) for k in keys
+                              if isinstance(row.get(k), str)
+                              and row.get(k).strip()), None)
+                if value is None:
+                    problems.append(
+                        'typed transcript ' + label + ' records '
+                        'no ' + field)
+                elif field == 'date' \
+                        and _parse_date(value) is None:
+                    problems.append(
+                        'typed transcript ' + label + ' records '
+                        'an unparseable date ' + repr(value))
+            sha = row.get('sha256')
+            preserved = _packet_file(
+                base, 'transcripts/' + str(name)) \
+                if isinstance(name, str) and '/' not in name \
+                and '\\' not in name else None
+            if preserved is None:
+                problems.append(
+                    'typed transcript ' + label + ' is not '
+                    'preserved in transcripts/')
+            elif not isinstance(sha, str) \
+                    or _digest(preserved.read_bytes()) != sha:
+                problems.append(
+                    'typed transcript ' + label + ' SHA-256 '
+                    'does not match the preserved bytes')
+        return problems
+    for rel in _COMPARISON_PROVENANCE_PATHS:
+        prov = _packet_file(base, rel)
+        if prov is None:
+            continue
+        try:
+            doc = json.loads(prov.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            return [rel + ' is unreadable: ' + str(exc)]
+        if not isinstance(doc, dict) \
+                or not isinstance(doc.get('origin'), str) \
+                or not doc['origin'].strip():
+            return [rel + ' records no origin']
+        rows = doc.get('transcripts')
+        if not isinstance(rows, list) or not rows:
+            return [rel + ' lists no transcripts']
+        problems = []
+        for row in rows:
+            if not isinstance(row, dict):
+                problems.append(rel + ' transcript row is not '
+                                'an object')
+                continue
+            label = row.get('transcript_file') or '<unnamed>'
+            method = row.get('retrieval_method') \
+                or row.get('method')
+            if not isinstance(method, str) or not method.strip():
+                problems.append(
+                    'typed transcript ' + str(label)
+                    + ' records no method')
+            day = row.get('retrieval_date') \
+                or row.get('supply_date') or row.get('date')
+            if _parse_date(day) is None:
+                problems.append(
+                    'typed transcript ' + str(label)
+                    + ' records no parseable retrieval date')
+            preserved = _packet_file(base, str(label)) \
+                if isinstance(label, str) else None
+            if preserved is None:
+                problems.append(
+                    'typed transcript ' + str(label)
+                    + ' is not preserved in the packet')
+            elif _digest(preserved.read_bytes()) \
+                    != row.get('sha256'):
+                problems.append(
+                    'typed transcript ' + str(label)
+                    + ' SHA-256 does not match the preserved '
+                    'bytes')
+        return problems
+    return ['no typed transcript artifact in the packet '
+            '(transcripts/manifest.json typing a transcript '
+            'with origin/method/date/SHA-256, or a transcript '
+            'provenance document)']
+
+
+def _comments_artifact_problems(base):
+    """Problems with the packet's comments artifact (K05:
+    competitor comments are part of the gap analysis);
+    [] when a comments artifact stands in the packet."""
+    for rel in _COMPARISON_COMMENTS_PATHS:
+        path = _packet_file(base, rel)
+        if path is None:
+            continue
+        if path.suffix == '.json':
+            try:
+                doc = json.loads(path.read_text(encoding='utf-8'))
+            except (OSError, ValueError) as exc:
+                return [rel + ' is unreadable: ' + str(exc)]
+            rows = doc.get('comments') \
+                if isinstance(doc, dict) else doc
+            if not isinstance(rows, list) or not rows:
+                return [rel + ' holds no comments list']
+            def _text(row):
+                if isinstance(row, str):
+                    return row.strip()
+                if isinstance(row, dict):
+                    for key in ('text', 'comment', 'body',
+                                'content'):
+                        if isinstance(row.get(key), str) \
+                                and row[key].strip():
+                            return row[key].strip()
+                return ''
+            if not any(_text(r) for r in rows):
+                return [rel + ' holds no comment text']
+            return []
+        if path.read_text(encoding='utf-8',
+                          errors='replace').strip():
+            return []
+        return [rel + ' is empty']
+    return ['no comments artifact in the packet ('
+            + ', '.join(_COMPARISON_COMMENTS_PATHS) + ')']
+
+
+def _comparison_evidence_errors(entry, base=None,
+                                record_path=None, ep_num=None):
+    """The comparison seal's evidence check (finding 1).
+
+    Era: AUDIT_SEAL_FROM_EPISODE and later only, judged
+    on the record's episode identity; closed packets
+    E11-E17 never reach it (episode key, and
+    stage_check_errors' closed-packet carve-out). An
+    applicable register row waiving M1 for this record's
+    comparison stage stands in place of both artifacts.
+    """
+    if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
+        return []
+    by_id, register_errors = _load_register()
+    if register_errors:
+        return ["stage 'comparison' M1 evidence cannot be "
+                'judged: the exceptions register is '
+                'defective: ' + '; '.join(register_errors)
+                + ' (docs/STAGE_RULES.md, M1)']
+    for row_id in sorted(by_id or {}):
+        if (by_id[row_id] or {}).get('rule') != 'M1':
+            continue
+        _row, problems, _errs = _applicable_rows(
+            row_id, 'M1', record_path, 'comparison',
+            _applicability_date(entry))
+        if not problems:
+            return []
+    problems = _typed_transcript_problems(base) \
+        + _comments_artifact_problems(base)
+    return ["stage 'comparison' M1 evidence: " + p
+            + ' — from episode '
+            + str(AUDIT_SEAL_FROM_EPISODE)
+            + ' the comparison seal requires a typed '
+            'transcript artifact (origin/method/date/'
+            'SHA-256 recorded) and a comments artifact in '
+            'the packet, or an exceptions-register row '
+            'waiving M1 for this record (docs/STAGE_RULES.md, '
+            'M1; audit finding 1, owner order 2026-12-10)'
+            for p in problems]
+
+
+def catalogue_consistency_errors(catalogue):
+    """Internal-consistency verdicts for the series
+    catalogue (audit finding 8b; owner order,
+    2026-12-10).
+
+    The catalogue is the EndCard gate's independent
+    truth, maintained by hand at topic/publication; a
+    stale edit (a published episode still heading the
+    queue) certifies a wrong NEXT card. This check
+    judges the document against ITSELF only — no episode
+    numbers are hardcoded, so it stays true as the
+    catalogue advances: published entries numbered
+    1..N in order with unique topics and video ids; the
+    queue non-empty (its head is the next unproduced
+    episode), every queued topic carrying its card
+    title, no queued or in-production topic already
+    published (topic or alias), and no topic in two
+    places at once. Freshness against the channel
+    itself remains compare_catalogue's read-back job at
+    publication.
+    """
+    if not isinstance(catalogue, dict):
+        return ['series catalogue is not a JSON object']
+    errors = []
+    published = catalogue.get('published')
+    queue = catalogue.get('queue')
+    if not isinstance(published, list):
+        errors.append('series catalogue published is not a list')
+        published = []
+    if not isinstance(queue, list) or not queue:
+        errors.append('series catalogue queue is empty or not '
+                      'a list — its head must name the next '
+                      'unproduced episode')
+        queue = queue if isinstance(queue, list) else []
+
+    def norm(value):
+        return re.sub(r'[^a-z0-9]+', ' ',
+                      value.lower()).strip() \
+            if isinstance(value, str) else ''
+
+    published_names = {}
+    seen_ids = {}
+    for index, entry in enumerate(published, start=1):
+        if not isinstance(entry, dict):
+            errors.append('published entry ' + str(index)
+                          + ' is not an object')
+            continue
+        if entry.get('n') != index:
+            errors.append(
+                'published entries must be numbered 1..N in '
+                'order; entry ' + str(index) + ' carries n='
+                + repr(entry.get('n')))
+        topic = norm(entry.get('topic'))
+        if not topic:
+            errors.append('published entry ' + str(index)
+                          + ' carries no topic')
+        vid = entry.get('video_id')
+        if not isinstance(vid, str) or not vid.strip():
+            errors.append('published entry ' + str(index)
+                          + ' (' + str(entry.get('topic'))
+                          + ') carries no video_id')
+        elif vid in seen_ids:
+            errors.append('video_id ' + vid + ' is claimed by '
+                          'published entries '
+                          + str(seen_ids[vid]) + ' and '
+                          + str(index))
+        else:
+            seen_ids[vid] = index
+        for name in [entry.get('topic')] \
+                + list(entry.get('aliases') or []):
+            key = norm(name)
+            if key:
+                published_names.setdefault(key, index)
+    seen_queue = {}
+    for index, entry in enumerate(queue):
+        if not isinstance(entry, dict):
+            errors.append('queue entry ' + str(index)
+                          + ' is not an object')
+            continue
+        topic = norm(entry.get('topic'))
+        if not topic:
+            errors.append('queue entry ' + str(index)
+                          + ' carries no topic')
+            continue
+        if not isinstance(entry.get('card_title'), str) \
+                or not entry['card_title'].strip():
+            errors.append('queue entry ' + repr(entry.get('topic'))
+                          + ' carries no card_title')
+        if topic in published_names:
+            errors.append(
+                'queue entry ' + repr(entry.get('topic'))
+                + ' is already published (published entry '
+                + str(published_names[topic])
+                + ') — a published episode in the queue '
+                'makes the queue head stale')
+        if topic in seen_queue:
+            errors.append('queue topic '
+                          + repr(entry.get('topic'))
+                          + ' appears twice in the queue')
+        seen_queue[topic] = index
+    current = catalogue.get('in_production')
+    if current is not None:
+        if not isinstance(current, dict) \
+                or not norm(current.get('topic')):
+            errors.append('in_production carries no topic')
+        else:
+            topic = norm(current.get('topic'))
+            if topic in published_names:
+                errors.append(
+                    'in_production topic '
+                    + repr(current.get('topic'))
+                    + ' is already published')
+            if topic in seen_queue:
+                errors.append(
+                    'in_production topic '
+                    + repr(current.get('topic'))
+                    + ' still stands in the queue — the '
+                    'queue head is then not the next '
+                    'unproduced episode')
+    if _parse_date(catalogue.get('updated')) is None:
+        errors.append('series catalogue carries no parseable '
+                      'updated date')
     return errors
 
 
@@ -1928,14 +2334,18 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
                 'shot list or still invalidates it '
                 '(docs/STAGE_RULES.md, ' + rule + ')')
     routes = review.get('routes')
-    if (not isinstance(routes, list)
-            or any(not isinstance(r, str) for r in routes)
-            or STILLS_REVIEW_ROUTE not in routes):
+    flip_era = ep_num is not None and ep_num >= AUDIT_SEAL_FROM_EPISODE
+    if (not isinstance(routes, list) or not routes
+            or any(not isinstance(r, str) or not r.strip()
+                   for r in routes)
+            or (not flip_era and STILLS_REVIEW_ROUTE not in routes)):
         errors.append(
             "stage '" + stage + "' stills_review.routes must list the "
-            'routes that ran and include ' + "'" + STILLS_REVIEW_ROUTE +
-            "' (the Gemini web route is mandatory) "
-            '(docs/STAGE_RULES.md, ' + rule + ')')
+            'independent routes that actually ran'
+            + ('' if flip_era else
+               ' and include ' + "'" + STILLS_REVIEW_ROUTE + "'"
+               ' (the Gemini web route is mandatory pre-flip)')
+            + ' (docs/STAGE_RULES.md, ' + rule + ')')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -3710,11 +4120,20 @@ def _d6_rootfix_errors(preflight, recorded_tools, tools_dir):
     return blocked, fails
 
 
+CATALOGUE_ENV = 'EPISODE_STATE_SERIES_CATALOGUE'
+
+
 def _canonical_catalogue_path():
     """The series catalogue the seal trusts:
     docs/series-catalogue.json at the repository root
     (this file lives at TOOLCHAIN/SYSTEM/scripts/
-    python/)."""
+    python/). Fixture catalogues are honoured only with
+    the test sentinel set (same pattern as the register),
+    so unit fixtures never inherit the real production
+    marking (audit fix 2026-12-10)."""
+    override = os.environ.get(CATALOGUE_ENV)
+    if override and os.environ.get(TEST_SENTINEL_ENV):
+        return Path(override)
     return Path(__file__).resolve().parents[4] / 'docs' / \
         'series-catalogue.json'
 
@@ -7016,10 +7435,15 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # it (None for the pre-system and fragment records,
     # whose eras keep the date key — see _era_reached).
     ep_num = _record_episode_number(record)
+    # FLIP (owner ruling 2026-12-10): from episode 18
+    # D15/F8/V1/F9 are advisory — measured and reported
+    # by their producers, never stage-blocking errors.
+    # D12/D16/F7 stay deciding inside the six categories.
+    flip_era = ep_num is not None and ep_num >= 18
     errors = []
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
-    if stage == 'voice' and _machine_rule_binds(
+    if stage == 'voice' and not flip_era and _machine_rule_binds(
             'voice', 'V1', app_date, ep_num=ep_num):
         checks = entry.get('checks')
         if not isinstance(checks, dict):
@@ -7069,7 +7493,24 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage in COLD_REVIEW_STAGES:
         errors.extend(_cold_review_errors(stage, entry, base=base,
                                           ep_num=ep_num))
-    if stage in STILLS_REVIEW_STAGES:
+    if stage == 'comparison':
+        # Audit finding 1: typed transcript + comments
+        # artifacts (or an M1 register waiver) from
+        # AUDIT_SEAL_FROM_EPISODE; era-gated inside.
+        errors.extend(_comparison_evidence_errors(
+            entry, base=base, record_path=record_path,
+            ep_num=ep_num))
+    if stage == 'final_package':
+        # Audit finding 5a: the F7 final cold-review
+        # evidence binds the package seal from
+        # AUDIT_SEAL_FROM_EPISODE; era-gated inside.
+        errors.extend(_cold_review_errors(
+            stage, entry, base=base, ep_num=ep_num,
+            record=record))
+    if stage in STILLS_REVIEW_STAGES and not (
+            flip_era and stage == 'full_render'):
+        # F8 advisory from episode 18 (flip); D14's
+        # historical scene_sample window is untouched.
         errors.extend(_stills_review_errors(stage, entry, base=base,
                                             ep_num=ep_num))
     if stage == 'scene_sample':
@@ -7087,8 +7528,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             record_path=record_path, episode=record.get('episode')))
         # D15 machine enforcement runs on the same path, so an
         # over-cap mix blocks the full_render transition too.
-        errors.extend(_d15_machine_errors(
-            entry, base=base, record_path=record_path))
+        if not flip_era:
+            errors.extend(_d15_machine_errors(
+                entry, base=base, record_path=record_path))
         # D12 measurement (v2.12 item 6 remainder): for
         # entries in the measurement era the samples are
         # probed, not attested — the check self-gates on
@@ -7122,8 +7564,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # gate (F9) — the join's normalised spot-check must
         # be recorded PASS in the render record for entries
         # of its era (see _f9_determinism_errors).
-        errors.extend(_f9_determinism_errors(entry, base,
-                                             ep_num=ep_num))
+        if not flip_era:
+            errors.extend(_f9_determinism_errors(
+                entry, base, ep_num=ep_num))
     errors.extend(_attestation_coverage_errors(
         record, stage, entry,
         record_path=record_path, ep_num=ep_num,

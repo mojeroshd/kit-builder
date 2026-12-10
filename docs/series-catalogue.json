@@ -1,5 +1,9 @@
 {
- "maintenance": "Maintained at the episode TOPIC stage (docs/STAGE_RULES.md, topic stage): when an episode's topic is committed, its topic leaves the queue (a topic committed out of order moves to the queue head, so the head is always the next episode in production); when an episode is published, its entry is appended to 'published' in order and removed from the queue if still present. The EndCard gate (TOOLCHAIN/FROZEN_FORMAT_V1/tools/endcard_check.py, run by still_preflight) reads this record as its independent truth: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
+ "in_production": {
+  "n": 18,
+  "topic": "The Continental Dollar"
+ },
+ "maintenance": "Single writer on main: appended at publication verification only; episode-branch catalogues must not append pre-publication. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed. Queue order = 2026-12-10 demand/competitor ranking. The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
    "aliases": [
@@ -95,18 +99,20 @@
    "n": 14,
    "topic": "Panic of 1893",
    "video_id": "Mps-0B6Wbnc"
-  },
-  {
-   "aliases": [],
-   "n": 15,
-   "topic": "The Bank Holiday, 1933",
-   "video_id": "8rJ3FRsYJVE"
   }
  ],
  "queue": [
   {
    "card_title": "THE GREENBACKS",
    "topic": "Greenbacks, 1862"
+  },
+  {
+   "card_title": "THE VOLCKER SHOCK",
+   "topic": "Volcker Shock, 1979"
+  },
+  {
+   "card_title": "BRETTON WOODS",
+   "topic": "Bretton Woods, 1944"
   },
   {
    "card_title": "THE PANIC OF 1873",
@@ -117,20 +123,50 @@
    "topic": "First Bank of the United States, 1791"
   },
   {
-   "card_title": "BRETTON WOODS",
-   "topic": "Bretton Woods, 1944"
+   "card_title": "THE GOLD PRICE",
+   "topic": "FDR Gold Price, 1934"
   },
   {
    "card_title": "THE PANIC OF 1819",
    "topic": "Panic of 1819"
+  },
+  {
+   "card_title": "CROSS OF GOLD",
+   "topic": "Cross of Gold, 1896"
+  },
+  {
+   "card_title": "THE PETRODOLLAR",
+   "topic": "Petrodollar, 1974"
+  },
+  {
+   "card_title": "THE S&L CRISIS",
+   "topic": "Savings and Loan Crisis"
   }
  ],
  "record": "series-catalogue",
+ "recorded_defects": [
+  {
+   "defect": "EndCard NEXT named THE PANIC OF 1907, already published as Episode 3 (audit 2026-12-10)",
+   "episode": 11
+  }
+ ],
+ "scheduled": [
+  {
+   "n": 15,
+   "publish_date": "2026-12-10",
+   "topic": "The Bank Holiday, 1933"
+  },
+  {
+   "n": 16,
+   "publish_date": "2026-12-12",
+   "topic": "Black Friday, 1869"
+  },
+  {
+   "n": 17,
+   "publish_date": "2026-12-15",
+   "topic": "Panic of 1837"
+  }
+ ],
  "updated": "2026-12-10",
- "version": 1,
- "in_production": {
-  "topic": "The Continental Dollar",
-  "card_title": "THE CONTINENTAL DOLLAR",
-  "aliases": []
- }
+ "version": 1
 }

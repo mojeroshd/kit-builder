@@ -44,6 +44,9 @@ CLASSIFICATION = {
     'docs/audit/migration-redteam-pack-2026-12-10/follow-up-audit-2026-12-09-synthesis.md': ('history', 'historical audit evidence'),
     'docs/audit/migration-redteam-pack-2026-12-10/mechanical-fact-boundary-design-synthesis.md': ('history', 'historical audit evidence'),
     'docs/audit/migration-ws5-dispositions-2026-12-10.md': ('history', 'historical audit evidence'),
+    'docs/audit/mlai-fixprogram-verification-2026-12-10/PROMPT.md': ('history', 'historical audit evidence'),
+    'docs/audit/mlai-fixprogram-verification-2026-12-10/MANIFEST.md': ('history', 'historical audit evidence'),
+    'docs/audit/mlai-fixprogram-verification-2026-12-10/calibration-facezoom.md': ('history', 'historical audit evidence'),
     'docs/evidence/handoff-v3-consent-red/output.txt': ('data', 'historical test output'),
     'docs/evidence/handoff-v3-consent-scope-red/output.txt': ('data', 'historical test output'),
     'docs/evidence/handoff-v3-coverage-red/output.txt': ('data', 'historical test output'),
@@ -52,6 +55,9 @@ CLASSIFICATION = {
     'docs/TOOLCHAIN_HISTORY.md': ('history', 'Toolchain historical-location notice'),
     'docs/ADVISOR_HANDOFF.md': ('active', 'status'),
     'docs/DECISIONS.md': ('active', 'owner decisions'),
+    'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
+    'docs/CAPABILITIES.md': ('rules', 'capability registry'),
+    'docs/PER-VIDEO-CHECKLIST.md': ('rules', 'per-video checklist'),
     'docs/CONTROL-PLAN.md': ('contract', 'failure-mode control plan'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
     'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),
@@ -339,17 +345,19 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
     patterns = (r'(\d+)\s+Groq ASR requests', r'(\d+)\s+requests per video')
     matches = [re.findall(pattern, readme, re.I) for pattern in patterns]
     rule_lines = re.findall(r'(?m)^- \[K06\] .*$', rules)
-    synthesis = re.findall(r'at most (one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests', rule_lines[0], re.I) if len(rule_lines) == 1 else []
-    if any(len(values) != 1 for values in matches) or len(synthesis) != 1 or re.search(r'(?:[0-9]+|one|two|three)\s+TTS\s+chunks', readme, re.I):
+    # The one voice cap is whole-take attempts (K06, audit sweep 2026-12-10);
+    # a synthesis-parts number in prose is the superseded second cap.
+    attempts = re.findall(r'up to ([0-9]+) whole-take attempts', rule_lines[0], re.I) if len(rule_lines) == 1 else []
+    if any(len(values) != 1 for values in matches) or attempts != ['10'] or re.search(
+            r'at most (?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+) synthesis requests',
+            rule_lines[0] if rule_lines else '', re.I) or re.search(
+            r'(?:[0-9]+|one|two|three)\s+TTS\s+chunks', readme, re.I):
         return ['Caps must have one canonical documented value']
-    words = {word: number for number, word in enumerate(('zero','one','two','three','four','five','six','seven','eight','nine','ten'))}
-    value = synthesis[0].lower()
-    documented = (int(matches[0][0]), int(value) if value.isdigit() else words[value], int(matches[1][0]))
+    documented = (int(matches[0][0]), int(matches[1][0]))
     audio_plan = function_node(audio_source, 'auto_plan')
     audio_run = function_node(audio_source, 'auto_run')
     comments_plan = function_node(comments_source, 'plan')
     code = (argument_default(audio_plan, 'max_asr_requests'),
-            guarded_upper_bound(audio_plan, 'len(parts)'),
             guarded_upper_bound(comments_plan, 'max_requests'))
     errors = []
     if documented != code:
@@ -357,6 +365,31 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
     if argument_default(audio_run, 'max_asr_requests') != code[0] or cli_default(cli_source, '--asr-max-requests') != code[0]:
         errors.append('ASR defaults disagree between plan, run and CLI')
     return errors
+
+
+# Superseded active wording (audit prose sweep, 2026-12-10). Every DECISIONS
+# reversal adds its removed phrases here (the register's mandatory
+# 'active wording replaced:' line); DECISIONS.md itself is excluded because
+# the register quotes the replaced wording as history.
+ACTIVE_PROSE_DOCS = ('docs/RULES.md', 'docs/STAGE_RULES.md', 'docs/RUNBOOK.md',
+                     'docs/CHANNEL.md', 'docs/AGENT-DOCTRINE.md', 'PROJECT.md',
+                     'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md')
+SUPERSEDED_PHRASES = (
+    'one video per day', 'within the daily cap', 'next free daily slot',
+    'repository must be private', 'Both repos stay private',
+    'versioned private GitHub releases', 'the Gemini web route is mandatory',
+    'the ChatGPT web route is required', 'up to two synthesis requests',
+    'at most five synthesis requests', 'Bodoni Moda',
+    'tie sparse varied sound effects', 'SFX varied, sparse',
+    'do not render or publish video', 'Do not deliver an image or asset list',
+    'DONE_WITH_CONCERNS', 'The owner approves the locked script',
+)
+
+
+def superseded_phrase_errors(documents):
+    return [f'Superseded phrase in {name}: {phrase}'
+            for name, text in documents.items() for phrase in SUPERSEDED_PHRASES
+            if phrase.lower() in text.lower()]
 
 
 def index_text():
@@ -506,21 +539,23 @@ class RulesDocumentation(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertTrue(active_cap_literal_errors({'docs/RUNBOOK.md': text}))
         self.assertEqual([], active_cap_literal_errors({'docs/RUNBOOK.md': 'One request was used for this exact plan; consult README for the caps.'}))
-        audio = 'def auto_plan(root, max_asr_requests=10):\n if 0 < len(parts) <= 2: pass\ndef auto_run(root, confirm, max_asr_requests=10): pass\n'
+        audio = 'def auto_plan(root, max_asr_requests=10):\n if 0 < len(parts) <= 5: pass\ndef auto_run(root, confirm, max_asr_requests=10): pass\n'
         comments = 'def plan(root, max_requests=1):\n if 1 <= max_requests <= 50: pass\n'
         cli = "parser.add_argument('--asr-max-requests', default=10)\n"
         readme = '10 Groq ASR requests; 50 requests per video'
-        rules = '- [K06] at most two synthesis requests; no automatic retry.'
+        rules = '- [K06] one whole take, up to 10 whole-take attempts, then rotate key.'
         self.assertEqual([], active_cap_literal_errors({'docs/RULES.md': rules}))
         self.assertTrue(active_cap_literal_errors({'docs/RULES.md': rules + ' maximum 11 Groq requests'}))
         self.assertEqual([], cap_parity_errors(readme, rules, audio, comments, cli))
-        self.assertTrue(cap_parity_errors(readme, rules.replace('two', 'three'), audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme, rules.replace('10', '3'), audio, comments, cli))
+        self.assertTrue(cap_parity_errors(readme, rules + ' at most five synthesis requests', audio, comments, cli))
         self.assertTrue(cap_parity_errors(readme + '; 2 TTS chunks', rules, audio, comments, cli))
         self.assertTrue(cap_parity_errors(readme.replace('10 Groq', '11 Groq'), rules, audio, comments, cli))
         self.assertTrue(cap_parity_errors(readme, rules, audio, comments.replace('<= 50', '<= 51'), cli))
         self.assertTrue(cap_parity_errors(readme, rules, audio, comments, cli.replace('default=10', 'default=11')))
-        with self.assertRaises(ValueError):
-            cap_parity_errors(readme, rules, audio.replace('<= 2', '< 2'), comments, cli)
+        # The legacy synthesis-parts ceiling in code is not a prose cap and
+        # no longer binds the documented voice cap (attempts, K06).
+        self.assertEqual([], cap_parity_errors(readme, rules, audio.replace('<= 5', '< 5'), comments, cli))
 
     def test_comment_collection_order_and_stop_safeguards(self):
         runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
@@ -543,7 +578,7 @@ class RulesDocumentation(unittest.TestCase):
     def test_runbook_front_commands_match_cli_parser(self):
         resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## New-project', 1)[0]
         self.assertIn('newest full checkpoint of the latest stage', resume)
-        self.assertIn('newer task ledgers and private release assets', resume)
+        self.assertIn('newer task ledgers and release assets', resume)
         self.assertIn('all required owner attachments through the next owner stop', resume)
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:
@@ -571,7 +606,7 @@ class RulesDocumentation(unittest.TestCase):
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('[K25] Competitor transcripts are retrieved by the agent', rules)
-        self.assertIn('at most three competitor videos', ' '.join(readme.split()))
+        self.assertIn('no three-video cap', ' '.join(readme.split()))
         self.assertIn('agent_fetched', readme)
         self.assertIn('owner_supplied', readme)
         self.assertNotIn('do not download them yourself', readme)
@@ -751,6 +786,20 @@ class RulesDocumentation(unittest.TestCase):
             before = journal.read_bytes(); blocked = call('append', '--input', str(source))
             self.assertNotEqual(0, blocked.returncode, 'Unrelated tracked changes were accepted')
             self.assertEqual(before, journal.read_bytes())
+
+
+    def test_superseded_phrases_absent_from_active_prose(self):
+        documents = {name: (ROOT / name).read_text(encoding='utf-8')
+                     for name in ACTIVE_PROSE_DOCS}
+        self.assertEqual([], superseded_phrase_errors(documents))
+        for phrase in SUPERSEDED_PHRASES:
+            with self.subTest(phrase=phrase):
+                self.assertTrue(superseded_phrase_errors(
+                    {'docs/RULES.md': 'prefix ' + phrase + ' suffix'}))
+        decisions = (ROOT / 'docs/DECISIONS.md').read_text(encoding='utf-8')
+        self.assertIn('`active wording replaced:`', decisions)
+        self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
+                      decisions)
 
 
 if __name__ == '__main__':

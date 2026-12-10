@@ -310,15 +310,35 @@ class SixthSeventhVerdicts(unittest.TestCase):
             'FAIL')
 
     def test_flip_blockers_named(self):
-        blockers = lc.flip_blockers()
-        self.assertIn('stage.f9_join_determinism',
-                      blockers)
-        # D12 gained its producer 2026-12-10 and left
-        # the blocker list; the nine produced ids are
-        # named in GATING_PRODUCER_IDS instead.
-        self.assertNotIn('stage.d12_samples_measurement',
-                         blockers)
-        self.assertEqual(len(blockers), 31)
+        # FLIP (owner ruling 2026-12-10): every blocker
+        # gained a disposition or a derived producer
+        # record; the list is empty and F9/D15/F8 are
+        # advisory, D12 deciding with its producer.
+        self.assertEqual(lc.flip_blockers(), [])
+        for rid in ('stage.f9_join_determinism',
+                    'stage.d15_asset_mix_cap',
+                    'stage.f8_stills_pack_review'):
+            entry = lc.CHECK_REGISTRY[rid]
+            self.assertEqual(entry.get('disposition'),
+                             'advisory', rid)
+            self.assertFalse(entry['blocks_today'], rid)
+        self.assertIn('stage.d12_samples_measurement',
+                      lc.GATING_PRODUCER_IDS)
+
+    def test_flip_era_v1_advisory_at_stage_record(self):
+        # FLIP: V1 (and D15/F8/F9 by the same gate in
+        # stage_rule_errors) no longer blocks stage
+        # recording from episode 18; E17 still binds.
+        for ep, binds in (('e17-x', True), ('e18-x', False)):
+            record = {
+                'stage_rules': E.RULES_MARKER, 'episode': ep,
+                'stages': {'voice': {
+                    'date': '2026-12-20',
+                    'checks': {'synthesis_requests': 5,
+                               'repair_requests': 0}}}}
+            errs = [e for e in E.stage_rule_errors(
+                record, 'voice') if 'K06' in e]
+            self.assertEqual(bool(errs), binds, ep)
 
     def test_gate_proof_forgery_refuses(self):
         with self.assertRaises(Y.UploadError):

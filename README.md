@@ -55,17 +55,6 @@ python3 -B TOOLCHAIN/run.py test
 Provider credentials still require their own documented
 verification and approvals; bootstrap does not authorize rendering or release.
 
-The optional no-cost credential check uses the same honest provider transport and
-sends one models-list request, with no retries or audio. Supply the respective key
-in the process environment, never as a command argument:
-
-```sh
-python3 -B scripts/provider_models_check.py gemini --model gemini-3.8-flash-tts
-python3 -B scripts/provider_models_check.py groq --model whisper-large-v3
-```
-
-A models-list success does not establish the account tier or remaining quota.
-
 Default acceptance is `python3 -B TOOLCHAIN/run.py test`: it selects the explicitly registered tests (every active registry test carries a `default_acceptance` or `extended_active` profile and reason) plus the research pytest tests, and performs an offline EP2 rebuild in a temporary copy. Extended-only tests are retained, not quarantined. The extended command `python3 -B TOOLCHAIN/run.py test --extended` (legacy alias: `--legacy`) selects the full active registry plus the research tests; historical quarantined IDs are excluded from both. Selected counts are not proof that all tests ran or passed: inspect each actual report. The legacy manager `run.py check` is isolated and unsupported in this cleaned Phase 1 checkout because historical pinned runtime inputs are absent; `run.py legacy check` reports that status without regenerating assets. Default acceptance
 verifies the new handoff and compares its SHA-256 and size to the pinned
 document-only baseline in `docs/BASELINES.md`. The original owner-supplied K25
@@ -102,7 +91,7 @@ copies. Old packages remain historical references, not live projects.
 
 After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
 [episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
-state-specific commands, owner stops and checkpoint instructions. Select at most three competitor videos;
+state-specific commands, owner stops and checkpoint instructions. Select the top competitor videos for the target query (no three-video cap, owner order 2026-12-10);
 the agent fetches their transcripts directly (origin `agent_fetched`, K25 as
 amended 2026-11-19); only when agent retrieval fails does the owner supply
 them (origin `owner_supplied`). The

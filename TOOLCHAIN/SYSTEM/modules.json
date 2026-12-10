@@ -1930,14 +1930,14 @@
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/config.example.yaml"
       ],
-      "release_sha256": "d315d79abb7b3819a9bb1130f53925d20d1e732b7c9b090cf803d8e261500644"
+      "release_sha256": "8c556a62db7ce1f0c36fb74d1a97a1737e4c98b99151525a246326583022f7ef"
     },
     {
       "source": "SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/config.ledger.example.yaml",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/config.ledger.example.yaml"
       ],
-      "release_sha256": "5eff4872776a334a95a0a9e9776249b9336b6fde4be2b65775dde42c1b07ead4"
+      "release_sha256": "c6feaff160b32f945f17220742b10639b420cde87dc227cda3068a6b26c057e5"
     },
     {
       "source": "SYSTEM/config/research/TOOLS/youtube-outlier-research-v1.10.1/pyproject.toml",
@@ -1979,7 +1979,7 @@
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/api.py"
       ],
-      "release_sha256": "8c45b96624e76ae198ea2ec39a15eab4fea69dec447989187b575669e587df91"
+      "release_sha256": "5b478dd7d7f5c816b22f27513f88712149430494713c0ba7b7375b769ab5ba97"
     },
     {
       "source": "SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1/src/yt_outlier/cli.py",

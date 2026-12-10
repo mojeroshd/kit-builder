@@ -410,6 +410,16 @@ class BoundaryTests(unittest.TestCase):
         import episode_state as E
         self._old_sentinel = os.environ.get(E.TEST_SENTINEL_ENV)
         os.environ[E.TEST_SENTINEL_ENV] = "1"
+        # Hermetic catalogue (audit fix 2026-12-10): fixtures
+        # must not inherit the real E18 production marking.
+        self._cat_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._cat_tmp.cleanup)
+        cat = Path(self._cat_tmp.name) / "series-catalogue.json"
+        cat.write_text(json.dumps({"published": [], "queue": [
+            {"topic": "Fixture Topic",
+             "card_title": "FIXTURE"}]}), encoding="utf-8")
+        self._old_catalogue = os.environ.get(E.CATALOGUE_ENV)
+        os.environ[E.CATALOGUE_ENV] = str(cat)
         self._prev_clock = E._set_clock_for_tests(
             lambda: datetime(2026, 11, 25, 12, 0,
                              tzinfo=timezone.utc))
@@ -422,6 +432,10 @@ class BoundaryTests(unittest.TestCase):
             os.environ.pop(E.TEST_SENTINEL_ENV, None)
         else:
             os.environ[E.TEST_SENTINEL_ENV] = self._old_sentinel
+        if self._old_catalogue is None:
+            os.environ.pop(E.CATALOGUE_ENV, None)
+        else:
+            os.environ[E.CATALOGUE_ENV] = self._old_catalogue
 
     def fake_api(self, channel_id=None, publish_ats=(), track_kind="standard",
                  served_cues=("One.", "Two.")):
@@ -1687,7 +1701,7 @@ class UploadBindingTests(unittest.TestCase):
             calls, error, record = self._run_upload(
                 tmp, Path(tmp) / "no-such-state.json", video)
             self.assertIsNotNone(error)
-            self.assertIn("no checked file hash", str(error))
+            self.assertIn("seal hash", str(error))
             self.assertEqual(calls, [])
             self.assertIsNone(record)
 
@@ -1894,7 +1908,7 @@ class RulingRouteTests(unittest.TestCase):
 
     def _write_state(self, stages):
         state = {"schema": self.E.SCHEMA,
-                 "episode": "ruling-fixture",
+                 "episode": "e12-ruling-fixture",  # pre-flip legacy route
                  "stages": stages}
         state["state_sha256"] = self.E._seal(state)
         self.state.write_text(json.dumps(state))
@@ -1977,12 +1991,132 @@ class RulingRouteTests(unittest.TestCase):
                          ["final_package"])
 
 
+class FlipRouteTests(unittest.TestCase):
+    """FLIP (owner ruling 2026-12-10): episode 18+ is
+    decided by the lean six-category recompute; the
+    state record contributes hash-only identity. No
+    verify_stage rule-clean judgement, no package
+    QC/rights contract, no ruling substitute."""
+
+    def setUp(self):
+        system_py = (Path(__file__).resolve().parents[1]
+                     / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                     / "python")
+        sys.path.insert(0, str(system_py))
+        import episode_state as E
+        self.E = E
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        d = Path(self.tmp.name)
+        self.dir = d
+        self.video = d / "video.mp4"
+        self.video.write_bytes(b"flip film bytes")
+        self.video_sha = hashlib.sha256(
+            b"flip film bytes").hexdigest()
+        render_doc = {"deliverable": {"sha256": self.video_sha}}
+        (d / "full-render-record.json").write_text(
+            json.dumps(render_doc))
+        stages = {"full_render": {
+            "artifact": "full-render-record.json",
+            "sha256": hashlib.sha256(
+                json.dumps(render_doc).encode()).hexdigest(),
+            "date": "2026-12-20"}}
+        state = {"schema": E.SCHEMA,
+                 "episode": "e18-continental-dollar",
+                 "stages": stages}
+        state["state_sha256"] = E._seal(state)
+        self.state = d / "episode-state.json"
+        self.state.write_text(json.dumps(state))
+        # The old seal would refuse this packet (no
+        # final_package, no QC contract); prove the flip
+        # route never asks it.
+        self.verified = []
+        original = E.verify_stage
+        self.addCleanup(setattr, E, "verify_stage", original)
+        E.verify_stage = lambda path, stage: \
+            self.verified.append(stage)
+
+    def test_flip_era_hash_only_identity(self):
+        report = up.verify_state_record(self.state, self.video)
+        self.assertEqual(report["approval_route"],
+                         "lean_release_recompute")
+        self.assertEqual(report["video_sha256"], self.video_sha)
+        self.assertEqual(self.verified, [])
+        self.assertEqual(
+            up.checked_deliverable_sha256(self.state),
+            self.video_sha)
+        self.assertEqual(self.verified, [])
+
+    def test_flip_era_wrong_film_refuses(self):
+        other = self.dir / "other.mp4"
+        other.write_bytes(b"other bytes")
+        with self.assertRaisesRegex(up.UploadError,
+                                    "does not match"):
+            up.verify_state_record(self.state, other)
+
+    def test_flip_era_ruling_cannot_substitute(self):
+        ruling = self.dir / "ruling.json"
+        ruling.write_text(json.dumps(
+            {"ruling": {"owner": "x", "basis": "y"}}))
+        with self.assertRaisesRegex(
+                up.UploadError, "cannot approve a flip-era"):
+            up.verify_state_record(
+                self.state, self.video, ruling_path=ruling)
+
+
 class DefaultRepoTests(unittest.TestCase):
     def test_default_repo_is_kit_builder(self):
         # Studio retirement (2026-12-05): episode releases live on
         # kit-builder; the retired Studio repo must not be the
         # default target of any release read or download.
         self.assertEqual("mojeroshd/kit-builder", up.DEFAULT_REPO)
+
+
+class ShortsRouteTests(unittest.TestCase):
+    # Daily Shorts subcommand (owner order 2026-12-10): the runtime
+    # upload_shorts.py driver folded into the gated youtube_upload
+    # binding. Batch 1 (2026-12-11..17) is the proven shape.
+    ITEM = {"file": "e13-short1.mp4", "date": "2026-12-11",
+            "episode": "E13", "episode_id": "C-9568b9wqU",
+            "title": "In 1933, keeping your own gold became a federal crime",
+            "hook": "On April 5, 1933, holding gold back became a crime.",
+            "hashtags": "#Shorts #Gold"}
+
+    def test_publish_at_is_1620_new_york(self):
+        # EST (batch 1) and EDT both land at 16:20 local.
+        self.assertEqual("2026-12-11T21:20:00Z",
+                         up.short_publish_at("2026-12-11"))
+        self.assertEqual("2026-07-11T20:20:00Z",
+                         up.short_publish_at("2026-07-11"))
+
+    def test_metadata_copies_episode_tags_and_links_episode(self):
+        meta = up.short_metadata(self.ITEM, {"C-9568b9wqU": ["gold"]})
+        self.assertEqual(["gold"], meta["tags"])
+        self.assertIn("https://www.youtube.com/watch?v=C-9568b9wqU",
+                      meta["description"])
+        body = up.build_video_body(meta,
+                                   category_id=up.SHORTS_CATEGORY_ID)
+        self.assertEqual("27", body["snippet"]["categoryId"])
+        self.assertEqual("private", body["status"]["privacyStatus"])
+        self.assertNotIn("publishAt", body["status"])
+
+    def test_metadata_refuses_missing_tags(self):
+        with self.assertRaisesRegex(up.UploadError, "no tags recorded"):
+            up.short_metadata(self.ITEM, {})
+
+    def test_plan_skips_uploaded_and_refuses_missing_file(self):
+        with tempfile.TemporaryDirectory() as td:
+            batch = Path(td)
+            (batch / "e13-short1.mp4").write_bytes(b"x")
+            plan = up.plan_shorts([self.ITEM], {}, batch)
+            self.assertEqual("upload", plan[0][1])
+            plan = up.plan_shorts(
+                [self.ITEM], {"e13-short1.mp4": {"id": "gsDdvYzTe9w"}},
+                batch)
+            self.assertEqual("skip", plan[0][1])
+            missing = dict(self.ITEM, file="nope.mp4")
+            with self.assertRaisesRegex(up.UploadError, "missing"):
+                up.plan_shorts([missing], {}, batch)
 
 
 if __name__ == "__main__":

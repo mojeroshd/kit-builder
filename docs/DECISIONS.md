@@ -2,6 +2,14 @@
 
 Visual owner verdicts belong in the [Studio catalog](https://github.com/mojeroshd/studio/blob/main/docs/CATALOG.md). This append-only register records Kit and Phase 1 decisions. An entry is evidence of only its stated scope, never a replacement for a hash-bound gate receipt.
 
+Entry template (mandatory from 2026-12-10, audit root-cause fix): every new
+entry that reverses or replaces standing wording carries a line
+`active wording replaced:` naming each file/rule whose active text changed
+and the superseded phrases removed, and the same change adds those phrases
+as banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py` so the old
+wording cannot silently return to an active document. An entry without that
+line has not finished replacing the old wording.
+
 # Owner decisions
 
 ## Project goal (standing)
@@ -3423,3 +3431,350 @@ E16's Gate 4 stopped at a proven delivery blocker in the frozen toolchain. `stil
 - **Proof.** Reproduced on the real sealed narration before the fix (door verdict: "not UTF-8 text"; after: accepted). Standing tests added to `preflight_negative_tests.py` beside the existing WAV door case: a valid UTF-8 file with an em-dash straddling byte 8192 is accepted (RED on the pre-fix tree — the suite's only failure), a non-UTF-8 head is still refused, and a short file ending mid-character is still refused. After the fix the full suite passes (PREFLIGHT NEGATIVE TESTS: PASS, run under the runtime Python 3.13; under system 3.12 the suite stops earlier on the known cv2 environment artefact, before this code).
 - **Scope.** Exactly two files: `TOOLCHAIN/FROZEN_FORMAT_V1/tools/still_preflight.py` (the door check only) and its negative-test file. No threshold moved, no other check touched, no packet modified by the fix itself.
 - **Landing.** On main over d858c1c, untagged (task branch task/preflight-door-utf8, pushed, fast-forwarded, deleted local+remote); the fix commit is then cherry-picked onto episode/e16 (never a merge of main into the episode branch) so the episode's frozen toolchain carries it. The repo AGENTS.md "Step 0 bootstrap" was not run — this task's brief was self-contained, per the standing practice recorded in the entries above.
+
+## 2026-12-10 — THE FLIP: the lean six-category system decides; the old seal decides nothing new (owner ruling)
+
+Owner ruling, 2026-12-10 09:20 EST, verbatim: «گور بابای اون ده‌ها روش قدیمی. روش جدید رو تست کنید تمومش کنیم دیگه. کشتید منو» — drop the old dozens-of-checks system, test the new six-category system, and finish. This overrides the deferred-flip / E18-parallel-run plan: E18 runs under the new system only. No shadow run, no agreement wait.
+
+- **Tested before flipping (executed on main eb436e4, pre-flip tree).** Unit suites 545/545 OK (episode_state + youtube_upload + ws5_conversions + redteam_landed + gating_producers); lean-contract registry, adversarial corpus (licence/stamp forgeries), yield ledger, honest producer, release recompute, conversion checks: ALL PASS; edge grid 113/113. The complete honest packet releases `ok` through release_check + gating producers (standing test `test_producer_document_releases`); attack shapes refuse — declared PASS outside its producer document, inconsistent findings under a PASS verdict, NOT_APPLICABLE abuse (whole-registry NA refuses), licence forgeries, hash mismatch, unbound/plain verdict documents, duplicate ids. E17's real packet under the new producers reads honestly, not as a pass: D12/D16/A4/package-metadata PASS; record-integrity/attestation/adjudication INCOMPLETE (full_render stage not recorded in that state record); preflight-binding INCOMPLETE (no render tree supplied); seal-trust FAIL (receipt stale against today's gate code). E17 shipped under the old seal; that read is the new tool on an old packet, not a retroactive judgement.
+- **What decides now.** From episode 18 (and unknown identity dated in the flip era), `release_check` recompute — six categories + preconditions + carve-outs, final_gates re-run on the exact film bytes, independent cold pass + owner approval bound to the film hash — is the only release decision on the upload/set-visibility route. The state record contributes hash-only identity (seal hash + deliverable hash); `verify_stage` rule-clean judgement and the package QC/rights contract no longer gate a new episode, and a Gate-5 ruling cannot substitute for the recompute. Catalogue append/compare still runs and is bound into the visibility record, as bookkeeping: reported, not deciding. Caption hash binding + read-back and the 16:00 publish slot remain identity/cadence bindings.
+- **flip_blockers(): 31 → 0, each dispositioned.** The nineteen advisory/shadow blockers (focal_face.face_box_shape, focal_face.face_in_frame, render.assembly, render.chunk_evidence, render.encode_floor, render.join_proof, stage.d15_asset_mix_cap, stage.f8_stills_pack_review, stage.f9_join_determinism, stage.text_lock_evidence, stage.tts_journal_binding, stage.v1_voice_synthesis_take_count, stage.voice_alignment_binding, stage.voice_repair_log, stage.x7_quote_plan, upload.caption_binding, upload.qc_block, upload.release_record, upload.rights_status) carry disposition `advisory`, blocks_today=False: they still run and report (advisory_findings + non_category), they do not block. Their viewer protection is carried by the deciding members of the six categories (licence allowlist/binding, claim binding, framing mandates, word-sync, final_gates/check_render, cold pass + owner). check_render.* (11) and stage.f7 are resolved as derived producer records: check_render verdicts count only from check_render.py's outcomes document (a declared PASS now reads INCOMPLETE — closed at the flip, standing test added), F7 is derived by release_check from the validated cold-pass/owner record. D12 stays deciding (render_integrity, gating producer); D15/F8/V1/F9 are advisory and no longer stage-blocking errors in `stage_rule_errors` from episode 18.
+- **What was removed from the deciding path.** The old seal's release authority for new episodes; the nineteen blockers' release force; catalogue comparison's blocking force for flip-era episodes; the ruling route for flip-era episodes. Nothing was deleted from the record machinery: episode_state remains the evidence the gating producers compute from, and pre-flip closed/published packets (E15–E17 scheduled) keep the legacy sealed route and hash-only verification exactly as before.
+- **Counts.** Registry 127 entries; blocks_today 111 → 92 (87 outside focal/face); blocking_today set empty; flip_blockers() empty by construction — a future advisory/shadow blocker without disposition, or a gating id without producer, re-appears there automatically.
+
+## 2026-12-10 — Daily Shorts (owner order): one Short every day at 16:20 ET, batch 1 scheduled 2026-12-11→17
+
+Owner order 2026-12-10 10:31 EST, verbatim: «هر روز شورت منتشر کن» — after the analytics read the same morning (50 views / 489 impressions in 28 days; browse+suggested = 6 views; search the only working source). Shorts are the discovery route; the weekly-Short plan is superseded by daily.
+
+- **Rule.** One Short per day at 16:20 America/New_York. Each stands alone: hook in the first 2 seconds, one self-contained moment (a number, a quote, a reversal — never a trailer), span ends on a caption-cue boundary, vertical 1080x1920 scale-to-fit on blurred fill (recipe: runtime/shorts/NOTES.md), description carries the full-episode link + hashtags, tags copied from the source episode, category 27, recording date = publish day (API), related video + location United States set in Studio (no API for either). Cron `daily-short-verify` (16:30 ET) verifies today's Short went public, sets the Studio-only fields, reports one Persian line with view count, and cuts+schedules the next batch of 7 when fewer than 3 scheduled remain.
+- **Batch 1** (uploaded private→scheduled, publishAt read-back verified): 2026-12-11 `gsDdvYzTe9w` E13 "In 1933, keeping your own gold became a federal crime"; 12-12 `FPxjoH2hwAU` E16 "Gold hit 162½ by noon. Minutes later it was 133"; 12-13 `IvquhuWks7c` E12 "Six men rode south with no last names — to design America's money"; 12-14 `rUWGabocJHY` E11 "Morgan's own book closed the account with one word: Closed"; 12-15 `PI6ZraIT6uQ` E17 "America certified $37,468,859.97 it could not move"; 12-16 `UmX2husk5Y0` E14 "Nobody stole the gold. It left through the front door"; 12-17 `LeJjCE-vEDw` E15 "Ford refused — and the bank rescue died on the table". With e15-short1 (2026-12-10) that is eight consecutive days.
+- **Lesson recorded:** never upload a Short file still being encoded — two truncated uploads (E14/E15 spans) were auto-removed by YouTube processing and re-uploaded from finished files; ffprobe-verify duration/dimensions/audio before every upload.
+
+## 2026-12-10 — Growth 30-day plan, days 1–3 executed: query-first repackaging, demand-audited topic list, stop-list
+
+Four external answers converged (owner-forwarded ×2, Duck Opus 5.5, Gemini Neon) on the 2026-12-10 analytics baseline (50 views / 489 impressions / 2.3% CTR in 28 days; search 18 views the only working source; browse+suggested 6). Full record: `docs/growth-30day-plan-2026-12-10.md`; raw evidence in `runtime/growth/audit-2026-12-10/`.
+
+- **Demand audit.** 25 candidates scored (demand/competition/fit) from web search + YouTube API competitor statistics. The niche is flooded with new AI-documentary channels at 2–27 views/video; small-channel outliers are news-hooked (Volcker 414,599 views/862 subs) or non-English (Bretton Woods 21,784/209). Next 10 after E18: Greenbacks (`what were greenbacks`), Panic of 1873, Bretton Woods, Volcker shock, First Bank 1791, Panic of 1819, Cross of Gold, FDR gold price 1934, Petrodollar, Savings & loan crisis — each with its exact target query in the record. Autocomplete/Trends remain Gate-1 steps (no browser in this run).
+- **Repackaging (API, read-back verified).** Query sentence prepended to all E1–E17 descriptions; chapters added to E1/E7/E10/E12 from their caption files; new playlist "Central Banks & the Fed" (PLcqanZenIgSA: E8/E4/E3/E12); playlist gaps fixed (E2/E4/E6 → Gold & Silver, E6 → Panics & Crashes). Titles: every episode has Test & Compare running and the API refuses title updates during a test (executed error `UPDATE_TITLE_NOT_ALLOWED_DURING_TEST_AND_COMPARE`); the 16 query-first titles in the record must be applied in Studio by editing the T&C pairs. Schedules untouched.
+- **Shorts.** Cron `daily-short-verify` body updated: batch 2+ cuts are 25–40 s, hook in first 2 seconds, no CTA ending.
+- **Checkpoints.** Day 7: search impressions ≥2×, ≥5 search terms. Day 14: ≥1,500 impressions/14 d, search ≥15 views/week, Shorts median viewed ≥55%. Day 30: ≥5,000 impressions/28 d, CTR ≥4%, ≥25 new subs, ≥1 video >150 views.
+- **Stop-list.** No routine Reddit/Quora link posting (daily human browse stays silent/read-only); no owner/agent views on the channel account during the test; no daily title churn (judge after ≥100–200 impressions, same source); no topics outside the scored list until day-14 evidence (E18 finishes).
+
+## 2026-12-10 — Competitor comment mining + content-gap table is a standing step in every topic audit
+
+Owner asked 2026-12-10 whether competitors' comments are analysed
+and content gaps found; the honest answer was no — the comparison
+stage existed per episode, comment mining did not. Built same day
+(record: `docs/growth-30day-plan-2026-12-10.md`, competitor
+section; raw evidence
+`runtime/growth/competitor-intel-2026-12-10/raw.json`).
+
+- **Standing rule.** Every topic audit, before text lock, includes:
+  (1) top competitor videos for the episode's target query,
+  (2) their top comments via the official YouTube Data API
+  `commentThreads.list` (order=relevance, bounded request count
+  recorded in the audit; no Innertube, no scraping, no transcript
+  downloads — K25 stands), (3) a content-gap row — what top videos
+  cover, what they miss, what our primary-source angle adds — and
+  (4) audience wants/requests/corrections from comments fed into
+  the angle. The comparison stage consumes this table; a topic
+  with no comment evidence (competitors at ≤4 comments) is
+  recorded as such, never dressed up.
+- **First run evidence.** 7 queries, 24 videos, 262 comments.
+  Comment volume exists only where distribution happened (5 videos
+  carry nearly all of it); 19 of 24 competitors sit at ≤4 comments.
+  Audience wants, ranked: present-day stakes/then-vs-now ledger;
+  who-paid/who-got-rich with a tracked object; documented moral
+  verdict (distrust pre-installed — answer with paper trail, never
+  conspiracy); invited personal memory; clarity + format hygiene
+  (background music and AI voice are the named complaints);
+  fact-check precision and next-topic requests.
+- **Re-ranking applied.** After E18: Greenbacks, Volcker shock
+  (4→2, proven news-hook demand), Bretton Woods, Panic of 1873
+  (2→4, weakest evidence), First Bank 1791, FDR gold price 1934
+  (8→6, chains "gold revaluation"), Panic of 1819, Cross of Gold,
+  Petrodollar, S&L crisis. EndCard names follow this order from
+  E19 on. Cadence unchanged by owner ruling 2026-12-10: three
+  long-form per week plus Shorts/topic/title work — the
+  one-per-week advice assumed a solo creator.
+
+## 2026-12-10 — Competitor step upgraded: transcripts required (owner rebuke)
+
+Owner ruling 2026-12-10: he provided the YouTube API, Gemini and
+competitor tools; transcripts are freely obtainable; analysing
+competitor coverage from descriptions/chapters only was
+insufficient. This amends the competitor standing rule recorded
+earlier today (which said "no transcript downloads — K25 stands";
+that reading was wrong — the agent-fetched transcript route with
+provenance receipts has stood since 2026-11-19).
+
+- **Standing rule (amended).** Every topic audit, before text lock,
+  includes: (1) top competitor videos for the target query,
+  (2) **their transcripts** (captions fetched agent-side; VTT +
+  clean text + SHA-256 manifest stored with the audit evidence;
+  a video with no captions is recorded as transcript-unavailable,
+  never analysed from its description as if spoken), (3) top
+  comments via the official YouTube Data API, (4) a content-gap
+  row built from spoken content — claims, exact numbers, sources
+  named in speech vs absent, unsupported/dubious assertions, hook
+  and structure, what is missing — and (5) audience wants fed into
+  the angle. The comparison stage consumes this table.
+- **First transcript run.** Same 24 videos as the comment run:
+  23/24 transcripts obtained; `U5IyUFqUN88` ("Century of
+  Enslavement", 153k views) has no captions at all. Record:
+  `docs/growth-30day-plan-2026-12-10.md`, transcript-upgrade
+  section; evidence
+  `runtime/growth/competitor-intel-2026-12-10/transcripts/`.
+  Topic order unchanged; angles sharpened (Greenbacks four-hands
+  ledger, Volcker four-rates + two-sided ledger, Bretton Woods
+  balance-sheet not hotel retelling, 1873 loss-ledger, FDR
+  revaluation accounting with the three gold pots separated).
+
+## 2026-12-10 — Repository visibility: public only while the Actions quota requires it; audit prose sweep (owner ruling)
+
+Owner ruling, 2026-12-10, verbatim: «به خاطر سهمیه فعلا مشکلی با عموم بودن ندارم ولی هر موقع سهمیه ریست شد خصوصی کار می‌کنیم» — no problem with the repo being public for now because of the quota; when the quota resets, work private again.
+
+- **Visibility rule.** The repository is public only while the GitHub Actions quota requires it (public-repo Actions minutes are unlimited; the private free allowance was exhausted and no card is on file). **Trigger: when the quota resets, the repo returns to private.** Public is a quota expedient, never the standing state. No active rule hard-gates work on the repo being private while this ruling stands; the former `PRIVATE=true` release gate is removed.
+- **Never-list (while public, every release asset is public).** These may never enter a public release or the repo: credentials, tokens, API keys or the seal key in any form; the owner's non-public personal data; unreleased episode film, narration audio or script packages. A checkpoint or handoff containing any of those stays local until the repo is private again (docs/RULES.md K09).
+- **Prose brought to the flipped reality in the same sweep.** RULES C03/C16/A15 and the STAGE_RULES era gates now state the six-category release decision from Episode 18, the nineteen advisory checks, and the owner's approval bound to the film hash; the retired named-web-route cold-review mandates (F7/F8) are removed — the independent cold pass on the exact file is what is required. Cadence in C16/P1: three long videos per week (Tue/Thu/Sat 16:00 America/New_York) plus one Short daily at 16:20 America/New_York; the one-video-per-day cap is removed. Voice cap is one number everywhere: one whole take, up to 10 attempts, then rotate to the next Gemini key. Sound: no sound effects, horn motif banned, music bed covers the whole film. K01/K08 describe the current end-to-end kit pipeline (pool, shot list, guarded render, scheduled publication) instead of forbidding it. S26/CHANNEL name Playfair Display, the face the render loads. PROJECT.md is rewritten to the current roadmap state (its Episode 2 current step was dead text; preserved in git history). C22/A14 agree: plain short Persian final-result reporting to the owner, ids and hashes only in English briefs, ledgers and commits.
+- active wording replaced: docs/RULES.md C16/C17/C22/C38/A05/A15/K01/K06/K08/K09/S26/S27/S47, docs/STAGE_RULES.md header/V1/D1/D13/D14/F3/F7/F8/P1/P6, docs/RUNBOOK.md current-route/cold-review/checkpoint/cadence lines, docs/CHANNEL.md narration/typography/sound/operations, docs/AGENT-DOCTRINE.md owner section, docs/ADVISOR_HANDOFF.md standing duties, PROJECT.md whole roadmap. Superseded phrases removed and banned by fixture in TOOLCHAIN/tests/test_rules_docs.py: "one video per day", "within the daily cap", "next free daily slot", "repository must be private", "Both repos stay private", "versioned private GitHub releases", "the Gemini web route is mandatory", "the ChatGPT web route is required", "up to two synthesis requests", "at most five synthesis requests", "Bodoni Moda", "tie sparse varied sound effects", "SFX varied, sparse", "do not render or publish video", "Do not deliver an image or asset list", "DONE_WITH_CONCERNS", "The owner approves the locked script".
+## 2026-11-30 — Search-first growth strategy adopted (backfill, recorded 2026-12-10); strengthened 2026-12-10: demand evidence is a Gate-1 required artifact, minimum-impressions rule for Test & Compare
+
+Backfill: this decision was taken 2026-11-30 (شورا 5/5, adopt with
+amendments, owner confirmed) and lived only in memory until the
+2026-12-10 audit found it missing from this record. Recorded now
+without changing its content; the 2026-12-10 strengthening below is
+new and dated as such.
+
+- **Search-first strategy (2026-11-30).** Topics are chosen
+  search-first: a researched 12-topic backlog is kept ready so
+  production never idles waiting for research, and titles are
+  query-first — written around the exact query a viewer types, not
+  around the episode's internal name for its subject. One Short per
+  week at adoption (superseded 2026-12-10 by daily Shorts, recorded
+  above); link seeding in permitted places after Episode 11
+  publishes; catalogue repackage of the back catalogue; continue
+  this channel, no fresh channel; promotional commenting under
+  other videos ruled out (YouTube treats it as spam).
+- **Demand evidence is a Gate-1 required artifact (2026-12-10
+  strengthening).** No topic locks at Gate 1 without recorded
+  demand evidence for its exact target query: YouTube autocomplete
+  completions for the query stem, Google Trends direction for the
+  query, and outlier evidence (small-channel videos on the query
+  with views far above their subscriber base), each recorded with
+  date and source in the topic audit before text lock. A topic
+  whose demand evidence is missing or negative is recorded as
+  such and does not lock on editorial enthusiasm alone. The
+  2026-12-10 demand audit (25 candidates scored, entry above) is
+  the first run under this rule; its autocomplete/Trends leg was
+  still open at recording and remains a Gate-1 step, not an
+  optional extra.
+- **Minimum-impressions rule for Test & Compare (2026-12-10).**
+  Start a Test & Compare only when the video can plausibly gather
+  at least **3,000 impressions within the test window** (about
+  1,000 impressions per variant across three variants). Below
+  that, publish the single best title/thumbnail pair and spend
+  the effort on the next video instead. Reasoning: at CTRs of
+  2–4%, 1,000 impressions per variant yields roughly 20–40 clicks
+  per variant — the smallest count at which a real CTR difference
+  between variants can begin to separate from noise; a few
+  hundred impressions total cannot resolve any plausible
+  difference, so the test consumes the packaging decision without
+  returning evidence, and (recorded 2026-12-10, entry above) it
+  also locks the title against API correction while it runs. The
+  channel baseline at adoption is 489 impressions in 28 days
+  channel-wide, so new uploads are below the threshold until
+  impressions grow; tests already running are left to finish or
+  be ended deliberately in Studio, not churned. The threshold is
+  a working rule, revisited when channel impressions change by an
+  order of magnitude.
+
+## 2026-12-10 — December owner orders landed in the record: agent-made Flow thumbnails, Studio steps are the agent's, music covers the whole film, one review copy, packs live in GitHub, competitor audit shape
+
+Audit finding 2026-12-10: the orders below were settled with the
+owner during December but lived only in memory/standing files, so
+repo text (thumbnail policy, channel-taste skill) still described
+the superseded arrangements. Each order is recorded with its own
+date; this entry lands them, it does not re-decide them.
+
+- **(a) Thumbnails are made by the agent in Google Flow (owner
+  rule changed 2026-12-02, superseding the 2026-11-30 owner-made
+  rule and the 2026-11-10/2026-11-19 arrangements recorded
+  above).** Route: flow.google.com, signed in as
+  jungelmangels@gmail.com (Pro; account changed 2026-12-04 after
+  kokojamboooai's Pro was deactivated). New Project; model Nano
+  Banana 2.1; aspect 16:9; outputs x4 (the x2 default must be
+  changed). Every thumbnail prompt contains the phrase "YouTube
+  Thumbnail" at its start or within its text (owner rule
+  2026-11-30, still in force). Per episode: 3 titles + 3
+  thumbnails; one prompt per thumbnail at x4 = 12 images in one
+  project; prompts queued back-to-back without waiting for each
+  render; Download Project exports one zip; the agent picks the
+  best image per thumbnail and re-rolls or revises the prompt if
+  none of the four fit (generation is free on this account,
+  verified 2026-12-02). The agent typesets the text itself,
+  crisp, at exactly 1280×720. The owner no longer renders
+  thumbnails himself. `TOOLCHAIN/RULES/thumbnail-policy.md` and
+  the channel-taste skill are corrected to this arrangement in
+  the same change; the measurable contract there (exactly three
+  JPG/PNG, 16:9, at least 1280×720, at most 2,000,000 bytes) is
+  unchanged.
+- **(b) Studio steps are the agent's (owner grant 2026-12-03).**
+  The agent's Google account kokojamboooai@gmail.com holds EDITOR
+  access to the channel; all YouTube Studio work is the agent's,
+  never a click asked of the owner. Standing order of operations
+  per video: set the **base custom thumbnail FIRST, then**
+  configure Test & Compare (uploading the base thumbnail after
+  configuring the test wiped options 2 and 3, learned
+  2026-12-07; verify by reopening the edit page); location
+  **United States**; recording date set **on publication day
+  only** (Studio rejects a future recording date, learned
+  2026-12-07 — never block the Studio step on it); guide comment
+  posted **and pinned** by the agent. Test & Compare itself is
+  started only under the minimum-impressions rule recorded in
+  the entry above.
+- **(c) Music bed covers the whole film, from Episode 18 (owner
+  rule 2026-12-10, on approving E17).** E17's 6.5 s silent
+  EndCard tail ships as-is for that episode only. From E18 on,
+  when a music track ends, the NEXT rotation track is placed on
+  the timeline; the bed never runs out before the film ends.
+- **(d) One review copy for all AI reviewers (owner order
+  2026-12-08).** For cold review of a finished film the agent
+  makes ONE low-size copy — 480p small, about 17 MB for a
+  ten-minute film — and uses that same copy for every AI
+  reviewer; the agent itself uploads it to the reviewers and
+  brings back their results, never handing the owner a link or a
+  prompt to run himself. Basis: E15's 47 MB copy worked for
+  Gemini and ChatGPT but Qwen refused it repeatedly; the 17 MB
+  copy worked for all three. The cold-review skill carries this
+  rule from the same change.
+- **(e) Packs live in GitHub, never as chat attachments (owner
+  order 2026-12-10: «از این به بعد دیگه فایل برای من نفرست. داخل
+  همون گیت‌هاب بزار و داخل پرامپت بگو که خود ایجنت‌ها برش دارن.
+  همیشه یادت باشه!»).** Every evidence/design pack for external
+  agents is committed into the repo (kit-builder,
+  `docs/audit/<pack-name>/`) and the prompt names the repo path
+  and commit and tells the agents to fetch the files themselves.
+  Pack files and zips are not attached to the owner again. First
+  instance: migration red-team pack at
+  `docs/audit/migration-redteam-pack-2026-12-10/` on main @
+  ace6a67.
+- **(f) Competitor audit shape (standing rule, entries above
+  dated 2026-12-10, clarified here).** Before text lock, every
+  topic audit carries competitor transcripts, top comments, and
+  a content-gap table built from spoken content. There is **no
+  three-video cap** on the competitor set: the set is the top
+  competitor videos for the target query, sized by the query's
+  real competition (the first runs used 24 videos across 7
+  queries), with the bounded request count recorded in the
+  audit. Any older text capping competitor analysis at three
+  videos is superseded by this shape.
+
+## 2026-12-10 — Stop-list amended: Quora/Reddit seeding restored (owner order); daily human browse stands
+
+The growth stop-list recorded earlier today said "No routine
+Reddit/Quora link posting". The owner reversed that item the same
+day, verbatim: «برش گردان، ادامه بده» — bring it back, continue
+it. Seeding on Reddit and Quora is restored under the standing
+human protocol: browse first, wait about ten minutes, then post;
+never log in and post immediately; genuine, permitted
+participation only, profiles and activity reading human, nothing
+fabricated; promotional commenting under other videos remains
+ruled out. The daily human browse stands unchanged (owner order
+2026-12-09: about one minute total, 2–3 read-only pages on each
+of Reddit and Quora daily, no posting/commenting/voting/
+following during the browse itself, silent on normal runs). The
+rest of the stop-list (no owner/agent views on the channel
+account during the test; no daily title churn; no topics outside
+the scored list until day-14 evidence) is untouched by this
+amendment. `docs/growth-30day-plan-2026-12-10.md` stop-list is
+amended in the same change.
+
+## 2026-12-10 — Per-video checklist before text lock (owner order)
+
+Owner order 2026-12-10: before text lock, the agent presents a
+per-video checklist and every item is either done-with-evidence
+or explicitly not-done with the reason — no silent gaps. The
+checklist home is `docs/PER-VIDEO-CHECKLIST.md`; its items:
+topic + exact query + demand evidence (Gate-1 artifact, entry
+above); competitor comments read (with transcripts and the
+content-gap table); content gap stated; 3 query-first titles;
+3 thumbnails (agent-made in Google Flow, order (a) above, or
+their prompts/plan recorded where images follow text lock);
+angle + hook; Shorts plan. A checklist with an item neither
+evidenced nor explained does not pass text lock.
+
+## 2026-12-10 — Council roster current state (audit fix)
+
+Seats: coordinator, Xingchi (Sol), Duck (Opus 5.5), Gemini (Neon for council/bottlenecks), Hark (via owner), Notion, ML.ai, Infinall (Fable/Astra, one voice family). Sim removed 2026-12-02; Lumosel removed after HTTP 403 paid-plans-only 2026-12-06. Active wording replaced: AGENT-DOCTRINE roster list and council_roster.json seats.
+
+## 2026-12-10 — Dead-cluster deletion round (workstream 11, fixer H)
+
+Owner order 2026-12-10. Every deletion below was grep-proved on
+5c6eaf89 first: no live imports or callers. Anything still referenced
+by live code was kept and is named as kept.
+
+- **Innertube comments collector (v1.3.1) — route deleted, package
+  kept.** The official YouTube Data API `commentThreads.list` route
+  is standing (entry above; CAPABILITIES competitor-comments), so
+  the Innertube comments fallback has no value to live-test: it is
+  not cleared (no shared quota ledger, continues after network
+  failure, undocumented API without express permission — RUNBOOK
+  comment collection order, updated in this round). Do not run the
+  collector's comments mode. The package itself was NOT deleted:
+  its transcript-import/native-gate half is referenced by live code
+  (research_bridge native transfer, owner-transcript tests,
+  distribution inventories modules.json/package-membership/
+  source-inventory, acceptance pins) — removing it is a separate,
+  larger change, reported to the coordinator.
+- **front_research/front_cli/v31 dispatch — live, kept whole.** The
+  front dispatch is the active front-half CLI (front_route, kit.py,
+  research_stage import it; every v31 module is reached from
+  front_cli). The quota transport yt_outlier depends on
+  (yt_outlier.quota, v31_quota check_caps, front_comments official
+  API route) is untouched.
+- **Deleted, no live references:** dispatch_runner, run_rollup,
+  quota_guard (tool.quota_guard registry entry removed, 127→126;
+  yt_outlier's own quota_guard function is unrelated),
+  contact_sheets (superseded by build_stills_pack), zone_scan,
+  time_one_chunk, lesson_routing (its --check passed today; nothing
+  runs it), classify_suite_inventory + classify_test_inventory
+  (+tests, +test-inventory-02 fixtures), trace_ep2_inventory,
+  provider_models_check (+README section), project_authority
+  (+test), verify_environment (environment-manifest verify line now
+  points at the acceptance command). Historical references remain
+  in ledger docs, CONTROL-PLAN (as-built record) and the v211 batch
+  suites, which CI and the acceptance boundary do not run.
+- **studio_status — live, kept.** front_route imports the SYSTEM
+  module; scripts/studio_status.py is its CLI wrapper.
+- **Lumosel — verified out of the roster.** council_roster.json
+  seats carry no Lumosel; active docs mention it only as dead/
+  removed (AGENT-DOCTRINE, roster entry above). Historical ledger
+  mentions stand.
+- **DownSub — provenance label only.** K25/RUNBOOK/stage_preflight
+  already label owner-supplied files `DownSub.com (owner-declared)`;
+  no agent route retrieves through it. Recorded in CAPABILITIES.
+- **doc_drift_check + shortcut_debt — kept, weekly cron.** Both run
+  clean today (doc_drift: 26 docs, 8 current / 10 stale / 8 can't
+  tell; shortcut_debt: 1 marker, 1 no-trigger). Cron
+  `weekly-doc-drift-shortcut-debt` runs them weekly against
+  origin/main and reports the stale/no-trigger counts.
+- **Routes recorded in CAPABILITIES:** Google Flow thumbnails and
+  commentThreads were already recorded (verified); Infinall route
+  and Daily Shorts upload added. Shorts tooling folded into the
+  gated youtube_upload binding as the `shorts` subcommand (the
+  runtime upload_shorts.py driver bypassed the WS4 gate proof and
+  hardcoded paths); dry-run against batch 1 reproduces its seven
+  publishAt values exactly.
+## 2026-12-10 — Face/zoom authority: advisory stands, promotion refused on executed calibration (owner order, workstream 11)
+
+- **Question.** The owner-found defect classes — E16 portrait zooms aimed at the photo's centre, not the eyes; E17 number plates over portrait mouths/chins — are exactly what `face_overlap` and `zoom_framing_check` judge. May they block from E18/E19? Lean-contract rules: two shadow episodes before blocking; a check that fails a shipped, owner-approved episode is miscalibrated.
+- **Shadow served.** Both layers executed-and-reported, never blocking, since the lean contract of 2026-12-06 (`ADVISORY_LAYERS`; registry role `advisory`, `blocks_today: False`): E15, E16, E17 — three episodes, past the minimum. Shadow time is not the blocker.
+- **Calibration (executed).** The sealed preflight records are the runs of this exact code over the shipped packets (check code unchanged since 2026-12-05/06, before both records; markings re-validated 2026-12-10 under current `lean_contract.advisory_marking`). E16 (owner approved as-is 2026-12-09): face FAIL, 67 findings/24 shots; zoom FAIL, 47 violations/22 shots. E17 (owner approved as-is 2026-12-10, built with eye-aimed camera paths): face FAIL, 108 findings/22 shots (E17_53 alone 42); zoom FAIL, 28 violations/13 shots. Full evidence: `docs/audit/mlai-fixprogram-verification-2026-12-10/calibration-facezoom.md`. The yield ledger records 0 reconciled runs — no confirmed-catch evidence either.
+- **Verdict.** Advisory stands for both layers; no promotion from E18/E19. Blocking today would have refused both owner-approved films — miscalibrated as whole-layer gates by the contract's own definition, even though the true defects sit inside the findings.
+- **What would promote.** (1) Per-rule precision audit against the owner-approved E16/E17 frames, recalibrating or scoping the flooding rules (EYE_TARGET_UNREACHABLE is a design verdict, not a defect; statement/crowd carriers need their own scoping). (2) Two further shadow episodes with zero false fails on the owner-approved cut. (3) Human-confirmed catches in the yield ledger during that shadow. Promotion then, per layer or per rule, on that evidence only.
+
+## 2026-12-10 — ML.ai use-or-lose: verification audits of the fix program (owner order, workstream 11)
+
+- **Rule.** The ML.ai unlimited window ends ~2026-12-24. Its standing job until then is verification audits of the fix program — one run per landed fix branch or merged round — and the owner is informed of every use (what was run, what came back). ML.ai runs in the browser by the main agent/owner; no token or API key is ever pasted there.
+- **Pack.** `docs/audit/mlai-fixprogram-verification-2026-12-10/` (PROMPT.md + MANIFEST.md + calibration evidence), file list at main 5c6eaf89, import closure machine-checked (23 modules, sizes verified). The prompt tells the agent to fetch from GitHub itself; nothing is attached or sent as a file.

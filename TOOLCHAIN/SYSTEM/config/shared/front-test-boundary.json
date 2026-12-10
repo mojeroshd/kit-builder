@@ -21694,6 +21694,14 @@
       "profile": "default_acceptance",
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
+{
+      "id": "test_rules_docs.RulesDocumentation.test_superseded_phrases_absent_from_active_prose",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Documentation single-source and generated-index invariants",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
     {
       "id": "test_owner_audio_v30_2.OwnerAudio.test_k26_excludes_only_words_starting_after_audio_and_records_them",
       "path": "tests/test_owner_audio_v30_2.py",
