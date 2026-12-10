@@ -1973,8 +1973,19 @@ def producer_verdict_problems(record):
     # here, except the advisory focal ids whose FAIL
     # the lean contract excuses by design.
     for rid, verdict in sorted(merged.items()):
+        # E18 (2026-12-10): the advisory LAYERS (face_overlap,
+        # zoom_framing) carry layer.<name> producer ids; their
+        # FAIL is excused only with a validated advisory
+        # marking in the record — the same excuse the seal
+        # applies. Without this every consumer of the record
+        # (verify-inputs, render join) refused the very record
+        # preflight wrote under the lean contract.
+        _layer = rid[6:] if rid.startswith('layer.') else None
         if verdict == 'FAIL' and rid not in \
-                ADVISORY_FINDING_CHECK_IDS:
+                ADVISORY_FINDING_CHECK_IDS and not (
+                    _layer in ADVISORY_LAYERS
+                    and advisory_marking(record, _layer)
+                    is not None):
             problems.append(
                 f'check_verdicts {rid} is FAIL')
         elif verdict == 'INCOMPLETE':
