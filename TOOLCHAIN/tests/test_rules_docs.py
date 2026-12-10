@@ -33,7 +33,6 @@ CLASSIFICATION = {
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/requirements-publication.txt': ('data', 'dependency list'),
-    'docs/TEST_RUN.txt': ('data', 'historical test output'),
     'docs/audit/cleanup-regressions.txt': ('data', 'historical test output'),
     'docs/audit/migration-redteam-pack-2026-12-10/answer-6-migration-design.md': ('history', 'historical audit evidence'),
     'docs/audit/migration-redteam-pack-2026-12-10/placement-audit-synthesis-2026-12-09.md': ('history', 'historical audit evidence'),

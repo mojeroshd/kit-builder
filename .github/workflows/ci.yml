@@ -68,12 +68,14 @@ jobs:
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Install Pillow (corpus/yield suite prerequisite)
+      - name: Install Pillow/PyYAML/requests (suite prerequisites)
         # still_preflight imports build_stills_pack, which imports
         # PIL at module level; the corpus and yield-ledger suites
         # import still_preflight, so they need Pillow present
-        # (run 48528896177: ModuleNotFoundError: PIL).
-        run: pip install --quiet Pillow
+        # (run 48528896177: ModuleNotFoundError: PIL). The revival
+        # entries suite imports yt_outlier.config (yaml) and
+        # yt_outlier.api (requests) at module level.
+        run: pip install --quiet Pillow PyYAML requests
       - name: Pre-push gate suites (hook command list)
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
@@ -112,8 +114,8 @@ jobs:
         # WS5 (2026-12-10): X5/X3/T5/V3/P2 mechanical
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
-      - name: Unit suites (REQUIRED — episode_state, youtube_upload)
-        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers
+      - name: Unit suites (REQUIRED — episode_state, youtube_upload, revival entries)
+        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries
       - name: Provide offline Zod 4 (acceptance prerequisite)
         # test_owner_transcripts requires an offline Zod 4 package
         # directory via LEDGER_TEST_ZOD and attempts no installation

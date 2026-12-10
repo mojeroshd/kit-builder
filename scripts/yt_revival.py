@@ -9,10 +9,15 @@ DB's quota_usage ledger, and capped by the shipped config.example.yaml
 these entries exist so Gate-1 / comment-mining / checkpoint work no longer
 needs a front project to run at all.
 
-State (quota DB + cache) lives outside the repo: --state-dir, default
-~/workspace/studio-work/runtime/yt-revival/. API key: $YOUTUBE_API_KEY or
-~/workspace/user/files/API-YouTube.txt (read into the environment only,
-never printed). runtime.max_retries is forced to 0: no hidden quota burn.
+State (quota DB + cache) lives outside the repo: --state-dir, else
+$YT_REVIVAL_STATE_DIR, else <workspace>/studio-work/runtime/yt-revival/
+where <workspace> is $TIMELEDGER_WORKSPACE or derived from this repo's
+location (the repo's grandparent — on the owner's machine ~/workspace). API key: $YOUTUBE_API_KEY or $YOUTUBE_API_KEY_FILE or
+<workspace>/user/files/API-YouTube.txt (read into the environment only,
+never printed). No absolute home paths are baked in: every machine-local
+location resolves from the environment or relative to the repo, so the
+entries run from any clone. runtime.max_retries is forced to 0: no
+hidden quota burn.
 """
 from __future__ import annotations
 
@@ -32,11 +37,33 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "TOOLCHAIN/SYSTEM/scripts/python/research/TOOLS/youtube-outlier-research-v1.10.1"
 CONFIG_EXAMPLE = (ROOT / "TOOLCHAIN/SYSTEM/config/research/TOOLS/"
                   "youtube-outlier-research-v1.10.1/config.example.yaml")
-DEFAULT_STATE = Path.home() / "workspace/studio-work/runtime/yt-revival"
-KEY_FILE = Path.home() / "workspace/user/files/API-YouTube.txt"
+
+
+def _workspace() -> Path:
+    """Owner workspace root: $TIMELEDGER_WORKSPACE, else derived from
+    the repo location (repo = <workspace>/studio-work/kit-builder, so
+    the workspace is ROOT's grandparent). Portable: no baked
+    absolute home path, and any clone can point the env var elsewhere."""
+    env = os.getenv("TIMELEDGER_WORKSPACE")
+    if env:
+        return Path(env).expanduser()
+    return ROOT.parents[1] if len(ROOT.parents) > 1 else ROOT.parent
+
+
+def _env_path(name: str, default: Path) -> Path:
+    env = os.getenv(name)
+    return Path(env).expanduser() if env else default
+
+
+WORKSPACE = _workspace()
+RUNTIME = WORKSPACE / "studio-work" / "runtime"
+DEFAULT_STATE = _env_path("YT_REVIVAL_STATE_DIR", RUNTIME / "yt-revival")
+KEY_FILE = _env_path("YOUTUBE_API_KEY_FILE",
+                     WORKSPACE / "user" / "files" / "API-YouTube.txt")
 sys.path.insert(0, str(TOOL / "src"))
-for _deps in (Path.home() / "workspace/studio-work/runtime/kitdeps",
-              Path.home() / "workspace/studio-work/runtime/kitdeps313"):
+_deps_env = os.getenv("YT_REVIVAL_DEPS_DIRS")
+for _deps in ([Path(p).expanduser() for p in _deps_env.split(os.pathsep) if p]
+              if _deps_env else [RUNTIME / "kitdeps", RUNTIME / "kitdeps313"]):
     if _deps.is_dir():  # recorded deps home (langdetect etc.), not on system python
         sys.path.append(str(_deps))
 
@@ -335,14 +362,25 @@ def _clean_vtt(text: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _via_ytdlp(video_id: str, scratch: Path) -> str | None:
+def _ytdlp_exe() -> str | None:
+    """yt-dlp resolution, portable: $YT_DLP wins, then PATH, then the
+    recorded runtime venvs under <workspace>/studio-work/runtime/
+    (derived from the repo / $TIMELEDGER_WORKSPACE — no baked home)."""
+    env = os.getenv("YT_DLP")
+    if env:
+        return env
     exe = shutil.which("yt-dlp")
-    if not exe:  # recorded homes on this VM (runtime venvs), newest first
-        for cand in sorted(Path.home().glob("workspace/studio-work/runtime/*/ytvenv/bin/yt-dlp")) + \
-                sorted(Path.home().glob("workspace/studio-work/runtime/*/venv/bin/yt-dlp")):
-            if cand.exists():
-                exe = str(cand)
-                break
+    if exe:
+        return exe
+    for cand in sorted(RUNTIME.glob("*/ytvenv/bin/yt-dlp")) + \
+            sorted(RUNTIME.glob("*/venv/bin/yt-dlp")):
+        if cand.exists():
+            return str(cand)
+    return None
+
+
+def _via_ytdlp(video_id: str, scratch: Path) -> str | None:
+    exe = _ytdlp_exe()
     cmd = [exe] if exe else [sys.executable, "-m", "yt_dlp"]
     try:
         r = subprocess.run(cmd + ["--skip-download", "--write-auto-subs", "--write-subs",
@@ -452,8 +490,10 @@ def transcript_entry(video_id: str, packet: Path, owner_file: Path | None = None
 
 # ---------------------------------------------------------------- analytics checkpoint pull
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
-TOKEN_FILE = Path.home() / "workspace/user/files/YouTube-OAuth-Token.json"
-CLIENT_FILE = Path.home() / "workspace/user/files/YouTube-OAuth-Client.json"
+TOKEN_FILE = _env_path("YOUTUBE_OAUTH_TOKEN_FILE",
+                       WORKSPACE / "user" / "files" / "YouTube-OAuth-Token.json")
+CLIENT_FILE = _env_path("YOUTUBE_OAUTH_CLIENT_FILE",
+                        WORKSPACE / "user" / "files" / "YouTube-OAuth-Client.json")
 
 
 def analytics_entry(video_id: str, out: Path, checkpoint_day: int,

@@ -4,7 +4,7 @@
 
 # Current result — WIP
 
-The official runner now builds the pinned AI1 research tool without the global AI2 build. Of 33 suites, 13 pass; 20 remain blocked or fail. See `LEGACY_STUDIO_TESTS.md` and `TEST_RUN.txt` for the current per-suite evidence. The previous investigation follows for provenance and contains historical statements about the old runner.
+The official runner now builds the pinned AI1 research tool without the global AI2 build. Of 33 suites, 13 pass; 20 remain blocked or fail. See `LEGACY_STUDIO_TESTS.md` for the per-suite inventory; `docs/TEST_RUN.txt` was deleted 2026-12-10 as a stale verdict file — CI is the verdict source (docs/RUNBOOK.md). The previous investigation follows for provenance and contains historical statements about the old runner.
 
 ---
 
