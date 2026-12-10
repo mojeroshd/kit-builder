@@ -14,9 +14,16 @@ through which route, and where it stops working. Last updated 2026-12-10.
 
 - **Capability:** full spoken-content transcripts of competitor videos
   for the comparison stage (hooks, structure, figure density, endings).
-- **Route:** yt-dlp caption fetch, agent-side; VTT + cleaned text +
-  SHA-256 manifest per run (e.g.
-  `runtime/growth/competitor-intel-2026-12-10/transcripts/`).
+- **Route:** `scripts/transcript_fetch.py --video-id ID --packet DIR`
+  (standalone revival 2026-12-10): yt-dlp captions first, then
+  Innertube/timedtext, owner-supplied file (`--owner-file`) last.
+  Writes `packet/transcripts/<id>.txt` + typed
+  `transcripts/manifest.json` (type/origin/method/date/SHA-256) in
+  the exact shape the comparison seal accepts — verified against
+  `episode_state._typed_transcript_problems` returning no problems.
+  yt-dlp is not on PATH; the wrapper finds the runtime venv copies.
+  Innertube/timedtext currently returns empty bodies without a PO
+  token (executed 2026-12-10), so yt-dlp is the working leg.
 - **Proven:** 2026-11-19 (first competitor-transcript runs);
   2026-12-10 re-run obtained 23/24 transcripts across 7 target queries.
 - **Limits:** a video with no automatic captions and no subtitles
@@ -31,16 +38,79 @@ through which route, and where it stops working. Last updated 2026-12-10.
 
 - **Capability:** top comments of competitor videos for viewer-demand
   mining (what viewers ask, correct, and request next).
-- **Route:** official YouTube Data API v3 `commentThreads.list`,
-  `order=relevance`, `maxResults=50`, one batched `videos.list` for
-  statistics. Standing step recorded in docs/DECISIONS.md 2026-12-10.
+- **Route:** THE standing comment-mining route is
+  `scripts/comment_mining.py --video-id ID --out DIR` (standalone
+  revival 2026-12-10): official YouTube Data API v3
+  `commentThreads.list`, `order=relevance`, on the existing
+  yt_outlier quota transport (`YouTubeAPI.comment_threads`;
+  `commentThreads.list`/`comments.list` costs registered explicitly
+  in both shipped config examples at 1 unit/call, general bucket).
+  Writes `comments.json` in the shape the comparison seal accepts,
+  with the quota spend recorded in the file. The project-bound
+  `front_comments` consent machinery remains for front projects;
+  it is no longer the only way to mine comments. Standing step
+  recorded in docs/DECISIONS.md 2026-12-10.
 - **Proven:** 2026-12-10 live run — 7 queries, 24 videos, 262 comments
-  fetched for ~26 quota units total.
+  fetched for ~26 quota units total; same day the standalone entry
+  fetched 50 top comments for `JdbHktGgztY` for exactly 1 recorded
+  quota unit.
 - **Limits:** comment volume exists only where distribution already
   happened (19 of the 24 videos had ≤4 comments, mostly the channel's
   own pinned question) — absence of comments is itself the finding,
   not a fetch failure. Quota cost is per call, so batch statistics
   and cap `maxResults` before widening the video set.
+
+### Gate-1 demand evidence entries (standalone revival, 2026-12-10)
+
+Project-free entries in `scripts/` on the existing yt_outlier quota
+transport (state/quota ledger in `runtime/yt-revival/`, retries forced
+to 0, every spend recorded in the dated output file). Wired into
+docs/PER-VIDEO-CHECKLIST.md.
+
+- **Topic check per candidate:** `scripts/gate1_topic_check.py
+  --topic T --query Q --match TERMS --out DIR` — 3 searches + stats.
+  Proven 2026-12-10 on Greenbacks (`what were greenbacks`): 14
+  candidate-eligible long-form videos, verdict INSUFFICIENT pending
+  relevance review (by design — the verdict counts only reviewed
+  candidates; candidate counts are the pre-review evidence), quota
+  5 calls first run. Leader: `JdbHktGgztY`, 387,689 views on a
+  6,660-subscriber channel.
+- **Discovery / outlier scoring:** `scripts/gate1_outlier.py --query Q
+  --out DIR` — 1 search + videos + channels, scored views/subscriber
+  and views/day, small-channel (<100k subs) outliers flagged.
+  Proven 2026-12-10 on `what were greenbacks`: 19 videos, 5
+  small-channel outliers, top 58.21 views/subscriber, quota 3 calls.
+- **Autocomplete:** `scripts/gate1_autocomplete.py --query STEM
+  --out DIR` — YouTube suggestions, no key, no quota, dated JSON.
+  Proven 2026-12-10: `what were greenback` returned 12 completions
+  headed by the exact target query.
+- **Google Trends:** `scripts/gate1_trends.py --query Q --out DIR` —
+  direct trends.google.com explore/multiline endpoints (no key, no
+  pytrends), YouTube property first, web fallback recorded, dated
+  JSON with direction. Proven 2026-12-10: `greenbacks` US 5-y
+  YouTube property = falling (recent mean 10.33 vs prior 16.92,
+  262 weekly points). Session warmup is required or explore returns
+  HTML; bounded retries are built in. Trends stays a Gate-1 step —
+  it is scripted now, not a fiction step.
+
+### Analytics checkpoint pull — BLOCKED on scope (executed 2026-12-10)
+
+- **Entry:** `scripts/analytics_checkpoint.py --video-id ID
+  --checkpoint-day 7|14|30 --out DIR` refreshes the existing OAuth
+  token and queries the YouTube Analytics API read-only.
+- **Blocker, executed:** 2026-12-10 the pull was refused HTTP 403
+  `insufficientPermissions` — the token's scopes are
+  `youtube.force-ssl` + `youtube.upload` only;
+  `yt-analytics.readonly` is missing. The script records this
+  blocker in its dated output and will work unchanged if a token
+  with the analytics scope is ever granted (owner consent needed;
+  not obtainable agent-side).
+- **Until then:** the day-7/14/30 checkpoint crons
+  (`growth-checkpoint-day7` 2026-12-17, `-day14` 2026-12-24,
+  `-day30` 2027-01-09) must read the checkpoint numbers in YouTube
+  Studio (editor-access account) and record them; running the
+  script first is still useful as the dated blocker record. Do not
+  report Analytics API numbers that were never pulled.
 
 ## Production
 

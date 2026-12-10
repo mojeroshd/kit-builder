@@ -11,13 +11,19 @@ orders, per-video checklist).
 - [ ] **Topic + exact query + demand evidence.** The topic, the
       exact target query a viewer types, and the Gate-1 demand
       evidence recorded before lock: YouTube autocomplete
-      completions, Google Trends direction, outlier evidence
-      (small-channel videos far above their subscriber base) —
-      each with date and source. Missing or negative evidence is
-      stated, not dressed up.
+      completions (`scripts/gate1_autocomplete.py`), Google Trends
+      direction (`scripts/gate1_trends.py`), outlier evidence
+      (`scripts/gate1_outlier.py`; small-channel videos far above
+      their subscriber base) and the per-candidate topic check
+      (`scripts/gate1_topic_check.py`) — each dated output file
+      named. Missing or negative evidence is stated, not dressed
+      up. Routes and limits: docs/CAPABILITIES.md.
 - [ ] **Competitor comments read.** Top competitor videos for the
-      exact query — no three-video cap — with transcripts and top
-      comments read; audience wants/requests/corrections noted.
+      exact query — no three-video cap — with transcripts
+      (`scripts/transcript_fetch.py` into the packet, typed
+      SHA-256 manifest) and top comments read
+      (`scripts/comment_mining.py`, the standing route, 1 quota
+      unit per video); audience wants/requests/corrections noted.
       A competitor set with no comment evidence is recorded as
       such.
 - [ ] **Content gap.** The gap table row: what top videos cover,
