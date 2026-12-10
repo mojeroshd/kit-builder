@@ -92,7 +92,7 @@
         "files": {
           "claim_ledger": {
             "artifact": "claim-ledger.csv",
-            "sha256": "d2ec0fc26ffbb886b2ae782e50d9b7399c04c48c8c52b2418eddb6f4775c1017"
+            "sha256": "1a0d4958ac44a174a71c03caf4190731bfd4dc512cd7d224876702727b04c5ea"
           },
           "independent_review": {
             "artifact": "gate2-review-sheet.md",
@@ -181,15 +181,15 @@
         "synthesis_requests": 1,
         "tts_journal": {
           "artifact": "tts-journal.jsonl",
-          "sha256": "b3aee1162982916dba0719b4db660bf9a24d414459058e81f7e8a20f18fdd86b"
+          "sha256": "4c996ce10f14a180fe93b6dea3d8f67c7265887b7803da4d2aabe3de802f9afb"
         }
       },
       "date": "2026-12-09",
-      "prev_digest": "e7e31f69fa8993ee7b6f1143ee969d4c7c26eb5e02c019fdb1bd26be4bb46e4d",
+      "prev_digest": "c7b54c45f7ced6745dd1b8ad6154babd72df7732fd8566eab631e000854ac6c5",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-09T23:14:57+00:00",
       "sha256": "1b92550af8540023e9dd0d9920908913580a07d3702c575c2abad82eecdd91a3"
     }
   },
-  "state_sha256": "32e2dcc85cba96ae6aebd00da3a4d29639f27f6081fb8b91a11dc4a437413278"
+  "state_sha256": "d1e9b991fda28a5e4e67df60726fb1ce99f889932f523343bbec04dd87c891d7"
 }
