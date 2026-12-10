@@ -6848,6 +6848,120 @@ def _final_gates_binding_errors(entry, base, record_path=None):
         run_sha256=binding['sha256'])
 
 
+def _attestation_coverage_errors(record, stage, entry,
+                                 record_path=None,
+                                 ep_num=None,
+                                 d6_machine=False):
+    """Attestation exact-coverage/shape + na bans for
+    one stage entry — extracted verbatim from
+    stage_rule_errors (2026-12-10) so the gating
+    producer (stage.attestation_coverage) runs the
+    SAME computation the seal runs, not a copy of
+    its want-set logic. stage_rule_errors keeps the
+    legacy/absent-entry exits; a direct caller must
+    apply them itself (the producer reads a legacy
+    or incomplete record INCOMPLETE, never PASS)."""
+    errors = []
+    full = list(ATTESTATION_RULES[stage])
+    if stage == 'scene_sample' and not d6_machine:
+        # Grandfathered entries keep D6 in the attestation set,
+        # in its checklist position (after D5).
+        full.insert(5, 'D6')
+    if stage == 'scene_sample' \
+            and not _d12_is_machine(entry, ep_num=ep_num):
+        # Entries before the D12 measurement era keep D12
+        # in the attestation set, in its checklist
+        # position (last).
+        full.append('D12')
+    entry_date = _applicability_date(entry)
+    converted = CONVERTED_ATTESTATION_RULES.get(stage, ()) \
+        if ep_num is not None \
+        and ep_num >= CONVERTED_ATTESTATION_FROM_EPISODE \
+        else ()
+    want = [rule for rule in full
+            if rule not in converted
+            and _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
+    got = entry.get('attestations')
+    if not isinstance(got, list):
+        errors.append(
+            "stage '" + stage + "' must carry an attestations list covering " +
+            ', '.join(want) + ' (docs/STAGE_RULES.md)')
+    else:
+        seen = []
+        for item in got:
+            if not isinstance(item, dict) or not isinstance(item.get('rule'), str):
+                errors.append("stage '" + stage + "' has a malformed attestation entry: " +
+                              json.dumps(item, ensure_ascii=False, sort_keys=True))
+                continue
+            rule = item['rule']
+            seen.append(rule)
+            if item.get('status') not in ('done', 'na', 'waived'):
+                errors.append(
+                    "stage '" + stage + "' attestation " + rule +
+                    " must have status 'done', 'na' or 'waived'")
+            elif item['status'] == 'na':
+                reason = item.get('reason')
+                if not isinstance(reason, str) or not reason.strip():
+                    errors.append(
+                        "stage '" + stage + "' attestation " + rule +
+                        " is 'na' without a reason")
+                if (rule in NA_FORBIDDEN_RULES
+                        and _era_reached(
+                            entry_date, NA_FORBIDDEN_FROM, ep_num,
+                            NA_FORBIDDEN_FROM_EPISODE, none=False)):
+                    errors.append(
+                        "stage '" + stage + "' attestation " + rule +
+                        " is 'na', but " + rule + ' states a count, a '
+                        'duration or a measurement — it can only be done '
+                        'or waived on a register row, never not-applicable '
+                        '(docs/STAGE_RULES.md enforcement notes; audit '
+                        '2026-11-22)')
+                if _is_governed(entry):
+                    # The na restriction (شورا decision, 2026-11-24).
+                    if rule in NA_NEVER_RULES:
+                        errors.append(
+                            "stage '" + stage + "' attestation " + rule +
+                            " is 'na', but " + rule + "'s subject cannot "
+                            'be inapplicable — it can only be done, or '
+                            'waived on a register row, never '
+                            'not-applicable (docs/STAGE_RULES.md '
+                            'enforcement notes; شورا decision, '
+                            '2026-11-24)')
+                    elif rule not in NA_FORBIDDEN_RULES:
+                        errors.extend(_na_register_errors(
+                            stage, rule, item, entry,
+                            record_path=record_path))
+            elif item['status'] == 'waived':
+                errors.extend(_waiver_errors(stage, rule, item, entry,
+                                             record_path=record_path))
+        if d6_machine and 'D6' in seen:
+            errors.append(
+                "stage 'scene_sample' attestation D6 is not accepted "
+                'on a governed entry: D6 is a machine rule from '
+                '2026-11-24, read from the bound preflight '
+                'window-gate results, not declared '
+                '(docs/STAGE_RULES.md, D6)')
+        for rule in converted:
+            if rule in seen:
+                errors.append(
+                    "stage '" + stage + "' attestation " + rule
+                    + ' is not accepted from episode '
+                    + str(CONVERTED_ATTESTATION_FROM_EPISODE)
+                    + ': ' + rule + ' is machine-enforced '
+                    '(WS5 conversion, 2026-12-10), read from '
+                    'the check, not declared '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+        unknown = [rule for rule in seen if rule not in full
+                   and not (d6_machine and rule == 'D6')]
+        if unknown or len(seen) != len(set(seen)) or \
+                any(rule not in seen for rule in want):
+            errors.append(
+                "stage '" + stage + "' attestations must cover exactly " +
+                ', '.join(want) + '; got ' +
+                (', '.join(sorted(seen)) if seen else 'none'))
+    return errors
+
+
 def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
@@ -7010,103 +7124,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # of its era (see _f9_determinism_errors).
         errors.extend(_f9_determinism_errors(entry, base,
                                              ep_num=ep_num))
-    full = list(ATTESTATION_RULES[stage])
-    if stage == 'scene_sample' and not d6_machine:
-        # Grandfathered entries keep D6 in the attestation set,
-        # in its checklist position (after D5).
-        full.insert(5, 'D6')
-    if stage == 'scene_sample' \
-            and not _d12_is_machine(entry, ep_num=ep_num):
-        # Entries before the D12 measurement era keep D12
-        # in the attestation set, in its checklist
-        # position (last).
-        full.append('D12')
-    entry_date = _applicability_date(entry)
-    converted = CONVERTED_ATTESTATION_RULES.get(stage, ()) \
-        if ep_num is not None \
-        and ep_num >= CONVERTED_ATTESTATION_FROM_EPISODE \
-        else ()
-    want = [rule for rule in full
-            if rule not in converted
-            and _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
-    got = entry.get('attestations')
-    if not isinstance(got, list):
-        errors.append(
-            "stage '" + stage + "' must carry an attestations list covering " +
-            ', '.join(want) + ' (docs/STAGE_RULES.md)')
-    else:
-        seen = []
-        for item in got:
-            if not isinstance(item, dict) or not isinstance(item.get('rule'), str):
-                errors.append("stage '" + stage + "' has a malformed attestation entry: " +
-                              json.dumps(item, ensure_ascii=False, sort_keys=True))
-                continue
-            rule = item['rule']
-            seen.append(rule)
-            if item.get('status') not in ('done', 'na', 'waived'):
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule +
-                    " must have status 'done', 'na' or 'waived'")
-            elif item['status'] == 'na':
-                reason = item.get('reason')
-                if not isinstance(reason, str) or not reason.strip():
-                    errors.append(
-                        "stage '" + stage + "' attestation " + rule +
-                        " is 'na' without a reason")
-                if (rule in NA_FORBIDDEN_RULES
-                        and _era_reached(
-                            entry_date, NA_FORBIDDEN_FROM, ep_num,
-                            NA_FORBIDDEN_FROM_EPISODE, none=False)):
-                    errors.append(
-                        "stage '" + stage + "' attestation " + rule +
-                        " is 'na', but " + rule + ' states a count, a '
-                        'duration or a measurement — it can only be done '
-                        'or waived on a register row, never not-applicable '
-                        '(docs/STAGE_RULES.md enforcement notes; audit '
-                        '2026-11-22)')
-                if _is_governed(entry):
-                    # The na restriction (شورا decision, 2026-11-24).
-                    if rule in NA_NEVER_RULES:
-                        errors.append(
-                            "stage '" + stage + "' attestation " + rule +
-                            " is 'na', but " + rule + "'s subject cannot "
-                            'be inapplicable — it can only be done, or '
-                            'waived on a register row, never '
-                            'not-applicable (docs/STAGE_RULES.md '
-                            'enforcement notes; شورا decision, '
-                            '2026-11-24)')
-                    elif rule not in NA_FORBIDDEN_RULES:
-                        errors.extend(_na_register_errors(
-                            stage, rule, item, entry,
-                            record_path=record_path))
-            elif item['status'] == 'waived':
-                errors.extend(_waiver_errors(stage, rule, item, entry,
-                                             record_path=record_path))
-        if d6_machine and 'D6' in seen:
-            errors.append(
-                "stage 'scene_sample' attestation D6 is not accepted "
-                'on a governed entry: D6 is a machine rule from '
-                '2026-11-24, read from the bound preflight '
-                'window-gate results, not declared '
-                '(docs/STAGE_RULES.md, D6)')
-        for rule in converted:
-            if rule in seen:
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule
-                    + ' is not accepted from episode '
-                    + str(CONVERTED_ATTESTATION_FROM_EPISODE)
-                    + ': ' + rule + ' is machine-enforced '
-                    '(WS5 conversion, 2026-12-10), read from '
-                    'the check, not declared '
-                    '(docs/STAGE_RULES.md, ' + rule + ')')
-        unknown = [rule for rule in seen if rule not in full
-                   and not (d6_machine and rule == 'D6')]
-        if unknown or len(seen) != len(set(seen)) or \
-                any(rule not in seen for rule in want):
-            errors.append(
-                "stage '" + stage + "' attestations must cover exactly " +
-                ', '.join(want) + '; got ' +
-                (', '.join(sorted(seen)) if seen else 'none'))
+    errors.extend(_attestation_coverage_errors(
+        record, stage, entry,
+        record_path=record_path, ep_num=ep_num,
+        d6_machine=d6_machine))
     return errors
 
 
