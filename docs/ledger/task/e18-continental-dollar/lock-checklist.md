@@ -10,9 +10,9 @@ applied, then checks re-run.
 Owner ruling, 2026-12-10: new six-category system only; the
 old check system is dropped and does not gate this lock.
 
-- Narration: narration.md, 1,733 words, eight sections.
+- Narration: narration.md, 1,732 words, eight sections.
 - Narration SHA-256:
-  `283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774`
+  `9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d`
 - Claim binding: narration-claims.md maps every figure, date
   and quotation to claims.md C01–C28 in confirmed/corrected
   form; C22 disputed, C23 corrected spoken form only.
@@ -52,3 +52,17 @@ resumed.
 
 Sixth wording-only amendment, same day: bills ever issued
 have been redeemed. Checks re-run before narration resumed.
+
+B-3 figure amendment, 2026-12-10: "Sixty-three million in
+1778, and nearly as much again in 1779" contradicted the
+ledger (C03/C04: 1775 $6M, 1776 $19M, 1777 $13M, 1778
+$63M, net new total $200M, so 1779 = $99M derived). The
+sentence now reads "Sixty-three million in 1778, and
+ninety-nine million more in 1779." Claim-ledger C03 spoken
+values, spoken-figures.json and narration-claims.md updated
+to bind $99M/$99,000,000 as the derived figure. Trap-word
+check of the whole text against the proven traps in
+voice.md: no new trap introduced ("ninety-nine" follows
+the already-spoken ninety-five/ninety-seven pattern).
+Narration now 1,732 words, SHA-256 `9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d`.
+Whole take re-narrated; see voice.md.

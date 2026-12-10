@@ -27,6 +27,11 @@ facts only (B6), the losers are named throughout
   the episode question, stated in the Question and
   cashed out in the Ledger as a loss taken by holders,
   not as a literal sum collected or pocketed.
+- **Derived figure:** "ninety-nine million more in
+  1779" is arithmetic on C03/C04 ($200M net new total
+  minus $6M+$19M+$13M+$63M for 1775-1778 = $99M),
+  declared here (B-3 fix, 2026-12-10; replaces "nearly
+  as much again," which contradicted the ledger).
 - **Derived figure:** "ninety-seven and a half cents
   of every dollar" is arithmetic on the forty-for-one
   rate (C14): one fortieth retained.

@@ -43,6 +43,12 @@
    "spoken": "Sixty-three million"
   },
   {
+   "claim": "C03",
+   "exact": "99,000,000",
+   "key": false,
+   "spoken": "ninety-nine million"
+  },
+  {
    "claim": "C04",
    "exact": "77",
    "key": false,

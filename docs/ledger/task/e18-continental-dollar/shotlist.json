@@ -1,13 +1,13 @@
 {
  "episode": "e18-continental-dollar",
  "fps": 30,
- "master_sha256": "0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c",
+ "master_sha256": "a504ad59840d576e2d9d3c42f2a1ec74cfe171ecb4078323bd24bd46b8fcd76e",
  "shots": [
   {
    "shot_id": "E18_01",
    "start": 0.0,
-   "end": 5.18,
-   "duration_s": 5.18,
+   "end": 4.7,
+   "duration_s": 4.7,
    "narration": {
     "cue_id": "E18_001"
    },
@@ -18,47 +18,47 @@
      "words": [
       {
        "text": "On",
-       "at": 0.0
+       "at": 0.16
       },
       {
        "text": "March",
-       "at": 0.14
+       "at": 0.28
       },
       {
        "text": "18,",
-       "at": 0.4
+       "at": 0.56
       },
       {
        "text": "1780,",
-       "at": 1.35
+       "at": 1.53
       },
       {
        "text": "Congress",
-       "at": 2.3
+       "at": 2.5
       },
       {
        "text": "voted",
-       "at": 2.64
+       "at": 2.52
       },
       {
        "text": "on",
-       "at": 3.14
+       "at": 2.9
       },
       {
        "text": "its",
-       "at": 3.48
+       "at": 3.16
       },
       {
        "text": "own",
-       "at": 3.64
+       "at": 3.3
       },
       {
        "text": "money.",
-       "at": 3.9
+       "at": 3.58
       }
      ],
      "zone": "center",
-     "out": 5.18
+     "out": 4.7
     },
     "focal": {
      "x": 0.5,
@@ -73,9 +73,9 @@
   },
   {
    "shot_id": "E18_02",
-   "start": 5.18,
-   "end": 13.18,
-   "duration_s": 8.0,
+   "start": 4.7,
+   "end": 11.68,
+   "duration_s": 6.98,
    "narration": {
     "cue_id": "E18_002"
    },
@@ -90,11 +90,11 @@
        "value": 0
       },
       {
-       "at": 4.74,
+       "at": 4.28,
        "value": 40
       }
      ],
-     "out": 8.0,
+     "out": 6.98,
      "claim": "C14"
     },
     "label": {
@@ -103,7 +103,7 @@
       0.0,
       0.7
      ],
-     "out": 8.0
+     "out": 6.98
     },
     "focal": {
      "x": 0.5,
@@ -118,9 +118,9 @@
   },
   {
    "shot_id": "E18_03",
-   "start": 13.18,
-   "end": 18.44,
-   "duration_s": 5.26,
+   "start": 11.68,
+   "end": 16.54,
+   "duration_s": 4.86,
    "narration": {
     "cue_id": "E18_003"
    },
@@ -132,7 +132,7 @@
       0.05,
       0.75
      ],
-     "out": 5.26,
+     "out": 4.86,
      "subline": "MARCH 20, 1780"
     },
     "focal": {
@@ -148,9 +148,9 @@
   },
   {
    "shot_id": "E18_04",
-   "start": 18.44,
-   "end": 29.52,
-   "duration_s": 11.08,
+   "start": 16.54,
+   "end": 26.28,
+   "duration_s": 9.74,
    "narration": {
     "cue_id": "E18_003"
    },
@@ -161,25 +161,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.24,
+       "at": 0.2,
        "value": 200000000
       },
       {
-       "at": 5.04,
+       "at": 4.82,
        "value": 5000000
       }
      ],
-     "out": 11.08,
+     "out": 9.74,
      "claim": "C15",
      "prefix": "$"
     },
     "label": {
      "text": "200,000,000 IN CIRCULATION · THE REAL DEBT",
      "reveal": [
-      5.04,
-      5.74
+      4.82,
+      5.52
      ],
-     "out": 11.08
+     "out": 9.74
     },
     "focal": {
      "x": 0.5,
@@ -194,9 +194,9 @@
   },
   {
    "shot_id": "E18_05",
-   "start": 29.52,
-   "end": 36.28,
-   "duration_s": 6.76,
+   "start": 26.28,
+   "end": 31.72,
+   "duration_s": 5.44,
    "narration": {
     "cue_id": "E18_004"
    },
@@ -207,25 +207,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 1.58,
+       "at": 1.14,
        "value": 0
       },
       {
-       "at": 3.54,
+       "at": 2.8,
        "value": 97.5
       }
      ],
-     "out": 6.76,
+     "out": 5.44,
      "claim": "C15",
      "unit": "¢"
     },
     "label": {
      "text": "THE LOSS IN EVERY DOLLAR",
      "reveal": [
-      1.58,
-      2.2800000000000002
+      1.14,
+      1.8399999999999999
      ],
-     "out": 6.76
+     "out": 5.44
     },
     "focal": {
      "x": 0.5,
@@ -240,9 +240,9 @@
   },
   {
    "shot_id": "E18_06",
-   "start": 36.28,
-   "end": 42.88,
-   "duration_s": 6.6,
+   "start": 31.72,
+   "end": 37.18,
+   "duration_s": 5.46,
    "narration": {
     "cue_ids": [
      "E18_005",
@@ -260,83 +260,83 @@
       },
       {
        "text": "the",
-       "at": 0.14
+       "at": 0.1
       },
       {
        "text": "vote",
-       "at": 0.28
+       "at": 0.2
       },
       {
        "text": "was",
-       "at": 0.58
+       "at": 0.34
       },
       {
        "text": "not",
-       "at": 0.8
+       "at": 0.5
       },
       {
        "text": "where",
-       "at": 1.16
+       "at": 0.64
       },
       {
        "text": "the",
-       "at": 1.38
+       "at": 0.78
       },
       {
        "text": "money",
-       "at": 1.54
+       "at": 0.92
       },
       {
        "text": "went.",
-       "at": 1.74
+       "at": 1.08
       },
       {
        "text": "It",
-       "at": 2.88
+       "at": 2.08
       },
       {
        "text": "was",
-       "at": 2.98
+       "at": 2.18
       },
       {
        "text": "where",
-       "at": 3.14
+       "at": 2.28
       },
       {
        "text": "Congress",
-       "at": 3.32
+       "at": 2.46
       },
       {
        "text": "admitted",
-       "at": 3.76
+       "at": 2.8
       },
       {
        "text": "where",
-       "at": 4.16
+       "at": 3.16
       },
       {
        "text": "the",
-       "at": 4.36
+       "at": 3.5
       },
       {
        "text": "money",
-       "at": 4.48
+       "at": 3.64
       },
       {
        "text": "had",
-       "at": 4.68
+       "at": 3.86
       },
       {
        "text": "already",
-       "at": 4.86
+       "at": 4.04
       },
       {
        "text": "gone.",
-       "at": 5.24
+       "at": 4.34
       }
      ],
      "zone": "center",
-     "out": 6.6
+     "out": 5.46
     },
     "focal": {
      "x": 0.5,
@@ -351,9 +351,9 @@
   },
   {
    "shot_id": "E18_07",
-   "start": 42.88,
-   "end": 49.62,
-   "duration_s": 6.74,
+   "start": 37.18,
+   "end": 42.7,
+   "duration_s": 5.52,
    "narration": {
     "cue_id": "E18_007"
    },
@@ -364,25 +364,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 3.16,
+       "at": 2.64,
        "value": 0
       },
       {
-       "at": 5.12,
+       "at": 4.34,
        "value": 195000000
       }
      ],
-     "out": 6.74,
+     "out": 5.52,
      "claim": "C15",
      "prefix": "$"
     },
     "label": {
      "text": "WHO LOST THE OTHER",
      "reveal": [
-      3.16,
-      3.8600000000000003
+      2.64,
+      3.34
      ],
-     "out": 6.74
+     "out": 5.52
     },
     "focal": {
      "x": 0.5,
@@ -397,9 +397,9 @@
   },
   {
    "shot_id": "E18_08",
-   "start": 49.62,
-   "end": 54.92,
-   "duration_s": 5.3,
+   "start": 42.7,
+   "end": 46.68,
+   "duration_s": 3.98,
    "narration": {
     "cue_id": "E18_008"
    },
@@ -414,55 +414,55 @@
       },
       {
        "text": "answer",
-       "at": 0.18
+       "at": 0.1
       },
       {
        "text": "is",
-       "at": 0.44
+       "at": 0.36
       },
       {
        "text": "not",
-       "at": 0.62
+       "at": 0.54
       },
       {
        "text": "a",
-       "at": 0.8
+       "at": 0.66
       },
       {
        "text": "vault,",
-       "at": 0.98
+       "at": 0.8
       },
       {
        "text": "a",
-       "at": 1.62
+       "at": 1.4
       },
       {
        "text": "thief,",
-       "at": 1.72
+       "at": 1.48
       },
       {
        "text": "or",
-       "at": 2.78
+       "at": 2.08
       },
       {
        "text": "a",
-       "at": 2.9
+       "at": 2.22
       },
       {
        "text": "single",
-       "at": 3.04
+       "at": 2.36
       },
       {
        "text": "bad",
-       "at": 3.3
+       "at": 2.64
       },
       {
        "text": "decision.",
-       "at": 3.5
+       "at": 2.84
       }
      ],
      "zone": "center",
-     "out": 5.3
+     "out": 3.98
     },
     "focal": {
      "x": 0.5,
@@ -477,9 +477,9 @@
   },
   {
    "shot_id": "E18_09",
-   "start": 54.92,
-   "end": 61.28,
-   "duration_s": 6.36,
+   "start": 46.68,
+   "end": 53.3,
+   "duration_s": 6.62,
    "narration": {
     "cue_id": "E18_009"
    },
@@ -494,75 +494,75 @@
       },
       {
        "text": "fought",
-       "at": 0.12
+       "at": 0.32
       },
       {
        "text": "the",
-       "at": 0.38
+       "at": 0.64
       },
       {
        "text": "war",
-       "at": 0.56
+       "at": 0.84
       },
       {
        "text": "under",
-       "at": 0.74
+       "at": 1.1
       },
       {
        "text": "a",
-       "at": 1.02
+       "at": 1.38
       },
       {
        "text": "Congress",
-       "at": 1.18
+       "at": 1.54
       },
       {
        "text": "with",
-       "at": 1.52
+       "at": 1.84
       },
       {
        "text": "no",
-       "at": 1.74
+       "at": 2.06
       },
       {
        "text": "power",
-       "at": 2.04
+       "at": 2.34
       },
       {
        "text": "to",
-       "at": 2.36
+       "at": 2.64
       },
       {
        "text": "tax",
-       "at": 2.5
+       "at": 2.78
       },
       {
        "text": "—",
-       "at": 2.5
+       "at": 2.78
       },
       {
        "text": "and",
-       "at": 3.69
+       "at": 3.14
       },
       {
        "text": "paid",
-       "at": 3.74
+       "at": 3.96
       },
       {
        "text": "for",
-       "at": 4.1
+       "at": 4.16
       },
       {
        "text": "it",
-       "at": 4.32
+       "at": 4.36
       },
       {
        "text": "with",
-       "at": 4.48
+       "at": 4.5
       },
       {
        "text": "a",
-       "at": 4.64
+       "at": 4.66
       },
       {
        "text": "tax",
@@ -574,15 +574,15 @@
       },
       {
        "text": "voted",
-       "at": 5.3
+       "at": 5.28
       },
       {
        "text": "for.",
-       "at": 5.66
+       "at": 5.6
       }
      ],
      "zone": "center",
-     "out": 6.36
+     "out": 6.62
     },
     "focal": {
      "x": 0.5,
@@ -597,9 +597,9 @@
   },
   {
    "shot_id": "E18_10",
-   "start": 61.28,
-   "end": 70.22,
-   "duration_s": 8.94,
+   "start": 53.3,
+   "end": 60.48,
+   "duration_s": 7.18,
    "narration": {
     "cue_id": "E18_010"
    },
@@ -610,111 +610,111 @@
      "words": [
       {
        "text": "It",
-       "at": 0.62
+       "at": 0.0
       },
       {
        "text": "was",
-       "at": 0.72
+       "at": 0.02
       },
       {
        "text": "collected",
-       "at": 0.88
+       "at": 0.18
       },
       {
        "text": "quietly,",
-       "at": 1.36
+       "at": 0.5
       },
       {
        "text": "in",
-       "at": 1.9
+       "at": 1.43
       },
       {
        "text": "the",
-       "at": 2.6
+       "at": 1.48
       },
       {
        "text": "falling",
-       "at": 2.76
+       "at": 1.64
       },
       {
        "text": "value",
-       "at": 3.06
+       "at": 1.9
       },
       {
        "text": "of",
-       "at": 3.46
+       "at": 2.24
       },
       {
        "text": "the",
-       "at": 3.64
+       "at": 2.4
       },
       {
        "text": "money",
-       "at": 3.78
+       "at": 2.62
       },
       {
        "text": "in",
-       "at": 4.02
+       "at": 2.76
       },
       {
        "text": "people's",
-       "at": 4.2
+       "at": 2.92
       },
       {
        "text": "pockets,",
-       "at": 4.52
+       "at": 3.22
       },
       {
        "text": "between",
-       "at": 5.83
+       "at": 4.02
       },
       {
        "text": "the",
-       "at": 6.06
+       "at": 4.14
       },
       {
        "text": "day",
-       "at": 6.26
+       "at": 4.34
       },
       {
        "text": "they",
-       "at": 6.38
+       "at": 4.48
       },
       {
        "text": "received",
-       "at": 6.52
+       "at": 4.62
       },
       {
        "text": "it",
-       "at": 6.94
+       "at": 4.98
       },
       {
        "text": "and",
-       "at": 7.51
+       "at": 5.16
       },
       {
        "text": "the",
-       "at": 7.58
+       "at": 5.54
       },
       {
        "text": "day",
-       "at": 7.72
+       "at": 5.68
       },
       {
        "text": "they",
-       "at": 7.86
+       "at": 5.8
       },
       {
        "text": "spent",
-       "at": 7.98
+       "at": 5.94
       },
       {
        "text": "it.",
-       "at": 8.28
+       "at": 6.2
       }
      ],
      "zone": "center",
-     "out": 8.94
+     "out": 7.18
     },
     "focal": {
      "x": 0.5,
@@ -729,9 +729,9 @@
   },
   {
    "shot_id": "E18_11",
-   "start": 70.22,
-   "end": 77.7862,
-   "duration_s": 7.566,
+   "start": 60.48,
+   "end": 65.9,
+   "duration_s": 5.42,
    "narration": {
     "cue_id": "E18_011"
    },
@@ -742,71 +742,71 @@
      "words": [
       {
        "text": "This",
-       "at": 0.61
+       "at": 0.0
       },
       {
        "text": "is",
-       "at": 0.94
+       "at": 0.24
       },
       {
        "text": "the",
-       "at": 1.2
+       "at": 0.54
       },
       {
        "text": "Continental",
-       "at": 1.32
+       "at": 0.7
       },
       {
        "text": "dollar:",
-       "at": 1.82
+       "at": 1.12
       },
       {
        "text": "how",
-       "at": 2.99
+       "at": 1.98
       },
       {
        "text": "it",
-       "at": 3.12
+       "at": 2.1
       },
       {
        "text": "worked,",
-       "at": 3.28
+       "at": 2.24
       },
       {
        "text": "who",
-       "at": 4.386
+       "at": 3.06
       },
       {
        "text": "it",
-       "at": 4.466
+       "at": 3.16
       },
       {
        "text": "paid,",
-       "at": 4.626
+       "at": 3.28
       },
       {
        "text": "and",
-       "at": 5.79
+       "at": 4.01
       },
       {
        "text": "who",
-       "at": 5.886
+       "at": 4.16
       },
       {
        "text": "paid",
-       "at": 5.986
+       "at": 4.32
       },
       {
        "text": "for",
-       "at": 6.226
+       "at": 4.46
       },
       {
        "text": "it.",
-       "at": 6.406
+       "at": 4.62
       }
      ],
      "zone": "center",
-     "out": 7.566
+     "out": 5.42
     },
     "focal": {
      "x": 0.5,
@@ -821,9 +821,9 @@
   },
   {
    "shot_id": "E18_12",
-   "start": 77.7862,
-   "end": 80.8262,
-   "duration_s": 3.04,
+   "start": 65.9,
+   "end": 68.56,
+   "duration_s": 2.66,
    "narration": {
     "cue_id": "E18_012"
    },
@@ -838,11 +838,11 @@
       },
       {
        "text": "with",
-       "at": 0.3
+       "at": 0.28
       },
       {
        "text": "a",
-       "at": 0.54
+       "at": 0.48
       },
       {
        "text": "promise,",
@@ -850,23 +850,23 @@
       },
       {
        "text": "because",
-       "at": 1.194
+       "at": 1.21
       },
       {
        "text": "there",
-       "at": 1.44
+       "at": 1.4
       },
       {
        "text": "was",
-       "at": 1.7
+       "at": 1.58
       },
       {
        "text": "one.",
-       "at": 1.96
+       "at": 1.76
       }
      ],
      "zone": "center",
-     "out": 3.04
+     "out": 2.66
     },
     "focal": {
      "x": 0.5,
@@ -881,9 +881,9 @@
   },
   {
    "shot_id": "E18_13",
-   "start": 80.8262,
-   "end": 88.7262,
-   "duration_s": 7.9,
+   "start": 68.56,
+   "end": 75.253,
+   "duration_s": 6.693,
    "narration": {
     "cue_id": "E18_013"
    },
@@ -894,25 +894,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 3.1,
+       "at": 2.78,
        "value": 0
       },
       {
-       "at": 4.68,
+       "at": 4.053,
        "value": 2000000
       }
      ],
-     "out": 7.9,
+     "out": 6.693,
      "claim": "C01",
      "prefix": "$"
     },
     "label": {
      "text": "BILLS OF CREDIT · JUNE 22, 1775",
      "reveal": [
-      3.1,
-      3.8
+      2.78,
+      3.4799999999999995
      ],
-     "out": 7.9
+     "out": 6.693
     },
     "focal": {
      "x": 0.5,
@@ -927,9 +927,9 @@
   },
   {
    "shot_id": "E18_14",
-   "start": 88.7262,
-   "end": 98.4462,
-   "duration_s": 9.72,
+   "start": 75.253,
+   "end": 83.653,
+   "duration_s": 8.4,
    "narration": {
     "cue_id": "E18_014"
    },
@@ -944,99 +944,99 @@
       },
       {
        "text": "twelve",
-       "at": 0.14
+       "at": 0.12
       },
       {
        "text": "colonies",
-       "at": 0.4
+       "at": 0.3
       },
       {
        "text": "in",
-       "at": 0.84
+       "at": 0.68
       },
       {
        "text": "confederation",
-       "at": 0.96
+       "at": 0.88
       },
       {
        "text": "were",
-       "at": 1.7
+       "at": 1.4
       },
       {
        "text": "pledged",
-       "at": 1.9
+       "at": 1.68
       },
       {
        "text": "for",
-       "at": 2.4
+       "at": 1.98
       },
       {
        "text": "their",
-       "at": 2.58
+       "at": 2.18
       },
       {
        "text": "redemption,",
-       "at": 2.72
+       "at": 2.26
       },
       {
        "text": "each",
-       "at": 3.86
+       "at": 3.42
       },
       {
        "text": "colony",
-       "at": 4.12
+       "at": 3.62
       },
       {
        "text": "to",
-       "at": 4.5
+       "at": 3.94
       },
       {
        "text": "sink",
-       "at": 4.78
+       "at": 4.2
       },
       {
        "text": "its",
-       "at": 4.94
+       "at": 4.34
       },
       {
        "text": "share",
-       "at": 5.16
+       "at": 4.48
       },
       {
        "text": "in",
-       "at": 5.46
+       "at": 4.72
       },
       {
        "text": "four",
-       "at": 5.62
+       "at": 4.88
       },
       {
        "text": "annual",
-       "at": 5.96
+       "at": 5.16
       },
       {
        "text": "payments",
-       "at": 6.36
+       "at": 5.5
       },
       {
        "text": "beginning",
-       "at": 6.82
+       "at": 5.92
       },
       {
        "text": "in",
-       "at": 7.1
+       "at": 6.42
       },
       {
        "text": "November",
-       "at": 7.32
+       "at": 6.6
       },
       {
        "text": "1779.",
-       "at": 7.68
+       "at": 6.9
       }
      ],
      "zone": "center",
-     "out": 9.72
+     "out": 8.4
     },
     "focal": {
      "x": 0.5,
@@ -1051,9 +1051,9 @@
   },
   {
    "shot_id": "E18_15",
-   "start": 98.4462,
-   "end": 107.2862,
-   "duration_s": 8.84,
+   "start": 83.653,
+   "end": 91.3128,
+   "duration_s": 7.66,
    "narration": {
     "cue_id": "E18_015"
    },
@@ -1063,10 +1063,10 @@
     "caption": {
      "text": "CONTINENTAL CURRENCY",
      "reveal": [
-      5.34,
-      6.14
+      4.16,
+      4.96
      ],
-     "out": 8.84
+     "out": 7.66
     },
     "focus": {
      "x0": 0.2059,
@@ -1085,9 +1085,9 @@
   },
   {
    "shot_id": "E18_16",
-   "start": 107.2862,
-   "end": 111.3662,
-   "duration_s": 4.08,
+   "start": 91.3128,
+   "end": 94.893,
+   "duration_s": 3.58,
    "narration": {
     "cue_id": "E18_015"
    },
@@ -1106,7 +1106,7 @@
       0.05,
       0.9
      ],
-     "out": 4.08
+     "out": 3.58
     },
     "focal": {
      "x": 0.5,
@@ -1121,9 +1121,9 @@
   },
   {
    "shot_id": "E18_17",
-   "start": 111.3662,
-   "end": 113.9862,
-   "duration_s": 2.62,
+   "start": 94.893,
+   "end": 96.853,
+   "duration_s": 1.96,
    "narration": {
     "cue_id": "E18_016"
    },
@@ -1135,7 +1135,7 @@
       0.05,
       0.75
      ],
-     "out": 2.62,
+     "out": 1.96,
      "subline": "JULY 1776"
     },
     "focal": {
@@ -1151,9 +1151,9 @@
   },
   {
    "shot_id": "E18_18",
-   "start": 113.9862,
-   "end": 121.2862,
-   "duration_s": 7.3,
+   "start": 96.853,
+   "end": 102.4928,
+   "duration_s": 5.64,
    "narration": {
     "cue_id": "E18_017"
    },
@@ -1165,7 +1165,7 @@
       0.05,
       0.6
      ],
-     "out": 7.3
+     "out": 5.64
     },
     "attribution": {
      "text": "JOHN ADAMS · JULY 1776",
@@ -1173,15 +1173,15 @@
       0.55,
       0.85
      ],
-     "out": 7.3
+     "out": 5.64
     }
    }
   },
   {
    "shot_id": "E18_19",
-   "start": 121.2862,
-   "end": 124.7462,
-   "duration_s": 3.46,
+   "start": 102.4928,
+   "end": 104.653,
+   "duration_s": 2.16,
    "narration": {
     "cue_id": "E18_017"
    },
@@ -1200,7 +1200,7 @@
       0.05,
       0.9
      ],
-     "out": 3.46
+     "out": 2.16
     },
     "focal": {
      "x": 0.5,
@@ -1216,9 +1216,9 @@
   },
   {
    "shot_id": "E18_20",
-   "start": 124.7462,
-   "end": 128.8262,
-   "duration_s": 4.08,
+   "start": 104.653,
+   "end": 108.053,
+   "duration_s": 3.4,
    "narration": {
     "cue_ids": [
      "E18_018",
@@ -1236,39 +1236,39 @@
       },
       {
        "text": "could",
-       "at": 0.32
+       "at": 0.02
       },
       {
        "text": "issue",
-       "at": 0.52
+       "at": 0.48
       },
       {
        "text": "the",
-       "at": 0.86
+       "at": 0.68
       },
       {
        "text": "bills.",
-       "at": 1.04
+       "at": 0.82
       },
       {
        "text": "Congress",
-       "at": 2.24
+       "at": 1.6
       },
       {
        "text": "could",
-       "at": 2.38
+       "at": 1.92
       },
       {
        "text": "not",
-       "at": 2.6
+       "at": 2.16
       },
       {
        "text": "tax.",
-       "at": 2.74
+       "at": 2.32
       }
      ],
      "zone": "center",
-     "out": 4.08
+     "out": 3.4
     },
     "focal": {
      "x": 0.5,
@@ -1283,9 +1283,9 @@
   },
   {
    "shot_id": "E18_21",
-   "start": 128.8262,
-   "end": 135.3462,
-   "duration_s": 6.52,
+   "start": 108.053,
+   "end": 112.333,
+   "duration_s": 4.28,
    "narration": {
     "cue_id": "E18_020"
    },
@@ -1304,75 +1304,75 @@
       },
       {
        "text": "only",
-       "at": 0.22
+       "at": 0.18
       },
       {
        "text": "ask",
-       "at": 0.52
+       "at": 0.34
       },
       {
        "text": "the",
-       "at": 0.86
+       "at": 0.56
       },
       {
        "text": "states",
-       "at": 1.06
+       "at": 0.68
       },
       {
        "text": "for",
-       "at": 1.3
+       "at": 0.8
       },
       {
        "text": "money",
-       "at": 1.52
+       "at": 0.96
       },
       {
        "text": "—",
-       "at": 1.52
+       "at": 0.96
       },
       {
        "text": "requisitions,",
-       "at": 2.62
+       "at": 1.82
       },
       {
        "text": "which",
-       "at": 3.94
+       "at": 2.62
       },
       {
        "text": "the",
-       "at": 4.12
+       "at": 2.927
       },
       {
        "text": "states",
-       "at": 4.3
+       "at": 3.06
       },
       {
        "text": "often",
-       "at": 4.56
+       "at": 3.22
       },
       {
        "text": "failed",
-       "at": 4.98
+       "at": 3.5
       },
       {
        "text": "to",
-       "at": 5.26
+       "at": 3.72
       },
       {
        "text": "pay",
-       "at": 5.38
+       "at": 3.88
       },
       {
        "text": "in",
-       "at": 5.56
+       "at": 4.1
       },
       {
        "text": "full.",
-       "at": 5.74
+       "at": 4.16
       }
      ],
      "zone": "center",
-     "out": 6.52
+     "out": 4.28
     },
     "focal": {
      "x": 0.5,
@@ -1387,9 +1387,9 @@
   },
   {
    "shot_id": "E18_22",
-   "start": 135.3462,
-   "end": 140.7462,
-   "duration_s": 5.4,
+   "start": 112.333,
+   "end": 119.233,
+   "duration_s": 6.9,
    "narration": {
     "cue_ids": [
      "E18_021",
@@ -1403,67 +1403,67 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.727
       },
       {
        "text": "promise",
-       "at": 0.12
-      },
-      {
-       "text": "had",
-       "at": 0.48
-      },
-      {
-       "text": "a",
-       "at": 0.76
-      },
-      {
-       "text": "date.",
        "at": 0.88
       },
       {
+       "text": "had",
+       "at": 1.4
+      },
+      {
+       "text": "a",
+       "at": 1.78
+      },
+      {
+       "text": "date.",
+       "at": 1.9
+      },
+      {
        "text": "The",
-       "at": 1.96
+       "at": 3.26
       },
       {
        "text": "income",
-       "at": 2.06
+       "at": 3.36
       },
       {
        "text": "to",
-       "at": 2.44
+       "at": 3.7
       },
       {
        "text": "meet",
-       "at": 2.64
+       "at": 3.94
       },
       {
        "text": "it",
-       "at": 2.78
+       "at": 4.12
       },
       {
        "text": "was",
-       "at": 2.9
+       "at": 4.26
       },
       {
        "text": "not",
-       "at": 3.18
+       "at": 4.58
       },
       {
        "text": "Congress's",
-       "at": 3.42
+       "at": 4.86
       },
       {
        "text": "to",
-       "at": 3.96
+       "at": 5.4
       },
       {
        "text": "command.",
-       "at": 4.12
+       "at": 5.6
       }
      ],
      "zone": "center",
-     "out": 5.4
+     "out": 6.9
     },
     "focal": {
      "x": 0.5,
@@ -1478,9 +1478,9 @@
   },
   {
    "shot_id": "E18_23",
-   "start": 140.7462,
-   "end": 147.7062,
-   "duration_s": 6.96,
+   "start": 119.233,
+   "end": 127.133,
+   "duration_s": 7.9,
    "narration": {
     "cue_id": "E18_023"
    },
@@ -1495,7 +1495,7 @@
       },
       {
        "text": "that",
-       "at": 0.22
+       "at": 0.24
       },
       {
        "text": "follows",
@@ -1503,79 +1503,79 @@
       },
       {
        "text": "comes",
-       "at": 0.84
+       "at": 0.94
       },
       {
        "text": "from",
-       "at": 1.2
+       "at": 1.34
       },
       {
        "text": "that",
-       "at": 1.4
-      },
-      {
-       "text": "gap:",
        "at": 1.58
       },
       {
+       "text": "gap:",
+       "at": 1.997
+      },
+      {
        "text": "a",
-       "at": 2.64
+       "at": 3.157
       },
       {
        "text": "government",
-       "at": 2.72
+       "at": 3.22
       },
       {
        "text": "that",
-       "at": 3.06
+       "at": 3.697
       },
       {
        "text": "could",
-       "at": 3.3
+       "at": 3.84
       },
       {
        "text": "print",
-       "at": 3.5
+       "at": 4.0
       },
       {
        "text": "the",
-       "at": 3.74
+       "at": 4.34
       },
       {
        "text": "promise,",
-       "at": 3.88
+       "at": 4.52
       },
       {
        "text": "but",
-       "at": 4.18
+       "at": 5.237
       },
       {
        "text": "could",
-       "at": 4.54
+       "at": 5.447
       },
       {
        "text": "not",
-       "at": 4.78
+       "at": 5.74
       },
       {
        "text": "tax",
-       "at": 4.96
+       "at": 5.96
       },
       {
        "text": "to",
-       "at": 5.28
+       "at": 6.42
       },
       {
        "text": "keep",
-       "at": 5.44
+       "at": 6.58
       },
       {
        "text": "it.",
-       "at": 5.64
+       "at": 6.86
       }
      ],
      "zone": "center",
-     "out": 6.96
+     "out": 7.9
     },
     "focal": {
      "x": 0.5,
@@ -1590,9 +1590,9 @@
   },
   {
    "shot_id": "E18_24",
-   "start": 147.7062,
-   "end": 156.7124,
-   "duration_s": 9.006,
+   "start": 127.133,
+   "end": 136.833,
+   "duration_s": 9.7,
    "narration": {
     "cue_id": "E18_024"
    },
@@ -1607,115 +1607,115 @@
       },
       {
        "text": "what",
-       "at": 0.14
+       "at": 0.38
       },
       {
        "text": "the",
-       "at": 0.346
+       "at": 0.58
       },
       {
        "text": "design",
-       "at": 0.466
+       "at": 0.68
       },
       {
        "text": "asked",
-       "at": 0.846
+       "at": 1.12
       },
       {
        "text": "of",
-       "at": 1.286
+       "at": 1.48
       },
       {
        "text": "an",
-       "at": 1.506
+       "at": 1.68
       },
       {
        "text": "ordinary",
-       "at": 1.626
+       "at": 1.84
       },
       {
        "text": "holder:",
-       "at": 2.006
+       "at": 2.32
       },
       {
        "text": "a",
-       "at": 3.186
+       "at": 3.42
       },
       {
        "text": "claim",
-       "at": 3.286
+       "at": 3.62
       },
       {
        "text": "on",
-       "at": 3.526
+       "at": 3.9
       },
       {
        "text": "taxes",
-       "at": 3.706
+       "at": 4.14
       },
       {
        "text": "the",
-       "at": 4.146
+       "at": 4.64
       },
       {
        "text": "separate",
-       "at": 4.346
+       "at": 4.88
       },
       {
        "text": "states",
-       "at": 4.666
+       "at": 5.32
       },
       {
        "text": "had",
-       "at": 4.926
+       "at": 5.64
       },
       {
        "text": "yet",
-       "at": 5.106
+       "at": 5.84
       },
       {
        "text": "to",
-       "at": 5.246
+       "at": 6.02
       },
       {
        "text": "levy,",
-       "at": 5.426
+       "at": 6.32
       },
       {
        "text": "in",
-       "at": 5.626
+       "at": 6.52
       },
       {
        "text": "a",
-       "at": 6.286
+       "at": 7.02
       },
       {
        "text": "war",
-       "at": 6.426
+       "at": 7.14
       },
       {
        "text": "whose",
-       "at": 6.666
+       "at": 7.34
       },
       {
        "text": "outcome",
-       "at": 6.886
+       "at": 7.56
       },
       {
        "text": "nobody",
-       "at": 7.286
+       "at": 8.06
       },
       {
        "text": "could",
-       "at": 7.626
+       "at": 8.5
       },
       {
        "text": "promise.",
-       "at": 7.806
+       "at": 8.82
       }
      ],
      "zone": "center",
-     "out": 9.006
+     "out": 9.7
     },
     "focal": {
      "x": 0.5,
@@ -1730,9 +1730,9 @@
   },
   {
    "shot_id": "E18_25",
-   "start": 156.7124,
-   "end": 166.7324,
-   "duration_s": 10.02,
+   "start": 136.833,
+   "end": 147.666,
+   "duration_s": 10.833,
    "narration": {
     "cue_ids": [
      "E18_025",
@@ -1746,127 +1746,127 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.487
       },
       {
        "text": "bill",
-       "at": 0.1
+       "at": 0.58
       },
       {
        "text": "asked",
-       "at": 0.3
+       "at": 0.76
       },
       {
        "text": "him",
-       "at": 0.68
+       "at": 1.1
       },
       {
        "text": "to",
-       "at": 0.82
+       "at": 1.24
       },
       {
        "text": "wait",
-       "at": 1.0
+       "at": 1.44
       },
       {
        "text": "—",
-       "at": 1.0
+       "at": 1.44
       },
       {
        "text": "four",
-       "at": 1.96
+       "at": 2.46
       },
       {
        "text": "annual",
-       "at": 2.2
+       "at": 2.74
       },
       {
        "text": "payments,",
-       "at": 2.56
+       "at": 3.253
       },
       {
        "text": "beginning",
-       "at": 3.0
+       "at": 3.713
       },
       {
        "text": "more",
-       "at": 3.56
+       "at": 4.053
       },
       {
        "text": "than",
-       "at": 3.86
+       "at": 4.353
       },
       {
        "text": "four",
-       "at": 4.02
+       "at": 4.533
       },
       {
        "text": "years",
-       "at": 4.26
+       "at": 4.873
       },
       {
        "text": "after",
-       "at": 4.52
+       "at": 5.293
       },
       {
        "text": "the",
-       "at": 4.82
+       "at": 5.673
       },
       {
        "text": "first",
-       "at": 4.96
+       "at": 5.833
       },
       {
        "text": "issue.",
-       "at": 5.16
+       "at": 6.053
       },
       {
        "text": "While",
-       "at": 6.48
+       "at": 7.297
       },
       {
        "text": "he",
-       "at": 6.64
+       "at": 7.453
       },
       {
        "text": "waited,",
-       "at": 6.8
+       "at": 7.573
       },
       {
        "text": "the",
-       "at": 7.5
+       "at": 8.333
       },
       {
        "text": "war",
-       "at": 7.6
+       "at": 8.473
       },
       {
        "text": "had",
-       "at": 7.84
+       "at": 8.673
       },
       {
        "text": "to",
-       "at": 7.98
+       "at": 8.873
       },
       {
        "text": "be",
-       "at": 8.1
+       "at": 8.993
       },
       {
        "text": "paid",
-       "at": 8.18
+       "at": 9.133
       },
       {
        "text": "for",
-       "at": 8.4
+       "at": 9.373
       },
       {
        "text": "now.",
-       "at": 8.64
+       "at": 9.653
       }
      ],
      "zone": "center",
-     "out": 10.02
+     "out": 10.833
     },
     "focal": {
      "x": 0.5,
@@ -1881,9 +1881,9 @@
   },
   {
    "shot_id": "E18_26",
-   "start": 166.7324,
-   "end": 171.2924,
-   "duration_s": 4.56,
+   "start": 147.666,
+   "end": 149.766,
+   "duration_s": 2.1,
    "narration": {
     "cue_ids": [
      "E18_027",
@@ -1897,25 +1897,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.62,
+       "at": 0.88,
        "value": 0
       },
       {
-       "at": 2.2,
+       "at": 2.1,
        "value": 6000000
       }
      ],
-     "out": 4.56,
+     "out": 2.1,
      "claim": "C03",
      "prefix": "$"
     },
     "label": {
      "text": "PRINTED IN 1775",
      "reveal": [
-      0.62,
-      1.3199999999999998
+      0.88,
+      1.58
      ],
-     "out": 4.56
+     "out": 2.1
     },
     "focal": {
      "x": 0.5,
@@ -1930,9 +1930,9 @@
   },
   {
    "shot_id": "E18_27",
-   "start": 171.2924,
-   "end": 176.202,
-   "duration_s": 4.91,
+   "start": 149.766,
+   "end": 157.586,
+   "duration_s": 7.82,
    "narration": {
     "cue_ids": [
      "E18_029",
@@ -1946,25 +1946,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": 1.75,
        "value": 19000000
       },
       {
-       "at": 2.52,
+       "at": 3.06,
        "value": 13000000
       }
      ],
-     "out": 4.91,
+     "out": 7.82,
      "claim": "C03",
      "prefix": "$"
     },
     "label": {
      "text": "1776 · THEN 1777",
      "reveal": [
-      0.0,
-      0.7
+      1.75,
+      2.45
      ],
-     "out": 4.91
+     "out": 7.82
     },
     "focal": {
      "x": 0.5,
@@ -1979,9 +1979,9 @@
   },
   {
    "shot_id": "E18_28",
-   "start": 176.202,
-   "end": 181.1324,
-   "duration_s": 4.93,
+   "start": 157.586,
+   "end": 164.046,
+   "duration_s": 6.46,
    "narration": {
     "cue_id": "E18_031"
    },
@@ -1992,25 +1992,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": 0.05,
        "value": 0
       },
       {
-       "at": 2.81,
+       "at": 2.08,
        "value": 63000000
       }
      ],
-     "out": 4.93,
+     "out": 6.46,
      "claim": "C03",
      "prefix": "$"
     },
     "label": {
      "text": "PRINTED THAT YEAR",
      "reveal": [
-      0.0,
-      0.7
+      0.05,
+      0.75
      ],
-     "out": 4.93
+     "out": 6.46
     },
     "focal": {
      "x": 0.5,
@@ -2025,9 +2025,9 @@
   },
   {
    "shot_id": "E18_29",
-   "start": 181.1324,
-   "end": 186.0724,
-   "duration_s": 4.94,
+   "start": 164.046,
+   "end": 168.786,
+   "duration_s": 4.74,
    "narration": {
     "cue_id": "E18_032"
    },
@@ -2038,25 +2038,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": -0.0,
        "value": 0
       },
       {
-       "at": 2.74,
+       "at": 3.04,
        "value": 77
       }
      ],
-     "out": 4.94,
+     "out": 4.74,
      "claim": "C04",
      "unit": "%"
     },
     "label": {
      "text": "OF CONGRESSIONAL SPENDING",
      "reveal": [
-      0.0,
+      -0.0,
       0.7
      ],
-     "out": 4.94
+     "out": 4.74
     },
     "focal": {
      "x": 0.5,
@@ -2071,9 +2071,9 @@
   },
   {
    "shot_id": "E18_30",
-   "start": 186.0724,
-   "end": 190.5724,
-   "duration_s": 4.5,
+   "start": 168.786,
+   "end": 173.086,
+   "duration_s": 4.3,
    "narration": {
     "cue_id": "E18_033"
    },
@@ -2084,19 +2084,19 @@
      "words": [
       {
        "text": "The",
-       "at": 0.0
+       "at": 0.484
       },
       {
        "text": "states",
-       "at": 0.14
+       "at": 0.64
       },
       {
        "text": "printed",
-       "at": 0.44
+       "at": 0.82
       },
       {
        "text": "roughly",
-       "at": 1.08
+       "at": 1.16
       },
       {
        "text": "as",
@@ -2104,7 +2104,7 @@
       },
       {
        "text": "much",
-       "at": 1.74
+       "at": 1.76
       },
       {
        "text": "again",
@@ -2112,31 +2112,31 @@
       },
       {
        "text": "beside",
-       "at": 2.18
+       "at": 2.22
       },
       {
        "text": "it,",
-       "at": 2.56
+       "at": 2.68
       },
       {
        "text": "in",
-       "at": 2.74
+       "at": 2.84
       },
       {
        "text": "their",
-       "at": 2.9
+       "at": 3.08
       },
       {
        "text": "own",
-       "at": 3.04
+       "at": 3.36
       },
       {
        "text": "bills.",
-       "at": 3.22
+       "at": 3.56
       }
      ],
      "zone": "center",
-     "out": 4.5
+     "out": 4.3
     },
     "focal": {
      "x": 0.5,
@@ -2151,9 +2151,9 @@
   },
   {
    "shot_id": "E18_31",
-   "start": 190.5724,
-   "end": 195.9724,
-   "duration_s": 5.4,
+   "start": 173.086,
+   "end": 178.886,
+   "duration_s": 5.8,
    "narration": {
     "cue_id": "E18_034"
    },
@@ -2164,63 +2164,63 @@
      "words": [
       {
        "text": "After",
-       "at": 0.0
+       "at": 0.304
       },
       {
        "text": "the",
-       "at": 0.18
+       "at": 0.54
       },
       {
        "text": "twenty-ninth",
-       "at": 0.32
+       "at": 0.68
       },
       {
        "text": "of",
-       "at": 0.8
+       "at": 1.26
       },
       {
        "text": "November,",
-       "at": 0.88
-      },
-      {
-       "text": "1779,",
        "at": 1.36
       },
       {
+       "text": "1779,",
+       "at": 1.86
+      },
+      {
        "text": "Congress",
-       "at": 2.68
+       "at": 3.28
       },
       {
        "text": "issued",
-       "at": 2.94
+       "at": 3.6
       },
       {
        "text": "no",
-       "at": 3.32
-      },
-      {
-       "text": "more",
-       "at": 3.52
-      },
-      {
-       "text": "of",
-       "at": 3.72
-      },
-      {
-       "text": "the",
-       "at": 3.84
-      },
-      {
-       "text": "old",
        "at": 3.94
       },
       {
+       "text": "more",
+       "at": 4.3
+      },
+      {
+       "text": "of",
+       "at": 4.58
+      },
+      {
+       "text": "the",
+       "at": 4.74
+      },
+      {
+       "text": "old",
+       "at": 4.88
+      },
+      {
        "text": "bills.",
-       "at": 4.1
+       "at": 5.04
       }
      ],
      "zone": "center",
-     "out": 5.4
+     "out": 5.8
     },
     "focal": {
      "x": 0.5,
@@ -2235,9 +2235,9 @@
   },
   {
    "shot_id": "E18_32",
-   "start": 195.9724,
-   "end": 200.8724,
-   "duration_s": 4.9,
+   "start": 178.886,
+   "end": 184.346,
+   "duration_s": 5.46,
    "narration": {
     "cue_ids": [
      "E18_035",
@@ -2251,67 +2251,67 @@
      "words": [
       {
        "text": "Now",
-       "at": 0.0
+       "at": 0.404
       },
       {
        "text": "follow",
-       "at": 0.3
+       "at": 0.62
       },
       {
        "text": "one",
-       "at": 0.64
+       "at": 1.12
       },
       {
        "text": "of",
-       "at": 0.82
+       "at": 1.36
       },
       {
        "text": "those",
-       "at": 0.94
+       "at": 1.54
       },
       {
        "text": "dollars.",
-       "at": 1.1
+       "at": 1.74
       },
       {
        "text": "A",
-       "at": 2.16
+       "at": 2.904
       },
       {
        "text": "soldier",
-       "at": 2.24
+       "at": 3.0
       },
       {
        "text": "or",
-       "at": 2.58
+       "at": 3.38
       },
       {
        "text": "a",
-       "at": 2.82
+       "at": 3.68
       },
       {
        "text": "supplier",
-       "at": 2.98
+       "at": 3.84
       },
       {
        "text": "is",
-       "at": 3.4
+       "at": 4.38
       },
       {
        "text": "paid",
-       "at": 3.62
+       "at": 4.58
       },
       {
        "text": "in",
-       "at": 3.82
+       "at": 4.86
       },
       {
        "text": "paper.",
-       "at": 3.94
+       "at": 4.98
       }
      ],
      "zone": "center",
-     "out": 4.9
+     "out": 5.46
     },
     "focal": {
      "x": 0.63,
@@ -2326,9 +2326,9 @@
   },
   {
    "shot_id": "E18_33",
-   "start": 200.8724,
-   "end": 204.9124,
-   "duration_s": 4.04,
+   "start": 184.346,
+   "end": 189.106,
+   "duration_s": 4.76,
    "narration": {
     "cue_ids": [
      "E18_037",
@@ -2342,11 +2342,11 @@
      "groups": [
       {
        "text": "He holds it while prices move.",
-       "at": 0.0
+       "at": 0.464
       },
       {
        "text": "He spends it for less than it bought when he took it.",
-       "at": 1.838
+       "at": 2.604
       }
      ],
      "zone": "center",
@@ -2354,7 +2354,7 @@
       0.05,
       0.9
      ],
-     "out": 4.04
+     "out": 4.76
     },
     "focal": {
      "x": 0.5,
@@ -2369,9 +2369,9 @@
   },
   {
    "shot_id": "E18_34",
-   "start": 204.9124,
-   "end": 212.8124,
-   "duration_s": 7.9,
+   "start": 189.106,
+   "end": 197.386,
+   "duration_s": 8.28,
    "narration": {
     "cue_ids": [
      "E18_039",
@@ -2385,103 +2385,103 @@
      "words": [
       {
        "text": "The",
-       "at": 0.408
+       "at": 0.494
       },
       {
        "text": "difference",
-       "at": 0.54
+       "at": 0.6
       },
       {
        "text": "did",
-       "at": 0.92
+       "at": 1.0
       },
       {
        "text": "not",
-       "at": 1.1
+       "at": 1.18
       },
       {
        "text": "vanish;",
-       "at": 1.28
+       "at": 1.38
       },
       {
        "text": "it",
-       "at": 2.288
+       "at": 2.574
       },
       {
        "text": "paid",
-       "at": 2.4
+       "at": 2.7
       },
       {
        "text": "for",
-       "at": 2.56
+       "at": 2.92
       },
       {
        "text": "the",
-       "at": 2.72
+       "at": 3.06
       },
       {
        "text": "war.",
-       "at": 2.82
+       "at": 3.2
       },
       {
        "text": "Multiply",
-       "at": 3.898
+       "at": 4.32
       },
       {
        "text": "that",
-       "at": 4.24
+       "at": 4.66
       },
       {
        "text": "by",
-       "at": 4.46
+       "at": 4.88
       },
       {
        "text": "every",
-       "at": 4.6
+       "at": 5.08
       },
       {
        "text": "hand",
-       "at": 4.96
+       "at": 5.52
       },
       {
        "text": "the",
-       "at": 5.12
+       "at": 5.74
       },
       {
        "text": "money",
-       "at": 5.26
+       "at": 5.9
       },
       {
        "text": "passed",
-       "at": 5.42
+       "at": 6.08
       },
       {
        "text": "through,",
-       "at": 5.7
+       "at": 6.42
       },
       {
        "text": "and",
-       "at": 5.96
+       "at": 6.66
       },
       {
        "text": "you",
-       "at": 6.34
+       "at": 6.88
       },
       {
        "text": "have",
-       "at": 6.44
+       "at": 7.02
       },
       {
        "text": "the",
-       "at": 6.68
+       "at": 7.24
       },
       {
        "text": "mechanism.",
-       "at": 6.8
+       "at": 7.36
       }
      ],
      "zone": "center",
-     "out": 7.9
+     "out": 8.28
     },
     "focal": {
      "x": 0.5,
@@ -2496,9 +2496,9 @@
   },
   {
    "shot_id": "E18_35",
-   "start": 212.8124,
-   "end": 215.8124,
-   "duration_s": 3.0,
+   "start": 197.386,
+   "end": 201.166,
+   "duration_s": 3.78,
    "narration": {
     "cue_id": "E18_041"
    },
@@ -2509,47 +2509,47 @@
      "words": [
       {
        "text": "Early",
-       "at": 0.238
+       "at": 0.414
       },
       {
        "text": "on,",
-       "at": 0.48
+       "at": 0.64
       },
       {
        "text": "law",
-       "at": 1.18
+       "at": 1.3
       },
       {
        "text": "tried",
-       "at": 1.28
+       "at": 1.42
       },
       {
        "text": "to",
-       "at": 1.48
+       "at": 1.72
       },
       {
        "text": "freeze",
-       "at": 1.7
+       "at": 1.94
       },
       {
        "text": "the",
-       "at": 1.9
+       "at": 2.38
       },
       {
        "text": "value",
-       "at": 2.02
+       "at": 2.56
       },
       {
        "text": "in",
-       "at": 2.32
+       "at": 2.98
       },
       {
        "text": "place.",
-       "at": 2.44
+       "at": 3.12
       }
      ],
      "zone": "center",
-     "out": 3.0
+     "out": 3.78
     },
     "focal": {
      "x": 0.5,
@@ -2564,9 +2564,9 @@
   },
   {
    "shot_id": "E18_36",
-   "start": 215.8124,
-   "end": 224.1186,
-   "duration_s": 8.306,
+   "start": 201.166,
+   "end": 209.9256,
+   "duration_s": 8.76,
    "narration": {
     "cue_id": "E18_042"
    },
@@ -2578,7 +2578,7 @@
       0.05,
       0.6
      ],
-     "out": 8.306
+     "out": 8.76
     },
     "attribution": {
      "text": "CONGRESS · JANUARY 1776",
@@ -2586,15 +2586,15 @@
       0.55,
       0.85
      ],
-     "out": 8.306
+     "out": 8.76
     }
    }
   },
   {
    "shot_id": "E18_37",
-   "start": 224.1186,
-   "end": 232.8786,
-   "duration_s": 8.76,
+   "start": 209.9256,
+   "end": 218.358,
+   "duration_s": 8.432,
    "narration": {
     "cue_id": "E18_042"
    },
@@ -2605,7 +2605,7 @@
      "groups": [
       {
        "text": "The states made the bills legal tender; in Pennsylvania, from January 1777, refusing them meant forfeiting the debt itself.",
-       "at": 0.0
+       "at": 0.404
       }
      ],
      "zone": "center",
@@ -2613,7 +2613,7 @@
       0.05,
       0.9
      ],
-     "out": 8.76
+     "out": 8.432
     },
     "focal": {
      "x": 0.5,
@@ -2628,9 +2628,9 @@
   },
   {
    "shot_id": "E18_38",
-   "start": 232.8786,
-   "end": 242.0786,
-   "duration_s": 9.2,
+   "start": 218.358,
+   "end": 227.738,
+   "duration_s": 9.38,
    "narration": {
     "cue_ids": [
      "E18_043",
@@ -2648,115 +2648,115 @@
       },
       {
        "text": "creditor",
-       "at": 0.06
+       "at": 0.12
       },
       {
        "text": "could",
-       "at": 0.801
+       "at": 0.42
       },
       {
        "text": "be",
-       "at": 0.88
+       "at": 0.64
       },
       {
        "text": "forced",
-       "at": 1.0
+       "at": 0.78
       },
       {
        "text": "to",
-       "at": 1.24
+       "at": 1.08
       },
       {
        "text": "take",
-       "at": 1.4
+       "at": 1.26
       },
       {
        "text": "falling",
-       "at": 1.56
+       "at": 1.44
       },
       {
        "text": "paper",
-       "at": 1.88
+       "at": 1.82
       },
       {
        "text": "at",
-       "at": 2.2
+       "at": 2.16
       },
       {
        "text": "face",
-       "at": 2.38
+       "at": 2.42
       },
       {
        "text": "value,",
-       "at": 2.58
+       "at": 2.74
       },
       {
        "text": "and",
-       "at": 3.5
+       "at": 3.3
       },
       {
        "text": "a",
-       "at": 3.54
+       "at": 3.64
       },
       {
        "text": "debtor",
-       "at": 3.7
+       "at": 3.78
       },
       {
        "text": "could",
-       "at": 3.86
+       "at": 4.0
       },
       {
        "text": "discharge",
-       "at": 4.4
+       "at": 4.22
       },
       {
        "text": "an",
-       "at": 4.8
+       "at": 4.74
       },
       {
        "text": "old",
-       "at": 5.0
+       "at": 4.96
       },
       {
        "text": "debt",
-       "at": 5.18
+       "at": 5.16
       },
       {
        "text": "cheaply.",
-       "at": 5.4
+       "at": 5.44
       },
       {
        "text": "And",
-       "at": 6.66
+       "at": 6.712
       },
       {
        "text": "Britain",
-       "at": 6.96
+       "at": 6.86
       },
       {
        "text": "pressed",
-       "at": 7.28
+       "at": 7.18
       },
       {
        "text": "on",
-       "at": 7.66
+       "at": 7.6
       },
       {
        "text": "the",
-       "at": 7.84
+       "at": 7.78
       },
       {
        "text": "same",
-       "at": 7.96
+       "at": 7.88
       },
       {
        "text": "wound.",
-       "at": 8.26
+       "at": 8.22
       }
      ],
      "zone": "center",
-     "out": 9.2
+     "out": 9.38
     },
     "focal": {
      "x": 0.5,
@@ -2771,9 +2771,9 @@
   },
   {
    "shot_id": "E18_39",
-   "start": 242.0786,
-   "end": 247.9386,
-   "duration_s": 5.86,
+   "start": 227.738,
+   "end": 233.9783,
+   "duration_s": 6.24,
    "narration": {
     "cue_id": "E18_045"
    },
@@ -2792,7 +2792,7 @@
       0.05,
       0.9
      ],
-     "out": 5.86
+     "out": 6.24
     },
     "focal": {
      "x": 0.5,
@@ -2807,9 +2807,9 @@
   },
   {
    "shot_id": "E18_40",
-   "start": 247.9386,
-   "end": 252.3386,
-   "duration_s": 4.4,
+   "start": 233.9783,
+   "end": 238.9783,
+   "duration_s": 5.0,
    "narration": {
     "cue_id": "E18_045"
    },
@@ -2828,7 +2828,7 @@
       0.05,
       0.9
      ],
-     "out": 4.4
+     "out": 5.0
     },
     "focal": {
      "x": 0.5,
@@ -2843,9 +2843,9 @@
   },
   {
    "shot_id": "E18_41",
-   "start": 252.3386,
-   "end": 259.4986,
-   "duration_s": 7.16,
+   "start": 238.9783,
+   "end": 246.5183,
+   "duration_s": 7.54,
    "narration": {
     "cue_id": "E18_045"
    },
@@ -2857,7 +2857,7 @@
       0.05,
       0.6
      ],
-     "out": 7.16
+     "out": 7.54
     },
     "attribution": {
      "text": "NEW YORK · APRIL 1777",
@@ -2865,15 +2865,15 @@
       0.55,
       0.85
      ],
-     "out": 7.16
+     "out": 7.54
     }
    }
   },
   {
    "shot_id": "E18_42",
-   "start": 259.4986,
-   "end": 266.9386,
-   "duration_s": 7.44,
+   "start": 246.5183,
+   "end": 254.238,
+   "duration_s": 7.72,
    "narration": {
     "cue_id": "E18_045"
    },
@@ -2892,7 +2892,7 @@
       0.05,
       0.9
      ],
-     "out": 7.44
+     "out": 7.72
     },
     "focal": {
      "x": 0.5,
@@ -2907,9 +2907,9 @@
   },
   {
    "shot_id": "E18_43",
-   "start": 266.9386,
-   "end": 273.2186,
-   "duration_s": 6.28,
+   "start": 254.238,
+   "end": 261.178,
+   "duration_s": 6.94,
    "narration": {
     "cue_id": "E18_046"
    },
@@ -2928,63 +2928,63 @@
       },
       {
        "text": "documented",
-       "at": 0.28
+       "at": 0.26
       },
       {
        "text": "is",
-       "at": 0.88
+       "at": 0.86
       },
       {
        "text": "the",
-       "at": 1.22
+       "at": 1.16
       },
       {
        "text": "direction:",
-       "at": 1.36
+       "at": 1.32
       },
       {
        "text": "every",
-       "at": 2.381
+       "at": 2.5
       },
       {
        "text": "doubtful",
-       "at": 2.7
+       "at": 2.78
       },
       {
        "text": "bill",
-       "at": 3.28
+       "at": 3.38
       },
       {
        "text": "made",
-       "at": 3.44
+       "at": 3.922
       },
       {
        "text": "every",
-       "at": 3.68
+       "at": 4.1
       },
       {
        "text": "genuine",
-       "at": 4.02
+       "at": 4.36
       },
       {
        "text": "bill",
-       "at": 4.54
+       "at": 4.9
       },
       {
        "text": "harder",
-       "at": 4.78
+       "at": 5.2
       },
       {
        "text": "to",
-       "at": 5.1
+       "at": 5.6
       },
       {
        "text": "trust.",
-       "at": 5.3
+       "at": 5.78
       }
      ],
      "zone": "center",
-     "out": 6.28
+     "out": 6.94
     },
     "focal": {
      "x": 0.5,
@@ -2999,9 +2999,9 @@
   },
   {
    "shot_id": "E18_44",
-   "start": 273.2186,
-   "end": 278.7186,
-   "duration_s": 5.5,
+   "start": 261.178,
+   "end": 267.7183,
+   "duration_s": 6.54,
    "narration": {
     "cue_id": "E18_047"
    },
@@ -3013,7 +3013,7 @@
       0.05,
       0.6
      ],
-     "out": 5.5
+     "out": 6.54
     },
     "attribution": {
      "text": "FRANKLIN · LATER",
@@ -3021,15 +3021,15 @@
       0.55,
       0.85
      ],
-     "out": 5.5
+     "out": 6.54
     }
    }
   },
   {
    "shot_id": "E18_45",
-   "start": 278.7186,
-   "end": 283.8786,
-   "duration_s": 5.16,
+   "start": 267.7183,
+   "end": 272.558,
+   "duration_s": 4.84,
    "narration": {
     "cue_id": "E18_047"
    },
@@ -3041,7 +3041,7 @@
       0.05,
       0.75
      ],
-     "out": 5.16,
+     "out": 4.84,
      "subline": "ONE PRESSURE AMONG SEVERAL"
     },
     "focal": {
@@ -3057,9 +3057,9 @@
   },
   {
    "shot_id": "E18_46",
-   "start": 283.8786,
-   "end": 293.5386,
-   "duration_s": 9.66,
+   "start": 272.558,
+   "end": 282.298,
+   "duration_s": 9.74,
    "narration": {
     "cue_ids": [
      "E18_048",
@@ -3073,131 +3073,131 @@
      "words": [
       {
        "text": "And",
-       "at": 0.311
+       "at": 0.0
       },
       {
        "text": "see",
-       "at": 0.58
+       "at": 0.12
       },
       {
        "text": "the",
-       "at": 0.72
+       "at": 0.42
       },
       {
        "text": "trap",
-       "at": 0.84
+       "at": 0.58
       },
       {
        "text": "these",
-       "at": 1.26
+       "at": 0.92
       },
       {
        "text": "tender",
-       "at": 1.48
+       "at": 1.18
       },
       {
        "text": "laws",
-       "at": 1.82
+       "at": 1.52
       },
       {
        "text": "built.",
-       "at": 2.06
+       "at": 1.74
       },
       {
        "text": "The",
-       "at": 3.191
+       "at": 2.84
       },
       {
        "text": "longer",
-       "at": 3.28
+       "at": 2.9
       },
       {
        "text": "a",
-       "at": 3.62
+       "at": 3.2
       },
       {
        "text": "man",
-       "at": 3.78
+       "at": 3.34
       },
       {
        "text": "held",
-       "at": 3.96
+       "at": 3.5
       },
       {
        "text": "the",
-       "at": 4.22
+       "at": 3.76
       },
       {
        "text": "paper,",
-       "at": 4.36
+       "at": 3.9
       },
       {
        "text": "the",
-       "at": 4.86
+       "at": 4.66
       },
       {
        "text": "more",
-       "at": 5.2
+       "at": 4.74
       },
       {
        "text": "of",
-       "at": 5.42
+       "at": 5.06
       },
       {
        "text": "the",
-       "at": 5.56
+       "at": 5.26
       },
       {
        "text": "tax",
-       "at": 5.66
+       "at": 5.36
       },
       {
        "text": "he",
-       "at": 6.04
+       "at": 5.74
       },
       {
        "text": "paid;",
-       "at": 6.18
+       "at": 5.88
       },
       {
        "text": "so",
-       "at": 7.041
+       "at": 6.82
       },
       {
        "text": "everyone",
-       "at": 7.22
+       "at": 7.0
       },
       {
        "text": "spent",
-       "at": 7.5
+       "at": 7.36
       },
       {
        "text": "it",
-       "at": 7.88
+       "at": 7.74
       },
       {
        "text": "as",
-       "at": 8.0
+       "at": 7.86
       },
       {
        "text": "fast",
-       "at": 8.14
+       "at": 8.04
       },
       {
        "text": "as",
-       "at": 8.4
+       "at": 8.34
       },
       {
        "text": "he",
-       "at": 8.54
+       "at": 8.48
       },
       {
        "text": "could.",
-       "at": 8.66
+       "at": 8.58
       }
      ],
      "zone": "center",
-     "out": 9.66
+     "out": 9.74
     },
     "focal": {
      "x": 0.735,
@@ -3212,9 +3212,9 @@
   },
   {
    "shot_id": "E18_47",
-   "start": 293.5386,
-   "end": 299.3648,
-   "duration_s": 5.826,
+   "start": 282.298,
+   "end": 288.911,
+   "duration_s": 6.613,
    "narration": {
     "cue_id": "E18_050"
    },
@@ -3229,7 +3229,7 @@
       },
       {
        "text": "accepting it cost him the drop in value while it sat in his hands.",
-       "at": 2.846
+       "at": 2.693
       }
      ],
      "zone": "center",
@@ -3237,7 +3237,7 @@
       0.05,
       0.9
      ],
-     "out": 5.826
+     "out": 6.613
     },
     "focal": {
      "x": 0.5,
@@ -3252,9 +3252,9 @@
   },
   {
    "shot_id": "E18_48",
-   "start": 299.3648,
-   "end": 306.8248,
-   "duration_s": 7.46,
+   "start": 288.911,
+   "end": 295.431,
+   "duration_s": 6.52,
    "narration": {
     "cue_id": "E18_051"
    },
@@ -3265,83 +3265,83 @@
      "words": [
       {
        "text": "There",
-       "at": 0.825
+       "at": 0.0
       },
       {
        "text": "was",
-       "at": 0.92
+       "at": 0.1
       },
       {
        "text": "no",
-       "at": 1.1
+       "at": 0.24
       },
       {
        "text": "safe",
-       "at": 1.28
+       "at": 0.4
       },
       {
        "text": "way",
-       "at": 1.64
+       "at": 0.88
       },
       {
        "text": "to",
-       "at": 1.86
+       "at": 1.14
       },
       {
        "text": "hold",
-       "at": 2.06
+       "at": 1.36
       },
       {
        "text": "the",
-       "at": 2.32
+       "at": 1.74
       },
       {
        "text": "Revolution's",
-       "at": 2.48
+       "at": 1.96
       },
       {
        "text": "money",
-       "at": 3.02
+       "at": 2.46
       },
       {
        "text": "—",
-       "at": 3.02
+       "at": 2.46
       },
       {
        "text": "only",
-       "at": 3.16
+       "at": 3.34
       },
       {
        "text": "a",
-       "at": 4.18
+       "at": 3.42
       },
       {
        "text": "choice",
-       "at": 4.34
+       "at": 3.66
       },
       {
        "text": "of",
-       "at": 4.7
+       "at": 4.16
       },
       {
        "text": "which",
-       "at": 4.92
+       "at": 4.4
       },
       {
        "text": "loss",
-       "at": 5.16
+       "at": 4.72
       },
       {
        "text": "to",
-       "at": 5.56
+       "at": 5.12
       },
       {
        "text": "take.",
-       "at": 5.78
+       "at": 5.3
       }
      ],
      "zone": "center",
-     "out": 7.46
+     "out": 6.52
     },
     "focal": {
      "x": 0.5,
@@ -3356,9 +3356,9 @@
   },
   {
    "shot_id": "E18_49",
-   "start": 306.8248,
-   "end": 310.0648,
-   "duration_s": 3.24,
+   "start": 295.431,
+   "end": 298.931,
+   "duration_s": 3.5,
    "narration": {
     "cue_id": "E18_052"
    },
@@ -3369,11 +3369,11 @@
      "groups": [
       {
        "text": "The price of the paper tells the story",
-       "at": 0.105
+       "at": 0.0
       },
       {
        "text": "before any vote does.",
-       "at": 2.14
+       "at": 1.64
       }
      ],
      "zone": "center",
@@ -3381,7 +3381,7 @@
       0.05,
       0.9
      ],
-     "out": 3.24
+     "out": 3.5
     },
     "focal": {
      "x": 0.5,
@@ -3396,9 +3396,9 @@
   },
   {
    "shot_id": "E18_50",
-   "start": 310.0648,
-   "end": 334.8448,
-   "duration_s": 24.78,
+   "start": 298.931,
+   "end": 320.051,
+   "duration_s": 21.12,
    "narration": {
     "cue_ids": [
      "E18_053",
@@ -3416,7 +3416,7 @@
       0.4,
       20.0
      ],
-     "out": 24.78,
+     "out": 21.12,
      "unit": "paper $",
      "points": [
       {
@@ -3463,7 +3463,7 @@
       0.25,
       0.95
      ],
-     "out": 24.78
+     "out": 21.12
     }
    },
    "asset_id": "photo-gold-coins",
@@ -3473,9 +3473,9 @@
   },
   {
    "shot_id": "E18_51",
-   "start": 334.8448,
-   "end": 337.0848,
-   "duration_s": 2.24,
+   "start": 320.051,
+   "end": 322.4111,
+   "duration_s": 2.36,
    "narration": {
     "cue_id": "E18_059"
    },
@@ -3487,7 +3487,7 @@
       0.05,
       0.75
      ],
-     "out": 2.24,
+     "out": 2.36,
      "subline": "APRIL 1779"
     },
     "focal": {
@@ -3503,9 +3503,9 @@
   },
   {
    "shot_id": "E18_52",
-   "start": 337.0848,
-   "end": 342.1248,
-   "duration_s": 5.04,
+   "start": 322.4111,
+   "end": 327.2511,
+   "duration_s": 4.84,
    "narration": {
     "cue_id": "E18_059"
    },
@@ -3517,7 +3517,7 @@
       0.05,
       0.6
      ],
-     "out": 5.04
+     "out": 4.84
     },
     "attribution": {
      "text": "WASHINGTON · APRIL 1779",
@@ -3525,15 +3525,15 @@
       0.55,
       0.85
      ],
-     "out": 5.04
+     "out": 4.84
     }
    }
   },
   {
    "shot_id": "E18_53",
-   "start": 342.1248,
-   "end": 345.6048,
-   "duration_s": 3.48,
+   "start": 327.2511,
+   "end": 330.571,
+   "duration_s": 3.32,
    "narration": {
     "cue_id": "E18_059"
    },
@@ -3552,7 +3552,7 @@
       0.05,
       0.9
      ],
-     "out": 3.48
+     "out": 3.32
     },
     "focal": {
      "x": 0.6,
@@ -3567,9 +3567,9 @@
   },
   {
    "shot_id": "E18_54",
-   "start": 345.6048,
-   "end": 355.6648,
-   "duration_s": 10.06,
+   "start": 330.571,
+   "end": 339.991,
+   "duration_s": 9.42,
    "narration": {
     "cue_id": "E18_060"
    },
@@ -3581,7 +3581,7 @@
       0.05,
       0.6
      ],
-     "out": 10.06
+     "out": 9.42
     },
     "attribution": {
      "text": "FRANKLIN · APRIL 1779",
@@ -3589,15 +3589,15 @@
       0.55,
       0.85
      ],
-     "out": 10.06
+     "out": 9.42
     }
    }
   },
   {
    "shot_id": "E18_55",
-   "start": 355.6648,
-   "end": 364.0048,
-   "duration_s": 8.34,
+   "start": 339.991,
+   "end": 347.811,
+   "duration_s": 7.82,
    "narration": {
     "cue_id": "E18_061"
    },
@@ -3609,7 +3609,7 @@
       0.05,
       0.6
      ],
-     "out": 8.34
+     "out": 7.82
     },
     "attribution": {
      "text": "FRANKLIN · APRIL 1779",
@@ -3617,15 +3617,15 @@
       0.55,
       0.85
      ],
-     "out": 8.34
+     "out": 7.82
     }
    }
   },
   {
    "shot_id": "E18_56",
-   "start": 364.0048,
-   "end": 369.7247,
-   "duration_s": 5.72,
+   "start": 347.811,
+   "end": 352.5311,
+   "duration_s": 4.72,
    "narration": {
     "cue_id": "E18_062"
    },
@@ -3644,7 +3644,7 @@
       0.05,
       0.9
      ],
-     "out": 5.72
+     "out": 4.72
     },
     "focal": {
      "x": 0.49,
@@ -3659,9 +3659,9 @@
   },
   {
    "shot_id": "E18_57",
-   "start": 369.7247,
-   "end": 371.3647,
-   "duration_s": 1.64,
+   "start": 352.5311,
+   "end": 354.031,
+   "duration_s": 1.5,
    "narration": {
     "cue_id": "E18_062"
    },
@@ -3672,7 +3672,7 @@
      "groups": [
       {
        "text": "The signal was not hidden.",
-       "at": 0.305
+       "at": 0.0
       }
      ],
      "zone": "center",
@@ -3680,7 +3680,7 @@
       0.05,
       0.9
      ],
-     "out": 1.64
+     "out": 1.5
     },
     "focal": {
      "x": 0.5,
@@ -3695,9 +3695,9 @@
   },
   {
    "shot_id": "E18_58",
-   "start": 371.3647,
-   "end": 381.1647,
-   "duration_s": 9.8,
+   "start": 354.031,
+   "end": 364.099,
+   "duration_s": 10.068,
    "narration": {
     "cue_ids": [
      "E18_063",
@@ -3711,123 +3711,123 @@
      "words": [
       {
        "text": "It",
-       "at": 0.605
+       "at": 0.0
       },
       {
        "text": "was",
-       "at": 0.64
+       "at": 0.08
       },
       {
        "text": "printed",
-       "at": 0.76
+       "at": 0.389
       },
       {
        "text": "in",
-       "at": 0.86
+       "at": 0.66
       },
       {
        "text": "prices.",
-       "at": 1.36
+       "at": 0.92
       },
       {
        "text": "A",
-       "at": 2.48
+       "at": 2.24
       },
       {
        "text": "salary",
-       "at": 2.62
+       "at": 2.268
       },
       {
        "text": "fixed",
-       "at": 3.02
+       "at": 2.668
       },
       {
        "text": "in",
-       "at": 3.3
+       "at": 2.988
       },
       {
        "text": "paper,",
-       "at": 3.42
+       "at": 3.128
       },
       {
        "text": "a",
-       "at": 4.04
+       "at": 3.948
       },
       {
        "text": "widow's",
-       "at": 4.22
+       "at": 4.108
       },
       {
        "text": "income",
-       "at": 4.5
+       "at": 4.328
       },
       {
        "text": "fixed",
-       "at": 4.82
+       "at": 4.728
       },
       {
        "text": "in",
-       "at": 5.1
+       "at": 5.108
       },
       {
        "text": "paper",
-       "at": 5.24
+       "at": 5.288
       },
       {
        "text": "—",
-       "at": 5.24
+       "at": 5.288
       },
       {
        "text": "neither",
-       "at": 5.865
+       "at": 6.048
       },
       {
        "text": "could",
-       "at": 6.32
+       "at": 6.368
       },
       {
        "text": "reprice",
-       "at": 6.58
+       "at": 6.608
       },
       {
        "text": "itself",
-       "at": 6.84
+       "at": 7.088
       },
       {
        "text": "the",
-       "at": 7.44
+       "at": 7.468
       },
       {
        "text": "way",
-       "at": 7.6
+       "at": 7.668
       },
       {
        "text": "a",
-       "at": 7.72
+       "at": 7.768
       },
       {
        "text": "merchant",
-       "at": 7.84
+       "at": 7.888
       },
       {
        "text": "could",
-       "at": 8.18
+       "at": 8.148
       },
       {
        "text": "raise",
-       "at": 8.38
+       "at": 8.388
       },
       {
        "text": "his",
-       "at": 8.62
+       "at": 8.768
       },
       {
        "text": "prices.",
-       "at": 8.76
+       "at": 9.048
       }
      ],
      "zone": "center",
-     "out": 9.8
+     "out": 10.068
     },
     "focal": {
      "x": 0.5,
@@ -3842,9 +3842,9 @@
   },
   {
    "shot_id": "E18_59",
-   "start": 381.1647,
-   "end": 384.7247,
-   "duration_s": 3.56,
+   "start": 364.099,
+   "end": 367.819,
+   "duration_s": 3.72,
    "narration": {
     "cue_id": "E18_065"
    },
@@ -3859,39 +3859,39 @@
       },
       {
        "text": "tax",
-       "at": 0.14
+       "at": 0.12
       },
       {
        "text": "fell",
-       "at": 0.42
+       "at": 0.46
       },
       {
        "text": "hardest",
-       "at": 0.62
+       "at": 0.68
       },
       {
        "text": "where",
-       "at": 1.0
+       "at": 1.16
       },
       {
        "text": "income",
-       "at": 1.18
+       "at": 1.42
       },
       {
        "text": "could",
-       "at": 1.52
+       "at": 1.86
       },
       {
        "text": "not",
-       "at": 1.76
+       "at": 2.14
       },
       {
        "text": "move.",
-       "at": 1.92
+       "at": 2.3
       }
      ],
      "zone": "center",
-     "out": 3.56
+     "out": 3.72
     },
     "focal": {
      "x": 0.5,
@@ -3906,9 +3906,9 @@
   },
   {
    "shot_id": "E18_60",
-   "start": 384.7247,
-   "end": 387.3447,
-   "duration_s": 2.62,
+   "start": 367.819,
+   "end": 370.179,
+   "duration_s": 2.36,
    "narration": {
     "cue_id": "E18_066"
    },
@@ -3923,15 +3923,15 @@
       },
       {
        "text": "Congress",
-       "at": 0.68
+       "at": 0.661
       },
       {
        "text": "made",
-       "at": 1.06
+       "at": 1.02
       },
       {
        "text": "it",
-       "at": 1.26
+       "at": 1.3
       },
       {
        "text": "official.",
@@ -3939,7 +3939,7 @@
       }
      ],
      "zone": "center",
-     "out": 2.62
+     "out": 2.36
     },
     "focal": {
      "x": 0.5,
@@ -3954,9 +3954,9 @@
   },
   {
    "shot_id": "E18_61",
-   "start": 387.3447,
-   "end": 396.9047,
-   "duration_s": 9.56,
+   "start": 370.179,
+   "end": 380.239,
+   "duration_s": 10.06,
    "narration": {
     "cue_id": "E18_067"
    },
@@ -3967,24 +3967,24 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": -0.0,
        "value": 0
       },
       {
-       "at": 5.4,
+       "at": 5.48,
        "value": 40
       }
      ],
-     "out": 9.56,
+     "out": 10.06,
      "claim": "C14"
     },
     "label": {
      "text": "CALLED IN · FORTY FOR ONE",
      "reveal": [
-      0.0,
+      -0.0,
       0.7
      ],
-     "out": 9.56
+     "out": 10.06
     },
     "focal": {
      "x": 0.5,
@@ -3999,9 +3999,9 @@
   },
   {
    "shot_id": "E18_62",
-   "start": 396.9047,
-   "end": 407.6247,
-   "duration_s": 10.72,
+   "start": 380.239,
+   "end": 390.699,
+   "duration_s": 10.46,
    "narration": {
     "cue_id": "E18_068"
    },
@@ -4020,11 +4020,11 @@
       },
       {
        "text": "later,",
-       "at": 0.36
+       "at": 0.34
       },
       {
        "text": "the",
-       "at": 1.1
+       "at": 1.08
       },
       {
        "text": "day",
@@ -4032,99 +4032,99 @@
       },
       {
        "text": "Madison",
-       "at": 1.36
+       "at": 1.32
       },
       {
        "text": "wrote,",
-       "at": 1.78
+       "at": 1.64
       },
       {
        "text": "Congress",
-       "at": 2.56
+       "at": 2.74
       },
       {
        "text": "asked",
-       "at": 2.86
+       "at": 2.88
       },
       {
        "text": "the",
-       "at": 3.18
+       "at": 3.24
       },
       {
        "text": "states",
-       "at": 3.38
+       "at": 3.52
       },
       {
        "text": "to",
-       "at": 3.56
+       "at": 3.72
       },
       {
        "text": "revise",
-       "at": 3.74
+       "at": 3.9
       },
       {
        "text": "the",
-       "at": 4.16
+       "at": 4.28
       },
       {
        "text": "laws",
-       "at": 4.38
+       "at": 4.48
       },
       {
        "text": "forcing",
-       "at": 4.62
+       "at": 4.68
       },
       {
        "text": "people",
-       "at": 4.96
+       "at": 5.1
       },
       {
        "text": "to",
-       "at": 5.28
-      },
-      {
-       "text": "take",
        "at": 5.42
       },
       {
+       "text": "take",
+       "at": 5.6
+      },
+      {
        "text": "the",
-       "at": 5.64
+       "at": 5.78
       },
       {
        "text": "old",
-       "at": 5.76
+       "at": 5.94
       },
       {
        "text": "bills",
-       "at": 5.98
+       "at": 6.12
       },
       {
        "text": "for",
-       "at": 6.32
+       "at": 6.34
       },
       {
        "text": "debts",
-       "at": 6.52
+       "at": 6.56
       },
       {
        "text": "—",
-       "at": 6.52
+       "at": 6.56
       },
       {
        "text": "to",
-       "at": 7.595
+       "at": 7.611
       },
       {
        "text": "stand",
-       "at": 7.76
+       "at": 7.72
       },
       {
        "text": "the",
-       "at": 7.96
+       "at": 8.02
       },
       {
        "text": "coercion",
-       "at": 8.1
+       "at": 8.2
       },
       {
        "text": "down",
@@ -4132,19 +4132,19 @@
       },
       {
        "text": "with",
-       "at": 8.86
+       "at": 8.82
       },
       {
        "text": "that",
-       "at": 9.1
+       "at": 9.18
       },
       {
        "text": "admission.",
-       "at": 9.24
+       "at": 9.4
       }
      ],
      "zone": "center",
-     "out": 10.72
+     "out": 10.46
     },
     "focal": {
      "x": 0.5,
@@ -4159,9 +4159,9 @@
   },
   {
    "shot_id": "E18_63",
-   "start": 407.6247,
-   "end": 418.6847,
-   "duration_s": 11.06,
+   "start": 390.699,
+   "end": 400.899,
+   "duration_s": 10.2,
    "narration": {
     "cue_ids": [
      "E18_069",
@@ -4183,123 +4183,123 @@
       },
       {
        "text": "two",
-       "at": 0.38
+       "at": 0.34
       },
       {
        "text": "facts",
-       "at": 0.58
+       "at": 0.5
       },
       {
        "text": "together,",
-       "at": 0.8
+       "at": 0.72
       },
       {
        "text": "because",
+       "at": 1.08
+      },
+      {
+       "text": "the",
        "at": 1.64
       },
       {
-       "text": "the",
-       "at": 1.82
-      },
-      {
        "text": "order",
-       "at": 1.98
+       "at": 1.84
       },
       {
        "text": "matters.",
-       "at": 2.24
+       "at": 2.06
       },
       {
        "text": "The",
-       "at": 3.2
+       "at": 3.38
       },
       {
        "text": "market",
-       "at": 3.4
+       "at": 3.52
       },
       {
        "text": "had",
-       "at": 3.66
+       "at": 3.86
       },
       {
        "text": "already",
-       "at": 3.84
+       "at": 4.02
       },
       {
        "text": "reached",
-       "at": 4.3
+       "at": 4.28
       },
       {
        "text": "forty-two",
-       "at": 4.76
+       "at": 4.66
       },
       {
        "text": "and",
-       "at": 5.26
+       "at": 5.1
       },
       {
        "text": "a",
-       "at": 5.5
+       "at": 5.3
       },
       {
        "text": "half",
-       "at": 5.54
+       "at": 5.34
       },
       {
        "text": "before",
-       "at": 5.76
+       "at": 5.64
       },
       {
        "text": "the",
-       "at": 6.08
+       "at": 5.92
       },
       {
        "text": "vote;",
-       "at": 6.32
+       "at": 6.1
       },
       {
        "text": "the",
-       "at": 7.26
+       "at": 6.841
       },
       {
        "text": "vote",
-       "at": 7.42
+       "at": 6.92
       },
       {
        "text": "ratified",
-       "at": 7.58
+       "at": 7.08
       },
       {
        "text": "a",
-       "at": 8.08
+       "at": 7.48
       },
       {
        "text": "collapse,",
-       "at": 8.32
+       "at": 7.64
       },
       {
        "text": "it",
-       "at": 9.24
+       "at": 8.411
       },
       {
        "text": "did",
-       "at": 9.34
+       "at": 8.411
       },
       {
        "text": "not",
-       "at": 9.48
+       "at": 8.52
       },
       {
        "text": "start",
-       "at": 9.62
+       "at": 8.74
       },
       {
        "text": "one.",
-       "at": 9.96
+       "at": 9.0
       }
      ],
      "zone": "center",
-     "out": 11.06
+     "out": 10.2
     },
     "focal": {
      "x": 0.5,
@@ -4314,9 +4314,9 @@
   },
   {
    "shot_id": "E18_64",
-   "start": 418.6847,
-   "end": 430.9847,
-   "duration_s": 12.3,
+   "start": 400.899,
+   "end": 411.799,
+   "duration_s": 10.9,
    "narration": {
     "cue_id": "E18_071"
    },
@@ -4331,11 +4331,11 @@
       },
       {
        "text": "whether the sheer volume of printing did the greater damage,",
-       "at": 2.8
+       "at": 2.711
       },
       {
        "text": "or whether credibility broke when Congress changed the terms, above all in the 1780 vote.",
-       "at": 6.02
+       "at": 5.54
       }
      ],
      "zone": "center",
@@ -4343,7 +4343,7 @@
       0.05,
       0.9
      ],
-     "out": 12.3
+     "out": 10.9
     },
     "focal": {
      "x": 0.5,
@@ -4358,9 +4358,9 @@
   },
   {
    "shot_id": "E18_65",
-   "start": 430.9847,
-   "end": 436.9847,
-   "duration_s": 6.0,
+   "start": 411.799,
+   "end": 417.939,
+   "duration_s": 6.14,
    "narration": {
     "cue_ids": [
      "E18_072",
@@ -4374,79 +4374,79 @@
      "words": [
       {
        "text": "That",
-       "at": 0.0
+       "at": 0.381
       },
       {
        "text": "disagreement",
-       "at": 0.14
+       "at": 0.58
       },
       {
        "text": "is",
-       "at": 0.56
+       "at": 0.9
       },
       {
        "text": "real,",
-       "at": 0.82
+       "at": 1.1
       },
       {
        "text": "and",
-       "at": 1.28
+       "at": 1.711
       },
       {
        "text": "this",
-       "at": 1.48
+       "at": 1.92
       },
       {
        "text": "episode",
-       "at": 1.64
+       "at": 2.16
       },
       {
        "text": "does",
-       "at": 1.96
-      },
-      {
-       "text": "not",
-       "at": 2.22
-      },
-      {
-       "text": "settle",
        "at": 2.42
       },
       {
+       "text": "not",
+       "at": 2.62
+      },
+      {
+       "text": "settle",
+       "at": 2.8
+      },
+      {
        "text": "it.",
-       "at": 2.74
+       "at": 3.0
       },
       {
        "text": "What",
-       "at": 3.5
+       "at": 4.011
       },
       {
        "text": "the",
-       "at": 3.6
+       "at": 4.12
       },
       {
        "text": "record",
-       "at": 3.74
+       "at": 4.28
       },
       {
        "text": "settles",
-       "at": 4.02
+       "at": 4.56
       },
       {
        "text": "is",
-       "at": 4.3
+       "at": 4.86
       },
       {
        "text": "the",
-       "at": 4.64
+       "at": 5.08
       },
       {
        "text": "sequence.",
-       "at": 4.78
+       "at": 5.22
       }
      ],
      "zone": "center",
-     "out": 6.0
+     "out": 6.14
     },
     "focal": {
      "x": 0.5,
@@ -4461,9 +4461,9 @@
   },
   {
    "shot_id": "E18_66",
-   "start": 436.9847,
-   "end": 440.6247,
-   "duration_s": 3.64,
+   "start": 417.939,
+   "end": 421.619,
+   "duration_s": 3.68,
    "narration": {
     "cue_id": "E18_074"
    },
@@ -4474,24 +4474,24 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": -0.0,
        "value": 40
       },
       {
-       "at": 2.44,
+       "at": 2.84,
        "value": 100
       }
      ],
-     "out": 3.64,
+     "out": 3.68,
      "claim": "C06"
     },
     "label": {
      "text": "HUNDRED FOR ONE",
      "reveal": [
-      0.0,
+      -0.0,
       0.7
      ],
-     "out": 3.64
+     "out": 3.68
     },
     "focal": {
      "x": 0.5,
@@ -4506,9 +4506,9 @@
   },
   {
    "shot_id": "E18_67",
-   "start": 440.6247,
-   "end": 444.4245,
-   "duration_s": 3.8,
+   "start": 421.619,
+   "end": 425.679,
+   "duration_s": 4.06,
    "narration": {
     "cue_id": "E18_075"
    },
@@ -4519,11 +4519,11 @@
      "groups": [
       {
        "text": "By May 1781 they had ceased to circulate",
-       "at": 0.0
+       "at": 0.411
       },
       {
        "text": "as money at all.",
-       "at": 2.78
+       "at": 3.02
       }
      ],
      "zone": "center",
@@ -4531,7 +4531,7 @@
       0.05,
       0.9
      ],
-     "out": 3.8
+     "out": 4.06
     },
     "focal": {
      "x": 0.5,
@@ -4546,9 +4546,9 @@
   },
   {
    "shot_id": "E18_68",
-   "start": 444.4245,
-   "end": 450.6845,
-   "duration_s": 6.26,
+   "start": 425.679,
+   "end": 432.207,
+   "duration_s": 6.528,
    "narration": {
     "cue_id": "E18_076"
    },
@@ -4559,83 +4559,83 @@
      "words": [
       {
        "text": "The",
-       "at": 0.195
+       "at": 0.491
       },
       {
        "text": "phrase",
-       "at": 0.58
+       "at": 0.6
       },
       {
        "text": "that",
-       "at": 0.98
+       "at": 0.868
       },
       {
        "text": "grew",
-       "at": 1.16
+       "at": 1.008
       },
       {
        "text": "out",
-       "at": 1.3
+       "at": 1.128
       },
       {
        "text": "of",
-       "at": 1.46
+       "at": 1.228
       },
       {
        "text": "the",
-       "at": 1.54
+       "at": 1.308
       },
       {
        "text": "experience",
-       "at": 1.64
+       "at": 1.388
       },
       {
        "text": "—",
-       "at": 1.64
+       "at": 1.388
       },
       {
        "text": "\"not",
-       "at": 2.46
+       "at": 2.508
       },
       {
        "text": "worth",
-       "at": 2.76
+       "at": 2.608
       },
       {
        "text": "a",
-       "at": 3.06
+       "at": 2.848
       },
       {
        "text": "continental\"",
-       "at": 3.26
+       "at": 3.008
       },
       {
        "text": "—",
-       "at": 3.26
+       "at": 3.008
       },
       {
        "text": "outlived",
-       "at": 4.26
+       "at": 4.128
       },
       {
        "text": "the",
-       "at": 4.58
+       "at": 4.408
       },
       {
        "text": "currency",
-       "at": 4.74
+       "at": 4.568
       },
       {
        "text": "by",
-       "at": 5.08
+       "at": 4.828
       },
       {
        "text": "generations.",
-       "at": 5.32
+       "at": 4.988
       }
      ],
      "zone": "center",
-     "out": 6.26
+     "out": 6.528
     },
     "focal": {
      "x": 0.5,
@@ -4650,9 +4650,9 @@
   },
   {
    "shot_id": "E18_69",
-   "start": 450.6845,
-   "end": 461.3445,
-   "duration_s": 10.66,
+   "start": 432.207,
+   "end": 443.027,
+   "duration_s": 10.82,
    "narration": {
     "cue_id": "E18_077"
    },
@@ -4662,10 +4662,10 @@
     "caption": {
      "text": "SCALE OF DEPRECIATION OF CONTINENTAL CURRENCY",
      "reveal": [
-      7.16,
-      7.96
+      7.32,
+      8.12
      ],
-     "out": 10.66
+     "out": 10.82
     },
     "focus": {
      "x0": 0.2059,
@@ -4684,9 +4684,9 @@
   },
   {
    "shot_id": "E18_70",
-   "start": 461.3445,
-   "end": 470.5445,
-   "duration_s": 9.2,
+   "start": 443.027,
+   "end": 451.607,
+   "duration_s": 8.58,
    "narration": {
     "cue_ids": [
      "E18_078",
@@ -4700,39 +4700,39 @@
      "words": [
       {
        "text": "The",
-       "at": 0.476
+       "at": 0.0
       },
       {
        "text": "government",
-       "at": 0.6
+       "at": 0.12
       },
       {
        "text": "that",
-       "at": 0.82
+       "at": 0.38
       },
       {
        "text": "issued",
-       "at": 1.02
+       "at": 0.58
       },
       {
        "text": "the",
-       "at": 1.32
+       "at": 0.86
       },
       {
        "text": "money",
-       "at": 1.5
+       "at": 1.02
       },
       {
        "text": "was",
-       "at": 1.7
+       "at": 1.893
       },
       {
        "text": "now",
-       "at": 1.9
+       "at": 1.98
       },
       {
        "text": "keeping",
-       "at": 2.08
+       "at": 2.16
       },
       {
        "text": "the",
@@ -4740,75 +4740,75 @@
       },
       {
        "text": "official",
-       "at": 2.62
+       "at": 2.58
       },
       {
        "text": "record",
-       "at": 2.92
+       "at": 2.9
       },
       {
        "text": "of",
-       "at": 3.26
+       "at": 3.18
       },
       {
        "text": "its",
-       "at": 3.44
+       "at": 3.32
       },
       {
        "text": "own",
-       "at": 3.56
+       "at": 3.44
       },
       {
        "text": "promise",
-       "at": 3.76
+       "at": 3.66
       },
       {
        "text": "shrinking.",
-       "at": 4.1
+       "at": 4.06
       },
       {
        "text": "The",
-       "at": 5.38
-      },
-      {
-       "text": "ledger",
        "at": 5.54
       },
       {
+       "text": "ledger",
+       "at": 5.56
+      },
+      {
        "text": "of",
-       "at": 5.72
+       "at": 5.74
       },
       {
        "text": "the",
-       "at": 5.96
+       "at": 5.9
       },
       {
        "text": "tax,",
-       "at": 6.06
+       "at": 6.0
       },
       {
        "text": "written",
-       "at": 6.84
+       "at": 6.78
       },
       {
        "text": "by",
-       "at": 7.1
+       "at": 6.88
       },
       {
        "text": "the",
-       "at": 7.38
+       "at": 7.06
       },
       {
        "text": "tax",
-       "at": 7.5
+       "at": 7.2
       },
       {
        "text": "collector.",
-       "at": 7.74
+       "at": 7.46
       }
      ],
      "zone": "center",
-     "out": 9.2
+     "out": 8.58
     },
     "focal": {
      "x": 0.5,
@@ -4823,9 +4823,9 @@
   },
   {
    "shot_id": "E18_71",
-   "start": 470.5445,
-   "end": 472.1245,
-   "duration_s": 1.58,
+   "start": 451.607,
+   "end": 453.307,
+   "duration_s": 1.7,
    "narration": {
     "cue_id": "E18_080"
    },
@@ -4840,7 +4840,7 @@
       },
       {
        "text": "settle",
-       "at": 0.14
+       "at": 0.18
       },
       {
        "text": "the",
@@ -4848,11 +4848,11 @@
       },
       {
        "text": "account.",
-       "at": 0.6
+       "at": 0.56
       }
      ],
      "zone": "center",
-     "out": 1.58
+     "out": 1.7
     },
     "focal": {
      "x": 0.5,
@@ -4867,9 +4867,9 @@
   },
   {
    "shot_id": "E18_72",
-   "start": 472.1245,
-   "end": 481.0045,
-   "duration_s": 8.88,
+   "start": 453.307,
+   "end": 461.887,
+   "duration_s": 8.58,
    "narration": {
     "cue_id": "E18_081"
    },
@@ -4880,24 +4880,24 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
+       "at": -0.0,
        "value": 0
       },
       {
-       "at": 5.86,
+       "at": 5.8,
        "value": 100
       }
      ],
-     "out": 8.88,
+     "out": 8.58,
      "claim": "C18"
     },
     "label": {
      "text": "PAPER DOLLARS FOR ONE IN SILVER · 1790",
      "reveal": [
-      0.0,
+      -0.0,
       0.7
      ],
-     "out": 8.88
+     "out": 8.58
     },
     "focal": {
      "x": 0.5,
@@ -4913,9 +4913,9 @@
   },
   {
    "shot_id": "E18_73",
-   "start": 481.0045,
-   "end": 488.7845,
-   "duration_s": 7.78,
+   "start": 461.887,
+   "end": 469.6466,
+   "duration_s": 7.76,
    "narration": {
     "cue_id": "E18_082"
    },
@@ -4934,7 +4934,7 @@
       0.05,
       0.9
      ],
-     "out": 7.78
+     "out": 7.76
     },
     "focal": {
      "x": 0.5,
@@ -4949,9 +4949,9 @@
   },
   {
    "shot_id": "E18_74",
-   "start": 488.7845,
-   "end": 493.9245,
-   "duration_s": 5.14,
+   "start": 469.6466,
+   "end": 474.027,
+   "duration_s": 4.38,
    "narration": {
     "cue_id": "E18_082"
    },
@@ -4966,11 +4966,11 @@
        "value": 0
       },
       {
-       "at": 1.64,
+       "at": 1.44,
        "value": 3
       }
      ],
-     "out": 5.14,
+     "out": 4.38,
      "claim": "C19",
      "unit": "%"
     },
@@ -4980,7 +4980,7 @@
       0.0,
       0.7
      ],
-     "out": 5.14
+     "out": 4.38
     },
     "focal": {
      "x": 0.5,
@@ -4995,9 +4995,9 @@
   },
   {
    "shot_id": "E18_75",
-   "start": 493.9245,
-   "end": 501.7045,
-   "duration_s": 7.78,
+   "start": 474.027,
+   "end": 480.087,
+   "duration_s": 6.06,
    "narration": {
     "cue_id": "E18_083"
    },
@@ -5008,25 +5008,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.89,
+       "at": 0.85,
        "value": 0
       },
       {
-       "at": 2.28,
+       "at": 2.22,
        "value": 63
       }
      ],
-     "out": 7.78,
+     "out": 6.06,
      "claim": "C20",
      "unit": "%"
     },
     "label": {
      "text": "ACCOUNTED FOR BY 1797 · SENT IN TO BE DESTROYED",
      "reveal": [
-      0.89,
-      1.5899999999999999
+      0.85,
+      1.5499999999999998
      ],
-     "out": 7.78
+     "out": 6.06
     },
     "focal": {
      "x": 0.5,
@@ -5041,9 +5041,9 @@
   },
   {
    "shot_id": "E18_76",
-   "start": 501.7045,
-   "end": 504.5645,
-   "duration_s": 2.86,
+   "start": 480.087,
+   "end": 484.1866,
+   "duration_s": 4.1,
    "narration": {
     "cue_id": "E18_084"
    },
@@ -5055,7 +5055,7 @@
       0.05,
       0.75
      ],
-     "out": 2.86,
+     "out": 4.1,
      "subline": "1790"
     },
     "focal": {
@@ -5071,9 +5071,9 @@
   },
   {
    "shot_id": "E18_77",
-   "start": 504.5645,
-   "end": 509.7045,
-   "duration_s": 5.14,
+   "start": 484.1866,
+   "end": 490.207,
+   "duration_s": 6.02,
    "narration": {
     "cue_id": "E18_084"
    },
@@ -5084,25 +5084,25 @@
      "count": true,
      "anchors": [
       {
-       "at": 0.28,
+       "at": 0.33,
        "value": 80000000
       },
       {
-       "at": 3.13,
+       "at": 3.46,
        "value": 2000000
       }
      ],
-     "out": 5.14,
+     "out": 6.02,
      "claim": "C21",
      "prefix": "$"
     },
     "label": {
      "text": "ABOUT $80,000,000 FACE STILL OUTSTANDING",
      "reveal": [
-      0.28,
-      0.98
+      0.33,
+      1.03
      ],
-     "out": 5.14
+     "out": 6.02
     },
     "focal": {
      "x": 0.5,
@@ -5117,9 +5117,9 @@
   },
   {
    "shot_id": "E18_78",
-   "start": 509.7045,
-   "end": 511.8445,
-   "duration_s": 2.14,
+   "start": 490.207,
+   "end": 491.827,
+   "duration_s": 1.62,
    "narration": {
     "cue_id": "E18_085"
    },
@@ -5131,7 +5131,7 @@
       0.05,
       0.6
      ],
-     "out": 2.14
+     "out": 1.62
     },
     "attribution": {
      "text": "THE LEDGER",
@@ -5139,15 +5139,15 @@
       0.55,
       0.85
      ],
-     "out": 2.14
+     "out": 1.62
     }
    }
   },
   {
    "shot_id": "E18_79",
-   "start": 511.8445,
-   "end": 516.4244,
-   "duration_s": 4.58,
+   "start": 491.827,
+   "end": 497.8744,
+   "duration_s": 6.047,
    "narration": {
     "cue_id": "E18_086"
    },
@@ -5158,11 +5158,11 @@
      "groups": [
       {
        "text": "The holders paid: everyone who took the paper",
-       "at": 0.0
+       "at": 0.493
       },
       {
        "text": "at one value and spent it at a lower one,",
-       "at": 2.64
+       "at": 3.22
       }
      ],
      "zone": "center",
@@ -5170,7 +5170,7 @@
       0.05,
       0.9
      ],
-     "out": 4.58
+     "out": 6.047
     },
     "focal": {
      "x": 0.535,
@@ -5185,9 +5185,9 @@
   },
   {
    "shot_id": "E18_80",
-   "start": 516.4244,
-   "end": 526.5044,
-   "duration_s": 10.08,
+   "start": 497.8744,
+   "end": 506.874,
+   "duration_s": 9.0,
    "narration": {
     "cue_id": "E18_086"
    },
@@ -5198,7 +5198,7 @@
      "groups": [
       {
        "text": "salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
-       "at": 0.506
+       "at": 0.0
       }
      ],
      "zone": "center",
@@ -5206,7 +5206,7 @@
       0.05,
       0.9
      ],
-     "out": 10.08
+     "out": 9.0
     },
     "focal": {
      "x": 0.5,
@@ -5221,9 +5221,9 @@
   },
   {
    "shot_id": "E18_81",
-   "start": 526.5044,
-   "end": 537.0044,
-   "duration_s": 10.5,
+   "start": 506.874,
+   "end": 519.294,
+   "duration_s": 12.42,
    "narration": {
     "cue_ids": [
      "E18_087",
@@ -5237,111 +5237,111 @@
      "words": [
       {
        "text": "Who",
-       "at": 0.0
+       "at": 0.506
       },
       {
        "text": "gained?",
-       "at": 0.12
+       "at": 0.62
       },
       {
        "text": "The",
-       "at": 1.216
+       "at": 1.756
       },
       {
        "text": "war",
-       "at": 1.36
+       "at": 1.84
       },
       {
        "text": "effort",
-       "at": 1.62
+       "at": 2.08
       },
       {
        "text": "gained",
-       "at": 1.9
+       "at": 2.34
       },
       {
        "text": "—",
-       "at": 1.9
+       "at": 2.34
       },
       {
        "text": "the",
-       "at": 2.78
+       "at": 3.36
       },
       {
        "text": "bills",
-       "at": 2.86
+       "at": 3.52
       },
       {
        "text": "carried",
-       "at": 3.0
+       "at": 3.78
       },
       {
        "text": "about",
-       "at": 3.32
+       "at": 4.24
       },
       {
        "text": "seventy-seven",
-       "at": 3.45
+       "at": 4.43
       },
       {
        "text": "percent",
-       "at": 3.54
+       "at": 4.52
       },
       {
        "text": "of",
-       "at": 4.48
+       "at": 5.66
       },
       {
        "text": "Congress's",
-       "at": 4.76
+       "at": 6.0
       },
       {
        "text": "spending",
-       "at": 5.18
+       "at": 6.04
       },
       {
        "text": "—",
-       "at": 5.18
+       "at": 6.04
       },
       {
        "text": "and",
-       "at": 6.22
+       "at": 7.686
       },
       {
        "text": "debtors",
-       "at": 6.52
+       "at": 8.0
       },
       {
        "text": "gained,",
-       "at": 6.76
+       "at": 8.26
       },
       {
        "text": "settling",
-       "at": 7.48
+       "at": 9.14
       },
       {
        "text": "old",
-       "at": 7.66
+       "at": 9.44
       },
       {
        "text": "obligations",
-       "at": 8.04
+       "at": 9.8
       },
       {
        "text": "in",
-       "at": 8.48
+       "at": 10.4
       },
       {
        "text": "cheapened",
-       "at": 8.92
+       "at": 10.78
       },
       {
        "text": "paper.",
-       "at": 9.26
+       "at": 11.2
       }
      ],
      "zone": "center",
-     "out": 10.5
+     "out": 12.42
     },
     "focal": {
      "x": 0.5,
@@ -5356,9 +5356,9 @@
   },
   {
    "shot_id": "E18_82",
-   "start": 537.0044,
-   "end": 545.7844,
-   "duration_s": 8.78,
+   "start": 519.294,
+   "end": 528.194,
+   "duration_s": 8.9,
    "narration": {
     "cue_ids": [
      "E18_089",
@@ -5372,31 +5372,31 @@
      "words": [
       {
        "text": "Who",
-       "at": 0.0
+       "at": 0.146
       },
       {
        "text": "walked",
-       "at": 0.14
+       "at": 0.28
       },
       {
        "text": "away",
-       "at": 0.46
+       "at": 0.6
       },
       {
        "text": "clean?",
-       "at": 0.68
+       "at": 0.82
       },
       {
        "text": "At",
-       "at": 2.14
+       "at": 2.2
       },
       {
        "text": "the",
-       "at": 2.18
+       "at": 2.28
       },
       {
        "text": "end,",
-       "at": 2.34
+       "at": 2.42
       },
       {
        "text": "the",
@@ -5404,39 +5404,39 @@
       },
       {
        "text": "debtor",
-       "at": 3.12
+       "at": 3.16
       },
       {
        "text": "who",
-       "at": 3.38
+       "at": 3.48
       },
       {
        "text": "discharged",
-       "at": 3.52
+       "at": 3.64
       },
       {
        "text": "the",
-       "at": 3.9
+       "at": 4.12
       },
       {
        "text": "hard-money",
-       "at": 4.24
+       "at": 4.34
       },
       {
        "text": "debt",
-       "at": 4.78
+       "at": 4.82
       },
       {
        "text": "at",
-       "at": 5.06
+       "at": 5.08
       },
       {
        "text": "face",
-       "at": 5.26
+       "at": 5.24
       },
       {
        "text": "value",
-       "at": 5.56
+       "at": 5.52
       },
       {
        "text": "in",
@@ -5444,31 +5444,31 @@
       },
       {
        "text": "paper",
-       "at": 6.14
+       "at": 6.366
       },
       {
        "text": "worth",
-       "at": 6.46
+       "at": 6.64
       },
       {
        "text": "a",
-       "at": 6.74
-      },
-      {
-       "text": "fortieth",
        "at": 6.94
       },
       {
+       "text": "fortieth",
+       "at": 7.3
+      },
+      {
        "text": "of",
-       "at": 7.4
+       "at": 7.62
       },
       {
        "text": "it.",
-       "at": 7.6
+       "at": 7.82
       }
      ],
      "zone": "center",
-     "out": 8.78
+     "out": 8.9
     },
     "focal": {
      "x": 0.5,
@@ -5484,9 +5484,9 @@
   },
   {
    "shot_id": "E18_83",
-   "start": 545.7844,
-   "end": 554.3844,
-   "duration_s": 8.6,
+   "start": 528.194,
+   "end": 538.894,
+   "duration_s": 10.7,
    "narration": {
     "cue_id": "E18_091"
    },
@@ -5501,115 +5501,115 @@
       },
       {
        "text": "mark",
-       "at": 0.14
+       "at": 0.18
       },
       {
        "text": "the",
-       "at": 0.32
+       "at": 0.6
       },
       {
        "text": "unknown",
-       "at": 0.48
+       "at": 0.7
       },
       {
        "text": "honestly:",
-       "at": 0.96
+       "at": 1.26
       },
       {
        "text": "how",
-       "at": 2.2
-      },
-      {
-       "text": "much",
-       "at": 2.32
-      },
-      {
-       "text": "of",
        "at": 2.52
       },
       {
-       "text": "the",
-       "at": 2.64
-      },
-      {
-       "text": "fall",
+       "text": "much",
        "at": 2.76
       },
       {
-       "text": "was",
-       "at": 2.94
-      },
-      {
-       "text": "British",
-       "at": 3.16
-      },
-      {
-       "text": "counterfeiting",
-       "at": 3.5
-      },
-      {
-       "text": "cannot",
-       "at": 4.08
-      },
-      {
-       "text": "be",
-       "at": 4.36
-      },
-      {
-       "text": "counted",
-       "at": 4.54
-      },
-      {
-       "text": "from",
-       "at": 4.82
+       "text": "of",
+       "at": 3.06
       },
       {
        "text": "the",
-       "at": 5.06
+       "at": 3.18
+      },
+      {
+       "text": "fall",
+       "at": 3.32
+      },
+      {
+       "text": "was",
+       "at": 3.5
+      },
+      {
+       "text": "British",
+       "at": 3.68
+      },
+      {
+       "text": "counterfeiting",
+       "at": 4.0
+      },
+      {
+       "text": "cannot",
+       "at": 4.56
+      },
+      {
+       "text": "be",
+       "at": 4.92
+      },
+      {
+       "text": "counted",
+       "at": 5.14
+      },
+      {
+       "text": "from",
+       "at": 5.48
+      },
+      {
+       "text": "the",
+       "at": 5.68
       },
       {
        "text": "record,",
-       "at": 5.18
+       "at": 5.78
       },
       {
        "text": "and",
-       "at": 5.8
+       "at": 6.22
       },
       {
        "text": "no",
-       "at": 5.92
-      },
-      {
-       "text": "honest",
-       "at": 6.18
-      },
-      {
-       "text": "ledger",
-       "at": 6.5
-      },
-      {
-       "text": "can",
        "at": 6.76
       },
       {
+       "text": "honest",
+       "at": 7.1
+      },
+      {
+       "text": "ledger",
+       "at": 7.5
+      },
+      {
+       "text": "can",
+       "at": 7.8
+      },
+      {
        "text": "assign",
-       "at": 6.98
+       "at": 8.08
       },
       {
        "text": "it",
-       "at": 7.28
+       "at": 8.4
       },
       {
        "text": "a",
-       "at": 7.4
+       "at": 8.54
       },
       {
        "text": "figure.",
-       "at": 7.46
+       "at": 8.62
       }
      ],
      "zone": "center",
-     "out": 8.6
+     "out": 10.7
     },
     "focal": {
      "x": 0.5,
@@ -5625,9 +5625,9 @@
   },
   {
    "shot_id": "E18_84",
-   "start": 554.3844,
-   "end": 564.8044,
-   "duration_s": 10.42,
+   "start": 538.894,
+   "end": 548.094,
+   "duration_s": 9.2,
    "narration": {
     "cue_ids": [
      "E18_092",
@@ -5645,135 +5645,135 @@
       },
       {
        "text": "hundred",
-       "at": 0.46
+       "at": 0.0
       },
       {
        "text": "and",
-       "at": 0.74
+       "at": 0.0
       },
       {
        "text": "ninety-five",
-       "at": 0.83
+       "at": 0.0
       },
       {
        "text": "million",
-       "at": 0.92
+       "at": 0.0
       },
       {
        "text": "was",
-       "at": 1.16
+       "at": 0.26
       },
       {
        "text": "not",
-       "at": 1.4
+       "at": 0.54
       },
       {
        "text": "stolen",
-       "at": 1.68
+       "at": 0.78
       },
       {
        "text": "in",
-       "at": 2.12
+       "at": 1.18
       },
       {
        "text": "a",
-       "at": 2.42
+       "at": 1.42
       },
       {
        "text": "night,",
-       "at": 2.56
+       "at": 1.56
       },
       {
        "text": "and",
-       "at": 3.06
+       "at": 2.06
       },
       {
        "text": "no",
-       "at": 3.18
+       "at": 2.22
       },
       {
        "text": "one",
-       "at": 3.46
+       "at": 2.56
       },
       {
        "text": "pocketed",
-       "at": 3.62
+       "at": 2.74
       },
       {
        "text": "it.",
-       "at": 4.1
+       "at": 3.2
       },
       {
        "text": "The",
-       "at": 4.9
+       "at": 4.106
       },
       {
        "text": "loss",
-       "at": 5.02
+       "at": 4.2
       },
       {
        "text": "was",
-       "at": 5.26
+       "at": 4.46
       },
       {
        "text": "taken,",
-       "at": 5.44
+       "at": 4.64
       },
       {
        "text": "a",
-       "at": 6.26
+       "at": 5.38
       },
       {
        "text": "slice",
-       "at": 6.42
+       "at": 5.62
       },
       {
        "text": "at",
-       "at": 6.76
+       "at": 5.86
       },
       {
        "text": "a",
-       "at": 6.96
+       "at": 6.02
       },
       {
        "text": "time,",
-       "at": 7.04
+       "at": 6.08
       },
       {
        "text": "by",
-       "at": 7.34
+       "at": 6.38
       },
       {
        "text": "people",
-       "at": 7.48
+       "at": 6.8
       },
       {
        "text": "holding",
-       "at": 7.82
+       "at": 7.14
       },
       {
        "text": "the",
-       "at": 8.22
+       "at": 7.48
       },
       {
        "text": "money",
-       "at": 8.42
+       "at": 7.66
       },
       {
        "text": "as",
-       "at": 8.64
+       "at": 7.84
       },
       {
        "text": "it",
-       "at": 8.88
+       "at": 8.1
       },
       {
        "text": "fell.",
-       "at": 9.02
+       "at": 8.24
       }
      ],
      "zone": "center",
-     "out": 10.42
+     "out": 9.2
     },
     "focal": {
      "x": 0.5,
@@ -5788,9 +5788,9 @@
   },
   {
    "shot_id": "E18_85",
-   "start": 564.8044,
-   "end": 578.6244,
-   "duration_s": 13.82,
+   "start": 548.094,
+   "end": 563.674,
+   "duration_s": 15.58,
    "narration": {
     "cue_ids": [
      "E18_094",
@@ -5808,155 +5808,155 @@
       },
       {
        "text": "be",
-       "at": 0.1
+       "at": 0.276
       },
       {
        "text": "exact",
-       "at": 0.22
+       "at": 0.46
       },
       {
        "text": "about",
-       "at": 0.62
+       "at": 0.84
       },
       {
        "text": "what",
-       "at": 0.82
+       "at": 1.06
       },
       {
        "text": "the",
-       "at": 0.98
+       "at": 1.24
       },
       {
        "text": "settlement",
-       "at": 1.1
+       "at": 1.4
       },
       {
        "text": "did",
-       "at": 1.44
+       "at": 1.76
       },
       {
        "text": "not",
-       "at": 1.74
+       "at": 2.06
       },
       {
        "text": "do.",
-       "at": 1.96
+       "at": 2.32
       },
       {
        "text": "The",
-       "at": 3.06
+       "at": 3.4
       },
       {
        "text": "hundred-for-one",
-       "at": 3.08
+       "at": 3.52
       },
       {
        "text": "terms",
-       "at": 3.8
+       "at": 4.3
       },
       {
        "text": "of",
-       "at": 4.14
+       "at": 4.68
       },
       {
        "text": "1790",
-       "at": 4.32
+       "at": 4.96
       },
       {
        "text": "reached",
-       "at": 5.02
+       "at": 5.62
       },
       {
        "text": "only",
-       "at": 5.42
+       "at": 6.26
       },
       {
        "text": "the",
-       "at": 5.7
+       "at": 6.66
       },
       {
        "text": "small",
-       "at": 5.88
+       "at": 6.88
       },
       {
        "text": "remainder",
-       "at": 6.22
+       "at": 7.32
       },
       {
        "text": "still",
-       "at": 6.68
+       "at": 7.84
       },
       {
        "text": "in",
-       "at": 6.98
+       "at": 8.14
       },
       {
        "text": "private",
-       "at": 7.16
+       "at": 8.34
       },
       {
        "text": "hands;",
-       "at": 7.44
+       "at": 8.6
       },
       {
        "text": "they",
-       "at": 8.4
-      },
-      {
-       "text": "did",
-       "at": 8.5
-      },
-      {
-       "text": "not",
-       "at": 8.66
-      },
-      {
-       "text": "restore",
-       "at": 8.82
-      },
-      {
-       "text": "the",
-       "at": 9.18
-      },
-      {
-       "text": "wage",
-       "at": 9.32
-      },
-      {
-       "text": "earner",
        "at": 9.68
       },
       {
-       "text": "of",
-       "at": 9.82
+       "text": "did",
+       "at": 9.76
       },
       {
-       "text": "1778",
-       "at": 10.0
+       "text": "not",
+       "at": 9.92
       },
       {
-       "text": "or",
-       "at": 10.84
+       "text": "restore",
+       "at": 10.08
       },
       {
        "text": "the",
-       "at": 11.2
+       "at": 10.46
       },
       {
-       "text": "creditor",
-       "at": 11.44
+       "text": "wage",
+       "at": 10.66
+      },
+      {
+       "text": "earner",
+       "at": 11.02
       },
       {
        "text": "of",
-       "at": 11.74
+       "at": 11.3
+      },
+      {
+       "text": "1778",
+       "at": 11.44
+      },
+      {
+       "text": "or",
+       "at": 12.42
+      },
+      {
+       "text": "the",
+       "at": 12.98
+      },
+      {
+       "text": "creditor",
+       "at": 13.16
+      },
+      {
+       "text": "of",
+       "at": 13.52
       },
       {
        "text": "1779.",
-       "at": 11.96
+       "at": 13.72
       }
      ],
      "zone": "center",
-     "out": 13.82
+     "out": 15.58
     },
     "focal": {
      "x": 0.5,
@@ -5971,9 +5971,9 @@
   },
   {
    "shot_id": "E18_86",
-   "start": 578.6244,
-   "end": 584.9044,
-   "duration_s": 6.28,
+   "start": 563.674,
+   "end": 569.342,
+   "duration_s": 5.668,
    "narration": {
     "cue_ids": [
      "E18_096",
@@ -5991,55 +5991,55 @@
       },
       {
        "text": "settlement",
-       "at": 0.04
+       "at": 0.1
       },
       {
        "text": "at",
-       "at": 0.606
+       "at": 0.42
       },
       {
        "text": "the",
-       "at": 0.7
+       "at": 0.6
       },
       {
        "text": "end",
-       "at": 0.86
+       "at": 0.78
       },
       {
        "text": "of",
-       "at": 1.08
+       "at": 1.02
       },
       {
        "text": "a",
-       "at": 1.24
+       "at": 1.14
       },
       {
        "text": "depreciation",
-       "at": 1.36
+       "at": 1.28
       },
       {
        "text": "settles",
-       "at": 2.0
+       "at": 1.88
       },
       {
        "text": "what",
-       "at": 2.34
+       "at": 2.26
       },
       {
        "text": "is",
-       "at": 2.58
+       "at": 2.52
       },
       {
        "text": "left.",
-       "at": 2.7
+       "at": 2.62
       },
       {
        "text": "It",
-       "at": 3.66
+       "at": 3.48
       },
       {
        "text": "does",
-       "at": 3.76
+       "at": 3.706
       },
       {
        "text": "not",
@@ -6047,19 +6047,19 @@
       },
       {
        "text": "refund",
-       "at": 4.06
+       "at": 4.04
       },
       {
        "text": "the",
-       "at": 4.46
+       "at": 4.34
       },
       {
        "text": "tax.",
-       "at": 4.72
+       "at": 4.5
       }
      ],
      "zone": "center",
-     "out": 6.28
+     "out": 5.668
     },
     "focal": {
      "x": 0.5,
@@ -6074,9 +6074,9 @@
   },
   {
    "shot_id": "E18_87",
-   "start": 584.9044,
-   "end": 595.7443,
-   "duration_s": 10.84,
+   "start": 569.342,
+   "end": 580.222,
+   "duration_s": 10.88,
    "narration": {
     "cue_id": "E18_098"
    },
@@ -6091,7 +6091,7 @@
       },
       {
        "text": "\"and emit bills\" from Congress's borrowing power, nine states to two.",
-       "at": 5.54
+       "at": 6.08
       }
      ],
      "zone": "center",
@@ -6099,7 +6099,7 @@
       0.05,
       0.9
      ],
-     "out": 10.84
+     "out": 10.88
     },
     "focal": {
      "x": 0.5,
@@ -6114,9 +6114,9 @@
   },
   {
    "shot_id": "E18_88",
-   "start": 595.7443,
-   "end": 601.2242,
-   "duration_s": 5.48,
+   "start": 580.222,
+   "end": 584.9421,
+   "duration_s": 4.72,
    "narration": {
     "cue_id": "E18_099"
    },
@@ -6128,7 +6128,7 @@
       0.05,
       0.75
      ],
-     "out": 5.48,
+     "out": 4.72,
      "subline": "\"SHUT AND BAR THE DOOR\""
     },
     "focal": {
@@ -6144,9 +6144,9 @@
   },
   {
    "shot_id": "E18_89",
-   "start": 601.2242,
-   "end": 610.8043,
-   "duration_s": 9.58,
+   "start": 584.9421,
+   "end": 595.362,
+   "duration_s": 10.42,
    "narration": {
     "cue_id": "E18_099"
    },
@@ -6156,10 +6156,10 @@
     "caption": {
      "text": "THE CONSTITUTION OF THE UNITED STATES",
      "reveal": [
-      6.08,
-      6.88
+      6.92,
+      7.72
      ],
-     "out": 9.58
+     "out": 10.42
     },
     "focus": {
      "x0": 0.2059,
@@ -6178,9 +6178,9 @@
   },
   {
    "shot_id": "E18_90",
-   "start": 610.8043,
-   "end": 617.1843,
-   "duration_s": 6.38,
+   "start": 595.362,
+   "end": 601.622,
+   "duration_s": 6.26,
    "narration": {
     "cue_id": "E18_100"
    },
@@ -6195,95 +6195,95 @@
       },
       {
        "text": "a",
-       "at": 0.16
+       "at": 0.2
       },
       {
        "text": "government",
-       "at": 0.26
+       "at": 0.38
       },
       {
        "text": "at",
-       "at": 0.54
+       "at": 0.7
       },
       {
        "text": "war",
-       "at": 0.8
+       "at": 0.94
       },
       {
        "text": "still",
-       "at": 1.0
+       "at": 1.18
       },
       {
        "text": "has",
-       "at": 1.26
+       "at": 1.52
       },
       {
        "text": "to",
-       "at": 1.42
-      },
-      {
-       "text": "pay",
-       "at": 1.58
-      },
-      {
-       "text": "its",
        "at": 1.74
       },
       {
+       "text": "pay",
+       "at": 1.88
+      },
+      {
+       "text": "its",
+       "at": 2.08
+      },
+      {
        "text": "soldiers,",
-       "at": 1.86
+       "at": 2.18
       },
       {
        "text": "and",
-       "at": 3.0
+       "at": 2.52
       },
       {
        "text": "paper",
-       "at": 3.12
+       "at": 3.18
       },
       {
        "text": "has",
-       "at": 3.4
+       "at": 3.52
       },
       {
        "text": "a",
-       "at": 3.6
-      },
-      {
-       "text": "way",
        "at": 3.72
       },
       {
-       "text": "of",
-       "at": 3.8
+       "text": "way",
+       "at": 3.84
       },
       {
-       "text": "returning",
+       "text": "of",
        "at": 3.98
       },
       {
+       "text": "returning",
+       "at": 4.14
+      },
+      {
        "text": "when",
-       "at": 4.3
+       "at": 4.46
       },
       {
        "text": "the",
-       "at": 4.54
+       "at": 4.64
       },
       {
        "text": "treasury",
-       "at": 4.68
+       "at": 4.8
       },
       {
        "text": "is",
-       "at": 4.96
+       "at": 5.08
       },
       {
        "text": "empty.",
-       "at": 5.12
+       "at": 5.26
       }
      ],
      "zone": "center",
-     "out": 6.38
+     "out": 6.26
     },
     "focal": {
      "x": 0.5,
@@ -6298,9 +6298,9 @@
   },
   {
    "shot_id": "E18_91",
-   "start": 617.1843,
-   "end": 623.7242,
-   "duration_s": 6.54,
+   "start": 601.622,
+   "end": 608.222,
+   "duration_s": 6.6,
    "narration": {
     "cue_id": "E18_101"
    },
@@ -6315,83 +6315,83 @@
       },
       {
        "text": "next",
-       "at": 0.02
+       "at": 0.16
       },
       {
        "text": "file",
-       "at": 0.2
+       "at": 0.36
       },
       {
        "text": "is",
-       "at": 0.46
+       "at": 0.66
       },
       {
        "text": "the",
-       "at": 0.68
+       "at": 0.88
       },
       {
        "text": "Greenbacks",
-       "at": 0.84
+       "at": 1.08
       },
       {
        "text": "—",
-       "at": 0.84
+       "at": 1.08
       },
       {
        "text": "the",
-       "at": 1.86
+       "at": 1.54
       },
       {
        "text": "Civil",
-       "at": 1.94
+       "at": 2.2
       },
       {
        "text": "War",
-       "at": 2.18
+       "at": 2.46
       },
       {
        "text": "currency",
-       "at": 2.36
+       "at": 2.6
       },
       {
        "text": "that",
-       "at": 2.72
+       "at": 3.04
       },
       {
        "text": "reopened",
-       "at": 3.02
+       "at": 3.24
       },
       {
        "text": "the",
-       "at": 3.48
+       "at": 3.82
       },
       {
        "text": "federal",
-       "at": 3.66
+       "at": 4.0
       },
       {
        "text": "door",
-       "at": 3.92
+       "at": 4.34
       },
       {
        "text": "the",
-       "at": 4.36
+       "at": 4.64
       },
       {
        "text": "Continental",
-       "at": 4.62
+       "at": 4.88
       },
       {
        "text": "had",
-       "at": 5.12
+       "at": 5.4
       },
       {
        "text": "closed.",
-       "at": 5.32
+       "at": 5.62
       }
      ],
      "zone": "center",
-     "out": 6.54
+     "out": 6.6
     },
     "focal": {
      "x": 0.155,
@@ -6406,9 +6406,9 @@
   },
   {
    "shot_id": "E18_92",
-   "start": 623.7242,
-   "end": 629.49,
-   "duration_s": 5.766,
+   "start": 608.222,
+   "end": 614.98,
+   "duration_s": 6.758,
    "narration": {
     "cue_ids": [
      "E18_102",
@@ -6426,7 +6426,7 @@
       },
       {
        "text": "Whether it was learned is the next question.",
-       "at": 3.78
+       "at": 4.24
       }
      ],
      "zone": "center",
@@ -6434,7 +6434,7 @@
       0.05,
       0.9
      ],
-     "out": 5.766
+     "out": 6.758
     },
     "focal": {
      "x": 0.5,
@@ -6449,8 +6449,8 @@
   },
   {
    "shot_id": "E18_93",
-   "start": 629.49,
-   "end": 635.99,
+   "start": 614.98,
+   "end": 621.48,
    "duration_s": 6.5,
    "narration": {
     "cue_ids": []

@@ -94,8 +94,8 @@ paid for now.
 
 So Congress printed. Six million dollars in 1775.
 Nineteen million in 1776. Thirteen million in 1777.
-Sixty-three million in 1778, and nearly as much again
-in 1779. In total, the new bills equaled about
+Sixty-three million in 1778, and ninety-nine million
+more in 1779. In total, the new bills equaled about
 seventy-seven percent of congressional spending. The states printed roughly as much again beside
 it, in their own bills. After the twenty-ninth of November, 1779,
 Congress issued no more of the old bills. Now follow one of those

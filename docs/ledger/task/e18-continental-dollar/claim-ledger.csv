@@ -1,7 +1,7 @@
 claim_id,claim,source,status,claim_value
 C01,"First emission June 22 1775: $2,000,000 in bills of credit; twelve confederated colonies pledged for redemption in four annual payments from November 1779",JCC June 22 and July 29 1775 resolves (via Harper's 1863 / Lossing),confirmed,"$2,000,000"
 C02,Bill promise: Spanish milled dollars or the value thereof in gold or silver according to the resolutions of Congress,Bill form adopted June 23 1775 (JCC),confirmed,
-C03,Emissions by year nominal: 1775 $6M; 1776 $19M; 1777 $13M; 1778 $63M; 1779 balance to $200M net new,Treasury statement of issues Jan 24 1828 (govinfo); Grubb NBER WP 17276,confirmed,$6M; $19M; $13M; $63M; $6,000,000; $19,000,000; $13,000,000; $63,000,000
+C03,Emissions by year nominal: 1775 $6M; 1776 $19M; 1777 $13M; 1778 $63M; 1779 balance to $200M net new (derived $99M = 200-6-19-13-63),Treasury statement of issues Jan 24 1828 (govinfo); Grubb NBER WP 17276,confirmed,$6M; $19M; $13M; $63M; $99M; $6,000,000; $19,000,000; $13,000,000; $63,000,000; $99,000,000
 C04,"Net new emissions 1775-1779 totaled $200 million face value, about 77 percent of congressional spending",Grubb NBER WP 17276,confirmed,"$200,000,000; 77"
 C05,No new emissions after November 29 1779,Grubb WP 17276; Treasury sinking-fund letter 1869,confirmed,
 C06,Philadelphia depreciation staircase paper per silver dollar: Jan 1777 1.25; Jan 1778 4; Jan 1779 8; Oct 1779 30; Jan 1780 42.5; Jan 1781 100; Apr 1781 167.5,Bezanson Philadelphia series as reprinted in standard histories,confirmed,1.25; 4; 8; 30; 42.5; 100; 167.5

@@ -4,7 +4,7 @@ from pathlib import Path
 WORK = Path('/home/hatch/workspace/studio-work/runtime/e18/voice')
 PACKET = Path('/home/hatch/workspace/studio-work/kit-wt-e18/docs/ledger/task/e18-continental-dollar')
 NARR = PACKET / 'narration.md'
-LOCKED_SHA = '283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774'
+LOCKED_SHA = '9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d'
 
 raw_bytes = NARR.read_bytes()
 assert hashlib.sha256(raw_bytes).hexdigest() == LOCKED_SHA, 'narration.md hash != text lock digest'

@@ -2,9 +2,9 @@
 
 Episode: **e18-continental-dollar** ("The Continental Dollar").
 Locked narration: `narration.md`, SHA-256
-`283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774`.
-1,733 words, 103 sentences, eight sections (Exhibit 115 ·
-Question 94 · Rules 240 · Machine 386 · Warning 192 ·
+`9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d`.
+1,732 words, 103 sentences, eight sections (Exhibit 115 ·
+Question 94 · Rules 240 · Machine 385 · Warning 192 ·
 Break 252 · Ledger 327 · Echo 127). Comparison, X1 review
 and text lock precede this stage (`comparison.md`,
 `gate2-review-sheet.md`, `lock-checklist.md`); six
@@ -109,7 +109,66 @@ the old check system is dropped and does not gate this stage.
   quota stop; the journal and ASR reports preserve every
   take's hash and verdict basis.
 
-Next stage: scene design. EndCard names THE GREENBACKS.
+## B-3 re-narration (2026-12-10, supersedes r47)
+
+The locked sentence "Sixty-three million in 1778, and
+nearly as much again in 1779" contradicted the ledger
+(C03/C04: 1779 = $99M derived). Text amended to
+"ninety-nine million more in 1779" (see lock-checklist.md);
+narration 1,732 words, SHA-256
+`9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d`.
+Spec rebuilt (`build_spec.py` + `make_alias_spec.py`, all
+respellings still apply): spec SHA-256
+`bf3664015c988f2087ebd16193d6bd9928ad8f8d6aa2337e4c9bca1cbca89d80`,
+delivery copy SHA-256
+`5e011cc86a712f0ff9182e786590da9398ee160074e19e91bac474507be53258`
+(9,808 synthesis characters). Whole takes only, same
+dispatcher/model/voice/style, keys in standing order.
+
+- **r48 rejected:** Groq strict 1,632/1,717; dual-engine
+  clips resolved "paid", collapse "it" and the holder
+  clause to the locked text, but both engines heard
+  "discharged a hard-money debt" for locked "the" —
+  dual-proved substitution. Wav deleted after adjudication.
+- **Accepted take: r49** — on API-Gemini.txt. Duration
+  **614.98 s** (10 min 15.0 s), 1,732 words → **169.0 wpm**.
+  Master SHA-256
+  `a504ad59840d576e2d9d3c42f2a1ec74cfe171ecb4078323bd24bd46b8fcd76e`
+  (`candidates/P1-r49.wav`). Groq full-take strict match
+  94.29% (1,619/1,717); every deviation is an established
+  ASR artefact class or was resolved on dual-engine clips
+  to the locked text on at least one engine, never both
+  against it: ninety-seven and a half (Gemini exact),
+  falling value (Gemini), promised the bearer / milled
+  (both/Gemini), invent a total (Gemini), which loss
+  (both), stand the coercion down (Gemini), a hundred
+  paper dollars for one dollar (both), issued two million
+  dollars (Groq), about eighty / two million (both).
+  "Ninety-nine million more in 1779" exact. Every figure,
+  date and quotation exact. K26: zero. No silence over
+  1.2 s. Loudness **-19.29 LUFS**. Last word "question."
+  ends 614.68 s of 614.98 s — no truncation.
+- **Alignment:** rebuilt from r49 ASR
+  (`build/voice/asr-words-r49.json`, SHA-256
+  `676df6b8d5f87eef38183fc00d47643be0b306c7d36d8603512621745131d5bc`):
+  2,012 tokens, 1,690 atoms, 1,656 matched,
+  `alignment_sha256`
+  `0737332fcafc0f6d41068a4ef977d04190e0c85468de374620cc04cdcad5f068`;
+  verify **PASS**.
+- **Cues/shotlist regenerated** on the new master
+  (build_cues, build_corrected_asr, build_shotlist,
+  reassemble_acoustic): 93 shots, structure unchanged,
+  shot starts shift 0 to -23.0 s vs r47, film end
+  635.99 -> 621.48 s (incl. EndCard hold). E18_28 card
+  stays $63,000,000 "PRINTED THAT YEAR", counting over
+  "Sixty-three million in 1778," and holding through the
+  ninety-nine clause; no 1779 card exists in the design.
+  Anchor cue-ids for printed/dollars/Nineteen retargeted
+  in spec.py to the cues owning those words in the new
+  ASR stream; S28 end anchor moved from the deleted word
+  "again" to "1778,".
+
+Next stage: scene design (re-run on r49 master: mix, samples, preflight). EndCard names THE GREENBACKS.
 
 ## Repair log (41 counted repairs)
 
