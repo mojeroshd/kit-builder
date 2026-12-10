@@ -106,7 +106,8 @@ REQUIRED_STAGES = ('topic', 'comparison', 'text_lock',
                    'voice', 'scene_sample', 'full_render')
 _ADJUDICATION_MARKERS = ('released entry',
                          'release bound into entry',
-                         'checker-defect ticket')
+                         'checker-defect ticket',
+                         'ADJUDICATED')
 
 
 def _sha256_bytes(data):
@@ -116,8 +117,17 @@ def _sha256_bytes(data):
 def _verdict(errors, incomplete_reason=None):
     """(verdict, findings) from an error list. A named
     incomplete reason outranks PASS but never hides a
-    FAIL the computation actually found."""
+    FAIL the computation actually found. Errors that
+    ALL carry the seal's own cannot-judge markers
+    ('INCOMPLETE: ' prefix, D12 'is BLOCKED:') read
+    INCOMPLETE, not FAIL — the computation could not
+    run, and release_check refuses a gating INCOMPLETE
+    by name, so nothing is excused by the distinction."""
     errors = [str(e) for e in errors]
+    if errors and all(
+            e.startswith('INCOMPLETE: ')
+            or ' is BLOCKED:' in e for e in errors):
+        return 'INCOMPLETE', errors
     if errors:
         return 'FAIL', errors
     if incomplete_reason:
@@ -294,6 +304,12 @@ def _state_verdicts(state_path, episode):
                 record, base),
             record_path=str(state_path),
             episode=record.get('episode')))
+        # The registry note names D6/D15 resolution as
+        # one trust complex; D15 also keeps its own
+        # advisory registry id.
+        trust_errors.extend(E._d15_machine_errors(
+            scene, base=base,
+            record_path=str(state_path)))
     if isinstance(full, dict) and not vacuity(
             'full_render'):
         trust_errors.extend(
@@ -351,8 +367,13 @@ def _render_verdict(inputs_path):
     digest = _render_inputs_digest(inputs_path)
     mod = _package_render_inputs()
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        rc = mod.verify_inputs(str(inputs_path))
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = mod.verify_inputs(str(inputs_path))
+    except Exception as exc:  # malformed tree: judged, bad
+        return ('FAIL',
+                [f'verify_inputs crashed on the packaged '
+                 f'tree: {exc!r}']), digest
     detail = buf.getvalue().strip()
     if rc == 0:
         return ('PASS', []), digest

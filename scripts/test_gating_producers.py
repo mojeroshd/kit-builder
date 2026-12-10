@@ -158,6 +158,9 @@ class Packet:
                     E, '_d6_machine_errors',
                     return_value=[]), \
                 mock.patch.object(
+                    E, '_d15_machine_errors',
+                    return_value=[]), \
+                mock.patch.object(
                     E, '_full_render_preflight_errors',
                     return_value=[]), \
                 mock.patch.object(
