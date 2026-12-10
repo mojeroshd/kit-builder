@@ -111,7 +111,7 @@ enemy of his country." The states made the bills legal
 tender; in Pennsylvania, from January 1777, refusing
 them meant forfeiting the debt itself. A creditor could
 be forced to take falling paper at face value, and a
-debtor could discharge an old debt with it cheap. And
+debtor could discharge an old debt cheaply. And
 Britain pressed on the same wound. From 1776 a press
 aboard HMS Phoenix in New York harbor printed
 counterfeit Continentals, and by April 1777 an

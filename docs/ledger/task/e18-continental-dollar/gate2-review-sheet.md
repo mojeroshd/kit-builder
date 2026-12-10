@@ -48,10 +48,10 @@ Checks after edits, on the locked text:
 - Key figure $200,000,000 read in full once, inside Madison's
   sentence; derived $195M declared in narration-claims.md.
 
-Locked text: 1,735 words, eight sections (Exhibit 115 ·
-Question 94 · Rules 240 · Machine 388 · Warning 192 ·
+Locked text: 1,733 words, eight sections (Exhibit 115 ·
+Question 94 · Rules 240 · Machine 386 · Warning 192 ·
 Break 252 · Ledger 327 · Echo 127).
 Narration SHA-256:
-`e24f23e9cc1adbec71e7d29fb833a50e69f8974939ca6e8987bc108667df63c8`
+`6c98027ae70355bd987ad4a490e31ae45d1e7e11d5712ae572074eab5e889790`
 
 Verdict for the lock: PASS.
