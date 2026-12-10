@@ -2,7 +2,7 @@
 
 # Twenty legacy suites pending
 
-The owner-approved acceptance command excludes these suites; no tests were deleted. Several suites mix Phase 1 and Studio checks, so the classification identifies the observed blocker, not every test's purpose. Full traces are in `TEST_RUN.txt`. `check.cjs` below means `SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs`; the production recipe means `SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json`.
+The owner-approved acceptance command excludes these suites; no tests were deleted. Several suites mix Phase 1 and Studio checks, so the classification identifies the observed blocker, not every test's purpose. Full traces were in `docs/TEST_RUN.txt`, deleted 2026-12-10 as a stale verdict file (it recorded failures=2 errors=87 against green CI); CI is the verdict source — see docs/RUNBOOK.md. `check.cjs` below means `SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs`; the production recipe means `SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json`.
 
 - `test_adaptive_duration_v17.py` — Phase 1 blocked by legacy inspection — missing AI2 `check` and the shared manager's `check.cjs`.
 - `test_audioflow.py` — Studio (mixed suite) — the legacy install-diagnostic test imports missing `audioflow.remotion`.
