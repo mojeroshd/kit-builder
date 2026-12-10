@@ -99,7 +99,7 @@
           "status": "done"
         }
       ],
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "factual_review": {
         "file_sha256": "6af391c44579656e0ced9ce2f4ab8aa5c887fbf2cc3ab39c4a7953af55a36a9f",
         "routes": [
@@ -111,10 +111,10 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "09e3ad0a90a8ab4212bf627e6fbaa415b18cf27da9778905659c42f123cd096f"
+        "sha256": "1fd145e6c2b94ca0e5d4c116271652c0de16a3971d878372c5e77c53f4b18bbe"
       },
       "prev_digest": "ae0b5a9eac0a2ca61f91bdd81bf457268d8c9748e02595ed4d02a52276df78d7",
-      "recorded_by": "Agent",
+      "recorded_by": "e17-gate5-agent",
       "seal_diff": {
         "asset_overrides": [],
         "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
@@ -277,5 +277,5 @@
       "sha256": "1b92550af8540023e9dd0d9920908913580a07d3702c575c2abad82eecdd91a3"
     }
   },
-  "state_sha256": "fafe4e13d697aebbe66b3ac3744c0cec4ca6870e376dd50c8e3c50ad5277447b"
+  "state_sha256": "87f02e274b80f1c4b9b29f6b84c3db5800e71e11de2d575f217d45aa99d3b6dc"
 }
