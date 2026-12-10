@@ -1,0 +1,47 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "199fc4b6e9d51475cf67a39177f2f3675079b0c08c9377b6034b6b558d16b638",
+ "duration_s": 635.99,
+ "narration_sha256": "0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c",
+ "bed": "AETHER - Density & Time (AETHER-Density-and-Time.mp3, frozen bank), offset +0.80 s, then next rotation track CAVERNS - Density & Time (CAVERNS-Density-and-Time.mp3) crossfaded in over AETHER's last 2 s (owner full-coverage rule from E18)",
+ "next_track": {
+  "file": "CAVERNS-Density-and-Time.mp3",
+  "name": "CAVERNS - Density & Time",
+  "sha256": "2569f753b71643388d009a651297e6ebfcc5e4dbe49f0741da86607bcfdda67d",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e18/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/CAVERNS-Density-and-Time.mp3"
+ },
+ "music_pick": {
+  "episode": "E18",
+  "track_file": "AETHER-Density-and-Time.mp3",
+  "track_name": "AETHER - Density & Time",
+  "track_sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e18/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/AETHER-Density-and-Time.mp3",
+  "seed": "music-bed:E18",
+  "rotation_size": 9
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -2.29,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -16.87,
+   "rel_on_mastered_wav": -8.27,
+   "lufs": -14.71,
+   "tp": -1.19
+  },
+  {
+   "iter": 2,
+   "gain_db": -22.42,
+   "rel_on_mastered_wav": -13.43,
+   "lufs": -14.71,
+   "tp": -1.19
+  }
+ ],
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}

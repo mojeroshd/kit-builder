@@ -1,8 +1,8 @@
 claim_id,claim,source,status,claim_value
 C01,"First emission June 22 1775: $2,000,000 in bills of credit; twelve confederated colonies pledged for redemption in four annual payments from November 1779",JCC June 22 and July 29 1775 resolves (via Harper's 1863 / Lossing),confirmed,"$2,000,000"
 C02,Bill promise: Spanish milled dollars or the value thereof in gold or silver according to the resolutions of Congress,Bill form adopted June 23 1775 (JCC),confirmed,
-C03,Emissions by year nominal: 1775 $6M; 1776 $19M; 1777 $13M; 1778 $63M; 1779 balance to $200M net new,Treasury statement of issues Jan 24 1828 (govinfo); Grubb NBER WP 17276,confirmed,$6M; $19M; $13M; $63M
-C04,"Net new emissions 1775-1779 totaled $200 million face value, about 77 percent of congressional spending",Grubb NBER WP 17276,confirmed,"$200,000,000; 77 percent"
+C03,Emissions by year nominal: 1775 $6M; 1776 $19M; 1777 $13M; 1778 $63M; 1779 balance to $200M net new,Treasury statement of issues Jan 24 1828 (govinfo); Grubb NBER WP 17276,confirmed,$6M; $19M; $13M; $63M; $6,000,000; $19,000,000; $13,000,000; $63,000,000
+C04,"Net new emissions 1775-1779 totaled $200 million face value, about 77 percent of congressional spending",Grubb NBER WP 17276,confirmed,"$200,000,000; 77"
 C05,No new emissions after November 29 1779,Grubb WP 17276; Treasury sinking-fund letter 1869,confirmed,
 C06,Philadelphia depreciation staircase paper per silver dollar: Jan 1777 1.25; Jan 1778 4; Jan 1779 8; Oct 1779 30; Jan 1780 42.5; Jan 1781 100; Apr 1781 167.5,Bezanson Philadelphia series as reprinted in standard histories,confirmed,1.25; 4; 8; 30; 42.5; 100; 167.5
 C07,End of 1778 retained 1/5 to 1/7 of face; 1780 about 1/40; ceased to circulate by May 1781,Standard record cross-checked against C06,confirmed,
@@ -12,18 +12,18 @@ C10,Franklin later wrote British counterfeits circulated among inhabitants of al
 C11,British counterfeiting from HMS Phoenix 1776; April 1777 advertisement counterfeited Congress-Notes for the Price of the Paper per Ream,Rhodes Counterfeiting Weapon Richmond Fed 2012; Newman Early Paper Money,confirmed,
 C12,Congress January 1776: refusers deemed published and treated as an enemy of his country; states made bills legal tender refusal extinguishing the debt,Field dissent Legal-Tender Cases 110 U.S. 421,confirmed,
 C13,Pennsylvania January 29 1777 tender act penalty of forfeiting the Debt by a refusal; repealed June 21 1781,Lewis to Jefferson Jan 1 1791 Founders Online,confirmed,
-C14,March 18 1780: call in old currency by state taxes at forty for one; new bills on state funds,Huntington circular Mar 20 1780; JCC XVI,confirmed,40 for 1
-C15,"Madison March 20 1780: convert the 200,000,000 of Dollars now in circulation into a real debt of 5,000,000 by establishing the exchange at 40 for 1",Founders Online Madison to Madison Sr 20 March 1780,confirmed,"$200,000,000; $5,000,000; 40 for 1"
+C14,March 18 1780: call in old currency by state taxes at forty for one; new bills on state funds,Huntington circular Mar 20 1780; JCC XVI,confirmed,40
+C15,"Madison March 20 1780: convert the 200,000,000 of Dollars now in circulation into a real debt of 5,000,000 by establishing the exchange at 40 for 1",Founders Online Madison to Madison Sr 20 March 1780,confirmed,"$200,000,000; $5,000,000; 40; $195,000,000; 97.5"
 C16,March 20 1780 Congress recommended states revise tender laws,Huntington circular; Madison letter,confirmed,
 C17,Official depreciation scale June 28 1780: Mar 1778 1.75 for 1; Sep 1778 4; Mar 1779 10; Sep 1779 18; Mar 1780 40,Treasury sinking-fund letter 1869 quoting scale,confirmed,1.75; 4; 10; 18; 40
-C18,Funding Act August 4 1790: Continental bills at 100 paper dollars for one dollar in specie,Treasury 1869; Hall and Sargent; Grubb WP 17209,confirmed,100 for 1
-C19,Only about 3 percent of total emitted turned in under 1790 terms,Grubb WP 17209,confirmed,3 percent
-C20,Majority redeemed by states and burned before 1790; by 1797 $125.5M of $200M (63 percent) accounted as remittances,Grubb NBER WP 17209,confirmed,"$125,500,000; 63 percent"
-C21,"Hamilton 1789/90: $80,527,631 face outstanding worth $2,013,191 specie at 40 for 1",Grubb WP 17209 from Hamilton May 11 1790 report,confirmed,"$80,527,631; $2,013,191"
+C18,Funding Act August 4 1790: Continental bills at 100 paper dollars for one dollar in specie,Treasury 1869; Hall and Sargent; Grubb WP 17209,confirmed,100
+C19,Only about 3 percent of total emitted turned in under 1790 terms,Grubb WP 17209,confirmed,3
+C20,Majority redeemed by states and burned before 1790; by 1797 $125.5M of $200M (63 percent) accounted as remittances,Grubb NBER WP 17209,confirmed,"$125,500,000; 63"
+C21,"Hamilton 1789/90: $80,527,631 face outstanding worth $2,013,191 specie at 40 for 1",Grubb WP 17209 from Hamilton May 11 1790 report,confirmed,"$80,527,631; $2,013,191; $80,000,000; $2,000,000"
 C22,Grubb thesis: zero-interest bearer bond; before 1779 mostly discounting not depreciation; 1779/1780 term changes broke credibility,Grubb NBER WP 17276,corrected,
 C23,States issued roughly as much again beside Congress (about $209.5M face in secondary synthesis; no precise total on screen),Secondary synthesis of standard series,corrected,
 C24,Congress had no power to tax; requisitions on states often unpaid,Articles of Confederation record,confirmed,
-C25,August 16 1787 Convention struck and emit bills 9 states to 2; Morris unjust and useless; Read mark of the Beast; Ellsworth shut and bar the door against paper money,Madison Notes via NPS and Heritage,confirmed,9 to 2
+C25,August 16 1787 Convention struck and emit bills 9 states to 2; Morris unjust and useless; Read mark of the Beast; Ellsworth shut and bar the door against paper money,Madison Notes via NPS and Heritage,confirmed,"9; 2"
 C26,Article I Section 10: no state shall coin Money emit Bills of Credit or make anything but gold and silver Coin a Tender,U.S. Constitution,confirmed,
 C27,"Loss borne by holders between receiving and paying, salary men widows orphans, soldiers and suppliers, creditors under tender laws; debtors gained",C09 C12 C13 C08,confirmed,
 C28,Adams to Cooper July 10 1776: Continental Currency is the great Pillar which Supports our Cause,Grubb WP 17276 epigraph,confirmed,

@@ -1,0 +1,988 @@
+{
+ "assets": {
+  "doc-constitution": {
+   "file": "doc-constitution.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed broadside first page of the United States Constitution (John Carter, Providence printing), dense two-column letterpress on aged paper.",
+   "narration_line": "E18_099 \u2014 Ellsworth called it \"a favorable moment to shut and bar the door against paper money.\" And the completed Constitution barred the states outright: no state shall \"emit Bills of Credit,\" or make anything but gold and silver coin a tender for debts.",
+   "credit": "United States Constitution broadside printed by John Carter Rhode Island Providence 1 \u00b7 government of the United States of America via Wikimedia Commons",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "doc-continental-bill": {
+   "file": "doc-continental-bill.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a genuine Continental Currency eight-dollar bill, Philadelphia Nov. 2, 1776: harp emblem 'MAJORA MINORIBUS', text promising the bearer 'EIGHT Spanish milled DOLLARS, or the Value thereof in Gold or Silver, according to the Resolutions of CONGRESS'.",
+   "narration_line": "E18_015 \u2014 The bill itself promised the bearer Spanish milled dollars, \"or the value thereof in gold or silver, according to the resolutions of Congress.\" That is not a slogan; it is a dated promise to pay.",
+   "credit": "Recto The United Colonies 8 dollars 1776 urn-3 HBS.Baker.AC 1083694 \u00b7 Hall, David (1714-1772) producer ; Sellers, William (1725-1804) producer ; United States. Continental Congress., associa via Wikimedia Commons",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "doc-funding-act": {
+   "file": "doc-funding-act.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "First page of the printed act 'An ACT making Provision for the Debt of the United States' (Funding Act, 1790), Library of Congress broadside, dense letterpress.",
+   "narration_line": "E18_081 \u2014 A decade later, the Funding Act of August 4, 1790 took the remaining Continental bills at a hundred paper dollars for one dollar in silver.",
+   "credit": "An act making provision for the debt of the United States, 1790 \u00b7 Library of Congress via Internet Archive",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "doc-letter-manuscript": {
+   "file": "doc-letter-manuscript.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Manuscript letter of George Washington to Nicholas Cooke, Cambridge, 6 April 1776, folded sheet with seal hole and signature.",
+   "narration_line": "E18_068 \u2014 Two days later, the day Madison wrote, Congress asked the states to revise the laws forcing people to take the old bills for debts \u2014 to stand the coercion down with that admission.",
+   "credit": "George Washington to Nicholas Cooke, 6 April 1776 (044bf58d-1b4b-4663-9349-47234ddd4b0d) \u00b7 George Washington (1732-1799) via Wikimedia Commons",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "doc-newspaper-1777": {
+   "file": "doc-newspaper-1777.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Front page of 'THE PROVIDENCE GAZETTE; AND COUNTRY JOURNAL', Saturday August 9, 1777, dense three-column letterpress \u2014 a 1777 American newspaper, not the occupied-New-York paper.",
+   "narration_line": "E18_091 \u2014 And mark the unknown honestly: how much of the fall was British counterfeiting cannot be counted from the record, and no honest ledger can assign it a figure.",
+   "credit": "THE PROVIDENCE GAZETTE AND COUNTRY JOURNAL August 9 1777 p 1 \u00b7 John Carter via Wikimedia Commons",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "doc-scale-1780": {
+   "file": "doc-scale-1780.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Printed table page from the 1828 Treasury report (Doc. No. 107) reproducing the depreciation table compiled under Congress's resolution of June 28, 1780: columns of principal and amount for 1777 dates.",
+   "narration_line": "E18_077 \u2014 Congress had also, in June 1780, published an official scale of the fall, from one and three quarters for one in March 1778 to forty for one on the day of the vote.",
+   "credit": "Treasury report Doc. No. 107 (1828), depreciation table under the June 28, 1780 resolution \u00b7 U.S. Government via Internet Archive",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "map-usa-1783": {
+   "file": "map-usa-1783.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Map 'A MAP of the UNITED STATES of AMERICA agreeable to the peace of 1783': the new republic from the Atlantic to the Mississippi, cartouche at lower right.",
+   "narration_line": "E18_089 E18_090 \u2014 Who walked away clean? At the end, the debtor who discharged the hard-money debt at face value in paper worth a fortieth of it.",
+   "credit": "A map of the United States of America agreeable to the peace of 1783. LOC 74696218 \u00b7 Darton, William; Guthrie, William via Wikimedia Commons",
+   "content_class": "document",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-adams": {
+   "file": "photo-adams.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oil portrait of John Adams (Gilbert Stuart, c.1800-1815, painted after the story era) in black coat and white cravat, white hair, dark background.",
+   "narration_line": "E18_016 \u2014 John Adams understood what rested on it.",
+   "credit": "Gilbert Stuart, John Adams, c. 1800-1815, NGA 42933 \u00b7 Gilbert Stuart via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face": {
+    "x0": 0.42,
+    "y0": 0.13,
+    "x1": 0.62,
+    "y1": 0.34
+   }
+  },
+  "photo-archive-boxes": {
+   "file": "photo-archive-boxes.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern colour photograph of museum/archive storage: long shelves stacked with labelled cardboard archive boxes.",
+   "narration_line": "E18_082 \u2014 But by then, most of the money was already gone from the story: a majority of all the bills ever issued have been redeemed by the states and burned, and only about three percent of the total was ever turned in under the 1790 terms.",
+   "credit": "General view of the box storage area, London Museum Stores \u00b7 Maggie Jones via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-archive-bundles": {
+   "file": "photo-archive-bundles.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Virginia paper-money bill for eight Spanish milled dollars, Oct. 7, 1776, with a standing figure of Virtus and 'SIC SEMPER TYRANNIS' \u2014 a state bill, not bundles of notes.",
+   "narration_line": "E18_007 \u2014 So here is the question of this episode: who lost the other hundred and ninety-five million?",
+   "credit": "Virginia paper money. 8 dollars (NYPL b11868620-5339328) \u00b7 Scan by NYPL via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-bank-counter": {
+   "file": "photo-bank-counter.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "David Teniers painting 'The Money Changer': men at a table with coins and papers in a dark interior.",
+   "narration_line": "E18_029 E18_030 \u2014 Nineteen million in 1776. Thirteen million in 1777.",
+   "credit": "David Teniers the younger - The Money Changer - 1919.7 - Yale University Art Gallery \u00b7 David Teniers the Younger via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-battle": {
+   "file": "photo-battle.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving of the Battle of Lexington, 1775: lines of militia and redcoats exchanging fire with fallen men and a cannon in smoke.",
+   "narration_line": "E18_032 \u2014 In total, the new bills equaled about seventy-seven percent of congressional spending.",
+   "credit": "Battle of Lexington, 1775 \u00b7 Godefroy, Fran\u00e7ois, 1743?-1819 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-bread-shop": {
+   "file": "photo-bread-shop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gabri\u00ebl Metsu painting 'A Baker Blowing his Horn' (c.1660s): a baker in red at his stall with loaves on a white cloth, blowing a horn.",
+   "narration_line": "E18_048 E18_049 \u2014 And see the trap these tender laws built. The longer a man held the paper, the more of the tax he paid; so everyone spent it as fast as he could.",
+   "credit": "Gabri\u00ebl Metsu (1629-1667), A Baker Blowing his Horn, c.1660-3. \u00b7 Gabriel Metsu via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.68,
+    "y0": 0.4,
+    "x1": 0.79,
+    "y1": 0.52
+   }
+  },
+  "photo-burning-paper": {
+   "file": "photo-burning-paper.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Early-20th-century halftone photograph of bundled paper money being fed into a destruction machine by a Treasury worker \u2014 destruction of notes, not an 18th-century scene.",
+   "narration_line": "E18_082 \u2014 But by then, most of the money was already gone from the story: a majority of all the bills ever issued have been redeemed by the states and burned, and only about three percent of the total was ever turned in under the 1790 terms.",
+   "credit": "PSM V88 D106 Destruction process of old paper money \u00b7 Unknown author Unknown author via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-camp": {
+   "file": "photo-camp.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later painting 'The March to Valley Forge' by William Trego: Washington on a white horse with marching Continental troops in snow among bare trees.",
+   "narration_line": "E18_025 E18_026 \u2014 The bill asked him to wait \u2014 four annual payments, beginning more than four years after the first issue. While he waited, the war had to be paid for now.",
+   "credit": "The March to Valley Forge William Trego \u00b7 William B. T. Trego via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-capitol-later": {
+   "file": "photo-capitol-later.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving captioned 'WASHINGTON IN 1800': a tree-lined avenue leading toward the distant Capitol across open ground.",
+   "narration_line": "E18_094 E18_095 \u2014 And be exact about what the settlement did not do. The hundred-for-one terms of 1790 reached only the small remainder still in private hands; they did not restore the wage earner of 1778 or the creditor of 1779.",
+   "credit": "Washington in 1800 LCCN90716106 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-church-town": {
+   "file": "photo-church-town.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch engraving 'ARCH STREET, with the Second Presbyterian Church, PHILADELPHIA': a street of brick houses leading to a church spire, small figures.",
+   "narration_line": "E18_076 \u2014 The phrase that grew out of the experience \u2014 \"not worth a continental\" \u2014 outlived the currency by generations.",
+   "credit": "Arch Street, with the Second Presbyterian Church. Philadelphia LCCN2002718867 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-clerk-writing": {
+   "file": "photo-clerk-writing.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hogarth engraving, Industry and Idleness Plate 4: the industrious apprentice entrusted by his master in a counting-house office with ledgers and a desk.",
+   "narration_line": "E18_050 \u2014 Refusing it could cost the lender his whole debt; accepting it cost him the drop in value while it sat in his hands.",
+   "credit": "William Hogarth - Industry and Idleness, Plate 4; The Industrious 'Prentice a Favourite, and entrusted by his Master \u00b7 William Hogarth via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-coin-scale": {
+   "file": "photo-coin-scale.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of a German money-weight balance of 1754 in its wooden box, painted figures and text inside the lid, weights and beam below.",
+   "narration_line": "E18_031 \u2014 Sixty-three million in 1778, and nearly as much again in 1779.",
+   "credit": "Money weight balance, German. 1754 Wellcome M0014002 \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "face_none": true
+  },
+  "photo-congress-room": {
+   "file": "photo-congress-room.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later painting of Congress voting independence: delegates seated and standing around green-clothed tables in a panelled chamber, a standing figure addressing them.",
+   "narration_line": "E18_017 \u2014 In July 1776 he wrote: \"The Continental Currency is the great Pillar, which Supports our Cause.\" But look at the machinery under the promise.",
+   "credit": "Congress voting independence \u00b7 Robert Edge Pine / Edward Savage via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-convention": {
+   "file": "photo-convention.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Howard Chandler Christy's later painting 'Scene at the Signing of the Constitution': delegates around tables, Washington presiding on a dais, flags behind.",
+   "narration_line": "E18_096 E18_097 \u2014 A settlement at the end of a depreciation settles what is left. It does not refund the tax.",
+   "credit": "Scene at the Signing of the Constitution of the United States \u00b7 Howard Chandler Christy via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-convention-room": {
+   "file": "photo-convention-room.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white HABS survey photograph of the Assembly Room, Independence Hall: panelled west wall, railing, and tables with papers in the foreground \u2014 the room as photographed for the historic survey, not an 18th-century image.",
+   "narration_line": "E18_098 \u2014 Before that settlement, on the sixteenth of August, 1787, the Convention struck the words \"and emit bills\" from Congress's borrowing power, nine states to two.",
+   "credit": "ASSEMBLY ROOM, WEST WALL - Independence Hall Complex, Independence Hall, 500 Chestnut Street, Philadelphia, Philadelphia County, PA HABS PA,51-PHILA,6-76 \u00b7 Boucher, Jack E. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-counterfeit-note": {
+   "file": "photo-counterfeit-note.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "GENUINE Continental Currency thirty-dollar bill, Philadelphia November 2, 1776 (wreath emblem 'SI RECTE FACIES', No. 37596) \u2014 the denomination British counterfeiters copied; no verified counterfeit example was sourced, this is not a counterfeit.",
+   "narration_line": "E18_045 \u2014 From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals, and by April 1777 an advertisement in occupied New York offered: \"Persons going into other Colonies may be supplied with any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream.\" How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
+   "credit": "Continental Currency $30 banknote obverse (November 2, 1776) \u00b7 University of Notre Dame via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-court-debt": {
+   "file": "photo-court-debt.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later engraving of an 18th-century courtroom: judges on a raised bench, a standing advocate addressing a crowded court (the Zenger trial subject).",
+   "narration_line": "E18_041 \u2014 Early on, law tried to freeze the value in place.",
+   "credit": "Andrew Hamilton defending John Peter Zenger in court, 1734-5 LCCN2006687175 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-declaration": {
+   "file": "photo-declaration.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "John Trumbull's later painting 'The Declaration of Independence, July 4, 1776': the committee presenting the document to Congress in the Assembly Room.",
+   "narration_line": "E18_009 \u2014 America fought the war under a Congress with no power to tax \u2014 and paid for it with a tax nobody voted for.",
+   "credit": "Declaration of Independence (1819), by John Trumbull \u00b7 John Trumbull via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-door-barred": {
+   "file": "photo-door-barred.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch engraving 'GOAL in Walnut Street, PHILADELPHIA': the prison building and street with figures and a cart \u2014 a gaol exterior, no barred door shown.",
+   "narration_line": "E18_005 E18_006 \u2014 But the vote was not where the money went. It was where Congress admitted where the money had already gone.",
+   "credit": "Goal (i.e., Gaol?), in Walnut Street, Philadelphia LCCN2002718887 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-ellsworth": {
+   "file": "photo-ellsworth.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oil portrait of Oliver Ellsworth by Ralph Earl (1785), powdered hair, dark coat over pale yellow waistcoat, seated, red drapery behind.",
+   "narration_line": "E18_099 \u2014 Ellsworth called it \"a favorable moment to shut and bar the door against paper money.\" And the completed Constitution barred the states outright: no state shall \"emit Bills of Credit,\" or make anything but gold and silver coin a tender for debts.",
+   "credit": "Oliver Ellsworth, by Ralph Earl (1785) \u00b7 Ralph Earl via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.2,
+    "y0": 0.13,
+    "x1": 0.38,
+    "y1": 0.31
+   }
+  },
+  "photo-empty-purse": {
+   "file": "photo-empty-purse.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hogarth engraving, A Rake's Progress Plate 7, the prison scene: the ruined rake in a debtors' prison cell with visitors, barred window \u2014 debt and ruin, no empty purse shown.",
+   "narration_line": "E18_075 \u2014 By May 1781 they had ceased to circulate as money at all.",
+   "credit": "A Rake's Progress, Plate 7 (BM 1868,0822.1535) \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-farm-family": {
+   "file": "photo-farm-family.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "1749 painting of a farmer family before their house: a man with a barrel, a woman holding a baby, children and a dog at a cottage doorway.",
+   "narration_line": "E18_024 \u2014 Notice what the design asked of an ordinary holder: a claim on taxes the separate states had yet to levy, in a war whose outcome nobody could promise.",
+   "credit": "Christian Wilhelm Ernst Dietrich, gen. Dietricy (1712 - 1774) - Farmer Family in Front of their House - 1749 - Gem\u00e4ldegalerie \u00b7 Christian Wilhelm Ernst Dietrich via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-farm-field": {
+   "file": "photo-farm-field.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Bruegel's 'The Harvesters' (1565): peasants reaping and resting in a golden wheat field under a tree \u2014 an earlier-century harvest, not a colonial farm.",
+   "narration_line": "E18_065 \u2014 The tax fell hardest where income could not move.",
+   "credit": "The Harvesters \u00b7 Pieter Bruegel the Elder via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-federal-hall": {
+   "file": "photo-federal-hall.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving 'VIEW OF THE OLD CITY HALL, WALL ST. In the year 1789': Federal Hall with its cupola, church spire behind, pedestrians and a carriage.",
+   "narration_line": "E18_087 E18_088 \u2014 Who gained? The war effort gained \u2014 the bills carried about seventy-seven percent of Congress's spending \u2014 and debtors gained, settling old obligations in cheapened paper.",
+   "credit": "Federal Hall, Wall Street, 1789 \u00b7 Cornelius Tiebout, artist and engraver of the original; this copy engraved by Hatch & Smillie and printed by J. &. G. Ne via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-flag-1777": {
+   "file": "photo-flag-1777.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later painting of Betsy Ross sewing the first flag in 1777, Washington and others watching, the striped flag across her lap.",
+   "narration_line": "E18_071 \u2014 Historians still disagree about the balance of causes: whether the sheer volume of printing did the greater damage, or whether credibility broke when Congress changed the terms, above all in the 1780 vote.",
+   "credit": "Betsy Ross 1777 cph.3g09905FXD \u00b7 Jean Leon Gerome Ferris via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-franklin": {
+   "file": "photo-franklin.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oil portrait of Benjamin Franklin after Duplessis, long grey hair, light grey coat and waistcoat, three-quarter view.",
+   "narration_line": "E18_047 \u2014 Franklin later wrote of the effect: \"This operated significantly in depreciating the whole mass.\" One pressure among several \u2014 not the whole story, and never the only cause.",
+   "credit": "Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project \u00b7 Joseph-Siffred Duplessis via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.42,
+    "y0": 0.1,
+    "x1": 0.63,
+    "y1": 0.32
+   }
+  },
+  "photo-fugio-cent": {
+   "file": "photo-fugio-cent.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse of a 1787 Fugio cent: thirteen interlocking chain links around 'WE ARE ONE' with 'UNITED STATES' around the rim, copper-brown.",
+   "narration_line": "E18_074 \u2014 After the vote, the old bills fell past a hundred for one.",
+   "credit": "Monnaie - Etats-Unis, 1 cent, New Haven ou New York, 1787 - btv1b11336428n (2 of 2) \u00b7 New Haven (Etats-Unis ; atelier mon\u00e9taire). Atelier mon\u00e9taire pr\u00e9sum\u00e9 New York (Etats-Unis ; atelier mon\u00e9taire). Atelier via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-gold-coins": {
+   "file": "photo-gold-coins.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Twelve Spanish-American gold doubloons in rows on white, obverses and reverses, with a centimetre scale at the edge.",
+   "narration_line": "E18_053 E18_054 E18_055 E18_056 E18_057 E18_058 \u2014 In Philadelphia, one silver dollar cost one and a quarter paper dollars in January 1777. Four in January 1778. Eight in January 1779. Thirty that October. And forty-two and a half in January 1780 \u2014 already past the rate Congress would soon declare. The men running the war saw it plainly.",
+   "credit": "Hoard of Spanish-American Doubloons \u00b7 portableantiquities via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 2.0",
+   "face_none": true
+  },
+  "photo-gold-coins-2": {
+   "file": "photo-gold-coins-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of the 1787 Brasher Doubloon gold coin under a label reading 'Brasher Doubloon 1787', sun-and-mountains design.",
+   "narration_line": "E18_084 \u2014 Hamilton's own calculation, in 1790, put about eighty million dollars face still outstanding \u2014 about two million in silver at forty for one.",
+   "credit": "Brasher Doubloon, 1787 - National Museum of American History - DSC00238 \u00b7 Daderot via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-greenback": {
+   "file": "photo-greenback.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "1862 United States one-dollar legal-tender note, obverse with portrait vignette and green Treasury seal above the green 'ONE' reverse.",
+   "narration_line": "E18_101 \u2014 The next file is the Greenbacks \u2014 the Civil War currency that reopened the federal door the Continental had closed.",
+   "credit": "US-$1-LT-1862-Fr-16c \u00b7 National Museum of American History via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.105,
+    "y0": 0.065,
+    "x1": 0.205,
+    "y1": 0.165
+   }
+  },
+  "photo-hamilton": {
+   "file": "photo-hamilton.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oil portrait of Alexander Hamilton by John Trumbull, powdered hair, black coat, white stock and ruffled cravat, dark background.",
+   "narration_line": "E18_084 \u2014 Hamilton's own calculation, in 1790, put about eighty million dollars face still outstanding \u2014 about two million in silver at forty for one.",
+   "credit": "John Trumbull - Alexander Hamilton - Google Art Project \u00b7 John Trumbull via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.58,
+    "y0": 0.11,
+    "x1": 0.76,
+    "y1": 0.31
+   }
+  },
+  "photo-handshake-deal": {
+   "file": "photo-handshake-deal.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving of the Rotterdam exchange (Beurs): a long colonnaded merchants' exchange crowded with figures \u2014 merchants dealing, no handshake shown.",
+   "narration_line": "E18_043 E18_044 \u2014 A creditor could be forced to take falling paper at face value, and a debtor could discharge an old debt cheaply. And Britain pressed on the same wound.",
+   "credit": "Gezicht op de Beurs te Rotterdam, RP-P-AO-13-19 \u00b7 Rijksmuseum via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-harbor-ships": {
+   "file": "photo-harbor-ships.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch engraving frontispiece 'The City & Port of PHILADELPHIA, on the River Delaware from Kensington': ships at anchor beyond a large tree, figures and a horse in front.",
+   "narration_line": "E18_039 E18_040 \u2014 The difference did not vanish; it paid for the war. Multiply that by every hand the money passed through, and you have the mechanism.",
+   "credit": "The City and Port of Philadelphia, on the River Delaware from Kensington, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 5PortofPhiladelphiadet-000002 \u00b7 William Russell Birch via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-independence-hall": {
+   "file": "photo-independence-hall.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving captioned 'THE STATE-HOUSE IN PHILADELPHIA 1776': the Pennsylvania State House with its steeple, small figures and carriages in front, wide white margins.",
+   "narration_line": "E18_001 \u2014 On March 18, 1780, Congress voted on its own money.",
+   "credit": "The state-house in Philadelphia 1776 - engraved by J. Serz. LCCN2009633693 \u00b7 Serz, John, approximately 1810-approximately 1878, engraver via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-independence-hall-2": {
+   "file": "photo-independence-hall-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch's Views plate (1800) 'STATE-HOUSE. With a View of Chestnut Street PHILADELPHIA': hand-coloured engraving of the street with the State House steeple in the distance.",
+   "narration_line": "E18_102 E18_103 \u2014 The Continental's lesson was written into the Constitution itself. Whether it was learned is the next question.",
+   "credit": "State-House Birch's Views Plate 21 \u00b7 Drawn & Engraved by W. Birch & Son. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-ledger-book": {
+   "file": "photo-ledger-book.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Manuscript account-book page (Thomas Mister) of handwritten entries in columns with sums at the right, narrow tall page.",
+   "narration_line": "E18_021 E18_022 \u2014 The promise had a date. The income to meet it was not Congress's to command.",
+   "credit": "Account Book of Thomas Mister Wellcome L0025336 \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "face_none": true
+  },
+  "photo-ledger-book-2": {
+   "file": "photo-ledger-book-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Open manuscript account book (Thomas Mister), two yellowed pages of handwritten entries and columned figures dated in the 1700s.",
+   "narration_line": "E18_078 E18_079 \u2014 The government that issued the money was now keeping the official record of its own promise shrinking. The ledger of the tax, written by the tax collector.",
+   "credit": "Account-book of Thomas Mister Wellcome L0050229 \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "face_none": true
+  },
+  "photo-letter-writing": {
+   "file": "photo-letter-writing.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gabri\u00ebl Metsu painting of a man in black writing a letter at a table covered with a patterned carpet, window and framed picture behind.",
+   "narration_line": "E18_059 \u2014 Washington wrote in April 1779 that \"a waggon load of money will scarcely purchase a waggon load of provision.\" And Franklin, the same month, named the mechanism itself.",
+   "credit": "Man Writing a Letter by Gabri\u00ebl Metsu \u00b7 Gabriel Metsu via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.55,
+    "y0": 0.42,
+    "x1": 0.65,
+    "y1": 0.52
+   }
+  },
+  "photo-liberty-bell": {
+   "file": "photo-liberty-bell.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "1901 engraving of the Liberty Bell with its crack and yoke, inscription band visible, on white.",
+   "narration_line": "E18_069 E18_070 \u2014 Hold the two facts together, because the order matters. The market had already reached forty-two and a half before the vote; the vote ratified a collapse, it did not start one.",
+   "credit": "Libert Bell engraving 1901 \u00b7 Unknown engraver via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-madison": {
+   "file": "photo-madison.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white BEP engraved oval bust portrait of James Madison in dark coat and white cravat, nameplate 'MADISON' below the oval.",
+   "narration_line": "E18_003 \u2014 Two days later, James Madison wrote to his father what the vote meant: Congress had converted \"the 200,000,000 of Dollars now in circulation into a real debt of 5,000,000 by establishing the exchange at 40 for 1.\" Hear what that means.",
+   "credit": "MADISON, James-President (BEP engraved portrait) \u00b7 The Bureau of Engraving and Printing via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.4,
+    "y0": 0.2,
+    "x1": 0.58,
+    "y1": 0.38
+   }
+  },
+  "photo-map-colonies": {
+   "file": "photo-map-colonies.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "John Mitchell's map of the British and French dominions in North America (1755, pre-war): the eastern seaboard colonies, Atlantic coast and interior, hand-coloured.",
+   "narration_line": "E18_014 \u2014 The twelve colonies in confederation were pledged for their redemption, each colony to sink its share in four annual payments beginning in November 1779.",
+   "credit": "Mitchell Map-06full2 \u00b7 John Mitchell via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-market-crowd": {
+   "file": "photo-market-crowd.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving 'The Covent Garden Morning Frolick': a dense market crowd before a church portico, baskets and stalls, a figure raised above the crowd.",
+   "narration_line": "E18_010 \u2014 It was collected quietly, in the falling value of the money in people's pockets, between the day they received it and the day they spent it.",
+   "credit": "The Covt- Garden Morning Frolick (BM 1860,0623.29 2) \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-merchant-shop": {
+   "file": "photo-merchant-shop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hogarth's 'Beer Street' engraving: a busy London street of shop signs, drinkers and tradesmen outside a tavern \u2014 a street of shops, not a shop interior.",
+   "narration_line": "E18_037 E18_038 \u2014 He holds it while prices move. He spends it for less than it bought when he took it.",
+   "credit": "William Hogarth - Beer Street \u00b7 William Hogarth/Samuel Davenport via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-money-chest": {
+   "file": "photo-money-chest.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of a domed iron strongbox with strap hinges, rivets and a carrying handle, on a grey ground.",
+   "narration_line": "E18_008 \u2014 The answer is not a vault, a thief, or a single bad decision.",
+   "credit": "Chest MET cdi55-61-14 \u00b7 via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-note-1775": {
+   "file": "photo-note-1775.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency three-dollar bill, Philadelphia May 10, 1775, eagle-and-serpent emblem, promising three Spanish milled dollars or value in gold or silver.",
+   "narration_line": "E18_013 \u2014 On the twenty-second of June, 1775, Congress issued two million dollars in bills of credit for the defense of America.",
+   "credit": "Continental Currency $3 banknote obverse (May 10, 1775) \u00b7 University of Notre Dame via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-1776": {
+   "file": "photo-note-1776.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency three-dollar bill, Philadelphia February 17, 1776, eagle-and-serpent emblem, signed in red ink.",
+   "narration_line": "E18_003 \u2014 Two days later, James Madison wrote to his father what the vote meant: Congress had converted \"the 200,000,000 of Dollars now in circulation into a real debt of 5,000,000 by establishing the exchange at 40 for 1.\" Hear what that means.",
+   "credit": "1776 Continental Currency \u00b7 Continental Congress, United States of America (Life time: n.a.) via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-1777": {
+   "file": "photo-note-1777.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency seven-dollar bill, Baltimore February 26, 1777, temple emblem 'SERENABIT', promising seven Spanish milled dollars.",
+   "narration_line": "E18_067 \u2014 On March 18, 1780, the old bills were called in through state taxes at forty for one, and a smaller new currency was to be issued on state funds.",
+   "credit": "Continental Currency $7 banknote obverse (February 26, 1777) \u00b7 University of Notre Dame via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-1778": {
+   "file": "photo-note-1778.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency fifty-dollar bill, Philadelphia September 26, 1778, stepped-pyramid emblem 'PERENNIS', promising fifty Spanish milled dollars.",
+   "narration_line": "E18_034 \u2014 After the twenty-ninth of November, 1779, Congress issued no more of the old bills.",
+   "credit": "Continental $50 note 1778 \u00b7 Francis Hopkinson (original note) via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-1779": {
+   "file": "photo-note-1779.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency seventy-dollar bill, January 14, 1779, tree emblem, red border ornaments, promising seventy Spanish milled dollars.",
+   "narration_line": "E18_002 \u2014 The bills that it issued to fight the Revolution would be called in through state taxes at forty paper dollars for one dollar in silver.",
+   "credit": "Continental Currency $70 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-1779-2": {
+   "file": "photo-note-1779-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Face of a Continental Currency eighty-dollar bill, January 14, 1779, red tree emblem in a circle, promising eighty Spanish milled dollars.",
+   "narration_line": "E18_092 E18_093 \u2014 The hundred and ninety-five million was not stolen in a night, and no one pocketed it. The loss was taken, a slice at a time, by people holding the money as it fell.",
+   "credit": "Continental Currency $80 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-note-back": {
+   "file": "photo-note-back.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Reverse design of a 1776 one-third-dollar Continental bill: interlocking chain rings around 'WE ARE ONE', 'Printed by Hall & Sellers, in Philadelphia. 1776.'",
+   "narration_line": "E18_011 \u2014 This is the Continental dollar: how it worked, who it paid, and who paid for it.",
+   "credit": "Continental Currency one-third dollar banknote reverse (February 17, 1776) \u00b7 University of Notre Dame archves. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-ny-harbor": {
+   "file": "photo-ny-harbor.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Pale watercolour/engraving view of the Narrows, July 1776: the British fleet at anchor in the distance between Long Island and Staten Island, rolling ground in front.",
+   "narration_line": "E18_045 \u2014 From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals, and by April 1777 an advertisement in occupied New York offered: \"Persons going into other Colonies may be supplied with any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream.\" How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
+   "credit": "View of the Narrows between Long Island & Staaten Island with our fleet at anchor & Lord Howe coming in-taken from the height above the Waterg. Place Staaten Island. 12th July 1776 (NYPL Hades-1847065-ps spn 319) \u00b7 Scan by NYPL via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-philadelphia-1776": {
+   "file": "photo-philadelphia-1776.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch hand-coloured engraving (1800) 'ARCH STREET FERRY, PHILADELPHIA': tall ships at the wharf, a cart and barrels, figures on the quay.",
+   "narration_line": "E18_023 \u2014 Everything that follows comes from that gap: a government that could print the promise, but could not tax to keep it.",
+   "credit": "Arch Street Ferry, Philadelphia, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 3ArchStFerry-000002 \u00b7 William Russell Birch via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-philadelphia-market": {
+   "file": "photo-philadelphia-market.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch engraving 'HIGH STREET MARKET, PHILADELPHIA': the long covered market sheds in perspective, a woman in white and a child in the aisle.",
+   "narration_line": "E18_042 \u2014 In January 1776 Congress resolved that a man who refused the bills be \"deemed, published, and treated as an enemy of his country.\" The states made the bills legal tender; in Pennsylvania, from January 1777, refusing them meant forfeiting the debt itself.",
+   "credit": "High Street Market, Philadelphia (NYPL b12349150-420831) \u00b7 Scan by NYPL via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-price-board": {
+   "file": "photo-price-board.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Birch engraving 'SECOND STREET North from Market St. & CHRIST CHURCH, PHILADELPHIA': shopfronts and houses along a street with riders and pedestrians \u2014 no price board shown.",
+   "narration_line": "E18_052 \u2014 The price of the paper tells the story before any vote does.",
+   "credit": "Second Street north from Market Birch's Views Plate 15 \u00b7 Drawn and engraved by W. Birch & Son. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-print-shop": {
+   "file": "photo-print-shop.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Encyclopedie plate 'Imprimerie en Lettres, l'Operation de la Casse': compositors at type cases in a print shop, with diagrams of type furniture below.",
+   "narration_line": "E18_027 E18_028 \u2014 So Congress printed. Six million dollars in 1775.",
+   "credit": "Imprimerie en lettres, l'op\u00e9ration de la casse - AB s. LCCN2006691774 \u00b7 Diderot, Denis, 1713-1784.; Alembert, Jean Le Rond d', 1717-1783.; Mouchon, Pierre, 1733-1797. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-printing-press": {
+   "file": "photo-printing-press.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Dutch engraved plate of a printing-office interior with pressmen at work above, and a plan/diagram of the press below.",
+   "narration_line": "E18_018 E18_019 \u2014 Congress could issue the bills. Congress could not tax.",
+   "credit": "Verklarende tekening van het interieur van een drukkerij, RP-P-1905-5370 \u00b7 Rijksmuseum via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-quill-ink": {
+   "file": "photo-quill-ink.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of a single white quill pen with brown feathering on a white ground \u2014 no inkwell in frame.",
+   "narration_line": "E18_012 \u2014 Start with a promise, because there was one.",
+   "credit": "Pen, quill (AM 609201-5) \u00b7 Unknown author Unknown author via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "face_none": true
+  },
+  "photo-river-ferry": {
+   "file": "photo-river-ferry.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving of Gray's Ferry near Philadelphia with triumphal arches erected for Washington's reception, April 20, 1789, figures by the river.",
+   "narration_line": "E18_033 \u2014 The states printed roughly as much again beside it, in their own bills.",
+   "credit": "Grays Ferry Washington reception 1789 vLOC 30580v \u00b7 Charles Willson Peale / James Trenchard via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-seal": {
+   "file": "photo-seal.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of the Great Seal die/medallion c.1782: bronze eagle with shield, arrows and olive branch, 'UNITED STATES OF AMERICA' around the rim.",
+   "narration_line": "E18_066 \u2014 Then Congress made it official.",
+   "credit": "Great Seal of the United States, c. 1782 - National Museum of American History - DSC05352 \u00b7 Daderot via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-ship-cargo": {
+   "file": "photo-ship-cargo.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Painting of a dock scene at a British port: tall ships, a tower with a crane, barrels and figures loading on the quay.",
+   "narration_line": "E18_083 \u2014 By 1797, sixty-three percent of the whole issue was accounted for as state remittances sent in to be destroyed.",
+   "credit": "Dock Scene at a British Port RMG BHC0845 \u00b7 Jacob Knijff via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-soldier": {
+   "file": "photo-soldier.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Modern uniform-plate painting of Continental Army soldiers of 1781 in blue coats with red facings, white crossbelts, muskets and a cannon.",
+   "narration_line": "E18_035 E18_036 \u2014 Now follow one of those dollars. A soldier or a supplier is paid in paper.",
+   "credit": "The American Soldier 1781 \u00b7 H. Charles McBarron, Jr. via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.58,
+    "y0": 0.16,
+    "x1": 0.68,
+    "y1": 0.26
+   }
+  },
+  "photo-soldier-2": {
+   "file": "photo-soldier-2.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Watercolour-style plate of a group of Continental soldiers in mixed uniforms with muskets and a flag, standing in a field.",
+   "narration_line": "E18_100 \u2014 But a government at war still has to pay its soldiers, and paper has a way of returning when the treasury is empty.",
+   "credit": "ContinentalArmy LeffertsWatercolor \u00b7 Charles M. Lefferts via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-spanish-dollar": {
+   "file": "photo-spanish-dollar.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Cut pieces of a Spanish milled dollar (pieces of eight) laid out with a scale bar: silver segments showing parts of the royal arms and lettering.",
+   "narration_line": "E18_015 \u2014 The bill itself promised the bearer Spanish milled dollars, \"or the value thereof in gold or silver, according to the resolutions of Congress.\" That is not a slogan; it is a dated promise to pay.",
+   "credit": "Spanish Silver 8 Reales Coin Pieces \u00b7 Mexico City Mint via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-state-house": {
+   "file": "photo-state-house.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later chromolithograph trade card 'CAPITOL OF MARYLAND IN ANNAPOLIS': the red-brick Maryland State House with its tall dome, lawn and trees.",
+   "narration_line": "E18_020 \u2014 It could only ask the states for money \u2014 requisitions, which the states often failed to pay in full.",
+   "credit": "Capitol of Maryland in Annapolis, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834729 \u00b7 Allen & Ginter / August Gast via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-street-ny-1780": {
+   "file": "photo-street-ny-1780.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later chromolithograph 'Washington's Grand Entry into New York, Nov. 25th, 1783': Washington on a white horse in a crowded New York street with flags \u2014 the evacuation day, not the occupation.",
+   "narration_line": "E18_046 \u2014 What is documented is the direction: every doubtful bill made every genuine bill harder to trust.",
+   "credit": "Washington's grand entry into New York, Nov. 25th, 1783 \u00b7 Alphonse Bigot / Thomas S. Sinclair via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-supplier-wagon": {
+   "file": "photo-supplier-wagon.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Later painting (1883) of a canvas-covered Conestoga wagon drawn by horses through a green valley past farmhouses.",
+   "narration_line": "E18_062 \u2014 Hardest hit, in his words: \"salary men, widows, and orphans.\" The signal was not hidden.",
+   "credit": "Conestoga Wagon 1883 \u00b7 Photo Ad Meskens of painting by Newbold Hough Trotter (1827-1898) via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-tax-office": {
+   "file": "photo-tax-office.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving after the Dutch tax-collector subject: two hooded men at a table counting coins over an open ledger by candlelight \u2014 a subject-equivalent tax office, dress earlier than the story era.",
+   "narration_line": "E18_072 E18_073 \u2014 That disagreement is real, and this episode does not settle it. What the record settles is the sequence.",
+   "credit": "Twee tollenaars, RP-P-OB-17.720 \u00b7 Rijksmuseum via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-treasury-1790": {
+   "file": "photo-treasury-1790.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving of Federal Hall and Trinity Church, New York, in 1789: the columned Federal Hall on Wall Street with figures in the street.",
+   "narration_line": "E18_080 \u2014 Now settle the account.",
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 LCCN2003680940 \u00b7 Popular Graphic Arts via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-wagon-load": {
+   "file": "photo-wagon-load.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Gainsborough-style landscape painting of a loaded harvest wagon with figures and horses under large trees by a stream.",
+   "narration_line": "E18_063 E18_064 \u2014 It was printed in prices. A salary fixed in paper, a widow's income fixed in paper \u2014 neither could reprice itself the way a merchant could raise his prices.",
+   "credit": "Thomas Gainsborough 001 \u00b7 Thomas Gainsborough via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-warship": {
+   "file": "photo-warship.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Black-and-white engraving captioned 'The PHOENIX and the ROSE Engaged by the Enemy's FIRE SHIPS and GALLEYS on the 16 Augt. 1776': three warships under sail with smoke.",
+   "narration_line": "E18_045 \u2014 From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals, and by April 1777 an advertisement in occupied New York offered: \"Persons going into other Colonies may be supplied with any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream.\" How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
+   "credit": "The Phoenix and the Rose engaged by the enemy's fire ships and galleys on Aug. 16, 1776, 08-16-1776 - NARA - 532907 \u00b7 After Dominic Serres via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-washington": {
+   "file": "photo-washington.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oval miniature-style portrait of George Washington in blue military coat with buff facings and blue sash, grey hair, on a pale ground.",
+   "narration_line": "E18_059 \u2014 Washington wrote in April 1779 that \"a waggon load of money will scarcely purchase a waggon load of provision.\" And Franklin, the same month, named the mechanism itself.",
+   "credit": "Charles Willson Peale - Portrait of George Washington - 1996.256 - Detroit Institute of Arts \u00b7 Charles Willson Peale via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.38,
+    "y0": 0.16,
+    "x1": 0.62,
+    "y1": 0.46
+   }
+  },
+  "photo-widow": {
+   "file": "photo-widow.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Oil portrait of a woman in widow's dress: black hood and bodice, white collar and cuffs, blue-grey shawl, hands folded, dark background (British School, earlier 18th-century dress).",
+   "narration_line": "E18_062 \u2014 Hardest hit, in his words: \"salary men, widows, and orphans.\" The signal was not hidden.",
+   "credit": "British (English) School - Portrait of an Unknown Woman, Wrongly Known as 'The Widow' (probably Anne Conyngham, Mrs David Butle - 216397 - National Trust \u00b7 anonymous via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face": {
+    "x0": 0.42,
+    "y0": 0.13,
+    "x1": 0.56,
+    "y1": 0.29
+   }
+  },
+  "photo-winter-camp": {
+   "file": "photo-winter-camp.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving of Washington kneeling in prayer in snowy woods at Valley Forge, horse and camp behind \u2014 a later devotional depiction.",
+   "narration_line": "E18_051 \u2014 There was no safe way to hold the Revolution's money \u2014 only a choice of which loss to take.",
+   "credit": "Valley Forge prayer \u00b7 John C. McRae via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-continental-coin": {
+   "file": "photo-continental-coin.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Museum photograph of a 1776 pewter Continental Dollar coin under a printed label reading Continental Dollar 1776; the coin face reads CONTINENTAL CURRENCY 1776 around a sundial with MIND YOUR BUSINESS below.",
+   "narration_line": "E18_004 \u2014 One vote priced the loss at ninety-seven and a half cents of every dollar the bills claimed to be.",
+   "credit": "Continental Dollar, 1776, pewter \u00b7 National Museum of American History via Wikimedia Commons",
+   "content_class": "coins",
+   "license": "CC0",
+   "face_none": true
+  },
+  "photo-holders-crowd": {
+   "file": "photo-holders-crowd.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Hogarth engraving Southwark Fair (1734): a dense 18th-century crowd of ordinary people in period dress among fair booths and theatre stages \u2014 an earlier-century English fair crowd, shown as period crowd texture, not an American scene.",
+   "narration_line": "E18_086 \u2014 The holders paid: everyone who took the paper at one value and spent it at a lower one, salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
+   "credit": "Southwark Fair, 1734, by William Hogarth \u00b7 Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "Public domain",
+   "face_none": true
+  },
+  "photo-street-crowd": {
+   "file": "photo-street-crowd.jpg",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "identity_as_read": "Engraving The Enraged Musician after Hogarth: an 18th-century London street crowd of ordinary people in period dress \u2014 street musicians, a woman carrying a pot, children and onlookers below a window; English period crowd texture, not an American scene.",
+   "narration_line": "E18_086 \u2014 The holders paid: everyone who took the paper at one value and spent it at a lower one, salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
+   "credit": "The Enraged Musician, after William Hogarth \u00b7 Wellcome Collection via Wikimedia Commons",
+   "content_class": "photograph",
+   "license": "CC BY 4.0",
+   "face": {
+    "x0": 0.51,
+    "y0": 0.3,
+    "x1": 0.56,
+    "y1": 0.38
+   }
+  }
+ }
+}

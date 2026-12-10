@@ -1,0 +1,7063 @@
+{
+ "episode": "e18-continental-dollar",
+ "fps": 30,
+ "master_sha256": "0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c",
+ "shots": [
+  {
+   "shot_id": "E18_01",
+   "start": 0.0,
+   "end": 5.18,
+   "duration_s": 5.18,
+   "narration": {
+    "cue_id": "E18_001"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "On March 18, 1780, Congress voted on its own money.",
+     "words": [
+      {
+       "text": "On",
+       "at": 0.0
+      },
+      {
+       "text": "March",
+       "at": 0.14
+      },
+      {
+       "text": "18,",
+       "at": 0.4
+      },
+      {
+       "text": "1780,",
+       "at": 1.35
+      },
+      {
+       "text": "Congress",
+       "at": 2.3
+      },
+      {
+       "text": "voted",
+       "at": 2.64
+      },
+      {
+       "text": "on",
+       "at": 3.14
+      },
+      {
+       "text": "its",
+       "at": 3.48
+      },
+      {
+       "text": "own",
+       "at": 3.64
+      },
+      {
+       "text": "money.",
+       "at": 3.9
+      }
+     ],
+     "zone": "center",
+     "out": 5.18
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-independence-hall",
+   "asset": {
+    "file": "photo-independence-hall.jpg"
+   },
+   "credit": "The state-house in Philadelphia 1776 - engraved by J. Serz. LCCN2009633693 \u00b7 Serz, John, approximately 1810-approximately 1878, engraver via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_02",
+   "start": 5.18,
+   "end": 13.18,
+   "duration_s": 8.0,
+   "narration": {
+    "cue_id": "E18_002"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "40",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 4.74,
+       "value": 40
+      }
+     ],
+     "out": 8.0,
+     "claim": "C14"
+    },
+    "label": {
+     "text": "PAPER DOLLARS FOR ONE IN SILVER",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 8.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1779",
+   "asset": {
+    "file": "photo-note-1779.jpg"
+   },
+   "credit": "Continental Currency $70 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_03",
+   "start": 13.18,
+   "end": 18.44,
+   "duration_s": 5.26,
+   "narration": {
+    "cue_id": "E18_003"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "JAMES MADISON",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 5.26,
+     "subline": "MARCH 20, 1780"
+    },
+    "focal": {
+     "x": 0.49,
+     "y": 0.272
+    }
+   },
+   "asset_id": "photo-madison",
+   "asset": {
+    "file": "photo-madison.jpg"
+   },
+   "credit": "MADISON, James-President (BEP engraved portrait) \u00b7 The Bureau of Engraving and Printing via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_04",
+   "start": 18.44,
+   "end": 29.52,
+   "duration_s": 11.08,
+   "narration": {
+    "cue_id": "E18_003"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "5,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.24,
+       "value": 200000000
+      },
+      {
+       "at": 5.04,
+       "value": 5000000
+      }
+     ],
+     "out": 11.08,
+     "claim": "C15",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "200,000,000 IN CIRCULATION \u00b7 THE REAL DEBT",
+     "reveal": [
+      5.04,
+      5.74
+     ],
+     "out": 11.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1776",
+   "asset": {
+    "file": "photo-note-1776.jpg"
+   },
+   "credit": "1776 Continental Currency \u00b7 Continental Congress, United States of America (Life time: n.a.) via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_05",
+   "start": 29.52,
+   "end": 36.28,
+   "duration_s": 6.76,
+   "narration": {
+    "cue_id": "E18_004"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "97.5",
+     "count": true,
+     "anchors": [
+      {
+       "at": 1.58,
+       "value": 0
+      },
+      {
+       "at": 3.54,
+       "value": 97.5
+      }
+     ],
+     "out": 6.76,
+     "claim": "C15",
+     "unit": "\u00a2"
+    },
+    "label": {
+     "text": "THE LOSS IN EVERY DOLLAR",
+     "reveal": [
+      1.58,
+      2.2800000000000002
+     ],
+     "out": 6.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-continental-coin",
+   "asset": {
+    "file": "photo-continental-coin.jpg"
+   },
+   "credit": "Continental Dollar, 1776, pewter \u00b7 National Museum of American History via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_06",
+   "start": 36.28,
+   "end": 42.88,
+   "duration_s": 6.6,
+   "narration": {
+    "cue_ids": [
+     "E18_005",
+     "E18_006"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But the vote was not where the money went. It was where Congress admitted where the money had already gone.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.14
+      },
+      {
+       "text": "vote",
+       "at": 0.28
+      },
+      {
+       "text": "was",
+       "at": 0.58
+      },
+      {
+       "text": "not",
+       "at": 0.8
+      },
+      {
+       "text": "where",
+       "at": 1.16
+      },
+      {
+       "text": "the",
+       "at": 1.38
+      },
+      {
+       "text": "money",
+       "at": 1.54
+      },
+      {
+       "text": "went.",
+       "at": 1.74
+      },
+      {
+       "text": "It",
+       "at": 2.88
+      },
+      {
+       "text": "was",
+       "at": 2.98
+      },
+      {
+       "text": "where",
+       "at": 3.14
+      },
+      {
+       "text": "Congress",
+       "at": 3.32
+      },
+      {
+       "text": "admitted",
+       "at": 3.76
+      },
+      {
+       "text": "where",
+       "at": 4.16
+      },
+      {
+       "text": "the",
+       "at": 4.36
+      },
+      {
+       "text": "money",
+       "at": 4.48
+      },
+      {
+       "text": "had",
+       "at": 4.68
+      },
+      {
+       "text": "already",
+       "at": 4.86
+      },
+      {
+       "text": "gone.",
+       "at": 5.24
+      }
+     ],
+     "zone": "center",
+     "out": 6.6
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-door-barred",
+   "asset": {
+    "file": "photo-door-barred.jpg"
+   },
+   "credit": "Goal (i.e., Gaol?), in Walnut Street, Philadelphia LCCN2002718887 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_07",
+   "start": 42.88,
+   "end": 49.62,
+   "duration_s": 6.74,
+   "narration": {
+    "cue_id": "E18_007"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "195,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.16,
+       "value": 0
+      },
+      {
+       "at": 5.12,
+       "value": 195000000
+      }
+     ],
+     "out": 6.74,
+     "claim": "C15",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "WHO LOST THE OTHER",
+     "reveal": [
+      3.16,
+      3.8600000000000003
+     ],
+     "out": 6.74
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-archive-bundles",
+   "asset": {
+    "file": "photo-archive-bundles.jpg"
+   },
+   "credit": "Virginia paper money. 8 dollars (NYPL b11868620-5339328) \u00b7 Scan by NYPL via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_08",
+   "start": 49.62,
+   "end": 54.92,
+   "duration_s": 5.3,
+   "narration": {
+    "cue_id": "E18_008"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The answer is not a vault, a thief, or a single bad decision.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "answer",
+       "at": 0.18
+      },
+      {
+       "text": "is",
+       "at": 0.44
+      },
+      {
+       "text": "not",
+       "at": 0.62
+      },
+      {
+       "text": "a",
+       "at": 0.8
+      },
+      {
+       "text": "vault,",
+       "at": 0.98
+      },
+      {
+       "text": "a",
+       "at": 1.62
+      },
+      {
+       "text": "thief,",
+       "at": 1.72
+      },
+      {
+       "text": "or",
+       "at": 2.78
+      },
+      {
+       "text": "a",
+       "at": 2.9
+      },
+      {
+       "text": "single",
+       "at": 3.04
+      },
+      {
+       "text": "bad",
+       "at": 3.3
+      },
+      {
+       "text": "decision.",
+       "at": 3.5
+      }
+     ],
+     "zone": "center",
+     "out": 5.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-money-chest",
+   "asset": {
+    "file": "photo-money-chest.jpg"
+   },
+   "credit": "Chest MET cdi55-61-14 \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_09",
+   "start": 54.92,
+   "end": 61.28,
+   "duration_s": 6.36,
+   "narration": {
+    "cue_id": "E18_009"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "America fought the war under a Congress with no power to tax \u2014 and paid for it with a tax nobody voted for.",
+     "words": [
+      {
+       "text": "America",
+       "at": 0.0
+      },
+      {
+       "text": "fought",
+       "at": 0.12
+      },
+      {
+       "text": "the",
+       "at": 0.38
+      },
+      {
+       "text": "war",
+       "at": 0.56
+      },
+      {
+       "text": "under",
+       "at": 0.74
+      },
+      {
+       "text": "a",
+       "at": 1.02
+      },
+      {
+       "text": "Congress",
+       "at": 1.18
+      },
+      {
+       "text": "with",
+       "at": 1.52
+      },
+      {
+       "text": "no",
+       "at": 1.74
+      },
+      {
+       "text": "power",
+       "at": 2.04
+      },
+      {
+       "text": "to",
+       "at": 2.36
+      },
+      {
+       "text": "tax",
+       "at": 2.5
+      },
+      {
+       "text": "\u2014",
+       "at": 2.5
+      },
+      {
+       "text": "and",
+       "at": 3.56
+      },
+      {
+       "text": "paid",
+       "at": 3.74
+      },
+      {
+       "text": "for",
+       "at": 4.1
+      },
+      {
+       "text": "it",
+       "at": 4.32
+      },
+      {
+       "text": "with",
+       "at": 4.48
+      },
+      {
+       "text": "a",
+       "at": 4.64
+      },
+      {
+       "text": "tax",
+       "at": 4.74
+      },
+      {
+       "text": "nobody",
+       "at": 5.0
+      },
+      {
+       "text": "voted",
+       "at": 5.3
+      },
+      {
+       "text": "for.",
+       "at": 5.66
+      }
+     ],
+     "zone": "center",
+     "out": 6.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-declaration",
+   "asset": {
+    "file": "photo-declaration.jpg"
+   },
+   "credit": "Declaration of Independence (1819), by John Trumbull \u00b7 John Trumbull via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_10",
+   "start": 61.28,
+   "end": 70.22,
+   "duration_s": 8.94,
+   "narration": {
+    "cue_id": "E18_010"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It was collected quietly, in the falling value of the money in people's pockets, between the day they received it and the day they spent it.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.72
+      },
+      {
+       "text": "collected",
+       "at": 0.88
+      },
+      {
+       "text": "quietly,",
+       "at": 1.36
+      },
+      {
+       "text": "in",
+       "at": 1.9
+      },
+      {
+       "text": "the",
+       "at": 2.6
+      },
+      {
+       "text": "falling",
+       "at": 2.76
+      },
+      {
+       "text": "value",
+       "at": 3.06
+      },
+      {
+       "text": "of",
+       "at": 3.46
+      },
+      {
+       "text": "the",
+       "at": 3.64
+      },
+      {
+       "text": "money",
+       "at": 3.78
+      },
+      {
+       "text": "in",
+       "at": 4.02
+      },
+      {
+       "text": "people's",
+       "at": 4.2
+      },
+      {
+       "text": "pockets,",
+       "at": 4.52
+      },
+      {
+       "text": "between",
+       "at": 5.2
+      },
+      {
+       "text": "the",
+       "at": 6.06
+      },
+      {
+       "text": "day",
+       "at": 6.26
+      },
+      {
+       "text": "they",
+       "at": 6.38
+      },
+      {
+       "text": "received",
+       "at": 6.52
+      },
+      {
+       "text": "it",
+       "at": 6.94
+      },
+      {
+       "text": "and",
+       "at": 7.2
+      },
+      {
+       "text": "the",
+       "at": 7.58
+      },
+      {
+       "text": "day",
+       "at": 7.72
+      },
+      {
+       "text": "they",
+       "at": 7.86
+      },
+      {
+       "text": "spent",
+       "at": 7.98
+      },
+      {
+       "text": "it.",
+       "at": 8.28
+      }
+     ],
+     "zone": "center",
+     "out": 8.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-market-crowd",
+   "asset": {
+    "file": "photo-market-crowd.jpg"
+   },
+   "credit": "The Covt- Garden Morning Frolick (BM 1860,0623.29 2) \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_11",
+   "start": 70.22,
+   "end": 77.786,
+   "duration_s": 7.566,
+   "narration": {
+    "cue_id": "E18_011"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "This is the Continental dollar: how it worked, who it paid, and who paid for it.",
+     "words": [
+      {
+       "text": "This",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.94
+      },
+      {
+       "text": "the",
+       "at": 1.2
+      },
+      {
+       "text": "Continental",
+       "at": 1.32
+      },
+      {
+       "text": "dollar:",
+       "at": 1.82
+      },
+      {
+       "text": "how",
+       "at": 2.4
+      },
+      {
+       "text": "it",
+       "at": 3.12
+      },
+      {
+       "text": "worked,",
+       "at": 3.28
+      },
+      {
+       "text": "who",
+       "at": 4.386
+      },
+      {
+       "text": "it",
+       "at": 4.466
+      },
+      {
+       "text": "paid,",
+       "at": 4.626
+      },
+      {
+       "text": "and",
+       "at": 5.526
+      },
+      {
+       "text": "who",
+       "at": 5.886
+      },
+      {
+       "text": "paid",
+       "at": 5.986
+      },
+      {
+       "text": "for",
+       "at": 6.226
+      },
+      {
+       "text": "it.",
+       "at": 6.406
+      }
+     ],
+     "zone": "center",
+     "out": 7.566
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-back",
+   "asset": {
+    "file": "photo-note-back.jpg"
+   },
+   "credit": "Continental Currency one-third dollar banknote reverse (February 17, 1776) \u00b7 University of Notre Dame archves. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_12",
+   "start": 77.786,
+   "end": 80.826,
+   "duration_s": 3.04,
+   "narration": {
+    "cue_id": "E18_012"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Start with a promise, because there was one.",
+     "words": [
+      {
+       "text": "Start",
+       "at": 0.0
+      },
+      {
+       "text": "with",
+       "at": 0.3
+      },
+      {
+       "text": "a",
+       "at": 0.54
+      },
+      {
+       "text": "promise,",
+       "at": 0.62
+      },
+      {
+       "text": "because",
+       "at": 1.06
+      },
+      {
+       "text": "there",
+       "at": 1.44
+      },
+      {
+       "text": "was",
+       "at": 1.7
+      },
+      {
+       "text": "one.",
+       "at": 1.96
+      }
+     ],
+     "zone": "center",
+     "out": 3.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-quill-ink",
+   "asset": {
+    "file": "photo-quill-ink.jpg"
+   },
+   "credit": "Pen, quill (AM 609201-5) \u00b7 Unknown author Unknown author via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_13",
+   "start": 80.826,
+   "end": 88.726,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_id": "E18_013"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "2,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 3.1,
+       "value": 0
+      },
+      {
+       "at": 4.68,
+       "value": 2000000
+      }
+     ],
+     "out": 7.9,
+     "claim": "C01",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "BILLS OF CREDIT \u00b7 JUNE 22, 1775",
+     "reveal": [
+      3.1,
+      3.8
+     ],
+     "out": 7.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1775",
+   "asset": {
+    "file": "photo-note-1775.jpg"
+   },
+   "credit": "Continental Currency $3 banknote obverse (May 10, 1775) \u00b7 University of Notre Dame via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_14",
+   "start": 88.726,
+   "end": 98.446,
+   "duration_s": 9.72,
+   "narration": {
+    "cue_id": "E18_014"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The twelve colonies in confederation were pledged for their redemption, each colony to sink its share in four annual payments beginning in November 1779.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "twelve",
+       "at": 0.14
+      },
+      {
+       "text": "colonies",
+       "at": 0.4
+      },
+      {
+       "text": "in",
+       "at": 0.84
+      },
+      {
+       "text": "confederation",
+       "at": 0.96
+      },
+      {
+       "text": "were",
+       "at": 1.7
+      },
+      {
+       "text": "pledged",
+       "at": 1.9
+      },
+      {
+       "text": "for",
+       "at": 2.4
+      },
+      {
+       "text": "their",
+       "at": 2.58
+      },
+      {
+       "text": "redemption,",
+       "at": 2.72
+      },
+      {
+       "text": "each",
+       "at": 3.86
+      },
+      {
+       "text": "colony",
+       "at": 4.12
+      },
+      {
+       "text": "to",
+       "at": 4.5
+      },
+      {
+       "text": "sink",
+       "at": 4.78
+      },
+      {
+       "text": "its",
+       "at": 4.94
+      },
+      {
+       "text": "share",
+       "at": 5.16
+      },
+      {
+       "text": "in",
+       "at": 5.46
+      },
+      {
+       "text": "four",
+       "at": 5.62
+      },
+      {
+       "text": "annual",
+       "at": 5.96
+      },
+      {
+       "text": "payments",
+       "at": 6.36
+      },
+      {
+       "text": "beginning",
+       "at": 6.82
+      },
+      {
+       "text": "in",
+       "at": 7.1
+      },
+      {
+       "text": "November",
+       "at": 7.32
+      },
+      {
+       "text": "1779.",
+       "at": 7.68
+      }
+     ],
+     "zone": "center",
+     "out": 9.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-map-colonies",
+   "asset": {
+    "file": "photo-map-colonies.jpg"
+   },
+   "credit": "Mitchell Map-06full2 \u00b7 John Mitchell via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_15",
+   "start": 98.446,
+   "end": 107.2862,
+   "duration_s": 8.84,
+   "narration": {
+    "cue_id": "E18_015"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "CONTINENTAL CURRENCY",
+     "reveal": [
+      5.34,
+      6.14
+     ],
+     "out": 8.84
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 1.3035,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-continental-bill",
+   "asset": {
+    "file": "doc-continental-bill.jpg"
+   },
+   "credit": "Recto The United Colonies 8 dollars 1776 urn-3 HBS.Baker.AC 1083694 \u00b7 Hall, David (1714-1772) producer ; Sellers, William (1725-1804) producer ; United States. Continental Congress., associa via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_16",
+   "start": 107.2862,
+   "end": 111.366,
+   "duration_s": 4.08,
+   "narration": {
+    "cue_id": "E18_015"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That is not a slogan; it is a dated promise to pay.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.12
+      },
+      {
+       "text": "not",
+       "at": 0.28
+      },
+      {
+       "text": "a",
+       "at": 0.44
+      },
+      {
+       "text": "slogan;",
+       "at": 0.58
+      },
+      {
+       "text": "it",
+       "at": 1.28
+      },
+      {
+       "text": "is",
+       "at": 1.78
+      },
+      {
+       "text": "a",
+       "at": 1.9
+      },
+      {
+       "text": "dated",
+       "at": 2.06
+      },
+      {
+       "text": "promise",
+       "at": 2.32
+      },
+      {
+       "text": "to",
+       "at": 2.7
+      },
+      {
+       "text": "pay.",
+       "at": 2.88
+      }
+     ],
+     "zone": "center",
+     "out": 4.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-spanish-dollar",
+   "asset": {
+    "file": "photo-spanish-dollar.jpg"
+   },
+   "credit": "Spanish Silver 8 Reales Coin Pieces \u00b7 Mexico City Mint via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_17",
+   "start": 111.366,
+   "end": 113.986,
+   "duration_s": 2.62,
+   "narration": {
+    "cue_id": "E18_016"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "JOHN ADAMS",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 2.62,
+     "subline": "JULY 1776"
+    },
+    "focal": {
+     "x": 0.52,
+     "y": 0.214
+    }
+   },
+   "asset_id": "photo-adams",
+   "asset": {
+    "file": "photo-adams.jpg"
+   },
+   "credit": "Gilbert Stuart, John Adams, c. 1800-1815, NGA 42933 \u00b7 Gilbert Stuart via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_18",
+   "start": 113.986,
+   "end": 121.2862,
+   "duration_s": 7.3,
+   "narration": {
+    "cue_id": "E18_017"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"The Continental Currency is the great Pillar, which Supports our Cause.\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 7.3
+    },
+    "attribution": {
+     "text": "JOHN ADAMS \u00b7 JULY 1776",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 7.3
+    }
+   }
+  },
+  {
+   "shot_id": "E18_19",
+   "start": 121.2862,
+   "end": 124.746,
+   "duration_s": 3.46,
+   "narration": {
+    "cue_id": "E18_017"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But look at the machinery under the promise.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "look",
+       "at": 0.14
+      },
+      {
+       "text": "at",
+       "at": 0.52
+      },
+      {
+       "text": "the",
+       "at": 0.64
+      },
+      {
+       "text": "machinery",
+       "at": 0.76
+      },
+      {
+       "text": "under",
+       "at": 1.16
+      },
+      {
+       "text": "the",
+       "at": 1.74
+      },
+      {
+       "text": "promise.",
+       "at": 1.94
+      }
+     ],
+     "zone": "center",
+     "out": 3.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-congress-room",
+   "asset": {
+    "file": "photo-congress-room.jpg"
+   },
+   "credit": "Congress voting independence \u00b7 Robert Edge Pine / Edward Savage via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_20",
+   "start": 124.746,
+   "end": 128.826,
+   "duration_s": 4.08,
+   "narration": {
+    "cue_ids": [
+     "E18_018",
+     "E18_019"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Congress could issue the bills. Congress could not tax.",
+     "words": [
+      {
+       "text": "Congress",
+       "at": 0.0
+      },
+      {
+       "text": "could",
+       "at": 0.32
+      },
+      {
+       "text": "issue",
+       "at": 0.52
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "bills.",
+       "at": 1.04
+      },
+      {
+       "text": "Congress",
+       "at": 2.24
+      },
+      {
+       "text": "could",
+       "at": 2.38
+      },
+      {
+       "text": "not",
+       "at": 2.6
+      },
+      {
+       "text": "tax.",
+       "at": 2.74
+      }
+     ],
+     "zone": "center",
+     "out": 4.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-printing-press",
+   "asset": {
+    "file": "photo-printing-press.jpg"
+   },
+   "credit": "Verklarende tekening van het interieur van een drukkerij, RP-P-1905-5370 \u00b7 Rijksmuseum via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_21",
+   "start": 128.826,
+   "end": 135.346,
+   "duration_s": 6.52,
+   "narration": {
+    "cue_id": "E18_020"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It could only ask the states for money \u2014 requisitions, which the states often failed to pay in full.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "could",
+       "at": 0.08
+      },
+      {
+       "text": "only",
+       "at": 0.22
+      },
+      {
+       "text": "ask",
+       "at": 0.52
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "states",
+       "at": 1.06
+      },
+      {
+       "text": "for",
+       "at": 1.3
+      },
+      {
+       "text": "money",
+       "at": 1.52
+      },
+      {
+       "text": "\u2014",
+       "at": 1.52
+      },
+      {
+       "text": "requisitions,",
+       "at": 2.62
+      },
+      {
+       "text": "which",
+       "at": 3.94
+      },
+      {
+       "text": "the",
+       "at": 4.12
+      },
+      {
+       "text": "states",
+       "at": 4.3
+      },
+      {
+       "text": "often",
+       "at": 4.56
+      },
+      {
+       "text": "failed",
+       "at": 4.98
+      },
+      {
+       "text": "to",
+       "at": 5.26
+      },
+      {
+       "text": "pay",
+       "at": 5.38
+      },
+      {
+       "text": "in",
+       "at": 5.56
+      },
+      {
+       "text": "full.",
+       "at": 5.74
+      }
+     ],
+     "zone": "center",
+     "out": 6.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-state-house",
+   "asset": {
+    "file": "photo-state-house.jpg"
+   },
+   "credit": "Capitol of Maryland in Annapolis, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834729 \u00b7 Allen & Ginter / August Gast via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_22",
+   "start": 135.346,
+   "end": 140.746,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_ids": [
+     "E18_021",
+     "E18_022"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The promise had a date. The income to meet it was not Congress's to command.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "promise",
+       "at": 0.12
+      },
+      {
+       "text": "had",
+       "at": 0.48
+      },
+      {
+       "text": "a",
+       "at": 0.76
+      },
+      {
+       "text": "date.",
+       "at": 0.88
+      },
+      {
+       "text": "The",
+       "at": 1.96
+      },
+      {
+       "text": "income",
+       "at": 2.06
+      },
+      {
+       "text": "to",
+       "at": 2.44
+      },
+      {
+       "text": "meet",
+       "at": 2.64
+      },
+      {
+       "text": "it",
+       "at": 2.78
+      },
+      {
+       "text": "was",
+       "at": 2.9
+      },
+      {
+       "text": "not",
+       "at": 3.18
+      },
+      {
+       "text": "Congress's",
+       "at": 3.42
+      },
+      {
+       "text": "to",
+       "at": 3.96
+      },
+      {
+       "text": "command.",
+       "at": 4.12
+      }
+     ],
+     "zone": "center",
+     "out": 5.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ledger-book",
+   "asset": {
+    "file": "photo-ledger-book.jpg"
+   },
+   "credit": "Account Book of Thomas Mister Wellcome L0025336 \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_23",
+   "start": 140.746,
+   "end": 147.706,
+   "duration_s": 6.96,
+   "narration": {
+    "cue_id": "E18_023"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Everything that follows comes from that gap: a government that could print the promise, but could not tax to keep it.",
+     "words": [
+      {
+       "text": "Everything",
+       "at": 0.0
+      },
+      {
+       "text": "that",
+       "at": 0.22
+      },
+      {
+       "text": "follows",
+       "at": 0.46
+      },
+      {
+       "text": "comes",
+       "at": 0.84
+      },
+      {
+       "text": "from",
+       "at": 1.2
+      },
+      {
+       "text": "that",
+       "at": 1.4
+      },
+      {
+       "text": "gap:",
+       "at": 1.58
+      },
+      {
+       "text": "a",
+       "at": 2.64
+      },
+      {
+       "text": "government",
+       "at": 2.72
+      },
+      {
+       "text": "that",
+       "at": 3.06
+      },
+      {
+       "text": "could",
+       "at": 3.3
+      },
+      {
+       "text": "print",
+       "at": 3.5
+      },
+      {
+       "text": "the",
+       "at": 3.74
+      },
+      {
+       "text": "promise,",
+       "at": 3.88
+      },
+      {
+       "text": "but",
+       "at": 4.18
+      },
+      {
+       "text": "could",
+       "at": 4.54
+      },
+      {
+       "text": "not",
+       "at": 4.78
+      },
+      {
+       "text": "tax",
+       "at": 4.96
+      },
+      {
+       "text": "to",
+       "at": 5.28
+      },
+      {
+       "text": "keep",
+       "at": 5.44
+      },
+      {
+       "text": "it.",
+       "at": 5.64
+      }
+     ],
+     "zone": "center",
+     "out": 6.96
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-philadelphia-1776",
+   "asset": {
+    "file": "photo-philadelphia-1776.jpg"
+   },
+   "credit": "Arch Street Ferry, Philadelphia, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 3ArchStFerry-000002 \u00b7 William Russell Birch via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_24",
+   "start": 147.706,
+   "end": 156.712,
+   "duration_s": 9.006,
+   "narration": {
+    "cue_id": "E18_024"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Notice what the design asked of an ordinary holder: a claim on taxes the separate states had yet to levy, in a war whose outcome nobody could promise.",
+     "words": [
+      {
+       "text": "Notice",
+       "at": 0.0
+      },
+      {
+       "text": "what",
+       "at": 0.14
+      },
+      {
+       "text": "the",
+       "at": 0.346
+      },
+      {
+       "text": "design",
+       "at": 0.466
+      },
+      {
+       "text": "asked",
+       "at": 0.846
+      },
+      {
+       "text": "of",
+       "at": 1.286
+      },
+      {
+       "text": "an",
+       "at": 1.506
+      },
+      {
+       "text": "ordinary",
+       "at": 1.626
+      },
+      {
+       "text": "holder:",
+       "at": 2.006
+      },
+      {
+       "text": "a",
+       "at": 3.186
+      },
+      {
+       "text": "claim",
+       "at": 3.286
+      },
+      {
+       "text": "on",
+       "at": 3.526
+      },
+      {
+       "text": "taxes",
+       "at": 3.706
+      },
+      {
+       "text": "the",
+       "at": 4.146
+      },
+      {
+       "text": "separate",
+       "at": 4.346
+      },
+      {
+       "text": "states",
+       "at": 4.666
+      },
+      {
+       "text": "had",
+       "at": 4.926
+      },
+      {
+       "text": "yet",
+       "at": 5.106
+      },
+      {
+       "text": "to",
+       "at": 5.246
+      },
+      {
+       "text": "levy,",
+       "at": 5.426
+      },
+      {
+       "text": "in",
+       "at": 5.626
+      },
+      {
+       "text": "a",
+       "at": 6.286
+      },
+      {
+       "text": "war",
+       "at": 6.426
+      },
+      {
+       "text": "whose",
+       "at": 6.666
+      },
+      {
+       "text": "outcome",
+       "at": 6.886
+      },
+      {
+       "text": "nobody",
+       "at": 7.286
+      },
+      {
+       "text": "could",
+       "at": 7.626
+      },
+      {
+       "text": "promise.",
+       "at": 7.806
+      }
+     ],
+     "zone": "center",
+     "out": 9.006
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-farm-family",
+   "asset": {
+    "file": "photo-farm-family.jpg"
+   },
+   "credit": "Christian Wilhelm Ernst Dietrich, gen. Dietricy (1712 - 1774) - Farmer Family in Front of their House - 1749 - Gem\u00e4ldegalerie \u00b7 Christian Wilhelm Ernst Dietrich via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_25",
+   "start": 156.712,
+   "end": 166.732,
+   "duration_s": 10.02,
+   "narration": {
+    "cue_ids": [
+     "E18_025",
+     "E18_026"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The bill asked him to wait \u2014 four annual payments, beginning more than four years after the first issue. While he waited, the war had to be paid for now.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "bill",
+       "at": 0.1
+      },
+      {
+       "text": "asked",
+       "at": 0.3
+      },
+      {
+       "text": "him",
+       "at": 0.68
+      },
+      {
+       "text": "to",
+       "at": 0.82
+      },
+      {
+       "text": "wait",
+       "at": 1.0
+      },
+      {
+       "text": "\u2014",
+       "at": 1.0
+      },
+      {
+       "text": "four",
+       "at": 1.96
+      },
+      {
+       "text": "annual",
+       "at": 2.2
+      },
+      {
+       "text": "payments,",
+       "at": 2.56
+      },
+      {
+       "text": "beginning",
+       "at": 3.0
+      },
+      {
+       "text": "more",
+       "at": 3.56
+      },
+      {
+       "text": "than",
+       "at": 3.86
+      },
+      {
+       "text": "four",
+       "at": 4.02
+      },
+      {
+       "text": "years",
+       "at": 4.26
+      },
+      {
+       "text": "after",
+       "at": 4.52
+      },
+      {
+       "text": "the",
+       "at": 4.82
+      },
+      {
+       "text": "first",
+       "at": 4.96
+      },
+      {
+       "text": "issue.",
+       "at": 5.16
+      },
+      {
+       "text": "While",
+       "at": 6.48
+      },
+      {
+       "text": "he",
+       "at": 6.64
+      },
+      {
+       "text": "waited,",
+       "at": 6.8
+      },
+      {
+       "text": "the",
+       "at": 7.5
+      },
+      {
+       "text": "war",
+       "at": 7.6
+      },
+      {
+       "text": "had",
+       "at": 7.84
+      },
+      {
+       "text": "to",
+       "at": 7.98
+      },
+      {
+       "text": "be",
+       "at": 8.1
+      },
+      {
+       "text": "paid",
+       "at": 8.18
+      },
+      {
+       "text": "for",
+       "at": 8.4
+      },
+      {
+       "text": "now.",
+       "at": 8.64
+      }
+     ],
+     "zone": "center",
+     "out": 10.02
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-camp",
+   "asset": {
+    "file": "photo-camp.jpg"
+   },
+   "credit": "The March to Valley Forge William Trego \u00b7 William B. T. Trego via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_26",
+   "start": 166.732,
+   "end": 171.292,
+   "duration_s": 4.56,
+   "narration": {
+    "cue_ids": [
+     "E18_027",
+     "E18_028"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "6,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.62,
+       "value": 0
+      },
+      {
+       "at": 2.2,
+       "value": 6000000
+      }
+     ],
+     "out": 4.56,
+     "claim": "C03",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "PRINTED IN 1775",
+     "reveal": [
+      0.62,
+      1.3199999999999998
+     ],
+     "out": 4.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-print-shop",
+   "asset": {
+    "file": "photo-print-shop.jpg"
+   },
+   "credit": "Imprimerie en lettres, l'op\u00e9ration de la casse - AB s. LCCN2006691774 \u00b7 Diderot, Denis, 1713-1784.; Alembert, Jean Le Rond d', 1717-1783.; Mouchon, Pierre, 1733-1797. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_27",
+   "start": 171.292,
+   "end": 176.152,
+   "duration_s": 4.86,
+   "narration": {
+    "cue_ids": [
+     "E18_029",
+     "E18_030"
+    ]
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "13,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 19000000
+      },
+      {
+       "at": 2.52,
+       "value": 13000000
+      }
+     ],
+     "out": 4.86,
+     "claim": "C03",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "1776 \u00b7 THEN 1777",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 4.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-bank-counter",
+   "asset": {
+    "file": "photo-bank-counter.jpg"
+   },
+   "credit": "David Teniers the younger - The Money Changer - 1919.7 - Yale University Art Gallery \u00b7 David Teniers the Younger via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_28",
+   "start": 176.152,
+   "end": 181.132,
+   "duration_s": 4.98,
+   "narration": {
+    "cue_id": "E18_031"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "63,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.05,
+       "value": 0
+      },
+      {
+       "at": 2.86,
+       "value": 63000000
+      }
+     ],
+     "out": 4.98,
+     "claim": "C03",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "1778 \u00b7 AND 1779",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 4.98
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-coin-scale",
+   "asset": {
+    "file": "photo-coin-scale.jpg"
+   },
+   "credit": "Money weight balance, German. 1754 Wellcome M0014002 \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_29",
+   "start": 181.132,
+   "end": 186.072,
+   "duration_s": 4.94,
+   "narration": {
+    "cue_id": "E18_032"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "77",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 2.74,
+       "value": 77
+      }
+     ],
+     "out": 4.94,
+     "claim": "C04",
+     "unit": "%"
+    },
+    "label": {
+     "text": "OF CONGRESSIONAL SPENDING",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 4.94
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-battle",
+   "asset": {
+    "file": "photo-battle.jpg"
+   },
+   "credit": "Battle of Lexington, 1775 \u00b7 Godefroy, Fran\u00e7ois, 1743?-1819 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_30",
+   "start": 186.072,
+   "end": 190.572,
+   "duration_s": 4.5,
+   "narration": {
+    "cue_id": "E18_033"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The states printed roughly as much again beside it, in their own bills.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "states",
+       "at": 0.14
+      },
+      {
+       "text": "printed",
+       "at": 0.44
+      },
+      {
+       "text": "roughly",
+       "at": 1.08
+      },
+      {
+       "text": "as",
+       "at": 1.48
+      },
+      {
+       "text": "much",
+       "at": 1.74
+      },
+      {
+       "text": "again",
+       "at": 1.96
+      },
+      {
+       "text": "beside",
+       "at": 2.18
+      },
+      {
+       "text": "it,",
+       "at": 2.56
+      },
+      {
+       "text": "in",
+       "at": 2.74
+      },
+      {
+       "text": "their",
+       "at": 2.9
+      },
+      {
+       "text": "own",
+       "at": 3.04
+      },
+      {
+       "text": "bills.",
+       "at": 3.22
+      }
+     ],
+     "zone": "center",
+     "out": 4.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-river-ferry",
+   "asset": {
+    "file": "photo-river-ferry.jpg"
+   },
+   "credit": "Grays Ferry Washington reception 1789 vLOC 30580v \u00b7 Charles Willson Peale / James Trenchard via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_31",
+   "start": 190.572,
+   "end": 195.972,
+   "duration_s": 5.4,
+   "narration": {
+    "cue_id": "E18_034"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "After the twenty-ninth of November, 1779, Congress issued no more of the old bills.",
+     "words": [
+      {
+       "text": "After",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.18
+      },
+      {
+       "text": "twenty-ninth",
+       "at": 0.32
+      },
+      {
+       "text": "of",
+       "at": 0.8
+      },
+      {
+       "text": "November,",
+       "at": 0.88
+      },
+      {
+       "text": "1779,",
+       "at": 1.36
+      },
+      {
+       "text": "Congress",
+       "at": 2.68
+      },
+      {
+       "text": "issued",
+       "at": 2.94
+      },
+      {
+       "text": "no",
+       "at": 3.32
+      },
+      {
+       "text": "more",
+       "at": 3.52
+      },
+      {
+       "text": "of",
+       "at": 3.72
+      },
+      {
+       "text": "the",
+       "at": 3.84
+      },
+      {
+       "text": "old",
+       "at": 3.94
+      },
+      {
+       "text": "bills.",
+       "at": 4.1
+      }
+     ],
+     "zone": "center",
+     "out": 5.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1778",
+   "asset": {
+    "file": "photo-note-1778.jpg"
+   },
+   "credit": "Continental $50 note 1778 \u00b7 Francis Hopkinson (original note) via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_32",
+   "start": 195.972,
+   "end": 200.872,
+   "duration_s": 4.9,
+   "narration": {
+    "cue_ids": [
+     "E18_035",
+     "E18_036"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now follow one of those dollars. A soldier or a supplier is paid in paper.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "follow",
+       "at": 0.3
+      },
+      {
+       "text": "one",
+       "at": 0.64
+      },
+      {
+       "text": "of",
+       "at": 0.82
+      },
+      {
+       "text": "those",
+       "at": 0.94
+      },
+      {
+       "text": "dollars.",
+       "at": 1.1
+      },
+      {
+       "text": "A",
+       "at": 2.16
+      },
+      {
+       "text": "soldier",
+       "at": 2.24
+      },
+      {
+       "text": "or",
+       "at": 2.58
+      },
+      {
+       "text": "a",
+       "at": 2.82
+      },
+      {
+       "text": "supplier",
+       "at": 2.98
+      },
+      {
+       "text": "is",
+       "at": 3.4
+      },
+      {
+       "text": "paid",
+       "at": 3.62
+      },
+      {
+       "text": "in",
+       "at": 3.82
+      },
+      {
+       "text": "paper.",
+       "at": 3.94
+      }
+     ],
+     "zone": "center",
+     "out": 4.9
+    },
+    "focal": {
+     "x": 0.63,
+     "y": 0.2
+    }
+   },
+   "asset_id": "photo-soldier",
+   "asset": {
+    "file": "photo-soldier.jpg"
+   },
+   "credit": "The American Soldier 1781 \u00b7 H. Charles McBarron, Jr. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_33",
+   "start": 200.872,
+   "end": 204.912,
+   "duration_s": 4.04,
+   "narration": {
+    "cue_ids": [
+     "E18_037",
+     "E18_038"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "He holds it while prices move. He spends it for less than it bought when he took it.",
+     "groups": [
+      {
+       "text": "He holds it while prices move.",
+       "at": 0.0
+      },
+      {
+       "text": "He spends it for less than it bought when he took it.",
+       "at": 1.36
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.04
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-merchant-shop",
+   "asset": {
+    "file": "photo-merchant-shop.jpg"
+   },
+   "credit": "William Hogarth - Beer Street \u00b7 William Hogarth/Samuel Davenport via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_34",
+   "start": 204.912,
+   "end": 212.812,
+   "duration_s": 7.9,
+   "narration": {
+    "cue_ids": [
+     "E18_039",
+     "E18_040"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The difference did not vanish; it paid for the war. Multiply that by every hand the money passed through, and you have the mechanism.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "difference",
+       "at": 0.54
+      },
+      {
+       "text": "did",
+       "at": 0.92
+      },
+      {
+       "text": "not",
+       "at": 1.1
+      },
+      {
+       "text": "vanish;",
+       "at": 1.28
+      },
+      {
+       "text": "it",
+       "at": 1.86
+      },
+      {
+       "text": "paid",
+       "at": 2.4
+      },
+      {
+       "text": "for",
+       "at": 2.56
+      },
+      {
+       "text": "the",
+       "at": 2.72
+      },
+      {
+       "text": "war.",
+       "at": 2.82
+      },
+      {
+       "text": "Multiply",
+       "at": 3.46
+      },
+      {
+       "text": "that",
+       "at": 4.24
+      },
+      {
+       "text": "by",
+       "at": 4.46
+      },
+      {
+       "text": "every",
+       "at": 4.6
+      },
+      {
+       "text": "hand",
+       "at": 4.96
+      },
+      {
+       "text": "the",
+       "at": 5.12
+      },
+      {
+       "text": "money",
+       "at": 5.26
+      },
+      {
+       "text": "passed",
+       "at": 5.42
+      },
+      {
+       "text": "through,",
+       "at": 5.7
+      },
+      {
+       "text": "and",
+       "at": 5.96
+      },
+      {
+       "text": "you",
+       "at": 6.34
+      },
+      {
+       "text": "have",
+       "at": 6.44
+      },
+      {
+       "text": "the",
+       "at": 6.68
+      },
+      {
+       "text": "mechanism.",
+       "at": 6.8
+      }
+     ],
+     "zone": "center",
+     "out": 7.9
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-harbor-ships",
+   "asset": {
+    "file": "photo-harbor-ships.jpg"
+   },
+   "credit": "The City and Port of Philadelphia, on the River Delaware from Kensington, by William Russell Birch, 1800, hand-colored engraving, from the National Portrait Gallery - NPG-AD NPG 2013 5 5PortofPhiladelphiadet-000002 \u00b7 William Russell Birch via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_35",
+   "start": 212.812,
+   "end": 215.812,
+   "duration_s": 3.0,
+   "narration": {
+    "cue_id": "E18_041"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Early on, law tried to freeze the value in place.",
+     "words": [
+      {
+       "text": "Early",
+       "at": 0.0
+      },
+      {
+       "text": "on,",
+       "at": 0.48
+      },
+      {
+       "text": "law",
+       "at": 1.18
+      },
+      {
+       "text": "tried",
+       "at": 1.28
+      },
+      {
+       "text": "to",
+       "at": 1.48
+      },
+      {
+       "text": "freeze",
+       "at": 1.7
+      },
+      {
+       "text": "the",
+       "at": 1.9
+      },
+      {
+       "text": "value",
+       "at": 2.02
+      },
+      {
+       "text": "in",
+       "at": 2.32
+      },
+      {
+       "text": "place.",
+       "at": 2.44
+      }
+     ],
+     "zone": "center",
+     "out": 3.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-court-debt",
+   "asset": {
+    "file": "photo-court-debt.jpg"
+   },
+   "credit": "Andrew Hamilton defending John Peter Zenger in court, 1734-5 LCCN2006687175 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_36",
+   "start": 215.812,
+   "end": 224.1186,
+   "duration_s": 8.307,
+   "narration": {
+    "cue_id": "E18_042"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"deemed, published, and treated as an enemy of his country\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 8.307
+    },
+    "attribution": {
+     "text": "CONGRESS \u00b7 JANUARY 1776",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 8.307
+    }
+   }
+  },
+  {
+   "shot_id": "E18_37",
+   "start": 224.1186,
+   "end": 232.879,
+   "duration_s": 8.76,
+   "narration": {
+    "cue_id": "E18_042"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The states made the bills legal tender; in Pennsylvania, from January 1777, refusing them meant forfeiting the debt itself.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "states",
+       "at": 0.14
+      },
+      {
+       "text": "made",
+       "at": 0.42
+      },
+      {
+       "text": "the",
+       "at": 0.96
+      },
+      {
+       "text": "bills",
+       "at": 1.1
+      },
+      {
+       "text": "legal",
+       "at": 1.28
+      },
+      {
+       "text": "tender;",
+       "at": 1.64
+      },
+      {
+       "text": "in",
+       "at": 2.84
+      },
+      {
+       "text": "Pennsylvania,",
+       "at": 2.9
+      },
+      {
+       "text": "from",
+       "at": 3.72
+      },
+      {
+       "text": "January",
+       "at": 3.94
+      },
+      {
+       "text": "1777,",
+       "at": 4.34
+      },
+      {
+       "text": "refusing",
+       "at": 5.88
+      },
+      {
+       "text": "them",
+       "at": 6.1
+      },
+      {
+       "text": "meant",
+       "at": 6.3
+      },
+      {
+       "text": "forfeiting",
+       "at": 6.46
+      },
+      {
+       "text": "the",
+       "at": 6.92
+      },
+      {
+       "text": "debt",
+       "at": 7.1
+      },
+      {
+       "text": "itself.",
+       "at": 7.26
+      }
+     ],
+     "zone": "center",
+     "out": 8.76
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-philadelphia-market",
+   "asset": {
+    "file": "photo-philadelphia-market.jpg"
+   },
+   "credit": "High Street Market, Philadelphia (NYPL b12349150-420831) \u00b7 Scan by NYPL via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_38",
+   "start": 232.879,
+   "end": 242.079,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_ids": [
+     "E18_043",
+     "E18_044"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A creditor could be forced to take falling paper at face value, and a debtor could discharge an old debt cheaply. And Britain pressed on the same wound.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "creditor",
+       "at": 0.06
+      },
+      {
+       "text": "could",
+       "at": 0.38
+      },
+      {
+       "text": "be",
+       "at": 0.88
+      },
+      {
+       "text": "forced",
+       "at": 1.0
+      },
+      {
+       "text": "to",
+       "at": 1.24
+      },
+      {
+       "text": "take",
+       "at": 1.4
+      },
+      {
+       "text": "falling",
+       "at": 1.56
+      },
+      {
+       "text": "paper",
+       "at": 1.88
+      },
+      {
+       "text": "at",
+       "at": 2.2
+      },
+      {
+       "text": "face",
+       "at": 2.38
+      },
+      {
+       "text": "value,",
+       "at": 2.58
+      },
+      {
+       "text": "and",
+       "at": 3.5
+      },
+      {
+       "text": "a",
+       "at": 3.54
+      },
+      {
+       "text": "debtor",
+       "at": 3.7
+      },
+      {
+       "text": "could",
+       "at": 3.86
+      },
+      {
+       "text": "discharge",
+       "at": 4.4
+      },
+      {
+       "text": "an",
+       "at": 4.8
+      },
+      {
+       "text": "old",
+       "at": 5.0
+      },
+      {
+       "text": "debt",
+       "at": 5.18
+      },
+      {
+       "text": "cheaply.",
+       "at": 5.4
+      },
+      {
+       "text": "And",
+       "at": 6.66
+      },
+      {
+       "text": "Britain",
+       "at": 6.96
+      },
+      {
+       "text": "pressed",
+       "at": 7.28
+      },
+      {
+       "text": "on",
+       "at": 7.66
+      },
+      {
+       "text": "the",
+       "at": 7.84
+      },
+      {
+       "text": "same",
+       "at": 7.96
+      },
+      {
+       "text": "wound.",
+       "at": 8.26
+      }
+     ],
+     "zone": "center",
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-handshake-deal",
+   "asset": {
+    "file": "photo-handshake-deal.jpg"
+   },
+   "credit": "Gezicht op de Beurs te Rotterdam, RP-P-AO-13-19 \u00b7 Rijksmuseum via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_39",
+   "start": 242.079,
+   "end": 247.9386,
+   "duration_s": 5.86,
+   "narration": {
+    "cue_id": "E18_045"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "From 1776 a press aboard HMS Phoenix in New York harbor printed counterfeit Continentals,",
+     "words": [
+      {
+       "text": "From",
+       "at": 0.0
+      },
+      {
+       "text": "1776",
+       "at": 0.14
+      },
+      {
+       "text": "a",
+       "at": 1.62
+      },
+      {
+       "text": "press",
+       "at": 1.64
+      },
+      {
+       "text": "aboard",
+       "at": 1.86
+      },
+      {
+       "text": "HMS",
+       "at": 2.02
+      },
+      {
+       "text": "Phoenix",
+       "at": 2.54
+      },
+      {
+       "text": "in",
+       "at": 2.8
+      },
+      {
+       "text": "New",
+       "at": 3.04
+      },
+      {
+       "text": "York",
+       "at": 3.2
+      },
+      {
+       "text": "harbor",
+       "at": 3.38
+      },
+      {
+       "text": "printed",
+       "at": 3.62
+      },
+      {
+       "text": "counterfeit",
+       "at": 4.02
+      },
+      {
+       "text": "Continentals,",
+       "at": 4.58
+      }
+     ],
+     "zone": "center",
+     "out": 5.86
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-warship",
+   "asset": {
+    "file": "photo-warship.jpg"
+   },
+   "credit": "The Phoenix and the Rose engaged by the enemy's fire ships and galleys on Aug. 16, 1776, 08-16-1776 - NARA - 532907 \u00b7 After Dominic Serres via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_40",
+   "start": 247.9386,
+   "end": 252.3386,
+   "duration_s": 4.4,
+   "narration": {
+    "cue_id": "E18_045"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and by April 1777 an advertisement in occupied New York offered:",
+     "words": [
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "by",
+       "at": 0.08
+      },
+      {
+       "text": "April",
+       "at": 0.16
+      },
+      {
+       "text": "1777",
+       "at": 0.42
+      },
+      {
+       "text": "an",
+       "at": 1.84
+      },
+      {
+       "text": "advertisement",
+       "at": 1.92
+      },
+      {
+       "text": "in",
+       "at": 2.46
+      },
+      {
+       "text": "occupied",
+       "at": 2.64
+      },
+      {
+       "text": "New",
+       "at": 3.06
+      },
+      {
+       "text": "York",
+       "at": 3.28
+      },
+      {
+       "text": "offered:",
+       "at": 3.48
+      }
+     ],
+     "zone": "center",
+     "out": 4.4
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ny-harbor",
+   "asset": {
+    "file": "photo-ny-harbor.jpg"
+   },
+   "credit": "View of the Narrows between Long Island & Staaten Island with our fleet at anchor & Lord Howe coming in-taken from the height above the Waterg. Place Staaten Island. 12th July 1776 (NYPL Hades-1847065-ps spn 319) \u00b7 Scan by NYPL via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_41",
+   "start": 252.3386,
+   "end": 259.4986,
+   "duration_s": 7.16,
+   "narration": {
+    "cue_id": "E18_045"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 7.16
+    },
+    "attribution": {
+     "text": "NEW YORK \u00b7 APRIL 1777",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 7.16
+    }
+   }
+  },
+  {
+   "shot_id": "E18_42",
+   "start": 259.4986,
+   "end": 266.939,
+   "duration_s": 7.44,
+   "narration": {
+    "cue_id": "E18_045"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "How much fake paper circulated, nobody knows; the estimates are disputed, and this episode will not invent a total.",
+     "words": [
+      {
+       "text": "How",
+       "at": 0.0
+      },
+      {
+       "text": "much",
+       "at": 0.1
+      },
+      {
+       "text": "fake",
+       "at": 0.28
+      },
+      {
+       "text": "paper",
+       "at": 0.48
+      },
+      {
+       "text": "circulated,",
+       "at": 0.76
+      },
+      {
+       "text": "nobody",
+       "at": 1.7
+      },
+      {
+       "text": "knows;",
+       "at": 1.88
+      },
+      {
+       "text": "the",
+       "at": 2.67
+      },
+      {
+       "text": "estimates",
+       "at": 2.76
+      },
+      {
+       "text": "are",
+       "at": 3.2
+      },
+      {
+       "text": "disputed,",
+       "at": 3.44
+      },
+      {
+       "text": "and",
+       "at": 4.58
+      },
+      {
+       "text": "this",
+       "at": 4.7
+      },
+      {
+       "text": "episode",
+       "at": 4.88
+      },
+      {
+       "text": "will",
+       "at": 5.32
+      },
+      {
+       "text": "not",
+       "at": 5.52
+      },
+      {
+       "text": "invent",
+       "at": 5.72
+      },
+      {
+       "text": "a",
+       "at": 6.12
+      },
+      {
+       "text": "total.",
+       "at": 6.3
+      }
+     ],
+     "zone": "center",
+     "out": 7.44
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-counterfeit-note",
+   "asset": {
+    "file": "photo-counterfeit-note.jpg"
+   },
+   "credit": "Continental Currency $30 banknote obverse (November 2, 1776) \u00b7 University of Notre Dame via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_43",
+   "start": 266.939,
+   "end": 273.219,
+   "duration_s": 6.28,
+   "narration": {
+    "cue_id": "E18_046"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "What is documented is the direction: every doubtful bill made every genuine bill harder to trust.",
+     "words": [
+      {
+       "text": "What",
+       "at": 0.0
+      },
+      {
+       "text": "is",
+       "at": 0.12
+      },
+      {
+       "text": "documented",
+       "at": 0.28
+      },
+      {
+       "text": "is",
+       "at": 0.88
+      },
+      {
+       "text": "the",
+       "at": 1.22
+      },
+      {
+       "text": "direction:",
+       "at": 1.36
+      },
+      {
+       "text": "every",
+       "at": 1.78
+      },
+      {
+       "text": "doubtful",
+       "at": 2.7
+      },
+      {
+       "text": "bill",
+       "at": 3.28
+      },
+      {
+       "text": "made",
+       "at": 3.44
+      },
+      {
+       "text": "every",
+       "at": 3.68
+      },
+      {
+       "text": "genuine",
+       "at": 4.02
+      },
+      {
+       "text": "bill",
+       "at": 4.54
+      },
+      {
+       "text": "harder",
+       "at": 4.78
+      },
+      {
+       "text": "to",
+       "at": 5.1
+      },
+      {
+       "text": "trust.",
+       "at": 5.3
+      }
+     ],
+     "zone": "center",
+     "out": 6.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-street-ny-1780",
+   "asset": {
+    "file": "photo-street-ny-1780.jpg"
+   },
+   "credit": "Washington's grand entry into New York, Nov. 25th, 1783 \u00b7 Alphonse Bigot / Thomas S. Sinclair via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_44",
+   "start": 273.219,
+   "end": 278.7186,
+   "duration_s": 5.5,
+   "narration": {
+    "cue_id": "E18_047"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"This operated significantly in depreciating the whole mass.\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 5.5
+    },
+    "attribution": {
+     "text": "BENJAMIN FRANKLIN \u00b7 LATER",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 5.5
+    }
+   }
+  },
+  {
+   "shot_id": "E18_45",
+   "start": 278.7186,
+   "end": 283.879,
+   "duration_s": 5.16,
+   "narration": {
+    "cue_id": "E18_047"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "One pressure among several \u2014 not the whole story, and never the only cause.",
+     "words": [
+      {
+       "text": "One",
+       "at": 0.0
+      },
+      {
+       "text": "pressure",
+       "at": 0.54
+      },
+      {
+       "text": "among",
+       "at": 0.94
+      },
+      {
+       "text": "several",
+       "at": 1.24
+      },
+      {
+       "text": "\u2014",
+       "at": 1.24
+      },
+      {
+       "text": "not",
+       "at": 1.86
+      },
+      {
+       "text": "the",
+       "at": 2.4
+      },
+      {
+       "text": "whole",
+       "at": 2.54
+      },
+      {
+       "text": "story,",
+       "at": 2.72
+      },
+      {
+       "text": "and",
+       "at": 3.12
+      },
+      {
+       "text": "never",
+       "at": 3.48
+      },
+      {
+       "text": "the",
+       "at": 3.92
+      },
+      {
+       "text": "only",
+       "at": 4.12
+      },
+      {
+       "text": "cause.",
+       "at": 4.4
+      }
+     ],
+     "zone": "lower",
+     "out": 5.16
+    },
+    "focal": {
+     "x": 0.525,
+     "y": 0.188
+    }
+   },
+   "asset_id": "photo-franklin",
+   "asset": {
+    "file": "photo-franklin.jpg"
+   },
+   "credit": "Joseph Siffrein Duplessis - Benjamin Franklin - Google Art Project \u00b7 Joseph-Siffred Duplessis via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_46",
+   "start": 283.879,
+   "end": 293.539,
+   "duration_s": 9.66,
+   "narration": {
+    "cue_ids": [
+     "E18_048",
+     "E18_049"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And see the trap these tender laws built. The longer a man held the paper, the more of the tax he paid; so everyone spent it as fast as he could.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "see",
+       "at": 0.58
+      },
+      {
+       "text": "the",
+       "at": 0.72
+      },
+      {
+       "text": "trap",
+       "at": 0.84
+      },
+      {
+       "text": "these",
+       "at": 1.26
+      },
+      {
+       "text": "tender",
+       "at": 1.48
+      },
+      {
+       "text": "laws",
+       "at": 1.82
+      },
+      {
+       "text": "built.",
+       "at": 2.06
+      },
+      {
+       "text": "The",
+       "at": 2.72
+      },
+      {
+       "text": "longer",
+       "at": 3.28
+      },
+      {
+       "text": "a",
+       "at": 3.62
+      },
+      {
+       "text": "man",
+       "at": 3.78
+      },
+      {
+       "text": "held",
+       "at": 3.96
+      },
+      {
+       "text": "the",
+       "at": 4.22
+      },
+      {
+       "text": "paper,",
+       "at": 4.36
+      },
+      {
+       "text": "the",
+       "at": 4.86
+      },
+      {
+       "text": "more",
+       "at": 5.2
+      },
+      {
+       "text": "of",
+       "at": 5.42
+      },
+      {
+       "text": "the",
+       "at": 5.56
+      },
+      {
+       "text": "tax",
+       "at": 5.66
+      },
+      {
+       "text": "he",
+       "at": 6.04
+      },
+      {
+       "text": "paid;",
+       "at": 6.18
+      },
+      {
+       "text": "so",
+       "at": 6.62
+      },
+      {
+       "text": "everyone",
+       "at": 7.22
+      },
+      {
+       "text": "spent",
+       "at": 7.5
+      },
+      {
+       "text": "it",
+       "at": 7.88
+      },
+      {
+       "text": "as",
+       "at": 8.0
+      },
+      {
+       "text": "fast",
+       "at": 8.14
+      },
+      {
+       "text": "as",
+       "at": 8.4
+      },
+      {
+       "text": "he",
+       "at": 8.54
+      },
+      {
+       "text": "could.",
+       "at": 8.66
+      }
+     ],
+     "zone": "center",
+     "out": 9.66
+    },
+    "focal": {
+     "x": 0.735,
+     "y": 0.448
+    }
+   },
+   "asset_id": "photo-bread-shop",
+   "asset": {
+    "file": "photo-bread-shop.jpg"
+   },
+   "credit": "Gabri\u00ebl Metsu (1629-1667), A Baker Blowing his Horn, c.1660-3. \u00b7 Gabriel Metsu via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_47",
+   "start": 293.539,
+   "end": 299.365,
+   "duration_s": 5.826,
+   "narration": {
+    "cue_id": "E18_050"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Refusing it could cost the lender his whole debt; accepting it cost him the drop in value while it sat in his hands.",
+     "groups": [
+      {
+       "text": "Refusing it could cost the lender his whole debt;",
+       "at": -0.0
+      },
+      {
+       "text": "accepting it cost him the drop in value while it sat in his hands.",
+       "at": 2.846
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.826
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-clerk-writing",
+   "asset": {
+    "file": "photo-clerk-writing.jpg"
+   },
+   "credit": "William Hogarth - Industry and Idleness, Plate 4; The Industrious 'Prentice a Favourite, and entrusted by his Master \u00b7 William Hogarth via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_48",
+   "start": 299.365,
+   "end": 306.825,
+   "duration_s": 7.46,
+   "narration": {
+    "cue_id": "E18_051"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "There was no safe way to hold the Revolution's money \u2014 only a choice of which loss to take.",
+     "words": [
+      {
+       "text": "There",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.92
+      },
+      {
+       "text": "no",
+       "at": 1.1
+      },
+      {
+       "text": "safe",
+       "at": 1.28
+      },
+      {
+       "text": "way",
+       "at": 1.64
+      },
+      {
+       "text": "to",
+       "at": 1.86
+      },
+      {
+       "text": "hold",
+       "at": 2.06
+      },
+      {
+       "text": "the",
+       "at": 2.32
+      },
+      {
+       "text": "Revolution's",
+       "at": 2.48
+      },
+      {
+       "text": "money",
+       "at": 3.02
+      },
+      {
+       "text": "\u2014",
+       "at": 3.02
+      },
+      {
+       "text": "only",
+       "at": 3.16
+      },
+      {
+       "text": "a",
+       "at": 4.18
+      },
+      {
+       "text": "choice",
+       "at": 4.34
+      },
+      {
+       "text": "of",
+       "at": 4.7
+      },
+      {
+       "text": "which",
+       "at": 4.92
+      },
+      {
+       "text": "loss",
+       "at": 5.16
+      },
+      {
+       "text": "to",
+       "at": 5.56
+      },
+      {
+       "text": "take.",
+       "at": 5.78
+      }
+     ],
+     "zone": "center",
+     "out": 7.46
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-winter-camp",
+   "asset": {
+    "file": "photo-winter-camp.jpg"
+   },
+   "credit": "Valley Forge prayer \u00b7 John C. McRae via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_49",
+   "start": 306.825,
+   "end": 310.065,
+   "duration_s": 3.24,
+   "narration": {
+    "cue_id": "E18_052"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The price of the paper tells the story before any vote does.",
+     "groups": [
+      {
+       "text": "The price of the paper tells the story",
+       "at": -0.0
+      },
+      {
+       "text": "before any vote does.",
+       "at": 2.14
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.24
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-price-board",
+   "asset": {
+    "file": "photo-price-board.jpg"
+   },
+   "credit": "Second Street north from Market Birch's Views Plate 15 \u00b7 Drawn and engraved by W. Birch & Son. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_50",
+   "start": 310.065,
+   "end": 334.845,
+   "duration_s": 24.78,
+   "narration": {
+    "cue_ids": [
+     "E18_053",
+     "E18_054",
+     "E18_055",
+     "E18_056",
+     "E18_057",
+     "E18_058"
+    ]
+   },
+   "template": "AnimatedLineChart",
+   "props": {
+    "chart": {
+     "reveal": [
+      0.4,
+      20.0
+     ],
+     "out": 24.78,
+     "unit": "paper $",
+     "points": [
+      {
+       "x": 1777.0,
+       "label": "JAN 1777",
+       "value": 1.25,
+       "valueText": "1.25",
+       "claim": "C06"
+      },
+      {
+       "x": 1778.0,
+       "label": "JAN 1778",
+       "value": 4,
+       "valueText": "4",
+       "claim": "C06"
+      },
+      {
+       "x": 1779.0,
+       "label": "JAN 1779",
+       "value": 8,
+       "valueText": "8",
+       "claim": "C06"
+      },
+      {
+       "x": 1779.75,
+       "label": "OCT 1779",
+       "value": 30,
+       "valueText": "30",
+       "claim": "C06"
+      },
+      {
+       "x": 1780.0,
+       "label": "JAN 1780",
+       "value": 42.5,
+       "valueText": "42.5",
+       "claim": "C06"
+      }
+     ]
+    },
+    "source": "BEZANSON \u00b7 PHILADELPHIA SERIES",
+    "title": {
+     "text": "ONE SILVER DOLLAR \u2014 THE PHILADELPHIA PRICE",
+     "reveal": [
+      0.25,
+      0.95
+     ],
+     "out": 24.78
+    }
+   },
+   "asset_id": "photo-gold-coins",
+   "asset": {
+    "file": "photo-gold-coins.jpg"
+   }
+  },
+  {
+   "shot_id": "E18_51",
+   "start": 334.845,
+   "end": 337.0848,
+   "duration_s": 2.24,
+   "narration": {
+    "cue_id": "E18_059"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "GEORGE WASHINGTON",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 2.24,
+     "subline": "APRIL 1779"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.28
+    }
+   },
+   "asset_id": "photo-washington",
+   "asset": {
+    "file": "photo-washington.jpg"
+   },
+   "credit": "Charles Willson Peale - Portrait of George Washington - 1996.256 - Detroit Institute of Arts \u00b7 Charles Willson Peale via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_52",
+   "start": 337.0848,
+   "end": 342.1248,
+   "duration_s": 5.04,
+   "narration": {
+    "cue_id": "E18_059"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"scarcely purchase a waggon load of provision\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 5.04
+    },
+    "attribution": {
+     "text": "GEORGE WASHINGTON \u00b7 APRIL 1779",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 5.04
+    }
+   }
+  },
+  {
+   "shot_id": "E18_53",
+   "start": 342.1248,
+   "end": 345.605,
+   "duration_s": 3.48,
+   "narration": {
+    "cue_id": "E18_059"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And Franklin, the same month, named the mechanism itself.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "Franklin,",
+       "at": 0.18
+      },
+      {
+       "text": "the",
+       "at": 0.52
+      },
+      {
+       "text": "same",
+       "at": 0.66
+      },
+      {
+       "text": "month,",
+       "at": 0.86
+      },
+      {
+       "text": "named",
+       "at": 1.48
+      },
+      {
+       "text": "the",
+       "at": 1.58
+      },
+      {
+       "text": "mechanism",
+       "at": 1.72
+      },
+      {
+       "text": "itself.",
+       "at": 1.94
+      }
+     ],
+     "zone": "center",
+     "out": 3.48
+    },
+    "focal": {
+     "x": 0.6,
+     "y": 0.46
+    }
+   },
+   "asset_id": "photo-letter-writing",
+   "asset": {
+    "file": "photo-letter-writing.jpg"
+   },
+   "credit": "Man Writing a Letter by Gabri\u00ebl Metsu \u00b7 Gabriel Metsu via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_54",
+   "start": 345.605,
+   "end": 355.665,
+   "duration_s": 10.06,
+   "narration": {
+    "cue_id": "E18_060"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"This Currency as we manage it is a wonderful Machine\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 10.06
+    },
+    "attribution": {
+     "text": "BENJAMIN FRANKLIN \u00b7 APRIL 22, 1779",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 10.06
+    }
+   }
+  },
+  {
+   "shot_id": "E18_55",
+   "start": 355.665,
+   "end": 364.005,
+   "duration_s": 8.34,
+   "narration": {
+    "cue_id": "E18_061"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"a Kind of imperceptible Tax\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 8.34
+    },
+    "attribution": {
+     "text": "BENJAMIN FRANKLIN \u00b7 APRIL 22, 1779",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 8.34
+    }
+   }
+  },
+  {
+   "shot_id": "E18_56",
+   "start": 364.005,
+   "end": 369.7247,
+   "duration_s": 5.72,
+   "narration": {
+    "cue_id": "E18_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Hardest hit, in his words: \"salary men, widows, and orphans.\"",
+     "words": [
+      {
+       "text": "Hardest",
+       "at": 0.0
+      },
+      {
+       "text": "hit,",
+       "at": 0.3
+      },
+      {
+       "text": "in",
+       "at": 0.86
+      },
+      {
+       "text": "his",
+       "at": 0.98
+      },
+      {
+       "text": "words:",
+       "at": 1.1
+      },
+      {
+       "text": "\"salary",
+       "at": 1.9
+      },
+      {
+       "text": "men,",
+       "at": 2.57
+      },
+      {
+       "text": "widows,",
+       "at": 3.24
+      },
+      {
+       "text": "and",
+       "at": 3.58
+      },
+      {
+       "text": "orphans.\"",
+       "at": 4.32
+      }
+     ],
+     "zone": "center",
+     "out": 5.72
+    },
+    "focal": {
+     "x": 0.49,
+     "y": 0.194
+    }
+   },
+   "asset_id": "photo-widow",
+   "asset": {
+    "file": "photo-widow.jpg"
+   },
+   "credit": "British (English) School - Portrait of an Unknown Woman, Wrongly Known as 'The Widow' (probably Anne Conyngham, Mrs David Butle - 216397 - National Trust \u00b7 anonymous via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_57",
+   "start": 369.7247,
+   "end": 371.365,
+   "duration_s": 1.64,
+   "narration": {
+    "cue_id": "E18_062"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The signal was not hidden.",
+     "groups": [
+      {
+       "text": "The signal was not hidden.",
+       "at": 0.38
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 1.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-supplier-wagon",
+   "asset": {
+    "file": "photo-supplier-wagon.jpg"
+   },
+   "credit": "Conestoga Wagon 1883 \u00b7 Photo Ad Meskens of painting by Newbold Hough Trotter (1827-1898) via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_58",
+   "start": 371.365,
+   "end": 381.165,
+   "duration_s": 9.8,
+   "narration": {
+    "cue_ids": [
+     "E18_063",
+     "E18_064"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "It was printed in prices. A salary fixed in paper, a widow's income fixed in paper \u2014 neither could reprice itself the way a merchant could raise his prices.",
+     "words": [
+      {
+       "text": "It",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.64
+      },
+      {
+       "text": "printed",
+       "at": 0.76
+      },
+      {
+       "text": "in",
+       "at": 0.86
+      },
+      {
+       "text": "prices.",
+       "at": 1.36
+      },
+      {
+       "text": "A",
+       "at": 2.48
+      },
+      {
+       "text": "salary",
+       "at": 2.62
+      },
+      {
+       "text": "fixed",
+       "at": 3.02
+      },
+      {
+       "text": "in",
+       "at": 3.3
+      },
+      {
+       "text": "paper,",
+       "at": 3.42
+      },
+      {
+       "text": "a",
+       "at": 4.04
+      },
+      {
+       "text": "widow's",
+       "at": 4.22
+      },
+      {
+       "text": "income",
+       "at": 4.5
+      },
+      {
+       "text": "fixed",
+       "at": 4.82
+      },
+      {
+       "text": "in",
+       "at": 5.1
+      },
+      {
+       "text": "paper",
+       "at": 5.24
+      },
+      {
+       "text": "\u2014",
+       "at": 5.24
+      },
+      {
+       "text": "neither",
+       "at": 5.54
+      },
+      {
+       "text": "could",
+       "at": 6.32
+      },
+      {
+       "text": "reprice",
+       "at": 6.58
+      },
+      {
+       "text": "itself",
+       "at": 6.84
+      },
+      {
+       "text": "the",
+       "at": 7.44
+      },
+      {
+       "text": "way",
+       "at": 7.6
+      },
+      {
+       "text": "a",
+       "at": 7.72
+      },
+      {
+       "text": "merchant",
+       "at": 7.84
+      },
+      {
+       "text": "could",
+       "at": 8.18
+      },
+      {
+       "text": "raise",
+       "at": 8.38
+      },
+      {
+       "text": "his",
+       "at": 8.62
+      },
+      {
+       "text": "prices.",
+       "at": 8.76
+      }
+     ],
+     "zone": "center",
+     "out": 9.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-wagon-load",
+   "asset": {
+    "file": "photo-wagon-load.jpg"
+   },
+   "credit": "Thomas Gainsborough 001 \u00b7 Thomas Gainsborough via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_59",
+   "start": 381.165,
+   "end": 384.725,
+   "duration_s": 3.56,
+   "narration": {
+    "cue_id": "E18_065"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The tax fell hardest where income could not move.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "tax",
+       "at": 0.14
+      },
+      {
+       "text": "fell",
+       "at": 0.42
+      },
+      {
+       "text": "hardest",
+       "at": 0.62
+      },
+      {
+       "text": "where",
+       "at": 1.0
+      },
+      {
+       "text": "income",
+       "at": 1.18
+      },
+      {
+       "text": "could",
+       "at": 1.52
+      },
+      {
+       "text": "not",
+       "at": 1.76
+      },
+      {
+       "text": "move.",
+       "at": 1.92
+      }
+     ],
+     "zone": "center",
+     "out": 3.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-farm-field",
+   "asset": {
+    "file": "photo-farm-field.jpg"
+   },
+   "credit": "The Harvesters \u00b7 Pieter Bruegel the Elder via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_60",
+   "start": 384.725,
+   "end": 387.345,
+   "duration_s": 2.62,
+   "narration": {
+    "cue_id": "E18_066"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Then Congress made it official.",
+     "words": [
+      {
+       "text": "Then",
+       "at": 0.0
+      },
+      {
+       "text": "Congress",
+       "at": 0.68
+      },
+      {
+       "text": "made",
+       "at": 1.06
+      },
+      {
+       "text": "it",
+       "at": 1.26
+      },
+      {
+       "text": "official.",
+       "at": 1.42
+      }
+     ],
+     "zone": "center",
+     "out": 2.62
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-seal",
+   "asset": {
+    "file": "photo-seal.jpg"
+   },
+   "credit": "Great Seal of the United States, c. 1782 - National Museum of American History - DSC05352 \u00b7 Daderot via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_61",
+   "start": 387.345,
+   "end": 396.905,
+   "duration_s": 9.56,
+   "narration": {
+    "cue_id": "E18_067"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "40",
+     "count": true,
+     "anchors": [
+      {
+       "at": -0.0,
+       "value": 0
+      },
+      {
+       "at": 5.4,
+       "value": 40
+      }
+     ],
+     "out": 9.56,
+     "claim": "C14"
+    },
+    "label": {
+     "text": "CALLED IN \u00b7 FORTY FOR ONE",
+     "reveal": [
+      -0.0,
+      0.7
+     ],
+     "out": 9.56
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1777",
+   "asset": {
+    "file": "photo-note-1777.jpg"
+   },
+   "credit": "Continental Currency $7 banknote obverse (February 26, 1777) \u00b7 University of Notre Dame via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_62",
+   "start": 396.905,
+   "end": 407.625,
+   "duration_s": 10.72,
+   "narration": {
+    "cue_id": "E18_068"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Two days later, the day Madison wrote, Congress asked the states to revise the laws forcing people to take the old bills for debts \u2014 to stand the coercion down with that admission.",
+     "words": [
+      {
+       "text": "Two",
+       "at": 0.0
+      },
+      {
+       "text": "days",
+       "at": 0.12
+      },
+      {
+       "text": "later,",
+       "at": 0.36
+      },
+      {
+       "text": "the",
+       "at": 1.1
+      },
+      {
+       "text": "day",
+       "at": 1.2
+      },
+      {
+       "text": "Madison",
+       "at": 1.36
+      },
+      {
+       "text": "wrote,",
+       "at": 1.78
+      },
+      {
+       "text": "Congress",
+       "at": 2.56
+      },
+      {
+       "text": "asked",
+       "at": 2.86
+      },
+      {
+       "text": "the",
+       "at": 3.18
+      },
+      {
+       "text": "states",
+       "at": 3.38
+      },
+      {
+       "text": "to",
+       "at": 3.56
+      },
+      {
+       "text": "revise",
+       "at": 3.74
+      },
+      {
+       "text": "the",
+       "at": 4.16
+      },
+      {
+       "text": "laws",
+       "at": 4.38
+      },
+      {
+       "text": "forcing",
+       "at": 4.62
+      },
+      {
+       "text": "people",
+       "at": 4.96
+      },
+      {
+       "text": "to",
+       "at": 5.28
+      },
+      {
+       "text": "take",
+       "at": 5.42
+      },
+      {
+       "text": "the",
+       "at": 5.64
+      },
+      {
+       "text": "old",
+       "at": 5.76
+      },
+      {
+       "text": "bills",
+       "at": 5.98
+      },
+      {
+       "text": "for",
+       "at": 6.32
+      },
+      {
+       "text": "debts",
+       "at": 6.52
+      },
+      {
+       "text": "\u2014",
+       "at": 6.52
+      },
+      {
+       "text": "to",
+       "at": 6.84
+      },
+      {
+       "text": "stand",
+       "at": 7.76
+      },
+      {
+       "text": "the",
+       "at": 7.96
+      },
+      {
+       "text": "coercion",
+       "at": 8.1
+      },
+      {
+       "text": "down",
+       "at": 8.54
+      },
+      {
+       "text": "with",
+       "at": 8.86
+      },
+      {
+       "text": "that",
+       "at": 9.1
+      },
+      {
+       "text": "admission.",
+       "at": 9.24
+      }
+     ],
+     "zone": "center",
+     "out": 10.72
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-letter-manuscript",
+   "asset": {
+    "file": "doc-letter-manuscript.jpg"
+   },
+   "credit": "George Washington to Nicholas Cooke, 6 April 1776 (044bf58d-1b4b-4663-9349-47234ddd4b0d) \u00b7 George Washington (1732-1799) via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_63",
+   "start": 407.625,
+   "end": 418.685,
+   "duration_s": 11.06,
+   "narration": {
+    "cue_ids": [
+     "E18_069",
+     "E18_070"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Hold the two facts together, because the order matters. The market had already reached forty-two and a half before the vote; the vote ratified a collapse, it did not start one.",
+     "words": [
+      {
+       "text": "Hold",
+       "at": 0.0
+      },
+      {
+       "text": "the",
+       "at": 0.22
+      },
+      {
+       "text": "two",
+       "at": 0.38
+      },
+      {
+       "text": "facts",
+       "at": 0.58
+      },
+      {
+       "text": "together,",
+       "at": 0.8
+      },
+      {
+       "text": "because",
+       "at": 1.64
+      },
+      {
+       "text": "the",
+       "at": 1.82
+      },
+      {
+       "text": "order",
+       "at": 1.98
+      },
+      {
+       "text": "matters.",
+       "at": 2.24
+      },
+      {
+       "text": "The",
+       "at": 3.2
+      },
+      {
+       "text": "market",
+       "at": 3.4
+      },
+      {
+       "text": "had",
+       "at": 3.66
+      },
+      {
+       "text": "already",
+       "at": 3.84
+      },
+      {
+       "text": "reached",
+       "at": 4.3
+      },
+      {
+       "text": "forty-two",
+       "at": 4.76
+      },
+      {
+       "text": "and",
+       "at": 5.26
+      },
+      {
+       "text": "a",
+       "at": 5.5
+      },
+      {
+       "text": "half",
+       "at": 5.54
+      },
+      {
+       "text": "before",
+       "at": 5.76
+      },
+      {
+       "text": "the",
+       "at": 6.08
+      },
+      {
+       "text": "vote;",
+       "at": 6.32
+      },
+      {
+       "text": "the",
+       "at": 7.26
+      },
+      {
+       "text": "vote",
+       "at": 7.42
+      },
+      {
+       "text": "ratified",
+       "at": 7.58
+      },
+      {
+       "text": "a",
+       "at": 8.08
+      },
+      {
+       "text": "collapse,",
+       "at": 8.32
+      },
+      {
+       "text": "it",
+       "at": 9.24
+      },
+      {
+       "text": "did",
+       "at": 9.34
+      },
+      {
+       "text": "not",
+       "at": 9.48
+      },
+      {
+       "text": "start",
+       "at": 9.62
+      },
+      {
+       "text": "one.",
+       "at": 9.96
+      }
+     ],
+     "zone": "center",
+     "out": 11.06
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-liberty-bell",
+   "asset": {
+    "file": "photo-liberty-bell.jpg"
+   },
+   "credit": "Libert Bell engraving 1901 \u00b7 Unknown engraver via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_64",
+   "start": 418.685,
+   "end": 430.985,
+   "duration_s": 12.3,
+   "narration": {
+    "cue_id": "E18_071"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Historians still disagree about the balance of causes: whether the sheer volume of printing did the greater damage, or whether credibility broke when Congress changed the terms, above all in the 1780 vote.",
+     "groups": [
+      {
+       "text": "Historians still disagree about the balance of causes:",
+       "at": -0.0
+      },
+      {
+       "text": "whether the sheer volume of printing did the greater damage,",
+       "at": 2.8
+      },
+      {
+       "text": "or whether credibility broke when Congress changed the terms, above all in the 1780 vote.",
+       "at": 6.36
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 12.3
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-flag-1777",
+   "asset": {
+    "file": "photo-flag-1777.jpg"
+   },
+   "credit": "Betsy Ross 1777 cph.3g09905FXD \u00b7 Jean Leon Gerome Ferris via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_65",
+   "start": 430.985,
+   "end": 436.985,
+   "duration_s": 6.0,
+   "narration": {
+    "cue_ids": [
+     "E18_072",
+     "E18_073"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "That disagreement is real, and this episode does not settle it. What the record settles is the sequence.",
+     "words": [
+      {
+       "text": "That",
+       "at": 0.0
+      },
+      {
+       "text": "disagreement",
+       "at": 0.14
+      },
+      {
+       "text": "is",
+       "at": 0.56
+      },
+      {
+       "text": "real,",
+       "at": 0.82
+      },
+      {
+       "text": "and",
+       "at": 1.28
+      },
+      {
+       "text": "this",
+       "at": 1.48
+      },
+      {
+       "text": "episode",
+       "at": 1.64
+      },
+      {
+       "text": "does",
+       "at": 1.96
+      },
+      {
+       "text": "not",
+       "at": 2.22
+      },
+      {
+       "text": "settle",
+       "at": 2.42
+      },
+      {
+       "text": "it.",
+       "at": 2.74
+      },
+      {
+       "text": "What",
+       "at": 3.5
+      },
+      {
+       "text": "the",
+       "at": 3.6
+      },
+      {
+       "text": "record",
+       "at": 3.74
+      },
+      {
+       "text": "settles",
+       "at": 4.02
+      },
+      {
+       "text": "is",
+       "at": 4.3
+      },
+      {
+       "text": "the",
+       "at": 4.64
+      },
+      {
+       "text": "sequence.",
+       "at": 4.78
+      }
+     ],
+     "zone": "center",
+     "out": 6.0
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-tax-office",
+   "asset": {
+    "file": "photo-tax-office.jpg"
+   },
+   "credit": "Twee tollenaars, RP-P-OB-17.720 \u00b7 Rijksmuseum via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_66",
+   "start": 436.985,
+   "end": 440.625,
+   "duration_s": 3.64,
+   "narration": {
+    "cue_id": "E18_074"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "100",
+     "count": true,
+     "anchors": [
+      {
+       "at": -0.0,
+       "value": 40
+      },
+      {
+       "at": 2.44,
+       "value": 100
+      }
+     ],
+     "out": 3.64,
+     "claim": "C06"
+    },
+    "label": {
+     "text": "HUNDRED FOR ONE",
+     "reveal": [
+      -0.0,
+      0.7
+     ],
+     "out": 3.64
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-fugio-cent",
+   "asset": {
+    "file": "photo-fugio-cent.jpg"
+   },
+   "credit": "Monnaie - Etats-Unis, 1 cent, New Haven ou New York, 1787 - btv1b11336428n (2 of 2) \u00b7 New Haven (Etats-Unis ; atelier mon\u00e9taire). Atelier mon\u00e9taire pr\u00e9sum\u00e9 New York (Etats-Unis ; atelier mon\u00e9taire). Atelier via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_67",
+   "start": 440.625,
+   "end": 444.425,
+   "duration_s": 3.8,
+   "narration": {
+    "cue_id": "E18_075"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "By May 1781 they had ceased to circulate as money at all.",
+     "groups": [
+      {
+       "text": "By May 1781 they had ceased to circulate",
+       "at": -0.0
+      },
+      {
+       "text": "as money at all.",
+       "at": 2.779
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 3.8
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-empty-purse",
+   "asset": {
+    "file": "photo-empty-purse.jpg"
+   },
+   "credit": "A Rake's Progress, Plate 7 (BM 1868,0822.1535) \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_68",
+   "start": 444.425,
+   "end": 450.685,
+   "duration_s": 6.26,
+   "narration": {
+    "cue_id": "E18_076"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The phrase that grew out of the experience \u2014 \"not worth a continental\" \u2014 outlived the currency by generations.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "phrase",
+       "at": 0.579
+      },
+      {
+       "text": "that",
+       "at": 0.979
+      },
+      {
+       "text": "grew",
+       "at": 1.159
+      },
+      {
+       "text": "out",
+       "at": 1.299
+      },
+      {
+       "text": "of",
+       "at": 1.459
+      },
+      {
+       "text": "the",
+       "at": 1.539
+      },
+      {
+       "text": "experience",
+       "at": 1.639
+      },
+      {
+       "text": "\u2014",
+       "at": 1.639
+      },
+      {
+       "text": "\"not",
+       "at": 2.459
+      },
+      {
+       "text": "worth",
+       "at": 2.76
+      },
+      {
+       "text": "a",
+       "at": 3.06
+      },
+      {
+       "text": "continental\"",
+       "at": 3.26
+      },
+      {
+       "text": "\u2014",
+       "at": 3.26
+      },
+      {
+       "text": "outlived",
+       "at": 4.26
+      },
+      {
+       "text": "the",
+       "at": 4.579
+      },
+      {
+       "text": "currency",
+       "at": 4.739
+      },
+      {
+       "text": "by",
+       "at": 5.079
+      },
+      {
+       "text": "generations.",
+       "at": 5.32
+      }
+     ],
+     "zone": "center",
+     "out": 6.26
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-church-town",
+   "asset": {
+    "file": "photo-church-town.jpg"
+   },
+   "credit": "Arch Street, with the Second Presbyterian Church. Philadelphia LCCN2002718867 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_69",
+   "start": 450.685,
+   "end": 461.345,
+   "duration_s": 10.66,
+   "narration": {
+    "cue_id": "E18_077"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "SCALE OF DEPRECIATION OF CONTINENTAL CURRENCY",
+     "reveal": [
+      7.16,
+      7.96
+     ],
+     "out": 10.66
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.5961,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-scale-1780",
+   "asset": {
+    "file": "doc-scale-1780.jpg"
+   },
+   "credit": "Treasury report Doc. No. 107 (1828), depreciation table under the June 28, 1780 resolution \u00b7 U.S. Government via Internet Archive"
+  },
+  {
+   "shot_id": "E18_70",
+   "start": 461.345,
+   "end": 470.545,
+   "duration_s": 9.2,
+   "narration": {
+    "cue_ids": [
+     "E18_078",
+     "E18_079"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The government that issued the money was now keeping the official record of its own promise shrinking. The ledger of the tax, written by the tax collector.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "government",
+       "at": 0.599
+      },
+      {
+       "text": "that",
+       "at": 0.819
+      },
+      {
+       "text": "issued",
+       "at": 1.019
+      },
+      {
+       "text": "the",
+       "at": 1.319
+      },
+      {
+       "text": "money",
+       "at": 1.499
+      },
+      {
+       "text": "was",
+       "at": 1.7
+      },
+      {
+       "text": "now",
+       "at": 1.899
+      },
+      {
+       "text": "keeping",
+       "at": 2.079
+      },
+      {
+       "text": "the",
+       "at": 2.419
+      },
+      {
+       "text": "official",
+       "at": 2.619
+      },
+      {
+       "text": "record",
+       "at": 2.919
+      },
+      {
+       "text": "of",
+       "at": 3.259
+      },
+      {
+       "text": "its",
+       "at": 3.439
+      },
+      {
+       "text": "own",
+       "at": 3.559
+      },
+      {
+       "text": "promise",
+       "at": 3.759
+      },
+      {
+       "text": "shrinking.",
+       "at": 4.099
+      },
+      {
+       "text": "The",
+       "at": 5.379
+      },
+      {
+       "text": "ledger",
+       "at": 5.539
+      },
+      {
+       "text": "of",
+       "at": 5.719
+      },
+      {
+       "text": "the",
+       "at": 5.959
+      },
+      {
+       "text": "tax,",
+       "at": 6.059
+      },
+      {
+       "text": "written",
+       "at": 6.839
+      },
+      {
+       "text": "by",
+       "at": 7.099
+      },
+      {
+       "text": "the",
+       "at": 7.379
+      },
+      {
+       "text": "tax",
+       "at": 7.499
+      },
+      {
+       "text": "collector.",
+       "at": 7.739
+      }
+     ],
+     "zone": "center",
+     "out": 9.2
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ledger-book-2",
+   "asset": {
+    "file": "photo-ledger-book-2.jpg"
+   },
+   "credit": "Account-book of Thomas Mister Wellcome L0050229 \u00b7 via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_71",
+   "start": 470.545,
+   "end": 472.125,
+   "duration_s": 1.58,
+   "narration": {
+    "cue_id": "E18_080"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Now settle the account.",
+     "words": [
+      {
+       "text": "Now",
+       "at": 0.0
+      },
+      {
+       "text": "settle",
+       "at": 0.139
+      },
+      {
+       "text": "the",
+       "at": 0.399
+      },
+      {
+       "text": "account.",
+       "at": 0.599
+      }
+     ],
+     "zone": "center",
+     "out": 1.58
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-treasury-1790",
+   "asset": {
+    "file": "photo-treasury-1790.jpg"
+   },
+   "credit": "Federal Hall, Wall Street and Trinity Church, New York, in 1789 LCCN2003680940 \u00b7 Popular Graphic Arts via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_72",
+   "start": 472.125,
+   "end": 481.005,
+   "duration_s": 8.88,
+   "narration": {
+    "cue_id": "E18_081"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "100",
+     "count": true,
+     "anchors": [
+      {
+       "at": -0.0,
+       "value": 0
+      },
+      {
+       "at": 5.86,
+       "value": 100
+      }
+     ],
+     "out": 8.88,
+     "claim": "C18"
+    },
+    "label": {
+     "text": "PAPER DOLLARS FOR ONE IN SILVER \u00b7 1790",
+     "reveal": [
+      -0.0,
+      0.7
+     ],
+     "out": 8.88
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-funding-act",
+   "asset": {
+    "file": "doc-funding-act.jpg"
+   },
+   "credit": "An act making provision for the debt of the United States, 1790 \u00b7 Library of Congress via Internet Archive"
+  },
+  {
+   "shot_id": "E18_73",
+   "start": 481.005,
+   "end": 488.7845,
+   "duration_s": 7.779,
+   "narration": {
+    "cue_id": "E18_082"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But by then, most of the money was already gone from the story: a majority of all the bills ever issued have been redeemed by the states and burned,",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "by",
+       "at": 0.12
+      },
+      {
+       "text": "then,",
+       "at": 0.219
+      },
+      {
+       "text": "most",
+       "at": 0.8
+      },
+      {
+       "text": "of",
+       "at": 0.92
+      },
+      {
+       "text": "the",
+       "at": 1.04
+      },
+      {
+       "text": "money",
+       "at": 1.139
+      },
+      {
+       "text": "was",
+       "at": 1.3
+      },
+      {
+       "text": "already",
+       "at": 1.48
+      },
+      {
+       "text": "gone",
+       "at": 1.779
+      },
+      {
+       "text": "from",
+       "at": 2.06
+      },
+      {
+       "text": "the",
+       "at": 2.24
+      },
+      {
+       "text": "story:",
+       "at": 2.399
+      },
+      {
+       "text": "a",
+       "at": 3.36
+      },
+      {
+       "text": "majority",
+       "at": 3.459
+      },
+      {
+       "text": "of",
+       "at": 3.74
+      },
+      {
+       "text": "all",
+       "at": 3.92
+      },
+      {
+       "text": "the",
+       "at": 4.12
+      },
+      {
+       "text": "bills",
+       "at": 4.279
+      },
+      {
+       "text": "ever",
+       "at": 4.54
+      },
+      {
+       "text": "issued",
+       "at": 4.86
+      },
+      {
+       "text": "have",
+       "at": 5.219
+      },
+      {
+       "text": "been",
+       "at": 5.48
+      },
+      {
+       "text": "redeemed",
+       "at": 5.62
+      },
+      {
+       "text": "by",
+       "at": 6.019
+      },
+      {
+       "text": "the",
+       "at": 6.26
+      },
+      {
+       "text": "states",
+       "at": 6.459
+      },
+      {
+       "text": "and",
+       "at": 6.68
+      },
+      {
+       "text": "burned,",
+       "at": 6.899
+      }
+     ],
+     "zone": "center",
+     "out": 7.779
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-burning-paper",
+   "asset": {
+    "file": "photo-burning-paper.jpg"
+   },
+   "credit": "PSM V88 D106 Destruction process of old paper money \u00b7 Unknown author Unknown author via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_74",
+   "start": 488.7845,
+   "end": 493.925,
+   "duration_s": 5.141,
+   "narration": {
+    "cue_id": "E18_082"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "3",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.0,
+       "value": 0
+      },
+      {
+       "at": 1.64,
+       "value": 3
+      }
+     ],
+     "out": 5.141,
+     "claim": "C19",
+     "unit": "%"
+    },
+    "label": {
+     "text": "TURNED IN UNDER THE 1790 TERMS",
+     "reveal": [
+      0.0,
+      0.7
+     ],
+     "out": 5.141
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-archive-boxes",
+   "asset": {
+    "file": "photo-archive-boxes.jpg"
+   },
+   "credit": "General view of the box storage area, London Museum Stores \u00b7 Maggie Jones via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_75",
+   "start": 493.925,
+   "end": 501.705,
+   "duration_s": 7.78,
+   "narration": {
+    "cue_id": "E18_083"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "63",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.889,
+       "value": 0
+      },
+      {
+       "at": 2.279,
+       "value": 63
+      }
+     ],
+     "out": 7.78,
+     "claim": "C20",
+     "unit": "%"
+    },
+    "label": {
+     "text": "ACCOUNTED FOR BY 1797 \u00b7 SENT IN TO BE DESTROYED",
+     "reveal": [
+      0.889,
+      1.589
+     ],
+     "out": 7.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-ship-cargo",
+   "asset": {
+    "file": "photo-ship-cargo.jpg"
+   },
+   "credit": "Dock Scene at a British Port RMG BHC0845 \u00b7 Jacob Knijff via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_76",
+   "start": 501.705,
+   "end": 504.5645,
+   "duration_s": 2.86,
+   "narration": {
+    "cue_id": "E18_084"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "ALEXANDER HAMILTON",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 2.86,
+     "subline": "1790"
+    },
+    "focal": {
+     "x": 0.67,
+     "y": 0.19
+    }
+   },
+   "asset_id": "photo-hamilton",
+   "asset": {
+    "file": "photo-hamilton.jpg"
+   },
+   "credit": "John Trumbull - Alexander Hamilton - Google Art Project \u00b7 John Trumbull via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_77",
+   "start": 504.5645,
+   "end": 509.705,
+   "duration_s": 5.14,
+   "narration": {
+    "cue_id": "E18_084"
+   },
+   "template": "NumberCard2",
+   "props": {
+    "value": {
+     "text": "2,000,000",
+     "count": true,
+     "anchors": [
+      {
+       "at": 0.28,
+       "value": 80000000
+      },
+      {
+       "at": 3.13,
+       "value": 2000000
+      }
+     ],
+     "out": 5.14,
+     "claim": "C21",
+     "prefix": "$"
+    },
+    "label": {
+     "text": "ABOUT $80,000,000 FACE STILL OUTSTANDING",
+     "reveal": [
+      0.28,
+      0.98
+     ],
+     "out": 5.14
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-gold-coins-2",
+   "asset": {
+    "file": "photo-gold-coins-2.jpg"
+   },
+   "credit": "Brasher Doubloon, 1787 - National Museum of American History - DSC00238 \u00b7 Daderot via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_78",
+   "start": 509.705,
+   "end": 511.845,
+   "duration_s": 2.14,
+   "narration": {
+    "cue_id": "E18_085"
+   },
+   "template": "QuoteCard",
+   "props": {
+    "quote": {
+     "text": "\"So who paid?\"",
+     "reveal": [
+      0.05,
+      0.6
+     ],
+     "out": 2.14
+    },
+    "attribution": {
+     "text": "THE LEDGER",
+     "reveal": [
+      0.55,
+      0.85
+     ],
+     "out": 2.14
+    }
+   }
+  },
+  {
+   "shot_id": "E18_79",
+   "start": 511.845,
+   "end": 516.4244,
+   "duration_s": 4.579,
+   "narration": {
+    "cue_id": "E18_086"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The holders paid: everyone who took the paper at one value and spent it at a lower one,",
+     "groups": [
+      {
+       "text": "The holders paid: everyone who took the paper",
+       "at": 0.0
+      },
+      {
+       "text": "at one value and spent it at a lower one,",
+       "at": 2.639
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 4.579
+    },
+    "focal": {
+     "x": 0.535,
+     "y": 0.332
+    }
+   },
+   "asset_id": "photo-street-crowd",
+   "asset": {
+    "file": "photo-street-crowd.jpg"
+   },
+   "credit": "The Enraged Musician, after William Hogarth \u00b7 Wellcome Collection via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_80",
+   "start": 516.4244,
+   "end": 526.504,
+   "duration_s": 10.08,
+   "narration": {
+    "cue_id": "E18_086"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "salary men, widows and orphans hardest, soldiers and suppliers paid in falling money, creditors forced by tender laws to accept it at face.",
+     "words": [
+      {
+       "text": "salary",
+       "at": 0.0
+      },
+      {
+       "text": "men,",
+       "at": 0.69
+      },
+      {
+       "text": "widows",
+       "at": 1.38
+      },
+      {
+       "text": "and",
+       "at": 1.82
+      },
+      {
+       "text": "orphans",
+       "at": 1.94
+      },
+      {
+       "text": "hardest,",
+       "at": 2.38
+      },
+      {
+       "text": "soldiers",
+       "at": 3.36
+      },
+      {
+       "text": "and",
+       "at": 3.7
+      },
+      {
+       "text": "suppliers",
+       "at": 3.96
+      },
+      {
+       "text": "paid",
+       "at": 4.6
+      },
+      {
+       "text": "in",
+       "at": 4.98
+      },
+      {
+       "text": "falling",
+       "at": 5.16
+      },
+      {
+       "text": "money,",
+       "at": 5.4
+      },
+      {
+       "text": "creditors",
+       "at": 6.5
+      },
+      {
+       "text": "forced",
+       "at": 6.9
+      },
+      {
+       "text": "by",
+       "at": 7.24
+      },
+      {
+       "text": "tender",
+       "at": 7.44
+      },
+      {
+       "text": "laws",
+       "at": 7.8
+      },
+      {
+       "text": "to",
+       "at": 8.1
+      },
+      {
+       "text": "accept",
+       "at": 8.32
+      },
+      {
+       "text": "it",
+       "at": 8.68
+      },
+      {
+       "text": "at",
+       "at": 8.82
+      },
+      {
+       "text": "face.",
+       "at": 8.98
+      }
+     ],
+     "zone": "center",
+     "out": 10.08
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-holders-crowd",
+   "asset": {
+    "file": "photo-holders-crowd.jpg"
+   },
+   "credit": "Southwark Fair, 1734, by William Hogarth \u00b7 Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_81",
+   "start": 526.504,
+   "end": 537.004,
+   "duration_s": 10.5,
+   "narration": {
+    "cue_ids": [
+     "E18_087",
+     "E18_088"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who gained? The war effort gained \u2014 the bills carried about seventy-seven percent of Congress's spending \u2014 and debtors gained, settling old obligations in cheapened paper.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "gained?",
+       "at": 0.12
+      },
+      {
+       "text": "The",
+       "at": 0.98
+      },
+      {
+       "text": "war",
+       "at": 1.36
+      },
+      {
+       "text": "effort",
+       "at": 1.62
+      },
+      {
+       "text": "gained",
+       "at": 1.9
+      },
+      {
+       "text": "\u2014",
+       "at": 1.9
+      },
+      {
+       "text": "the",
+       "at": 2.78
+      },
+      {
+       "text": "bills",
+       "at": 2.86
+      },
+      {
+       "text": "carried",
+       "at": 3.0
+      },
+      {
+       "text": "about",
+       "at": 3.32
+      },
+      {
+       "text": "seventy-seven",
+       "at": 3.45
+      },
+      {
+       "text": "percent",
+       "at": 3.54
+      },
+      {
+       "text": "of",
+       "at": 4.48
+      },
+      {
+       "text": "Congress's",
+       "at": 4.76
+      },
+      {
+       "text": "spending",
+       "at": 5.18
+      },
+      {
+       "text": "\u2014",
+       "at": 5.18
+      },
+      {
+       "text": "and",
+       "at": 6.22
+      },
+      {
+       "text": "debtors",
+       "at": 6.52
+      },
+      {
+       "text": "gained,",
+       "at": 6.76
+      },
+      {
+       "text": "settling",
+       "at": 7.48
+      },
+      {
+       "text": "old",
+       "at": 7.66
+      },
+      {
+       "text": "obligations",
+       "at": 8.04
+      },
+      {
+       "text": "in",
+       "at": 8.48
+      },
+      {
+       "text": "cheapened",
+       "at": 8.92
+      },
+      {
+       "text": "paper.",
+       "at": 9.26
+      }
+     ],
+     "zone": "center",
+     "out": 10.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-federal-hall",
+   "asset": {
+    "file": "photo-federal-hall.jpg"
+   },
+   "credit": "Federal Hall, Wall Street, 1789 \u00b7 Cornelius Tiebout, artist and engraver of the original; this copy engraved by Hatch & Smillie and printed by J. &. G. Ne via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_82",
+   "start": 537.004,
+   "end": 545.784,
+   "duration_s": 8.78,
+   "narration": {
+    "cue_ids": [
+     "E18_089",
+     "E18_090"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Who walked away clean? At the end, the debtor who discharged the hard-money debt at face value in paper worth a fortieth of it.",
+     "words": [
+      {
+       "text": "Who",
+       "at": 0.0
+      },
+      {
+       "text": "walked",
+       "at": 0.14
+      },
+      {
+       "text": "away",
+       "at": 0.46
+      },
+      {
+       "text": "clean?",
+       "at": 0.68
+      },
+      {
+       "text": "At",
+       "at": 2.14
+      },
+      {
+       "text": "the",
+       "at": 2.18
+      },
+      {
+       "text": "end,",
+       "at": 2.34
+      },
+      {
+       "text": "the",
+       "at": 3.06
+      },
+      {
+       "text": "debtor",
+       "at": 3.12
+      },
+      {
+       "text": "who",
+       "at": 3.38
+      },
+      {
+       "text": "discharged",
+       "at": 3.52
+      },
+      {
+       "text": "the",
+       "at": 3.9
+      },
+      {
+       "text": "hard-money",
+       "at": 4.24
+      },
+      {
+       "text": "debt",
+       "at": 4.78
+      },
+      {
+       "text": "at",
+       "at": 5.06
+      },
+      {
+       "text": "face",
+       "at": 5.26
+      },
+      {
+       "text": "value",
+       "at": 5.56
+      },
+      {
+       "text": "in",
+       "at": 5.86
+      },
+      {
+       "text": "paper",
+       "at": 6.14
+      },
+      {
+       "text": "worth",
+       "at": 6.46
+      },
+      {
+       "text": "a",
+       "at": 6.74
+      },
+      {
+       "text": "fortieth",
+       "at": 6.94
+      },
+      {
+       "text": "of",
+       "at": 7.4
+      },
+      {
+       "text": "it.",
+       "at": 7.6
+      }
+     ],
+     "zone": "center",
+     "out": 8.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "map-usa-1783",
+   "asset": {
+    "file": "map-usa-1783.jpg"
+   },
+   "credit": "A map of the United States of America agreeable to the peace of 1783. LOC 74696218 \u00b7 Darton, William; Guthrie, William via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_83",
+   "start": 545.784,
+   "end": 555.304,
+   "duration_s": 9.52,
+   "narration": {
+    "cue_id": "E18_091"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And mark the unknown honestly: how much of the fall was British counterfeiting cannot be counted from the record, and no honest ledger can assign it a figure.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "mark",
+       "at": 0.14
+      },
+      {
+       "text": "the",
+       "at": 0.32
+      },
+      {
+       "text": "unknown",
+       "at": 0.48
+      },
+      {
+       "text": "honestly:",
+       "at": 0.96
+      },
+      {
+       "text": "how",
+       "at": 2.2
+      },
+      {
+       "text": "much",
+       "at": 2.32
+      },
+      {
+       "text": "of",
+       "at": 2.52
+      },
+      {
+       "text": "the",
+       "at": 2.64
+      },
+      {
+       "text": "fall",
+       "at": 2.76
+      },
+      {
+       "text": "was",
+       "at": 2.94
+      },
+      {
+       "text": "British",
+       "at": 3.16
+      },
+      {
+       "text": "counterfeiting",
+       "at": 3.5
+      },
+      {
+       "text": "cannot",
+       "at": 4.08
+      },
+      {
+       "text": "be",
+       "at": 4.36
+      },
+      {
+       "text": "counted",
+       "at": 4.54
+      },
+      {
+       "text": "from",
+       "at": 4.82
+      },
+      {
+       "text": "the",
+       "at": 5.06
+      },
+      {
+       "text": "record,",
+       "at": 5.18
+      },
+      {
+       "text": "and",
+       "at": 5.8
+      },
+      {
+       "text": "no",
+       "at": 5.92
+      },
+      {
+       "text": "honest",
+       "at": 6.18
+      },
+      {
+       "text": "ledger",
+       "at": 6.5
+      },
+      {
+       "text": "can",
+       "at": 6.76
+      },
+      {
+       "text": "assign",
+       "at": 6.98
+      },
+      {
+       "text": "it",
+       "at": 7.28
+      },
+      {
+       "text": "a",
+       "at": 7.4
+      },
+      {
+       "text": "figure.",
+       "at": 7.46
+      }
+     ],
+     "zone": "center",
+     "out": 9.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-newspaper-1777",
+   "asset": {
+    "file": "doc-newspaper-1777.jpg"
+   },
+   "credit": "THE PROVIDENCE GAZETTE AND COUNTRY JOURNAL August 9 1777 p 1 \u00b7 John Carter via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_84",
+   "start": 555.304,
+   "end": 564.804,
+   "duration_s": 9.5,
+   "narration": {
+    "cue_ids": [
+     "E18_092",
+     "E18_093"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The hundred and ninety-five million was not stolen in a night, and no one pocketed it. The loss was taken, a slice at a time, by people holding the money as it fell.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "hundred",
+       "at": 0.0
+      },
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "ninety-five",
+       "at": 0.0
+      },
+      {
+       "text": "million",
+       "at": 0.0
+      },
+      {
+       "text": "was",
+       "at": 0.24
+      },
+      {
+       "text": "not",
+       "at": 0.48
+      },
+      {
+       "text": "stolen",
+       "at": 0.76
+      },
+      {
+       "text": "in",
+       "at": 1.2
+      },
+      {
+       "text": "a",
+       "at": 1.5
+      },
+      {
+       "text": "night,",
+       "at": 1.64
+      },
+      {
+       "text": "and",
+       "at": 2.14
+      },
+      {
+       "text": "no",
+       "at": 2.26
+      },
+      {
+       "text": "one",
+       "at": 2.54
+      },
+      {
+       "text": "pocketed",
+       "at": 2.7
+      },
+      {
+       "text": "it.",
+       "at": 3.18
+      },
+      {
+       "text": "The",
+       "at": 3.98
+      },
+      {
+       "text": "loss",
+       "at": 4.1
+      },
+      {
+       "text": "was",
+       "at": 4.34
+      },
+      {
+       "text": "taken,",
+       "at": 4.52
+      },
+      {
+       "text": "a",
+       "at": 5.34
+      },
+      {
+       "text": "slice",
+       "at": 5.5
+      },
+      {
+       "text": "at",
+       "at": 5.84
+      },
+      {
+       "text": "a",
+       "at": 6.04
+      },
+      {
+       "text": "time,",
+       "at": 6.12
+      },
+      {
+       "text": "by",
+       "at": 6.42
+      },
+      {
+       "text": "people",
+       "at": 6.56
+      },
+      {
+       "text": "holding",
+       "at": 6.9
+      },
+      {
+       "text": "the",
+       "at": 7.3
+      },
+      {
+       "text": "money",
+       "at": 7.5
+      },
+      {
+       "text": "as",
+       "at": 7.72
+      },
+      {
+       "text": "it",
+       "at": 7.96
+      },
+      {
+       "text": "fell.",
+       "at": 8.1
+      }
+     ],
+     "zone": "center",
+     "out": 9.5
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-note-1779-2",
+   "asset": {
+    "file": "photo-note-1779-2.jpg"
+   },
+   "credit": "Continental Currency $80 banknote obverse (January 14, 1779) \u00b7 University of Notre Dame via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_85",
+   "start": 564.804,
+   "end": 578.624,
+   "duration_s": 13.82,
+   "narration": {
+    "cue_ids": [
+     "E18_094",
+     "E18_095"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "And be exact about what the settlement did not do. The hundred-for-one terms of 1790 reached only the small remainder still in private hands; they did not restore the wage earner of 1778 or the creditor of 1779.",
+     "words": [
+      {
+       "text": "And",
+       "at": 0.0
+      },
+      {
+       "text": "be",
+       "at": 0.1
+      },
+      {
+       "text": "exact",
+       "at": 0.22
+      },
+      {
+       "text": "about",
+       "at": 0.62
+      },
+      {
+       "text": "what",
+       "at": 0.82
+      },
+      {
+       "text": "the",
+       "at": 0.98
+      },
+      {
+       "text": "settlement",
+       "at": 1.1
+      },
+      {
+       "text": "did",
+       "at": 1.44
+      },
+      {
+       "text": "not",
+       "at": 1.74
+      },
+      {
+       "text": "do.",
+       "at": 1.96
+      },
+      {
+       "text": "The",
+       "at": 3.06
+      },
+      {
+       "text": "hundred-for-one",
+       "at": 3.08
+      },
+      {
+       "text": "terms",
+       "at": 3.8
+      },
+      {
+       "text": "of",
+       "at": 4.14
+      },
+      {
+       "text": "1790",
+       "at": 4.32
+      },
+      {
+       "text": "reached",
+       "at": 5.02
+      },
+      {
+       "text": "only",
+       "at": 5.42
+      },
+      {
+       "text": "the",
+       "at": 5.7
+      },
+      {
+       "text": "small",
+       "at": 5.88
+      },
+      {
+       "text": "remainder",
+       "at": 6.22
+      },
+      {
+       "text": "still",
+       "at": 6.68
+      },
+      {
+       "text": "in",
+       "at": 6.98
+      },
+      {
+       "text": "private",
+       "at": 7.16
+      },
+      {
+       "text": "hands;",
+       "at": 7.44
+      },
+      {
+       "text": "they",
+       "at": 8.4
+      },
+      {
+       "text": "did",
+       "at": 8.5
+      },
+      {
+       "text": "not",
+       "at": 8.66
+      },
+      {
+       "text": "restore",
+       "at": 8.82
+      },
+      {
+       "text": "the",
+       "at": 9.18
+      },
+      {
+       "text": "wage",
+       "at": 9.32
+      },
+      {
+       "text": "earner",
+       "at": 9.68
+      },
+      {
+       "text": "of",
+       "at": 9.82
+      },
+      {
+       "text": "1778",
+       "at": 10.0
+      },
+      {
+       "text": "or",
+       "at": 10.84
+      },
+      {
+       "text": "the",
+       "at": 11.2
+      },
+      {
+       "text": "creditor",
+       "at": 11.44
+      },
+      {
+       "text": "of",
+       "at": 11.74
+      },
+      {
+       "text": "1779.",
+       "at": 11.96
+      }
+     ],
+     "zone": "center",
+     "out": 13.82
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-capitol-later",
+   "asset": {
+    "file": "photo-capitol-later.jpg"
+   },
+   "credit": "Washington in 1800 LCCN90716106 \u00b7 Miscellaneous Items in High Demand, PPOC, Library of Congress via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_86",
+   "start": 578.624,
+   "end": 584.904,
+   "duration_s": 6.28,
+   "narration": {
+    "cue_ids": [
+     "E18_096",
+     "E18_097"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "A settlement at the end of a depreciation settles what is left. It does not refund the tax.",
+     "words": [
+      {
+       "text": "A",
+       "at": 0.0
+      },
+      {
+       "text": "settlement",
+       "at": 0.04
+      },
+      {
+       "text": "at",
+       "at": 0.42
+      },
+      {
+       "text": "the",
+       "at": 0.7
+      },
+      {
+       "text": "end",
+       "at": 0.86
+      },
+      {
+       "text": "of",
+       "at": 1.08
+      },
+      {
+       "text": "a",
+       "at": 1.24
+      },
+      {
+       "text": "depreciation",
+       "at": 1.36
+      },
+      {
+       "text": "settles",
+       "at": 2.0
+      },
+      {
+       "text": "what",
+       "at": 2.34
+      },
+      {
+       "text": "is",
+       "at": 2.58
+      },
+      {
+       "text": "left.",
+       "at": 2.7
+      },
+      {
+       "text": "It",
+       "at": 3.66
+      },
+      {
+       "text": "does",
+       "at": 3.76
+      },
+      {
+       "text": "not",
+       "at": 3.9
+      },
+      {
+       "text": "refund",
+       "at": 4.06
+      },
+      {
+       "text": "the",
+       "at": 4.46
+      },
+      {
+       "text": "tax.",
+       "at": 4.72
+      }
+     ],
+     "zone": "center",
+     "out": 6.28
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-convention",
+   "asset": {
+    "file": "photo-convention.jpg"
+   },
+   "credit": "Scene at the Signing of the Constitution of the United States \u00b7 Howard Chandler Christy via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_87",
+   "start": 584.904,
+   "end": 595.744,
+   "duration_s": 10.84,
+   "narration": {
+    "cue_id": "E18_098"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Before that settlement, on the sixteenth of August, 1787, the Convention struck the words \"and emit bills\" from Congress's borrowing power, nine states to two.",
+     "groups": [
+      {
+       "text": "Before that settlement, on the sixteenth of August, 1787, the Convention struck the words",
+       "at": 0.0
+      },
+      {
+       "text": "\"and emit bills\" from Congress's borrowing power, nine states to two.",
+       "at": 5.62
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 10.84
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-convention-room",
+   "asset": {
+    "file": "photo-convention-room.jpg"
+   },
+   "credit": "ASSEMBLY ROOM, WEST WALL - Independence Hall Complex, Independence Hall, 500 Chestnut Street, Philadelphia, Philadelphia County, PA HABS PA,51-PHILA,6-76 \u00b7 Boucher, Jack E. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_88",
+   "start": 595.744,
+   "end": 601.2242,
+   "duration_s": 5.48,
+   "narration": {
+    "cue_id": "E18_099"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "OLIVER ELLSWORTH",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 5.48,
+     "subline": "\"SHUT AND BAR THE DOOR\""
+    },
+    "focal": {
+     "x": 0.29,
+     "y": 0.202
+    }
+   },
+   "asset_id": "photo-ellsworth",
+   "asset": {
+    "file": "photo-ellsworth.jpg"
+   },
+   "credit": "Oliver Ellsworth, by Ralph Earl (1785) \u00b7 Ralph Earl via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_89",
+   "start": 601.2242,
+   "end": 610.804,
+   "duration_s": 9.58,
+   "narration": {
+    "cue_id": "E18_099"
+   },
+   "template": "DocPage",
+   "props": {
+    "camera_move": "push-in",
+    "caption": {
+     "text": "THE CONSTITUTION OF THE UNITED STATES",
+     "reveal": [
+      6.08,
+      6.88
+     ],
+     "out": 9.58
+    },
+    "focus": {
+     "x0": 0.2059,
+     "y0": 0.2059,
+     "x1": 0.7941,
+     "y1": 0.7941
+    },
+    "docAspect": 0.6875,
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+   },
+   "asset_id": "doc-constitution",
+   "asset": {
+    "file": "doc-constitution.jpg"
+   },
+   "credit": "United States Constitution broadside printed by John Carter Rhode Island Providence 1 \u00b7 government of the United States of America via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_90",
+   "start": 610.804,
+   "end": 617.184,
+   "duration_s": 6.38,
+   "narration": {
+    "cue_id": "E18_100"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "But a government at war still has to pay its soldiers, and paper has a way of returning when the treasury is empty.",
+     "words": [
+      {
+       "text": "But",
+       "at": 0.0
+      },
+      {
+       "text": "a",
+       "at": 0.16
+      },
+      {
+       "text": "government",
+       "at": 0.26
+      },
+      {
+       "text": "at",
+       "at": 0.54
+      },
+      {
+       "text": "war",
+       "at": 0.8
+      },
+      {
+       "text": "still",
+       "at": 1.0
+      },
+      {
+       "text": "has",
+       "at": 1.26
+      },
+      {
+       "text": "to",
+       "at": 1.42
+      },
+      {
+       "text": "pay",
+       "at": 1.58
+      },
+      {
+       "text": "its",
+       "at": 1.74
+      },
+      {
+       "text": "soldiers,",
+       "at": 1.86
+      },
+      {
+       "text": "and",
+       "at": 3.0
+      },
+      {
+       "text": "paper",
+       "at": 3.12
+      },
+      {
+       "text": "has",
+       "at": 3.4
+      },
+      {
+       "text": "a",
+       "at": 3.6
+      },
+      {
+       "text": "way",
+       "at": 3.72
+      },
+      {
+       "text": "of",
+       "at": 3.8
+      },
+      {
+       "text": "returning",
+       "at": 3.98
+      },
+      {
+       "text": "when",
+       "at": 4.3
+      },
+      {
+       "text": "the",
+       "at": 4.54
+      },
+      {
+       "text": "treasury",
+       "at": 4.68
+      },
+      {
+       "text": "is",
+       "at": 4.96
+      },
+      {
+       "text": "empty.",
+       "at": 5.12
+      }
+     ],
+     "zone": "center",
+     "out": 6.38
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-soldier-2",
+   "asset": {
+    "file": "photo-soldier-2.jpg"
+   },
+   "credit": "ContinentalArmy LeffertsWatercolor \u00b7 Charles M. Lefferts via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_91",
+   "start": 617.184,
+   "end": 623.724,
+   "duration_s": 6.54,
+   "narration": {
+    "cue_id": "E18_101"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The next file is the Greenbacks \u2014 the Civil War currency that reopened the federal door the Continental had closed.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "next",
+       "at": 0.02
+      },
+      {
+       "text": "file",
+       "at": 0.2
+      },
+      {
+       "text": "is",
+       "at": 0.46
+      },
+      {
+       "text": "the",
+       "at": 0.68
+      },
+      {
+       "text": "Greenbacks",
+       "at": 0.84
+      },
+      {
+       "text": "\u2014",
+       "at": 0.84
+      },
+      {
+       "text": "the",
+       "at": 1.86
+      },
+      {
+       "text": "Civil",
+       "at": 1.94
+      },
+      {
+       "text": "War",
+       "at": 2.18
+      },
+      {
+       "text": "currency",
+       "at": 2.36
+      },
+      {
+       "text": "that",
+       "at": 2.72
+      },
+      {
+       "text": "reopened",
+       "at": 3.02
+      },
+      {
+       "text": "the",
+       "at": 3.48
+      },
+      {
+       "text": "federal",
+       "at": 3.66
+      },
+      {
+       "text": "door",
+       "at": 3.92
+      },
+      {
+       "text": "the",
+       "at": 4.36
+      },
+      {
+       "text": "Continental",
+       "at": 4.62
+      },
+      {
+       "text": "had",
+       "at": 5.12
+      },
+      {
+       "text": "closed.",
+       "at": 5.32
+      }
+     ],
+     "zone": "center",
+     "out": 6.54
+    },
+    "focal": {
+     "x": 0.155,
+     "y": 0.105
+    }
+   },
+   "asset_id": "photo-greenback",
+   "asset": {
+    "file": "photo-greenback.jpg"
+   },
+   "credit": "US-$1-LT-1862-Fr-16c \u00b7 National Museum of American History via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_92",
+   "start": 623.724,
+   "end": 629.49,
+   "duration_s": 5.766,
+   "narration": {
+    "cue_ids": [
+     "E18_102",
+     "E18_103"
+    ]
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The Continental's lesson was written into the Constitution itself. Whether it was learned is the next question.",
+     "groups": [
+      {
+       "text": "The Continental's lesson was written into the Constitution itself.",
+       "at": 0.0
+      },
+      {
+       "text": "Whether it was learned is the next question.",
+       "at": 3.78
+      }
+     ],
+     "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
+     "out": 5.766
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "photo-independence-hall-2",
+   "asset": {
+    "file": "photo-independence-hall-2.jpg"
+   },
+   "credit": "State-House Birch's Views Plate 21 \u00b7 Drawn & Engraved by W. Birch & Son. via Wikimedia Commons"
+  },
+  {
+   "shot_id": "E18_93",
+   "start": 629.49,
+   "end": 635.99,
+   "duration_s": 6.5,
+   "narration": {
+    "cue_ids": []
+   },
+   "template": "EndCard",
+   "props": {
+    "card": {
+     "kicker": "NEXT",
+     "title": "THE GREENBACKS",
+     "subline": "The Civil War currency that reopened the door.",
+     "reveal": [
+      0.05,
+      0.16
+     ],
+     "out": 6.5
+    }
+   }
+  }
+ ]
+}
