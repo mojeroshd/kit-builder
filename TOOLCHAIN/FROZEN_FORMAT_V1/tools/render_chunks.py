@@ -721,6 +721,12 @@ def preflight_verdict_problems(record):
     do not cover the record still refuses the render;
     window gates and the receipt keep their full force."""
     problems = []
+    # WS4: the join accepts the WS3 producer shape
+    # (check_verdicts) and validates it — count equality,
+    # no conflicts — instead of ignoring or refusing the
+    # new field (verdict 5 A5).
+    problems.extend(
+        lean_contract.producer_verdict_problems(record))
     excused = lean_contract.excused_layers(record)
     layers = record.get("layers")
     if isinstance(layers, dict):

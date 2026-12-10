@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+"""WS4 release recompute (lean-contract migration, 2026-12-10).
+
+The release gate RECOMPUTES; it never reads declarations.
+Verdict 6 attack 10 / verdict 5 A4 (executed): the proposed
+release.json carried C1-C4 as committed declarations, nothing
+bound the preflight record by hash or re-ran the blocking set
+at upload, and the hash-comparing release_check accepted a
+final_gates FAIL, a REJECTED cold pass and approved=false.
+This module is the closure:
+
+- The six categories, the preconditions and the carve-outs
+  are recomputed here from the packet's per-check verdicts
+  (lean_contract.category_report + release_ready). Any
+  category verdict declared in release.json is ignored — a
+  declared PASS over a deciding FAIL refuses.
+- The verdict documents and release.json must be the bytes
+  committed at the named commit (git blob equality), so the
+  verdicts judged are the verdicts on record, not a working
+  tree edit made after the fact.
+- final_gates is RE-RUN on an immutable snapshot of the exact
+  film bytes; the snapshot's SHA-256 is the hash every other
+  binding must equal, and the snapshot path is returned so an
+  upload streams those same bytes. A final_gates verdict
+  declared in the packet is superseded by the re-run, never
+  trusted.
+- cold_pass.verdict must be exactly PASS, recorded by an
+  independent reviewer: never the person who cut the film
+  and never the owner (verdict 6 attack 11 — E15's only
+  confirmed production catch came from the independent
+  pass). owner_view.approved must be the boolean true.
+  Both bind the film hash.
+- Duplicate or unknown check ids refuse (merge_check_verdicts
+  / load_verdicts_doc, WS3); a missing field refuses; a hash
+  mismatch refuses. Absence is never a pass.
+
+Until the migration flip this gate is era-mandated on the
+publication route from episode 18 (youtube_upload.py); the
+sealed route keeps deciding for E15-E17, whose publications
+are already scheduled under it.
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import lean_contract as lc  # noqa: E402
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+FINAL_GATES_IDS = tuple(
+    rid for rid in lc.CHECK_REGISTRY
+    if rid.startswith("final_gates."))
+
+
+class ReleaseRefused(ValueError):
+    """The release recompute refuses; str() names every
+    reason found, so one run reports the whole defect set."""
+
+
+def _load_json(text, what):
+    try:
+        return json.loads(text,
+                          object_pairs_hook=lc._no_duplicate_keys)
+    except ValueError as exc:
+        raise ReleaseRefused(
+            f"{what} is not readable JSON with unique keys: "
+            f"{exc}") from exc
+
+
+def _verdicts_from_doc(doc, what):
+    """One verdict document -> {registry id: verdict}.
+
+    Accepted shapes (the producers that exist): the WS3
+    producer document {verdicts, findings, incomplete,
+    unmapped}, a still_preflight record {check_verdicts, ...},
+    or a plain {registry id: verdict} map. Anything else
+    refuses — an unrecognised shape is not evidence."""
+    if not isinstance(doc, dict):
+        raise ReleaseRefused(f"{what} is not a JSON object")
+    if "verdicts" in doc:
+        try:
+            parsed = lc.load_verdicts_doc(json.dumps(doc))
+        except ValueError as exc:
+            raise ReleaseRefused(
+                f"{what}: {exc}") from exc
+        if parsed["unmapped"]:
+            raise ReleaseRefused(
+                f"{what} carries unmapped findings "
+                f"({parsed['unmapped']!r}) — a finding with no "
+                "call-site check id fails closed (WS3)")
+        return dict(parsed["verdicts"])
+    if "check_verdicts" in doc:
+        conflicts = doc.get("check_verdict_conflicts")
+        if conflicts:
+            raise ReleaseRefused(
+                f"{what} records verdict conflicts "
+                f"({conflicts!r}) — refused, never last-wins")
+        try:
+            return lc.merge_check_verdicts(doc["check_verdicts"])
+        except ValueError as exc:
+            raise ReleaseRefused(f"{what}: {exc}") from exc
+    try:
+        return lc.merge_check_verdicts(doc)
+    except ValueError as exc:
+        raise ReleaseRefused(f"{what}: {exc}") from exc
+
+
+def _committed_bytes(repo, commit, path):
+    """The bytes of `path` at `commit` in `repo`, or refuse.
+    The packet judged is the packet committed."""
+    repo = Path(repo).resolve()
+    path = Path(path).resolve()
+    try:
+        rel = path.relative_to(repo)
+    except ValueError:
+        raise ReleaseRefused(
+            f"{path} is not inside the repository {repo} — "
+            "the release recompute judges committed packet "
+            "bytes only")
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "show",
+         f"{commit}:{rel.as_posix()}"],
+        capture_output=True)
+    if proc.returncode != 0:
+        raise ReleaseRefused(
+            f"{rel} is not committed at {commit} in {repo} "
+            f"(git show failed) — uncommitted packet bytes "
+            "are not release evidence")
+    return proc.stdout
+
+
+def _read_committed(repo, commit, path, what):
+    raw = Path(path).read_bytes() \
+        if Path(path).is_file() else None
+    if raw is None:
+        raise ReleaseRefused(f"{what} is missing: {path}")
+    if repo is not None:
+        committed = _committed_bytes(repo, commit, path)
+        if committed != raw:
+            raise ReleaseRefused(
+                f"{what} on disk differs from the bytes "
+                f"committed at {commit} — the recompute "
+                "judges the committed packet, not a "
+                "working-tree edit")
+    return raw
+
+
+def _identity(value):
+    return " ".join(str(value).split()).casefold() \
+        if isinstance(value, str) else ""
+
+
+def _release_record_problems(release, film_sha):
+    """cold_pass / owner_view / cutter validation against the
+    snapshot hash. Returns a list of refusal reasons."""
+    problems = []
+    if not isinstance(release, dict):
+        return ["release record is not a JSON object"]
+    film = release.get("film")
+    if not isinstance(film, dict) \
+            or not _SHA256.match(str(film.get("sha256", ""))):
+        problems.append(
+            "release record carries no film.sha256 — the "
+            "film binding is missing")
+    elif film["sha256"] != film_sha:
+        problems.append(
+            f"film hash mismatch: release record binds "
+            f"{film['sha256']}, the snapshot hashes to "
+            f"{film_sha}")
+    cutter = _identity(
+        (release.get("cutter") or {}).get("by")
+        if isinstance(release.get("cutter"), dict)
+        else release.get("cut_by"))
+    if not cutter:
+        problems.append(
+            "release record names no cutter (cutter.by) — "
+            "cold-pass independence cannot be judged "
+            "without it")
+    cold = release.get("cold_pass")
+    if not isinstance(cold, dict):
+        problems.append("release record carries no cold_pass")
+    else:
+        if cold.get("verdict") != "PASS":
+            problems.append(
+                f"cold_pass.verdict is "
+                f"{cold.get('verdict')!r}, not PASS — a "
+                "rejected or incomplete cold pass refuses "
+                "the release")
+        if cold.get("film_sha256") != film_sha:
+            problems.append(
+                "cold_pass does not bind the snapshot film "
+                "hash — the cold pass judged other bytes")
+        reviewer = _identity(cold.get("by"))
+        if not reviewer:
+            problems.append(
+                "cold_pass names no reviewer (cold_pass.by)")
+        elif cutter and reviewer == cutter:
+            problems.append(
+                "cold_pass was recorded by the person who "
+                "cut the film — the cold pass must be "
+                "independent (verdict 6 attack 11)")
+    owner = release.get("owner_view")
+    if not isinstance(owner, dict):
+        problems.append("release record carries no owner_view")
+    else:
+        if owner.get("approved") is not True:
+            problems.append(
+                f"owner_view.approved is "
+                f"{owner.get('approved')!r}, not true — "
+                "the owner has not approved this film")
+        if owner.get("film_sha256") != film_sha:
+            problems.append(
+                "owner_view does not bind the snapshot film "
+                "hash — the owner approved other bytes")
+        if isinstance(cold, dict):
+            reviewer = _identity(cold.get("by"))
+            owner_by = _identity(owner.get("by"))
+            if reviewer and owner_by and reviewer == owner_by:
+                problems.append(
+                    "cold_pass was recorded by the owner — "
+                    "the cold pass must be independent of "
+                    "the approver as well as the cutter")
+    return problems
+
+
+def run_final_gates(snapshot, plan_frames, audio_master=None,
+                    spec=None):
+    """Re-run final_gates.py on the snapshot. Returns
+    ({final_gates.* id: verdict}, output). The runner is
+    injectable in release_check() for tests; this is the
+    production runner."""
+    cmd = [sys.executable, "-B", str(HERE / "final_gates.py"),
+           str(snapshot), "--plan-frames", str(plan_frames)]
+    if audio_master:
+        cmd += ["--audio-master", str(audio_master)]
+    if spec:
+        cmd += ["--spec", str(spec)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    out = proc.stdout + proc.stderr
+    verdicts = {}
+    m = re.search(r"^checks: (.+)$", out, re.M)
+    if m:
+        for pair in m.group(1).split():
+            name, _, verdict = pair.partition("=")
+            rid = f"final_gates.{name}"
+            if rid in lc.CHECK_REGISTRY \
+                    and verdict in ("PASS", "FAIL"):
+                verdicts[rid] = verdict
+    sha_m = re.search(r"^file_sha256=([0-9a-f]{64})$", out, re.M)
+    return {
+        "verdicts": verdicts,
+        "exit_code": proc.returncode,
+        "file_sha256": sha_m.group(1) if sha_m else None,
+        "output": out,
+    }
+
+
+def release_check(release_path, film_path, verdict_paths,
+                  plan_frames, audio_master=None, spec=None,
+                  repo=None, commit=None, snapshot_dir=None,
+                  keep_snapshot=False, final_gates_runner=None):
+    """Recompute the release predicate. Returns the result
+    dict on PASS; raises ReleaseRefused naming every reason
+    on refusal. The film is snapshotted first and every leg
+    judges the snapshot; with keep_snapshot the snapshot path
+    rides in the result for the upload to stream, otherwise
+    it is removed before returning."""
+    if repo is not None and not commit:
+        raise ReleaseRefused(
+            "a repository was named without the commit the "
+            "packet must match")
+    if not verdict_paths:
+        raise ReleaseRefused(
+            "no verdict documents supplied — the blocking "
+            "set cannot be recomputed from declarations")
+    if not isinstance(plan_frames, int) \
+            or isinstance(plan_frames, bool) \
+            or plan_frames <= 0:
+        raise ReleaseRefused(
+            f"plan_frames {plan_frames!r} is not a positive "
+            "integer — final_gates cannot be re-run without "
+            "the plan's frame count")
+    release = _load_json(
+        _read_committed(repo, commit, release_path,
+                        "release record").decode("utf-8"),
+        "release record")
+    maps = []
+    for vp in verdict_paths:
+        doc = _load_json(
+            _read_committed(repo, commit, vp,
+                            f"verdict document {vp}")
+            .decode("utf-8"),
+            f"verdict document {vp}")
+        maps.append(_verdicts_from_doc(
+            doc, f"verdict document {vp}"))
+    try:
+        verdicts = lc.merge_check_verdicts(*maps)
+    except ValueError as exc:
+        raise ReleaseRefused(str(exc)) from exc
+
+    film_path = Path(film_path)
+    if not film_path.is_file():
+        raise ReleaseRefused(f"film is missing: {film_path}")
+    fd, snap_name = tempfile.mkstemp(
+        prefix="release-snapshot-", suffix=".mp4",
+        dir=str(snapshot_dir) if snapshot_dir else None)
+    snapshot = Path(snap_name)
+    try:
+        digest = hashlib.sha256()
+        with open(fd, "wb") as out, \
+                film_path.open("rb") as src:
+            while True:
+                chunk = src.read(1024 * 1024)
+                if not chunk:
+                    break
+                digest.update(chunk)
+                out.write(chunk)
+        film_sha = digest.hexdigest()
+
+        problems = _release_record_problems(release, film_sha)
+
+        runner = final_gates_runner or run_final_gates
+        gates = runner(snapshot, plan_frames,
+                       audio_master=audio_master, spec=spec)
+        gate_verdicts = gates.get("verdicts") or {}
+        if gates.get("file_sha256") not in (None, film_sha):
+            problems.append(
+                "final_gates judged bytes hashing to "
+                f"{gates['file_sha256']}, not the snapshot "
+                f"{film_sha}")
+        missing_gates = [rid for rid in FINAL_GATES_IDS
+                         if rid not in gate_verdicts]
+        if missing_gates:
+            problems.append(
+                "final_gates re-run produced no verdict for "
+                + ", ".join(missing_gates)
+                + " (sync_offset needs --audio-master) — "
+                "absence is never a pass")
+        failed_gates = [rid for rid, v in gate_verdicts.items()
+                        if v != "PASS"]
+        if failed_gates or gates.get("exit_code") != 0:
+            problems.append(
+                "final_gates FAIL on the exact upload bytes: "
+                + (", ".join(sorted(failed_gates))
+                   or f"exit {gates.get('exit_code')}"))
+        # The re-run supersedes any declared final_gates
+        # verdict in the packet; every other verdict stands
+        # as the producers emitted it.
+        recomputed = {rid: v for rid, v in verdicts.items()
+                      if not rid.startswith("final_gates.")}
+        recomputed.update(gate_verdicts)
+        report = lc.category_report(
+            recomputed, stage="final_package")
+        if not lc.release_ready(report):
+            for category, outcome in \
+                    report["categories"].items():
+                if outcome != "PASS":
+                    problems.append(
+                        f"category {category} recomputes "
+                        f"{outcome}, not PASS")
+            if report["preconditions"] != "PASS":
+                problems.append(
+                    "preconditions recompute "
+                    f"{report['preconditions']}, not PASS")
+            for rid, entry in report["non_category"].items():
+                if entry["disposition"] == "carve_out" \
+                        and entry["verdict"] != "PASS":
+                    problems.append(
+                        f"carve-out {rid} recomputes "
+                        f"{entry['verdict']}, not PASS")
+        if problems:
+            raise ReleaseRefused(
+                "release refused:\n- " + "\n- ".join(problems))
+        result = {
+            "ok": True,
+            "film_sha256": film_sha,
+            "commit": commit,
+            "categories": report["categories"],
+            "preconditions": report["preconditions"],
+            "non_category": report["non_category"],
+            "advisory_findings": report["advisory_findings"],
+            "final_gates": {
+                rid: gate_verdicts[rid]
+                for rid in FINAL_GATES_IDS},
+            "cold_pass_by": release["cold_pass"]["by"],
+            "owner_approved": True,
+        }
+        if keep_snapshot:
+            result["snapshot_path"] = str(snapshot)
+        return result
+    finally:
+        if not keep_snapshot and snapshot.exists():
+            snapshot.unlink()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description="Recompute the lean-contract release "
+                    "predicate: categories from the packet's "
+                    "per-check verdicts at the committed "
+                    "commit, final_gates re-run on a snapshot "
+                    "of the exact film bytes, independent "
+                    "cold pass + owner approval bound to the "
+                    "same hash. Declarations are ignored.")
+    ap.add_argument("--release", required=True,
+                    help="release.json in the packet")
+    ap.add_argument("--film", required=True)
+    ap.add_argument("--verdicts", action="append",
+                    required=True,
+                    help="a producer verdict document "
+                         "(repeatable)")
+    ap.add_argument("--plan-frames", type=int, required=True)
+    ap.add_argument("--audio-master", required=True,
+                    help="the audio master the film was "
+                         "assembled from (sync_offset leg)")
+    ap.add_argument("--spec")
+    ap.add_argument("--repo", required=True,
+                    help="repository holding the packet")
+    ap.add_argument("--commit", required=True,
+                    help="commit the packet bytes must match")
+    ap.add_argument("--snapshot-dir")
+    ap.add_argument("--keep-snapshot", action="store_true",
+                    help="keep the judged snapshot and print "
+                         "its path (the upload streams it)")
+    args = ap.parse_args(argv)
+    try:
+        result = release_check(
+            args.release, args.film, args.verdicts,
+            args.plan_frames, audio_master=args.audio_master,
+            spec=args.spec, repo=args.repo,
+            commit=args.commit,
+            snapshot_dir=args.snapshot_dir,
+            keep_snapshot=args.keep_snapshot)
+    except ReleaseRefused as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
