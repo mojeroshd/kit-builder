@@ -437,5 +437,85 @@ class EligibilityHardeningTests(unittest.TestCase):
         self.assertIn("| eligible |", line)
 
 
+class PendingAndEpisodeCloseTests(unittest.TestCase):
+    """Verifier item 7 (2026-12-10): pending state is honest
+    in the ledger, and the episode-close rebuild is wired
+    into the final_package record so it cannot be skipped."""
+
+    def test_pending_episode_claims_no_evidence(self):
+        text = byl.render({}, {}, 0, 0, pending=[18])
+        self.assertIn("Episode 18: PENDING", text)
+        self.assertIn("Run records reconciled: 0", text)
+
+    def _wrapper(self):
+        import importlib.util
+        root = HERE.parents[2]
+        spec = importlib.util.spec_from_file_location(
+            "episode_state_wrapper",
+            root / "scripts" / "episode_state.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_close_due_only_for_repo_packet_final_package(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            packet = (root / "docs" / "ledger" / "task"
+                      / "e18-x")
+            packet.mkdir(parents=True)
+            state = packet / "episode-state.json"
+            self.assertTrue(w.yield_ledger_due(
+                state, "final_package", repo_root=root))
+            self.assertFalse(w.yield_ledger_due(
+                state, "full_render", repo_root=root))
+            self.assertFalse(w.yield_ledger_due(
+                root / "elsewhere.json", "final_package",
+                repo_root=root))
+
+    def test_rebuild_invokes_builder_and_failure_blocks(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs" / "ledger" / "task").mkdir(
+                parents=True)
+            (root / "docs" / "ledger"
+             / "yield-confirmations.json").write_text("[]")
+            packet = root / "docs" / "ledger" / "task" / "e18-x"
+            packet.mkdir()
+            seen = {}
+
+            def ok_runner(cmd):
+                seen["cmd"] = cmd
+                return SimpleNamespace(
+                    returncode=0, stdout="yield ledger -> x",
+                    stderr="")
+            out = w.rebuild_yield_ledger(
+                packet, repo_root=root, runner=ok_runner)
+            self.assertIn("yield ledger", out)
+            self.assertIn("build_yield_ledger.py",
+                          seen["cmd"][2])
+            self.assertIn(str(packet), seen["cmd"])
+
+            def bad_runner(cmd):
+                return SimpleNamespace(
+                    returncode=1, stdout="", stderr="boom")
+            with self.assertRaises(ValueError):
+                w.rebuild_yield_ledger(
+                    packet, repo_root=root, runner=bad_runner)
+
+    def test_missing_confirmations_blocks_close(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs" / "ledger" / "task").mkdir(
+                parents=True)
+            with self.assertRaises(ValueError):
+                w.rebuild_yield_ledger(
+                    root, repo_root=root,
+                    runner=lambda cmd: SimpleNamespace(
+                        returncode=0, stdout="", stderr=""))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

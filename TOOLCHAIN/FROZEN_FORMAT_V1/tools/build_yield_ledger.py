@@ -367,7 +367,11 @@ def _evidence_cell(row):
         and row["exposures"] else "incomplete"
 
 
-def render(prod, replay, n_records, n_skipped):
+def render(prod, replay, n_records, n_skipped, pending=()):
+    # Episodes named pending are in production / not yet
+    # closed: the ledger says so plainly instead of letting
+    # a zero reconciled count read as "nothing happened"
+    # (verifier item 7, 2026-12-10: E18 pending).
     lines = [
         "# Yield ledger",
         "",
@@ -396,6 +400,13 @@ def render(prod, replay, n_records, n_skipped):
         "five-episode rule).",
         "",
     ]
+    for ep in sorted(set(pending)):
+        lines += [f"Episode {ep}: PENDING — not yet "
+                  "closed; its run records reconcile at "
+                  "episode close (the final_package record "
+                  "rebuilds this ledger mechanically). "
+                  "No exposure, catch or minute is claimed "
+                  "for it until then.", ""]
     if not prod and not replay:
         lines += ["No run records yet: every cell is "
                   "unknown, not zero.", ""]
@@ -537,6 +548,11 @@ def main():
                          "check, note}] — the entry route "
                          "for E14-E17 catches no run record "
                          "carries (H)")
+    ap.add_argument("--pending", type=int, action="append",
+                    default=[], metavar="EPISODE",
+                    help="episode in production / not yet "
+                         "closed; recorded PENDING in the "
+                         "ledger, claiming no evidence")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     records, skipped = load_records(a.records)
@@ -562,7 +578,8 @@ def main():
             cell["confirmed_catches"] += 1
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(prod, replay, len(records), skipped),
+    out.write_text(render(prod, replay, len(records), skipped,
+                          pending=a.pending),
                    encoding="utf-8")
     print(f"yield ledger -> {out} ({len(records)} run "
           f"record(s), {skipped} skipped line(s))")

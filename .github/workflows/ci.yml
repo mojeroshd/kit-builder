@@ -88,6 +88,11 @@ jobs:
         # Migration WS6 (2026-12-10): the fixed corpus must run
         # in CI or it rots — same lesson as the registry suite.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/adversarial_corpus_negative_tests.py
+      - name: Final-gates advisory suite (verifier item 2)
+        # small_speaker_check + unexpected_text_scan run
+        # advisory inside final_gates; explicit step, same
+        # lesson as the registry suite.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates_advisory_tests.py
       - name: Yield-ledger suite (WS2)
         # WS2 (2026-12-10): the run-record writer in
         # still_preflight.py and the yield-ledger builder get
