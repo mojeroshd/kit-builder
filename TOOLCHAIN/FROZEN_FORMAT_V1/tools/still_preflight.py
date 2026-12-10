@@ -575,6 +575,20 @@ def run(cmd):
 # seal's copy is the one that decides.
 LEAN_RELEASE_CONTRACT = "lean-release-contract/2026-12-06"
 FOCAL_AUDIT_STAMPS = ("focal/face audit", "focal-face audit")
+# The stamp's EMISSION SHAPE, identical to the consumer's
+# predicate (lean_contract.FOCAL_AUDIT_STAMP_RE): a
+# parenthesised group opening with the stamp at the very
+# END of the finding, qualifier in the emitter's shape.
+# The writer once tested by plain substring, so it could
+# produce a record the seal refuses ('gone (focal/face
+# audit).jpg' — writer True, consumer False; placement
+# synthesis C1, executed). Writer and consumer now apply
+# the same anchored shape; the corpus pins both
+# (adversarial_corpus_negative_tests.py).
+import re as _re_stamp  # noqa: E402
+FOCAL_AUDIT_STAMP_RE = _re_stamp.compile(
+    r"\((?:focal/face audit|focal-face audit)"
+    r"(?:, [^()]*[^\s(),])?\)$")
 
 
 def _validator_violations(stdout):
@@ -623,7 +637,7 @@ def _focal_advisory_findings(stdout):
     violations = _validator_violations(stdout)
     if not violations:
         return None
-    if not all(any(stamp in v for stamp in FOCAL_AUDIT_STAMPS)
+    if not all(FOCAL_AUDIT_STAMP_RE.search(v.strip())
                for v in violations):
         return None
     return list(violations)
@@ -2065,6 +2079,7 @@ def main() -> int:
     # other layer keeps the stop-on-failure flow below.
     advisory_layers = {}
     validator_status = "PASS"
+    validator_violations = []
 
     # --- face stage (fix-design v2 A6): face enumeration runs
     # BEFORE layout — the records the placement machinery and
@@ -2178,6 +2193,7 @@ def main() -> int:
         if _vfindings is None:
             return fail("validator", r)
         validator_status = "FAIL"
+        validator_violations = list(_vfindings)
         advisory_layers["validator"] = {"findings": _vfindings}
         print("preflight: validator FAIL — ADVISORY under "
               "the lean release contract (2026-12-06); the "
@@ -2396,21 +2412,15 @@ def main() -> int:
         _ac_targets = [Path(a.shotlist).resolve().parent]
         if a.audio_file:
             _ac_targets += [Path(x) for x in a.audio_file]
-        _wav_candidates = []
-        for _t in _ac_targets:
-            if _t.is_dir():
-                _wav_candidates += sorted(_t.rglob("*.wav"))
-                _wav_candidates += sorted(_t.rglob("*.WAV"))
-            elif _t.is_file() and _t.suffix.lower() == ".wav":
-                _wav_candidates.append(_t)
-        for _cand in _wav_candidates:
-            try:
-                if sha256_bytes(_cand.read_bytes()) \
-                        == _master_sha:
-                    acoustic_master = _cand
-                    break
-            except OSError:
-                continue
+        # The locator itself (journal chain + hash search)
+        # lives in acoustic_onsets.locate_master (WS6,
+        # 2026-12-10) so it is testable on its own.
+        try:
+            _journal_bytes = Path(_journal_p).read_bytes()
+        except OSError:
+            _journal_bytes = b""
+        acoustic_master = ao.locate_master(
+            _journal_bytes, _ac_targets)
         if acoustic_master is None:
             print("PREFLIGHT INCOMPLETE at word-sync: no WAV "
                   "among the packet's audio files or "
@@ -3125,6 +3135,15 @@ def main() -> int:
                    "spec_parity": spec_parity_rec["status"],
                    "audio_denylist": audio_deny["state"]},
         "zoom_framing": zoom_check,
+        # The record's own validator section (WS6/B2,
+        # 2026-12-10): the violations behind an advisory
+        # validator FAIL, so the consumer can cross-check
+        # the marking's findings against the record itself
+        # (lean_contract.validator_advisory_covers) the
+        # way it already does for face_check/zoom_framing.
+        # Empty on a validator PASS.
+        "validator": {"status": validator_status,
+                      "violations": validator_violations},
         "endcard": endcard,
         "chart_plate_margin": chart_plate_margin_rec,
         "spec_parity": spec_parity_rec,

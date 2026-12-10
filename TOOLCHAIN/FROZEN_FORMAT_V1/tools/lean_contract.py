@@ -61,9 +61,16 @@ FOCAL_AUDIT_STAMPS = ('focal/face audit', 'focal-face audit')
 # Anchored to that shape (fix round 2, 2026-12-08): the
 # stamp appearing anywhere else — inside a filename,
 # in prose, mid-finding — does not mark a finding.
+# The qualifier after the comma must be the emitter's
+# own shape (', ' + words, ending on a word character):
+# punctuation drift — '(focal/face audit,)',
+# '(focal/face audit.)', '(focal/face audit; x)' — is
+# not an emitted stamp (WS6 punctuation-drift corpus,
+# 2026-12-10; the four real forms above are pinned in
+# adversarial_corpus_negative_tests.py).
 FOCAL_AUDIT_STAMP_RE = re.compile(
     r'\((?:focal/face audit|focal-face audit)'
-    r'(?:,[^()]*)?\)$')
+    r'(?:, [^()]*[^\s(),])?\)$')
 
 
 def _focal_stamped(finding):
@@ -123,6 +130,39 @@ def advisory_marking(record, layer):
     return marking
 
 
+def validator_advisory_covers(record, marking):
+    """Whether a validator advisory marking's findings
+    account for the record's OWN validator section: the
+    marking's findings are exactly the record's recorded
+    validator violations (same multiset), and every one
+    carries the focal/face audit's stamp. This is the
+    coverage half the validator lacked while face and
+    zoom had theirs (migration red-team B2, 2026-12-10:
+    it lands BEFORE any second writer of records, so a
+    marking that lists only the stamped subset of a
+    record whose own violations include an unstamped
+    blocking finding excuses nothing).
+
+    A record with no validator section (written before
+    the writer recorded one) returns False here;
+    excused_layers keeps the legacy marking-only excuse
+    for exactly those records, so sealed history is
+    judged as it was written."""
+    section = record.get('validator')
+    if not isinstance(section, dict) or marking is None:
+        return False
+    violations = section.get('violations')
+    findings = marking.get('findings')
+    if not isinstance(violations, list) or not violations \
+            or not all(isinstance(v, str) and v.strip()
+                       for v in violations) \
+            or not isinstance(findings, list):
+        return False
+    if sorted(findings) != sorted(violations):
+        return False
+    return all(_focal_stamped(v) for v in violations)
+
+
 def face_advisory_covers(record, marking):
     """Whether a face_overlap advisory marking's findings
     account for the record's OWN face_check content: one
@@ -169,8 +209,12 @@ def excused_layers(record):
     """The advisory-capable layers whose FAIL verdict in
     `record` stands under a validated advisory marking —
     the exact excuse the seal applies: the validator
-    through its marking alone (every finding stamped by
-    the focal/face audit), face_overlap and zoom_framing
+    through its marking (every finding stamped by the
+    focal/face audit) PLUS, when the record carries its
+    own validator section, findings covering that
+    section exactly (validator_advisory_covers; records
+    written before the section existed keep the
+    marking-only excuse), face_overlap and zoom_framing
     through their marking PLUS findings covering the
     record's own sections. A layer with no verdict, a
     PASS verdict, an unmarked FAIL, or a marking whose
@@ -182,6 +226,11 @@ def excused_layers(record):
                   'zoom_framing'):
         marking = advisory_marking(record, layer)
         if marking is None:
+            continue
+        if layer == 'validator' \
+                and isinstance(record.get('validator'), dict) \
+                and not validator_advisory_covers(
+                    record, marking):
             continue
         if layer == 'face_overlap' and not \
                 face_advisory_covers(record, marking):
@@ -424,7 +473,15 @@ CHECK_REGISTRY = {
         'role': 'core', 'blocks_today': True,
         'note': 'Every asset licence must be on the '
                 'allowlist, bound from the original source '
-                'page.'},
+                'page. Matcher semantics (WS6, 2026-12-10): '
+                'exact-token after normalisation (NFKC, '
+                'format chars stripped, case folded, '
+                'separators unified) and qualifier-aware '
+                '(the one trailing parenthetical must be '
+                'provenance; a rights/uncertainty '
+                'qualifier refuses) — never a prefix or '
+                'substring match. Adversarial corpus: '
+                'adversarial_corpus_negative_tests.py.'},
     'validator.claim_value_binding': {
         'home': _TOOLS + 'validate_shotlist.py',
         'category': 'claim_binding',
