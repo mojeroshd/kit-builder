@@ -30,9 +30,10 @@ can do different things:
   document it binds) to the video file's hash, and whose
   final-package record must state QC explicitly — the approval
   binds the sealed final_package record's hash and the exact file.
-  A requested publishAt must also satisfy the daily-slot rule
-  (16:00 America/New_York, one episode per New York date, checked
-  against the channel's scheduled videos). Every verification
+  A requested publishAt must also satisfy its lane's slot rule
+  (long episodes Tue/Thu/Sat 16:00 America/New_York, one per such
+  date; daily Shorts 16:20 — separate lanes, checked against the
+  channel's scheduled videos in the same lane). Every verification
   completes before the single videos.update call.
 
 - Both commands first verify the token is bound to Time And Ledger
@@ -77,11 +78,23 @@ API_BASE = "https://www.googleapis.com/youtube/v3"
 # L352, where "Your Money Your Life" bound a token to Sir Papion —
 # is refused before any upload (audit 2026-11-22, finding 1).
 EXPECTED_CHANNEL_ID = "UC60bHFNe0g4hlUEC1dyTdog"
-# Owner scheduling rule: one episode per day, published at 16:00
-# America/New_York. A publishAt at any other local time, or on a
-# New York date another video already holds, is refused.
-SLOT_HOUR = 16
+# Owner scheduling rule — TWO LANES (2026-12-10 Shorts order;
+# lane split 2026-12-10 after a daily 16:20 Short blocked the
+# Thu 2026-12-17 long slot): long episodes publish Tue/Thu/Sat
+# 16:00 America/New_York, one per such date; Shorts publish
+# daily 16:20, one per date. The lanes never consume each
+# other's slots. A publishAt at any other local time, a long
+# on a non-Tue/Thu/Sat date, or a date the SAME lane already
+# holds, is refused.
 SLOT_TZ = ZoneInfo("America/New_York")
+LONG_PUBLISH_LOCAL = (16, 0)    # 16:00 America/New_York
+SHORTS_PUBLISH_LOCAL = (16, 20)  # 16:20 America/New_York
+# Python weekday(): Mon=0 .. Sun=6.
+LONG_PUBLISH_WEEKDAYS = frozenset({1, 3, 5})  # Tue, Thu, Sat
+PUBLISH_LANES = {
+    "long": LONG_PUBLISH_LOCAL,
+    "short": SHORTS_PUBLISH_LOCAL,
+}
 # Repair-count visibility (audit 2026-11-22, item J): the voice
 # entry's repair_requests is printed in every upload report; at
 # or above this count the final package must carry a recorded
@@ -219,7 +232,7 @@ def validate_publish_at(value):
 #
 # --approved used to be the ONLY check before an upload; the audit
 # boundary then verified, in order: the token's channel binding, the
-# daily-slot rule, and the episode state record. Since item 43 those
+# lane slot rule, and the episode state record. Since item 43 those
 # verifications gate the VISIBILITY CHANGE (cmd_set_visibility),
 # not the viewing upload: the state record (final_package stage
 # rule-clean, the video file hash-equal to the sealed full_render
@@ -316,29 +329,70 @@ def _scheduled_publish_ats(token, http=None):
     return found
 
 
-def validate_publish_slot(publish_at, existing_publish_ats):
-    """The daily-slot rule: exactly 16:00 America/New_York, and no
-    other video may already hold that New York date."""
+def _lane_of_scheduled(local):
+    """Lane of an already-scheduled video, from its exact
+    America/New_York publish time: 16:00 is the long lane,
+    16:20 the Shorts lane — both lanes have one fixed local
+    time, so the instant itself identifies the lane (no title
+    or duration guesswork). Any other local time is NO known
+    lane (None): unknown never passes, so such a video blocks
+    both lanes on its date until a human looks at it."""
+    for lane, (hour, minute) in PUBLISH_LANES.items():
+        if (local.hour, local.minute, local.second) == \
+                (hour, minute, 0):
+            return lane
+    return None
+
+
+def validate_publish_slot(publish_at, existing_publish_ats,
+                          lane="long"):
+    """One lane's slot rule. The caller names its lane
+    explicitly (cmd_set_visibility: "long"; cmd_shorts:
+    "short"); already-scheduled videos are classified by
+    _lane_of_scheduled and only the SAME lane (or an
+    unknown-time video) on the same New York date blocks.
+
+    - long: exactly 16:00 America/New_York on a Tue/Thu/Sat.
+    - short: exactly 16:20 America/New_York, any date (daily).
+    """
+    if lane not in PUBLISH_LANES:
+        raise UploadError(
+            f"refusing: unknown publish lane {lane!r} — "
+            f"expected one of {sorted(PUBLISH_LANES)}")
     validate_publish_at(publish_at)
     target = datetime.strptime(
         publish_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     local = target.astimezone(SLOT_TZ)
-    if (local.hour, local.minute, local.second) != (SLOT_HOUR, 0, 0):
+    hour, minute = PUBLISH_LANES[lane]
+    slot = f"{hour:02d}:{minute:02d}"
+    if (local.hour, local.minute, local.second) != (hour, minute, 0):
         raise UploadError(
             f"refusing: publishAt {publish_at} is {local:%H:%M} in "
-            "America/New_York, not 16:00 — the daily slot is 16:00 "
-            "America/New_York (owner scheduling rule)")
+            f"America/New_York, not {slot} — the {lane} lane slot "
+            f"is {slot} America/New_York (owner scheduling rule)")
+    if lane == "long" \
+            and local.weekday() not in LONG_PUBLISH_WEEKDAYS:
+        raise UploadError(
+            f"refusing: {local.date()} is a {local:%A} — long "
+            "episodes publish Tue/Thu/Sat 16:00 America/New_York "
+            "(owner scheduling rule); pick the next Tue/Thu/Sat")
     for other in existing_publish_ats:
         try:
             other_dt = datetime.strptime(
                 other, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         except (TypeError, ValueError):
             continue
-        if other_dt.astimezone(SLOT_TZ).date() == local.date():
-            raise UploadError(
-                f"refusing: the {local.date()} slot (16:00 "
-                f"America/New_York) is already held by a video scheduled "
-                f"at {other} — one episode per day (owner scheduling rule)")
+        other_local = other_dt.astimezone(SLOT_TZ)
+        if other_local.date() != local.date():
+            continue
+        other_lane = _lane_of_scheduled(other_local)
+        if other_lane is not None and other_lane != lane:
+            continue  # the other lane never consumes this slot
+        raise UploadError(
+            f"refusing: the {local.date()} {lane} slot ({slot} "
+            f"America/New_York) is already held by a video scheduled "
+            f"at {other} — one {lane} per date in its lane "
+            "(owner scheduling rule)")
     return publish_at
 
 
@@ -2347,12 +2401,12 @@ def cmd_set_visibility(args):
             "must be bound and read back before any "
             "visibility change (P3)")
     if _era18 and not args.publish_at:
-        # G: --publish skipped the 16:00 slot rule.
+        # G: --publish skipped the long-lane slot rule.
         raise UploadError(
             "refusing: immediate publish skips the "
-            "16:00 daily-slot rule — from episode 18 "
-            "publication is by --publish-at in the "
-            "free slot only (P1)")
+            "Tue/Thu/Sat 16:00 long-lane slot rule — "
+            "from episode 18 publication is by "
+            "--publish-at in the free long slot only (P1)")
     caption_binding = None
     if captions_bound:
         # Class U + B17-3: caption verification is
@@ -2450,10 +2504,14 @@ def cmd_set_visibility(args):
         print("thumbnail set on the unscheduled private "
               "draft (before publishAt — programme item (b))")
     if args.publish_at:
-        validate_publish_slot(args.publish_at,
-                              _scheduled_publish_ats(token, http_request))
-        print(f"slot verified: {args.publish_at} is the free 16:00 "
-              "America/New_York slot for its date")
+        validate_publish_slot(
+            args.publish_at,
+            _scheduled_publish_ats(token, http_request),
+            lane="long")
+        print(f"slot verified: {args.publish_at} is the free "
+              "Tue/Thu/Sat 16:00 America/New_York long-lane slot "
+              "for its date (a 16:20 Short that day is the other "
+              "lane and does not consume it)")
         sent = update_video_status(
             token, args.video_id,
             publish_at=args.publish_at,
@@ -2506,7 +2564,7 @@ def cmd_set_visibility(args):
 # --------------------------------------------------------------------------
 
 SHORTS_CATEGORY_ID = 27
-SHORTS_PUBLISH_LOCAL = (16, 20)  # 16:20 America/New_York
+# SHORTS_PUBLISH_LOCAL lives with the lane constants at the top.
 
 
 def short_publish_at(date_str):
@@ -2565,6 +2623,22 @@ def cmd_shorts(args):
                if results_path.exists() else {})
     plan = plan_shorts(manifest, results, batch)
     token = None
+    if not args.dry_run and any(a == "upload" for _, a in plan):
+        # Short-lane slot check BEFORE any upload in the batch:
+        # every planned Short must hold a free 16:20 slot against
+        # the channel's scheduled videos AND against the rest of
+        # this batch (two manifest items on one date refuse
+        # here, not after the first has consumed the slot). A
+        # 16:00 long that day is the other lane and never blocks.
+        token = access_token(load_client(args.client), args.token)
+        verify_channel(token)
+        taken = _scheduled_publish_ats(token, http_request)
+        for item, action in plan:
+            if action != "upload":
+                continue
+            publish_at = short_publish_at(item["date"])
+            validate_publish_slot(publish_at, taken, lane="short")
+            taken.append(publish_at)
     for item, action in plan:
         meta = short_metadata(item, tags)
         publish_at = short_publish_at(item["date"])
@@ -2741,7 +2815,8 @@ def main(argv=None):
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--publish", action="store_true", help="publish now (privacyStatus -> public)")
     group.add_argument("--publish-at", help="schedule publication: ISO 8601 UTC, e.g. "
-                                            "2026-11-19T21:00:00Z (must satisfy the daily-slot rule; "
+                                            "2026-12-17T21:00:00Z (must satisfy the long-lane "
+                                            "rule: Tue/Thu/Sat 16:00 America/New_York; "
                                             "the video stays private until YouTube flips it)")
     p.set_defaults(fn=cmd_set_visibility)
 

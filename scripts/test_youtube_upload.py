@@ -2119,5 +2119,164 @@ class ShortsRouteTests(unittest.TestCase):
                 up.plan_shorts([missing], {}, batch)
 
 
+
+class PublishLaneTests(unittest.TestCase):
+    """Two scheduling lanes (owner cadence + daily Shorts):
+    longs Tue/Thu/Sat 16:00 America/New_York, Shorts daily
+    16:20. Neither lane consumes the other's slot. Regression:
+    a 16:20 Short on Thu 2026-12-17 refused the E18 long slot
+    under the old one-video-per-date rule. December dates are
+    EST (UTC-5): 16:00 ET = 21:00Z, 16:20 ET = 21:20Z."""
+
+    LONG_THU = "2026-12-17T21:00:00Z"   # Thu 16:00 ET
+    SHORT_THU = "2026-12-17T21:20:00Z"  # Thu 16:20 ET
+
+    def test_long_thu_succeeds_with_short_same_day(self):
+        up.validate_publish_slot(self.LONG_THU, [self.SHORT_THU],
+                                 lane="long")
+        # default lane is long (pre-lane callers unchanged)
+        up.validate_publish_slot(self.LONG_THU, [self.SHORT_THU])
+
+    def test_short_succeeds_with_long_same_day(self):
+        up.validate_publish_slot(self.SHORT_THU, [self.LONG_THU],
+                                 lane="short")
+
+    def test_long_tue_and_sat_pass(self):
+        up.validate_publish_slot("2026-12-15T21:00:00Z", [],
+                                 lane="long")  # Tue
+        up.validate_publish_slot("2026-12-19T21:00:00Z", [],
+                                 lane="long")  # Sat
+
+    def test_long_refused_on_non_tue_thu_sat(self):
+        for day in ("2026-12-14", "2026-12-16", "2026-12-18",
+                    "2026-12-20"):  # Mon, Wed, Fri, Sun
+            with self.assertRaisesRegex(up.UploadError,
+                                        "Tue/Thu/Sat"):
+                up.validate_publish_slot(f"{day}T21:00:00Z", [],
+                                         lane="long")
+
+    def test_long_refused_when_long_slot_occupied(self):
+        with self.assertRaisesRegex(up.UploadError, "already held"):
+            up.validate_publish_slot(self.LONG_THU, [self.LONG_THU],
+                                     lane="long")
+
+    def test_short_daily_any_weekday_and_occupied_refused(self):
+        # Wed: no long that day, Short still schedules.
+        up.validate_publish_slot("2026-12-16T21:20:00Z",
+                                 ["2026-12-16T21:00:00Z"],
+                                 lane="short")
+        with self.assertRaisesRegex(up.UploadError, "already held"):
+            up.validate_publish_slot(self.SHORT_THU, [self.SHORT_THU],
+                                     lane="short")
+
+    def test_lane_times_are_not_interchangeable(self):
+        with self.assertRaisesRegex(up.UploadError, "not 16:00"):
+            up.validate_publish_slot(self.SHORT_THU, [], lane="long")
+        with self.assertRaisesRegex(up.UploadError, "not 16:20"):
+            up.validate_publish_slot(self.LONG_THU, [], lane="short")
+
+    def test_unknown_time_video_blocks_both_lanes(self):
+        # 15:00 ET same date: no known lane — fail closed.
+        stray = "2026-12-17T20:00:00Z"
+        for publish_at, lane in ((self.LONG_THU, "long"),
+                                 (self.SHORT_THU, "short")):
+            with self.assertRaisesRegex(up.UploadError,
+                                        "already held"):
+                up.validate_publish_slot(publish_at, [stray],
+                                         lane=lane)
+
+    def test_unknown_lane_refused(self):
+        with self.assertRaisesRegex(up.UploadError, "unknown publish lane"):
+            up.validate_publish_slot(self.LONG_THU, [], lane="medium")
+
+    def test_lanes_hold_in_edt(self):
+        # Thu 2026-07-16, EDT (UTC-4): 16:00 ET = 20:00Z.
+        up.validate_publish_slot("2026-07-16T20:00:00Z",
+                                 ["2026-07-16T20:20:00Z"],
+                                 lane="long")
+        up.validate_publish_slot("2026-07-16T20:20:00Z",
+                                 ["2026-07-16T20:00:00Z"],
+                                 lane="short")
+
+    def _run_shorts(self, items, scheduled):
+        """cmd_shorts with the network mocked; returns
+        (error, uploaded_publish_ats)."""
+        import types
+        with tempfile.TemporaryDirectory() as td:
+            batch = Path(td)
+            for item in items:
+                (batch / item["file"]).write_bytes(b"x")
+            (batch / "manifest.json").write_text(json.dumps(items))
+            tags = batch / "tags.json"
+            tags.write_text(json.dumps({"EPID": ["gold"]}))
+            args = types.SimpleNamespace(
+                batch_dir=str(batch), tags=str(tags),
+                dry_run=False, client="c", token="t")
+            sent = []
+
+            def fake_update(token, video_id, publish_at=None,
+                            _gate=None):
+                sent.append(publish_at)
+                return {"status": {"publishAt": publish_at}}
+
+            def fake_http(method, url, headers=None, body=None):
+                if method == "PUT":
+                    return 200, {}, b"{}"
+                payload = {"items": [{
+                    "id": "VID", "snippet": {"title": "t"},
+                    "status": {"privacyStatus": "private",
+                               "publishAt": sent[-1] if sent else None},
+                    "recordingDetails": {}}]}
+                return 200, {}, json.dumps(payload).encode()
+
+            error = None
+            with mock.patch.object(up, "load_client",
+                                   return_value={}), \
+                    mock.patch.object(up, "access_token",
+                                      return_value="tok"), \
+                    mock.patch.object(up, "verify_channel"), \
+                    mock.patch.object(
+                        up, "_scheduled_publish_ats",
+                        return_value=list(scheduled)), \
+                    mock.patch.object(
+                        up, "resumable_upload",
+                        return_value="VID") as upload, \
+                    mock.patch.object(up, "update_video_status",
+                                      side_effect=fake_update), \
+                    mock.patch.object(up, "http_request",
+                                      side_effect=fake_http):
+                try:
+                    up.cmd_shorts(args)
+                except up.UploadError as exc:
+                    error = exc
+            return error, sent, upload.call_count
+
+    _SHORT_ITEM = {"file": "s1.mp4", "date": "2026-12-17",
+                   "episode": "E18", "episode_id": "EPID",
+                   "title": "t", "hook": "h", "hashtags": "#Shorts"}
+
+    def test_cmd_shorts_unaffected_by_long_same_day(self):
+        error, sent, uploads = self._run_shorts(
+            [self._SHORT_ITEM], scheduled=[self.LONG_THU])
+        self.assertIsNone(error)
+        self.assertEqual(sent, [self.SHORT_THU])
+        self.assertEqual(uploads, 1)
+
+    def test_cmd_shorts_refused_when_short_slot_taken(self):
+        error, sent, uploads = self._run_shorts(
+            [self._SHORT_ITEM], scheduled=[self.SHORT_THU])
+        self.assertIsNotNone(error)
+        self.assertIn("already held", str(error))
+        self.assertEqual((sent, uploads), ([], 0))
+
+    def test_cmd_shorts_duplicate_date_in_batch_refused_first(self):
+        dupe = dict(self._SHORT_ITEM, file="s2.mp4")
+        error, sent, uploads = self._run_shorts(
+            [self._SHORT_ITEM, dupe], scheduled=[])
+        self.assertIsNotNone(error)
+        self.assertIn("already held", str(error))
+        # pre-flight: nothing uploaded before the refusal
+        self.assertEqual((sent, uploads), ([], 0))
+
 if __name__ == "__main__":
     unittest.main()
