@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""WS5 conversion checks — standing negative tests.
+
+Each converted attestation rule (X5/X3/T5/V3/P2) must
+FAIL on its defect class through the real check function,
+read INCOMPLETE (never PASS) when its inputs are absent,
+and PASS on the honest shape. The X5 cases pin the gap
+the old corpus-wide normalised check left: a quote exact
+somewhere else, or with altered case/punctuation, must
+not bind its cited source.
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import conversion_checks as cc  # noqa: E402
+import lean_contract as lc  # noqa: E402
+
+fails = []
+
+
+def expect(label, got, want):
+    ok = got == want
+    print(("ok  - " if ok else "FAIL- ") + label
+          + ("" if ok else f" got {got!r} want {want!r}"))
+    if not ok:
+        fails.append(label)
+
+
+SRC = {"report": "The bank said: \"We cannot meet the "
+                 "call within twenty-four hours.\" Then it "
+                 "closed.",
+       "brief": "A fabricated line lives here: we cannot "
+                "meet the call within twenty-four hours"}
+
+# X5
+expect("x5 exact quote in cited source passes",
+       cc.x5_exact_quote(
+           [{"text": "We cannot meet the call within "
+                     "twenty-four hours.",
+             "source": "report"}], SRC)[0], "PASS")
+expect("x5 quote exact only in ANOTHER source fails",
+       cc.x5_exact_quote(
+           [{"text": "we cannot meet the call within "
+                     "twenty-four hours",
+             "source": "report"}], SRC)[0], "FAIL")
+expect("x5 altered punctuation fails",
+       cc.x5_exact_quote(
+           [{"text": "We cannot meet the call within "
+                     "twenty-four hours!",
+             "source": "report"}], SRC)[0], "FAIL")
+expect("x5 fabricated quote fails",
+       cc.x5_exact_quote(
+           [{"text": "The bank promised payment in full.",
+             "source": "report"}], SRC)[0], "FAIL")
+expect("x5 missing cited source is INCOMPLETE",
+       cc.x5_exact_quote(
+           [{"text": "We cannot meet the call within "
+                     "twenty-four hours.",
+             "source": "nowhere"}], SRC)[0], "INCOMPLETE")
+expect("x5 unnamed source is INCOMPLETE",
+       cc.x5_exact_quote([{"text": "anything"}], SRC)[0],
+       "INCOMPLETE")
+expect("x5 empty plan is NOT_APPLICABLE",
+       cc.x5_exact_quote([], SRC)[0], "NOT_APPLICABLE")
+expect("x5 no plan is INCOMPLETE",
+       cc.x5_exact_quote(None, SRC)[0], "INCOMPLETE")
+
+# X3
+LEDGER = [41340181, 503, 25.0]
+expect("x3 bound figures pass (exact + scaled rounding)",
+       cc.x3_narration_numbers(
+           "The reserve held $41.3 million. In 1893, 503 "
+           "banks suspended; 25% never reopened.",
+           LEDGER)[0], "PASS")
+expect("x3 unbound figure fails",
+       cc.x3_narration_numbers(
+           "The reserve held $99.9 million.", LEDGER)[0],
+       "FAIL")
+expect("x3 one-digit alteration fails",
+       cc.x3_narration_numbers(
+           "The reserve held $41,340,182.", LEDGER)[0],
+       "FAIL")
+expect("x3 declared rounding of a ledger value binds",
+       cc.x3_narration_numbers(
+           "About $41 million remained.", LEDGER,
+           [{"exact": 41340181, "spoken": 41000000}])[0],
+       "PASS")
+expect("x3 rounding of an UNSOURCED exact does not bind",
+       cc.x3_narration_numbers(
+           "About $39 million remained.", LEDGER,
+           [{"exact": 39414141, "spoken": 39000000}])[0],
+       "FAIL")
+expect("x3 missing ledger is INCOMPLETE",
+       cc.x3_narration_numbers("503 banks.", None)[0],
+       "INCOMPLETE")
+expect("x3 identifiers and years are not figures",
+       cc.x3_narration_numbers(
+           "Episode E17 covers 1837 and claim C12.",
+           LEDGER)[0], "PASS")
+expect("x3 ledger csv designated values read",
+       41340181.0 in cc.ledger_values_from_csv(
+           "claim_id,claim,claim_value\n"
+           "C1,Reserve fell,$41,340,181\n"), True)
+
+# T5
+CAT = {"queue": [{"topic": "Greenbacks, 1862"}],
+       "published": [{"topic": "Panic of 1907",
+                      "aliases": ["1907 Panic"]}]}
+expect("t5 committed topic out of queue passes",
+       cc.t5_catalogue(CAT, "The Continental Dollar")[0],
+       "PASS")
+expect("t5 committed topic still queued fails",
+       cc.t5_catalogue(CAT, "Greenbacks, 1862")[0], "FAIL")
+expect("t5 duplicate published topic fails",
+       cc.t5_catalogue(CAT, "1907 Panic")[0], "FAIL")
+expect("t5 published phase passes when listed",
+       cc.t5_catalogue(CAT, "Panic of 1907",
+                       "published")[0], "PASS")
+expect("t5 malformed catalogue is INCOMPLETE",
+       cc.t5_catalogue({}, "X")[0], "INCOMPLETE")
+
+# V3
+ROW = {"status": "DISPATCH", "model": "gemini-3.8-flash-tts",
+       "voice": "Charon",
+       "style": "Investigative, conversational"}
+expect("v3 channel route passes",
+       cc.v3_tts_route([ROW], "groq_whisper")[0], "PASS")
+expect("v3 wrong voice fails",
+       cc.v3_tts_route([dict(ROW, voice="Puck")])[0],
+       "FAIL")
+expect("v3 wrong model fails",
+       cc.v3_tts_route([dict(ROW, model="other-tts")])[0],
+       "FAIL")
+expect("v3 wrong alignment fails",
+       cc.v3_tts_route([ROW], "whisper_local")[0], "FAIL")
+expect("v3 routeless rows are INCOMPLETE",
+       cc.v3_tts_route([{"status": "DISPATCH"}])[0],
+       "INCOMPLETE")
+expect("v3 owner-manual is named NOT_APPLICABLE",
+       cc.v3_tts_route([], owner_manual=True)[0],
+       "NOT_APPLICABLE")
+
+# P2
+expect("p2 exact channel passes",
+       cc.p2_channel_identity(
+           [cc.EXPECTED_CHANNEL_ID])[0], "PASS")
+expect("p2 wrong channel fails",
+       cc.p2_channel_identity(["UCwrong"])[0], "FAIL")
+expect("p2 extra channel fails",
+       cc.p2_channel_identity(
+           [cc.EXPECTED_CHANNEL_ID, "UCother"])[0], "FAIL")
+expect("p2 not run is INCOMPLETE",
+       cc.p2_channel_identity(None)[0], "INCOMPLETE")
+
+# Registry: shadow authority — a FAIL is a finding, never
+# a category decision, until the flip.
+for rid in (cc.X5_ID, cc.X3_ID, cc.V3_ID):
+    expect(f"registry {rid} is shadow",
+           lc.CHECK_REGISTRY[rid]["role"], "shadow")
+verdicts = {rid: "PASS" for rid in lc.CHECK_REGISTRY}
+verdicts[cc.X5_ID] = "FAIL"
+report = lc.category_report(verdicts, stage="final_package")
+expect("x5 shadow FAIL does not decide claim_binding",
+       report["categories"]["claim_binding"], "PASS")
+expect("x5 shadow FAIL is reported as a finding",
+       cc.X5_ID in report["advisory_findings"], True)
+
+print("conversion_checks_negative_tests: "
+      + ("ALL PASS" if not fails else f"{len(fails)} FAIL"))
+raise SystemExit(1 if fails else 0)

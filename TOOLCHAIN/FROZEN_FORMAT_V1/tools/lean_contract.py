@@ -1016,6 +1016,69 @@ CHECK_REGISTRY = {
                 'requiring props.focal with none recorded '
                 'carries no stamp — blocking, through '
                 'preflight.validator.'},
+    # --- WS5 conversions (2026-12-10): the mechanical
+    # halves of attestation rules X5/X3/T5/V3/P2, built
+    # BEFORE any attestation deletion. Shadow probation:
+    # role 'shadow' (P2 precondition, T5 bookkeeping) —
+    # deciding-in-report at the flip, enforcement only
+    # after E18's shadow run agrees; the old halves keep
+    # deciding meanwhile. blocks_today records the OLD
+    # half's force where one exists. ---
+    'stage.x5_exact_quote': {
+        'home': _TOOLS + 'conversion_checks.py',
+        'category': 'claim_binding',
+        'role': 'shadow', 'blocks_today': False,
+        'note': 'X5 conversion: every declared quote exact '
+                'in its CITED source (whitespace/quote-mark '
+                'folding only). episode_state._quote_errors '
+                'checks the packet corpus normalised and '
+                'corpus-wide — the cited source is never '
+                'consulted there (executed gap: V4 binds '
+                'values, V9 negation, neither exactness). '
+                'Shadow until the flip.'},
+    'stage.x3_narration_numbers': {
+        'home': _TOOLS + 'conversion_checks.py',
+        'category': 'claim_binding',
+        'role': 'shadow', 'blocks_today': False,
+        'note': 'X3 missing half: narration-text digit '
+                'figures bind the claim ledger directly or '
+                'through a declared rounding whose exact '
+                'value binds. On-screen figures were '
+                'already bound (validator claim binding); '
+                'the narration scan was not. Shadow until '
+                'the flip.'},
+    'stage.t5_catalogue_maintenance': {
+        'home': _TOOLS + 'conversion_checks.py',
+        'category': None,
+        'role': 'operational', 'blocks_today': False,
+        'disposition': 'bookkeeping',
+        'note': 'T5 conversion: catalogue state at topic '
+                'commit/publication (topic out of queue, '
+                'no duplicate, no queue/published '
+                'overlap). Bookkeeping like '
+                'tool.catalogue_check: named and reported, '
+                'never gating visibility.'},
+    'stage.v3_tts_route': {
+        'home': _TOOLS + 'conversion_checks.py',
+        'category': 'word_sync',
+        'role': 'shadow', 'blocks_today': False,
+        'note': 'V3 conversion: TTS journal DISPATCH rows '
+                'carry model/voice/style; judged against '
+                'the channel route (Gemini TTS, Charon, '
+                'settled style, groq_whisper) with '
+                'owner-manual as named NOT_APPLICABLE. '
+                'Shadow until the flip.'},
+    'stage.p2_channel_identity': {
+        'home': _TOOLS + 'conversion_checks.py',
+        'category': None,
+        'role': 'precondition', 'blocks_today': True,
+        'note': 'P2 conversion: youtube_upload.'
+                'verify_channel already refuses a '
+                'wrong-channel token before any upload '
+                '(channels.list, exactly Time And '
+                'Ledger); registered so the fact is '
+                'reported as a precondition verdict, not '
+                'only enforced inside the upload route.'},
     # --- shadow + measurement (inventory 84-85) ---
     'parity.film_parity_check': {
         'home': _TOOLS + 'film_parity_check.py',

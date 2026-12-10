@@ -169,6 +169,11 @@ EXPECTED_IDS = [
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
     'focal_face.contract_focal_required',
+    # WS5 conversions (2026-12-10): X5/X3/T5/V3/P2
+    # mechanical halves, shadow probation
+    'stage.x5_exact_quote', 'stage.x3_narration_numbers',
+    'stage.t5_catalogue_maintenance', 'stage.v3_tts_route',
+    'stage.p2_channel_identity',
     # shadow + measurement (inventory 84-85)
     'parity.film_parity_check', 'tool.asset_mix',
     # standalone tools (inventory 86-93)
@@ -190,11 +195,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 97 ids',
-           len(EXPECTED_IDS) == 97
-           and len(set(EXPECTED_IDS)) == 97)
-    expect('(a) the registry has exactly 97 entries',
-           len(REG) == 97, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 102 ids',
+           len(EXPECTED_IDS) == 102
+           and len(set(EXPECTED_IDS)) == 102)
+    expect('(a) the registry has exactly 102 entries',
+           len(REG) == 102, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -247,14 +252,14 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 79 (the corrected inventory '
+           'family is exactly 80 (the corrected inventory '
            'total: 75 + A4 + the three preflight runner '
            'guards, fix round 2)',
-           len(counted) == 79, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 85 (79 counted + '
+           len(counted) == 80, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 86 (80 counted + '
            '6 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 85, f'got {len(blocking)}')
+           len(blocking) == 86, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',

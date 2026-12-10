@@ -101,6 +101,10 @@ jobs:
         # WS4 (2026-12-10): release_check recomputes, never
         # reads declarations — explicit step, same lesson.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check_negative_tests.py
+      - name: Conversion-checks suite (WS5)
+        # WS5 (2026-12-10): X5/X3/T5/V3/P2 mechanical
+        # halves, shadow probation — explicit step.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
       - name: Unit suites (REQUIRED — episode_state, youtube_upload)
         run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload
       - name: Provide offline Zod 4 (acceptance prerequisite)
