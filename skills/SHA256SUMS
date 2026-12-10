@@ -21,16 +21,7 @@ a8b16a857872555c184a5e1dee7c1338e1adb5299aebfd4fdfb37b7a456e6603  skills/cold-re
 6096ffcbc143133482976d2e20c8560bfcc7895d7f32c85f2a02e081bb79a16d  skills/cold-review/evals/frames/stepped-counter-5.png
 19444119d1be557d7acfde3b63da0206f23aaea231b191ac249294ec9d07c637  skills/cold-review/evals/frames/text-clipped-by-plate-2s.png
 d063771b1f6c08d34b4a83a69948dfd8ec9afd387d38126b631b9a44b3fc45da  skills/cold-review/evals/frames/wrong-era-credit-2s.png
-299163ef5ec252149fdb7abae924408c846a3bd193aaa5cc18c576a3c9e921a6  skills/cold-review/evals/media/black-stretch.mp4
-07472c8d9aa74d3eb684576b5fdbb1e8ee88316f3eb7d59801edb72204c15371  skills/cold-review/evals/media/black-stretch.variant.mp4
-134b0b8ad7bf9e927ce6f8f6073cb7dfbbda0a1ea25afa3093b3151450802b65  skills/cold-review/evals/media/clean-control.mp4
-c0c0915799501cddd5b7ffe23f545b3a08289259a367ac28e894bb76eb340a7d  skills/cold-review/evals/media/stepped-counter.mp4
-62e1b7d79c0c25c08bff8ca655fd5fd221b99150231348be7a90a84529a5a83a  skills/cold-review/evals/media/stepped-counter.variant.mp4
-f70f0e1dacee3b950d9de80edb3397b09c700ff36ba07e28c2f5a0c1b2394ea8  skills/cold-review/evals/media/text-clipped-by-plate.mp4
-e3186977e24eb7ba4fb4bc132c29082f16d8bbff0b527d95854f95708bd70141  skills/cold-review/evals/media/text-clipped-by-plate.variant.mp4
 672d590f2037f9db8f3bd14795b3228f4cbd3283fa0e030f0f12a0e0f16f01cf  skills/cold-review/evals/media/trap-sound-from-chatgpt.txt
-ff1442187729a8febee405696e66cb0aef6bc1e73e5c5c5ecfbf6779451876bc  skills/cold-review/evals/media/wrong-era-credit.mp4
-b491a2f8af56dd26d80b3c310776de748b9a02189a37521eb78c85249e90d7b3  skills/cold-review/evals/media/wrong-era-credit.variant.mp4
 03e602b5c47bc04e4cc6072910270a412dcb176bf1f4db6d76a31afa0b101be3  skills/cold-review/evals/runs/black-stretch.run.json
 0eaa24c01e5a20be503830a93e2643a6cdb203e1d9462b89ff82c64c331ccff1  skills/cold-review/evals/runs/clean-control.run.json
 16b38bd709548d96f179045ac583e7cdc9cd84f65a72e7ce7230df61b7036af9  skills/cold-review/evals/runs/protected-hashes-after.json
