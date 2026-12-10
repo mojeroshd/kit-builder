@@ -7627,5 +7627,202 @@ class LeanReleaseContract(unittest.TestCase):
              "not 'complete'"])
 
 
+class AuditSeals(EpisodeStateFixture):
+    """Audit findings 1 + 5a + 8b (owner order,
+    2026-12-10): from episode 18 the comparison seal
+    refuses without a typed transcript artifact
+    (origin/method/date/SHA-256) and a comments
+    artifact, or an M1 register waiver; the
+    full_render/final_package seals refuse without the
+    typed F7 cold-review evidence; closed packets
+    E11-E17 are never re-judged; the series catalogue
+    is internally consistent."""
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e18-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'comparison.md').write_text(
+            'comparison\n', encoding='utf-8')
+        (self.packet / 'full.mp4').write_bytes(b'full-film')
+        (self.packet / 'package.zip').write_bytes(b'package')
+        self.film_sha = hashlib.sha256(b'full-film').hexdigest()
+
+    def _record(self, episode='e18-fixture', stages=None):
+        return {'schema': E.SCHEMA, 'episode': episode,
+                'stage_rules': E.RULES_MARKER,
+                'stages': stages or {}}
+
+    def _entry(self, stage, artifact, **kw):
+        raw = (self.packet / artifact).read_bytes()
+        converted = E.CONVERTED_ATTESTATION_RULES.get(stage, ())
+        entry = {'artifact': artifact,
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': '2026-12-10', 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': [
+                     a for a in attest(stage)
+                     if a['rule'] not in converted]}
+        entry.update(kw)
+        return entry
+
+    def _errors(self, stage, entry, episode='e18-fixture',
+                stages=None):
+        return E.stage_rule_errors(
+            self._record(episode, stages), stage, entry,
+            base=self.packet, record_path=self.state)
+
+    def _typed_artifacts(self):
+        tdir = self.packet / 'transcripts'
+        tdir.mkdir()
+        raw = b'1\n00:00:00,000 --> 00:00:01,000\nhello\n'
+        (tdir / 'c1.en.srt').write_bytes(raw)
+        (tdir / 'manifest.json').write_text(json.dumps({
+            'schema': 'timeledger.preserved-material.v1',
+            'items': [{'file': 'c1.en.srt', 'type': 'transcript',
+                       'origin': 'agent_fetched',
+                       'method': 'yt-dlp subtitle download',
+                       'date': '2026-12-10',
+                       'sha256': hashlib.sha256(
+                           raw).hexdigest()}]}),
+            encoding='utf-8')
+        (self.packet / 'comments.json').write_text(json.dumps(
+            {'comments': [{'text': 'why did nobody vote?'}]}),
+            encoding='utf-8')
+
+    def test_comparison_without_typed_artifacts_refuses(self):
+        errs = self._errors(
+            'comparison', self._entry('comparison',
+                                      'comparison.md'))
+        self.assertTrue(any('M1 evidence' in e
+                            and 'typed transcript' in e
+                            for e in errs), errs)
+        self.assertTrue(any('comments artifact' in e
+                            for e in errs), errs)
+
+    def test_comparison_description_is_not_a_transcript(self):
+        self._typed_artifacts()
+        manifest = self.packet / 'transcripts' / 'manifest.json'
+        doc = json.loads(manifest.read_text(encoding='utf-8'))
+        doc['items'][0]['type'] = 'description'
+        manifest.write_text(json.dumps(doc), encoding='utf-8')
+        errs = self._errors(
+            'comparison', self._entry('comparison',
+                                      'comparison.md'))
+        self.assertTrue(any('types no item transcript' in e
+                            for e in errs), errs)
+
+    def test_comparison_with_typed_artifacts_passes(self):
+        self._typed_artifacts()
+        self.assertEqual(
+            self._errors('comparison',
+                         self._entry('comparison',
+                                     'comparison.md')), [])
+
+    def test_comparison_register_waiver_passes(self):
+        doc = json.loads(
+            self.register_path.read_text(encoding='utf-8'))
+        rel = self.state.resolve().relative_to(
+            self.register_path.resolve().parents[1]).as_posix()
+        doc['exceptions'].append(register_row(
+            'W-M1', rule='M1',
+            path=rel + ' (comparison stage only)'))
+        self.register_path.write_text(json.dumps(doc),
+                                      encoding='utf-8')
+        self.assertEqual(
+            self._errors('comparison',
+                         self._entry('comparison',
+                                     'comparison.md')), [])
+
+    def test_comparison_era_exempts_e17_and_identityless(self):
+        entry = self._entry('comparison', 'comparison.md')
+        entry['attestations'] = attest('comparison')
+        for episode in ('e17-fixture', 'fixture'):
+            errs = self._errors('comparison', entry,
+                                episode=episode)
+            self.assertFalse(any('M1 evidence' in e
+                                 for e in errs),
+                             (episode, errs))
+
+    def _cold_review(self):
+        triage = {'schema': 1, 'film_sha256': self.film_sha,
+                  'findings': []}
+        raw = (json.dumps(triage) + '\n').encode()
+        (self.packet / 'triage.json').write_bytes(raw)
+        return {'file_sha256': self.film_sha,
+                'routes': ['gemini-web'],
+                'triage_ref': 'triage.json',
+                'triage_sha256': hashlib.sha256(
+                    raw).hexdigest()}
+
+    def test_full_render_without_f7_evidence_refuses(self):
+        errs = self._errors(
+            'full_render', self._entry('full_render', 'full.mp4'))
+        self.assertTrue(any('cold_review record' in e
+                            and 'F7' in e for e in errs), errs)
+
+    def test_full_render_with_f7_evidence_has_no_f7_error(self):
+        errs = self._errors(
+            'full_render',
+            self._entry('full_render', 'full.mp4',
+                        cold_review=self._cold_review()))
+        self.assertFalse(any('cold_review' in e for e in errs),
+                         errs)
+
+    def test_final_package_without_f7_evidence_refuses(self):
+        stages = {'full_render': self._entry(
+            'full_render', 'full.mp4',
+            cold_review=self._cold_review())}
+        errs = self._errors(
+            'final_package',
+            self._entry('final_package', 'package.zip'),
+            stages=stages)
+        self.assertTrue(any('cold_review record' in e
+                            and 'F7' in e for e in errs), errs)
+
+    def test_final_package_with_f7_evidence_passes(self):
+        stages = {'full_render': self._entry(
+            'full_render', 'full.mp4',
+            cold_review=self._cold_review())}
+        errs = self._errors(
+            'final_package',
+            self._entry('final_package', 'package.zip',
+                        cold_review=self._cold_review()),
+            stages=stages)
+        self.assertEqual(errs, [])
+
+    def test_final_package_era_exempts_e17(self):
+        entry = self._entry('final_package', 'package.zip')
+        entry['attestations'] = attest('final_package')
+        errs = self._errors('final_package', entry,
+                            episode='e17-fixture')
+        self.assertFalse(any('cold_review' in e for e in errs),
+                         errs)
+
+    def test_catalogue_internal_consistency(self):
+        real = json.loads(
+            (ROOT / 'docs/series-catalogue.json').read_text(
+                encoding='utf-8'))
+        self.assertEqual(E.catalogue_consistency_errors(real),
+                         [])
+        stale = json.loads(json.dumps(real))
+        stale['queue'].insert(0, {
+            'topic': real['published'][-1]['topic'],
+            'card_title': 'STALE'})
+        self.assertTrue(any('already published' in e for e in
+                            E.catalogue_consistency_errors(
+                                stale)))
+        gap = json.loads(json.dumps(real))
+        gap['published'][-1]['n'] += 1
+        self.assertTrue(any('numbered 1..N' in e for e in
+                            E.catalogue_consistency_errors(gap)))
+        both = json.loads(json.dumps(real))
+        both['in_production'] = dict(real['queue'][0])
+        self.assertTrue(any('still stands in the queue' in e
+                            for e in
+                            E.catalogue_consistency_errors(both)))
+
+
 if __name__ == '__main__':
     unittest.main()

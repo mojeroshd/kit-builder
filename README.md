@@ -102,7 +102,7 @@ copies. Old packages remain historical references, not live projects.
 
 After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
 [episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
-state-specific commands, owner stops and checkpoint instructions. Select at most three competitor videos;
+state-specific commands, owner stops and checkpoint instructions. Select the top competitor videos for the target query (no three-video cap, owner order 2026-12-10);
 the agent fetches their transcripts directly (origin `agent_fetched`, K25 as
 amended 2026-11-19); only when agent retrieval fails does the owner supply
 them (origin `owner_supplied`). The
