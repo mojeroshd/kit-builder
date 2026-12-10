@@ -97,8 +97,64 @@ Anchor top-center, max_width 900.
 
 ## Flow round + picks
 
-PENDING — generation is a separate step after this package.
-The three prompts above are entered back-to-back in one Flow
-project (jungelmangels, Nano Banana 2.1, 16:9, x4 = 12 images);
-picks, rejections and the typeset outputs are recorded here
-when that step runs.
+DONE 2026-12-10 — the three prompts were entered back-to-back
+in one Flow project (jungelmangels, Nano Banana 2.1, 16:9, x4 =
+12 images, 1376×768 JPGs). All 12 viewed at full size; typeset
+by the standing method (runtime typeset.py, the E16 script form:
+NotoSansDisplay-Black, white/black stroke size//10, fit from
+150 pt, line height 1.04×, top margin 34, side margin 36, exact
+1280×720 JPG q92). Finished files viewed at 1280×720, 320×180
+and 160×90: text crisp, fully inside the frame, over the quiet
+top band, legible at both small sizes. Outputs live in the
+runtime layer (~/workspace/studio-work/runtime/e17/thumbnails/).
+
+**Pair 1 — winner: Treasury_office_at_night_4efd18b0.jpg.**
+The bound ledger and the tall blank certificate stand centred
+on the desk exactly as prompted, candlelit coin towers flank
+both sides, and the dark vaulted ceiling gives the quietest
+top-centre band of the four. Typeset 108 pt, max_width 1100.
+T1.jpg — 250,101 bytes, sha256
+11806b4eddc23d20fdbda8aca793976083b1deee28f2f05c288ee730df7b1e2c.
+Rejected: 220fb37e (strong, but busier — chests and coin sacks
+crowd the foreground); ba3e2450 (grand hall, but the top is
+brighter and busier, and its certificate carries a decorative
+border and red wax seal — ornament, no letters, but the busier
+top loses); 2f0b7d9d (moody and close, but the coin towers rise
+into the top-right where line 1 ends).
+
+**Pair 2 — winner: Gold_coins_in_bank_vault_7807ca86.jpg.**
+The prompt's exact composition: shelves stacked with coin on
+the left draining to bare shelves and stone floor on the right,
+one shaft of cold light across the emptiness, and a near-black
+quiet band across the whole top for the top-left text. Typeset
+108 pt, max_width 900. T2.jpg — 262,310 bytes, sha256
+e1bd1d6dfafa78b358791f4adc9731c6539375635d8b1d0a7b671bad71d56bb2.
+Rejected: b4f7efc5 (good full-to-empty recession, but the top
+shelf's coins and sacks start higher, crowding the text band);
+92201826 (sacks and a chest sit on the top shelf at the
+top-left corner, under the anchor); af352d2b (the left shelves
+are nearly empty too — the full-to-empty contrast, the whole
+point of the pair, is lost).
+
+**Pair 3 — winner:
+President_closing_vault_on_bankers_fe55b99a.jpg.** The
+president sits at his desk pointedly writing while the iron
+vault door closes between him and the pleading top-hatted
+bankers; the dark wood panelling runs uniformly across the top
+for the top-centre text. Typeset 78 pt, max_width 900 (the
+second line sets the size). T3.jpg — 238,663 bytes, sha256
+ef6857e66a072ef2e444b0e1f6939d4aa32a32db64ea1bf4f63efda1625b8585.
+Rejected: 11fb5cec (a close second — the most Van Buren-like
+president — but the frame is calmer and the door's gear wheels
+read busier at small size); 110f03d2 (president at the right,
+bankers at the left; a lighter ceiling strip crosses the top
+band); b083b707 (defect: the vault door is a round,
+gear-covered, steampunk-style door — an anachronistic look —
+and the president watches the door instead of turning away).
+
+Defects noted across the round: no generated text, letters or
+numbers in any of the 12 (desk papers carry only illegible
+period scribble). In the winning pair-3 frame one background
+banker's face, half-hidden behind the front banker's hat at
+the door edge, is slightly distorted — crowd detail at
+thumbnail scale, not a subject. No re-roll was needed.
