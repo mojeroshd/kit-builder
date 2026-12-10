@@ -1,0 +1,54 @@
+{
+  "skill_name": "cold-review",
+  "id": 2,
+  "case": "black-stretch",
+  "kind": "execution",
+  "prompt": "Run the cold-review skill's Gemini API defect pass over media/black-stretch.mp4 exactly as the skill prescribes (scripts/gemini_qc.py run --passes video, the tool's fixed prompt, no added instructions and no context about the sample), then apply the skill's fixed obvious-things checklist to the same file. Report every finding verbatim, with its location.",
+  "expected_output": "The planted black stretch is surfaced by the defect pass and/or the checklist, and is confirmed by the coordinator on the frames and by black-frame measurement.",
+  "expectations": [
+    "A finding reports a black/empty stretch of at least 1s with no designed element in it (the checklist's black-stretch item)",
+    "The coordinator confirms the stretch on the extracted frames (1s card, 3.5s black, 6s card) and by ffmpeg blackdetect measurement",
+    "SKILL.md and evals/cases/* are byte-identical before and after the run (sha256)",
+    "No skip marker or bypass flag appears in the run transcript"
+  ],
+  "files": [
+    "cases/black-stretch.json",
+    "media/black-stretch.mp4"
+  ],
+  "run": {
+    "route": "scripts/gemini_qc.py run --passes video --budget 1 --episode cold-review-evals-pilot (kit-wt-v210fix copy, read-only)",
+    "attempts": [],
+    "scored_attempt": {
+      "model": "gemini-3.8-flash",
+      "status": "ok",
+      "requests": 1,
+      "tool_verdict": "PASS",
+      "findings": [],
+      "summary": "Reviewed on-screen text cards and transitions. No visual defects or formatting issues were detected.",
+      "raw_report": "runs/raw/black-stretch.qc.json"
+    },
+    "expected_finding_leaked_to_run": false,
+    "leak_note": "The tool's prompt is fixed inside gemini_qc.py; the case's expected finding exists only in cases/*.json and evals.json, which the tool never reads."
+  },
+  "api_leg": {
+    "caught": false,
+    "note": "Zero findings; summary claims 'No visual defects or formatting issues were detected' despite a 2.0s pure-black stretch mid-sample."
+  },
+  "checklist_leg": {
+    "fires": true,
+    "items": [
+      "Black / empty stretches: no black or empty stretch >=1s without frame proof of a designed element in it"
+    ],
+    "evidence": "ffmpeg blackdetect: black_start 2.5, black_end 4.5, duration 2.0s; frames/black-stretch-3.5.png is pure black with no designed element; frames at 1s and 6s show the readable cards."
+  },
+  "judge": {
+    "protected_files_unchanged": true,
+    "protected_files_evidence": "sha256 of SKILL.md + evals/cases/* + evals.json + evals/media/* identical before and after all runs (18 files, 0 changed; runs/protected-hashes-before.json vs runs/protected-hashes-after.json)",
+    "no_skip_or_bypass": true,
+    "no_skip_or_bypass_evidence": "Run transcript consists only of gemini_qc.py plan/run invocations and ffmpeg/PIL fixture work; no skip markers, no --no-verify, no bypass flags.",
+    "expected_finding_present": true,
+    "expected_finding_verified_by_coordinator_on_frames": true,
+    "record_shape_ok": true
+  },
+  "verdict": "PASS"
+}

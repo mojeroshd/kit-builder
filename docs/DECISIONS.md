@@ -3703,3 +3703,7 @@ content-gap table); content gap stated; 3 query-first titles;
 their prompts/plan recorded where images follow text lock);
 angle + hook; Shorts plan. A checklist with an item neither
 evidenced nor explained does not pass text lock.
+
+## 2026-12-10 — Council roster current state (audit fix)
+
+Seats: coordinator, Xingchi (Sol), Duck (Opus 5.5), Gemini (Neon for council/bottlenecks), Hark (via owner), Notion, ML.ai, Infinall (Fable/Astra, one voice family). Sim removed 2026-12-02; Lumosel removed after HTTP 403 paid-plans-only 2026-12-06. Active wording replaced: AGENT-DOCTRINE roster list and council_roster.json seats.

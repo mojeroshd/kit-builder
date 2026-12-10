@@ -31,7 +31,10 @@ fails is fixed in the work, not argued away.
 ## Typography — word-by-word reveal
 
 - [ ] Is the typography revealed **word by word, at the spoken onsets** — each
-      word appearing as it is spoken?
+      word appearing as it is spoken? The onset is the ACOUSTIC onset measured
+      from the narration audio, never the ASR stamp alone: a word after a pause
+      stamped at the pause's start appears early and waits on screen (owner
+      catch, E14, 2026-12-05 — "Start" sat 0.94 s early; mechanised in lib-2.16).
 - This is a **CLOSED question**. The owner heard the alternatives and settled it.
   Do not reopen it, and do not propose alternatives (grouped reveals, full-sentence
   reveals) in a delivery, a brief, or a review triage.
@@ -125,6 +128,11 @@ viewer's eye, not a proofreader's:
       a two-point straight slope is decoration, not data, and it hides
       the real path. The chart plate hugs its data; a mostly-empty
       plate is a defect, not a style.
+- [ ] **Chart labels live inside the plate.** Do the first/last axis labels
+      and point callouts sit fully inside the plate with a real margin —
+      never flush to its edge or spilling outside it (owner catch, E14_35,
+      2026-12-05; mechanised in lib-2.16 — the plot reserves the widest
+      edge label's half-width plus margin)?
 
 ## The series grade — warm unified, image layer only
 

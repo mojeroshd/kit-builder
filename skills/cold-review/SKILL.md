@@ -1,11 +1,29 @@
 ---
 name: cold-review
-description: Use when a rendered video sample is ready for review before delivery to the owner, when a cold first-viewer review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Gemini API defect pass) is invoked, fails, or returns findings.
+description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Gemini API defect pass) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of rendered video samples
 
 > Written for this toolchain, 2026-11-22, from the owner's settled rulings and the recorded production practice; no upstream.
+
+> **SCOPE CHANGE (2026-12-05, programme items (e)+(m) — read first):**
+> the Gate 4 SAMPLE stage no longer routes samples or the stills pack
+> to external web reviewers. Across E13+E14 the sample-stage web
+> reviews produced zero accepted defects; everything frame-changing
+> came from the owner, the deterministic checks or the factual
+> sweeps. For scene_sample entries dated on or after 2026-12-06 the
+> step is REMOVED, not optional: do not run these routes on samples,
+> do not record a `cold_review` / `stills_review` for a scene_sample
+> entry (episode_state refuses one), and do not re-add the step. The
+> sample stage's review is the deterministic pre-cut checks (the
+> stills pack is still assembled and measured by the stills/preflight
+> machinery), the fresh-eyes factual pass below (D16, unchanged), and
+> the owner's viewing of the finished film. **This skill's routes now
+> serve the FINAL FILM only:** the video cold review binds at
+> full_render (F7) and the stills-pack review at full_render (F8),
+> exactly as written below. docs/STAGE_RULES.md D13/D14 carry the
+> removal; docs/DECISIONS.md 2026-12-05 records it.
 
 ## What "cold" means
 
@@ -38,16 +56,19 @@ Watch this video sample carefully from start to finish, as a first-time viewer w
 > attempted during this build. Treat the text above as the fixed text until the
 > owner changes it explicitly; do not paraphrase, shorten, or "improve" it per run.
 
-## The stills cold prompt (pre-render; stage rules D14/F8)
+## The stills cold prompt (pre-render; stage rule F8)
 
 Before the video render, the probe stills of ALL shots are assembled
 into a pack (`tools/build_stills_pack.py`: contact sheets, one row
 per shot with its spoken line printed under its frames, plus a
 questions file) and reviewed cold. This review is a stage record:
-the scene_sample / full_render entry carries a `stills_review`
-record whose `pack_sha256` must equal the assembled pack's hash
-(episode_state.py fails closed otherwise; adoption scope and the
-full record shape are in docs/STAGE_RULES.md, rules D14/F8).
+the full_render entry carries a `stills_review` record whose
+`pack_sha256` must equal the assembled pack's hash (episode_state.py
+fails closed otherwise; adoption scope and the full record shape
+are in docs/STAGE_RULES.md, rule F8). At the SAMPLE stage the pack
+is assembled and measured by the deterministic machinery only —
+its web review there (the former D14) was removed 2026-12-05; see
+the scope note at the top of this skill.
 
 Use this text verbatim for the stills review, with the pack's
 questions appended after it (question text and shot labels exactly
@@ -133,8 +154,20 @@ different limits; none substitutes for another.
   other route's, frame-verify before accepting.
 - **Upload limit in practice:** the full review encode (~31 MB) failed five
   times with Qwen's own "Upload failed" error; a 90-second 1.8 MB clip
-  uploaded at once. Use Qwen for scene samples and short windows, not whole
-  episodes. An age-confirmation dialog (birth year) gates the first send.
+  uploaded at once. Use Qwen for short windows (of the finished film —
+  samples are no longer web-reviewed; see the scope note at the top),
+  not whole episodes. An age-confirmation dialog (birth year) gates
+  the first send.
+
+### The one review copy (owner order 2026-12-08)
+
+For cold review of a finished film, make **ONE low-size copy — 480p
+small, about 17 MB for a ten-minute film — and use that same copy for
+every AI reviewer** (Gemini, ChatGPT, Qwen). The agent itself makes
+the copy, uploads it to the reviewers, and brings back their results;
+never hand the owner a link or a prompt to run himself. Basis: E15's
+47 MB copy worked for Gemini and ChatGPT but Qwen refused it
+repeatedly; the 17 MB copy worked for all three.
 
 ### The one review copy (owner order 2026-12-08)
 
@@ -184,8 +217,10 @@ reviewer is fresh, not blind — facts can only be checked against records.
   misread; the production frame read 1893). A mismatch the frames do not
   confirm is not a defect.
 - **Placement:** runs on the finished Gate 4 sample, before the owner
-  sees it; the report is recorded with the cold-review triage in the
-  scene_sample review evidence. The machine EndCard gate
+  sees it; the report is recorded as the scene_sample entry's
+  `factual_review` record (D16) — since 2026-12-05 this pass, with
+  the deterministic pre-cut checks, IS the sample stage's review.
+  The machine EndCard gate
   (`endcard_check`, in still_preflight) proves the card at preflight —
   this pass is the eyes-on-the-delivered-file backstop, and the only
   check that reads figures off the rendered charts and cards against
