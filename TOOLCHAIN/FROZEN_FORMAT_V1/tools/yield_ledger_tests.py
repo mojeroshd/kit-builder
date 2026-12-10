@@ -195,9 +195,19 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
 
 
     def test_face_stage_incomplete_records_mid_pipeline(self):
-        # A run that dies mid-pipeline (here: the face stage,
-        # whose detector cannot run in this environment)
-        # still records every layer that ran before it.
+        # A run that dies mid-pipeline (here: the face stage)
+        # still records every layer that ran before it. The
+        # backing asset is deliberately ABSENT from the assets
+        # dir: run_face_stage refuses before the detector is
+        # consulted, in every environment. (The previous
+        # fixture wrote a real blank PNG and assumed the
+        # detector could not run; where cv2 + the YuNet model
+        # ARE present the face stage enumerated it fine, the
+        # run proceeded to the validator, and the span-less
+        # cues fixture failed there with KeyError 'spans' —
+        # green in pinned CI, red on a deps-complete machine,
+        # 2026-12-10. Environment-dependent fixtures are the
+        # defect; the recording behaviour is what is proven.)
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             self._fixture(tmp)
@@ -206,8 +216,7 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
                 "asset": {"file": "a.png"}}]}
             (tmp / "shotlist.json").write_text(
                 json.dumps(shotlist))
-            from PIL import Image
-            Image.new("RGB", (8, 8)).save(tmp / "assets" / "a.png")
+            # NOTE: assets/a.png is NOT created — see above.
             (tmp / "narration.txt").write_text("locked text")
             (tmp / "alignment.json").write_text("{}")
             r = self._run(
@@ -216,6 +225,7 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
             self.assertEqual(r.returncode,
                              sp.cr.EXIT_INCOMPLETE, r.stdout)
             self.assertIn("face stage", r.stdout)
+            self.assertIn("not in the assets dir", r.stdout)
             (row,) = _read_log(tmp / "preflight-runs.jsonl")
             self.assertEqual(row["exit_status"], "INCOMPLETE")
             self.assertEqual(row["failed_layer"], "face_stage")
