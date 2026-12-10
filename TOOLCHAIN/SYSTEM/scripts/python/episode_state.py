@@ -626,6 +626,29 @@ ATTESTATION_RULES = {
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
 }
+# WS5 attestation deletions (2026-12-10): the eight rules
+# whose fact a machine check already enforces — M3
+# (previous-stage chain), X5 (_quote_errors + the WS5
+# cited-source conversion), X7 (_quote_plan_errors), F1
+# (previous-stage + preflight binding), P1 (private-only
+# insert + 16:00 slot), P2 (verify_channel), P3 (caption
+# binding + read-back), P7 (English defaults by
+# construction). From episode 18 their attestation line is
+# deleted: not demanded, and refused if present (the D6
+# pattern) — never keep both declaration and check.
+# Earlier entries keep the attestation form exactly as
+# sealed. The other 36 stay: 12 pure-human (T1, T3, T4,
+# M2, X6, V7, D1, D2, D3, D8, D10, F5 — the named human
+# checklist) and 24 mixed with a human residue; deleting
+# those on hope is refused (disposition record:
+# docs/audit/migration-ws5-dispositions-2026-12-10.md).
+CONVERTED_ATTESTATION_FROM_EPISODE = 18
+CONVERTED_ATTESTATION_RULES = {
+    'comparison': ('M3',),
+    'text_lock': ('X5', 'X7'),
+    'full_render': ('F1',),
+    'final_package': ('P1', 'P2', 'P3', 'P7'),
+}
 # Rules adopted after the stage-rules system already held sealed
 # records: a rule listed here binds only stage entries recorded on
 # or after its adoption date (judged on the entry's own date, like
@@ -6915,8 +6938,13 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # position (last).
         full.append('D12')
     entry_date = _applicability_date(entry)
+    converted = CONVERTED_ATTESTATION_RULES.get(stage, ()) \
+        if ep_num is not None \
+        and ep_num >= CONVERTED_ATTESTATION_FROM_EPISODE \
+        else ()
     want = [rule for rule in full
-            if _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
+            if rule not in converted
+            and _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
     got = entry.get('attestations')
     if not isinstance(got, list):
         errors.append(
@@ -6977,6 +7005,16 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                 '2026-11-24, read from the bound preflight '
                 'window-gate results, not declared '
                 '(docs/STAGE_RULES.md, D6)')
+        for rule in converted:
+            if rule in seen:
+                errors.append(
+                    "stage '" + stage + "' attestation " + rule
+                    + ' is not accepted from episode '
+                    + str(CONVERTED_ATTESTATION_FROM_EPISODE)
+                    + ': ' + rule + ' is machine-enforced '
+                    '(WS5 conversion, 2026-12-10), read from '
+                    'the check, not declared '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
         unknown = [rule for rule in seen if rule not in full
                    and not (d6_machine and rule == 'D6')]
         if unknown or len(seen) != len(set(seen)) or \
