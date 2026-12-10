@@ -58,7 +58,7 @@
         "files": {
           "claim_ledger": {
             "artifact": "claim-ledger.csv",
-            "sha256": "cac422b1a5e056666ec96d1259b1f4ef52a6e1e6dd2ba201fcf38ad8505d44f1"
+            "sha256": "43a7cbf64e916fd1a9ae67e68bfc9aa6ea4d2fbed412f49f1112a0c9befb95d9"
           },
           "independent_review": {
             "artifact": "gate2-review-sheet.md",
@@ -78,7 +78,7 @@
       "prev_digest": "021050eda6ef51cbeea6e55235cc6210d5ecac7345ed2598eb23fc88f4cd92f7",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-10T16:30:14+00:00",
-      "sha256": "283605ee54416ebd17387d4f98eda5bc17dda005f178c82fc22dab147d7eb774"
+      "sha256": "9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d"
     },
     "topic": {
       "artifact": "research-brief.md",
@@ -141,25 +141,25 @@
       "checks": {
         "narration_alignment": {
           "artifact": "narration-alignment.json",
-          "sha256": "5601a5397e11ac00072d86378bcf934a041b53c16d8fedad7b1534572af559fd"
+          "sha256": "ba112c094c78c3ce2c18860fd88e225ce90a843ec5a923a8063459e234626c3d"
         },
         "repair_log": {
           "artifact": "voice.md",
-          "sha256": "a1672de02c5e51e50d745236fbcaced9ab616c5eac29da2fef7f6f4294a0a47d"
+          "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
         },
-        "repair_requests": 41,
+        "repair_requests": 43,
         "synthesis_requests": 1,
         "tts_journal": {
           "artifact": "build/voice/tts-journal.jsonl",
-          "sha256": "ff9adc6c79dec020de5ea1a44a59ced03a3fb34323028756d44ef017da53590b"
+          "sha256": "96e0c7eaa760bb1267353c0469d2a325af97e2c84785cbe2aefb75e50d25fb1b"
         }
       },
       "date": "2026-12-10",
-      "prev_digest": "1348f0e4a5848a250777b733b6849edd3b6af83f1f93287568766040e63addf9",
+      "prev_digest": "1d4ef941624e84a6d34d3bd9635ac22bddf50c10196c15ef68d9039060fee401",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-10T16:46:41+00:00",
-      "sha256": "a1672de02c5e51e50d745236fbcaced9ab616c5eac29da2fef7f6f4294a0a47d"
+      "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "2493fde8338415fc25fff6526d659d63a2f789297d4aefb38f29a58a65cab057"
+  "state_sha256": "1305c882e119d9c715df90a88ae5fc33ee293e3641f87081ddf91129ec7901cb"
 }

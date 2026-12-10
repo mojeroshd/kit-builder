@@ -170,7 +170,7 @@ dispatcher/model/voice/style, keys in standing order.
 
 Next stage: scene design (re-run on r49 master: mix, samples, preflight). EndCard names THE GREENBACKS.
 
-## Repair log (41 counted repairs)
+## Repair log (43 counted repairs: 41 below, plus B-3 re-narration repairs r48 and r49 documented above)
 
 ### Repair 1
 Defect proof. The previous completed whole take was
@@ -704,3 +704,22 @@ Post-repair verification. The replacement whole take went
 through the same Groq full-take + dual-engine clip
 adjudication before the next decision; the sequence ends
 with accepted take r47 verified in the Result section.
+
+### Repair 42
+Defect proof. D16 factual pass B-3 proved the locked
+narration's 1779 figure contradicted claim ledger C03/C04;
+narration re-locked to the derived $99M, so accepted take
+r47 no longer matched the locked text and was discarded
+(superseded, not a performance defect). Replacement whole
+take r48 rejected: dual-engine clips proved "the" heard as
+"a" in "discharged a hard-money debt" on both engines.
+Post-repair verification. Same Groq full-take + dual-engine
+clip adjudication; r48 DEFECTIVE-DISCARDED in the journal.
+
+### Repair 43
+Defect proof. Repair 42's replacement take r48 was
+adjudicated DEFECTIVE-DISCARDED (above).
+Post-repair verification. Replacement whole take r49 went
+through the same adjudication and is the accepted master
+(614.98 s, SHA-256 a504ad59…), verified in the B-3 section
+above.

@@ -27,10 +27,15 @@ Check system: new six-category system only (flip landed
    carries a readable name label (PhotoCard title + role
    subline) — Madison, Adams, Washington, Franklin,
    Hamilton, Ellsworth.
-3. **Era and subject truth.** Every image is from the
-   story's own era (1775–1790; later paintings/engravings OF
-   the era are identified as such in the pool record) and
-   shows exactly what the narration says. No image repeats.
+3. **Era and subject truth.** Corrected 2026-12-10 (D16
+   advisory A-7/A-8): NOT every image is from the story's
+   own era (1775–1790). The pool mixes era documents/notes/
+   coins with later paintings/engravings OF the era, modern
+   photographs, and earlier-century atmosphere works; each
+   asset's true date/identity is declared in pool.json
+   identity_as_read. Documents presented as evidence are
+   the genuine article; atmosphere backings are not era
+   proof. No image repeats.
    Documents are evidence: the Continental bill itself
    (DocPage, name-only caption), the official depreciation
    scale, the Constitution page. Licence binds from the

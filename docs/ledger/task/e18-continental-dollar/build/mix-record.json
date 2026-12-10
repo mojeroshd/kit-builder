@@ -1,8 +1,8 @@
 {
  "mix": "mix-mastered.wav",
- "sha256": "199fc4b6e9d51475cf67a39177f2f3675079b0c08c9377b6034b6b558d16b638",
- "duration_s": 635.99,
- "narration_sha256": "0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c",
+ "sha256": "3f1a775e7211e6e192340980d81052ec024815835d788de5d5c3907e7f143145",
+ "duration_s": 621.48,
+ "narration_sha256": "a504ad59840d576e2d9d3c42f2a1ec74cfe171ecb4078323bd24bd46b8fcd76e",
  "bed": "AETHER - Density & Time (AETHER-Density-and-Time.mp3, frozen bank), offset +0.80 s, then next rotation track CAVERNS - Density & Time (CAVERNS-Density-and-Time.mp3) crossfaded in over AETHER's last 2 s (owner full-coverage rule from E18)",
  "next_track": {
   "file": "CAVERNS-Density-and-Time.mp3",
@@ -23,22 +23,22 @@
  "leveling": {
   "window_s": 15.0,
   "clamp_db": 4.0,
-  "correction_min_db": -2.29,
+  "correction_min_db": -2.26,
   "correction_max_db": 4.0
  },
  "iterations": [
   {
    "iter": 1,
-   "gain_db": -16.87,
-   "rel_on_mastered_wav": -8.27,
-   "lufs": -14.71,
+   "gain_db": -22.08,
+   "rel_on_mastered_wav": -13.14,
+   "lufs": -14.74,
    "tp": -1.19
   },
   {
    "iter": 2,
-   "gain_db": -22.42,
-   "rel_on_mastered_wav": -13.43,
-   "lufs": -14.71,
+   "gain_db": -22.77,
+   "rel_on_mastered_wav": -13.55,
+   "lufs": -14.74,
    "tp": -1.19
   }
  ],

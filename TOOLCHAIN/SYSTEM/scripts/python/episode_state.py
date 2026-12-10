@@ -9401,10 +9401,19 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         raise ValueError('Stage artifact missing: ' + str(art))
     if path.exists():
         # Recording runs the integrity scan over every already
-        # recorded stage (R4-F, record-side): a tampered earlier
-        # artifact blocks new seals over it.
+        # recorded EARLIER stage (R4-F, record-side): a tampered
+        # earlier artifact blocks new seals over it. Later stages
+        # are excluded: re-recording a stage (e.g. text_lock after
+        # a D16 fix changed the narration, then voice after the
+        # re-narration) invalidates them through the prev_digest
+        # chain until they are re-recorded, so their stale hashes
+        # must not deadlock the re-record itself (E18, 2026-12-10:
+        # text_lock and voice both changed and each blocked the
+        # other's re-record).
+        _earlier = STAGES[:STAGES.index(stage)]
         integrity = [e for e in _all_artifacts_errors(record, base)
-                     if not e.startswith("stage '" + stage + "'")]
+                     if e.startswith(tuple(
+                         "stage '" + s + "'" for s in _earlier))]
         if integrity:
             raise ValueError(
                 "Cannot record stage '" + stage + "': the record's "

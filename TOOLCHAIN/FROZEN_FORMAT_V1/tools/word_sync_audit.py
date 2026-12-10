@@ -1220,9 +1220,17 @@ def _pair_shot_full_impl(shot, asr_words, variants=frozenset()):
     # with the cap: shot["cue_end"] is no longer read here
     # (cue authority is replaced by the sealed-alignment
     # cross-validation in audit()).
+    # E18 (2026-12-10): cue spans are rounded to milliseconds,
+    # so the next sentence's first atom can start a fraction of
+    # a millisecond before the rounded shot end (83.6528 vs
+    # 83.653) and read as this shot's omission in assembly,
+    # which has no cross-shot accounting. A 10 ms epsilon
+    # absorbs the rounding only; the deleted boundary
+    # exemption covered 0.1 s and the proven sub-atom tail
+    # started 0.08 s before the cut, so that shape still fails.
     leftover_forms = [(f, astart, aend)
                       for f, astart, aend, *_ in forms[cur:]
-                      if astart < shot["end"]]
+                      if astart < shot["end"] - 0.01]
     leftover = [f for f, *_ in leftover_forms]
     if leftover:
         problems.append(

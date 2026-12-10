@@ -368,7 +368,7 @@
        "value": 0
       },
       {
-       "at": 4.34,
+       "at": 3.97,
        "value": 195000000
       }
      ],
@@ -377,7 +377,7 @@
      "prefix": "$"
     },
     "label": {
-     "text": "WHO LOST THE OTHER",
+     "text": "WHO LOST",
      "reveal": [
       2.64,
       3.34
@@ -1163,15 +1163,15 @@
      "text": "\"The Continental Currency is the great Pillar, which Supports our Cause.\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 5.64
     },
     "attribution": {
      "text": "JOHN ADAMS · JULY 1776",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 5.64
     }
@@ -1212,7 +1212,7 @@
    "asset": {
     "file": "doc-letter-manuscript.jpg"
    },
-   "credit": "George Washington to Nicholas Cooke, 6"
+   "credit": "Washington to Cooke, 1776"
   },
   {
    "shot_id": "E18_20",
@@ -1279,7 +1279,7 @@
    "asset": {
     "file": "photo-printing-press.jpg"
    },
-   "credit": "Verklarende tekening van het interieur van · Wikimedia Commons"
+   "credit": "Printing press interior · Wikimedia Commons"
   },
   {
    "shot_id": "E18_21",
@@ -1293,85 +1293,21 @@
    "props": {
     "statement": {
      "text": "It could only ask the states for money — requisitions, which the states often failed to pay in full.",
-     "words": [
+     "groups": [
       {
-       "text": "It",
+       "text": "It could only ask the states for money —",
        "at": 0.0
       },
       {
-       "text": "could",
-       "at": 0.08
-      },
-      {
-       "text": "only",
-       "at": 0.18
-      },
-      {
-       "text": "ask",
-       "at": 0.34
-      },
-      {
-       "text": "the",
-       "at": 0.56
-      },
-      {
-       "text": "states",
-       "at": 0.68
-      },
-      {
-       "text": "for",
-       "at": 0.8
-      },
-      {
-       "text": "money",
-       "at": 0.96
-      },
-      {
-       "text": "—",
-       "at": 0.96
-      },
-      {
-       "text": "requisitions,",
+       "text": "requisitions, which the states often failed to pay in full.",
        "at": 1.82
-      },
-      {
-       "text": "which",
-       "at": 2.62
-      },
-      {
-       "text": "the",
-       "at": 2.927
-      },
-      {
-       "text": "states",
-       "at": 3.06
-      },
-      {
-       "text": "often",
-       "at": 3.22
-      },
-      {
-       "text": "failed",
-       "at": 3.5
-      },
-      {
-       "text": "to",
-       "at": 3.72
-      },
-      {
-       "text": "pay",
-       "at": 3.88
-      },
-      {
-       "text": "in",
-       "at": 4.1
-      },
-      {
-       "text": "full.",
-       "at": 4.16
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 4.28
     },
     "focal": {
@@ -1488,93 +1424,21 @@
    "props": {
     "statement": {
      "text": "Everything that follows comes from that gap: a government that could print the promise, but could not tax to keep it.",
-     "words": [
+     "groups": [
       {
-       "text": "Everything",
+       "text": "Everything that follows comes from that gap:",
        "at": 0.0
       },
       {
-       "text": "that",
-       "at": 0.24
-      },
-      {
-       "text": "follows",
-       "at": 0.46
-      },
-      {
-       "text": "comes",
-       "at": 0.94
-      },
-      {
-       "text": "from",
-       "at": 1.34
-      },
-      {
-       "text": "that",
-       "at": 1.58
-      },
-      {
-       "text": "gap:",
-       "at": 1.997
-      },
-      {
-       "text": "a",
+       "text": "a government that could print the promise, but could not tax to keep it.",
        "at": 3.157
-      },
-      {
-       "text": "government",
-       "at": 3.22
-      },
-      {
-       "text": "that",
-       "at": 3.697
-      },
-      {
-       "text": "could",
-       "at": 3.84
-      },
-      {
-       "text": "print",
-       "at": 4.0
-      },
-      {
-       "text": "the",
-       "at": 4.34
-      },
-      {
-       "text": "promise,",
-       "at": 4.52
-      },
-      {
-       "text": "but",
-       "at": 5.237
-      },
-      {
-       "text": "could",
-       "at": 5.447
-      },
-      {
-       "text": "not",
-       "at": 5.74
-      },
-      {
-       "text": "tax",
-       "at": 5.96
-      },
-      {
-       "text": "to",
-       "at": 6.42
-      },
-      {
-       "text": "keep",
-       "at": 6.58
-      },
-      {
-       "text": "it.",
-       "at": 6.86
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 7.9
     },
     "focal": {
@@ -1890,30 +1754,20 @@
      "E18_028"
     ]
    },
-   "template": "NumberCard2",
+   "template": "KineticStatement",
    "props": {
-    "value": {
-     "text": "6,000,000",
-     "count": true,
-     "anchors": [
+    "statement": {
+     "text": "So Congress printed. Six million dollars in 1775.",
+     "groups": [
       {
-       "at": 0.88,
-       "value": 0
-      },
-      {
-       "at": 2.1,
-       "value": 6000000
+       "text": "So Congress printed. Six million dollars in 1775.",
+       "at": 0.254
       }
      ],
-     "out": 2.1,
-     "claim": "C03",
-     "prefix": "$"
-    },
-    "label": {
-     "text": "PRINTED IN 1775",
+     "zone": "center",
      "reveal": [
-      0.88,
-      1.58
+      0.05,
+      0.9
      ],
      "out": 2.1
     },
@@ -1926,7 +1780,7 @@
    "asset": {
     "file": "photo-print-shop.jpg"
    },
-   "credit": "Imprimerie en lettres, l'opération de la · Diderot, Denis, 1713-1784.;"
+   "credit": "Letterpress printing · Diderot"
   },
   {
    "shot_id": "E18_27",
@@ -2248,69 +2102,21 @@
    "props": {
     "statement": {
      "text": "Now follow one of those dollars. A soldier or a supplier is paid in paper.",
-     "words": [
+     "groups": [
       {
-       "text": "Now",
+       "text": "Now follow one of those dollars.",
        "at": 0.404
       },
       {
-       "text": "follow",
-       "at": 0.62
-      },
-      {
-       "text": "one",
-       "at": 1.12
-      },
-      {
-       "text": "of",
-       "at": 1.36
-      },
-      {
-       "text": "those",
-       "at": 1.54
-      },
-      {
-       "text": "dollars.",
-       "at": 1.74
-      },
-      {
-       "text": "A",
+       "text": "A soldier or a supplier is paid in paper.",
        "at": 2.904
-      },
-      {
-       "text": "soldier",
-       "at": 3.0
-      },
-      {
-       "text": "or",
-       "at": 3.38
-      },
-      {
-       "text": "a",
-       "at": 3.68
-      },
-      {
-       "text": "supplier",
-       "at": 3.84
-      },
-      {
-       "text": "is",
-       "at": 4.38
-      },
-      {
-       "text": "paid",
-       "at": 4.58
-      },
-      {
-       "text": "in",
-       "at": 4.86
-      },
-      {
-       "text": "paper.",
-       "at": 4.98
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 5.46
     },
     "focal": {
@@ -2576,15 +2382,15 @@
      "text": "\"deemed, published, and treated as an enemy of his country\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 8.76
     },
     "attribution": {
      "text": "CONGRESS · JANUARY 1776",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 8.76
     }
@@ -2855,15 +2661,15 @@
      "text": "\"any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 7.54
     },
     "attribution": {
      "text": "NEW YORK · APRIL 1777",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 7.54
     }
@@ -3011,15 +2817,15 @@
      "text": "\"This operated significantly in depreciating the whole mass.\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 6.54
     },
     "attribution": {
      "text": "FRANKLIN · LATER",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 6.54
     }
@@ -3414,7 +3220,7 @@
     "chart": {
      "reveal": [
       0.4,
-      20.0
+      19.0
      ],
      "out": 21.12,
      "unit": "paper $",
@@ -3515,15 +3321,15 @@
      "text": "\"scarcely purchase a waggon load of provision\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 4.84
     },
     "attribution": {
      "text": "WASHINGTON · APRIL 1779",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 4.84
     }
@@ -3563,7 +3369,7 @@
    "asset": {
     "file": "photo-letter-writing.jpg"
    },
-   "credit": "Man Writing a Letter by Gabriël · Wikimedia Commons"
+   "credit": "Man Writing a Letter · Wikimedia"
   },
   {
    "shot_id": "E18_54",
@@ -3579,15 +3385,15 @@
      "text": "\"This Currency as we manage it is a wonderful Machine\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 9.42
     },
     "attribution": {
      "text": "FRANKLIN · APRIL 1779",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 9.42
     }
@@ -3607,15 +3413,15 @@
      "text": "\"a Kind of imperceptible Tax\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 7.82
     },
     "attribution": {
      "text": "FRANKLIN · APRIL 1779",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 7.82
     }
@@ -4172,133 +3978,25 @@
    "props": {
     "statement": {
      "text": "Hold the two facts together, because the order matters. The market had already reached forty-two and a half before the vote; the vote ratified a collapse, it did not start one.",
-     "words": [
+     "groups": [
       {
-       "text": "Hold",
+       "text": "Hold the two facts together, because the order matters.",
        "at": 0.0
       },
       {
-       "text": "the",
-       "at": 0.22
-      },
-      {
-       "text": "two",
-       "at": 0.34
-      },
-      {
-       "text": "facts",
-       "at": 0.5
-      },
-      {
-       "text": "together,",
-       "at": 0.72
-      },
-      {
-       "text": "because",
-       "at": 1.08
-      },
-      {
-       "text": "the",
-       "at": 1.64
-      },
-      {
-       "text": "order",
-       "at": 1.84
-      },
-      {
-       "text": "matters.",
-       "at": 2.06
-      },
-      {
-       "text": "The",
+       "text": "The market had already reached forty-two and a half before the vote;",
        "at": 3.38
       },
       {
-       "text": "market",
-       "at": 3.52
-      },
-      {
-       "text": "had",
-       "at": 3.86
-      },
-      {
-       "text": "already",
-       "at": 4.02
-      },
-      {
-       "text": "reached",
-       "at": 4.28
-      },
-      {
-       "text": "forty-two",
-       "at": 4.66
-      },
-      {
-       "text": "and",
-       "at": 5.1
-      },
-      {
-       "text": "a",
-       "at": 5.3
-      },
-      {
-       "text": "half",
-       "at": 5.34
-      },
-      {
-       "text": "before",
-       "at": 5.64
-      },
-      {
-       "text": "the",
-       "at": 5.92
-      },
-      {
-       "text": "vote;",
-       "at": 6.1
-      },
-      {
-       "text": "the",
+       "text": "the vote ratified a collapse, it did not start one.",
        "at": 6.841
-      },
-      {
-       "text": "vote",
-       "at": 6.92
-      },
-      {
-       "text": "ratified",
-       "at": 7.08
-      },
-      {
-       "text": "a",
-       "at": 7.48
-      },
-      {
-       "text": "collapse,",
-       "at": 7.64
-      },
-      {
-       "text": "it",
-       "at": 8.411
-      },
-      {
-       "text": "did",
-       "at": 8.411
-      },
-      {
-       "text": "not",
-       "at": 8.52
-      },
-      {
-       "text": "start",
-       "at": 8.74
-      },
-      {
-       "text": "one.",
-       "at": 9.0
       }
      ],
      "zone": "center",
+     "reveal": [
+      0.05,
+      0.9
+     ],
      "out": 10.2
     },
     "focal": {
@@ -4478,7 +4176,7 @@
        "value": 40
       },
       {
-       "at": 2.84,
+       "at": 2.42,
        "value": 100
       }
      ],
@@ -4884,7 +4582,7 @@
        "value": 0
       },
       {
-       "at": 5.8,
+       "at": 5.49,
        "value": 100
       }
      ],
@@ -5129,15 +4827,15 @@
      "text": "\"So who paid?\"",
      "reveal": [
       0.05,
-      0.6
+      0.35
      ],
      "out": 1.62
     },
     "attribution": {
      "text": "THE LEDGER",
      "reveal": [
-      0.55,
-      0.85
+      0.2,
+      0.4
      ],
      "out": 1.62
     }
@@ -5485,8 +5183,8 @@
   {
    "shot_id": "E18_83",
    "start": 528.194,
-   "end": 538.894,
-   "duration_s": 10.7,
+   "end": 537.994,
+   "duration_s": 9.8,
    "narration": {
     "cue_id": "E18_091"
    },
@@ -5609,7 +5307,7 @@
       }
      ],
      "zone": "center",
-     "out": 10.7
+     "out": 9.8
     },
     "focal": {
      "x": 0.5,
@@ -5625,9 +5323,9 @@
   },
   {
    "shot_id": "E18_84",
-   "start": 538.894,
+   "start": 537.994,
    "end": 548.094,
-   "duration_s": 9.2,
+   "duration_s": 10.1,
    "narration": {
     "cue_ids": [
      "E18_092",
@@ -5645,135 +5343,135 @@
       },
       {
        "text": "hundred",
-       "at": 0.0
+       "at": 0.45
       },
       {
        "text": "and",
-       "at": 0.0
+       "at": 0.72
       },
       {
        "text": "ninety-five",
-       "at": 0.0
+       "at": 0.81
       },
       {
        "text": "million",
-       "at": 0.0
+       "at": 0.9
       },
       {
        "text": "was",
-       "at": 0.26
+       "at": 1.16
       },
       {
        "text": "not",
-       "at": 0.54
+       "at": 1.44
       },
       {
        "text": "stolen",
-       "at": 0.78
+       "at": 1.68
       },
       {
        "text": "in",
-       "at": 1.18
+       "at": 2.08
       },
       {
        "text": "a",
-       "at": 1.42
+       "at": 2.32
       },
       {
        "text": "night,",
-       "at": 1.56
+       "at": 2.46
       },
       {
        "text": "and",
-       "at": 2.06
+       "at": 2.96
       },
       {
        "text": "no",
-       "at": 2.22
+       "at": 3.12
       },
       {
        "text": "one",
-       "at": 2.56
+       "at": 3.46
       },
       {
        "text": "pocketed",
-       "at": 2.74
+       "at": 3.64
       },
       {
        "text": "it.",
-       "at": 3.2
+       "at": 4.1
       },
       {
        "text": "The",
-       "at": 4.106
+       "at": 5.006
       },
       {
        "text": "loss",
-       "at": 4.2
+       "at": 5.1
       },
       {
        "text": "was",
-       "at": 4.46
+       "at": 5.36
       },
       {
        "text": "taken,",
-       "at": 4.64
+       "at": 5.54
       },
       {
        "text": "a",
-       "at": 5.38
+       "at": 6.28
       },
       {
        "text": "slice",
-       "at": 5.62
+       "at": 6.52
       },
       {
        "text": "at",
-       "at": 5.86
+       "at": 6.76
       },
       {
        "text": "a",
-       "at": 6.02
+       "at": 6.92
       },
       {
        "text": "time,",
-       "at": 6.08
+       "at": 6.98
       },
       {
        "text": "by",
-       "at": 6.38
+       "at": 7.28
       },
       {
        "text": "people",
-       "at": 6.8
+       "at": 7.7
       },
       {
        "text": "holding",
-       "at": 7.14
+       "at": 8.04
       },
       {
        "text": "the",
-       "at": 7.48
+       "at": 8.38
       },
       {
        "text": "money",
-       "at": 7.66
+       "at": 8.56
       },
       {
        "text": "as",
-       "at": 7.84
+       "at": 8.74
       },
       {
        "text": "it",
-       "at": 8.1
+       "at": 9.0
       },
       {
        "text": "fell.",
-       "at": 8.24
+       "at": 9.14
       }
      ],
      "zone": "center",
-     "out": 9.2
+     "out": 10.1
     },
     "focal": {
      "x": 0.5,

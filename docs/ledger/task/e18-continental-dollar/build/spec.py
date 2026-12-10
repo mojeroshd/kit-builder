@@ -93,8 +93,8 @@ def build_spec(H):
         def f(s, e):
             dur = e - s
             q = W_at(cue, first_word, s)
-            qr = [0.05, 0.6]
-            ar = [0.55, 0.85]
+            qr = [0.05, 0.35]
+            ar = [0.2, 0.4]
             return {"template": "QuoteCard", "asset": None,
                     "props": {
                         "quote": {"text": text, "reveal": qr,
@@ -125,7 +125,7 @@ def build_spec(H):
     def CHART(s, e):
         dur = e - s
         props = {"chart": {
-            "reveal": [0.4, 20.0], "out": round(dur, 3),
+            "reveal": [0.4, 19.0], "out": round(dur, 3),
             "unit": "paper $",
             "points": [
                 {"x": 1777.0, "label": "JAN 1777", "value": 1.25,
@@ -166,9 +166,9 @@ def build_spec(H):
                   unit="¢"),
         "S6": KSW("photo-door-barred", ["E18_005", "E18_006"]),
         "S7": NC2("photo-archive-bundles", 195000000, 0,
-                  "WHO LOST THE OTHER", "C15",
+                  "WHO LOST", "C15",
                   [("E18_007", "who", "at", 0),
-                   ("E18_007", "hundred", "end", 195000000)],
+                   ("E18_007", "other", "end", 195000000)],
                   prefix="$"),
         "S8": KSW("photo-money-chest", ["E18_008"]),
         "S9": KSW("photo-declaration", ["E18_009"]),
@@ -192,16 +192,20 @@ def build_spec(H):
         "S19": KSEG("doc-letter-manuscript", [("E18_017", 16, None)]),
         "S20": KSW("photo-printing-press",
                    ["E18_018", "E18_019"]),
-        "S21": KSW("photo-state-house", ["E18_020"]),
+        "S21": KSG("photo-state-house", [
+            ("It could only ask the states for money —", "E18_020", "It"),
+            ("requisitions, which the states often failed to pay in full.", "E18_020", "requisitions,")],
+            text="It could only ask the states for money — requisitions, which the states often failed to pay in full."),
         "S22": KSW("photo-ledger-book", ["E18_021", "E18_022"]),
-        "S23": KSW("photo-philadelphia-1776", ["E18_023"]),
+        "S23": KSG("photo-philadelphia-1776", [
+            ("Everything that follows comes from that gap:", "E18_023", "Everything"),
+            ("a government that could print the promise, but could not tax to keep it.", "E18_023", "a", "gap:")],
+            text="Everything that follows comes from that gap: a government that could print the promise, but could not tax to keep it."),
         "S24": KSW("photo-farm-family", ["E18_024"]),
         "S25": KSW("photo-camp", ["E18_025", "E18_026"]),
-        "S26": NC2("photo-print-shop", 6000000, 0,
-                   "PRINTED IN 1775", "C03",
-                   [("E18_028", "printed.", "at", 0),
-                    ("E18_029", "dollars", "end", 6000000)],
-                   prefix="$"),
+        "S26": KSG("photo-print-shop", [
+            ("So Congress printed. Six million dollars in 1775.", "E18_027", "So")],
+            text="So Congress printed. Six million dollars in 1775."),
         "S27": NC2("photo-bank-counter", 13000000, 0,
                    "1776 · THEN 1777", "C03",
                    [("E18_029", "Nineteen", "at", 19000000),
@@ -219,7 +223,10 @@ def build_spec(H):
                    unit="%"),
         "S30": KSW("photo-river-ferry", ["E18_033"]),
         "S31": KSW("photo-note-1778", ["E18_034"]),
-        "S32": KSW("photo-soldier", ["E18_035", "E18_036"]),
+        "S32": KSG("photo-soldier", [
+            ("Now follow one of those dollars.", "E18_035", "Now"),
+            ("A soldier or a supplier is paid in paper.", "E18_036", "A")],
+            text="Now follow one of those dollars. A soldier or a supplier is paid in paper."),
         "S33": KSG("photo-merchant-shop", [
             ("He holds it while prices move.", "E18_037", "He"),
             ("He spends it for less than it bought when he "
@@ -290,8 +297,11 @@ def build_spec(H):
                    [("E18_067", "On", "at", 0),
                     ("E18_067", "one,", "end", 40)]),
         "S62": KSW("photo-congress-room", ["E18_068"]),
-        "S63": KSW("photo-liberty-bell",
-                   ["E18_069", "E18_070"]),
+        "S63": KSG("photo-liberty-bell", [
+            ("Hold the two facts together, because the order matters.", "E18_069", "Hold"),
+            ("The market had already reached forty-two and a half before the vote;", "E18_070", "The"),
+            ("the vote ratified a collapse, it did not start one.", "E18_070", "the", "vote;")],
+            text="Hold the two facts together, because the order matters. The market had already reached forty-two and a half before the vote; the vote ratified a collapse, it did not start one."),
         "S64": KSG("photo-flag-1777", [
             ("Historians still disagree about the balance of "
              "causes:", "E18_071", "Historians"),
@@ -304,7 +314,7 @@ def build_spec(H):
         "S66": NC2("photo-fugio-cent", 100, 0,
                    "HUNDRED FOR ONE", "C06",
                    [("E18_074", "After", "at", 40),
-                    ("E18_074", "hundred", "end", 100)]),
+                    ("E18_074", "hundred", "at", 100)]),
         "S67": KSG("photo-empty-purse", [
             ("By May 1781 they had ceased to circulate",
              "E18_075", "By"),
@@ -318,7 +328,7 @@ def build_spec(H):
                    "PAPER DOLLARS FOR ONE IN SILVER · 1790",
                    "C18",
                    [("E18_081", "A", "at", 0),
-                    ("E18_081", "hundred", "end", 100)]),
+                    ("E18_081", "hundred", "at", 100)]),
         "S73": KSEG("photo-burning-paper",
                     [("E18_082", 0, 29)]),
         "S74": NC2("photo-counterfeit-note", 3, 0,

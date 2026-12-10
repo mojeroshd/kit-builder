@@ -1,0 +1,32 @@
+{
+ "items": [
+  {
+   "file": "c1-pocket-pod-description.txt",
+   "type": "description"
+  },
+  {
+   "file": "c2-capthinks-description.txt",
+   "type": "description"
+  },
+  {
+   "file": "c2-capthinks-transcript-en.vtt",
+   "type": "transcript",
+   "origin": "https://www.youtube.com/watch?v=EqVd7WhGrzo",
+   "method": "yt-dlp 2026.12.06 --write-subs --sub-langs en (manual English captions), retrieved by agent",
+   "date": "2026-12-10",
+   "sha256": "3c5929c0e16c5788ca8c840ed0379befbd011b02f7067e0417d429d9ef2cc836"
+  },
+  {
+   "file": "c3-geoconomics-description.txt",
+   "type": "description"
+  },
+  {
+   "file": "c4-dollar-name-description.txt",
+   "type": "description"
+  },
+  {
+   "file": "c5-grubb-interview-page.txt",
+   "type": "description"
+  }
+ ]
+}

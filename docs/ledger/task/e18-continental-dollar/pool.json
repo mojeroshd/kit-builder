@@ -39,7 +39,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Manuscript letter of George Washington to Nicholas Cooke, Cambridge, 6 April 1776, folded sheet with seal hole and signature.",
    "narration_line": "E18_017 \u2014 In July 1776 he wrote: \"The Continental Currency is the great Pillar, which Supports our Cause.\" But look at the machinery under the promise.",
-   "credit": "George Washington to Nicholas Cooke, 6",
+   "credit": "Washington to Cooke, 1776",
    "content_class": "document",
    "license": "Public domain",
    "face_none": true
@@ -520,7 +520,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Gabri\u00ebl Metsu painting of a man in black writing a letter at a table covered with a patterned carpet, window and framed picture behind.",
    "narration_line": "E18_059 \u2014 Washington wrote in April 1779 that \"a waggon load of money will scarcely purchase a waggon load of provision.\" And Franklin, the same month, named the mechanism itself.",
-   "credit": "Man Writing a Letter by Gabri\u00ebl \u00b7 Wikimedia Commons",
+   "credit": "Man Writing a Letter \u00b7 Wikimedia",
    "content_class": "photograph",
    "license": "Public domain",
    "face": {
@@ -728,7 +728,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Encyclopedie plate 'Imprimerie en Lettres, l'Operation de la Casse': compositors at type cases in a print shop, with diagrams of type furniture below.",
    "narration_line": "E18_027 E18_028 \u2014 So Congress printed. Six million dollars in 1775.",
-   "credit": "Imprimerie en lettres, l'op\u00e9ration de la \u00b7 Diderot, Denis, 1713-1784.;",
+   "credit": "Letterpress printing \u00b7 Diderot",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -739,7 +739,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Dutch engraved plate of a printing-office interior with pressmen at work above, and a plan/diagram of the press below.",
    "narration_line": "E18_018 E18_019 \u2014 Congress could issue the bills. Congress could not tax.",
-   "credit": "Verklarende tekening van het interieur van \u00b7 Wikimedia Commons",
+   "credit": "Printing press interior \u00b7 Wikimedia Commons",
    "content_class": "photograph",
    "license": "CC0",
    "face_none": true

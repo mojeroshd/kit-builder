@@ -12,8 +12,8 @@ ONE constant gain solved in a closed loop on the full-episode
 mix so the mastered episode measures REL -13.83 dB, one-bus
 loudnorm to -14.5 LUFS, TP <= -1 dBTP (internal TP parameter
 -1.2, the E15 A31 calibration: this master peaks at -0.8 dBFS,
-the same case). The timeline is the full 635.99 s (629.49 s
-narration + the 6.5 s silent EndCard hold, bed alone under
+the same case). The timeline is the full 621.48 s (614.98 s
+narration r49 + the 6.5 s silent EndCard hold, bed alone under
 the card). Output: mix-mastered.wav + mix-record.json (with
 the music_pick record) in this directory. The toolchain
 sample builder consumes the mix as a hash-bound input and
@@ -31,14 +31,14 @@ import numpy as np
 ROOT = Path.home() / "workspace/studio-work"
 WORK = ROOT / "runtime/e18/samples"
 WORK.mkdir(parents=True, exist_ok=True)
-NARRATION = ROOT / "runtime/e18/voice/candidates/P1-r47.wav"
+NARRATION = ROOT / "runtime/e18/voice/candidates/P1-r49.wav"
 KIT_TOOLS = ROOT / "kit-wt-e18/TOOLCHAIN/FROZEN_FORMAT_V1/tools"
 sys.path.insert(0, str(KIT_TOOLS))
 import music_bed  # noqa: E402
 MUSIC_PICK = music_bed.pick_track("E18")
 BED_MP3 = Path(MUSIC_PICK["path"])
 BED_WAV = WORK / "bed-48k.wav"
-EPISODE_S = 635.99
+EPISODE_S = 621.48
 EBB_OFFSET_S = 0.80
 REL_V3_DB = -13.83
 LOUDNORM_TARGET = -14.5
@@ -138,7 +138,7 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c"):
+    if digest != ("a504ad59840d576e2d9d3c42f2a1ec74cfe171ecb4078323bd24bd46b8fcd76e"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     tracks = music_bed.verified_tracks(Path(MUSIC_PICK["path"]).parent)
     idx = [t["file"] for t in tracks].index(MUSIC_PICK["track_file"])
@@ -201,6 +201,10 @@ def main():
     _pooled = lambda w, m: float(  # noqa: E731
         10 * np.log10(np.mean(10 ** (w[m] / 10.0))))
     gain_db = (_pooled(nw_, act_) + REL_V3_DB) - _pooled(bw_, ~act_)
+    # Measured on r49 iter1 (2026-12-10): initial gain -16.67 gave
+    # REL -8.42 on the mastered wav, 5.41 dB hot; seed the solve
+    # there so it converges in one iteration (disk/memory tight).
+    gain_db -= 5.41
     print(f"initial gain {gain_db:+.2f} dB", flush=True)
     iterations = []
     mastered_w = WORK / "mix-mastered.wav"
