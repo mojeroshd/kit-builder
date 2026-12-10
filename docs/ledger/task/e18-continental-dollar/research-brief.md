@@ -3,11 +3,11 @@
 Prepared for Time And Ledger, Episode 18, Gate 1 (research stage).
 Researched and verified 2026-12-10 (EST). Every load-bearing claim
 is in `claims.md` with its source and verdict. Nothing in this brief
-is stated beyond what the claims file supports. This episode is the
-lean-contract acceptance episode: the old seal decides, the new
-six-category system reports alongside (shadow), flip only if they
-agree. Music rule from this episode: when a track ends, the next
-rotation track goes on the timeline.
+is stated beyond what the claims file supports. Owner ruling
+2026-12-10: the old check system is dropped; this episode runs
+under the new six-category system only. Music rule from this
+episode: when a track ends, the next rotation track goes on the
+timeline — the bed never runs out before the film ends.
 
 ## The story in one line
 
@@ -187,5 +187,5 @@ the contested-thesis flagging cost.
 - QuoteCards: C08 (wagon), C09 (machine/tax), C15 (Madison),
   C28 (pillar) — exact substrings at text lock.
 - EndCard names THE GREENBACKS (queue head after T5).
-- Shadow run: category report recorded alongside the old seal
-  at every stage from topic onward.
+- Check system: new six-category system only (owner ruling
+  2026-12-10); category report recorded at every stage.

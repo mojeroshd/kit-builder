@@ -1,0 +1,2 @@
+# Franklin to Samuel Cooper, April 22, 1779
+"This Currency as we manage it is a wonderful Machine. It performs its Office when we issue it; it pays & clothes Troops, & provides Victuals & Ammunition; and when we are oblig'd to issue a Quantity excessive, it pays itself off by depreciation" — "a Kind of imperceptible Tax, every one having paid a Part of it in the Fall of Value that took Place between his Receiving and Paying such Sums as pass'd thro' his Hands." Hardest hit: "salary men, widows, and orphans" (claims.md C09).

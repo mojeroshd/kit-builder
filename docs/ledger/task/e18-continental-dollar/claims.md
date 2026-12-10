@@ -21,12 +21,12 @@ one the record supports. Disputed matters are collected in §1
 and flagged DISPUTED rather than smoothed over.
 
 **Headline counts: 28 numbered claims — 24 CONFIRMED,
-4 CORRECTED — plus a banned list of 10. This episode is also
-the lean-contract acceptance episode: the old seal decides,
-the six-category system reports alongside (shadow), and the
-flip happens only if they agree. Music rule from this episode:
-when a track ends, the next rotation track goes on the
-timeline — the bed never runs out before the film ends.**
+4 CORRECTED — plus a banned list of 10. Owner ruling
+2026-12-10: the old check system is dropped; this episode
+runs under the new six-category system only. Music rule
+from this episode: when a track ends, the next rotation
+track goes on the timeline — the bed never runs out before
+the film ends.**
 
 ---
 
