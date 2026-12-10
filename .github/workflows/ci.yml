@@ -66,6 +66,12 @@ jobs:
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install Pillow (corpus/yield suite prerequisite)
+        # still_preflight imports build_stills_pack, which imports
+        # PIL at module level; the corpus and yield-ledger suites
+        # import still_preflight, so they need Pillow present
+        # (run 48528896177: ModuleNotFoundError: PIL).
+        run: pip install --quiet Pillow
       - name: Pre-push gate suites (hook command list)
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
