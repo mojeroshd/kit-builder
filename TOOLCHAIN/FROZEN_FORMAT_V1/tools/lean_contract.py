@@ -468,8 +468,10 @@ def excused_layers(record):
 # (missing --narration, missing --alignment, empty
 # shotlist). The registry held 97 entries then; WS2-WS6 conversions,
 # shadow checks and the face_box_shape site split
-# (red-team landed 1, sixth verdict) bring it to 127
-# entries, 111 with blocks_today=True. The counts are
+# (red-team landed 1, sixth verdict) brought it to 127
+# entries; tool.quota_guard was deleted with the dead
+# dispatch cluster 2026-12-10 (no production consumer),
+# leaving 126 entries. The counts are
 # pinned by lean_contract_registry_tests.py (AST
 # duplicate-key test: a duplicated dict key would
 # silently drop an entry).
@@ -1501,10 +1503,6 @@ CHECK_REGISTRY = {
         'note': 'Verification half: the hash-verified track '
                 'bank + seeded pick. First production use '
                 'is E16.'},
-    'tool.quota_guard': {
-        'home': _TOOLS + 'quota_guard.py', 'category': None,
-        'role': 'operational', 'blocks_today': False,
-        'note': 'No production consumer of its verdict.'},
 }
 
 

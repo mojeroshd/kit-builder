@@ -195,7 +195,7 @@ EXPECTED_IDS = [
     'tool.design_precheck', 'tool.catalogue_check',
     'tool.docpage_readability', 'tool.small_speaker_check',
     'tool.unexpected_text_scan', 'tool.golden_diff',
-    'tool.music_bed', 'tool.quota_guard',
+    'tool.music_bed',
 ]
 
 fails = []
@@ -210,11 +210,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 127 ids',
-           len(EXPECTED_IDS) == 127
-           and len(set(EXPECTED_IDS)) == 127)
-    expect('(a) the registry has exactly 127 entries',
-           len(REG) == 127, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 126 ids',
+           len(EXPECTED_IDS) == 126
+           and len(set(EXPECTED_IDS)) == 126)
+    expect('(a) the registry has exactly 126 entries',
+           len(REG) == 126, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -277,8 +277,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 127 unique keys',
-           len(keys) == 127 and len(set(keys)) == 127,
+    expect('(f9) registry literal has 126 unique keys',
+           len(keys) == 126 and len(set(keys)) == 126,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
