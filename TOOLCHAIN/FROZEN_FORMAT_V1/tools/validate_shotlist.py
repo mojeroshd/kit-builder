@@ -5279,14 +5279,29 @@ def _main_inner(v: Violations) -> int:
     # coverage, the banned scan's era rule).
     with v.check('validator.episode_identity'):
         _ep_num = _episode_number_checked(v, shotlist)
+    # Lab shape (edge grid / template fixtures): a
+    # synthetic pool, no episode identity and no claim
+    # ledger supplied — there is nothing episode-scoped
+    # in existence to certify (claim ids, when present,
+    # are grammar data for the template envelope), so
+    # episode-scoped checks read NOT_APPLICABLE, the
+    # recorded WS3 convention. The marker is the pool's
+    # synthetic declaration, which on an EPISODE pool
+    # blocks below (seventh verdict E), and neither id
+    # is na_allowed at release — a lab NA can never
+    # publish. Anything else without identity is a real
+    # packet whose identity cannot be established.
+    _lab_shape = (pool.get("synthetic") is True
+                  and _ep_num is None
+                  and not args.claims)
     if _ep_num is None:
         # Red-team landed 1 (seventh verdict B): renamed
         # shot ids must not switch a core/precondition
         # check to NOT_APPLICABLE by naming convention.
-        # A shotlist carrying shots but no episode
-        # identity is INCOMPLETE; only an empty lab
-        # shotlist is inapplicable.
-        if shotlist.get("shots"):
+        # A real shotlist carrying shots but no episode
+        # identity is INCOMPLETE; only the lab shape
+        # (and an empty shotlist) is inapplicable.
+        if shotlist.get("shots") and not _lab_shape:
             v.add_incomplete(
                 "episode identity cannot be established: "
                 "the shotlist carries shots but neither "
@@ -5618,8 +5633,11 @@ def _main_inner(v: Violations) -> int:
         # NOT_APPLICABLE over episode-shaped data merely
         # because no claim ids were declared — a $100
         # with no claim behind it is exactly the defect.
-        # NA survives only for an empty lab shotlist.
-        if shots:
+        # NA survives only for the lab shape (synthetic
+        # pool, no identity, no ledger — nothing
+        # episode-scoped exists to bind) and an empty
+        # shotlist.
+        if shots and not _lab_shape:
             v.add_incomplete(
                 "claim-value binding did not run: no "
                 "claim ledger was supplied and no element "

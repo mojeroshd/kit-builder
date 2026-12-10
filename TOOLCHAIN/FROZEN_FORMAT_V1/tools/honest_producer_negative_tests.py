@@ -282,6 +282,70 @@ with tempfile.TemporaryDirectory() as td:
     expect("no unmapped findings on a real run",
            doc["unmapped"] == [], str(doc["unmapped"]))
 
+# --- lab shape vs real packet without identity ---
+# Edge-grid regression (CI 48556876301): the seventh
+# verdict B tightening made lab fixtures INCOMPLETE.
+# Lab shape = synthetic pool + no identity + no ledger:
+# nothing episode-scoped exists, so identity and
+# claim-value binding read NOT_APPLICABLE. The same
+# shotlist on a real (non-synthetic) pool is a packet
+# whose identity cannot be established: INCOMPLETE.
+def _identity_shape_verdicts(pool_doc):
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        shotlist = {"shots": [{
+            "shot_id": "S1", "template": "NumberCard",
+            "start": 0.0, "end": 6.0, "duration_s": 6.0,
+            "narration": {"cue_id": "C1"},
+            "props": {"value": {"value": 100,
+                                "valueText": "$100"},
+                      "card": {"title": "VAULT",
+                               "reveal": [0.4, 1.0],
+                               "out": 5.8}}}]}
+        (td / "shotlist.json").write_text(
+            json.dumps(shotlist))
+        (td / "pool.json").write_text(json.dumps(pool_doc))
+        (td / "cues.json").write_text(json.dumps(
+            {"spans": [{"id": "C1", "span_start": 0.0,
+                        "span_end": 6.0,
+                        "text": "the vault held gold"}]}))
+        (td / "narration.txt").write_text(
+            "the vault held gold\n")
+        subprocess.run(
+            [sys.executable,
+             str(HERE / "validate_shotlist.py"),
+             "--shotlist", str(td / "shotlist.json"),
+             "--pool", str(td / "pool.json"),
+             "--cues", str(td / "cues.json"),
+             "--narration", str(td / "narration.txt"),
+             "--verdicts-out", str(td / "verdicts.json")],
+            capture_output=True, text=True)
+        return lc.load_verdicts_doc(
+            (td / "verdicts.json").read_text())["verdicts"]
+
+
+_lab = _identity_shape_verdicts(
+    {"assets": {}, "synthetic": True})
+expect("lab shape: episode_identity NOT_APPLICABLE",
+       _lab["validator.episode_identity"]
+       == "NOT_APPLICABLE",
+       _lab["validator.episode_identity"])
+expect("lab shape: claim_value_binding NOT_APPLICABLE",
+       _lab["validator.claim_value_binding"]
+       == "NOT_APPLICABLE",
+       _lab["validator.claim_value_binding"])
+_real = _identity_shape_verdicts({"assets": {}})
+expect("real packet, no identity: episode_identity "
+       "INCOMPLETE",
+       _real["validator.episode_identity"]
+       == "INCOMPLETE",
+       _real["validator.episode_identity"])
+expect("real packet, no identity: claim_value_binding "
+       "INCOMPLETE",
+       _real["validator.claim_value_binding"]
+       == "INCOMPLETE",
+       _real["validator.claim_value_binding"])
+
 print()
 if FAILURES:
     print(f"honest_producer_negative_tests: "
