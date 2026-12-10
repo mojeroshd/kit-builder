@@ -126,7 +126,7 @@ harder to trust. Franklin later wrote of the effect:
 "This operated significantly in depreciating the
 whole mass." One pressure among several — not the
 whole story, and never the only cause. And see the
-trap the tender laws built. The longer a man held the
+trap these tender laws built. The longer a man held the
 paper, the more of the tax he paid; so everyone spent
 it as fast as he could. Refusing it could cost the
 lender his whole debt; accepting it cost him the
@@ -220,7 +220,7 @@ no one pocketed it. The loss was taken, a slice at a
 time, by people holding the money as it fell. And be exact about what the
 settlement did not do. The hundred-for-one terms of
 1790 reached only the small remainder still in private
-hands; they did not restore the salary man of 1778 or
+hands; they did not restore the wage earner of 1778 or
 the creditor of 1779. A settlement at the end of a
 depreciation settles what is left. It does not refund
 the tax.
