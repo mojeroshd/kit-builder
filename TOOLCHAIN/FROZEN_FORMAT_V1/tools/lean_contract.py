@@ -382,9 +382,16 @@ def excused_layers(record):
 # validator entry, not per family entry. Per-entry
 # blocks_today=True totals 85.
 #
-# NOTHING consumes CHECK_REGISTRY or category_report yet, by
-# design: this stage records reality. Authority moves in a
-# later stage, proved on a real open episode.
+# Consumers today (WS5 inventory, 2026-12-10):
+# release_check recomputes category_report/release_ready
+# (mandatory from E18), still_preflight owns producer ids,
+# render_chunks/package_render_inputs validate producer
+# verdicts and advisory excuses, episode_state shares the
+# excuse predicate. Authority still moves only at the
+# flip, after E18's shadow run agrees; this module is
+# NOT deleted in WS5 — the flip needs it, and the seal
+# still has live consumers (youtube_upload, CI ledger
+# self-check, stage_preflight, publication_step).
 
 _TOOLS = 'TOOLCHAIN/FROZEN_FORMAT_V1/tools/'
 
@@ -838,14 +845,21 @@ CHECK_REGISTRY = {
                 'sample\u2019s measured conformance is that '
                 'stage\u2019s render-integrity fact; external '
                 'audits said advisory — disagreement '
-                'recorded in the placement synthesis).'},
+                'recorded in the placement synthesis). WS5: '
+                'producer emits no verdict; authority moves '
+                'only in the flip per-check atomic swap '
+                '(producer verdict + scene_sample consumer + '
+                'seal removal in one commit) — half a move '
+                'silently demotes a deciding check.'},
     'stage.d15_asset_mix_cap': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': True,
         'note': 'D15 [machine]: the asset-mix cap over '
                 'tool.asset_mix\u2019s measurement. Design '
                 'consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True.'},
+                'enforces it today, so blocks_today=True. '
+                'WS5: flip moves producer+seal in one step; '
+                'until then blocks_today stays True.'},
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
@@ -870,7 +884,9 @@ CHECK_REGISTRY = {
         'role': 'advisory', 'blocks_today': True,
         'note': 'F8 [machine]: stills-pack review record. '
                 'Design consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True.'},
+                'enforces it today, so blocks_today=True. '
+                'WS5: flip moves producer+seal in one step; '
+                'until then blocks_today stays True.'},
     'stage.v1_voice_synthesis_take_count': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': True,
