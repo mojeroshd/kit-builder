@@ -610,6 +610,18 @@ def release_check(release_path, film_path, verdict_paths,
                         "document; it reads INCOMPLETE "
                         "at release")
                 verdicts[rid] = "INCOMPLETE"
+        # A gating producer that ran and could not judge
+        # (INCOMPLETE) refuses by name at release, even
+        # where stage scoping would exclude the id from
+        # its category (D12 at final_package): absence
+        # of judgement is never a pass.
+        for rid in sorted(lc.GATING_PRODUCER_IDS):
+            if verdicts.get(rid) == "INCOMPLETE" \
+                    and origins.get(rid) == "gating":
+                problems.append(
+                    f"{rid} recomputes INCOMPLETE from "
+                    "its producer — the gating check "
+                    "could not judge this packet")
         for rid in sorted(lc.UNDERIVED_GATING_IDS):
             if verdicts.get(rid) == "PASS":
                 problems.append(

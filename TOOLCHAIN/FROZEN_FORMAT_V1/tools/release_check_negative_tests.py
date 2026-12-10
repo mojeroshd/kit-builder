@@ -232,6 +232,12 @@ def main():
                      "verdicts": gating, "findings": [],
                      "incomplete": [], "unmapped": []}))
 
+        # A gating INCOMPLETE refuses by name even where
+        # stage scoping excludes the id (D12).
+        v = dict(p.verdicts)
+        v["stage.d12_samples_measurement"] = "INCOMPLETE"
+        refused(p, "gating INCOMPLETE refuses",
+                "could not judge this packet", verdicts=v)
         # C1 FAIL under a declared PASS refuses.
         v = dict(p.verdicts)
         v["validator.claim_value_binding"] = "FAIL"
