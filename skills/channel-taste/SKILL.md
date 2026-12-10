@@ -177,7 +177,7 @@ owner's-own-creation-first rule is superseded — do not apply it.)
 - [ ] Is the thumbnail a **dramatic AI-generated scene** (faces, story moment,
       motion) rather than a plain document / photo composite?
 - [ ] Was it made by the agent in **Google Flow** (flow.google.com,
-      jungelmangels@gmail.com): New Project, model **Nano Banana 2.1**,
+      the Flow/Gemini Pro account): New Project, model **Nano Banana 2.1**,
       aspect **16:9**, outputs **x4** (change the x2 default)?
 - [ ] Does every prompt contain the phrase **"YouTube Thumbnail"** (at its
       start or within its text)?

@@ -1,5 +1,5 @@
-8982228eadc04eef60f8f63b043ac92e4522207265b97456f1bc66eebefb4f01  skills/channel-taste/SKILL.md
-6063d05eb20bf08baaedd71ecf24a37cc6ea4a15e5950a973cd3b373bdad7f11  skills/cold-review/SKILL.md
+1a7006afaae1d80fc7d055062298bbf3bbd7d292513b669307f9ec27e0f15529  skills/channel-taste/SKILL.md
+4f4d7d2a186e0300c09a1c3401ac465d0f3145f1b9b46189f483e78fb7ac2a44  skills/cold-review/SKILL.md
 ea5ee252d37733bfcec486b5f78cc3c6afc6ba546a35b21d77dfc2a95d56c71e  skills/cold-review/evals/build_fixtures.py
 230774231db8ba18b14794438d053910ef4f85fe91685cc1e79991935d7586e7  skills/cold-review/evals/cases/black-stretch.json
 8202a531ce7689b1b85bb4148a285e74235c392bdecbe5781fbc991160e502b7  skills/cold-review/evals/cases/clean-control.json

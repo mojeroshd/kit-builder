@@ -902,6 +902,24 @@ class RulesDocumentation(unittest.TestCase):
             self.assertEqual(before, journal.read_bytes())
 
 
+
+    def test_public_repo_render_privacy_bounds(self):
+        # Owner 2026-12-10 delete-now + delete-after-render: while
+        # public, render exposure is the render window only.
+        render = (ROOT / '.github/workflows/render.yml').read_text(
+            encoding='utf-8')
+        retentions = re.findall(r'retention-days:\s*(\d+)', render)
+        self.assertTrue(retentions)
+        self.assertEqual(['1'] * len(retentions), retentions)
+        self.assertIn('cleanup:', render)
+        self.assertIn('gh release delete "$INPUTS_TAG"', render)
+        personal = re.compile(
+            r'[A-Za-z0-9._%+-]+@(gmail|atomicmail)\.[A-Za-z]{2,}')
+        for name in ('docs/DECISIONS.md', 'docs/RUNBOOK.md',
+                     'docs/PER-VIDEO-CHECKLIST.md'):
+            self.assertEqual([], personal.findall(
+                (ROOT / name).read_text(encoding='utf-8')), name)
+
     def test_superseded_phrases_absent_from_active_prose(self):
         documents = {name: (ROOT / name).read_text(encoding='utf-8')
                      for name in ACTIVE_PROSE_DOCS}

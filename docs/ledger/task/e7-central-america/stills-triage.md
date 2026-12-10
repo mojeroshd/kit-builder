@@ -612,7 +612,7 @@ full_render is NOT sealed by this build; no upload anywhere.
 ## F8 STILLS COLD REVIEW — coordinator triage (2026-11-24)
 
 Route: Gemini web (chat https://gemini.google.com/app/06fc34834b56ade6),
-signed in as kokojamboooai; the skill's stills cold prompt verbatim +
+signed in as the agent account; the skill's stills cold prompt verbatim +
 the pack's 10 questions appended. Pack reviewed: pack_sha256
 98f7a2b79dd9a5525a9c6b19b3f708fc750e23e6c2f11e2e5b2e6d25a2c936fe
 (19 sheets, 55 shots). Gemini's 10-attachment cap forced the sheets
