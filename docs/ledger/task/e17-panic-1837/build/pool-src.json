@@ -1,0 +1,998 @@
+{
+ "assets": [
+  {
+   "asset_id": "photo-woodbury",
+   "src": "assets/photo-woodbury.jpg",
+   "content_class": "photograph",
+   "credit": "Levi Woodbury, BEP engraved portrait · Bureau of Engraving and Printing via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Black-and-white line-engraved bust portrait of Levi Woodbury, head turned three-quarters right, balding with curly dark side hair and sideburns, dark coat and white cravat; ornamental nameplate below reads 'LEVI WOODBURY', script 'Levi Woodbury.' underneath, 'Bureau, Engraving & Printing.' imprint at foot.",
+   "narration_line": "E17_001–002 — On January 3, 1837, the Secretary of the Treasury, Levi Woodbury, certified a number to Congress: the surplus of the United States, counted to the cent — thirty-seven million, four hundred sixty-eight thousand, eight hundred fifty-nine dollars and ninety-seven cents. Behind the figure stood a table of shares, one for every state; New York's share alone ran to more than five million dollars.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4284,
+    "y0": 0.164,
+    "x1": 0.6316,
+    "y1": 0.4087
+   }
+  },
+  {
+   "asset_id": "doc-woodbury-letter",
+   "src": "assets/doc-woodbury-letter.jpg",
+   "content_class": "document",
+   "credit": "House Doc. No. 62, 'Surplus Revenue', Jan. 3, 1837 · U.S. Government via govinfo",
+   "license": "Public domain",
+   "identity_as_read": "Page 2 of Doc. No. 62: closing lines of Levi Woodbury's Jan. 3, 1837 letter, signed 'LEVI WOODBURY, Secretary of the Treasury' to Speaker James K. Polk, followed by Annex A, 'APPORTIONMENT among the several States of the public money remaining in the Treasury on the 1st January, 1837' — a state-by-state table of electoral votes and amounts, total $37,468,859.97. Rendered at 300 DPI from PDF page 2 (the apportionment-table page).",
+   "narration_line": "E17_003 — No government had ever certified such a number, because no government had ever faced the problem behind it.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-capitol-1837",
+   "src": "assets/photo-capitol-1837.jpg",
+   "content_class": "photograph",
+   "credit": "The Capitol, Washington · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Capitol seen across fields, drawn by T. Doughty and engraved by J. W. Steel: the low-domed Capitol of the 1830s above open ground with cattle in the foreground.",
+   "narration_line": "E17_004–005 — Two years earlier, the United States had paid off its entire national debt — the only time in its history it has stood at zero. The money had kept coming anyway.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-treasury-building",
+   "src": "assets/photo-treasury-building.jpg",
+   "content_class": "photograph",
+   "credit": "Construction of the U.S. Treasury Building · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the United States Treasury Building under construction in Washington: granite columns rising course by course, a derrick crane and cut stone blocks in the yard.",
+   "narration_line": "E17_006–007 — And a law passed the summer before ordered it deposited with the states, in four instalments, across the coming year. The number was exact.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-archive-boxes",
+   "src": "assets/photo-archive-boxes.jpg",
+   "content_class": "photograph",
+   "credit": "Collection storage, archival boxes · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Modern colour photograph of shelves stacked with yellow archival boxes in a collection store — the paper record in storage.",
+   "narration_line": "E17_066 — The states had acknowledged twenty-seven million dollars; another million and more transferred but not yet acknowledged.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-gold-eagle",
+   "src": "assets/photo-gold-eagle.jpg",
+   "content_class": "photograph",
+   "credit": "1834 $5 gold coin, Classic Head · Smithsonian National Numismatic Collection",
+   "license": "Public domain",
+   "identity_as_read": "Obverse and reverse of an 1834 United States $5 gold coin (Classic Head): Liberty head left with LIBERTY headband and thirteen stars on the obverse; heraldic eagle with UNITED STATES OF AMERICA · 5 D. on the reverse. Photographed on black by the National Numismatic Collection.",
+   "narration_line": "E17_010–012 — Here is the puzzle of 1837. A panic is supposed to begin with too little money. This one began with too much.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.1163,
+    "y0": 0.295,
+    "x1": 0.2318,
+    "y1": 0.6125
+   }
+  },
+  {
+   "asset_id": "photo-banknotes-pile",
+   "src": "assets/photo-banknotes-pile.jpg",
+   "content_class": "photograph",
+   "credit": "Destruction of old paper money · Popular Science Monthly",
+   "license": "Public domain",
+   "identity_as_read": "Two engraved vignettes of the destruction of old paper money: workmen feeding worn banknotes into the process that destroyed retired currency.",
+   "narration_line": "E17_013 — The surplus was not a vault of gold in Washington; it was bookkeeping — balances scattered through state banks, lent out again, multiplied into paper.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.0955,
+    "y0": 0.4543,
+    "x1": 0.1501,
+    "y1": 0.5387
+   }
+  },
+  {
+   "asset_id": "photo-ny-bank-interior",
+   "src": "assets/photo-ny-bank-interior.jpg",
+   "content_class": "photograph",
+   "credit": "Main banking hall, Anglo and London Paris National Bank · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of a bank's main banking hall: marble counters and columns under an ornate cornice, the public floor of a large city bank.",
+   "narration_line": "E17_014 — To pay the states, those balances had to be gathered and shipped — and the gold and silver beneath them drawn out of New York, whose banks held the reserves the whole country's paper rested on.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-merchants-exchange",
+   "src": "assets/photo-merchants-exchange.jpg",
+   "content_class": "photograph",
+   "credit": "New York Merchants' Exchange · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the New York Merchants' Exchange: the domed exchange building on Wall Street where the city's merchants and bankers dealt.",
+   "narration_line": "E17_015 — Three other pressures were closing on the same stock of coin: an order that public land be paid for in gold and silver; a Bank of England raising its price for money; and a cotton price beginning to slide.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-writing-desk",
+   "src": "assets/photo-writing-desk.jpg",
+   "content_class": "photograph",
+   "credit": "Antique cabinet and writing desk · Wikimedia Commons",
+   "license": "CC BY",
+   "identity_as_read": "Modern colour photograph of an antique cabinet and writing desk in a museum room.",
+   "narration_line": "E17_018–019 — So the question is not who stole the money. It is what happens to a paper banking system when the country's largest pile of money has to move through the city that can least spare its gold.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-ny-street",
+   "src": "assets/photo-ny-street.jpg",
+   "content_class": "photograph",
+   "credit": "Broadway, New York · New York Public Library",
+   "license": "Public domain",
+   "identity_as_read": "Two engraved Broadway plates: the City Hotel, and Trinity and Grace Churches — New York's commercial street in the early republic.",
+   "narration_line": "E17_058–060 — Only the State Bank of Missouri held out. But hear what suspension did not mean. The banks did not close.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-pet-cartoon",
+   "src": "assets/photo-pet-cartoon.jpg",
+   "content_class": "photograph",
+   "credit": "'Uncle Sam's pet pups!' · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Political cartoon 'Uncle Sam's pet pups! Or, Mother Bank's last refuge': Uncle Sam and a uniformed Jackson feeding a litter of small dogs — the pet banks as lapdogs of the administration.",
+   "narration_line": "E17_036 — But the distribution was not the only hand on the vault.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.6156,
+    "y0": 0.4573,
+    "x1": 0.6901,
+    "y1": 0.5579
+   }
+  },
+  {
+   "asset_id": "photo-banknote",
+   "src": "assets/photo-banknote.jpg",
+   "content_class": "photograph",
+   "credit": "$20 note, Bank of Bennington, Vermont · Harvard Baker Library",
+   "license": "Public domain",
+   "identity_as_read": "The face of a twenty-dollar note of the Bank of Bennington, Vermont: an 1830s state-bank note with engraved vignettes, 'XX / TWENTY DOLLARS'.",
+   "narration_line": "E17_021 — The paper grew on top: notes in circulation rose from about ninety-five million dollars at the start of 1834 to more than a hundred and forty million by 1836, and loans from three hundred and twenty-four million to more than four hundred and fifty- seven million.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3534,
+    "y0": 0.5606,
+    "x1": 0.4354,
+    "y1": 0.769
+   }
+  },
+  {
+   "asset_id": "photo-first-bank",
+   "src": "assets/photo-first-bank.jpg",
+   "content_class": "photograph",
+   "credit": "First Bank of the United States, Philadelphia · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the First Bank of the United States in Philadelphia, copied from an 1837 photograph: the columned marble bank behind its fence.",
+   "narration_line": "E17_021 — The paper grew on top: notes in circulation rose from about ninety-five million dollars at the start of 1834 to more than a hundred and forty million by 1836, and loans from three hundred and twenty-four million to more than four hundred and fifty- seven million.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "doc-deposit-act",
+   "src": "assets/doc-deposit-act.jpg",
+   "content_class": "document",
+   "credit": "Deposit Act of June 23, 1836, 5 Stat. 55 · U.S. Statutes at Large via govinfo",
+   "license": "Public domain",
+   "identity_as_read": "Printed page 55 of volume 5, Statutes at Large (24th Congress, Sess. I, Ch. 115, 1836): end of Sec. 12, then Sec. 13 — the surplus above $5,000,000 in the Treasury on Jan. 1, 1837 to be deposited with the several States in proportion to their representation, with the State faith pledged for repayment — and Sec. 14 — deposits in four quarterly parts on Jan. 1, Apr. 1, Jul. 1 and Oct. 1, 1837; marginal notes read 'The surplus in the Treasury above 5,000,000 dollars to be deposited with the several States' and 'Proportions in which the deposites shall be made'. Rendered at 300 DPI from PDF page 4.",
+   "narration_line": "E17_022 — The Deposit Act of June 23, 1836 ordered that everything in the Treasury on January 1, 1837, above a reserve of five million dollars, be deposited with the states — deposited, not given: each state pledged its faith, by certificate, to repay whenever the Treasury called.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-senate-declaration",
+   "src": "assets/photo-senate-declaration.jpg",
+   "content_class": "photograph",
+   "credit": "Declaration of the Senate, presidential election results · National Archives",
+   "license": "Public domain",
+   "identity_as_read": "Printed and handwritten declaration by the President of the Senate of the results of a presidential election — the representation count on paper.",
+   "narration_line": "E17_023 — The shares followed each state's representation in Congress; the payments would come quarterly, in January, April, July and October.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-scales",
+   "src": "assets/photo-scales.jpg",
+   "content_class": "photograph",
+   "credit": "A woman with a pair of scales, by Pieter de Hooch · Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Pieter de Hooch's painting of a woman holding a pair of scales by a window — a balance, weighed and compared.",
+   "narration_line": "E17_024 — And keep three figures apart, because the story lives in their difference: the surplus certified on paper; the transfers ordered to prepare the ground — about thirty-eight million dollars of balances shifted between banks; and what would actually reach the states, a third figure nobody yet knew.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.5346,
+    "y0": 0.3299,
+    "x1": 0.6108,
+    "y1": 0.422
+   }
+  },
+  {
+   "asset_id": "map-usa-1840",
+   "src": "assets/map-usa-1840.jpg",
+   "content_class": "map",
+   "credit": "Map of the United States by David H. Burr, 1839 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "David H. Burr's hand-coloured 1839 map of the United States of North America with parts of the adjacent countries: full continent — colour-tinted U.S. states in the east, Oregon Country and the Great Plains, Mexico including Texas below, British Possessions above, Pacific and Atlantic coasts; title cartouche lower left ('by David H. Burr, Geographer to the House of Representatives of the U.S.'). A different map from the 1836 Mitchell, dated within the requested c.1839-1842 range.",
+   "narration_line": "E17_025–026 — Now watch the machine run. A state's share had to be standing in the right bank, in the right state, before each instalment fell due.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-bank-plan",
+   "src": "assets/photo-bank-plan.jpg",
+   "content_class": "photograph",
+   "credit": "Second Bank of the United States, plan of the 2nd story · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Architectural plan of the second story of the Second Bank of the United States, Philadelphia — the bank as a drawn floor plan.",
+   "narration_line": "E17_027 — So through the second half of 1836 the Treasury ordered its deposit banks to shift their balances across the country — about thirty-eight million dollars of transfers in all, some twenty-six million of it completed by the new year.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-mint-philadelphia",
+   "src": "assets/photo-mint-philadelphia.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Mint, Philadelphia · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Mint in Philadelphia: the columned temple-front mint building, its caption printed below.",
+   "narration_line": "E17_027 — So through the second half of 1836 the Treasury ordered its deposit banks to shift their balances across the country — about thirty-eight million dollars of transfers in all, some twenty-six million of it completed by the new year.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-treasury-construction",
+   "src": "assets/photo-treasury-construction.jpg",
+   "content_class": "photograph",
+   "credit": "The Treasury Building under construction · Library of Congress",
+   "license": "Public domain (Library of Congress)",
+   "identity_as_read": "Photograph of the United States Treasury Building in Washington under construction, derrick crane and stone blocks in front — the building was rising through the panic years.",
+   "narration_line": "E17_016–017 — Historians argue over which mattered most. The figures show them arriving together, at one vault.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-custom-house",
+   "src": "assets/photo-custom-house.jpg",
+   "content_class": "photograph",
+   "credit": "Custom House, late U.S. Bank, New York · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Hand-coloured engraving of the New York Custom House, lately the United States Bank: a columned marble building with figures in front.",
+   "narration_line": "E17_008–009 — The machinery for moving it was banks. This is what happened when the money had to move.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-money-chest",
+   "src": "assets/photo-money-chest.jpg",
+   "content_class": "photograph",
+   "credit": "Iron money chest · Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of an open ornate iron money chest with a red-lined interior — a strongbox built to hold coin and notes.",
+   "narration_line": "E17_080 — London eased: the Bank of England cut its rate back to four percent and shipped nearly a million pounds in gold to America.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-bank-monster",
+   "src": "assets/photo-bank-monster.jpg",
+   "content_class": "photograph",
+   "credit": "General Jackson slaying the many-headed monster · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Political cartoon 'General Jackson Slaying the Many Headed Monster': Jackson with a cane fighting the many-headed hydra of the Bank of the United States, Biddle's head among the monster's.",
+   "narration_line": "E17_020 — Since 1833 the government's money had not sat in a national bank; it sat in state banks chosen by the Treasury — the pet banks, twenty-three at first and about ninety by 1836 — and they lent the federal balances out.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.341,
+    "y0": 0.4839,
+    "x1": 0.3965,
+    "y1": 0.5848
+   }
+  },
+  {
+   "asset_id": "map-public-lands",
+   "src": "assets/map-public-lands.jpg",
+   "content_class": "map",
+   "credit": "Map showing the lands assigned to emigrant Indians west of Arkansas & Missouri, 1836 · Library of Congress via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Period federal map, 'MAP SHOWING THE LANDS assigned to EMIGRANT INDIANS WEST OF ARKANSAS & MISSOURI': colour-outlined tribal land tracts west of Missouri and Arkansas — Pawnees, Omahas, Otoes, Sacs & Foxes, Ioways, Delawares, Shawnees, Osages, Cherokees, Creeks, Seminoles, Choctaws — with tracts 'ceded by the Sioux' and 'purchased of the Sacs & Foxes', plus tables of estimated quantities of assigned land and tribal numbers at right; handwritten note 'Prepared at the Topographical Bureau, Dec. 23, 1836'. This is the western-territories / assigned-lands map; it is a tribal-lands cession/assignment map, not a surveyed public-land-sale map — flagged here so the parent does not describe it otherwise.",
+   "narration_line": "E17_037–038 — Two more drains opened on the same coin. The first was the Specie Circular, issued that July: after August 15, 1836, the land offices would take only gold and silver for public land.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-western-land",
+   "src": "assets/photo-western-land.jpg",
+   "content_class": "photograph",
+   "credit": "The Oregon Trail, by Albert Bierstadt · Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Albert Bierstadt's painting of a covered-wagon camp at night under moonlit trees on the Oregon Trail.",
+   "narration_line": "E17_039 — Its stated object was \"to discourage the ruinous extension of bank issues and bank credits.\" It did not starve them: land sales ran on strongly, nearly three and a half million dollars' worth in the first quarter of 1837 alone.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3769,
+    "y0": 0.7799,
+    "x1": 0.3912,
+    "y1": 0.8062
+   }
+  },
+  {
+   "asset_id": "photo-farm-wagons",
+   "src": "assets/photo-farm-wagons.jpg",
+   "content_class": "photograph",
+   "credit": "'Andrew resolute' — farm produce wagons · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Political cartoon 'Andrew resolute, Uncle Sam's faithful teamster': Jackson driving horse-drawn covered wagons of farm produce to another storehouse.",
+   "narration_line": "E17_055–056 — On May 10, New York's banks met and suspended specie payment: no more gold or silver on demand. Natchez had already gone, on May 4.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3689,
+    "y0": 0.4925,
+    "x1": 0.404,
+    "y1": 0.5509
+   }
+  },
+  {
+   "asset_id": "photo-bank-of-england",
+   "src": "assets/photo-bank-of-england.jpg",
+   "content_class": "photograph",
+   "credit": "Bank of England and Royal Exchange, London · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Stereocard photograph of the Bank of England and the Royal Exchange in London, carriages crowding the street in front.",
+   "narration_line": "E17_041 — The second drain was London: through 1836 the Bank of England's bullion fell from about eight million pounds toward four million.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-london-boe",
+   "src": "assets/photo-london-boe.jpg",
+   "content_class": "photograph",
+   "credit": "The Bank of England, London · Rijksmuseum",
+   "license": "CC0",
+   "identity_as_read": "Engraving of the Bank of England in London: the long street front of the Bank with passers-by.",
+   "narration_line": "E17_042 — Twice that summer it raised its rate, to four and a half percent in July and five percent in September, and it refused the bills of the houses financing the American trade.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-storm-sea",
+   "src": "assets/photo-storm-sea.jpg",
+   "content_class": "photograph",
+   "credit": "Sailing ship in a stormy sea · Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Painting of a sailing ship and a steamer in a stormy sea — the Atlantic crossing in bad weather.",
+   "narration_line": "E17_043 — The boom's fuel — British credit — was being called home.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-cotton-press",
+   "src": "assets/photo-cotton-press.jpg",
+   "content_class": "photograph",
+   "credit": "Cotton press · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Pencil sketch of a cotton press on aged paper — the machine that baled the crop.",
+   "narration_line": "E17_044 — And underneath everything sat cotton.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-ny-harbor",
+   "src": "assets/photo-ny-harbor.jpg",
+   "content_class": "photograph",
+   "credit": "Steam tugs Columbus and Alert · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Colour lithograph of the steam tugs Columbus and Alert towing vessels of all classes through an icy harbour.",
+   "narration_line": "E17_045 — American production had nearly doubled in six years, from three hundred million pounds to over six hundred million, and the price had slipped from about eighteen cents a pound at New Orleans to below ten by the end of 1836.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-exchange-philadelphia",
+   "src": "assets/photo-exchange-philadelphia.jpg",
+   "content_class": "photograph",
+   "credit": "Philadelphia Exchange · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the Philadelphia Exchange: the curved corner building of the merchants' exchange on its street.",
+   "narration_line": "E17_045 — American production had nearly doubled in six years, from three hundred million pounds to over six hundred million, and the price had slipped from about eighteen cents a pound at New Orleans to below ten by the end of 1836.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-almanac",
+   "src": "assets/photo-almanac.jpg",
+   "content_class": "photograph",
+   "credit": "Davy Crockett's Almanack, 1836 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Printed title page of Davy Crockett's Almanack for 1836, with the woodcut of Crockett wading the Mississippi on stilts — American print of the panic's eve.",
+   "narration_line": "E17_046 — In the first months of 1837, the price in England fell another thirty to forty percent.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4658,
+    "y0": 0.3315,
+    "x1": 0.5608,
+    "y1": 0.3957
+   }
+  },
+  {
+   "asset_id": "photo-vault-doorway",
+   "src": "assets/photo-vault-doorway.jpg",
+   "content_class": "photograph",
+   "credit": "First Bank of the United States, doorway · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the entrance doorway of the First Bank of the United States in Philadelphia, columns and lamp above the door (HABS, 1939).",
+   "narration_line": "E17_047–049 — Which pressure weighed most — the distribution, the Circular, London, cotton — is argued to this day. The vault did not weigh them. It held a million and a half dollars, and two instalments were still to come.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-closed-shop",
+   "src": "assets/photo-closed-shop.jpg",
+   "content_class": "photograph",
+   "credit": "B. D. Stewart Morocco Leather Manufactory · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of a five-storey manufactory building, the B. D. Stewart Morocco Leather Manufactory — a business premises of the period.",
+   "narration_line": "E17_050–051 — The break came in waves, the first far from New York. On March 4, 1837, Hermann, Briggs and Company of New Orleans — cotton factors whose advances the crop would no longer repay — failed.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-buffalo-street",
+   "src": "assets/photo-buffalo-street.jpg",
+   "content_class": "photograph",
+   "credit": "Main Street, Buffalo · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of a night street crowd celebrating on Main Street, Buffalo, fireworks and bunting above the crowd.",
+   "narration_line": "E17_040 — What the Circular did was pull coin westward to the land offices — away from New York.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.6166,
+    "y0": 0.4015,
+    "x1": 0.6247,
+    "y1": 0.4099
+   }
+  },
+  {
+   "asset_id": "photo-van-buren-a",
+   "src": "assets/photo-van-buren-a.jpg",
+   "content_class": "photograph",
+   "credit": "Martin Van Buren by G.P.A. Healy, 1858 · White House Collection via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Oil painting, three-quarter-length standing portrait of Martin Van Buren: balding white-haired older man with white side whiskers, black frock coat and white stock, right hand resting on a book on a table at left, large red upholstered chair at right, dark brown background; signed 'G.P.A. Healy 1864' lower left (painted 1858 at Lindenwald per file page).",
+   "narration_line": "E17_053 — March 4 was also inauguration day: Martin Van Buren took the oath, inheriting a crisis made under his predecessor.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4261,
+    "y0": 0.1518,
+    "x1": 0.5686,
+    "y1": 0.2922
+   }
+  },
+  {
+   "asset_id": "photo-panic-crowd",
+   "src": "assets/photo-panic-crowd.jpg",
+   "content_class": "photograph",
+   "credit": "'The Times', Panic of 1837 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "The famous 1837 print 'The Times': a desperate street crowd under the signs of the panic — pawnbrokers, a bank, men ruined and begging in the street.",
+   "narration_line": "E17_054 — In New York the run found its spark inside the system itself — fraud uncovered in two of the city's own pet banks — and the noteholders came for their coin: six hundred thousand dollars withdrawn on May 8, seven hundred thousand on May 9.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.7257,
+    "y0": 0.6669,
+    "x1": 0.7546,
+    "y1": 0.7179
+   }
+  },
+  {
+   "asset_id": "photo-wall-street-crowd",
+   "src": "assets/photo-wall-street-crowd.jpg",
+   "content_class": "photograph",
+   "credit": "Wall Street crowd · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of a crowd of men in hats on Wall Street, New York, gathered around a speaker.",
+   "narration_line": "E17_054 — In New York the run found its spark inside the system itself — fraud uncovered in two of the city's own pet banks — and the noteholders came for their coin: six hundred thousand dollars withdrawn on May 8, seven hundred thousand on May 9.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2754,
+    "y0": 0.5993,
+    "x1": 0.3188,
+    "y1": 0.672
+   }
+  },
+  {
+   "asset_id": "photo-boardroom",
+   "src": "assets/photo-boardroom.jpg",
+   "content_class": "photograph",
+   "credit": "34th Street National Bank, New York · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph inside the 34th Street National Bank, New York: the stairway to the directors' room above the teller cage.",
+   "narration_line": "E17_067 — In all, about twenty-eight point one million dollars had reached the states — against the thirty-seven million and more certified on paper in January.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "map-usa-1837",
+   "src": "assets/map-usa-1837.jpg",
+   "content_class": "map",
+   "credit": "United States of America, by H. S. Tanner, 1837 · New York Public Library",
+   "license": "CC0",
+   "identity_as_read": "H. S. Tanner's 1837 wall map of the United States in four sheets: the states and western territories hand-coloured, city-plan insets down both margins (New York, Boston, Philadelphia, Baltimore, Washington, New Orleans and others), and the engraved title cartouche 'UNITED STATES OF AMERICA by H. S. Tanner 1837' over the Atlantic at lower right.",
+   "narration_line": "E17_057 — Philadelphia and Baltimore followed on the eleventh, Boston on the twelfth, New Orleans on the thirteenth; within little over a week, nearly every bank in the United States had suspended.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.8948,
+    "y0": 0.2698,
+    "x1": 0.9116,
+    "y1": 0.3028
+   }
+  },
+  {
+   "asset_id": "photo-bank-building-savannah",
+   "src": "assets/photo-bank-building-savannah.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Bank, old branch, Savannah · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Bank's old branch at Savannah: a temple-front bank building (HABS copy of the steel engraving).",
+   "narration_line": "E17_052 — Their New York correspondents failed as the news arrived; by late March, every one of New Orleans' top ten cotton houses was down.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "doc-niles-register",
+   "src": "assets/doc-niles-register.jpg",
+   "content_class": "document",
+   "credit": "Niles' Weekly Register · Internet Archive",
+   "license": "Public domain",
+   "identity_as_read": "Page 162 of Niles' Weekly Register, May 13, 1837, running head 'SUSPENSION OF SPECIE PAYMENTS': dense three-column page reporting the New York banks' suspension — Journal of Commerce and Courier and Enquirer reports of May 10, the merchants' public meeting notice and proceedings, and the bankers' resolutions including 'Resolved, That under existing circumstance, it is expedient and necessary to suspend payment in specie' — followed by the Philadelphia meeting's similar resolutions. Rendered at 300 DPI from PDF page 2 of the issue scan.",
+   "narration_line": "E17_061 — New York's resolved to go on receiving each other's notes \"as usual, in payment of debts, and in deposite.\" What stopped was not banking; it was the promise underneath the paper — coin on demand.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "doc-treasury-report",
+   "src": "assets/doc-treasury-report.jpg",
+   "content_class": "document",
+   "credit": "Report on the Finances, September 1837 · U.S. Treasury via FRASER",
+   "license": "Public domain",
+   "identity_as_read": "First page of the 'REPORT ON THE FINANCES. SEPTEMBER, 1837' (Treasury Department, September 5, 1837), section 'I. CONDITION OF THE TREASURY': states available money on Jan. 1, 1837 was $42,468,859.97, $5,000,000 reserved, the $37,468,859.97 balance to be deposited with the States under the act of June 23, 1836, and 'It is ascertained that $27,063,430.80 of it have since been actually received by them' — the requested figure is on this page. FRASER digitisation stamp at foot. Rendered at 300 DPI from PDF page 5.",
+   "narration_line": "E17_063–065 — Now count what actually moved. In September, the Treasury published its accounting. Three instalments had been paid.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-bank-window",
+   "src": "assets/photo-bank-window.jpg",
+   "content_class": "photograph",
+   "credit": "Depositing at a bank teller's window · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of a young man depositing a dollar bill at a bank teller's barred window.",
+   "narration_line": "E17_062 — And stopped with it, mid-flight, was the distribution itself: the government's money sat locked inside the banks that had just suspended.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.5868,
+    "y0": 0.173,
+    "x1": 0.7249,
+    "y1": 0.3678
+   }
+  },
+  {
+   "asset_id": "photo-archive-docs",
+   "src": "assets/photo-archive-docs.jpg",
+   "content_class": "photograph",
+   "credit": "Researchers at the Dallas Municipal Archives · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Modern colour photograph of researchers handling a large archive box at a table in a municipal archives, shelves of boxes behind.",
+   "narration_line": "E17_028–029 — The orders ran downhill to one place. New York's deposit banks were the hub of the system: they held the largest federal balances, and their coin underpinned the country's paper.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.4494,
+    "y0": 0.1311,
+    "x1": 0.5495,
+    "y1": 0.3334
+   }
+  },
+  {
+   "asset_id": "photo-van-buren-b",
+   "src": "assets/photo-van-buren-b.jpg",
+   "content_class": "photograph",
+   "credit": "Martin Van Buren daguerreotype by Mathew Brady, c.1849 · Beinecke Library, Yale University via Wikimedia Commons",
+   "license": "Public domain",
+   "identity_as_read": "Daguerreotype half-length portrait of an older Martin Van Buren, seated and turned slightly right, balding with white hair at the sides, dark coat, black stock and white shirt front; dark plate with scratched/worn edges — a clearly different, photographic likeness from the Healy painting.",
+   "narration_line": "E17_068 — The fourth instalment, more than nine million dollars, Van Buren directed to be withheld; Congress postponed it that October, and it was never paid.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.41,
+    "y0": 0.1811,
+    "x1": 0.6812,
+    "y1": 0.4415
+   }
+  },
+  {
+   "asset_id": "photo-congress-session",
+   "src": "assets/photo-congress-session.jpg",
+   "content_class": "photograph",
+   "credit": "Assembling of Congress, Hall of Representatives, 1860 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the Assembling of Congress in the Hall of Representatives, Washington, December 3, 1860: the crowded chamber.",
+   "narration_line": "E17_075 — He blamed the revulsion on \"overaction in all the departments of business,\" fed by \"excessive issues of bank paper,\" and proposed the divorce: the government would collect, keep and spend its own money through \"officers of the Government\" — no banks at all.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2008,
+    "y0": 0.6954,
+    "x1": 0.2218,
+    "y1": 0.741
+   }
+  },
+  {
+   "asset_id": "photo-capitol-dome",
+   "src": "assets/photo-capitol-dome.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Capitol, dome under construction, 1861 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Sepia photograph of the United States Capitol with its dome under construction, a crane on top, in 1861.",
+   "narration_line": "E17_071–072 — What it proves is narrower: the machine stopped halfway. The law had ordered the largest movement of money in the republic's life, and the system built to carry it carried three quarters of it.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-bank-closed-australia",
+   "src": "assets/photo-bank-closed-australia.jpg",
+   "content_class": "photograph",
+   "credit": "Old ANZ Bank, Jamestown · Wikimedia Commons",
+   "license": "CC0",
+   "identity_as_read": "Modern colour photograph of a grand classical stone bank building on a street corner — the old ANZ Bank at Jamestown.",
+   "narration_line": "E17_093 — A government's money has to sit somewhere; 1837 taught what happens when it sits in banks that cannot move it.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-white-house",
+   "src": "assets/photo-white-house.jpg",
+   "content_class": "photograph",
+   "credit": "'President's Levee', the White House · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving 'President's Levee, or all Creation going to the White House': a great crowd assembled before the White House.",
+   "narration_line": "E17_074 — Van Buren's answer came at the extra session of September 4.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.857,
+    "y0": 0.6169,
+    "x1": 0.8716,
+    "y1": 0.6406
+   }
+  },
+  {
+   "asset_id": "photo-capitol-1846",
+   "src": "assets/photo-capitol-1846.jpg",
+   "content_class": "photograph",
+   "credit": "The Capitol in 1846, by John Plumbe Jr. · Getty Museum",
+   "license": "CC BY",
+   "identity_as_read": "Daguerreotype by John Plumbe Jr., 1846: the United States Capitol with its low Bulfinch dome as it stood in the panic's decade, seen across winter trees.",
+   "narration_line": "E17_076 — Until the money could be collected, Congress authorised ten million dollars in Treasury notes.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-senate-debate",
+   "src": "assets/photo-senate-debate.jpg",
+   "content_class": "photograph",
+   "credit": "The United States Senate, 1850 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Senate in 1850: the chamber packed with seated senators under the gallery.",
+   "narration_line": "E17_069 — Hold the two figures together, and be exact about what they prove.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.6992,
+    "y0": 0.5363,
+    "x1": 0.7463,
+    "y1": 0.5885
+   }
+  },
+  {
+   "asset_id": "photo-gold-shipment-coin",
+   "src": "assets/photo-gold-shipment-coin.jpg",
+   "content_class": "photograph",
+   "credit": "$10 Liberty Eagle gold coin, reverse · Wikimedia Commons",
+   "license": "CC BY",
+   "identity_as_read": "Photograph of the reverse of a United States $10 Liberty Eagle gold coin: the heraldic eagle with 'TEN D.', on green felt.",
+   "narration_line": "E17_079 — On May 10, 1838 — a year to the day — New York's banks resumed paying coin, and most of the country followed.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-winter-philadelphia",
+   "src": "assets/photo-winter-philadelphia.jpg",
+   "content_class": "photograph",
+   "credit": "Winter Scene in Philadelphia · The Metropolitan Museum of Art",
+   "license": "CC0",
+   "identity_as_read": "Painting 'Winter Scene in Philadelphia': a horse-drawn sleigh before the Bank of the United States in the snow.",
+   "narration_line": "E17_081–082 — Cotton rose; for a year it looked like recovery. It was a false dawn.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.468,
+    "y0": 0.2822,
+    "x1": 0.5015,
+    "y1": 0.3343
+   }
+  },
+  {
+   "asset_id": "photo-biddle",
+   "src": "assets/photo-biddle.jpg",
+   "content_class": "photograph",
+   "credit": "Nicholas Biddle · Appletons' Cyclopædia",
+   "license": "Public domain",
+   "identity_as_read": "Engraved portrait of Nicholas Biddle, head and shoulders, from Appletons' Cyclopædia of American Biography.",
+   "narration_line": "E17_083 — Nicholas Biddle's United States Bank of Pennsylvania — the old national bank under a state charter — had spent the recovery propping up cotton's price, while its coin thinned to barely four percent of its assets.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.3308,
+    "y0": 0.1431,
+    "x1": 0.6756,
+    "y1": 0.5181
+   }
+  },
+  {
+   "asset_id": "photo-us-bank-philadelphia",
+   "src": "assets/photo-us-bank-philadelphia.jpg",
+   "content_class": "photograph",
+   "credit": "United States Bank, Philadelphia · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Bank in Philadelphia: the columned temple-front exterior of the bank.",
+   "narration_line": "E17_083 — Nicholas Biddle's United States Bank of Pennsylvania — the old national bank under a state charter — had spent the recovery propping up cotton's price, while its coin thinned to barely four percent of its assets.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-second-bank",
+   "src": "assets/photo-second-bank.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Bank, Chestnut Street, Philadelphia · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Engraving of the United States Bank on Chestnut Street, Philadelphia: the temple front between its neighbours.",
+   "narration_line": "E17_084–085 — On October 9, 1839, Philadelphia's banks suspended again, Biddle's at their head. Baltimore and then the South and West followed.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "map-usa-1836",
+   "src": "assets/map-usa-1836.jpg",
+   "content_class": "map",
+   "credit": "Mitchell's United States map, 1836 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "S. Augustus Mitchell's 1836 cloth map of the United States: the settled United States from the Atlantic to the Mississippi/Missouri (Wisconsin, Michigan, Arkansas and Choctaw Territory at the western edge), showing roads, canals and rail roads with a distance table under the title cartouche at upper left and eight inset maps of city environs stacked at right; printed on cloth with wide blank cloth margins around the map frame.",
+   "narration_line": "E17_086 — But the map had changed: New York and New England refused.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-bank-elevation",
+   "src": "assets/photo-bank-elevation.jpg",
+   "content_class": "photograph",
+   "credit": "Second Bank of the United States, elevation · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Architectural elevation drawing of the Second Bank of the United States, Philadelphia — the bank's north and south fronts on paper.",
+   "narration_line": "E17_087–088 — The second suspension was not the first one repeated; it was one region's reckoning, and one bank's. Biddle's bank closed in February 1841.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-empty-vault",
+   "src": "assets/photo-empty-vault.jpg",
+   "content_class": "photograph",
+   "credit": "Inside the Bank of Canada vault · Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "identity_as_read": "Modern colour photograph inside an empty concrete bank vault: bare pillars and track lighting, nothing left inside.",
+   "narration_line": "E17_089 — By 1843 the country's money had shrunk from two hundred and forty million dollars to a hundred and fifty-eight million; a hundred and ninety-four of the seven hundred and twenty-nine banks of 1837 were gone within five years; and five states repudiated all or part of their debts.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-fire-ruins",
+   "src": "assets/photo-fire-ruins.jpg",
+   "content_class": "photograph",
+   "credit": "Ruins after the Great Fire in New York, 1835 · New York Public Library",
+   "license": "Public domain",
+   "identity_as_read": "Print of the ruins after the Great Fire in New York, December 16-17, 1835: a burnt-out street seen from Exchange Place.",
+   "narration_line": "E17_089 — By 1843 the country's money had shrunk from two hundred and forty million dollars to a hundred and fifty-eight million; a hundred and ninety-four of the seven hundred and twenty-nine banks of 1837 were gone within five years; and five states repudiated all or part of their debts.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-canal",
+   "src": "assets/photo-canal.jpg",
+   "content_class": "photograph",
+   "credit": "Delaware and Raritan Canal, Titusville · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Modern colour photograph of the Delaware and Raritan Canal at Titusville, New Jersey — the canal the 1830s states built on borrowed money.",
+   "narration_line": "E17_089 — By 1843 the country's money had shrunk from two hundred and forty million dollars to a hundred and fifty-eight million; a hundred and ninety-four of the seven hundred and twenty-nine banks of 1837 were gone within five years; and five states repudiated all or part of their debts.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-subtreasury",
+   "src": "assets/photo-subtreasury.jpg",
+   "content_class": "photograph",
+   "credit": "The Subtreasury, New York · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph (Underhill, 1915) of the Subtreasury building at Nassau and Wall Streets, New York — the Greek Revival federal building, Washington's statue on the steps — the New York home of the Independent Treasury.",
+   "narration_line": "E17_090 — And the divorce outlived the wreckage: the Independent Treasury became law on July 4, 1840; repealed by the Whigs the following year and restored in 1846; and it kept the government's money in its own vaults until 1921.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2026,
+    "y0": 0.8083,
+    "x1": 0.208,
+    "y1": 0.8155
+   }
+  },
+  {
+   "asset_id": "photo-us-mint",
+   "src": "assets/photo-us-mint.jpg",
+   "content_class": "photograph",
+   "credit": "United States Mint, Philadelphia · Library of Congress",
+   "license": "Public domain (Library of Congress)",
+   "identity_as_read": "Engraving of the United States Mint at Philadelphia, a columned temple-front building — the government's own house for its coin.",
+   "narration_line": "E17_091–092 — In 1837, suspension had been a collapse the government could only watch, its own money trapped inside. In 1933, suspension would return as a policy the government itself ordered.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-treasury-vault",
+   "src": "assets/photo-treasury-vault.jpg",
+   "content_class": "photograph",
+   "credit": "U.S. Treasury gold and silver vault, 1914 · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph of the United States Treasury's gold and silver vault in 1914: stacked money and coin bags behind a grille — about $47 million in the room when the picture was taken.",
+   "narration_line": "E17_031–035 — The city's specie tells the story like a clock. On September 1, 1836, New York's deposit banks held seven point two million dollars of coin. By March 1, 1837, they held two point eight million. By May 1, one point five million. The vault was emptying on schedule — the distribution's schedule.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-congress-1860",
+   "src": "assets/photo-congress-1860.jpg",
+   "content_class": "photograph",
+   "credit": "The House of Representatives, 1860 · Library of Congress",
+   "license": "public domain",
+   "identity_as_read": "Engraving of the Assembling of Congress in the Hall of Representatives, Washington, December 3, 1860 — the crowded chamber.",
+   "narration_line": "E17_073 — The government's own money was locked in suspended banks, uncollectable.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2008,
+    "y0": 0.6954,
+    "x1": 0.2218,
+    "y1": 0.741
+   }
+  },
+  {
+   "asset_id": "photo-capitol-stereo",
+   "src": "assets/photo-capitol-stereo.jpg",
+   "content_class": "photograph",
+   "credit": "United States Capitol · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Stereocard photograph of the United States Capitol, Washington: the west front and low dome — the pooled copy is the card's left panel, cropped at pool build.",
+   "narration_line": "E17_070 — The gap does not prove the distribution caused the panic — London, the Circular and cotton were pressing on the same vault, and their weights are still argued.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-senate-chamber",
+   "src": "assets/photo-senate-chamber.jpg",
+   "content_class": "photograph",
+   "credit": "Old Senate Chamber, U.S. Capitol · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Modern colour photograph of the restored Old Senate Chamber of the United States Capitol: two tiers of semicircular desks under the visitors' gallery.",
+   "narration_line": "E17_077–078 — The divorce would take three years of fighting. First, the country had to learn whether its banks would ever pay coin again.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-partners-desk",
+   "src": "assets/photo-partners-desk.jpg",
+   "content_class": "photograph",
+   "credit": "Sir Rowland Hill's desk · Wikimedia Commons",
+   "license": "CC BY-SA 2.0",
+   "identity_as_read": "Modern colour photograph of a large wooden partners writing desk with a red leather top — the pooled copy is cropped at the right edge at pool build.",
+   "narration_line": "E17_024 — And keep three figures apart, because the story lives in their difference: the surplus certified on paper; the transfers ordered to prepare the ground — about thirty-eight million dollars of balances shifted between banks; and what would actually reach the states, a third figure nobody yet knew.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face_none": true
+  },
+  {
+   "asset_id": "photo-vault-transfer",
+   "src": "assets/photo-vault-transfer.jpg",
+   "content_class": "photograph",
+   "credit": "Transfer of money from the Treasurer's vault · Library of Congress",
+   "license": "Public domain",
+   "identity_as_read": "Photograph (Bain News Service, 1914) of uniformed guards wheeling wooden carts of money out of the Treasurer's vault in Washington — the pooled copy is cropped to the photograph, without the glass-negative border.",
+   "narration_line": "E17_030 — Every transfer that moved a balance out of New York took coin with it, or called coin after it.",
+   "verdict": "PASS",
+   "audit_verdict": "PASS",
+   "face": {
+    "x0": 0.2462,
+    "y0": 0.1719,
+    "x1": 0.3043,
+    "y1": 0.2746
+   }
+  }
+ ]
+}

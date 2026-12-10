@@ -1,0 +1,41 @@
+{
+ "mix": "mix-mastered.wav",
+ "sha256": "4c5ccc3e3eb09630009fdb60c93da45744564203c2d8b76befdb9c5affd58e4f",
+ "duration_s": 635.36,
+ "narration_sha256": "56c9031fc713d2bd05568a79bd1257ef60f4eaaadb0593f9ae3e53707821916d",
+ "bed": "AETHER - Density & Time (AETHER-Density-and-Time.mp3, frozen bank), offset +0.80 s",
+ "music_pick": {
+  "episode": "E17",
+  "track_file": "AETHER-Density-and-Time.mp3",
+  "track_name": "AETHER - Density & Time",
+  "track_sha256": "c7cb325db2715f38c0486a33b9930e7353e12df1829a39c46a459f0a5704ce3a",
+  "bank": "TOOLCHAIN/FROZEN_FORMAT_V1/assets/music",
+  "path": "/home/hatch/workspace/studio-work/kit-wt-e17/TOOLCHAIN/FROZEN_FORMAT_V1/assets/music/AETHER-Density-and-Time.mp3",
+  "seed": "music-bed:E17",
+  "rotation_size": 9
+ },
+ "leveling": {
+  "window_s": 15.0,
+  "clamp_db": 4.0,
+  "correction_min_db": -2.36,
+  "correction_max_db": 4.0
+ },
+ "iterations": [
+  {
+   "iter": 1,
+   "gain_db": -18.35,
+   "rel_on_mastered_wav": -10.53,
+   "lufs": -14.56,
+   "tp": -1.19
+  },
+  {
+   "iter": 2,
+   "gain_db": -21.65,
+   "rel_on_mastered_wav": -13.94,
+   "lufs": -14.53,
+   "tp": -1.19
+  }
+ ],
+ "rel_target_db": -13.83,
+ "loudnorm_target_lufs": -14.5
+}

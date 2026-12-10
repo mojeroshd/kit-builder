@@ -1,0 +1,842 @@
+{
+ "doc-deposit-act": {
+  "src": "doc-deposit-act.jpg",
+  "size_in": [
+   1950,
+   2994
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.002
+  ],
+  "size_out": [
+   1667,
+   2560
+  ]
+ },
+ "doc-niles-register": {
+  "src": "doc-niles-register.jpg",
+  "size_in": [
+   4371,
+   5832
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.002
+  ],
+  "size_out": [
+   1919,
+   2560
+  ]
+ },
+ "doc-treasury-report": {
+  "src": "doc-treasury-report.jpg",
+  "size_in": [
+   1565,
+   2589
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.005,
+   0.01,
+   0.003
+  ],
+  "size_out": [
+   1547,
+   2560
+  ]
+ },
+ "doc-woodbury-letter": {
+  "src": "doc-woodbury-letter.jpg",
+  "size_in": [
+   1538,
+   2588
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.001
+  ],
+  "size_out": [
+   1521,
+   2560
+  ]
+ },
+ "map-public-lands": {
+  "src": "map-public-lands.jpg",
+  "size_in": [
+   7477,
+   9136
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.002
+  ],
+  "size_out": [
+   2095,
+   2560
+  ]
+ },
+ "map-usa-1836": {
+  "src": "map-usa-1836.jpg",
+  "size_in": [
+   9972,
+   9215
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.003
+  ],
+  "size_out": [
+   2560,
+   2366
+  ]
+ },
+ "map-usa-1837": {
+  "src": "map-usa-1837.jpg",
+  "size_in": [
+   3840,
+   2938
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.003
+  ],
+  "size_out": [
+   2560,
+   1959
+  ]
+ },
+ "map-usa-1840": {
+  "src": "map-usa-1840.jpg",
+  "size_in": [
+   7493,
+   5557
+  ],
+  "ink_margins_in": [
+   0.0,
+   0.0,
+   0.002,
+   0.003
+  ],
+  "size_out": [
+   2560,
+   1899
+  ]
+ },
+ "photo-almanac": {
+  "src": "photo-almanac.jpg",
+  "size_in": [
+   2311,
+   3872
+  ],
+  "size_out": [
+   1528,
+   2560
+  ]
+ },
+ "photo-archive-boxes": {
+  "src": "photo-archive-boxes.jpg",
+  "size_in": [
+   4000,
+   3000
+  ],
+  "size_out": [
+   2560,
+   1920
+  ]
+ },
+ "photo-archive-docs": {
+  "src": "photo-archive-docs.jpg",
+  "size_in": [
+   3000,
+   2000
+  ],
+  "size_out": [
+   2560,
+   1707
+  ]
+ },
+ "photo-bank-building-savannah": {
+  "src": "photo-bank-building-savannah.jpg",
+  "size_in": [
+   3840,
+   2758
+  ],
+  "size_out": [
+   2560,
+   1839
+  ]
+ },
+ "photo-bank-closed-australia": {
+  "src": "photo-bank-closed-australia.jpg",
+  "size_in": [
+   2311,
+   1733
+  ],
+  "size_out": [
+   2311,
+   1733
+  ]
+ },
+ "photo-bank-elevation": {
+  "src": "photo-bank-elevation.jpg",
+  "size_in": [
+   2311,
+   1608
+  ],
+  "size_out": [
+   2311,
+   1608
+  ]
+ },
+ "photo-bank-monster": {
+  "src": "photo-bank-monster.jpg",
+  "size_in": [
+   2311,
+   1572
+  ],
+  "size_out": [
+   2311,
+   1572
+  ]
+ },
+ "photo-bank-of-england": {
+  "src": "photo-bank-of-england.jpg",
+  "size_in": [
+   2755,
+   1300
+  ],
+  "size_out": [
+   2560,
+   1208
+  ]
+ },
+ "photo-bank-plan": {
+  "src": "photo-bank-plan.jpg",
+  "size_in": [
+   2311,
+   1594
+  ],
+  "size_out": [
+   2311,
+   1594
+  ]
+ },
+ "photo-bank-window": {
+  "src": "photo-bank-window.jpg",
+  "size_in": [
+   2311,
+   1833
+  ],
+  "size_out": [
+   2311,
+   1833
+  ]
+ },
+ "photo-banknote": {
+  "src": "photo-banknote.jpeg",
+  "size_in": [
+   2951,
+   1300
+  ],
+  "size_out": [
+   2560,
+   1128
+  ]
+ },
+ "photo-banknotes-pile": {
+  "src": "photo-banknotes-pile.png",
+  "size_in": [
+   2311,
+   2095
+  ],
+  "size_out": [
+   2311,
+   2095
+  ]
+ },
+ "photo-biddle": {
+  "src": "photo-biddle.jpg",
+  "size_in": [
+   2311,
+   2782
+  ],
+  "size_out": [
+   2127,
+   2560
+  ]
+ },
+ "photo-boardroom": {
+  "src": "photo-boardroom.jpg",
+  "size_in": [
+   4036,
+   5098
+  ],
+  "size_out": [
+   2027,
+   2560
+  ]
+ },
+ "photo-buffalo-street": {
+  "src": "photo-buffalo-street.jpg",
+  "size_in": [
+   3302,
+   4096
+  ],
+  "size_out": [
+   2064,
+   2560
+  ]
+ },
+ "photo-canal": {
+  "src": "photo-canal.jpg",
+  "size_in": [
+   2311,
+   1541
+  ],
+  "size_out": [
+   2311,
+   1541
+  ]
+ },
+ "photo-capitol-1837": {
+  "src": "photo-capitol-1837.jpg",
+  "size_in": [
+   2311,
+   1597
+  ],
+  "size_out": [
+   2311,
+   1597
+  ]
+ },
+ "photo-capitol-1846": {
+  "src": "photo-capitol-1846.jpg",
+  "size_in": [
+   3840,
+   2900
+  ],
+  "size_out": [
+   2560,
+   1933
+  ]
+ },
+ "photo-capitol-dome": {
+  "src": "photo-capitol-dome.jpg",
+  "size_in": [
+   2648,
+   2676
+  ],
+  "size_out": [
+   2533,
+   2560
+  ]
+ },
+ "photo-capitol-stereo": {
+  "src": "photo-capitol-stereo.jpg",
+  "size_in": [
+   5726,
+   3313
+  ],
+  "size_out": [
+   2560,
+   1481
+  ]
+ },
+ "photo-closed-shop": {
+  "src": "photo-closed-shop.jpg",
+  "size_in": [
+   6019,
+   4634
+  ],
+  "size_out": [
+   2560,
+   1971
+  ]
+ },
+ "photo-congress-1860": {
+  "src": "photo-congress-1860.jpg",
+  "size_in": [
+   2311,
+   1527
+  ],
+  "size_out": [
+   2311,
+   1527
+  ]
+ },
+ "photo-congress-session": {
+  "src": "photo-congress-session.jpg",
+  "size_in": [
+   2311,
+   1527
+  ],
+  "size_out": [
+   2311,
+   1527
+  ]
+ },
+ "photo-cotton-press": {
+  "src": "photo-cotton-press.jpg",
+  "size_in": [
+   2311,
+   4215
+  ],
+  "size_out": [
+   1404,
+   2560
+  ]
+ },
+ "photo-custom-house": {
+  "src": "photo-custom-house.jpg",
+  "size_in": [
+   2879,
+   2472
+  ],
+  "size_out": [
+   2560,
+   2198
+  ]
+ },
+ "photo-empty-vault": {
+  "src": "photo-empty-vault.jpg",
+  "size_in": [
+   2311,
+   1541
+  ],
+  "size_out": [
+   2311,
+   1541
+  ]
+ },
+ "photo-exchange-philadelphia": {
+  "src": "photo-exchange-philadelphia.jpg",
+  "size_in": [
+   4620,
+   3528
+  ],
+  "size_out": [
+   2560,
+   1955
+  ]
+ },
+ "photo-farm-wagons": {
+  "src": "photo-farm-wagons.jpg",
+  "size_in": [
+   2311,
+   1624
+  ],
+  "size_out": [
+   2311,
+   1624
+  ]
+ },
+ "photo-fire-ruins": {
+  "src": "photo-fire-ruins.jpg",
+  "size_in": [
+   3840,
+   2883
+  ],
+  "size_out": [
+   2560,
+   1922
+  ]
+ },
+ "photo-first-bank": {
+  "src": "photo-first-bank.jpg",
+  "size_in": [
+   2311,
+   1849
+  ],
+  "size_out": [
+   2311,
+   1849
+  ]
+ },
+ "photo-gold-eagle": {
+  "src": "photo-gold-eagle.jpg",
+  "size_in": [
+   7873,
+   4000
+  ],
+  "size_out": [
+   2560,
+   1301
+  ]
+ },
+ "photo-gold-shipment-coin": {
+  "src": "photo-gold-shipment-coin.jpg",
+  "size_in": [
+   2311,
+   2238
+  ],
+  "size_out": [
+   2311,
+   2238
+  ]
+ },
+ "photo-london-boe": {
+  "src": "photo-london-boe.jpg",
+  "size_in": [
+   2311,
+   1658
+  ],
+  "size_out": [
+   2311,
+   1658
+  ]
+ },
+ "photo-merchants-exchange": {
+  "src": "photo-merchants-exchange.jpg",
+  "size_in": [
+   3840,
+   3229
+  ],
+  "size_out": [
+   2560,
+   2153
+  ]
+ },
+ "photo-mint-philadelphia": {
+  "src": "photo-mint-philadelphia.jpg",
+  "size_in": [
+   2865,
+   2324
+  ],
+  "size_out": [
+   2560,
+   2077
+  ]
+ },
+ "photo-money-chest": {
+  "src": "photo-money-chest.jpg",
+  "size_in": [
+   2311,
+   2311
+  ],
+  "size_out": [
+   2311,
+   2311
+  ]
+ },
+ "photo-ny-bank-interior": {
+  "src": "photo-ny-bank-interior.jpg",
+  "size_in": [
+   3840,
+   3066
+  ],
+  "size_out": [
+   2560,
+   2044
+  ]
+ },
+ "photo-ny-harbor": {
+  "src": "photo-ny-harbor.jpg",
+  "size_in": [
+   5519,
+   4443
+  ],
+  "size_out": [
+   2560,
+   2061
+  ]
+ },
+ "photo-ny-street": {
+  "src": "photo-ny-street.jpg",
+  "size_in": [
+   2311,
+   1791
+  ],
+  "size_out": [
+   2311,
+   1791
+  ]
+ },
+ "photo-panic-crowd": {
+  "src": "photo-panic-crowd.jpg",
+  "size_in": [
+   7576,
+   5279
+  ],
+  "size_out": [
+   2560,
+   1784
+  ]
+ },
+ "photo-partners-desk": {
+  "src": "photo-partners-desk.jpg",
+  "size_in": [
+   2311,
+   1538
+  ],
+  "size_out": [
+   2311,
+   1538
+  ]
+ },
+ "photo-pet-cartoon": {
+  "src": "photo-pet-cartoon.jpg",
+  "size_in": [
+   4679,
+   3825
+  ],
+  "size_out": [
+   2560,
+   2093
+  ]
+ },
+ "photo-scales": {
+  "src": "photo-scales.jpg",
+  "size_in": [
+   2311,
+   2633
+  ],
+  "size_out": [
+   2247,
+   2560
+  ]
+ },
+ "photo-second-bank": {
+  "src": "photo-second-bank.jpg",
+  "size_in": [
+   4662,
+   3558
+  ],
+  "size_out": [
+   2560,
+   1954
+  ]
+ },
+ "photo-senate-chamber": {
+  "src": "photo-senate-chamber.jpg",
+  "size_in": [
+   6578,
+   4942
+  ],
+  "size_out": [
+   2560,
+   1923
+  ]
+ },
+ "photo-senate-debate": {
+  "src": "photo-senate-debate.jpg",
+  "size_in": [
+   6965,
+   5742
+  ],
+  "size_out": [
+   2560,
+   2110
+  ]
+ },
+ "photo-senate-declaration": {
+  "src": "photo-senate-declaration.jpg",
+  "size_in": [
+   2311,
+   2579
+  ],
+  "size_out": [
+   2294,
+   2560
+  ]
+ },
+ "photo-storm-sea": {
+  "src": "photo-storm-sea.jpg",
+  "size_in": [
+   2311,
+   1581
+  ],
+  "size_out": [
+   2311,
+   1581
+  ]
+ },
+ "photo-subtreasury": {
+  "src": "photo-subtreasury.jpg",
+  "size_in": [
+   3840,
+   3066
+  ],
+  "size_out": [
+   2560,
+   2044
+  ]
+ },
+ "photo-treasury-building": {
+  "src": "photo-treasury-building.jpg",
+  "size_in": [
+   5153,
+   4147
+  ],
+  "size_out": [
+   2560,
+   2060
+  ]
+ },
+ "photo-treasury-construction": {
+  "src": "photo-treasury-construction.jpg",
+  "size_in": [
+   5153,
+   4147
+  ],
+  "size_out": [
+   2560,
+   2060
+  ]
+ },
+ "photo-treasury-vault": {
+  "src": "photo-treasury-vault.jpg",
+  "size_in": [
+   7146,
+   5513
+  ],
+  "size_out": [
+   2560,
+   1975
+  ]
+ },
+ "photo-us-bank-philadelphia": {
+  "src": "photo-us-bank-philadelphia.jpg",
+  "size_in": [
+   2556,
+   1877
+  ],
+  "size_out": [
+   2556,
+   1877
+  ]
+ },
+ "photo-us-mint": {
+  "src": "photo-us-mint.jpg",
+  "size_in": [
+   2865,
+   2324
+  ],
+  "size_out": [
+   2560,
+   2077
+  ]
+ },
+ "photo-van-buren-a": {
+  "src": "photo-van-buren-a.jpg",
+  "size_in": [
+   2242,
+   3000
+  ],
+  "size_out": [
+   1913,
+   2560
+  ]
+ },
+ "photo-van-buren-b": {
+  "src": "photo-van-buren-b.jpg",
+  "size_in": [
+   1796,
+   2461
+  ],
+  "size_out": [
+   1796,
+   2461
+  ]
+ },
+ "photo-vault-doorway": {
+  "src": "photo-vault-doorway.jpg",
+  "size_in": [
+   2311,
+   3540
+  ],
+  "size_out": [
+   1671,
+   2560
+  ]
+ },
+ "photo-vault-transfer": {
+  "src": "photo-vault-transfer.jpg",
+  "size_in": [
+   7219,
+   5546
+  ],
+  "size_out": [
+   2560,
+   1967
+  ]
+ },
+ "photo-wall-street-crowd": {
+  "src": "photo-wall-street-crowd.jpg",
+  "size_in": [
+   2311,
+   1707
+  ],
+  "size_out": [
+   2311,
+   1707
+  ]
+ },
+ "photo-western-land": {
+  "src": "photo-western-land.jpg",
+  "size_in": [
+   2311,
+   1540
+  ],
+  "size_out": [
+   2311,
+   1540
+  ]
+ },
+ "photo-white-house": {
+  "src": "photo-white-house.jpg",
+  "size_in": [
+   2311,
+   1856
+  ],
+  "size_out": [
+   2311,
+   1856
+  ]
+ },
+ "photo-winter-philadelphia": {
+  "src": "photo-winter-philadelphia.jpg",
+  "size_in": [
+   2311,
+   1746
+  ],
+  "size_out": [
+   2311,
+   1746
+  ]
+ },
+ "photo-woodbury": {
+  "src": "photo-woodbury.jpg",
+  "size_in": [
+   7200,
+   9192
+  ],
+  "size_out": [
+   2005,
+   2560
+  ]
+ },
+ "photo-writing-desk": {
+  "src": "photo-writing-desk.jpg",
+  "size_in": [
+   2311,
+   3467
+  ],
+  "size_out": [
+   1706,
+   2560
+  ]
+ }
+}

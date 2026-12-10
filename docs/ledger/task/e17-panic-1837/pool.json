@@ -223,7 +223,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "David H. Burr's hand-coloured 1839 map of the United States of North America with parts of the adjacent countries: full continent \u2014 colour-tinted U.S. states in the east, Oregon Country and the Great Plains, Mexico including Texas below, British Possessions above, Pacific and Atlantic coasts; title cartouche lower left ('by David H. Burr, Geographer to the House of Representatives of the U.S.'). A different map from the 1836 Mitchell, dated within the requested c.1839-1842 range.",
    "narration_line": "E17_025\u2013026 \u2014 Now watch the machine run. A state's share had to be standing in the right bank, in the right state, before each instalment fell due.",
-   "credit": "Map of the United States of North America by David H. Burr, 1839 \u00b7 Library of Congress via Wikimedia Commons",
+   "credit": "Map of the United States by David H. Burr, 1839 \u00b7 Library of Congress",
    "content_class": "map",
    "license": "Public domain",
    "face_none": true
@@ -370,7 +370,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Painting of a sailing ship and a steamer in a stormy sea \u2014 the Atlantic crossing in bad weather.",
    "narration_line": "E17_043 \u2014 The boom's fuel \u2014 British credit \u2014 was being called home.",
-   "credit": "Sailing ship and steamer in a stormy sea \u00b7 Wikimedia Commons",
+   "credit": "Sailing ship in a stormy sea \u00b7 Wikimedia Commons",
    "content_class": "photograph",
    "license": "Public domain",
    "face_none": true
@@ -500,7 +500,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Photograph of a crowd of men in hats on Wall Street, New York, gathered around a speaker.",
    "narration_line": "E17_054 \u2014 In New York the run found its spark inside the system itself \u2014 fraud uncovered in two of the city's own pet banks \u2014 and the noteholders came for their coin: six hundred thousand dollars withdrawn on May 8, seven hundred thousand on May 9.",
-   "credit": "Crowd on Wall Street, New York \u00b7 Library of Congress",
+   "credit": "Wall Street crowd \u00b7 Library of Congress",
    "content_class": "photograph",
    "license": "Public domain",
    "face": {
@@ -554,7 +554,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Page 162 of Niles' Weekly Register, May 13, 1837, running head 'SUSPENSION OF SPECIE PAYMENTS': dense three-column page reporting the New York banks' suspension \u2014 Journal of Commerce and Courier and Enquirer reports of May 10, the merchants' public meeting notice and proceedings, and the bankers' resolutions including 'Resolved, That under existing circumstance, it is expedient and necessary to suspend payment in specie' \u2014 followed by the Philadelphia meeting's similar resolutions. Rendered at 300 DPI from PDF page 2 of the issue scan.",
    "narration_line": "E17_061 \u2014 New York's resolved to go on receiving each other's notes \"as usual, in payment of debts, and in deposite.\" What stopped was not banking; it was the promise underneath the paper \u2014 coin on demand.",
-   "credit": "Niles' Weekly Register, May 13, 1837, p. 162 \u00b7 Internet Archive",
+   "credit": "Niles' Weekly Register \u00b7 Internet Archive",
    "content_class": "document",
    "license": "Public domain",
    "face_none": true
@@ -678,7 +678,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "Daguerreotype by John Plumbe Jr., 1846: the United States Capitol with its low Bulfinch dome as it stood in the panic's decade, seen across winter trees.",
    "narration_line": "E17_076 \u2014 Until the money could be collected, Congress authorised ten million dollars in Treasury notes.",
-   "credit": "The Capitol in 1846, daguerreotype by John Plumbe Jr. \u00b7 Getty Museum (CC BY 4.0)",
+   "credit": "The Capitol in 1846, by John Plumbe Jr. \u00b7 Getty Museum",
    "content_class": "photograph",
    "license": "CC BY",
    "face_none": true
@@ -770,7 +770,7 @@
    "audit_verdict": "PASS",
    "identity_as_read": "S. Augustus Mitchell's 1836 cloth map of the United States: the settled United States from the Atlantic to the Mississippi/Missouri (Wisconsin, Michigan, Arkansas and Choctaw Territory at the western edge), showing roads, canals and rail roads with a distance table under the title cartouche at upper left and eight inset maps of city environs stacked at right; printed on cloth with wide blank cloth margins around the map frame.",
    "narration_line": "E17_086 \u2014 But the map had changed: New York and New England refused.",
-   "credit": "Mitchell's Map of the United States, 1836 \u00b7 Library of Congress via Wikimedia Commons",
+   "credit": "Mitchell's United States map, 1836 \u00b7 Library of Congress",
    "content_class": "map",
    "license": "Public domain",
    "face_none": true
