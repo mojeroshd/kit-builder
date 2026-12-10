@@ -528,7 +528,7 @@ def check_face_record(v, shot_id: str, asset_id: str, entry: dict):
             v.add(f"{shot_id}: pool entry {asset_id} records a face "
                   f"box that is not a valid image-relative rect "
                   f"{face!r} — record {{x0, y0, x1, y1}} inside "
-                  f"[0, 1] (face-box mandate, post-E8 fix build)", check_id='focal_face.face_box_shape')
+                  f"[0, 1] (face-box mandate, post-E8 fix build)", check_id='focal_face.face_box_shape_mandate')
         return
     fn = entry.get("face_none")
     if fn is None:
@@ -876,6 +876,7 @@ VALIDATOR_CHECK_IDS = (
     'focal_face.focal_range_shape',
     'focal_face.mapshot_dead_focal',
     'focal_face.face_box_shape',
+    'focal_face.face_box_shape_mandate',
     'focal_face.face_in_frame',
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
@@ -985,6 +986,16 @@ class Violations:
         return {
             "kind": "validator_verdicts",
             "schema": 1,
+            # Packet binding (red-team landed 1): set by
+            # main() from the actual inputs; release_check
+            # refuses a document whose binding does not
+            # equal the release record's.
+            "episode": getattr(self, "_binding_episode",
+                               None),
+            "inputs_sha256": getattr(
+                self, "_binding_inputs_sha256", None),
+            "tool_commit": getattr(
+                self, "_binding_tool_commit", None),
             "verdicts": self.verdicts(),
             "findings": self.findings,
             "incomplete": self.incomplete_findings,
@@ -3289,21 +3300,84 @@ _LICENSE_PAREN_FORBIDDEN = _re.compile(
     r"unclear|not cleared|copyright|reserved|"
     r"restricted|restriction|restrictions|proprietary|"
     r"permission|editorial|commercial|reuse|rights|"
-    r"licence|license|only|private|confidential|"
-    r"watermark)\b")
+    r"licence|license|only|confidential|unconfirmed|"
+    r"watermark|fair|resale|doubt|doubted|assumed|"
+    r"believed|likely|presumably|supposed|alleged|"
+    r"status|terms|conditions|agreement|embargo)\b")
+
+
+_PROVENANCE_CONNECTORS = {
+    "of", "the", "via", "by", "and", "object", "held",
+    "coin", "photograph", "ca.", "for",
+}
+_PROVENANCE_CLAUSE_FORMS = tuple(_re.compile(pat) for pat in (
+    # Recorded real-pool provenance clauses, exactly in
+    # form (E15/E16): a new clause form fails until it
+    # is enumerated here deliberately.
+    r"^(early [a-z-]+ )?photograph(,| dated) ca\. "
+    r"\d{4}s?, held by (the )?[A-Z].*$",
+    r"^no restrictions stated on the source page$",
+    r"^no known restrictions, per LOC rights advisory "
+    r"for FSA/OWI photographs$",
+    r"^CC0 stated on the object page$",
+    r"^Unrestricted$",
+))
+
+
+def _provenance_clause_ok(clause):
+    clause = clause.strip().strip(",")
+    if not clause:
+        return False
+    if any(pat.match(clause)
+           for pat in _PROVENANCE_CLAUSE_FORMS):
+        return True
+    # Proper-noun phrase: institution / person / holding
+    # body, with lowercase connectors only. A lowercase
+    # qualifier clause ("unconfirmed", "fair use",
+    # "not for resale") is not provenance — the
+    # denylist this replaces admitted 39/39 crafted
+    # strings (seventh verdict D); the grammar is now
+    # an allowlist, with the forbidden vocabulary as a
+    # second layer over proper-noun form.
+    norm = _re.sub(r"[_\-/]+", " ", clause.lower())
+    if _LICENSE_PAREN_FORBIDDEN.search(
+            " ".join(norm.split())):
+        return False
+    tokens = clause.replace(",", " ").split()
+    if not tokens:
+        return False
+    for tok in tokens:
+        if tok in _PROVENANCE_CONNECTORS or tok == "&":
+            continue
+        if _re.fullmatch(r"[A-Z][A-Za-z.'-]*", tok):
+            continue
+        if _re.fullmatch(r"[A-Z]{2,}", tok):
+            continue
+        if _re.fullmatch(r"\d{3,4}s?|\d+", tok):
+            continue
+        if _re.fullmatch(r"[A-Z]/[A-Z0-9.]+", tok):
+            continue
+        if _re.fullmatch(r"[A-Z]\.[A-Z]\.", tok):
+            continue
+        return False
+    # At least one proper noun: connectors alone are
+    # not provenance.
+    return any(tok[:1].isupper() for tok in tokens)
 
 
 def _license_paren_is_provenance(paren):
     """Whether a trailing parenthetical is provenance
-    (who holds / made / carries the work) rather than a
-    rights or uncertainty qualifier — see
-    _LICENSE_PAREN_FORBIDDEN. ASCII only, matched after
-    separator normalisation."""
-    if not paren.isascii():
+    under the allowlist grammar above. Clauses split on
+    ';' and em/en dashes (the real pools' separators);
+    every clause must match a provenance form. Other
+    non-ASCII text refuses (homoglyph qualifiers)."""
+    stripped = paren.replace("\u2014", ";").replace(
+        "\u2013", ";")
+    if not stripped.isascii():
         return False
-    norm = _re.sub(r"[_\-/]+", " ", paren)
-    norm = " ".join(norm.split())
-    return not _LICENSE_PAREN_FORBIDDEN.search(norm)
+    clauses = [c for c in stripped.split(";")]
+    return bool(clauses) and all(
+        _provenance_clause_ok(c) for c in clauses)
 
 
 def _license_family(lic):
@@ -3353,19 +3427,20 @@ def _license_family(lic):
     raw = _ud.normalize("NFKC", str(lic or ""))
     raw = "".join(c for c in raw
                   if _ud.category(c) != "Cf")
-    t = " ".join(raw.split()).lower()
+    cased = " ".join(raw.split())
+    t = cased.lower()
     if not t:
         return None
     if t in _LICENSE_ENUMERATED:
         return _LICENSE_ENUMERATED[t]
     head = t
     if t.endswith(")") and " (" in t:
-        paren = t[t.rindex(" (") + 2:-1]
+        paren = cased[cased.rindex(" (") + 2:-1]
         if not _license_paren_is_provenance(paren):
-            return None  # the parenthetical carries a
-            # rights or uncertainty statement, not
-            # provenance (verification round 2, item 1
-            # extended; WS6 qualifier vocabulary)
+            return None  # the parenthetical is not
+            # provenance under the allowlist grammar
+            # (seventh verdict D: exact identifier +
+            # provenance forms, never a denylist)
         head = t[:t.rindex(" (")]
         if "(" in head or ")" in head:
             return None  # a second provenance group is
@@ -3547,6 +3622,40 @@ def check_license_allowlist(v, pool, shotlist=None,
                       f"item 5)", check_id='validator.licence_allowlist')
             continue
         fam = _license_family(lic)
+        if fam == "owner-decision evidence use " \
+                "(enumerated)" and not (
+                ep_num == 13
+                and aid == "doc-postdispatch-19330405"
+                and (entry or {}).get("file")
+                == "doc-postdispatch-19330405.jpg"):
+            # Seventh verdict D: the E13 exception is
+            # keyed on (episode, asset, file) — the same
+            # string on any other asset/episode is not
+            # the owner's recorded decision. (The pool
+            # entry carries no sha256; file identity is
+            # the strongest key the record holds.)
+            fam = None
+        if ep_num is not None and ep_num >= 18 \
+                and "(" in str(lic):
+            # From E18 the licence is an exact
+            # identifier; provenance lives in its own
+            # license_provenance field, never inside
+            # the licence string.
+            v.add(f"pool asset {aid}: license {lic!r} "
+                  "carries a parenthetical — from "
+                  "episode 18 the licence is an exact "
+                  "identifier and provenance is recorded "
+                  "in license_provenance",
+                  check_id='validator.licence_allowlist')
+            continue
+        prov = (entry or {}).get("license_provenance")
+        if prov is not None and not (
+                isinstance(prov, str) and prov.strip()):
+            v.add(f"pool asset {aid}: "
+                  "license_provenance is present but "
+                  "empty/malformed",
+                  check_id='validator.licence_allowlist')
+            continue
         if fam is None or fam not in _LICENSE_ALLOWLIST:
             v.add(f"pool asset {aid}: license {lic!r} is "
                   f"not on the D4 allowlist (Public domain, "
@@ -3766,10 +3875,16 @@ def check_mandatory_by_condition(v, shot, cues):
 
 
 def check_s6_gate(v, shot, pool):
-    """S6 gate (A10): a chart shot whose backing's pool record
-    shows numeric content in its text block is refused unless
-    the chart/flow prop declares plate_treatment
-    'covers_data_area'."""
+    """S6 gate (A10): a chart shot whose backing's pool
+    record shows numeric content in its text block is
+    refused. The shotlist's own plate_treatment
+    'covers_data_area' declaration is NOT evidence and
+    no longer exits the gate (red-team landed 1: the
+    third self-waiver — no renderer consumes the
+    declaration, and no plate geometry is available at
+    this surface to derive coverage from, so the
+    declaration is refused as evidence; choose a
+    non-numeric backing)."""
     sid = shot.get("shot_id")
     tpl = shot.get("template")
     if tpl not in CHART_TEMPLATES \
@@ -3791,17 +3906,12 @@ def check_s6_gate(v, shot, pool):
                 break
     if not numeric:
         return
-    prop = _chart_prop(shot) or {}
-    props = shot.get("props") or {}
-    if prop.get("plate_treatment") == "covers_data_area" \
-            or props.get("plate_treatment") == "covers_data_area":
-        return
     v.add(f"{sid}: LABFIX-S6 plate-over-numeric: backing "
           f"{asset_id}'s pool record shows numeric content in "
           f"its text block, under the chart plate's data area — "
-          f"declare plate_treatment 'covers_data_area' on the "
-          f"chart/flow prop or choose another backing "
-          f"(fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
+          f"choose another backing (a plate_treatment "
+          f"declaration in the shotlist is not evidence of "
+          f"coverage) (fix-design v2, A10/S6)", check_id='validator.s6_plate_over_numeric')
 
 
 def derivation_tuple():
@@ -5170,7 +5280,38 @@ def _main_inner(v: Violations) -> int:
     with v.check('validator.episode_identity'):
         _ep_num = _episode_number_checked(v, shotlist)
     if _ep_num is None:
-        v.not_applicable('validator.episode_identity')
+        # Red-team landed 1 (seventh verdict B): renamed
+        # shot ids must not switch a core/precondition
+        # check to NOT_APPLICABLE by naming convention.
+        # A shotlist carrying shots but no episode
+        # identity is INCOMPLETE; only an empty lab
+        # shotlist is inapplicable.
+        if shotlist.get("shots"):
+            v.add_incomplete(
+                "episode identity cannot be established: "
+                "the shotlist carries shots but neither "
+                "its episode field nor its shot ids "
+                "declare an episode number, so every "
+                "episode-scoped requirement is "
+                "uncertified", check_id='validator.episode_identity')
+        else:
+            v.not_applicable('validator.episode_identity')
+    v._binding_episode = _ep_num
+    v._binding_inputs_sha256 = _hashlib.sha256(
+        Path(args.shotlist).read_bytes()
+        + Path(args.pool).read_bytes()
+        + Path(args.cues).read_bytes()).hexdigest()
+    v._binding_tool_commit = derivation_tuple().get(
+        "layout_version")
+    if pool.get("synthetic") is True and _ep_num is not None:
+        # Seventh verdict E: synthetic:true is a fixture
+        # declaration; on an episode pool it is a
+        # self-waiver written by the data under judgement
+        # and blocks — the relaxations it keys do not run.
+        v.add("pool declares synthetic:true on an episode "
+              "pool — fixture relaxations do not apply to "
+              "episode data (declaration is not evidence)",
+              check_id='validator.episode_identity')
     with v.check('validator.licence_allowlist'):
         check_license_allowlist(v, pool, shotlist,
                                 episode_num=_ep_num)
@@ -5473,8 +5614,21 @@ def _main_inner(v: Violations) -> int:
             "cannot engage (WS3 honest producer)",
             check_id='validator.episode_identity')
     if _claims_ledger is None and not _n_claim_bound:
-        v.not_applicable('validator.claim_value_binding')
-        v.not_applicable('validator.duplicate_claim_ids')
+        # Seventh verdict B: a core check does not read
+        # NOT_APPLICABLE over episode-shaped data merely
+        # because no claim ids were declared — a $100
+        # with no claim behind it is exactly the defect.
+        # NA survives only for an empty lab shotlist.
+        if shots:
+            v.add_incomplete(
+                "claim-value binding did not run: no "
+                "claim ledger was supplied and no element "
+                "carries a claim id, so on-screen values "
+                "bind nothing", check_id='validator.claim_value_binding')
+            v.not_applicable('validator.duplicate_claim_ids')
+        else:
+            v.not_applicable('validator.claim_value_binding')
+            v.not_applicable('validator.duplicate_claim_ids')
     if _ep_num is None or _ep_num < CLAIM_COVERAGE_FROM_EPISODE:
         v.not_applicable('validator.claim_coverage')
     if _claims_ledger is None and _n_claim_bound \
@@ -5683,20 +5837,6 @@ def _main_inner(v: Violations) -> int:
     prev_doc = None  # (shot_id, effective camera move) when the
     # previous shot in the list was a DocPage — the adjacency rule
     # below compares against it.
-    if shots:
-        # WS3: the inline per-shot checks below judge
-        # every shot; mark them ran so a clean run reads
-        # PASS, never INCOMPLETE-by-absence.
-        for _rid in ('validator.asset_existence',
-                     'validator.real_backing_rule',
-                     'validator.credit_checks',
-                     'validator.document_content_policy',
-                     'validator.camera_limits',
-                     'validator.template_caps_totals',
-                     'validator.docpage_band_derivation',
-                     'validator.endcard_position',
-                     'validator.first_reveal_offset'):
-            v.ran(_rid)
     for idx, s in enumerate(shots):
         sid = s.get("shot_id")
         tpl = s.get("template")
@@ -5822,7 +5962,8 @@ def _main_inner(v: Violations) -> int:
                 _cue_ids = _nar.get("cue_ids") or ([_nar["cue_id"]] if _nar.get("cue_id") else [])
                 with v.check('validator.asset_binding_audit'):
                     check_asset_binding(v, sid, tpl, props, entry, _cue_ids, cues,
-                                        synthetic=pool.get("synthetic") is True)
+                                        synthetic=(pool.get("synthetic") is True
+                                       and _ep_num is None))
                 with v.check('focal_face.face_in_frame'):
                     v.ran('focal_face.focal_range_shape')
                     v.ran('focal_face.mapshot_dead_focal')
@@ -5832,11 +5973,12 @@ def _main_inner(v: Violations) -> int:
                 with v.check('validator.contract_aspect_envelope'):
                     check_contract_aspect(v, sid, tpl, props, entry,
                                           contracts, args.assets_dir,
-                                          synthetic=pool.get("synthetic") is True)
+                                          synthetic=(pool.get("synthetic") is True
+                                       and _ep_num is None))
                 # Post-E8 fix build: the scoped face-box mandate
                 # for photo-subject assets (synthesis decision 5).
                 with v.check('focal_face.scoped_face_box_mandate'):
-                    v.ran('focal_face.face_box_shape')
+                    v.ran('focal_face.face_box_shape_mandate')
                     check_face_record(v, sid, asset_id, entry)
         # Root-fix build (2026-11-23), Stage A(b): every rendered
         # string is deny-listed before any render.
@@ -6428,6 +6570,28 @@ def _main_inner(v: Violations) -> int:
         # ---- complexity budgets + static-first contract ----
         with v.check('validator.complexity_budgets'):
             check_complexity(v, s, sid, tpl, props, asset_id, limits)
+    if shots:
+        # Seventh verdict J: the inline per-shot checks
+        # are marked ran only AFTER the shot loop
+        # completes — marking them before it let a crash
+        # at shot 10 read asset_existence PASS.
+        for _rid in ('validator.asset_existence',
+                     'validator.real_backing_rule',
+                     'validator.credit_checks',
+                     'validator.document_content_policy',
+                     'validator.camera_limits',
+                     'validator.template_caps_totals',
+                     'validator.docpage_band_derivation',
+                     'validator.endcard_position',
+                     'validator.first_reveal_offset'):
+            v.ran(_rid)
+        # F: no MapShot -> mapshot_path_points is
+        # NOT_APPLICABLE (vacuity, na_allowed), never
+        # INCOMPLETE-by-absence.
+        if not any(s.get("template") == "MapShot"
+                   for s in shots):
+            v.not_applicable(
+                'validator.mapshot_path_points')
     if endcards > 1:
         v.add("more than one EndCard", check_id='validator.endcard_position')
 

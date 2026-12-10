@@ -33,6 +33,15 @@ This module is the closure:
 - Duplicate or unknown check ids refuse (merge_check_verdicts
   / load_verdicts_doc, WS3); a missing field refuses; a hash
   mismatch refuses. Absence is never a pass.
+- Verdict documents are BOUND to the packet (red-team
+  landed 1, executed): every document must carry the
+  release record's episode, inputs_sha256 and tool_commit,
+  exactly; a plain {id: verdict} map is not evidence and
+  refuses — a PASS document from another episode or an
+  earlier run must not publish this film. final_gates must
+  report the judged file_sha256 (None refuses, never skips
+  the byte check), and owner_view.by must be present and
+  equal the owner identity the packet records.
 
 Until the migration flip this gate is era-mandated on the
 publication route from episode 18 (youtube_upload.py); the
@@ -75,42 +84,154 @@ def _load_json(text, what):
             f"{exc}") from exc
 
 
-def _verdicts_from_doc(doc, what):
+def _episode_key(value):
+    """Episode identity normalised for binding comparison:
+    18, "e18", "e18_bank-holiday" are one episode."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        m = re.match(r"e(\d+)(?![a-z0-9])",
+                     value.strip().lower())
+        if m:
+            return int(m.group(1))
+        if value.strip().isdigit():
+            return int(value.strip())
+    return None
+
+
+def _binding_problems(doc, what, binding):
+    problems = []
+    if _episode_key(doc.get("episode")) is None \
+            or _episode_key(doc.get("episode")) \
+            != binding["episode"]:
+        problems.append(
+            f"{what} binds episode {doc.get('episode')!r}, "
+            f"not the release record's episode "
+            f"{binding['episode']!r} — verdicts from "
+            "another episode are not evidence for this film")
+    if doc.get("inputs_sha256") != binding["inputs_sha256"]:
+        problems.append(
+            f"{what} binds inputs_sha256 "
+            f"{doc.get('inputs_sha256')!r}, not the "
+            "release record's inputs — verdicts judged "
+            "other inputs")
+    if doc.get("tool_commit") != binding["tool_commit"]:
+        problems.append(
+            f"{what} binds tool_commit "
+            f"{doc.get('tool_commit')!r}, not the release "
+            "record's tool commit — verdicts from another "
+            "toolchain are not evidence")
+    return problems
+
+
+def _release_binding(release):
+    """The packet binding every verdict document must
+    carry: {episode, inputs_sha256, tool_commit}."""
+    episode = _episode_key(release.get("episode")) \
+        if isinstance(release, dict) else None
+    inputs = release.get("inputs_sha256") \
+        if isinstance(release, dict) else None
+    commit = release.get("tool_commit") \
+        if isinstance(release, dict) else None
+    if episode is None or not isinstance(inputs, str) \
+            or not _SHA256.match(inputs) \
+            or not isinstance(commit, str) \
+            or not commit.strip():
+        raise ReleaseRefused(
+            "release record carries no complete packet "
+            "binding {episode, inputs_sha256, "
+            "tool_commit} — verdict documents cannot be "
+            "bound to this packet, so declarations would "
+            "decide (red-team landed 1)")
+    return {"episode": episode, "inputs_sha256": inputs,
+            "tool_commit": commit}
+
+
+def _verdicts_from_doc(doc, what, binding):
     """One verdict document -> {registry id: verdict}.
 
     Accepted shapes (the producers that exist): the WS3
     producer document {verdicts, findings, incomplete,
-    unmapped}, a still_preflight record {check_verdicts, ...},
-    or a plain {registry id: verdict} map. Anything else
-    refuses — an unrecognised shape is not evidence."""
+    unmapped} or a still_preflight record
+    {check_verdicts, ...} — each carrying the packet
+    binding. A plain {registry id: verdict} map refuses:
+    unbound verdicts are declarations, not evidence."""
     if not isinstance(doc, dict):
         raise ReleaseRefused(f"{what} is not a JSON object")
+    problems = _binding_problems(doc, what, binding)
+    if problems:
+        raise ReleaseRefused("; ".join(problems))
     if "verdicts" in doc:
         try:
             parsed = lc.load_verdicts_doc(json.dumps(doc))
         except ValueError as exc:
             raise ReleaseRefused(
                 f"{what}: {exc}") from exc
-        if parsed["unmapped"]:
-            raise ReleaseRefused(
-                f"{what} carries unmapped findings "
-                f"({parsed['unmapped']!r}) — a finding with no "
-                "call-site check id fails closed (WS3)")
         return dict(parsed["verdicts"])
+    if doc.get("tool") == "check_render" \
+            and isinstance(doc.get("sections"), dict):
+        # Seventh verdict A: check_render's outcomes
+        # document is its producer record — section
+        # outcomes map to registry ids, bound to the
+        # packet like every verdict document.
+        out = {}
+        for sec, row in doc["sections"].items():
+            rid = next(
+                (r for r in lc.CHECK_REGISTRY
+                 if r.startswith(
+                     f"check_render.{sec.lower()}_")),
+                None)
+            if rid is None or not isinstance(row, dict):
+                raise ReleaseRefused(
+                    f"{what}: unknown check_render "
+                    f"section {sec!r}")
+            outcome = row.get("outcome")
+            out[rid] = {
+                "PASS": "PASS", "FAIL": "FAIL",
+                "INCOMPLETE": "INCOMPLETE",
+                "BLOCKED": "INCOMPLETE",
+                "ADJUDICATED": "INCOMPLETE",
+                "NOT_APPLICABLE": "NOT_APPLICABLE",
+            }.get(outcome)
+            if out[rid] is None:
+                raise ReleaseRefused(
+                    f"{what}: check_render section {sec} "
+                    f"outcome {outcome!r} is not a verdict")
+        return lc.merge_check_verdicts(out)
     if "check_verdicts" in doc:
+        # F5: unmapped/findings/incomplete refuse in
+        # this shape exactly as in the verdicts shape.
+        for field in ("unmapped", "findings",
+                      "incomplete"):
+            if doc.get(field):
+                raise ReleaseRefused(
+                    f"{what} carries {field} rows "
+                    f"({doc[field]!r}) — refused in "
+                    "every verdict-document shape")
         conflicts = doc.get("check_verdict_conflicts")
         if conflicts:
             raise ReleaseRefused(
                 f"{what} records verdict conflicts "
                 f"({conflicts!r}) — refused, never last-wins")
         try:
-            return lc.merge_check_verdicts(doc["check_verdicts"])
+            verdicts = lc.merge_check_verdicts(
+                doc["check_verdicts"])
         except ValueError as exc:
             raise ReleaseRefused(f"{what}: {exc}") from exc
-    try:
-        return lc.merge_check_verdicts(doc)
-    except ValueError as exc:
-        raise ReleaseRefused(f"{what}: {exc}") from exc
+        # F: an advisory-only validator FAIL under a
+        # validated marking excuses at release exactly
+        # as at the seal/render consumers.
+        if verdicts.get("preflight.validator") == "FAIL" \
+                and "validator" in lc.excused_layers(doc):
+            verdicts["preflight.validator"] = "PASS"
+        return verdicts
+    raise ReleaseRefused(
+        f"{what} is neither a producer verdict document "
+        "nor a preflight record — a plain verdict map is "
+        "unbound declaration, not evidence (red-team "
+        "landed 1)")
 
 
 def _committed_bytes(repo, commit, path):
@@ -220,9 +341,28 @@ def _release_record_problems(release, film_sha):
             problems.append(
                 "owner_view does not bind the snapshot film "
                 "hash — the owner approved other bytes")
+        owner_by = _identity(owner.get("by"))
+        packet_owner = _identity(
+            (release.get("owner") or {}).get("by")
+            if isinstance(release.get("owner"), dict)
+            else release.get("owner_identity"))
+        if not owner_by:
+            problems.append(
+                "owner_view names no approver "
+                "(owner_view.by) — an anonymous approval "
+                "is not the owner's")
+        if not packet_owner:
+            problems.append(
+                "release record records no owner identity "
+                "(owner.by) — owner_view.by cannot be "
+                "bound to the packet's owner")
+        elif owner_by and owner_by != packet_owner:
+            problems.append(
+                "owner_view.by does not equal the owner "
+                "identity the packet records — the "
+                "approval is not the owner's")
         if isinstance(cold, dict):
             reviewer = _identity(cold.get("by"))
-            owner_by = _identity(owner.get("by"))
             if reviewer and owner_by and reviewer == owner_by:
                 problems.append(
                     "cold_pass was recorded by the owner — "
@@ -246,6 +386,7 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
     verdicts = {}
+    duplicates = []
     m = re.search(r"^checks: (.+)$", out, re.M)
     if m:
         for pair in m.group(1).split():
@@ -253,12 +394,19 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
             rid = f"final_gates.{name}"
             if rid in lc.CHECK_REGISTRY \
                     and verdict in ("PASS", "FAIL"):
+                # Duck verdict: name=verdict pairs were
+                # last-wins; a duplicate pair refuses.
+                if rid in verdicts:
+                    duplicates.append(rid)
                 verdicts[rid] = verdict
+            else:
+                duplicates.append(pair)
     sha_m = re.search(r"^file_sha256=([0-9a-f]{64})$", out, re.M)
     return {
         "verdicts": verdicts,
         "exit_code": proc.returncode,
         "file_sha256": sha_m.group(1) if sha_m else None,
+        "duplicate_checks": duplicates,
         "output": out,
     }
 
@@ -266,7 +414,8 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
 def release_check(release_path, film_path, verdict_paths,
                   plan_frames, audio_master=None, spec=None,
                   repo=None, commit=None, snapshot_dir=None,
-                  keep_snapshot=False, final_gates_runner=None):
+                  keep_snapshot=False, final_gates_runner=None,
+                  _allow_uncommitted_for_tests=False):
     """Recompute the release predicate. Returns the result
     dict on PASS; raises ReleaseRefused naming every reason
     on refusal. The film is snapshotted first and every leg
@@ -277,6 +426,13 @@ def release_check(release_path, film_path, verdict_paths,
         raise ReleaseRefused(
             "a repository was named without the commit the "
             "packet must match")
+    if repo is None and not _allow_uncommitted_for_tests:
+        raise ReleaseRefused(
+            "no repository/commit named — the recompute "
+            "judges committed packet bytes only; an "
+            "uncommitted packet is declaration, not "
+            "evidence (the CLI and youtube_upload always "
+            "pass both)")
     if not verdict_paths:
         raise ReleaseRefused(
             "no verdict documents supplied — the blocking "
@@ -292,6 +448,7 @@ def release_check(release_path, film_path, verdict_paths,
         _read_committed(repo, commit, release_path,
                         "release record").decode("utf-8"),
         "release record")
+    binding = _release_binding(release)
     maps = []
     for vp in verdict_paths:
         doc = _load_json(
@@ -300,7 +457,7 @@ def release_check(release_path, film_path, verdict_paths,
             .decode("utf-8"),
             f"verdict document {vp}")
         maps.append(_verdicts_from_doc(
-            doc, f"verdict document {vp}"))
+            doc, f"verdict document {vp}", binding))
     try:
         verdicts = lc.merge_check_verdicts(*maps)
     except ValueError as exc:
@@ -326,12 +483,58 @@ def release_check(release_path, film_path, verdict_paths,
         film_sha = digest.hexdigest()
 
         problems = _release_record_problems(release, film_sha)
+        # G: final_gates inputs come from the packet by
+        # hash, not the caller's choice.
+        fg = release.get("final_gates") \
+            if isinstance(release, dict) else None
+        if not isinstance(fg, dict) \
+                or fg.get("plan_frames") != plan_frames:
+            problems.append(
+                "release record final_gates.plan_frames "
+                f"{(fg or {}).get('plan_frames')!r} does "
+                f"not equal the plan_frames judged "
+                f"({plan_frames!r}) — the packet names "
+                "the frame count, not the caller")
+        audio_sha = None
+        if audio_master and Path(audio_master).is_file():
+            audio_sha = hashlib.sha256(
+                Path(audio_master).read_bytes()).hexdigest()
+        if not isinstance(fg, dict) \
+                or not _SHA256.match(
+                    str(fg.get("audio_master_sha256", ""))) \
+                or fg.get("audio_master_sha256") != audio_sha:
+            problems.append(
+                "audio master does not hash to the "
+                "release record's "
+                "final_gates.audio_master_sha256 — the "
+                "packet names the master by hash, not "
+                "the caller")
+        # A: gating ids with no producer read INCOMPLETE;
+        # a declared PASS for one is declaration, not
+        # evidence. F7 derives from the validated
+        # cold_pass/owner_view record.
+        for rid in sorted(lc.UNDERIVED_GATING_IDS):
+            if verdicts.get(rid) == "PASS":
+                problems.append(
+                    f"{rid} has no producer emitting a "
+                    "hash-bound verdict; its declared "
+                    "PASS reads INCOMPLETE at release")
+            verdicts[rid] = "INCOMPLETE"
+        f7_ok = not _release_record_problems(
+            release, film_sha)
+        verdicts["stage.f7_final_film_cold_review"] = \
+            "PASS" if f7_ok else "INCOMPLETE"
 
         runner = final_gates_runner or run_final_gates
         gates = runner(snapshot, plan_frames,
                        audio_master=audio_master, spec=spec)
         gate_verdicts = gates.get("verdicts") or {}
-        if gates.get("file_sha256") not in (None, film_sha):
+        if not gates.get("file_sha256"):
+            problems.append(
+                "final_gates reported no file_sha256 — "
+                "the judged bytes are unproven; absence "
+                "never skips the byte check")
+        elif gates["file_sha256"] != film_sha:
             problems.append(
                 "final_gates judged bytes hashing to "
                 f"{gates['file_sha256']}, not the snapshot "
@@ -344,6 +547,12 @@ def release_check(release_path, film_path, verdict_paths,
                 + ", ".join(missing_gates)
                 + " (sync_offset needs --audio-master) — "
                 "absence is never a pass")
+        if gates.get("duplicate_checks"):
+            problems.append(
+                "final_gates output carries duplicate or "
+                "malformed check pairs "
+                f"({gates['duplicate_checks']!r}) — "
+                "refused, never last-wins")
         failed_gates = [rid for rid, v in gate_verdicts.items()
                         if v != "PASS"]
         if failed_gates or gates.get("exit_code") != 0:
@@ -370,6 +579,18 @@ def release_check(release_path, film_path, verdict_paths,
                 problems.append(
                     "preconditions recompute "
                     f"{report['preconditions']}, not PASS")
+            if report.get("blocking_today") != "PASS":
+                problems.append(
+                    "blocks_today shadow/advisory entries "
+                    f"recompute {report.get('blocking_today')}"
+                    ", not PASS — they decide until their "
+                    "flip row lands")
+            if report.get("na_refused"):
+                problems.append(
+                    "NOT_APPLICABLE refused for "
+                    + ", ".join(report["na_refused"])
+                    + " — no registry grandfather entry; "
+                    "unjudged content is not a pass")
             for rid, entry in report["non_category"].items():
                 if entry["disposition"] == "carve_out" \
                         and entry["verdict"] != "PASS":

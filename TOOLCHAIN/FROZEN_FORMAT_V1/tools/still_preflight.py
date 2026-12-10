@@ -335,11 +335,12 @@ class RunRecorder:
         self.current = layer
         self._begun[layer] = time.monotonic()
 
-    def verdict(self, layer, raw):
+    def verdict(self, layer, raw, judged=None):
         start = self._begun.get(layer)
         seconds = (None if start is None
                    else round(time.monotonic() - start, 3))
-        self._verdicts[layer] = (_run_verdict(raw), raw, seconds)
+        self._verdicts[layer] = (_run_verdict(raw), raw,
+                                 seconds, judged)
         if self.current == layer:
             self.current = None
 
@@ -365,7 +366,7 @@ class RunRecorder:
         explicit check verdicts. Ids with no verdict are
         absent here and named by check_not_run()."""
         out = {}
-        for layer, (verdict, _raw, _sec) in \
+        for layer, (verdict, _raw, _sec, *_j) in \
                 self._verdicts.items():
             rid = LAYER_CHECK_IDS.get(layer)
             if rid is not None:
@@ -392,7 +393,7 @@ class RunRecorder:
         for name, raw in (layers or {}).items():
             if name in RUN_LAYERS and name not in self._verdicts:
                 self._verdicts[name] = (_run_verdict(raw), raw,
-                                        None)
+                                        None, None)
 
     def _input_hashes(self):
         out = {}
@@ -420,7 +421,7 @@ class RunRecorder:
 
     def finish(self, exit_code, crashed=False):
         if self.finished:
-            return
+            return True
         self.finished = True
         try:
             status = ("PASS" if exit_code == 0 else
@@ -435,13 +436,14 @@ class RunRecorder:
                                round(time.monotonic() - start,
                                      3))
                     self._verdicts[layer] = (status, status,
-                                             seconds)
+                                             seconds, None)
                 failed_layer = layer
             checks = {}
             for layer in RUN_LAYERS:
                 if layer not in self._verdicts:
                     continue
-                verdict, raw, seconds = self._verdicts[layer]
+                verdict, raw, seconds, judged = \
+                    self._verdicts[layer]
                 entry = {"verdict": verdict, "seconds": seconds,
                          # A FAIL is a CANDIDATE catch only; it
                          # counts as a catch in the ledger when
@@ -451,6 +453,11 @@ class RunRecorder:
                          "catch": "unconfirmed"}
                 if raw != verdict:
                     entry["raw_verdict"] = raw
+                if judged is not None:
+                    # Items actually judged: zero judged
+                    # is NOT_APPLICABLE in the ledger,
+                    # never a PASS exposure (H).
+                    entry["judged"] = judged
                 checks[layer] = entry
             inputs = self._input_hashes()
             record = {
@@ -491,11 +498,17 @@ class RunRecorder:
             with open(self.path, "a", encoding="utf-8") as fh:
                 fh.write(json.dumps(record, sort_keys=True)
                          + "\n")
-        except Exception as exc:  # never mask the run's verdict
-            print(f"preflight: WARNING — the yield-ledger run "
+            return True
+        except Exception as exc:
+            # H: writer failure must not fail open — the
+            # caller turns a PASS with no run record into
+            # a refusal, so the ledger's incompleteness
+            # is visible, never silent.
+            print(f"preflight: ERROR — the yield-ledger run "
                   f"record could not be appended to {self.path} "
-                  f"({exc}); the run's own verdict is unchanged",
+                  f"({exc})",
                   file=sys.stderr)
+            return False
 
 
 _BINARY_LABELS = (
@@ -2102,8 +2115,12 @@ def main() -> int:
             rec.finish(1, crashed=True)
         raise
     rec = holder.get("recorder")
-    if rec is not None:
-        rec.finish(rc)
+    if rec is not None and not rec.finish(rc) and rc == 0:
+        print("preflight: refusing PASS — no yield-ledger "
+              "run record was written (ledger "
+              "incompleteness must surface, H)",
+              file=sys.stderr)
+        return 1
     return rc
 
 
@@ -2209,7 +2226,7 @@ def _main_run(holder) -> int:
                          "differs (v2.11 Batch 15, §H F1)")
     ap.add_argument("--verify-record", default=None)
     ap.add_argument("--source", choices=("production", "replay"),
-                    default="production",
+                    required=True,
                     help="the run's source for the yield-ledger "
                          "run record (WS2): production runs are "
                          "the ledger's evidence; replay runs are "
@@ -2466,6 +2483,15 @@ def _main_run(holder) -> int:
         recorder.verdict("face_stage", "PASS")
 
     _verdicts_p = work / "validator-verdicts.json"
+    # Seventh verdict J: a stale verdict document from
+    # an earlier run must never decide this one — it is
+    # deleted before the validator runs, and the loaded
+    # document's inputs_sha256 is checked below against
+    # this run's actual inputs.
+    try:
+        _verdicts_p.unlink()
+    except OSError:
+        pass
     vcmd = [sys.executable, VALIDATOR, "--shotlist", shotlist_p,
             "--pool", a.pool, "--cues", a.cues,
             "--assets-dir", a.assets_dir,
@@ -2507,6 +2533,17 @@ def _main_run(holder) -> int:
     # INCOMPLETE in check_not_run, never a silent pass).
     validator_doc = _load_validator_doc(_verdicts_p)
     if validator_doc is not None:
+        _expected_inputs = sha256_bytes(
+            Path(shotlist_p).read_bytes()
+            + Path(a.pool).read_bytes()
+            + Path(a.cues).read_bytes())
+        if validator_doc.get("inputs_sha256") \
+                != _expected_inputs:
+            print("preflight: validator verdict document "
+                  "does not bind this run's inputs — "
+                  "stale document refused")
+            validator_doc = None
+    if validator_doc is not None:
         recorder.absorb_check_verdicts(
             validator_doc["verdicts"])
         validator_findings = list(validator_doc["findings"])
@@ -2540,7 +2577,14 @@ def _main_run(holder) -> int:
         validator_violations = [f["text"]
                                 for f in _vfindings]
         validator_findings = list(_vfindings)
-        recorder.verdict("validator", "FAIL")
+        # Seventh verdict F: the seal record keeps FAIL
+        # + advisory marking (the seal excuses it), but
+        # the registry verdict preflight.validator is
+        # emitted from BLOCKING findings only — advisory
+        # findings carry their own focal_face ids. The
+        # old FAIL made release refuse what seal/render
+        # excuse, poisoning the E18 shadow agreement.
+        recorder.verdict("validator", "PASS")
         advisory_layers["validator"] = {
             "findings": _vfindings}
         print("preflight: validator FAIL — ADVISORY under "
@@ -2838,7 +2882,8 @@ def _main_run(holder) -> int:
           f"words in {stats['words_mode_shots']} words-mode shots, "
           f"{stats['acoustic_checked']} reveal(s) verified "
           f"against acoustic onsets)")
-    recorder.verdict("word_sync", "PASS")
+    recorder.verdict("word_sync", "PASS",
+                     judged=stats["words_checked"])
 
     # --- assembly layer (v2.9, item 20; harvest-7 audit-4):
     # A1's narration-bound assembly had NO production consumer
@@ -2953,7 +2998,10 @@ def _main_run(holder) -> int:
     print("preflight: window-gates PASS ("
           + ", ".join(f"{n}={g['status']}"
                       for n, g in wg["window_gates"].items()) + ")")
-    recorder.verdict("window_gates", "PASS")
+    recorder.verdict(
+        "window_gates", "PASS",
+        judged=sum(1 for g in wg["window_gates"].values()
+                   if g["status"] == "pass"))
 
     # --- chart-plate-margin layer (lib-2.16): every chart
     # label/callout box on an enforced kind (DualLineChart2 —
@@ -2994,7 +3042,8 @@ def _main_run(holder) -> int:
     print(f"preflight: chart-plate-margin PASS ({cpm_checked} "
           f"enforced label(s) measured, margin "
           f"{_cpm_margin}px at 1080)")
-    recorder.verdict("chart_plate_margin", "PASS")
+    recorder.verdict("chart_plate_margin", "PASS",
+                     judged=cpm_checked)
 
     # --- spec-parity layer (programme item (h)): every
     # display field the shot data carries must appear in
@@ -3603,6 +3652,19 @@ def _main_run(holder) -> int:
     recorder.absorb(record["layers"])
     # WS3: one verdict per owned registry id in the seal
     # record itself (this tool's + the validator's).
+    # Red-team landed 1: structured-shape marker (legacy
+    # stamp path is closed-episode history only) + the
+    # packet binding release_check requires of every
+    # verdict document (episode above, inputs hash over
+    # the bound input hashes, tool commit from receipt).
+    record["record_shape"] = lc.RECORD_SHAPE_STRUCTURED
+    # Same definition as validate_shotlist's verdict
+    # document: sha256(shotlist || pool || cues bytes).
+    record["inputs_sha256"] = sha256_bytes(
+        shotlist_raw
+        + Path(a.pool).read_bytes()
+        + Path(a.cues).read_bytes())
+    record["tool_commit"] = git_commit
     record["check_verdicts"] = \
         recorder.owned_check_verdicts()
     record["check_not_run"] = recorder.check_not_run()

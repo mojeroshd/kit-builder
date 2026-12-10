@@ -165,7 +165,9 @@ EXPECTED_IDS = [
     # focal/face family (inventory 77-83)
     'focal_face.focal_range_shape',
     'focal_face.mapshot_dead_focal',
-    'focal_face.face_box_shape', 'focal_face.face_in_frame',
+    'focal_face.face_box_shape',
+    'focal_face.face_box_shape_mandate',
+    'focal_face.face_in_frame',
     'focal_face.focal_face_proximity',
     'focal_face.scoped_face_box_mandate',
     'focal_face.contract_focal_required',
@@ -208,11 +210,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 126 ids',
-           len(EXPECTED_IDS) == 126
-           and len(set(EXPECTED_IDS)) == 126)
-    expect('(a) the registry has exactly 126 entries',
-           len(REG) == 126, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 127 ids',
+           len(EXPECTED_IDS) == 127
+           and len(set(EXPECTED_IDS)) == 127)
+    expect('(a) the registry has exactly 127 entries',
+           len(REG) == 127, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -220,7 +222,7 @@ def test_coverage():
                sorted(set(REG) - set(EXPECTED_IDS))))
     fields = {'home', 'category', 'role', 'blocks_today',
               'note'}
-    optional = {'stages', 'disposition'}
+    optional = {'stages', 'disposition', 'na_allowed'}
     roles = {'core', 'subordinate', 'advisory', 'shadow',
              'precondition', 'operational'}
     stages = {'topic', 'comparison', 'text_lock', 'voice',
@@ -236,6 +238,9 @@ def test_coverage():
                and set(e['stages']) <= stages))
            or ('disposition' in e and e['disposition'] not in
                {'carve_out', 'bookkeeping'})
+           or ('na_allowed' in e and not (
+               isinstance(e['na_allowed'], str)
+               and e['na_allowed'].strip()))
            or not (ROOT / e['home']).is_file()]
     expect('(a) every entry is well-formed and its home '
            'file exists', not bad, str(bad[:5]))
@@ -259,6 +264,57 @@ def test_coverage():
                f'PASS', len(deciding) >= 1)
 
 
+def test_registry_ast_and_producers():
+    # F9 (sixth verdict): a duplicated dict key would
+    # silently drop an entry — AST-count the literal.
+    import ast
+    tree = ast.parse((HERE / 'lean_contract.py')
+                     .read_text())
+    keys = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name)
+                and t.id == 'CHECK_REGISTRY'
+                for t in node.targets):
+            keys = [k.value for k in node.value.keys]
+    expect('(f9) registry literal has 127 unique keys',
+           len(keys) == 127 and len(set(keys)) == 127,
+           f'{len(keys)} keys')
+    # A (seventh verdict): producer-less gating ids are
+    # pinned and named, never silently declarable.
+    expect('(a) no-producer gating set is the pinned 21',
+           len(lean_contract.NO_PRODUCER_GATING_IDS) == 21
+           and lean_contract.NO_PRODUCER_GATING_IDS
+           <= set(REG))
+    expect('(a) underived gating set excludes F7 and '
+           'check_render (derivable producer records)',
+           not any(r.startswith('check_render.')
+                   for r in
+                   lean_contract.UNDERIVED_GATING_IDS)
+           and 'stage.f7_final_film_cold_review' not in
+           lean_contract.UNDERIVED_GATING_IDS)
+    # Duck verdict: dispositions doc vs registry for
+    # the six named entries.
+    six = {
+        'stage.topic_catalogue_marking':
+            ('operational', None, 'bookkeeping'),
+        'stage.voice_alignment_binding':
+            ('shadow', 'word_sync', None),
+        'upload.qc_block':
+            ('shadow', 'final_viewing', None),
+        'upload.repair_note':
+            ('operational', None, 'bookkeeping'),
+        'upload.release_record':
+            ('shadow', 'final_viewing', None),
+        'render.preflight_binding':
+            ('precondition', None, None),
+    }
+    expect('(duck) dispositions six agree with registry',
+           all((REG[k]['role'], REG[k]['category'],
+                REG[k].get('disposition')) == v
+               for k, v in six.items()))
+
+
 def test_blocking_set():
     blocking = {rid for rid, e in REG.items()
                 if e['blocks_today']}
@@ -269,10 +325,10 @@ def test_blocking_set():
            'total: 75 + A4 + the three preflight runner '
            'guards, fix round 2)',
            len(counted) == 104, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 110 (104 counted + '
-           '6 focal/face finding-level, exercised through '
+    expect('(b) total blocks_today=True is 111 (104 counted + '
+           '7 focal/face finding-level, exercised through '
            'preflight.validator)',
-           len(blocking) == 110, f'got {len(blocking)}')
+           len(blocking) == 111, f'got {len(blocking)}')
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -300,13 +356,14 @@ def test_blocking_set():
                  'parity.film_parity_check'} & blocking))
     focal_true = {rid for rid in blocking
                   if rid.startswith('focal_face.')}
-    expect('(b) the focal/face split: 6 of 7 entries carry '
+    expect('(b) the focal/face split: 7 of 8 entries carry '
            'finding-level blocks_today=True; only '
            'focal_face_proximity is False throughout',
            focal_true == {
                'focal_face.focal_range_shape',
                'focal_face.mapshot_dead_focal',
                'focal_face.face_box_shape',
+               'focal_face.face_box_shape_mandate',
                'focal_face.face_in_frame',
                'focal_face.scoped_face_box_mandate',
                'focal_face.contract_focal_required'},
@@ -450,29 +507,105 @@ def test_category_report():
            'INCOMPLETE',
            lean_contract.category_report(v)['categories']
            ['final_viewing'] == 'INCOMPLETE')
-    v = _all('NOT_APPLICABLE')
-    expect('(c) NOT_APPLICABLE on deciding members is '
-           'accepted as satisfied — NA semantics aligned '
-           'with the seal and check_runner at the '
-           'migration round (2026-12-10) — and every such '
-           'member is NAMED in na_members, never silently '
-           'absorbed',
-           all(s == 'PASS' for s in
-               lean_contract.category_report(v)
-               ['categories'].values())
-           and lean_contract.category_report(v)
-           ['na_members']['final_viewing'] ==
-           ['stage.f7_final_film_cold_review'])
+    # Red-team landed 1 (executed): NOT_APPLICABLE on a
+    # deciding member without a registry na_allowed
+    # grandfather entry is INCOMPLETE, never satisfied.
+    # The whole-registry NA map (carve-outs PASS) that
+    # previously read all-PASS + release_ready must refuse.
+    v = {rid: ('PASS' if e.get('disposition')
+               == 'carve_out' else 'NOT_APPLICABLE')
+         for rid, e in REG.items()}
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) whole-registry NOT_APPLICABLE refuses: '
+           'no category PASSes on unjudged content and '
+           'release_ready is False',
+           all(s != 'PASS'
+               for s in rep['categories'].values())
+           and not lean_contract.release_ready(rep)
+           and 'preflight.word_sync' in rep['na_refused'],
+           str(rep['categories']))
+    for rid in ('preflight.word_sync',
+                'validator.claim_value_binding',
+                'validator.licence_allowlist',
+                'validator.template_contracts',
+                'final_gates.frame_count',
+                'stage.f7_final_film_cold_review'):
+        v = _all('PASS')
+        v[rid] = 'NOT_APPLICABLE'
+        rep = lean_contract.category_report(
+            v, stage='final_package')
+        expect(f'(c) {rid} NOT_APPLICABLE alone refuses '
+               'release_ready (no na_allowed entry)',
+               not lean_contract.release_ready(rep)
+               and rid in rep['na_refused'], str(rep))
+    # Grandfathered NA still satisfies, and is named.
     v = _all('PASS')
-    v['stage.f7_final_film_cold_review'] = 'NOT_APPLICABLE'
-    rep = lean_contract.category_report(v)
-    expect('(c) F7 NOT_APPLICABLE with all else PASS '
-           'leaves final_viewing PASS and names F7 in '
-           'na_members',
-           rep['categories']['final_viewing'] == 'PASS'
-           and rep['na_members'] ==
-           {'final_viewing':
-            ['stage.f7_final_film_cold_review']})
+    v['stage.x5_exact_quote'] = 'NOT_APPLICABLE'
+    v['preflight.audio_denylist'] = 'NOT_APPLICABLE'
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) grandfathered NOT_APPLICABLE (era / '
+           'NO_AUDIO) satisfies and is named in '
+           'na_members, never in na_refused',
+           lean_contract.release_ready(rep)
+           and rep['na_members'].get('render_integrity')
+           == ['preflight.audio_denylist']
+           and rep['na_refused'] == [], str(rep))
+    expect('(c) the na_allowed set is exactly the '
+           'era/vacuous-scope checks the producers emit',
+           {rid for rid, e in REG.items()
+            if e.get('na_allowed')} == {
+               'preflight.audio_denylist',
+               'stage.x5_exact_quote',
+               'stage.v3_tts_route',
+               'validator.mapshot_path_points'})
+    # blocks_today advisory/shadow entries decide until
+    # their flip row lands (red-team landed 1).
+    expect('(c) the blocking_today set is pinned: every '
+           'blocks_today advisory/shadow/operational '
+           'entry without a disposition',
+           set(lean_contract.category_report(
+               _all('PASS'), stage='final_package')
+               ['blocking_today_members']) == {
+               'stage.d15_asset_mix_cap',
+               'stage.f8_stills_pack_review',
+               'stage.v1_voice_synthesis_take_count',
+               'stage.f9_join_determinism',
+               'focal_face.face_box_shape',
+               'focal_face.face_in_frame',
+               'stage.text_lock_evidence',
+               'stage.x7_quote_plan',
+               'stage.tts_journal_binding',
+               'stage.voice_alignment_binding',
+               'stage.voice_repair_log',
+               'upload.qc_block', 'upload.rights_status',
+               'upload.caption_binding',
+               'upload.release_record',
+               'render.chunk_evidence',
+               'render.encode_floor', 'render.join_proof',
+               'render.assembly'})
+    for rid in ('upload.rights_status', 'upload.qc_block',
+                'render.encode_floor',
+                'stage.f8_stills_pack_review'):
+        v = _all('PASS')
+        v[rid] = 'FAIL'
+        rep = lean_contract.category_report(
+            v, stage='final_package')
+        expect(f'(c) {rid} FAIL (blocks_today, shadow/'
+               'advisory) refuses release_ready until its '
+               'flip row lands',
+               rep['blocking_today'] == 'FAIL'
+               and not lean_contract.release_ready(rep))
+    v = _all('PASS')
+    del v['upload.rights_status']
+    rep = lean_contract.category_report(
+        v, stage='final_package')
+    expect('(c) a MISSING blocks_today shadow verdict '
+           'reads blocking_today INCOMPLETE (absence is '
+           'never a pass)',
+           rep['blocking_today'] == 'INCOMPLETE'
+           and not lean_contract.release_ready(rep))
     v = _all('PASS')
     v['layer.face_overlap'] = 'FAIL'
     v['focal_face.face_box_shape'] = 'FAIL'
@@ -592,9 +725,10 @@ def test_category_report():
             [sys.executable, '-B', str(HERE / 'lean_contract.py'),
              'report', str(rec)],
             capture_output=True, text=True)
-        out = json.loads(r.stdout) if r.returncode == 0 else {}
-        expect('(c) the CLI prints the report JSON',
-               r.returncode == 0
+        out = json.loads(r.stdout) if r.stdout else {}
+        expect('(c) the CLI prints the report JSON and '
+               'exits nonzero on FAIL (seventh verdict J)',
+               r.returncode == 1
                and out.get('categories', {}).get(
                    'licence_record') == 'FAIL'
                and out.get('preconditions') == 'INCOMPLETE',
@@ -737,6 +871,7 @@ def test_existing_behaviour():
 
 def main():
     test_coverage()
+    test_registry_ast_and_producers()
     test_blocking_set()
     test_category_report()
     test_existing_behaviour()

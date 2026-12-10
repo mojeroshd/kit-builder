@@ -1,0 +1,7 @@
+[
+  {"episode": 14, "check": "preflight.window_gates", "note": "E14 window-gates catch (pre-ledger, seventh verdict H seed)"},
+  {"episode": 15, "check": "preflight.window_gates", "note": "E15 window-gates catch (pre-ledger)"},
+  {"episode": 16, "check": "preflight.window_gates", "note": "E16 window-gates catch (pre-ledger)"},
+  {"episode": 17, "check": "preflight.window_gates", "note": "E17 window-gates catch, six failing shots reproduced (pre-ledger)"},
+  {"episode": 15, "check": "preflight.word_sync", "note": "E15 word-sync catch (pre-ledger)"}
+]

@@ -63,8 +63,8 @@ class V:
         self.incomplete.append(msg)
 
 
-def pool_with(lic, aid="A1"):
-    return {"assets": {aid: {"file": "a.jpg", "license": lic}}}
+def pool_with(lic, aid="A1", file="a.jpg"):
+    return {"assets": {aid: {"file": file, "license": lic}}}
 
 
 # --- (a) license allowlist -----------------------------------
@@ -513,11 +513,20 @@ E13_NEWSPAPER_LICENCE = (
     "the video only, never thumbnail/promotion")
 v = V()
 vs.check_license_allowlist(
-    v, pool_with(E13_NEWSPAPER_LICENCE),
+    v, pool_with(E13_NEWSPAPER_LICENCE,
+                 aid="doc-postdispatch-19330405",
+                 file="doc-postdispatch-19330405.jpg"),
     {"episode": "e13-eo-6102"})
 expect("item 1x: E13's owner-decision newspaper "
-       "licence PASSes exactly as written",
+       "licence PASSes on its keyed asset",
        not v.items, "; ".join(v.items))
+v = V()
+vs.check_license_allowlist(
+    v, pool_with(E13_NEWSPAPER_LICENCE),
+    {"episode": "e13-eo-6102"})
+expect("item 1x: the E13 string on any other asset "
+       "refuses (exception keyed, seventh verdict D)",
+       len(v.items) == 1, "; ".join(v.items))
 expect("item 1x: the E13 string resolves to its own "
        "enumerated family, not a loosened grammar",
        vs._license_family(E13_NEWSPAPER_LICENCE)

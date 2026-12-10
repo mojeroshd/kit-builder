@@ -633,6 +633,25 @@ def asr_form_stream(win_words):
     return forms
 
 
+def _spelling_variant(d, a):
+    """Same word, variant spelling: shared initial and
+    edit distance within a third of the longer form
+    (cheque/check, organised/organized). Gold/Silver
+    fails both."""
+    if not d or not a or d[0] != a[0]:
+        return False
+    # Levenshtein, bounded small inputs.
+    prev = list(range(len(a) + 1))
+    for i, cd in enumerate(d, 1):
+        cur = [i]
+        for j, ca in enumerate(a, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1,
+                           prev[j - 1]
+                           + (cd != ca)))
+        prev = cur
+    return prev[-1] <= max(2, max(len(d), len(a)) // 3)
+
+
 def load_adjudications(path):
     """Load a voice-stage adjudication record (v2.5 class (vi)).
 
@@ -645,12 +664,37 @@ def load_adjudications(path):
     import hashlib
     raw = Path(path).read_bytes()
     doc = json.loads(raw.decode("utf-8"))
+    # Seventh verdict E: the sidecar was a self-waiver —
+    # any pair (Gold<->Silver) erased a violation. The
+    # record must name its owner and bind the narration
+    # it adjudicates, and a variant must be a spelling
+    # variant of the same word, never a different word.
+    import re as _re
+    if not (isinstance(doc.get("owner"), str)
+            and doc["owner"].strip()):
+        raise ValueError(
+            f"adjudication record {path}: names no owner "
+            "— an anonymous sidecar cannot adjudicate a "
+            "core check")
+    if not _re.fullmatch(r"[0-9a-f]{64}",
+                         str(doc.get("narration_sha256",
+                                     ""))):
+        raise ValueError(
+            f"adjudication record {path}: carries no "
+            "narration_sha256 binding — adjudication "
+            "must bind the narration it judges")
     pairs = set()
     for v in doc.get("variants") or []:
         d, a = norm(str(v["display"])), norm(str(v["asr"]))
         if not d or not a or d == a:
             raise ValueError(
                 f"adjudication record {path}: bad variant entry {v!r}")
+        if not _spelling_variant(d, a):
+            raise ValueError(
+                f"adjudication record {path}: {d!r} and "
+                f"{a!r} are different words, not spelling "
+                "variants — adjudication cannot rename "
+                "the narration")
         pairs.add((d, a))
     if not pairs:
         raise ValueError(
