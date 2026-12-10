@@ -25,7 +25,14 @@ orders, per-video checklist).
       (`scripts/comment_mining.py`, the standing route, 1 quota
       unit per video); audience wants/requests/corrections noted.
       A competitor set with no comment evidence is recorded as
-      such.
+      such. From episode 19 the comparison seal enforces the
+      per-competitor floor (docs/STAGE_RULES.md, M1): every
+      selected competitor is named in the entry's
+      `comparison_evidence` with its transcript (or recorded
+      no-captions record) and its commentThreads comments
+      artifact + recorded count (zero recorded as zero) —
+      run `comment_mining.py` per competitor, not once for
+      the set.
 - [ ] **Content gap.** The gap table row: what top videos cover,
       what they miss, what our primary-source angle adds.
 - [ ] **3 query-first titles.** Three titles written around the

@@ -554,6 +554,23 @@ COLD_REVIEW_ROUTE = 'gemini-web'
 # under either check, and a record carrying no episode
 # identity cannot prove it stands in this era.
 AUDIT_SEAL_FROM_EPISODE = 18
+# Comparison evidence floor (external verifier verdict,
+# 2026-12-10, item 2): the E18 comparison seal passed on
+# 1 of 5 selected competitors' transcripts + 6 comments
+# in total — the audit-seal check demanded *a* typed
+# transcript and *a* comments artifact, not coverage of
+# the selected set. From this episode the floor is per
+# selected competitor (see _comparison_floor_problems):
+# every competitor the comparison entry names carries a
+# typed, hash-bound transcript artifact or a recorded
+# no-captions record, AND a comments artifact from the
+# standing commentThreads route with its recorded count
+# (zero recorded honestly as zero). E18 stands as sealed
+# under the pre-floor check — its 1/5 + 6 recorded in
+# docs/DECISIONS.md 2026-12-10, never re-judged; every
+# earlier entry and an identity-less record are likewise
+# exempt from the floor (the AUDIT_SEAL pattern).
+COMPARISON_FLOOR_FROM_EPISODE = 19
 # Gate-1 demand evidence (external verifier verdict,
 # 2026-12-10, item 4; policy docs/DECISIONS.md 2026-12-10
 # demand-evidence strengthening + docs/PER-VIDEO-CHECKLIST.md):
@@ -1829,6 +1846,13 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
 # (j)) extended with the M1 provenance fields, and the
 # transcript provenance document (research_stage's
 # ledger.agent/owner-transcript-provenance.v1).
+# Verifier item 2 (2026-12-10): that floor was too thin
+# — E18 sealed with 1 of 5 selected transcripts + 6
+# comments. From COMPARISON_FLOOR_FROM_EPISODE the
+# entry-bound per-competitor floor
+# (_comparison_floor_problems) supersedes the
+# any-artifact check; E18 stands as sealed, recorded
+# honestly in docs/DECISIONS.md, never re-judged.
 # ------------------------------------------------------------------
 
 _COMPARISON_PROVENANCE_PATHS = (
@@ -2003,6 +2027,216 @@ def _comments_artifact_problems(base):
             + ', '.join(_COMPARISON_COMMENTS_PATHS) + ')']
 
 
+def _comparison_floor_problems(entry, base=None):
+    """Problems with the per-competitor evidence floor
+    (verifier item 2; COMPARISON_FLOOR_FROM_EPISODE).
+
+    The comparison entry names the selected competitor
+    set and binds each competitor's evidence (the T6
+    demand-evidence pattern):
+
+        comparison_evidence: {competitors: [
+          {video_id,
+           transcript: {artifact, sha256, origin, method,
+                        date}
+             XOR no_captions: {method, date, detail},
+           comments: {artifact, sha256, count, route}}]}
+
+    Floor, per selected competitor: a typed (origin/
+    method/date recorded), hash-bound transcript
+    artifact preserved in the packet, OR a recorded
+    no-captions record (method/date/detail — captions
+    were sought and none exist; a description is never
+    a transcript); AND a comments artifact from the
+    standing commentThreads route (scripts/
+    comment_mining.py, timeledger.comments.v1) bound by
+    SHA-256, its route naming commentThreads, the
+    artifact's own source naming commentThreads and its
+    video_id matching the competitor, with the recorded
+    count equal to the comments actually preserved —
+    zero comments recorded honestly as count 0 with an
+    empty list passes; a count the artifact does not
+    carry, or comment rows without text inflating it,
+    refuses. The selected set itself must be non-empty
+    with no competitor named twice: coverage of an
+    empty or duplicated set is not a comparison.
+    """
+    evidence = entry.get('comparison_evidence') \
+        if isinstance(entry, dict) else None
+    competitors = evidence.get('competitors') \
+        if isinstance(evidence, dict) else None
+    if not isinstance(competitors, list) or not competitors:
+        return ['the comparison entry carries no '
+                'comparison_evidence record naming the '
+                'selected competitors '
+                '{competitors: [{video_id, transcript | '
+                'no_captions, comments}]}']
+    problems = []
+    seen = set()
+    for row in competitors:
+        if not isinstance(row, dict):
+            problems.append('a selected competitor row is '
+                            'not an object')
+            continue
+        vid = row.get('video_id')
+        if not isinstance(vid, str) \
+                or not re.fullmatch(r'[A-Za-z0-9_-]{11}', vid):
+            problems.append(
+                'selected competitor carries no exact '
+                '11-char video_id: ' + repr(vid))
+            continue
+        if vid in seen:
+            problems.append('competitor ' + vid
+                            + ' is selected twice')
+            continue
+        seen.add(vid)
+        transcript = row.get('transcript')
+        no_captions = row.get('no_captions')
+        if bool(transcript) == bool(no_captions):
+            problems.append(
+                'competitor ' + vid + ' binds '
+                + ('both a transcript and a no-captions '
+                   'record — exactly one stands'
+                   if transcript else
+                   'neither a transcript artifact nor a '
+                   'recorded no-captions record'))
+        elif isinstance(transcript, dict):
+            for field in ('origin', 'method'):
+                if not isinstance(transcript.get(field), str) \
+                        or not transcript[field].strip():
+                    problems.append(
+                        'competitor ' + vid + ' transcript '
+                        'records no ' + field)
+            if _parse_date(transcript.get('date')) is None:
+                problems.append(
+                    'competitor ' + vid + ' transcript '
+                    'records no parseable date')
+            artifact = transcript.get('artifact')
+            path = _packet_file(base, artifact) \
+                if isinstance(artifact, str) else None
+            if path is None:
+                problems.append(
+                    'competitor ' + vid + ' transcript '
+                    'artifact ' + repr(artifact)
+                    + ' is not a preserved packet file')
+            elif transcript.get('sha256') \
+                    != _digest(path.read_bytes()):
+                problems.append(
+                    'competitor ' + vid + ' transcript '
+                    'SHA-256 does not match the preserved '
+                    'bytes')
+        elif isinstance(no_captions, dict):
+            for field in ('method', 'detail'):
+                if not isinstance(no_captions.get(field), str) \
+                        or not no_captions[field].strip():
+                    problems.append(
+                        'competitor ' + vid + ' no-captions '
+                        'record records no ' + field)
+            if _parse_date(no_captions.get('date')) is None:
+                problems.append(
+                    'competitor ' + vid + ' no-captions '
+                    'record records no parseable date')
+        else:
+            problems.append(
+                'competitor ' + vid + ' transcript / '
+                'no-captions evidence is not an object')
+        comments = row.get('comments')
+        if not isinstance(comments, dict):
+            problems.append(
+                'competitor ' + vid + ' binds no comments '
+                'artifact {artifact, sha256, count, route}')
+            continue
+        route = comments.get('route')
+        if not isinstance(route, str) \
+                or 'commentThreads' not in route:
+            problems.append(
+                'competitor ' + vid + ' comments route '
+                + repr(route) + ' does not name the '
+                'standing commentThreads route')
+        count = comments.get('count')
+        if not isinstance(count, int) \
+                or isinstance(count, bool) or count < 0:
+            problems.append(
+                'competitor ' + vid + ' comments record '
+                'no honest count (an integer >= 0; zero '
+                'comments is recorded as 0)')
+            count = None
+        artifact = comments.get('artifact')
+        path = _packet_file(base, artifact) \
+            if isinstance(artifact, str) else None
+        if path is None:
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                + repr(artifact)
+                + ' is not a preserved packet file')
+            continue
+        raw = path.read_bytes()
+        if comments.get('sha256') != _digest(raw):
+            problems.append(
+                'competitor ' + vid + ' comments SHA-256 '
+                'does not match the preserved bytes')
+            continue
+        try:
+            doc = json.loads(raw.decode('utf-8'))
+        except (UnicodeDecodeError, ValueError) as exc:
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                'is unreadable: ' + str(exc))
+            continue
+        if not isinstance(doc, dict) \
+                or doc.get('schema') \
+                != 'timeledger.comments.v1':
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                'is not typed timeledger.comments.v1 (the '
+                'standing commentThreads route output)')
+            continue
+        if doc.get('video_id') != vid:
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                'was collected for '
+                + repr(doc.get('video_id'))
+                + ', not this competitor')
+        source = doc.get('route') or doc.get('source')
+        if not isinstance(source, str) \
+                or 'commentThreads' not in source:
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                'source ' + repr(source) + ' does not name '
+                'the standing commentThreads route')
+        rows = doc.get('comments')
+        if not isinstance(rows, list):
+            problems.append(
+                'competitor ' + vid + ' comments artifact '
+                'holds no comments list')
+            continue
+        if count is not None and len(rows) != count:
+            problems.append(
+                'competitor ' + vid + ' comments count is '
+                'recorded as ' + str(count) + ' but the '
+                'artifact preserves ' + str(len(rows))
+                + ' — the recorded count must be the '
+                'evidence actually held (zero recorded '
+                'honestly as zero)')
+        for comment in rows:
+            text = comment.strip() \
+                if isinstance(comment, str) else ''
+            if isinstance(comment, dict):
+                text = next(
+                    (comment[k].strip() for k in
+                     ('text', 'comment', 'body', 'content')
+                     if isinstance(comment.get(k), str)
+                     and comment[k].strip()), '')
+            if not text:
+                problems.append(
+                    'competitor ' + vid + ' comments '
+                    'artifact carries a comment row with '
+                    'no text — empty rows do not count as '
+                    'comment evidence')
+                break
+    return problems
+
+
 def _comparison_evidence_errors(entry, base=None,
                                 record_path=None, ep_num=None):
     """The comparison seal's evidence check (finding 1).
@@ -2013,6 +2247,12 @@ def _comparison_evidence_errors(entry, base=None,
     stage_check_errors' closed-packet carve-out). An
     applicable register row waiving M1 for this record's
     comparison stage stands in place of both artifacts.
+    From COMPARISON_FLOOR_FROM_EPISODE the per-competitor
+    floor (_comparison_floor_problems) supersedes the
+    any-transcript/any-comments check: E18 sealed under
+    that thinner check and is never re-judged under the
+    floor. The gating producer recomputes this same
+    function for release, so the floor binds there too.
     """
     if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
         return []
@@ -2030,6 +2270,23 @@ def _comparison_evidence_errors(entry, base=None,
             _applicability_date(entry))
         if not problems:
             return []
+    if ep_num >= COMPARISON_FLOOR_FROM_EPISODE:
+        return ["stage 'comparison' M1 evidence: " + p
+                + ' — from episode '
+                + str(COMPARISON_FLOOR_FROM_EPISODE)
+                + ' the comparison seal requires, per '
+                'selected competitor, a typed hash-bound '
+                'transcript artifact or a recorded '
+                'no-captions record AND a comments '
+                'artifact from the standing commentThreads '
+                'route with its recorded count (zero '
+                'recorded honestly as zero), bound in the '
+                "entry's comparison_evidence, or an "
+                'exceptions-register row waiving M1 for '
+                'this record (docs/STAGE_RULES.md, M1; '
+                'verifier item 2, 2026-12-10)'
+                for p in _comparison_floor_problems(
+                    entry, base)]
     problems = _typed_transcript_problems(base) \
         + _comments_artifact_problems(base)
     return ["stage 'comparison' M1 evidence: " + p
@@ -2209,11 +2466,13 @@ def _demand_evidence_errors(entry, base=None,
 
 
 def catalogue_consistency_errors(catalogue,
-                                 channel_read_back=None):
+                                 channel_read_back=None,
+                                 today=None):
     """Consistency verdicts for the series catalogue
     (audit finding 8b; owner order, 2026-12-10;
     freshness extension, external verifier verdict
-    2026-12-10).
+    2026-12-10; past-dated scheduled entries, verifier
+    item 5, 2026-12-10).
 
     The catalogue is the EndCard gate's independent
     truth, maintained by hand at topic/publication; a
@@ -2250,10 +2509,28 @@ def catalogue_consistency_errors(catalogue,
     freshness; the caller that claims freshness must
     supply the mapping (an empty mapping flags every
     published entry as missing).
+
+    Past-dated scheduled entries (verifier item 5): a
+    scheduled entry whose publish_date is before today
+    is stale by the calendar alone — its publication
+    day came and the catalogue never moved it — and
+    flags even with no channel read-back supplied.
+    `today` is injectable for testability (a date or
+    ISO date string); the default is the real today.
+    A scheduled entry with no parseable publish_date
+    flags too: it cannot prove it is not past-dated.
+    Publishing today is not past-dated.
     """
     if not isinstance(catalogue, dict):
         return ['series catalogue is not a JSON object']
     errors = []
+    today_day = _parse_date(today) if today is not None \
+        else date.today()
+    if today_day is None:
+        errors.append(
+            'today parameter ' + repr(today) + ' is not a '
+            'parseable date — past-dated scheduled '
+            'entries cannot be judged from it')
     published = catalogue.get('published')
     queue = catalogue.get('queue')
     if not isinstance(published, list):
@@ -2370,6 +2647,26 @@ def catalogue_consistency_errors(catalogue,
                 'entry ' + str(offset) + ' carries n='
                 + repr(entry.get('n')) + ', expected '
                 + str(want_n))
+        publish_day = _parse_date(entry.get('publish_date'))
+        if publish_day is None:
+            errors.append(
+                'scheduled entry '
+                + repr(entry.get('topic'))
+                + ' carries no parseable publish_date ('
+                + repr(entry.get('publish_date'))
+                + ') — it cannot prove it is not '
+                'past-dated')
+        elif today_day is not None \
+                and publish_day < today_day:
+            errors.append(
+                'scheduled entry '
+                + repr(entry.get('topic'))
+                + ' publish_date ' + str(publish_day)
+                + ' is before today ' + str(today_day)
+                + ' — a scheduled entry whose publish '
+                'date has passed is a stale catalogue '
+                '(move it to published at publication '
+                'verification, or correct the date)')
         topic = norm(entry.get('topic'))
         if not topic:
             errors.append('scheduled entry ' + str(offset)
