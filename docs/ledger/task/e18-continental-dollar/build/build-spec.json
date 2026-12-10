@@ -1,0 +1,10 @@
+{
+ "episode": "e18-continental-dollar",
+ "id_prefix": "E18",
+ "fps": 30,
+ "total_end": 629.49,
+ "endcard_hold": 6.5,
+ "master_sha256": "0dd2a86b8be985741557284240ab851ca90b8b9e1ef8c6e224d52f20c9ab632c",
+ "expect_words": 1733,
+ "expect_sentences": 103
+}
