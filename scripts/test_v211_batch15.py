@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v2.11 Batch 15 — the Hark fix batch: deliverable gate,
 seal era + receipt integrity, join/input-hash completeness,
-roll-up population honesty, face gate, check_render trust,
+face gate, check_render trust,
 spec + misc mediums.
 
 Fixtures drive the real tools end-to-end (the Batch 8
@@ -12,10 +12,11 @@ redteam-hark-report.md). Sections:
   A — the deliverable gate + R-B13-1 (C1, H7)
   B — seal era + receipt integrity (C2, C3, H10–H14)
   C — join + input-hash completeness (H1, H2, H3)
-  D — roll-up population honesty (H20, H21, H22)
   E — face gate (H15, H16, resolution_limited) [py3.13]
   F — check_render record trust (H17, H18)
   G — spec + misc mediums
+
+Removed 2026-12-10 (verifier item 7): the dispatch_runner / run_rollup fixtures — both tools were deleted in the dead-cluster round (deac89f3, no live code imports or invokes them), so fixtures driving them can only fail on a missing file. The remaining fixtures are unchanged.
 
 Run: python3 scripts/test_v211_batch15.py
 Exit 0 = all fixtures pass.
@@ -1745,8 +1746,6 @@ import test_v211_batch11 as t11  # noqa: E402
 import test_v211_batch12 as t12  # noqa: E402
 
 DRIVER = TOOLS / "render_chunks.py"
-RUNNER = TOOLS / "dispatch_runner.py"
-ROLLUP = TOOLS / "run_rollup.py"
 
 
 def b15_c(td):
@@ -1946,7 +1945,8 @@ def b15_c(td):
 
 
 # ----------------------------------------------------------------
-# D — roll-up population honesty (Hark H20–H22 + task id)
+# Record builder kept for batch16, which imports _d_record;
+# the roll-up fixtures that used it here were removed (above).
 # ----------------------------------------------------------------
 def _d_record(rc_mod, task_id, attempt, outcome,
               cause=None, hour=13, artifact="a" * 64):
@@ -1970,199 +1970,6 @@ def _d_record(rc_mod, task_id, attempt, outcome,
     rec["run_id"] = hashlib.sha256(canon).hexdigest()
     rec["record_sha256"] = rc_mod.record_self_hash(rec)
     return rec
-
-
-def _rollup_report(*paths):
-    out = Path(paths[0]) / "rollup-report.json"
-    cmd = [sys.executable, str(ROLLUP)]
-    cmd += [str(p) for p in paths]
-    cmd += ["--out", str(out)]
-    r = run(cmd)
-    rep = {}
-    if out.exists():
-        try:
-            rep = json.loads(out.read_text())
-        except ValueError:
-            rep = {}
-    return r, rep
-
-
-def _find_key(obj, key):
-    if isinstance(obj, dict):
-        if key in obj:
-            return obj[key]
-        for v in obj.values():
-            got = _find_key(v, key)
-            if got is not None:
-                return got
-    return None
-
-
-def b15_d(td):
-    rc_mod = load_module("render_chunks_b15d", DRIVER)
-
-    # ---- D1 (H20): a runner killed mid-step still
-    # leaves a record the roll-up counts.
-    d = td / "d1"
-    d.mkdir()
-    artifact = d / "artifact.bin"
-    artifact.write_bytes(b"artifact-v1")
-    steps = d / "steps.json"
-    steps.write_text(json.dumps([{
-        "name": "slow",
-        "command": [sys.executable, "-c",
-                    "import time; time.sleep(30)"],
-        "timeout_s": 60}]))
-    rec_dir = d / "records"
-    rec_dir.mkdir()
-    rec_path = rec_dir / "record-killed.json"
-    proc = subprocess.Popen(
-        [sys.executable, str(RUNNER), "--artifact",
-         str(artifact), "--steps", str(steps),
-         "--record", str(rec_path), "--task-id",
-         "e15-killed"], stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, text=True)
-    import time as _time
-    _time.sleep(3)
-    proc.kill()
-    proc.wait(timeout=30)
-    rec = {}
-    if rec_path.exists():
-        try:
-            rec = json.loads(rec_path.read_text())
-        except ValueError:
-            rec = {}
-    expect("B15-D1 a runner KILLED mid-step leaves a "
-           "record (started-record updated at outcome; "
-           "a kill leaves the INCOMPLETE started "
-           "record)",
-           rec.get("task_id") == "e15-killed"
-           and rec.get("outcome") == "INCOMPLETE",
-           f"rec={ {k: rec.get(k) for k in ('task_id', 'outcome', 'attempt')} }")
-    r, rep = _rollup_report(rec_dir)
-    tasks = _find_key(rep, "tasks")
-    expect("B15-D1 the roll-up counts the killed task "
-           "in the population",
-           tasks == 1
-           or (rep == {} and "e15-killed" in r.stdout),
-           f"rc={r.returncode} tasks={tasks} "
-           f"{r.stdout[-200:]}")
-
-    # ---- D2 (H21): a rerun that omits the cause
-    # derives it or refuses — never a silent second
-    # attempt-1.
-    d = td / "d2"
-    d.mkdir()
-    artifact = d / "artifact.bin"
-    artifact.write_bytes(b"artifact-v1")
-    steps = d / "steps.json"
-    steps.write_text(json.dumps([{
-        "name": "ok",
-        "command": [sys.executable, "-c", "pass"],
-        "timeout_s": 10}]))
-    rec1 = d / "rec-a.json"
-    r = run([sys.executable, str(RUNNER), "--artifact",
-             str(artifact), "--steps", str(steps),
-             "--record", str(rec1), "--task-id",
-             "e15-rerun"])
-    expect("B15-D2 control: the first run records "
-           "attempt 1", r.returncode == 0
-           and rec1.exists(), (r.stdout + r.stderr)[-200:])
-    rec2 = d / "rec-b.json"
-    r = run([sys.executable, str(RUNNER), "--artifact",
-             str(artifact), "--steps", str(steps),
-             "--record", str(rec2), "--task-id",
-             "e15-rerun"])
-    expect("B15-D2 a rerun omitting attempt + cause "
-           "with the artifact UNCHANGED is refused "
-           "(no record minted)",
-           r.returncode != 0 and not rec2.exists(),
-           f"rc={r.returncode} exists={rec2.exists()} "
-           f"{(r.stdout + r.stderr)[-200:]}")
-    artifact.write_bytes(b"artifact-v2")
-    # B17-8 migration (ledger pre-declaration 6): the
-    # Batch 15 auto-derived 'superseded' expectation
-    # is stale under the Batch 16 Q3 hybrid — after a
-    # PASS the cause is DECLARED, never inferred from
-    # artifact bytes.
-    r = run([sys.executable, str(RUNNER), "--artifact",
-             str(artifact), "--steps", str(steps),
-             "--record", str(rec2), "--task-id",
-             "e15-rerun", "--rerun-cause", "superseded"])
-    rec2d = json.loads(rec2.read_text()) \
-        if rec2.exists() else {}
-    expect("B15-D2 a rerun with the artifact CHANGED "
-           "and the cause declared runs attempt "
-           "2 with cause 'superseded'",
-           r.returncode == 0
-           and rec2d.get("attempt") == 2
-           and rec2d.get("rerun_cause") == "superseded",
-           f"rc={r.returncode} rec={ {k: rec2d.get(k) for k in ('attempt', 'rerun_cause')} }")
-
-    # ---- D3 (H22): recursive discovery + corrupt
-    # files named.
-    d = td / "d3"
-    (d / "nested" / "deeper").mkdir(parents=True)
-    (d / "a.json").write_text(json.dumps(_d_record(
-        rc_mod, "e15/render", 1, "PASS", hour=10)))
-    (d / "nested" / "deeper" / "b.json").write_text(
-        json.dumps(_d_record(rc_mod, "e16/render", 1,
-                             "FAIL", hour=11)))
-    r, rep = _rollup_report(d)
-    fpy = _find_key(rep, "first_pass_yield")
-    tasks = _find_key(rep, "tasks")
-    expect("B15-D3 records are discovered RECURSIVELY "
-           "(the nested FAIL counts: FPY 0.500)",
-           r.returncode == 0 and tasks == 2
-           and fpy is not None and abs(fpy - 0.5) < 1e-9,
-           f"rc={r.returncode} tasks={tasks} fpy={fpy} "
-           f"{r.stdout[-200:]}")
-    d = td / "d3c"
-    (d / "sub").mkdir(parents=True)
-    (d / "ok.json").write_text(json.dumps(_d_record(
-        rc_mod, "e15/alpha", 1, "PASS", hour=10)))
-    (d / "sub" / "broken.json").write_text("{not json")
-    r = run([sys.executable, str(ROLLUP), str(d)])
-    expect("B15-D3 an unparseable record file is "
-           "NAMED in the output (never silently "
-           "skipped), wherever it nests",
-           r.returncode != 0
-           and "broken.json" in (r.stdout + r.stderr),
-           f"rc={r.returncode} {(r.stdout + r.stderr)[-200:]}")
-
-    # ---- D4: task identity normalises.
-    d = td / "d4"
-    d.mkdir()
-    (d / "one.json").write_text(json.dumps(_d_record(
-        rc_mod, "E15/Voice", 1, "PASS", hour=10)))
-    (d / "two.json").write_text(json.dumps(_d_record(
-        rc_mod, "e15/voice ", 1, "PASS", hour=11)))
-    r = run([sys.executable, str(ROLLUP), str(d)])
-    expect("B15-D4 case/whitespace task_id variants "
-           "are ONE task: two attempt-1 records under "
-           "distinct run_ids are the contradiction "
-           "(rc 1, both files named)",
-           r.returncode == 1 and "one.json" in r.stdout
-           and "two.json" in r.stdout,
-           f"rc={r.returncode} {r.stdout[-240:]}")
-    d = td / "d4b"
-    d.mkdir()
-    artifact = d / "artifact.bin"
-    artifact.write_bytes(b"x")
-    steps = d / "steps.json"
-    steps.write_text(json.dumps([{
-        "name": "ok",
-        "command": [sys.executable, "-c", "pass"],
-        "timeout_s": 10}]))
-    rec_path = d / "rec.json"
-    r = run([sys.executable, str(RUNNER), "--artifact",
-             str(artifact), "--steps", str(steps),
-             "--record", str(rec_path), "--task-id",
-             "   "])
-    expect("B15-D4 the runner refuses a whitespace-"
-           "only task_id (no record minted)",
-           r.returncode != 0 and not rec_path.exists(),
-           f"rc={r.returncode} exists={rec_path.exists()}")
 
 
 # ----------------------------------------------------------------
@@ -2550,7 +2357,7 @@ def b15_f(td):
 # ----------------------------------------------------------------
 def main():
     sections = [("A", b15_a), ("B", b15_b), ("B6", b15_b6),
-                ("B8", b15_b8), ("C", b15_c), ("D", b15_d),
+                ("B8", b15_b8), ("C", b15_c),
                 ("E", b15_e), ("F", b15_f), ("G", b15_g)]
     only = os.environ.get("B15_ONLY")
     if only:

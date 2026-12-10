@@ -10,8 +10,6 @@ triage, coordinator-verified 2026-11-27):
   H3 (F3)  join packet identity binds keyframe payloads
   H4 (F4)  face gate: doc-camera occluders through the
            doc element's own camera transform
-  H5 (F7.1/F7.3) run_rollup: null self-hash rejected;
-           stage follows the task_id shape
   H6 (F8/F9/F14) check_render: shared safe margins;
            section C recalibration pinned both ways
   H7 (F11) section D asserts band containment on pixels
@@ -385,50 +383,6 @@ def b15h_4(td):
 
 
 # ----------------------------------------------------------------
-# H5 (F7.1 / F7.3) — run_rollup honesty
-# ----------------------------------------------------------------
-def b15h_5(td):
-    rc_mod = t15.load_module("render_chunks_b15h5",
-                             TOOLS / "render_chunks.py")
-    d = td / "records"
-    d.mkdir()
-    good = t15._d_record(rc_mod, "e15/render", 1, "PASS")
-    (d / "good.json").write_text(json.dumps(good))
-    # (1) null the self-hash and flip FAIL -> PASS.
-    bad = t15._d_record(rc_mod, "e15/voice", 1, "FAIL",
-                        hour=14)
-    bad["outcome"] = "PASS"
-    bad["record_sha256"] = None
-    (d / "bad.json").write_text(json.dumps(bad))
-    r, rep = t15._rollup_report(d)
-    rejected = json.dumps(rep.get("rejected", [])) \
-        if isinstance(rep, dict) else ""
-    expect("B15H-H5 a record with a NULL record_sha256 "
-           "and a flipped outcome is REJECTED by name "
-           "(an empty self-hash is a failed record, not "
-           "an unverifiable one)",
-           "bad.json" in (r.stdout + rejected),
-           f"rc={r.returncode} rep={str(rep)[:200]} "
-           f"{r.stdout[-200:]}")
-    # (2) episode/stage task_id under kind != stage.
-    d2 = td / "records2"
-    d2.mkdir()
-    rec = t15._d_record(rc_mod, "e11/voice", 1, "PASS")
-    rec["kind"] = "batch"
-    rec["record_sha256"] = rc_mod.record_self_hash(rec)
-    (d2 / "relabeled.json").write_text(json.dumps(rec))
-    r, rep = t15._rollup_report(d2)
-    stages = rep.get("stages", {}) if isinstance(rep, dict) \
-        else {}
-    expect("B15H-H5 an episode/stage-shaped task_id "
-           "under kind 'batch' files under its STAGE "
-           "line (voice), not under the kind",
-           "voice" in stages,
-           f"stages={list(stages)} rc={r.returncode}")
-
-
-
-# ----------------------------------------------------------------
 # H10 (report-3 F7) — face dedupe must not shrink geometry
 # ----------------------------------------------------------------
 def b15h_10(td):
@@ -490,110 +444,6 @@ def b15h_10(td):
            len(out["review_band"]) == 1
            and out["review_band"][0]["h"] == 200,
            str(out["review_band"]))
-
-
-# ----------------------------------------------------------------
-# H11 (report-3 F9b) — roll-up lineage across a rename
-# + the F9a/F9c regression pins (Batch 14, pinned here)
-# ----------------------------------------------------------------
-def b15h_11(td):
-    rc_mod = t15.load_module("render_chunks_b15h11",
-                             TOOLS / "render_chunks.py")
-    A = "c" * 64
-    # The rename set: e11/voice attempt-1 PASS; the
-    # defect rerun filed under a NEW task_id whose
-    # fabricated attempt-1 FAILED (so the within-task
-    # rule cannot see the escape at all).
-    d = td / "rename"
-    d.mkdir()
-    (d / "t1.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice", 1, "PASS", artifact=A)))
-    (d / "u1.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice-repair", 1, "FAIL", artifact=A,
-        hour=14)))
-    (d / "u2.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice-repair", 2, "FAIL",
-        cause="defect", artifact=A, hour=15)))
-    r, rep = t15._rollup_report(d)
-    eps = rep.get("episodes", {}) if isinstance(rep, dict) \
-        else {}
-    # B17-8 migration (R-2): the artifact-hash
-    # backstop no longer CHARGES an escape across
-    # unmerged populations (Hark: it charged a
-    # repair to an unrelated task) — the shared
-    # attempt-1 artifact is REPORTED as a lineage
-    # suspect for a human to merge, and no escape is
-    # charged across the rename.
-    suspects = rep.get("lineage_suspects", []) \
-        if isinstance(rep, dict) else []
-    expect("B15H-H11 a defect rerun renamed to a new "
-           "task_id is REPORTED as a lineage suspect "
-           "with the original task (shared attempt-1 "
-           "artifact) — and no escape is charged "
-           "across the unmerged populations (B17-8)",
-           r.returncode == 0
-           and any(s.get("artifact_sha256") == A
-                   and s.get("tasks") == [
-                       "e11/voice", "e11/voice-repair"]
-                   for s in suspects)
-           and eps.get("e11", {}).get("escaped_defects")
-           == 0,
-           f"rc={r.returncode} eps={eps} "
-           f"suspects={suspects} {r.stdout[-200:]}")
-    # Negative control: the defect record bound to a
-    # DIFFERENT artifact links nothing.
-    d = td / "unlinked"
-    d.mkdir()
-    (d / "t1.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice", 1, "PASS", artifact=A)))
-    (d / "u1.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice-repair", 1, "FAIL",
-        artifact="d" * 64, hour=14)))
-    (d / "u2.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice-repair", 2, "FAIL",
-        cause="defect", artifact="d" * 64, hour=15)))
-    r, rep = t15._rollup_report(d)
-    eps = rep.get("episodes", {}) if isinstance(rep, dict) \
-        else {}
-    expect("B15H-H11 control: a defect rerun on a "
-           "different artifact attributes no escape "
-           "and raises no lineage suspect",
-           r.returncode == 0
-           and eps.get("e11", {}).get("escaped_defects")
-           == 0
-           and not (rep.get("lineage_suspects")
-                    if isinstance(rep, dict) else None),
-           f"rc={r.returncode} eps={eps} "
-           f"suspects={rep.get('lineage_suspects') if isinstance(rep, dict) else None}")
-    # REGRESSION PIN (report-3 F9a; Batch 14 item B): an
-    # orphan attempt-2 with no attempt-1 is INCOMPLETE.
-    d = td / "orphan"
-    d.mkdir()
-    (d / "o.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice", 2, "FAIL", cause="defect")))
-    r, rep = t15._rollup_report(d)
-    expect("B15H-REG an orphan attempt-2 (no attempt-1) "
-           "is INCOMPLETE, exit 3, naming the task "
-           "(Batch 14 pin)",
-           r.returncode == 3 and "e11/voice" in r.stdout,
-           f"rc={r.returncode} {r.stdout[-200:]}")
-    # REGRESSION PIN (report-3 F9c; Batch 14): same
-    # (task, attempt) under two run_ids with different
-    # artifacts is a contradiction even when both PASS.
-    d = td / "dup"
-    d.mkdir()
-    (d / "a.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice", 1, "PASS", artifact=A)))
-    (d / "b.json").write_text(json.dumps(t15._d_record(
-        rc_mod, "e11/voice", 1, "PASS",
-        artifact="e" * 64, hour=14)))
-    r, rep = t15._rollup_report(d)
-    expect("B15H-REG same (task, attempt) under two "
-           "run_ids with different artifacts is a "
-           "contradiction, exit 1 (Batch 14 pin)",
-           r.returncode == 1
-           and "CONTRADICTION" in r.stdout,
-           f"rc={r.returncode} {r.stdout[-200:]}")
 
 
 # ----------------------------------------------------------------
@@ -1511,9 +1361,9 @@ def b15h_9(td):
 
 def main():
     sections = [("H12", b15h_12), ("H3", b15h_3),
-                ("H10", b15h_10), ("H11", b15h_11),
+                ("H10", b15h_10),
                 ("H13", b15h_13), ("H12B", b15h_12b),
-                ("H4", b15h_4), ("H5", b15h_5),
+                ("H4", b15h_4),
                 ("H6", b15h_6), ("H7", b15h_7),
                 ("H8", b15h_8), ("H9", b15h_9)]
     only = os.environ.get("B15H_ONLY")
