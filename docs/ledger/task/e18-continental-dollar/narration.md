@@ -37,7 +37,7 @@ narration-claims.md and spoken-figures.json.
 ## Exhibit
 
 On March 18, 1780, Congress voted on its own money.
-The bills it had issued to fight the Revolution would
+The bills that it issued to fight the Revolution would
 be called in through state taxes at forty paper dollars
 for one dollar in silver. Two days later, James Madison
 wrote to his father what the vote meant: Congress had
@@ -101,7 +101,7 @@ it, in their own bills. After the twenty-ninth of November, 1779,
 Congress issued no more of the old bills. Now follow one of those
 dollars. A soldier or a supplier is paid in paper. He
 holds it while prices move. He spends it for less than
-it bought when he received it. The difference did not
+it bought when he took it. The difference did not
 vanish; it paid for the war. Multiply that by every
 hand the money passed through, and you have the
 mechanism. Early on, law tried to freeze the value in
@@ -209,7 +209,7 @@ to accept it at face. Who gained? The war effort
 gained — the bills carried about seventy-seven percent
 of Congress's spending — and debtors gained, settling
 old obligations in cheapened paper. Who walked away
-clean? At the end, the debtor who discharged a
+clean? At the end, the debtor who discharged the
 hard-money debt at face value in paper worth a
 fortieth of it. And mark
 the unknown honestly: how much of the fall was British

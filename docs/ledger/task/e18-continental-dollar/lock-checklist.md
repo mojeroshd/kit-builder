@@ -12,7 +12,7 @@ old check system is dropped and does not gate this lock.
 
 - Narration: narration.md, 1,735 words, eight sections.
 - Narration SHA-256:
-  `90a8b806645fb031e81e627640864bfdf141043d0cd45a31aad7e4e96d09a76f`
+  `e24f23e9cc1adbec71e7d29fb833a50e69f8974939ca6e8987bc108667df63c8`
 - Claim binding: narration-claims.md maps every figure, date
   and quotation to claims.md C01–C28 in confirmed/corrected
   form; C22 disputed, C23 corrected spoken form only.
@@ -38,3 +38,7 @@ Second wording-only amendment, same day, after further
 whole-take evidence: the lender; issue was accounted for;
 Hamilton's own calculation. No claim, figure, date or
 quotation changed. Checks re-run before narration resumed.
+
+Third wording-only amendment, same day: bills that it
+issued; when he took it; discharged the hard-money debt.
+Checks re-run before narration resumed.
