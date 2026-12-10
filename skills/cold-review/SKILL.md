@@ -177,16 +177,6 @@ never hand the owner a link or a prompt to run himself. Basis: E15's
 47 MB copy worked for Gemini and ChatGPT but Qwen refused it
 repeatedly; the 17 MB copy worked for all three.
 
-### The one review copy (owner order 2026-12-08)
-
-For cold review of a finished film, make **ONE low-size copy — 480p
-small, about 17 MB for a ten-minute film — and use that same copy for
-every AI reviewer** (Gemini, ChatGPT, Qwen). The agent itself makes
-the copy, uploads it to the reviewers, and brings back their results;
-never hand the owner a link or a prompt to run himself. Basis: E15's
-47 MB copy worked for Gemini and ChatGPT but Qwen refused it
-repeatedly; the 17 MB copy worked for all three.
-
 ### What leaves the house
 
 - Only **ARTIFACT + CONTRACT** leave the house: the sample file under review and
