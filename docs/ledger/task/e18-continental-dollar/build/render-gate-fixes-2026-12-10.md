@@ -118,3 +118,35 @@ before. Re-render dispatched (run 48704744687, inputs
 sha256 21ef0fca…, final stills regenerated) to recover a
 signable run record; artifacts deleted only after
 run-record + film are pulled and verified.
+
+## Re-render + upload (2026-12-11)
+
+Run 48704744687 SUCCESS (same gates: determinism 93/93,
+check_render PASS, final_gates PASS, flash ADVISORY-FAIL).
+Film sha256 1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f,
+776,069,751 bytes, 621.48 s. Run record pulled from
+rendered-segments by HTTP range (small files only), then all
+run artifacts deleted (0 remain); inputs prerelease deleted
+by workflow cleanup. Run record verify-and-signed locally;
+full_render sealed (build/full-render-record.json +
+build/run-record.json, cold_review gemini-api, structured
+triage build/cold-review-triage.json, zero accepted defects).
+Review copy: one 480p encode, 17,374,247 bytes. Gemini API
+QC: video clean (1 minor repeat claim rejected with shotlist
+evidence), text fully supported, audio diff = ASR
+normalization only. Qwen: no API route recorded, web upload
+flagged for parent browser step.
+Private viewing upload: video 5BRcqyYRYes
+(https://www.youtube.com/watch?v=5BRcqyYRYes, private;
+Studio https://studio.youtube.com/video/5BRcqyYRYes/edit),
+title "What Was the Continental Dollar? $200M to $5M, the Tax
+Nobody Voted For", channel verified Time And Ledger.
+Captions NOT attached: caption binding requires the sealed
+final_package record, which requires P4 thumbnails (Google
+Flow, browser) — captions attach at set-visibility.
+Schedule NOT set: release_check requires cold_pass PASS +
+owner_view.approved bound to the film hash; owner has not
+viewed yet. Slot held in plan: Thu 2026-12-17 16:00 ET
+(2026-12-17T21:00:00Z) after owner approval + final_package
+seal + release recompute. Verification cron not created
+(nothing scheduled yet).
