@@ -11,7 +11,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-JOURNAL = 'TOOLCHAIN/RULES/experience-journal.jsonl'
+JOURNAL = 'docs/experience-journal.jsonl'
+OLD_JOURNAL = 'TOOLCHAIN/RULES/experience-journal.jsonl'  # pre-2026-12-11 archive move
 INDEX = 'docs/LESSONS.md'
 LEGACY_INDEX = 'LESSONS.md'
 PINS = 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json'
@@ -70,7 +71,7 @@ def journal_rows(raw):
 def index_bytes(raw):
     rows = journal_rows(raw)
     head = ('# Lessons index\n\nGenerated, not a source. Rules: `docs/RULES.md`; lessons: '
-            '`TOOLCHAIN/RULES/experience-journal.jsonl`.\n\n'
+            '`docs/experience-journal.jsonl`.\n\n'
             'Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`\n\n')
     return (head + ''.join(f"- {r['id']} ({r['stage']}): {' '.join(r['symptom'].split())}\n" for r in rows)).encode()
 
@@ -91,10 +92,10 @@ def validate_new(entry):
 def new_metadata(old, new_journal):
     previous = old[JOURNAL]; old_hash = digest(previous); new_hash = digest(new_journal)
     require(old[INDEX] == index_bytes(previous), 'Existing generated index is out of sync')
-    pins = load_json(old[PINS]); matches = [group[JOURNAL] for group in pins['domains'].values() if JOURNAL in group]
+    pins = load_json(old[PINS]); matches = [group[k] for group in pins['domains'].values() for k in (JOURNAL, OLD_JOURNAL) if k in group]
     require(len(matches) == 1 and matches[0] == {'sha256': old_hash, 'bytes': len(previous)}, 'Existing runtime journal pin is stale')
     matches[0].update(sha256=new_hash, bytes=len(new_journal))
-    modules = load_json(old[MODULES]); matches = [r for r in modules['files'] if r['source'] == 'RULES/experience-journal.jsonl']
+    modules = load_json(old[MODULES]); matches = [r for r in modules['files'] if r['source'] in ('../docs/experience-journal.jsonl', 'RULES/experience-journal.jsonl')]
     require(len(matches) == 1 and matches[0]['release_sha256'] == old_hash, 'Existing module journal hash is stale')
     matches[0]['release_sha256'] = new_hash
     locks = load_json(old[LOCKS]); mapping = locks['files_excluding_this_manifest']
@@ -140,10 +141,13 @@ def verify_commit(commit):
     parent = parents[1]
     changed = set(git('diff', '--name-only', '-z', parent, identity).decode().split('\0')) - {''}
     legacy = (set(OUTPUTS) - {INDEX}) | {LEGACY_INDEX}
-    require(changed in (set(OUTPUTS), legacy), 'Append commit must contain all and only the five derived outputs')
-    source_index = LEGACY_INDEX if changed == legacy else INDEX
+    old_journal = (set(OUTPUTS) - {JOURNAL}) | {OLD_JOURNAL}
+    old_journal_legacy = (legacy - {JOURNAL}) | {OLD_JOURNAL}
+    require(changed in (set(OUTPUTS), legacy, old_journal, old_journal_legacy), 'Append commit must contain all and only the five derived outputs')
+    source_index = LEGACY_INDEX if changed in (legacy, old_journal_legacy) else INDEX
+    source_journal = OLD_JOURNAL if changed in (old_journal, old_journal_legacy) else JOURNAL
     def canonical_bytes(ref):
-        return {n: object_bytes(ref, source_index if n == INDEX else n) for n in OUTPUTS}
+        return {n: object_bytes(ref, source_index if n == INDEX else source_journal if n == JOURNAL else n) for n in OUTPUTS}
     return identity, proof(canonical_bytes(parent), canonical_bytes(identity))
 
 
@@ -178,8 +182,13 @@ def verify_history():
         parts = line.split(); commit, parents = parts[0], parts[1:]
         if not parents:
             continue
-        current = object_bytes(commit, JOURNAL)
-        parent_contents = [object_bytes(parent, JOURNAL) for parent in parents]
+        def journal_at(ref):
+            try:
+                return object_bytes(ref, JOURNAL)
+            except ValueError:
+                return object_bytes(ref, OLD_JOURNAL)
+        current = journal_at(commit)
+        parent_contents = [journal_at(parent) for parent in parents]
         if all(current != previous for previous in parent_contents):
             require(len(parents) == 1, 'Journal changes made directly in a merge commit are not allowed')
             if commit in GRANDFATHERED_APPEND_COMMITS:

@@ -4,99 +4,99 @@
   "scope": "All bundled runtime members except self/cyclic package registry metadata; native manifests cover excluded metadata. No installed dependencies, model, credentials, service access or production acceptance implied.",
   "domains": {
     "research": {
-      "TOOLCHAIN/RULES/reference/research/AI1_VISUAL_REVIEW.template.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/AI1_VISUAL_REVIEW.template.md": {
         "sha256": "9b46995def6946617d2860883c45e0cccaed92df3c7d0099a645dc057b87eb3e",
         "bytes": 1889
       },
-      "TOOLCHAIN/RULES/reference/research/AUTOMATIC_SPOKEN_QA.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/AUTOMATIC_SPOKEN_QA.md": {
         "sha256": "147d09ca42ae63b8e3095b3342e7c0d52ab58c32a602a10359712b5dd47afb59",
         "bytes": 8682
       },
-      "TOOLCHAIN/RULES/reference/research/CHANNEL_PROFILE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/CHANNEL_PROFILE.md": {
         "sha256": "499a888bd572e958085daad8e55b5c452e77e3d5bd67cd451b49c4f83492125c",
         "bytes": 3180
       },
-      "TOOLCHAIN/RULES/reference/research/Deep_Research.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md": {
         "sha256": "452d0abb1d4cd474b2726d5eeb7c1c9ff4c86e7018bdd3979881cad1ba5bd244",
         "bytes": 29280
       },
-      "TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
         "sha256": "34646df73cf34cdbfb4e970617cb31ec70746f9465fb7acf200150036532d1b5",
         "bytes": 17860
       },
-      "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md": {
         "sha256": "cfe4f7844318dd5d5027c7606868e0f05e79ec83c35d768d4edc208e60fd5e1a",
         "bytes": 781
       },
-      "TOOLCHAIN/RULES/reference/research/PROJECT_MEMORY/UPDATE_PROTOCOL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/PROJECT_MEMORY/UPDATE_PROTOCOL.md": {
         "sha256": "3ffe51eb7f10fbd7bb6bde0998d23f5a326eb3bef20eeee833335337383b0586",
         "bytes": 653
       },
-      "TOOLCHAIN/RULES/reference/research/QUERY_ARCHITECT_PROMPT.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/QUERY_ARCHITECT_PROMPT.md": {
         "sha256": "f0bfd59061d0057b8fa1635837ae73b0b68d5d04c1e76f27b977c8cb6599a0ca",
         "bytes": 2751
       },
-      "TOOLCHAIN/RULES/reference/research/START_PROMPT.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/START_PROMPT.md": {
         "sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2",
         "bytes": 4938
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md": {
         "sha256": "797a65eef2b1b4ab6f6b8dc968cd9b7e83112e0987d95d2f9f4f6275708d954c",
         "bytes": 4994
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md": {
         "sha256": "0055cc46c810b5225d2dec482afd8c32c9e2fed3e7d7c228e8406c000a713b6c",
         "bytes": 8932
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Claim-Library-Controller-v1.1.md": {
         "sha256": "c63016b905e2b32260f7c45617d1d44817a60b2e3a5fa642a40f3c558f8231ca",
         "bytes": 2027
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Delta-Episode-Research-Runner-v1.2.2.md": {
         "sha256": "cf2ecbe45940034e66008fcd2b10579b6499bff0944ee963c74b09bd90418aad",
         "bytes": 12082
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md": {
         "sha256": "467720f41a98c192dd6892a1cae872510a09222d9b97f95cb3aae37a9cc53cca",
         "bytes": 32231
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md": {
         "sha256": "fc72eafc44d5b519bc4de4746d5e3bc97fbc39e175ae1b1a3bda0a6f697a7419",
         "bytes": 10801
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Post-Publish-Evaluator-v1.0.md": {
         "sha256": "f8bf57d7e38b3fbea72a6acfbae985f9f27da311a192cc7041f15dbbcbc7b023",
         "bytes": 7091
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md": {
         "sha256": "a47b2998f59fc122e3fbd48c90ae00c238b40ccc61e572d7095859bef06ea8d5",
         "bytes": 19124
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md": {
         "sha256": "72c9f1a766477c8622e06e6fe73e0a1cb0e5856ad85bcada3bda6757677fd5bc",
         "bytes": 8559
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md": {
         "sha256": "20a85fe75f7e5943e45dc24062124e7fd5a35365016d8018aaaebe13d2fd3628",
         "bytes": 15379
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md": {
         "sha256": "e2d742d659272256c8d90318a91674e07ca3df36d5f2023f87fd8bb5989c7566",
         "bytes": 937
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/MIGRATIONS.md": {
         "sha256": "0dc8f36df22226bc8e9f330e1ac54affcf278702002cff7a8460fdef3781f959",
         "bytes": 4034
       },
-      "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md": {
         "sha256": "fe2f8edbf5aad490c2e33ac7b875e5088260358f789a5911b6daede53fae2bdd",
         "bytes": 32131
       },
-      "TOOLCHAIN/RULES/reference/research/VISUAL_SIGNATURE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/VISUAL_SIGNATURE.md": {
         "sha256": "1d21fd0f739390214a586437197539ee0fdab9a0a55074dd4c65674fb8aab2f9",
         "bytes": 8450
       },
-      "TOOLCHAIN/RULES/reference/research/skills/premium-dark-3d/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/research/skills/premium-dark-3d/SKILL.md": {
         "sha256": "785f09350e086601a22cb7e2612169c42d004886b4b180a474373af111bcca32",
         "bytes": 4498
       },
@@ -410,11 +410,11 @@
       }
     },
     "audio": {
-      "TOOLCHAIN/RULES/audio-workflow.md": {
+      "docs/archive/TOOLCHAIN-RULES/audio-workflow.md": {
         "sha256": "fb672efbab6ed7944fdebaf3e9405058bf994e89dcf5b98bcee77a8efad49ad1",
         "bytes": 51994
       },
-      "TOOLCHAIN/RULES/owner-audio.md": {
+      "docs/archive/TOOLCHAIN-RULES/owner-audio.md": {
         "sha256": "778f14bff0522c5aaa2aa2baecad4a4054111fbdd311e6f662b486d04a35cbc3",
         "bytes": 9832
       },
@@ -463,8 +463,8 @@
         "bytes": 5743
       },
       "TOOLCHAIN/SYSTEM/scripts/python/audioflow/owner_audio.py": {
-        "sha256": "06d42cd485f327cb2f312ff91f0832f759029b93c287968174783d9bab3ca50b",
-        "bytes": 33490
+        "sha256": "8b1a35a893cb2fe3415a0a4ae03603182c6b661dc5a2a02f278bfebb5810a764",
+        "bytes": 33516
       },
       "TOOLCHAIN/SYSTEM/scripts/python/audioflow/providers.py": {
         "sha256": "9add53c828291c1e4d36b4b136ee1d6eb7f2737f03ad735ba993fc3c4adbec3c",
@@ -500,355 +500,355 @@
       }
     },
     "render": {
-      "TOOLCHAIN/RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md": {
         "sha256": "c525caa86cf31d631758e3bfe5887321c9b154a707b0d6234218ab94015a354a",
         "bytes": 954
       },
-      "TOOLCHAIN/RULES/reference/production/CHANNEL_PROFILE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/CHANNEL_PROFILE.md": {
         "sha256": "54491a0b2f9e38a9fb7d36a1a2615b70e47e71565d0f49956ac6b1b357cd9a7e",
         "bytes": 3200
       },
-      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/README.md": {
         "sha256": "630c32d0b99c216862818f0339d6c56aa9fb06cd2332cbe940800449e130d907",
         "bytes": 7502
       },
-      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/STYLE_KIT.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/STYLE_KIT.md": {
         "sha256": "de5c8ea8cbb77dd81c7f790366742d31d8bb03bb648f0b24f47d845e0fd48aba",
         "bytes": 6595
       },
-      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md": {
         "sha256": "1a9e61197af69c7ba62d5613b5d6c33b73aa60c5411a111cd0a2d8d67b938049",
         "bytes": 211
       },
-      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/sfx/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/sfx/README.md": {
         "sha256": "2f721133b65b566838fb5a104285d98f73cc96c036e2108ae6debbc25f513695",
         "bytes": 562
       },
-      "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md": {
         "sha256": "7fa1b4341ca82738110782f733f773e56326aa30c2e4763364c922997dd882f9",
         "bytes": 769
       },
-      "TOOLCHAIN/RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md": {
         "sha256": "69a69160a15a3f364d082063ea184d3c8101d9c76e6cb79bf975a32913cc44d7",
         "bytes": 8286
       },
-      "TOOLCHAIN/RULES/reference/production/START_PROMPT.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/START_PROMPT.md": {
         "sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2",
         "bytes": 4938
       },
-      "TOOLCHAIN/RULES/reference/production/VISUAL_SIGNATURE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/VISUAL_SIGNATURE.md": {
         "sha256": "f85927f547f500bd614c764f9f90f4735ff85e5380ce5e06f8edffbdb5aefddb",
         "bytes": 7755
       },
-      "TOOLCHAIN/RULES/reference/production/semantic/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/semantic/README.md": {
         "sha256": "095fe7dbb5a279ce688d8091d0cbbc6f924efee688855af42b92f9385a5e2948",
         "bytes": 2515
       },
-      "TOOLCHAIN/RULES/reference/production/skills/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/SKILL.md": {
         "sha256": "b3c46df72cd237be90dce384ca665d12a914422d901da5c497fb601e932ab8e7",
         "bytes": 955
       },
-      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/animate.SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/animate.SKILL.md": {
         "sha256": "9924b001e3cb44750a79f779b26c85a97adeebd374a48ccdbad592a9c4914779",
         "bytes": 11677
       },
-      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/animation-vocabulary.SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/animation-vocabulary.SKILL.md": {
         "sha256": "40d2b27adfdfeb0570a9f20e7d0255109d9233c50603878bcd0dcd04c923fd94",
         "bytes": 13425
       },
-      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/emil-design-eng.SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/emil-design-eng.SKILL.md": {
         "sha256": "697429da750edfe32720901eb510898ba0852f455fe8ab6304d580c92eb7bcad",
         "bytes": 27495
       },
-      "TOOLCHAIN/RULES/reference/production/skills/emil-motion/review-animations.SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/review-animations.SKILL.md": {
         "sha256": "6b03bfebdf8d62c50f67454fa5bd1630e2aa68766248acdb17ac7dc4ea16edf0",
         "bytes": 8368
       },
-      "TOOLCHAIN/RULES/reference/production/skills/premium-dark-3d/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/premium-dark-3d/SKILL.md": {
         "sha256": "40e45a7192e0ae924a09bc2326e1553d89aa6133b138e20ece0b816684d14b6d",
         "bytes": 4464
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/SKILL.md": {
         "sha256": "0c1be1858d074ef7ecac593866a9ba9d89189c43fab6983b5d9b2affe83fb9ba",
         "bytes": 4850
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md": {
         "sha256": "bab3f7b4e7db4a1ed47ab6c6915fc7b891bf165ea2196a8b87a7f9c1a7f578dc",
         "bytes": 1152
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md": {
         "sha256": "1a5a509c3e1464d86b8af69ddb554e0a4462c81cc34b4e41e5f706827a79e58a",
         "bytes": 5886
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/import-srt-captions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/import-srt-captions.md": {
         "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad",
         "bytes": 2231
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md": {
         "sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803",
         "bytes": 5533
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md": {
         "sha256": "7f8b0977dab93d48f69a465d98933a5377afa82d87ad202a237a04f948ed7d2a",
         "bytes": 3286
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/tailwind.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/tailwind.md": {
         "sha256": "3ef07d3225d212af6a5076e62797a04d22d394434dcdbe2c050dab0d92806f36",
         "bytes": 386
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/video-layout.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/video-layout.md": {
         "sha256": "7ad94c22e3ad87671292ebb9b22f234c544d6c7fed13f8cb112b84b0f7077d4c",
         "bytes": 498
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md": {
         "sha256": "d6486bb2351eaf22231e8d2e46a1b767e4f3b71facee67245dc673771c6415ac",
         "bytes": 1355
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md": {
         "sha256": "1004c803cc3971c24186689c1338aa580e6a8177608499895686512023bead03",
         "bytes": 18774
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/inline-effects.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/inline-effects.md": {
         "sha256": "e2204691164855f195ffefc88706785089153a1e97dae06781841575892a30a6",
         "bytes": 993
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/REFERENCE.md": {
         "sha256": "5aadab58d20a3b27731e6c45bb9d8a0004a4a8607f7f051ec12c082de9f08402",
         "bytes": 1030
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md": {
         "sha256": "09057e77b67dcda23eed8ddbf1b5bd44541a952f380913a00b3bfddaa39ab675",
         "bytes": 3909
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md": {
         "sha256": "23ac1acc576d49d599b33c812dc697b264ebe28849088c04e9827cb47b95275f",
         "bytes": 1451
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": {
         "sha256": "09e1891cec991a246eec60dbcf76c4ea84c52e0bee14321471197703395d0a91",
         "bytes": 7887
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md": {
         "sha256": "7c69d1ae54aae1e957e7b0024e0fac41e268e3cc80de5c480c512567bff49409",
         "bytes": 6739
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md": {
         "sha256": "8c434f680988a7212a9443ef9be0f62ef734f3d92af4dc47c11dad184677eec9",
         "bytes": 13128
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md": {
         "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
         "bytes": 3639
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md": {
         "sha256": "8a13debcd2abfce415b5c8b7f323420ec77092d81ceb935853171ca9697b902c",
         "bytes": 13843
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md": {
         "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
         "bytes": 3639
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md": {
         "sha256": "72896873e63d675caaab765941dbb8d668f2790090a63b94e165f254b77ef887",
         "bytes": 4518
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md": {
         "sha256": "b99680cbda8e7d70dc2cb1a8823f66247a21fc59d10c6dae0dd9ba24d2f15b80",
         "bytes": 4798
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md": {
         "sha256": "b1b95ac29f9c11b950f96c197717923b80e625e32c03a5331471a2223edf54b9",
         "bytes": 6879
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md": {
         "sha256": "a97b1913f06195601889d4e090ad056db2fffb7b83918924c8cd92847b3829ef",
         "bytes": 4098
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md": {
         "sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9",
         "bytes": 3639
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md": {
         "sha256": "1d2b15f2e09cbb2b2ba0d5a6ec54ecf619b6696acced0b7bec7e010fbe1f1f03",
         "bytes": 1151
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md": {
         "sha256": "42cef6d68fb4a266ab495d35df0c60e03672b0d85c043f9b567f6aa7ff00dd0d",
         "bytes": 2292
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md": {
         "sha256": "96be1e230a33c5cda3a997e567c55bbd17d0319893324c883b23414b24c2366b",
         "bytes": 18066
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md": {
         "sha256": "0f4043de86639b6390e5ab888eaa66a24a10a8bd540f1443327cb88107eae1e9",
         "bytes": 4892
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio.md": {
         "sha256": "69deae0bc3d3a6c178ad48f7e4f4c0c9480c1c48c1996e09b82fadb61d437544",
         "bytes": 4410
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
         "sha256": "711743642a475970dcadddb71805939dd6ee8f348825818cc8897b6a01e1eef0",
         "bytes": 3498
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md": {
         "sha256": "06f6b4972a99b593fdc4315f253e6a1253b740c8d38feb7fbaa23b1619177c36",
         "bytes": 4968
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md": {
         "sha256": "408215aa0ca54a636cd26f003001bd53611d2eebfd2b3ce867423b4ee1e168c0",
         "bytes": 5076
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md": {
         "sha256": "5069d6d047df5838f8d0b285a7faa33373bc08c1b26cdd0acd755e0bcea8d334",
         "bytes": 1312
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md": {
         "sha256": "9745f709501a3fb4593266aa4a8d98a8b0b5479cbca804fdcb51e7b9f0fe38bb",
         "bytes": 10701
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md": {
         "sha256": "3b0484bc92cd1d54fd6c9a54bc75c4f837054c90bb35e5e8959701d320c6a551",
         "bytes": 3725
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md": {
         "sha256": "1d83085dfb63724f374acc5f01967f6c18f3aa7df62146438262a4061a839770",
         "bytes": 1112
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/gifs.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/gifs.md": {
         "sha256": "91e17126f7f0d57efdbdbaf34e0c234f874bd6aa66ec7854b80f17b0e32c3b22",
         "bytes": 3783
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/google-fonts.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/google-fonts.md": {
         "sha256": "fff29cf692ccab0cda263cd85255cf634dbb4d1d2d99e8372b01d9fedbd6cbfd",
         "bytes": 1714
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md": {
         "sha256": "9b896dab368f8d9aec41114f8d0b96c1fbee981419b7077d6fd61621a0a54be4",
         "bytes": 2976
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md": {
         "sha256": "0e6c2af8ad73483ebbc761237f230c8c0db1bd9db6b60d01d48a24b8a4059284",
         "bytes": 1568
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/light-leaks.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/light-leaks.md": {
         "sha256": "531514d4740c5a1a3798782300db69ebfe8f61191fc7852960bc5bdf5b82200b",
         "bytes": 3148
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md": {
         "sha256": "fcad2a2e3a05419d4555c59a75454c4891455dbea91ad596c1095e2887d26a11",
         "bytes": 1533
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md": {
         "sha256": "666268c8151d91042162f9efe3f02fe8c62b4c45053614eb1a9325c169428826",
         "bytes": 1806
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-dom-nodes.md": {
         "sha256": "a677b976eaf1cbc3cdd29cf29a3fd546c557b9a31e6b1fd70e473fde7e828733",
         "bytes": 995
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-text.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/measuring-text.md": {
         "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c",
         "bytes": 2801
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/motion-blur.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/motion-blur.md": {
         "sha256": "bc7559c9d0e56dffef72dcc4fb2d89d42c587ec2204ac21d33ae0c583d59632d",
         "bytes": 2039
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md": {
         "sha256": "041490b6a10f3d46c07f8880cdc5ee22939904f54c78ff1b8764a447f3c82d15",
         "bytes": 3213
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/parameters.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/parameters.md": {
         "sha256": "b002ac9959105b2b91da5786bcb20aa6ff4c6632ed37074b32711f248867dff0",
         "bytes": 2403
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sequencing.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/sequencing.md": {
         "sha256": "e885255245892884bce5ae5679e6d5f482de8d656a1581eda91a5b7bdd4c23cd",
         "bytes": 2808
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md": {
         "sha256": "1f72e2d8858505ae2d31fa89231432714f8bc34c36164d3c0cc43a290b3f826a",
         "bytes": 1823
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/silence-detection.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/silence-detection.md": {
         "sha256": "7e777b141e339ade03bbdc1d002390e849781ebd3059183f60e1b24a91210f14",
         "bytes": 2593
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/text-highlights.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/text-highlights.md": {
         "sha256": "70773952286e1aec2ba02f2f54d2d776dad7799d87744df03b0c75637ebfb21f",
         "bytes": 1851
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing-props.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing-props.md": {
         "sha256": "2046b3c50c022317046f6f796783ee025004a6e6258f06fbf51d3e81c6291146",
         "bytes": 3632
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/timing.md": {
         "sha256": "48047e758b96aea519916479ede62b832bf51f982924978e091c37f569ab4bac",
         "bytes": 3315
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/transitions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/transitions.md": {
         "sha256": "198534edd0f7744a9e6fd37a149f1b2b294c770880e383af5d81a69f9939a2cb",
         "bytes": 7600
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md": {
         "sha256": "29f8dc3395e1239cbc43d5d2584b1db102acdcc6976922c5e7bc49e8f794be7c",
         "bytes": 6692
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md": {
         "sha256": "c310b9425559fac09c4ac660ae18243621565a00fb2aa052fd6e73ef34c57c7f",
         "bytes": 3642
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md": {
         "sha256": "f5a77c481d388343a085286df6f2770661a98b3ddaf8c4efc9004ef3bb13ffbb",
         "bytes": 705
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md": {
         "sha256": "53b2e2ff232cae14ff9c0f7bb3ddf95c6137f7f1804cdaf50f7fe742befe0fd0",
         "bytes": 1507
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md": {
         "sha256": "9d4cd07f11ce8fabda258b4d826e7c9b3d6827e87ee036a2c4c8a7a5aca7db76",
         "bytes": 1797
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md": {
         "sha256": "6df955602cf7fb591ecb3f529fa9740d26ec1a4893a816aa08ea9b780379a8a0",
         "bytes": 1469
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md": {
         "sha256": "311a257f351e4e57b42777749827f770fdf2d0b606d29c6cfb75b74a163aa5c8",
         "bytes": 711
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md": {
         "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4",
         "bytes": 2267
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md": {
         "sha256": "7c512120ae087f0d93d00b28e63d609ca8f7f3dbea45d2d7ee419aeb52a056fe",
         "bytes": 1053
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md": {
         "sha256": "5e35ca3306ac15ad1df189789642cefbc62c59f4929372ffc10a67165d7b04b5",
         "bytes": 908
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md": {
         "sha256": "cc2f2944f1158d6ff1ddfc421a6a790f99ae86f54bbe0f0b18ef8bc7485e1b05",
         "bytes": 942
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md": {
         "sha256": "b2f30b53e0191ef9e7f2da7360b36c0c5448ab5bdcf55575e1f7e55c5bbd257f",
         "bytes": 3343
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-studio/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-studio/REFERENCE.md": {
         "sha256": "aa9eafd4152dce927807e0d3c5258ad35e3384d29c568e1540ba6a48270d3e74",
         "bytes": 1924
       },
-      "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-upgrade/REFERENCE.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-upgrade/REFERENCE.md": {
         "sha256": "38d1f70943414656a09be1f994a26380e9b12e3d42b2132ff50c1278087b1a93",
         "bytes": 1930
       },
-      "TOOLCHAIN/RULES/reference/production/tools/vendor/typescript/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/production/tools/vendor/typescript/README.md": {
         "sha256": "34fde423f07d1aeb5e13f7a60e379676ea3cc0249475a1697ad7836be99964ed",
         "bytes": 315
       },
@@ -1482,7 +1482,7 @@
       }
     },
     "scenes": {
-      "TOOLCHAIN/RULES/scene-templates.md": {
+      "docs/archive/TOOLCHAIN-RULES/scene-templates.md": {
         "sha256": "5b3f8c5e5ca55bb90606a8d0bdca854a9d372e3f9363bb0a56f1b8fc41dcf0ef",
         "bytes": 6377
       },
@@ -1553,458 +1553,458 @@
         "bytes": 615
       },
       "TOOLCHAIN/RELEASE.json": {
-        "sha256": "a4d30c72816937431d909dfd409d2fdc86fd2db0b6cec2a8bbf5a8387f830c58",
-        "bytes": 13588
+        "sha256": "0d5de191d7fb2730304c7dc0fc8d52b7027d8fdfdbd0fccc67e89380a6630aaf",
+        "bytes": 13614
       },
-      "TOOLCHAIN/RULES/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/README.md": {
         "sha256": "607281ab7621737b04bc1b4d3a87d1c7b2e90be765a0dd34de99789b3c21a286",
         "bytes": 523
       },
-      "TOOLCHAIN/RULES/adaptive-duration.md": {
+      "docs/archive/TOOLCHAIN-RULES/adaptive-duration.md": {
         "sha256": "a74e8ff7b73a9019b0875bd4dc264549d74e3402c276e42e6594a170d0acd0b1",
         "bytes": 8107
       },
-      "TOOLCHAIN/RULES/agent-practice-license.txt": {
+      "docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt": {
         "sha256": "98385b8fd983673292c6cd8c8505295c9bfb2bb53a8cb906dfb8cf973a62aaf1",
         "bytes": 2050
       },
-      "TOOLCHAIN/RULES/ai1-autonomy.md": {
+      "docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md": {
         "sha256": "433ce6aa4657c997dfef204fa40f82eed9e37e7e1dc2815591d15dbc611fd6a4",
         "bytes": 18206
       },
-      "TOOLCHAIN/RULES/alignment-pilot.md": {
+      "docs/archive/TOOLCHAIN-RULES/alignment-pilot.md": {
         "sha256": "9ddf0684263742dbad73aa9c4cec7417b01de6f967c02f15f00d1ee5385e93a6",
         "bytes": 15856
       },
-      "TOOLCHAIN/RULES/animation.md": {
+      "docs/archive/TOOLCHAIN-RULES/animation.md": {
         "sha256": "698d86b75b3c81c10edb8be4e98559882e150e0f736c444d4ba3bf9462af1ab2",
         "bytes": 10370
       },
-      "TOOLCHAIN/RULES/audience-selection.md": {
+      "docs/archive/TOOLCHAIN-RULES/audience-selection.md": {
         "sha256": "cb51730e3c0d73be29cdf938e58a117336d4c95189346ab5756f7984139c45e1",
         "bytes": 18313
       },
-      "TOOLCHAIN/RULES/audio-sync.md": {
+      "docs/archive/TOOLCHAIN-RULES/audio-sync.md": {
         "sha256": "6e23a04b1f8a43bfeec8aad304f7d10f165b34545b6a064b15f1ceb15f1b9e30",
         "bytes": 6101
       },
-      "TOOLCHAIN/RULES/bounded-execution.md": {
+      "docs/archive/TOOLCHAIN-RULES/bounded-execution.md": {
         "sha256": "c2b137b9b24ba3a8fdde7352dbdec9bd64bb8f0bb52d77fcf964b783adc219db",
         "bytes": 597
       },
-      "TOOLCHAIN/RULES/brand.md": {
+      "docs/archive/TOOLCHAIN-RULES/brand.md": {
         "sha256": "fd3e08eac2e114aeab19050fc32700f7194db8ce235f8cf22b07a4f7d1426c14",
         "bytes": 10357
       },
-      "TOOLCHAIN/RULES/channel-concept-en.txt": {
+      "docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt": {
         "sha256": "b4c23cd7e44a672787ca8231b9804c9ab25342846e6014757f33ce24fb3dcb7c",
         "bytes": 2761
       },
-      "TOOLCHAIN/RULES/channel-execution.md": {
+      "docs/archive/TOOLCHAIN-RULES/channel-execution.md": {
         "sha256": "8dd49e8f27078bb4d498c78ad04c8dcc6648b3f98bc923c4ea818952e681ec08",
         "bytes": 32903
       },
-      "TOOLCHAIN/RULES/client-profiles.md": {
+      "docs/archive/TOOLCHAIN-RULES/client-profiles.md": {
         "sha256": "56b5c0d08f41bc1c3827d26848b43ac969dd6216f7e7ac5ddd108cb95709b8b3",
         "bytes": 9942
       },
-      "TOOLCHAIN/RULES/commercial-motion.md": {
+      "docs/archive/TOOLCHAIN-RULES/commercial-motion.md": {
         "sha256": "1c1289084905b7218b92107cb9090ac8e4b793eaef81a08976c417d8fbb4003c",
         "bytes": 6534
       },
-      "TOOLCHAIN/RULES/current-consent.md": {
+      "docs/archive/TOOLCHAIN-RULES/current-consent.md": {
         "sha256": "b56914f30b30d843b3fd758f4a1b83fd17c812f80c778b433c27a066496d7cfd",
         "bytes": 5852
       },
-      "TOOLCHAIN/RULES/delivery.md": {
+      "docs/archive/TOOLCHAIN-RULES/delivery.md": {
         "sha256": "161a08b6356e17828387df9d47314c25ab37b9dd7bc8e678ce589b42c9e647ed",
         "bytes": 25431
       },
-      "TOOLCHAIN/RULES/execution-hygiene.md": {
+      "docs/archive/TOOLCHAIN-RULES/execution-hygiene.md": {
         "sha256": "abe495a4f600f3952d1ab264e4110d278f430ab17044f21cab889a0028667d5c",
         "bytes": 5493
       },
-      "TOOLCHAIN/RULES/execution-readiness.md": {
+      "docs/archive/TOOLCHAIN-RULES/execution-readiness.md": {
         "sha256": "cde30b5b8f43c63626180d01f137aed2a25f43c388691f7f6f4dbc54a6b527e7",
         "bytes": 2156
       },
-      "TOOLCHAIN/RULES/experience-journal.jsonl": {
+      "docs/experience-journal.jsonl": {
         "sha256": "088067546082c1d76e9c60b69f001b0f40bf2d87a7a3c6b3ebbafc28b257322d",
         "bytes": 932421
       },
-      "TOOLCHAIN/RULES/identity.md": {
+      "docs/archive/TOOLCHAIN-RULES/identity.md": {
         "sha256": "e5bb86712fe1c85c35e4ed393fac918ea27cc21ae010ba700b07fd2027c5e794",
         "bytes": 14722
       },
-      "TOOLCHAIN/RULES/limited-timing-source-transition.md": {
+      "docs/archive/TOOLCHAIN-RULES/limited-timing-source-transition.md": {
         "sha256": "5b9daf76282a4e8d067074ce4ad6124fe67cd6a94822e533c821077d6b553f21",
         "bytes": 2545
       },
-      "TOOLCHAIN/RULES/maintenance-memory.md": {
+      "docs/archive/TOOLCHAIN-RULES/maintenance-memory.md": {
         "sha256": "aa990fda8b13f810fa5f94d6cdacc3fe22f5e6cf02c2dce36763ddc79ab31641",
         "bytes": 5039
       },
-      "TOOLCHAIN/RULES/maintenance-release.md": {
+      "docs/archive/TOOLCHAIN-RULES/maintenance-release.md": {
         "sha256": "b7f117feb33e73fa9329e46aeb1b05755d169cff04dc27e3dab78131408c8dee",
         "bytes": 6417
       },
-      "TOOLCHAIN/RULES/manual-chat.md": {
+      "docs/archive/TOOLCHAIN-RULES/manual-chat.md": {
         "sha256": "aa300486e2c44320209f9c084a6a300a87504859228c68d936064b2ab1faface",
         "bytes": 11291
       },
-      "TOOLCHAIN/RULES/motion-routing.md": {
+      "docs/archive/TOOLCHAIN-RULES/motion-routing.md": {
         "sha256": "1f35ff8ab06987c51b3edcd96989027c5aa3909d7a09225f27b7b102b45c60fd",
         "bytes": 10007
       },
-      "TOOLCHAIN/RULES/offline-authoring.md": {
+      "docs/archive/TOOLCHAIN-RULES/offline-authoring.md": {
         "sha256": "3d802f23698dc27ab3a761f4d90ed438d528423aea4c0c7dc26e5a98279012ae",
         "bytes": 10495
       },
-      "TOOLCHAIN/RULES/owner-operation/START_FA.md": {
+      "docs/archive/TOOLCHAIN-RULES/owner-operation/START_FA.md": {
         "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
         "bytes": 366
       },
-      "TOOLCHAIN/RULES/owner-operation/TECHNICAL_CONTRACT.md": {
+      "docs/archive/TOOLCHAIN-RULES/owner-operation/TECHNICAL_CONTRACT.md": {
         "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
         "bytes": 366
       },
-      "TOOLCHAIN/RULES/policies.md": {
+      "docs/archive/TOOLCHAIN-RULES/policies.md": {
         "sha256": "f5bde1e6cdacd8d5bae80f0cc2e0b2100237d11e35d0419b4f6037b984409bd3",
         "bytes": 33243
       },
-      "TOOLCHAIN/RULES/production-profiles.md": {
+      "docs/archive/TOOLCHAIN-RULES/production-profiles.md": {
         "sha256": "8017034e6574635a65fbd2e23b698e3b4e164437d1baff6c67478ee2788963b3",
         "bytes": 9562
       },
-      "TOOLCHAIN/RULES/production-readiness.md": {
+      "docs/archive/TOOLCHAIN-RULES/production-readiness.md": {
         "sha256": "1f438ac285f9658b80e0cb34acf8e2f82134ab0008639390d09395a18b238a56",
         "bytes": 24337
       },
-      "TOOLCHAIN/RULES/production.md": {
+      "docs/archive/TOOLCHAIN-RULES/production.md": {
         "sha256": "10a6a324c5f866b900ffea0426e6e519c426557d7c50b7631ef2529af66ca4db",
         "bytes": 18639
       },
-      "TOOLCHAIN/RULES/reference/shared/BRAND/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/BRAND/README.md": {
         "sha256": "6dde7a41732231841257e19179d38ded0429244bc985e1578c569378af9a4995",
         "bytes": 1047
       },
-      "TOOLCHAIN/RULES/reference/shared/CHANNEL_VOICE_POLICY.json": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json": {
         "sha256": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
         "bytes": 1185
       },
-      "TOOLCHAIN/RULES/reference/shared/CONTINUE_HERE.template.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/CONTINUE_HERE.template.md": {
         "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
         "bytes": 366
       },
-      "TOOLCHAIN/RULES/reference/shared/EVIDENCE_TOOLS.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/EVIDENCE_TOOLS.md": {
         "sha256": "6cc47ca4c284fa0e3df24f56310b0bdbfb07a5ce4e679f7163f9e5dac606e10b",
         "bytes": 9584
       },
-      "TOOLCHAIN/RULES/reference/shared/OWNER_ASSIST.template.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/OWNER_ASSIST.template.md": {
         "sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed",
         "bytes": 366
       },
-      "TOOLCHAIN/RULES/reference/shared/PIPELINE_GRAPHICS_RULES.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/PIPELINE_GRAPHICS_RULES.md": {
         "sha256": "52463ac713bf9b1225caef151f86e78d9915af9e69843d3bb8c9fe5a0350df70",
         "bytes": 5338
       },
-      "TOOLCHAIN/RULES/reference/shared/RED_LINES_CHECKLIST.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/RED_LINES_CHECKLIST.md": {
         "sha256": "363feac0f3834f2cf5f59885bcd87f479ac0927875bc94d02e643c4815c46fef",
         "bytes": 6900
       },
-      "TOOLCHAIN/RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md": {
         "sha256": "bbf5ca4f585818aa423b3948ec8547cfce2fe91bf837a8a634c97f89fd310cdc",
         "bytes": 3248
       },
-      "TOOLCHAIN/RULES/reference/shared/evidence_templates.json": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/evidence_templates.json": {
         "sha256": "2c066f45ef37bd91828738ea1e0f1275e65f0f1089f802d6a371344c6dc1ff52",
         "bytes": 8390
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/CHANNEL_CONSTRAINTS.md": {
         "sha256": "bcef6ca48d4aabe795d6bbd5e56878e06057abeb7fad6cc99c27e6eaf1987a3c",
         "bytes": 2485
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/cinematic-motion/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/cinematic-motion/SKILL.md": {
         "sha256": "b0e33f702671655f1c5928289682980416953cf54896b50634b16ab2621c7b71",
         "bytes": 11270
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md": {
         "sha256": "c2c83e749a0a3cde74d7957e0f5847646963f0c13d7d6d602a7c5fb1edc39857",
         "bytes": 2167
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md": {
         "sha256": "7373e315de92e17de6f6879a64f3a4db4bebb96a4993d7d7da56adb32d106d23",
         "bytes": 2083
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md": {
         "sha256": "6784e8487fcff58956897e5f7b9b345dec042413f53ef060260ddea070639651",
         "bytes": 1867
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-kit/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-kit/README.md": {
         "sha256": "deeb77072524be3ffb20e80efce966418b3574f69448b44dc371ce006c9ba22c",
         "bytes": 3425
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/SKILL.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/SKILL.md": {
         "sha256": "16166b9e4cf8406b0438c0fe5620fc2c7b4c0a4451481279685c75f749a33512",
         "bytes": 7208
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md": {
         "sha256": "6588438babc6b47dd75014c34d7612d51243d34b982c1fc0b5664874d14c4559",
         "bytes": 4884
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/camera-purpose.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/camera-purpose.md": {
         "sha256": "b82944a41e1ae2f6953a53e16713d7e872cb983dec48e66104142318379b05b4",
         "bytes": 1610
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/capture-path-provenance.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/capture-path-provenance.md": {
         "sha256": "ecc731ed2d2717c779556351ade3efb95ee98e18a06c736f69d0753f547952cf",
         "bytes": 4006
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/connected-scenes.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/connected-scenes.md": {
         "sha256": "48c90c48e7b1bd5a885c48a911f34e8df6c77b0402a224ec5ecd5ad3c6e35f13",
         "bytes": 1488
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/constrained-revisions.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/constrained-revisions.md": {
         "sha256": "dbb17700a63d005765478e1a7b743db60c27db8c9819784721e871e02ccfab6f",
         "bytes": 1424
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/data-geometry-contract.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/data-geometry-contract.md": {
         "sha256": "16b7343da9570131f96a16e247f06d5c3da151042876f29d7cbf3030afc5b432",
         "bytes": 2510
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/decision-log.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/decision-log.md": {
         "sha256": "a9e30268f10238e2a993754aeaf3f03f5b8ac77c00c3058f8341b38aa9d4a669",
         "bytes": 5589
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagnostics.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/diagnostics.md": {
         "sha256": "b58112b3e6cc7246733236b16562173dc6fd8e3bc3c1b5bcef8e317dcdf12d90",
         "bytes": 3587
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagram-pattern-adoption.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/diagram-pattern-adoption.md": {
         "sha256": "0c27b192fd421710366ceaf2821e3ebeed36ad40774a63014bce8079b4921e4f",
         "bytes": 2260
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/editable-presentation.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/editable-presentation.md": {
         "sha256": "fdc9185622256402e119954ad916c99f8e2bc54d4533cdf04e2d17407df7fda4",
         "bytes": 1408
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/entry-connection-readable-tail.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/entry-connection-readable-tail.md": {
         "sha256": "48dfbaf7b3b308ce9f3b159c15b0a8581600890c7706ff7caa6428cc459c34c2",
         "bytes": 5622
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/examples.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/examples.md": {
         "sha256": "d0495589fa1f610acc1cef9014899ed182f49dee4d5de5462b5207ba74ee329b",
         "bytes": 1316
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/icon-roles.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/icon-roles.md": {
         "sha256": "ea02dedb52d6871e8a9f807f15006a641861102763bf45a12be98dbe232cda96",
         "bytes": 2066
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md": {
         "sha256": "01f6ef3a3fb931cb53ad425b3b07f29d27da129b8384bd5442b301daf9434e51",
         "bytes": 2466
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/map-integrity.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/map-integrity.md": {
         "sha256": "6892f98249eec801e9bfb51203c64b4b1e181aac528eed5b32f0d1e7bf02cdd1",
         "bytes": 2115
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/misreading-tests.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/misreading-tests.md": {
         "sha256": "13a8eb37107fa01c8226ccffafbec5316fdafab992a62af4febb376c24cfffee",
         "bytes": 4425
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/module-routing.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/module-routing.md": {
         "sha256": "8281bd0efe580cfe42c4365db96931ce6681cf3ed8f2f3eb281f3096c2e185ec",
         "bytes": 5009
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-api-adoption-v1318.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-api-adoption-v1318.md": {
         "sha256": "4e600350ba44d6594e229b2f45fbf5ed293770cfbff05a747054f89cddd09f8c",
         "bytes": 4466
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-compatibility.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-compatibility.md": {
         "sha256": "f8749f24d3a51ebb42f0489bf22f556f5686bcc47be16cebbcf56409e9aa2731",
         "bytes": 1989
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-remotion-craft.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-remotion-craft.md": {
         "sha256": "258f66bde417ecc1b2704ff1884f60581f5e1126883b8b27ed0cfbc6841734fd",
         "bytes": 1701
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md": {
         "sha256": "bfa86cf81040f14a57b3119c56ec20a4deff8989391cb11fe21c646d5a5baa66",
         "bytes": 2879
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/patterns.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/patterns.md": {
         "sha256": "61484389cbf785dac32e414e564347c3fa4989601da96265fbcdb370e7c089ab",
         "bytes": 5362
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/pre-render-review.prompt.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/pre-render-review.prompt.md": {
         "sha256": "b84d2c4c629eb73546f2ddec032dac3b97a887784930aa63497398b560f58c2a",
         "bytes": 2844
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/qa.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/qa.md": {
         "sha256": "290c32918fe1456478e927ea40ad528cdba19c09754072f6498593f59f02b801",
         "bytes": 8521
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md": {
         "sha256": "daca26520d7aab85ee78ef6fe7fa1c75a7f2e6a01a4b48c2739ac2fd62eee8cf",
         "bytes": 2010
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/renderer-fixture-spec.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/renderer-fixture-spec.md": {
         "sha256": "e39d3740102dc629fc88f7f4e7d0f6e761c4642bc6a31fbcdbf9ebccf2082d79",
         "bytes": 4247
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1310.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1310.md": {
         "sha256": "9d9db90545b164412157335a987517e3a6c151a9254be646990df0b502d1d656",
         "bytes": 1809
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md": {
         "sha256": "2b1e46a462ce8325cdf9ba2c13937eed4ef881eedd86a5f5efb07f3712a1ae9a",
         "bytes": 4469
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1319.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1319.md": {
         "sha256": "31957a6c9df8e7bc9f42b1a178e4285e8a06bf32f78409e7372634192b134050",
         "bytes": 6528
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v139.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v139.md": {
         "sha256": "138ea83a16aadbc846a2834987c1d09a713edca75fea3a15f4eddd4b76df19ed",
         "bytes": 1669
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption.md": {
         "sha256": "591b8223ad8a8382254ac9aab0f585647a0a2646077722b0f1b8e2a94a874258",
         "bytes": 1802
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/reusable-explanation-workflow.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/reusable-explanation-workflow.md": {
         "sha256": "29d2bf635e7db1cc10e31d207c9825c737c5d1d37086218ff8236655a8197401",
         "bytes": 7646
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md": {
         "sha256": "18910fbd4491e6afb0aa3b46e8a361e14f34058824aa0265de25d5116b6bb356",
         "bytes": 3118
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/runtime.md": {
         "sha256": "84d20740a80dac0334064576f482c7167d972fe52df5ed0bde38f268ba9cfb05",
         "bytes": 3453
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md": {
         "sha256": "9d1a8b7a758f4d281c55c02e5cd67f232c6b0f61872924bad090ad3e4c72c1b9",
         "bytes": 983
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/scene-grammar.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/scene-grammar.md": {
         "sha256": "42b6a367c28a450678827e911589969c61e933432a86694523adf418d91c965a",
         "bytes": 1664
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-asset-provider.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/semantic-asset-provider.md": {
         "sha256": "3eb29896f69a98d62f4a35b612b4eefa498cb6fbe7a58f1490977bb78cb36c89",
         "bytes": 2343
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/semantic-pattern-contract.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/semantic-pattern-contract.md": {
         "sha256": "798d26fe8e217d79911051457b98988a8099aba3e63ff04a09eae2665c562d9f",
         "bytes": 8189
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/source-input-boundary.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/source-input-boundary.md": {
         "sha256": "10c70553892bf9d8433748cb498e2e6f75ac50fef61341b36d42f0aaa19fc382",
         "bytes": 3606
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/svg-assets.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/svg-assets.md": {
         "sha256": "1554916bc6a4983167eb4b0b2583a6e35e10620dcf431dd06f03e88115b785d5",
         "bytes": 2450
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/tool-adoption-contract.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/tool-adoption-contract.md": {
         "sha256": "cdb6d5fef6d7ef579798fb1041e20ab227b6406ccb68cbd3fa0f33c2bff48723",
         "bytes": 3560
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/visual-verbs.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/visual-verbs.md": {
         "sha256": "04c303b9102dfafbc556651bc1352a155876c0f53f40e5eb7842ccefa95d2f56",
         "bytes": 1395
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/svg-flow-kit/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/svg-flow-kit/README.md": {
         "sha256": "1bf4d0d04a273652454c86dffa235b605c9ca65b260d5ec2b0686d815976192b",
         "bytes": 2785
       },
-      "TOOLCHAIN/RULES/reference/shared/skills/typography-kit/README.md": {
+      "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/typography-kit/README.md": {
         "sha256": "3b6f8ea09189a4a74df3eca8fd70eea648dea3afc5b5507c7c96782e9b312b26",
         "bytes": 1557
       },
-      "TOOLCHAIN/RULES/render-output.md": {
+      "docs/archive/TOOLCHAIN-RULES/render-output.md": {
         "sha256": "176405a8a0991ba49ab8435a6b0769a7bc78ab184b36410a6ef9ad47f9757329",
         "bytes": 2954
       },
-      "TOOLCHAIN/RULES/research-story.md": {
+      "docs/archive/TOOLCHAIN-RULES/research-story.md": {
         "sha256": "187cf0c0f4e0aeaa67217385d69fe67e9056afc102215c4cb25246fd94f46009",
         "bytes": 28104
       },
-      "TOOLCHAIN/RULES/review/final-qa.md": {
+      "docs/archive/TOOLCHAIN-RULES/review/final-qa.md": {
         "sha256": "2e511157158d849c7120b0f6c893a754a23e794e768fc29c7b9bfc0cf10f2ee6",
         "bytes": 15121
       },
-      "TOOLCHAIN/RULES/review/visual-review.md": {
+      "docs/archive/TOOLCHAIN-RULES/review/visual-review.md": {
         "sha256": "f86a4e6ffe3a429cf69b9b842c9a414b9f2904c778a2bdfd3bdd5fa8520351bf",
         "bytes": 11691
       },
-      "TOOLCHAIN/RULES/routine-consent.md": {
+      "docs/archive/TOOLCHAIN-RULES/routine-consent.md": {
         "sha256": "3a6876d52aa51761a7e584daf0a183fd8823f5f47d2cad24e9e95c0117b5ddea",
         "bytes": 2780
       },
-      "TOOLCHAIN/RULES/scoped-review.md": {
+      "docs/archive/TOOLCHAIN-RULES/scoped-review.md": {
         "sha256": "38bc964e2032f482d4d925d6e16d37162017ea515bc4cebc3af185e47aaeba63",
         "bytes": 10765
       },
-      "TOOLCHAIN/RULES/shared-routing.md": {
+      "docs/archive/TOOLCHAIN-RULES/shared-routing.md": {
         "sha256": "7b184f90adc9f6613ef9879863f99e568851a48cd55e31d568fbb4975eed535c",
         "bytes": 3007
       },
-      "TOOLCHAIN/RULES/short-runtime-compatibility.md": {
+      "docs/archive/TOOLCHAIN-RULES/short-runtime-compatibility.md": {
         "sha256": "da3184ee6ae079af842e58a6e236121a4c006659ad411bd10ff94f13ae70b830",
         "bytes": 4671
       },
-      "TOOLCHAIN/RULES/shots.md": {
+      "docs/archive/TOOLCHAIN-RULES/shots.md": {
         "sha256": "3fcffad4de60e7144bc4c34c5d48e7056e6002c176be66842d0fdf7792d82fde",
         "bytes": 3578
       },
-      "TOOLCHAIN/RULES/silent-comprehension.md": {
+      "docs/archive/TOOLCHAIN-RULES/silent-comprehension.md": {
         "sha256": "74e89f4fd36a7b257a0fe466265113ea6dfa30b6f5cafbf75b18e1286eea4f97",
         "bytes": 9316
       },
-      "TOOLCHAIN/RULES/single-chat-operator.md": {
+      "docs/archive/TOOLCHAIN-RULES/single-chat-operator.md": {
         "sha256": "a941225a634df49a568fc62e3a1bbb2d7baad7c25ed3bfbd0eb0e2f5094ee308",
         "bytes": 590
       },
-      "TOOLCHAIN/RULES/story_craft.md": {
+      "docs/story_craft.md": {
         "sha256": "032f2d48812c5acb4a565402a9fc281649febc109935f81b3b45da6747817579",
         "bytes": 5346
       },
-      "TOOLCHAIN/RULES/style-brief.md": {
+      "docs/archive/TOOLCHAIN-RULES/style-brief.md": {
         "sha256": "62126182fc5387c5b28ed1de1ea334daaba5e1aa2739a722f461998a14746c32",
         "bytes": 5074
       },
-      "TOOLCHAIN/RULES/svg-layout.md": {
+      "docs/archive/TOOLCHAIN-RULES/svg-layout.md": {
         "sha256": "9328cbf8d5bea9b35c41f3abb7a13ee0f7fed2bcc905bfb7c2425936c4710f65",
         "bytes": 10544
       },
-      "TOOLCHAIN/RULES/synthetic-local-test.md": {
+      "docs/archive/TOOLCHAIN-RULES/synthetic-local-test.md": {
         "sha256": "b740cd7bab05506839d6b376d1fcdbcea3bc47ffa1c0008fd66ecdb15eef8faf",
         "bytes": 3185
       },
-      "TOOLCHAIN/RULES/task-briefs.json": {
+      "docs/archive/TOOLCHAIN-RULES/task-briefs.json": {
         "sha256": "45fb231e3e9fc83dd7ef4b28cdcd0217d78642c8b2d019f0ea0b15e855e0a803",
         "bytes": 8535
       },
-      "TOOLCHAIN/RULES/thumbnail-policy.md": {
+      "docs/thumbnail-policy.md": {
         "sha256": "5b91fe19d9cbccdd41299d5d54a073c0b2927bf09515fed4cca15987dcb8c22e",
         "bytes": 5843
       },
-      "TOOLCHAIN/RULES/typography.md": {
+      "docs/archive/TOOLCHAIN-RULES/typography.md": {
         "sha256": "f9f9bc21a7094da637975c7fde406c7f3d285e785442ae56b99dd61ecdc1c019",
         "bytes": 4923
       },
-      "TOOLCHAIN/RULES/visual-direction.md": {
+      "docs/archive/TOOLCHAIN-RULES/visual-direction.md": {
         "sha256": "a1e148b5bfe927aed450079688a68d6b22660dbc803ed479a3e79ea391dd2786",
         "bytes": 10844
       },
-      "TOOLCHAIN/RULES/workflow.md": {
+      "docs/archive/TOOLCHAIN-RULES/workflow.md": {
         "sha256": "033c3ef867149912375d71c45615931aad83983913bd17cc54461bf6abac732f",
         "bytes": 4063
       },
-      "TOOLCHAIN/RULES/working-recipe.md": {
+      "docs/archive/TOOLCHAIN-RULES/working-recipe.md": {
         "sha256": "e5561363b8d40cc74624a5d1f1a041b403cbe990bcc9cac3546cc8def4ade769",
         "bytes": 4960
       },
@@ -2237,28 +2237,28 @@
         "bytes": 534
       },
       "TOOLCHAIN/SYSTEM/config/shared/workflow.json": {
-        "sha256": "3ec585e2a1da873c3c91e4134a207b7e727fb0503994457a2406afe017693976",
-        "bytes": 50645
+        "sha256": "cc6a2119a7443e2793f888728e617a0c18599ba20b2f9842aae892e7ee4070da",
+        "bytes": 51845
       },
       "TOOLCHAIN/SYSTEM/distribution.py": {
-        "sha256": "45b128da7d541ec86fcf86299042859b552ac6566e801a09e9203320ff89c051",
-        "bytes": 8313
+        "sha256": "c61cf67f3324b30e6d96d25d9d84f1e3c6279c9291b1ae1bf0cba6fc2454c2e0",
+        "bytes": 8523
       },
       "TOOLCHAIN/SYSTEM/manager.py": {
-        "sha256": "18de3dadad97a53cc7d2433dab796cda2129359e4bb7cb9454260799777879d9",
-        "bytes": 42474
+        "sha256": "c4b0053f53e56403e10afdea19afef1b66627192b12a40cbee09feac7e30164c",
+        "bytes": 43040
       },
       "TOOLCHAIN/SYSTEM/profiles.py": {
-        "sha256": "00a8fd8c66c420223f58922184b48f4d6e3768ce2a2bed1ea619ad8190f93bbc",
-        "bytes": 12557
+        "sha256": "d544f199183effdf6cade0d4df5f7680843726666a297b38fe9cb5b590749d36",
+        "bytes": 12740
       },
       "TOOLCHAIN/SYSTEM/reference-nonkit.json": {
-        "sha256": "2dbe2924c1c861d0753a6ca911147c9cbb86a48928a9e03520c5506cb0ad3225",
-        "bytes": 110121
+        "sha256": "b350adb0832fe1eaa051b9b1f0fa2ac3808978ad7f3a32f09b39242ffd2acd3f",
+        "bytes": 111518
       },
       "TOOLCHAIN/SYSTEM/reference_closure.py": {
-        "sha256": "4ee1eb07e95fc3dfd98a3c2cdd4cbf47676d46892b62968734e89a14dd0ccc9c",
-        "bytes": 8355
+        "sha256": "2d312a45ef519bde698ebf4a630b2c45556d2dcf21f72e6b86b42c5c1407c87b",
+        "bytes": 8381
       },
       "TOOLCHAIN/SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs": {
         "sha256": "03a962b930a449f625d4975fbf9b8222ad238bd438f8f67b7493fc5ff81d809e",
@@ -2353,8 +2353,8 @@
         "bytes": 1173
       },
       "TOOLCHAIN/SYSTEM/scripts/python/client_profile.py": {
-        "sha256": "ec8f7cb0bb533c00adf485ee2205f4d9fa25aad569b827c765b9ea5179d8bca0",
-        "bytes": 5405
+        "sha256": "05fecf90fc7d6bab988ad0374e999f1f9254f615d061d140e0706a78d0ceaa99",
+        "bytes": 5431
       },
       "TOOLCHAIN/SYSTEM/scripts/python/commercial_motion.py": {
         "sha256": "0bb3cfdb90e9029a6bd34dcea8585e398beb2e16fdf72d6bf40d45109cf60091",
@@ -2377,8 +2377,8 @@
         "bytes": 9606
       },
       "TOOLCHAIN/SYSTEM/scripts/python/kit.py": {
-        "sha256": "9161b8face9c52a37ef5e00f5dea8b59162d8d187b3d7316b450977dca9f63c2",
-        "bytes": 21653
+        "sha256": "622405997f30735f1a6ed26dc1c810112ac269b02b22a566ff705fad9516a2d5",
+        "bytes": 22073
       },
       "TOOLCHAIN/SYSTEM/scripts/python/ledger_quantity_cues.py": {
         "sha256": "1a4a6b0e38996d9ddb8f28631bde704184ea88e60235aa535cc295058683d6bf",
@@ -2449,8 +2449,8 @@
         "bytes": 10185
       },
       "TOOLCHAIN/SYSTEM/scripts/python/routine_consent.py": {
-        "sha256": "ad5d5ca6611238d62b3f293628b318f80bf61ee78d643e398b4248dbb7596d0e",
-        "bytes": 12716
+        "sha256": "93ebfd0411e1468ac8c4db3da8452d7da6833e61e9dd084ca8339958966c09c5",
+        "bytes": 12742
       },
       "TOOLCHAIN/SYSTEM/scripts/python/runlog.py": {
         "sha256": "632c7d8e14e054c6cc70f12c4e8592fd046c9eea29264e1b74ce0214b434ffd4",
@@ -2493,8 +2493,8 @@
         "bytes": 12614
       },
       "TOOLCHAIN/SYSTEM/unified_workflow.py": {
-        "sha256": "e794013bdd94e43d63616549cc59bc00ac9025d7d7f41a2ea89756a5ea06905e",
-        "bytes": 4946
+        "sha256": "570c65cd914cde0066df80595e2071a89a17ab7a94c4dbc28d0a42bb0336b8c5",
+        "bytes": 5028
       },
       "TOOLCHAIN/requirements-publication.txt": {
         "sha256": "41b54a6fb2918667ca47a61d73b522629d84490f3d78f0f20b21135faba10d35",

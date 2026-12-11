@@ -19,7 +19,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
+JOURNAL = ROOT / 'docs/experience-journal.jsonl'
 NATIVE = ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'
 STATIONS = ('topic', 'comparison', 'text', 'voice', 'scene',
             'render', 'publish')

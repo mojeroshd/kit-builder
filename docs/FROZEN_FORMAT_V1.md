@@ -3163,6 +3163,6 @@ Two recorded defects closed at the mechanism level:
   packets the guard now reports E13 as 0 transcripts /
   4 descriptions, E14 as 0/3, E11 as 0/3, and E1's real
   `.vtt` set as 3 transcripts. The convention is written
-  in `TOOLCHAIN/RULES/research-story.md`. Standing
+  in `docs/archive/TOOLCHAIN-RULES/research-story.md`. Standing
   tests: the `PacketComparisonSourceTypes` class in
   `scripts/test_stage_preflight.py`.

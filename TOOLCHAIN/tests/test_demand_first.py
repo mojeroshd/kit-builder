@@ -150,7 +150,7 @@ class DemandFirst(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'legacy signature failed'):A.authorize_owner(proof,{},self.root,current_consent_mode='evidence')
    legacy.assert_called_once()
  def test_no_analytics_gates_in_template(self):
-  template=json.loads((ROOT/'RULES/reference/shared/evidence_templates.json').read_text())['topic_decision']['selection']
+  template=json.loads((ROOT/'../docs/archive/TOOLCHAIN-RULES/reference/shared/evidence_templates.json').read_text())['topic_decision']['selection']
   self.assertEqual(set(template['test_plan']),{'resource_boundary','falsifier','post_publication_observation','stop_condition'})
 
 class TopicMatching(unittest.TestCase):

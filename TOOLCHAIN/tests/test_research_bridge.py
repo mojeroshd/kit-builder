@@ -365,7 +365,7 @@ class ResearchBridgeTests(unittest.TestCase):
     def test_scoring_formula_and_table_bytes_retained(self):
         # Fixed anchor from the supplied CURRENT checkpoint, verified against its ZIP.
         # The older pre-V30.3 anchor was already stale before this milestone.
-        text=(ROOT/'RULES/reference/research/Deep_Research.md').read_text()
+        text=(ROOT/'../docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md').read_text()
         table=text[text.index('| Criterion | Weight |'):text.index('RULES\n',text.index('| Criterion | Weight |'))]
         self.assertEqual(hashlib.sha256(table.encode()).hexdigest(),'c9b8699ef4c4d59014315a827a0867f0f344a8633d2bc93432c351bf8546d4ce')
 

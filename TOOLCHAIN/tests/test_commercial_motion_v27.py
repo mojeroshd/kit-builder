@@ -73,7 +73,7 @@ class Contract(unittest.TestCase):
  def test_all_parent_contracts_unchanged_after_exact_insertions(self):
   for rel in PATCHES:assert_visual_parent(self,rel)
  def test_reference_real_bytes_and_both_export_consumers(self):
-  p=ROOT/'RULES/style-brief.md';self.assertIn(CM.REFERENCE_SHA256,p.read_text());self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),json.loads((ROOT/'SYSTEM/assets/shared/STYLE_REFERENCE/REFERENCE.json').read_text())['brief_sha256'])
+  p=ROOT/'../docs/archive/TOOLCHAIN-RULES/style-brief.md';self.assertIn(CM.REFERENCE_SHA256,p.read_text());self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),json.loads((ROOT/'SYSTEM/assets/shared/STYLE_REFERENCE/REFERENCE.json').read_text())['brief_sha256'])
   for role in ['AI1_Research_Agent','AI2_Pipeline_Agent']:
    self.assertEqual((ROOT/'.work'/role/CM.REFERENCE).read_bytes(),p.read_bytes());self.assertIn('Mandatory current visual baseline',(ROOT/'.work'/role/'START_PROMPT.md').read_text())
  def test_startup_projection_exposes_required_baseline(self):

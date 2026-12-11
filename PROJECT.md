@@ -1,7 +1,7 @@
 > Scope: roadmap. Active rules: docs/RULES.md.
 [Project goal (standing)](docs/DECISIONS.md#project-goal-standing)
 # Project overview
-Active rules: [`docs/RULES.md`](docs/RULES.md). Episode status: [`docs/series-catalogue.json`](docs/series-catalogue.json); pointers: [`docs/ADVISOR_HANDOFF.md`](docs/ADVISOR_HANDOFF.md). Setup and operational commands: [`README.md`](README.md). Lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
+Active rules: [`docs/RULES.md`](docs/RULES.md). Episode status: [`docs/series-catalogue.json`](docs/series-catalogue.json); pointers: [`docs/ADVISOR_HANDOFF.md`](docs/ADVISOR_HANDOFF.md). Setup and operational commands: [`README.md`](README.md). Lessons: `docs/experience-journal.jsonl`.
 ## Destination
 A repeatable kit that delivers publish-ready narrated documentary videos (investigative US financial history, English, real archival visuals) with title/thumbnail concepts per K24, end to end in this repository: research, locked narration, licensed pool, shot list, guarded render, scheduled publication. The production-line stations are internal quality checks; the owner's act is the final viewing, his approval bound to the exact film's hash. Cadence: three long videos per week (Tue/Thu/Sat 16:00 America/New_York) plus one Short every day at 16:20 America/New_York (docs/RULES.md C16).
 ## Stages

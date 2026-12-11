@@ -1,6 +1,6 @@
 # Active rules
 
-This is the only source of active rules. Lessons: TOOLCHAIN/RULES/experience-journal.jsonl. Episode status: docs/series-catalogue.json (single live status) and each episode packet record; pointers: docs/ADVISOR_HANDOFF.md. DECISIONS.md is history/log, not instructions. Anything elsewhere that looks like a rule is not active.
+This is the only source of active rules. Lessons: docs/experience-journal.jsonl. Episode status: docs/series-catalogue.json (single live status) and each episode packet record; pointers: docs/ADVISOR_HANDOFF.md. DECISIONS.md is history/log, not instructions. Anything elsewhere that looks like a rule is not active.
 
 ## Common
 

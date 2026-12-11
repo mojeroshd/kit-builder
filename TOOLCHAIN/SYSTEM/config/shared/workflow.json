@@ -305,7 +305,7 @@
       "SYSTEM/config/shared/OWNER_PREFERENCES.json": "0dfeb913cc9b2028569e1c82e9d2c25259e9e0d5ac76d0071747cb093f16290e",
       "SYSTEM/config/shared/CLEAN_START.json": "c0651ccfae58d67c0be0a721bc4f8607536a4d08643b44289fc7fab828b80f78",
       "SYSTEM/config/shared/CHANNEL_PROFILE.json": "6ee000783ac374e043fb15f238992f98a21bb7522824a159a112e0ee72dfbc6c",
-      "RULES/reference/shared/CHANNEL_VOICE_POLICY.json": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
+      "../docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
       "SYSTEM/config/shared/BRAND_DIRECTION.json": "2dcad53ca05026f12078acd98c5f3bebef2f188d316945396b8b5ff990e538cc"
     },
     "scope": "Preserve exact supplied channel/security/zero-dollar/clean-state configuration; no operational authority"
@@ -340,8 +340,8 @@
       ],
       "action": "One operator continues reversible authorized work to real completion; collect related genuinely missing human decisions together. Use bounded fast-then-comprehensive extraction only after actual fast failure; never retry policy denial.",
       "components": [
-        "RULES/policies.md",
-        "RULES/ai1-autonomy.md"
+        "../docs/archive/TOOLCHAIN-RULES/policies.md",
+        "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md"
       ],
       "maintenance_verification": []
     },
@@ -373,8 +373,8 @@
       ],
       "action": "Retain frozen audio and exact source. ASR punctuation/mismatch triggers diagnosis, not resynthesis. Label approximate timing and use existing short-runtime route, not padding.",
       "components": [
-        "RULES/audio-sync.md",
-        "RULES/audio-workflow.md",
+        "../docs/archive/TOOLCHAIN-RULES/audio-sync.md",
+        "../docs/archive/TOOLCHAIN-RULES/audio-workflow.md",
         "SYSTEM/scripts/python/audioflow/comparison.py"
       ],
       "maintenance_verification": []
@@ -430,8 +430,8 @@
       ],
       "action": "Candidate first, then actual same-byte reviews; experimental scope never becomes formal PASS.",
       "components": [
-        "RULES/policies.md",
-        "RULES/render-output.md"
+        "../docs/archive/TOOLCHAIN-RULES/policies.md",
+        "../docs/archive/TOOLCHAIN-RULES/render-output.md"
       ],
       "maintenance_verification": []
     },
@@ -446,8 +446,8 @@
       ],
       "action": "Inspect actual early/settled and encoded states; check date-to-label association, wrapping and muted meaning. Structural checks are not visual quality.",
       "components": [
-        "RULES/svg-layout.md",
-        "RULES/review/visual-review.md"
+        "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
+        "../docs/archive/TOOLCHAIN-RULES/review/visual-review.md"
       ],
       "maintenance_verification": []
     },
@@ -462,7 +462,7 @@
       "action": "Run actual whole-file decode/probe under production scope; check caption structure and selected display policy before pack, then verify extracted bytes.",
       "components": [
         "SYSTEM/scripts/python/production/publishing.py",
-        "RULES/delivery.md"
+        "../docs/archive/TOOLCHAIN-RULES/delivery.md"
       ],
       "maintenance_verification": []
     },
@@ -542,7 +542,7 @@
       "components": [
         "SYSTEM/scripts/python/execution_readiness.py",
         "SYSTEM/scripts/python/kit.py",
-        "RULES/execution-readiness.md"
+        "../docs/archive/TOOLCHAIN-RULES/execution-readiness.md"
       ],
       "maintenance_verification": [
         "tests/test_execution_readiness_v18.py"
@@ -575,8 +575,8 @@
         "SYSTEM/scripts/python/kit.py",
         "SYSTEM/scripts/python/working_recipe.py",
         "SYSTEM/config/shared/workflow.json",
-        "RULES/reference/research/START_PROMPT.md",
-        "RULES/reference/production/START_PROMPT.md"
+        "../docs/archive/TOOLCHAIN-RULES/reference/research/START_PROMPT.md",
+        "../docs/archive/TOOLCHAIN-RULES/reference/production/START_PROMPT.md"
       ],
       "lessons": [
         "L30"
@@ -599,7 +599,7 @@
       "components": [
         "SYSTEM/scripts/python/synthetic_test.py",
         "SYSTEM/manager.py",
-        "RULES/synthetic-local-test.md"
+        "../docs/archive/TOOLCHAIN-RULES/synthetic-local-test.md"
       ],
       "maintenance_verification": [
         "tests/test_synthetic_local_v21.py"
@@ -625,7 +625,7 @@
         "SYSTEM/scripts/python/research_bridge.py",
         "SYSTEM/scripts/python/owner_state.py",
         "SYSTEM/scripts/python/execution_readiness.py",
-        "RULES/current-consent.md"
+        "../docs/archive/TOOLCHAIN-RULES/current-consent.md"
       ],
       "maintenance_verification": [
         "tests/test_current_consent_v22.py"
@@ -641,7 +641,7 @@
       ],
       "action": "Read the observed pinned CTC execution and saved-output-only triage in RULES/alignment-pilot.md before reinstalling or asking for a full-master review. Use retained emissions to separate spelling, repeated occurrence and crop declarations; prepare only unresolved contexts. This documentation route changes no acceptance or execution requirement.",
       "components": [
-        "RULES/alignment-pilot.md",
+        "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md",
         "SYSTEM/scripts/python/audioflow/ctc_audio.py",
         "SYSTEM/scripts/python/audioflow/ctc_review_axes.py"
       ],
@@ -659,7 +659,7 @@
       "action": "For genuinely marker-absent immutable scripts, explicitly bind complete script-contained review evidence via native explicit-receipt@1; no metadata insertion or weakening B/plan/audio/owner checks. Every read revalidates; no new request/render authority.",
       "components": [
         "SYSTEM/scripts/python/script_locks.py",
-        "RULES/scoped-review.md"
+        "../docs/archive/TOOLCHAIN-RULES/scoped-review.md"
       ],
       "maintenance_verification": [
         "tests/test_listen_headerless_lr01.py"
@@ -677,7 +677,7 @@
       "components": [
         "SYSTEM/scripts/python/production/timing_source_transition.py",
         "SYSTEM/scripts/python/production/check_motion_approval.py",
-        "RULES/limited-timing-source-transition.md"
+        "../docs/archive/TOOLCHAIN-RULES/limited-timing-source-transition.md"
       ],
       "maintenance_verification": [
         "tests/test_limited_timing_transition_lt01.py"
@@ -695,7 +695,7 @@
       "components": [
         "SYSTEM/scripts/python/production/authored_svg_board.py",
         "SYSTEM/scripts/python/production/check.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -711,7 +711,7 @@
         "SYSTEM/scripts/python/production/hygiene_source_transition.py",
         "SYSTEM/scripts/python/production/check_motion_approval.py",
         "SYSTEM/runtime/production/tools/check_presentation_imports.cjs",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -728,7 +728,7 @@
         "SYSTEM/scripts/python/current_consent.py",
         "SYSTEM/scripts/python/project_workflow.py",
         "SYSTEM/scripts/python/production/production_guard.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -746,7 +746,7 @@
         "SYSTEM/distribution.py",
         "SYSTEM/scripts/python/working_recipe.py",
         "SYSTEM/scripts/python/runtime_reuse.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -765,7 +765,7 @@
       "components": [
         "SYSTEM/scripts/python/kit.py",
         "SYSTEM/scripts/python/workflow_checks.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -781,12 +781,12 @@
       ],
       "action": "Before every meaningful step, consult applicable reusable and project-journal lessons; apply tested remedies only under matching conditions. Check valid existing data before statistical/outlier conclusions, disclose insufficiency, and request an export or secure local key rather than silently downgrading. Never automate access to Google AI Studio or Cloud Console. Keep the workflow free-tier/USD0, use the standing Yes only for Google’s specific model-improvement data-use question within an already-authorized action, and keep journal observations, proposals, test evidence, and permissions distinct. Continue unblocked authorized work; batch only indispensable owner questions.",
       "components": [
-        "RULES/policies.md",
-        "RULES/research-story.md",
-        "RULES/ai1-autonomy.md",
-        "RULES/current-consent.md",
-        "RULES/experience-journal.jsonl",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/policies.md",
+        "../docs/archive/TOOLCHAIN-RULES/research-story.md",
+        "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md",
+        "../docs/archive/TOOLCHAIN-RULES/current-consent.md",
+        "../docs/experience-journal.jsonl",
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": []
     },
@@ -802,7 +802,7 @@
       "action": "Expose read-only findings and scoped references in the same compact report; in auto/resume mode request the journal continuation rather than infer a stage or restart research.",
       "components": [
         "SYSTEM/scripts/python/kit.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": [
         "tests/test_episode_lessons_v26.py"
@@ -819,7 +819,7 @@
       "action": "Detect a relocated binding during discovery, preserve originals, and point to the existing exact recovery/setup contract. Exact pinned environment recovery succeeded under separate installation scope; no new attach or gate receipt is inferred.",
       "components": [
         "SYSTEM/scripts/python/workflow_checks.py",
-        "RULES/working-recipe.md"
+        "../docs/archive/TOOLCHAIN-RULES/working-recipe.md"
       ],
       "maintenance_verification": [
         "tests/test_episode_lessons_v26.py"
@@ -836,7 +836,7 @@
       "action": "Surface all required host-local duration dependencies early. Recover exact existing copies and bindings, without issuing new locks or repeating unchanged reviews.",
       "components": [
         "SYSTEM/scripts/python/workflow_checks.py",
-        "RULES/working-recipe.md"
+        "../docs/archive/TOOLCHAIN-RULES/working-recipe.md"
       ],
       "maintenance_verification": [
         "tests/test_episode_lessons_v26.py"
@@ -852,7 +852,7 @@
       ],
       "action": "Check actual route once; retain non-retryable failures. An audio-only MP4 proxy was reported to resolve one ingestion failure, but remains a lossy diagnostic derivative with scoped attribution, not a full video or independent hearing receipt.",
       "components": [
-        "RULES/alignment-pilot.md"
+        "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md"
       ],
       "maintenance_verification": []
     },
@@ -867,7 +867,7 @@
       ],
       "action": "Preserve raw results, label absent annotations unavailable, and keep locked-text comparisons separate. API/model routes discussed but not actually executed remain unverified proposals, not a tested integration.",
       "components": [
-        "RULES/alignment-pilot.md"
+        "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md"
       ],
       "maintenance_verification": []
     },
@@ -880,7 +880,7 @@
       ],
       "action": "Preserve original reports, bind exact reviewed snapshots, recover defining native implementation, and review only consequential deltas. No format companion restamps changed content.",
       "components": [
-        "RULES/scoped-review.md"
+        "../docs/archive/TOOLCHAIN-RULES/scoped-review.md"
       ],
       "maintenance_verification": []
     },
@@ -894,7 +894,7 @@
       ],
       "action": "Deliver the actual requested artifact when the supported route permits. Preserve accepted encoded bytes in publication packing and report technical output properties accurately. A one-off nonfinal render and owner acceptance do not create a native PASS or reusable bypass.",
       "components": [
-        "RULES/delivery.md"
+        "../docs/archive/TOOLCHAIN-RULES/delivery.md"
       ],
       "maintenance_verification": []
     },
@@ -910,9 +910,9 @@
       ],
       "action": "Batch genuine missing inputs, continue unrelated work, reuse accepted unchanged findings, and request only material unresolved contexts through a supported route. Do not treat owner impatience as a fabricated approval.",
       "components": [
-        "RULES/alignment-pilot.md",
-        "RULES/scoped-review.md",
-        "RULES/delivery.md"
+        "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md",
+        "../docs/archive/TOOLCHAIN-RULES/scoped-review.md",
+        "../docs/archive/TOOLCHAIN-RULES/delivery.md"
       ],
       "maintenance_verification": []
     },
@@ -927,7 +927,7 @@
       "components": [
         "SYSTEM/manager.py",
         "SYSTEM/distribution.py",
-        "RULES/maintenance-memory.md"
+        "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md"
       ],
       "maintenance_verification": [
         "tests/test_episode_lessons_v26.py"
@@ -948,7 +948,7 @@
       ],
       "action": "Use the mandatory current V3 visual reference and whole-episode commercial treatment before audio. Bind actual source object action, intermediate-frame collision/order findings and full-candidate craft in existing reviews. Never downgrade to text rectangles plus fades. Historical style approval grants no new execution.",
       "components": [
-        "RULES/commercial-motion.md",
+        "../docs/archive/TOOLCHAIN-RULES/commercial-motion.md",
         "SYSTEM/scripts/python/commercial_motion.py",
         "SYSTEM/assets/production/profiles/authored-svg/Visual.motion.tsx",
         "SYSTEM/runtime/production/tools/svg-structure-scan.cjs"
@@ -967,7 +967,7 @@
       ],
       "action": "Use only the selected Twilio reference, not obsolete example films. Reference presence/hash does not prove visual adoption. Adapt observed craft through current supported primitives; no asset/palette/voice/permission inheritance.",
       "components": [
-        "RULES/commercial-motion.md",
+        "../docs/archive/TOOLCHAIN-RULES/commercial-motion.md",
         "SYSTEM/assets/shared/STYLE_REFERENCE/CRAFT_GUIDE.md",
         "SYSTEM/distribution.py",
         "SYSTEM/config/shared/commercial-motion.json"
@@ -1000,7 +1000,7 @@
   "working_software_recipe": {
     "entry": "python run.py recipe check --project PROJECT",
     "config": "SYSTEM/config/shared/WORKING_RECIPE.json",
-    "policy": "RULES/working-recipe.md",
+    "policy": "../docs/archive/TOOLCHAIN-RULES/working-recipe.md",
     "runtime_selection": "Recorded proven combination; reinstall if needed, never rediscover versions",
     "entry_purpose": "OPTIONAL_DIAGNOSTIC_NOT_A_ROUTINE_STARTUP_STEP",
     "not_authority": true
@@ -1027,7 +1027,7 @@
     "production_gates": "UNCHANGED"
   },
   "current_consent": {
-    "policy": "RULES/current-consent.md",
+    "policy": "../docs/archive/TOOLCHAIN-RULES/current-consent.md",
     "fresh_project_default": true,
     "authentication": "CURRENT_CHAT_RECORDED_UNAUTHENTICATED",
     "mandatory_digital_signature": false,
@@ -1037,8 +1037,8 @@
     "scope": "Actual current user intent; not grant by kit release"
   },
   "portable_memory_contract": {
-    "policy": "RULES/maintenance-memory.md",
-    "canonical": "RULES/experience-journal.jsonl",
+    "policy": "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md",
+    "canonical": "../docs/experience-journal.jsonl",
     "project": "PROJECT/EXPERIENCE_JOURNAL.jsonl",
     "consumer": "SYSTEM/scripts/python/workflow_checks.py:lesson_context",
     "automatic_kit_self_modification": false,
@@ -1047,9 +1047,9 @@
   "revision": "V30_2_TEMPLATE_PROFILES",
   "mandatory_visual_baseline": {
     "policy": "ledger.commercial-motion.v1",
-    "guide": "RULES/commercial-motion.md",
+    "guide": "../docs/archive/TOOLCHAIN-RULES/commercial-motion.md",
     "profile": "SYSTEM/config/shared/commercial-motion.json",
-    "reference": "RULES/style-brief.md",
+    "reference": "../docs/archive/TOOLCHAIN-RULES/style-brief.md",
     "whole_episode": true,
     "acceptance_inherited": false
   },

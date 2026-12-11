@@ -75,5 +75,5 @@ that cannot be tied to all three is rewritten or cut.
 
 Beats are retired as the top-level structure. A beat remains a free
 writing unit inside a section — one meaningful narrative turn, as
-TOOLCHAIN/RULES/story_craft.md defines it — but no beat count, quota or
+docs/story_craft.md defines it — but no beat count, quota or
 checklist stands above the eight sections.

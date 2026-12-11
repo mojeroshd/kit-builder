@@ -1,0 +1,3 @@
+> **ARCHIVED 2026-12-11 — historical material only, not live rules.** This folder was `TOOLCHAIN/RULES/`; it moved here whole. Live files moved out first: experience journal → `docs/experience-journal.jsonl`, thumbnail contract → `docs/thumbnail-policy.md`, story craft → `docs/story_craft.md`. Active rules are `docs/RULES.md` and the production line is `docs/PRODUCTION-LINE.md`. Do not cite anything here as a current rule.
+
+Historical toolchain policy and workflow files remain available for their documented old workflow and interface context; their historical commands are not the active production path.

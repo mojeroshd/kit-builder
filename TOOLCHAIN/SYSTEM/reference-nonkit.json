@@ -5,19 +5,19 @@
     "destination/public/audio/review.wav": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
     "destination/src/data/spans.json": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET"
   },
-  "TOOLCHAIN/RULES/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/README.md": {
     "audio-workflow.md/audio-sync.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "production.md/delivery.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "shots.md/animation.md/svg-layout.md/typography.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH"
   },
-  "TOOLCHAIN/RULES/adaptive-duration.md": {
+  "docs/archive/TOOLCHAIN-RULES/adaptive-duration.md": {
     "pre-audio-duration-plan.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/agent-practice-license.txt": {
+  "docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt": {
     "skills/audit-agent-run-evidence/SKILL.md": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
     "skills/fact-check-x-complete/SKILL.md": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET"
   },
-  "TOOLCHAIN/RULES/alignment-pilot.md": {
+  "docs/archive/TOOLCHAIN-RULES/alignment-pilot.md": {
     "HOST/src/data/timing.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "KIT/.work/AI2_Pipeline_Agent/production_guard.py": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "KIT/run.py": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -25,10 +25,10 @@
     "prepared.plan.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "run_remaining.py": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/audio-sync.md": {
+  "docs/archive/TOOLCHAIN-RULES/audio-sync.md": {
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/audio-workflow.md": {
+  "docs/archive/TOOLCHAIN-RULES/audio-workflow.md": {
     "../my-project/audio.project.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "PLAN.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -45,16 +45,16 @@
     "words.bound.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "words.proposed.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/brand.md": {
+  "docs/archive/TOOLCHAIN-RULES/brand.md": {
     "svg-primary-contract.md/svg-layout-clearance.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH"
   },
-  "TOOLCHAIN/RULES/channel-execution.md": {
+  "docs/archive/TOOLCHAIN-RULES/channel-execution.md": {
     ".owner.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "EpisodeVisual.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "OWNER_HELD/recovery.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "outside/episode.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/client-profiles.md": {
+  "docs/archive/TOOLCHAIN-RULES/client-profiles.md": {
     "MIGRATION.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "PUBLICATION.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "explicit-profile.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -62,10 +62,10 @@
     "path/to/resolved-profile.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "resolved-profile.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/current-consent.md": {
+  "docs/archive/TOOLCHAIN-RULES/current-consent.md": {
     ".owner.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/delivery.md": {
+  "docs/archive/TOOLCHAIN-RULES/delivery.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -73,14 +73,14 @@
     "pnpm-workspace.yaml": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "whoosh/hit/riser/glitch/tick.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/execution-hygiene.md": {
+  "docs/archive/TOOLCHAIN-RULES/execution-hygiene.md": {
     "runlog.jsonl": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/execution-readiness.md": {
+  "docs/archive/TOOLCHAIN-RULES/execution-readiness.md": {
     "RELATIVE.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "RELATIVE.jsonl": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/experience-journal.jsonl": {
+  "docs/experience-journal.jsonl": {
     "CONSOLIDATION_REPORT_FA.md": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
     "PUBLICATION_DELIVERY.json": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
     "PUBLICATION_pack-result.json": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
@@ -92,11 +92,11 @@
     "REVISION_TEST_ATTEMPTS/first-111-tests.json": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET",
     "original_experience_journal.md": "HISTORICAL_PROVENANCE_NOT_RUNTIME_OPEN_TARGET"
   },
-  "TOOLCHAIN/RULES/maintenance-release.md": {
+  "docs/archive/TOOLCHAIN-RULES/maintenance-release.md": {
     "PACK_MANIFEST.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "absolute/new.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/manual-chat.md": {
+  "docs/archive/TOOLCHAIN-RULES/manual-chat.md": {
     ".owner.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     ".work/AI2_Pipeline_Agent/TOOLCHAIN_MODULES.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "saved/ACTIVE_SESSION.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -105,7 +105,7 @@
     "saved/MANUAL_HEAD.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "saved/OWNER_STATE.jsonl": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/offline-authoring.md": {
+  "docs/archive/TOOLCHAIN-RULES/offline-authoring.md": {
     "EXISTING_BRIEF.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "EXISTING_OUTLINE.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "OFFLINE_DRAFTS/script-v1.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -114,63 +114,63 @@
     "ORIGINAL_EPISODEPACK.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "script-v2.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/owner-audio.md": {
+  "docs/archive/TOOLCHAIN-RULES/owner-audio.md": {
     "ALIGNMENT_REPORT.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "HOST/src/data/timing.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "LISTENING_CHECKPOINTS.json": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
-  "TOOLCHAIN/RULES/production-profiles.md": {
+  "docs/archive/TOOLCHAIN-RULES/production-profiles.md": {
     "EpisodeVisual.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Visual.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "production-profile.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/production.md": {
+  "docs/archive/TOOLCHAIN-RULES/production.md": {
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "pnpm-workspace.yaml": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/README.md": {
     "04_REMOTION_EPISODE/public/audio/narration.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "04_REMOTION_EPISODE/src/data/spans.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "narration.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "pnpm-workspace.yaml": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "three.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md": {
     "github.com/rsms/inter/blob/master/docs/font-files/InterVariable.woff2": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md": {
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "04_REMOTION_EPISODE/public/audio/narration.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "04_REMOTION_EPISODE/src/data/spans.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md": {
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Toolchain_LedgerAndTime_v3.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/VISUAL_SIGNATURE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/VISUAL_SIGNATURE.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "04_REMOTION_EPISODE/src/data/cinema.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/semantic/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/semantic/README.md": {
     "SEMANTIC_REVIEW.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "frames/f0900.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "my_unseen_cases.jsonl": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "thumb_1.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/emil-motion/review-animations.SKILL.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/emil-motion/review-animations.SKILL.md": {
     "STANDARDS.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/premium-dark-3d/SKILL.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/premium-dark-3d/SKILL.md": {
     "three.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/SKILL.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/SKILL.md": {
     "Express.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/REFERENCE.md": {
     "www.remotion.dev/docs/captions/caption.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/display-captions.md": {
     "basic-captions.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "next.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "opening.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -178,7 +178,7 @@
     "www.remotion.dev/docs/captions/caption.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/elements/captions/basic-captions.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-captions/transcribe-captions.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "captions123.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "www.remotion.dev/docs/whisper-webgpu.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
@@ -186,41 +186,41 @@
     "www.remotion.dev/docs/whisper-webgpu/resample-to-16khz.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/whisper-webgpu/transcribe.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-create/REFERENCE.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-docs/REFERENCE.md": {
     "www.remotion.dev/docs/lambda/rendermediaonlambda.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/sequence.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/use-video-config.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-interactivity/REFERENCE.md": {
     "LowerThird.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "remotion.media/image.jpeg": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/studio/make-component-interactive.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md": {
     "Cesium.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "out.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "out.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "tile.googleapis.com/v1/3dtiles/root.json": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md": {
     "demotiles.maplibre.org/style.json": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "dist/maplibre-gl-worker.mjs": "INSTALLED_DEPENDENCY_PATH_REQUIRES_EXISTING_SCOPED_SETUP"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md": {
     "www.remotion.dev/docs/delay-render.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/interactive.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md": {
     "locator-map.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/3d.md": {
     "Three.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/REFERENCE.md": {
     "LowerThird.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "MyScene.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Three.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -228,55 +228,55 @@
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "video.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/audio-visualization.md": {
     "podcast.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "voice.wav": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/calculate-metadata.md": {
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "response.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/compositions.md": {
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/connected-compositions.md": {
     "Chapter.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "MyVideo.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/cropping.md": {
     "photo.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/effects.md": {
     "image.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "packages/example/src/EffectsTestbed/sample-posterize-2d.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "packages/example/src/EffectsTestbed/sample-rgb-shift-webgl.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/embedding-videos.md": {
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "video.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/ffmpeg.md": {
     "input.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "video.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/images.md": {
     "photo.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/local-fonts.md": {
     "Inter-Bold.woff2": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Inter-Regular.woff2": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "MyFont-Regular.woff2": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "font.woff2": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/lottie.md": {
     "assets4.lottiefiles.com/packages/lf20_zyquagfl.json": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "data.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/multi-scene-video.md": {
     "MyVideo.tsx": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/sfx.md": {
     "remotion.media/anime-wow.wav": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "remotion.media/bone-crack.wav": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "remotion.media/bruh.wav": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
@@ -310,54 +310,54 @@
     "remotion.media/windows-xp-error.wav": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "remotion.media/yippee.wav": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/video-editing.md": {
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "remotion.media/video.webm": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/voiceover.md": {
     "generate-voiceover.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/REFERENCE.md": {
     "mediabunny.dev/llms.txt": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-audio-duration.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "get-audio-duration.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-dimensions.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "video.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-multimedia/get-video-duration.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "remotion.media/video.mp4": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "video.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/REFERENCE.md": {
     "www.remotion.dev/docs/cli/render.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/cli/still.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-render/transparent-videos.md": {
     "out.webm": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/REFERENCE.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "www.remotion.dev/docs/angular.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/svelte.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/vue.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/framework.md": {
     "Express.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Next.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "www.remotion.dev/docs/brownfield-installation.md": "EXTERNAL_DOCUMENTATION_URL"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/player.md": {
     "www.remotion.dev/docs/dynamic-metadata.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/player/player.md": "EXTERNAL_DOCUMENTATION_URL"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-saas/rendering.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "www.remotion.dev/docs/azure-container-apps.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/cloudflare-containers.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
@@ -370,14 +370,14 @@
     "www.remotion.dev/docs/vercel-sandbox.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "www.remotion.dev/docs/lambda/setup.md": "EXTERNAL_DOCUMENTATION_URL"
   },
-  "TOOLCHAIN/RULES/reference/research/AUTOMATIC_SPOKEN_QA.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/AUTOMATIC_SPOKEN_QA.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/Deep_Research.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md": {
     "POLICY_BRIEF.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/EPISODE_PACK_CONTRACT.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -390,29 +390,29 @@
     "native/transcript_gate.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "transcript_gate.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md": {
     "videos.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "videos_batch_1.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "videos_batch_2.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "videos_batch_N.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md": {
     "videos_batch_1.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "videos_batch_2.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md": {
     "HANDOFF_README.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "_E1.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Research-to-Series-Architect-v1.2.2.md": {
     "03_PUBLISHING.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "_E1.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md": {
     "YouTube.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "youtubei.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/README.md": {
     "Node.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "YouTube.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "manifest.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -422,11 +422,11 @@
     "youtube_audit_source_pack.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "youtubei.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md": {
     "github.com/LuanRT/YouTube.js": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "youtubei.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/youtube-outlier-research-v1.10.1/README.md": {
     "config.yaml": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "keywords.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "manifest.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -434,14 +434,14 @@
     "research_summary.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "videos.txt": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/VISUAL_SIGNATURE.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/VISUAL_SIGNATURE.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "04_REMOTION_EPISODE/src/data/cinema.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/research/skills/premium-dark-3d/SKILL.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/research/skills/premium-dark-3d/SKILL.md": {
     "three.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/EVIDENCE_TOOLS.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/EVIDENCE_TOOLS.md": {
     "analysis-pack.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "caption-receipt.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "diagnostics.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
@@ -452,126 +452,126 @@
     "spec.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "tracks.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/RED_LINES_CHECKLIST.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/RED_LINES_CHECKLIST.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/YOUTUBE_ACCESS_POLICY.md": {
     "YouTube.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "github.com/LuanRT/YouTube.js": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "youtubei.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/filetype-sort/README.md": {
     "03d.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "output.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/shape-sort/README.md": {
     "03d.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "output.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion-examples/svg-reflow/README.md": {
     "03d.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "Anime.js": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "output.mp4": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/SKILL.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/SKILL.md": {
     "examples.md/examples-index.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "icon-roles.md/svg-assets.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "scene-grammar.md/reveal-contract.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "visual-verbs.md/verb-contracts.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/audit-binding-contract.md": {
     "digits.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "frame-digits.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "element-digits.png": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/connected-scenes.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/connected-scenes.md": {
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/connected-compositions.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/diagnostics.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/diagnostics.md": {
     "snapshot.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/editable-presentation.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/editable-presentation.md": {
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-interactivity/SKILL.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md": {
     "path/to/000.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "path/to/001.png": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/map-integrity.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/map-integrity.md": {
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-maps/techniques/maplibre/TECHNIQUE.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-maps/techniques/maptiler/references/map-data-sources.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-maps/techniques/maptiler/references/render-stability.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/module-routing.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/module-routing.md": {
     "motion-module-selection.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "qa.md/diagnostics.md": "COMPACT_RULE_DOCUMENT_LIST"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-compatibility.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-compatibility.md": {
     "RELEASE_EVIDENCE_v13.10/native-api-probe.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/native-svg-effects.md": {
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-interactivity/SKILL.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/effects.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/motion-blur.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/qa.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/qa.md": {
     "AI2_VISUAL_EVIDENCE.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/readiness-and-zoom.md": {
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/measuring-dom-nodes.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/timing.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/remotion-dev/skills/blob/7ba4dcf8ebe1626b00baa41e1f2478113719b60b/skills/remotion-markup/transitions.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption-v1316.md": {
     "diagnostics.md/qa.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "github.com/remotion-dev/remotion/blob/main/LICENSE.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/research-adoption.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/research-adoption.md": {
     "github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/export-registry.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/semantic-patterns.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/dmtrKovalenko/fframes/blob/main/skills/fframes-video/SKILL.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION",
     "github.com/geeklee/srt-whiteboard-animation/blob/main/SKILL.md": "EXTERNAL_URL_OR_INSTALLED_PACKAGE_DOCUMENTATION"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/runtime-resolution-contract.md": {
     ".d.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/reference/shared/skills/svg-flow-kit/README.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/shared/skills/svg-flow-kit/README.md": {
     "pathAdapter.ts/DrawnPath.tsx": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH"
   },
-  "TOOLCHAIN/RULES/research-story.md": {
+  "docs/archive/TOOLCHAIN-RULES/research-story.md": {
     "REGISTRY_ROW.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/review/final-qa.md": {
+  "docs/archive/TOOLCHAIN-RULES/review/final-qa.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "02_STORYBOARD.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "03_PUBLISHING.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/review/visual-review.md": {
+  "docs/archive/TOOLCHAIN-RULES/review/visual-review.md": {
     "svg-primary-contract.md/svg-layout-clearance.md": "COMPACT_DOCUMENT_LIST_NOT_SINGLE_PATH",
     "svg-primary-contract.md/svg-layout-clearance.md/svg-flow-qa.md": "COMPACT_RULE_DOCUMENT_LIST"
   },
-  "TOOLCHAIN/RULES/scoped-review.md": {
+  "docs/archive/TOOLCHAIN-RULES/scoped-review.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/story_craft.md": {
+  "docs/story_craft.md": {
     "00_PLAN.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/svg-layout.md": {
+  "docs/archive/TOOLCHAIN-RULES/svg-layout.md": {
     "svg-flow-kit/math.ts": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/thumbnail-policy.md": {
+  "docs/thumbnail-policy.md": {
     "01_A.jpg": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "02_B.jpg": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "path/outside/PUBLICATION.zip": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "path/to/quality/THUMBNAIL_TECHNICAL_CHECK.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT",
     "03_C.jpg": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
-  "TOOLCHAIN/RULES/workflow.md": {
+  "docs/archive/TOOLCHAIN-RULES/workflow.md": {
     "HOST/01_SCRIPT.md": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
-  "TOOLCHAIN/RULES/working-recipe.md": {
+  "docs/archive/TOOLCHAIN-RULES/working-recipe.md": {
     "runtime-reuse.json": "PROJECT_OR_TOOL_OUTPUT_PARAMETER_OR_DOCUMENTED_EXAMPLE_NOT_KIT_INPUT"
   },
   "TOOLCHAIN/SYSTEM/assets/production/profiles/authored-svg/AudioFlowDiagnosticNarration.tsx": {
@@ -1374,10 +1374,10 @@
   "TOOLCHAIN/README.md": {
     "absolute/new.zip": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
-  "TOOLCHAIN/RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md": {
+  "docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-markup/html-in-canvas.md": {
     "github.com/remotion-dev/remotion/blob/main/packages/docs/components/demos/HtmlInCanvasDocsDemoWebGL.tsx": "EXTERNAL_DOCUMENTATION_URL"
   },
-  "TOOLCHAIN/RULES/short-runtime-compatibility.md": {
+  "docs/archive/TOOLCHAIN-RULES/short-runtime-compatibility.md": {
     "01_SCRIPT.short-plan.json": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
   "TOOLCHAIN/SYSTEM/config/shared/AUDIO_POLICY.json": {
@@ -1386,7 +1386,7 @@
   "TOOLCHAIN/SYSTEM/runtime/production/tools/check_presentation_imports.cjs": {
     "...ts": "PROJECT_GENERATED_REPORT_OR_DOCUMENTED_EXAMPLE"
   },
-  "TOOLCHAIN/RULES/scene-templates.md": {
+  "docs/archive/TOOLCHAIN-RULES/scene-templates.md": {
     "SCENE_COMPILE_REPORT.json": "PROJECT_GENERATED_SOURCE_OR_REPORT_NOT_KIT_INPUT",
     "runlog.jsonl": "PROJECT_GENERATED_SOURCE_OR_REPORT_NOT_KIT_INPUT"
   },

@@ -74,7 +74,7 @@ def inspect_project(root,stage='auto',host=None,audio_config=None,require_execut
  integrity=verify()
  from workflow_checks import discover,lesson_context
  discovered=discover(root,host,audio_config)
- journal_path=CANONICAL/'RULES/experience-journal.jsonl' if CANONICAL else BASE/JOURNAL
+ journal_path=CANONICAL/'../docs/experience-journal.jsonl' if CANONICAL else BASE/JOURNAL
  lessons=lesson_context(root,stage,workflow(),journal_path)
  from runtime_reuse import discover as discover_runtime
  reuse=discover_runtime(root)
@@ -157,7 +157,7 @@ def compact_report(info):
  resume=bool(markers.get('PROJECT.json') or markers.get('OFFLINE_AUTHORING.json') or info.get('operational_observations'))
  lessons=info.get('lessons_consulted',{})
  actions=lessons.get('actions',[])
- references=sorted({c for row in actions for c in row.get('components',[]) if c.startswith('RULES/')})
+ references=sorted({c for row in actions for c in row.get('components',[]) if c.startswith('../docs/archive/TOOLCHAIN-RULES/')})
  # Preserve status/exit-code and native gates; project-stage blockage is not a
  # blanket ban on independent local authoring. No readiness or authority inferred.
  status=info['status'];blocked=status.startswith('BLOCKED')
