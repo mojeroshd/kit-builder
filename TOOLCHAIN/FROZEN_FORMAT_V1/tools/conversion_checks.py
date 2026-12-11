@@ -233,9 +233,16 @@ _DATE_PREPOSITIONS = {
 }
 
 
-def _figures_in(text):
-    """Digit figures in narration text as (written, value,
-    decimals, scale).
+def _digit_scan(text):
+    """Digit figures + bare years in narration text.
+
+    Returns (figures, years): figures are (written, value,
+    decimals, scale); years are (written, value) for bare
+    years in date positions. A bare year is not a figure,
+    but it is not free either (verification round-2
+    Batch 2): the caller accounts for it against the
+    ledger or a date exemption — it used to vanish here,
+    so "in 1779" needed no backing at all.
 
     Red-team landed 1 (executed): the old scan skipped
     almost every prose figure — the regex's leading
@@ -252,6 +259,7 @@ def _figures_in(text):
     date position — "1500 banks failed" is a count."""
     text = re.sub(r"\]\([^)]*\)", "]", text)
     out = []
+    years = []
     for m in _FIGURE.finditer(text):
         num = m.group("num")
         # A digit run fused to a letter (E17, C12, 1080p)
@@ -286,6 +294,7 @@ def _figures_in(text):
             nxt = next_words[0] if next_words else ""
             if prev in _DATE_PREPOSITIONS \
                     or nxt not in _COUNT_NOUNS:
+                years.append((m.group(0).strip(), core))
                 continue  # bare year in a date position
         dec = len(num.split(".")[1]) if "." in num else 0
         value = core * scale
@@ -293,12 +302,340 @@ def _figures_in(text):
             value = -value
         out.append((m.group(0).strip(), value, dec,
                     scale))
-    return out
+    return out, years
+
+
+def _figures_in(text):
+    return _digit_scan(text)[0]
 
 
 # Public name for X8's reuse (Batch C item 10): the
 # narration-figure scan has one home.
 figures_in = _figures_in
+
+
+# ---------------------------------------------------------------
+# Spelled-out figures (verification round-2 Batch 2, item 4).
+# Narration is written in words for TTS, so the digit scan
+# saw NOTHING in "Sixty-three million in 1778, and nearly
+# as much again in 1779" — the exact E18 wrong line read
+# PASS with zero figures. Number words now extract and
+# bind to ledger values exactly like digit figures.
+# Extraction boundary, stated: a spelled number is a
+# figure when it carries a scale (hundred/thousand/
+# million/billion/trillion), is a teen/tens value (>= 10),
+# is a percent, or is a unit (1-9) directly before a count
+# noun ("five banks", "three dollars"). A bare unit with
+# no count noun ("one of them", "two of the men" — wait,
+# "two men" binds) is prose, not a figure: "one" the
+# pronoun must not demand a ledger row. Ordinals
+# (first/second/third) are not figures. Spelled years
+# ("seventeen seventy-eight") are years, accounted like
+# bare digit years, never figures.
+# ---------------------------------------------------------------
+
+_UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3,
+          "four": 4, "five": 5, "six": 6, "seven": 7,
+          "eight": 8, "nine": 9}
+_TEENS = {"ten": 10, "eleven": 11, "twelve": 12,
+          "thirteen": 13, "fourteen": 14, "fifteen": 15,
+          "sixteen": 16, "seventeen": 17, "eighteen": 18,
+          "nineteen": 19}
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40,
+         "fifty": 50, "sixty": 60, "seventy": 70,
+         "eighty": 80, "ninety": 90}
+_BIG_SCALES = {"thousand": 1e3, "million": 1e6,
+               "billion": 1e9, "trillion": 1e12}
+_SPELLED_COUNT_NOUNS = _COUNT_NOUNS | {
+    "dollars", "cents", "percent", "years", "months",
+    "days", "weeks", "hours", "minutes", "seconds",
+    "times", "states", "votes", "ounces", "pounds",
+    "tons", "miles", "acres", "barrels", "bushels",
+    "shares", "notes", "coins", "members", "accounts",
+    "loans", "branches", "firms", "companies",
+    "families", "homes", "deaths", "lives", "people",
+    "men", "women", "workers", "soldiers", "banks",
+    "depositors", "customers", "bank", "dollar", "cent",
+    "year", "month", "day", "week", "hour", "minute",
+    "second", "state", "vote", "ounce", "pound", "ton",
+    "mile", "acre", "barrel", "bushel", "share", "note",
+    "coin", "member", "account", "loan", "branch",
+    "firm", "company", "family", "home", "death", "life",
+    "person", "man", "woman", "worker", "soldier",
+    "depositor", "customer"}
+_CENTURY_WORDS = {"fifteen": 15, "sixteen": 16,
+                  "seventeen": 17, "eighteen": 18,
+                  "nineteen": 19}
+
+
+def _word_tokens(text):
+    """[(word, start, end)] lowercased; hyphenated words
+    split into adjacent tokens sharing the span edges."""
+    toks = []
+    for m in re.finditer(r"[A-Za-z]+(?:-[A-Za-z]+)*", text):
+        pos = m.start()
+        for part in m.group(0).split("-"):
+            toks.append((part.lower(), pos,
+                         pos + len(part)))
+            pos += len(part) + 1
+    return toks
+
+
+def _parse_small(toks, i):
+    """A <1000 group at toks[i]: (value, next_i,
+    used_hundred) or None."""
+    if i >= len(toks):
+        return None
+    word = toks[i][0]
+    if word in _UNITS and _UNITS[word] > 0:
+        if i + 1 < len(toks) and toks[i + 1][0] == "hundred":
+            value = _UNITS[word] * 100
+            j = i + 2
+            if j < len(toks) and toks[j][0] == "and":
+                j += 1
+            rest = _parse_under100(toks, j)
+            if rest is not None:
+                value += rest[0]
+                j = rest[1]
+            return value, j, True
+        return _UNITS[word], i + 1, False
+    return _parse_under100(toks, i)
+
+
+def _parse_under100(toks, i):
+    if i >= len(toks):
+        return None
+    word = toks[i][0]
+    if word in _TENS:
+        value = _TENS[word]
+        j = i + 1
+        if j < len(toks) and toks[j][0] in _UNITS \
+                and _UNITS[toks[j][0]] > 0:
+            value += _UNITS[toks[j][0]]
+            j += 1
+        return value, j, False
+    if word in _TEENS:
+        return _TEENS[word], i + 1, False
+    if word in _UNITS and _UNITS[word] > 0:
+        return _UNITS[word], i + 1, False
+    return None
+
+
+def _parse_spelled(toks, i):
+    """A spelled number at toks[i], or None.
+
+    Returns dict(value, next_i, dec, scale, has_scale).
+    Grammar: [minus] (half|quarter [a] big-scale |
+    a/an (hundred|big-scale) [groups] | small groups with
+    descending big scales | small point digit-words
+    [big-scale]), optional percent tail."""
+    j = i
+    sign = 1.0
+    if j < len(toks) and toks[j][0] in ("minus", "negative"):
+        sign = -1.0
+        j += 1
+    if j >= len(toks):
+        return None
+    word = toks[j][0]
+    if word in ("half", "quarter"):
+        k = j + 1
+        if k < len(toks) and toks[k][0] in ("a", "an"):
+            k += 1
+        if k < len(toks) and toks[k][0] in _BIG_SCALES:
+            scale = _BIG_SCALES[toks[k][0]]
+            frac = 0.5 if word == "half" else 0.25
+            return {"value": sign * frac * scale,
+                    "next_i": k + 1, "dec": 2,
+                    "scale": scale, "has_scale": True}
+        return None
+    if word in ("a", "an"):
+        k = j + 1
+        if k < len(toks) and toks[k][0] == "hundred":
+            value, nxt = 100, k + 1
+            if nxt < len(toks) and toks[nxt][0] == "and":
+                nxt += 1
+            tail = _parse_under100(toks, nxt)
+            if tail is not None:
+                value += tail[0]
+                nxt = tail[1]
+            return _spelled_groups(toks, value, nxt, sign,
+                                   hundred=True)
+        if k < len(toks) and toks[k][0] in _BIG_SCALES:
+            scale = _BIG_SCALES[toks[k][0]]
+            return {"value": sign * scale, "next_i": k + 1,
+                    "dec": 0, "scale": scale,
+                    "has_scale": True}
+        return None
+    small = _parse_small(toks, j)
+    if small is None:
+        return None
+    value, nxt, hundred = small
+    # Decimal: "two point five million".
+    if nxt < len(toks) and toks[nxt][0] == "point":
+        digits = []
+        k = nxt + 1
+        while k < len(toks) and toks[k][0] in _UNITS:
+            digits.append(str(_UNITS[toks[k][0]]))
+            k += 1
+        if digits:
+            dec = len(digits)
+            value = value + int("".join(digits)) / 10 ** dec
+            scale = 1.0
+            if k < len(toks) and toks[k][0] in _BIG_SCALES:
+                scale = _BIG_SCALES[toks[k][0]]
+                value *= scale
+                k += 1
+            return {"value": sign * value, "next_i": k,
+                    "dec": dec, "scale": scale,
+                    "has_scale": scale > 1.0}
+    return _spelled_groups(toks, value, nxt, sign,
+                           hundred=hundred)
+
+
+def _spelled_groups(toks, value, nxt, sign, hundred=False):
+    """Descending big-scale groups after a first small
+    group: "sixty-three million", "one million two
+    hundred thousand", "five hundred"."""
+    total = 0.0
+    last_scale = None
+    scale_used = 1.0
+    has_scale = hundred
+    while True:
+        if nxt < len(toks) and toks[nxt][0] in _BIG_SCALES:
+            scale = _BIG_SCALES[toks[nxt][0]]
+            if last_scale is not None and scale >= last_scale:
+                break
+            total += value * scale
+            if scale_used == 1.0:
+                scale_used = scale
+            has_scale = True
+            last_scale = scale
+            nxt += 1
+            if nxt < len(toks) and toks[nxt][0] == "and":
+                nxt += 1
+            small = _parse_small(toks, nxt)
+            if small is None:
+                value = None
+                break
+            value, nxt, hund = small
+            has_scale = has_scale or hund
+            continue
+        total += value
+        break
+    return {"value": sign * total, "next_i": nxt,
+            "dec": 0, "scale": scale_used,
+            "has_scale": has_scale}
+
+
+def _spelled_year(toks, i):
+    """A spelled year at toks[i]: (value, next_i) or
+    None. "seventeen seventy-eight", "nineteen oh five",
+    "eighteen hundred" (not before a count noun), and
+    "twenty twenty-six" in a date position."""
+    if i >= len(toks):
+        return None
+    word = toks[i][0]
+    prev = toks[i - 1][0] if i else ""
+    nxt_word = lambda k: toks[k][0] if k < len(toks) \
+        else ""
+    if word in _CENTURY_WORDS:
+        century = _CENTURY_WORDS[word] * 100
+        rest = nxt_word(i + 1)
+        if rest in ("oh", "zero") \
+                and nxt_word(i + 2) in _UNITS:
+            return century + _UNITS[nxt_word(i + 2)], i + 3
+        if rest == "hundred" \
+                and nxt_word(i + 2) not in \
+                _SPELLED_COUNT_NOUNS:
+            return century, i + 2
+        under = _parse_under100(toks, i + 1)
+        if under is not None and under[0] >= 10 \
+                and nxt_word(under[1]) not in _BIG_SCALES \
+                and nxt_word(under[1]) != "hundred":
+            return century + under[0], under[1]
+        return None
+    if word == "twenty":
+        # "twenty twenty-six" is not a quantity parse
+        # (two adjacent figures); it is a year unless a
+        # count noun/scale makes it data.
+        under = _parse_under100(toks, i + 1)
+        if under is not None and 10 <= under[0] <= 99 \
+                and nxt_word(under[1]) not in \
+                _SPELLED_COUNT_NOUNS \
+                and nxt_word(under[1]) not in _BIG_SCALES:
+            return 2000 + under[0], under[1]
+    return None
+
+
+def _spelled_scan(text):
+    """(figures, years) spelled out in words; figure
+    tuples match the digit scan's shape."""
+    text = re.sub(r"\]\([^)]*\)", "]", text)
+    toks = _word_tokens(text)
+    figures = []
+    years = []
+    i = 0
+    while i < len(toks):
+        year = _spelled_year(toks, i)
+        if year is not None:
+            value, nxt = year
+            years.append((text[toks[i][1]:toks[nxt - 1][2]],
+                          float(value)))
+            i = nxt
+            continue
+        parsed = _parse_spelled(toks, i)
+        if parsed is None:
+            i += 1
+            continue
+        nxt = parsed["next_i"]
+        percent = nxt < len(toks) \
+            and toks[nxt][0] == "percent"
+        if percent:
+            nxt += 1
+        following = toks[nxt][0] if nxt < len(toks) else ""
+        is_figure = parsed["has_scale"] or percent \
+            or abs(parsed["value"]) >= 10 \
+            or following in _SPELLED_COUNT_NOUNS
+        if is_figure:
+            figures.append((
+                text[toks[i][1]:toks[nxt - 1][2]],
+                parsed["value"], parsed["dec"],
+                parsed["scale"]))
+            i = nxt
+        else:
+            i += 1
+    return figures, years
+
+
+def spelled_figures_in(text):
+    """Spelled-out figures: (written, value, dec, scale)."""
+    return _spelled_scan(text)[0]
+
+
+def years_in(text):
+    """Bare years, digit or spelled, in date positions:
+    (written, value). Each must be accounted for — a
+    ledger claim stating it, or a date exemption."""
+    return _digit_scan(text)[1] + _spelled_scan(text)[1]
+
+
+_COMPARISON = re.compile(
+    r"\b(?:nearly|almost|about|roughly|just)?\s*"
+    r"as (?:much|many) again\b"
+    r"|\b(?:nearly|almost|about|roughly)?\s*"
+    r"(?:twice|double|triple|half) as (?:much|many)\b"
+    r"|\b\w+ times as (?:much|many)\b"
+    r"|\b(?:doubled|tripled|halved)\b")
+
+
+def comparisons_in(text):
+    """Relative-comparison phrases ("nearly as much
+    again", "twice as much", "doubled"): a comparison is
+    a factual claim about two figures and must be
+    accounted in the ledger, not floated past the figure
+    scan — the E18 wrong-1779 line hid inside one."""
+    return [re.sub(r"\s+", " ", m.group(0)).strip()
+            for m in _COMPARISON.finditer(text.lower())]
 
 
 def _matches(value, dec, scale, candidates):
@@ -317,25 +654,43 @@ def _matches(value, dec, scale, candidates):
 
 
 def x3_narration_numbers(narration, ledger_values,
-                         spoken_figures=None):
-    """Every digit figure in the narration binds the
-    claim ledger, directly or through a declared
-    rounding whose exact value the ledger states.
+                         spoken_figures=None,
+                         comparisons=None,
+                         accounted_years=None):
+    """Every figure in the narration binds the claim
+    ledger, directly or through a declared rounding
+    whose exact value the ledger states.
 
     ledger_values: iterable of numbers the ledger states/
     designates. spoken_figures: manifest entries
     {exact, spoken, ...} — a narration figure equal to a
     declared spoken rounding binds only when that entry's
     exact value itself binds the ledger (a rounding of an
-    unsourced number is still unsourced). Spelled-out
-    figures are the manifest/pronounceability surface,
-    recorded as this check's stated boundary."""
+    unsourced number is still unsourced). Figures are
+    digit AND spelled-out (verification round-2 Batch 2:
+    narration is written in words for TTS, and the digit
+    scan alone read the E18 wrong line as zero figures).
+    comparisons: declared relative-comparison phrases
+    accounted in the ledger; when supplied (X8 always
+    supplies it), an undeclared comparison phrase fails.
+    accounted_years: year values a ledger claim states or
+    a date exemption covers; when supplied, a bare year
+    in a date position that binds neither fails. The
+    shadow CLI supplies ledger years; comparisons stay
+    X8-judged because only the claim-verification
+    artifact can name the accounting claim."""
     if narration is None or not str(narration).strip():
         return "INCOMPLETE", ["no narration supplied"]
     if ledger_values is None:
         return "INCOMPLETE", ["no claim ledger supplied"]
     candidates = [float(v) for v in ledger_values]
-    if not candidates:
+    figures = _figures_in(narration) \
+        + spelled_figures_in(narration)
+    years = years_in(narration) \
+        if accounted_years is not None else []
+    phrases = comparisons_in(narration) \
+        if comparisons is not None else []
+    if not candidates and (figures or years or phrases):
         return "INCOMPLETE", ["claim ledger states no values"]
     declared = []
     for entry in spoken_figures or []:
@@ -349,13 +704,35 @@ def x3_narration_numbers(narration, ledger_values,
                              candidates):
             declared.append(float(spoken))
     findings = []
-    for written, value, dec, scale in _figures_in(narration):
+    for written, value, dec, scale in figures:
         if _matches(value, dec, scale, candidates) \
                 or _matches(value, dec, scale, declared):
             continue
         findings.append(
             f"narration figure {written!r} binds no claim "
             "ledger value and no declared rounding of one")
+    accounted = {float(y) for y in (accounted_years or [])}
+    seen_years = set()
+    for written, value in years:
+        if value in seen_years:
+            continue
+        seen_years.add(value)
+        if value in accounted or value in candidates:
+            continue
+        findings.append(
+            f"narration year {written!r} is accounted by "
+            "no claim-ledger claim and no date exemption")
+    declared_phrases = {
+        re.sub(r"\s+", " ", str(p)).strip().lower()
+        for p in (comparisons or [])}
+    for phrase in phrases:
+        if phrase in declared_phrases:
+            continue
+        findings.append(
+            f"narration comparison {phrase!r} is not "
+            "accounted in the claim ledger — a relative "
+            "claim about two figures needs its own "
+            "verified ledger claim")
     return ("FAIL", findings) if findings else ("PASS", [])
 
 
@@ -396,6 +773,11 @@ def ledger_values_from_csv(text):
         # cell stands alone.
         for _w, value, _d, _s in _figures_in(cell):
             values.append(value)
+        # A ledger claim written in words designates the
+        # same value ("sixty-three million" in the claim
+        # cell binds the narration's spelled figure).
+        for _w, value, _d, _s in spelled_figures_in(cell):
+            values.append(value)
         # Bare designated values the figure scan reads as
         # years (a count of 1837) still designate — but
         # only from a claim_value cell; a bare year in
@@ -417,6 +799,25 @@ def ledger_values_from_csv(text):
             except ValueError:
                 pass
     return sorted(set(values))
+
+
+def ledger_years_from_csv(text):
+    """Years the claim ledger itself states, in the claim
+    (or claim_value) cells of rows not removed/banned/
+    rejected — a narration year one of those claims
+    states is accounted; a year only a removed claim
+    mentioned is not."""
+    reader = csv.DictReader(io.StringIO(text))
+    years = set()
+    for row in reader:
+        status = (row.get("status") or "").strip().casefold()
+        if status in ("removed", "banned", "rejected"):
+            continue
+        for field in ("claim", "claim_value"):
+            cell = row.get(field) or ""
+            for _w, value in years_in(cell):
+                years.add(value)
+    return sorted(years)
 
 
 def _norm_topic(s):
@@ -730,12 +1131,14 @@ def main(argv=None):
                     encoding="utf-8"))
             spoken = doc.get("figures", doc) \
                 if isinstance(doc, dict) else doc
+        ledger_text = Path(args.ledger).read_text(
+            encoding="utf-8")
         return _emit(X3_ID, *x3_narration_numbers(
             Path(args.narration).read_text(encoding="utf-8"),
-            ledger_values_from_csv(Path(args.ledger)
-                                   .read_text(
-                                       encoding="utf-8")),
-            spoken), binding=binding)
+            ledger_values_from_csv(ledger_text),
+            spoken,
+            accounted_years=ledger_years_from_csv(
+                ledger_text)), binding=binding)
     if args.cmd == "t5":
         return _emit(T5_ID, *t5_catalogue(
             json.loads(Path(args.catalogue).read_text(

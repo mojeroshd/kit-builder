@@ -587,11 +587,11 @@ COMPARISON_FLOOR_FROM_EPISODE = 19
 # this episode the topic seal machine-checks the three typed,
 # dated, hash-bound artifacts (rule T6, see
 # _demand_evidence_errors), or an exceptions-register row
-# waiving T6 for this record's topic stage. Episode-keyed
-# only: E18 is in production under the prose policy and is
-# exempt; every earlier entry is never re-judged, and a
-# record carrying no episode identity cannot prove it stands
-# in this era (the AUDIT_SEAL_FROM_EPISODE pattern).
+# waiving T6 for this record's topic stage. Episode-keyed:
+# E18 is in production under the prose policy and is
+# exempt; every earlier entry is never re-judged. An
+# identity-less record fails closed like the production
+# line (Batch 2 item 6, _episode_era_binds).
 DEMAND_EVIDENCE_FROM_EPISODE = 19
 DEMAND_EVIDENCE_RULE = 'T6'
 # Claim verification before text lock (owner rebuke,
@@ -604,9 +604,10 @@ DEMAND_EVIDENCE_RULE = 'T6'
 # locked narration bytes (rule X8, see
 # _claim_verification_errors), or an exceptions-register
 # row waiving X8 for this record's text_lock stage.
-# Episode-keyed only: E18 and every earlier entry are
-# exempt and never re-judged; an identity-less record
-# cannot prove it stands in this era.
+# Episode-keyed: E18 and every earlier entry are exempt
+# and never re-judged. An identity-less record fails
+# closed like the production line (Batch 2 item 6,
+# _episode_era_binds).
 CLAIM_VERIFICATION_FROM_EPISODE = 19
 CLAIM_VERIFICATION_RULE = 'X8'
 # Production line (owner order, 2026-12-10): ONE explicit
@@ -952,6 +953,28 @@ def _rule_binds(stage, rule, entry_date, ep_num=None):
     if entry_date is None:
         return True
     return entry_date >= _parse_date(since)
+
+
+def _episode_era_binds(ep_num, from_episode, entry):
+    """Whether an episode-keyed check binds this entry.
+
+    Numbered records: the episode decides (E18 and
+    earlier exempt from the E19 checks, never
+    re-judged). Identity-less records fail closed the
+    same way the production line does (verification
+    round-2 Batch 2, item 6 — X8/T6 used to exempt them
+    outright, so stripping the episode identity minted
+    an exemption): judged by declared date against the
+    checks' adoption date, exempt only when provably
+    pre-adoption (the closed identity-less legacy
+    records); a line-era or undatable identity-less
+    entry is subject to the check."""
+    if ep_num is not None:
+        return ep_num >= from_episode
+    declared = _parse_date(entry.get('date')) \
+        if isinstance(entry, dict) else None
+    return declared is None or declared >= _parse_date(
+        LINE_CHECKLIST_FROM_DATE)
 
 
 def _digest(b):
@@ -2511,19 +2534,251 @@ def _conversion_checks():
     return _CONVERSION_CHECKS
 
 
-def _claim_ledger_problems(doc, claims, entry, base):
-    """Batch C item 10: the verification must cover the
-    narration against the claim ledger, not merely list
-    hand-written rows. The artifact binds the packet's
-    claim-ledger.csv {artifact, sha256}; every verified
-    claim id stands in the ledger, every ledger claim is
-    verified or explicitly exempted/removed in the
-    ledger's own status, ledger sources are real
-    locators, and every digit figure in the locked
-    narration binds a ledger value (the X3 machinery)
-    or carries a figure exemption with its reason. The
-    E18 wrong-1779 shape — a narration figure with no
-    ledger backing — fails here, before the lock."""
+# Exemption reason codes (verification round-2 Batch 2,
+# item 6): free-text figure/claim exemptions are deleted
+# — "ok" exempted anything. An exemption stands only on
+# a fixed reason code whose shape the gate can check, or
+# on an applicable exceptions-register row (rule
+# 'X8-EXEMPTION', this record, text_lock stage).
+_CLAIM_EXEMPTION_CODES = ('not-in-narration',
+                          'duplicate-of-verified')
+_FIGURE_EXEMPTION_CODES = ('date', 'episode-number',
+                           'section-reference',
+                           'page-reference')
+
+
+def _exemption_problem(row, codes, record_path, entry):
+    """None when the exemption row stands, else why not."""
+    if row.get('reason_code') in codes:
+        return None
+    register = row.get('register')
+    if isinstance(register, str) and register.strip():
+        _row, problems, _errs = _applicable_rows(
+            register, 'X8-EXEMPTION', record_path,
+            'text_lock', _applicability_date(entry))
+        if not problems:
+            return None
+        return ('register exemption ' + register
+                + ' does not apply here ('
+                + ', '.join(problems) + ')')
+    return ('free-text exemption reason '
+            + repr(row.get('reason'))
+            + ' does not exempt — an exemption needs a '
+            'reason_code in {' + ', '.join(codes)
+            + '} or an applicable X8-EXEMPTION '
+            'exceptions-register row')
+
+
+def _fabricated_locator(locator):
+    """A URL that cannot be a real source by construction
+    (example.invalid and kin) — shape-only acceptance
+    waved these through (Batch 2 item 5)."""
+    if not isinstance(locator, str):
+        return False
+    match = re.match(r'https?://([^/\s]+)',
+                     locator.strip(), re.IGNORECASE)
+    if not match:
+        return False
+    host = match.group(1).split(':')[0].casefold()
+    return host in ('example.com', 'example.org',
+                    'example.net', 'localhost') \
+        or host.endswith(('.invalid', '.example',
+                          '.test', '.localhost'))
+
+
+def _pinpoint_norm(text):
+    folded = (text.replace('\u201c', '"')
+              .replace('\u201d', '"')
+              .replace('\u2018', "'")
+              .replace('\u2019', "'")
+              .replace('\u2014', '-')
+              .replace('\u2013', '-'))
+    return re.sub(r'\s+', ' ', folded).strip().casefold()
+
+
+def _bound_packet_bytes(base, binding, label, problems):
+    """Bytes of a hash-bound packet file, or None with
+    the problem recorded."""
+    artifact = binding.get('artifact') \
+        if isinstance(binding, dict) else None
+    path = _packet_file(base, artifact) \
+        if isinstance(artifact, str) else None
+    if path is None:
+        problems.append(label + ' ' + repr(artifact)
+                        + ' is not a preserved packet file')
+        return None
+    raw = path.read_bytes()
+    if binding.get('sha256') != _digest(raw):
+        problems.append(label + ' SHA-256 does not match '
+                        'the preserved bytes')
+        return None
+    return raw
+
+
+def _source_evidence_problems(doc, claims, base):
+    """Source authenticity (Batch 2 item 5): shape-only
+    locator acceptance ends. The artifact carries
+    `sources`: one source-evidence record per source
+    {id, locator, snapshot {artifact, sha256}, pinpoint
+    [, transcription {artifact, sha256}]} — the fetched
+    snapshot (or, for archive/print, the preserved
+    snapshot/photo) hash-bound in the packet, and the
+    quoted pinpoint substring-matching the snapshot text
+    (or its transcription, for a binary snapshot/photo).
+    Every non-removed claim references its source by
+    `source_evidence` id. A fabricated URL and an
+    invented pinpoint with no snapshot fail here.
+    Returns (problems, sources_by_id, claim_source)."""
+    problems = []
+    by_id = {}
+    claim_source = {}
+    sources = doc.get('sources')
+    if sources is not None and not isinstance(sources, list):
+        problems.append('artifact sources is not a list of '
+                        'source-evidence records')
+        sources = []
+    seen_artifacts = {}
+    seen_shas = {}
+    for source in sources or []:
+        if not isinstance(source, dict):
+            problems.append('a source-evidence row is not '
+                            'a record')
+            continue
+        sid = source.get('id')
+        if not isinstance(sid, str) or not sid.strip():
+            problems.append('a source-evidence row records '
+                            'no id')
+            continue
+        if sid in by_id:
+            problems.append('source ' + sid
+                            + ' is recorded twice')
+        by_id[sid] = source
+        locator = source.get('locator')
+        if not _is_source_locator(locator) \
+                or _fabricated_locator(locator):
+            problems.append(
+                'source ' + sid + ' locator '
+                + repr(locator) + ' is not a real source '
+                'locator — a fabricated or placeholder '
+                'locator verifies nothing')
+        snapshot = source.get('snapshot')
+        raw = _bound_packet_bytes(
+            base, snapshot,
+            'source ' + sid + ' snapshot', problems) \
+            if isinstance(snapshot, dict) else None
+        if not isinstance(snapshot, dict):
+            problems.append(
+                'source ' + sid + ' binds no snapshot '
+                '{artifact, sha256} — a locator without '
+                'the preserved source bytes is shape, '
+                'not evidence')
+        elif raw is not None:
+            artifact = snapshot.get('artifact')
+            sha = _digest(raw)
+            for seen, key, label in (
+                    (seen_artifacts, artifact, 'artifact'),
+                    (seen_shas, sha, 'sha256')):
+                other = seen.get(key)
+                if other is not None and other != sid:
+                    problems.append(
+                        'sources ' + other + ' and ' + sid
+                        + ' bind the same snapshot ' + label
+                        + ' — one source-evidence file per '
+                        'source')
+                seen.setdefault(key, sid)
+        pinpoint = source.get('pinpoint')
+        if not isinstance(pinpoint, str) \
+                or len(pinpoint.split()) < 4 \
+                or len(pinpoint.strip()) < 20:
+            problems.append(
+                'source ' + sid + ' pinpoint '
+                + repr(pinpoint) + ' is not a quoted '
+                'pinpoint (at least 4 words / 20 '
+                'characters of the source text)')
+            continue
+        texts = []
+        if raw is not None:
+            try:
+                texts.append(raw.decode('utf-8'))
+            except UnicodeDecodeError:
+                pass
+        transcription = source.get('transcription')
+        if transcription is not None:
+            traw = _bound_packet_bytes(
+                base, transcription,
+                'source ' + sid + ' transcription',
+                problems)
+            if traw is not None:
+                try:
+                    texts.append(traw.decode('utf-8'))
+                except UnicodeDecodeError:
+                    problems.append(
+                        'source ' + sid + ' transcription '
+                        'is not text')
+        if raw is not None and not texts:
+            problems.append(
+                'source ' + sid + ' snapshot is not text '
+                'and binds no transcription — the '
+                'pinpoint cannot be checked against a '
+                'photo alone')
+        elif texts and not any(
+                _pinpoint_norm(pinpoint)
+                in _pinpoint_norm(text) for text in texts):
+            problems.append(
+                'source ' + sid + ' pinpoint does not '
+                'appear in its preserved snapshot — an '
+                'invented pinpoint verifies nothing')
+    for claim in claims:
+        if not isinstance(claim, dict):
+            continue
+        cid = claim.get('id')
+        if not isinstance(cid, str) \
+                or claim.get('verdict') == 'removed':
+            continue
+        ref = claim.get('source_evidence')
+        source = by_id.get(ref) \
+            if isinstance(ref, str) else None
+        if source is None:
+            problems.append(
+                'claim ' + cid + ' references no '
+                'source-evidence record (source_evidence '
+                + repr(ref) + ') — every verified claim '
+                'binds its preserved source snapshot + '
+                'pinpoint')
+            continue
+        claim_source[cid] = source
+        stated = claim.get('source')
+        if stated is not None and (
+                not isinstance(stated, str)
+                or stated.strip()
+                != str(source.get('locator')).strip()):
+            problems.append(
+                'claim ' + cid + ' source '
+                + repr(stated) + ' does not match its '
+                'source-evidence locator '
+                + repr(source.get('locator')))
+    return problems, by_id, claim_source
+
+
+def _claim_ledger_problems(doc, claims, entry, base,
+                           record_path=None,
+                           claim_source=None):
+    """Batch C item 10 + verification round-2 Batch 2:
+    the verification must cover the narration against
+    the claim ledger, not merely list hand-written rows.
+    The artifact binds the packet's claim-ledger.csv
+    {artifact, sha256}; every verified claim id stands
+    in the ledger, every ledger claim is verified or
+    exempted on a reason code / register row (free text
+    deleted) or removed/banned in the ledger's own
+    status, ledger sources match the claim's
+    source-evidence locator, and every figure in the
+    locked narration — digit or spelled out — binds a
+    ledger value (the X3 machinery), every bare year is
+    accounted by a ledger claim or a date exemption,
+    and every relative comparison is declared against a
+    verified ledger claim. The E18 wrong-1779 shape
+    fails here, before the lock."""
     problems = []
     binding = doc.get('claim_ledger')
     if not isinstance(binding, dict):
@@ -2563,13 +2818,48 @@ def _claim_ledger_problems(doc, claims, entry, base):
         problems.append(
             'claim ' + str(cid) + ' is verified but '
             'stands in no claim-ledger row')
-    exempted = {}
+    narration_rel = entry.get('artifact')
+    narration_path = _packet_file(base, narration_rel) \
+        if isinstance(narration_rel, str) else None
+    narration = narration_path.read_text(
+        encoding='utf-8', errors='replace') \
+        if narration_path is not None else None
+    exempted = set()
     for row in doc.get('exempted') or []:
-        if isinstance(row, dict) \
-                and isinstance(row.get('id'), str) \
-                and isinstance(row.get('reason'), str) \
-                and row['reason'].strip():
-            exempted[row['id']] = row['reason']
+        if not isinstance(row, dict) \
+                or not isinstance(row.get('id'), str):
+            problems.append('an exempted row records no '
+                            'claim id')
+            continue
+        cid = row['id']
+        problem = _exemption_problem(
+            row, _CLAIM_EXEMPTION_CODES, record_path,
+            entry)
+        if problem is None \
+                and row.get('reason_code') \
+                == 'duplicate-of-verified' \
+                and row.get('of') not in verified:
+            problem = ('duplicate-of-verified exemption '
+                       'names no verified claim (of: '
+                       + repr(row.get('of')) + ')')
+        if problem is None \
+                and row.get('reason_code') \
+                == 'not-in-narration' \
+                and narration is not None \
+                and cid in ledger \
+                and _pinpoint_norm(
+                    ledger[cid].get('claim') or '') \
+                and _pinpoint_norm(
+                    ledger[cid].get('claim') or '') \
+                in _pinpoint_norm(narration):
+            problem = ('not-in-narration exemption but '
+                       'the ledger claim text stands in '
+                       'the locked narration')
+        if problem is not None:
+            problems.append('ledger claim ' + cid
+                            + ' exemption: ' + problem)
+        else:
+            exempted.add(cid)
     for cid, row in sorted(ledger.items()):
         status = (row.get('status') or '').strip().casefold()
         if cid not in verified and cid not in exempted \
@@ -2577,50 +2867,137 @@ def _claim_ledger_problems(doc, claims, entry, base):
                                    'rejected'):
             problems.append(
                 'ledger claim ' + cid + ' is not '
-                'verified and not exempted with a reason '
-                '— every ledger claim is accounted for '
-                'before the lock')
+                'verified and not exempted on a reason '
+                'code or register row — every ledger '
+                'claim is accounted for before the lock')
         if status not in ('removed', 'banned', 'rejected') \
-                and 'source' in fields \
-                and not _is_source_locator(
-                    row.get('source')):
-            problems.append(
-                'ledger claim ' + cid + ' source '
-                + repr(row.get('source')) + ' is not a '
-                'real locator')
-    # Narration figures bind the ledger (X3 machinery).
-    narration_rel = entry.get('artifact')
-    narration_path = _packet_file(base, narration_rel) \
-        if isinstance(narration_rel, str) else None
-    if narration_path is not None:
-        narration = narration_path.read_text(
-            encoding='utf-8', errors='replace')
+                and 'source' in fields:
+            source = (claim_source or {}).get(cid)
+            if source is not None:
+                if (row.get('source') or '').strip() \
+                        != str(source.get(
+                            'locator')).strip():
+                    problems.append(
+                        'ledger claim ' + cid + ' source '
+                        + repr(row.get('source'))
+                        + ' does not match its '
+                        'source-evidence locator '
+                        + repr(source.get('locator')))
+            elif not _is_source_locator(
+                    row.get('source')) \
+                    or _fabricated_locator(
+                        row.get('source')):
+                problems.append(
+                    'ledger claim ' + cid + ' source '
+                    + repr(row.get('source')) + ' is not '
+                    'a real locator')
+    # Narration figures bind the ledger (X3 machinery):
+    # digit and spelled-out figures, bare years, and
+    # relative comparisons. A missing narration file is
+    # reported by the caller and fails closed there —
+    # never a silent skip of this accounting.
+    if narration is not None:
         cc = _conversion_checks()
-        figures = cc.figures_in(narration)
-        if figures:
-            values = cc.ledger_values_from_csv(text)
-            verdict, findings = cc.x3_narration_numbers(
-                narration, values,
-                spoken_figures=doc.get('spoken_figures'))
-            exemptions = [
-                row for row in
-                doc.get('figure_exemptions') or []
-                if isinstance(row, dict)
-                and isinstance(row.get('figure'), str)
-                and isinstance(row.get('reason'), str)
-                and row['reason'].strip()]
-            if verdict != 'PASS':
-                for finding in findings:
-                    if any(repr(row['figure']) in finding
-                           for row in exemptions):
+        # Figure exemptions: reason code or register row
+        # only, matched to the exact written figure, and
+        # the code must fit the figure's shape (a million
+        # cannot be date-exempted).
+        exemptions = {}
+        date_years = set()
+        for row in doc.get('figure_exemptions') or []:
+            if not isinstance(row, dict) \
+                    or not isinstance(
+                        row.get('figure'), str) \
+                    or not row['figure'].strip():
+                problems.append(
+                    'a figure_exemptions row records no '
+                    'figure')
+                continue
+            written = row['figure'].strip()
+            problem = _exemption_problem(
+                row, _FIGURE_EXEMPTION_CODES,
+                record_path, entry)
+            if problem is not None:
+                problems.append(
+                    'figure ' + repr(written)
+                    + ' exemption: ' + problem)
+                continue
+            exemptions[_pinpoint_norm(written)] = row
+            if row.get('reason_code') == 'date':
+                for _w, value in cc.years_in(written):
+                    date_years.add(value)
+                if re.fullmatch(r'\d{4}', written):
+                    date_years.add(float(written))
+        # Comparisons: declared against a verified
+        # ledger claim, phrase exact.
+        declared_comparisons = []
+        for row in doc.get('comparisons') or []:
+            if not isinstance(row, dict) \
+                    or not isinstance(
+                        row.get('phrase'), str) \
+                    or row.get('claim_id') not in verified \
+                    or row.get('claim_id') not in ledger:
+                problems.append(
+                    'a comparisons row must name the '
+                    'exact phrase and a verified ledger '
+                    'claim_id: ' + repr(row))
+                continue
+            declared_comparisons.append(row['phrase'])
+        values = cc.ledger_values_from_csv(text)
+        accounted_years = set(
+            cc.ledger_years_from_csv(text)) | date_years
+        verdict, findings = cc.x3_narration_numbers(
+            narration, values,
+            spoken_figures=doc.get('spoken_figures'),
+            comparisons=declared_comparisons,
+            accounted_years=accounted_years)
+        if verdict != 'PASS':
+            # Written forms an exemption may cover: the
+            # narration's own figures/years, exact match.
+            written_forms = {}
+            for written, value, _d, _s in \
+                    cc.figures_in(narration) \
+                    + cc.spelled_figures_in(narration):
+                written_forms[_pinpoint_norm(written)] = \
+                    value
+            for written, value in cc.years_in(narration):
+                written_forms[_pinpoint_norm(written)] = \
+                    value
+            for finding in findings:
+                match = re.search(
+                    r"narration (?:figure|year) '([^']*)'",
+                    finding)
+                row = exemptions.get(_pinpoint_norm(
+                    match.group(1))) if match else None
+                if row is not None:
+                    code = row.get('reason_code')
+                    value = written_forms.get(
+                        _pinpoint_norm(match.group(1)))
+                    fits = code is None or (
+                        code == 'date' and value
+                        is not None
+                        and 1000 <= value <= 2099) or (
+                        code in ('episode-number',
+                                 'section-reference',
+                                 'page-reference')
+                        and value is not None
+                        and float(value).is_integer()
+                        and abs(value) < 1000)
+                    if fits:
                         continue
                     problems.append(
-                        'narration figure unaccounted: '
-                        + finding)
-                if verdict == 'INCOMPLETE' and not findings:
-                    problems.append(
-                        'narration figures cannot bind: '
-                        'the claim ledger states no values')
+                        'figure ' + repr(match.group(1))
+                        + ' exemption reason_code '
+                        + repr(code) + ' does not fit '
+                        'this figure')
+                    continue
+                problems.append(
+                    'narration figure unaccounted: '
+                    + finding)
+            if verdict == 'INCOMPLETE' and not findings:
+                problems.append(
+                    'narration figures cannot bind: '
+                    'the claim ledger states no values')
     return problems
 
 
@@ -2629,15 +3006,20 @@ def _claim_verification_errors(entry, base=None,
                                ep_num=None):
     """The text_lock seal's claim-verification check (X8).
 
-    Era: CLAIM_VERIFICATION_FROM_EPISODE and later only,
+    Era: CLAIM_VERIFICATION_FROM_EPISODE and later,
     judged on the record's episode identity; E18 and
-    every earlier entry are exempt, as is an
-    identity-less record. An applicable register row
-    waiving X8 for this record's text_lock stage stands
-    in place of the artifact.
+    every earlier entry are exempt and never re-judged.
+    An identity-less record fails closed like the
+    production line (_episode_era_binds). A register row
+    waiving X8 stands in place of the artifact only
+    narrowed (Batch 2 item 6): stage-scoped to this
+    record's text_lock, carrying a parseable `approved`
+    date, and named in docs/DECISIONS.md — the whole
+    check cannot be waived silently.
     """
-    if ep_num is None \
-            or ep_num < CLAIM_VERIFICATION_FROM_EPISODE:
+    if not _episode_era_binds(
+            ep_num, CLAIM_VERIFICATION_FROM_EPISODE,
+            entry):
         return []
     by_id, register_errors = _load_register()
     if register_errors:
@@ -2647,13 +3029,30 @@ def _claim_verification_errors(entry, base=None,
                 + '; '.join(register_errors)
                 + ' (docs/STAGE_RULES.md, X8)']
     for row_id in sorted(by_id or {}):
-        if (by_id[row_id] or {}).get('rule') \
-                != CLAIM_VERIFICATION_RULE:
+        row = by_id[row_id] or {}
+        if row.get('rule') != CLAIM_VERIFICATION_RULE:
             continue
         _row, problems, _errs = _applicable_rows(
             row_id, CLAIM_VERIFICATION_RULE, record_path,
             'text_lock', _applicability_date(entry))
-        if not problems:
+        if problems:
+            continue
+        _path, row_stage = _row_path_stage(row.get('path'))
+        if row_stage != 'text_lock':
+            continue
+        if _parse_date(row.get('approved')) is None:
+            continue
+        decisions = _register_path().parent \
+            / 'DECISIONS.md'
+        try:
+            named = re.search(
+                r'\b' + re.escape(row_id) + r'\b',
+                decisions.read_text(
+                    encoding='utf-8',
+                    errors='replace')) is not None
+        except OSError:
+            named = False
+        if named:
             return []
     prefix = "stage 'text_lock' X8 claim verification: "
     suffix = (' — from episode '
@@ -2662,8 +3061,9 @@ def _claim_verification_errors(entry, base=None,
               'claim-verification artifact bound to the '
               'locked narration bytes, every claim '
               'supported/corrected/removed against its '
-              'source, or an exceptions-register row '
-              'waiving X8 for this record '
+              'preserved source snapshot + pinpoint, or '
+              'a stage-scoped, dated, DECISIONS-named '
+              'register row waiving X8 for this record '
               '(docs/STAGE_RULES.md, X8; '
               'docs/DECISIONS.md, 2026-12-10 claim '
               'verification before text lock)')
@@ -2714,7 +3114,16 @@ def _claim_verification_errors(entry, base=None,
     narration_rel = entry.get('artifact')
     narration_path = _packet_file(base, narration_rel) \
         if isinstance(narration_rel, str) else None
-    if narration_path is not None:
+    if narration_path is None:
+        # Batch 2 item 6: a missing narration file fails
+        # closed — it used to skip the hash binding and
+        # the whole figure accounting silently.
+        problems.append(
+            'locked narration artifact '
+            + repr(narration_rel) + ' is not a preserved '
+            'packet file — X8 cannot verify claims or '
+            'figures against a missing narration')
+    else:
         actual = _digest(narration_path.read_bytes())
         if doc.get('narration_sha256') != actual:
             problems.append(
@@ -2748,21 +3157,17 @@ def _claim_verification_errors(entry, base=None,
                 'supported/corrected/removed may lock; '
                 'an unsupported or unresolved claim '
                 'blocks the text lock')
-        source = claim.get('source')
-        if verdict != 'removed' \
-                and not _is_source_locator(source):
-            problems.append(
-                'claim ' + cid + ' source '
-                + repr(source) + ' is not a real '
-                'locator (URL or named document/archive '
-                'pinpoint) — a placeholder string '
-                'verifies nothing')
     unresolved = doc.get('unresolved')
     if unresolved:
         problems.append('artifact records unresolved '
                         'claims: ' + repr(unresolved))
+    source_problems, _sources, claim_source = \
+        _source_evidence_problems(doc, claims, base)
+    problems.extend(source_problems)
     problems.extend(_claim_ledger_problems(
-        doc, claims, entry, base))
+        doc, claims, entry, base,
+        record_path=record_path,
+        claim_source=claim_source))
     return [prefix + p + suffix for p in problems]
 
 
@@ -2797,14 +3202,17 @@ def _demand_evidence_errors(entry, base=None,
                             record_path=None, ep_num=None):
     """The topic seal's demand-evidence check (rule T6).
 
-    Era: DEMAND_EVIDENCE_FROM_EPISODE and later only,
-    judged on the record's episode identity; E18 (in
-    production) and every earlier entry are exempt, as is
-    an identity-less record. An applicable register row
-    waiving T6 for this record's topic stage stands in
-    place of all three artifacts.
+    Era: DEMAND_EVIDENCE_FROM_EPISODE and later, judged
+    on the record's episode identity; E18 (in
+    production) and every earlier entry are exempt. An
+    identity-less record fails closed like the
+    production line (_episode_era_binds, Batch 2 item
+    6). An applicable register row waiving T6 for this
+    record's topic stage stands in place of all three
+    artifacts.
     """
-    if ep_num is None or ep_num < DEMAND_EVIDENCE_FROM_EPISODE:
+    if not _episode_era_binds(
+            ep_num, DEMAND_EVIDENCE_FROM_EPISODE, entry):
         return []
     by_id, register_errors = _load_register()
     if register_errors:
@@ -3050,7 +3458,9 @@ def _is_source_locator(value):
     if text.casefold() in _SOURCE_PLACEHOLDERS:
         return False
     if re.match(r'https?://[^\s/]+\.[^\s/]+', text):
-        return True
+        # A fabricated host (example.invalid and kin) is
+        # not a locator anywhere this check runs.
+        return not _fabricated_locator(text)
     if re.match(r'(?i)(ledger|source|see)\b', text):
         return False
     words = re.findall(r'[A-Za-z]{2,}', text)

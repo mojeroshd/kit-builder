@@ -234,6 +234,11 @@ def typed_line_checklist(packet, stage, entry,
                     'verified\n').encode()
                 ledger_tick = write('line-claim-ledger.csv',
                                     ledger_raw)
+                snapshot_tick = write(
+                    'line-source-loc.txt',
+                    b'The emissions reached sixty-three '
+                    b'million dollars in the year 1778, '
+                    b'as the account book records.\n')
                 tick = write('line-claim-verification.json', {
                     'schema':
                         'timeledger.claim-verification.v1',
@@ -241,10 +246,21 @@ def typed_line_checklist(packet, stage, entry,
                     'narration_sha256': entry_sha,
                     'claim_ledger':
                         ledger_tick['evidence'],
+                    'sources': [{
+                        'id': 'S1',
+                        'locator':
+                            'https://www.loc.gov/item/123/',
+                        'snapshot':
+                            snapshot_tick['evidence'],
+                        'pinpoint':
+                            'emissions reached sixty-three '
+                            'million dollars in the year '
+                            '1778'}],
                     'claims': [{
                         'id': 'C01', 'verdict': 'supported',
                         'source':
-                            'https://www.loc.gov/item/123/'}],
+                            'https://www.loc.gov/item/123/',
+                        'source_evidence': 'S1'}],
                     'unresolved': []})
                 entry['claim_verification'] = \
                     tick['evidence']
@@ -8818,13 +8834,24 @@ class DemandEvidenceGate(EpisodeStateFixture):
                                       encoding='utf-8')
         self.assertEqual(self._errors(self._entry()), [])
 
-    def test_pre_e19_and_identityless_exempt(self):
-        for episode in ('e18-fixture', 'e17-fixture',
-                        'fixture'):
+    def test_pre_e19_exempt_identityless_fails_closed(
+            self):
+        for episode in ('e18-fixture', 'e17-fixture'):
             errs = self._errors(self._entry(),
                                 episode=episode)
             self.assertFalse(any('T6' in e for e in errs),
                              (episode, errs))
+        # Identity-less, line-era date: T6 fails closed
+        # like the production line (Batch 2 item 6).
+        errs = self._errors(self._entry(),
+                            episode='fixture')
+        self.assertTrue(any('T6' in e for e in errs),
+                        errs)
+        entry = self._entry()
+        entry['date'] = '2026-11-01'
+        errs = self._errors(entry, episode='fixture')
+        self.assertFalse(any('T6' in e for e in errs),
+                         errs)
 
     def test_attack_shapes_refuse(self):
         # Hash drift after binding.
@@ -8891,6 +8918,32 @@ class ClaimVerificationGate(EpisodeStateFixture):
             'artifact': 'claim-ledger.csv',
             'sha256': hashlib.sha256(
                 ledger.encode()).hexdigest()}
+        # Batch 2 item 5: one preserved snapshot per
+        # source, pinpoint quoted from its text.
+        self.sources = []
+        for sid, locator, name, text, pinpoint in (
+                ('S1', 'https://www.loc.gov/item/123/',
+                 'source-loc.txt',
+                 'The emissions reached sixty-three '
+                 'million dollars in the year 1778, and '
+                 'ninety-nine million in 1779.\n',
+                 'emissions reached sixty-three million '
+                 'dollars in the year 1778'),
+                ('S2', 'Annual Report 1778, p. 12',
+                 'source-annual.txt',
+                 'The corrected figure stands in the '
+                 'annual report table of emissions.\n',
+                 'corrected figure stands in the annual '
+                 'report table')):
+            raw = text.encode()
+            (self.packet / name).write_bytes(raw)
+            self.sources.append({
+                'id': sid, 'locator': locator,
+                'snapshot': {
+                    'artifact': name,
+                    'sha256': hashlib.sha256(
+                        raw).hexdigest()},
+                'pinpoint': pinpoint})
 
     def _doc(self, **over):
         raw = (self.packet / 'narration.txt').read_bytes()
@@ -8900,11 +8953,14 @@ class ClaimVerificationGate(EpisodeStateFixture):
             'narration_sha256':
                 hashlib.sha256(raw).hexdigest(),
             'claim_ledger': self.ledger_binding,
+            'sources': self.sources,
             'claims': [
                 {'id': 'C01', 'verdict': 'supported',
-                 'source': 'https://www.loc.gov/item/123/'},
+                 'source': 'https://www.loc.gov/item/123/',
+                 'source_evidence': 'S1'},
                 {'id': 'C02', 'verdict': 'corrected',
-                 'source': 'Annual Report 1778, p. 12'}],
+                 'source': 'Annual Report 1778, p. 12',
+                 'source_evidence': 'S2'}],
             'unresolved': []}
         doc.update(over)
         return doc
@@ -8970,15 +9026,18 @@ class ClaimVerificationGate(EpisodeStateFixture):
 
     def test_placeholder_source_refuses(self):
         # Batch C item 10: one hand-written row with
-        # source "not a source" used to pass X8.
+        # source "not a source" used to pass X8. Batch 2
+        # item 5: no source-evidence reference at all
+        # refuses, whatever the source string says.
         doc = self._doc(claims=[
             {'id': 'C01', 'verdict': 'supported',
              'source': 'not a source'},
             {'id': 'C02', 'verdict': 'corrected',
-             'source': 'Annual Report 1778, p. 12'}])
+             'source': 'Annual Report 1778, p. 12',
+             'source_evidence': 'S2'}])
         errs = self._errors(self._entry(
             self._binding(doc)))
-        self.assertTrue(any('not a real locator' in e
+        self.assertTrue(any('source-evidence' in e
                             for e in errs), errs)
 
     def test_wrong_1779_figure_refuses(self):
@@ -9003,7 +9062,8 @@ class ClaimVerificationGate(EpisodeStateFixture):
                 ledger.encode()).hexdigest()}
         doc = self._doc(claims=[
             {'id': 'C01', 'verdict': 'supported',
-             'source': 'https://www.loc.gov/item/123/'}])
+             'source': 'https://www.loc.gov/item/123/',
+             'source_evidence': 'S1'}])
         errs = self._errors(self._entry(
             self._binding(doc)))
         self.assertTrue(any('unaccounted' in e
@@ -9012,25 +9072,186 @@ class ClaimVerificationGate(EpisodeStateFixture):
                             and 'not verified' in e
                             for e in errs), errs)
 
-    def test_register_waiver_passes(self):
+    def _waiver_row(self, **over):
         doc = json.loads(
             self.register_path.read_text(encoding='utf-8'))
         rel = self.state.resolve().relative_to(
             self.register_path.resolve().parents[1]) \
             .as_posix()
-        doc['exceptions'].append(register_row(
+        row = register_row(
             'W-X8', rule='X8',
-            path=rel + ' (text_lock stage only)'))
+            path=rel + ' (text_lock stage only)')
+        row.update(over)
+        doc['exceptions'].append(row)
         self.register_path.write_text(json.dumps(doc),
                                       encoding='utf-8')
+
+    def test_register_waiver_passes_when_named_and_dated(
+            self):
+        # Batch 2 item 6: the whole-check waiver stands
+        # only stage-scoped + approved-dated + named in
+        # DECISIONS.md (beside the register).
+        self._waiver_row(approved='2026-12-10')
+        (self.register_path.parent / 'DECISIONS.md') \
+            .write_text('X8 waiver W-X8 approved for the '
+                        'fixture record.\n',
+                        encoding='utf-8')
         self.assertEqual(self._errors(self._entry()), [])
 
-    def test_pre_e19_and_identityless_exempt(self):
-        for episode in ('e18-fixture', 'e17-fixture',
-                        'fixture'):
+    def test_silent_register_waiver_refuses(self):
+        # No approved date, no DECISIONS naming: the row
+        # alone no longer waives the whole check.
+        self._waiver_row()
+        errs = self._errors(self._entry())
+        self.assertTrue(any(
+            'no claim_verification' in e for e in errs),
+            errs)
+
+    def test_pre_e19_exempt_identityless_fails_closed(
+            self):
+        for episode in ('e18-fixture', 'e17-fixture'):
             self.assertEqual(
                 self._errors(self._entry(),
                              episode=episode), [], episode)
+        # Identity-less, line-era date: fails closed
+        # like the production line (Batch 2 item 6).
+        errs = self._errors(self._entry(),
+                            episode='fixture')
+        self.assertTrue(any('X8' in e for e in errs),
+                        errs)
+        # Identity-less but provably pre-adoption (the
+        # closed legacy shape): exempt.
+        entry = self._entry()
+        entry['date'] = '2026-11-01'
+        self.assertEqual(
+            self._errors(entry, episode='fixture'), [])
+
+    def _e18_packet(self, narration):
+        (self.packet / 'narration.txt').write_text(
+            narration, encoding='utf-8')
+        ledger = (
+            'claim_id,claim,source,status\n'
+            'C01,"63 million in 1778",'
+            '"https://www.loc.gov/item/123/",verified\n'
+            'C02,"99 million in 1779",'
+            '"Annual Report 1778, p. 12",verified\n')
+        (self.packet / 'claim-ledger.csv').write_text(
+            ledger, encoding='utf-8')
+        self.ledger_binding = {
+            'artifact': 'claim-ledger.csv',
+            'sha256': hashlib.sha256(
+                ledger.encode()).hexdigest()}
+
+    def test_e18_wrong_line_fails_corrected_passes(self):
+        # Batch 2 item 4, the exact defect class:
+        # spelled-out figures + "nearly as much again"
+        # used to yield zero figures and PASS.
+        self._e18_packet(
+            'Sixty-three million in 1778, and nearly as '
+            'much again in 1779.\n')
+        errs = self._errors(self._entry(
+            self._binding(self._doc())))
+        self.assertTrue(any('comparison' in e
+                            for e in errs), errs)
+        self._e18_packet(
+            'Sixty-three million in 1778, and '
+            'ninety-nine million in 1779.\n')
+        self.assertEqual(self._errors(self._entry(
+            self._binding(self._doc()))), [])
+        self._e18_packet(
+            'Seventy million in 1778.\n')
+        errs = self._errors(self._entry(
+            self._binding(self._doc())))
+        self.assertTrue(any('Seventy million' in e
+                            for e in errs), errs)
+
+    def test_fabricated_source_and_pinpoint_refuse(self):
+        # Batch 2 item 5: example.invalid and an invented
+        # pinpoint with no matching snapshot fail.
+        sources = [dict(s) for s in self.sources]
+        sources[0] = dict(
+            sources[0],
+            locator='https://example.invalid/report')
+        doc = self._doc(sources=sources, claims=[
+            {'id': 'C01', 'verdict': 'supported',
+             'source': 'https://example.invalid/report',
+             'source_evidence': 'S1'},
+            {'id': 'C02', 'verdict': 'corrected',
+             'source': 'Annual Report 1778, p. 12',
+             'source_evidence': 'S2'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('fabricated' in e
+                            for e in errs), errs)
+        sources = [dict(s) for s in self.sources]
+        sources[1] = dict(
+            sources[1],
+            locator='Annual Report 1895 p. 3',
+            pinpoint='the emissions table shows the '
+                     'corrected total for the year')
+        doc = self._doc(sources=sources, claims=[
+            {'id': 'C01', 'verdict': 'supported',
+             'source': 'https://www.loc.gov/item/123/',
+             'source_evidence': 'S1'},
+            {'id': 'C02', 'verdict': 'corrected',
+             'source': 'Annual Report 1895 p. 3',
+             'source_evidence': 'S2'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('pinpoint does not appear'
+                            in e for e in errs), errs)
+        sources = [dict(s) for s in self.sources]
+        del sources[0]['snapshot']
+        doc = self._doc(sources=sources)
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('binds no snapshot' in e
+                            for e in errs), errs)
+
+    def test_free_text_exemptions_refuse(self):
+        # Batch 2 item 6: "ok" exempts nothing, for
+        # claims or figures; a reason code that fits
+        # stands.
+        doc = self._doc(
+            claims=[{'id': 'C01', 'verdict': 'supported',
+                     'source':
+                         'https://www.loc.gov/item/123/',
+                     'source_evidence': 'S1'}],
+            exempted=[{'id': 'C02', 'reason': 'ok'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('free-text exemption' in e
+                            for e in errs), errs)
+        (self.packet / 'narration.txt').write_text(
+            'Sixty-three million in 1778 and in 1801.\n',
+            encoding='utf-8')
+        doc = self._doc(figure_exemptions=[
+            {'figure': '1801', 'reason': 'ok'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('1801' in e for e in errs),
+                        errs)
+        doc = self._doc(figure_exemptions=[
+            {'figure': '1801', 'reason_code': 'date'}])
+        self.assertEqual(self._errors(self._entry(
+            self._binding(doc))), [])
+        # A date code cannot exempt a money figure.
+        (self.packet / 'narration.txt').write_text(
+            'Seventy million in 1778.\n', encoding='utf-8')
+        doc = self._doc(figure_exemptions=[
+            {'figure': 'Seventy million',
+             'reason_code': 'date'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('does not fit' in e
+                            for e in errs), errs)
+
+    def test_missing_narration_fails_closed(self):
+        entry = self._entry(self._binding(self._doc()))
+        entry['artifact'] = 'narration-gone.txt'
+        errs = self._errors(entry)
+        self.assertTrue(any('missing narration' in e
+                            for e in errs), errs)
 
 
 class ProductionLineChecklist(EpisodeStateFixture):

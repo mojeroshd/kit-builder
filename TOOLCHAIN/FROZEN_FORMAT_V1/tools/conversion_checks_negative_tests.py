@@ -136,6 +136,62 @@ expect("x3 bare year in date position is not a figure",
        cc.x3_narration_numbers(
            "In 1933 banks closed.", [100])[0], "PASS")
 
+# Verification round-2 Batch 2 item 4: spelled-out
+# figures, comparisons, accounted years. The exact E18
+# wrong line used to yield zero figures and PASS.
+_E18_LEDGER = [63_000_000, 99_000_000]
+expect("x3 E18 wrong line fails (comparison unaccounted)",
+       cc.x3_narration_numbers(
+           "Sixty-three million in 1778, and nearly as "
+           "much again in 1779.", _E18_LEDGER,
+           comparisons=[],
+           accounted_years=[1778, 1779])[0], "FAIL")
+expect("x3 corrected E18 line passes",
+       cc.x3_narration_numbers(
+           "Sixty-three million in 1778, and ninety-nine "
+           "million in 1779.", _E18_LEDGER,
+           comparisons=[],
+           accounted_years=[1778, 1779])[0], "PASS")
+expect("x3 spelled wrong figure fails",
+       cc.x3_narration_numbers(
+           "Seventy million in 1778.", _E18_LEDGER,
+           comparisons=[], accounted_years=[1778])[0],
+       "FAIL")
+expect("x3 spelled units/teens/tens/hundred bind",
+       cc.x3_narration_numbers(
+           "Five banks, seventeen men, forty women and "
+           "three hundred depositors.",
+           [5, 17, 40, 300], comparisons=[],
+           accounted_years=[])[0], "PASS")
+expect("x3 bare unit pronoun is not a figure",
+       cc.x3_narration_numbers(
+           "One of them watched two of the men.",
+           [100], comparisons=[],
+           accounted_years=[])[0], "PASS")
+expect("x3 unaccounted bare year fails when judged",
+       cc.x3_narration_numbers(
+           "Sixty-three million in 1778.", _E18_LEDGER,
+           comparisons=[], accounted_years=[])[0], "FAIL")
+expect("x3 spelled year accounted like a digit year",
+       cc.x3_narration_numbers(
+           "Sixty-three million in seventeen "
+           "seventy-eight.", _E18_LEDGER, comparisons=[],
+           accounted_years=[1778])[0], "PASS")
+expect("x3 declared comparison accounted passes",
+       cc.x3_narration_numbers(
+           "Deposits doubled in 1779.", _E18_LEDGER,
+           comparisons=["doubled"],
+           accounted_years=[1779])[0], "PASS")
+expect("x3 ledger claim in words designates its value",
+       63_000_000.0 in cc.ledger_values_from_csv(
+           "claim_id,claim\n"
+           "C01,sixty-three million in 1778\n"), True)
+expect("x3 ledger years exclude removed claims",
+       cc.ledger_years_from_csv(
+           "claim_id,claim,status\n"
+           "C01,63 million in 1778,verified\n"
+           "C02,99 million in 1779,removed\n"), [1778.0])
+
 # Seeded known-FAIL canaries, one per shadow conversion
 # check: a shadow check that cannot FAIL would make
 # E18's shadow agreement empty evidence.

@@ -123,8 +123,12 @@ stated, not dressed up.)
 - [ ] `claims_verified` — every claim and number in the text
       verified against its primary source BEFORE the lock;
       unresolved claims are zero or explicitly removed
-      (evidence: claim-verification artifact). This station
-      exists so a wrong figure dies here, not after render.
+      (evidence: claim-verification artifact binding the
+      claim ledger, one preserved source snapshot + quoted
+      pinpoint per source, spelled-out figures and bare
+      years and comparisons accounted — STAGE_RULES X8).
+      This station exists so a wrong figure dies here, not
+      after render.
 - [ ] `story_review` — independent story-craft review sheet,
       every FAIL fixed/re-reviewed or waived (X1/X2;
       evidence: review sheet).
