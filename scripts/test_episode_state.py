@@ -718,6 +718,79 @@ class EpisodeStateFixture(unittest.TestCase):
                     {'qid': 'Q-G4', 'verdict': 'mismatch',
                      'note': 'triage note'}]}}
 
+    _D12_SAMPLES_BYTES = None
+
+    def d12_artifact(self):
+        """A D12-measurable scene-sample record in the
+        fixture packet (era deletion family 3: D12 is
+        measured for every open entry, so a scene_sample
+        fixture must bind real samples). Encodes the
+        960x540/30fps/60s samples once per process, writes
+        samples.mp4 + the completion manifest + the
+        scene-sample record naming them, and returns the
+        record's artifact name. The manifest cues hash
+        matches the fixture preflight record's."""
+        if EpisodeStateFixture._D12_SAMPLES_BYTES is None:
+            import subprocess
+            import tempfile as _tf
+            with _tf.TemporaryDirectory() as tmp:
+                out = Path(tmp) / 'samples.mp4'
+                subprocess.run(
+                    ['ffmpeg', '-y', '-v', 'error', '-f',
+                     'lavfi', '-i',
+                     'color=c=black:s=960x540:r=30:d=60',
+                     '-c:v', 'libx264', '-preset', 'ultrafast',
+                     '-crf', '51', '-pix_fmt', 'yuv420p',
+                     str(out)], check=True)
+                EpisodeStateFixture._D12_SAMPLES_BYTES = \
+                    out.read_bytes()
+        raw = EpisodeStateFixture._D12_SAMPLES_BYTES
+        (self.dir / 'samples.mp4').write_bytes(raw)
+        sha = hashlib.sha256(raw).hexdigest()
+        windows = [{'label': 'beginning', 'start_s': 0.0,
+                    'end_s': 20.0},
+                   {'label': 'middle', 'start_s': 288.81,
+                    'end_s': 308.81},
+                   {'label': 'end', 'start_s': 577.62,
+                    'end_s': 597.62}]
+        manifest = {
+            'schema': 'timeledger.samples-completion-'
+                      'manifest.v1',
+            'episode_duration_s': 597.62,
+            'inputs': {'cues': {
+                'sha256': '0' * 64,
+                'spans': [
+                    {'span_start': 0.0, 'span_end': 100.0},
+                    {'span_start': 100.0,
+                     'span_end': 288.81},
+                    {'span_start': 288.81,
+                     'span_end': 308.81},
+                    {'span_start': 308.81,
+                     'span_end': 597.62}]}},
+            'windows': windows,
+            'outputs': {'samples': {'sha256': sha}}}
+        mraw = json.dumps(manifest).encode()
+        (self.dir / 'samples-manifest.json').write_bytes(mraw)
+        doc = {'deliverable': {
+            'file': 'samples.mp4', 'sha256': sha,
+            'resolution': '960x540', 'fps': 30,
+            'frames': 1800, 'duration_s': 60.0,
+            'episode_duration_s': 597.62,
+            'excerpts': [{'start_s': w['start_s'],
+                          'end_s': w['end_s']}
+                         for w in windows],
+            'completion_manifest': {
+                'file': 'samples-manifest.json',
+                'sha256': hashlib.sha256(
+                    mraw).hexdigest()}}}
+        (self.dir / 'scene-sample-record.json').write_text(
+            json.dumps(doc), encoding='utf-8')
+        return 'scene-sample-record.json'
+
+    def samples_sha(self):
+        self.d12_artifact()
+        return self._sha('samples.mp4')
+
     def _restore_sentinel(self):
         if self._old_sentinel is None:
             os.environ.pop(E.TEST_SENTINEL_ENV, None)
@@ -1406,20 +1479,15 @@ class StageRules(EpisodeStateFixture):
 
 
 class EraVoiceCeiling(EpisodeStateFixture):
-    """Era-rule شورا decision (2026-12-02): the [K06] voice
-    ceiling is tiered by era. Entries the 2026-11-21 binding date
-    does not reach keep no count check (E1/E6 shapes); bound
-    entries before SINGLE_TAKE_FROM keep the legacy ceiling of
-    five planned mains (E7/E8 shapes, and the branch-held
-    E9/E10/lab voice records first sealed 2026-11-24/25); from
-    SINGLE_TAKE_FROM a governed entry carries exactly one
-    planned main, with repairs counted separately. Era shapes
-    are hand-built sealed entries of their era (the Batch 15
-    migration pattern): a record sealed by the current tooling
-    is governed at the real clock and cannot pose as legacy."""
+    """Era deletion family 3: the [K06] voice ceiling has
+    one tier — exactly one planned main, repairs counted
+    separately, at every date and episode number. The
+    legacy five-request tier and the pre-binding no-check
+    tier are deleted; closed packets are hash-only and
+    never re-judged under it."""
 
     def era_entry(self, declared, sealed_on, checks):
-        """stage_rule_errors for a hand-built voice entry of an era."""
+        """stage_rule_errors for a hand-built voice entry."""
         entry = {'artifact': 'voice.mp3',
                  'sha256': self._sha('voice.mp3'),
                  'date': declared, 'recorded_by': 'test',
@@ -1439,38 +1507,31 @@ class EraVoiceCeiling(EpisodeStateFixture):
         return checks
 
     def journal_checks(self, count, repairs=0):
-        # A governed era entry binds its TTS journal (V1); the
-        # sealed-alignment binding postdates these eras
-        # (ALIGNMENT_FROM 2026-11-26), so it is absent here.
-        checks = self.voice_checks(count, repairs)
-        del checks['narration_alignment']
-        return checks
+        return self.voice_checks(count, repairs)
 
-
-
-
-
-
-    def test_branch_e10_shape_passes(self):
-        # task/e10-topic's voice record: synth 5, first sealed
-        # 2026-11-25. Governed (seal after the cutoff), so it
-        # binds its journal — but its era is the legacy ceiling.
+    def test_legacy_five_main_shape_blocks(self):
+        # The old E10 shape (synth 5, sealed 2026-11-25)
+        # no longer passes an open entry: single-take
+        # binds at every date.
         errs = self.era_entry('2026-11-25', '2026-11-25',
                               self.journal_checks(5))
-        self.assertEqual(errs, [])
+        self.assertTrue(any('single-take rule allows '
+                            'exactly 1' in e for e in errs),
+                        errs)
 
-    def test_branch_lab_shape_passes(self):
-        # task/lab-v29's voice record: synth 4, first sealed
-        # 2026-11-25 — legacy ceiling tier when it merges.
+    def test_legacy_four_main_shape_blocks(self):
         errs = self.era_entry('2026-11-25', '2026-11-25',
                               self.journal_checks(4))
-        self.assertEqual(errs, [])
+        self.assertTrue(any('single-take rule allows '
+                            'exactly 1' in e for e in errs),
+                        errs)
 
-    def test_legacy_entry_over_five_blocks(self):
+    def test_over_one_main_blocks_at_every_date(self):
         errs = self.era_entry('2026-11-21', '2026-11-23',
                               self.plain_checks(6))
-        self.assertTrue(
-            any('the cap is at most 5' in e for e in errs), errs)
+        self.assertTrue(any('single-take rule allows '
+                            'exactly 1' in e for e in errs),
+                        errs)
 
     def record_through_text_lock(self):
         self.record_all()
@@ -1514,24 +1575,16 @@ class EraVoiceCeiling(EpisodeStateFixture):
         self.assertEqual(E.verify_stage(self.state, 'voice'),
                          'voice')
 
-    def test_sealed_records_have_no_voice_ceiling_error(self):
-        # Every sealed record on main keeps passing the [K06]
-        # count check under the tiers (other stages' bindings
-        # are judged by their own tests; only ceiling errors
-        # are asserted here).
+    def test_closed_records_verify_hash_only(self):
+        # The sealed multi-main records (E7/E8) are closed
+        # packets: they verify by recorded hashes only and
+        # are never re-judged under the one ceiling.
         self._restore_register_env()
-        for name in ('e1-1929', 'e6-wildcat', 'e7-central-america',
-                     'e8-panic-1792', 'e11-morgan-belmont',
-                     'e12-jekyll-island'):
+        for name in ('e7-central-america', 'e8-panic-1792'):
             state = (ROOT / 'docs/ledger/task' / name
                      / 'episode-state.json')
-            record = E.load(state)
-            errs = E.stage_rule_errors(
-                record, 'voice', record['stages']['voice'],
-                base=state.parent, record_path=state)
-            ceiling = [e for e in errs
-                       if 'synthesis_requests is' in e]
-            self.assertEqual(ceiling, [], (name, errs))
+            self.assertEqual(
+                E.verify_stage(state, 'voice'), 'voice')
 
     def duplicate_main_detected(self, date):
         """Whether a journal with two OK 'main' rows for part 1
@@ -1576,9 +1629,8 @@ class EraVoiceCeiling(EpisodeStateFixture):
         self.assertTrue(self.duplicate_main_detected('2026-11-25'))
 
     def test_journal_duplicate_main_rows_detected_single_take(self):
-        # The twin at the single-take tier (dated >= 2026-11-29,
-        # Hark's amendment): the same duplicate-main journal
-        # against a single-take-era record is detected too.
+        # The same duplicate-main journal at a later date
+        # is detected too (one tier, every date).
         self.assertTrue(self.duplicate_main_detected('2026-11-30'))
 
 
@@ -1978,8 +2030,12 @@ class ColdReviewGate(EpisodeStateFixture):
 
     def review(self, name, routes=('gemini-web', 'chatgpt-web')):
         import hashlib
-        return {'file_sha256': hashlib.sha256(
-                    (name + '-bytes').encode()).hexdigest(),
+        # The scene_sample media is the D12 samples file
+        # (family 3); other stages keep the blob hash.
+        sha = (self.samples_sha() if name == 'sample.mp4'
+               else hashlib.sha256(
+                   (name + '-bytes').encode()).hexdigest())
+        return {'file_sha256': sha,
                 'routes': list(routes),
                 'triage_ref': 'cold-review-triage.md',
                 'triage_sha256': hashlib.sha256(
@@ -1993,10 +2049,11 @@ class ColdReviewGate(EpisodeStateFixture):
         # line; governed fixtures strip it, per its note).
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
-        E.record_stage(self.state, 'scene_sample', 'sample.mp4', 'test',
+        E.record_stage(self.state, 'scene_sample',
+                       self.d12_artifact(), 'test',
                        day, attestations=atts, backfill_register='W-BF', **kw)
 
-    def test_sample_after_cutoff_without_cold_review_blocks(self):
+    def test_sample_without_cold_review_blocks(self):
         self.record_through_voice()
         with self.assertRaisesRegex(ValueError, 'cold_review record'):
             self.record_sample()
@@ -2084,7 +2141,7 @@ class ColdReviewGate(EpisodeStateFixture):
         else:
             os.environ['TAL_SEAL_HMAC_KEY_FILE'] = old
 
-    def test_full_render_after_cutoff_without_cold_review_blocks(self):
+    def test_full_render_without_cold_review_blocks(self):
         self.record_through_voice()
         self.record_sample(cold_review=self.review('sample.mp4'))
         self.write_render_chain()
@@ -2106,14 +2163,10 @@ class ColdReviewGate(EpisodeStateFixture):
         self.assertEqual(E.verify_previous(self.state, 'final_package'),
                          'full_render')
 
-    def test_sample_before_cutoff_needs_no_cold_review(self):
-        # Batch 15 migration (CE-B15-B1): a NEW record is
-        # governed at its real seal, so the pre-cutoff
-        # behaviour survives only on genuinely legacy
-        # entries — a date-only seal before the governance
-        # cutoff, declared before the cold-review cutoff
-        # (2026-11-22). The assertion is the same: no
-        # cold_review error attaches to such an entry.
+    def test_sample_cold_review_binds_at_every_date(self):
+        # Era deletion family 3: no cold-review cutoff —
+        # a 2026-11-21 sample entry owes the review like
+        # any open entry (closed packets stay hash-only).
         import hashlib
         entry = {'artifact': 'sample.mp4',
                  'sha256': hashlib.sha256(
@@ -2125,8 +2178,8 @@ class ColdReviewGate(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errs = E.stage_rule_errors(record, 'scene_sample', entry,
                                    base=self.dir)
-        self.assertFalse(any('cold_review' in e for e in errs),
-                         errs)
+        self.assertTrue(any('cold_review record' in e
+                            for e in errs), errs)
 
     def test_markerless_record_faces_machine_rules(self):
         # Era deletion: markerless is not an exemption;
@@ -2198,8 +2251,7 @@ class FactualReviewGate(EpisodeStateFixture):
 
     def factual(self, sha=None):
         import hashlib
-        return {'file_sha256': sha or hashlib.sha256(
-                    b'sample.mp4-bytes').hexdigest(),
+        return {'file_sha256': sha or self.samples_sha(),
                 'routes': ['fresh-eyes-agent'],
                 'triage_ref': 'factual-triage.md',
                 'triage_sha256': hashlib.sha256(
@@ -2208,8 +2260,7 @@ class FactualReviewGate(EpisodeStateFixture):
     def record_sample(self, **kw):
         import hashlib
         kw.setdefault('cold_review', {
-            'file_sha256': hashlib.sha256(
-                b'sample.mp4-bytes').hexdigest(),
+            'file_sha256': self.samples_sha(),
             'routes': ['gemini-web'],
             'triage_ref': 'cold-triage.md',
             'triage_sha256': hashlib.sha256(
@@ -2218,7 +2269,8 @@ class FactualReviewGate(EpisodeStateFixture):
         kw.setdefault('preflight', 'preflight-record.json')
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
-        E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+        E.record_stage(self.state, 'scene_sample',
+                       self.d12_artifact(),
                        'test', '2026-11-22', attestations=atts,
                        backfill_register='W-BF', **kw)
 
@@ -2325,7 +2377,7 @@ class StillsReviewGate(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, stage, entry, base=self.dir)
 
-    def test_sample_after_cutoff_without_stills_blocks(self):
+    def test_sample_without_stills_blocks(self):
         errs = self.errors('scene_sample', self.entry('scene_sample'))
         self.assertTrue(any('stills_review record' in e for e in errs),
                         errs)
@@ -2336,7 +2388,7 @@ class StillsReviewGate(EpisodeStateFixture):
         errs = self.errors('scene_sample', e)
         self.assertFalse(any('stills' in x for x in errs), errs)
 
-    def test_full_render_after_cutoff_without_stills_blocks(self):
+    def test_full_render_without_stills_blocks(self):
         errs = self.errors('full_render', self.entry('full_render'))
         self.assertTrue(any('stills_review record' in e for e in errs),
                         errs)
@@ -2382,26 +2434,25 @@ class StillsReviewGate(EpisodeStateFixture):
         self.assertTrue(any('triage note' in e for e in errs), errs)
 
     def test_stills_binds_at_every_date(self):
-        # Era deletion (governance half): the stills
-        # gate's own cutoff is the review family's to
-        # delete; until then a 2026-11-23 sample entry
-        # is at least judged by D6/D15 like any open
-        # entry — no grandfathered clean pass.
+        # Era deletion family 3: the stills cutoff is
+        # gone; a 2026-11-23 sample entry is judged by
+        # D6/D15/D14 like any open entry.
         e = self.entry('scene_sample', day='2026-11-23')
         errs = self.errors('scene_sample', e)
         self.assertTrue(any('D6 is BLOCKED' in x for x in errs),
                         errs)
 
-    def test_record_before_cutoff_with_stills_roundtrips(self):
-        # Voluntary early adoption: a 2026-11-23 sample may carry
-        # the record; it is stored and verifies clean.
+    def test_record_with_stills_roundtrips(self):
+        # A 2026-11-23 sample carrying the stills record
+        # is stored and verifies clean (family 3: the
+        # stills gate binds at every date).
         # Pinned seals: the chain is authored in the
         # pre-rootfix-binding era — see pinned_clock's
         # fixture-repair note.
         with pinned_clock():
-            self._record_before_cutoff_with_stills()
+            self._record_with_stills()
 
-    def _record_before_cutoff_with_stills(self):
+    def _record_with_stills(self):
         self.record_all()
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
                        '2026-11-19', attestations=attest('text_lock'),
@@ -2413,15 +2464,15 @@ class StillsReviewGate(EpisodeStateFixture):
                        attestations=attest('voice'),
                        backfill_register='W-BF')
         import hashlib
-        cold = {'file_sha256': hashlib.sha256(
-                    b'sample.mp4-bytes').hexdigest(),
+        cold = {'file_sha256': self.samples_sha(),
                 'routes': ['gemini-web'],
                 'triage_ref': 'stills-triage.md',
                 'triage_sha256': hashlib.sha256(
                     self.TRIAGE_TEXT.encode()).hexdigest()}
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
-        E.record_stage(self.state, 'scene_sample', 'sample.mp4', 'test',
+        E.record_stage(self.state, 'scene_sample',
+                       self.d12_artifact(), 'test',
                        '2026-11-23', attestations=atts,
                        cold_review=cold, stills_review=self.stills(),
                        preflight='preflight-record.json',
@@ -2691,15 +2742,15 @@ class AuditFixes(EpisodeStateFixture):
             ColdReviewGate.TRIAGE_TEXT, encoding='utf-8')
         self.record_through_voice()
         import hashlib
-        good = {'file_sha256': hashlib.sha256(
-                    b'sample.mp4-bytes').hexdigest(),
+        good = {'file_sha256': self.samples_sha(),
                 'routes': ['gemini-web'],
                 'triage_ref': 'cold-review-triage.md',
                 'triage_sha256': hashlib.sha256(
                     ColdReviewGate.TRIAGE_TEXT.encode()).hexdigest()}
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
-        E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+        E.record_stage(self.state, 'scene_sample',
+                       self.d12_artifact(),
                        'test', '2026-11-22',
                        attestations=atts,
                        cold_review=good,
@@ -2708,7 +2759,8 @@ class AuditFixes(EpisodeStateFixture):
                        backfill_register='W-BF')
         bad = dict(good, triage_sha256='0' * 64)
         with self.assertRaisesRegex(ValueError, 'triage_sha256'):
-            E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+            E.record_stage(self.state, 'scene_sample',
+                           self.d12_artifact(),
                            'test', '2026-11-22',
                            attestations=atts,
                            cold_review=bad,
@@ -2717,7 +2769,8 @@ class AuditFixes(EpisodeStateFixture):
                        backfill_register='W-BF')
         missing = dict(good, triage_ref='no-such-triage.md')
         with self.assertRaisesRegex(ValueError, 'does not resolve'):
-            E.record_stage(self.state, 'scene_sample', 'sample.mp4',
+            E.record_stage(self.state, 'scene_sample',
+                           self.d12_artifact(),
                            'test', '2026-11-22',
                            attestations=atts,
                            cold_review=missing,
@@ -3577,19 +3630,19 @@ class QuotePlanWiring(EpisodeStateFixture):
 
 
 class TtsJournalBinding(EpisodeStateFixture):
-    """V1 evidence binding (R3-(c)/R4-G/R5-#1+#2): a governed
-    voice entry's counts stand on the TTS journal's contents."""
+    """V1 evidence binding (R3-(c)/R4-G/R5-#1+#2): an open
+    voice entry's counts stand on the TTS journal's
+    contents (era deletion family 3: one single-take tier,
+    alignment and hash-bound repair log at every date)."""
 
     JOURNAL = (
         '{"ts": "2026-11-25T09:00:00Z", "part": 1, "take": "main", '
         '"status": "OK", "sha256": "a"}\n'
-        '{"ts": "2026-11-25T09:01:00Z", "part": 2, "take": "main", '
-        '"status": "OK", "sha256": "b"}\n'
-        '{"ts": "2026-11-25T09:02:00Z", "part": 2, "take": "main", '
+        '{"ts": "2026-11-25T09:02:00Z", "part": 1, "take": "main", '
         '"status": "DEFECTIVE-DISCARDED", "defect": "misread"}\n'
-        '{"ts": "2026-11-25T09:03:00Z", "part": 2, "take": "r1", '
+        '{"ts": "2026-11-25T09:03:00Z", "part": 1, "take": "r1", '
         '"status": "OK", "sha256": "c"}\n'
-        '{"ts": "2026-11-25T09:04:00Z", "part": 2, "take": "r1", '
+        '{"ts": "2026-11-25T09:04:00Z", "part": 1, "take": "r1", '
         '"status": "ACCEPTED", "adjudication": "fixed"}\n')
 
     def setUp(self):
@@ -3597,11 +3650,25 @@ class TtsJournalBinding(EpisodeStateFixture):
         (self.dir / 'tts-journal.jsonl').write_text(
             self.JOURNAL, encoding='utf-8')
 
-    def entry(self, mains=2, repairs=1, journal=True, sha=None):
+    def entry(self, mains=1, repairs=1, journal=True, sha=None):
         import hashlib
+        sections = ['# Voice record\n']
+        for k in range(1, repairs + 1):
+            sections.append(
+                f'\n### Repair {k} — whole-take regeneration\n\n'
+                f'**Defect proof.** Proven defect {k}.\n\n'
+                '**Post-repair verification.** Replacement '
+                f'take r{k} verified.\n')
+        (self.dir / 'voice.md').write_text(
+            ''.join(sections), encoding='utf-8')
         checks = {'synthesis_requests': mains,
                   'repair_requests': repairs,
-                  'repair_log': 'voice.md'}
+                  'narration_alignment': {
+                      'artifact': 'alignment.json',
+                      'sha256': self._sha('alignment.json')},
+                  'repair_log': {
+                      'artifact': 'voice.md',
+                      'sha256': self._sha('voice.md')}}
         if journal:
             checks['tts_journal'] = {
                 'artifact': 'tts-journal.jsonl',
@@ -3616,8 +3683,14 @@ class TtsJournalBinding(EpisodeStateFixture):
                 'attestations': attest('voice')}
 
     def errors(self, entry):
+        # The alignment binding recomputes the locked
+        # narration digest from the record's text_lock
+        # artifact, so the fixture record carries it.
         record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'text_lock': {
+                      'artifact': 'lock.json',
+                      'sha256': self._sha('lock.json')}}}
         return E.stage_rule_errors(record, 'voice', entry,
                                    base=self.dir)
 
@@ -3689,7 +3762,9 @@ class TtsJournalBinding(EpisodeStateFixture):
 
     def test_repair_spellings_count_as_repairs(self):
         journal = (self.row(1, 'main', 'OK')
-                   + self.row(1, 'repair1', 'OK'))
+                   + self.row(1, 'main', 'DEFECTIVE-DISCARDED')
+                   + self.row(1, 'repair1', 'OK')
+                   + self.row(1, 'repair1', 'ACCEPTED'))
         self.assertEqual(self.custom_errors(journal, repairs=1),
                          [])
 
@@ -5486,8 +5561,7 @@ class SampleWebReviewRemoval(EpisodeStateFixture):
                        backfill_register='W-BF')
 
     def review(self, name):
-        return {'file_sha256': hashlib.sha256(
-                    (name + '-bytes').encode()).hexdigest(),
+        return {'file_sha256': self.samples_sha(),
                 'routes': ['gemini-web', 'chatgpt-web'],
                 'triage_ref': 'cold-review-triage.md',
                 'triage_sha256': hashlib.sha256(
@@ -5498,7 +5572,7 @@ class SampleWebReviewRemoval(EpisodeStateFixture):
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
         E.record_stage(self.state, 'scene_sample',
-                       'sample.mp4', 'test', day,
+                       self.d12_artifact(), 'test', day,
                        attestations=atts,
                        backfill_register='W-BF', **kw)
 
@@ -6653,20 +6727,6 @@ class EraRekeyDualKey(unittest.TestCase):
         self.assertFalse(E._era_reached(
             None, '2026-12-04', None, 14, False))
 
-    def test_d12_machine_fires_by_episode_not_date(self):
-        entry = self._entry()
-        self.assertTrue(E._d12_is_machine(
-            entry, ep_num=15))
-        self.assertTrue(E._d12_is_machine(
-            entry, ep_num=14))
-        self.assertFalse(E._d12_is_machine(
-            entry, ep_num=13))
-        # No episode identity: the date decides, as before.
-        self.assertFalse(E._d12_is_machine(entry))
-        self.assertTrue(E._d12_is_machine(
-            self._entry(date='2026-12-05',
-                        sealed_on='2026-12-05T09:00:00+00:00')))
-
     def test_sample_manifest_binds_by_episode_not_date(self):
         entry = self._entry()
         self.assertTrue(E._sample_manifest_binds(
@@ -6697,7 +6757,7 @@ class EraRekeyDualKey(unittest.TestCase):
             self.assertEqual(E._f9_determinism_errors(
                 entry, base), [])
 
-    def test_stage_level_d12_kept_out_of_e15_attestation(self):
+    def test_stage_level_d12_measured_at_every_episode(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             raw = json.dumps({'deliverable': {}}).encode()
@@ -6718,14 +6778,12 @@ class EraRekeyDualKey(unittest.TestCase):
                 return [e for e in errors if e.startswith(
                     "stage 'scene_sample' D12")]
 
-            # E15 on a pre-era date: D12 is a machine rule
-            # by the episode key, so the entry is judged
-            # (and BLOCKED here — no measurable samples).
+            # Era deletion family 3: D12 is measured for
+            # every open entry at every episode number and
+            # date (BLOCKED here — no measurable samples);
+            # closed E13/E15 packets stay hash-only.
             self.assertTrue(d12_lines('e15-bank-holiday'))
-            # E13 on the same date: D12 stays an
-            # attestation, exactly as its sealed records
-            # were judged.
-            self.assertEqual(d12_lines('e13-eo-6102'), [])
+            self.assertTrue(d12_lines('e13-eo-6102'))
 
     def test_render_chunks_determinism_governed_by_episode(self):
         tools = ROOT / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'

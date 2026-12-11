@@ -125,14 +125,13 @@ class AutomaticRoute(unittest.TestCase):
   rec={'schema':ES.SCHEMA,'stages':{'voice':{'sealed':True,'sealed_on':sealed_on}}}
   rec['state_sha256']=ES._seal(rec)
   (self.root/'episode-state.json').write_text(json.dumps(rec))
- def test_synthesis_ceiling_eras(self):
-  # v2.12 item 6, Decision 4: no record, a current-era record
-  # and an unreadable record all give the current rule (1);
-  # only a voice entry first sealed before the single-take
-  # era earns the legacy bound (5).
+ def test_synthesis_ceiling_always_one(self):
+  # Era deletion family 3: the legacy five-request tier is
+  # gone — no record, a current record, a pre-single-take
+  # seal and an unreadable record all give exactly 1.
   self.assertEqual(A.synthesis_ceiling(self.root),1)
   self.write_record('2026-12-01T09:00:00+00:00');self.assertEqual(A.synthesis_ceiling(self.root),1)
-  self.write_record('2026-11-20T09:00:00+00:00');self.assertEqual(A.synthesis_ceiling(self.root),5)
+  self.write_record('2026-11-20T09:00:00+00:00');self.assertEqual(A.synthesis_ceiling(self.root),1)
   (self.root/'episode-state.json').write_text('not json');self.assertEqual(A.synthesis_ceiling(self.root),1)
  def gate_record(self):
   # The text_lock stage gate verifies the recorded
@@ -160,7 +159,7 @@ class AutomaticRoute(unittest.TestCase):
  def test_tts_parts_default_refuses_split(self):
   rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
   with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25)
-  self.assertEqual(T.tts_parts(rows,25,max_requests=2)['requests'],2)
+  with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25,max_requests=2)
  def ready_long(self):
   from test_research_bridge import fixture
   f=fixture();f['claims'][0].update(source_urls='https://example.org/synthetic',source_locator='Synthetic page 1; exact quote: Synthetic source excerpt.')
@@ -183,22 +182,13 @@ class AutomaticRoute(unittest.TestCase):
   result=O.export(self.root)
   S.consent(self.root,'SYNTHETIC TEST ONLY, provider mocks','TEST-ONLY:grant',0)
   self.shots=C.load(self.root/'AUDIO_HANDOFF/NARRATION_SHOTS.json')['shots'];return result
- def test_long_narration_legacy_plan_then_current_era_refusal(self):
-  # A narration over the single-request cap plans in two
-  # parts ONLY under a legacy-era voice seal. Flip the seal
-  # to the current era and every door refuses — export,
-  # plan, and run — with zero provider calls.
+ def test_long_narration_refused_single_take(self):
+  # Era deletion family 3: a narration over the
+  # single-request cap no longer plans in two parts under
+  # any seal — the lock/export door refuses single-take
+  # with zero provider calls, whatever the voice seal date.
   self.write_record('2026-11-20T09:00:00+00:00')
-  self.ready_long()
-  stored=C.load(self.root/'AUDIO_HANDOFF/TTS_REQUEST_PLAN.json');self.assertEqual(stored['requests'],2)
-  plan=A.auto_plan(self.root,1);self.assertEqual(plan['synthesis_requests_maximum'],5)
-  self.assertEqual(plan['external_requests'][0]['maximum_requests'],2)
-  self.write_record('2026-12-01T09:00:00+00:00');self.gate_record()
+  with self.assertRaisesRegex(ValueError,'single-take'):self.ready_long()
   self.assertEqual(A.synthesis_ceiling(self.root),1)
-  with self.assertRaisesRegex(ValueError,'single-take'):O.export(self.root)
-  with self.assertRaisesRegex(ValueError,'single-take'):A.auto_plan(self.root,1)
-  self.calls=[]
-  with self.assertRaisesRegex(ValueError,'single-take'):A.auto_run(self.root,plan['consent_sha256'],1,send=self.transport)
-  self.assertEqual(self.calls,[])
 
 if __name__=='__main__':unittest.main()

@@ -4039,3 +4039,24 @@ by live code was kept and is named as kept.
   fixture identity now follows the voice seal's era:
   `e10` for a pre-single-take seal, `e17` after it.
 
+
+## 2026-12-11 — Era deletion family 3: pre-E15 era gates deleted
+
+- Deleted, collapsing each check to bind every open entry
+  (closed packets hash-only, E19 verdicts unchanged):
+  cold-review cutoff (E6), stills-review cutoff,
+  text-lock evidence era (E7), the V1 machine-rule
+  binding table (E7), the single-take era and the legacy
+  five-request ceiling (E11; `MAX_SYNTHESIS_REQUESTS`,
+  `front_audio.synthesis_ceiling` is now always 1 and
+  the legacy two-part TTS split in `front_text.tts_parts`
+  is gone), the alignment-binding adoption date (E11),
+  and the D12 measurement era (E14; samples are measured
+  for every open scene_sample entry).
+- Era-pinned tests retired/rewritten case by case: legacy
+  multi-main voice shapes now block, cutoff tests assert
+  the gate binds at every date, and scene_sample fixtures
+  bind a real D12 samples kit (encoded once per process).
+- active wording replaced: episode_state header
+  (cold/stills/evidence paragraphs), STAGE_RULES D12
+  applicability + rule-applicability bullet.
