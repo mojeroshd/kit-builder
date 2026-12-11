@@ -625,7 +625,15 @@ _COMPARISON = re.compile(
     r"|\b(?:nearly|almost|about|roughly)?\s*"
     r"(?:twice|double|triple|half) as (?:much|many)\b"
     r"|\b\w+ times as (?:much|many)\b"
-    r"|\b(?:doubled|tripled|halved)\b")
+    r"|\b(?:doubled|tripled|halved)\b"
+    # Audit 2026-12-11 (ninth voice): bare "more" after a
+    # scaled figure ("ninety-nine million more") is a
+    # relative comparison the recognizer missed — the
+    # numeric mismatch was enforced, the relational
+    # meaning was not.
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+more\b"
+    r"|\b\d[\d,.]*\s+more\b")
 
 
 def comparisons_in(text):

@@ -1405,8 +1405,8 @@
         "bytes": 10130
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks.py": {
-        "sha256": "b19a35758f3078715e8e0826621254322003cc680fb4cc6bb731a2308eb676ca",
-        "bytes": 46409
+        "sha256": "00988a86b208bebb76f67b006c6b42dd149cf89f45a834725471f1e50efc60d9",
+        "bytes": 46754
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/council_roster.json": {
         "sha256": "aebc0839e04856fae3f0bd1fdbacab7ed223a3e8290c1f3b7b0a56dc73bb18ea",
@@ -1433,8 +1433,8 @@
         "bytes": 31875
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/endcard_check.py": {
-        "sha256": "687257e79a10d634c733917735750995db312d530ee46f7ac7f216953fa3691b",
-        "bytes": 52311
+        "sha256": "6a814ed3b13b0e2e6ee602cd1eef537ac305bf86c09566a951a877718ff55c39",
+        "bytes": 52636
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/face_overlap.py": {
         "sha256": "83791c9cbc4c40c32eac1ebfdbff22bde9338f199d8ac1653c5c63bcc30452a2",

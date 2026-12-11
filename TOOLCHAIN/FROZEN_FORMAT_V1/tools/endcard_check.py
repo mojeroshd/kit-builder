@@ -400,8 +400,14 @@ def _raw_clean(text):
     anything else is not readable exactly as printed
     and the check is INCOMPLETE."""
     trimmed = str(text).strip()
+    # Audit 2026-12-11: "THE S&L CRISIS" returned
+    # INCOMPLETE (ampersand) while other dropped topics
+    # FAILed, and the queue's own "AMERICA'S DEBT" carries
+    # an apostrophe. & and ' are legitimate printed title
+    # characters; normalise still judges identity, so a
+    # dropped-topic card now FAILs cleanly.
     return bool(trimmed) and all(
-        ch.isascii() and (ch.isalnum() or ch == " ")
+        ch.isascii() and (ch.isalnum() or ch in " &'")
         for ch in trimmed)
 
 
