@@ -77,7 +77,7 @@
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "3e32a6b1e9ba114f11ffe77ec8b485a2568a081bf93708d5e0e1886d28af13a9"
+        "sha256": "9e3d5bee83aebbd6e33c19aa23b0dc158ca331d84c69aff13147e474970b4eb3"
       },
       "prev_digest": "b73165903a85515127f53da46e094f9a3fc33a0f24a6ab264cf3da88e2b92cf6",
       "recorded_by": "main-agent",
@@ -86,7 +86,7 @@
         "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
         "exceptions_register": {
           "path": "/home/hatch/workspace/studio-work/kit-wt-e18/docs/exceptions-register.json",
-          "sha256": "4666664eb461d92508e07dc712fba6753b7e61e5cc99eb58d3e2968207cb71d4"
+          "sha256": "344b82c1034e216dd592d44b6fbb24169836f6dc1b2cab53097cc96f55c91bda"
         },
         "face_status": "FAIL",
         "gates_verified": [
@@ -247,5 +247,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "015c3608a9c53e208a45ef06f8e46d21a52a1c1f02f9e5730b793e3235314f56"
+  "state_sha256": "9acab35c548948603e28226e89a790135d1bde2ed9770d94c88c598d3cddfc34"
 }
