@@ -4033,4 +4033,9 @@ by live code was kept and is named as kept.
   the legacy tier (episode key below single-take), so
   the current-era flip never fired. The fixture identity
   is `e17`: pre-line and pre-audit-seal, post-single-take.
+- Completion, fourth half (CI 48838448799 still red):
+  `e17` also made the ceiling single-take at the legacy
+  stage, so the legacy two-part plan never formed. The
+  fixture identity now follows the voice seal's era:
+  `e10` for a pre-single-take seal, `e17` after it.
 

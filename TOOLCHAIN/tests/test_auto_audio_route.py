@@ -142,9 +142,10 @@ class AutomaticRoute(unittest.TestCase):
   # stage and the voice stage to synthetic artifacts and
   # chain the voice entry to the comparison entry, exactly
   # as a record sealed by the tooling reads. The record
-  # carries a pre-line episode identity (e17 — below the
-  # production line and audit-seal boundaries, above the
-  # single-take boundary the ceiling test flips): since era
+  # carries the episode identity its voice seal's era
+  # implies (e10 for a pre-single-take seal, e17 after —
+  # both below the production-line/audit-seal boundaries):
+  # since era
   # deletion family 2 an identity-less open record is judged
   # by the one E19+ ruleset and fails the production line
   # closed, so a legacy-era fixture must say which episode
@@ -153,7 +154,7 @@ class AutomaticRoute(unittest.TestCase):
   comp_bytes=b'{"synthetic":"TEST ONLY comparison"}\n';voice_bytes=b'SYNTHETIC TEST ONLY voice record\n'
   (self.root/'comparison.json').write_bytes(comp_bytes);(self.root/'voice.md').write_bytes(voice_bytes)
   comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True,'date':'2026-11-20','sealed_on':'2026-11-20T09:00:00+00:00'}
-  rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e17-synthetic-fixture';rec['stages']['comparison']=comp
+  rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e10-synthetic-fixture' if rec['stages']['voice'].get('sealed_on','')<'2026-11-29' else 'e17-synthetic-fixture';rec['stages']['comparison']=comp
   rec['stages']['voice'].update(artifact='voice.md',sha256=C.sha(voice_bytes),prev_digest=ES._entry_digest(comp))
   rec['state_sha256']=ES._seal(rec);(self.root/'episode-state.json').write_text(json.dumps(rec))
  def test_tts_parts_default_refuses_split(self):
