@@ -175,6 +175,52 @@
       "sealed_on": "2026-12-11T19:47:24+00:00",
       "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
     },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [],
+      "claim_verification": {
+        "artifact": "claim-verification.json",
+        "sha256": "94130fd8918da6d8851f3c551ee2cd4029d3e5014bf3a3dab41c75cc13183da7"
+      },
+      "date": "2026-12-11",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "a5d5e2990fea4f90ad44ee6d4548f6901416aea65da8ab716ff737c7a34005a4"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "ef61b5763946030bc8ab973cfa0cc472e4250dcef4ebfd36c0c2823d29853ea9"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "b83031a9ae1fc0ae5aa8edafcab544b460fb014c49f53c4bca805698fbb446fa"
+          }
+        },
+        "reviewer": "X8 claim-verification.json against preserved primary-source snapshots (research/sources/) + quotes-plan.json; no separate review sheet in packet"
+      },
+      "line_checklist": {
+        "claims_verified": {
+          "evidence": {
+            "artifact": "claim-verification.json",
+            "sha256": "94130fd8918da6d8851f3c551ee2cd4029d3e5014bf3a3dab41c75cc13183da7"
+          },
+          "status": "done"
+        },
+        "quotes_verified": {
+          "evidence": {
+            "artifact": "quotes-plan.json",
+            "sha256": "b83031a9ae1fc0ae5aa8edafcab544b460fb014c49f53c4bca805698fbb446fa"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "45620c084a36a641cc7185d123df71076da6bdf5b4cf03816b404280d8e19603",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T19:48:09+00:00",
+      "sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "date": "2026-12-11",
@@ -215,5 +261,5 @@
       "sha256": "9f063824373d9c2073d73d664ed41c3352e548f7fb9aa491b2c4c93adacbf062"
     }
   },
-  "state_sha256": "79bf052514db177ec23cb42d6b966b08f417ee05ba943c8f8c1f84f02bfb99d8"
+  "state_sha256": "4abeb49e36fcccb2eb64b781676e3e718fdd80e8b82f623d356269bdc67c0930"
 }

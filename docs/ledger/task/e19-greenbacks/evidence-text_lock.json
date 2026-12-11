@@ -1,17 +1,6 @@
 {
- "files": {
-  "claim_ledger": {
-   "artifact": "claim-ledger.csv",
-   "sha256": "a5d5e2990fea4f90ad44ee6d4548f6901416aea65da8ab716ff737c7a34005a4"
-  },
-  "quotes_plan": {
-   "artifact": "quotes-plan.json",
-   "sha256": "b83031a9ae1fc0ae5aa8edafcab544b460fb014c49f53c4bca805698fbb446fa"
-  },
-  "proof_allowlist": {
-   "artifact": "proof-allowlist.txt",
-   "sha256": "ef61b5763946030bc8ab973cfa0cc472e4250dcef4ebfd36c0c2823d29853ea9"
-  }
- },
+ "claim_ledger": "claim-ledger.csv",
+ "quotes_plan": "quotes-plan.json",
+ "proof_allowlist": "proof-allowlist.txt",
  "reviewer": "X8 claim-verification.json against preserved primary-source snapshots (research/sources/) + quotes-plan.json; no separate review sheet in packet"
 }
