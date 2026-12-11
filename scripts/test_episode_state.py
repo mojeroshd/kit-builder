@@ -121,23 +121,29 @@ def typed_line_checklist(packet, stage, entry,
                                  else 'what were greenbacks')
                     inputs = {'query': doc_query}
                     doc = {'schema': schema, 'date': day,
-                           'producer': {
-                               'tool': 'scripts/gate1_'
-                                       + kind + '.py',
-                               'version': '1',
-                               'inputs': inputs,
-                               'inputs_sha256':
-                                   hashlib.sha256(json.dumps(
-                                       inputs, sort_keys=True)
-                                       .encode()).hexdigest(),
-                               'produced_at':
-                                   day + 'T09:00:00Z'},
                            'query': doc_query,
-                           field: []}
+                           field: (['what were greenbacks']
+                                   if kind == 'autocomplete'
+                                   else [])}
                     if kind == 'trends':
                         doc['direction'] = 'flat'
                     if kind == 'outlier':
                         doc['small_channel_outliers'] = []
+                    doc['producer'] = {
+                        'tool': 'scripts/gate1_'
+                                + kind + '.py',
+                        'version': '1',
+                        'inputs': inputs,
+                        'inputs_sha256':
+                            hashlib.sha256(json.dumps(
+                                inputs, sort_keys=True)
+                                .encode()).hexdigest(),
+                        'payload_sha256':
+                            hashlib.sha256(json.dumps(
+                                doc, sort_keys=True)
+                                .encode()).hexdigest(),
+                        'produced_at':
+                            day + 'T09:00:00Z'}
                     tick = write('line-demand-' + kind
                                  + '.json', doc)
                     evidence[kind] = tick['evidence']
@@ -234,8 +240,10 @@ def typed_line_checklist(packet, stage, entry,
                             snapshot_tick['evidence']['sha256'],
                         'snapshot_sha256':
                             snapshot_tick['evidence']['sha256'],
+                        'excerpt': False,
+                        'excerpt_offset': None,
                         'fetched_at':
-                            '2026-12-10T09:00:00+00:00'})
+                            day + 'T09:00:00+00:00'})
                 tick = write('line-claim-verification.json', {
                     'schema':
                         'timeledger.claim-verification.v1',
@@ -2314,11 +2322,21 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
             .read_text(encoding='utf-8'))['closed']
         self.assertEqual(
             E.closed_packet_proof_errors(rows, root=ROOT), [])
-        # In-production E19 cannot be closed by hand-edit
-        # (E18 closed legitimately 2026-12-11, scheduled
-        # with publish_date — its proof passes above).
+        # The next episode beyond the catalogue cannot be
+        # closed by hand-edit. (Red-team 2026-12-11: this
+        # hard-coded E19, which would trip legitimate E19
+        # scheduling/closure; derive the number from the
+        # catalogue instead — it is always the first
+        # episode with no publication record.)
+        catalogue = _json.loads(
+            (ROOT / 'docs/series-catalogue.json')
+            .read_text(encoding='utf-8'))
+        next_n = 1 + max(
+            [e.get('n') or 0 for e in
+             (catalogue.get('published') or [])
+             + (catalogue.get('scheduled') or [])] or [0])
         errs = E.closed_packet_proof_errors(
-            rows + ['docs/ledger/task/e19-greenbacks/'
+            rows + [f'docs/ledger/task/e{next_n}-not-yet/'
                     'episode-state.json'], root=ROOT)
         self.assertTrue(any('no publication record' in e
                             for e in errs), errs)
@@ -9165,6 +9183,9 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 'inputs_sha256': hashlib.sha256(
                     json.dumps(inputs, sort_keys=True)
                     .encode()).hexdigest(),
+                'payload_sha256': hashlib.sha256(
+                    json.dumps(doc, sort_keys=True)
+                    .encode()).hexdigest(),
                 'produced_at': '2026-12-10T09:00:00Z'}
         docs.update(over)
         evidence = {'query': self.QUERY}
@@ -9349,6 +9370,7 @@ class ClaimVerificationGate(EpisodeStateFixture):
                 'http_status': 200,
                 'response_sha256': snap_sha,
                 'snapshot_sha256': snap_sha,
+                'excerpt': False, 'excerpt_offset': None,
                 'fetched_at': '2026-12-10T09:00:00+00:00'}
             prov_raw = (json.dumps(prov) + '\n').encode()
             prov_name = name + '.provenance.json'

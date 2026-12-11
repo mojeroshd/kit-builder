@@ -269,44 +269,142 @@ class OneProductionOrder(unittest.TestCase):
     # Audit 2026-12-11 (3 voices): the old guard grepped two
     # exact fragments and was blind to line-wrap/numbering, so
     # a live-order directive naming dropped topics stood in
-    # the growth plan. The guard now judges directive
-    # sentences: an order/queue/EndCard sentence naming a
-    # dropped topic fails unless the sentence itself marks it
-    # dropped/historical/superseded.
-    DROPPED_TOPICS = ("panic of 1873", "first bank",
-                      "panic of 1819", "cross of gold",
-                      "s&l crisis", "savings & loan crisis",
-                      "fdr gold price")
+    # the growth plan. Red-team 2026-12-11 (two reports,
+    # 11/11 shapes crossed it): synonyms, tables/lists after
+    # a blank line, closing-card wording, lineup/up-next/
+    # production-schedule triggers, bare S&L, 1873 panic,
+    # Cross-of-Gold, and historical/dropped exemption
+    # smuggling. The guard now judges directive context
+    # across blocks (a trigger heading governs the list or
+    # table after the blank line), knows the aliases, and
+    # honours a dropped/superseded marker only in the same
+    # sentence, before the topic it exempts; "historical"
+    # alone exempts nothing.
+    DROPPED_ALIASES = {
+        "panic of 1873": (
+            "panic of 1873", "1873 panic", "long depression",
+            "1873 depression", "jay cooke crash",
+            "1873 long depression"),
+        "first bank": (
+            "first bank", "1st bank",
+            "bank of the united states", "1791 bank"),
+        "panic of 1819": (
+            "panic of 1819", "1819 panic",
+            "1819 credit contraction",
+            "1819 credit collapse"),
+        "cross of gold": (
+            "cross of gold", "free silver speech",
+            "free silver crusade", "free silver campaign",
+            "silverites", "free silver"),
+        "s&l crisis": (
+            "s&l", "savings and loan", "savings & loan"),
+        "fdr gold price": (
+            "fdr gold price", "gold price 1934",
+            "roosevelt gold price"),
+    }
+    _TRIGGER = re.compile(
+        r"(new order|topic order|production order|"
+        r"production schedule|running order|order/angle|"
+        r"endcard|end card|closing card|closing slate|"
+        r"final screen|\bqueue\b|next topics?|"
+        r"next episodes?|next film|next installment|"
+        r"up next|line ?up|editorial slate|"
+        r"upcoming (?:episode )?(?:slate|episodes?|topics?)|"
+        r"\bslate\b|must name|promises|teases|"
+        r"back on the slate|in the next film|"
+        r"sequence|schedule[ds]?\b.*\b(?:next|episode))")
+    _NEGATION = re.compile(
+        r"\b(dropped|superseded|absorbed|folded|"
+        r"no proven|removed|excluded|not queued|"
+        r"never queued)\b")
+
+    @classmethod
+    def _norm(cls, text):
+        text = text.casefold().replace("\u2019", "'")
+        text = re.sub(r"[-_/]+", " ", text)
+        return re.sub(r"\s+", " ", text)
 
     @classmethod
     def _live_order_violations(cls, text):
         violations = []
-        for para in re.split(r"\n\s*\n", text):
-            sentence = re.sub(r"\s+", " ", para).casefold()
-            if not re.search(
-                    r"(new order|topic order|production order|"
-                    r"order/angle verdict|endcard names must|"
-                    r"\bqueue\b|next topics?)", sentence):
-                continue
-            if re.search(r"\b(dropped|historical|superseded|"
-                         r"absorbed|folded|no proven)\b",
-                         sentence):
-                continue
-            for topic in cls.DROPPED_TOPICS:
-                if topic in sentence:
-                    violations.append((topic, sentence[:160]))
+        blocks = re.split(r"\n\s*\n", text)
+        prev_trigger = False
+        for block in blocks:
+            norm = cls._norm(block)
+            trigger = bool(cls._TRIGGER.search(norm))
+            is_list = bool(re.search(
+                r"(?m)^\s*(?:\d+[.)]|[-*|])\s", block))
+            # A trigger heading governs the list/table in
+            # the next block (blank line between them was
+            # the audited blind spot).
+            directive = trigger or (prev_trigger and is_list)
+            # A bare ranked list of short topic lines
+            # naming two or more dropped topics is an
+            # order, trigger or not. (A scored-candidates
+            # table is not: its rows carry queries and
+            # scores, and its header names no slot/order.)
+            if is_list and not directive:
+                lines = [ln.strip() for ln in
+                         block.splitlines() if ln.strip()]
+                header = cls._norm(lines[0]) if lines else ""
+                if lines and lines[0].lstrip().startswith("|") \
+                        and re.search(
+                            r"\b(rank|slot|episode|order|"
+                            r"queue|next|slate)\b", header):
+                    directive = True
+                elif lines and all(
+                        len(ln) < 60 and "|" not in ln
+                        for ln in lines):
+                    named = {topic for topic, aliases
+                             in cls.DROPPED_ALIASES.items()
+                             if any(a in norm
+                                    for a in aliases)}
+                    directive = len(named) >= 2
+            if directive:
+                for sentence in re.split(
+                        r"(?<=\.)\s+|\n", norm):
+                    for topic, aliases in \
+                            cls.DROPPED_ALIASES.items():
+                        for alias in aliases:
+                            at = sentence.find(alias)
+                            if at < 0:
+                                continue
+                            neg = cls._NEGATION.search(
+                                sentence)
+                            if neg and neg.end() <= at:
+                                continue
+                            violations.append(
+                                (topic, sentence[:160]))
+                            break
+            prev_trigger = trigger
         return violations
 
     def test_no_doc_states_the_old_order(self):
         # DECISIONS.md is the append-only history log: old
-        # orders stand there as history, never as directives,
-        # so the directive guard covers the live docs only.
-        for name in ("growth-30day-plan-2026-12-10.md",
-                     "RUNBOOK.md", "CHANNEL.md"):
-            text = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        # orders stand there as history, never as directives.
+        # Red-team 2026-12-11: scanning only 3 docs left
+        # every other live doc unguarded. The guard covers
+        # every top-level live doc; only history/log files
+        # (decisions, friction log, lessons, toolchain
+        # history, phase/legacy reports) are exempt, by
+        # name, because they record the past verbatim.
+        exempt = {"DECISIONS.md", "FRICTION_LOG.md",
+                  "LESSONS.md", "TOOLCHAIN_HISTORY.md",
+                  "PHASE1_ISOLATION_REPORT.md",
+                  "LEGACY_STUDIO_TESTS.md",
+                  "STUDIO_TEST_DEPENDENCIES.md",
+                  "BASELINES.md", "GROQ_WHISPER_LIVE_CHECK.md"}
+        scanned = []
+        for path in sorted((ROOT / "docs").glob("*.md")):
+            if path.name in exempt:
+                continue
+            scanned.append(path.name)
+            text = path.read_text(encoding="utf-8")
             self.assertEqual(
                 self._live_order_violations(text), [],
-                f"{name} states a live order naming a dropped topic")
+                f"{path.name} states a live order naming "
+                "a dropped topic")
+        self.assertGreaterEqual(len(scanned), 15)
         runbook = (ROOT / "docs/RUNBOOK.md").read_text(encoding="utf-8")
         self.assertIn(", ".join(EXPECTED_ORDER), runbook)
 

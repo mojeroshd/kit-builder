@@ -30,7 +30,14 @@ def fetch(url, snapshot_out=None, excerpt=None):
     snapshot_out: write the exact response bytes there.
     excerpt: an existing excerpt snapshot file derived from
     this source; its sha256 is bound as snapshot_sha256
-    (the response hash is recorded separately).
+    (the response hash is recorded separately). Red-team
+    2026-12-11: an invented excerpt bound to a real fetch
+    passed, so the excerpt bytes must occur verbatim in
+    the fetched response — otherwise this refuses and no
+    provenance record is written. A derived text (OCR /
+    PDF extraction) is not an excerpt: bind the full
+    response as the snapshot and the derived text as the
+    source's transcription instead.
     """
     req = urllib.request.Request(
         url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -38,12 +45,23 @@ def fetch(url, snapshot_out=None, excerpt=None):
         raw = resp.read()
         status = resp.status
         final_url = resp.geturl()
+    excerpt_offset = None
     if snapshot_out is not None:
         Path(snapshot_out).write_bytes(raw)
         snapshot_sha = hashlib.sha256(raw).hexdigest()
     elif excerpt is not None:
+        excerpt_raw = Path(excerpt).read_bytes()
+        excerpt_offset = raw.find(excerpt_raw)
+        if excerpt_offset < 0:
+            raise ValueError(
+                'excerpt ' + str(excerpt) + ' does not '
+                'occur verbatim in the fetched response '
+                'from ' + url + ' — an invented excerpt '
+                'bound to a real fetch proves nothing; '
+                'bind the full response as snapshot and '
+                'derived text as transcription')
         snapshot_sha = hashlib.sha256(
-            Path(excerpt).read_bytes()).hexdigest()
+            excerpt_raw).hexdigest()
     else:
         snapshot_sha = hashlib.sha256(raw).hexdigest()
     return {
@@ -55,6 +73,15 @@ def fetch(url, snapshot_out=None, excerpt=None):
         'response_sha256': hashlib.sha256(raw).hexdigest(),
         'response_bytes': len(raw),
         'snapshot_sha256': snapshot_sha,
+        # Red-team 2026-12-11: the validator binds a
+        # non-excerpt snapshot to the response itself;
+        # an excerpt snapshot may differ, and says so.
+        'excerpt': excerpt is not None,
+        # Byte offset of the excerpt inside the response,
+        # verified at fetch time above; the validator
+        # requires it, and a re-fetch comparing
+        # response_sha256 + this offset audits it.
+        'excerpt_offset': excerpt_offset,
         'fetched_at': datetime.now(timezone.utc).isoformat(),
     }
 
