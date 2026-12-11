@@ -21,6 +21,48 @@
       "sealed_on": "2026-12-10T16:22:50+00:00",
       "sha256": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629"
     },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "attestations": [
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "rule": "F3",
+          "status": "done"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+        "routes": [
+          "gemini-api"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "727a43e8e2c7d53dceae9bbab9449d2b058777b82ac7d74f72279560d62036c1"
+      },
+      "date": "2026-12-11",
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "9e3d5bee83aebbd6e33c19aa23b0dc158ca331d84c69aff13147e474970b4eb3"
+      },
+      "prev_digest": "df2772a2feef32115d30ea88784a8ffbf2945b982e7877ae20b1378e1df66acc",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T05:30:50+00:00",
+      "sha256": "008674a1266285025c4fec771036daaf552e7ca13a5d2771abd022d5c8a51bb4"
+    },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
       "attestations": [
@@ -247,5 +289,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "9acab35c548948603e28226e89a790135d1bde2ed9770d94c88c598d3cddfc34"
+  "state_sha256": "d829ec5b45b60ded904df3d0e72d89f015a70f96c05dd811669348298416f58f"
 }

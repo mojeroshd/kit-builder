@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+ "routes": [
+  "gemini-api"
+ ],
+ "review_copy": "one 480p encode, 17374247 bytes",
+ "findings": [
+  {
+   "id": "G1",
+   "route": "gemini-api/video",
+   "disposition": "REJECTED",
+   "claim": "Federal Hall engraving repeated at 07:32 and 08:27",
+   "evidence": "Shotlist binds photo-federal-hall.jpg exactly once (506.874s = 08:27); the 451.607s shot is photo-treasury-1790.jpg, a different building engraving. No image repeats."
+  },
+  {
+   "id": "G2",
+   "route": "gemini-api/audio",
+   "disposition": "REJECTED",
+   "claim": "16 transcript-diff findings incl. number/currency mismatches",
+   "evidence": "All ASR normalization: twenty-second heard as 22nd, twenty-ninth as 29th, hundred and ninety-five million as 195000000, spoken dollars where script writes $, waggon as wagon. Every script number present in heard set at same value; sealed alignment word_sync PASS is binding evidence."
+  },
+  {
+   "id": "G3",
+   "route": "gemini-api/text",
+   "disposition": "REJECTED",
+   "claim": "none",
+   "evidence": "Text pass: all claims fully supported by provided sources, zero findings."
+  }
+ ],
+ "accepted_defects": 0,
+ "note": "Qwen web route not run (no API route recorded); flagged for parent browser step. Full prose triage: build/cold-review-triage.md"
+}
