@@ -284,20 +284,26 @@ class OneProductionOrder(unittest.TestCase):
         "panic of 1873": (
             "panic of 1873", "1873 panic", "long depression",
             "1873 depression", "jay cooke crash",
-            "1873 long depression"),
+            "1873 long depression", "1873 crash",
+            "panic of '73", "jay cooke's failure",
+            "jay cooke failure"),
         "first bank": (
             "first bank", "1st bank",
-            "bank of the united states", "1791 bank"),
+            "bank of the united states", "1791 bank",
+            "hamilton's bank", "hamilton bank"),
         "panic of 1819": (
             "panic of 1819", "1819 panic",
             "1819 credit contraction",
-            "1819 credit collapse"),
+            "1819 credit collapse", "1819 crash"),
         "cross of gold": (
             "cross of gold", "free silver speech",
             "free silver crusade", "free silver campaign",
-            "silverites", "free silver"),
+            "silverites", "free silver",
+            "bryan's 1896 speech", "bryan 1896 speech",
+            "1896 free silver"),
         "s&l crisis": (
-            "s&l", "savings and loan", "savings & loan"),
+            "s&l", "savings and loan", "savings & loan",
+            "thrift crisis", "savings and loan crisis"),
         "fdr gold price": (
             "fdr gold price", "gold price 1934",
             "roosevelt gold price"),
@@ -329,6 +335,8 @@ class OneProductionOrder(unittest.TestCase):
         violations = []
         blocks = re.split(r"\n\s*\n", text)
         prev_trigger = False
+        trigger_age = 99
+        trigger_budget = 0
         for block in blocks:
             norm = cls._norm(block)
             trigger = bool(cls._TRIGGER.search(norm))
@@ -337,7 +345,13 @@ class OneProductionOrder(unittest.TestCase):
             # A trigger heading governs the list/table in
             # the next block (blank line between them was
             # the audited blind spot).
-            directive = trigger or (prev_trigger and is_list)
+            # Round 2: a prose buffer between trigger
+            # heading and table reset the context. A
+            # trigger governs a list/table within the
+            # next three blocks.
+            directive = trigger or (
+                trigger_age <= 3 and trigger_budget < 300
+                and is_list)
             # A bare ranked list of short topic lines
             # naming two or more dropped topics is an
             # order, trigger or not. (A scored-candidates
@@ -369,14 +383,46 @@ class OneProductionOrder(unittest.TestCase):
                             at = sentence.find(alias)
                             if at < 0:
                                 continue
-                            neg = cls._NEGATION.search(
+                            # Round 2: any negation word
+                            # before the topic exempted a
+                            # live directive ("Not dropped
+                            # after all: up next is X").
+                            # Exemption only when the
+                            # negation governs the topic
+                            # clause itself and no live
+                            # marker reinstates it.
+                            live = re.search(
+                                r"\b(up next|now next|"
+                                r"still includes|reinstate|"
+                                r"is next|are next|produce|"
+                                r"not dropped|back on|"
+                                r"replacing|still in)\b",
                                 sentence)
-                            if neg and neg.end() <= at:
+                            before = sentence[:at]
+                            governs = re.search(
+                                r"\b(dropped|superseded|"
+                                r"removed|excluded|absorbed|"
+                                r"folded|no proven)\b"
+                                r"[^.;]{0,80}:",
+                                before) or re.search(
+                                r"\b(dropped|superseded|"
+                                r"removed|excluded|absorbed|"
+                                r"folded)\b\s+(?:the\s+)?$",
+                                before)
+                            if governs and not live:
                                 continue
                             violations.append(
                                 (topic, sentence[:160]))
                             break
             prev_trigger = trigger
+            if trigger:
+                trigger_age = 0
+                trigger_budget = 0
+            else:
+                trigger_age += 1
+                trigger_budget += len(block)
+                if block.lstrip().startswith("#"):
+                    trigger_age = 99
         return violations
 
     def test_no_doc_states_the_old_order(self):
@@ -394,16 +440,33 @@ class OneProductionOrder(unittest.TestCase):
                   "LEGACY_STUDIO_TESTS.md",
                   "STUDIO_TEST_DEPENDENCIES.md",
                   "BASELINES.md", "GROQ_WHISPER_LIVE_CHECK.md"}
+        # Round 2: docs/*.md top level only — a live
+        # directive in a subdirectory doc, root doc, or
+        # code comment was invisible. Scan root docs,
+        # docs recursively (archive + ledger packets are
+        # history, exempt by location), and non-test
+        # script comments. Test files carry the audited
+        # fixtures themselves and are exempt by name.
         scanned = []
-        for path in sorted((ROOT / "docs").glob("*.md")):
+        candidates = sorted(ROOT.glob("*.md"))
+        for path in sorted((ROOT / "docs").rglob("*.md")):
+            rel = path.relative_to(ROOT / "docs")
+            if rel.parts[0] in ("archive", "ledger"):
+                continue
+            candidates.append(path)
+        candidates += [p for p in sorted(
+            (ROOT / "scripts").glob("*.py"))
+            if not p.name.startswith("test_")]
+        for path in candidates:
             if path.name in exempt:
                 continue
-            scanned.append(path.name)
-            text = path.read_text(encoding="utf-8")
+            scanned.append(str(path.relative_to(ROOT)))
+            text = path.read_text(
+                encoding="utf-8", errors="replace")
             self.assertEqual(
                 self._live_order_violations(text), [],
-                f"{path.name} states a live order naming "
-                "a dropped topic")
+                f"{path.relative_to(ROOT)} states a live "
+                "order naming a dropped topic")
         self.assertGreaterEqual(len(scanned), 15)
         runbook = (ROOT / "docs/RUNBOOK.md").read_text(encoding="utf-8")
         self.assertIn(", ".join(EXPECTED_ORDER), runbook)

@@ -649,7 +649,7 @@ _COMPARISON = re.compile(
     r"|\b(?:rose|fell|grew|increased|decreased|dropped|"
     r"climbed|jumped|shrank|declined|gained|lost|"
     r"risen|fallen|grown)\s+by\s+"
-    r"(?:[\w-]+\s+)?(?:hundred|thousand|million|"
+    r"(?:[\w-]+\s+){0,2}(?:hundred|thousand|million|"
     r"billion|trillion|percent)\b"
     r"|\b(?:rose|fell|grew|increased|decreased|dropped|"
     r"climbed|jumped|shrank|declined|gained|lost)\s+by\s+"
@@ -679,7 +679,56 @@ _COMPARISON = re.compile(
     r"ten|hundred)fold\b"
     r"|\b(?:hundred|thousand|million|billion|trillion)"
     r"\s+on top of that\b"
-    r"|\b\d[\d,.]*\s+on top of that\b")
+    r"|\b\d[\d,.]*\s+on top of that\b"
+    # Red-team round 2: delta-frame phrasings that still
+    # escaped — nearly double, up by half, fell short by
+    # X, X shy of, two-thirds of, for every dollar, less
+    # than/over/above X, cut in half, surged by X, X
+    # higher/beyond/added, rose by roughly X, 1.5x.
+    # A figure in a delta frame is a delta claim.
+    r"|\b(?:nearly|almost|close to|just under|just over)"
+    r"\s+(?:double|twice|triple|half)\b"
+    r"|\b(?:up|down)\s+by\s+(?:half|a third|a quarter|"
+    r"two[-\s]thirds)\b"
+    r"|\bfell short(?: of that| of it)?\s+by\s+"
+    r"(?:[\w-]+\s+){0,2}"
+    r"(?:hundred|thousand|million|billion|trillion)\b"
+    r"|\bfell short\s+by\s+\d[\d,.]*\b"
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+shy of\b"
+    r"|\b\d[\d,.]*\s+shy of\b"
+    r"|\b(?:two|three|four|five|six|seven|eight|nine)"
+    r"[-\s](?:thirds|quarters|fifths|sixths|sevenths|"
+    r"eighths|ninths|tenths)\s+of\b"
+    r"|\bfor every\s+(?:dollar|cent|pound)\b"
+    r"|\b(?:less than|over|above|below|under)\s+"
+    r"(?:[\w-]+\s+){0,2}"
+    r"(?:hundred|thousand|million|billion|trillion)\b"
+    r"|\b(?:less than|over|above|below|under)\s+"
+    r"\d[\d,.]*\s*(?:hundred|thousand|million|"
+    r"billion|trillion)?\b"
+    r"|\bcut in half\b"
+    r"|\b(?:surged|swelled|ballooned|soared|plunged|"
+    r"tumbled|slumped|expanded|contracted)\s+by\s+"
+    r"(?:[\w-]+\s+){0,2}"
+    r"(?:hundred|thousand|million|billion|trillion|"
+    r"percent)\b"
+    r"|\b(?:surged|swelled|ballooned|soared|plunged|"
+    r"tumbled|slumped)\s+by\s+\d[\d,.]*\b"
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+(?:higher|greater|beyond|added|above|below)\b"
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+(?:had been|was|were)\s+added\b"
+    r"|\b\d[\d,.]*\s*(?:million|billion|thousand)?\s+"
+    r"(?:higher|greater|beyond)\b"
+    r"|\b(?:rose|fell|grew|increased|decreased|dropped|"
+    r"climbed|jumped)\s+by\s+"
+    r"(?:roughly|some|about|nearly|almost|around)\s+"
+    r"(?:[\w-]+\s+){0,2}"
+    r"(?:hundred|thousand|million|billion|trillion)\b"
+    r"|\b\d+(?:\.\d+)?\s*x\s+(?:that|as much|the)\b"
+    r"|\bup\s+by\s+(?:[\w-]+\s+){0,2}"
+    r"(?:hundred|thousand|million|billion|trillion)\b")
 
 
 def comparisons_in(text):
