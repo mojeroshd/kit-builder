@@ -9,7 +9,7 @@ Current status: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; s
 
 ## Clone and acceptance
 
-Authenticate to the private repository when prompted:
+Clone the repository (public while the GitHub Actions quota requires it, private again when the quota resets — docs/RULES.md K09; authenticate when prompted, and always for pushes):
 
 ```sh
 git clone --branch main https://github.com/mojeroshd/kit-builder.git KB_CLEAN

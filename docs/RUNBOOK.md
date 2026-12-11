@@ -56,7 +56,7 @@ Use this after the ordered readings in [Main-agent entry](ADVISOR_START.md); thi
 
 ## Operational recovery and consent invariants
 
-After every actual owner reply and every provider step, including a failed step, capture the current project checkpoint and privately upload and verify it using [Checkpoint and private upload](#checkpoint-and-private-upload-every-completed-or-failed-stage). If the identical asset already exists, verify its bytes rather than overwrite it.
+After every actual owner reply and every provider step, including a failed step, capture the current project checkpoint and upload and verify it using [Checkpoint upload](#checkpoint-upload-every-completed-or-failed-stage) — while the repo is public, only after the K09 never-list screening there (a checkpoint carrying unreleased film/narration/script material stays local). If the identical asset already exists, verify its bytes rather than overwrite it.
 
 On every stop or error, run `python3 -B TOOLCHAIN/run.py friction "<verbatim error>"` and search the experience journal for the relevant lesson before diagnosing a new cause.
 
@@ -81,7 +81,7 @@ The owner works with one main agent in one ongoing conversation (2026-11-18); wo
 1. Read AGENTS.md (Step 0), ADVISOR_START.md, DECISIONS, RULES, this RUNBOOK and the current task ledger, including its Resume here. Reuse the recorded branch and commit, project checkpoint and SHA-256, bound database archive and SHA-256 if any, and release tag from that ledger.
 2. List all required owner attachments through the next owner stop, as named in the ledger's Resume here; attach only those not already available, without exposing credentials. Reconcile newer task ledgers and release assets before selecting the newest full checkpoint of the latest stage; upload order alone does not establish checkpoint creation order.
 3. Check for rollback first. If setup is missing, bootstrap per AGENTS.md Step 0; never print, log or hash the setup token.
-4. Check the release is private, download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using this RUNBOOK only if the project is missing or fails verification. A current checkpoint carries its epoch and consent (see [Restore and fresh consent](#restore-and-fresh-consent)); for an older archive, automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal.
+4. Record the repo visibility (public while the Actions quota requires it, K09 — visibility is recorded, not gated; a release asset on the public repo is public, so never treat a checkpoint release as private storage), download the exact recorded checkpoint and bound database archive, verify each SHA-256 and ZIP integrity, then restore using this RUNBOOK only if the project is missing or fails verification. A current checkpoint carries its epoch and consent (see [Restore and fresh consent](#restore-and-fresh-consent)); for an older archive, automatically re-record the actual gate approval from DECISIONS.md using the required CLI receipt, without asking again; do not fabricate the owner message or bypass an existing verifier refusal.
 5. Resume only the recorded task and its existing scope. Run `python3 -B TOOLCHAIN/tests/test_rules_docs.py` and `python3 -B TOOLCHAIN/run.py test` only; do not run `--extended`. Merge each repository independently when its own active checks pass. Push each passing step and keep Resume here current. Report real blockers and the exact next step.
 
 Routine work and automatic re-recording of existing gate approvals follow the [Sweet-Spot decision](DECISIONS.md#2026-11-14--sweet-spot--optimum-workflow-simplification).
@@ -170,7 +170,7 @@ Run `front setup --verify` and `front doctor` in the steps below. Doctor's missi
 
 `RESEARCH_IN_PROGRESS` uses §1–2. Audio workflow state may additionally read `TEXT_LOCKED`, `NARRATION_EXPORT_BLOCKED`, `AUDIO_PLAN_PENDING`, `WAITING_OWNER_AUDIO`, `AUDIO_ACCEPTED`, `ALIGNMENT_CORRECTION_ROUND`, `LISTENING_REVIEW_PENDING`, `LISTENING_SHOTS_BLOCKED`, or `TIMING_ACCEPTED`: use §3–5 and the actual gate output, not the status name as evidence of acceptance. Later Studio scene/render states belong to Studio's own docs (§Studio).
 
-## Checkpoint and private upload (every completed or failed stage)
+## Checkpoint upload (every completed or failed stage)
 
 Most native stage commands return an automatic checkpoint; use that returned exact path and SHA-256, including an automatic failure checkpoint. If no checkpoint exists, create one explicitly using the correct stage (`init`, `research`, `draft`, `review`, `text-lock`, `audio`, `timing`, `handoff`, or `manual`):
 
@@ -205,13 +205,13 @@ test "$(sha256sum "$ASSET" | cut -d' ' -f1)" = "$(sha256sum "$VERIFY_DIR/$ASSET_
 
 ## Offline reconciliation of preserved ASR
 
-Only for a real unresolved ASR attempt with an intact frozen master and an actual fresh epoch-scoped offline grant: `front_offline_asr.py` checks the original v3.1 plan and Text Lock against current inputs, verifies the request identity, then reads the complete private release checkpoint inventory. It adopts a saved successful response only when its body matches the journaled hash or a matching sidecar in the earliest post-attempt uploaded checkpoint, and every post-attempt checkpoint containing the body agrees. Each ZIP is checked against its private release SHA-256 and integrity; the selected asset name and digest are recorded. Release upload time is an upper bound on when the bytes existed, not the archive creation time or independent proof of receipt-time bytes. The attempt-end timestamp must be established from the real provider run log; do not guess it or use the ZIP timestamp. No synthesis, ASR transport, retry or body edit occurs. Nonmatching inputs stop closed. Only after this step use the existing intake, K26 alignment and listening packet gates; the offline grant is not listening acceptance or publication approval.
+Only for a real unresolved ASR attempt with an intact frozen master and an actual fresh epoch-scoped offline grant: `front_offline_asr.py` checks the original v3.1 plan and Text Lock against current inputs, verifies the request identity, then reads the complete release checkpoint inventory. It adopts a saved successful response only when its body matches the journaled hash or a matching sidecar in the earliest post-attempt uploaded checkpoint, and every post-attempt checkpoint containing the body agrees. Each ZIP is checked against its release SHA-256 and integrity; the selected asset name and digest are recorded. Release upload time is an upper bound on when the bytes existed, not the archive creation time or independent proof of receipt-time bytes. The attempt-end timestamp must be established from the real provider run log; do not guess it or use the ZIP timestamp. No synthesis, ASR transport, retry or body edit occurs. Nonmatching inputs stop closed. Only after this step use the existing intake, K26 alignment and listening packet gates; the offline grant is not listening acceptance or publication approval.
 
 ```sh
 GH_TOKEN="$(cat "$WORKSPACE/.kit-builder-secrets/setup-token")" python3 -B TOOLCHAIN/SYSTEM/scripts/python/front_offline_asr.py --project "$PROJECT" --plan-file "$ORIGINAL_V31_PLAN" --journal "$ASR_JOURNAL" --reply-file "$ACTUAL_OFFLINE_REPLY" --repo mojeroshd/kit-builder --cache "$PRIVATE_CHECKPOINT_CACHE" --attempt-end "$VERIFIED_ATTEMPT_END_UTC"
 ```
 
-Never use this to convert a retry authorization into an offline grant, or to omit an unresolved request. Keep all checkpoints and the original body. Checkpoint and privately verify the resulting project and bound database archive after each completed or failed stage.
+Never use this to convert a retry authorization into an offline grant, or to omit an unresolved request. Keep all checkpoints and the original body. Checkpoint and verify the resulting project and bound database archive after each completed or failed stage.
 
 ## Restore and fresh consent
 
@@ -680,7 +680,7 @@ Run the [mandatory gate preflight](../scripts/stage_preflight.py) as the first c
 
 ## Front-route runbook — step-by-step (v3.1, verified on E3 2026-11-19)
 
-Standing owner directive (docs/DECISIONS.md, "Standing directive: record every workflow path step by step", 2026-11-19): execute from this record; do not rediscover. Every `front` command below runs from the kit-builder root as `python3 -B TOOLCHAIN/run.py front …` with the standalone CPython 3.13 interpreter and `PYTHONPATH=<runtime>/kitdeps313` (front_cli.py has no `__main__` guard; invoking the file directly silently does nothing). Secrets live ONLY in `~/workspace/studio-work/.kit-builder-secrets/api-keys.env` (mode 0600, outside both repos): `YOUTUBE_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`. Source the file; never print a value. Standing API rule (DECISIONS 2026-11-19): no volume limits — raise plan/receipt bounds through re-planning/recording when a quality-improving call needs it; daily free-tier quotas are the only ceiling.
+Standing owner directive (docs/DECISIONS.md, "Standing directive: record every workflow path step by step", 2026-11-19): execute from this record; do not rediscover. Every `front` command below runs from the kit-builder root as `python3 -B TOOLCHAIN/run.py front …` with the standalone CPython 3.13 interpreter and `PYTHONPATH=<runtime>/kitdeps313` (front_cli.py has no `__main__` guard; invoking the file directly silently does nothing). Secrets live ONLY in the one canonical protected directory `~/workspace/user/files/` (mode 0600, outside both repos; see Recovery above) — `API-YouTube.txt`, `API-Gemini*.txt`, `API-Groq.txt`; load the needed key into the process environment (`YOUTUBE_API_KEY` / `GEMINI_API_KEY` / `GROQ_API_KEY`) from there and never print a value. The legacy `~/workspace/studio-work/.kit-builder-secrets/api-keys.env` copy is not a second home: do not read keys from it or add new ones there. Standing API rule (DECISIONS 2026-11-19): no volume limits — raise plan/receipt bounds through re-planning/recording when a quality-improving call needs it; daily free-tier quotas are the only ceiling.
 
 ### Stage 0 — environment (before ANY front research/topic-check run)
 
