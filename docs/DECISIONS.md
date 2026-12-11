@@ -4400,3 +4400,11 @@ scripts/test_redteam2_20261211.py (CI unit suites):
   already writes UTC ISO); titles file stated query
   must equal topic query (it does); narration
   unchanged.
+- active wording replaced: none beyond code/docstrings
+  above (stage_rule_errors empty-entry refusal,
+  cross-stage identity at closure, UTC-instant
+  timestamp judging, domain suffix/non-ASCII rules,
+  studio_order channel/duration, guard scan/aliases/
+  exemption, delta-frame comparisons, source_fetch
+  --verify); ci.yml unit suites add
+  scripts.test_redteam2_20261211.
