@@ -554,7 +554,7 @@ class BoundaryTests(unittest.TestCase):
         base = Path(tmp)
         files = {"topic": "plan.md", "comparison": "comparison.md",
                  "text_lock": "lock.json", "voice": "voice.md",
-                 "scene_sample": "sample.mp4",
+                 "scene_sample": "scene-sample-record.json",
                  "full_render": "full-render-record.json",
                  "final_package": "package.json"}
         for name in files.values():
@@ -597,12 +597,30 @@ class BoundaryTests(unittest.TestCase):
                     "independent_review": "review.md",
                     "quotes_plan": "quotes-plan.json",
                     "reviewer": "test"}
-        takes = [(1, "main"), (2, "main")] + [
-            ((i % 2) + 1, f"r{i + 1}") for i in range(repairs)]
+        # Era deletion family 3: one planned main take
+        # (single-take always); each repair stands on a
+        # DEFECTIVE-DISCARDED adjudication of the take it
+        # replaces, the final repair ACCEPTED.
+        takes = [(1, "main")] + [
+            (1, f"r{i + 1}") for i in range(repairs)]
+        rows = [{"seq": i, "status": "OK", "part": part,
+                 "take": take, "text_sha256": "x"}
+                for i, (part, take) in enumerate(takes, start=1)]
+        replaced = ["main"] + [f"r{i + 1}"
+                               for i in range(repairs - 1)]
+        rows += [{"part": 1, "status": "DEFECTIVE-DISCARDED",
+                   "take": t}
+                 for t in replaced] if repairs else []
+        if repairs:
+            rows.append({"part": 1, "status": "ACCEPTED",
+                         "take": f"r{repairs}"})
         (base / "tts-journal.jsonl").write_text("".join(
-            json.dumps({"seq": i, "status": "OK", "part": part,
-                        "take": take, "text_sha256": "x"}) + "\n"
-            for i, (part, take) in enumerate(takes, start=1)))
+            json.dumps(row) + "\n" for row in rows))
+        (base / "voice.md").write_text("".join(
+            f"## Repair {i + 1}\n\n**Defect proof.** "
+            f"Take defective.\n\n**Post-repair "
+            f"verification.** Verified.\n\n"
+            for i in range(repairs)) or "voice-bytes\n")
         na_spec = importlib.util.spec_from_file_location(
             "narration_alignment",
             Path(__file__).resolve().parents[1] / "TOOLCHAIN"
@@ -618,7 +636,7 @@ class BoundaryTests(unittest.TestCase):
         (base / "alignment.json").write_text(json.dumps(na.seal(
             na.build_alignment(lock_bytes, asr))))
         voice_checks = {
-            "synthesis_requests": 2, "repair_requests": repairs,
+            "synthesis_requests": 1, "repair_requests": repairs,
             "repair_log": "voice.md",
             "tts_journal": {"artifact": "tts-journal.jsonl",
                             "sha256": _sha(base
@@ -626,6 +644,66 @@ class BoundaryTests(unittest.TestCase):
             "narration_alignment": {
                 "artifact": "alignment.json",
                 "sha256": _sha(base / "alignment.json")}}
+        # Era deletion family 3: D12 measured for every
+        # open scene_sample — bind real 960x540/30fps/60s
+        # samples + completion manifest (cues hash matches
+        # the fixture preflight below).
+        global _D12_SAMPLES_BYTES
+        try:
+            raw = _D12_SAMPLES_BYTES
+        except NameError:
+            import subprocess
+            with tempfile.TemporaryDirectory() as _tmp:
+                _out = Path(_tmp) / "samples.mp4"
+                subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-f",
+                     "lavfi", "-i",
+                     "color=c=black:s=960x540:r=30:d=60",
+                     "-c:v", "libx264", "-preset", "ultrafast",
+                     "-crf", "51", "-pix_fmt", "yuv420p",
+                     str(_out)], check=True)
+                raw = _out.read_bytes()
+            _D12_SAMPLES_BYTES = raw
+        (base / "samples.mp4").write_bytes(raw)
+        _ssha = hashlib.sha256(raw).hexdigest()
+        _windows = [{"label": "beginning", "start_s": 0.0,
+                     "end_s": 20.0},
+                    {"label": "middle", "start_s": 288.81,
+                     "end_s": 308.81},
+                    {"label": "end", "start_s": 577.62,
+                     "end_s": 597.62}]
+        _manifest = {
+            "schema": "timeledger.samples-completion-"
+                      "manifest.v1",
+            "episode_duration_s": 597.62,
+            "inputs": {"cues": {
+                "sha256": "0" * 64,
+                "spans": [
+                    {"span_start": 0.0, "span_end": 100.0},
+                    {"span_start": 100.0,
+                     "span_end": 288.81},
+                    {"span_start": 288.81,
+                     "span_end": 308.81},
+                    {"span_start": 308.81,
+                     "span_end": 597.62}]}},
+            "windows": _windows,
+            "outputs": {"samples": {"sha256": _ssha}}}
+        _mraw = json.dumps(_manifest).encode()
+        (base / "samples-manifest.json").write_bytes(_mraw)
+        (base / "scene-sample-record.json").write_text(
+            json.dumps({"deliverable": {
+                "file": "samples.mp4", "sha256": _ssha,
+                "resolution": "960x540", "fps": 30,
+                "frames": 1800, "duration_s": 60.0,
+                "episode_duration_s": 597.62,
+                "excerpts": [{"start_s": w["start_s"],
+                              "end_s": w["end_s"]}
+                             for w in _windows],
+                "completion_manifest": {
+                    "file": "samples-manifest.json",
+                    "sha256": hashlib.sha256(
+                        _mraw).hexdigest()}}}),
+            encoding="utf-8")
         (base / "shotlist.json").write_text('{"shots": []}\n')
         (base / "manifest.json").write_text("{}\n")
         (base / "pool.json").write_text("{}\n")
@@ -708,7 +786,7 @@ class BoundaryTests(unittest.TestCase):
                 # not the stage's artifact document.
                 kw["cold_review"] = review(
                     "full.mp4" if stage == "full_render"
-                    else files[stage])
+                    else "samples.mp4")
                 kw["stills_review"] = stills()
                 kw["preflight"] = "preflight-record.json"
             E.record_stage(state, stage, files[stage], "test",
