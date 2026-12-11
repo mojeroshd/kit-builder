@@ -6,78 +6,39 @@
   {
    "shot_id": "E19_01",
    "start": 0.0,
-   "end": 2.04,
-   "duration_s": 2.04,
-   "narration": {
-    "cue_id": "E19_001"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "What were greenbacks?",
-     "words": [
-      {
-       "text": "What",
-       "at": 0.0
-      },
-      {
-       "text": "were",
-       "at": 0.18
-      },
-      {
-       "text": "greenbacks?",
-       "at": 0.34
-      }
-     ],
-     "zone": "center",
-     "out": 2.04
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "note-1-1862",
-   "asset": {
-    "file": "note-1-1862.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_02",
-   "start": 2.04,
    "end": 7.54,
-   "duration_s": 5.5,
+   "duration_s": 7.54,
    "narration": {
-    "cue_id": "E19_002"
+    "cue_ids": [
+     "E19_001",
+     "E19_002"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "35",
+     "text": "$35",
      "count": true,
      "anchors": [
       {
-       "at": 1.9,
+       "at": 3.94,
        "value": 100
       },
       {
-       "at": 3.66,
+       "at": 5.7,
        "value": 35
       }
      ],
-     "out": 5.5,
-     "claim": "C11",
-     "prefix": "$"
+     "out": 7.54,
+     "claim": "C11"
     },
     "label": {
-     "text": "PAPER DOLLARS BOUGHT ABOUT $35 IN GOLD · JULY 1864",
+     "text": "IN GOLD · JULY 1864",
      "reveal": [
-      1.9,
-      2.5999999999999996
+      3.94,
+      4.64
      ],
-     "out": 5.5
+     "out": 7.54
     },
     "focal": {
      "x": 0.5,
@@ -92,17 +53,20 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_03",
+   "shot_id": "E19_02",
    "start": 7.54,
-   "end": 10.0,
-   "duration_s": 2.46,
+   "end": 15.1,
+   "duration_s": 7.56,
    "narration": {
-    "cue_id": "E19_003"
+    "cue_ids": [
+     "E19_003",
+     "E19_004"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "65",
+     "text": "$65",
      "count": true,
      "anchors": [
       {
@@ -114,9 +78,8 @@
        "value": 65
       }
      ],
-     "out": 2.46,
-     "claim": "C11",
-     "prefix": "$"
+     "out": 7.56,
+     "claim": "C11"
     },
     "label": {
      "text": "THE MISSING SHARE · ABOUT",
@@ -124,153 +87,85 @@
       0.14,
       0.84
      ],
-     "out": 2.46
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "note-100-1863",
-   "asset": {
-    "file": "note-100-1863.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_04",
-   "start": 10.0,
-   "end": 17.88,
-   "duration_s": 7.88,
-   "narration": {
-    "cue_ids": [
-     "E19_004",
-     "E19_005"
-    ]
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "No one person paid it in one handful, and that is exactly why the story matters. The missing sixty-five was not stolen from a vault.",
-     "words": [
-      {
-       "text": "No",
-       "at": 0.0
-      },
-      {
-       "text": "one",
-       "at": 0.24
-      },
-      {
-       "text": "person",
-       "at": 0.48
-      },
-      {
-       "text": "paid",
-       "at": 0.82
-      },
-      {
-       "text": "it",
-       "at": 1.08
-      },
-      {
-       "text": "in",
-       "at": 1.2
-      },
-      {
-       "text": "one",
-       "at": 1.42
-      },
-      {
-       "text": "handful,",
-       "at": 1.62
-      },
-      {
-       "text": "and",
-       "at": 2.54
-      },
-      {
-       "text": "that",
-       "at": 2.66
-      },
-      {
-       "text": "is",
-       "at": 2.78
-      },
-      {
-       "text": "exactly",
-       "at": 2.9
-      },
-      {
-       "text": "why",
-       "at": 3.4
-      },
-      {
-       "text": "the",
-       "at": 3.6
-      },
-      {
-       "text": "story",
-       "at": 3.74
-      },
-      {
-       "text": "matters.",
-       "at": 3.94
-      },
-      {
-       "text": "The",
-       "at": 5.1
-      },
-      {
-       "text": "missing",
-       "at": 5.26
-      },
-      {
-       "text": "sixty-five",
-       "at": 5.58
-      },
-      {
-       "text": "was",
-       "at": 6.0
-      },
-      {
-       "text": "not",
-       "at": 6.24
-      },
-      {
-       "text": "stolen",
-       "at": 6.4
-      },
-      {
-       "text": "from",
-       "at": 6.68
-      },
-      {
-       "text": "a",
-       "at": 6.92
-      },
-      {
-       "text": "vault.",
-       "at": 7.08
-      }
-     ],
-     "zone": "center",
-     "out": 7.88
+     "out": 7.56
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
    },
-   "asset_id": "treasury-cash-room",
+   "asset_id": "vault-strongbox",
    "asset": {
-    "file": "treasury-cash-room.jpg"
+    "file": "vault-strongbox.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Fallaner · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_05",
+   "shot_id": "E19_03",
+   "start": 15.1,
+   "end": 17.88,
+   "duration_s": 2.78,
+   "narration": {
+    "cue_id": "E19_005"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "The missing sixty-five was not stolen from a vault.",
+     "words": [
+      {
+       "text": "The",
+       "at": 0.0
+      },
+      {
+       "text": "missing",
+       "at": 0.16
+      },
+      {
+       "text": "sixty-five",
+       "at": 0.48
+      },
+      {
+       "text": "was",
+       "at": 0.9
+      },
+      {
+       "text": "not",
+       "at": 1.14
+      },
+      {
+       "text": "stolen",
+       "at": 1.3
+      },
+      {
+       "text": "from",
+       "at": 1.58
+      },
+      {
+       "text": "a",
+       "at": 1.82
+      },
+      {
+       "text": "vault.",
+       "at": 1.98
+      }
+     ],
+     "zone": "center",
+     "out": 2.78
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "safe-deposit",
+   "asset": {
+    "file": "safe-deposit.jpg"
+   },
+   "credit": "Joe Mabel · CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E19_04",
    "start": 17.88,
    "end": 25.86,
    "duration_s": 7.98,
@@ -375,14 +270,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "federal-soldiers",
+   "asset_id": "market-crowd",
    "asset": {
-    "file": "federal-soldiers.jpg"
+    "file": "market-crowd.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "William Hogarth (1697–1764)"
   },
   {
-   "shot_id": "E19_06",
+   "shot_id": "E19_05",
    "start": 25.86,
    "end": 31.28,
    "duration_s": 5.42,
@@ -460,14 +355,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1-1862",
+   "asset_id": "ledger-book",
    "asset": {
-    "file": "note-1-1862.jpg"
+    "file": "ledger-book.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Wellcome Collection · CC BY 4.0"
   },
   {
-   "shot_id": "E19_07",
+   "shot_id": "E19_06",
    "start": 31.28,
    "end": 40.92,
    "duration_s": 9.64,
@@ -615,14 +510,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "wall-street-1867",
+   "asset_id": "capitol-1860s",
    "asset": {
-    "file": "wall-street-1867.jpg"
+    "file": "capitol-1860s.jpg"
    },
-   "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_08",
+   "shot_id": "E19_07",
    "start": 40.92,
    "end": 50.02,
    "duration_s": 9.1,
@@ -649,17 +544,17 @@
      "x1": 0.7941,
      "y1": 0.7941
     },
-    "docAspect": 0.6542,
+    "docAspect": 0.6672,
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "doc-legal-tender-act-1862",
+   "asset_id": "doc-lta-p346",
    "asset": {
-    "file": "doc-legal-tender-act-1862.jpg"
+    "file": "doc-lta-p346.jpg"
    },
-   "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
+   "credit": "U.S. Government Publishing Office (govinfo)"
   },
   {
-   "shot_id": "E19_09",
+   "shot_id": "E19_08",
    "start": 50.02,
    "end": 53.08,
    "duration_s": 3.06,
@@ -727,7 +622,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_10",
+   "shot_id": "E19_09",
    "start": 53.08,
    "end": 55.64,
    "duration_s": 2.56,
@@ -784,7 +679,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_11",
+   "shot_id": "E19_10",
    "start": 55.64,
    "end": 61.4,
    "duration_s": 5.76,
@@ -873,7 +768,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_12",
+   "shot_id": "E19_11",
    "start": 61.4,
    "end": 71.06,
    "duration_s": 9.66,
@@ -1013,14 +908,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "wall-street-1867",
+   "asset_id": "bank-wall-street",
    "asset": {
-    "file": "wall-street-1867.jpg"
+    "file": "bank-wall-street.jpg"
    },
-   "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
+   "credit": "Harper's Weekly, 1857"
   },
   {
-   "shot_id": "E19_13",
+   "shot_id": "E19_12",
    "start": 71.06,
    "end": 73.44,
    "duration_s": 2.38,
@@ -1084,7 +979,7 @@
    "credit": "Library of Congress, Prints & Photographs Division"
   },
   {
-   "shot_id": "E19_14",
+   "shot_id": "E19_13",
    "start": 73.44,
    "end": 77.1347,
    "duration_s": 3.695,
@@ -1114,7 +1009,7 @@
    "credit": "Mathew Benjamin Brady"
   },
   {
-   "shot_id": "E19_15",
+   "shot_id": "E19_14",
    "start": 77.1347,
    "end": 83.9547,
    "duration_s": 6.82,
@@ -1144,7 +1039,7 @@
    "credit": "Gardner, Alexander, 1821-1882, photographer / Library of Congress Catalog: https://lccn.loc.gov/96522529 Image download: https://cdn.loc.gov/service/pnp/ppmsca/19300/19301v.jpg Original url: https://w"
   },
   {
-   "shot_id": "E19_16",
+   "shot_id": "E19_15",
    "start": 83.9547,
    "end": 94.5147,
    "duration_s": 10.56,
@@ -1154,7 +1049,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "150,000,000",
+     "text": "$150,000,000",
      "count": true,
      "anchors": [
       {
@@ -1167,8 +1062,7 @@
       }
      ],
      "out": 10.56,
-     "claim": "C03",
-     "prefix": "$"
+     "claim": "C03"
     },
     "label": {
      "text": "UNITED STATES NOTES AUTHORISED · 25 FEBRUARY 1862",
@@ -1184,14 +1078,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-5-1862",
+   "asset_id": "printing-currency",
    "asset": {
-    "file": "note-5-1862.jpg"
+    "file": "printing-currency.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_17",
+   "shot_id": "E19_16",
    "start": 94.5147,
    "end": 96.8147,
    "duration_s": 2.3,
@@ -1248,7 +1142,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_18",
+   "shot_id": "E19_17",
    "start": 96.8147,
    "end": 106.3947,
    "duration_s": 9.58,
@@ -1258,7 +1152,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "450,000,000",
+     "text": "$450,000,000",
      "count": true,
      "anchors": [
       {
@@ -1275,8 +1169,7 @@
       }
      ],
      "out": 9.58,
-     "claim": "C07",
-     "prefix": "$"
+     "claim": "C07"
     },
     "label": {
      "text": "AUTHORISED IN ALL · THREE ACTS",
@@ -1292,14 +1185,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-2-1862",
+   "asset_id": "note-500-1863",
    "asset": {
-    "file": "note-2-1862.jpg"
+    "file": "note-500-1863.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_19",
+   "shot_id": "E19_18",
    "start": 106.3947,
    "end": 116.0347,
    "duration_s": 9.64,
@@ -1433,14 +1326,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "compound-20-1864",
+   "asset_id": "treasury-document",
    "asset": {
-    "file": "compound-20-1864.jpg"
+    "file": "treasury-document.jpg"
    },
-   "credit": "National Museum of American History / Image by Godot13"
+   "credit": "Missouri History Museum"
   },
   {
-   "shot_id": "E19_20",
+   "shot_id": "E19_19",
    "start": 116.0347,
    "end": 119.7547,
    "duration_s": 3.72,
@@ -1495,20 +1388,19 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-1-1862",
+   "asset_id": "law-book",
    "asset": {
-    "file": "note-1-1862.jpg"
+    "file": "law-book.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_21",
+   "shot_id": "E19_20",
    "start": 119.7547,
-   "end": 145.3947,
-   "duration_s": 25.64,
+   "end": 127.5147,
+   "duration_s": 7.76,
    "narration": {
     "cue_id": "E19_026"
    },
@@ -1518,10 +1410,10 @@
     "caption": {
      "text": "LEGAL TENDER ACT OF 1862",
      "reveal": [
-      22.14,
-      22.94
+      4.26,
+      5.06
      ],
-     "out": 25.64
+     "out": 7.76
     },
     "focus": {
      "x0": 0.2059,
@@ -1539,7 +1431,255 @@
    "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
   },
   {
+   "shot_id": "E19_21",
+   "start": 127.5147,
+   "end": 138.0347,
+   "duration_s": 10.52,
+   "narration": {
+    "cue_id": "E19_026"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "and then come the exceptions: \"except duties on imports and interest as aforesaid.\" Interest on bonds and notes, the act says, \"shall be paid in coin.\"",
+     "words": [
+      {
+       "text": "and",
+       "at": 0.0
+      },
+      {
+       "text": "then",
+       "at": 0.02
+      },
+      {
+       "text": "come",
+       "at": 0.4
+      },
+      {
+       "text": "the",
+       "at": 0.86
+      },
+      {
+       "text": "exceptions:",
+       "at": 1.04
+      },
+      {
+       "text": "\"except",
+       "at": 2.335
+      },
+      {
+       "text": "duties",
+       "at": 2.68
+      },
+      {
+       "text": "on",
+       "at": 3.02
+      },
+      {
+       "text": "imports",
+       "at": 3.28
+      },
+      {
+       "text": "and",
+       "at": 3.84
+      },
+      {
+       "text": "interest",
+       "at": 4.14
+      },
+      {
+       "text": "as",
+       "at": 4.56
+      },
+      {
+       "text": "aforesaid.\"",
+       "at": 4.86
+      },
+      {
+       "text": "Interest",
+       "at": 6.38
+      },
+      {
+       "text": "on",
+       "at": 6.66
+      },
+      {
+       "text": "bonds",
+       "at": 6.88
+      },
+      {
+       "text": "and",
+       "at": 7.14
+      },
+      {
+       "text": "notes,",
+       "at": 7.3
+      },
+      {
+       "text": "the",
+       "at": 7.6
+      },
+      {
+       "text": "act",
+       "at": 7.76
+      },
+      {
+       "text": "says,",
+       "at": 7.92
+      },
+      {
+       "text": "\"shall",
+       "at": 8.6
+      },
+      {
+       "text": "be",
+       "at": 8.68
+      },
+      {
+       "text": "paid",
+       "at": 8.88
+      },
+      {
+       "text": "in",
+       "at": 9.1
+      },
+      {
+       "text": "coin.\"",
+       "at": 9.38
+      }
+     ],
+     "zone": "center",
+     "out": 10.52
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "customs-gold",
+   "asset": {
+    "file": "customs-gold.jpg"
+   },
+   "credit": "American Cyclopædia, 1879"
+  },
+  {
    "shot_id": "E19_22",
+   "start": 138.0347,
+   "end": 145.3947,
+   "duration_s": 7.36,
+   "narration": {
+    "cue_id": "E19_026"
+   },
+   "template": "KineticStatement",
+   "props": {
+    "statement": {
+     "text": "Duties on imports had to be paid in coin too, and that coin was set apart, first to pay the coin interest.",
+     "words": [
+      {
+       "text": "Duties",
+       "at": 0.0
+      },
+      {
+       "text": "on",
+       "at": 0.3
+      },
+      {
+       "text": "imports",
+       "at": 0.48
+      },
+      {
+       "text": "had",
+       "at": 0.98
+      },
+      {
+       "text": "to",
+       "at": 1.16
+      },
+      {
+       "text": "be",
+       "at": 1.26
+      },
+      {
+       "text": "paid",
+       "at": 1.4
+      },
+      {
+       "text": "in",
+       "at": 1.6
+      },
+      {
+       "text": "coin",
+       "at": 1.84
+      },
+      {
+       "text": "too,",
+       "at": 2.14
+      },
+      {
+       "text": "and",
+       "at": 2.22
+      },
+      {
+       "text": "that",
+       "at": 3.04
+      },
+      {
+       "text": "coin",
+       "at": 3.22
+      },
+      {
+       "text": "was",
+       "at": 3.52
+      },
+      {
+       "text": "set",
+       "at": 3.76
+      },
+      {
+       "text": "apart,",
+       "at": 4.0
+      },
+      {
+       "text": "first",
+       "at": 4.655
+      },
+      {
+       "text": "to",
+       "at": 5.165
+      },
+      {
+       "text": "pay",
+       "at": 5.28
+      },
+      {
+       "text": "the",
+       "at": 5.46
+      },
+      {
+       "text": "coin",
+       "at": 5.6
+      },
+      {
+       "text": "interest.",
+       "at": 5.92
+      }
+     ],
+     "zone": "center",
+     "out": 7.36
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "gold-bars",
+   "asset": {
+    "file": "gold-bars.jpg"
+   },
+   "credit": "Ank Kumar · CC BY-SA 4.0"
+  },
+  {
+   "shot_id": "E19_23",
    "start": 145.3947,
    "end": 148.4947,
    "duration_s": 3.1,
@@ -1604,17 +1744,20 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_23",
+   "shot_id": "E19_24",
    "start": 148.4947,
-   "end": 151.989,
-   "duration_s": 3.494,
+   "end": 154.229,
+   "duration_s": 5.734,
    "narration": {
-    "cue_id": "E19_028"
+    "cue_ids": [
+     "E19_028",
+     "E19_029"
+    ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Coin at the customs house, and coin for the bondholder.",
+     "text": "Coin at the customs house, and coin for the bondholder. That was the design.",
      "words": [
       {
        "text": "Coin",
@@ -1655,67 +1798,37 @@
       {
        "text": "bondholder.",
        "at": 2.535
-      }
-     ],
-     "zone": "center",
-     "out": 3.494
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "gold-cert-100-1863",
-   "asset": {
-    "file": "gold-cert-100-1863.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_24",
-   "start": 151.989,
-   "end": 154.229,
-   "duration_s": 2.24,
-   "narration": {
-    "cue_id": "E19_029"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "That was the design.",
-     "words": [
+      },
       {
        "text": "That",
-       "at": 0.281
+       "at": 3.775
       },
       {
        "text": "was",
-       "at": 0.641
+       "at": 4.135
       },
       {
        "text": "the",
-       "at": 0.8
+       "at": 4.295
       },
       {
        "text": "design.",
-       "at": 0.94
+       "at": 4.435
       }
      ],
      "zone": "center",
-     "out": 2.24
+     "out": 5.734
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-50-1862",
+   "asset_id": "customs-house",
    "asset": {
-    "file": "note-50-1862.jpg"
+    "file": "customs-house.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Hatch & Smillie"
   },
   {
    "shot_id": "E19_25",
@@ -1824,9 +1937,9 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "demand-20-1861",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "demand-20-1861.jpg"
    },
    "credit": "National Museum of American History"
   },
@@ -1841,7 +1954,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "285",
+     "text": "$285",
      "count": true,
      "anchors": [
       {
@@ -1854,11 +1967,10 @@
       }
      ],
      "out": 5.68,
-     "claim": "C11",
-     "prefix": "$"
+     "claim": "C11"
     },
     "label": {
-     "text": "FOR $100 IN GOLD · 11 JULY 1864 · PEAK, NOT TYPICAL",
+     "text": "PEAK · NOT TYPICAL DAY",
      "reveal": [
       1.27,
       1.97
@@ -1868,27 +1980,29 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "gold-coins",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "gold-coins.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "National Numismatic Collection"
   },
   {
    "shot_id": "E19_27",
    "start": 166.989,
-   "end": 170.829,
-   "duration_s": 3.84,
+   "end": 173.849,
+   "duration_s": 6.86,
    "narration": {
-    "cue_id": "E19_032"
+    "cue_ids": [
+     "E19_032",
+     "E19_033"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "35",
+     "text": "$35",
      "count": true,
      "anchors": [
       {
@@ -1900,9 +2014,8 @@
        "value": 35
       }
      ],
-     "out": 3.84,
-     "claim": "C11",
-     "prefix": "$"
+     "out": 6.86,
+     "claim": "C11"
     },
     "label": {
      "text": "PAPER DOLLARS BOUGHT ABOUT $35 IN GOLD",
@@ -1910,7 +2023,7 @@
       1.08,
       1.78
      ],
-     "out": 3.84
+     "out": 6.86
     },
     "focal": {
      "x": 0.5,
@@ -1918,119 +2031,91 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "note-5-1863",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "note-5-1863.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
    "shot_id": "E19_28",
-   "start": 170.829,
+   "start": 173.849,
    "end": 179.669,
-   "duration_s": 8.84,
+   "duration_s": 5.82,
    "narration": {
-    "cue_ids": [
-     "E19_033",
-     "E19_034"
-    ]
+    "cue_id": "E19_034"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "But hold on to one distinction. Thirty-five cents was the price against gold, not against bread, rent, or cloth.",
+     "text": "Thirty-five cents was the price against gold, not against bread, rent, or cloth.",
      "words": [
       {
-       "text": "But",
+       "text": "Thirty-five",
        "at": 0.0
       },
       {
-       "text": "hold",
-       "at": 0.92
-      },
-      {
-       "text": "on",
-       "at": 1.22
-      },
-      {
-       "text": "to",
-       "at": 1.42
-      },
-      {
-       "text": "one",
-       "at": 1.56
-      },
-      {
-       "text": "distinction.",
-       "at": 1.8
-      },
-      {
-       "text": "Thirty-five",
-       "at": 3.02
-      },
-      {
        "text": "cents",
-       "at": 3.46
+       "at": 0.44
       },
       {
        "text": "was",
-       "at": 3.72
+       "at": 0.7
       },
       {
        "text": "the",
-       "at": 3.96
+       "at": 0.94
       },
       {
        "text": "price",
-       "at": 4.08
+       "at": 1.06
       },
       {
        "text": "against",
-       "at": 4.4
+       "at": 1.38
       },
       {
        "text": "gold,",
-       "at": 4.82
+       "at": 1.8
       },
       {
        "text": "not",
-       "at": 5.36
+       "at": 2.34
       },
       {
        "text": "against",
-       "at": 6.08
+       "at": 3.06
       },
       {
        "text": "bread,",
-       "at": 6.38
+       "at": 3.36
       },
       {
        "text": "rent,",
-       "at": 7.02
+       "at": 4.0
       },
       {
        "text": "or",
-       "at": 7.3
+       "at": 4.28
       },
       {
        "text": "cloth.",
-       "at": 7.42
+       "at": 4.4
       }
      ],
      "zone": "center",
-     "out": 8.84
+     "out": 5.82
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "fractional-25-1863",
+   "asset_id": "bread-shop",
    "asset": {
-    "file": "fractional-25-1863.jpg"
+    "file": "bread-shop.jpg"
    },
-   "credit": "United States. Dept. of the Treasury, producer ; American Bank Note, Co., producer ; National Bank Note Company, producer ; Washington, George (1732-1799, American) associated name / CURIOSity - Ameri"
+   "credit": "Royal Albert Memorial Museum"
   },
   {
    "shot_id": "E19_29",
@@ -2155,14 +2240,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-20-1863",
+   "asset_id": "general-store",
    "asset": {
-    "file": "note-20-1863.jpg"
+    "file": "general-store.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Walker Evans · Library of Congress"
   },
   {
    "shot_id": "E19_30",
@@ -2354,14 +2438,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-5-1862",
+   "asset_id": "paymaster-camp",
    "asset": {
-    "file": "note-5-1862.jpg"
+    "file": "paymaster-camp.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "U.S. National Archives"
   },
   {
    "shot_id": "E19_32",
@@ -2377,7 +2460,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "55",
+     "text": "55%",
      "count": true,
      "anchors": [
       {
@@ -2390,11 +2473,10 @@
       }
      ],
      "out": 7.34,
-     "claim": "C13",
-     "unit": "%"
+     "claim": "C13"
     },
     "label": {
-     "text": "WAGES · JULY 1865 · ABOUT · ABOVE PRE-WAR",
+     "text": "WAGES · ABOUT · ABOVE PRE-WAR",
      "reveal": [
       0.0,
       0.7
@@ -2404,14 +2486,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-20-1863",
+   "asset_id": "factory-workers",
    "asset": {
-    "file": "note-20-1863.jpg"
+    "file": "factory-workers.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Winslow Homer · Harper's Weekly"
   },
   {
    "shot_id": "E19_33",
@@ -2424,7 +2505,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "79",
+     "text": "79%",
      "count": true,
      "anchors": [
       {
@@ -2437,11 +2518,10 @@
       }
      ],
      "out": 5.6,
-     "claim": "C13",
-     "unit": "%"
+     "claim": "C13"
     },
     "label": {
-     "text": "RETAIL PRICES · ABOUT · ABOVE 1860 · WHOLESALE HIGHER STILL",
+     "text": "RETAIL PRICES · ABOUT · ABOVE 1860",
      "reveal": [
       0.0,
       0.7
@@ -2451,14 +2531,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-50-1862",
+   "asset_id": "shop-counter",
    "asset": {
-    "file": "note-50-1862.jpg"
+    "file": "shop-counter.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Willem van Mieris"
   },
   {
    "shot_id": "E19_34",
@@ -2595,14 +2674,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-10-1863",
+   "asset_id": "balance-scales",
    "asset": {
-    "file": "note-10-1863.jpg"
+    "file": "balance-scales.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "David Teniers the Younger"
   },
   {
    "shot_id": "E19_35",
@@ -2811,14 +2889,13 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "farm-debt",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "farm-debt.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Sebastiaen Vrancx"
   },
   {
    "shot_id": "E19_37",
@@ -3011,11 +3088,11 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "gold-cert-100-1863",
+   "asset_id": "bond-certificate",
    "asset": {
-    "file": "gold-cert-100-1863.jpg"
+    "file": "bond-certificate.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E19_39",
@@ -3120,38 +3197,43 @@
   {
    "shot_id": "E19_41",
    "start": 267.884,
-   "end": 274.3041,
-   "duration_s": 6.42,
+   "end": 283.924,
+   "duration_s": 16.04,
    "narration": {
-    "cue_id": "E19_054"
+    "cue_ids": [
+     "E19_054",
+     "E19_055"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "102",
+     "text": "$54M",
      "count": true,
      "anchors": [
       {
-       "at": 0.0,
-       "value": 0
+       "at": 3.38,
+       "value": 102
       },
       {
        "at": 6.33,
        "value": 102
+      },
+      {
+       "at": 9.96,
+       "value": 54
       }
      ],
-     "out": 6.42,
-     "claim": "C14",
-     "prefix": "$",
-     "unit": "M"
+     "out": 16.04,
+     "claim": "C15"
     },
     "label": {
-     "text": "CUSTOMS RECEIPTS · FY ENDING JUNE 1864 · ABOUT",
+     "text": "ABOUT · CUSTOMS, TOTAL INTEREST, NOT ALL COIN",
      "reveal": [
-      0.0,
-      0.7
+      3.38,
+      4.08
      ],
-     "out": 6.42
+     "out": 16.04
     },
     "focal": {
      "x": 0.5,
@@ -3159,184 +3241,29 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1000-1863",
+   "asset_id": "interest-10-1864",
    "asset": {
-    "file": "note-1000-1863.jpg"
+    "file": "interest-10-1864.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
    "shot_id": "E19_42",
-   "start": 274.3041,
-   "end": 277.844,
-   "duration_s": 3.54,
-   "narration": {
-    "cue_id": "E19_054"
-   },
-   "template": "NumberCard2",
-   "props": {
-    "value": {
-     "text": "54",
-     "count": true,
-     "anchors": [
-      {
-       "at": 0.0,
-       "value": 102
-      },
-      {
-       "at": 3.54,
-       "value": 54
-      }
-     ],
-     "out": 3.54,
-     "claim": "C15",
-     "prefix": "$",
-     "unit": "M"
-    },
-    "label": {
-     "text": "TOTAL INTEREST · ABOUT · NOT ALL COIN",
-     "reveal": [
-      0.0,
-      0.7
-     ],
-     "out": 3.54
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "interest-10-1864",
-   "asset": {
-    "file": "interest-10-1864.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_43",
-   "start": 277.844,
-   "end": 283.924,
-   "duration_s": 6.08,
-   "narration": {
-    "cue_id": "E19_055"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Not every dollar of that interest was coin interest, so that comparison is an upper bound, not a coin ledger.",
-     "words": [
-      {
-       "text": "Not",
-       "at": 0.286
-      },
-      {
-       "text": "every",
-       "at": 0.52
-      },
-      {
-       "text": "dollar",
-       "at": 0.86
-      },
-      {
-       "text": "of",
-       "at": 1.1
-      },
-      {
-       "text": "that",
-       "at": 1.26
-      },
-      {
-       "text": "interest",
-       "at": 1.38
-      },
-      {
-       "text": "was",
-       "at": 1.66
-      },
-      {
-       "text": "coin",
-       "at": 1.92
-      },
-      {
-       "text": "interest,",
-       "at": 2.34
-      },
-      {
-       "text": "so",
-       "at": 2.82
-      },
-      {
-       "text": "that",
-       "at": 3.24
-      },
-      {
-       "text": "comparison",
-       "at": 3.42
-      },
-      {
-       "text": "is",
-       "at": 3.94
-      },
-      {
-       "text": "an",
-       "at": 4.22
-      },
-      {
-       "text": "upper",
-       "at": 4.393
-      },
-      {
-       "text": "bound,",
-       "at": 4.567
-      },
-      {
-       "text": "not",
-       "at": 4.74
-      },
-      {
-       "text": "a",
-       "at": 5.28
-      },
-      {
-       "text": "coin",
-       "at": 5.54
-      },
-      {
-       "text": "ledger.",
-       "at": 5.74
-      }
-     ],
-     "zone": "center",
-     "out": 6.08
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "interest-10-1864",
-   "asset": {
-    "file": "interest-10-1864.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_44",
    "start": 283.924,
-   "end": 287.964,
-   "duration_s": 4.04,
+   "end": 294.524,
+   "duration_s": 10.6,
    "narration": {
     "cue_ids": [
      "E19_056",
-     "E19_057"
+     "E19_057",
+     "E19_058",
+     "E19_059"
     ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "Still, the shape is plain. Importers paid gold in.",
+     "text": "Still, the shape is plain. Importers paid gold in. Bondholders were paid gold out. Soldiers, wage-earners, and creditors settled in paper.",
      "words": [
       {
        "text": "Still,",
@@ -3373,130 +3300,72 @@
       {
        "text": "in.",
        "at": 3.8
-      }
-     ],
-     "zone": "center",
-     "out": 4.04
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "gold-cert-100-1863",
-   "asset": {
-    "file": "gold-cert-100-1863.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_45",
-   "start": 287.964,
-   "end": 290.124,
-   "duration_s": 2.16,
-   "narration": {
-    "cue_id": "E19_058"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Bondholders were paid gold out.",
-     "words": [
+      },
       {
        "text": "Bondholders",
-       "at": 0.576
+       "at": 4.616
       },
       {
        "text": "were",
-       "at": 1.1
+       "at": 5.14
       },
       {
        "text": "paid",
-       "at": 1.4
+       "at": 5.44
       },
       {
        "text": "gold",
-       "at": 1.66
+       "at": 5.7
       },
       {
        "text": "out.",
-       "at": 1.88
-      }
-     ],
-     "zone": "center",
-     "out": 2.16
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "note-50-1862",
-   "asset": {
-    "file": "note-50-1862.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_46",
-   "start": 290.124,
-   "end": 294.524,
-   "duration_s": 4.4,
-   "narration": {
-    "cue_id": "E19_059"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Soldiers, wage-earners, and creditors settled in paper.",
-     "words": [
+       "at": 5.92
+      },
       {
        "text": "Soldiers,",
-       "at": 0.546
+       "at": 6.746
       },
       {
        "text": "wage-earners,",
-       "at": 1.34
+       "at": 7.54
       },
       {
        "text": "and",
-       "at": 2.18
+       "at": 8.38
       },
       {
        "text": "creditors",
-       "at": 2.54
+       "at": 8.74
       },
       {
        "text": "settled",
-       "at": 2.9
+       "at": 9.1
       },
       {
        "text": "in",
-       "at": 3.38
+       "at": 9.58
       },
       {
        "text": "paper.",
-       "at": 3.62
+       "at": 9.82
       }
      ],
      "zone": "center",
-     "out": 4.4
+     "out": 10.6
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
    },
-   "asset_id": "federal-soldiers",
+   "asset_id": "harbor-ships",
    "asset": {
-    "file": "federal-soldiers.jpg"
+    "file": "harbor-ships.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Harper's Weekly"
   },
   {
-   "shot_id": "E19_47",
+   "shot_id": "E19_43",
    "start": 294.524,
    "end": 297.7988,
    "duration_s": 3.275,
@@ -3506,7 +3375,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "65",
+     "text": "$65",
      "count": true,
      "anchors": [
       {
@@ -3514,16 +3383,15 @@
        "value": 100
       },
       {
-       "at": 1.02,
+       "at": 1.22,
        "value": 65
       }
      ],
      "out": 3.275,
-     "claim": "C11",
-     "prefix": "$"
+     "claim": "C11"
     },
     "label": {
-     "text": "ABOUT $65 · NEVER PAID BY ONE HAND",
+     "text": "NEVER ONE HAND · ABOUT",
      "reveal": [
       0.0,
       0.7
@@ -3533,17 +3401,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "street-crowd",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "street-crowd.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_48",
+   "shot_id": "E19_44",
    "start": 297.7988,
    "end": 302.9388,
    "duration_s": 5.14,
@@ -3629,14 +3496,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1-1862",
+   "asset_id": "fractional-25-1863",
    "asset": {
-    "file": "note-1-1862.jpg"
+    "file": "fractional-25-1863.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "United States. Dept. of the Treasury, producer ; American Bank Note, Co., producer ; National Bank Note Company, producer ; Washington, George (1732-1799, American) associated name / CURIOSity - Ameri"
   },
   {
-   "shot_id": "E19_49",
+   "shot_id": "E19_45",
    "start": 302.9388,
    "end": 306.9188,
    "duration_s": 3.98,
@@ -3708,7 +3575,7 @@
    "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
   },
   {
-   "shot_id": "E19_50",
+   "shot_id": "E19_46",
    "start": 306.9188,
    "end": 320.1988,
    "duration_s": 13.28,
@@ -3774,16 +3641,15 @@
       0.95
      ],
      "out": 13.28
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "coin-1860",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "coin-1860.jpg"
    }
   },
   {
-   "shot_id": "E19_51",
+   "shot_id": "E19_47",
    "start": 320.1988,
    "end": 329.8588,
    "duration_s": 9.66,
@@ -3820,7 +3686,7 @@
    "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
   },
   {
-   "shot_id": "E19_52",
+   "shot_id": "E19_48",
    "start": 329.8588,
    "end": 331.2788,
    "duration_s": 1.42,
@@ -3853,14 +3719,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "treasury-ca1860",
+   "asset_id": "vault-door",
    "asset": {
-    "file": "treasury-ca1860.jpg"
+    "file": "vault-door.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Hallsafe · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_53",
+   "shot_id": "E19_49",
    "start": 331.2788,
    "end": 339.6588,
    "duration_s": 8.38,
@@ -3888,7 +3754,7 @@
    }
   },
   {
-   "shot_id": "E19_54",
+   "shot_id": "E19_50",
    "start": 339.6588,
    "end": 345.3588,
    "duration_s": 5.7,
@@ -3972,14 +3838,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "treasury-cash-room",
+   "asset_id": "treasury-1870",
    "asset": {
-    "file": "treasury-cash-room.jpg"
+    "file": "treasury-1870.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_55",
+   "shot_id": "E19_51",
    "start": 345.3588,
    "end": 348.6988,
    "duration_s": 3.34,
@@ -3989,7 +3855,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "65",
+     "text": "$65M",
      "count": true,
      "anchors": [
       {
@@ -4002,12 +3868,10 @@
       }
      ],
      "out": 3.34,
-     "claim": "C18",
-     "prefix": "$",
-     "unit": "M"
+     "claim": "C18"
     },
     "label": {
-     "text": "INTEREST-BEARING DEBT · 1860 · ABOUT",
+     "text": "1860 · ABOUT",
      "reveal": [
       0.0,
       0.7
@@ -4020,14 +3884,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-50-1862",
+   "asset_id": "compound-20-1864",
    "asset": {
-    "file": "note-50-1862.jpg"
+    "file": "compound-20-1864.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "National Museum of American History / Image by Godot13"
   },
   {
-   "shot_id": "E19_56",
+   "shot_id": "E19_52",
    "start": 348.6988,
    "end": 356.1988,
    "duration_s": 7.5,
@@ -4037,7 +3901,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "2",
+     "text": "$2.38B",
      "count": true,
      "anchors": [
       {
@@ -4046,13 +3910,11 @@
       },
       {
        "at": 3.7,
-       "value": 2
+       "value": 2.38
       }
      ],
      "out": 7.5,
-     "claim": "C18",
-     "prefix": "$",
-     "unit": "B"
+     "claim": "C18"
     },
     "label": {
      "text": "MORE THAN THIS · AUGUST 1865 · INTEREST ABOUT $151M/YR",
@@ -4068,14 +3930,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1000-1863",
+   "asset_id": "note-50-1880",
    "asset": {
-    "file": "note-1000-1863.jpg"
+    "file": "note-50-1880.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_57",
+   "shot_id": "E19_53",
    "start": 356.1988,
    "end": 361.7388,
    "duration_s": 5.54,
@@ -4158,17 +4020,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "gold-cert-100-1863",
+   "asset_id": "exchange-interior",
    "asset": {
-    "file": "gold-cert-100-1863.jpg"
+    "file": "exchange-interior.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "British Museum"
   },
   {
-   "shot_id": "E19_58",
+   "shot_id": "E19_54",
    "start": 361.7388,
    "end": 366.1988,
    "duration_s": 4.46,
@@ -4245,18 +4106,18 @@
      "out": 4.46
     },
     "focal": {
-     "x": 0.502,
-     "y": 0.181
+     "x": 0.5,
+     "y": 0.4
     }
    },
-   "asset_id": "chase-chief-justice",
+   "asset_id": "court-chamber",
    "asset": {
-    "file": "chase-chief-justice.jpg"
+    "file": "court-chamber.jpg"
    },
-   "credit": "Mathew Brady"
+   "credit": "Packer1028 · CC0"
   },
   {
-   "shot_id": "E19_59",
+   "shot_id": "E19_55",
    "start": 366.1988,
    "end": 376.7077,
    "duration_s": 10.509,
@@ -4290,7 +4151,7 @@
    "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
   },
   {
-   "shot_id": "E19_60",
+   "shot_id": "E19_56",
    "start": 376.7077,
    "end": 386.2477,
    "duration_s": 9.54,
@@ -4434,7 +4295,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_61",
+   "shot_id": "E19_57",
    "start": 386.2477,
    "end": 394.5277,
    "duration_s": 8.28,
@@ -4464,7 +4325,7 @@
    "credit": "Mathew Benjamin Brady / Levin Corbin Handy"
   },
   {
-   "shot_id": "E19_62",
+   "shot_id": "E19_58",
    "start": 394.5277,
    "end": 397.6477,
    "duration_s": 3.12,
@@ -4494,7 +4355,7 @@
    "credit": "Mathew Brady"
   },
   {
-   "shot_id": "E19_63",
+   "shot_id": "E19_59",
    "start": 397.6477,
    "end": 405.7677,
    "duration_s": 8.12,
@@ -4522,7 +4383,7 @@
    }
   },
   {
-   "shot_id": "E19_64",
+   "shot_id": "E19_60",
    "start": 405.7677,
    "end": 419.2677,
    "duration_s": 13.5,
@@ -4550,7 +4411,7 @@
    }
   },
   {
-   "shot_id": "E19_65",
+   "shot_id": "E19_61",
    "start": 419.2677,
    "end": 429.6277,
    "duration_s": 10.36,
@@ -4560,7 +4421,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "356,000,000",
+     "text": "$356,000,000",
      "count": true,
      "anchors": [
       {
@@ -4573,8 +4434,7 @@
       }
      ],
      "out": 10.36,
-     "claim": "C19",
-     "prefix": "$"
+     "claim": "C19"
     },
     "label": {
      "text": "OUTSTANDING · FEBRUARY 1868 · DOWN FROM $450M AUTHORISED",
@@ -4587,27 +4447,29 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-20-1863",
+   "asset_id": "bank-counter",
    "asset": {
-    "file": "note-20-1863.jpg"
+    "file": "bank-counter.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E19_66",
+   "shot_id": "E19_62",
    "start": 429.6277,
-   "end": 435.2677,
-   "duration_s": 5.64,
+   "end": 443.1077,
+   "duration_s": 13.48,
    "narration": {
-    "cue_id": "E19_083"
+    "cue_ids": [
+     "E19_083",
+     "E19_084"
+    ]
    },
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "382,000,000",
+     "text": "$382,000,000",
      "count": true,
      "anchors": [
       {
@@ -4619,9 +4481,8 @@
        "value": 382000000
       }
      ],
-     "out": 5.64,
-     "claim": "C20",
-     "prefix": "$"
+     "out": 13.48,
+     "claim": "C20"
     },
     "label": {
      "text": "BACK OUT AFTER THE PANIC OF 1873",
@@ -4629,140 +4490,7 @@
       0.0,
       0.7
      ],
-     "out": 5.64
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "note-50-1862",
-   "asset": {
-    "file": "note-50-1862.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_67",
-   "start": 435.2677,
-   "end": 443.1077,
-   "duration_s": 7.84,
-   "narration": {
-    "cue_id": "E19_084"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "The politics of paper would not die quietly: in eighteen seventy-eight the Greenback Party took more than a million votes and sent fourteen men to Congress.",
-     "words": [
-      {
-       "text": "The",
-       "at": 0.0
-      },
-      {
-       "text": "politics",
-       "at": 0.16
-      },
-      {
-       "text": "of",
-       "at": 0.64
-      },
-      {
-       "text": "paper",
-       "at": 0.78
-      },
-      {
-       "text": "would",
-       "at": 1.02
-      },
-      {
-       "text": "not",
-       "at": 1.24
-      },
-      {
-       "text": "die",
-       "at": 1.52
-      },
-      {
-       "text": "quietly:",
-       "at": 1.76
-      },
-      {
-       "text": "in",
-       "at": 2.9
-      },
-      {
-       "text": "eighteen",
-       "at": 2.94
-      },
-      {
-       "text": "seventy-eight",
-       "at": 3.47
-      },
-      {
-       "text": "the",
-       "at": 4.0
-      },
-      {
-       "text": "Greenback",
-       "at": 4.16
-      },
-      {
-       "text": "Party",
-       "at": 4.48
-      },
-      {
-       "text": "took",
-       "at": 4.76
-      },
-      {
-       "text": "more",
-       "at": 4.98
-      },
-      {
-       "text": "than",
-       "at": 5.2
-      },
-      {
-       "text": "a",
-       "at": 5.36
-      },
-      {
-       "text": "million",
-       "at": 5.48
-      },
-      {
-       "text": "votes",
-       "at": 5.84
-      },
-      {
-       "text": "and",
-       "at": 6.22
-      },
-      {
-       "text": "sent",
-       "at": 6.42
-      },
-      {
-       "text": "fourteen",
-       "at": 6.712
-      },
-      {
-       "text": "men",
-       "at": 7.1
-      },
-      {
-       "text": "to",
-       "at": 7.32
-      },
-      {
-       "text": "Congress.",
-       "at": 7.46
-      }
-     ],
-     "zone": "center",
-     "out": 7.84
+     "out": 13.48
     },
     "focal": {
      "x": 0.5,
@@ -4776,7 +4504,7 @@
    "credit": "Miscellaneous Items in High Demand, PPOC, Library of Congress / Library of Congress Catalog: https://lccn.loc.gov/2001696529 Image download: https://cdn.loc.gov/service/pnp/cph/3b40000/3b48000/3b48600"
   },
   {
-   "shot_id": "E19_68",
+   "shot_id": "E19_63",
    "start": 443.1077,
    "end": 452.6965,
    "duration_s": 9.589,
@@ -4786,7 +4514,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "346,681,016",
+     "text": "$346,681,016",
      "count": true,
      "anchors": [
       {
@@ -4799,8 +4527,7 @@
       }
      ],
      "out": 9.589,
-     "claim": "C26",
-     "prefix": "$"
+     "claim": "C26"
     },
     "label": {
      "text": "HALTED 31 MAY 1878 · REDEEMED NOTES PAID OUT AGAIN",
@@ -4823,20 +4550,21 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_69",
+   "shot_id": "E19_64",
    "start": 452.6965,
-   "end": 457.2165,
-   "duration_s": 4.52,
+   "end": 459.2565,
+   "duration_s": 6.56,
    "narration": {
     "cue_ids": [
      "E19_086",
-     "E19_087"
+     "E19_087",
+     "E19_088"
     ]
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "The greenback would not be abolished. It would be made good.",
+     "text": "The greenback would not be abolished. It would be made good. Now settle the account.",
      "words": [
       {
        "text": "The",
@@ -4881,184 +4609,70 @@
       {
        "text": "good.",
        "at": 2.74
-      }
-     ],
-     "zone": "center",
-     "out": 4.52
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
-   },
-   "asset_id": "note-1-1878",
-   "asset": {
-    "file": "note-1-1878.jpg"
-   },
-   "credit": "National Museum of American History"
-  },
-  {
-   "shot_id": "E19_70",
-   "start": 457.2165,
-   "end": 468.0165,
-   "duration_s": 10.8,
-   "narration": {
-    "cue_ids": [
-     "E19_088",
-     "E19_089"
-    ]
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "Now settle the account. On the first of January, eighteen seventy-nine, the Treasury began redeeming the notes in coin, at par, in New York, in sums of not less than fifty dollars.",
-     "words": [
+      },
       {
        "text": "Now",
-       "at": 0.0
-      },
-      {
-       "text": "settle",
-       "at": 0.22
-      },
-      {
-       "text": "the",
-       "at": 0.54
-      },
-      {
-       "text": "account.",
-       "at": 0.7
-      },
-      {
-       "text": "On",
-       "at": 2.04
-      },
-      {
-       "text": "the",
-       "at": 2.12
-      },
-      {
-       "text": "first",
-       "at": 2.26
-      },
-      {
-       "text": "of",
-       "at": 2.52
-      },
-      {
-       "text": "January,",
-       "at": 2.58
-      },
-      {
-       "text": "eighteen",
-       "at": 3.18
-      },
-      {
-       "text": "seventy-nine,",
-       "at": 3.85
-      },
-      {
-       "text": "the",
        "at": 4.52
       },
       {
-       "text": "Treasury",
-       "at": 4.62
-      },
-      {
-       "text": "began",
-       "at": 4.88
-      },
-      {
-       "text": "redeeming",
-       "at": 5.26
+       "text": "settle",
+       "at": 4.74
       },
       {
        "text": "the",
-       "at": 5.76
+       "at": 5.06
       },
       {
-       "text": "notes",
-       "at": 5.9
-      },
-      {
-       "text": "in",
-       "at": 6.12
-      },
-      {
-       "text": "coin,",
-       "at": 6.24
-      },
-      {
-       "text": "at",
-       "at": 6.8
-      },
-      {
-       "text": "par,",
-       "at": 7.0
-      },
-      {
-       "text": "in",
-       "at": 7.26
-      },
-      {
-       "text": "New",
-       "at": 7.56
-      },
-      {
-       "text": "York,",
-       "at": 7.78
-      },
-      {
-       "text": "in",
-       "at": 8.36
-      },
-      {
-       "text": "sums",
-       "at": 8.38
-      },
-      {
-       "text": "of",
-       "at": 8.6
-      },
-      {
-       "text": "not",
-       "at": 8.8
-      },
-      {
-       "text": "less",
-       "at": 9.02
-      },
-      {
-       "text": "than",
-       "at": 9.3
-      },
-      {
-       "text": "fifty",
-       "at": 9.78
-      },
-      {
-       "text": "dollars.",
-       "at": 10.853
+       "text": "account.",
+       "at": 5.22
       }
      ],
      "zone": "center",
-     "out": 10.8
+     "out": 6.56
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
     }
    },
-   "asset_id": "treasury-ca1860",
+   "asset_id": "archive-shelves",
    "asset": {
-    "file": "treasury-ca1860.jpg"
+    "file": "archive-shelves.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "U.S. Fish and Wildlife Service"
   },
   {
-   "shot_id": "E19_71",
+   "shot_id": "E19_65",
+   "start": 459.2565,
+   "end": 468.0165,
+   "duration_s": 8.76,
+   "narration": {
+    "cue_id": "E19_089"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "REDEMPTION AT PAR",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 8.76,
+     "subline": "1 JANUARY 1879 · NEW YORK"
+    },
+    "focal": {
+     "x": 0.5,
+     "y": 0.4
+    }
+   },
+   "asset_id": "subtreasury-ny",
+   "asset": {
+    "file": "subtreasury-ny.jpg"
+   },
+   "credit": "Cornelius Tiebout"
+  },
+  {
+   "shot_id": "E19_66",
    "start": 468.0165,
    "end": 472.2765,
    "duration_s": 4.26,
@@ -5128,14 +4742,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "refunding-10-1879",
+   "asset_id": "note-1-1862",
    "asset": {
-    "file": "refunding-10-1879.jpg"
+    "file": "note-1-1862.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_72",
+   "shot_id": "E19_67",
    "start": 472.2765,
    "end": 476.6965,
    "duration_s": 4.42,
@@ -5145,7 +4759,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "92,000,000",
+     "text": "$92M",
      "count": true,
      "anchors": [
       {
@@ -5153,13 +4767,12 @@
        "value": 0
       },
       {
-       "at": 0.95,
-       "value": 92000000
+       "at": 1.25,
+       "value": 92
       }
      ],
      "out": 4.42,
-     "claim": "C27",
-     "prefix": "$"
+     "claim": "C27"
     },
     "label": {
      "text": "BONDS SOLD FOR GOLD · NET PROCEEDS · ABOUT",
@@ -5172,17 +4785,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "gold-cert-100-1863",
+   "asset_id": "gold-reserve",
    "asset": {
-    "file": "gold-cert-100-1863.jpg"
+    "file": "gold-reserve.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "U.S. National Archives"
   },
   {
-   "shot_id": "E19_73",
+   "shot_id": "E19_68",
    "start": 476.6965,
    "end": 480.5965,
    "duration_s": 3.9,
@@ -5192,7 +4804,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "41,000,000",
+     "text": "$41M",
      "count": true,
      "anchors": [
       {
@@ -5200,13 +4812,12 @@
        "value": 0
       },
       {
-       "at": 1.14,
-       "value": 41000000
+       "at": 1.24,
+       "value": 41
       }
      ],
      "out": 3.9,
-     "claim": "C27",
-     "prefix": "$"
+     "claim": "C27"
     },
     "label": {
      "text": "ACCUMULATED SURPLUS · ABOUT",
@@ -5219,17 +4830,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "strongbox-reserve",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "strongbox-reserve.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Slowking4 · CC BY-SA 2.5"
   },
   {
-   "shot_id": "E19_74",
+   "shot_id": "E19_69",
    "start": 480.5965,
    "end": 487.7565,
    "duration_s": 7.16,
@@ -5239,21 +4849,20 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "133,000,000",
+     "text": "$133M",
      "count": true,
      "anchors": [
       {
        "at": 0.0,
-       "value": 92000000
+       "value": 92
       },
       {
        "at": 2.15,
-       "value": 133000000
+       "value": 133
       }
      ],
      "out": 7.16,
-     "claim": "C27",
-     "prefix": "$"
+     "claim": "C27"
     },
     "label": {
      "text": "EARMARKED · ROUGHLY 40% OF NOTES OUTSTANDING",
@@ -5266,17 +4875,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-1000-1863",
+   "asset_id": "bank-interior",
    "asset": {
-    "file": "note-1000-1863.jpg"
+    "file": "bank-interior.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Powerhouse Museum"
   },
   {
-   "shot_id": "E19_75",
+   "shot_id": "E19_70",
    "start": 487.7565,
    "end": 496.857,
    "duration_s": 9.101,
@@ -5289,7 +4897,7 @@
    "template": "NumberCard2",
    "props": {
     "value": {
-     "text": "4",
+     "text": "$4M",
      "count": true,
      "anchors": [
       {
@@ -5302,9 +4910,7 @@
       }
      ],
      "out": 9.101,
-     "claim": "C28",
-     "prefix": "$",
-     "unit": "M"
+     "claim": "C28"
     },
     "label": {
      "text": "ONLY ABOUT THIS REDEEMED BY MAY 1879",
@@ -5317,16 +4923,17 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    }
+    },
+    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "treasury-cash-room",
+   "asset_id": "refunding-10-1879",
    "asset": {
-    "file": "treasury-cash-room.jpg"
+    "file": "refunding-10-1879.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_76",
+   "shot_id": "E19_71",
    "start": 496.857,
    "end": 503.9365,
    "duration_s": 7.079,
@@ -5427,14 +5034,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1-1878",
+   "asset_id": "note-2-1890",
    "asset": {
-    "file": "note-1-1878.jpg"
+    "file": "note-2-1890.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_77",
+   "shot_id": "E19_72",
    "start": 503.9365,
    "end": 515.2565,
    "duration_s": 11.32,
@@ -5484,13 +5091,13 @@
      "out": 11.32
     }
    },
-   "asset_id": "i-feed-you-all-1875",
+   "asset_id": "warehouse-goods",
    "asset": {
-    "file": "i-feed-you-all-1875.jpg"
+    "file": "warehouse-goods.jpg"
    }
   },
   {
-   "shot_id": "E19_78",
+   "shot_id": "E19_73",
    "start": 515.2565,
    "end": 522.125,
    "duration_s": 6.869,
@@ -5513,8 +5120,7 @@
       }
      ],
      "out": 6.869,
-     "claim": "C29",
-     "unit": "×"
+     "claim": "C29"
     },
     "label": {
      "text": "A FIXED DEBT COST ABOUT DOUBLE · IN WHOLESALE GOODS",
@@ -5530,14 +5136,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "mortgage-deed",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "mortgage-deed.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "National Archives · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_79",
+   "shot_id": "E19_74",
    "start": 522.125,
    "end": 528.605,
    "duration_s": 6.48,
@@ -5634,14 +5240,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "i-feed-you-all-1875",
+   "asset_id": "harvest-field",
    "asset": {
-    "file": "i-feed-you-all-1875.jpg"
+    "file": "harvest-field.jpg"
    },
-   "credit": "Popular Graphic Arts"
+   "credit": "Vincent van Gogh"
   },
   {
-   "shot_id": "E19_80",
+   "shot_id": "E19_75",
    "start": 528.605,
    "end": 539.905,
    "duration_s": 11.3,
@@ -5785,14 +5391,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "wall-street-1867",
+   "asset_id": "railroad-industry",
    "asset": {
-    "file": "wall-street-1867.jpg"
+    "file": "railroad-industry.jpg"
    },
-   "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
+   "credit": "USC Libraries"
   },
   {
-   "shot_id": "E19_81",
+   "shot_id": "E19_76",
    "start": 539.905,
    "end": 551.545,
    "duration_s": 11.64,
@@ -5924,14 +5530,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "federal-soldiers",
+   "asset_id": "soldiers-camp",
    "asset": {
-    "file": "federal-soldiers.jpg"
+    "file": "soldiers-camp.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_82",
+   "shot_id": "E19_77",
    "start": 551.545,
    "end": 564.125,
    "duration_s": 12.58,
@@ -6100,14 +5706,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "gold-cert-100-1863",
+   "asset_id": "gold-cert-1882",
    "asset": {
-    "file": "gold-cert-100-1863.jpg"
+    "file": "gold-cert-1882.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_83",
+   "shot_id": "E19_78",
    "start": 564.125,
    "end": 571.205,
    "duration_s": 7.08,
@@ -6201,17 +5807,16 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-1-1862",
+   "asset_id": "coin-and-note",
    "asset": {
-    "file": "note-1-1862.jpg"
+    "file": "coin-and-note.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Anemonemma · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_84",
+   "shot_id": "E19_79",
    "start": 571.205,
    "end": 582.985,
    "duration_s": 11.78,
@@ -6376,14 +5981,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-100-1863",
+   "asset_id": "note-2-1862",
    "asset": {
-    "file": "note-100-1863.jpg"
+    "file": "note-2-1862.jpg"
    },
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_85",
+   "shot_id": "E19_80",
    "start": 582.985,
    "end": 587.145,
    "duration_s": 4.16,
@@ -6432,19 +6037,18 @@
      "out": 4.16
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+     "x": 0.42,
+     "y": 0.29
+    }
    },
-   "asset_id": "note-1-1862",
+   "asset_id": "writing-desk",
    "asset": {
-    "file": "note-1-1862.jpg"
+    "file": "writing-desk.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Louvre · CC BY 2.0"
   },
   {
-   "shot_id": "E19_86",
+   "shot_id": "E19_81",
    "start": 587.145,
    "end": 595.434,
    "duration_s": 8.289,
@@ -6561,14 +6165,14 @@
     },
     "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
    },
-   "asset_id": "note-1-1878",
+   "asset_id": "fractional-5-1863",
    "asset": {
-    "file": "note-1-1878.jpg"
+    "file": "fractional-5-1863.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E19_87",
+   "shot_id": "E19_82",
    "start": 595.434,
    "end": 606.294,
    "duration_s": 10.86,
@@ -6708,14 +6312,14 @@
      "y": 0.4
     }
    },
-   "asset_id": "wall-street-1867",
+   "asset_id": "bank-queue",
    "asset": {
-    "file": "wall-street-1867.jpg"
+    "file": "bank-queue.jpg"
    },
-   "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_88",
+   "shot_id": "E19_83",
    "start": 606.294,
    "end": 613.034,
    "duration_s": 6.74,
@@ -6824,19 +6428,18 @@
      "out": 6.74
     },
     "focal": {
-     "x": 0.5,
-     "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+     "x": 0.39,
+     "y": 0.36
+    }
    },
-   "asset_id": "gold-cert-100-1863",
+   "asset_id": "counting-money",
    "asset": {
-    "file": "gold-cert-100-1863.jpg"
+    "file": "counting-money.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Johann Georg Meyer"
   },
   {
-   "shot_id": "E19_89",
+   "shot_id": "E19_84",
    "start": 613.034,
    "end": 623.854,
    "duration_s": 10.82,
@@ -6986,30 +6589,26 @@
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-5-1862",
+   "asset_id": "money-press",
    "asset": {
-    "file": "note-5-1862.jpg"
+    "file": "money-press.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "U.S. National Archives"
   },
   {
-   "shot_id": "E19_90",
+   "shot_id": "E19_85",
    "start": 623.854,
-   "end": 635.66,
-   "duration_s": 11.806,
+   "end": 633.134,
+   "duration_s": 9.28,
    "narration": {
-    "cue_ids": [
-     "E19_119",
-     "E19_120"
-    ]
+    "cue_id": "E19_119"
    },
    "template": "KineticStatement",
    "props": {
     "statement": {
-     "text": "A century after resumption, another American fight over the value of money would again divide its cost by rules, and again the rules would name who paid. Next, on Time and Ledger: THE VOLCKER SHOCK.",
+     "text": "A century after resumption, another American fight over the value of money would again divide its cost by rules, and again the rules would name who paid.",
      "words": [
       {
        "text": "A",
@@ -7118,57 +6717,54 @@
       {
        "text": "paid.",
        "at": 8.12
-      },
-      {
-       "text": "Next,",
-       "at": 9.28
-      },
-      {
-       "text": "on",
-       "at": 9.78
-      },
-      {
-       "text": "Time",
-       "at": 9.94
-      },
-      {
-       "text": "and",
-       "at": 10.16
-      },
-      {
-       "text": "Ledger:",
-       "at": 10.32
-      },
-      {
-       "text": "THE",
-       "at": 11.06
-      },
-      {
-       "text": "VOLCKER",
-       "at": 11.18
-      },
-      {
-       "text": "SHOCK.",
-       "at": 11.5
       }
      ],
      "zone": "center",
-     "out": 11.806
+     "out": 9.28
     },
     "focal": {
      "x": 0.5,
      "y": 0.4
-    },
-    "band_none": "document shown as texture under the episode's own typography; no specific printed line of it is spoken"
+    }
    },
-   "asset_id": "note-10-1863",
+   "asset_id": "federal-reserve",
    "asset": {
-    "file": "note-10-1863.jpg"
+    "file": "federal-reserve.jpg"
    },
-   "credit": "National Museum of American History"
+   "credit": "Federal Reserve"
   },
   {
-   "shot_id": "E19_91",
+   "shot_id": "E19_86",
+   "start": 633.134,
+   "end": 635.66,
+   "duration_s": 2.526,
+   "narration": {
+    "cue_id": "E19_120"
+   },
+   "template": "PhotoCard",
+   "props": {
+    "card": {
+     "title": "THE VOLCKER SHOCK",
+     "reveal": [
+      0.05,
+      0.75
+     ],
+     "out": 2.526,
+     "subline": "NEXT · TIME AND LEDGER"
+    },
+    "focal": {
+     "x": 0.575,
+     "y": 0.11
+    }
+   },
+   "asset_id": "volcker-portrait",
+   "asset": {
+    "file": "volcker-portrait.jpg"
+   },
+   "credit": "Luis Alvarez Roure · CC BY-SA 3.0"
+  },
+  {
+   "shot_id": "E19_87",
    "start": 635.66,
    "end": 642.16,
    "duration_s": 6.5,
