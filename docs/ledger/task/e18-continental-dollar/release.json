@@ -1,0 +1,35 @@
+{
+ "episode": 18,
+ "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
+ "tool_commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
+ "film": {
+  "sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+  "video_id": "5BRcqyYRYes"
+ },
+ "cutter": {
+  "by": "main-agent"
+ },
+ "cold_pass": {
+  "verdict": "PASS",
+  "by": "gemini-api",
+  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f"
+ },
+ "owner": {
+  "by": "Saeed Shokouhi"
+ },
+ "owner_view": {
+  "approved": true,
+  "by": "Saeed Shokouhi",
+  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+  "message": "ویدیو قسمت ۱۸ رو دیدم. تاییده. میتونی اسکجول کنی",
+  "date": "2026-12-11"
+ },
+ "final_gates": {
+  "plan_frames": 18644,
+  "audio_master_sha256": "2629fc5e042753fae52dac1b7e3159526d7c4894946fcd075bc3d426cb0fa5fc"
+ },
+ "schedule": {
+  "publish_at": "2026-12-17T21:00:00Z",
+  "note": "Thu 2026-12-17 16:00 ET"
+ }
+}

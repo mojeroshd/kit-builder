@@ -1,0 +1,63 @@
+{
+ "kind": "conversion_verdicts",
+ "schema": 1,
+ "episode": 18,
+ "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
+ "tool_commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
+ "verdicts": {
+  "stage.p2_channel_identity": "PASS",
+  "stage.t5_catalogue_maintenance": "PASS",
+  "stage.v3_tts_route": "PASS",
+  "stage.x3_narration_numbers": "PASS",
+  "stage.x5_exact_quote": "FAIL"
+ },
+ "findings": [
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "declared quote is not exact in its cited source 'sources/madison-1780.md': 'the 200,000,000 of Dollars now in circulation'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"The Continental Currency is the great Pillar, which Supports our Cause.\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"deemed, published, and treated as an enemy of his country\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"any Number of counterfeited Congress-Notes, for the Price of the Paper per Ream'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"This operated significantly in depreciating the whole mass.\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"scarcely purchase a waggon load of provision\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"This Currency as we manage it is a wonderful Machine\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"a Kind of imperceptible Tax\"'"
+  },
+  {
+   "check_id": "stage.x5_exact_quote",
+   "kind": "failure",
+   "text": "on-screen QuoteCard quote is not declared in the quotes plan, so it binds no cited source: '\"So who paid?\"'"
+  }
+ ],
+ "incomplete": [],
+ "unmapped": []
+}
