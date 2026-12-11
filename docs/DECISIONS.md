@@ -4021,11 +4021,16 @@ by live code was kept and is named as kept.
   modelled a legacy-era record with no episode identity;
   under the one ruleset it failed the production line
   closed. The fixture now carries its legacy identity
-  (`e10-synthetic-fixture`) — the record it models was
+  (`e17-synthetic-fixture`) — the record it models was
   always a pre-line episode. No verdict code changed.
 - Completion, second half (CI 48835551583 still red):
   with identity present the comparison entry then failed
   the backfill check closed — it carried no declared
   date or first seal. The fixture entry now carries
   both (2026-11-20), the shape a sealed entry reads.
+- Completion, third half (CI 48837210121 still red):
+  identity `e10` also made the synthesis ceiling read
+  the legacy tier (episode key below single-take), so
+  the current-era flip never fired. The fixture identity
+  is `e17`: pre-line and pre-audit-seal, post-single-take.
 
