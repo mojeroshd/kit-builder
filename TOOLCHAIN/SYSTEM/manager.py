@@ -147,8 +147,7 @@ def validate_brand_direction(out,root=ROOT):
   if not get('CHANNEL_CONCEPT_EN.txt'):raise ValueError('Missing channel concept')
   for n in ('START_PROMPT.md','BRAND_STYLE.md','VISUAL_DIRECTION.md','SILENT_COMPREHENSION.md'):
    if any(x not in get(n) for x in (b'BRAND_STYLE.md',b'BRAND_DIRECTION.json',b'CHANNEL_CONCEPT_EN.txt',b'motion-craft-only-not-palette-or-permission')):raise ValueError('Missing joint brand routing: '+n)
-  for n in ('Logo.jpg','Banner.jpg'):
-   row=canonical.get('brand_assets',{}).get(n,{})
+  for n,row in canonical.get('brand_assets',{}).items():
    if sha(get('BRAND/'+n))!=row.get('sha256') or not get('BRAND/'+n):raise ValueError('Brand original asset drift: '+n)
   ref=json.loads(get('STYLE_REFERENCE/REFERENCE.json'))
   if ref.get('brand_authority')!='BRAND_STYLE.md' or ref.get('benchmark_scope')!=canonical['benchmark_scope'] or ref.get('palette_is_authoritative') is not False or ref.get('video_sha256')!=canonical.get('motion_reference',{}).get('video_sha256'):raise ValueError('Motion benchmark scope/hash drift')

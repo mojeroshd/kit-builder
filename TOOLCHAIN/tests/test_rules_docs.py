@@ -870,6 +870,53 @@ class RulesDocumentation(unittest.TestCase):
             self.assertNotIn('TOOLCHAIN/RULES/', text, name)
             self.assertNotIn('docs/archive/TOOLCHAIN-RULES/', text, name)
 
+    def test_packaging_inventory_and_locks_match_tree(self):
+        # 2026-12-11: legacy packaging had rotted (682 absent inventory
+        # paths, 180 absent + 76 stale runtime pins, 216 dead module
+        # sources incl. Banner.jpg) because nothing in CI checked it.
+        # Inventory, membership, pins and module locks must match the tree.
+        import hashlib
+        archived = {'CHANNEL_CONCEPT_EN.txt': 'docs/archive/CHANNEL_CONCEPT_EN.txt',
+                    'START.md': 'docs/archive/START.md',
+                    'START_HERE_FA.md': 'docs/archive/START_HERE_FA.md'}
+        def resolve(name):
+            path = ROOT / name
+            return path if path.is_file() else ROOT / archived.get(name, name)
+        inventory = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/source-inventory.json').read_text())
+        membership = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/package-membership.json').read_text())
+        self.assertEqual(len(inventory), len(set(inventory)))
+        self.assertEqual(set(inventory), set(membership))
+        for name in inventory:
+            self.assertTrue(resolve(name).is_file(), 'absent inventory path: ' + name)
+        excluded = {'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
+                    'TOOLCHAIN/SYSTEM/source-inventory.json',
+                    'TOOLCHAIN/SYSTEM/package-membership.json',
+                    'TOOLCHAIN/SYSTEM/modules.json', 'DISTRIBUTION.json',
+                    'TOOLCHAIN/BUILD_IDENTITY.json', 'TOOLCHAIN/REFERENCE_CLOSURE.json',
+                    'PACK_MANIFEST.json'}
+        pins = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json').read_text())
+        pinned = {}
+        for rows in pins['domains'].values():
+            pinned.update(rows)
+        expected = {n for n in inventory
+                    if membership[n] == 'runtime' and n not in excluded}
+        self.assertEqual(expected, set(pinned))
+        for name, lock in pinned.items():
+            raw = resolve(name).read_bytes()
+            self.assertEqual(lock['bytes'], len(raw), name)
+            self.assertEqual(lock['sha256'], hashlib.sha256(raw).hexdigest(), name)
+        modules = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/modules.json').read_text())
+        for row in modules['files']:
+            source = row['source']
+            path = ROOT / (source[3:] if source.startswith('../') else 'TOOLCHAIN/' + source)
+            self.assertTrue(path.is_file(), 'absent module source: ' + source)
+            self.assertEqual(row['release_sha256'],
+                             hashlib.sha256(path.read_bytes()).hexdigest(), source)
+        brand = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json').read_text())
+        for name in brand.get('brand_assets', {}):
+            self.assertTrue((ROOT / 'TOOLCHAIN/SYSTEM/assets/shared/BRAND' / name).is_file(),
+                            'absent brand asset: ' + name)
+
     def test_lessons_index_matches_journal(self):
         self.assertEqual(index_text(), INDEX.read_text(encoding='utf-8'))
 

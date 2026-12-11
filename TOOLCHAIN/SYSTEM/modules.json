@@ -22,22 +22,6 @@
       "release_sha256": "147d09ca42ae63b8e3095b3342e7c0d52ab58c32a602a10359712b5dd47afb59"
     },
     {
-      "source": "SYSTEM/assets/shared/BRAND/Banner.jpg",
-      "targets": [
-        "AI1_Research_Agent/BRAND/Banner.jpg",
-        "AI2_Pipeline_Agent/BRAND/Banner.jpg"
-      ],
-      "release_sha256": "02c6c5280c754b8779ccbb6a5767ba71851d4b6c16d8cd145c18aba5e6d80279"
-    },
-    {
-      "source": "SYSTEM/assets/shared/BRAND/Logo.jpg",
-      "targets": [
-        "AI1_Research_Agent/BRAND/Logo.jpg",
-        "AI2_Pipeline_Agent/BRAND/Logo.jpg"
-      ],
-      "release_sha256": "8bc8b640be2e588fe85bd198ae2bbe8aacbc7cd5e7802a8ec5485390911f567c"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/BRAND/README.md",
       "targets": [
         "AI1_Research_Agent/BRAND/README.md",
@@ -46,20 +30,12 @@
       "release_sha256": "6dde7a41732231841257e19179d38ded0429244bc985e1578c569378af9a4995"
     },
     {
-      "source": "SYSTEM/assets/shared/BRAND/STYLEBOARD.png",
-      "targets": [
-        "AI1_Research_Agent/BRAND/STYLEBOARD.png",
-        "AI2_Pipeline_Agent/BRAND/STYLEBOARD.png"
-      ],
-      "release_sha256": "1622eaa34b874934d77afdd21316b23dc2bb754331f050fa73de3d2571bbf22f"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/brand.md",
       "targets": [
         "AI1_Research_Agent/BRAND_STYLE.md",
         "AI2_Pipeline_Agent/BRAND_STYLE.md"
       ],
-      "release_sha256": "fd3e08eac2e114aeab19050fc32700f7194db8ce235f8cf22b07a4f7d1426c14"
+      "release_sha256": "e2ea032debd587df7eac68e0838a7dbe45bb0e58eceec6e5cb3e847af3901e4f"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/identity.md",
@@ -67,21 +43,21 @@
         "AI1_Research_Agent/CHANNEL_IDENTITY.md",
         "AI2_Pipeline_Agent/CHANNEL_IDENTITY.md"
       ],
-      "release_sha256": "e5bb86712fe1c85c35e4ed393fac918ea27cc21ae010ba700b07fd2027c5e794"
+      "release_sha256": "3d974183f98864c7a8940d61c2c65a7a1750948f4d021185d9db274c19827279"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/CHANNEL_PROFILE.md",
       "targets": [
         "AI1_Research_Agent/CHANNEL_PROFILE.md"
       ],
-      "release_sha256": "499a888bd572e958085daad8e55b5c452e77e3d5bd67cd451b49c4f83492125c"
+      "release_sha256": "42c066d9bc2d71ad3809c5ed50308ca178909a8c38874300bbc52c769e20c9ac"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md",
       "targets": [
         "AI1_Research_Agent/Deep_Research.md"
       ],
-      "release_sha256": "452d0abb1d4cd474b2726d5eeb7c1c9ff4c86e7018bdd3979881cad1ba5bd244"
+      "release_sha256": "f08adab8fdee5b9a7ac7c2f676c85eda34a698a9debec2f81319b3004df70b3d"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/EPISODE_PACK_CONTRACT.md",
@@ -96,7 +72,7 @@
       "targets": [
         "AI1_Research_Agent/FINAL_QA_PROMPT.md"
       ],
-      "release_sha256": "2e511157158d849c7120b0f6c893a754a23e794e768fc29c7b9bfc0cf10f2ee6"
+      "release_sha256": "30d48efb03cd39db5094f9eb0848264fd177ab13ea07e73647c990c3b75b8a6f"
     },
     {
       "source": "SYSTEM/config/shared/LIMITS.json",
@@ -112,7 +88,7 @@
         "AI1_Research_Agent/MOTION_SYSTEM.md",
         "AI2_Pipeline_Agent/MOTION_SYSTEM.md"
       ],
-      "release_sha256": "1f35ff8ab06987c51b3edcd96989027c5aa3909d7a09225f27b7b102b45c60fd"
+      "release_sha256": "95f9ba2ececce932b8b3d3c02939a9b260338544bfe525cc7e6df1c1c42b3d09"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/PROJECT_MEMORY/ARTIFACT_INDEX.md",
@@ -143,7 +119,7 @@
       "targets": [
         "AI1_Research_Agent/QUERY_ARCHITECT_PROMPT.md"
       ],
-      "release_sha256": "f0bfd59061d0057b8fa1635837ae73b0b68d5d04c1e76f27b977c8cb6599a0ca"
+      "release_sha256": "acbcf71e049123893e067d1640f8ffa4ef2e9a4776aef288e64c13b60b92e899"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/RED_LINES_CHECKLIST.md",
@@ -159,7 +135,7 @@
         "AI1_Research_Agent/SKILLS_REF/CHANNEL_CONSTRAINTS.md",
         "AI2_Pipeline_Agent/SKILLS/CHANNEL_CONSTRAINTS.md"
       ],
-      "release_sha256": "bcef6ca48d4aabe795d6bbd5e56878e06057abeb7fad6cc99c27e6eaf1987a3c"
+      "release_sha256": "ae76aa560e4fdef7663ab55f5a475d1e18d018d98282327f5f5bc48b783ab851"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/cinematic-motion/SKILL.md",
@@ -194,14 +170,6 @@
       "release_sha256": "cb258ac84f3f30775a2337baf269aaef345e88faeb730ad4c5be0022d29081bc"
     },
     {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/qa/check.cjs",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/check.cjs",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/check.cjs"
-      ],
-      "release_sha256": "03a962b930a449f625d4975fbf9b8222ad238bd438f8f67b7493fc5ff81d809e"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/qa/state-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/state-check.json",
@@ -210,28 +178,12 @@
       "release_sha256": "09c04715f7c5c776e270f1545ab809c7e9f5d057ce058a05f90d230add7b94cb"
     },
     {
-      "source": "SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/qa/typecheck.log",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/typecheck.log",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/typecheck.log"
-      ],
-      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/qa/video-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/video-check.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/video-check.json"
       ],
       "release_sha256": "39b2bde347de34f93dd0a01ccc75044a77d92d00fb31c8c6f93c8a722bff8463"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/filetype-sort/src/index.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/src/index.tsx",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/src/index.tsx"
-      ],
-      "release_sha256": "6b038c1b6162ff67ad21e6f9c25b8c508d2be7794c1a42dd831b11417992e503"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/tsconfig.json",
@@ -258,14 +210,6 @@
       "release_sha256": "3c046be0e6e20b5e16f3dfa31a662253bc104c0501f4bc9ef5fbe9128e3a7b2e"
     },
     {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/shape-sort/qa/check.cjs",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/check.cjs",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/check.cjs"
-      ],
-      "release_sha256": "ee5bf982ab7ff3bbeaf657c826bb2c401d623c310831cc5f802fed58dcbd397c"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/qa/state-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/state-check.json",
@@ -274,28 +218,12 @@
       "release_sha256": "09c04715f7c5c776e270f1545ab809c7e9f5d057ce058a05f90d230add7b94cb"
     },
     {
-      "source": "SYSTEM/assets/shared/skills/explanatory-motion-examples/shape-sort/qa/typecheck.log",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/typecheck.log",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/typecheck.log"
-      ],
-      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/qa/video-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/video-check.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/video-check.json"
       ],
       "release_sha256": "39b2bde347de34f93dd0a01ccc75044a77d92d00fb31c8c6f93c8a722bff8463"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/shape-sort/src/index.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/src/index.tsx",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/src/index.tsx"
-      ],
-      "release_sha256": "35d5e877de354cf431118e7417f8fb9e1257780f78e0801eaf4c9767b0901b06"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/shape-sort/tsconfig.json",
@@ -322,14 +250,6 @@
       "release_sha256": "3c046be0e6e20b5e16f3dfa31a662253bc104c0501f4bc9ef5fbe9128e3a7b2e"
     },
     {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/svg-reflow/qa/check-state.cjs",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/check-state.cjs",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/check-state.cjs"
-      ],
-      "release_sha256": "c263ee46b7e4e94eea5e0be2857f1b2ab0fa5206e59d0563b0d136ed4e724897"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/qa/state-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/state-check.json",
@@ -338,28 +258,12 @@
       "release_sha256": "2032fc65da21914e59b25b02e9a4b56f061a27f1da9700e59573ee69d48d87e4"
     },
     {
-      "source": "SYSTEM/assets/shared/skills/explanatory-motion-examples/svg-reflow/qa/typecheck.log",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/typecheck.log",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/typecheck.log"
-      ],
-      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/qa/video-check.json",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/video-check.json",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/video-check.json"
       ],
       "release_sha256": "6db280b2cdad8f5f01f13c792c9ceced15f0b870900663e33c5ba30fe2282596"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-examples/svg-reflow/src/index.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/src/index.tsx",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/src/index.tsx"
-      ],
-      "release_sha256": "73f01ed8c0a5a7d125bd660093f663cd31e95c77b62f0aff0611fcb946c9e351"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion-examples/svg-reflow/tsconfig.json",
@@ -375,23 +279,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/README.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/README.md"
       ],
-      "release_sha256": "deeb77072524be3ffb20e80efce966418b3574f69448b44dc371ce006c9ba22c"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-kit/src/explanation/ExplanationParts.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/src/explanation/ExplanationParts.tsx",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/src/explanation/ExplanationParts.tsx"
-      ],
-      "release_sha256": "296eaaca1b40281b25fe1c070603140e9d80e04f2cf01de8f86d019ad0fe5a87"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/explanatory-motion-kit/src/explanation/cueMath.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/src/explanation/cueMath.ts",
-        "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/src/explanation/cueMath.ts"
-      ],
-      "release_sha256": "3ab1288b9b4d51ee9a57cabadaa516116f061bbad6aeeb530d3ad73ae6bdb1a5"
+      "release_sha256": "bf7fc82669c31e94b465b6432d31f00971205bbeef1734ef721b4740d6de1dd4"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/SKILL.md",
@@ -560,7 +448,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/icon-roles.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/icon-roles.md"
       ],
-      "release_sha256": "ea02dedb52d6871e8a9f807f15006a641861102763bf45a12be98dbe232cda96"
+      "release_sha256": "fa9d3d6282eaee4072c789b4fdcafc0a112537510a7e857b732faf726cab9c91"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/image-evidence-workbench.md",
@@ -785,7 +673,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/runtime.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/runtime.md"
       ],
-      "release_sha256": "84d20740a80dac0334064576f482c7167d972fe52df5ed0bde38f268ba9cfb05"
+      "release_sha256": "e03b70881b76ab17e43b649ceec17108c16db82901e332e6c634d77eb0f72d09"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/explanatory-motion/scene-contract.template.md",
@@ -817,7 +705,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-asset-provider.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-asset-provider.md"
       ],
-      "release_sha256": "3eb29896f69a98d62f4a35b612b4eefa498cb6fbe7a58f1490977bb78cb36c89"
+      "release_sha256": "342562ce48f39927c5247cf2a6661ab148ed2c20c5355d46b0285cd10c7ee351"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/semantic-pattern-catalog.json",
@@ -850,7 +738,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/semantic-shot-contract.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/semantic-shot-contract.md"
       ],
-      "release_sha256": "3fcffad4de60e7144bc4c34c5d48e7056e6002c176be66842d0fdf7792d82fde"
+      "release_sha256": "d513108d6790ed725318d2d4ddc11a7e930d7c5529de5284717ddb5b86ef4ecf"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/semantic-study-index.json",
@@ -900,7 +788,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-flow-qa.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-flow-qa.md"
       ],
-      "release_sha256": "9328cbf8d5bea9b35c41f3abb7a13ee0f7fed2bcc905bfb7c2425936c4710f65"
+      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
@@ -909,7 +797,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-layout-clearance.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-layout-clearance.md"
       ],
-      "release_sha256": "9328cbf8d5bea9b35c41f3abb7a13ee0f7fed2bcc905bfb7c2425936c4710f65"
+      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/svg-layout.md",
@@ -918,7 +806,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/svg-primary-contract.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/svg-primary-contract.md"
       ],
-      "release_sha256": "9328cbf8d5bea9b35c41f3abb7a13ee0f7fed2bcc905bfb7c2425936c4710f65"
+      "release_sha256": "40390763a67912562e78bc2cf9e1ae258296b44442a8d45e662251dc399af133"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-catalog.json",
@@ -934,7 +822,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/tool-adoption-contract.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/tool-adoption-contract.md"
       ],
-      "release_sha256": "cdb6d5fef6d7ef579798fb1041e20ab227b6406ccb68cbd3fa0f33c2bff48723"
+      "release_sha256": "a648f8fd56e3b29b1513c5a2158b2609e3131d0d4da0e5c4454f522c85146fd1"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/tool-adoption-record.template.json",
@@ -959,7 +847,7 @@
         "AI1_Research_Agent/SKILLS_REF/explanatory-motion/typography-contract.md",
         "AI2_Pipeline_Agent/SKILLS/explanatory-motion/typography-contract.md"
       ],
-      "release_sha256": "f9f9bc21a7094da637975c7fde406c7f3d285e785442ae56b99dd61ecdc1c019"
+      "release_sha256": "1d21809321cf934c85879a6d60caea220749c0001833fa69ffc7e272da5d069f"
     },
     {
       "source": "SYSTEM/config/shared/skills/explanatory-motion/typography-preset.json",
@@ -993,124 +881,12 @@
       "release_sha256": "785f09350e086601a22cb7e2612169c42d004886b4b180a474373af111bcca32"
     },
     {
-      "source": "SYSTEM/runtime/shared/skills/premium-dark-3d/reference/CinemaReel.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/CinemaReel.tsx",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/CinemaReel.tsx"
-      ],
-      "release_sha256": "92d07b146e2e4950a94a1d6585d682898c0e158e109ee03b81464d185cfc65ff"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/01_ColdOpen.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/01_ColdOpen.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/01_ColdOpen.jpg"
-      ],
-      "release_sha256": "c423ea8cc5c7c4943f9d7b37e32e3390775c4e156ba1c0fda2204acc9b7fb886"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/02_Flow.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/02_Flow.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/02_Flow.jpg"
-      ],
-      "release_sha256": "ef1d1112bc730d8d2a5ad7aecd3ed7cc2465da83e3dfa94510cc65fc334c99b1"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/03_Share.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/03_Share.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/03_Share.jpg"
-      ],
-      "release_sha256": "5d6f31ba9f15a0ae49474e238926b5d36922624772df1ef287f4eaa6d9dad5c7"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/04_MapShot.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/04_MapShot.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/04_MapShot.jpg"
-      ],
-      "release_sha256": "fae63e44698d1ffde4b993f6e3724c4b3a61dc537376073888edb0f33eb0d6f2"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/05_Ledger.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/05_Ledger.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/05_Ledger.jpg"
-      ],
-      "release_sha256": "5e3a226660b238b599a7759cc0a4f0a69838b9216c5dddda6a8ce7fb0958cf7f"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/06_Impact.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/06_Impact.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/06_Impact.jpg"
-      ],
-      "release_sha256": "2de6bfab874ee7f52215a251de95a2474b76aeaee1fa464cd26157520932e758"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/07_Vault.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/07_Vault.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/07_Vault.jpg"
-      ],
-      "release_sha256": "0f9d48d492a1fc3d257c8ba52a16791fdc239f0b948a203a2e5e2e203f50b637"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/premium-dark-3d/reference/frames/contact_sheet_with_transitions.jpg",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/contact_sheet_with_transitions.jpg",
-        "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/contact_sheet_with_transitions.jpg"
-      ],
-      "release_sha256": "ee932037330f4f5a85dfe6646cdcb492be855f8b1242de1834395ad32d364dab"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/svg-flow-kit/README.md",
       "targets": [
         "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/README.md",
         "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/README.md"
       ],
       "release_sha256": "1bf4d0d04a273652454c86dffa235b605c9ca65b260d5ec2b0686d815976192b"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/svg-flow-kit/src/DrawnPath.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/DrawnPath.tsx",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/DrawnPath.tsx"
-      ],
-      "release_sha256": "ed61d15e9c1a96f617b7b1fb334cdb12b314ef7394a9e6eb633a59f8d3055d79"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/svg-flow-kit/src/StableText.tsx",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/StableText.tsx",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/StableText.tsx"
-      ],
-      "release_sha256": "92bcd1b8f002e84d612804b44164538de50e87514eae82de2824e2740538265c"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/svg-flow-kit/src/focusSchedule.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/focusSchedule.ts",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/focusSchedule.ts"
-      ],
-      "release_sha256": "0a9bff2853660fc8e5fb6a6a56aa1aba397b30eac1ef0f777fe83433daf104f9"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/svg-flow-kit/src/math.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/math.ts",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/math.ts"
-      ],
-      "release_sha256": "51c1d0146e914d4fbc7fbc8dbb813a7cf41f03080f424d3e76783228f196a53e"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/svg-flow-kit/src/pathAdapter.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/pathAdapter.ts",
-        "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/pathAdapter.ts"
-      ],
-      "release_sha256": "7cdc229ac73764a943bfaa35c8e05d4e3ecf724ffecf1b2787ea7becfc389b49"
     },
     {
       "source": "SYSTEM/config/shared/skills/typography-kit/FONT_PROVENANCE.json",
@@ -1126,23 +902,7 @@
         "AI1_Research_Agent/SKILLS_REF/typography-kit/README.md",
         "AI2_Pipeline_Agent/SKILLS/typography-kit/README.md"
       ],
-      "release_sha256": "3b6f8ea09189a4a74df3eca8fd70eea648dea3afc5b5507c7c96782e9b312b26"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/typography-kit/public/fonts/Manrope-Variable.ttf",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/Manrope-Variable.ttf",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/Manrope-Variable.ttf"
-      ],
-      "release_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
-    },
-    {
-      "source": "SYSTEM/assets/shared/skills/typography-kit/public/fonts/SpaceGrotesk-Variable.ttf",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/SpaceGrotesk-Variable.ttf",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/SpaceGrotesk-Variable.ttf"
-      ],
-      "release_sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+      "release_sha256": "e63f650210b1af4f121a7aa03710a0ab5854c002cfd456cabf6276ce73f1a7ef"
     },
     {
       "source": "SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt",
@@ -1161,27 +921,11 @@
       "release_sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
     },
     {
-      "source": "SYSTEM/runtime/shared/skills/typography-kit/src/fonts.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/src/fonts.ts",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/src/fonts.ts"
-      ],
-      "release_sha256": "2ad29b4f73c611937be65ac73a5ca4ab8ffd7910f1d4ec743d335aec2a16e572"
-    },
-    {
-      "source": "SYSTEM/runtime/shared/skills/typography-kit/src/typographyRoles.ts",
-      "targets": [
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/src/typographyRoles.ts",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/src/typographyRoles.ts"
-      ],
-      "release_sha256": "6283e48477edacca3c433f2bb554a52813c35a00d50bf0e3427d1ab6b479662b"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/START_PROMPT.md",
       "targets": [
         "AI1_Research_Agent/START_PROMPT.md"
       ],
-      "release_sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2"
+      "release_sha256": "fdc4a53a129a5757934cd52ebcc0625a7ab320eab31da7927c7f76c2024fc517"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md",
@@ -1244,7 +988,7 @@
       "targets": [
         "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Gap-Deep-Research-v1.1.3.md"
       ],
-      "release_sha256": "467720f41a98c192dd6892a1cae872510a09222d9b97f95cb3aae37a9cc53cca"
+      "release_sha256": "253cbfba99a415e656a7996a4e962100aa3595994b6c3610f402f2676f72eea9"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/research/TOOLS/Universal_System-v1.3.2/YouTube-Pilot-Fast-Track-v1.0.2.md",
@@ -1345,13 +1089,6 @@
       "release_sha256": "2d56102f6f33125319d94baa1843841144fc1c6f30d7f794f92dbbe846663fb1"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.js.map"
-      ],
-      "release_sha256": "b8dc206ec7fb8475899904609c24804e0bcb3148c6dc4715ca22d4554ced1a2c"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/cli.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/cli.d.ts"
@@ -1380,13 +1117,6 @@
       "release_sha256": "3d6ce2da8ff962d9f35556550d2e62179f8d8f0b9a30cf1ae8ae9b6f0964f41a"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.js.map"
-      ],
-      "release_sha256": "d91e5b90a96b7d6c569fb2aa0428e97a2c0560092aeb44d13f1a861396402a47"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.d.ts"
@@ -1399,13 +1129,6 @@
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js"
       ],
       "release_sha256": "5b0955b9d9f9ff3221bb57fdcaa54811bb4b6d5500cc5e6a643096e97b07cc7c"
-    },
-    {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js.map"
-      ],
-      "release_sha256": "c5f546452be145fc9c92438ea3fa26bbba8035b4f07cb97ddf2aa7b452662dfb"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.d.ts",
@@ -1422,13 +1145,6 @@
       "release_sha256": "79f5b3fc0e973f2715e80e2afb369eb300fae52d95883bda372535e5185cca79"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.js.map"
-      ],
-      "release_sha256": "65b89ac24d9d460fa2bbd974620881c2c71eee36610590924e63925d65f12f32"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.d.ts"
@@ -1441,13 +1157,6 @@
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js"
       ],
       "release_sha256": "31b946685340006de3abab67067a208f6d18dd8c5418592a6ffbe9c30924987f"
-    },
-    {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js.map"
-      ],
-      "release_sha256": "2de901282b485f927c776eae62d49d74b83ac6763e7490d14a599fa54a3ad212"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.d.ts",
@@ -1464,13 +1173,6 @@
       "release_sha256": "7b7b77477f54b49a4b81900bcec280ed66d64a859cea093fbef60deee0a839fb"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.js.map"
-      ],
-      "release_sha256": "14677827a556e92b1f6ebe1b7af0e0bbb430a8e241cf66d855d03367807b3e48"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.d.ts"
@@ -1485,13 +1187,6 @@
       "release_sha256": "f6c18b9b187f32f00e620b653b25b39bace3a28e30c01f81f67714770aa92bcf"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.js.map"
-      ],
-      "release_sha256": "98ab2f3ad130c6d90b056f5b69e5a28a73b8465cad7ee392a460f09f2b513a4d"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.d.ts"
@@ -1504,13 +1199,6 @@
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js"
       ],
       "release_sha256": "8390be2279656f66484bba35d7f9ed5f591a859502c518f223fc49db1d566bb2"
-    },
-    {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js.map"
-      ],
-      "release_sha256": "e532fa92c35e1a84ed55c6b3ba17d68f1a7aadd5290feaaa10281cc8e400527e"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/schemas.d.ts",
@@ -1541,13 +1229,6 @@
       "release_sha256": "df4aad8da5492c733c8139fe22153e64ac74015882fe07a457db4ddcb480f37f"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.js.map"
-      ],
-      "release_sha256": "d61a812d0926974eb72a87b386118ce1d4b5f78a2b2f91a312e7581cf78deb9b"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-sources.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-sources.d.ts"
@@ -1576,13 +1257,6 @@
       "release_sha256": "6cee7e00d3b3e98c08cd03390402a0012520631aebafa2d8d16f381383c1c0ff"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.js.map"
-      ],
-      "release_sha256": "d22d9c31235694c44ff6831a6a029aed6dcee34701ad1398f12346a610c5bee8"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.d.ts"
@@ -1595,13 +1269,6 @@
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js"
       ],
       "release_sha256": "7e73dc103fb0086d2ae58e01582745826c7255d169686302ffb9bd47596c8ef2"
-    },
-    {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js.map"
-      ],
-      "release_sha256": "03924211c2f90a60808d0855faad329fe51f91e3af28e3c5e7eb6697daf87599"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.d.ts",
@@ -1618,13 +1285,6 @@
       "release_sha256": "dd320b69a166c89a7c1f8b12824afdf853d7cac576d7c723eb0c60b910c94476"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.js.map"
-      ],
-      "release_sha256": "adfbe7c4f2731521b8843a82f25d1701d3cd5a1c97cfb4b62c68de494ada26b6"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.d.ts"
@@ -1637,13 +1297,6 @@
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js"
       ],
       "release_sha256": "e32c2ea374d55fc06df87bf92b1d044ba080818b46d5c8203c80387260c9961f"
-    },
-    {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js.map"
-      ],
-      "release_sha256": "7abb1b682c1fef574a7e09fda9ffe80669c6e4c9293c18002061531720dca1e5"
     },
     {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/eslint.config.js",
@@ -2252,7 +1905,7 @@
       "targets": [
         "AI1_Research_Agent/VISUAL_SIGNATURE.md"
       ],
-      "release_sha256": "1d21fd0f739390214a586437197539ee0fdab9a0a55074dd4c65674fb8aab2f9"
+      "release_sha256": "14e8f94726deaf0fcd16366bc1ecba08ccb65ae24ef4ed0f6ff82164c4afc0c6"
     },
     {
       "source": "tests/role_tests/scripts/python/research/test_automatic_spoken_qa.py",
@@ -2269,20 +1922,6 @@
       "release_sha256": "1a546b710f933e4acc91fc4b8634b10a95d1a5b64ebb69804932fde3e3fa08f4"
     },
     {
-      "source": "SYSTEM/config/production/.github/workflows/render-final.yml",
-      "targets": [
-        "AI2_Pipeline_Agent/.github/workflows/render-final.yml"
-      ],
-      "release_sha256": "19371d0c57b7abe74730af180e82b387b04333500c02fb13d2c4f5feab0c2619"
-    },
-    {
-      "source": "SYSTEM/assets/production/.gitignore",
-      "targets": [
-        "AI2_Pipeline_Agent/.gitignore"
-      ],
-      "release_sha256": "5f93451257f0c779c18eac106eb59778e087740511b4b273f5f09a652580d08c"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/AI2_VISUAL_EVIDENCE.template.md",
       "targets": [
         "AI2_Pipeline_Agent/AI2_VISUAL_EVIDENCE.template.md"
@@ -2294,14 +1933,14 @@
       "targets": [
         "AI2_Pipeline_Agent/AUDIO_SYNC.md"
       ],
-      "release_sha256": "6e23a04b1f8a43bfeec8aad304f7d10f165b34545b6a064b15f1ceb15f1b9e30"
+      "release_sha256": "5aacf11aef66bb3deac6ae24f6bdfa176a89893db23e9c6ecd96da42968a9552"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/CHANNEL_PROFILE.md",
       "targets": [
         "AI2_Pipeline_Agent/CHANNEL_PROFILE.md"
       ],
-      "release_sha256": "54491a0b2f9e38a9fb7d36a1a2615b70e47e71565d0f49956ac6b1b357cd9a7e"
+      "release_sha256": "76ec21d50d0a4abaf17552571d5bd7b249035acb06535f8a2317fbbf0ceccc84"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/README.md",
@@ -2318,59 +1957,6 @@
       "release_sha256": "de5c8ea8cbb77dd81c7f790366742d31d8bb03bb648f0b24f47d845e0fd48aba"
     },
     {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/package.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/package.json"
-      ],
-      "release_sha256": "dcc02f0377253b93df34abe45fa5f7563c709fad1ce23b91f66d6009f4b9eddb"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/pnpm-lock.yaml",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/pnpm-lock.yaml"
-      ],
-      "release_sha256": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/props.draft.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/props.draft.json"
-      ],
-      "release_sha256": "3f542e6407e9c21c0fcd8919d652e181a74d2cfcb79972df5cb23188ce48d211"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/props.final.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/props.final.json"
-      ],
-      "release_sha256": "cee015532cff281f5db8d8d1fa79d9b318dc89117bc3c396a84e78b71c8df2f7"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/audio/.gitkeep",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/audio/.gitkeep"
-      ],
-      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/fonts/InterVariable.woff2",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/InterVariable.woff2",
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/InterVariable.woff2",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/InterVariable.woff2"
-      ],
-      "release_sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/fonts/OFL.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/OFL.txt",
-        "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/OFL.txt",
-        "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/OFL.txt"
-      ],
-      "release_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/public/fonts/README.md",
       "targets": [
         "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/README.md"
@@ -2385,529 +1971,11 @@
       "release_sha256": "2f721133b65b566838fb5a104285d98f73cc96c036e2108ae6debbc25f513695"
     },
     {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/glitch.wav",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/glitch.wav"
-      ],
-      "release_sha256": "65ef9e6a9e67384a1a630a9694142bb936dd4a4a7f4317c024de4332e38818c4"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/hit.wav",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/hit.wav"
-      ],
-      "release_sha256": "42c753d60b89c665c30a74d094fee883920634c2ab0a67f84aab2fe5bd66ca30"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/riser.wav",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/riser.wav"
-      ],
-      "release_sha256": "4f7085476de97f0326e706d56c20c7b15a8ca809953dfba94d104f2f478dee26"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/tick.wav",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/tick.wav"
-      ],
-      "release_sha256": "e490eb5e0a33e9f64ea777506ab3ce3faded68f828cca33517cf2db22d4a77c9"
-    },
-    {
-      "source": "SYSTEM/assets/production/EPISODE_SKELETON/public/sfx/whoosh.wav",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/whoosh.wav"
-      ],
-      "release_sha256": "f3b012ad15900bb2e9e20cf7abb5e61f193e0b2be8ba8f64ca3655937313575d"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/remotion.config.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/remotion.config.ts"
-      ],
-      "release_sha256": "b0e9a88563ff4f038ee51abd0f61cebbf88d45a5caed01c6c6abad8b01a3bfad"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/Episode.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/Episode.tsx"
-      ],
-      "release_sha256": "54350b9c5d1179f15b869dea104c0aa44157f53770f3f9abdb755ce71a8838d2"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/Root.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/Root.tsx"
-      ],
-      "release_sha256": "b8c353f352884114d5e2e151d0a4734ca73519936abe27589dc80a74c043fa32"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/CinemaCanvas.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/CinemaCanvas.tsx"
-      ],
-      "release_sha256": "ed4ab87b04bf158ca38dd4653c8442e3b68e69bb3ac5285adbb5fd19515ec4d2"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/CinemaShot.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/CinemaShot.tsx"
-      ],
-      "release_sha256": "c5c47aaf6848d7c523dc94c1933adb74c1651cfb19a538cc886abf8e1c2a7c49"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/MotionStage.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/MotionStage.tsx"
-      ],
-      "release_sha256": "ba2804c0c70e8d51bcb4c39793cdcf6d12d11bf3f55315883f4694c8dea41cce"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/atmos.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/atmos.tsx"
-      ],
-      "release_sha256": "2245089ceadc843da0d121cac6e943b71785e31633b10654b2a9d61534b0af42"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/camera.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/camera.ts"
-      ],
-      "release_sha256": "e7fdb42a2f4a5637e16519718e2a5d23ddc82e80561b241228b51a94709b633d"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/direction.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/direction.ts"
-      ],
-      "release_sha256": "c6b5268fedec490a8948ba1319ab8e72596b1b68d48d04f3cc9a07b3dd0b70b2"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/floor.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/floor.tsx"
-      ],
-      "release_sha256": "0a8155b0c7fbfd7a4816c347e34267ba4c5ef5b94bea674d923c62acc335d1c6"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/fx.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/fx.tsx"
-      ],
-      "release_sha256": "99c5d395a769dd0eb0ae15a16704e2c1d09685f2856e7570f9d2d93a7d2c233f"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/geometry.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/geometry.ts"
-      ],
-      "release_sha256": "5d9988fdfcbc2d0bcaa71651d0665b1164189c4b8763be3d364e0930b9f52e96"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/grain.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/grain.tsx"
-      ],
-      "release_sha256": "14bd1188177e29340cab5bb3ceaa2008303401076bd5fbec89dc957cfbd4a7ca"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/index.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/index.ts"
-      ],
-      "release_sha256": "735b695982bca08105081b84b348918ae9c1f57b305ccfc12162c47942bbf628"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/materials.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/materials.ts"
-      ],
-      "release_sha256": "41f145df116dfc6918995fcbcd064f152e92a96ca0be7969cb76c8347de96d55"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/math.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/math.ts"
-      ],
-      "release_sha256": "713b5f4e857e2c71130a4a74cf260a019785ab6918e40c09c986a902aaae62fa"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/HighlightSweep.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/HighlightSweep.tsx"
-      ],
-      "release_sha256": "f8650fa9bde735d2251019227b595d1fe21691119539604cc9acb0cc2f98f781"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/LedgerCard.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/LedgerCard.tsx"
-      ],
-      "release_sha256": "4cc21d49b3187f8ec0025c5959a52b81abcc7e83baf2d6c4c3236eca938a74d1"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/overlays/TerminalBlock.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/TerminalBlock.tsx"
-      ],
-      "release_sha256": "d07b3c8d0dc9871da232444bfb5277ff33d725f4ce1ef926b03e9fea7614a6d0"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/own.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/own.ts"
-      ],
-      "release_sha256": "4ddf84515870b94668588788396ede371478495c09b09d103e2ac251e36540bc"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Banknote.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Banknote.tsx"
-      ],
-      "release_sha256": "cb4eb94899f93c10a7cbe2865514681f20e6f0ae5d42fc6e94024c2893c844b9"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Building.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Building.tsx"
-      ],
-      "release_sha256": "7307af790653acf05ddb4e466dfa009e8e6badad73e00fd75ae93b78d8708f54"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Chip.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Chip.tsx"
-      ],
-      "release_sha256": "e1cff22e01d82e05c1c22786059e1ad97752258fec6f4a46b50823dc18d3b0d5"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Coin.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Coin.tsx"
-      ],
-      "release_sha256": "67f6e72e692f43db47aa91936d1f5a81ccb12b8e06483bc952840ae8b0a74889"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Container.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Container.tsx"
-      ],
-      "release_sha256": "b0c1eb9bf1c28b0ddf79146c6fec69536dcc0e79dd14e123c7712e9f39a6fd8f"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Crane.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Crane.tsx"
-      ],
-      "release_sha256": "133ba9fb523c7fff4c4746137b429ea8b2308aeade94dd110be9dd59d72e35bc"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Data.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Data.tsx"
-      ],
-      "release_sha256": "d01cae9d66a90124aea97ee4a4bf00e7d673cd87f85bcdfd76fe03e4c3e39adb"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Factory.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Factory.tsx"
-      ],
-      "release_sha256": "e034d72a662382f3bafd904d8f6dd2a130cb03c5d4f54b8ad10b709d595982b5"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/GeoMap.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/GeoMap.tsx"
-      ],
-      "release_sha256": "316c456427751464153f4bcd153b2f05f8b649bd9bff3bb764dce417ae698f59"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Ledger.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Ledger.tsx"
-      ],
-      "release_sha256": "8df39597a189e32a0aa2f632aee2a9bbbf6587be40521e09025a149d2d643a63"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Pipe.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Pipe.tsx"
-      ],
-      "release_sha256": "9ed2486f0878814b205d000c0c4d37c31d1635639e1da7d7ac2c8b2ee52e3de0"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Road.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Road.tsx"
-      ],
-      "release_sha256": "7e2b96814a60145df99aac85ccfe36f763be20d62bd49875aa607fac0fcce754"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Scale.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Scale.tsx"
-      ],
-      "release_sha256": "25fdb5a5dc8cb8488954b6226dcf24a5a234d546875cafe593962599effe98e7"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/ServerRack.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/ServerRack.tsx"
-      ],
-      "release_sha256": "c8e80fc7eda9e8997944d4db97d8eca3f0d0a0f008c156479fcca830664fe48d"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Shatter.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Shatter.tsx"
-      ],
-      "release_sha256": "2404ec3cab72ba67c292608154be047c5cf2ca6c0a1fe4371d80158064e06003"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Ship.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Ship.tsx"
-      ],
-      "release_sha256": "9a9c24a694ba34cea519bcaaa1d5b2f1d95be23f8e55cb59b6f37f75e681f420"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Tank.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Tank.tsx"
-      ],
-      "release_sha256": "10b1a00b8af7f58f283e5bc6c94c8bd51bbc3494be4781e84803866b996d5253"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Timeline.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Timeline.tsx"
-      ],
-      "release_sha256": "4a8fcb3b477f56bf0810afb7482131ea30d761e715d3d1095df3b10b8a2c5cbc"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Valve.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Valve.tsx"
-      ],
-      "release_sha256": "c369f7984517714b0735a795958d3826396948ba7cdf62bfc91143579f430eca"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Vault.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Vault.tsx"
-      ],
-      "release_sha256": "027a88db974cdd6d32d760ac8bf6272a25c720143ee2ad1b1d8a24d3ae00be4e"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/Wafer.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Wafer.tsx"
-      ],
-      "release_sha256": "485fe67a548a1f8335db46d99f9cf3064eb55e09c96c510787703c7aca737d7a"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/props/index.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/index.ts"
-      ],
-      "release_sha256": "524dfbc96c952e010e1cb3f344705a68b08ff5c4ede236c3191209ab855ebe87"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/rig.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/rig.tsx"
-      ],
-      "release_sha256": "5bc26a788e33b253e760b7f3251e00446b9922d54cdb39c6c2390a4f8b325a35"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/settledMotion.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/settledMotion.ts"
-      ],
-      "release_sha256": "e8ed70915214c7aa1d9ebde749a5f608e112f9d3a331632e9a99526f493cf4ff"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/transitions.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/transitions.tsx"
-      ],
-      "release_sha256": "45fa4ee02948e93b41be0e55aa309378d19a062595dabacbc015079e770043a9"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/cinema/type.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/type.tsx"
-      ],
-      "release_sha256": "e4299db5020cd022db182d860f3f00acb7e2b0a5adabf019aeb563ccd07076c1"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/brand.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/brand.json"
-      ],
-      "release_sha256": "8f804f18b4d84fe5e7e76efbef4b6bd67b6dd67e9820e5db12a0450547982176"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/cinema.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/cinema.json"
-      ],
-      "release_sha256": "051a9701395e2100ea5117ca1a034d694f2e9253344452f568c2c8e55f05f9bc"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/meta.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/meta.json"
-      ],
-      "release_sha256": "856eae2df17e1e72b5211430f49011849cab2d8864bdae6f1a468921c34e8ccc"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/spans.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/spans.json"
-      ],
-      "release_sha256": "309ab5f87ea697b19a73b77729ef4140e823991edaf50b0069a33ac384e03054"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/data/storyboard.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/storyboard.ts"
-      ],
-      "release_sha256": "2113eb7ce416f32291817af2d1fee386b25c165309d83812a830736ac9ecb71a"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/thumbnails.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/thumbnails.json"
-      ],
-      "release_sha256": "c13617100ebb2435b5ea4f3c46ad5d84fa1742cf031348f5ba7c57f3bbaea1d0"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/timing.estimated.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.estimated.json"
-      ],
-      "release_sha256": "cbbd911e0c261becd336087a046baede3035516bfaea138e4307521b48e71c7e"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/data/timing.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.json"
-      ],
-      "release_sha256": "8ef47f4b98dd65f883ef4ef56a42045733bbbc4ce8daffef38f2a0fa98b861b8"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/EPISODE_SKELETON/src/data/timing.json.README.md",
       "targets": [
         "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.json.README.md"
       ],
       "release_sha256": "7fa1b4341ca82738110782f733f773e56326aa30c2e4763364c922997dd882f9"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/CinemaReel.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/CinemaReel.tsx"
-      ],
-      "release_sha256": "92d07b146e2e4950a94a1d6585d682898c0e158e109ee03b81464d185cfc65ff"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/DevRoot.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/DevRoot.tsx"
-      ],
-      "release_sha256": "2764fed33cead6d79ef3a14018a4f16bf63a8976f16e79fa90e117f8e717a5d3"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/src/dev/gibraltar-map.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/gibraltar-map.json"
-      ],
-      "release_sha256": "6294aeaa7b1d80691d2fcb8754b6bd02fa44ae0b68fdc35336e72d9927c851b0"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/dev/index.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/index.ts"
-      ],
-      "release_sha256": "bab187bc13524d52ae7e8fcb53b869f106307019d358b9d759d7251a4322ad07"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/fonts.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/fonts.ts"
-      ],
-      "release_sha256": "0cf86aac330f0b64c1277d01aff31a8149e3a8ba84f82646aff50beb19cd1b6f"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/index.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/index.ts"
-      ],
-      "release_sha256": "8ad7cfb50e32546485a1a2ef5e468e5b6bdee2bc5c9b92d08882f96e3750b4a3"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/formatMetric.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/formatMetric.ts"
-      ],
-      "release_sha256": "33d17c2a6ad4552901ec43eb9c5fb795329568752dc46f26e9c03dd5ecb70bdb"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/physicalData.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/physicalData.ts"
-      ],
-      "release_sha256": "8bd2ebd788bcd4787071f1d8debe5da2242ecf7e6a6072afedaca23c4ae05032"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/sync.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/sync.ts"
-      ],
-      "release_sha256": "14c1967b0a291b436be50adb37e19925d74b917ae7e329ee1dc0b6e08147124c"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/timing.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/timing.ts"
-      ],
-      "release_sha256": "a71e226a808ac7d818440f714d792c8929cc2509239a93655ca1860d506de47f"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/lib/windows.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/windows.ts"
-      ],
-      "release_sha256": "d9c69b4ffbe824a2fd57792e7450272efb85c7dc9efef7925ec17be79daa52ae"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/scenes/Shot_1_1.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/scenes/Shot_1_1.tsx"
-      ],
-      "release_sha256": "f0210d91d1f628156c74e003b4adc53bdfaa043fe025384472c08242d9cc8c90"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/scenes/ThumbnailStill.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/scenes/ThumbnailStill.tsx"
-      ],
-      "release_sha256": "5fb9d8684925df3046f471a71e6959f794861f2afee4faee545301a4d224c5b2"
-    },
-    {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/src/theme.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/theme.ts"
-      ],
-      "release_sha256": "2514173be7c8acbcb79a37b31dcc156ec8b924b2e23782eb608010ebf13d77c7"
-    },
-    {
-      "source": "SYSTEM/config/production/EPISODE_SKELETON/tsconfig.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/tsconfig.json"
-      ],
-      "release_sha256": "c2fc145e24eb38d15516b59c47aac2e555831c125840e17f683e32cd49502a4c"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/GITHUB_ACTIONS_PERSIAN.md",
@@ -2921,14 +1989,14 @@
       "targets": [
         "AI2_Pipeline_Agent/REMOTION_EPISODE_DELIVERY.md"
       ],
-      "release_sha256": "161a08b6356e17828387df9d47314c25ab37b9dd7bc8e678ce589b42c9e647ed"
+      "release_sha256": "4f10e245faa41c2cb1acaa64a572148d83248939c9e4728ec9d978c17bc63793"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/production.md",
       "targets": [
         "AI2_Pipeline_Agent/REMOTION_PRODUCTION.md"
       ],
-      "release_sha256": "10a6a324c5f866b900ffea0426e6e519c426557d7c50b7631ef2529af66ca4db"
+      "release_sha256": "77cd6b565db90718958cd282cb4a7ee261e9fec44252e2fb14d2cf63e5995779"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/SKILL.md",
@@ -3068,48 +2136,6 @@
       "release_sha256": "09057e77b67dcda23eed8ddbf1b5bd44541a952f380913a00b3bfddaa39ab675"
     },
     {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx"
-      ],
-      "release_sha256": "4d4a90e373176e840ae76ae91533fcd9dc445407693b17091c376bb597dbcb10"
-    },
-    {
-      "source": "SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/cesium-path.json",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/cesium-path.json"
-      ],
-      "release_sha256": "329621928df19d115f93c472a0b7ddbd2463cad502a10722d3c23579a7441d44"
-    },
-    {
-      "source": "SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/city-path.json",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/city-path.json"
-      ],
-      "release_sha256": "3bb420736d196f726b856420b319e21a8d7fc24bca7e626d67e8b00b0544e630"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/example-Root.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/example-Root.tsx"
-      ],
-      "release_sha256": "51c2df109015adc992b66b62f1ffc9801ad13f3dc47e4290de40cbe1b8e7809e"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/flight-path.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/flight-path.ts"
-      ],
-      "release_sha256": "fab65d2d9cc0c4ca56f8a1422494d178c0e57f92a048a4720358d236ced980f0"
-    },
-    {
-      "source": "SYSTEM/assets/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/assets/sample-river.geojson",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/sample-river.geojson"
-      ],
-      "release_sha256": "2c9f6dd35ac4aed56580078046941235ed7e1a5d432a6549dbf7fea4e8d1e9be"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md",
       "targets": [
         "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md"
@@ -3129,13 +2155,6 @@
         "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md"
       ],
       "release_sha256": "7c69d1ae54aae1e957e7b0024e0fac41e268e3cc80de5c480c512567bff49409"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs"
-      ],
-      "release_sha256": "6dbb4d1ae3f5fef9f3f6eb23e2a6d58622750714bb847b088ff58a3533839463"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md",
@@ -3173,55 +2192,6 @@
       "release_sha256": "72896873e63d675caaab765941dbb8d668f2790090a63b94e165f254b77ef887"
     },
     {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/CountryLabel.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/CountryLabel.tsx"
-      ],
-      "release_sha256": "6be8c7d5b3435c8d933f05394ce5e807da5fc9fe0565db94ccaee6ac049df137"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts"
-      ],
-      "release_sha256": "c8137792824323b9db997a88c3b923e8072cf2886cd90c38d84fdbbaad8258ed"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/RiverReveal.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/RiverReveal.tsx"
-      ],
-      "release_sha256": "c3091e23dfd80178788d05c0bc43b17aee12aa4236d658f1a97c5acfb29a0f92"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/example-Root.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/example-Root.tsx"
-      ],
-      "release_sha256": "e53677a7a207e37cbc04693eca8ccbab5f5f040efdc67a8b5c030c3913895e83"
-    },
-    {
-      "source": "SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/country-meta.json",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/country-meta.json"
-      ],
-      "release_sha256": "470a76cc5a45e58e7e1702cd80f74fcacf9d6e8b1ef7b05011f69853a999ba7b"
-    },
-    {
-      "source": "SYSTEM/config/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/yarlung-flow.json",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/yarlung-flow.json"
-      ],
-      "release_sha256": "73a99e77a2ce31cb3ac39be8fe4775d53ecf127a56137b587fca090067dfbb96"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/assets/tokens.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/tokens.ts"
-      ],
-      "release_sha256": "29ae05eedb4988b5b8f2eb44d241b9c472533fb6ed05d4b33df3e71e0eabc71c"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md",
       "targets": [
         "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md"
@@ -3248,13 +2218,6 @@
         "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md"
       ],
       "release_sha256": "96650329df3a870743b6255123e93dba866a37eb1ab1d07c8275efff0d4dead9"
-    },
-    {
-      "source": "SYSTEM/runtime/production/skills/remotion-best-practices/remotion-maps/techniques/maptiler/scripts/prep-geo.mjs",
-      "targets": [
-        "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/scripts/prep-geo.mjs"
-      ],
-      "release_sha256": "8265f56bd7c27a7d1a5fa528a77bbe1b29c6acc0e6730233583ca53e2632d490"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/skills/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md",
@@ -3576,63 +2539,14 @@
       "targets": [
         "AI2_Pipeline_Agent/START_PROMPT.md"
       ],
-      "release_sha256": "b2b9882b8637193f89ca9a2b92eb0a4d595ec29691a1bf2dd1e6c26bb50ecfd2"
+      "release_sha256": "fdc4a53a129a5757934cd52ebcc0625a7ab320eab31da7927c7f76c2024fc517"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/VISUAL_SIGNATURE.md",
       "targets": [
         "AI2_Pipeline_Agent/VISUAL_SIGNATURE.md"
       ],
-      "release_sha256": "f85927f547f500bd614c764f9f90f4735ff85e5380ce5e06f8edffbdb5aefddb"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check.py"
-      ],
-      "release_sha256": "4a6f2baa18f03a75c9dd81d13308895ab58ecf61519be1ed8381885f64ecf3cf"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_brand.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_brand.py"
-      ],
-      "release_sha256": "4b4638a2cd6e8248be8753085d4214efec164119dace355020afcff7af4dfff8"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_direction_contract.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_direction_contract.py"
-      ],
-      "release_sha256": "bf8cb2a11baace94798961a0a62972a01afad7e3d46556fbb07f39a371828623"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_motion_approval.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_motion_approval.py"
-      ],
-      "release_sha256": "b6617b392ada9c4c3c22c7a6e14469ff7bf671ecd4adc0a2adfc56a435a49b60"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_motion_profile.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_motion_profile.py"
-      ],
-      "release_sha256": "2d8a446780e33750b461aaf0872e5f874e4df78c12f76f6231b2e46dba6d99b4"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_motion_timeline.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_motion_timeline.py"
-      ],
-      "release_sha256": "7138f9a48d2c525dca627a8a51f10469b378e50d7d15f4cf09b721937c2489d2"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/check_stagecraft.py",
-      "targets": [
-        "AI2_Pipeline_Agent/check_stagecraft.py"
-      ],
-      "release_sha256": "8023cfc517fdb1040ed104313a8afe3c5e715e330e255a43e5a34571b0106603"
+      "release_sha256": "0a3f42f93add935ac05063110eb7bee51eac1af32ceb1aaeea3f48082116dc12"
     },
     {
       "source": "SYSTEM/scripts/python/production/parse.py",
@@ -3648,34 +2562,6 @@
         "AI2_Pipeline_Agent/semantic/README.md"
       ],
       "release_sha256": "095fe7dbb5a279ce688d8091d0cbbc6f924efee688855af42b92f9385a5e2948"
-    },
-    {
-      "source": "SYSTEM/assets/production/semantic/cases_seed.jsonl",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/cases_seed.jsonl"
-      ],
-      "release_sha256": "40fff4a3cd53ee2a9021668225203feecfc1bb461c054737c5383775e97c70e5"
-    },
-    {
-      "source": "SYSTEM/assets/production/semantic/requirements.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/requirements.txt"
-      ],
-      "release_sha256": "f164f69739618b4db7365dac0c0b08480e75ec1a99c88c9463d6f9bb4df9e243"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/semantic/semantic_eval.py",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/semantic_eval.py"
-      ],
-      "release_sha256": "4fa283b8ce183d96d3b9177b642b1595af0db0713c897fced1f439d418774424"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/semantic/semantic_review.py",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/semantic_review.py"
-      ],
-      "release_sha256": "952843f2006d12c6b9256c6b87d3d32681df0977dc54dd87be11e9ab7b543b7d"
     },
     {
       "source": "tests/role_tests/scripts/python/production/test_audit10_gates.py",
@@ -3951,69 +2837,6 @@
       "release_sha256": "2d1201e44aa900775aee47c174f07e8ceb1b0be6ff6e8f9dfb34e4d1989a088f"
     },
     {
-      "source": "SYSTEM/scripts/python/production/tools/check_motion_hold.py",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/check_motion_hold.py"
-      ],
-      "release_sha256": "0d256c7af6d0467c84f7c11502c2c023afb0e143476f225d72a31d4fc4ca349d"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/check_presentation_imports.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/check_presentation_imports.cjs"
-      ],
-      "release_sha256": "699222660ff26f029f982198e9dd6356fcd5c083a84b837aa6ec8ce599c4f0e6"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/tools/image_evidence_workbench.py",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/image_evidence_workbench.py"
-      ],
-      "release_sha256": "c43448558fa5b00ecc6e15c3412b48e65614e9ad73cfdacb8d46216aed1b5972"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/jsx-sync-scan.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/jsx-sync-scan.cjs"
-      ],
-      "release_sha256": "79b6194350cfab251baafa72e02b73596639178fcc97e66e84dc0d6533e39fbf"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/tools/motion_diagnostics.py",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/motion_diagnostics.py"
-      ],
-      "release_sha256": "08d707eb7f1eb7a112d31685e2facd43725c96100d58ffb6d2cb17a21ddde178"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/tools/prepare_comprehension_test.py",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/prepare_comprehension_test.py"
-      ],
-      "release_sha256": "5e9398617b5309dec6c3d69b681d0a6c5d2d5dec5560746606a18a3ea8daae85"
-    },
-    {
-      "source": "SYSTEM/assets/production/tools/requirements-align.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/requirements-align.txt"
-      ],
-      "release_sha256": "d72dfa3b67f743ea5a1e808096c0bcc036ffe00c84c6bee5f7dac664f9f1f472"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/test-props.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/test-props.cjs"
-      ],
-      "release_sha256": "a6d563599a00a9e140d714dea6a1530e0eb5480899a535c7cfc4516f6418834b"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/test-style.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/test-style.cjs"
-      ],
-      "release_sha256": "ad59ef359c1ce117686723e6654476dadf43053e98f43610cfff001e5efd3418"
-    },
-    {
       "source": "tests/role_tests/runtime/production/tools/test_explanation_kit.cjs",
       "targets": [
         "AI2_Pipeline_Agent/tools/test_explanation_kit.cjs"
@@ -4042,39 +2865,11 @@
       "release_sha256": "41e6fee6bad9681e5dccd444ef6ae8cbef82a623b8b3bf9b149a9daa38cae074"
     },
     {
-      "source": "SYSTEM/assets/production/tools/vendor/typescript/LICENSE.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/vendor/typescript/LICENSE.txt"
-      ],
-      "release_sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/production/tools/vendor/typescript/README.md",
       "targets": [
         "AI2_Pipeline_Agent/tools/vendor/typescript/README.md"
       ],
       "release_sha256": "34fde423f07d1aeb5e13f7a60e379676ea3cc0249475a1697ad7836be99964ed"
-    },
-    {
-      "source": "SYSTEM/assets/production/tools/vendor/typescript/ThirdPartyNoticeText.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/vendor/typescript/ThirdPartyNoticeText.txt"
-      ],
-      "release_sha256": "01de8bc3c687a3df5a83e8b80db5006270f9f3361dbb437faf3dcc033dcd6bb1"
-    },
-    {
-      "source": "SYSTEM/config/production/tools/vendor/typescript/package.json",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/vendor/typescript/package.json"
-      ],
-      "release_sha256": "16af7ea27880259b39ff8f123566aaec815cdca1c3ab8d28330c8b652055ccf0"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/vendor/typescript/typescript.js",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/vendor/typescript/typescript.js"
-      ],
-      "release_sha256": "f316520790d4db220a10d890c5f85310e26a1bd3c104b8d3b5eb62ba0491651b"
     },
     {
       "source": "SYSTEM/scripts/python/production/tts.py",
@@ -4089,29 +2884,7 @@
         "AI1_Research_Agent/PRODUCTION_READINESS.md",
         "AI2_Pipeline_Agent/PRODUCTION_READINESS.md"
       ],
-      "release_sha256": "1f438ac285f9658b80e0cb34acf8e2f82134ab0008639390d09395a18b238a56"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/production_guard.py",
-      "targets": [
-        "AI2_Pipeline_Agent/production_guard.py"
-      ],
-      "release_sha256": "e611f879733360724eb62060078296633e01925aa1a77327fbaa963c8fa7f5f5"
-    },
-    {
-      "source": "SYSTEM/runtime/production/ProductionCue.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/ProductionCue.tsx",
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/ProductionCue.tsx"
-      ],
-      "release_sha256": "0d19d3f7727bbec4a4a8583eb17488e82253093a7933498961113118bdadaa78"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/production-scan.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/production-scan.cjs"
-      ],
-      "release_sha256": "57990de672f702c6a18d3abf352303ea9f64813bcdaab39749693d31a0fd415d"
+      "release_sha256": "b58a4897666018671412b1f98b4e11f2594486d5f6fce4317d144cc92c637ace"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/__init__.py",
@@ -4132,14 +2905,14 @@
       "targets": [
         "AI2_Pipeline_Agent/audioflow/cli.py"
       ],
-      "release_sha256": "ceb80d0c1ebb5eb8dc7a9bc6fb90c473fcd48d8fe2fd791c562e4be3872147bf"
+      "release_sha256": "1ef511ed046cbcaa920a4892f71d8f7b9e2a7470bd00ecd3b3b96ba44a1a80a5"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/core.py",
       "targets": [
         "AI2_Pipeline_Agent/audioflow/core.py"
       ],
-      "release_sha256": "2dcbf5811a7f2c0b1af5b03dbaae8eed604f428f6b25027dab9719c4e93ee95e"
+      "release_sha256": "0180c09fd8376c1a623f5ec66456287ef742fef2684978aba01543fa70112fcf"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/providers.py",
@@ -4149,25 +2922,11 @@
       "release_sha256": "9add53c828291c1e4d36b4b136ee1d6eb7f2737f03ad735ba993fc3c4adbec3c"
     },
     {
-      "source": "SYSTEM/scripts/python/audioflow/remotion.py",
-      "targets": [
-        "AI2_Pipeline_Agent/audioflow/remotion.py"
-      ],
-      "release_sha256": "f3fd774d425087a019c319f5b6a756a572c8aaf567eefa59d8bb424abd1942d4"
-    },
-    {
       "source": "SYSTEM/scripts/python/audioflow/workflow.py",
       "targets": [
         "AI2_Pipeline_Agent/audioflow/workflow.py"
       ],
-      "release_sha256": "093eb2fa23dd48db171e469fca30ce1c27a1023a6c8dc6996f648ce0a49a8c59"
-    },
-    {
-      "source": "SYSTEM/runtime/audioflow/DiagnosticNarration.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/audioflow/DiagnosticNarration.tsx"
-      ],
-      "release_sha256": "df830adaf2473f2e04263632930d749c89560a4d2db10b8b3940753ed0e720fb"
+      "release_sha256": "7bbd903da6d59f514f089d714f8d422de5e9f7db869957347af6b1277e5b7c12"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/audio-workflow.md",
@@ -4175,7 +2934,7 @@
         "AI1_Research_Agent/AUDIO_WORKFLOW.md",
         "AI2_Pipeline_Agent/AUDIO_WORKFLOW.md"
       ],
-      "release_sha256": "fb672efbab6ed7944fdebaf3e9405058bf994e89dcf5b98bcee77a8efad49ad1"
+      "release_sha256": "8b4d4628dfa96b37c7e23c59419fb92d54eef75143acf5a827f97bf5b3dc511d"
     },
     {
       "source": "SYSTEM/scripts/python/audioflow/comparison.py",
@@ -4226,21 +2985,12 @@
       "release_sha256": "176405a8a0991ba49ab8435a6b0769a7bc78ab184b36410a6ef9ad47f9757329"
     },
     {
-      "source": "SYSTEM/config/production/render-output.json",
-      "targets": [
-        "AI1_Research_Agent/RENDER_OUTPUT.json",
-        "AI2_Pipeline_Agent/render-output.json",
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/render-output.json"
-      ],
-      "release_sha256": "2b447a8f255aa3b345bc984ceef7b807c24a0ecf0c79009f721edc251d2098bd"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/workflow.md",
       "targets": [
         "AI1_Research_Agent/WORKFLOW.md",
         "AI2_Pipeline_Agent/WORKFLOW.md"
       ],
-      "release_sha256": "033c3ef867149912375d71c45615931aad83983913bd17cc54461bf6abac732f"
+      "release_sha256": "2824b7a4adc333bdf1caf26e26da1870e7802c9667804685cf726aa5ad099ac2"
     },
     {
       "source": "SYSTEM/scripts/python/project_workflow.py",
@@ -4248,35 +2998,7 @@
         "AI1_Research_Agent/project_workflow.py",
         "AI2_Pipeline_Agent/project_workflow.py"
       ],
-      "release_sha256": "5909e9cbb3d2ae97d1a291b7610a586ed4e00d881b392883e39d0d5b5687daec"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/production_profiles.py",
-      "targets": [
-        "AI2_Pipeline_Agent/production_profiles.py"
-      ],
-      "release_sha256": "b8cea1e7647e5d5033165054d1e445eb039d4d88756463eb86a1c355842a6011"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/storyboard-scan.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/storyboard-scan.cjs"
-      ],
-      "release_sha256": "fd2614856af44c9b6700b165c4f5069531a49f8384f8ce9b5e0153b88f32d042"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/svg-structure-scan.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/svg-structure-scan.cjs"
-      ],
-      "release_sha256": "d1ad3c003f290510d61dbcf57751cb71439978e84261f77002e0486bb7975223"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/render-preview.py",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/render-preview.py"
-      ],
-      "release_sha256": "e32d7e4ec92c5c0af0aa7b69293ad3e7f4124fda60b365969403d10a74b01238"
+      "release_sha256": "3d93e031ef6aa68c6c6879149023745eb984eb57f19c2201705f888657c49fef"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/production-profiles.md",
@@ -4287,41 +3009,6 @@
       "release_sha256": "8017034e6574635a65fbd2e23b698e3b4e164437d1baff6c67478ee2788963b3"
     },
     {
-      "source": "SYSTEM/runtime/production/tools/imported-master-scan.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/imported-master-scan.cjs"
-      ],
-      "release_sha256": "54cee4786d6311572d2271c856882974fced9ec2eb3a26f5f26a51127699b6dc"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/FinalMasterNarration.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/FinalMasterNarration.tsx"
-      ],
-      "release_sha256": "7f7c002cb9a5fe5e802ed7bb92ce7082016903b9c08408bdec5b1685ca84e31e"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/finalMaster.ts",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/finalMaster.ts"
-      ],
-      "release_sha256": "57fd46a00422b1480848bee17a816b28e8848b393cc7ed113d90b0e852f71422"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/AudioFlowDiagnosticNarration.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/AudioFlowDiagnosticNarration.tsx"
-      ],
-      "release_sha256": "a8ad92a3aa7d1b1ddb237817d6e4760a1e6fb2f0938f658ddbeaff95e85c1233"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/episode-body.txt",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/episode-body.txt"
-      ],
-      "release_sha256": "1d5f4653629ebc643d2d18cdba1fd102c51c97ef21b2b9a319c41a8a58ac7355"
-    },
-    {
       "source": "SYSTEM/scripts/python/production/reviewed_estimate.py",
       "targets": [
         "AI2_Pipeline_Agent/reviewed_estimate.py"
@@ -4329,19 +3016,12 @@
       "release_sha256": "5c41d85a1dc975700409bd82679a3e7ba2635d5bc71ebd936cd017ddfb75fa65"
     },
     {
-      "source": "SYSTEM/runtime/production/EPISODE_SKELETON/render-policy.json",
-      "targets": [
-        "AI2_Pipeline_Agent/EPISODE_SKELETON/render-policy.json"
-      ],
-      "release_sha256": "fc20518b665ebe711c0d59ae3f83bc3a54b69775d3fc48b8bfc409369cee94ea"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/channel-execution.md",
       "targets": [
         "AI1_Research_Agent/CHANNEL_EXECUTION.md",
         "AI2_Pipeline_Agent/CHANNEL_EXECUTION.md"
       ],
-      "release_sha256": "c22e14f80bb480daf383dfceca7b40c160974a1a056720b285cbb267ad6d9884"
+      "release_sha256": "8dd49e8f27078bb4d498c78ad04c8dcc6648b3f98bc923c4ea818952e681ec08"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/short-runtime-compatibility.md",
@@ -4357,7 +3037,7 @@
         "AI1_Research_Agent/channel_contract.py",
         "AI2_Pipeline_Agent/channel_contract.py"
       ],
-      "release_sha256": "07b26c5b38376c28c598b8b0a57f1381afdc8b138af9e4e197c3b7e0e05453bc"
+      "release_sha256": "3821d803be559de783fc57768006c20d8665847f42a76364cd61aa876de656a1"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt",
@@ -4391,14 +3071,6 @@
       "introduced_by": "local-scoped-api-provenance-patch"
     },
     {
-      "source": "SYSTEM/assets/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.js.map",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.js.map"
-      ],
-      "release_sha256": "0c1345bdf20db678a3a0f363382e8686f074b920b29ead92cc8147a997e9872c",
-      "introduced_by": "local-scoped-api-provenance-patch"
-    },
-    {
       "source": "SYSTEM/runtime/research/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.d.ts",
       "targets": [
         "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.d.ts"
@@ -4420,7 +3092,7 @@
         "AI1_Research_Agent/TOOLS/evidence_tools.py",
         "AI2_Pipeline_Agent/TOOLS/evidence_tools.py"
       ],
-      "release_sha256": "a43a16251af5141d3c365f8e8e8d5d77fdb1d4e10b67e5dc61d1287a47b63d2d",
+      "release_sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",
       "introduced_by": "C11.4-maintenance"
     },
     {
@@ -4447,7 +3119,7 @@
         "AI1_Research_Agent/CHANNEL_VOICE_POLICY.json",
         "AI2_Pipeline_Agent/CHANNEL_VOICE_POLICY.json"
       ],
-      "release_sha256": "901a79b9904fa9e8549b01b9019823e64b887b7019d5db8e073380e87522af4b",
+      "release_sha256": "15a3dbfcffb628851c2589d32cc5e5dbed1491db49ebdc534bd344b9693fc1e7",
       "introduced_by": "C11.4-maintenance"
     },
     {
@@ -4482,38 +3154,7 @@
         "AI1_Research_Agent/THUMBNAIL_POLICY.md",
         "AI2_Pipeline_Agent/THUMBNAIL_POLICY.md"
       ],
-      "release_sha256": "835434b6bbdda33e8ba61c4be9b0da5759ae43456707b53a1da1958c637a0ec2"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/publishing.py",
-      "targets": [
-        "AI2_Pipeline_Agent/publishing.py"
-      ],
-      "release_sha256": "1406ffdbdf09cecd089dad3bfe67e46c5c299bb8e1d2d39e02be404e66fcd0d4"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/thumbnail_contract.py",
-      "targets": [
-        "AI1_Research_Agent/TOOLS/thumbnail_contract.py",
-        "AI2_Pipeline_Agent/thumbnail_contract.py"
-      ],
-      "release_sha256": "5d82215f5f91677230b9b2df0ace22ecd3d48448bd64a5a9f6c0d9846ec7e57d"
-    },
-    {
-      "source": "SYSTEM/config/production/PUBLICATION.template.json",
-      "targets": [
-        "AI1_Research_Agent/PUBLICATION.template.json",
-        "AI2_Pipeline_Agent/PUBLICATION.template.json"
-      ],
-      "release_sha256": "e9b77d4a5337e0db0923c42e5d7d24a7ddcb15b33f88464b29d43fb8d590434e"
-    },
-    {
-      "source": "SYSTEM/config/production/THUMBNAIL_REVIEW.template.json",
-      "targets": [
-        "AI1_Research_Agent/THUMBNAIL_REVIEW.template.json",
-        "AI2_Pipeline_Agent/THUMBNAIL_REVIEW.template.json"
-      ],
-      "release_sha256": "9322520a3f0c0a78adfb4cb4b7be8e7e81d3b23ccfcc85d4db461dcce6e03440"
+      "release_sha256": "98484d382688e4f7b1386c141c7fd8c0c9874ce143b6cceb22bf790d76932cb5"
     },
     {
       "source": "SYSTEM/config/shared/BACKLOG_STATUS.json",
@@ -4529,7 +3170,7 @@
         "AI1_Research_Agent/PROJECT_MEMORY/CURRENT_STATE.md",
         "AI2_Pipeline_Agent/PROJECT_MEMORY/CURRENT_STATE.md"
       ],
-      "release_sha256": "3a77da9d45b3b38f939acdafcac8d0d0b71afcc6237da19762ad02fa30bd8596"
+      "release_sha256": "03050009f893823d594d3ffe67496bd9723ea9965baf8edf648b0a098789ba3c"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md",
@@ -4545,7 +3186,7 @@
         "AI1_Research_Agent/RESEARCH_STORY.md",
         "AI2_Pipeline_Agent/RESEARCH_STORY.md"
       ],
-      "release_sha256": "187cf0c0f4e0aeaa67217385d69fe67e9056afc102215c4cb25246fd94f46009"
+      "release_sha256": "3bd28ef0745fe6173e2e39c274f2f6bac846181af4f0b5295c83c4d8362fb0e6"
     },
     {
       "source": "SYSTEM/scripts/python/research_bridge.py",
@@ -4553,7 +3194,7 @@
         "AI1_Research_Agent/TOOLS/research_bridge.py",
         "AI2_Pipeline_Agent/TOOLS/research_bridge.py"
       ],
-      "release_sha256": "5ac21b681d11b3ce19430d698c72ed326e1d3d3623d2e826a93c227d7976d092"
+      "release_sha256": "811d7146ca6686fbbf41acdf20a5bcf3d1d37e138f3fa3b8c747ad2bfd005daf"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/audience-selection.md",
@@ -4561,79 +3202,7 @@
         "AI1_Research_Agent/AUDIENCE_SELECTION.md",
         "AI2_Pipeline_Agent/AUDIENCE_SELECTION.md"
       ],
-      "release_sha256": "cb51730e3c0d73be29cdf938e58a117336d4c95189346ab5756f7984139c45e1"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4"
-      ],
-      "release_sha256": "81bd4c8df20b032b30ba6ef51e86d9cbdd0a165a09cc1e20cf1d1c034ed4e088"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/digital-file-classification/viewer-response.json",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/digital-file-classification/viewer-response.json",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/digital-file-classification/viewer-response.json"
-      ],
-      "release_sha256": "89105b0af028169481a1f3316b920ea092db6fa67756c881aa1585af44a1c93c"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm"
-      ],
-      "release_sha256": "258db197375646ad1740095bf3c0379a52980771d4fe7580b5ab67dd12e04605"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/identity-vs-replacement-contrast/viewer-response.json",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/viewer-response.json",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/viewer-response.json"
-      ],
-      "release_sha256": "3c690c44dbd5334aeb95bd653b24c4fc4d40234b74e0cc27c065c1d687d43401"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm"
-      ],
-      "release_sha256": "418079c581c4576a12ba79fffddef1af229210d8908555fb4515bd51650c9e2b"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/padlock-state-change/viewer-response.json",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/padlock-state-change/viewer-response.json",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/padlock-state-change/viewer-response.json"
-      ],
-      "release_sha256": "fe40685846ec2c2fdbad07fb11fd49d1e04e065f90c4cf36f53c873d379c5d4d"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/study-records.json",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/study-records.json",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/study-records.json"
-      ],
-      "release_sha256": "8d0f883431fa317cf58fa8394ea81f2bc7e9cf7cb230e03697498be7721af629"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4"
-      ],
-      "release_sha256": "31df04c4e7c276d268ed25fdbc4c74b1f3b55527d13cdd03aaa153749cc54d8b"
-    },
-    {
-      "source": "SYSTEM/assets/shared/semantic-studies/workshop-classification/viewer-response.json",
-      "targets": [
-        "AI1_Research_Agent/EVIDENCE/semantic-studies/workshop-classification/viewer-response.json",
-        "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/workshop-classification/viewer-response.json"
-      ],
-      "release_sha256": "45ff97ba5ec99813b39b1843f8074ea4fb702a7e5bc8d9fbe5733cd1281f21d6"
+      "release_sha256": "6729b5278501c9e8a6ea6c97dbb4590e83d70c1054fe0bc828b8a3ee9ec96172"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/reference/shared/evidence/semantic-studies/README.md",
@@ -4658,21 +3227,6 @@
         "AI2_Pipeline_Agent/review_evidence.py"
       ],
       "release_sha256": "8ebd0868f04f7339608add6e8342cbc5dc05cdf9d395458a664bd74f18151237"
-    },
-    {
-      "source": "SYSTEM/config/production/PRELISTEN_REVIEW.template.json",
-      "targets": [
-        "AI1_Research_Agent/PRELISTEN_REVIEW.template.json",
-        "AI2_Pipeline_Agent/PRELISTEN_REVIEW.template.json"
-      ],
-      "release_sha256": "691a7b0fd9fcc847783c401e9c975ca8e27dd7bb66e9a00de2f677b7c633c055"
-    },
-    {
-      "source": "SYSTEM/config/production/semantic_model_support.json",
-      "targets": [
-        "AI2_Pipeline_Agent/semantic/MODEL_SUPPORT.json"
-      ],
-      "release_sha256": "0c1a2141db97271677a812e3e8e1c1d3533b6e88061dd61f9a926c9a1a9b0437"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md",
@@ -4743,7 +3297,7 @@
         "AI1_Research_Agent/CLIENT_PROFILES.md",
         "AI2_Pipeline_Agent/CLIENT_PROFILES.md"
       ],
-      "release_sha256": "26c74face611633f037a0ad2b144eecdb1678189938a838d2a14e6db6134fe53"
+      "release_sha256": "56b5c0d08f41bc1c3827d26848b43ac969dd6216f7e7ac5ddd108cb95709b8b3"
     },
     {
       "source": "SYSTEM/config/shared/CLIENT_PROFILE.example.json",
@@ -4769,7 +3323,7 @@
         "AI1_Research_Agent/script_locks.py",
         "AI2_Pipeline_Agent/script_locks.py"
       ],
-      "release_sha256": "a37508d0a7360d9847770605e0aa2ee18760034341397225c7fb9c269adc2ebb"
+      "release_sha256": "8dd61f19aba8b4d6f2d7b2ad0933bd2edc70fb51014ecdef9d17b6886aa76565"
     },
     {
       "source": "SYSTEM/scripts/python/owner_state.py",
@@ -4830,26 +3384,12 @@
       "release_sha256": "7e228be66da100e7ba1deb569418eb609ff97fcb3653a38e5e62cb7e5d3776d2"
     },
     {
-      "source": "SYSTEM/assets/production/runtime-profiles/modern-2026-10/package.json",
-      "targets": [
-        "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/modern-2026-10/package.json"
-      ],
-      "release_sha256": "94b57456573cfb53d5bd02ef10481100d4e8dd06e4091ccce82969f6057e1e03"
-    },
-    {
-      "source": "SYSTEM/assets/production/runtime-profiles/modern-2026-10/pnpm-lock.yaml",
-      "targets": [
-        "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/modern-2026-10/pnpm-lock.yaml"
-      ],
-      "release_sha256": "cccccd9d99d1c22893d305829733d2459907bb9ad78ca345e3cbe287f79c10d7"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/owner-operation/START_FA.md",
       "targets": [
         "AI1_Research_Agent/OWNER_OPERATION_START_FA.md",
         "AI2_Pipeline_Agent/OWNER_OPERATION_START_FA.md"
       ],
-      "release_sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed"
+      "release_sha256": "ef60f93818cbb415805398512b6a170eb508ea97eded27290a9f630dd5405cec"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/owner-operation/TECHNICAL_CONTRACT.md",
@@ -4857,7 +3397,7 @@
         "AI1_Research_Agent/OWNER_OPERATION_TECHNICAL_CONTRACT.md",
         "AI2_Pipeline_Agent/OWNER_OPERATION_TECHNICAL_CONTRACT.md"
       ],
-      "release_sha256": "85d72e83131a6aadcc7b01b3ee8992beaef8d088745daa02b3167053d56c43ed"
+      "release_sha256": "ef60f93818cbb415805398512b6a170eb508ea97eded27290a9f630dd5405cec"
     },
     {
       "source": "SYSTEM/scripts/python/manual_chat.py",
@@ -4873,7 +3413,7 @@
         "AI1_Research_Agent/MANUAL_CHAT.md",
         "AI2_Pipeline_Agent/MANUAL_CHAT.md"
       ],
-      "release_sha256": "aa300486e2c44320209f9c084a6a300a87504859228c68d936064b2ab1faface"
+      "release_sha256": "9c5462e42f3bf61854f23fba071399f5aa5190354b8b51d8bf3fd00a66dfd546"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/single-chat-operator.md",
@@ -4881,7 +3421,7 @@
         "AI1_Research_Agent/SINGLE_CHAT_OPERATOR.md",
         "AI2_Pipeline_Agent/SINGLE_CHAT_OPERATOR.md"
       ],
-      "release_sha256": "a941225a634df49a568fc62e3a1bbb2d7baad7c25ed3bfbd0eb0e2f5094ee308"
+      "release_sha256": "05e55e5f451e45e2592c2d514df6ecea2b5ce0173d3e28bad7b7715a5053478f"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/visual-direction.md",
@@ -4889,23 +3429,7 @@
         "AI1_Research_Agent/VISUAL_DIRECTION.md",
         "AI2_Pipeline_Agent/VISUAL_DIRECTION.md"
       ],
-      "release_sha256": "a1e148b5bfe927aed450079688a68d6b22660dbc803ed479a3e79ea391dd2786"
-    },
-    {
-      "source": "SYSTEM/scripts/python/visual_direction.py",
-      "targets": [
-        "AI1_Research_Agent/visual_direction.py",
-        "AI2_Pipeline_Agent/visual_direction.py"
-      ],
-      "release_sha256": "7ee1bcd2379dbaaa4a375589887640d5b30f99ad646cda19c8634da1ee9a22e0"
-    },
-    {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/Visual.motion.tsx",
-      "targets": [
-        "AI1_Research_Agent/profiles/authored-svg/Visual.motion.tsx",
-        "AI2_Pipeline_Agent/profiles/authored-svg/Visual.motion.tsx"
-      ],
-      "release_sha256": "af707cfe4e200a0ffca4dde229e6c7035ce2a7e57057d0a5c93a2d5e7163e960"
+      "release_sha256": "408aeb3da4d53114fe49eaf8687120c56ca6252827ac9d16386d57cfb0cfb4b5"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/silent-comprehension.md",
@@ -4913,7 +3437,7 @@
         "AI1_Research_Agent/SILENT_COMPREHENSION.md",
         "AI2_Pipeline_Agent/SILENT_COMPREHENSION.md"
       ],
-      "release_sha256": "74e89f4fd36a7b257a0fe466265113ea6dfa30b6f5cafbf75b18e1286eea4f97"
+      "release_sha256": "4d2467b49f4f7886fc081916a740a735fea7e04e12b857cf3551931f30a0dea2"
     },
     {
       "source": "SYSTEM/scripts/python/silent_comprehension.py",
@@ -4929,7 +3453,7 @@
         "AI1_Research_Agent/BRAND_DIRECTION.json",
         "AI2_Pipeline_Agent/BRAND_DIRECTION.json"
       ],
-      "release_sha256": "2dcad53ca05026f12078acd98c5f3bebef2f188d316945396b8b5ff990e538cc"
+      "release_sha256": "e6206bf0f6d2c51a8dccc542c5c8c76c2a0e49c2e7694643d39155a83a6de23a"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt",
@@ -4938,14 +3462,6 @@
         "AI2_Pipeline_Agent/CHANNEL_CONCEPT_EN.txt"
       ],
       "release_sha256": "b4c23cd7e44a672787ca8231b9804c9ab25342846e6014757f33ce24fb3dcb7c"
-    },
-    {
-      "source": "SYSTEM/assets/shared/BRAND/Banner.previous.jpg",
-      "targets": [
-        "AI1_Research_Agent/BRAND/Banner.previous.jpg",
-        "AI2_Pipeline_Agent/BRAND/Banner.previous.jpg"
-      ],
-      "release_sha256": "a1a3a3bf80048869f7276e2d1306d8c72880776314e228b3630ac3beaea82140"
     },
     {
       "source": "SYSTEM/scripts/python/continuation_state.py",
@@ -4969,7 +3485,7 @@
         "AI1_Research_Agent/BOUNDED_EXECUTION.md",
         "AI2_Pipeline_Agent/BOUNDED_EXECUTION.md"
       ],
-      "release_sha256": "c2b137b9b24ba3a8fdde7352dbdec9bd64bb8f0bb52d77fcf964b783adc219db"
+      "release_sha256": "bf5e8c111e3124ac38c57b78b43f8f611024d984c16b952ff67abe28cdfa4d4b"
     },
     {
       "source": "SYSTEM/config/shared/CLEAN_START.json",
@@ -4985,7 +3501,7 @@
         "AI1_Research_Agent/OFFLINE_AUTHORING.md",
         "AI2_Pipeline_Agent/OFFLINE_AUTHORING.md"
       ],
-      "release_sha256": "3d802f23698dc27ab3a761f4d90ed438d528423aea4c0c7dc26e5a98279012ae"
+      "release_sha256": "541925bb1f17d5e16597bffb344eb2f7f4446f2a3a8998f31850d1d5135f921a"
     },
     {
       "source": "SYSTEM/scripts/python/offline_authoring.py",
@@ -5009,7 +3525,7 @@
         "AI1_Research_Agent/STORY_CRAFT.md",
         "AI2_Pipeline_Agent/STORY_CRAFT.md"
       ],
-      "release_sha256": "032f2d48812c5acb4a565402a9fc281649febc109935f81b3b45da6747817579"
+      "release_sha256": "3c27d09c10fc9ed9ba67e6477d72d74d4c725ac65aac02a4ead2196e0665aa8b"
     },
     {
       "source": "../docs/experience-journal.jsonl",
@@ -5034,22 +3550,6 @@
         "AI2_Pipeline_Agent/kit.py"
       ],
       "release_sha256": "622405997f30735f1a6ed26dc1c810112ac269b02b22a566ff705fad9516a2d5"
-    },
-    {
-      "source": "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/package.json",
-      "targets": [
-        "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/package.json",
-        "AI1_Research_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/package.json"
-      ],
-      "release_sha256": "bccdd52ed1cf74a6411f04c503b26f69705f9c4a42a03a89c79f11c2a5c3b37f"
-    },
-    {
-      "source": "SYSTEM/assets/production/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
-      "targets": [
-        "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
-        "AI1_Research_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml"
-      ],
-      "release_sha256": "d187b031a6d77fe4e5109147a4432067b4488e81b1fadfd45698fb53efd0af2f"
     },
     {
       "source": "SYSTEM/scripts/python/scoped_requests.py",
@@ -5129,7 +3629,7 @@
         "AI1_Research_Agent/research_stage.py",
         "AI2_Pipeline_Agent/research_stage.py"
       ],
-      "release_sha256": "bc3cd3b51ff85b99d3dffa28de87650f7535c859e61c702930c03425548a1abf"
+      "release_sha256": "77b76b850596b5fd004622c924e810904b07eadb5c239d1414e4d0fbbdba4252"
     },
     {
       "source": "SYSTEM/scripts/python/adaptive_duration.py",
@@ -5161,7 +3661,7 @@
         "AI1_Research_Agent/EXECUTION_READINESS.md",
         "AI2_Pipeline_Agent/EXECUTION_READINESS.md"
       ],
-      "release_sha256": "cde30b5b8f43c63626180d01f137aed2a25f43c388691f7f6f4dbc54a6b527e7"
+      "release_sha256": "6ba5134dbf4e37bfd03225f5c887c3cf28adf9890eb851c85365122d886d4e0f"
     },
     {
       "source": "SYSTEM/scripts/python/working_recipe.py",
@@ -5193,7 +3693,7 @@
         "AI1_Research_Agent/WORKING_RECIPE.md",
         "AI2_Pipeline_Agent/WORKING_RECIPE.md"
       ],
-      "release_sha256": "e5561363b8d40cc74624a5d1f1a041b403cbe990bcc9cac3546cc8def4ade769"
+      "release_sha256": "c0ee98cb617a3f2bed8471ab402984735c0ec09c08cbe0c2eb1263c75b9aa72c"
     },
     {
       "source": "SYSTEM/scripts/python/current_consent.py",
@@ -5203,7 +3703,7 @@
         "AI1_Research_Agent/TOOLS/current_consent.py",
         "AI2_Pipeline_Agent/TOOLS/current_consent.py"
       ],
-      "release_sha256": "7f2b672c247298e847bfe16f02993617c93bcdbcaa6a2980bb1144ba278941f3"
+      "release_sha256": "fe67980451a482932a43a6ac60f397a9ad376dace5dc24a2f4f20ffd12d5249e"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/current-consent.md",
@@ -5211,7 +3711,7 @@
         "AI1_Research_Agent/CURRENT_CONSENT.md",
         "AI2_Pipeline_Agent/CURRENT_CONSENT.md"
       ],
-      "release_sha256": "b56914f30b30d843b3fd758f4a1b83fd17c812f80c778b433c27a066496d7cfd"
+      "release_sha256": "94e084c31425772aec67a56727acb25a06e630c91ea9b5c1b841c33c2665a05f"
     },
     {
       "source": "SYSTEM/scripts/python/production/timing_source_transition.py",
@@ -5228,34 +3728,12 @@
       "release_sha256": "5b9daf76282a4e8d067074ce4ad6124fe67cd6a94822e533c821077d6b553f21"
     },
     {
-      "source": "SYSTEM/scripts/python/production/authored_svg_board.py",
-      "targets": [
-        "AI2_Pipeline_Agent/authored_svg_board.py"
-      ],
-      "release_sha256": "3bf0ce3f4d1b17e33ccc5e9c3fd125da5d1c75173c23da4839cabc523b44605f"
-    },
-    {
-      "source": "SYSTEM/scripts/python/production/hygiene_source_transition.py",
-      "targets": [
-        "AI2_Pipeline_Agent/hygiene_source_transition.py"
-      ],
-      "release_sha256": "a5114e79df31df2954984d87856dc3f6ca45327599b3e421a280ba2275d99858"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/maintenance-memory.md",
       "targets": [
         "AI1_Research_Agent/maintenance-memory.md",
         "AI2_Pipeline_Agent/maintenance-memory.md"
       ],
-      "release_sha256": "aa990fda8b13f810fa5f94d6cdacc3fe22f5e6cf02c2dce36763ddc79ab31641"
-    },
-    {
-      "source": "SYSTEM/scripts/python/commercial_motion.py",
-      "targets": [
-        "AI1_Research_Agent/commercial_motion.py",
-        "AI2_Pipeline_Agent/commercial_motion.py"
-      ],
-      "release_sha256": "0bb3cfdb90e9029a6bd34dcea8585e398beb2e16fdf72d6bf40d45109cf60091"
+      "release_sha256": "e8383698ab3b5a08114c9d356ad45e6680a170996d3ff62b2db2d0818817b51b"
     },
     {
       "source": "../docs/archive/TOOLCHAIN-RULES/commercial-motion.md",
@@ -5332,7 +3810,7 @@
         "AI1_Research_Agent/workflow_state.py",
         "AI2_Pipeline_Agent/workflow_state.py"
       ],
-      "release_sha256": "e0c3e777c0106a3c11e7811bb342851909d4f0d54c595df353803e838ca29be0"
+      "release_sha256": "a63ce403fa1462e3db7e3634aecb5cf0c39a89e44e83fccc8ab9c46da3c25e38"
     },
     {
       "source": "SYSTEM/scripts/python/checkpoint.py",
@@ -5348,7 +3826,7 @@
         "AI1_Research_Agent/AUDIO_POLICY.json",
         "AI2_Pipeline_Agent/AUDIO_POLICY.json"
       ],
-      "release_sha256": "614af12c21dcad750889edf4aa699348732d2e5b5488ae5bb59ca1aa963d573a"
+      "release_sha256": "132f4d9454951a5ccbac6f3f0060852db9e423186905cd5e1c881cf2b8cdbeaa"
     },
     {
       "source": "SYSTEM/config/shared/AUDIO_ALIASES.json",
@@ -5364,7 +3842,7 @@
         "AI1_Research_Agent/OWNER_AUDIO.md",
         "AI2_Pipeline_Agent/OWNER_AUDIO.md"
       ],
-      "release_sha256": "778f14bff0522c5aaa2aa2baecad4a4054111fbdd311e6f662b486d04a35cbc3"
+      "release_sha256": "0cb7240353f15332ba5ee16c3dcf835be32fcf2f1ecd835656b6a70d6052817d"
     },
     {
       "source": "SYSTEM/scripts/python/quiet_runner.py",
@@ -5380,7 +3858,7 @@
         "AI1_Research_Agent/EXECUTION_HYGIENE.md",
         "AI2_Pipeline_Agent/EXECUTION_HYGIENE.md"
       ],
-      "release_sha256": "abe495a4f600f3952d1ab264e4110d278f430ab17044f21cab889a0028667d5c"
+      "release_sha256": "679edb565a336a61c8fce22580863b578d80a9e65e1c80fdd40669314a573521"
     },
     {
       "source": "SYSTEM/scripts/python/runlog.py",
@@ -5410,7 +3888,7 @@
         "AI1_Research_Agent/STYLE_BRIEF.md",
         "AI2_Pipeline_Agent/STYLE_BRIEF.md"
       ],
-      "release_sha256": "62126182fc5387c5b28ed1de1ea334daaba5e1aa2739a722f461998a14746c32"
+      "release_sha256": "99dbf1ee6a78b8bc902ef432630e4d55b514792eb25182512fadb6496de2537f"
     },
     {
       "source": "SYSTEM/config/shared/motion_tokens.json",
@@ -5429,13 +3907,6 @@
       "release_sha256": "586d28c45539aa4b4511b31b603383eef5d0ea0904a78f2cda3e76f3db091cd1"
     },
     {
-      "source": "SYSTEM/assets/production/profiles/authored-svg/Visual.legacy.tsx",
-      "targets": [
-        "AI2_Pipeline_Agent/profiles/authored-svg/Visual.legacy.tsx"
-      ],
-      "release_sha256": "957cd66edba7a1bb7754ec876d7881bcd7395359e99b4cec7fd6ad98e5a8bf09"
-    },
-    {
       "source": "SYSTEM/scripts/python/routine_consent.py",
       "targets": [
         "AI1_Research_Agent/routine_consent.py",
@@ -5452,27 +3923,12 @@
       "release_sha256": "3a6876d52aa51761a7e584daf0a183fd8823f5f47d2cad24e9e95c0117b5ddea"
     },
     {
-      "source": "SYSTEM/scripts/python/scene_compiler.py",
-      "targets": [
-        "AI1_Research_Agent/scene_compiler.py",
-        "AI2_Pipeline_Agent/scene_compiler.py"
-      ],
-      "release_sha256": "e45e2c9619537ca161033b84d0ee3de3e31f9badfdde5b66b507bd587c3ec975"
-    },
-    {
       "source": "../docs/archive/TOOLCHAIN-RULES/scene-templates.md",
       "targets": [
         "AI1_Research_Agent/SCENE_TEMPLATES.md",
         "AI2_Pipeline_Agent/SCENE_TEMPLATES.md"
       ],
-      "release_sha256": "5b3f8c5e5ca55bb90606a8d0bdca854a9d372e3f9363bb0a56f1b8fc41dcf0ef"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/literal_package_inputs.cjs",
-      "targets": [
-        "AI2_Pipeline_Agent/tools/literal_package_inputs.cjs"
-      ],
-      "release_sha256": "f37a211c22d2706fb5d2c9d746bbd4ed48a02850ada82ff0134d413713176acc"
+      "release_sha256": "717bdab8b38d506525e1c0cf9b4f30684fb4764e0f21e46c7cdb030b581a3b72"
     },
     {
       "source": "SYSTEM/scripts/python/synthetic_test.py",
@@ -5499,14 +3955,6 @@
       "release_sha256": "70602c309248a35f472784745d27b1a6ab6ad90b582764154d4d059691f1eee6"
     },
     {
-      "source": "SYSTEM/scripts/python/render_host.py",
-      "targets": [
-        "AI1_Research_Agent/render_host.py",
-        "AI2_Pipeline_Agent/render_host.py"
-      ],
-      "release_sha256": "42c23f1168b75bd2cd0a4de98294c1df9e0d62f460645f3dfd7d63cfb22fcfa3"
-    },
-    {
       "source": "SYSTEM/scripts/python/review_domain.py",
       "targets": [
         "AI1_Research_Agent/review_domain.py",
@@ -5529,14 +3977,6 @@
         "AI2_Pipeline_Agent/resume_doctor.py"
       ],
       "release_sha256": "4681ab7ef25b3ed1a21bf9f49beba7b4b97b301275b97925046ae48f0e5f4d5e"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/shot-identity.json",
-      "targets": [
-        "AI1_Research_Agent/tools/shot-identity.json",
-        "AI2_Pipeline_Agent/tools/shot-identity.json"
-      ],
-      "release_sha256": "242caa2b5c3ea5d93f06ef87ee1c37b0bc1fae0c7c77143ca7b34ee087f31bd9"
     },
     {
       "source": "SYSTEM/scripts/python/stage_registry.py",
@@ -5568,23 +4008,7 @@
         "AI1_Research_Agent/ledger_quantity_cues.py",
         "AI2_Pipeline_Agent/ledger_quantity_cues.py"
       ],
-      "release_sha256": "1a4a6b0e38996d9ddb8f28631bde704184ea88e60235aa535cc295058683d6bf"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/quantity-identity-spec.json",
-      "targets": [
-        "AI1_Research_Agent/tools/quantity-identity-spec.json",
-        "AI2_Pipeline_Agent/tools/quantity-identity-spec.json"
-      ],
-      "release_sha256": "aad3b203108e9550266ffbcfc068ff3263dee6000a25bd0883ad92d15ce1a863"
-    },
-    {
-      "source": "SYSTEM/runtime/production/tools/quantity-identity-fixtures.json",
-      "targets": [
-        "AI1_Research_Agent/tools/quantity-identity-fixtures.json",
-        "AI2_Pipeline_Agent/tools/quantity-identity-fixtures.json"
-      ],
-      "release_sha256": "adc60a65bc36dec316d7843ab11e18dfa78a9cac6184df7e6ab7de8d82d30ad0"
+      "release_sha256": "ccf4cfd7b668eb6fbf3ddf84924ea592cc8c3474dc758c4b2d658acdeb2bf6f4"
     },
     {
       "source": "SYSTEM/scripts/python/front_common.py",
@@ -5600,7 +4024,7 @@
         "AI1_Research_Agent/front_quantities.py",
         "AI2_Pipeline_Agent/front_quantities.py"
       ],
-      "release_sha256": "df50d45b525611ce0475363783b470512cc5b0077a6fc8a28b415d18e4a66e7c"
+      "release_sha256": "4bd56ac1fb35454b90421c21e6bee4d6db18ba118c99bc5f0694309412e5795c"
     },
     {
       "source": "SYSTEM/scripts/python/front_text.py",
@@ -5608,7 +4032,7 @@
         "AI1_Research_Agent/front_text.py",
         "AI2_Pipeline_Agent/front_text.py"
       ],
-      "release_sha256": "98e7e45bbcb764ae380cab728728f30099dab649c5cc070b427d732883cec5f5"
+      "release_sha256": "e3e027baaa6a278fc12977f5b5031e58a77f022216141b1913dc106fb4c2801f"
     },
     {
       "source": "SYSTEM/scripts/python/front_safety.py",
@@ -5624,7 +4048,7 @@
         "AI1_Research_Agent/front_research.py",
         "AI2_Pipeline_Agent/front_research.py"
       ],
-      "release_sha256": "b649da9de728b4732becd9015d5ff02ee091b31029274f13bce188dfae3fab1c"
+      "release_sha256": "50c3ff7d5d1e5701e48a69089f2e1b8992dd96b072d6c4a84d4b899959f36dcb"
     }
   ],
   "fragments": {
@@ -5653,11 +4077,7 @@
     "AI1_Research_Agent/AUTOMATIC_SPOKEN_QA.md",
     "AI1_Research_Agent/BACKLOG_STATUS.json",
     "AI1_Research_Agent/BOUNDED_EXECUTION.md",
-    "AI1_Research_Agent/BRAND/Banner.jpg",
-    "AI1_Research_Agent/BRAND/Banner.previous.jpg",
-    "AI1_Research_Agent/BRAND/Logo.jpg",
     "AI1_Research_Agent/BRAND/README.md",
-    "AI1_Research_Agent/BRAND/STYLEBOARD.png",
     "AI1_Research_Agent/BRAND_DIRECTION.json",
     "AI1_Research_Agent/BRAND_STYLE.md",
     "AI1_Research_Agent/CHANNEL_CONCEPT_EN.txt",
@@ -5675,15 +4095,6 @@
     "AI1_Research_Agent/Deep_Research.md",
     "AI1_Research_Agent/EPISODE_PACK_CONTRACT.md",
     "AI1_Research_Agent/EVIDENCE/semantic-studies/README.md",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/digital-file-classification/viewer-response.json",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/viewer-response.json",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/padlock-state-change/viewer-response.json",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/study-records.json",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4",
-    "AI1_Research_Agent/EVIDENCE/semantic-studies/workshop-classification/viewer-response.json",
     "AI1_Research_Agent/EVIDENCE_TOOLS.md",
     "AI1_Research_Agent/EXECUTION_HYGIENE.md",
     "AI1_Research_Agent/EXECUTION_READINESS.md",
@@ -5701,17 +4112,14 @@
     "AI1_Research_Agent/OWNER_PREFERENCES.json",
     "AI1_Research_Agent/PIPELINE_GRAPHICS_RULES.md",
     "AI1_Research_Agent/POLICIES.md",
-    "AI1_Research_Agent/PRELISTEN_REVIEW.template.json",
     "AI1_Research_Agent/PRODUCTION_PROFILES.md",
     "AI1_Research_Agent/PRODUCTION_READINESS.md",
     "AI1_Research_Agent/PROJECT_MEMORY/ARTIFACT_INDEX.md",
     "AI1_Research_Agent/PROJECT_MEMORY/CURRENT_STATE.md",
     "AI1_Research_Agent/PROJECT_MEMORY/RESEARCH_REGISTRY.csv",
     "AI1_Research_Agent/PROJECT_MEMORY/UPDATE_PROTOCOL.md",
-    "AI1_Research_Agent/PUBLICATION.template.json",
     "AI1_Research_Agent/QUERY_ARCHITECT_PROMPT.md",
     "AI1_Research_Agent/RED_LINES_CHECKLIST.md",
-    "AI1_Research_Agent/RENDER_OUTPUT.json",
     "AI1_Research_Agent/RENDER_OUTPUT.md",
     "AI1_Research_Agent/RESEARCH_STORY.md",
     "AI1_Research_Agent/ROUTINE_CONSENT.md",
@@ -5728,31 +4136,20 @@
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/README.md",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/package.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/check.cjs",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/state-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/typecheck.log",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/qa/video-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/src/index.tsx",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/filetype-sort/tsconfig.json",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/README.md",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/package.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/check.cjs",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/state-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/typecheck.log",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/qa/video-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/src/index.tsx",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/shape-sort/tsconfig.json",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/README.md",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/package.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/check-state.cjs",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/state-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/typecheck.log",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/qa/video-check.json",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/src/index.tsx",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-examples/svg-reflow/tsconfig.json",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/README.md",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/src/explanation/ExplanationParts.tsx",
-    "AI1_Research_Agent/SKILLS_REF/explanatory-motion-kit/src/explanation/cueMath.ts",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion/SKILL.md",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion/asset-catalog.template.json",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion/attention.md",
@@ -5828,32 +4225,12 @@
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion/verb-contracts.json",
     "AI1_Research_Agent/SKILLS_REF/explanatory-motion/visual-verbs.md",
     "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/SKILL.md",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/CinemaReel.tsx",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/01_ColdOpen.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/02_Flow.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/03_Share.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/04_MapShot.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/05_Ledger.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/06_Impact.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/07_Vault.jpg",
-    "AI1_Research_Agent/SKILLS_REF/premium-dark-3d/reference/frames/contact_sheet_with_transitions.jpg",
     "AI1_Research_Agent/SKILLS_REF/review-animations.SKILL.md",
     "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/README.md",
-    "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/DrawnPath.tsx",
-    "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/StableText.tsx",
-    "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/focusSchedule.ts",
-    "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/math.ts",
-    "AI1_Research_Agent/SKILLS_REF/svg-flow-kit/src/pathAdapter.ts",
     "AI1_Research_Agent/SKILLS_REF/typography-kit/FONT_PROVENANCE.json",
     "AI1_Research_Agent/SKILLS_REF/typography-kit/README.md",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/InterVariable.woff2",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/Manrope-Variable.ttf",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/OFL.txt",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/SpaceGrotesk-Variable.ttf",
     "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/manrope-OFL.txt",
     "AI1_Research_Agent/SKILLS_REF/typography-kit/public/fonts/spacegrotesk-OFL.txt",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/src/fonts.ts",
-    "AI1_Research_Agent/SKILLS_REF/typography-kit/src/typographyRoles.ts",
     "AI1_Research_Agent/START_PROMPT.md",
     "AI1_Research_Agent/STORY_CRAFT.md",
     "AI1_Research_Agent/STYLE_BRIEF.md",
@@ -5862,7 +4239,6 @@
     "AI1_Research_Agent/STYLE_REFERENCE/REFERENCE.json",
     "AI1_Research_Agent/THIRD_PARTY/mattpocock-skills-LICENSE.txt",
     "AI1_Research_Agent/THUMBNAIL_POLICY.md",
-    "AI1_Research_Agent/THUMBNAIL_REVIEW.template.json",
     "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/Outlier-to-Audit-Handoff-v1.1.2.md",
     "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/README_WORKFLOW.md",
     "AI1_Research_Agent/TOOLS/Universal_System-v1.3.2/YouTube-Analytics-Snapshot-Template.csv",
@@ -5885,7 +4261,6 @@
     "AI1_Research_Agent/TOOLS/evidence_tools.py",
     "AI1_Research_Agent/TOOLS/owner_state.py",
     "AI1_Research_Agent/TOOLS/research_bridge.py",
-    "AI1_Research_Agent/TOOLS/thumbnail_contract.py",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/.env.example",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/.gitignore",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/CAPABILITY_MATRIX.md",
@@ -5894,52 +4269,38 @@
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/THIRD_PARTY_NOTICES.md",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/analysis.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/cli.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/cli.js",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/collector.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/comments.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/constants.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/data-api.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/doctor.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/importer.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/input.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/report.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/schemas.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/schemas.js",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-gate.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-sources.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript-sources.js",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/transcript.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/util.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/validate.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.d.ts",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js",
-    "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/dist/youtube.js.map",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/eslint.config.js",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/package-lock.json",
     "AI1_Research_Agent/TOOLS/youtube-content-audit-collector-v1.3.1/package.json",
@@ -6044,7 +4405,6 @@
     "AI1_Research_Agent/checkpoint_safety.py",
     "AI1_Research_Agent/client_profile.py",
     "AI1_Research_Agent/commercial-motion.json",
-    "AI1_Research_Agent/commercial_motion.py",
     "AI1_Research_Agent/continuation_state.py",
     "AI1_Research_Agent/current_consent.py",
     "AI1_Research_Agent/exact-environment.json",
@@ -6066,12 +4426,10 @@
     "AI1_Research_Agent/owner_state.py",
     "AI1_Research_Agent/parse.py",
     "AI1_Research_Agent/presentation_identity.py",
-    "AI1_Research_Agent/profiles/authored-svg/Visual.motion.tsx",
     "AI1_Research_Agent/project_transaction.py",
     "AI1_Research_Agent/project_workflow.py",
     "AI1_Research_Agent/quantity_identity.py",
     "AI1_Research_Agent/quiet_runner.py",
-    "AI1_Research_Agent/render_host.py",
     "AI1_Research_Agent/research_stage.py",
     "AI1_Research_Agent/resume_doctor.py",
     "AI1_Research_Agent/review_domain.py",
@@ -6079,11 +4437,8 @@
     "AI1_Research_Agent/review_workflow.py",
     "AI1_Research_Agent/routine_consent.py",
     "AI1_Research_Agent/runlog.py",
-    "AI1_Research_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/package.json",
-    "AI1_Research_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
     "AI1_Research_Agent/runtime_env.py",
     "AI1_Research_Agent/runtime_reuse.py",
-    "AI1_Research_Agent/scene_compiler.py",
     "AI1_Research_Agent/scoped_requests.py",
     "AI1_Research_Agent/script_locks.py",
     "AI1_Research_Agent/shot_identity.py",
@@ -6093,17 +4448,11 @@
     "AI1_Research_Agent/synthetic_test.py",
     "AI1_Research_Agent/test_automatic_spoken_qa.py",
     "AI1_Research_Agent/test_prompt_markdown.py",
-    "AI1_Research_Agent/tools/quantity-identity-fixtures.json",
-    "AI1_Research_Agent/tools/quantity-identity-spec.json",
-    "AI1_Research_Agent/tools/shot-identity.json",
     "AI1_Research_Agent/tools/timing_triage.py",
-    "AI1_Research_Agent/visual_direction.py",
     "AI1_Research_Agent/workflow.json",
     "AI1_Research_Agent/workflow_checks.py",
     "AI1_Research_Agent/workflow_state.py",
     "AI1_Research_Agent/working_recipe.py",
-    "AI2_Pipeline_Agent/.github/workflows/render-final.yml",
-    "AI2_Pipeline_Agent/.gitignore",
     "AI2_Pipeline_Agent/ADAPTIVE_DURATION.md",
     "AI2_Pipeline_Agent/AI1_AUTONOMY.md",
     "AI2_Pipeline_Agent/AI2_VISUAL_EVIDENCE.template.md",
@@ -6115,11 +4464,7 @@
     "AI2_Pipeline_Agent/AUDIO_WORKFLOW.md",
     "AI2_Pipeline_Agent/BACKLOG_STATUS.json",
     "AI2_Pipeline_Agent/BOUNDED_EXECUTION.md",
-    "AI2_Pipeline_Agent/BRAND/Banner.jpg",
-    "AI2_Pipeline_Agent/BRAND/Banner.previous.jpg",
-    "AI2_Pipeline_Agent/BRAND/Logo.jpg",
     "AI2_Pipeline_Agent/BRAND/README.md",
-    "AI2_Pipeline_Agent/BRAND/STYLEBOARD.png",
     "AI2_Pipeline_Agent/BRAND_DIRECTION.json",
     "AI2_Pipeline_Agent/BRAND_STYLE.md",
     "AI2_Pipeline_Agent/CHANNEL_CONCEPT_EN.txt",
@@ -6137,103 +4482,10 @@
     "AI2_Pipeline_Agent/EPISODE_PACK_CONTRACT.md",
     "AI2_Pipeline_Agent/EPISODE_SKELETON/README.md",
     "AI2_Pipeline_Agent/EPISODE_SKELETON/STYLE_KIT.md",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/package.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/pnpm-lock.yaml",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/props.draft.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/props.final.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/audio/.gitkeep",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/InterVariable.woff2",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/OFL.txt",
     "AI2_Pipeline_Agent/EPISODE_SKELETON/public/fonts/README.md",
     "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/README.md",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/glitch.wav",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/hit.wav",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/riser.wav",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/tick.wav",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/public/sfx/whoosh.wav",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/remotion.config.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/render-policy.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/Episode.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/ProductionCue.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/Root.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/CinemaCanvas.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/CinemaShot.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/MotionStage.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/atmos.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/camera.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/direction.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/floor.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/fx.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/geometry.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/grain.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/index.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/materials.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/math.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/HighlightSweep.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/LedgerCard.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/overlays/TerminalBlock.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/own.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Banknote.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Building.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Chip.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Coin.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Container.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Crane.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Data.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Factory.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/GeoMap.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Ledger.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Pipe.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Road.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Scale.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/ServerRack.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Shatter.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Ship.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Tank.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Timeline.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Valve.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Vault.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/Wafer.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/props/index.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/rig.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/settledMotion.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/transitions.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/cinema/type.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/brand.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/cinema.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/meta.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/render-output.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/spans.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/storyboard.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/thumbnails.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.estimated.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.json",
     "AI2_Pipeline_Agent/EPISODE_SKELETON/src/data/timing.json.README.md",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/CinemaReel.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/DevRoot.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/gibraltar-map.json",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/dev/index.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/fonts.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/index.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/formatMetric.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/physicalData.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/sync.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/timing.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/lib/windows.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/scenes/Shot_1_1.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/scenes/ThumbnailStill.tsx",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/src/theme.ts",
-    "AI2_Pipeline_Agent/EPISODE_SKELETON/tsconfig.json",
     "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/README.md",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/digital-file-classification/Pipeline_Classification_DRAFT_10s.mp4",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/digital-file-classification/viewer-response.json",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/Pipeline_Identity_Contrast_DRAFT_10s.webm",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/identity-vs-replacement-contrast/viewer-response.json",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/padlock-state-change/Pipeline_StateChange_DRAFT_10s.webm",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/padlock-state-change/viewer-response.json",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/study-records.json",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/workshop-classification/Pipeline_Workshop_DRAFT_10s.mp4",
-    "AI2_Pipeline_Agent/EVIDENCE/semantic-studies/workshop-classification/viewer-response.json",
     "AI2_Pipeline_Agent/EVIDENCE_TOOLS.md",
     "AI2_Pipeline_Agent/EXECUTION_HYGIENE.md",
     "AI2_Pipeline_Agent/EXECUTION_READINESS.md",
@@ -6252,15 +4504,12 @@
     "AI2_Pipeline_Agent/OWNER_PREFERENCES.json",
     "AI2_Pipeline_Agent/PIPELINE_GRAPHICS_RULES.md",
     "AI2_Pipeline_Agent/POLICIES.md",
-    "AI2_Pipeline_Agent/PRELISTEN_REVIEW.template.json",
     "AI2_Pipeline_Agent/PRODUCTION_PROFILES.md",
     "AI2_Pipeline_Agent/PRODUCTION_READINESS.md",
     "AI2_Pipeline_Agent/PROJECT_MEMORY/ARTIFACT_INDEX.md",
     "AI2_Pipeline_Agent/PROJECT_MEMORY/CURRENT_STATE.md",
     "AI2_Pipeline_Agent/PROJECT_MEMORY/RESEARCH_REGISTRY.csv",
     "AI2_Pipeline_Agent/PROJECT_MEMORY/UPDATE_PROTOCOL.md",
-    "AI2_Pipeline_Agent/PUBLICATION.template.json",
-    "AI2_Pipeline_Agent/ProductionCue.tsx",
     "AI2_Pipeline_Agent/RED_LINES_CHECKLIST.md",
     "AI2_Pipeline_Agent/REMOTION_EPISODE_DELIVERY.md",
     "AI2_Pipeline_Agent/REMOTION_PRODUCTION.md",
@@ -6282,31 +4531,20 @@
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/README.md",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/package.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/check.cjs",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/state-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/typecheck.log",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/qa/video-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/src/index.tsx",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/filetype-sort/tsconfig.json",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/README.md",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/package.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/check.cjs",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/state-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/typecheck.log",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/qa/video-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/src/index.tsx",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/shape-sort/tsconfig.json",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/README.md",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/package.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/check-state.cjs",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/state-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/typecheck.log",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/qa/video-check.json",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/src/index.tsx",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-examples/svg-reflow/tsconfig.json",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/README.md",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/src/explanation/ExplanationParts.tsx",
-    "AI2_Pipeline_Agent/SKILLS/explanatory-motion-kit/src/explanation/cueMath.ts",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion/SKILL.md",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion/asset-catalog.template.json",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion/attention.md",
@@ -6382,15 +4620,6 @@
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion/verb-contracts.json",
     "AI2_Pipeline_Agent/SKILLS/explanatory-motion/visual-verbs.md",
     "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/SKILL.md",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/CinemaReel.tsx",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/01_ColdOpen.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/02_Flow.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/03_Share.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/04_MapShot.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/05_Ledger.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/06_Impact.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/07_Vault.jpg",
-    "AI2_Pipeline_Agent/SKILLS/premium-dark-3d/reference/frames/contact_sheet_with_transitions.jpg",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/SKILL.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/REFERENCE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-captions/display-captions.md",
@@ -6404,33 +4633,18 @@
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-interactivity/inline-effects.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/REFERENCE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/TECHNIQUE.md",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/CesiumFlythrough.tsx",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/cesium-path.json",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/city-path.json",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/example-Root.tsx",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/flight-path.ts",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/assets/sample-river.geojson",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-data-sources.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-flyover-architecture.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/references/3d-troubleshooting.md",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/cesium/scripts/prep-cesium-path.mjs",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/mapbox/TECHNIQUE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/mapbox/references/render-stability.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maplibre/TECHNIQUE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maplibre/references/render-stability.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/TECHNIQUE.md",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/CountryLabel.tsx",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/MapTilerVectorElement.ts",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/RiverReveal.tsx",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/example-Root.tsx",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/country-meta.json",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/sample-data/yarlung-flow.json",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/assets/tokens.ts",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-data-sources.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-explainer-architecture.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/map-geo-prep.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/references/render-stability.md",
-    "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/maptiler/scripts/prep-geo.mjs",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-maps/techniques/static-map/TECHNIQUE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/3d.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-markup/REFERENCE.md",
@@ -6477,21 +4691,10 @@
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-studio/REFERENCE.md",
     "AI2_Pipeline_Agent/SKILLS/remotion-best-practices/remotion-upgrade/REFERENCE.md",
     "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/README.md",
-    "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/DrawnPath.tsx",
-    "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/StableText.tsx",
-    "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/focusSchedule.ts",
-    "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/math.ts",
-    "AI2_Pipeline_Agent/SKILLS/svg-flow-kit/src/pathAdapter.ts",
     "AI2_Pipeline_Agent/SKILLS/typography-kit/FONT_PROVENANCE.json",
     "AI2_Pipeline_Agent/SKILLS/typography-kit/README.md",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/InterVariable.woff2",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/Manrope-Variable.ttf",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/OFL.txt",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/SpaceGrotesk-Variable.ttf",
     "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/manrope-OFL.txt",
     "AI2_Pipeline_Agent/SKILLS/typography-kit/public/fonts/spacegrotesk-OFL.txt",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/src/fonts.ts",
-    "AI2_Pipeline_Agent/SKILLS/typography-kit/src/typographyRoles.ts",
     "AI2_Pipeline_Agent/START_PROMPT.md",
     "AI2_Pipeline_Agent/STORY_CRAFT.md",
     "AI2_Pipeline_Agent/STYLE_BRIEF.md",
@@ -6500,7 +4703,6 @@
     "AI2_Pipeline_Agent/STYLE_REFERENCE/REFERENCE.json",
     "AI2_Pipeline_Agent/THIRD_PARTY/mattpocock-skills-LICENSE.txt",
     "AI2_Pipeline_Agent/THUMBNAIL_POLICY.md",
-    "AI2_Pipeline_Agent/THUMBNAIL_REVIEW.template.json",
     "AI2_Pipeline_Agent/TOOLS/artifact_security.py",
     "AI2_Pipeline_Agent/TOOLS/current_consent.py",
     "AI2_Pipeline_Agent/TOOLS/evidence_templates.json",
@@ -6516,7 +4718,6 @@
     "AI2_Pipeline_Agent/YOUTUBE_ACCESS_POLICY.md",
     "AI2_Pipeline_Agent/adaptive_duration.py",
     "AI2_Pipeline_Agent/artifact_security.py",
-    "AI2_Pipeline_Agent/audioflow/DiagnosticNarration.tsx",
     "AI2_Pipeline_Agent/audioflow/__init__.py",
     "AI2_Pipeline_Agent/audioflow/__main__.py",
     "AI2_Pipeline_Agent/audioflow/cli.py",
@@ -6528,32 +4729,21 @@
     "AI2_Pipeline_Agent/audioflow/ctc_worker.py",
     "AI2_Pipeline_Agent/audioflow/owner_audio.py",
     "AI2_Pipeline_Agent/audioflow/providers.py",
-    "AI2_Pipeline_Agent/audioflow/remotion.py",
     "AI2_Pipeline_Agent/audioflow/spoken.py",
     "AI2_Pipeline_Agent/audioflow/tolerant.py",
     "AI2_Pipeline_Agent/audioflow/web_package.py",
     "AI2_Pipeline_Agent/audioflow/workflow.py",
-    "AI2_Pipeline_Agent/authored_svg_board.py",
     "AI2_Pipeline_Agent/build_identity.py",
     "AI2_Pipeline_Agent/channel_contract.py",
-    "AI2_Pipeline_Agent/check.py",
-    "AI2_Pipeline_Agent/check_brand.py",
-    "AI2_Pipeline_Agent/check_direction_contract.py",
-    "AI2_Pipeline_Agent/check_motion_approval.py",
-    "AI2_Pipeline_Agent/check_motion_profile.py",
-    "AI2_Pipeline_Agent/check_motion_timeline.py",
-    "AI2_Pipeline_Agent/check_stagecraft.py",
     "AI2_Pipeline_Agent/checkpoint.py",
     "AI2_Pipeline_Agent/checkpoint_safety.py",
     "AI2_Pipeline_Agent/client_profile.py",
     "AI2_Pipeline_Agent/commercial-motion.json",
-    "AI2_Pipeline_Agent/commercial_motion.py",
     "AI2_Pipeline_Agent/continuation_state.py",
     "AI2_Pipeline_Agent/current_consent.py",
     "AI2_Pipeline_Agent/exact-environment.json",
     "AI2_Pipeline_Agent/execution-context.json",
     "AI2_Pipeline_Agent/execution_readiness.py",
-    "AI2_Pipeline_Agent/hygiene_source_transition.py",
     "AI2_Pipeline_Agent/isolated_launcher.py",
     "AI2_Pipeline_Agent/isolated_worker.py",
     "AI2_Pipeline_Agent/kit.py",
@@ -6571,22 +4761,10 @@
     "AI2_Pipeline_Agent/owner_timing.py",
     "AI2_Pipeline_Agent/parse.py",
     "AI2_Pipeline_Agent/presentation_identity.py",
-    "AI2_Pipeline_Agent/production_guard.py",
-    "AI2_Pipeline_Agent/production_profiles.py",
-    "AI2_Pipeline_Agent/profiles/authored-svg/AudioFlowDiagnosticNarration.tsx",
-    "AI2_Pipeline_Agent/profiles/authored-svg/FinalMasterNarration.tsx",
-    "AI2_Pipeline_Agent/profiles/authored-svg/Visual.legacy.tsx",
-    "AI2_Pipeline_Agent/profiles/authored-svg/Visual.motion.tsx",
-    "AI2_Pipeline_Agent/profiles/authored-svg/episode-body.txt",
-    "AI2_Pipeline_Agent/profiles/authored-svg/finalMaster.ts",
-    "AI2_Pipeline_Agent/profiles/authored-svg/render-preview.py",
     "AI2_Pipeline_Agent/project_transaction.py",
     "AI2_Pipeline_Agent/project_workflow.py",
-    "AI2_Pipeline_Agent/publishing.py",
     "AI2_Pipeline_Agent/quantity_identity.py",
     "AI2_Pipeline_Agent/quiet_runner.py",
-    "AI2_Pipeline_Agent/render-output.json",
-    "AI2_Pipeline_Agent/render_host.py",
     "AI2_Pipeline_Agent/research_stage.py",
     "AI2_Pipeline_Agent/resume_doctor.py",
     "AI2_Pipeline_Agent/review_domain.py",
@@ -6595,21 +4773,11 @@
     "AI2_Pipeline_Agent/reviewed_estimate.py",
     "AI2_Pipeline_Agent/routine_consent.py",
     "AI2_Pipeline_Agent/runlog.py",
-    "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/modern-2026-10/package.json",
-    "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/modern-2026-10/pnpm-lock.yaml",
-    "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/package.json",
-    "AI2_Pipeline_Agent/runtime-assets/runtime-profiles/proven-svg-4.0.534/pnpm-lock.yaml",
     "AI2_Pipeline_Agent/runtime_env.py",
     "AI2_Pipeline_Agent/runtime_reuse.py",
-    "AI2_Pipeline_Agent/scene_compiler.py",
     "AI2_Pipeline_Agent/scoped_requests.py",
     "AI2_Pipeline_Agent/script_locks.py",
-    "AI2_Pipeline_Agent/semantic/MODEL_SUPPORT.json",
     "AI2_Pipeline_Agent/semantic/README.md",
-    "AI2_Pipeline_Agent/semantic/cases_seed.jsonl",
-    "AI2_Pipeline_Agent/semantic/requirements.txt",
-    "AI2_Pipeline_Agent/semantic/semantic_eval.py",
-    "AI2_Pipeline_Agent/semantic/semantic_review.py",
     "AI2_Pipeline_Agent/shot_identity.py",
     "AI2_Pipeline_Agent/silent_comprehension.py",
     "AI2_Pipeline_Agent/smoke.cjs",
@@ -6654,38 +4822,15 @@
     "AI2_Pipeline_Agent/test_typography_shots_v1320.py",
     "AI2_Pipeline_Agent/test_v422_sync_qa.py",
     "AI2_Pipeline_Agent/test_window_contract.py",
-    "AI2_Pipeline_Agent/thumbnail_contract.py",
     "AI2_Pipeline_Agent/timing_source_transition.py",
     "AI2_Pipeline_Agent/tools/align_timing.py",
-    "AI2_Pipeline_Agent/tools/check_motion_hold.py",
-    "AI2_Pipeline_Agent/tools/check_presentation_imports.cjs",
-    "AI2_Pipeline_Agent/tools/image_evidence_workbench.py",
-    "AI2_Pipeline_Agent/tools/imported-master-scan.cjs",
-    "AI2_Pipeline_Agent/tools/jsx-sync-scan.cjs",
-    "AI2_Pipeline_Agent/tools/literal_package_inputs.cjs",
-    "AI2_Pipeline_Agent/tools/motion_diagnostics.py",
-    "AI2_Pipeline_Agent/tools/prepare_comprehension_test.py",
-    "AI2_Pipeline_Agent/tools/production-scan.cjs",
-    "AI2_Pipeline_Agent/tools/quantity-identity-fixtures.json",
-    "AI2_Pipeline_Agent/tools/quantity-identity-spec.json",
-    "AI2_Pipeline_Agent/tools/requirements-align.txt",
-    "AI2_Pipeline_Agent/tools/shot-identity.json",
-    "AI2_Pipeline_Agent/tools/storyboard-scan.cjs",
-    "AI2_Pipeline_Agent/tools/svg-structure-scan.cjs",
-    "AI2_Pipeline_Agent/tools/test-props.cjs",
-    "AI2_Pipeline_Agent/tools/test-style.cjs",
     "AI2_Pipeline_Agent/tools/test_explanation_kit.cjs",
     "AI2_Pipeline_Agent/tools/test_focus_schedule.cjs",
     "AI2_Pipeline_Agent/tools/test_motion_runtime.cjs",
     "AI2_Pipeline_Agent/tools/test_svg_flow.cjs",
     "AI2_Pipeline_Agent/tools/timing_triage.py",
-    "AI2_Pipeline_Agent/tools/vendor/typescript/LICENSE.txt",
     "AI2_Pipeline_Agent/tools/vendor/typescript/README.md",
-    "AI2_Pipeline_Agent/tools/vendor/typescript/ThirdPartyNoticeText.txt",
-    "AI2_Pipeline_Agent/tools/vendor/typescript/package.json",
-    "AI2_Pipeline_Agent/tools/vendor/typescript/typescript.js",
     "AI2_Pipeline_Agent/tts.py",
-    "AI2_Pipeline_Agent/visual_direction.py",
     "AI2_Pipeline_Agent/workflow.json",
     "AI2_Pipeline_Agent/workflow_checks.py",
     "AI2_Pipeline_Agent/workflow_state.py",
