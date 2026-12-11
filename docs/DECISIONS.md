@@ -4016,3 +4016,10 @@ by live code was kept and is named as kept.
   (`LEGACY_MARKER`) is retained for now: it is the fail-closed
   surface for a record-less episode directory, named in the
   E2/E9/E10 disposition.
+- Completion (CI 48832136554 red on a9c1e522): the
+  acceptance fixture `test_auto_audio_route.gate_record`
+  modelled a legacy-era record with no episode identity;
+  under the one ruleset it failed the production line
+  closed. The fixture now carries its legacy identity
+  (`e10-synthetic-fixture`) — the record it models was
+  always a pre-line episode. No verdict code changed.

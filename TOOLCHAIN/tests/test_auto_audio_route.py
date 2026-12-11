@@ -141,12 +141,17 @@ class AutomaticRoute(unittest.TestCase):
   # carries only a bare voice seal, so bind the comparison
   # stage and the voice stage to synthetic artifacts and
   # chain the voice entry to the comparison entry, exactly
-  # as a record sealed by the tooling reads.
+  # as a record sealed by the tooling reads. The record
+  # carries its legacy episode identity (e10): since era
+  # deletion family 2 an identity-less open record is judged
+  # by the one E19+ ruleset and fails the production line
+  # closed, so a legacy-era fixture must say which episode
+  # it models.
   import episode_state as ES
   comp_bytes=b'{"synthetic":"TEST ONLY comparison"}\n';voice_bytes=b'SYNTHETIC TEST ONLY voice record\n'
   (self.root/'comparison.json').write_bytes(comp_bytes);(self.root/'voice.md').write_bytes(voice_bytes)
   comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True}
-  rec=json.loads((self.root/'episode-state.json').read_text());rec['stages']['comparison']=comp
+  rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e10-synthetic-fixture';rec['stages']['comparison']=comp
   rec['stages']['voice'].update(artifact='voice.md',sha256=C.sha(voice_bytes),prev_digest=ES._entry_digest(comp))
   rec['state_sha256']=ES._seal(rec);(self.root/'episode-state.json').write_text(json.dumps(rec))
  def test_tts_parts_default_refuses_split(self):
