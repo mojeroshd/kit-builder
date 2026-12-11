@@ -312,3 +312,29 @@ docs/PER-VIDEO-CHECKLIST.md.
   paste the production GitHub token there. Lumosel is out of the
   roster (HTTP 403 paid-plans-only, 2026-12-06; DECISIONS roster
   entry 2026-12-10) — do not route consultations to it.
+
+### nanoMuse box agent (slow, non-urgent work only)
+
+- **Capability:** an extra always-on agent (nanoMuse 1.0.11,
+  open-source) on the never-used box `boxes-render-proj3`, for
+  background tasks that do not need a fast answer. Owner ruling
+  2026-12-10: use it anytime for non-urgent work.
+- **Model:** free DeepSeek via the owner's Numes key
+  (`deepseek/deepseek-v4.1-flash:free`, base
+  `https://api.numes.ai/api/v1`); key lives only in the box
+  `~/nanomuse/.env` (0600). Xingchi rejects nanoMuse as a client
+  (403, listed coding clients only) — do not retry that route.
+- **Invoke (agent):** dvb exec to the box, then
+  `cd ~/nanomuse && .venv/bin/nanomuse run "<task>"`.
+  Service: `nanomuse serve` on port 8787 via `run-serve.sh`
+  (self-restarting); a 15-minute keep-alive touches the box and
+  restarts the service if down (boxes pause when idle).
+- **Owner access:** stable project URL
+  https://user-dev-easm6mhar6pivs6yohnn2iahp4.onboxes.dev
+  (Boxes.dev project URL `nanomuse`, claimed by the box, routed
+  to port 8787); sign-in token is `NANOMUSE_SERVER_TOKEN` in the
+  box `.env` — never commit it. Verified from outside
+  2026-12-10: `/api/health` → `{"ok":true,"auth":true}`.
+- **Limits:** very slow (free model). Never put it on a
+  deadline path, never give it credentials beyond its own key,
+  and re-verify it answers before relying on a result.

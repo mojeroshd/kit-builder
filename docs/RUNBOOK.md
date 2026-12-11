@@ -784,3 +784,15 @@ Exercised under the recorded Gate 3 consent: Gemini TTS (voice Charon, free tier
 - **final_gates advisory additions (shadow first, lean contract; wired 2026-12-10, verifier item 2):** `final_gates.py` invokes `small_speaker_check.py` (inputs `--narration-stem`/`--bed-stem`, forwarded by `render_chunks.py --narration-stem/--bed-stem`) and `unexpected_text_scan.py` (inputs `--text-scan-manifest/-shotlist/-pool/-stills-dir`, forwarded by `render_chunks.py --pool` with its `--shotlist/--manifest/--stills-dir`) and records both verdicts on `advisory:`/`advisory_detail:` output lines (also carried into the join's recorded final_gates detail). Advisory FAIL/INCOMPLETE/NOT_RUN never changes the blocking verdict or exit code; absent inputs record NOT_RUN with the reason, never a silent skip. Promotion after two shadow episodes with calibration. OCR bound: at most 12 stills by default (`--text-scan-max-stills`), evenly sampled across the stills dir — OCR cost measured 2026-12-10: tesseract --psm 11 took 26 s on one contact sheet, and each still takes several passes, so the scan is sampled, never whole-pack, on the render path.
 - **Backup-route renders:** when the box/backup route renders, `film_parity_check.py` compares against the main-route film before publication; viewer-visible identity required, byte identity not.
 - **conversion_checks promotion:** shadow from 2026-12-10; promotion to blocking only after two shadow episodes (E18, E19) with zero false blocks on shipped-calibration packets, recorded in DECISIONS at promotion.
+
+## nanoMuse box agent (owner order 2026-12-10)
+
+Extra agent on the never-used box `boxes-render-proj3` for
+non-urgent background work only — free DeepSeek model, very slow.
+Invoke: dvb exec to the box, `cd ~/nanomuse && .venv/bin/nanomuse
+run "<task>"`. Owner opens
+https://user-dev-easm6mhar6pivs6yohnn2iahp4.onboxes.dev and signs
+in with `NANOMUSE_SERVER_TOKEN` from the box `~/nanomuse/.env`
+(never committed). Keep-alive touches the box every 15 minutes
+and restarts the service if down. Detail: CAPABILITIES.md
+"nanoMuse box agent".
