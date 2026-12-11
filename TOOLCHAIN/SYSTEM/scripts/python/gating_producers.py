@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers (lean-contract migration, 2026-12-10).
 
-The ten gating registry ids: the nine that had no producer after
+The eleven gating registry ids: the nine that had no producer after
 red-team landed 1 (seventh verdict A) — their verdicts
 could only be declared, so release_check read them
 INCOMPLETE and no complete packet could release:
@@ -28,6 +28,11 @@ INCOMPLETE and no complete packet could release:
                                   recompute re-derives the
                                   comparison evidence, not
                                   only the comparison seal)
+  stage.x8_claim_verification     _claim_verification_
+                                  errors (Batch C item 12:
+                                  deciding claim_binding
+                                  member from episode 19;
+                                  NOT_APPLICABLE below)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
   render.preflight_binding        package_render_inputs.
@@ -55,7 +60,7 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the ten ids, the packet
+schema 1, carrying exactly the eleven ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
 package_sha256, render_inputs_sha256} (null where the
@@ -102,6 +107,7 @@ GATING_IDS = (
     'stage.seal_trust_bindings',
     'stage.adjudication_release',
     'stage.m1_comparison_evidence',
+    'stage.x8_claim_verification',
     'upload.package_metadata',
     'render.preflight_binding',
 )
@@ -323,6 +329,37 @@ def _state_verdicts(state_path, episode):
         if isinstance(entry, dict) and not m1_vacuity
         else [],
         m1_vacuity)
+    # x8_claim_verification (Batch C item 12): the
+    # deciding claim-binding seal re-derived for
+    # release. Below episode 19 the check does not
+    # judge the episode: NOT_APPLICABLE under the
+    # registry's na_allowed grandfather entry, never a
+    # vacuous PASS and never an INCOMPLETE that would
+    # block an E18 release X8 never governed.
+    entry = entries.get('text_lock')
+    x8_vacuity = vacuity('text_lock')
+    if x8_vacuity is None and ep_num is not None \
+            and ep_num < E.CLAIM_VERIFICATION_FROM_EPISODE:
+        out['stage.x8_claim_verification'] = (
+            'NOT_APPLICABLE',
+            ['episode ' + str(ep_num) + ' stands below '
+             'the X8 era (episode '
+             + str(E.CLAIM_VERIFICATION_FROM_EPISODE)
+             + '+) — never re-judged'])
+    elif x8_vacuity is None and ep_num is None:
+        out['stage.x8_claim_verification'] = (
+            'INCOMPLETE',
+            ['no episode identity — cannot prove the '
+             'pre-X8 exemption'])
+    else:
+        out['stage.x8_claim_verification'] = _verdict(
+            E._claim_verification_errors(
+                entry, base=base,
+                record_path=str(state_path),
+                ep_num=ep_num)
+            if isinstance(entry, dict) and not x8_vacuity
+            else [],
+            x8_vacuity)
     # seal_trust_bindings + adjudication_release share
     # the full_render binding run; see module docstring
     # for the exact adjudication derivation.
@@ -418,7 +455,7 @@ def _render_verdict(inputs_path):
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
-    exactly the ten gating ids."""
+    exactly the eleven gating ids."""
     verdicts, state_sha = _state_verdicts(state, episode)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)

@@ -193,7 +193,7 @@ def _producer_origin(doc, verdicts, what):
             raise ReleaseRefused(
                 f"{what} claims kind gating_verdicts but "
                 "does not carry schema 1 and exactly the "
-                "ten gating-producer ids — not the "
+                "eleven gating-producer ids — not the "
                 "producer's output")
         evidence = doc.get("evidence")
         if not isinstance(evidence, dict):
@@ -592,7 +592,7 @@ def release_check(release_path, film_path, verdict_paths,
                 "packet names the master by hash, not "
                 "the caller")
         # A: producer-owned ids count only from their
-        # producer's document. The ten gating ids
+        # producer's document. The eleven gating ids
         # (gating_producers.py) and the conversion ids
         # (conversion_checks.py, incl. the deciding P2
         # precondition) declared in any other document

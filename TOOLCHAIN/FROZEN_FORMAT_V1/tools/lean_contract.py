@@ -472,7 +472,11 @@ def excused_layers(record):
 # entries; tool.quota_guard was deleted with the dead
 # dispatch cluster 2026-12-10 (no production consumer),
 # leaving 126 entries; stage.m1_comparison_evidence
-# (verifier item 8, 2026-12-10) brought it to 127. The counts are
+# (verifier item 8, 2026-12-10) brought it to 127;
+# Batch C item 12 (2026-12-10) registered the four
+# seals that had no row — T6 demand, X8 claim
+# verification, the typed production line, and the M1
+# per-competitor floor — bringing it to 131. The counts are
 # pinned by lean_contract_registry_tests.py (AST
 # duplicate-key test: a duplicated dict key would
 # silently drop an entry).
@@ -538,7 +542,18 @@ def excused_layers(record):
 # validator entry, not per family entry. Per-entry
 # blocks_today=True totals 85 (111 after WS2-WS6; 92
 # after the flip demoted the nineteen advisory/shadow
-# blockers; 93 with stage.m1_comparison_evidence).
+# blockers; 93 with stage.m1_comparison_evidence; 96
+# after Batch C item 12 — X8 deciding, T6 + line
+# bookkeeping stage-seal blockers, comparison floor
+# counted at M1). The ONE published blocking number is
+# release_blocking_ids(): 88 checks block release
+# (73 six-category members + 11 preconditions + 4
+# carve-outs), stated in docs/RULES.md C03 and pinned
+# against the code by the registry tests. Every other
+# blocks_today=True row is bookkeeping: it blocks a
+# stage seal or a channel operation, is reported, and
+# does not decide release — blocks_today alone was
+# never the release count, and now the labels say so.
 #
 # Consumers today (flip, 2026-12-10): release_check
 # recomputes category_report/release_ready and DECIDES
@@ -1062,6 +1077,67 @@ CHECK_REGISTRY = {
                 'Categorised claim_binding: the competitor '
                 'evidence is what the gap/claim treatment '
                 'binds to (the D16 placement pattern).'},
+    'stage.t6_demand_evidence': {
+        'home': 'docs/STAGE_RULES.md', 'category': None,
+        'role': 'operational', 'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'stages': ('topic',),
+        'note': 'T6 [machine] demand evidence (Batch C '
+                'item 12 registration): dated typed '
+                'Gate-1 autocomplete/Trends/outlier '
+                'artifacts for the exact query gate the '
+                'topic seal from episode 19. Demand is '
+                'not one of the six release facts, so '
+                'bookkeeping: blocks the topic seal, '
+                'reported, never decides release.'},
+    'stage.x8_claim_verification': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'stages': ('text_lock', 'final_package'),
+        'na_allowed': 'episode below 19 — X8 binds '
+                      'from episode 19; earlier '
+                      'episodes are never re-judged',
+        'note': 'X8 [machine] claim verification before '
+                'text lock (Batch C items 10+12): typed '
+                'artifact bound to narration + claim '
+                'ledger, every ledger claim accounted, '
+                'every narration figure bound, sources '
+                'real locators. Deciding claim_binding '
+                'member from episode 19; the gating '
+                'producer emits its verdict from '
+                '_claim_verification_errors '
+                '(NOT_APPLICABLE below the era).'},
+    'stage.production_line': {
+        'home': 'docs/PRODUCTION-LINE.md',
+        'category': None, 'role': 'operational',
+        'blocks_today': True,
+        'disposition': 'bookkeeping',
+        'note': 'Typed production line (Batch C item '
+                '9): 24 items, each validating its '
+                'typed producer artifact/receipt, gate '
+                'every stage seal from episode 19. '
+                'Workflow evidence, explicitly NOT a '
+                'release blocker: bookkeeping, '
+                'reported, the six categories decide '
+                'release.'},
+    'stage.m1_comparison_floor': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'claim_binding',
+        'role': 'operational', 'blocks_today': False,
+        'disposition': 'bookkeeping',
+        'stages': ('comparison',),
+        'note': 'M1 per-competitor floor from episode '
+                '19 (every selected competitor: typed '
+                'transcript or no-captions record + '
+                'commentThreads comments artifact). '
+                'Named separately for honesty; its '
+                'release force is counted once at '
+                'stage.m1_comparison_evidence, whose '
+                'computation includes the floor — '
+                'blocks_today False here so the floor '
+                'is not double-counted (the focal/face '
+                'counting pattern).'},
     'stage.f7_final_film_cold_review': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
@@ -1771,6 +1847,26 @@ def _no_duplicate_keys(pairs):
     return out
 
 
+def release_blocking_ids():
+    """The ONE blocking set (Batch C item 12): checks
+    whose failure blocks RELEASE today — deciding
+    six-category members (core/subordinate) plus
+    preconditions plus carve-outs, exactly the set
+    release_ready() gates on. Published in
+    docs/RULES.md C03 as a single number and pinned
+    against this computation by the registry tests,
+    so the number cannot drift silently. Stage-seal /
+    channel-operation blockers outside this set are
+    bookkeeping disposition: named, reported, not
+    release-deciding."""
+    return frozenset(
+        rid for rid, entry in CHECK_REGISTRY.items()
+        if (entry['category'] in CATEGORIES
+            and entry['role'] in _DECIDING_ROLES)
+        or entry['role'] == 'precondition'
+        or entry.get('disposition') == 'carve_out')
+
+
 def flip_blockers():
     """Checks still blocking the authority flip: every
     blocks_today=True shadow/advisory entry without a
@@ -1899,7 +1995,9 @@ PRODUCER_CHECK_IDS = tuple(sorted(
 # derivable ones, these nine were not), plus
 # stage.m1_comparison_evidence (verifier item 8: the
 # comparison evidence the release recompute never
-# re-derived). The producer
+# re-derived) and stage.x8_claim_verification (Batch
+# C item 12: the deciding claim-binding seal the
+# recompute now re-derives). The producer
 # runs the existing computations — episode_state's
 # seal/D12/D16/A4/attestation/trust/adjudication/M1 error
 # functions, youtube_upload.parse_publication_package,
@@ -1919,6 +2017,7 @@ GATING_PRODUCER_IDS = frozenset({
     'stage.seal_trust_bindings',
     'stage.adjudication_release',
     'stage.m1_comparison_evidence',
+    'stage.x8_claim_verification',
     'upload.package_metadata',
     'render.preflight_binding',
 })

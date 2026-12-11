@@ -155,6 +155,12 @@ EXPECTED_IDS = [
     'stage.d16_fresh_eyes_factual',
     # M1 comparison evidence (verifier item 8)
     'stage.m1_comparison_evidence',
+    # Batch C item 12 registrations: T6 / X8 / typed
+    # production line / M1 per-competitor floor
+    'stage.t6_demand_evidence',
+    'stage.x8_claim_verification',
+    'stage.production_line',
+    'stage.m1_comparison_floor',
     'stage.f7_final_film_cold_review',
     'stage.f8_stills_pack_review',
     'stage.v1_voice_synthesis_take_count',
@@ -212,11 +218,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 127 ids',
-           len(EXPECTED_IDS) == 127
-           and len(set(EXPECTED_IDS)) == 127)
-    expect('(a) the registry has exactly 127 entries',
-           len(REG) == 127, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 131 ids',
+           len(EXPECTED_IDS) == 131
+           and len(set(EXPECTED_IDS)) == 131)
+    expect('(a) the registry has exactly 131 entries',
+           len(REG) == 131, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -279,8 +285,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 127 unique keys',
-           len(keys) == 127 and len(set(keys)) == 127,
+    expect('(f9) registry literal has 131 unique keys',
+           len(keys) == 131 and len(set(keys)) == 131,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -295,10 +301,10 @@ def test_registry_ast_and_producers():
            lean_contract.NO_PRODUCER_GATING_IDS == frozenset()
            and len(lean_contract.CHECK_RENDER_PRODUCER_IDS) == 11
            and len(lean_contract.DERIVED_GATING_IDS) == 12)
-    expect('(a) gating producer owns the ten ids (nine '
-           'formerly underived + M1), disjoint from '
-           'producer-less',
-           len(lean_contract.GATING_PRODUCER_IDS) == 10
+    expect('(a) gating producer owns the eleven ids '
+           '(nine formerly underived + M1 + X8), '
+           'disjoint from producer-less',
+           len(lean_contract.GATING_PRODUCER_IDS) == 11
            and lean_contract.GATING_PRODUCER_IDS <= set(REG)
            and not lean_contract.GATING_PRODUCER_IDS
            & lean_contract.NO_PRODUCER_GATING_IDS)
@@ -342,13 +348,60 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 88 after the flip + M1 (104 minus '
-           'the 17 non-focal advisory/shadow blockers)',
-           len(counted) == 88, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 93 after the '
-           'flip + M1 (111 minus the nineteen advisory/shadow '
-           'blockers)',
-           len(blocking) == 93, f'got {len(blocking)}')
+           'family is exactly 91 after Batch C item 12 '
+           '(88 after the flip + M1, + X8 deciding, '
+           '+ T6/line bookkeeping)',
+           len(counted) == 91, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 96 after '
+           'Batch C item 12 (93 after the flip + M1, '
+           '+ 3 registered seals)',
+           len(blocking) == 96, f'got {len(blocking)}')
+    # Batch C item 12 registry honesty: ONE published
+    # blocking number, computed from code, pinned
+    # against docs/RULES.md C03; every blocks_today row
+    # outside the release set is bookkeeping, and no
+    # advisory row blocks.
+    release_ids = lean_contract.release_blocking_ids()
+    expect('(b) 88 checks block release (73 category '
+           'members + 11 preconditions + 4 carve-outs)',
+           len(release_ids) == 88,
+           f'got {len(release_ids)}')
+    rules_text = (ROOT / 'docs/RULES.md').read_text()
+    m = re.search(r'(\d+) checks block release today',
+                  rules_text)
+    expect('(b) docs/RULES.md C03 publishes the same '
+           'blocking number the code computes',
+           m is not None
+           and int(m.group(1)) == len(release_ids),
+           m.group(0) if m else 'number not found')
+    dishonest = [rid for rid, e in REG.items()
+                 if e['blocks_today']
+                 and rid not in release_ids
+                 and e.get('disposition') != 'bookkeeping']
+    expect('(b) every blocks_today row outside the '
+           'release set is bookkeeping (stage-seal / '
+           'channel-operation blocker, reported, not '
+           'release-deciding)',
+           not dishonest, str(dishonest))
+    advisory_blocking = [rid for rid, e in REG.items()
+                         if e.get('disposition') == 'advisory'
+                         and e['blocks_today']]
+    expect('(b) no advisory-disposition row blocks',
+           not advisory_blocking, str(advisory_blocking))
+    expect('(b) Batch C registrations classified '
+           'truthfully: X8 deciding claim_binding, T6 '
+           'and the typed line bookkeeping, comparison '
+           'floor counted once at M1',
+           REG['stage.x8_claim_verification']['role']
+           == 'subordinate'
+           and REG['stage.x8_claim_verification']
+           ['category'] == 'claim_binding'
+           and REG['stage.t6_demand_evidence']
+           .get('disposition') == 'bookkeeping'
+           and REG['stage.production_line']
+           .get('disposition') == 'bookkeeping'
+           and REG['stage.m1_comparison_floor']
+           ['blocks_today'] is False)
     expect('(b) A4 proof_narration is in the blocking set '
            '(machine-enforced at text_lock for governed '
            'entries)',
@@ -590,6 +643,8 @@ def test_category_report():
                'preflight.audio_denylist',
                'stage.x5_exact_quote',
                'stage.v3_tts_route',
+               # Batch C item 12: X8 era grandfather
+               'stage.x8_claim_verification',
                'validator.mapshot_path_points'})
     # FLIP (owner ruling 2026-12-10): no advisory/shadow
     # entry blocks release any more.

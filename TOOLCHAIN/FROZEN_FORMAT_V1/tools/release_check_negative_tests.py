@@ -228,7 +228,7 @@ def main():
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
         del gating["stage.record_integrity"]
         refused(p, "partial gating document refuses",
-                "exactly the ten gating-producer ids",
+                "exactly the eleven gating-producer ids",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
                      "schema": 1,
@@ -399,7 +399,7 @@ def main():
         v = dict(p.verdicts)
         del v["stage.m1_comparison_evidence"]
         refused(p, "comparison evidence absent refuses",
-                "exactly the ten gating-producer ids",
+                "exactly the eleven gating-producer ids",
                 verdicts=v)
         refused(p, "declared comparison PASS refuses",
                 "stage.m1_comparison_evidence PASS was "
