@@ -567,7 +567,14 @@ def build(packet, scenes, spec_path, bspec, kit):
                                "narration_line": e["narration_line"],
                                "credit": e["credit"],
                                "content_class": e["content_class"]}
-        for opt in ("license", "face", "face_none", "text_block"):
+        # license_provenance/source_page_url carry through: the
+        # production line's images_licences tick (E19+) judges
+        # pool.json itself and requires a real provenance
+        # locator per asset (D4) — dropping it here made the
+        # built pool unsealable.
+        for opt in ("license", "license_provenance",
+                    "source_page_url", "face", "face_none",
+                    "text_block"):
             if opt in e:
                 pool["assets"][aid][opt] = e[opt]
     (packet / "pool.json").write_text(json.dumps(pool, indent=1))
