@@ -10231,8 +10231,12 @@ def _quote_errors(base, entry):
     them), escaped on mixed curly/straight marks, and
     dropped every span crossing a newline. Now each
     declared passage must appear verbatim in the packet's
-    source-side corpus: files under sources/ or
-    transcripts/, source-map.md and the research brief.
+    source-side corpus: files under sources/, transcripts/
+    or research/sources/ (the preserved primary-source
+    snapshots X8 binds — E19's snapshots live there, and
+    excluding them failed every declared quotation whose
+    only preserved copy sat in that folder), source-map.md
+    and the research brief.
     The review sheet and the comparison are deliberately
     NOT corpus — they quote the script itself, so a match
     there would prove nothing. The episode's own claim
@@ -10250,7 +10254,8 @@ def _quote_errors(base, entry):
     if not plan:
         return []
     corpus_files = []
-    for sub in ('sources', 'transcripts'):
+    for sub in ('sources', 'transcripts',
+                Path('research') / 'sources'):
         folder = Path(base) / sub
         if folder.is_dir():
             corpus_files.extend(
@@ -10311,7 +10316,8 @@ def _quote_errors(base, entry):
     if not corpus_files:
         return ["stage 'text_lock' quotes_plan declares verbatim "
                 'quotations but the packet holds no source-side '
-                'corpus (sources/, transcripts/, source-map.md, '
+                'corpus (sources/, transcripts/, '
+                'research/sources/, source-map.md, '
                 'research brief) to verify them '
                 'against [X5]']
     norm = lambda s: re.sub(r'\s+', ' ',

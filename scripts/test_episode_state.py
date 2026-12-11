@@ -3440,6 +3440,59 @@ class X5Repair(EpisodeStateFixture):
         self.assertEqual(len(errs), 1)
         self.assertIn('not found verbatim', errs[0])
 
+    def test_quotation_in_research_sources_snapshot_passes(self):
+        # E19: the preserved primary-source snapshots X8
+        # binds live under research/sources/; X5's corpus
+        # reads that folder too, so a declared quotation
+        # whose only preserved copy sits there verifies.
+        quote = 'tender in payment of all debts, public and private'
+        self.packet(
+            'The act made the notes "' + quote + '".\n',
+            {'research-brief.md': 'brief\n'})
+        folder = self.dir / 'research' / 'sources'
+        folder.mkdir(parents=True)
+        (folder / 'legal-tender-act-1862--c04.md').write_text(
+            'lawful money and a legal ' + quote + ', within '
+            'the United States\n', encoding='utf-8')
+        entry = self.declared([quote])
+        self.assertEqual(E._quote_errors(self.dir, entry), [])
+
+    def test_quotation_absent_from_research_sources_still_fails(self):
+        # Widening the corpus to research/sources/ does not
+        # weaken absence: a fabricated quotation with the
+        # folder present but not containing it still fails.
+        self.packet(
+            'He wrote: "this sentence was never written by '
+            'anyone in the sources" and moved on.\n',
+            {'research-brief.md': 'brief\n'})
+        folder = self.dir / 'research' / 'sources'
+        folder.mkdir(parents=True)
+        (folder / 'snapshot.md').write_text(
+            'unrelated source text\n', encoding='utf-8')
+        entry = self.declared(
+            ['this sentence was never written by anyone '
+             'in the sources'])
+        errs = E._quote_errors(self.dir, entry)
+        self.assertEqual(len(errs), 1)
+        self.assertIn('not found verbatim', errs[0])
+
+    def test_claim_ledger_under_research_sources_is_not_corpus(self):
+        # The B17-11 content exclusion follows the widened
+        # corpus: a claim-ledger-signature file filed under
+        # research/sources/ never verifies its own quote.
+        quote = 'I am now secure from my enemies and I defy the world'
+        self.packet(
+            'He wrote: "' + quote + '". The next day came.\n',
+            {'research-brief.md': 'brief\n'})
+        folder = self.dir / 'research' / 'sources'
+        folder.mkdir(parents=True)
+        (folder / 'ledger.csv').write_text(
+            'id,claim\nC1,"' + quote + '"\n', encoding='utf-8')
+        entry = self.declared([quote])
+        errs = E._quote_errors(self.dir, entry)
+        self.assertEqual(len(errs), 1)
+        self.assertIn('not found verbatim', errs[0])
+
     def test_e8_sealed_text_lock_x5_is_clean(self):
         # Proof obligation of the repair: E8's sealed record
         # (read-only) must come back with the known false errors
