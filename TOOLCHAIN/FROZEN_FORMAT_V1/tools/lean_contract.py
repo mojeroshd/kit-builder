@@ -2161,9 +2161,12 @@ def producer_verdict_problems(record):
     # A FAIL/INCOMPLETE producer verdict is a problem
     # here, except the advisory focal ids whose FAIL
     # the lean contract excuses by design.
+    excused = {f'layer.{layer}'
+               for layer in excused_layers(record)}
     for rid, verdict in sorted(merged.items()):
         if verdict == 'FAIL' and rid not in \
-                ADVISORY_FINDING_CHECK_IDS:
+                ADVISORY_FINDING_CHECK_IDS \
+                and rid not in excused:
             problems.append(
                 f'check_verdicts {rid} is FAIL')
         elif verdict == 'INCOMPLETE':
