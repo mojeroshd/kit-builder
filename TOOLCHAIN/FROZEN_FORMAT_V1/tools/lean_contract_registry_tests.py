@@ -301,10 +301,11 @@ def test_registry_ast_and_producers():
            lean_contract.NO_PRODUCER_GATING_IDS == frozenset()
            and len(lean_contract.CHECK_RENDER_PRODUCER_IDS) == 11
            and len(lean_contract.DERIVED_GATING_IDS) == 12)
-    expect('(a) gating producer owns the eleven ids '
-           '(nine formerly underived + M1 + X8), '
+    expect('(a) gating producer owns the twelve ids '
+           '(nine formerly underived + M1 + X8 + '
+           'production_line, Batch 3), '
            'disjoint from producer-less',
-           len(lean_contract.GATING_PRODUCER_IDS) == 11
+           len(lean_contract.GATING_PRODUCER_IDS) == 12
            and lean_contract.GATING_PRODUCER_IDS <= set(REG)
            and not lean_contract.GATING_PRODUCER_IDS
            & lean_contract.NO_PRODUCER_GATING_IDS)
@@ -360,9 +361,11 @@ def test_blocking_set():
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 88 checks block release (73 category '
-           'members + 11 preconditions + 4 carve-outs)',
-           len(release_ids) == 88,
+    expect('(b) 89 checks block release (73 category '
+           'members + 11 preconditions + 5 carve-outs; '
+           'Batch 3 production line is a carve-out)',
+           len(release_ids) == 89
+           and 'stage.production_line' in release_ids,
            f'got {len(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
     m = re.search(r'(\d+) checks block release today',
@@ -372,6 +375,29 @@ def test_blocking_set():
            m is not None
            and int(m.group(1)) == len(release_ids),
            m.group(0) if m else 'number not found')
+    m2 = re.search(r'(\d+) checks block something today',
+                   rules_text)
+    expect('(b) Batch 3 honest numbers: C03 also '
+           'publishes the all-blocks_today number '
+           '(96) the code computes',
+           m2 is not None
+           and int(m2.group(1))
+           == len(lean_contract.blocking_today_ids())
+           == 96,
+           m2.group(0) if m2 else 'number not found')
+    expect('(b) eighteen advisory-disposition rows '
+           '(nineteen at the flip, minus deleted '
+           'upload.qc_block)',
+           sum(1 for e in REG.values()
+               if e.get('disposition') == 'advisory')
+           == 18)
+    expect('(b) publish_slot note states the two '
+           'lanes (long Tue/Thu/Sat 16:00, Shorts '
+           'daily 16:20)',
+           'Tue/Thu/Sat 16:00' in
+           REG['upload.publish_slot']['note']
+           and '16:20' in
+           REG['upload.publish_slot']['note'])
     dishonest = [rid for rid, e in REG.items()
                  if e['blocks_today']
                  and rid not in release_ids
@@ -386,9 +412,10 @@ def test_blocking_set():
                          and e['blocks_today']]
     expect('(b) no advisory-disposition row blocks',
            not advisory_blocking, str(advisory_blocking))
-    expect('(b) Batch C registrations classified '
+    expect('(b) registrations classified '
            'truthfully: X8 deciding claim_binding, T6 '
-           'and the typed line bookkeeping, comparison '
+           'bookkeeping, production line carve-out '
+           '(Batch 3), comparison '
            'floor counted once at M1',
            REG['stage.x8_claim_verification']['role']
            == 'subordinate'
@@ -397,7 +424,7 @@ def test_blocking_set():
            and REG['stage.t6_demand_evidence']
            .get('disposition') == 'bookkeeping'
            and REG['stage.production_line']
-           .get('disposition') == 'bookkeeping'
+           .get('disposition') == 'carve_out'
            and REG['stage.m1_comparison_floor']
            ['blocks_today'] is False)
     expect('(b) A4 proof_narration is in the blocking set '
@@ -643,6 +670,8 @@ def test_category_report():
                'stage.v3_tts_route',
                # Batch C item 12: X8 era grandfather
                'stage.x8_claim_verification',
+               # Batch 3: line binds from E19 only
+               'stage.production_line',
                'validator.mapshot_path_points'})
     # FLIP (owner ruling 2026-12-10): no advisory/shadow
     # entry blocks release any more.

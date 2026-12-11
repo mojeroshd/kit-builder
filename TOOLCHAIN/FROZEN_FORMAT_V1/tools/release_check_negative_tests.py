@@ -228,7 +228,7 @@ def main():
         gating = {r: "PASS" for r in lc.GATING_PRODUCER_IDS}
         del gating["stage.record_integrity"]
         refused(p, "partial gating document refuses",
-                "exactly the eleven gating-producer ids",
+                "exactly the twelve gating-producer ids",
                 verdict_text=json.dumps(
                     {**p.binding, "kind": "gating_verdicts",
                      "schema": 1,
@@ -399,7 +399,7 @@ def main():
         v = dict(p.verdicts)
         del v["stage.m1_comparison_evidence"]
         refused(p, "comparison evidence absent refuses",
-                "exactly the eleven gating-producer ids",
+                "exactly the twelve gating-producer ids",
                 verdicts=v)
         refused(p, "declared comparison PASS refuses",
                 "stage.m1_comparison_evidence PASS was "
@@ -545,6 +545,31 @@ def main():
                         "approved": True,
                         "film_sha256": p2.sha,
                         "by": "Someone Else"}))
+            # Batch 3 item 8: E19 owner approval is the
+            # verbatim owner message + date + film hash;
+            # no who-string. E18 above keeps by-identity.
+            e19 = rel(episode=19, owner_view={
+                "approved": True, "film_sha256": p2.sha,
+                "by": "Saeed"})
+            probs = rc._release_record_problems(e19, p2.sha)
+            expect("E19 agent-typed approval without "
+                   "quoted owner message refuses",
+                   any("verbatim owner" in x for x in probs),
+                   str(probs))
+            e19["owner_view"] = {
+                "approved": True, "film_sha256": p2.sha,
+                "owner_message": "تاییده، اسکجول کن",
+                "date": "2026-12-11"}
+            probs = rc._release_record_problems(e19, p2.sha)
+            expect("E19 verbatim owner message + date + "
+                   "film hash passes with no who-string",
+                   probs == [], str(probs))
+            e19["owner_view"]["date"] = "soon"
+            probs = rc._release_record_problems(e19, p2.sha)
+            expect("E19 owner approval without parseable "
+                   "date refuses",
+                   any("date" in x for x in probs),
+                   str(probs))
             # final_gates without file_sha256 refuses.
             rp, vps = p2.write()
             try:

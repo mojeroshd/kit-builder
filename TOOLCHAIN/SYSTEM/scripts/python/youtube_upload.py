@@ -483,7 +483,19 @@ def sealed_deliverable_sha256(state_path, record):
 #: new. Pre-flip packets keep the legacy sealed route
 #: (hash-only verifiable, already scheduled).
 FLIP_FROM_EPISODE = 18
-FLIP_FROM_DATE = "2026-12-16"
+# Batch 3 (2026-12-11): the flip ruling date itself.
+# 2026-12-16 left identity-less records dated
+# 2026-12-10..15 on the legacy sealed route although
+# the flip already decided them.
+FLIP_FROM_DATE = "2026-12-10"
+# Batch 3 item 9: from episode 19 the publish path
+# enforces the production line — set-visibility
+# refuses unless episode_state check passes EVERY
+# stage under current rules. E18 keeps the flip-era
+# hash-only identity route (never retro-blocked);
+# the hash-only branch is deleted for E19+.
+LINE_ENFORCED_FROM_EPISODE = 19
+LINE_ENFORCED_FROM_DATE = "2026-12-10"
 
 
 def _flip_era(record):
@@ -506,6 +518,29 @@ def _flip_era(record):
         date = stages.get(stage, {}).get("date")
         if isinstance(date, str) and date[:10]:
             return date[:10] >= FLIP_FROM_DATE
+    return True
+
+
+def _line_era(record):
+    """True when the publish path must enforce the
+    production line: episode >= 19, or identity
+    unknown and dated in/after the line era
+    (undatable takes the strict polarity, the
+    _flip_era pattern). E18 and earlier keep their
+    route exactly."""
+    ep = _episode_number_from_slug(
+        (record or {}).get("episode"))
+    if ep is not None:
+        return ep >= LINE_ENFORCED_FROM_EPISODE
+    stages = (record or {}).get("stages", {})
+    for stage in ("final_package", "full_render",
+                  "scene_sample", "voice", "text_lock",
+                  "comparison", "topic"):
+        date = stages.get(stage, {}).get("date") \
+            if isinstance(stages.get(stage), dict) \
+            else None
+        if isinstance(date, str) and date[:10]:
+            return date[:10] >= LINE_ENFORCED_FROM_DATE
     return True
 
 
@@ -692,18 +727,30 @@ def _verify_package_contents(package, digest, stages, *,
     return qc_status, repairs
 
 
-def verify_state_record(state_path, video_path, ruling_path=None):
+def verify_state_record(state_path, video_path, ruling_path=None,
+                        publish=True):
     """Bind the upload to the episode's state record.
 
+    Batch 3 item 9 (2026-12-11): from episode 19
+    the PUBLISH path (publish=True, cmd_set_visibility)
+    enforces the production line — every stage must
+    pass episode_state check under current rules, so
+    an unticked/unevidenced stage refuses publication.
+    The hash-only identity branch is deleted for
+    E19+. E18 keeps it exactly (flip era, never
+    retro-blocked). publish=False is the pre-final
+    caption-binding read: identity + the stages
+    sealed so far through full_render, because the
+    private viewing upload (with captions) precedes
+    owner approval and the final_package seal whose
+    line ticks bind that upload's own record.
+
     FLIP (owner ruling 2026-12-10): a flip-era packet
-    (episode 18+, see _flip_era) gets the hash-only
+    (episode 18, see _flip_era) gets the hash-only
     identity report — seal hash + deliverable hash —
     and the lean six-category recompute decides in
-    cmd_set_visibility. The old seal's rule-clean
-    judgement and package contract decide nothing new;
-    a Gate-5 ruling cannot substitute for the
-    recompute. Pre-flip packets keep the two legacy
-    approval routes below, one content contract
+    cmd_set_visibility. Pre-flip packets keep the two
+    legacy approval routes below, one content contract
     (_verify_package_contents):
 
     * SEALED (default): the final_package stage must verify
@@ -731,6 +778,42 @@ def verify_state_record(state_path, video_path, ruling_path=None):
     state_path = Path(state_path)
     ruling = ruling_path is not None
     state_mod, record = _load_state_record(state_path)
+    if _line_era(record):
+        if ruling:
+            raise UploadError(
+                "refusing: a Gate-5 ruling record cannot "
+                "approve a line-era episode — from "
+                "episode 19 every stage passes "
+                "episode_state check under current "
+                "rules before publication (Batch 3)")
+        stages = record.get("stages", {})
+        required = list(state_mod.STAGES) if publish \
+            else [st for st in state_mod.STAGES
+                  if st != "final_package"]
+        for stage in required:
+            if stage not in stages:
+                raise UploadError(
+                    "refusing: the episode state record "
+                    "carries no " + stage + " stage — "
+                    "from episode 19 publication "
+                    "requires every stage sealed and "
+                    "passing under current rules "
+                    "(production line, Batch 3)")
+            try:
+                state_mod.verify_stage(state_path, stage)
+            except ValueError as exc:
+                raise UploadError(
+                    "refusing: stage " + stage + " does "
+                    "not pass episode_state check under "
+                    "current rules, so the production "
+                    "line refuses publication: "
+                    f"{exc}") from exc
+        report = _hash_only_report(state_path, video_path,
+                                   record)
+        report["approval_route"] = \
+            "production_line_all_stages" if publish \
+            else "production_line_through_full_render"
+        return report
     if _flip_era(record):
         if ruling:
             raise UploadError(
@@ -1501,6 +1584,36 @@ def _approval_doc(state_path, ruling_path=None):
     record, which binds the caption hash under the same
     spellings (_bound_caption_sha)."""
     if ruling_path is None:
+        # Batch 3 ordering: the private viewing upload
+        # (captions attached, read back) precedes the
+        # final_package seal — its line ticks bind that
+        # upload record. Before final_package exists,
+        # the caption hash binds in the full_render
+        # record (captions.file_sha256); once sealed,
+        # the final_package record is the binding and
+        # set-visibility re-verifies it.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import episode_state as state_mod
+        try:
+            record = state_mod.load(Path(state_path))
+        except (ValueError, OSError):
+            # verify_state_record already refused a
+            # missing/altered record on every real path;
+            # fall through to the final-package reader,
+            # which raises its own refusal.
+            return _final_package_doc(state_path)
+        stages = record.get("stages", {})
+        if "final_package" not in stages and \
+                "full_render" in stages:
+            rel = stages["full_render"].get("artifact", "")
+            doc_path = Path(state_path).parent / rel
+            try:
+                return json.loads(
+                    doc_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise UploadError(
+                    "refusing: the full-render record "
+                    f"cannot bind captions: {exc}") from exc
         return _final_package_doc(state_path)
     doc_path = Path(ruling_path)
     if not doc_path.is_file():
@@ -1744,7 +1857,11 @@ def verify_caption_binding(state_path, video_path,
     binds the caption hash under the same spellings,
     and its own hash travels in the returned report."""
     if ruling_path is None:
-        report = verify_state_record(state_path, video_path)
+        # Batch 3: caption binding runs at the private
+        # viewing upload, before final_package seals;
+        # the publish path re-verifies every stage.
+        report = verify_state_record(
+            state_path, video_path, publish=False)
     else:
         report = verify_state_record(
             state_path, video_path, ruling_path=ruling_path)
@@ -2161,6 +2278,74 @@ def _release_recompute_step(args, report):
     return result
 
 
+def studio_readback(token, video_id, http=None):
+    """The Studio/API read-back record (Batch 3):
+    what YouTube itself serves for this video —
+    videos.list snippet/status/recordingDetails plus
+    the captions track list. This is the producer
+    artifact the production line's studio_order tick
+    binds; Studio-only facts the API does not serve
+    (location, guide-comment pin, Test & compare)
+    are advisory notes, never claimed here."""
+    http = http or http_request
+    data = _api_get(
+        token,
+        "/videos?part=snippet,status,recordingDetails"
+        f"&id={video_id}", http)
+    items = data.get("items", [])
+    if len(items) != 1 or items[0].get("id") != video_id:
+        raise UploadError(
+            "refusing: videos.list read-back does not "
+            f"return exactly video {video_id}")
+    item = items[0]
+    snippet = item.get("snippet") or {}
+    status = item.get("status") or {}
+    caps = _api_get(
+        token, f"/captions?part=snippet&videoId={video_id}",
+        http)
+    captions = []
+    for cap in caps.get("items", []):
+        cs = cap.get("snippet") or {}
+        captions.append({
+            "id": cap.get("id"),
+            "language": cs.get("language"),
+            "trackKind": cs.get("trackKind"),
+            "isDraft": cs.get("isDraft"),
+        })
+    return {
+        "kind": "youtube_studio_readback",
+        "video_id": video_id,
+        "title": snippet.get("title"),
+        "channel_id": snippet.get("channelId"),
+        "privacyStatus": status.get("privacyStatus"),
+        "publishAt": status.get("publishAt"),
+        "recordingDate": (item.get("recordingDetails")
+                          or {}).get("recordingDate"),
+        "thumbnails": snippet.get("thumbnails") or {},
+        "captions": captions,
+    }
+
+
+def cmd_studio_readback(args):
+    """Write the youtube_studio_readback record for
+    --video-id to --record-out (Batch 3 producer for
+    the studio_order line tick). Read-only API calls;
+    channel binding verified first."""
+    client = load_client(args.client)
+    token = access_token(client, args.token)
+    verify_channel(token)
+    record = studio_readback(token, args.video_id)
+    out = Path(args.record_out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(record, indent=2,
+                              ensure_ascii=False) + "\n",
+                   encoding="utf-8")
+    print("STUDIO_READBACK " + json.dumps(
+        record, ensure_ascii=False))
+    print(f"studio read-back written: {out}")
+    return 0
+
+
 def cmd_set_visibility(args):
     """The Gate-5 visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
@@ -2226,6 +2411,13 @@ def cmd_set_visibility(args):
     else:
         report = verify_state_record(args.state, args.video)
         if report.get("approval_route") == \
+                "production_line_all_stages":
+            print("production line verified: every "
+                  "stage passes episode_state check "
+                  "under current rules (episode 19+); "
+                  "the lean six-category recompute "
+                  "also decides below")
+        elif report.get("approval_route") == \
                 "lean_release_recompute":
             print("identity verified hash-only (flip era): "
                   "seal hash and deliverable hash bind "
@@ -2759,6 +2951,17 @@ def main(argv=None):
                                             "rule: Tue/Thu/Sat 16:00 America/New_York; "
                                             "the video stays private until YouTube flips it)")
     p.set_defaults(fn=cmd_set_visibility)
+
+    p = sub.add_parser("studio-readback", help="write the youtube_studio_readback record "
+                                               "(videos.list + captions.list) for --video-id — "
+                                               "the producer artifact the studio_order "
+                                               "production-line tick binds (Batch 3)")
+    p.add_argument("--video-id", required=True)
+    p.add_argument("--record-out", required=True,
+                   help="where to write the read-back JSON (in the episode packet)")
+    p.add_argument("--client", default=str(DEFAULT_CLIENT_FILE))
+    p.add_argument("--token", default=str(DEFAULT_TOKEN_FILE))
+    p.set_defaults(fn=cmd_studio_readback)
 
     p = sub.add_parser("shorts", help="daily Shorts batch: private insert per "
                                       "manifest item, schedule 16:20 America/New_York, "

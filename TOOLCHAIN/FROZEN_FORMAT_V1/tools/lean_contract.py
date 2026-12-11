@@ -518,8 +518,10 @@ def excused_layers(record):
 #                class settled by the simplification round
 #   blocks_today whether the check's failure blocks a release
 #                TODAY, in the code as it stands. FLIP
-#                (owner ruling 2026-12-10): the nineteen
-#                advisory/shadow entries that blocked only
+#                (owner ruling 2026-12-10): the eighteen
+#                advisory/shadow entries (nineteen at
+#                the flip; upload.qc_block deleted in
+#                verification round-2 Batch 1) that blocked only
 #                through the old seal / old route now carry
 #                disposition 'advisory' and blocks_today
 #                False — they still run and report, they
@@ -541,19 +543,25 @@ def excused_layers(record):
 # guards, 79) therefore counts the family's force at the
 # validator entry, not per family entry. Per-entry
 # blocks_today=True totals 85 (111 after WS2-WS6; 92
-# after the flip demoted the nineteen advisory/shadow
+# after the flip demoted the advisory/shadow
 # blockers; 93 with stage.m1_comparison_evidence; 96
 # after Batch C item 12 — X8 deciding, T6 + line
 # bookkeeping stage-seal blockers, comparison floor
 # counted at M1). The ONE published blocking number is
-# release_blocking_ids(): 88 checks block release
-# (73 six-category members + 11 preconditions + 4
-# carve-outs), stated in docs/RULES.md C03 and pinned
-# against the code by the registry tests. Every other
-# blocks_today=True row is bookkeeping: it blocks a
-# stage seal or a channel operation, is reported, and
-# does not decide release — blocks_today alone was
-# never the release count, and now the labels say so.
+# release_blocking_ids(): 89 checks block release
+# (73 six-category members + 11 preconditions + 5
+# carve-outs — the production line joined the
+# carve-outs in Batch 3, when set-visibility began
+# refusing E19+ publication over an unticked stage),
+# stated in docs/RULES.md C03 alongside the honest
+# all-blocks_today number (96: every registry row
+# whose failure blocks something today — release,
+# a stage seal, or a channel operation), both pinned
+# against the code by the registry tests. Every
+# blocks_today=True row outside the release set is
+# bookkeeping: it blocks a stage seal or a channel
+# operation, is reported, and does not decide
+# release.
 #
 # Consumers today (flip, 2026-12-10): release_check
 # recomputes category_report/release_ready and DECIDES
@@ -1112,15 +1120,26 @@ CHECK_REGISTRY = {
         'home': 'docs/PRODUCTION-LINE.md',
         'category': None, 'role': 'operational',
         'blocks_today': True,
-        'disposition': 'bookkeeping',
-        'note': 'Typed production line (Batch C item '
-                '9): 24 items, each validating its '
-                'typed producer artifact/receipt, gate '
-                'every stage seal from episode 19. '
-                'Workflow evidence, explicitly NOT a '
-                'release blocker: bookkeeping, '
-                'reported, the six categories decide '
-                'release.'},
+        'disposition': 'carve_out',
+        'na_allowed': 'episode below 19 — the line '
+                      'binds from episode 19; E18 and '
+                      'earlier are never re-judged',
+        'stages': ('topic', 'comparison', 'text_lock',
+                   'voice', 'scene_sample',
+                   'full_render', 'final_package'),
+        'note': 'Production line (Batch C item 9; '
+                'Batch 3): 19 enforced items, each '
+                'binding its producer/read-back '
+                'artifact directly (no agent-authored '
+                'line receipts; judgement items are '
+                'advisory notes), gate every stage '
+                'seal from episode 19 — and, since '
+                'Batch 3, publication itself: '
+                'set-visibility refuses E19+ unless '
+                'every stage passes episode_state '
+                'check under current rules. Classified '
+                'truthfully as a release carve-out, '
+                'not bookkeeping.'},
     'stage.m1_comparison_floor': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
@@ -1465,10 +1484,17 @@ CHECK_REGISTRY = {
         'note': 'Publication package titles/description/tags presence + YouTube limits (youtube_upload.py:131).'},
     'upload.publish_slot': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
-        'category': None,
-        'role': 'operational', 'blocks_today': True,
+        'category': None, 'role': 'operational',
+        'blocks_today': True,
         'disposition': 'bookkeeping',
-        'note': '16:00 America/New_York daily slot, one per day (youtube_upload.py:316). Scheduling bookkeeping, not a release fact (P1 machine half).'},
+        'note': 'Two lanes (Batch 3 wording fix): '
+                'long episodes Tue/Thu/Sat 16:00 '
+                'America/New_York, one per such date; '
+                'Shorts daily 16:20, one per date; '
+                'lanes never consume each other '
+                '(validate_publish_slot). Scheduling '
+                'bookkeeping, not a release fact '
+                '(P1 machine half).'},
     'upload.rights_status': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'licence_record',
@@ -1790,6 +1816,14 @@ def category_report(record_verdicts, stage=None):
         rid for rid in blocking_today
         if record_verdicts.get(rid) == 'NOT_APPLICABLE'
         and not CHECK_REGISTRY[rid].get('na_allowed')]
+    # Batch 3: a carve-out NOT_APPLICABLE stands only
+    # under its registry na_allowed grandfather entry
+    # (stage.production_line below episode 19).
+    na_refused += [
+        rid for rid, entry in non_category.items()
+        if entry['disposition'] == 'carve_out'
+        and entry['verdict'] == 'NOT_APPLICABLE'
+        and not CHECK_REGISTRY[rid].get('na_allowed')]
     return {'categories': categories,
             'preconditions': _class_outcome(
                 preconditions, record_verdicts),
@@ -1821,7 +1855,8 @@ def release_ready(report):
         return False
     if report.get('na_refused'):
         return False
-    return all(entry['verdict'] == 'PASS'
+    return all(entry['verdict'] in (
+                   'PASS', 'NOT_APPLICABLE')
                for entry in report['non_category'].values()
                if entry['disposition'] == 'carve_out')
 
@@ -1842,16 +1877,16 @@ def _no_duplicate_keys(pairs):
 
 
 def release_blocking_ids():
-    """The ONE blocking set (Batch C item 12): checks
-    whose failure blocks RELEASE today — deciding
-    six-category members (core/subordinate) plus
-    preconditions plus carve-outs, exactly the set
-    release_ready() gates on. Published in
-    docs/RULES.md C03 as a single number and pinned
-    against this computation by the registry tests,
-    so the number cannot drift silently. Stage-seal /
-    channel-operation blockers outside this set are
-    bookkeeping disposition: named, reported, not
+    """Checks whose failure blocks RELEASE today —
+    deciding six-category members (core/subordinate)
+    plus preconditions plus carve-outs (the
+    production line among them since Batch 3).
+    Published in docs/RULES.md C03 alongside the
+    all-blocks_today number (blocking_today_ids),
+    both pinned against this computation by the
+    registry tests so neither can drift silently.
+    Stage-seal / channel-operation blockers outside
+    this set are bookkeeping: named, reported, not
     release-deciding."""
     return frozenset(
         rid for rid, entry in CHECK_REGISTRY.items()
@@ -1861,12 +1896,26 @@ def release_blocking_ids():
         or entry.get('disposition') == 'carve_out')
 
 
+def blocking_today_ids():
+    """Every registry row whose failure blocks
+    SOMETHING today (all blocks_today=True rows):
+    release, a stage seal, or a channel operation.
+    Published beside release_blocking_ids() in
+    docs/RULES.md C03 (Batch 3 honest numbers) and
+    pinned by the registry tests."""
+    return frozenset(
+        rid for rid, entry in CHECK_REGISTRY.items()
+        if entry['blocks_today'])
+
+
 def flip_blockers():
     """Checks still blocking the authority flip: every
     blocks_today=True shadow/advisory entry without a
     disposition, plus every producer-less gating id.
     Empty since the flip (owner ruling 2026-12-10): the
-    nineteen advisory/shadow blockers gained disposition
+    eighteen advisory/shadow blockers (nineteen at
+    the flip, minus the deleted upload.qc_block)
+    gained disposition
     'advisory', check_render.* + F7 resolved as derived
     producer records. A future entry that re-opens either
     class re-appears here by construction."""
@@ -2012,6 +2061,7 @@ GATING_PRODUCER_IDS = frozenset({
     'stage.adjudication_release',
     'stage.m1_comparison_evidence',
     'stage.x8_claim_verification',
+    'stage.production_line',
     'upload.package_metadata',
     'render.preflight_binding',
 })

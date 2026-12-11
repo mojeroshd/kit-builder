@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers (lean-contract migration, 2026-12-10).
 
-The eleven gating registry ids: the nine that had no producer after
+The twelve gating registry ids: the nine that had no producer after
 red-team landed 1 (seventh verdict A) — their verdicts
 could only be declared, so release_check read them
 INCOMPLETE and no complete packet could release:
@@ -33,6 +33,11 @@ INCOMPLETE and no complete packet could release:
                                   deciding claim_binding
                                   member from episode 19;
                                   NOT_APPLICABLE below)
+  stage.production_line           _line_checklist_
+                                  errors, every stage
+                                  (Batch 3 carve-out from
+                                  episode 19;
+                                  NOT_APPLICABLE below)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
   render.preflight_binding        package_render_inputs.
@@ -60,7 +65,7 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the eleven ids, the packet
+schema 1, carrying exactly the twelve ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
 package_sha256, render_inputs_sha256} (null where the
@@ -108,6 +113,7 @@ GATING_IDS = (
     'stage.adjudication_release',
     'stage.m1_comparison_evidence',
     'stage.x8_claim_verification',
+    'stage.production_line',
     'upload.package_metadata',
     'render.preflight_binding',
 )
@@ -360,6 +366,42 @@ def _state_verdicts(state_path, episode):
             if isinstance(entry, dict) and not x8_vacuity
             else [],
             x8_vacuity)
+    # production_line (Batch 3): the line checklist
+    # re-derived for release, every stage. Below
+    # episode 19 NOT_APPLICABLE (registry na_allowed;
+    # E18 never re-judged, never retro-blocked). At
+    # E19+ a missing stage is INCOMPLETE, an unticked
+    # or unevidenced item FAIL — the same computation
+    # set-visibility enforces at publication.
+    if ep_num is not None and ep_num < \
+            E.LINE_CHECKLIST_FROM_EPISODE:
+        out['stage.production_line'] = (
+            'NOT_APPLICABLE',
+            ['episode ' + str(ep_num) + ' stands below '
+             'the production-line era (episode '
+             + str(E.LINE_CHECKLIST_FROM_EPISODE)
+             + '+) — never re-judged'])
+    elif legacy or closed:
+        out['stage.production_line'] = _verdict(
+            [], vacuity('topic'))
+    else:
+        line_errors = []
+        for stage in E.STAGES:
+            entry = entries.get(stage)
+            if isinstance(entry, dict):
+                line_errors.extend(
+                    E._line_checklist_errors(
+                        stage, entry, base=base,
+                        record_path=str(state_path),
+                        ep_num=ep_num, record=record))
+        all_missing = [st for st in E.STAGES
+                       if not isinstance(
+                           entries.get(st), dict)]
+        out['stage.production_line'] = _verdict(
+            line_errors,
+            'stage(s) not recorded: '
+            + ', '.join(all_missing)
+            if all_missing else None)
     # seal_trust_bindings + adjudication_release share
     # the full_render binding run; see module docstring
     # for the exact adjudication derivation.
@@ -459,7 +501,7 @@ def _render_verdict(inputs_path):
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
-    exactly the eleven gating ids."""
+    exactly the twelve gating ids."""
     verdicts, state_sha = _state_verdicts(state, episode)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)

@@ -32,7 +32,14 @@ This module is the closure:
   Both bind the film hash. The final cold-review evidence
   is thus enforced here, independently of the stage seal:
   any declared stage.f7 verdict is overwritten by the
-  derivation from this validated record.
+  derivation from this validated record. From episode
+  19 (Batch 3) owner approval evidence is the verbatim
+  owner approval message + its date + the film hash
+  (owner_view.owner_message/date/film_sha256); the
+  who-string identity check is deleted — the repo
+  alone cannot authenticate the message's origin, the
+  chat record is the audit trail. E18 keeps the
+  identity form it sealed under.
 - Comparison evidence (verifier item 8): stage.m1_
   comparison_evidence is a deciding claim_binding member
   whose verdict counts only from the gating producer's
@@ -193,7 +200,7 @@ def _producer_origin(doc, verdicts, what):
             raise ReleaseRefused(
                 f"{what} claims kind gating_verdicts but "
                 "does not carry schema 1 and exactly the "
-                "eleven gating-producer ids — not the "
+                "twelve gating-producer ids — not the "
                 "producer's output")
         evidence = doc.get("evidence")
         if not isinstance(evidence, dict):
@@ -419,33 +426,59 @@ def _release_record_problems(release, film_sha):
             problems.append(
                 "owner_view does not bind the snapshot film "
                 "hash — the owner approved other bytes")
-        owner_by = _identity(owner.get("by"))
-        packet_owner = _identity(
-            (release.get("owner") or {}).get("by")
-            if isinstance(release.get("owner"), dict)
-            else release.get("owner_identity"))
-        if not owner_by:
-            problems.append(
-                "owner_view names no approver "
-                "(owner_view.by) — an anonymous approval "
-                "is not the owner's")
-        if not packet_owner:
-            problems.append(
-                "release record records no owner identity "
-                "(owner.by) — owner_view.by cannot be "
-                "bound to the packet's owner")
-        elif owner_by and owner_by != packet_owner:
-            problems.append(
-                "owner_view.by does not equal the owner "
-                "identity the packet records — the "
-                "approval is not the owner's")
-        if isinstance(cold, dict):
-            reviewer = _identity(cold.get("by"))
-            if reviewer and owner_by and reviewer == owner_by:
+        ep = _episode_key(release.get("episode"))
+        if ep is None or ep >= 19:
+            # Batch 3 item 8: verbatim owner message +
+            # date + film hash; no who-string. An
+            # agent-typed approval with no quoted owner
+            # message fails. Identity-less takes the
+            # strict (current) form.
+            message = owner.get("owner_message")
+            if not (isinstance(message, str)
+                    and message.strip()):
                 problems.append(
-                    "cold_pass was recorded by the owner — "
-                    "the cold pass must be independent of "
-                    "the approver as well as the cutter")
+                    "owner_view quotes no verbatim owner "
+                    "approval message "
+                    "(owner_view.owner_message) — from "
+                    "episode 19 an agent-typed approval "
+                    "without the owner's own words is "
+                    "not approval evidence")
+            day = owner.get("date")
+            if not (isinstance(day, str)
+                    and re.fullmatch(
+                        r"\d{4}-\d{2}-\d{2}", day[:10] or "")):
+                problems.append(
+                    "owner_view carries no parseable "
+                    "date (owner_view.date, the date of "
+                    "the owner message)")
+        else:
+            owner_by = _identity(owner.get("by"))
+            packet_owner = _identity(
+                (release.get("owner") or {}).get("by")
+                if isinstance(release.get("owner"), dict)
+                else release.get("owner_identity"))
+            if not owner_by:
+                problems.append(
+                    "owner_view names no approver "
+                    "(owner_view.by) — an anonymous approval "
+                    "is not the owner's")
+            if not packet_owner:
+                problems.append(
+                    "release record records no owner identity "
+                    "(owner.by) — owner_view.by cannot be "
+                    "bound to the packet's owner")
+            elif owner_by and owner_by != packet_owner:
+                problems.append(
+                    "owner_view.by does not equal the owner "
+                    "identity the packet records — the "
+                    "approval is not the owner's")
+            if isinstance(cold, dict):
+                reviewer = _identity(cold.get("by"))
+                if reviewer and owner_by and reviewer == owner_by:
+                    problems.append(
+                        "cold_pass was recorded by the owner — "
+                        "the cold pass must be independent of "
+                        "the approver as well as the cutter")
     return problems
 
 
@@ -592,7 +625,7 @@ def release_check(release_path, film_path, verdict_paths,
                 "packet names the master by hash, not "
                 "the caller")
         # A: producer-owned ids count only from their
-        # producer's document. The eleven gating ids
+        # producer's document. The twelve gating ids
         # (gating_producers.py) and the conversion ids
         # (conversion_checks.py, incl. the deciding P2
         # precondition) declared in any other document

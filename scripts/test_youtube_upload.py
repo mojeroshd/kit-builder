@@ -1936,11 +1936,12 @@ class RulingRouteTests(unittest.TestCase):
 
 
 class FlipRouteTests(unittest.TestCase):
-    """FLIP (owner ruling 2026-12-10): episode 18+ is
+    """FLIP (owner ruling 2026-12-10): episode 18 is
     decided by the lean six-category recompute; the
-    state record contributes hash-only identity. No
-    verify_stage rule-clean judgement, no package
-    QC/rights contract, no ruling substitute."""
+    state record contributes hash-only identity. From
+    episode 19 (Batch 3) the publish path enforces
+    the production line: every stage must pass
+    episode_state check under current rules."""
 
     def setUp(self):
         system_py = (Path(__file__).resolve().parents[1]
@@ -1997,6 +1998,130 @@ class FlipRouteTests(unittest.TestCase):
         with self.assertRaisesRegex(up.UploadError,
                                     "does not match"):
             up.verify_state_record(self.state, other)
+
+    def _state(self, episode, stages):
+        state = {"schema": self.E.SCHEMA,
+                 "episode": episode, "stages": stages}
+        state["state_sha256"] = self.E._seal(state)
+        path = self.dir / "episode-state-x.json"
+        path.write_text(json.dumps(state))
+        return path
+
+    def test_e19_publish_refuses_missing_stage(self):
+        # Batch 3 item 9: hash-only identity is deleted
+        # for E19+ — a record with only full_render
+        # cannot publish.
+        stages = {"full_render": {
+            "artifact": "full-render-record.json",
+            "sha256": "a" * 64, "date": "2026-12-20"}}
+        path = self._state("e19-greenbacks", stages)
+        with self.assertRaisesRegex(
+                up.UploadError, "no topic stage"):
+            up.verify_state_record(path, self.video)
+
+    def test_e19_publish_verifies_every_stage(self):
+        render_sha = hashlib.sha256(
+            (self.dir / "full-render-record.json")
+            .read_bytes()).hexdigest()
+        stages = {stage: {
+            "artifact": "full-render-record.json",
+            "sha256": render_sha, "date": "2026-12-20"}
+            for stage in self.E.STAGES}
+        path = self._state("e19-greenbacks", stages)
+        report = up.verify_state_record(path, self.video)
+        self.assertEqual(report["approval_route"],
+                         "production_line_all_stages")
+        self.assertEqual(self.verified,
+                         list(self.E.STAGES))
+        # Pre-final caption binding verifies through
+        # full_render only.
+        self.verified.clear()
+        report = up.verify_state_record(
+            path, self.video, publish=False)
+        self.assertEqual(
+            report["approval_route"],
+            "production_line_through_full_render")
+        self.assertEqual(
+            self.verified,
+            [st for st in self.E.STAGES
+             if st != "final_package"])
+
+    def test_e19_unticked_stage_refuses_publish(self):
+        # Real verify_stage: an unticked topic stage
+        # refuses publication by name.
+        stages = {stage: {
+            "artifact": "full-render-record.json",
+            "sha256": "a" * 64, "date": "2026-12-20"}
+            for stage in self.E.STAGES}
+        path = self._state("e19-greenbacks", stages)
+        # Real stage-rule computation.
+        def real_verify(pth, stage):
+            record = self.E.load(pth)
+            errs = self.E.stage_rule_errors(
+                record, stage, base=Path(pth).parent,
+                record_path=pth)
+            if errs:
+                raise ValueError("; ".join(errs))
+        self.E.verify_stage = real_verify
+        with self.assertRaisesRegex(
+                up.UploadError,
+                "production line refuses publication"):
+            up.verify_state_record(path, self.video)
+
+    def test_flip_from_date_is_ruling_date(self):
+        self.assertEqual(up.FLIP_FROM_DATE, "2026-12-10")
+        self.assertTrue(up._flip_era({
+            "episode": "fixture",
+            "stages": {"full_render": {
+                "date": "2026-12-10"}}}))
+        self.assertTrue(up._line_era({
+            "episode": "fixture",
+            "stages": {"full_render": {
+                "date": "2026-12-10"}}}))
+        self.assertFalse(up._line_era({
+            "episode": "e18-continental-dollar",
+            "stages": {}}))
+
+    def test_studio_readback_producer(self):
+        def http(method, url, headers):
+            if "/videos?" in url:
+                return 200, {}, json.dumps({"items": [{
+                    "id": "VID",
+                    "snippet": {
+                        "title": "What Were Greenbacks?",
+                        "channelId": "UCx",
+                        "thumbnails": {
+                            "default": {"url": "u"}}},
+                    "status": {"privacyStatus": "private",
+                               "publishAt": None},
+                    "recordingDetails": {
+                        "recordingDate": None}}]}).encode()
+            return 200, {}, json.dumps({"items": [{
+                "id": "cap1",
+                "snippet": {"language": "en",
+                            "trackKind": "standard",
+                            "isDraft": False}}]}).encode()
+        record = up.studio_readback("tok", "VID", http=http)
+        self.assertEqual(record["kind"],
+                         "youtube_studio_readback")
+        self.assertEqual(record["video_id"], "VID")
+        self.assertEqual(record["captions"][0]
+                         ["trackKind"], "standard")
+        with self.assertRaisesRegex(
+                up.UploadError, "does not return exactly"):
+            up.studio_readback("tok", "OTHER", http=http)
+
+    def test_approval_doc_falls_back_to_full_render(self):
+        # Batch 3 ordering: before final_package seals,
+        # captions bind in the full-render record.
+        render_doc = {
+            "deliverable": {"sha256": self.video_sha},
+            "captions": {"file_sha256": "9" * 64}}
+        (self.dir / "full-render-record.json").write_text(
+            json.dumps(render_doc))
+        doc = up._approval_doc(self.state)
+        self.assertEqual(
+            up._bound_caption_sha(doc), "9" * 64)
 
     def test_flip_era_ruling_cannot_substitute(self):
         ruling = self.dir / "ruling.json"

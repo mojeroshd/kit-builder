@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers — standing tests (2026-12-10).
 
-The eleven gating ids (nine formerly producer-less + M1 + X8
+The twelve gating ids (nine formerly producer-less + M1 + X8
 comparison evidence, verifier item 8) emit bound
 verdicts from the existing computations. These tests
 judge the producer layer: complete packet -> PASS
@@ -194,15 +194,19 @@ class GatingProducers(unittest.TestCase):
     def test_complete_packet_all_pass_bound(self):
         with tempfile.TemporaryDirectory() as td:
             doc = Packet(td).document()
-            # The fixture packet is episode 18: X8 binds
-            # from 19, so its verdict is NOT_APPLICABLE
-            # under the registry grandfather entry —
-            # never a vacuous PASS (Batch C item 12).
+            # The fixture packet is episode 18: X8 and
+            # the production line bind from 19, so
+            # their verdicts are NOT_APPLICABLE under
+            # the registry grandfather entries — never
+            # a vacuous PASS, never retro-blocking E18
+            # (Batch C item 12; Batch 3).
             self.assertEqual(
                 doc['verdicts'],
                 {rid: ('NOT_APPLICABLE'
-                       if rid == 'stage.x8_claim_'
-                                 'verification'
+                       if rid in (
+                           'stage.x8_claim_'
+                           'verification',
+                           'stage.production_line')
                        else 'PASS')
                  for rid in G.GATING_IDS})
             self.assertEqual(doc['kind'], 'gating_verdicts')
@@ -227,7 +231,7 @@ class GatingProducers(unittest.TestCase):
             doc['evidence'],
             {'state_sha256': None, 'package_sha256': None,
              'render_inputs_sha256': None})
-        self.assertEqual(len(doc['incomplete']), 11)
+        self.assertEqual(len(doc['incomplete']), 12)
 
     def test_missing_package_only_its_id_incomplete(self):
         with tempfile.TemporaryDirectory() as td:
