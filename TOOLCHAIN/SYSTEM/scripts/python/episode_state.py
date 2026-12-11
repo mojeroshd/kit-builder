@@ -96,14 +96,16 @@ file_sha256 must equal that media hash, not the manifest's own
 (audit finding 6).
 
 Stills review (owner decision, 2026-11-23; early-detection
-layer): a full_render entry must ALSO carry a structured
+layer): F8 is advisory at the seal for every open entry
+(era deletion family 5); the producer check still
+measures a structured
 ``stills_review`` record — {pack_ref, pack_sha256, routes,
 triage_ref, muted_probe} — proving the stills pack (contact
 sheets of every shot's probe stills, assembled by
 tools/build_stills_pack.py) was cold-reviewed BEFORE the video
 render: pack_sha256 must equal the SHA-256 of the pack file at
 pack_ref (a changed shot list or still invalidates the pack),
-routes must include ``gemini-web``, triage_ref follows the same
+routes list any independent route that ran, triage_ref follows the same
 receipt rules as cold review, and muted_probe records one
 reading per key-frame question ({questions, results:[{qid,
 verdict, note?}]}), every mismatch carrying its triage note.
@@ -118,8 +120,7 @@ frame-changing came from the owner, the deterministic checks
 or the factual sweeps. The sample stage's review is the
 deterministic pre-cut checks, the D16 factual pass and the
 owner's viewing of the finished film; web review is kept for
-the final film only (F7/F8 bind at full_render at every
-date), and record_stage refuses a review kit for a
+the final film only (F7 binds at full_render/final_package for every open entry; F8 advisory at seal), and record_stage refuses a review kit for a
 scene_sample entry outright — the step is gone, not
 optional. The D12 measurement consumes the
 sample build's completion manifest (sample_windows.py is
@@ -298,18 +299,13 @@ D12_EXCERPT_S = _sample_windows().EXCERPT_S
 COLD_REVIEW_STAGES = ('scene_sample', 'full_render')
 COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7',
                      'final_package': 'F7'}
-COLD_REVIEW_ROUTE = 'gemini-web'
-# Audit seals (owner order, 2026-12-10; findings 1 + 5a):
-# from this episode the comparison seal machine-checks its
-# typed transcript + comments artifacts (rule M1, see
-# _comparison_evidence_errors) and the final_package seal
-# machine-checks the F7 final cold-review evidence, as
-# full_render already did. Episode-keyed only (programme
-# item (k): no new date constants) — closed packets
-# E11-E17 and every earlier entry are never re-judged
-# under either check, and a record carrying no episode
-# identity cannot prove it stands in this era.
-AUDIT_SEAL_FROM_EPISODE = 18
+# Audit seals (owner order, 2026-12-10; findings 1 + 5a;
+# era deletion family 5): the comparison seal
+# machine-checks its typed transcript + comments
+# artifacts (rule M1, see _comparison_evidence_errors)
+# and the final_package seal machine-checks the F7 final
+# cold-review evidence, as full_render already did —
+# for every open entry; closed packets are hash-only.
 # Comparison evidence floor (external verifier verdict,
 # 2026-12-10, item 2): the E18 comparison seal passed on
 # 1 of 5 selected competitors' transcripts + 6 comments
@@ -325,7 +321,7 @@ AUDIT_SEAL_FROM_EPISODE = 18
 # under the pre-floor check — its 1/5 + 6 recorded in
 # docs/DECISIONS.md 2026-12-10, never re-judged; every
 # earlier entry and an identity-less record are likewise
-# exempt from the floor (the AUDIT_SEAL pattern).
+# exempt from the floor until family 6.
 COMPARISON_FLOOR_FROM_EPISODE = 19
 # Gate-1 demand evidence (external verifier verdict,
 # 2026-12-10, item 4; policy docs/DECISIONS.md 2026-12-10
@@ -441,7 +437,6 @@ LINE_ADVISORY_REASONS = {
 STILLS_REVIEW_STAGES = ('scene_sample', 'full_render')
 STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
 FACTUAL_REVIEW_RULE = 'D16'
-STILLS_REVIEW_ROUTE = 'gemini-web'
 STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # Machine-checked hard rules per stage (docs/STAGE_RULES.md ids).
 # D6/D15 joined scene_sample's machine set in the post-E8
@@ -456,11 +451,9 @@ MACHINE_RULES = {'topic': ('T6',),
                                   'D15', 'D16'),
                  'full_render': ('F7', 'F8', 'F9')}
 # The determinism gate (programme item (g), lib-2.17; rule
-# F9): the join's normalised determinism spot-check must be
-# recorded PASS in the render record's gate_outcomes with at
-# least one probe compared, for every open full_render entry
-# (era deletion family 4; the flip-era advisory form is
-# family 5's business).
+# F9): the join's normalised determinism spot-check blocks
+# in render_chunks for every open record (era deletion
+# family 4) and is advisory at the seal (family 5).
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
@@ -770,7 +763,13 @@ def load(path):
 
 
 def _artifact_path(base, rel):
-    if isinstance(rel, str) and Path(rel).is_absolute():
+    if not isinstance(rel, str) or not rel.strip():
+        # Audit 2026-12-11: a missing artifact name crashed
+        # with TypeError instead of refusing.
+        raise ValueError(
+            'Stage artifact path is missing or not a '
+            'packet-relative name: ' + repr(rel))
+    if Path(rel).is_absolute():
         # v2.12 item 6 (root fix; شورا Decision 1, 2026-12-02):
         # an absolute rel discards the base in (Path(base) /
         # rel), so a binding written on the sealing machine
@@ -1145,8 +1144,15 @@ def _record_relpath(record_path):
 # seal hash, predecessor chain, receipt-chain order) AND
 # whose episode carries a publication record in
 # docs/series-catalogue.json (published with a video_id, or
-# scheduled with a publish_date — E16/E17 closed while
-# scheduled). An in-production or unrecorded episode, a
+# scheduled with a video_id AND a publish_at read-back —
+# audit 2026-12-11: scheduled+publish_date alone let a
+# hand-written fake packet close hash-only, so a bare date
+# is no longer proof; E16/E17/E18 closed while scheduled
+# and carry their video_id/publish_at in the catalogue).
+# From episode 19 closure additionally requires every
+# stage sealed and the final_package production-line
+# checklist ticked complete with its evidence preserved.
+# An in-production or unrecorded episode, a
 # missing/tampered record, or a path outside the packet
 # shape fails every check loudly; hand-editing the list
 # alone closes nothing. The test-sentinel override list is
@@ -1184,7 +1190,11 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
     record seal, _chain_errors, _receipt_chain_errors), and
     whose episode N carries a publication record in the
     series catalogue: published with a video_id, or
-    scheduled with a publish_date. Anything else — an
+    scheduled with a video_id and a publish_at read-back
+    (audit 2026-12-11: publish_date alone is hand-writable
+    and proved nothing). From episode 19 every stage must
+    be sealed and final_package's production-line
+    checklist ticked complete. Anything else — an
     in-production episode, a missing or tampered record, a
     foreign path — is an error, so appending a path to
     closed-packets.json by hand closes nothing (Batch 4).
@@ -1206,7 +1216,8 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
             published[entry.get('n')] = entry
     scheduled = {}
     for entry in catalogue.get('scheduled') or []:
-        if isinstance(entry, dict) and entry.get('publish_date'):
+        if isinstance(entry, dict) and entry.get('video_id') \
+                and entry.get('publish_at'):
             scheduled[entry.get('n')] = entry
     errors = []
     for row in rows:
@@ -1223,7 +1234,7 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                 'closed packet ' + row + ' has no publication '
                 'record: episode ' + str(n) + ' is neither '
                 'published (with video_id) nor scheduled '
-                '(with publish_date) in '
+                '(with video_id and publish_at read-back) in '
                 'docs/series-catalogue.json')
             continue
         record_path = root / row
@@ -1253,6 +1264,34 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                     _receipt_chain_errors(record)):
             errors.append(
                 'closed packet ' + row + ' seal chain: ' + err)
+        if n >= LINE_CHECKLIST_FROM_EPISODE:
+            # Audit 2026-12-11 hand-closed bypass: a fake
+            # E19/E20 with dummy stages and a hand-added
+            # scheduled entry closed hash-only. Closure from
+            # episode 19 requires the complete sealed line:
+            # every stage present and final_package's
+            # checklist ticked with preserved evidence (the
+            # durable residue of final_package passing
+            # current rules at closure time).
+            missing = [s for s in STAGES if s not in stages]
+            if missing:
+                errors.append(
+                    'closed packet ' + row + ' episode '
+                    + str(n) + ' closes without sealed '
+                    'stage(s) ' + ', '.join(missing)
+                    + ' — from episode 19 closure requires '
+                    'every stage sealed')
+            final = stages.get('final_package')
+            if isinstance(final, dict):
+                for err in _line_checklist_errors(
+                        'final_package', final,
+                        base=record_path.parent,
+                        record_path=record_path, ep_num=n,
+                        record=record):
+                    errors.append(
+                        'closed packet ' + row
+                        + ' final_package does not pass '
+                        'current rules: ' + err)
     return errors
 
 
@@ -1502,14 +1541,11 @@ def _resolve_triage(base, triage):
 
 
 
-STRUCTURED_TRIAGE_FROM_EPISODE = 18
-
-
 def _structured_triage_errors(text, want_sha, stage, rule):
     """F7 structured triage (red-team landed 1, executed):
     free text containing the word ACCEPTED passed while
     recording "Disposition: NOT FIXED" — the word issued
-    the verdict. From episode 18 the triage file is a
+    the verdict. The triage file is a
     JSON document {schema: 1, film_sha256, findings:
     [{id, disposition, ...}]}: every finding carries a
     stable id and an explicit disposition; ACCEPTED
@@ -1525,8 +1561,8 @@ def _structured_triage_errors(text, want_sha, stage, rule):
         doc = json.loads(text)
     except ValueError:
         return [prefix + "not a JSON document — free-text "
-                "triage issues no verdict from episode "
-                + str(STRUCTURED_TRIAGE_FROM_EPISODE)]
+                "triage issues no verdict (era deletion "
+                "family 5)"]
     if not isinstance(doc, dict) or doc.get('schema') != 1:
         return [prefix + "schema must be 1"]
     errors = []
@@ -1585,21 +1621,16 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
     structured cold_review record of the exact delivered
     file (era deletion family 3: no cutoff).
 
-    Audit finding 5a (owner order, 2026-12-10): from
-    AUDIT_SEAL_FROM_EPISODE the final_package seal stands
+    Audit finding 5a (owner order, 2026-12-10; era
+    deletion family 5): the final_package seal stands
     only with the same F7 evidence — the typed cold_review
     artifact bound to the full_render film it packages —
     so the package cannot seal over a film whose final
-    cold review was never recorded, even if the
-    full_render entry was sealed before this check
-    existed. Earlier final_package entries (E11-E17
-    included) are never re-judged under it.
+    cold review was never recorded. Every open entry is
+    judged; closed packets are hash-only.
     """
     rule = COLD_REVIEW_RULES[stage]
     entry_date = _applicability_date(entry)
-    if stage == 'final_package':
-        if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
-            return []
     if stage == 'scene_sample':
         # Programme item (m): the sample-stage web review
         # is removed — the deterministic pre-cut checks,
@@ -1652,18 +1683,13 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
             'of the exact delivered file, and a re-render invalidates it '
             '(docs/STAGE_RULES.md, ' + rule + ')')
     routes = review.get('routes')
-    flip_era = ep_num is not None and ep_num >= AUDIT_SEAL_FROM_EPISODE
     if (not isinstance(routes, list) or not routes
             or any(not isinstance(r, str) or not r.strip()
-                   for r in routes)
-            or (not flip_era and COLD_REVIEW_ROUTE not in routes)):
+                   for r in routes)):
         errors.append(
             "stage '" + stage + "' cold_review.routes must list the "
             'independent routes that actually ran'
-            + ('' if flip_era else
-               ' and include ' + "'" + COLD_REVIEW_ROUTE + "'"
-               ' (the Gemini web route is mandatory pre-flip)')
-            + ' (docs/STAGE_RULES.md, ' + rule + ')')
+            ' (docs/STAGE_RULES.md, ' + rule + ')')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -1685,31 +1711,19 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
                 '(docs/STAGE_RULES.md, ' + rule + ')')
         else:
             text = resolved.read_text(encoding='utf-8', errors='replace')
-            if ep_num is not None and ep_num >= \
-                    STRUCTURED_TRIAGE_FROM_EPISODE:
-                errors.extend(_structured_triage_errors(
-                    text, want_sha, stage, rule))
-            elif not re.search(r'ACCEPTED|REJECTED', text):
+            errors.extend(_structured_triage_errors(
+                text, want_sha, stage, rule))
+            # The triage hash is part of the typed
+            # artifact itself, sealed or not (finding 5a;
+            # era deletion family 5).
+            digest = _digest(resolved.read_bytes())
+            if review.get('triage_sha256') != digest:
                 errors.append(
-                    "stage '" + stage + "' cold_review.triage_ref '" +
-                    triage + "' holds no structured triage (no ACCEPTED / "
-                    'REJECTED finding verdicts) — the receipt must record '
-                    'the verdict and evidence per finding '
-                    '(docs/STAGE_RULES.md, ' + rule + ')')
-            if 'sealed_on' in entry or (
-                    ep_num is not None
-                    and ep_num >= AUDIT_SEAL_FROM_EPISODE):
-                # From the audit-seal era the triage hash is
-                # part of the typed artifact itself, sealed
-                # or not (finding 5a).
-                digest = _digest(resolved.read_bytes())
-                if review.get('triage_sha256') != digest:
-                    errors.append(
-                        "stage '" + stage + "' cold_review.triage_sha256 "
-                        'does not match the triage file at ' + triage +
-                        ' — the receipt stored in the record must be the '
-                        'exact triage file (docs/STAGE_RULES.md, ' +
-                        rule + ')')
+                    "stage '" + stage + "' cold_review.triage_sha256 "
+                    'does not match the triage file at ' + triage +
+                    ' — the receipt stored in the record must be the '
+                    'exact triage file (docs/STAGE_RULES.md, ' +
+                    rule + ')')
     return errors
 
 
@@ -1718,8 +1732,8 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
 # 2026-12-10; rule M1 + K05). M1 was attestation-only:
 # a comparison could seal declaring transcripts fetched
 # while the packet preserved none, or preserved public
-# descriptions misread as transcripts. From
-# AUDIT_SEAL_FROM_EPISODE the seal machine-checks the
+# descriptions misread as transcripts. The seal
+# machine-checks the
 # packet itself: a TYPED transcript artifact — origin,
 # method, retrieval date and exact-file SHA-256 recorded
 # per transcript, the hash matching the preserved bytes —
@@ -2126,10 +2140,8 @@ def _comparison_evidence_errors(entry, base=None,
                                 record_path=None, ep_num=None):
     """The comparison seal's evidence check (finding 1).
 
-    Era: AUDIT_SEAL_FROM_EPISODE and later only, judged
-    on the record's episode identity; closed packets
-    E11-E17 never reach it (episode key, and
-    stage_check_errors' closed-packet carve-out). An
+    Every open entry (era deletion family 5); closed
+    packets are hash-only and never reach it. An
     applicable register row waiving M1 for this record's
     comparison stage stands in place of both artifacts.
     From COMPARISON_FLOOR_FROM_EPISODE the per-competitor
@@ -2139,8 +2151,6 @@ def _comparison_evidence_errors(entry, base=None,
     floor. The gating producer recomputes this same
     function for release, so the floor binds there too.
     """
-    if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
-        return []
     by_id, register_errors = _load_register()
     if register_errors:
         return ["stage 'comparison' M1 evidence cannot be "
@@ -2155,7 +2165,8 @@ def _comparison_evidence_errors(entry, base=None,
             _applicability_date(entry))
         if not problems:
             return []
-    if ep_num >= COMPARISON_FLOOR_FROM_EPISODE:
+    if ep_num is not None and \
+            ep_num >= COMPARISON_FLOOR_FROM_EPISODE:
         return ["stage 'comparison' M1 evidence: " + p
                 + ' — from episode '
                 + str(COMPARISON_FLOOR_FROM_EPISODE)
@@ -2175,9 +2186,7 @@ def _comparison_evidence_errors(entry, base=None,
     problems = _typed_transcript_problems(base) \
         + _comments_artifact_problems(base)
     return ["stage 'comparison' M1 evidence: " + p
-            + ' — from episode '
-            + str(AUDIT_SEAL_FROM_EPISODE)
-            + ' the comparison seal requires a typed '
+            + ' — the comparison seal requires a typed '
             'transcript artifact (origin/method/date/'
             'SHA-256 recorded) and a comments artifact in '
             'the packet, or an exceptions-register row '
@@ -2376,6 +2385,85 @@ def _source_evidence_problems(doc, claims, base):
                         + ' — one source-evidence file per '
                         'source')
                 seen.setdefault(key, sid)
+        # Audit 2026-12-11 (4 voices): a plausible invented
+        # URL plus a self-written snapshot containing the
+        # pinpoint passed. The snapshot must carry fetch
+        # provenance from scripts/source_fetch.py: a
+        # hash-bound provenance record {tool, url,
+        # http_status, response_sha256, snapshot_sha256,
+        # fetched_at} whose snapshot_sha256 matches the
+        # bound snapshot. A hand-placed snapshot with no
+        # provenance record refuses.
+        provenance = source.get('provenance')
+        praw = _bound_packet_bytes(
+            base, provenance,
+            'source ' + sid + ' provenance', problems) \
+            if isinstance(provenance, dict) else None
+        if not isinstance(provenance, dict):
+            problems.append(
+                'source ' + sid + ' binds no fetch provenance '
+                '{artifact, sha256} — a hand-placed snapshot '
+                'verifies nothing; fetch the source with '
+                'scripts/source_fetch.py')
+        elif praw is not None:
+            try:
+                prov = json.loads(praw.decode('utf-8'))
+            except (UnicodeDecodeError, ValueError):
+                prov = None
+            if not isinstance(prov, dict) or prov.get(
+                    'schema') != \
+                    'timeledger.source-provenance.v1':
+                problems.append(
+                    'source ' + sid + ' provenance is not a '
+                    'timeledger.source-provenance.v1 record '
+                    '(scripts/source_fetch.py output)')
+            else:
+                if prov.get('tool') != \
+                        'scripts/source_fetch.py':
+                    problems.append(
+                        'source ' + sid + ' provenance tool '
+                        + repr(prov.get('tool')) + ' is not '
+                        'scripts/source_fetch.py')
+                purl = prov.get('url')
+                if not isinstance(purl, str) \
+                        or not re.match(r'https?://', purl) \
+                        or _fabricated_locator(purl):
+                    problems.append(
+                        'source ' + sid + ' provenance url '
+                        + repr(purl) + ' is not a fetched '
+                        'source URL')
+                elif isinstance(locator, str) \
+                        and re.match(r'https?://',
+                                     locator.strip()) \
+                        and purl.strip() != locator.strip():
+                    problems.append(
+                        'source ' + sid + ' provenance url '
+                        + repr(purl) + ' does not match its '
+                        'locator ' + repr(locator))
+                status = prov.get('http_status')
+                if not isinstance(status, int) \
+                        or isinstance(status, bool) \
+                        or not 200 <= status < 300:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'http_status ' + repr(status)
+                        + ' is not a successful fetch')
+                if not _is_sha256(prov.get('response_sha256')):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'records no response_sha256')
+                if raw is not None and prov.get(
+                        'snapshot_sha256') != _digest(raw):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'snapshot_sha256 does not match the '
+                        'bound snapshot — the fetched record '
+                        'is not this snapshot')
+                if _parse_date(str(prov.get(
+                        'fetched_at') or '')[:10]) is None:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'records no fetched_at date')
         pinpoint = source.get('pinpoint')
         if not isinstance(pinpoint, str) \
                 or len(pinpoint.split()) < 4 \
@@ -2978,6 +3066,37 @@ def _demand_evidence_errors(entry, base=None,
                 kind + ' artifact is not typed ' + schema
                 + ' (the Gate-1 script output shape)')
             continue
+        # Audit 2026-12-11: hand-written JSON with the right
+        # schema and a made-up item passed. The artifact must
+        # carry its producer record (scripts/gate1_*.py via
+        # yt_revival.producer): tool, inputs bound to the
+        # artifact query, inputs hash, produced_at.
+        producer = doc.get('producer')
+        want_tool = 'scripts/gate1_' + kind + '.py'
+        if not isinstance(producer, dict) \
+                or producer.get('tool') != want_tool:
+            problems.append(
+                kind + ' artifact carries no producer record '
+                'from ' + want_tool + ' — a hand-written '
+                'demand artifact verifies nothing')
+        else:
+            inputs = producer.get('inputs')
+            if not isinstance(inputs, dict) \
+                    or inputs.get('query') != doc.get('query'):
+                problems.append(
+                    kind + ' artifact producer inputs do not '
+                    'bind its query')
+            elif producer.get('inputs_sha256') != _digest(
+                    json.dumps(inputs, sort_keys=True)
+                    .encode()):
+                problems.append(
+                    kind + ' artifact producer inputs_sha256 '
+                    'does not match its inputs')
+            if _parse_date(str(producer.get(
+                    'produced_at') or '')[:10]) is None:
+                problems.append(
+                    kind + ' artifact producer records no '
+                    'produced_at date')
         day = _parse_date(doc.get('date'))
         if day is None:
             problems.append(
@@ -4465,18 +4584,13 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
                 'shot list or still invalidates it '
                 '(docs/STAGE_RULES.md, ' + rule + ')')
     routes = review.get('routes')
-    flip_era = ep_num is not None and ep_num >= AUDIT_SEAL_FROM_EPISODE
     if (not isinstance(routes, list) or not routes
             or any(not isinstance(r, str) or not r.strip()
-                   for r in routes)
-            or (not flip_era and STILLS_REVIEW_ROUTE not in routes)):
+                   for r in routes)):
         errors.append(
             "stage '" + stage + "' stills_review.routes must list the "
             'independent routes that actually ran'
-            + ('' if flip_era else
-               ' and include ' + "'" + STILLS_REVIEW_ROUTE + "'"
-               ' (the Gemini web route is mandatory pre-flip)')
-            + ' (docs/STAGE_RULES.md, ' + rule + ')')
+            ' (docs/STAGE_RULES.md, ' + rule + ')')
     triage = review.get('triage_ref')
     if not isinstance(triage, str) or not triage.strip():
         errors.append(
@@ -8117,63 +8231,6 @@ def _packet_file_by_self_hash(base, want):
     return None
 
 
-def _f9_determinism_errors(entry, base, ep_num=None):
-    """The determinism gate (programme item (g), lib-2.17;
-    rule F9): every open full_render entry stands only
-    when the render record it binds (the entry's artifact)
-    carries a determinism_check / spot-check gate outcome
-    of PASS with at least one probe compared — the join
-    ran the normalised spot-check against the preflight
-    key stills and every probe matched. An unreadable
-    artifact or a missing outcome is BLOCKED, never a
-    silent pass (absence is never a pass). Era deletion
-    family 4: no determinism era."""
-    if base is None:
-        return []
-    P = "stage 'full_render'"
-    data = None
-    rel = entry.get('artifact')
-    if isinstance(rel, str):
-        try:
-            data = json.loads(
-                _artifact_path(base, rel).read_text(
-                    encoding='utf-8'))
-        except (OSError, ValueError):
-            data = None
-    if not isinstance(data, dict):
-        return [P + ' is BLOCKED: the determinism gate (F9) '
-                'cannot read the render record bound as the '
-                'stage artifact — the spot-check outcome '
-                'cannot be verified (docs/STAGE_RULES.md, F9)']
-    det = None
-    outcomes = data.get('gate_outcomes')
-    if isinstance(outcomes, list):
-        for o in outcomes:
-            if isinstance(o, dict) \
-                    and o.get('gate') == 'determinism_check' \
-                    and o.get('check_id') == 'spot-check':
-                det = o
-    if det is None:
-        return [P + ' is BLOCKED: the render record carries '
-                'no determinism_check spot-check outcome — '
-                'the normalised spot-check must run at the '
-                'join and be recorded (docs/STAGE_RULES.md, F9)']
-    if det.get('outcome') != 'PASS':
-        return [P + ': the determinism spot-check outcome is '
-                + repr(det.get('outcome')) + ', not PASS — a '
-                'determinism failure at the join blocks the '
-                'stage record like any other gate failure '
-                '(docs/STAGE_RULES.md, F9)']
-    compared = det.get('probes_compared')
-    if not isinstance(compared, int) \
-            or isinstance(compared, bool) or compared < 1:
-        return [P + ': the determinism spot-check outcome '
-                'records no compared probes — a PASS that '
-                'compared nothing is not evidence '
-                '(docs/STAGE_RULES.md, F9)']
-    return []
-
-
 def _full_render_preflight_errors(record, entry, base):
     """The governed full_render preflight binding, DERIVED
     (v2.11, Class A1, item 12). Until this batch nothing at
@@ -9215,11 +9272,13 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # it (None for the pre-system and fragment records,
     # whose checks bind by episode number).
     ep_num = _record_episode_number(record)
-    # FLIP (owner ruling 2026-12-10): from episode 18
-    # D15/F8/V1/F9 are advisory — measured and reported
-    # by their producers, never stage-blocking errors.
+    # FLIP (owner ruling 2026-12-10; era deletion
+    # family 5): D15/F8/V1/F9 are advisory for every
+    # open entry — measured and reported by their
+    # producers, never stage-blocking errors. The V1
+    # counts still bind against the TTS journal
+    # (_tts_journal_errors) and the repair log.
     # D12/D16/F7 stay deciding inside the six categories.
-    flip_era = ep_num is not None and ep_num >= 18
     errors = []
     # Production line (owner order, 2026-12-10): every
     # stage's checklist ticked with evidence, era-gated
@@ -9230,41 +9289,6 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         ep_num=ep_num, record=record))
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
-    if stage == 'voice' and not flip_era:
-        # Era deletion family 3: the V1 count check and the
-        # single-take rule bind every open voice entry (the
-        # flip-era advisory form is family 5's business).
-        checks = entry.get('checks')
-        if not isinstance(checks, dict):
-            checks = {}
-        count = checks.get('synthesis_requests')
-        if not isinstance(count, int) or isinstance(count, bool):
-            errors.append(
-                "stage '" + stage + "' must carry checks.synthesis_requests "
-                "(the audio plan's planned main-take count) in its record entry [K06]")
-        elif count != 1:
-            errors.append(
-                "stage '" + stage + "' synthesis_requests is " + str(count) +
-                '; the single-take rule allows exactly 1 planned '
-                'main synthesis request [K06]')
-        repairs = checks.get('repair_requests')
-        if not isinstance(repairs, int) or isinstance(repairs, bool):
-            errors.append(
-                "stage '" + stage + "' must carry checks.repair_requests "
-                '(the proven-defect repair-generation count, 0 when none) '
-                'in its record entry [K06]')
-        elif repairs < 0:
-            errors.append(
-                "stage '" + stage + "' repair_requests is " + str(repairs) +
-                '; it cannot be negative [K06]')
-        elif repairs > 0:
-            log = checks.get('repair_log')
-            if not _repair_log_reference(log):
-                errors.append(
-                    "stage '" + stage + "' carries repair_requests > 0 but no "
-                    'checks.repair_log reference to the repair log (the voice '
-                    'record file logging each repair with its defect proof '
-                    'and post-repair verification) [K06]')
     if stage == 'voice':
         errors.extend(_tts_journal_errors(
             entry, base, record=record, record_path=record_path))
@@ -9284,22 +9308,22 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             ep_num=ep_num))
     if stage == 'comparison':
         # Audit finding 1: typed transcript + comments
-        # artifacts (or an M1 register waiver) from
-        # AUDIT_SEAL_FROM_EPISODE; era-gated inside.
+        # artifacts (or an M1 register waiver) for
+        # every open entry (era deletion family 5).
         errors.extend(_comparison_evidence_errors(
             entry, base=base, record_path=record_path,
             ep_num=ep_num))
     if stage == 'final_package':
         # Audit finding 5a: the F7 final cold-review
-        # evidence binds the package seal from
-        # AUDIT_SEAL_FROM_EPISODE; era-gated inside.
+        # evidence binds every open package seal
+        # (era deletion family 5).
         errors.extend(_cold_review_errors(
             stage, entry, base=base, ep_num=ep_num,
             record=record))
-    if stage in STILLS_REVIEW_STAGES and not (
-            flip_era and stage == 'full_render'):
-        # F8 advisory from episode 18 (flip); D14's
-        # historical scene_sample window is untouched.
+    if stage == 'scene_sample':
+        # F8 is advisory for every open entry (era
+        # deletion family 5); a stills_review bound at
+        # scene_sample is refused (D14 removal).
         errors.extend(_stills_review_errors(stage, entry, base=base,
                                             ep_num=ep_num))
     if stage == 'scene_sample':
@@ -9316,11 +9340,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             record_path=record_path, episode=record.get('episode'),
             already_sealed=_entry_already_sealed(
                 record, stage, entry)))
-        # D15 machine enforcement runs on the same path, so an
-        # over-cap mix blocks the full_render transition too.
-        if not flip_era:
-            errors.extend(_d15_machine_errors(
-                entry, base=base, record_path=record_path))
+        # D15 is advisory for every open entry (era
+        # deletion family 5): the gating producer
+        # measures and reports the mix; the seal does
+        # not block on it.
         # D12 measurement (v2.12 item 6 remainder): the
         # samples are probed, not attested, for every
         # open entry (era deletion family 3).
@@ -9357,13 +9380,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             entry, base, record_path=record_path,
             already_sealed=_entry_already_sealed(
                 record, stage, entry)))
-        # Programme item (g), lib-2.17: the determinism
-        # gate (F9) — the join's normalised spot-check must
-        # be recorded PASS in the render record for entries
-        # of its era (see _f9_determinism_errors).
-        if not flip_era:
-            errors.extend(_f9_determinism_errors(
-                entry, base, ep_num=ep_num))
+        # F9 is advisory at the seal for every open
+        # entry (era deletion family 5); the join
+        # spot-check itself blocks in render_chunks.
     errors.extend(_attestation_coverage_errors(
         record, stage, entry))
     return errors

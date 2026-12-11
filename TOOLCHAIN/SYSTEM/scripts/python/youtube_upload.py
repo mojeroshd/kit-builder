@@ -476,49 +476,16 @@ def sealed_deliverable_sha256(state_path, record):
     return values.pop()
 
 
-#: FLIP (owner ruling 2026-12-10, verbatim in
-#: docs/DECISIONS.md): from episode 18 the lean
-#: six-category recompute (release_check) DECIDES the
-#: release/upload route; the old seal decides nothing
-#: new. Pre-flip packets keep the legacy sealed route
-#: (hash-only verifiable, already scheduled).
-FLIP_FROM_EPISODE = 18
-# Batch 3 (2026-12-11): the flip ruling date itself.
-# 2026-12-16 left identity-less records dated
-# 2026-12-10..15 on the legacy sealed route although
-# the flip already decided them.
-FLIP_FROM_DATE = "2026-12-10"
 # Batch 3 item 9: from episode 19 the publish path
 # enforces the production line — set-visibility
 # refuses unless episode_state check passes EVERY
-# stage under current rules. E18 keeps the flip-era
-# hash-only identity route (never retro-blocked);
-# the hash-only branch is deleted for E19+.
+# stage under current rules. Below that era the
+# hash-only identity route stands (era deletion
+# family 5: the legacy sealed/ruling routes and the
+# flip keying are deleted; the lean recompute
+# decides every publication).
 LINE_ENFORCED_FROM_EPISODE = 19
 LINE_ENFORCED_FROM_DATE = "2026-12-10"
-
-
-def _flip_era(record):
-    """True when this packet is decided by the new
-    system: episode >= FLIP_FROM_EPISODE, or identity
-    unknown and dated in/after the flip era (undatable
-    takes the strict polarity). A known pre-flip
-    episode, or an identity-less record dated before
-    the flip, stays on the legacy sealed route — where
-    the release recompute is still mandatory for
-    unknown identity in cmd_set_visibility, so the
-    forged-old-date shape cannot publish on the seal
-    alone."""
-    ep = _episode_number_from_slug(
-        (record or {}).get("episode"))
-    if ep is not None:
-        return ep >= FLIP_FROM_EPISODE
-    stages = (record or {}).get("stages", {})
-    for stage in ("final_package", "full_render"):
-        date = stages.get(stage, {}).get("date")
-        if isinstance(date, str) and date[:10]:
-            return date[:10] >= FLIP_FROM_DATE
-    return True
 
 
 def _line_era(record):
@@ -526,7 +493,7 @@ def _line_era(record):
     production line: episode >= 19, or identity
     unknown and dated in/after the line era
     (undatable takes the strict polarity, the
-    _flip_era pattern). E18 and earlier keep their
+    strict-polarity pattern). E18 and earlier keep their
     route exactly."""
     ep = _episode_number_from_slug(
         (record or {}).get("episode"))
@@ -585,7 +552,7 @@ def _hash_only_report(state_path, video_path, record):
             "repair_requests":
                 stages.get("voice", {}).get("checks", {})
                 .get("repair_requests"),
-            "qc_status": "advisory after the flip; the "
+            "qc_status": "advisory; the "
                          "independent cold pass and owner "
                          "approval decide final viewing"}
 
@@ -606,125 +573,11 @@ def checked_deliverable_sha256(state_path):
     (INV-1)."""
     state_path = Path(state_path)
     state_mod, record = _load_state_record(state_path)
-    if not _flip_era(record):
-        # Legacy packet: the sealed route as before.
-        try:
-            state_mod.verify_stage(state_path, "full_render")
-        except ValueError as exc:
-            raise UploadError(
-                f"refusing: the episode state record does "
-                f"not verify its full_render stage, so no "
-                f"checked file hash can be read from it: "
-                f"{exc}") from exc
-    # Flip era: hash-only identity (seal hash verified
-    # by load, deliverable resolved by hash); the old
-    # stage rules do not gate the upload.
+    # Hash-only identity for every packet (era
+    # deletion family 5): seal hash verified by load,
+    # deliverable resolved by hash; the old stage
+    # rules do not gate the upload.
     return sealed_deliverable_sha256(state_path, record)
-
-
-def _verify_package_contents(package, digest, stages, *,
-                               doc_label, episode_num=None):
-    """The approval document's content contract (R4-D and
-    the 2026-11-22 audit items I/J), shared by BOTH
-    approval routes: the sealed final-package record and
-    the Gate-5 ruling record (v2.12 item 6 remainder) —
-    one contract, two documents, so the ruling route can
-    never become the softer route. The document must
-    bind its recorded deliverable hash to
-    the file being uploaded; every listed asset must
-    declare an acceptable rights_status; and — when the
-    voice repair count is high — the document must carry
-    a repair_note. Returns (qc_status, repair_requests).
-    ``doc_label`` names the document in refusals
-    ("final-package record" / "Gate-5 ruling record")."""
-    # Verification round-2 Batch 1 (2026-12-11): the
-    # Gemini QC accounting requirement is DELETED,
-    # legacy route included — no qc_status and no
-    # gemini_qc_video_pass block is demanded or read.
-    # The independent cold pass and owner approval
-    # decide final viewing (six-category contract);
-    # a stale block in an old package is inert history.
-    qc_status = package.get("qc_status")
-    if not (isinstance(qc_status, str) and qc_status.strip()):
-        qc_status = None
-    # Deliverable binding: the evidence must be about THIS file.
-    # Record generations name the delivered file's hash differently —
-    # deliverable.sha256 (E1/E6), uploaded_artifact.sha256 (E3–E5),
-    # video.file_sha256 (E7/E8). v2.11 Batch 17 (B17-3): ALL present
-    # spellings are collected — two conflicting spellings refuse
-    # (the first-non-empty rule hid the contradiction); the one
-    # value must equal `digest`, the hash of the file being
-    # uploaded, already established above as the sealed
-    # deliverable.
-    _values = _collect_hash_spellings(
-        package, DELIVERABLE_SPELLINGS)
-    if len(_values) > 1:
-        raise UploadError(
-            f"refusing: the {doc_label} carries "
-            f"conflicting deliverable hashes "
-            f"({sorted(_values)}) — ambiguous bindings "
-            f"refuse, never resolve to the first")
-    deliverable_hash = _values.pop() if _values else None
-    if deliverable_hash is None:
-        raise UploadError(
-            f"refusing: the {doc_label} carries no deliverable "
-            "file hash (deliverable.sha256, uploaded_artifact.sha256 or "
-            "video.file_sha256) binding its evidence to a file")
-    if deliverable_hash != digest:
-        raise UploadError(
-            f"refusing: the {doc_label}'s deliverable hash "
-            "does not match the video file being uploaded — the "
-            "evidence must be about this exact file")
-    # Rights: when the record carries an assets list, EVERY entry
-    # must declare a rights_status (an absent one used to be silently
-    # skipped). When the record carries no assets list at all this
-    # check does not fire: those record generations bind rights at
-    # the pool/scene stage instead.
-    assets = package.get("assets")
-    if (episode_num is not None and episode_num >= 18) \
-            and not (isinstance(assets, list) and assets):
-        # G: rights_status skipped with no assets list.
-        # From E18 (or unknown identity) the list is
-        # required evidence, not an optional section.
-        raise UploadError(
-            f"refusing: the {doc_label} carries no "
-            "assets list — per-asset rights_status "
-            "cannot be verified (from episode 18 the "
-            "list is required)")
-    if isinstance(assets, list):
-        for asset in assets:
-            if isinstance(asset, dict):
-                name = asset.get("name") or asset.get("file") \
-                    or "<unnamed>"
-            else:
-                name = "<unnamed>"
-            if not isinstance(asset, dict) \
-                    or "rights_status" not in asset:
-                raise UploadError(
-                    f"refusing: asset {name} declares no rights_status "
-                    "— every listed asset must state its rights "
-                    "(audit 2026-11-22, item I; R4-D)")
-            status = asset["rights_status"]
-            if status in RIGHTS_BLOCKED:
-                raise UploadError(
-                    f"refusing: asset {name} has rights_status "
-                    "case_review_required — per-asset rights review must "
-                    "clear before release (audit 2026-11-22, item I)")
-            if status not in RIGHTS_OK:
-                raise UploadError(
-                    f"refusing: asset {name} has unreviewed rights_status "
-                    f"{status!r} (allowed: {sorted(RIGHTS_OK)})")
-    repairs = stages.get("voice", {}).get("checks", {}).get(
-        "repair_requests")
-    if isinstance(repairs, int) and repairs >= REPAIR_NOTE_THRESHOLD:
-        note = package.get("repair_note")
-        if not (isinstance(note, str) and note.strip()):
-            raise UploadError(
-                f"refusing: the voice entry records {repairs} repair "
-                f"generations (>={REPAIR_NOTE_THRESHOLD}) but the "
-                f"{doc_label} carries no repair_note explaining "
-                "them (audit 2026-11-22, item J — visibility, not a cap)")
-    return qc_status, repairs
 
 
 def verify_state_record(state_path, video_path, ruling_path=None,
@@ -736,56 +589,34 @@ def verify_state_record(state_path, video_path, ruling_path=None,
     enforces the production line — every stage must
     pass episode_state check under current rules, so
     an unticked/unevidenced stage refuses publication.
-    The hash-only identity branch is deleted for
-    E19+. E18 keeps it exactly (flip era, never
-    retro-blocked). publish=False is the pre-final
-    caption-binding read: identity + the stages
-    sealed so far through full_render, because the
-    private viewing upload (with captions) precedes
-    owner approval and the final_package seal whose
-    line ticks bind that upload's own record.
+    publish=False is the pre-final caption-binding
+    read: identity + the stages sealed so far through
+    full_render, because the private viewing upload
+    (with captions) precedes owner approval and the
+    final_package seal whose line ticks bind that
+    upload's own record.
 
-    FLIP (owner ruling 2026-12-10): a flip-era packet
-    (episode 18, see _flip_era) gets the hash-only
-    identity report — seal hash + deliverable hash —
-    and the lean six-category recompute decides in
-    cmd_set_visibility. Pre-flip packets keep the two
-    legacy approval routes below, one content contract
-    (_verify_package_contents):
-
-    * SEALED (default): the final_package stage must verify
-      rule-clean and its record carries the contract.
-    * RULING (v2.12 item 6 remainder — the E11/E12
-      pattern): publication was hand-executed under a
-      recorded Gate-5 ruling, so no sealed final_package
-      exists. ``ruling_path`` names the ruling record —
-      a JSON document carrying the SAME content contract
-      (deliverable binding, rights,
-      repair note) PLUS a ``ruling`` block naming the
-      owner and the basis. Only the package stage is
-      replaced: the full_render stage must still verify
-      rule-clean, and the video's SHA-256 must still
-      equal the deliverable hash the sealed full_render
-      entry resolves to. The ruling file's own SHA-256
-      travels in the report (``ruling_sha256``) and is
-      bound into the visibility record, so the approval
-      a publication rode on is named by hash, forever.
+    Era deletion family 5: below the line era every
+    packet gets the hash-only identity report — seal
+    hash + deliverable hash — and the lean
+    six-category recompute decides in
+    cmd_set_visibility. The legacy sealed and Gate-5
+    ruling approval routes are deleted; a ruling
+    record approves nothing.
 
     Returns a report dict including the approval route,
     the repair count and the QC status for the upload
     report.
     """
     state_path = Path(state_path)
-    ruling = ruling_path is not None
+    if ruling_path is not None:
+        raise UploadError(
+            "refusing: a Gate-5 ruling record cannot "
+            "approve a publication — the ruling route "
+            "is deleted (era deletion family 5); the "
+            "lean six-category recompute decides")
     state_mod, record = _load_state_record(state_path)
     if _line_era(record):
-        if ruling:
-            raise UploadError(
-                "refusing: a Gate-5 ruling record cannot "
-                "approve a line-era episode — from "
-                "episode 19 every stage passes "
-                "episode_state check under current "
-                "rules before publication (Batch 3)")
         stages = record.get("stages", {})
         required = list(state_mod.STAGES) if publish \
             else [st for st in state_mod.STAGES
@@ -814,98 +645,8 @@ def verify_state_record(state_path, video_path, ruling_path=None,
             "production_line_all_stages" if publish \
             else "production_line_through_full_render"
         return report
-    if _flip_era(record):
-        if ruling:
-            raise UploadError(
-                "refusing: a Gate-5 ruling record cannot "
-                "approve a flip-era episode — from episode "
-                "18 the lean six-category recompute "
-                "decides (owner ruling 2026-12-10)")
-        return _hash_only_report(state_path, video_path,
-                                 record)
-    try:
-        state_mod.verify_stage(
-            state_path, "full_render" if ruling
-            else "final_package")
-    except ValueError as exc:
-        raise UploadError(
-            f"refusing: the episode state record does not verify: {exc}"
-        ) from exc
-    stages = record.get("stages", {})
-    digest = _sha256_file(video_path)
-    sealed_digest = sealed_deliverable_sha256(
-        state_path, record)
-    if digest != sealed_digest:
-        raise UploadError(
-            "refusing: the video file's SHA-256 does not match the "
-            "deliverable hash the sealed full_render entry resolves "
-            "to — the upload must be the exact sealed render")
-    ruling_sha256 = None
-    if ruling:
-        doc_path = Path(ruling_path)
-        if not doc_path.is_file():
-            raise UploadError(
-                f"refusing: the Gate-5 ruling record is missing: "
-                f"{doc_path}")
-        try:
-            package = json.loads(
-                doc_path.read_text(encoding="utf-8"))
-        except ValueError as exc:
-            raise UploadError(
-                f"refusing: the Gate-5 ruling record is not JSON: "
-                f"{exc}") from exc
-        ruling_block = package.get("ruling") \
-            if isinstance(package, dict) else None
-        if not isinstance(ruling_block, dict) \
-                or not (isinstance(ruling_block.get("owner"), str)
-                        and ruling_block["owner"].strip()) \
-                or not (isinstance(ruling_block.get("basis"), str)
-                        and ruling_block["basis"].strip()):
-            raise UploadError(
-                "refusing: the Gate-5 ruling record carries no "
-                "ruling block (ruling: {owner, basis}) — the "
-                "ruling route stands on a recorded ruling naming "
-                "who ruled and on what basis, never on a bare "
-                "document (v2.12 item 6)")
-        ruling_sha256 = _sha256_file(doc_path)
-        doc_label = "Gate-5 ruling record"
-    else:
-        base = state_path.parent
-        artifact_rel = stages.get("final_package", {}).get(
-            "artifact", "")
-        artifact_path = base / artifact_rel
-        if not artifact_path.is_file():
-            raise UploadError(
-                f"refusing: the final-package record is missing: "
-                f"{artifact_path}")
-        try:
-            package = json.loads(
-                artifact_path.read_text(encoding="utf-8"))
-        except ValueError as exc:
-            raise UploadError(
-                f"refusing: the final-package record is not JSON: "
-                f"{exc}") from exc
-        doc_label = "final-package record"
-    qc_status, repairs = _verify_package_contents(
-        package, digest, stages, doc_label=doc_label,
-        episode_num=_episode_number_from_slug(
-            record.get("episode")))
-    return {"video_sha256": digest,
-            "checked_sha256": sealed_digest,
-            "episode": record.get("episode"),
-            "final_package_date":
-                stages.get("final_package", {}).get("date"),
-            "approval_route": "ruling" if ruling
-            else "sealed_final_package",
-            "ruling_sha256": ruling_sha256,
-            "final_package_sha256": None if ruling else
-            stages.get("final_package", {}).get("sha256"),
-            "repair_requests": repairs,
-            "qc_status": qc_status if isinstance(qc_status, str)
-            else "not recorded — Gemini QC accounting "
-                 "deleted; cold pass and owner approval "
-                 "decide final viewing"}
-
+    return _hash_only_report(state_path, video_path,
+                             record)
 
 def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
     """The exact JSON body for videos.insert. Privacy is not a parameter,
@@ -1579,10 +1320,10 @@ def _final_package_doc(state_path):
 
 def _approval_doc(state_path, ruling_path=None):
     """The approval document for the caption binding: the
-    sealed final-package record, or — on the ruling
-    route (v2.12 item 6 remainder) — the Gate-5 ruling
-    record, which binds the caption hash under the same
-    spellings (_bound_caption_sha)."""
+    sealed final-package record (or, before it seals, the
+    full_render record). A ruling_path is refused by
+    verify_state_record before this is reached on real
+    paths; the branch remains only as a reader."""
     if ruling_path is None:
         # Batch 3 ordering: the private viewing upload
         # (captions attached, read back) precedes the
@@ -1905,10 +1646,8 @@ def verify_caption_binding(state_path, video_path,
     check used to reach YouTube under an honest
     record hash).
 
-    On the ruling route (v2.12 item 6 remainder) the
-    approval document is the Gate-5 ruling record: it
-    binds the caption hash under the same spellings,
-    and its own hash travels in the returned report."""
+    A ruling record approves nothing (era deletion
+    family 5): verify_state_record refuses it."""
     if ruling_path is None:
         # Batch 3: caption binding runs at the private
         # viewing upload, before final_package seals;
@@ -2225,42 +1964,6 @@ def _catalogue_step(args, token):
     return verdict
 
 
-#: Verification round 2, item 9: from this episode the
-#: catalogue step (append → compare → block) is
-#: MANDATORY on the set-visibility route — it stops
-#: being an opt-in flag. E14 was scheduled through a
-#: status-only invocation, so for E14 the comparison
-#: never ran in this route (its publication-day cron
-#: runs the append+compare as a read-back instead);
-#: E14 is grandfathered by this key.
-CATALOGUE_MANDATORY_FROM_EPISODE = 15
-#: The date half of the pair (round 6): the fallback
-#: for a record carrying no parseable episode identity
-#: — its sealed final_package entry's date, judged
-#: against the day the mandate landed. An identity-less
-#: record dated before the mandate is judged exactly
-#: as before; one dated in the era is held to it, and
-#: an undatable one takes the strict polarity.
-CATALOGUE_MANDATORY_FROM = "2026-12-05"
-#: WS4 (2026-12-10): from this episode the release
-#: recompute (release_check: categories recomputed from
-#: the packet's per-check verdicts at the committed
-#: commit, final_gates bound from the Actions render run
-#: (or re-run locally) on the exact film bytes,
-#: independent cold pass + owner approval bound to the
-#: same hash) is MANDATORY on the set-visibility route.
-#: FLIP (owner ruling 2026-12-10): from E18 this
-#: recompute is the ONLY release decision; E15-E17
-#: publish under the legacy sealed route they were
-#: scheduled with. Declarations alone never publish.
-RELEASE_RECOMPUTE_FROM_EPISODE = 18
-#: Date half of the pair, same pattern as the catalogue
-#: mandate: an identity-less record dated on/after the
-#: day after E17's scheduled publication is held to the
-#: recompute; undatable takes the strict polarity.
-RELEASE_RECOMPUTE_FROM = "2026-12-16"
-
-
 def _episode_number_from_slug(slug):
     """Shared parser (episode_slug.py): one identity for
     seal and upload route — 'e18_bank-holiday' is 18 in
@@ -2271,28 +1974,9 @@ def _episode_number_from_slug(slug):
 
 def _release_recompute_step(args, report):
     """Run the WS4 release recompute for this publication.
-    Era-mandated from RELEASE_RECOMPUTE_FROM_EPISODE (the
-    catalogue-mandate pattern); supplying any release
-    argument opts an earlier episode in, and then the
-    whole set is required. Returns the recompute result,
-    or None only for a pre-flip packet on the legacy
-    sealed route."""
-    ep_num = _episode_number_from_slug(report.get("episode"))
-    if ep_num is not None:
-        mandate = ep_num >= RELEASE_RECOMPUTE_FROM_EPISODE
-    else:
-        # Fail CLOSED (red-team landed 1): an episode
-        # number that cannot be extracted must not fall
-        # back to the date rule — a non-standard slug
-        # plus a forged old final_package_date is exactly
-        # the hole that fallback opens. Unknown identity
-        # mandates the recompute.
-        mandate = True
-    supplied = any(getattr(args, name, None) for name in
-                   ("release", "verdicts", "plan_frames",
-                    "audio_master", "repo", "commit"))
-    if not mandate and not supplied:
-        return None
+    Mandatory for every packet (era deletion family
+    5): the whole release argument set is required.
+    Returns the recompute result."""
     missing = [flag for flag, value in (
         ("--release", getattr(args, "release", None)),
         ("--verdicts", getattr(args, "verdicts", None)),
@@ -2305,8 +1989,8 @@ def _release_recompute_step(args, report):
     if missing:
         raise UploadError(
             "refusing: the release recompute is mandatory "
-            f"from episode {RELEASE_RECOMPUTE_FROM_EPISODE} "
-            "(WS4) and this invocation is missing "
+            "(WS4; era deletion family 5) and this "
+            "invocation is missing "
             + ", ".join(missing)
             + " — declarations alone never publish")
     rc = _release_check_module()
@@ -2402,12 +2086,14 @@ def cmd_studio_readback(args):
 
 
 def cmd_set_visibility(args):
-    """The Gate-5 visibility change — the only one the tool can make.
+    """The visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
-    and verify_state_record re-derives the approval from the seal
-    (final_package stage rule-clean; the video file's SHA-256 equal
-    to the deliverable hash the sealed full_render entry resolves
-    to; QC stated explicitly). ORDER (v2.11 Batch 17, B17-3): the
+    and verify_state_record binds hash-only identity below the
+    line era (seal hash + full_render deliverable hash), or
+    every stage under current rules on the line route; the
+    lean six-category recompute, catalogue step, bound
+    captions with read-back and the publish-at slot are
+    mandatory for every packet (era deletion family 5). ORDER (v2.11 Batch 17, B17-3): the
     seal, the upload record's identity (its video_id must be
     --video-id and its video hash the sealed deliverable) and —
     whenever captions are bound — the full caption binding all
@@ -2425,10 +2111,8 @@ def cmd_set_visibility(args):
     change is never committed over a catalogue that
     disagrees with the channel.
 
-    With --ruling (v2.12 item 6 remainder — the E11/E12
-    pattern), the approval is a Gate-5 ruling record in
-    place of the sealed final_package; the ruling's own
-    SHA-256 is bound into the visibility record."""
+    A --ruling record approves nothing: the Gate-5 ruling
+    route is deleted (era deletion family 5)."""
     if getattr(args, "catalogue", None) \
             and not getattr(args, "catalogue_topic", None):
         raise UploadError(
@@ -2474,56 +2158,24 @@ def cmd_set_visibility(args):
                   "also decides below")
         elif report.get("approval_route") == \
                 "lean_release_recompute":
-            print("identity verified hash-only (flip era): "
+            print("identity verified hash-only: "
                   "seal hash and deliverable hash bind "
                   "this file; the lean six-category "
                   "recompute decides below")
-        else:
-            print(f"approval verified: the sealed final_package record "
-                  f"(sha256 {report['final_package_sha256']}) binds this "
-                  f"file (SHA-256 matches the sealed deliverable)")
-    # Verification round 2, item 9: from episode
-    # CATALOGUE_MANDATORY_FROM_EPISODE the catalogue step
-    # is mandatory on this route — a set/confirm of a
-    # publishAt without --catalogue + --catalogue-topic
-    # in the SAME invocation refuses, before any
-    # visibility change. The episode number comes from
-    # the verified state record's own slug (bound into
-    # the report by verify_state_record), never from a
-    # caller-supplied flag.
-    _ep_num = _episode_number_from_slug(report.get("episode"))
-    # Round 6 (re-attack A classes 3+4): the mandate
-    # keys on the era, not on the slug alone. It read
-    # `_ep_num is not None and _ep_num >= 15`, so a
-    # state record named 'ep15-bank-holiday' or
-    # 'e15_bank_holiday' (no e(\d+) match at the slug's
-    # head) published with no catalogue step at all.
-    # The episode number decides whenever the record
-    # carries one; an identity-less record falls back
-    # to its sealed final_package date (a current-era
-    # production is dated in the era whatever its
-    # directory is named), and an undatable one takes
-    # the strict polarity. Every real E11–E14 record
-    # parses, so no sealed publication changes.
-    if _ep_num is not None:
-        _mandate = _ep_num >= CATALOGUE_MANDATORY_FROM_EPISODE
-    else:
-        _fp_date = report.get("final_package_date")
-        _mandate = not (isinstance(_fp_date, str)
-                        and _fp_date[:10]
-                        < CATALOGUE_MANDATORY_FROM)
-    if _mandate \
-            and not getattr(args, "catalogue", None):
+    # The catalogue step is mandatory on this route
+    # for every packet (era deletion family 5): a
+    # set/confirm of a publishAt without --catalogue +
+    # --catalogue-topic in the SAME invocation refuses,
+    # before any visibility change.
+    if not getattr(args, "catalogue", None):
         raise UploadError(
-            f"refusing: from episode "
-            f"{CATALOGUE_MANDATORY_FROM_EPISODE} the "
-            f"catalogue step (append → compare → block) "
-            f"is mandatory on the set-visibility route — "
-            f"this invocation carries no --catalogue, so "
-            f"no publishAt may be set or confirmed without "
-            f"it (verification round 2, item 9; absent or "
-            f"unparseable episode identity is judged by "
-            f"the sealed entry's date, gate fix round 6)")
+            "refusing: the catalogue step (append → "
+            "compare → block) is mandatory on the "
+            "set-visibility route — this invocation "
+            "carries no --catalogue, so no publishAt "
+            "may be set or confirmed without it "
+            "(verification round 2, item 9; era "
+            "deletion family 5)")
     release_result = _release_recompute_step(args, report)
     try:
         up_rec = json.loads(Path(
@@ -2575,25 +2227,23 @@ def cmd_set_visibility(args):
         _approval_doc(args.state, ruling))
     captions_bound = bound is not None \
         or up_rec.get("captions_sha256") is not None
-    _era18 = _ep_num is not None and _ep_num >= \
-        RELEASE_RECOMPUTE_FROM_EPISODE
-    if _era18 and not captions_bound:
-        # G: captions checked only when a hash was bound
-        # — from E18 (or unknown identity) an unbound
-        # caption state refuses; P3's machine half must
-        # actually run.
+    if not captions_bound:
+        # G: captions checked only when a hash was
+        # bound — an unbound caption state refuses
+        # for every packet (era deletion family 5);
+        # P3's machine half must actually run.
         raise UploadError(
             "refusing: no caption hash is bound for "
-            "this episode — from episode 18 captions "
-            "must be bound and read back before any "
-            "visibility change (P3)")
-    if _era18 and not args.publish_at:
+            "this episode — captions must be bound "
+            "and read back before any visibility "
+            "change (P3)")
+    if not args.publish_at:
         # G: --publish skipped the long-lane slot rule.
         raise UploadError(
             "refusing: immediate publish skips the "
             "Tue/Thu/Sat 16:00 long-lane slot rule — "
-            "from episode 18 publication is by "
-            "--publish-at in the free long slot only (P1)")
+            "publication is by --publish-at in the "
+            "free long slot only (P1)")
     caption_binding = None
     if captions_bound:
         # Class U + B17-3: caption verification is
@@ -2662,7 +2312,7 @@ def cmd_set_visibility(args):
                 # append ran, the disagreement is
                 # reported and bound into the record,
                 # it does not decide the release.
-                print("catalogue advisory (flip era, "
+                print("catalogue advisory (bookkeeping, "
                       "bookkeeping): "
                       + json.dumps(catalogue_verdict,
                                    ensure_ascii=False))
@@ -2885,7 +2535,7 @@ def cmd_shorts(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility under Gate-5 approval (set-visibility, bound to the sealed final_package record or to a Gate-5 ruling record).")
+    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility (set-visibility: hash-only identity below the line era, every stage on the line route, lean recompute decides).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("parse", help="parse a publication package and print metadata (offline)")
@@ -2961,16 +2611,10 @@ def main(argv=None):
                    help="the youtube_upload_record JSON written at upload — always required: "
                         "its video_id and video hash must match this publication (B17-3) and it "
                         "must carry the checked-file hash the upload was bound to (step 5)")
-    p.add_argument("--state", required=True, help="the episode's episode-state.json — the Gate-5 "
-                                                  "approval record; its final_package stage must "
-                                                  "verify against the seal (or its full_render stage, "
-                                                  "when --ruling is given)")
-    p.add_argument("--ruling", help="the Gate-5 ruling record JSON (v2.12 item 6): publication "
-                                    "hand-executed under a recorded ruling — the E11/E12 pattern. "
-                                    "The ruling record carries the final-package content contract "
-                                    "plus a ruling block {owner, basis} and replaces the sealed "
-                                    "final_package stage; its SHA-256 is bound into the "
-                                    "visibility record")
+    p.add_argument("--state", required=True, help="the episode's episode-state.json — hash-only "
+                                                  "identity below the line era, every stage on "
+                                                  "the line route")
+    p.add_argument("--ruling", help="deleted route (era deletion family 5): a Gate-5 ruling record approves nothing and is refused")
     p.add_argument("--catalogue", help="the series catalogue JSON "
                                        "(docs/series-catalogue.json): at publication, append "
                                        "this episode to its published list bound to "
@@ -2982,7 +2626,7 @@ def main(argv=None):
                                               "appear in the catalogue's published list "
                                               "(required with --catalogue)")
     p.add_argument("--release", help="release.json in the packet (WS4 release recompute; "
-                                     "mandatory from episode 18, with --verdicts, "
+                                     "mandatory for every packet, with --verdicts, "
                                      "--plan-frames, --audio-master, --repo and --commit)")
     p.add_argument("--verdicts", action="append",
                    help="a producer verdict document in the packet (repeatable; WS4)")

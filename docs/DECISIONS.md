@@ -4104,3 +4104,39 @@ by live code was kept and is named as kept.
 - active wording replaced: episode_state header,
   STAGE_RULES T5/D16/F9 applicability, CLI help,
   lean_contract F9/A4 notes, endcard_check header.
+
+## 2026-12-11 — audit-proven escapes fixed (owner forwards)
+
+External audits executed against 9a792696 proved escapes;
+every successful attack is now a standing test.
+
+- Stale topic order deleted from the growth plan (the
+  2026-12-10 ordering directive and the order/angle verdict
+  naming dropped topics); the guard test now judges
+  directive paragraphs, not two exact fragments, and the
+  audited text is its fixture.
+- Hand-closed bypass closed: scheduled closure proof
+  requires video_id + publish_at read-back in the
+  catalogue (publish_date alone proves nothing; E16/E17/E18
+  catalogue entries now carry both). From episode 19
+  closure requires every stage sealed and final_package's
+  production-line checklist ticked with preserved evidence.
+- E18 record note, plainly: its cold_review triage_ref
+  (build/cold-review-triage.json) and gate4-factual-pass.md
+  do not resolve to files in the main packet copy; the
+  closure hash covers stage artifacts, not those triage
+  references. E18 is closed and hash-only; the gap is
+  recorded here, not repaired by rewriting a closed packet.
+- Dead era references repaired (_is_governed callers),
+  _artifact_path refuses a missing artifact name instead
+  of crashing, and the positive one-renewal-row register
+  test is restored.
+- Fabricated-source escape closed: every X8 source binds a
+  fetch-provenance record from scripts/source_fetch.py
+  (url, http_status, response_sha256, snapshot_sha256,
+  fetched_at); hand-placed snapshots refuse. Demand
+  artifacts carry producer provenance (tool, inputs,
+  inputs_sha256, produced_at); hand-written gate1 JSON
+  refuses. Standing tests carry the audited fixtures
+  (invented loc.gov item, made-up archive domain,
+  hand-written demand item).

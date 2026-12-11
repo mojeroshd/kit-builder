@@ -266,17 +266,67 @@ class OneProductionOrder(unittest.TestCase):
                          if set(queue_topics) <= set(CARD_TITLES)
                          else queue_topics)
 
+    # Audit 2026-12-11 (3 voices): the old guard grepped two
+    # exact fragments and was blind to line-wrap/numbering, so
+    # a live-order directive naming dropped topics stood in
+    # the growth plan. The guard now judges directive
+    # sentences: an order/queue/EndCard sentence naming a
+    # dropped topic fails unless the sentence itself marks it
+    # dropped/historical/superseded.
+    DROPPED_TOPICS = ("panic of 1873", "first bank",
+                      "panic of 1819", "cross of gold",
+                      "s&l crisis", "savings & loan crisis",
+                      "fdr gold price")
+
+    @classmethod
+    def _live_order_violations(cls, text):
+        violations = []
+        for para in re.split(r"\n\s*\n", text):
+            sentence = re.sub(r"\s+", " ", para).casefold()
+            if not re.search(
+                    r"(new order|topic order|production order|"
+                    r"order/angle verdict|endcard names must|"
+                    r"\bqueue\b|next topics?)", sentence):
+                continue
+            if re.search(r"\b(dropped|historical|superseded|"
+                         r"absorbed|folded|no proven)\b",
+                         sentence):
+                continue
+            for topic in cls.DROPPED_TOPICS:
+                if topic in sentence:
+                    violations.append((topic, sentence[:160]))
+        return violations
+
     def test_no_doc_states_the_old_order(self):
-        old = ["Panic of 1873, Bretton Woods, Volcker",
-               "First Bank 1791, Panic of 1819, Cross of Gold, "
-               "FDR gold price"]
-        for name in ("growth-30day-plan-2026-12-10.md", "DECISIONS.md",
+        # DECISIONS.md is the append-only history log: old
+        # orders stand there as history, never as directives,
+        # so the directive guard covers the live docs only.
+        for name in ("growth-30day-plan-2026-12-10.md",
                      "RUNBOOK.md", "CHANNEL.md"):
             text = (ROOT / "docs" / name).read_text(encoding="utf-8")
-            for fragment in old:
-                self.assertNotIn(fragment, text, f"{name}: {fragment}")
+            self.assertEqual(
+                self._live_order_violations(text), [],
+                f"{name} states a live order naming a dropped topic")
         runbook = (ROOT / "docs/RUNBOOK.md").read_text(encoding="utf-8")
         self.assertIn(", ".join(EXPECTED_ORDER), runbook)
+
+    def test_old_order_guard_catches_audited_text(self):
+        # The exact audited directives (line-wrapped, numbered)
+        # must fail the guard — standing test, audit 2026-12-11.
+        audited = (
+            "New order after E18: 1 Greenbacks, 2 Volcker shock, "
+            "3 Bretton\nWoods, 4 Panic of 1873, 5 First Bank 1791, "
+            "6 FDR gold price 1934,\n7 Panic of 1819, 8 Cross of "
+            "Gold, 9 Petrodollar, 10 S&L crisis.\n"
+            "EndCard names must follow this order from E19 on.\n"
+            "**Order/angle verdict:** topic order unchanged "
+            "(Greenbacks, Volcker,\nBretton Woods, Panic of 1873, "
+            "First Bank, FDR gold price, Panic of\n1819, Cross of "
+            "Gold, Petrodollar, S&L) — transcripts confirm it.")
+        self.assertTrue(self._live_order_violations(audited))
+        # Marked-dropped mentions stay allowed.
+        self.assertEqual(self._live_order_violations(
+            "Dropped from the queue: Panic of 1873, First Bank."), [])
 
 
 if __name__ == "__main__":

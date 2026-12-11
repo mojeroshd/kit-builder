@@ -84,6 +84,18 @@ def write_json(path: Path, doc: dict) -> Path:
     return path
 
 
+def producer(tool: str, inputs: dict) -> dict:
+    """Producer provenance (audit 2026-12-11): a hand-written
+    JSON with the right schema passed demand-evidence checks.
+    Gate-1 artifacts now carry who produced them, from what
+    inputs, and when; episode_state requires the record and
+    binds inputs.query to the artifact query."""
+    return {"tool": tool, "version": "1",
+            "inputs": inputs, "produced_at": stamp(),
+            "inputs_sha256": hashlib.sha256(json.dumps(
+                inputs, sort_keys=True).encode()).hexdigest()}
+
+
 # ---------------------------------------------------------------- transport
 def make_api(state_dir: Path | None = None):
     """(api, cfg, db) on the existing quota transport; quota ledger in state DB."""
@@ -158,7 +170,11 @@ def topic_check_entry(topic: str, query: str, match: str, out: Path,
                               "cache_hits": api.stats["cache_hits"], "quota": quota})
     cands = [r for r in result["videos"] if r.get("candidate_eligible")]
     doc = {"schema": "timeledger.gate1-topic-check.v1", "date": today(),
-           "observed_at": stamp(), "topic": topic, "query": query, "match": match,
+           "observed_at": stamp(),
+           "producer": producer("scripts/gate1_topic_check.py",
+                                {"topic": topic, "query": query,
+                                 "match": match}),
+           "topic": topic, "query": query, "match": match,
            "summary": result["summary"], "quota": quota,
            "relevance_review": result.get("review_status"),
            "candidate_eligible": len(cands),
@@ -214,6 +230,9 @@ def outlier_entry(query: str, out: Path, max_results: int = 25, state_dir=None) 
     rows.sort(key=lambda r: (r["views_per_subscriber"] is not None,
                              r["views_per_subscriber"] or 0), reverse=True)
     doc = {"schema": "timeledger.gate1-outlier.v1", "date": today(), "observed_at": stamp(),
+           "producer": producer("scripts/gate1_outlier.py",
+                                {"query": query,
+                                 "max_results": max_results}),
            "query": query, "quota": quota, "videos": rows,
            "small_channel_outliers": [r for r in rows if r["small_channel"]
                                       and (r["views_per_subscriber"] or 0) >= 3]}
@@ -281,7 +300,10 @@ def autocomplete_entry(query: str, out: Path) -> dict:
     else:
         raise RuntimeError(f"autocomplete fetch failed after 3 attempts: {last}")
     doc = {"schema": "timeledger.gate1-autocomplete.v1", "date": today(),
-           "observed_at": stamp(), "query": query,
+           "observed_at": stamp(),
+           "producer": producer("scripts/gate1_autocomplete.py",
+                                {"query": query}),
+           "query": query,
            "source": "suggestqueries.google.com client=youtube (no API key, no quota)",
            "suggestions": suggestions}
     write_json(Path(out) / f"autocomplete-{today()}.json", doc)
@@ -337,7 +359,12 @@ def trends_entry(query: str, out: Path, geo: str = "US", timeframe: str = "today
             timeline = json.loads(r.text.split("\n", 1)[1])["default"]["timelineData"]
             values = [int(p["value"][0]) for p in timeline]
             doc = {"schema": "timeledger.gate1-trends.v1", "date": today(),
-                   "observed_at": stamp(), "query": query, "geo": geo,
+                   "observed_at": stamp(),
+                   "producer": producer(
+                       "scripts/gate1_trends.py",
+                       {"query": query, "geo": geo,
+                        "timeframe": timeframe}),
+                   "query": query, "geo": geo,
                    "timeframe": timeframe, "property": prop or "web",
                    "source": "trends.google.com direct explore/multiline endpoints (no key)",
                    **trends_direction(values), "values": values}

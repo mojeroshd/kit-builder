@@ -7,4 +7,4 @@ for pf in sys.argv[1:]:
     sha = hashlib.sha256(open(f"{base}/{pf}","rb").read()).hexdigest()
     entry = {"date": "2026-11-25", "first_sealed": "2026-11-25T10:00:00Z",
              "preflight": {"artifact": pf, "sha256": sha}}
-    print(pf, "governed:", es._is_governed(entry), "D6 errors:", es._d6_machine_errors(entry, base))
+    print(pf, "D6 errors:", es._d6_machine_errors(entry, base))  # era governance deleted 2026-12-11

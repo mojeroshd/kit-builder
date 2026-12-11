@@ -530,19 +530,19 @@ def test_blocking_set():
     sv_lo = yu_text.index('def cmd_set_visibility')
     sv_hi = yu_text.index('\ndef ', sv_lo + 1)
     sv_seg = yu_text[sv_lo:sv_hi]
-    # FLIP: catalogue is bookkeeping for flip-era
-    # episodes (advisory print, bound into the record);
-    # the legacy route still raises before visibility.
+    # Family 5: catalogue is bookkeeping below the
+    # line era (advisory print, bound into the record);
+    # the line route still raises before visibility.
     gate = re.search(
         r'if not catalogue_verdict\.get\("ok"\):', sv_seg)
     expect('(b) [mech] catalogue step runs BEFORE the '
-           'update_video_status visibility change; legacy '
-           'route raises on not-ok, flip route reports '
+           'update_video_status visibility change; line '
+           'route raises on not-ok, below-line reports '
            'advisory (bookkeeping)',
            'catalogue_verdict = _catalogue_step(args, '
            'token)' in sv_seg
            and gate is not None
-           and 'catalogue advisory (flip era' in sv_seg
+           and 'catalogue advisory (bookkeeping' in sv_seg
            and 'raise UploadError' in sv_seg[gate.start():]
            and sv_seg.index('update_video_status(')
            > gate.start())

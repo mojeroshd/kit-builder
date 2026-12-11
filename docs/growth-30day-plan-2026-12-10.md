@@ -297,10 +297,10 @@ hook; comment demand proven), **FDR gold price 8→6** (gold
 who-got-rich demand proven at 268k views; chains "gold
 revaluation"), **Panic of 1873 2→4** (weakest evidence in the set:
 top video 139 views, 1 comment — no demonstrated audience yet).
-New order after E18: 1 Greenbacks, 2 Volcker shock, 3 Bretton
-Woods, 4 Panic of 1873, 5 First Bank 1791, 6 FDR gold price 1934,
-7 Panic of 1819, 8 Cross of Gold, 9 Petrodollar, 10 S&L crisis.
-EndCard names must follow this order from E19 on.
+That 2026-12-10 ordering is superseded by the 2026-12-11
+proven-feedback re-ranking above (owner ruling: topic first,
+proven large audience or no production). EndCard names follow
+the catalogue queue, which carries that order.
 
 ### Transcript upgrade (2026-12-10, owner rebuke)
 
@@ -401,8 +401,8 @@ What descriptions hid, per query:
   Lesson for packaging, not new episodes: grievance framing WITH
   receipts; myth-busting alone does not travel.
 
-**Order/angle verdict:** topic order unchanged (Greenbacks, Volcker,
-Bretton Woods, Panic of 1873, First Bank, FDR gold price, Panic of
-1819, Cross of Gold, Petrodollar, S&L) — transcripts confirm it.
-Angles sharpened as above; Bretton Woods narrowed to balance-sheet,
-1873 to loss-ledger, FDR to revaluation accounting.
+**Order/angle verdict (superseded 2026-12-11):** the ordering
+that verdict left standing was replaced by the proven-feedback
+re-ranking above; topics without proven audience were dropped
+from the queue. Angles sharpened as above for the topics that
+remain.

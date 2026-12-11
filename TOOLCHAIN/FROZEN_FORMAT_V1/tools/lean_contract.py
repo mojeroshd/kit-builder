@@ -1063,10 +1063,10 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'note': 'D15 [machine]: the asset-mix cap over '
                 'tool.asset_mix\u2019s measurement. Design '
-                'consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True. '
-                'WS5: flip moves producer+seal in one step; '
-                'until then blocks_today stays True.'},
+                'consensus: advisory at the seal for '
+                'every open entry (era deletion family '
+                '5); the gating producer measures and '
+                'reports it, blocks_today=False.'},
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
@@ -1087,7 +1087,8 @@ CHECK_REGISTRY = {
                 '2026-12-10): the typed transcript artifact '
                 '(origin/method/date/SHA-256, hash-true) + '
                 'comments artifact, or an M1 register '
-                'waiver, from episode 18. The comparison '
+                'waiver, for every open entry (era deletion '
+                'family 5). The comparison '
                 'seal machine-checked it (audit finding 1) '
                 'but the flipped release recompute never '
                 're-derived it — attestation coverage read '
@@ -1187,10 +1188,10 @@ CHECK_REGISTRY = {
         'role': 'advisory', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'F8 [machine]: stills-pack review record. '
-                'Design consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True. '
-                'WS5: flip moves producer+seal in one step; '
-                'until then blocks_today stays True.'},
+                'Advisory at the seal for every open '
+                'entry (era deletion family 5); the '
+                'producer check still measures/reports, '
+                'blocks_today=False.'},
     'stage.v1_voice_synthesis_take_count': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': False,
@@ -1202,10 +1203,12 @@ CHECK_REGISTRY = {
                 'Step 0. Placement (2026-12-09 synthesis, '
                 'multi-audit weight): ADVISORY — the take '
                 'count is an operational fact, not one of '
-                'the six release facts; the seal still '
-                'enforces it today, so blocks_today=True '
-                'until the authority flip reroutes the '
-                'consumer.'},
+                'the six release facts; advisory at the '
+                'seal for every open entry (era deletion '
+                'family 5), blocks_today=False. Journal/ '
+                'count agreement and adjudication still '
+                'bind; the production line single_take '
+                'item is the deciding form.'},
     'stage.f9_join_determinism': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
@@ -1213,8 +1216,9 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'stages': ('full_render', 'final_package'),
         'note': 'F9 [machine]: join determinism spot-check '
-                '(render_chunks.py; blocking for every '
-                'open record since era deletion family 4). '
+                '(render_chunks.py; advisory at the seal '
+                'for every open entry since era deletion '
+                'family 5, blocking at the render join). '
                 'Missing from the register\u2019s 91; '
                 'settled into the 93 by Step 0. Disposition '
                 'at the migration round (2026-12-10): '
@@ -1224,7 +1228,8 @@ CHECK_REGISTRY = {
                 'E11\u2013E13 NOT_APPLICABLE). Era deletion '
                 'family 4 deleted the era keying in '
                 'render_chunks; the spot-check blocks '
-                'every open join.'},
+                'every open join; family 5 made the seal '
+                'form advisory.'},
     'stage.a4_proof_narration': {
         'home': _TOOLS + 'proof_narration.py',
         'category': None,
@@ -1598,10 +1603,11 @@ CHECK_REGISTRY = {
                 'and cmd_set_visibility raises UploadError '
                 'BEFORE any visibility change when that '
                 'verdict is not ok. The step is mandatory '
-                'from episode 15 '
-                '(CATALOGUE_MANDATORY_FROM_EPISODE = 15) on '
-                'the set-visibility route — so a catalogue '
-                'mismatch blocks publication today. '
+                'for every packet (era deletion family 5) '
+                'on the set-visibility route; below the '
+                'line era a mismatch is advisory '
+                'bookkeeping bound into the record, and '
+                'on the line route it blocks. '
                 'Migration round (2026-12-10): disposition '
                 'BOOKKEEPING (placement synthesis + '
                 'executed red-team verdict 6: catalogue '

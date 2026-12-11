@@ -297,24 +297,13 @@ def _state_verdicts(state_path, episode):
         incomplete)
     # m1_comparison_evidence (verifier item 8): the
     # comparison evidence recomputed for release, the
-    # same computation the comparison seal runs. The seal
-    # check is era-gated (episode 18+); below that era —
-    # or with no episode identity — its [] is vacuity,
-    # never a PASS this producer may emit.
+    # same computation the comparison seal runs. The
+    # check binds every open entry (era deletion
+    # family 5); only a missing/closed comparison
+    # stage is vacuity, never a PASS this producer
+    # may emit.
     entry = entries.get('comparison')
     m1_vacuity = vacuity('comparison')
-    if m1_vacuity is None and (
-            ep_num is None
-            or ep_num < E.AUDIT_SEAL_FROM_EPISODE):
-        m1_vacuity = (
-            'episode identity '
-            + (str(ep_num) if ep_num is not None
-               else 'absent')
-            + ' stands below the audit-seal era (episode '
-            + str(E.AUDIT_SEAL_FROM_EPISODE)
-            + '+) — the comparison-evidence check does '
-            'not judge it, so no current verdict exists '
-            'to emit')
     out['stage.m1_comparison_evidence'] = _verdict(
         E._comparison_evidence_errors(
             entry, base=base,
