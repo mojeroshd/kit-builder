@@ -415,6 +415,10 @@ SUPERSEDED_PHRASES = (
     'send the owner one message', 'and wait; files the owner',
     'fresh owner approval for that exact run',
     'onboxes.dev', 'Gate-5 ruling', 'internal gate-4',
+    # Actions final_gates evidence (2026-12-11): local
+    # re-run is no longer the only route.
+    'final_gates re-runs on the exact bytes',
+    'final_gates re-runs on the exact film bytes',
 )
 
 # Named-route mandates banned from the skills archive too

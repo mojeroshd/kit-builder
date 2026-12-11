@@ -2192,7 +2192,8 @@ CATALOGUE_MANDATORY_FROM = "2026-12-05"
 #: WS4 (2026-12-10): from this episode the release
 #: recompute (release_check: categories recomputed from
 #: the packet's per-check verdicts at the committed
-#: commit, final_gates re-run on the exact film bytes,
+#: commit, final_gates bound from the Actions render run
+#: (or re-run locally) on the exact film bytes,
 #: independent cold pass + owner approval bound to the
 #: same hash) is MANDATORY on the set-visibility route.
 #: FLIP (owner ruling 2026-12-10): from E18 this
@@ -2272,7 +2273,8 @@ def _release_recompute_step(args, report):
     print("release recompute verified: six categories, "
           "preconditions and carve-outs PASS from the "
           "packet verdicts at the committed commit; "
-          "final_gates PASS on the exact film bytes; "
+          "final_gates PASS on the exact film bytes "
+          f"({result.get('final_gates_source')}); "
           "independent cold pass and owner approval bound "
           "to the same hash.")
     return result
@@ -2932,7 +2934,7 @@ def main(argv=None):
     p.add_argument("--verdicts", action="append",
                    help="a producer verdict document in the packet (repeatable; WS4)")
     p.add_argument("--plan-frames", type=int,
-                   help="the plan frame count final_gates re-runs against (WS4)")
+                   help="the plan frame count final_gates judged (WS4)")
     p.add_argument("--audio-master",
                    help="the audio master the film was assembled from (WS4 sync leg)")
     p.add_argument("--repo", help="repository holding the packet (WS4)")

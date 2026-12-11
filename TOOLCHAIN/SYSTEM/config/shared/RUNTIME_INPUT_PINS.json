@@ -2405,8 +2405,8 @@
         "bytes": 269
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check.py": {
-        "sha256": "9053c2a59860cfe2663d1267f8781940106cfe14c391b245df6a702e46eead05",
-        "bytes": 37342
+        "sha256": "1f8d17cf588f99766a7415c10c2ffe666170599573206e09976ab0d57626854c",
+        "bytes": 41007
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py": {
         "sha256": "0107b7ba2f0ff1ae817e7915c6e8d8f21c3eecddd448fe8d831fc9ad210b4750",
@@ -3305,8 +3305,8 @@
         "bytes": 13002
       },
       "TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py": {
-        "sha256": "5db64b275d46ee4debaf861bb4c9d2b399ee275148c2c7debdda2a1a90554cb6",
-        "bytes": 136239
+        "sha256": "b52bbb9fb0f0bfd64cd9fde0289a7b9e666cd65b8549f1997fc04e16385c02ea",
+        "bytes": 136331
       },
       "TOOLCHAIN/SYSTEM/unified_workflow.py": {
         "sha256": "570c65cd914cde0066df80595e2071a89a17ab7a94c4dbc28d0a42bb0336b8c5",

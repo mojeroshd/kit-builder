@@ -795,6 +795,79 @@ def main():
                    "differs from the bytes committed"
                    in str(exc), str(exc))
 
+        # Actions final_gates evidence (owner ruling
+        # 2026-12-11): the render run's verbatim checks
+        # line, bound to the film hash, releases WITHOUT
+        # the local whole-frame re-run — the runner here
+        # raises if touched. flash=ADVISORY-FAIL is the
+        # advisory leg and does not block.
+        def no_local_decode(snapshot, plan_frames,
+                            audio_master=None, spec=None):
+            raise AssertionError(
+                "local final_gates re-run must not run "
+                "when Actions evidence is bound")
+
+        def actions_doc(**over):
+            doc = {
+                **p.binding,
+                "kind": "actions_final_gates_evidence",
+                "schema": 1,
+                "run_id": 48704744687,
+                "workflow": "render",
+                "conclusion": "success",
+                "film_sha256": p.sha,
+                "plan_frames": 100,
+                "checks_line": (
+                    "checks: frame_count=PASS "
+                    "av_parity=PASS silence=PASS black=PASS "
+                    "loudness=PASS media=PASS "
+                    "flash=ADVISORY-FAIL sync_offset=PASS"),
+            }
+            doc.update(over)
+            return doc
+
+        def with_actions(doc):
+            rp, vps = p.write()
+            ap = Path(td) / "actions-evidence.json"
+            ap.write_text(json.dumps(doc))
+            return rp, vps + [ap]
+
+        rp, vps = with_actions(actions_doc())
+        result = p.check(rp, vps, runner=no_local_decode)
+        expect("actions evidence releases, no local decode",
+               result["ok"] is True
+               and result["final_gates_source"]
+               == "github-actions run 48704744687",
+               str(result))
+        for name, over, needle in (
+            ("actions evidence wrong film hash refuses",
+             {"film_sha256": "e" * 64},
+             "not the snapshot"),
+            ("actions evidence missing check refuses",
+             {"checks_line": "checks: frame_count=PASS"},
+             "produced no verdict"),
+            ("actions evidence without run id refuses",
+             {"run_id": None}, "run_id"),
+            ("actions evidence failed run refuses",
+             {"conclusion": "failure"}, "not success"),
+            ("actions evidence deciding FAIL refuses",
+             {"checks_line": (
+                 "checks: frame_count=PASS av_parity=PASS "
+                 "silence=FAIL black=PASS loudness=PASS "
+                 "media=PASS flash=PASS sync_offset=PASS")},
+             "final_gates FAIL"),
+            ("actions evidence wrong plan_frames refuses",
+             {"plan_frames": 99}, "plan_frames"),
+            ("actions evidence wrong binding refuses",
+             {"episode": 17}, "binds episode"),
+        ):
+            rp, vps = with_actions(actions_doc(**over))
+            try:
+                p.check(rp, vps, runner=no_local_decode)
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
     # Render route: every job runs the gate; the inputs hash
     # is compared in every job.
     repo = HERE.parents[2]

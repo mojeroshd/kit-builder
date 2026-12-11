@@ -18,12 +18,22 @@ This module is the closure:
   committed at the named commit (git blob equality), so the
   verdicts judged are the verdicts on record, not a working
   tree edit made after the fact.
-- final_gates is RE-RUN on an immutable snapshot of the exact
-  film bytes; the snapshot's SHA-256 is the hash every other
-  binding must equal, and the snapshot path is returned so an
-  upload streams those same bytes. A final_gates verdict
-  declared in the packet is superseded by the re-run, never
-  trusted.
+- final_gates judges the exact film bytes: either RE-RUN here
+  on an immutable snapshot, or bound from the GitHub Actions
+  render run that produced the film (owner ruling 2026-12-11:
+  local whole-frame decode — the advisory flash leg alone ran
+  3792 s in Actions and killed three local scheduling runs —
+  must never again block scheduling when Actions evidence
+  exists; the repo is public, Actions is unlimited, and the
+  render route already runs there). The Actions evidence
+  document carries the packet binding, the run id, the
+  verbatim checks line and the file_sha256 final_gates itself
+  printed; the snapshot's SHA-256 must equal that hash, every
+  final_gates id must be present, and anyone with repo access
+  can verify the line against the run log. A final_gates
+  verdict declared in any other shape is superseded, never
+  trusted. With no Actions evidence document the local re-run
+  remains the route.
 - cold_pass.verdict must be exactly PASS, recorded by an
   independent reviewer: never the person who cut the film
   and never the owner (verdict 6 attack 11 — E15's only
@@ -523,6 +533,55 @@ def _parse_final_gates_output(out):
     return verdicts, duplicates
 
 
+def _actions_gates_evidence(doc, what, binding):
+    """Validate an actions_final_gates_evidence document ->
+    gates dict shaped like run_final_gates' return. The
+    document is the CI producer's record: packet binding,
+    run identity, the verbatim checks line and the
+    file_sha256 final_gates printed in that run. Shape or
+    binding defects refuse here; film-hash and plan-frames
+    equality are judged in release_check against the
+    snapshot, where those facts live."""
+    problems = _binding_problems(doc, what, binding)
+    if doc.get("schema") != 1:
+        problems.append(f"{what} schema is not 1")
+    run_id = doc.get("run_id")
+    if not isinstance(run_id, int) or isinstance(run_id, bool) \
+            or run_id <= 0:
+        problems.append(
+            f"{what} carries no positive integer run_id — "
+            "Actions evidence without its run is declaration")
+    if doc.get("conclusion") != "success":
+        problems.append(
+            f"{what} run conclusion is "
+            f"{doc.get('conclusion')!r}, not success")
+    film_sha = doc.get("film_sha256")
+    if not _SHA256.match(str(film_sha or "")):
+        problems.append(
+            f"{what} carries no film_sha256 — the judged "
+            "bytes are unnamed")
+    checks_line = doc.get("checks_line")
+    if not isinstance(checks_line, str) \
+            or not checks_line.startswith("checks: "):
+        problems.append(
+            f"{what} carries no verbatim checks line")
+        checks_line = ""
+    if problems:
+        raise ReleaseRefused("; ".join(problems))
+    verdicts, duplicates = _parse_final_gates_output(
+        checks_line + "\n")
+    return {
+        "verdicts": verdicts,
+        "exit_code": 0,
+        "file_sha256": film_sha,
+        "duplicate_checks": duplicates,
+        "output": checks_line,
+        "run_id": run_id,
+        "plan_frames": doc.get("plan_frames"),
+    }
+
+
+
 def run_final_gates(snapshot, plan_frames, audio_master=None,
                     spec=None):
     """Re-run final_gates.py on the snapshot. Returns
@@ -588,12 +647,23 @@ def release_check(release_path, film_path, verdict_paths,
     binding = _release_binding(release)
     maps = []
     origins = {}
+    actions_gates = None
     for vp in verdict_paths:
         doc = _load_json(
             _read_committed(repo, commit, vp,
                             f"verdict document {vp}")
             .decode("utf-8"),
             f"verdict document {vp}")
+        if isinstance(doc, dict) and doc.get("kind") == \
+                "actions_final_gates_evidence":
+            if actions_gates is not None:
+                raise ReleaseRefused(
+                    "two actions_final_gates_evidence "
+                    "documents supplied — one run judges "
+                    "the film, never a choice of runs")
+            actions_gates = _actions_gates_evidence(
+                doc, f"verdict document {vp}", binding)
+            continue
         verdict_map, origin = _verdicts_from_doc(
             doc, f"verdict document {vp}", binding)
         maps.append(verdict_map)
@@ -708,9 +778,21 @@ def release_check(release_path, film_path, verdict_paths,
         verdicts["stage.f7_final_film_cold_review"] = \
             "PASS" if f7_ok else "INCOMPLETE"
 
-        runner = final_gates_runner or run_final_gates
-        gates = runner(snapshot, plan_frames,
-                       audio_master=audio_master, spec=spec)
+        if actions_gates is not None:
+            gates = actions_gates
+            gates_source = (
+                f"github-actions run {gates['run_id']}")
+            if gates.get("plan_frames") != plan_frames:
+                problems.append(
+                    "Actions final_gates evidence judged "
+                    f"plan_frames {gates.get('plan_frames')!r}"
+                    f", not the packet's {plan_frames!r}")
+        else:
+            runner = final_gates_runner or run_final_gates
+            gates = runner(snapshot, plan_frames,
+                           audio_master=audio_master,
+                           spec=spec)
+            gates_source = "local re-run"
         gate_verdicts = gates.get("verdicts") or {}
         if not gates.get("file_sha256"):
             problems.append(
@@ -734,7 +816,7 @@ def release_check(release_path, film_path, verdict_paths,
                     if "final_gates.sync_offset"
                     in missing_gates else "")
             problems.append(
-                "final_gates re-run produced no verdict for "
+                "final_gates produced no verdict for "
                 + ", ".join(missing_gates)
                 + hint + " — absence is never a pass")
         if gates.get("duplicate_checks"):
@@ -760,9 +842,10 @@ def release_check(release_path, film_path, verdict_paths,
                 "final_gates FAIL on the exact upload bytes: "
                 + (", ".join(sorted(failed_gates))
                    or f"exit {gates.get('exit_code')}"))
-        # The re-run supersedes any declared final_gates
-        # verdict in the packet; every other verdict stands
-        # as the producers emitted it.
+        # The judged final_gates verdicts (Actions evidence
+        # or local re-run) supersede any declared
+        # final_gates verdict in the packet; every other
+        # verdict stands as the producers emitted it.
         recomputed = {rid: v for rid, v in verdicts.items()
                       if not rid.startswith("final_gates.")}
         recomputed.update(gate_verdicts)
@@ -812,6 +895,7 @@ def release_check(release_path, film_path, verdict_paths,
             "final_gates": {
                 rid: gate_verdicts[rid]
                 for rid in FINAL_GATES_IDS},
+            "final_gates_source": gates_source,
             "cold_pass_by": release["cold_pass"]["by"],
             "owner_approved": True,
         }
