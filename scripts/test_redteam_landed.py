@@ -62,12 +62,14 @@ class SlugIdentity(unittest.TestCase):
         with self.assertRaises(Y.UploadError):
             Y._release_recompute_step(self._args(), report)
 
-    def test_e17_sealed_route_unchanged(self):
+    def test_e17_release_recompute_mandatory(self):
+        # Family 5: recompute mandates every packet.
         report = {'episode': 'e17-panic-1837',
                   'final_package_date': '2026-12-10',
                   'video_sha256': '0' * 64}
-        self.assertIsNone(
-            Y._release_recompute_step(self._args(), report))
+        with self.assertRaises(Y.UploadError) as cm:
+            Y._release_recompute_step(self._args(), report)
+        self.assertIn('mandatory', str(cm.exception))
 
 
 class S6SelfWaiver(unittest.TestCase):
@@ -170,12 +172,14 @@ class F7StructuredTriage(unittest.TestCase):
             self.assertEqual(
                 self._errors(td, json.dumps(doc)), [])
 
-    def test_sealed_era_free_text_unchanged(self):
+    def test_free_text_refused_every_open_entry(self):
+        # Family 5: structured triage binds e17 too.
         with tempfile.TemporaryDirectory() as td:
             errs = self._errors(
                 td, 'Finding x. Verdict: REJECTED, '
                     'evidence frame 1.\n', ep=17)
-            self.assertEqual(errs, [])
+            self.assertTrue(
+                any('free-text' in e for e in errs), errs)
 
 
 def _validator_record(findings, section='absent',
@@ -373,11 +377,11 @@ class SixthSeventhVerdicts(unittest.TestCase):
         self.assertIn('stage.d12_samples_measurement',
                       lc.GATING_PRODUCER_IDS)
 
-    def test_flip_era_v1_advisory_at_stage_record(self):
-        # FLIP: V1 (and D15/F8/F9 by the same gate in
-        # stage_rule_errors) no longer blocks stage
-        # recording from episode 18; E17 still binds.
-        for ep, binds in (('e17-x', True), ('e18-x', False)):
+    def test_v1_advisory_at_stage_record_every_episode(self):
+        # Family 5: V1 count advisory at seal for
+        # every open entry, e17 included.
+        for ep, binds in (('e17-x', False), ('e18-x', False),
+                          ('fixture', False)):
             record = {
                 'stage_rules': E.RULES_MARKER, 'episode': ep,
                 'stages': {'voice': {

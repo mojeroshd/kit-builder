@@ -141,19 +141,22 @@ class AutomaticRoute(unittest.TestCase):
   # stage and the voice stage to synthetic artifacts and
   # chain the voice entry to the comparison entry, exactly
   # as a record sealed by the tooling reads. The record
-  # carries the episode identity its voice seal's era
-  # implies (e10 for a pre-single-take seal, e17 after —
-  # both below the production-line/audit-seal boundaries):
-  # since era
-  # deletion family 2 an identity-less open record is judged
-  # by the one E19+ ruleset and fails the production line
-  # closed, so a legacy-era fixture must say which episode
-  # it models.
-  import episode_state as ES
+  # carries a current-shape comparison entry (era
+  # deletion families 5+6: per-competitor floor +
+  # production-line ticks bind every open entry).
+  import episode_state as ES, importlib.util
+  spec=importlib.util.spec_from_file_location('test_episode_state_fixture',ROOT.parent/'scripts/test_episode_state.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
   comp_bytes=b'{"synthetic":"TEST ONLY comparison"}\n';voice_bytes=b'SYNTHETIC TEST ONLY voice record\n'
+  # M1 evidence (audit fix round 2026-12-11): the comparison
+  # seal requires a typed transcript + comments artifact in
+  # the packet at every era — bind synthetic ones.
+  tdir=self.root/'transcripts';tdir.mkdir(exist_ok=True)
+  tbody=b'SYNTHETIC TEST ONLY transcript\n';(tdir/'synthetic.txt').write_bytes(tbody)
+  (tdir/'manifest.json').write_text(json.dumps({'items':[{'type':'transcript','file':'synthetic.txt','origin':'synthetic fixture','method':'synthetic','date':'2026-11-20','sha256':C.sha(tbody)}]}))
+  (self.root/'comments.json').write_text(json.dumps({'comments':[{'text':'SYNTHETIC TEST ONLY comment'}]}))
   (self.root/'comparison.json').write_bytes(comp_bytes);(self.root/'voice.md').write_bytes(voice_bytes)
-  comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True,'date':'2026-11-20','sealed_on':'2026-11-20T09:00:00+00:00'}
-  rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e10-synthetic-fixture' if rec['stages']['voice'].get('sealed_on','')<'2026-11-29' else 'e17-synthetic-fixture';rec['stages']['comparison']=comp
+  comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True,'date':'2026-11-20','sealed_on':'2026-11-20T09:00:00+00:00','attestations':[]}
+  rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e17-synthetic-fixture';comp['line_checklist']=mod.typed_line_checklist(self.root,'comparison',comp,episode=17,day='2026-11-20');rec['stages']['comparison']=comp
   rec['stages']['voice'].update(artifact='voice.md',sha256=C.sha(voice_bytes),prev_digest=ES._entry_digest(comp))
   rec['state_sha256']=ES._seal(rec);(self.root/'episode-state.json').write_text(json.dumps(rec))
  def test_tts_parts_default_refuses_split(self):

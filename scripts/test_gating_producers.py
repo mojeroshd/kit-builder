@@ -35,6 +35,10 @@ import episode_state as E  # noqa: E402
 import gating_producers as G  # noqa: E402
 import lean_contract as lc  # noqa: E402
 import release_check as rc  # noqa: E402
+try:
+    from scripts.test_episode_state import typed_line_checklist
+except ImportError:
+    from test_episode_state import typed_line_checklist
 
 BINDING = {'episode': 18, 'inputs_sha256': 'a' * 64,
            'tool_commit': 'c8de212'}
@@ -64,24 +68,42 @@ def _sha(data):
 
 class Packet:
     """A synthetic complete packet: sealed state record
-    with the six pre-publication stages, a publication
+    with every stage, a publication
     package, and a packaged render-inputs tree whose
     preflight record binds its shotlist."""
 
     def __init__(self, root):
         self.root = Path(root)
-        narration = b'The bank closed its doors in 1837.\n'
+        narration = b'The bank closed its doors.\n'
+        film_sha = 'f' * 64
+        run_record = {'gate_outcomes': [{
+            'gate': 'final_gates',
+            'check_id': 'final_gates:final',
+            'outcome': 'PASS', 'file_sha256': film_sha}]}
+        (self.root / 'run-record.json').write_text(
+            json.dumps(run_record))
+        triage = {'schema': 1, 'film_sha256': film_sha,
+                  'findings': [{'id': 'F1',
+                                'disposition': 'REJECTED',
+                                'evidence': 'checked'}]}
+        (self.root / 'cold-triage.json').write_text(
+            json.dumps(triage))
         artifacts = {
             'topic': b'research brief\n',
             'comparison': b'comparison\n',
             'text_lock': narration,
             'voice': b'voice record\n',
             'scene_sample': b'{"deliverable": {}}\n',
-            'full_render': b'{"render": true}\n',
+            'full_render': json.dumps({
+                'deliverable': {'sha256': film_sha},
+                'run_record': {
+                    'artifact': 'run-record.json',
+                    'sha256': _sha(json.dumps(
+                        run_record).encode())}}).encode(),
+            'final_package': b'package\n',
         }
         stages = {}
-        prev = None
-        for i, stage in enumerate(G.REQUIRED_STAGES):
+        for i, stage in enumerate(E.STAGES):
             name = f'{stage}.txt'
             (self.root / name).write_bytes(artifacts[stage])
             entry = {
@@ -90,35 +112,64 @@ class Packet:
                 'date': '2026-12-10',
                 'recorded_by': 'agent',
                 'sealed_on': f'2026-12-10T0{i}:00:00+00:00',
-                'prev_digest': prev,
                 'attestations': [],
             }
+            ticks = typed_line_checklist(
+                self.root, stage, entry, episode=18)
+            def bind(fname):
+                return {'status': 'done', 'evidence': {
+                    'artifact': fname,
+                    'sha256': _sha((self.root / fname)
+                                   .read_bytes())}}
             if stage == 'scene_sample':
+                (self.root / 'triage.md').write_bytes(
+                    b'ACCEPTED\n')
                 entry['factual_review'] = {
                     'file_sha256': entry['sha256'],
                     'routes': ['gemini-web'],
                     'triage_ref': 'triage.md',
                     'triage_sha256': _sha(b'ACCEPTED\n')}
-                (self.root / 'triage.md').write_bytes(
-                    b'ACCEPTED\n')
+                ticks['factual_pass'] = bind('triage.md')
+            if stage == 'voice':
+                align_path = self.root / \
+                    'line-narration-alignment.json'
+                align_doc = json.loads(
+                    align_path.read_text())
+                align_doc['narration_sha256'] = \
+                    stages['text_lock']['sha256']
+                align_path.write_text(json.dumps(align_doc))
+                ticks['alignment_checked'] = bind(
+                    'line-narration-alignment.json')
+                entry['checks'] = {
+                    'synthesis_requests': 1,
+                    'repair_requests': 0,
+                    'tts_journal':
+                        ticks['single_take']['evidence'],
+                    'narration_alignment':
+                        ticks['alignment_checked']
+                        ['evidence']}
+            if stage == 'full_render':
+                film_sha = entry.pop('_film_sha256')
+                entry.pop('_run_record', None)
+                triage['film_sha256'] = film_sha
+                (self.root / 'cold-triage.json').write_text(
+                    json.dumps(triage))
+                entry['cold_review'] = {
+                    'file_sha256': film_sha,
+                    'routes': ['independent-route'],
+                    'triage_ref': 'cold-triage.json',
+                    'triage_sha256': _sha(
+                        (self.root / 'cold-triage.json')
+                        .read_bytes())}
+                ticks['cold_review'] = bind(
+                    'cold-triage.json')
+            entry.pop('_pool_sha256', None)
+            entry['line_checklist'] = ticks
             stages[stage] = entry
-            prev = E._entry_digest(entry)
-        # Typed comparison evidence (M1, verifier item 8):
-        # the honest packet preserves it in the packet.
-        tdir = self.root / 'transcripts'
-        tdir.mkdir()
-        transcript = b'1\n00:00:00,000 --> 00:00:01,000\nhello\n'
-        (tdir / 'c1.en.srt').write_bytes(transcript)
-        (tdir / 'manifest.json').write_text(json.dumps({
-            'schema': 'timeledger.preserved-material.v1',
-            'items': [{'file': 'c1.en.srt',
-                       'type': 'transcript',
-                       'origin': 'agent_fetched',
-                       'method': 'yt-dlp subtitle download',
-                       'date': '2026-12-10',
-                       'sha256': _sha(transcript)}]}))
-        (self.root / 'comments.json').write_text(json.dumps(
-            {'comments': [{'text': 'why did nobody vote?'}]}))
+        prev = None
+        for stage in E.STAGES:
+            stages[stage]['prev_digest'] = prev
+            prev = E._entry_digest(stages[stage])
         record = {'schema': E.SCHEMA,
                   'episode': 'e18-continental-dollar',
                   'stages': stages,
@@ -184,21 +235,12 @@ class GatingProducers(unittest.TestCase):
     def test_complete_packet_all_pass_bound(self):
         with tempfile.TemporaryDirectory() as td:
             doc = Packet(td).document()
-            # The fixture packet is episode 18: X8 and
-            # the production line bind from 19, so
-            # their verdicts are NOT_APPLICABLE under
-            # the registry grandfather entries — never
-            # a vacuous PASS, never retro-blocking E18
-            # (Batch C item 12; Batch 3).
+            # Family 6: X8 and the production line bind
+            # the e18 packet too; the complete current-
+            # shape packet passes every gating id.
             self.assertEqual(
                 doc['verdicts'],
-                {rid: ('NOT_APPLICABLE'
-                       if rid in (
-                           'stage.x8_claim_'
-                           'verification',
-                           'stage.production_line')
-                       else 'PASS')
-                 for rid in G.GATING_IDS})
+                {rid: 'PASS' for rid in G.GATING_IDS})
             self.assertEqual(doc['kind'], 'gating_verdicts')
             self.assertEqual(
                 {k: doc[k] for k in BINDING}, BINDING)
@@ -263,7 +305,7 @@ class GatingProducers(unittest.TestCase):
                 {'rule': 'T1', 'status': 'done'}]
             # Re-chain + re-seal so ONLY coverage fails.
             prev = None
-            for stage in G.REQUIRED_STAGES:
+            for stage in E.STAGES:
                 entry = record['stages'][stage]
                 entry['prev_digest'] = prev
                 prev = E._entry_digest(entry)
@@ -283,7 +325,7 @@ class GatingProducers(unittest.TestCase):
         # comparison seal FAIL, never PASS on the seal.
         with tempfile.TemporaryDirectory() as td:
             p = Packet(td)
-            (Path(td) / 'comments.json').unlink()
+            (Path(td) / 'line-comments' / 'competitor1.json').unlink()
             doc = p.document()
             self.assertEqual(
                 doc['verdicts']
@@ -294,8 +336,8 @@ class GatingProducers(unittest.TestCase):
                 for f in doc['findings']))
         with tempfile.TemporaryDirectory() as td:
             p = Packet(td)
-            (Path(td) / 'transcripts'
-             / 'manifest.json').unlink()
+            (Path(td) / 'line-transcripts'
+             / 'competitor1.txt').unlink()
             doc = p.document()
             self.assertEqual(
                 doc['verdicts']
@@ -364,7 +406,10 @@ class GatingProducers(unittest.TestCase):
                               'by': 'Gemini QC'},
                 'owner_view': {'approved': True,
                                'film_sha256': film_sha,
-                               'by': 'Saeed'},
+                               'by': 'Saeed',
+                               'owner_message':
+                                   'تاییده، اسکجول کن',
+                               'date': '2026-12-10'},
                 'final_gates': {
                     'plan_frames': 100,
                     'audio_master_sha256': _sha(

@@ -1063,10 +1063,10 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'note': 'D15 [machine]: the asset-mix cap over '
                 'tool.asset_mix\u2019s measurement. Design '
-                'consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True. '
-                'WS5: flip moves producer+seal in one step; '
-                'until then blocks_today stays True.'},
+                'consensus: advisory at the seal for '
+                'every open entry (era deletion family '
+                '5); the gating producer measures and '
+                'reports it, blocks_today=False.'},
     'stage.d16_fresh_eyes_factual': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'claim_binding',
@@ -1087,7 +1087,8 @@ CHECK_REGISTRY = {
                 '2026-12-10): the typed transcript artifact '
                 '(origin/method/date/SHA-256, hash-true) + '
                 'comments artifact, or an M1 register '
-                'waiver, from episode 18. The comparison '
+                'waiver, for every open entry (era deletion '
+                'family 5). The comparison '
                 'seal machine-checked it (audit finding 1) '
                 'but the flipped release recompute never '
                 're-derived it — attestation coverage read '
@@ -1111,7 +1112,8 @@ CHECK_REGISTRY = {
                 'item 12 registration): dated typed '
                 'Gate-1 autocomplete/Trends/outlier '
                 'artifacts for the exact query gate the '
-                'topic seal from episode 19. Demand is '
+                'topic seal for every open entry (era '
+                'deletion family 6). Demand is '
                 'not one of the six release facts, so '
                 'bookkeeping: blocks the topic seal, '
                 'reported, never decides release.'},
@@ -1120,27 +1122,22 @@ CHECK_REGISTRY = {
         'category': 'claim_binding',
         'role': 'subordinate', 'blocks_today': True,
         'stages': ('text_lock', 'final_package'),
-        'na_allowed': 'episode below 19 — X8 binds '
-                      'from episode 19; earlier '
-                      'episodes are never re-judged',
         'note': 'X8 [machine] claim verification before '
                 'text lock (Batch C items 10+12): typed '
                 'artifact bound to narration + claim '
                 'ledger, every ledger claim accounted, '
                 'every narration figure bound, sources '
                 'real locators. Deciding claim_binding '
-                'member from episode 19; the gating '
+                'member for every open entry (era '
+                'deletion family 6); the gating '
                 'producer emits its verdict from '
                 '_claim_verification_errors '
-                '(NOT_APPLICABLE below the era).'},
+                '.'},
     'stage.production_line': {
         'home': 'docs/PRODUCTION-LINE.md',
         'category': None, 'role': 'operational',
         'blocks_today': True,
         'disposition': 'carve_out',
-        'na_allowed': 'episode below 19 — the line '
-                      'binds from episode 19; E18 and '
-                      'earlier are never re-judged',
         'stages': ('topic', 'comparison', 'text_lock',
                    'voice', 'scene_sample',
                    'full_render', 'final_package'),
@@ -1150,9 +1147,10 @@ CHECK_REGISTRY = {
                 'artifact directly (no agent-authored '
                 'line receipts; judgement items are '
                 'advisory notes), gate every stage '
-                'seal from episode 19 — and, since '
+                'seal for every open entry (era '
+                'deletion family 6) — and, since '
                 'Batch 3, publication itself: '
-                'set-visibility refuses E19+ unless '
+                'set-visibility refuses unless '
                 'every stage passes episode_state '
                 'check under current rules. Classified '
                 'truthfully as a release carve-out, '
@@ -1163,8 +1161,9 @@ CHECK_REGISTRY = {
         'role': 'operational', 'blocks_today': False,
         'disposition': 'bookkeeping',
         'stages': ('comparison',),
-        'note': 'M1 per-competitor floor from episode '
-                '19 (every selected competitor: typed '
+        'note': 'M1 per-competitor floor for every '
+                'open entry (era deletion family 6; '
+                'every selected competitor: typed '
                 'transcript or no-captions record + '
                 'commentThreads comments artifact). '
                 'Named separately for honesty; its '
@@ -1187,10 +1186,10 @@ CHECK_REGISTRY = {
         'role': 'advisory', 'blocks_today': False,
         'disposition': 'advisory',
         'note': 'F8 [machine]: stills-pack review record. '
-                'Design consensus: advisory; the seal still '
-                'enforces it today, so blocks_today=True. '
-                'WS5: flip moves producer+seal in one step; '
-                'until then blocks_today stays True.'},
+                'Advisory at the seal for every open '
+                'entry (era deletion family 5); the '
+                'producer check still measures/reports, '
+                'blocks_today=False.'},
     'stage.v1_voice_synthesis_take_count': {
         'home': 'docs/STAGE_RULES.md', 'category': None,
         'role': 'advisory', 'blocks_today': False,
@@ -1202,10 +1201,12 @@ CHECK_REGISTRY = {
                 'Step 0. Placement (2026-12-09 synthesis, '
                 'multi-audit weight): ADVISORY — the take '
                 'count is an operational fact, not one of '
-                'the six release facts; the seal still '
-                'enforces it today, so blocks_today=True '
-                'until the authority flip reroutes the '
-                'consumer.'},
+                'the six release facts; advisory at the '
+                'seal for every open entry (era deletion '
+                'family 5), blocks_today=False. Journal/ '
+                'count agreement and adjudication still '
+                'bind; the production line single_take '
+                'item is the deciding form.'},
     'stage.f9_join_determinism': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'render_integrity',
@@ -1213,8 +1214,9 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'stages': ('full_render', 'final_package'),
         'note': 'F9 [machine]: join determinism spot-check '
-                '(render_chunks.py; blocking for every '
-                'open record since era deletion family 4). '
+                '(render_chunks.py; advisory at the seal '
+                'for every open entry since era deletion '
+                'family 5, blocking at the render join). '
                 'Missing from the register\u2019s 91; '
                 'settled into the 93 by Step 0. Disposition '
                 'at the migration round (2026-12-10): '
@@ -1224,7 +1226,8 @@ CHECK_REGISTRY = {
                 'E11\u2013E13 NOT_APPLICABLE). Era deletion '
                 'family 4 deleted the era keying in '
                 'render_chunks; the spot-check blocks '
-                'every open join.'},
+                'every open join; family 5 made the seal '
+                'form advisory.'},
     'stage.a4_proof_narration': {
         'home': _TOOLS + 'proof_narration.py',
         'category': None,
@@ -1598,10 +1601,10 @@ CHECK_REGISTRY = {
                 'and cmd_set_visibility raises UploadError '
                 'BEFORE any visibility change when that '
                 'verdict is not ok. The step is mandatory '
-                'from episode 15 '
-                '(CATALOGUE_MANDATORY_FROM_EPISODE = 15) on '
-                'the set-visibility route — so a catalogue '
-                'mismatch blocks publication today. '
+                'for every packet (era deletion family 5) '
+                'on the set-visibility route; a '
+                'mismatch blocks every packet (era '
+                'deletion family 6). '
                 'Migration round (2026-12-10): disposition '
                 'BOOKKEEPING (placement synthesis + '
                 'executed red-team verdict 6: catalogue '
@@ -1830,9 +1833,9 @@ def category_report(record_verdicts, stage=None):
         rid for rid in blocking_today
         if record_verdicts.get(rid) == 'NOT_APPLICABLE'
         and not CHECK_REGISTRY[rid].get('na_allowed')]
-    # Batch 3: a carve-out NOT_APPLICABLE stands only
-    # under its registry na_allowed grandfather entry
-    # (stage.production_line below episode 19).
+    # A carve-out NOT_APPLICABLE stands only under a
+    # registry na_allowed entry (none for the line
+    # after era deletion family 6).
     na_refused += [
         rid for rid, entry in non_category.items()
         if entry['disposition'] == 'carve_out'

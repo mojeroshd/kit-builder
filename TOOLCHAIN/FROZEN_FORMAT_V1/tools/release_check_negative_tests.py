@@ -90,7 +90,8 @@ class Packet:
                           "by": "Gemini QC"},
             "owner_view": {"approved": True,
                            "film_sha256": self.sha,
-                           "by": "Saeed"},
+                           "owner_message": "تاییده، اسکجول کن",
+                           "date": "2026-12-11"},
             "final_gates": {
                 "plan_frames": 100,
                 "audio_master_sha256": hashlib.sha256(
@@ -696,26 +697,27 @@ def main():
                 refused(p2, f"binding {field} mismatch "
                         "refuses", "binds",
                         verdict_text=json.dumps(doc))
-            # Owner identity binding.
-            refused(p2, "owner_view without by refuses",
-                    "names no approver",
-                    release=rel(owner_view={
-                        "approved": True,
-                        "film_sha256": p2.sha}))
-            refused(p2, "owner_view by another refuses",
-                    "does not equal the owner identity",
+            # Era deletion family 6: typed owner approval
+            # binds every packet; no who-string identity.
+            refused(p2, "owner_view without message refuses",
+                    "verbatim owner",
                     release=rel(owner_view={
                         "approved": True,
                         "film_sha256": p2.sha,
-                        "by": "Someone Else"}))
-            # Batch 3 item 8: E19 owner approval is the
-            # verbatim owner message + date + film hash;
-            # no who-string. E18 above keeps by-identity.
+                        "by": "Saeed"}))
+            refused(p2, "cold pass by approver refuses",
+                    "independent of the approver",
+                    release=rel(owner_view={
+                        "approved": True,
+                        "film_sha256": p2.sha,
+                        "owner_message": "تاییده",
+                        "date": "2026-12-11",
+                        "by": "Gemini QC"}))
             e19 = rel(episode=19, owner_view={
                 "approved": True, "film_sha256": p2.sha,
                 "by": "Saeed"})
             probs = rc._release_record_problems(e19, p2.sha)
-            expect("E19 agent-typed approval without "
+            expect("agent-typed approval without "
                    "quoted owner message refuses",
                    any("verbatim owner" in x for x in probs),
                    str(probs))
@@ -724,12 +726,12 @@ def main():
                 "owner_message": "تاییده، اسکجول کن",
                 "date": "2026-12-11"}
             probs = rc._release_record_problems(e19, p2.sha)
-            expect("E19 verbatim owner message + date + "
+            expect("verbatim owner message + date + "
                    "film hash passes with no who-string",
                    probs == [], str(probs))
             e19["owner_view"]["date"] = "soon"
             probs = rc._release_record_problems(e19, p2.sha)
-            expect("E19 owner approval without parseable "
+            expect("owner approval without parseable "
                    "date refuses",
                    any("date" in x for x in probs),
                    str(probs))
@@ -868,18 +870,20 @@ def main():
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
 
-        # Carve-out grandfather (Batch 3): production_line
-        # NOT_APPLICABLE below episode 19 stands at
-        # release; release_check must not contradict
-        # release_ready (E18 refused on exactly this).
+        # Family 6: production_line / X8
+        # NOT_APPLICABLE has no grandfather entry and
+        # refuses release.
         v = dict(p.verdicts)
         v["stage.production_line"] = "NOT_APPLICABLE"
         v["stage.x8_claim_verification"] = \
             "NOT_APPLICABLE"
         rp, vps = p.write(verdicts=v)
-        result = p.check(rp, vps)
-        expect("carve-out NA grandfather releases",
-               result["ok"] is True, str(result))
+        try:
+            p.check(rp, vps)
+            expect("carve-out NA refuses", False, "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("carve-out NA refuses",
+                   "NOT_APPLICABLE" in str(exc), str(exc))
 
         # Producer-record binding: a still_preflight record
         # emitted by an earlier toolchain during the same

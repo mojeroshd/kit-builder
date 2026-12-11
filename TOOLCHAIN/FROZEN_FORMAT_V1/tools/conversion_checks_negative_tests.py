@@ -177,6 +177,18 @@ expect("x3 spelled year accounted like a digit year",
            "Sixty-three million in seventeen "
            "seventy-eight.", _E18_LEDGER, comparisons=[],
            accounted_years=[1778])[0], "PASS")
+# Audit 2026-12-11 (ninth voice): bare "more" after a
+# scaled figure is a relative comparison.
+expect("x3 bare more comparison undeclared fails",
+       cc.x3_narration_numbers(
+           "Ninety-nine million more in 1779.", _E18_LEDGER,
+           comparisons=[], accounted_years=[1779])[0],
+       "FAIL")
+expect("x3 bare more comparison declared passes",
+       cc.x3_narration_numbers(
+           "Ninety-nine million more in 1779.", _E18_LEDGER,
+           comparisons=["million more"],
+           accounted_years=[1779])[0], "PASS")
 expect("x3 declared comparison accounted passes",
        cc.x3_narration_numbers(
            "Deposits doubled in 1779.", _E18_LEDGER,

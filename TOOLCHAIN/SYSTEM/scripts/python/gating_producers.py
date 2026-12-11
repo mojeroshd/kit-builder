@@ -31,13 +31,11 @@ INCOMPLETE and no complete packet could release:
   stage.x8_claim_verification     _claim_verification_
                                   errors (Batch C item 12:
                                   deciding claim_binding
-                                  member from episode 19;
-                                  NOT_APPLICABLE below)
+                                  member, every open entry)
   stage.production_line           _line_checklist_
                                   errors, every stage
-                                  (Batch 3 carve-out from
-                                  episode 19;
-                                  NOT_APPLICABLE below)
+                                  (Batch 3 carve-out,
+                                  every open entry)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
   render.preflight_binding        package_render_inputs.
@@ -297,24 +295,13 @@ def _state_verdicts(state_path, episode):
         incomplete)
     # m1_comparison_evidence (verifier item 8): the
     # comparison evidence recomputed for release, the
-    # same computation the comparison seal runs. The seal
-    # check is era-gated (episode 18+); below that era —
-    # or with no episode identity — its [] is vacuity,
-    # never a PASS this producer may emit.
+    # same computation the comparison seal runs. The
+    # check binds every open entry (era deletion
+    # family 5); only a missing/closed comparison
+    # stage is vacuity, never a PASS this producer
+    # may emit.
     entry = entries.get('comparison')
     m1_vacuity = vacuity('comparison')
-    if m1_vacuity is None and (
-            ep_num is None
-            or ep_num < E.AUDIT_SEAL_FROM_EPISODE):
-        m1_vacuity = (
-            'episode identity '
-            + (str(ep_num) if ep_num is not None
-               else 'absent')
-            + ' stands below the audit-seal era (episode '
-            + str(E.AUDIT_SEAL_FROM_EPISODE)
-            + '+) — the comparison-evidence check does '
-            'not judge it, so no current verdict exists '
-            'to emit')
     out['stage.m1_comparison_evidence'] = _verdict(
         E._comparison_evidence_errors(
             entry, base=base,
@@ -324,51 +311,23 @@ def _state_verdicts(state_path, episode):
         m1_vacuity)
     # x8_claim_verification (Batch C item 12): the
     # deciding claim-binding seal re-derived for
-    # release. Below episode 19 the check does not
-    # judge the episode: NOT_APPLICABLE under the
-    # registry's na_allowed grandfather entry, never a
-    # vacuous PASS and never an INCOMPLETE that would
-    # block an E18 release X8 never governed.
+    # release, every open entry (era deletion family
+    # 6); only missing/closed text_lock is vacuity.
     entry = entries.get('text_lock')
     x8_vacuity = vacuity('text_lock')
-    if x8_vacuity is None and ep_num is not None \
-            and ep_num < E.CLAIM_VERIFICATION_FROM_EPISODE:
-        out['stage.x8_claim_verification'] = (
-            'NOT_APPLICABLE',
-            ['episode ' + str(ep_num) + ' stands below '
-             'the X8 era (episode '
-             + str(E.CLAIM_VERIFICATION_FROM_EPISODE)
-             + '+) — never re-judged'])
-    elif x8_vacuity is None and ep_num is None:
-        out['stage.x8_claim_verification'] = (
-            'INCOMPLETE',
-            ['no episode identity — cannot prove the '
-             'pre-X8 exemption'])
-    else:
-        out['stage.x8_claim_verification'] = _verdict(
-            E._claim_verification_errors(
-                entry, base=base,
-                record_path=str(state_path),
-                ep_num=ep_num)
-            if isinstance(entry, dict) and not x8_vacuity
-            else [],
-            x8_vacuity)
+    out['stage.x8_claim_verification'] = _verdict(
+        E._claim_verification_errors(
+            entry, base=base,
+            record_path=str(state_path),
+            ep_num=ep_num)
+        if isinstance(entry, dict) and not x8_vacuity
+        else [],
+        x8_vacuity)
     # production_line (Batch 3): the line checklist
-    # re-derived for release, every stage. Below
-    # episode 19 NOT_APPLICABLE (registry na_allowed;
-    # E18 never re-judged, never retro-blocked). At
-    # E19+ a missing stage is INCOMPLETE, an unticked
-    # or unevidenced item FAIL — the same computation
-    # set-visibility enforces at publication.
-    if ep_num is not None and ep_num < \
-            E.LINE_CHECKLIST_FROM_EPISODE:
-        out['stage.production_line'] = (
-            'NOT_APPLICABLE',
-            ['episode ' + str(ep_num) + ' stands below '
-             'the production-line era (episode '
-             + str(E.LINE_CHECKLIST_FROM_EPISODE)
-             + '+) — never re-judged'])
-    elif closed:
+    # re-derived for release, every stage, every open
+    # entry (era deletion family 6). A missing stage is
+    # INCOMPLETE, an unticked or unevidenced item FAIL.
+    if closed:
         out['stage.production_line'] = _verdict(
             [], vacuity('topic'))
     else:

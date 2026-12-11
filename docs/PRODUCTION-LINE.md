@@ -1,20 +1,20 @@
 # Production line — one line, ticked stage by stage (owner order 2026-12-10)
 
 One explicit step-by-step line. **No stage advances until its
-checklist is ticked complete.** From Episode 19 this is
-machine-enforced, not prose: every stage entry in
+checklist is ticked complete.** For every open entry
+this is machine-enforced, not prose (era deletion
+family 6): every stage entry in
 `episode-state.json` carries `line_checklist`, and the seal
 refuses a missing, extra, unticked or unevidenced item
 (`_line_checklist_errors` in
 `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`). Because
 record, verify and the previous-stage gate all run the same
 check set, an unticked stage also blocks recording the next
-stage. **Publication enforces the line too** (Batch 3,
-2026-12-11): `set-visibility` from Episode 19 refuses unless
-every stage passes `episode_state check` under current rules —
-there is no hash-only identity route for E19+. E18 keeps its
-flip-era route and is never retro-blocked; E18 and earlier are
-exempt from the line and never re-judged.
+stage. **Publication enforces the line too**:
+`set-visibility` refuses unless every stage passes
+`episode_state check` under current rules — there is no
+hash-only identity route to publication. Closed packets
+are hash-only and never re-judged.
 
 Why: ticking used to be attestation presence (declared, not
 evidenced) plus prose checklists no seal read. Every episode
@@ -57,7 +57,7 @@ as notes in the packet (an entry may carry `line_advisory`
 text) and never block a seal or publication — an
 agent-authored receipt for a judgement is self-attestation.
 The same applies to the former `[attestation]` stage rules:
-from Episode 19 zero attestation rules block; each is either
+zero attestation rules block for every open entry; each is either
 covered by a producer artifact below or advisory with its
 recorded reason (`ADVISORY_ATTESTATION_REASONS`).
 

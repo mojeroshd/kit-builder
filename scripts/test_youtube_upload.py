@@ -16,6 +16,10 @@ spec = importlib.util.spec_from_file_location(
 )
 up = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(up)
+try:
+    from scripts.test_episode_state import typed_line_checklist
+except ImportError:  # direct-file invocation
+    from test_episode_state import typed_line_checklist
 
 PACKAGE = """# Episode — Publication Package
 
@@ -603,7 +607,12 @@ class BoundaryTests(unittest.TestCase):
         # replaces, the final repair ACCEPTED.
         takes = [(1, "main")] + [
             (1, f"r{i + 1}") for i in range(repairs)]
-        rows = [{"seq": i, "status": "OK", "part": part,
+        rows = [{"part": 1, "take": "main",
+                 "status": "DISPATCH",
+                 "model": "gemini-3.8-flash-tts",
+                 "voice": "Charon",
+                 "style": "Investigative, conversational"}]
+        rows += [{"seq": i, "status": "OK", "part": part,
                  "take": take, "text_sha256": "x"}
                 for i, (part, take) in enumerate(takes, start=1)]
         replaced = ["main"] + [f"r{i + 1}"
@@ -745,7 +754,12 @@ class BoundaryTests(unittest.TestCase):
                            "out": 8.0}}]}]}
         (base / "shotlist.json").write_text(json.dumps(shotlist))
         (base / "manifest.json").write_text(json.dumps(manifest))
-        (base / "pool.json").write_text("{}\n")
+        (base / "pool.json").write_text(json.dumps(
+            {"assets": {"doc1": {
+                "license": "PD",
+                "license_provenance":
+                    "https://www.loc.gov/item/456/"}},
+             "arkivism_searched": "Y"}))
         sys.path.insert(0, str(E._frozen_tools_dir()))
         import window_gates as _wg
         _limits = json.loads(
@@ -838,13 +852,39 @@ class BoundaryTests(unittest.TestCase):
         (base / "triage.md").write_text(
             "Triage\n\n- Finding one — ACCEPTED: fixed in "
             "the stills.\n")
+        # Era deletion family 5: structured F7 triage
+        # binds every open entry; comparison evidence
+        # (typed transcript + comments) binds every
+        # open comparison seal.
+        _triage = {"schema": 1,
+                   "film_sha256": self.VIDEO_SHA256,
+                   "findings": [{"id": "F1",
+                                 "disposition": "REJECTED",
+                                 "evidence": "frame evidence"}]}
+        (base / "cold-review-triage.json").write_text(
+            json.dumps(_triage) + "\n")
+        (base / "transcripts").mkdir(exist_ok=True)
+        (base / "transcripts" / "competitor1.txt").write_text(
+            "transcript of competitor1\n")
+        (base / "transcripts" / "manifest.json").write_text(
+            json.dumps({"items": [{
+                "type": "transcript",
+                "file": "competitor1.txt",
+                "origin": "agent_fetched",
+                "method": "yt-dlp captions",
+                "date": "2026-11-25",
+                "sha256": _sha(base / "transcripts"
+                               / "competitor1.txt")}]}))
+        (base / "comments.json").write_text(json.dumps(
+            {"comments": [{"text": "why?"}]}))
         (base / "stills-pack.json").write_text("{}\n")
 
         def review(artifact_name):
             return {"file_sha256": _sha(base / artifact_name),
-                    "routes": ["gemini-web"],
-                    "triage_ref": "triage.md",
-                    "triage_sha256": _sha(base / "triage.md")}
+                    "routes": ["independent-route"],
+                    "triage_ref": "cold-review-triage.json",
+                    "triage_sha256": _sha(
+                        base / "cold-review-triage.json")}
 
         def stills():
             return {"pack_ref": "stills-pack.json",
@@ -859,6 +899,46 @@ class BoundaryTests(unittest.TestCase):
         state = base / "episode-state.json"
         for stage in E.STAGES:
             kw = {"attestations": attest(stage)}
+            stub = {"artifact": files[stage],
+                    "sha256": _sha(base / files[stage]),
+                    "date": "2026-11-25"}
+            ticks = typed_line_checklist(
+                base, stage, stub, day="2026-11-25")
+            def bind(name):
+                return {"status": "done", "evidence": {
+                    "artifact": name,
+                    "sha256": _sha(base / name)}}
+            if stage == "topic":
+                kw["demand_evidence"] = stub[
+                    "demand_evidence"]
+            if stage == "comparison":
+                kw["comparison_evidence"] = stub[
+                    "comparison_evidence"]
+            if stage == "text_lock":
+                kw["claim_verification"] = stub[
+                    "claim_verification"]
+                ticks["quotes_verified"] = bind(
+                    "quotes-plan.json")
+            if stage == "voice":
+                ticks["single_take"] = bind(
+                    "tts-journal.jsonl")
+                ticks["alignment_checked"] = bind(
+                    "alignment.json")
+            if stage == "scene_sample":
+                ticks["images_licences"] = bind("pool.json")
+                ticks["scenes_built"] = bind(
+                    "preflight-record.json")
+                ticks["sample_built"] = bind(
+                    "samples-manifest.json")
+                ticks["factual_pass"] = bind("triage.md")
+            if stage == "full_render":
+                ticks["render_complete"] = bind(
+                    "full-render-record.json")
+                ticks["final_checks"] = bind(
+                    "run-record.json")
+                ticks["cold_review"] = bind(
+                    "cold-review-triage.json")
+            kw["line_checklist"] = ticks
             if stage == "topic":
                 catalogue.write_text(json.dumps(_cat_doc))
                 kw["catalogue_topic"] = "Fixture Topic"
@@ -878,6 +958,8 @@ class BoundaryTests(unittest.TestCase):
                 kw["cold_review"] = review("full.mp4")
                 kw["stills_review"] = stills()
                 kw["preflight"] = "preflight-record.json"
+            if stage == "final_package":
+                kw["cold_review"] = review("full.mp4")
             E.record_stage(state, stage, files[stage], "test",
                            "2026-11-25", **kw)
         return state, base / "full.mp4"
@@ -920,20 +1002,20 @@ class BoundaryTests(unittest.TestCase):
             del package["qc_status"]
             state, video = self.build_record(tmp, package=package)
             report = up.verify_state_record(state, video)
-            self.assertIn("deleted", report["qc_status"])
+            self.assertIn("advisory", report["qc_status"])
 
     def test_e19_shaped_package_without_qc_block_passes_verifier(self):
-        # Standing test (round-2 Batch 1): an E19-shaped
-        # package with no QC block passes the package
-        # verifier directly (the auditor's executed case).
-        package = {
-            "deliverable": {"sha256": "a" * 64},
-            "assets": [{"name": "x", "rights_status": "PD"}],
-        }
-        qc_status, _repairs = up._verify_package_contents(
-            package, "a" * 64, {},
-            doc_label="final-package record", episode_num=19)
-        self.assertIsNone(qc_status)
+        # Era deletion family 5: the package-content
+        # verifier is deleted; package shape is inert
+        # at the upload boundary, identity is hash-only.
+        self.assertFalse(hasattr(up, "_verify_package_contents"))
+        with tempfile.TemporaryDirectory() as tmp:
+            state, video = self.build_record(
+                tmp, package={"assets": [{"name": "x",
+                                          "rights_status": "PD"}]})
+            report = up.verify_state_record(state, video)
+            self.assertEqual(report["approval_route"],
+                             "production_line_all_stages")
 
     def test_stale_qc_block_is_inert_history(self):
         # A leftover block in an old package is not read:
@@ -966,23 +1048,23 @@ class BoundaryTests(unittest.TestCase):
             state, video = self.build_record(tmp, package=package)
             up.verify_state_record(state, video)
 
-    def test_deliverable_hash_mismatch_refused(self):
+    def test_package_deliverable_field_is_inert(self):
+        # Family 5: identity resolves from the sealed
+        # full_render deliverable, never package fields.
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
                 tmp, package=self.valid_package(
                     deliverable={"sha256": "0" * 64}))
-            with self.assertRaisesRegex(up.UploadError,
-                                        "deliverable hash"):
-                up.verify_state_record(state, video)
+            report = up.verify_state_record(state, video)
+            self.assertEqual(report["video_sha256"],
+                             self.VIDEO_SHA256)
 
-    def test_deliverable_hash_absent_refused(self):
+    def test_package_deliverable_absent_is_inert(self):
         with tempfile.TemporaryDirectory() as tmp:
             package = self.valid_package()
             del package["deliverable"]
             state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError,
-                                        "no deliverable"):
-                up.verify_state_record(state, video)
+            up.verify_state_record(state, video)
 
     def test_uploaded_artifact_generation_accepted(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1009,33 +1091,27 @@ class BoundaryTests(unittest.TestCase):
             with self.assertRaisesRegex(up.UploadError, "does not match"):
                 up.verify_state_record(state, other)
 
-    def test_missing_deliverable_binding_refused(self):
-        # No QC statement is demanded any more
-        # (round-2 Batch 1); the deliverable binding
-        # still refuses an unbound package.
+    def test_missing_package_binding_is_inert(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(tmp, package={"title": "x"})
-            with self.assertRaisesRegex(up.UploadError,
-                                        "no deliverable"):
-                up.verify_state_record(state, video)
+            up.verify_state_record(state, video)
 
-    def test_rights_case_review_blocks(self):
+    def test_rights_fields_inert_at_upload_boundary(self):
+        # Rights are decided by pool/licence checks,
+        # not package fields (family 5).
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
                 tmp, package=self.valid_package(assets=[
                     {"name": "photo.jpg",
                      "rights_status": "case_review_required"}]))
-            with self.assertRaisesRegex(up.UploadError,
-                                        "case_review_required"):
-                up.verify_state_record(state, video)
+            up.verify_state_record(state, video)
 
-    def test_asset_without_rights_status_refused(self):
+    def test_asset_without_rights_status_inert_here(self):
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
                 tmp, package=self.valid_package(assets=[
                     {"name": "photo.jpg"}]))
-            with self.assertRaisesRegex(up.UploadError, "rights_status"):
-                up.verify_state_record(state, video)
+            up.verify_state_record(state, video)
 
     def test_asset_with_ok_rights_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1044,19 +1120,14 @@ class BoundaryTests(unittest.TestCase):
                     {"name": "photo.jpg", "rights_status": "PD"}]))
             up.verify_state_record(state, video)
 
-    def test_high_repair_count_needs_note(self):
+    def test_high_repair_count_is_reported_not_gated(self):
+        # Family 5: repair proof lives in the voice
+        # seal / production line; the count is reported.
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(
                 tmp, repairs=12, package=self.valid_package())
-            with self.assertRaisesRegex(up.UploadError, "repair_note"):
-                up.verify_state_record(state, video)
-        with tempfile.TemporaryDirectory() as tmp:
-            state, video = self.build_record(
-                tmp, repairs=12,
-                package=self.valid_package(
-                    repair_note="12 whole-piece regenerations, "
-                                "each logged with proof in voice.md"))
-            up.verify_state_record(state, video)
+            report = up.verify_state_record(state, video)
+            self.assertEqual(report["repair_requests"], 12)
 
     # -- caption read-back ---------------------------------------------
 
@@ -1178,7 +1249,6 @@ class VisibilityOrderingTests(unittest.TestCase):
         import io
         import types
         calls = []
-
         def recorder(name, result=None):
             def _fn(*a, **k):
                 calls.append(name)
@@ -1186,66 +1256,50 @@ class VisibilityOrderingTests(unittest.TestCase):
                     raise up.UploadError("refused at " + name)
                 return result
             return _fn
-
         error = None
         with tempfile.TemporaryDirectory() as tmp:
-            video = Path(tmp) / "v.mp4"
-            video.write_bytes(b"x" * 10)
-            up_rec_doc = {
-                "kind": "youtube_upload_record",
-                "video_id": up_rec_video_id,
-                "video_sha256": up_rec_sha}
+            video = Path(tmp) / "v.mp4"; video.write_bytes(b"x" * 10)
+            up_rec_doc = {"kind": "youtube_upload_record",
+                          "video_id": up_rec_video_id,
+                          "video_sha256": up_rec_sha,
+                          "captions_sha256": "c" * 64}
             if up_rec_checked is not None:
                 up_rec_doc["checked_sha256"] = up_rec_checked
             up_rec = Path(tmp) / "upload-record.json"
             up_rec.write_text(json.dumps(up_rec_doc))
-            catalogue = None
-            if catalogue_text is not None:
-                catalogue = str(Path(tmp) / "catalogue.json")
-                Path(catalogue).write_text(catalogue_text)
+            catalogue = str(Path(tmp) / "catalogue.json")
+            Path(catalogue).write_text(
+                catalogue_text if catalogue_text is not None else
+                json.dumps({"published": [], "queue": [
+                    {"topic": "Some Topic", "card_title": "X"}],
+                    "in_production": None}))
             args = types.SimpleNamespace(
                 video_id="VID", video=str(video), state="state.json",
                 upload_record=str(up_rec),
-                captions=None, alignment=None,
-                publish=True, publish_at=None,
-                catalogue=catalogue,
-                catalogue_topic=("Some Topic" if catalogue
-                                 else None),
+                captions="captions.srt", alignment="alignment.json",
+                publish=False, publish_at="2027-01-05T21:00:00Z",
+                thumbnail=None, ruling=None,
+                catalogue=catalogue, catalogue_topic="Some Topic",
                 client="client.json", token="token.json")
+            report = {"repair_requests": 3, "video_sha256": "a" * 64,
+                      "checked_sha256": "a" * 64,
+                      "episode": "e14-panic-1893",
+                      "approval_route": "production_line_all_stages",
+                      "ruling_sha256": None, "qc_status": "advisory",
+                      "final_package_date": "2026-12-10",
+                      "final_package_sha256": "b" * 64}
             with mock.patch.object(up, "load_client", return_value={}), \
-                    mock.patch.object(up, "access_token",
-                                      return_value="tok"), \
-                    mock.patch.object(up, "_final_package_doc",
-                                      return_value={}), \
-                    mock.patch.object(up, "verify_channel",
-                                      side_effect=recorder("verify_channel")), \
-                    mock.patch.object(
-                        up, "verify_state_record",
-                        side_effect=recorder(
-                            "verify_state_record",
-                            {"repair_requests": 3, "video_sha256": "a" * 64,
-                             "checked_sha256": "a" * 64,
-                             # Round 6: a real report always
-                             # carries the record's episode;
-                             # these fixtures model a
-                             # pre-mandate record (E14's
-                             # slug), their subject being
-                             # call ordering, not the
-                             # catalogue mandate.
-                             "episode": "e14-panic-1893",
-                             "qc_status": "ok",
-                             # Dated in the catalogue-mandate
-                             # era, before the WS4 release-
-                             # recompute era (E18 / 2026-12-16).
-                             "final_package_date": "2026-12-10",
-                             "final_package_sha256": "b" * 64})), \
-                    mock.patch.object(
-                        up, "update_video_status",
-                        side_effect=recorder(
-                            "update_video_status",
-                            {"id": "VID", "status": {
-                                "privacyStatus": "public",
-                                "selfDeclaredMadeForKids": False}})):
+                    mock.patch.object(up, "access_token", return_value="tok"), \
+                    mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
+                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "verify_captions", return_value=1), \
+                    mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
+                    mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
+                    mock.patch.object(up, "validate_publish_slot", return_value=None), \
+                    mock.patch.object(up, "verify_channel", side_effect=recorder("verify_channel")), \
+                    mock.patch.object(up, "verify_state_record", side_effect=recorder("verify_state_record", report)), \
+                    mock.patch.object(up, "update_video_status", side_effect=recorder("update_video_status", {"id": "VID", "status": {"privacyStatus": "private", "publishAt": "2027-01-05T21:00:00Z", "selfDeclaredMadeForKids": False}})):
                 with contextlib.redirect_stdout(io.StringIO()):
                     try:
                         up.cmd_set_visibility(args)
@@ -1335,17 +1389,10 @@ class VisibilityOrderingTests(unittest.TestCase):
         self.assertEqual(calls, [])
 
     def run_visibility_with_thumbnail(self, fail_at=None):
-        """The scheduled-publication path with --thumbnail
-        (programme item (b)): the thumbnail must be set on
-        the unscheduled private draft BEFORE the
-        videos.update that sets publishAt — E13's
-        thumbnails.set after publishAt was refused by
-        YouTube with HTTP 403 twice."""
         import contextlib
         import io
         import types
         calls = []
-
         def recorder(name, result=None):
             def _fn(*a, **k):
                 calls.append(name)
@@ -1353,78 +1400,46 @@ class VisibilityOrderingTests(unittest.TestCase):
                     raise up.UploadError("refused at " + name)
                 return result
             return _fn
-
-        error = None
-        out = io.StringIO()
+        error = None; out = io.StringIO()
         with tempfile.TemporaryDirectory() as tmp:
-            video = Path(tmp) / "v.mp4"
-            video.write_bytes(b"x" * 10)
-            thumb = Path(tmp) / "thumb.jpg"
-            thumb.write_bytes(b"thumbnail-bytes")
+            video = Path(tmp) / "v.mp4"; video.write_bytes(b"x" * 10)
+            thumb = Path(tmp) / "thumb.jpg"; thumb.write_bytes(b"thumbnail-bytes")
             up_rec = Path(tmp) / "upload-record.json"
             up_rec.write_text(json.dumps({
-                "kind": "youtube_upload_record",
-                "video_id": "VID",
-                "video_sha256": "a" * 64,
-                "checked_sha256": "a" * 64}))
+                "kind": "youtube_upload_record", "video_id": "VID",
+                "video_sha256": "a" * 64, "checked_sha256": "a" * 64,
+                "captions_sha256": "c" * 64}))
+            catalogue = Path(tmp) / "catalogue.json"
+            catalogue.write_text(json.dumps({"published": [], "queue": [
+                {"topic": "Some Topic", "card_title": "X"}],
+                "in_production": None}))
             args = types.SimpleNamespace(
-                video_id="VID", video=str(video),
-                state="state.json",
-                upload_record=str(up_rec),
-                captions=None, alignment=None,
-                publish=False,
-                publish_at="2027-01-05T21:00:00Z",
-                thumbnail=str(thumb),
-                catalogue=None, catalogue_topic=None,
+                video_id="VID", video=str(video), state="state.json",
+                upload_record=str(up_rec), captions="captions.srt",
+                alignment="alignment.json", ruling=None, publish=False,
+                publish_at="2027-01-05T21:00:00Z", thumbnail=str(thumb),
+                catalogue=str(catalogue), catalogue_topic="Some Topic",
                 client="client.json", token="token.json")
-            with mock.patch.object(up, "load_client",
-                                   return_value={}), \
-                    mock.patch.object(up, "access_token",
-                                      return_value="tok"), \
-                    mock.patch.object(
-                        up, "_final_package_doc",
-                        return_value={}), \
-                    mock.patch.object(
-                        up, "verify_state_record",
-                        side_effect=recorder(
-                            "verify_state_record",
-                            {"repair_requests": 0,
-                             "video_sha256": "a" * 64,
-                             "checked_sha256": "a" * 64,
-                             # Round 6: as in
-                             # run_visibility — a real
-                             # report carries the
-                             # record's episode; these
-                             # fixtures model a
-                             # pre-mandate record.
-                             "episode": "e14-panic-1893",
-                             "qc_status": "ok",
-                             "final_package_date": "2026-12-10",
-                             "final_package_sha256": "b" * 64})), \
-                    mock.patch.object(
-                        up, "verify_channel",
-                        side_effect=recorder("verify_channel")), \
-                    mock.patch.object(
-                        up, "_scheduled_publish_ats",
-                        return_value=[]), \
-                    mock.patch.object(
-                        up, "validate_publish_slot",
-                        side_effect=recorder(
-                            "validate_publish_slot",
-                            "2027-01-05T21:00:00Z")), \
-                    mock.patch.object(
-                        up, "set_thumbnail",
-                        side_effect=recorder("set_thumbnail")), \
-                    mock.patch.object(
-                        up, "update_video_status",
-                        side_effect=recorder(
-                            "update_video_status",
-                            {"id": "VID", "status": {
-                                "privacyStatus": "private",
-                                "publishAt":
-                                    "2027-01-05T21:00:00Z",
-                                "selfDeclaredMadeForKids":
-                                    False}})):
+            report = {"repair_requests": 0, "video_sha256": "a" * 64,
+                      "checked_sha256": "a" * 64,
+                      "episode": "e14-panic-1893",
+                      "approval_route": "production_line_all_stages",
+                      "ruling_sha256": None, "qc_status": "advisory",
+                      "final_package_date": "2026-12-10",
+                      "final_package_sha256": "b" * 64}
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token", return_value="tok"), \
+                    mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
+                    mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "verify_captions", return_value=1), \
+                    mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
+                    mock.patch.object(up, "verify_state_record", side_effect=recorder("verify_state_record", report)), \
+                    mock.patch.object(up, "verify_channel", side_effect=recorder("verify_channel")), \
+                    mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
+                    mock.patch.object(up, "validate_publish_slot", side_effect=recorder("validate_publish_slot", "2027-01-05T21:00:00Z")), \
+                    mock.patch.object(up, "set_thumbnail", side_effect=recorder("set_thumbnail")), \
+                    mock.patch.object(up, "update_video_status", side_effect=recorder("update_video_status", {"id": "VID", "status": {"privacyStatus": "private", "publishAt": "2027-01-05T21:00:00Z", "selfDeclaredMadeForKids": False}})):
                 with contextlib.redirect_stdout(out):
                     try:
                         up.cmd_set_visibility(args)
@@ -1483,91 +1498,58 @@ class CatalogueBlockingTests(unittest.TestCase):
                                           uploaded_ids)
 
     def run_visibility_on(self, catalogue, uploaded_ids,
-                          episode="e17-panic-1837", with_catalogue=True):
+                          episode="e17-panic-1837", with_catalogue=True,
+                          with_release=True):
         import contextlib
         import io
         import types
         calls = []
-
         def recorder(name, result=None):
             def _fn(*a, **k):
-                calls.append(name)
-                return result
+                calls.append(name); return result
             return _fn
-
-        error = None
-        out = io.StringIO()
+        error = None; out = io.StringIO()
         with tempfile.TemporaryDirectory() as tmp:
-            video = Path(tmp) / "v.mp4"
-            video.write_bytes(b"x" * 10)
+            video = Path(tmp) / "v.mp4"; video.write_bytes(b"x" * 10)
             up_rec = Path(tmp) / "upload-record.json"
             up_rec.write_text(json.dumps({
-                "kind": "youtube_upload_record",
-                "video_id": "VID",
-                "video_sha256": "a" * 64,
-                "checked_sha256": "a" * 64}))
+                "kind": "youtube_upload_record", "video_id": "VID",
+                "video_sha256": "a" * 64, "checked_sha256": "a" * 64,
+                "captions_sha256": "c" * 64}))
             args = types.SimpleNamespace(
-                video_id="VID", video=str(video),
-                state="state.json",
-                upload_record=str(up_rec),
-                captions=None, alignment=None,
-                publish=True, publish_at=None,
-                thumbnail=None,
-                catalogue=str(catalogue)
-                if with_catalogue else None,
-                catalogue_topic="Some Topic"
-                if with_catalogue else None,
+                video_id="VID", video=str(video), state="state.json",
+                upload_record=str(up_rec), captions="captions.srt",
+                alignment="alignment.json", ruling=None, publish=False,
+                publish_at="2027-01-05T21:00:00Z", thumbnail=None,
+                catalogue=str(catalogue) if with_catalogue else None,
+                catalogue_topic="Some Topic" if with_catalogue else None,
                 client="client.json", token="token.json")
             real_step = up._catalogue_step
-
             def step(a, t):
-                calls.append("catalogue_step")
-                return real_step(a, t)
-
-            with mock.patch.object(up, "load_client",
-                                   return_value={}), \
-                    mock.patch.object(up, "access_token",
-                                      return_value="tok"), \
-                    mock.patch.object(
-                        up, "_final_package_doc",
-                        return_value={}), \
-                    mock.patch.object(
-                        up, "verify_state_record",
-                        side_effect=recorder(
-                            "verify_state_record",
-                            {"repair_requests": 0,
-                             "episode": episode,
-                             "video_sha256": "a" * 64,
-                             "checked_sha256": "a" * 64,
-                             "qc_status": "ok",
-                             "final_package_date": "2026-12-10",
-                             "final_package_sha256": "b" * 64})), \
-                    mock.patch.object(
-                        up, "verify_channel",
-                        side_effect=recorder("verify_channel")), \
-                    mock.patch.object(
-                        up, "_channel_uploads",
-                        side_effect=lambda token, http=None: [
-                            {"video_id": i,
-                             "title": {
-                                 "OLD1": "The Crash "
-                                         "of 1929",
-                                 "VID": "Some Topic",
-                                 "SIMULATED_NEW_PUBLICATION":
-                                     "An Unclaimed "
-                                     "Upload"}.get(i, i)}
-                            for i in uploaded_ids]), \
-                    mock.patch.object(
-                        up, "_catalogue_step",
-                        side_effect=step), \
-                    mock.patch.object(
-                        up, "update_video_status",
-                        side_effect=recorder(
-                            "update_video_status",
-                            {"id": "VID", "status": {
-                                "privacyStatus": "public",
-                                "selfDeclaredMadeForKids":
-                                    False}})):
+                calls.append("catalogue_step"); return real_step(a, t)
+            report = {"repair_requests": 0, "episode": episode,
+                      "video_sha256": "a" * 64,
+                      "checked_sha256": "a" * 64,
+                      "approval_route": "production_line_all_stages",
+                      "ruling_sha256": None, "qc_status": "advisory",
+                      "final_package_date": "2026-12-10",
+                      "final_package_sha256": "b" * 64}
+            release_side = (lambda a, r: {"film_sha256": "a" * 64,
+                "commit": "abc", "categories": {},
+                "cold_pass_by": "fixture"}) if with_release else up._release_recompute_step
+            with mock.patch.object(up, "load_client", return_value={}), \
+                    mock.patch.object(up, "access_token", return_value="tok"), \
+                    mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
+                    mock.patch.object(up, "_release_recompute_step", side_effect=release_side), \
+                    mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                    mock.patch.object(up, "verify_captions", return_value=1), \
+                    mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
+                    mock.patch.object(up, "validate_publish_slot", return_value=None), \
+                    mock.patch.object(up, "verify_state_record", side_effect=recorder("verify_state_record", report)), \
+                    mock.patch.object(up, "verify_channel", side_effect=recorder("verify_channel")), \
+                    mock.patch.object(up, "_channel_uploads", side_effect=lambda token, http=None: [{"video_id": i, "title": {"OLD1": "The Crash of 1929", "VID": "Some Topic", "SIMULATED_NEW_PUBLICATION": "An Unclaimed Upload"}.get(i, i)} for i in uploaded_ids]), \
+                    mock.patch.object(up, "_catalogue_step", side_effect=step), \
+                    mock.patch.object(up, "update_video_status", side_effect=recorder("update_video_status", {"id": "VID", "status": {"privacyStatus": "private", "publishAt": "2027-01-05T21:00:00Z", "selfDeclaredMadeForKids": False}})):
                 with contextlib.redirect_stdout(out):
                     try:
                         up.cmd_set_visibility(args)
@@ -1576,18 +1558,14 @@ class CatalogueBlockingTests(unittest.TestCase):
             doc = json.loads(catalogue.read_text())
         return calls, error, out.getvalue(), doc
 
-    def test_unclaimed_upload_blocks_before_visibility(self):
-        # The attacker's simulation: one extra
-        # publication on the channel.
-        calls, error, _out, _doc = self.run_visibility(
+    def test_unclaimed_upload_blocks_catalogue(self):
+        # Family 6: disagreement blocks every packet.
+        calls, error, out, _doc = self.run_visibility(
             ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
         self.assertIsNotNone(error)
-        self.assertIn("SIMULATED_NEW_PUBLICATION",
-                      str(error))
+        self.assertIn("SIMULATED_NEW_PUBLICATION", str(error))
         self.assertIn("catalogue_step", calls)
         self.assertNotIn("update_video_status", calls)
-        self.assertLess(calls.index("catalogue_step"),
-                        len(calls))
 
     def test_append_precedes_compare_and_visibility(self):
         calls, error, out, doc = self.run_visibility(
@@ -1615,7 +1593,7 @@ class CatalogueBlockingTests(unittest.TestCase):
             record["catalogue_verification"]["comparison"]
             ["unclaimed_uploads"], [])
 
-    def test_fabricated_label_blocks_before_visibility(self):
+    def test_fabricated_label_blocks_catalogue(self):
         # Verification round 2 (2026-12-05): the
         # entry's video_id is real and claimed, but its
         # topic label is fabricated — the title half of
@@ -1627,15 +1605,14 @@ class CatalogueBlockingTests(unittest.TestCase):
             doc["published"][0]["topic"] = \
                 "A Fabricated Label"
             catalogue.write_text(json.dumps(doc))
-            calls, error, _out, _doc = \
+            calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
             self.assertIsNotNone(error)
             self.assertIn("title_mismatches", str(error))
-            self.assertNotIn("update_video_status",
-                             calls)
+            self.assertNotIn("update_video_status", calls)
 
-    def test_bare_year_label_blocks_before_visibility(self):
+    def test_bare_year_label_blocks_catalogue(self):
         # Round 7 (re-attack A3): the entry's topic
         # replaced by the bare year '1929' — its digits
         # match the channel title 'The Crash of 1929'
@@ -1649,13 +1626,12 @@ class CatalogueBlockingTests(unittest.TestCase):
             doc = json.loads(json.dumps(self.CATALOGUE))
             doc["published"][0]["topic"] = "1929"
             catalogue.write_text(json.dumps(doc))
-            calls, error, _out, _doc = \
+            calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
             self.assertIsNotNone(error)
             self.assertIn("title_mismatches", str(error))
-            self.assertNotIn("update_video_status",
-                             calls)
+            self.assertNotIn("update_video_status", calls)
 
     def test_rerun_after_block_is_not_wedged(self):
         # A blocked publication appended the episode;
@@ -1714,9 +1690,8 @@ class CatalogueBlockingTests(unittest.TestCase):
             self.assertIn("catalogue_step", calls)
             self.assertIn("update_video_status", calls)
 
-    def test_e14_without_catalogue_still_publishes(self):
-        # Item 9 era control: E14 is grandfathered — its
-        # scheduling route predates the mandate.
+    def test_e14_without_catalogue_refuses(self):
+        # Family 5: catalogue mandatory every packet.
         with tempfile.TemporaryDirectory() as tmp:
             catalogue = Path(tmp) / "catalogue.json"
             catalogue.write_text(json.dumps(self.CATALOGUE))
@@ -1725,8 +1700,9 @@ class CatalogueBlockingTests(unittest.TestCase):
                     catalogue, ["OLD1", "VID"],
                     episode="e14-panic-1893",
                     with_catalogue=False)
-            self.assertIsNone(error)
-            self.assertIn("update_video_status", calls)
+            self.assertIsNotNone(error)
+            self.assertIn("catalogue step", str(error))
+            self.assertNotIn("update_video_status", calls)
 
     def test_e18_without_release_recompute_refuses(self):
         # WS4: from episode 18 the release recompute is
@@ -1738,7 +1714,8 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls, error, _out, _doc = \
                 self.run_visibility_on(
                     catalogue, ["OLD1", "VID"],
-                    episode="e18-continental-dollar")
+                    episode="e18-continental-dollar",
+                    with_release=False)
             self.assertIsNotNone(error)
             self.assertIn("release recompute is mandatory",
                           str(error))
@@ -1871,51 +1848,35 @@ class UploadBindingTests(unittest.TestCase):
         import io
         import types
         calls = []
-
         def recorder(name, result=None):
             def _fn(*a, **k):
-                calls.append(name)
-                return result
+                calls.append(name); return result
             return _fn
-
         up_rec = Path(tmp) / "upload-record.json"
         up_rec.write_text(json.dumps(up_rec_doc))
+        catalogue = Path(tmp) / "catalogue.json"
+        catalogue.write_text(json.dumps({"published": [], "queue": [
+            {"topic": "Some Topic", "card_title": "X"}],
+            "in_production": None}))
         args = types.SimpleNamespace(
-            video_id="VID", video=str(video),
-            state=str(state), upload_record=str(up_rec),
-            captions=None, alignment=None, ruling=None,
-            publish=True, publish_at=None,
+            video_id="VID", video=str(video), state=str(state),
+            upload_record=str(up_rec), captions="captions.srt",
+            alignment="alignment.json", ruling=None, publish=False,
+            publish_at="2027-01-05T21:00:00Z", thumbnail=None,
+            catalogue=str(catalogue), catalogue_topic="Some Topic",
             client="client.json", token="token.json")
-        error = None
-        out = io.StringIO()
-        real_verify = up.verify_state_record
-
-        def verify_with_identity(*a, **k):
-            # Real seal verification; only the route
-            # identity is declared pre-mandate — unknown
-            # identity now mandates the release recompute
-            # (fail closed) and these tests judge the
-            # sealed route's hash binding.
-            report = real_verify(*a, **k)
-            report["episode"] = "e14-fixture"
-            return report
-
+        error = None; out = io.StringIO()
         with mock.patch.object(up, "load_client", return_value={}), \
-                mock.patch.object(up, "access_token",
-                                  return_value="tok"), \
-                mock.patch.object(
-                    up, "verify_state_record",
-                    side_effect=verify_with_identity), \
-                mock.patch.object(
-                    up, "verify_channel",
-                    side_effect=recorder("verify_channel")), \
-                mock.patch.object(
-                    up, "update_video_status",
-                    side_effect=recorder(
-                        "update_video_status",
-                        {"id": "VID", "status": {
-                            "privacyStatus": "public",
-                            "selfDeclaredMadeForKids": False}})):
+                mock.patch.object(up, "access_token", return_value="tok"), \
+                mock.patch.object(up, "_release_recompute_step", return_value={"film_sha256": "a" * 64, "commit": "abc", "categories": {}, "cold_pass_by": "fixture"}), \
+                mock.patch.object(up, "_approval_doc", return_value={"captions": {"file_sha256": "c" * 64}}), \
+                mock.patch.object(up, "verify_caption_binding", return_value={"captions_sha256": "c" * 64, "srt_bytes": b"srt"}), \
+                mock.patch.object(up, "verify_captions", return_value=1), \
+                mock.patch.object(up, "_catalogue_step", return_value={"ok": True, "topic": "Some Topic"}), \
+                mock.patch.object(up, "_scheduled_publish_ats", return_value=[]), \
+                mock.patch.object(up, "validate_publish_slot", return_value=None), \
+                mock.patch.object(up, "verify_channel", side_effect=recorder("verify_channel")), \
+                mock.patch.object(up, "update_video_status", side_effect=recorder("update_video_status", {"id": "VID", "status": {"privacyStatus": "private", "publishAt": "2027-01-05T21:00:00Z", "selfDeclaredMadeForKids": False}})):
             with contextlib.redirect_stdout(out):
                 try:
                     up.cmd_set_visibility(args)
@@ -1924,8 +1885,7 @@ class UploadBindingTests(unittest.TestCase):
         record = None
         for line in out.getvalue().splitlines():
             if line.startswith("VISIBILITY_RECORD "):
-                record = json.loads(
-                    line[len("VISIBILITY_RECORD "):])
+                record = json.loads(line[len("VISIBILITY_RECORD "):])
         return calls, error, record
 
     def test_visibility_record_shows_both_hashes_equal(self):
@@ -1937,7 +1897,8 @@ class UploadBindingTests(unittest.TestCase):
                 {"kind": "youtube_upload_record",
                  "video_id": "VID",
                  "video_sha256": digest,
-                 "checked_sha256": digest})
+                 "checked_sha256": digest,
+                 "captions_sha256": "c" * 64})
             self.assertIsNone(error)
             self.assertIn("update_video_status", calls)
             self.assertIsNotNone(record)
@@ -1952,7 +1913,8 @@ class UploadBindingTests(unittest.TestCase):
                 tmp, state, video,
                 {"kind": "youtube_upload_record",
                  "video_id": "VID",
-                 "video_sha256": digest})
+                 "video_sha256": digest,
+                 "captions_sha256": "c" * 64})
             self.assertIsNotNone(error)
             self.assertIn("checked_sha256", str(error))
             self.assertNotIn("update_video_status", calls)
@@ -2043,6 +2005,12 @@ class RulingRouteTests(unittest.TestCase):
         self.ruling = d / "gate5-ruling.json"
         self._write_ruling(self.ruling_doc)
         self.stages = {
+            stage: {"artifact": "full-render-record.json",
+                    "sha256": hashlib.sha256(
+                        json.dumps(render_doc).encode()
+                    ).hexdigest()}
+            for stage in E.STAGES}
+        self.stages.update({
             "text_lock": {
                 "artifact": "narration.txt",
                 "sha256": hashlib.sha256(
@@ -2053,7 +2021,7 @@ class RulingRouteTests(unittest.TestCase):
                 "artifact": "full-render-record.json",
                 "sha256": hashlib.sha256(
                     json.dumps(render_doc).encode()
-                ).hexdigest()}}
+                ).hexdigest()}})
         self.state = d / "episode-state.json"
         self._write_state(self.stages)
         self.verified_stages = []
@@ -2074,85 +2042,61 @@ class RulingRouteTests(unittest.TestCase):
         state["state_sha256"] = self.E._seal(state)
         self.state.write_text(json.dumps(state))
 
-    def test_ruling_route_accepts_and_binds(self):
-        report = up.verify_state_record(
-            self.state, self.video, ruling_path=self.ruling)
-        self.assertEqual(report["approval_route"], "ruling")
-        self.assertEqual(report["ruling_sha256"],
-                         self.ruling_sha)
-        self.assertIsNone(report["final_package_sha256"])
-        self.assertEqual(report["video_sha256"],
-                         self.video_sha)
-        self.assertEqual(self.verified_stages, ["full_render"])
+    def test_ruling_route_refuses(self):
+        with self.assertRaisesRegex(up.UploadError, "ruling route is deleted"):
+            up.verify_state_record(self.state, self.video, ruling_path=self.ruling)
+        self.assertEqual(self.verified_stages, [])
 
     def test_ruling_for_another_film_refuses(self):
-        doc = dict(self.ruling_doc)
-        doc["deliverable"] = {"sha256": "0" * 64}
+        doc = dict(self.ruling_doc); doc["deliverable"] = {"sha256": "0" * 64}
         self._write_ruling(doc)
         with self.assertRaises(up.UploadError):
-            up.verify_state_record(
-                self.state, self.video,
-                ruling_path=self.ruling)
+            up.verify_state_record(self.state, self.video, ruling_path=self.ruling)
 
     def test_ruling_without_ruling_block_refuses(self):
         self._write_ruling(dict(self.contract))
-        with self.assertRaisesRegex(up.UploadError,
-                                    "ruling block"):
-            up.verify_state_record(
-                self.state, self.video,
-                ruling_path=self.ruling)
+        with self.assertRaisesRegex(up.UploadError, "ruling route is deleted"):
+            up.verify_state_record(self.state, self.video, ruling_path=self.ruling)
 
-    def test_ruling_without_qc_accounting_passes(self):
-        # Round-2 Batch 1: QC accounting deleted on
-        # the ruling route too; the ruling block +
-        # deliverable binding carry the route.
+    def test_ruling_without_qc_accounting_still_refuses(self):
         doc = dict(self.ruling_doc)
-        del doc["gemini_qc_video_pass"]
-        del doc["qc_status"]
+        del doc["gemini_qc_video_pass"]; del doc["qc_status"]
         self._write_ruling(doc)
-        report = up.verify_state_record(
-            self.state, self.video,
-            ruling_path=self.ruling)
-        self.assertEqual(report["approval_route"], "ruling")
+        with self.assertRaisesRegex(up.UploadError, "ruling route is deleted"):
+            up.verify_state_record(self.state, self.video, ruling_path=self.ruling)
 
-    def test_ruling_caption_binding(self):
-        binding = up.verify_caption_binding(
-            self.state, self.video, self.srt, self.align,
-            ruling_path=self.ruling)
-        self.assertEqual(binding["captions_sha256"],
-                         self.srt_sha)
-        self.assertEqual(binding["ruling_sha256"],
-                         self.ruling_sha)
-        self.assertIsNone(binding["final_package_sha256"])
-
-    def test_sealed_route_unchanged(self):
+    def test_caption_binding_via_final_package(self):
         package = dict(self.contract)
-        (self.dir / "final-package-record.json").write_text(
-            json.dumps(package))
+        (self.dir / "final-package-record.json").write_text(json.dumps(package))
         stages = dict(self.stages)
-        stages["final_package"] = {
-            "artifact": "final-package-record.json",
-            "sha256": hashlib.sha256(
-                json.dumps(package).encode()).hexdigest()}
+        stages["final_package"] = {"artifact": "final-package-record.json",
+            "sha256": hashlib.sha256(json.dumps(package).encode()).hexdigest()}
+        self._write_state(stages)
+        binding = up.verify_caption_binding(self.state, self.video, self.srt, self.align)
+        self.assertEqual(binding["captions_sha256"], self.srt_sha)
+        self.assertIsNone(binding["ruling_sha256"])
+        self.assertEqual(binding["final_package_sha256"], stages["final_package"]["sha256"])
+
+    def test_production_line_route_identity(self):
+        package = dict(self.contract)
+        (self.dir / "final-package-record.json").write_text(json.dumps(package))
+        stages = dict(self.stages)
+        stages["final_package"] = {"artifact": "final-package-record.json",
+            "sha256": hashlib.sha256(json.dumps(package).encode()).hexdigest()}
         self._write_state(stages)
         report = up.verify_state_record(self.state, self.video)
-        self.assertEqual(report["approval_route"],
-                         "sealed_final_package")
+        self.assertEqual(report["approval_route"], "production_line_all_stages")
         self.assertIsNone(report["ruling_sha256"])
-        self.assertEqual(
-            report["final_package_sha256"],
-            stages["final_package"]["sha256"])
+        self.assertEqual(report["final_package_sha256"], stages["final_package"]["sha256"])
         self.assertEqual(self.verified_stages,
-                         ["final_package"])
+                         list(self.E.STAGES))
 
 
 class FlipRouteTests(unittest.TestCase):
-    """FLIP (owner ruling 2026-12-10): episode 18 is
-    decided by the lean six-category recompute; the
-    state record contributes hash-only identity. From
-    episode 19 (Batch 3) the publish path enforces
-    the production line: every stage must pass
-    episode_state check under current rules."""
+    """Era deletion families 5+6: the publish path
+    enforces the production line for every packet:
+    every stage must pass episode_state check under
+    current rules; identity is hash-bound after."""
 
     def setUp(self):
         system_py = (Path(__file__).resolve().parents[1]
@@ -2192,23 +2136,34 @@ class FlipRouteTests(unittest.TestCase):
         E.verify_stage = lambda path, stage: \
             self.verified.append(stage)
 
-    def test_flip_era_hash_only_identity(self):
-        report = up.verify_state_record(self.state, self.video)
-        self.assertEqual(report["approval_route"],
-                         "lean_release_recompute")
-        self.assertEqual(report["video_sha256"], self.video_sha)
+    def test_missing_stages_refuse_identity_still_hash(self):
+        with self.assertRaisesRegex(up.UploadError,
+                                    "no topic stage"):
+            up.verify_state_record(self.state, self.video)
         self.assertEqual(self.verified, [])
+        # Upload identity (checked deliverable) is
+        # hash-only and asks no stage rules.
         self.assertEqual(
             up.checked_deliverable_sha256(self.state),
             self.video_sha)
         self.assertEqual(self.verified, [])
 
-    def test_flip_era_wrong_film_refuses(self):
+    def test_wrong_film_refuses_after_stage_checks(self):
+        render_sha = hashlib.sha256(
+            (self.dir / "full-render-record.json")
+            .read_bytes()).hexdigest()
+        stages = {stage: {
+            "artifact": "full-render-record.json",
+            "sha256": render_sha, "date": "2026-12-20"}
+            for stage in self.E.STAGES}
+        path = self._state("e18-continental-dollar", stages)
         other = self.dir / "other.mp4"
         other.write_bytes(b"other bytes")
         with self.assertRaisesRegex(up.UploadError,
                                     "does not match"):
-            up.verify_state_record(self.state, other)
+            up.verify_state_record(path, other)
+        self.assertEqual(self.verified,
+                         list(self.E.STAGES))
 
     def test_release_recompute_forwards_audio_master(self):
         # set-visibility --audio-master must reach
@@ -2257,19 +2212,18 @@ class FlipRouteTests(unittest.TestCase):
         path.write_text(json.dumps(state))
         return path
 
-    def test_e19_publish_refuses_missing_stage(self):
-        # Batch 3 item 9: hash-only identity is deleted
-        # for E19+ — a record with only full_render
-        # cannot publish.
+    def test_publish_refuses_missing_stage(self):
+        # Family 6: a record with only full_render
+        # cannot publish, whatever its episode.
         stages = {"full_render": {
             "artifact": "full-render-record.json",
             "sha256": "a" * 64, "date": "2026-12-20"}}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         with self.assertRaisesRegex(
                 up.UploadError, "no topic stage"):
             up.verify_state_record(path, self.video)
 
-    def test_e19_publish_verifies_every_stage(self):
+    def test_publish_verifies_every_stage(self):
         render_sha = hashlib.sha256(
             (self.dir / "full-render-record.json")
             .read_bytes()).hexdigest()
@@ -2277,7 +2231,7 @@ class FlipRouteTests(unittest.TestCase):
             "artifact": "full-render-record.json",
             "sha256": render_sha, "date": "2026-12-20"}
             for stage in self.E.STAGES}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         report = up.verify_state_record(path, self.video)
         self.assertEqual(report["approval_route"],
                          "production_line_all_stages")
@@ -2296,14 +2250,14 @@ class FlipRouteTests(unittest.TestCase):
             [st for st in self.E.STAGES
              if st != "final_package"])
 
-    def test_e19_unticked_stage_refuses_publish(self):
+    def test_unticked_stage_refuses_publish(self):
         # Real verify_stage: an unticked topic stage
         # refuses publication by name.
         stages = {stage: {
             "artifact": "full-render-record.json",
             "sha256": "a" * 64, "date": "2026-12-20"}
             for stage in self.E.STAGES}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         # Real stage-rule computation.
         def real_verify(pth, stage):
             record = self.E.load(pth)
@@ -2318,19 +2272,12 @@ class FlipRouteTests(unittest.TestCase):
                 "production line refuses publication"):
             up.verify_state_record(path, self.video)
 
-    def test_flip_from_date_is_ruling_date(self):
-        self.assertEqual(up.FLIP_FROM_DATE, "2026-12-10")
-        self.assertTrue(up._flip_era({
-            "episode": "fixture",
-            "stages": {"full_render": {
-                "date": "2026-12-10"}}}))
-        self.assertTrue(up._line_era({
-            "episode": "fixture",
-            "stages": {"full_render": {
-                "date": "2026-12-10"}}}))
-        self.assertFalse(up._line_era({
-            "episode": "e18-continental-dollar",
-            "stages": {}}))
+    def test_era_keys_deleted(self):
+        for name in ("FLIP_FROM_DATE", "FLIP_FROM_EPISODE",
+                     "_flip_era", "LINE_ENFORCED_FROM_DATE",
+                     "LINE_ENFORCED_FROM_EPISODE",
+                     "_line_era"):
+            self.assertFalse(hasattr(up, name), name)
 
     def test_studio_readback_producer(self):
         def http(method, url, headers):
@@ -2378,7 +2325,7 @@ class FlipRouteTests(unittest.TestCase):
         ruling.write_text(json.dumps(
             {"ruling": {"owner": "x", "basis": "y"}}))
         with self.assertRaisesRegex(
-                up.UploadError, "cannot approve a flip-era"):
+                up.UploadError, "ruling route is deleted"):
             up.verify_state_record(
                 self.state, self.video, ruling_path=ruling)
 

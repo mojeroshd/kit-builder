@@ -325,12 +325,9 @@ def b17_11():
             "attestations": attest("topic")}
     ts_entry = dict(base, sealed_on="2026-11-20T09:00:00+00:00")
     do_entry = dict(base, sealed_on="2026-11-20")
-    check("B17-A11-2 S-6: timestamp seal predating the "
-          "cutoff is governed",
-          E._is_governed(ts_entry) is True)
-    check("B17-A11-2b control: date-only seal of the same "
-          "day stays grandfathered",
-          E._is_governed(do_entry) is False)
+    # B17-A11-2 era-governance checks removed 2026-12-11:
+    # _is_governed and grandfathering were deleted with the
+    # pre-E19 era (audit minor item).
     # Gate-level: the D6 machine leg over an era-less bound
     # record — governed entries get the era floor FAIL, the
     # date-only twin keeps the binding-level pass (the S-6

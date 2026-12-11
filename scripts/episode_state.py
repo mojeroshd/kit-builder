@@ -7,6 +7,7 @@ Usage:
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--factual-review FILE] [--demand-evidence FILE]
+      [--comparison-evidence FILE] [--claim-verification FILE]
       [--line-checklist FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
@@ -65,18 +66,21 @@ a JSON file holding the entry's factual_review record
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
 the triage-resolution mechanism (era deletion family 4:
 every open entry).
-A topic stage of episode 19 or later additionally requires
+Every open topic stage additionally requires
 --demand-evidence, a JSON file holding the entry's
 demand_evidence record {query, autocomplete, trends, outlier}
 — each artifact {artifact, sha256} binding the dated, typed
 Gate-1 script output for the exact target query (rule T6;
-E18 and earlier are exempt), or an exceptions-register row
-waiving T6 for the record.
-Every stage of episode 19 or later additionally requires
+era deletion family 6), or an exceptions-register row
+waiving T6 for the record. Every open comparison stage
+requires --comparison-evidence {competitors: [...]} (M1
+per-competitor floor) and every open text_lock stage
+--claim-verification {artifact, sha256} (X8).
+Every open stage additionally requires
 --line-checklist, a JSON file holding the stage's ticked
 production-line checklist {item: {status: done, evidence:
 {artifact, sha256}} or {status: waived, register: ROW}}
-(docs/PRODUCTION-LINE.md; E18 and earlier are exempt).
+(docs/PRODUCTION-LINE.md; era deletion family 6).
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -92,8 +96,8 @@ more than 24 hours before the first seal; شورا decision,
 library tag (e.g. lib-2.12; architecture migration step 6): it is
 written at the record's top level at creation, is covered by the
 state seal, and cannot change mid-episode — a later record
-naming a different version is refused. Legacy records without
-the stage-rules marker are grandfathered and record as before.
+naming a different version is refused. Markerless open records are judged by the same
+one ruleset; closed packets are hash-only.
 """
 import argparse
 import hashlib
