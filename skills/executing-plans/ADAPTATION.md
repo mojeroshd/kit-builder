@@ -89,7 +89,7 @@
    fresh whole-branch review runs under the adapted `doubt-driven-development`
    skill's Step 3 discipline (adversarial prompt, ARTIFACT + CONTRACT only, no CLAIM,
    no session history), and for perceptual artifacts through the standing cold-review
-   routes that skill names (Gemini web, ChatGPT web, Gemini API defect pass). No new
+   routes that skill names (Gemini web, ChatGPT web, Qwen web). No new
    reviewer persona, channel, or template is created.
 7. **Two rationalization rows added** ("My ruling covers this gate — it's low-risk";
    "This is basically low-risk, inline is fine") for the override and the scope;

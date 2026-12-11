@@ -131,7 +131,7 @@ A single-model reviewer shares blind spots with the original author — a colder
 
 1. **Gemini web** (gemini.google.com, via the saved Secure Vault login) — the sound + vision reviewer. It hears the mix as well as seeing the picture, so it is the primary channel for video samples.
 2. **ChatGPT web** (chatgpt.com, via the saved Secure Vault login) — the visual second opinion. It cannot judge sound subjectively (technical inspection only); never treat its audio section as a mix verdict.
-3. **Gemini API defect pass** (the kit's `scripts/gemini_qc.py`) — a fixed-prompt defect hunter (text clipping/overflow, highlight alignment, duplicates), inside its code-enforced request budget (4 per episode, hard cap 5). It does not judge sound, pacing, or overall impression.
+3. **Qwen web** (chat.qwen.ai) — sound + vision on short clips/windows only, not whole episodes.
 
 Rules for every channel:
 

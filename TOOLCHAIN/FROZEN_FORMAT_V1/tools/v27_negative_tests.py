@@ -14,12 +14,9 @@ One command that re-verifies every v2.7 verdict:
     the locked order), A4 proofing (the one recorded British
     spelling is flagged; clean text passes; a doubled word
     fails).
- 4. Group G2 transcript-diff cases (the number/year/currency
-    shapes that produced false findings pass; dropped
-    negation / wrong year / wrong name still fire).
- 5. The owning suites, run as subprocesses: the frozen-format
+ 4. The owning suites, run as subprocesses: the frozen-format
     negative battery's v2.7-touched suites, the publication
-    tests, the Gemini QC tests, the trust-model suite and
+    tests, the trust-model suite and
     the episode-state suite. Their exit codes are verdicts
     here, so a regression anywhere turns this suite red.
 
@@ -39,7 +36,6 @@ sys.path.insert(0, str(KIT / "TOOLCHAIN" / "SYSTEM" / "scripts"
 import word_sync_audit as wsa  # noqa: E402
 import narration_assembly as na  # noqa: E402
 import proof_narration as pn  # noqa: E402
-import gemini_qc as gqc  # noqa: E402
 
 sys.path.insert(0, str(KIT / "scripts"))
 import publication_step as pub  # noqa: E402
@@ -172,31 +168,7 @@ case("A4 clean narration passes", v2 == [], v2)
 v3, _ = pn.proof("The the bank held.", set())
 case("A4 doubled word flagged", len(v3) > 0, v3)
 
-# --- 4. Group G2 diff cases ---------------------------------
-def diff_findings(spoken, typed):
-    return gqc.diff_transcript(spoken, typed)
-
-
-case("G2 year words vs digits: no findings",
-     diff_findings("in twenty twenty-six the total was "
-                   "seventy-three",
-                   "in 2026 the total was 73") == [])
-case("G2 spelled year vs digits: no findings",
-     diff_findings("in eighteen fifty-seven it fell",
-                   "in 1857 it fell") == [])
-case("G2 words money vs $ figure: no findings",
-     diff_findings("eight million dollars changed hands",
-                   "$8 million changed hands") == [])
-f = diff_findings("the bank did not fail that year",
-                  "the bank did fail that year")
-case("G2 dropped negation still fires (major)",
-     any(x.get("severity") == "major" for x in f), f)
-f = diff_findings("in nineteen fifty-seven it fell",
-                  "in 1958 it fell")
-case("G2 wrong year still fires (major)",
-     any(x.get("severity") == "major" for x in f), f)
-
-# --- 5. owning suites ---------------------------------------
+# --- 4. owning suites ---------------------------------------
 SUITES = [
     ("frozen battery: negative_tests",
      [sys.executable, "negative_tests.py"], HERE),
@@ -212,8 +184,6 @@ SUITES = [
      [sys.executable, "contracts_negative_tests.py"], HERE),
     ("publication tests",
      [sys.executable, "scripts/test_publication_step.py"], KIT),
-    ("gemini_qc tests",
-     [sys.executable, "scripts/test_gemini_qc.py"], KIT),
     ("trust-model suite",
      [sys.executable, "scripts/test_trust_model.py"], KIT),
     ("episode-state suite",

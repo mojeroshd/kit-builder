@@ -916,6 +916,53 @@ class StageRules(EpisodeStateFixture):
         with self.assertRaisesRegex(ValueError, 'violates hard rules'):
             E.verify_stage(self.state, 'voice')
 
+    def test_comparison_and_scene_sample_are_transitions(self):
+        # Scatter-audit Batch B: every stage with a
+        # previous stage is an explicit transition target,
+        # so verify_previous can gate starting comparison
+        # (previous: topic) and scene_sample (previous:
+        # voice) — and a missing/failed previous stage
+        # blocks each.
+        self.assertEqual(
+            E.TRANSITIONS,
+            ('comparison', 'text_lock', 'voice',
+             'scene_sample', 'full_render',
+             'final_package'))
+        # No topic recorded yet: comparison may not start.
+        record = {'schema': E.SCHEMA, 'episode': 'fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        with self.assertRaisesRegex(
+                ValueError, "previous stage 'topic'"):
+            E.verify_previous(self.state, 'comparison')
+        with self.assertRaisesRegex(
+                ValueError, "previous stage 'voice'"):
+            E.verify_previous(self.state, 'scene_sample')
+        # A recorded-but-violating previous stage blocks
+        # scene_sample too (voice resealed with a count
+        # over the cap), not only a missing one.
+        self.record_through_text_lock()
+        self.record_voice(count=1)
+        record = E.load(self.state)
+        record['stages']['voice']['checks'][
+            'synthesis_requests'] = 6
+        record['state_sha256'] = E._seal(record)
+        self.state.write_bytes(E._encode(record))
+        with self.assertRaisesRegex(
+                ValueError, 'violates hard rules'):
+            E.verify_previous(self.state, 'scene_sample')
+        # And a clean previous stage lets each transition
+        # through the CLI's own choice list.
+        result = subprocess.run(
+            [sys.executable, '-B',
+             str(ROOT / 'scripts/episode_state.py'),
+             'verify', str(self.state), 'comparison'],
+            capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0,
+                         result.stderr)
+
     def test_legacy_record_without_marker_is_grandfathered(self):
         # A record in the pre-2026-11-20 format: no marker, no checks,
         # no attestations. Existence and integrity checks only.
@@ -2083,7 +2130,12 @@ class AuditFixes(EpisodeStateFixture):
         # the verify path must refuse them too (audit round 2, 7b).
         self.record_all()
         self.forge_stage_date('comparison', '2999-01-01')
-        with self.assertRaisesRegex(ValueError, 'in the future'):
+        # The fixture record is identity-less, so the forged
+        # line-era date also trips the production-line
+        # fail-closed check (Batch B), which surfaces first;
+        # either refusal proves the verify path rejects it.
+        with self.assertRaisesRegex(
+                ValueError, 'in the future|production line'):
             E.verify_previous(self.state, 'text_lock')
 
     def test_verify_rejects_forged_non_monotone_stage_date(self):
@@ -8567,11 +8619,43 @@ class ProductionLineChecklist(EpisodeStateFixture):
         self.assertEqual(self._errors('topic', checklist),
                          [])
 
-    def test_era_exempts_e18_and_identityless(self):
-        for episode in ('e18-fixture', 'fixture'):
-            self.assertEqual(
-                self._errors('text_lock', None,
-                             episode=episode), [], episode)
+    def test_era_exempts_e18_numbered(self):
+        self.assertEqual(
+            self._errors('text_lock', None,
+                         episode='e18-fixture'), [])
+
+    def test_identityless_line_era_record_fails_closed(self):
+        # Scatter-audit Batch B: no parseable episode
+        # identity + a line-era entry date (the fixture
+        # entry is dated 2026-12-10) cannot prove the
+        # pre-line exemption, so the line check refuses.
+        errs = self._errors('text_lock', None,
+                            episode='fixture')
+        self.assertTrue(
+            any('no parseable episode identity' in e
+                for e in errs), errs)
+        # A fully ticked checklist still passes: identity
+        # absence is not itself the refusal, unticked is.
+        self.assertEqual(
+            self._errors('text_lock',
+                         self._full('text_lock'),
+                         episode='fixture'), [])
+
+    def test_identityless_pre_line_record_stays_exempt(self):
+        # The closed E1/E3 ledger shape: identity-less but
+        # dated before the line existed — never re-judged.
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-11-20',
+                 'recorded_by': 'test'}
+        record = {'schema': E.SCHEMA, 'episode': '',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        errs = [e for e in E.stage_rule_errors(
+            record, 'text_lock', entry, base=self.packet,
+            record_path=self.state)
+            if 'production line' in e]
+        self.assertEqual(errs, [])
 
 
 

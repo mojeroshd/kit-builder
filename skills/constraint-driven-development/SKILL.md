@@ -64,7 +64,7 @@ The upstream reference implementation of these five checks (diff-scoped, exit `0
 
 **Not all checks are equally circular.** Rank them by one question: can the agent make this pass by producing work that doesn't work?
 
-- **External** — the owner's ear and eyes (his hearing is the ground truth for the mix; his eyes govern motion), the cold-review channels (Gemini web, ChatGPT web, the Gemini API defect pass), YouTube read-back verification (captions, publish state). The agent cannot argue with these.
+- **External** — the owner's ear and eyes (his hearing is the ground truth for the mix; his eyes govern motion), the cold-review channels (Gemini web, ChatGPT web, Qwen web), YouTube read-back verification (captions, publish state). The agent cannot argue with these.
 - **Project** — `STAGE_RULES.md`, `docs/DECISIONS.md`, `docs/LESSONS.md`. The owner owns these files; the agent proposes, the owner decides.
 - **Suite** — our own validators, negative tests, and goldens. Most useful, and the only genuinely circular kind: a golden proves the renderer matches itself yesterday.
 
@@ -96,7 +96,6 @@ Standing candidates (recorded values live with the metric's own record, not in t
 | Music bed:narration ratio (REL) | The approved recipe record (v3, −13.83 dB) | must not drift louder |
 | Golden-diff percentages per template | The Frozen Format golden registry | must not grow without a decided template change |
 | ASR genuine-deviation count per voice master | The episode voice record | must not grow |
-| Gemini QC requests per episode | `scripts/gemini_qc.py` budget (4, hard cap 5) | must not grow |
 
 Upstream's default tolerance is 0.5%, to absorb drift when an unrelated change moves the number; state the tolerance next to the recorded value wherever the ratchet is kept.
 

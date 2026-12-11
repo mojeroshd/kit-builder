@@ -27,7 +27,7 @@
 1. **Sources rewired to ours.** Upstream's two sources (human partner / external
    reviewers) become five named sources: **the owner**, the **three cold-review
    routes** — (1) Gemini web (sound + vision), (2) ChatGPT web (visual second
-   opinion), (3) the Gemini API defect pass (`scripts/gemini_qc.py`, budget-capped) —
+   opinion), (3) Qwen web (sound + vision, short clips only) —
    **Duck consults**, and **subagent reports**. Each gets its own handling block.
 2. **Settled owner decisions outrank reviewer suggestions — always**, stated as the
    skill's second core rule and given its own stop-and-surface section. Upstream had

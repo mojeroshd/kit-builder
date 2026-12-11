@@ -10,7 +10,7 @@ Usage:
       [--line-checklist FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
-  episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
+  episode_state.py verify STATE TRANSITION   (comparison|text_lock|voice|scene_sample|full_render|final_package)
   episode_state.py check STATE STAGE         (any stage; hard rules, docs/STAGE_RULES.md)
   episode_state.py status STATE
 Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.

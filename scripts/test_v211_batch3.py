@@ -23,17 +23,6 @@ TOOLS = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
 sys.path.insert(0, str(TOOLS))
 
 
-def load_qc():
-    spec = importlib.util.spec_from_file_location(
-        "gemini_qc",
-        ROOT / "TOOLCHAIN" / "SYSTEM" / "scripts" / "python"
-        / "gemini_qc.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-qc = load_qc()
 import word_sync_audit as wsa  # noqa: E402
 
 
@@ -54,105 +43,6 @@ def shot(text, ats, start=0.0, end=6.0):
 
 def atoms(*specs):
     return [{"word": w, "start": s, "end": e} for w, s, e in specs]
-
-
-# ----------------------------------------------------------------
-# gemini_qc surface — the grammar through diff_transcript
-# ----------------------------------------------------------------
-
-class GeminiGrammar(unittest.TestCase):
-    def test_item17_no_g_rounding(self):
-        findings = qc.diff_transcript(
-            "The vault held 16,410,030 dollars in coin.",
-            "The vault held 16,410,000 dollars in coin.")
-        self.assertTrue(
-            any(f["type"] == "number_mismatch" for f in findings),
-            f"expected a number_mismatch, got {findings}")
-
-    def test_item18_point_decimals_fold(self):
-        for script, heard in (
-                ("The rate was 3.25 that day.",
-                 "The rate was three point twenty five that day."),
-                ("It read 3.5.", "It read three point 5."),
-                ("It read 3.05.", "It read three point oh five."),
-                ("It read 3.1.", "It read three point ten."),
-                ("It read 3.10.", "It read three point one zero.")):
-            self.assertEqual(qc.diff_transcript(script, heard), [],
-                             f"{script!r} vs {heard!r}")
-
-    def test_item19_leading_point(self):
-        for script, heard in (
-                ("It was 0.5.", "It was point five."),
-                ("It was 0.25.", "It was point twenty five.")):
-            self.assertEqual(qc.diff_transcript(script, heard), [],
-                             f"{script!r} vs {heard!r}")
-
-    def test_item20_list_sum_both_directions(self):
-        for script, heard in (
-                ("one, two, and three", "six"),
-                ("six", "one and five"),
-                ("eleven", "six and five")):
-            self.assertTrue(qc.diff_transcript(script, heard),
-                            f"{script!r} vs {heard!r} must flag")
-
-    def test_item20_positive_intra_number_and(self):
-        for script, heard in (
-                ("two hundred and fifty", "250"),
-                ("250", "two hundred and fifty"),
-                ("one thousand and five", "1005")):
-            self.assertEqual(qc.diff_transcript(script, heard), [],
-                             f"{script!r} vs {heard!r}")
-
-    def test_decimal_folding_control(self):
-        # CONTROL: 3.10 and 3.1 are the same VALUE (already true
-        # at baseline through float; must stay true on Decimal).
-        self.assertEqual(qc.diff_transcript(
-            "The price was 3.10.", "The price was 3.1."), [])
-
-    def test_item21_s_has_and_question_forms(self):
-        for script, heard in (
-                ("He has gone.", "He's gone."),
-                ("Where is the ledger?", "Where's the ledger?"),
-                ("It has been counted.", "It's been counted.")):
-            self.assertEqual(qc.diff_transcript(script, heard), [],
-                             f"{script!r} vs {heard!r}")
-
-    def test_item21_s_swap_never_silent_control(self):
-        # CONTROL: a real is/has swap flagged at baseline too.
-        self.assertTrue(qc.diff_transcript(
-            "He is gone.", "He has gone."))
-
-    def test_item21_undecidable_s_is_a_minor(self):
-        findings = qc.diff_transcript("He's finished.",
-                                      "He's finished.")
-        self.assertEqual(len(findings), 1, f"got {findings}")
-        self.assertEqual(findings[0]["severity"], "minor")
-
-    def test_decades_fold(self):
-        for script, heard in (
-                ("In the 1970s the rule changed.",
-                 "In the seventies the rule changed."),
-                ("In the '70s the rule changed.",
-                 "In the seventies the rule changed."),
-                ("The 1970s policy held.",
-                 "The nineteen seventies policy held.")):
-            self.assertEqual(qc.diff_transcript(script, heard), [],
-                             f"{script!r} vs {heard!r}")
-
-    def test_1000s_generates_thousands(self):
-        self.assertEqual(qc.diff_transcript(
-            "1000s of people queued.",
-            "Thousands of people queued."), [])
-
-    def test_residuals_never_silent_control(self):
-        # CONTROL (brief §3 P-5): fraction/money spoken forms
-        # stay OUT of the grammar — they must surface as
-        # findings, never fold silently.
-        self.assertTrue(qc.diff_transcript(
-            "It cost 3.25 dollars.",
-            "It cost three dollars twenty-five."))
-        self.assertTrue(qc.diff_transcript(
-            "It was 0.75.", "It was three quarters."))
 
 
 # ----------------------------------------------------------------
@@ -333,11 +223,7 @@ class ParityAndIdentity(unittest.TestCase):
         nn = self.nn
         for text in PARITY_CORPUS:
             expected = nn.canonical_tokens(text)
-            q_tokens, q_amb, q_units = qc._normalize_tokens(text)
             w = wsa.canonical_sequence(text)
-            self.assertEqual(q_tokens, expected.tokens, text)
-            self.assertEqual(q_amb, expected.ambiguous, text)
-            self.assertEqual(q_units, expected.units, text)
             self.assertEqual(w.tokens, expected.tokens, text)
             self.assertEqual(w.ambiguous, expected.ambiguous, text)
             self.assertEqual(w.units, expected.units, text)
@@ -350,18 +236,13 @@ class ParityAndIdentity(unittest.TestCase):
         the_one = copies[0].resolve()
         self.assertEqual(Path(nn.__file__).resolve(), the_one)
         self.assertEqual(
-            Path(qc._normalizer().__file__).resolve(), the_one)
-        self.assertEqual(
             Path(wsa._normalizer().__file__).resolve(), the_one)
 
     def test_no_second_table_copy(self):
         table_defs = ("_UNITS = {", "_TENS = {", "_SCALES = {",
                       "ONES = [", "TENS = [", "_DECADE_WORDS = {",
                       "_ORDINAL_WORD = {", "_ABBREV = {")
-        for path in (
-                ROOT / "TOOLCHAIN" / "SYSTEM" / "scripts"
-                / "python" / "gemini_qc.py",
-                TOOLS / "word_sync_audit.py"):
+        for path in (TOOLS / "word_sync_audit.py",):
             src = path.read_text()
             self.assertIn("number_normalizer", src, str(path))
             for line in src.splitlines():

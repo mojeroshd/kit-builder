@@ -3,7 +3,7 @@
 TOOLCHAIN/SYSTEM/scripts/python/episode_build.py
 (v2.11, Class J — promoted from the per-episode runtime
 copies). This file only puts that directory on the path
-and delegates, the scripts/gemini_qc.py pattern.
+and delegates.
 """
 import sys
 from pathlib import Path

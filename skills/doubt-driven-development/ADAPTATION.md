@@ -28,7 +28,7 @@
    authorization) is replaced by our standing cold-review routes, named as the reviewer
    channels: (1) Gemini web via the saved vault login (sound + vision), (2) ChatGPT web via
    the saved vault login (visual second opinion; no subjective sound judgment), (3) the
-   Gemini API defect pass (`scripts/gemini_qc.py`, budget-capped). The owner's standing
+   Qwen web (sound + vision, short clips only). The owner's standing
    pre-authorization of these routes (2026-11-21/22) replaces the per-cycle question; the
    upstream safety properties are kept in route form: ARTIFACT + CONTRACT only, nothing else
    leaves, a failed channel is announced rather than silently skipped, and the web

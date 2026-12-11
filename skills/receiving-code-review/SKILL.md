@@ -83,9 +83,7 @@ route definitions and payload discipline):
 1. **Gemini web** — sound + vision reviewer; the primary channel for video samples.
 2. **ChatGPT web** — visual second opinion. **It cannot judge sound subjectively**
    (technical inspection only); never treat its audio section as a mix verdict.
-3. **Gemini API defect pass** (`scripts/gemini_qc.py`) — a fixed-prompt defect hunter
-   (text clipping/overflow, highlight alignment, duplicates), budget-capped. It does
-   not judge sound, pacing, or overall impression.
+3. **Qwen web** — sound + vision on short clips/windows only, not whole episodes.
 
 Before implementing anything from a cold reviewer:
 

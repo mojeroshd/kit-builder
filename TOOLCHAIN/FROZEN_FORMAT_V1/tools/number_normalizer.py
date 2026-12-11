@@ -2,10 +2,9 @@
 """FROZEN FORMAT — the shared number normalizer (v2.11, Class N).
 
 ONE number grammar + ONE equivalence table + ONE consumption
-order, consumed by gemini_qc (TOOLCHAIN/SYSTEM core, loaded by
-file location — the episode_state/check_runner pattern) and by
-word_sync_audit (same directory). Before v2.11 each tool kept a
-private copy: gemini_qc parsed words to float values formatted
+order, consumed by word_sync_audit (same directory). Before
+v2.11 each consumer kept a private copy: the former gemini_qc
+(deleted, scatter-audit Batch B) parsed words to float values formatted
 with `:g` (16,410,030 and 16,410,000 both rendered
 `num<1.641e+07>` — item 17), folded word decimals only halfway
 (items 18/19), SUMMED bare lists into single values (item 20),
@@ -136,8 +135,8 @@ ORDINAL_WORD = {
 
 # Abbreviations expand to the word actually spoken (moved from
 # word_sync_audit, v2.7 harvest-5 F7 — data only; the pairing
-# consumer applies it, gemini_qc's canonicalization does not,
-# as its own suite pins).
+# consumer applies it; the former gemini_qc canonicalization
+# did not).
 ABBREV = {
     "dr": "doctor", "st": "saint", "mr": "mister",
     "mrs": "missus", "ms": "miss", "ave": "avenue",

@@ -14,7 +14,12 @@
 # The centre of the selection is the documented acceptance
 # command itself — `python3 -B TOOLCHAIN/run.py test` (K15) —
 # not a narrower subset: what CI runs is what a maintainer runs.
-# The fast unit suites stay as their own REQUIRED step as well.
+# Each suite runs exactly once in CI (scatter-audit Batch B):
+# the hook step owns episode_state + youtube_upload +
+# append_lesson verify-history (its command list is the single
+# source for those), and the unit-suites step lists only the
+# suites the hook does not run — it previously re-ran the two
+# hook suites a second time.
 # The acceptance report's skip total is checked against a
 # ceiling: suites that skip (e.g. for want of cv2/YuNet) do not
 # count as verified, and green-by-skipping is not green. The
@@ -119,8 +124,8 @@ jobs:
         # WS5 (2026-12-10): X5/X3/T5/V3/P2 mechanical
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
-      - name: Unit suites (REQUIRED — episode_state, youtube_upload, revival entries)
-        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint
+      - name: Unit suites (REQUIRED — the suites the hook step does not run)
+        run: python3 -B -m unittest scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint
       - name: Provide offline Zod 4 (acceptance prerequisite)
         # test_owner_transcripts requires an offline Zod 4 package
         # directory via LEDGER_TEST_ZOD and attempts no installation

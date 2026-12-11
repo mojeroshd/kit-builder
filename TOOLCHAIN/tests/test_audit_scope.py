@@ -32,11 +32,12 @@ class AuditScope(unittest.TestCase):
    runner.validate_suite_source_registry(self.registry,root)
    (root/'tests/test_extra.py').write_text('class Extra:\n def test_missing(self): pass\n')
    with self.assertRaisesRegex(ValueError,'Unregistered test method: test_extra.Extra.test_missing'): runner.validate_suite_source_registry(self.registry,root)
- def test_legacy_check_is_explicitly_isolated(self):
-  result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'check'],capture_output=True,text=True,cwd=ROOT)
-  self.assertEqual(result.returncode,2);self.assertIn('legacy check',result.stdout+result.stderr);self.assertNotIn('FileNotFoundError',result.stdout+result.stderr)
-  other=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'legacy','check'],capture_output=True,text=True,cwd=ROOT)
-  self.assertEqual(other.returncode,2);self.assertIn('unavailable',other.stdout+other.stderr);self.assertIn('pinned',other.stdout+other.stderr)
+ def test_legacy_check_is_a_pointer_not_a_dead_end(self):
+  for argv in (['check'],['legacy','check']):
+   result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),*argv],capture_output=True,text=True,cwd=ROOT)
+   self.assertEqual(result.returncode,2);self.assertIn('docs/archive/RUNBOOK-legacy-v31.md',result.stdout+result.stderr);self.assertIn('external-static-audit.md',result.stdout+result.stderr);self.assertNotIn('FileNotFoundError',result.stdout+result.stderr)
+  help_result=subprocess.run([sys.executable,'-B',str(ROOT/'run.py'),'--help'],capture_output=True,text=True,cwd=ROOT)
+  self.assertEqual(help_result.returncode,0);self.assertNotIn('legacy check',help_result.stdout+help_result.stderr)
  def test_runbook_and_k08_explain_exact_boundaries(self):
   repo=ROOT.parent;runbook=(repo/'docs/RUNBOOK.md').read_text();rules=(repo/'docs/RULES.md').read_text();handoff=(repo/'HANDOFF_SPEC.md').read_text()
   self.assertNotIn('only if that route fails for any reason',runbook);self.assertIn('fresh owner approval',runbook);self.assertIn('on any official API failure',runbook)

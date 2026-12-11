@@ -83,8 +83,7 @@ DEFAULT_SPEC = HERE.parent / "src" / "deliverable-spec.json"
 
 # The ONE number grammar (v2.11, Class N): the tables, the
 # value->words generator, the decade/ordinal forms and the
-# conjunction rule live in number_normalizer.py, shared with
-# gemini_qc. The private copies that stood here (the ONES/TENS
+# conjunction rule live in number_normalizer.py. The private copies that stood here (the ONES/TENS
 # tables, num_words' body, _DECADE_WORDS, _ORDINAL_WORD,
 # _ABBREV, _conjunction_form) are DELETED — items 21/22/24
 # are their defect record. What remains are delegating
@@ -462,8 +461,7 @@ def num_words(n: int) -> list[str]:
 
 def canonical_sequence(text):
     """The shared normalizer's canonical token stream for a
-    text — the same stream gemini_qc diffs against (the
-    cross-tool parity surface, Class N)."""
+    text (the Class N parity surface)."""
     return nn.canonical_tokens(text)
 
 

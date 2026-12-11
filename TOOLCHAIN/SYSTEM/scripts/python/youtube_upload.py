@@ -107,9 +107,9 @@ REPAIR_NOTE_THRESHOLD = 10
 # fails closed as unreviewed.
 RIGHTS_OK = {"PD", "CC0", "CC BY", "CC BY-SA", "licensed"}
 RIGHTS_BLOCKED = {"case_review_required"}
-# Gemini QC vocabulary (audit rounds 4–8, R4-D): the verdicts
-# gemini_qc.verdict_for() can return, and the per-pass status values
-# gemini_qc writes ("ok" for a completed pass; "error" /
+# Historical Gemini QC vocabulary (audit rounds 4–8, R4-D): the
+# verdicts/status values the former gemini_qc tool wrote ("ok" for
+# a completed pass; "error" /
 # "rate_limited" for a failed one — E5's final-package block carries
 # status "error"). A qc block carrying any other verdict/status
 # string is not producer output and refuses the upload. A verdict is

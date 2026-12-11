@@ -255,7 +255,13 @@ STAGES = ('topic', 'comparison', 'text_lock', 'voice', 'scene_sample',
 PREVIOUS = {'comparison': 'topic', 'text_lock': 'comparison',
             'voice': 'text_lock', 'scene_sample': 'voice',
             'full_render': 'scene_sample', 'final_package': 'full_render'}
-TRANSITIONS = ('text_lock', 'voice', 'full_render', 'final_package')
+# Every stage with a previous stage is an explicit transition
+# target (scatter-audit Batch B): comparison and scene_sample
+# were missing, so verify_previous could not be called before
+# starting them through the CLI even though PREVIOUS named
+# their gates. One source: TRANSITIONS is PREVIOUS's keys in
+# stage order.
+TRANSITIONS = tuple(s for s in STAGES if s in PREVIOUS)
 MAX_WALK = 6
 
 RULES_MARKER = 'stage-rules.v1'
@@ -616,9 +622,20 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # A missing, extra, unticked or unevidenced item refuses
 # the seal — and because record/verify/previous-stage all
 # run stage_rule_errors, an unticked stage also blocks
-# recording the NEXT stage. E18 and earlier are exempt
-# and never re-judged; identity-less records likewise.
+# recording the NEXT stage. E18 and earlier (numbered) are
+# exempt and never re-judged. An identity-less record
+# cannot prove it stands in the exempt era, so it FAILS
+# closed (scatter-audit Batch B) — judged by its declared
+# date: an entry declared before the line's adoption date
+# is a pre-line legacy record (the closed E1/E3 ledger
+# records, identity-less and dated 2026-11; the fixture
+# chains likewise) and stays exempt — a backdated declared
+# date already needs a BACKFILL register row at record
+# time, so the exemption cannot be minted silently. A
+# line-era or undatable identity-less entry is subject to
+# the line and refuses without ticks.
 LINE_CHECKLIST_FROM_EPISODE = 19
+LINE_CHECKLIST_FROM_DATE = '2026-12-10'
 LINE_CHECKLIST_ITEMS = {
     'topic': ('demand_evidence', 'catalogue_updated'),
     'comparison': ('competitor_transcripts_comments',
@@ -2676,8 +2693,11 @@ def _line_checklist_errors(stage, entry, base=None,
     """The production-line checklist check (owner order,
     2026-12-10; docs/PRODUCTION-LINE.md).
 
-    Era: LINE_CHECKLIST_FROM_EPISODE and later only,
-    judged on the record's episode identity. The stage
+    Era: LINE_CHECKLIST_FROM_EPISODE and later, judged on
+    the record's episode identity; an identity-less entry
+    is judged by its declared date against
+    LINE_CHECKLIST_FROM_DATE and fails closed when it
+    cannot prove a pre-line date. The stage
     entry carries line_checklist {item: tick} with
     exactly LINE_CHECKLIST_ITEMS[stage]; a tick is either
     {'status': 'done', 'evidence': {'artifact', 'sha256'}}
@@ -2689,12 +2709,22 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
-    if ep_num is None or ep_num < LINE_CHECKLIST_FROM_EPISODE:
-        return []
+    if ep_num is not None:
+        if ep_num < LINE_CHECKLIST_FROM_EPISODE:
+            return []
+    else:
+        declared = _parse_date(entry.get('date')) \
+            if isinstance(entry, dict) else None
+        if declared is not None and declared < _parse_date(
+                LINE_CHECKLIST_FROM_DATE):
+            return []
     items = LINE_CHECKLIST_ITEMS.get(stage, ())
     prefix = "stage '" + stage + "' production line: "
-    suffix = (' — from episode '
-              + str(LINE_CHECKLIST_FROM_EPISODE)
+    suffix = ((' — the record carries no parseable episode '
+               'identity, so it cannot prove the pre-line '
+               'exemption and fails closed;'
+               if ep_num is None else ' — from episode '
+               + str(LINE_CHECKLIST_FROM_EPISODE))
               + ' no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '
               'waived on a register row '
