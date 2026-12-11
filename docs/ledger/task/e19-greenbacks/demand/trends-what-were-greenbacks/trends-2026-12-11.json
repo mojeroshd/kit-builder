@@ -1,0 +1,13 @@
+{
+  "schema": "timeledger.gate1-trends.v1",
+  "date": "2026-12-11",
+  "observed_at": "2026-12-11T10:17:12Z",
+  "query": "what were greenbacks",
+  "geo": "US",
+  "timeframe": "today 5-y",
+  "property": "youtube",
+  "source": "trends.google.com direct explore/multiline endpoints (no key)",
+  "direction": "insufficient_data",
+  "points": 0,
+  "values": []
+}

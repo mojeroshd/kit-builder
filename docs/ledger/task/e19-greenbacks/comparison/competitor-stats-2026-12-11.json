@@ -1,0 +1,125 @@
+{
+  "schema": "timeledger.competitor-stats.v1",
+  "date": "2026-12-11",
+  "observed_at": "2026-12-11T10:18:01Z",
+  "query": "what were greenbacks",
+  "source": "YouTube Data API v3 videos.list + channels.list via yt_revival quota transport",
+  "quota": {
+    "usage_date": "2026-12-11",
+    "spent": [
+      {
+        "bucket": "general",
+        "endpoint": "channels.list",
+        "units": 1,
+        "calls": 1
+      },
+      {
+        "bucket": "general",
+        "endpoint": "videos.list",
+        "units": 1,
+        "calls": 1
+      }
+    ],
+    "total_units": 2,
+    "total_calls": 2
+  },
+  "selection_note": "8 long-form competitors: top/relevant for exact query from gate1 outlier+topic-check 2026-12-11, plus Legends & Ledgers QWkVZDHq-64 (direct who-bears-loss competitor from 2026-12-10 growth intel, absent from today's search returns) and EPr09qdoj4s title-clone of the leader",
+  "videos": [
+    {
+      "video_id": "JdbHktGgztY",
+      "title": "America Had No National Currency Until 1863 — So What Were People Paying With?",
+      "channel": "How America Worked",
+      "channel_id": "UC5myucAZcFhJ8U_Y-mTX7RA",
+      "published": "2026-10-12T01:35:55Z",
+      "duration": "PT32M6S",
+      "views": 387876,
+      "likes": 2352,
+      "comment_count": 444,
+      "subscribers": 6700
+    },
+    {
+      "video_id": "yrw8hqQTTtA",
+      "title": "The Greenback Controversy and Panic of 1873 (HOM 27-A)",
+      "channel": "Professor Barth",
+      "channel_id": "UCA3eDoPrs3iE4JaD6HOPV5A",
+      "published": "2020-11-02T16:18:43Z",
+      "duration": "PT21M40S",
+      "views": 15735,
+      "likes": 403,
+      "comment_count": 47,
+      "subscribers": 15400
+    },
+    {
+      "video_id": "aXYmBDHC1b8",
+      "title": "Financing the Civil War: Greenbacks and the National Bank Act | The Story of Money, Episode 8",
+      "channel": "Dollars & Debt: The Story of Money",
+      "channel_id": "UCqSVe5zYUMvAeGLoIBEISOA",
+      "published": "2021-09-04T13:45:00Z",
+      "duration": "PT14M37S",
+      "views": 13422,
+      "likes": 393,
+      "comment_count": 75,
+      "subscribers": 3620
+    },
+    {
+      "video_id": "DAj5KiPOh2E",
+      "title": "How Lincoln Financed the Civil War—and Remade American Money",
+      "channel": "HPB EMOTIONAL RAP",
+      "channel_id": "UCgHnm1ffJ__swcYY9XsDTrg",
+      "published": "2026-08-05T10:55:14Z",
+      "duration": "PT26M15S",
+      "views": 3701,
+      "likes": 107,
+      "comment_count": 12,
+      "subscribers": 697
+    },
+    {
+      "video_id": "QWkVZDHq-64",
+      "title": "He Put His Own Face on America's Money | The Civil War Greenback",
+      "channel": "Legends & Ledgers",
+      "channel_id": "UCOajYxloXwmzs5qY0Phd0OA",
+      "published": "2026-11-12T23:00:21Z",
+      "duration": "PT20M21S",
+      "views": 180,
+      "likes": 0,
+      "comment_count": 1,
+      "subscribers": 28
+    },
+    {
+      "video_id": "EPr09qdoj4s",
+      "title": "America Had No National Currency Until 1863 — So What Were People Really Paying With?",
+      "channel": "Hidden Economic History",
+      "channel_id": "UC5s4RiYZEhf6kQTdZnKSk4g",
+      "published": "2026-11-09T12:45:08Z",
+      "duration": "PT10M8S",
+      "views": 640,
+      "likes": 8,
+      "comment_count": 2,
+      "subscribers": 48
+    },
+    {
+      "video_id": "mcnSl80y_Bk",
+      "title": "Greenbacks: How Lincoln Paid for the Civil War With Paper Money | How Americans Paid, Ep. 2",
+      "channel": "The Money Vault",
+      "channel_id": "UCvjQtj5fYAneeI4wHHj8X9w",
+      "published": "2026-11-28T01:00:01Z",
+      "duration": "PT26M49S",
+      "views": 92,
+      "likes": 2,
+      "comment_count": 5,
+      "subscribers": 19
+    },
+    {
+      "video_id": "DawbL3gTHMA",
+      "title": "Greenbacks: Lincoln's Paper Money Gamble, and What It Did to Gold",
+      "channel": "Jeff & Sarah Reed - Gold IRA Blueprint",
+      "channel_id": "UClR2DV-thtqsaY5p1jNBc0Q",
+      "published": "2026-11-16T21:00:28Z",
+      "duration": "PT9M4S",
+      "views": 25,
+      "likes": 2,
+      "comment_count": 0,
+      "subscribers": 1330
+    }
+  ]
+}

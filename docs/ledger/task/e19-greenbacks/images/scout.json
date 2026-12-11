@@ -1,0 +1,612 @@
+{
+  "episode": "E19 Greenbacks",
+  "stage": "image-pool scouting prep only - NOT pool.json",
+  "arkivism_searched": "N",
+  "arkivism_note": "No live browser in this prep; web search/fetch only. Run Arkivism discovery before pool lock per PRODUCTION-LINE station 5; licence always from original page, never Arkivism label.",
+  "licence_counts": {
+    "CC BY-SA": 17,
+    "Public domain": 38,
+    "CC0": 3
+  },
+  "total": 58,
+  "candidates": [
+    {
+      "id": "note-1-1862",
+      "title": "$1 Legal Tender Note Series 1862-63 (Fr.16c), Chase portrait, obverse+reverse",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$1-LT-1862-Fr-16c.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Hero greenback; open on Chase face, flip to green reverse legal-tender text",
+      "era_note": "1862 issue, exact era",
+      "risk_flag": "Genuine NNC specimen; credit National Numismatic Collection. 31 CFR 411: one-sided, size limits on screen are editorial illustration"
+    },
+    {
+      "id": "note-2-1862",
+      "title": "$2 Legal Tender Note 1862 (Fr.41)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$2-LT-1862-Fr-41.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Denomination ladder montage",
+      "era_note": "1862",
+      "risk_flag": "Genuine; verify signatures/series on file page"
+    },
+    {
+      "id": "note-5-1862",
+      "title": "$5 Legal Tender Note 1862 (Fr.61a), Hamilton/Statue of Freedom",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$5-LT-1862-Fr-61a.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "First $5 greenback under Feb 25 1862 act (min $5)",
+      "era_note": "Mar 10 1862 first issue type",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "note-10-1863",
+      "title": "$10 Legal Tender Note 1863 (Fr.95b), Lincoln",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$10-LT-1863-Fr-95b.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Lincoln on the money he signed into law",
+      "era_note": "1863 series, wartime",
+      "risk_flag": "Genuine; do not caption as 1862"
+    },
+    {
+      "id": "note-20-1863",
+      "title": "$20 Legal Tender Note 1863 (Fr.126b)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$20-LT-1863-Fr-126b.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Wage/price scale scene",
+      "era_note": "1863",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "note-50-1862",
+      "title": "$50 Legal Tender Note 1862 (Fr.148a)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$50-LT-1862-Fr-148a.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Large denomination, bond-exchange scene",
+      "era_note": "1862",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "note-100-1863",
+      "title": "$100 Legal Tender Note 1863 (Fr.167)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$100-LT-1863-Fr-167.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Merchant/bank settlement, gold premium maths",
+      "era_note": "1863",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "note-1000-1863",
+      "title": "$1,000 Legal Tender Note 1863 (Fr.186e)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$1000-LT-1863-Fr-186e.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Wholesale finance, not pocket money - say so",
+      "era_note": "1863",
+      "risk_flag": "Genuine; rare denomination, never imply common circulation"
+    },
+    {
+      "id": "demand-5-1861",
+      "title": "$5 Demand Note 1861 (Fr.1), Hamilton",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$5-DN-1861-Fr.1.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Origin of 'greenback' name, redeemable on demand",
+      "era_note": "Aug 1861, pre-Legal Tender",
+      "risk_flag": "Genuine; redeemable - contrast with 1862 notes"
+    },
+    {
+      "id": "demand-20-1861",
+      "title": "$20 Demand Note 1861 (Fr.12)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$20-DN-1861-Fr.12.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Demand-note set completion",
+      "era_note": "1861",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "demand-10-1861-smithsonian",
+      "title": "10 Dollars, Demand Note, United States, 1861 (Lincoln, NU.78.5.747)",
+      "source_page_url": "https://www.si.edu/object/10-dollars-demand-note-united-states-1861:nmah_1202480",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Lincoln demand note close-up; Smithsonian record text for caption",
+      "era_note": "Aug 10 1861 plate date",
+      "risk_flag": "Genuine NMAH object; photo terms verify on object page at pool stage"
+    },
+    {
+      "id": "note-1-1862-smithsonian",
+      "title": "1 Dollar, Legal Tender Note, United States, 1862 (NMAH object)",
+      "source_page_url": "https://americanhistory.si.edu/collections/object/nmah_983840",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Alternate $1 specimen / reverse text transcription source",
+      "era_note": "1862, Act of July 11 1862 series",
+      "risk_flag": "Genuine; series differs from Fr.16c - do not mix captions"
+    },
+    {
+      "id": "note-1-1869",
+      "title": "$1 Legal Tender Note 1869 (Fr.18), Washington",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$1-LT-1869-Fr-18.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Postwar redesign, 'rainbow note' era",
+      "era_note": "1869 - after war, label date",
+      "risk_flag": "Genuine; anachronistic if used for 1862"
+    },
+    {
+      "id": "note-1-1878",
+      "title": "$1 Legal Tender Note 1878 (Fr.27)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$1-LT-1878-Fr-27.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Eve of resumption: same promise, now gold-redeemable",
+      "era_note": "1878",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "note-10-refunding-1879",
+      "title": "$10 Refunding Certificate 1879 (Fr.214)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$10-RC-1879-Fr-214.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Resumption-year Treasury finance",
+      "era_note": "1879, not a greenback - caption must say refunding certificate",
+      "risk_flag": "Genuine; mislabelling risk high"
+    },
+    {
+      "id": "interest-10-1864",
+      "title": "$10 Interest-Bearing Note 1864 (Fr.196a)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$10-IBN-1864-Fr.196a.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "Chase's other instruments: interest vs legal tender",
+      "era_note": "1864",
+      "risk_flag": "Genuine; not legal-tender greenback"
+    },
+    {
+      "id": "compound-20-1864",
+      "title": "$20 Compound Interest Treasury Note 1864 (Fr.191a)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$20-CITN-1864-Fr-191a.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "War finance menu scene",
+      "era_note": "1864",
+      "risk_flag": "Genuine; distinct instrument"
+    },
+    {
+      "id": "gold-cert-100-1863",
+      "title": "$100 Gold Certificate 1863 (Fr.1166c)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$100-GC-1863-FR-1166c.jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "The gold-backed opposite pole",
+      "era_note": "1863",
+      "risk_flag": "Genuine; gold certificate, never call it greenback"
+    },
+    {
+      "id": "fractional-25-1863",
+      "title": "25 Cents, Fractional Currency, 1863-1867, second issue (Washington)",
+      "source_page_url": "https://americanhistory.si.edu/collections/object/nmah_2034628",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Small change vanishes, paper shinplasters",
+      "era_note": "1863-67",
+      "risk_flag": "Genuine NMAH; photo terms verify"
+    },
+    {
+      "id": "fractional-25-specimen",
+      "title": "25 Cents Fractional Currency obverse SPECIMEN 1863-1867",
+      "source_page_url": "https://americanhistory.si.edu/collections/object/nmah_2041076",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Specimen/proof explainer only",
+      "era_note": "1863-67 specimen",
+      "risk_flag": "SPECIMEN - must be captioned specimen, never as circulated note"
+    },
+    {
+      "id": "fractional-25-fessenden",
+      "title": "25 Cents Fractional Currency 1864-1869, Fessenden portrait",
+      "source_page_url": "https://americanhistory.si.edu/collections/object/nmah_2038139",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Living official on money controversy (cf. Chase $1)",
+      "era_note": "1864-69 third issue",
+      "risk_flag": "Genuine"
+    },
+    {
+      "id": "national-5-1863",
+      "title": "5 Dollars, National Bank Note, First National Bank of Stamford, Nov 2 1863",
+      "source_page_url": "https://americanhistory.si.edu/collections/object/nmah_983938",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "National Bank notes secured by bonds; Columbus vignettes",
+      "era_note": "1863 first charter",
+      "risk_flag": "Genuine; bank-issued, not Treasury greenback - caption distinction"
+    },
+    {
+      "id": "national-5-act1863-smithsonian",
+      "title": "Five dollar bill created by National Currency Act Feb 25 1863 (Smithsonian Archives SIA2012-3533)",
+      "source_page_url": "https://www.si.edu/object/five-dollar-bill-created-national-currency-act-february-25-1863:siris_sic_13384",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "National currency act scene; page states 'No restrictions'",
+      "era_note": "1863",
+      "risk_flag": "Scan from Joseph Henry Papers; B/W - check resolution"
+    },
+    {
+      "id": "counterfeit-1000-1865-FLAGGED",
+      "title": "$1,000 Interest-Bearing Note 1865 (Fr.212g) COUNTERFEIT example",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:US-$1000-IBN-1865-Fr-212g_(counterfeit).jpg",
+      "licence": "CC BY-SA",
+      "direct_file_url": null,
+      "scene_use": "ONLY for counterfeiting segment, labelled counterfeit on screen",
+      "era_note": "1865 counterfeit",
+      "risk_flag": "COUNTERFEIT specimen - never present as genuine; filename itself flags it"
+    },
+    {
+      "id": "chase-brady",
+      "title": "Salmon P. Chase, Secretary of Treasury, Brady portrait 1860-65 (LOC cwpb.05620)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/Category:Photographs_of_Salmon_P._Chase",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Chase introduces greenbacks; eye-aimed zoom",
+      "era_note": "1860-65 exact",
+      "risk_flag": "Category page - pick full-version file at pool stage, verify file page licence"
+    },
+    {
+      "id": "chase-cj",
+      "title": "Chief Justice Salmon P. Chase, Brady-Handy (LOC 2017894220)",
+      "source_page_url": "https://archive.org/details/loc-brady-handy-2017894220-chief-justice-salmon-chase",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Same man judges his own notes, Hepburn v Griswold",
+      "era_note": "1860-75, CJ from Dec 1864",
+      "risk_flag": "Archive.org mirror of LOC; bind licence from LOC item at pool stage"
+    },
+    {
+      "id": "lincoln-1863",
+      "title": "Abraham Lincoln head-and-shoulders, Gardner Nov 8 1863 (LCCN96522529)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln,_head-and-shoulders_portrait,_facing_front_LCCN96522529.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Lincoln signs Feb 25 1862 (photo 1863 - do not date-caption 1862)",
+      "era_note": "1863",
+      "risk_flag": "No known restrictions per LOC via Commons"
+    },
+    {
+      "id": "lincoln-secretaries",
+      "title": "Lincoln with Nicolay and Hay, Gardner Nov 8 1863",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Lincoln_and_his_secretaries,_Nicolay_and_Hay_LOC_3252916869.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Wartime White House workload",
+      "era_note": "1863",
+      "risk_flag": "No known restrictions"
+    },
+    {
+      "id": "seward-npg",
+      "title": "William Henry Seward, c.1861, Fredricks (NPG S/NPG.83.284.40)",
+      "source_page_url": "https://npg.si.edu/object/npg_S_NPG.83.284.40",
+      "licence": "CC0",
+      "direct_file_url": null,
+      "scene_use": "Cabinet context; Seward on $50 later (not this era note)",
+      "era_note": "c.1861 exact",
+      "risk_flag": "CC0 stated on NPG page"
+    },
+    {
+      "id": "sherman-npg",
+      "title": "John Sherman, Brady studio c.1860-70 (NPG.81.M1412.1)",
+      "source_page_url": "https://www.si.edu/object/john-sherman%3Anpg_NPG.81.M1412.1?destination=collection/search%3Fpage%3D166%26edan_q%3D%252A%253A%252A%26edan_fq%255B0%255D%3Dp.edanmdm.descriptivenonrepeating.data_source%253A%2522National%2520Portrait%2520Gallery%2522",
+      "licence": "CC0",
+      "direct_file_url": null,
+      "scene_use": "Resumption architect as Treasury Secretary 1877-81 (photo earlier)",
+      "era_note": "c.1860-70, younger than resumption role - caption honestly",
+      "risk_flag": "CC0 stated"
+    },
+    {
+      "id": "grant-brady",
+      "title": "Ulysses S. Grant by Brady c.1870 (LOC cwpbh.00666)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Ulysses_S_Grant_by_Brady_c1870-restored.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "1874 inflation-bill veto; gold sale Black Friday 1869",
+      "era_note": "c.1870",
+      "risk_flag": "Restored version - prefer unrestored LOC file for documentary honesty"
+    },
+    {
+      "id": "hayes-brady",
+      "title": "President Rutherford B. Hayes 1870-80, Brady (LOC cwpbh.03606)",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:President_Rutherford_Hayes_1870_-_1880_Restored_(cropped).jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Resumption Jan 1 1879 under Hayes/Sherman",
+      "era_note": "1870-80",
+      "risk_flag": "Restored/cropped - prefer LOC original"
+    },
+    {
+      "id": "hayes-inauguration",
+      "title": "Inauguration of Rutherford B. Hayes 1877 stereograph (NPG.2011.82)",
+      "source_page_url": "https://www.si.edu/object/inauguration-rutherford-b-hayes:npg_NPG.2011.82",
+      "licence": "CC0",
+      "direct_file_url": null,
+      "scene_use": "1877 transition to resumption",
+      "era_note": "1877",
+      "risk_flag": "CC0 stated; stereograph - crop one half"
+    },
+    {
+      "id": "strong-justice",
+      "title": "Justice William Strong, Brady-Handy 1865-80 (LOC cwpbh.04963)",
+      "source_page_url": "https://web-wp.archive.org/web/20260621050723/https://en.wikipedia.org/wiki/File:William_Strong_judge_-_Brady-Handy.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Legal Tender Cases majority opinion 1871",
+      "era_note": "1865-80, on Court from 1870",
+      "risk_flag": "Use Commons/LOC original at pool stage, not archive.org mirror"
+    },
+    {
+      "id": "chase-court-1867",
+      "title": "Chase Court group photograph, Gardner Feb 1867 (Supreme Court exhibit)",
+      "source_page_url": "https://www.supremecourt.gov/visiting/exhibitions/groupphotoexhibit/section1.aspx",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Court that first struck, then upheld, legal tender",
+      "era_note": "Feb 1867 - before Hepburn (1869) and Strong/Bradley appointments; caption date",
+      "risk_flag": "Exhibit print is modern synthesis of two prints per Court site - disclose if used; prefer Commons Gardner file"
+    },
+    {
+      "id": "weaver",
+      "title": "James B. Weaver portrait c.1879-80 (Commons file via Wikipedia thumb)",
+      "source_page_url": "https://en.wikipedia.org/wiki/James_B._Weaver",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Greenback presidential candidate 1880",
+      "era_note": "c.1879-80 exact",
+      "risk_flag": "Resolve exact Commons file page at pool stage; do not download from Wikipedia thumb"
+    },
+    {
+      "id": "butler",
+      "title": "Hon. Benjamin Butler, Brady-Handy 1870-80 (LOC 2017893338)",
+      "source_page_url": "https://archive.org/details/loc-brady-handy-2017893338-hon-benjamin-butler-senator-from-mass",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Greenback candidate 1884; inflationist congressman",
+      "era_note": "1870-80",
+      "risk_flag": "Mirror - bind from LOC"
+    },
+    {
+      "id": "peter-cooper",
+      "title": "Peter Cooper photograph c.1870s (Commons Peter_Cooper_Photograph.jpg)",
+      "source_page_url": "https://en.wikipedia.org/wiki/Peter_Cooper",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Greenback nominee 1876, aged 85",
+      "era_note": "c.1870s",
+      "risk_flag": "Resolve Commons file page at pool stage"
+    },
+    {
+      "id": "treasury-ca1860",
+      "title": "U.S. Treasury, Washington, showing old Riggs Hotel, ca.1860 (LOC 2017897827)",
+      "source_page_url": "https://archive.org/details/loc-brady-handy-2017897827-u-s-treasury-washington-d-c-showing-old",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Treasury before/during greenback issue",
+      "era_note": "ca.1860, east colonnade era",
+      "risk_flag": "Mirror - bind LOC; building incomplete vs modern view, say so"
+    },
+    {
+      "id": "treasury-cash-room",
+      "title": "Treasury Dept in Lincoln's time, cash room behind desks (LOC 2017897851)",
+      "source_page_url": "https://archive.org/details/loc-brady-handy-2017897851-treasury-dept-in-lincoln-s-time-cash-roo",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Where notes were counted/paid",
+      "era_note": "1860-80 broad date - caption range",
+      "risk_flag": "Mirror - bind LOC"
+    },
+    {
+      "id": "treasury-collection-page",
+      "title": "Treasury Building photography collection (Treasury Dept history page)",
+      "source_page_url": "https://home.treasury.gov/about/history/collection/photography-in-the-treasury-collection",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Source lead for Brady/Johnston Treasury views + 1862 Chase photo note",
+      "era_note": "1860s views",
+      "risk_flag": "Collection page, not single image licence - verify each image"
+    },
+    {
+      "id": "wall-street-1867",
+      "title": "View in Wall Street from corner of Broadway, engraving 1867 (National Archives via Commons)",
+      "source_page_url": "https://en.Wikiquote.org/wiki/File:Wall_street_1867.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Gold premium / brokers' scene setting",
+      "era_note": "1867 engraving",
+      "risk_flag": "Resolve Commons file page; engraving, not photograph"
+    },
+    {
+      "id": "federal-soldiers",
+      "title": "Group of Federal soldiers (LOC ppmsca.34761)",
+      "source_page_url": "https://www.loc.gov/pictures/resource/ppmsca.34761",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Paid in greenbacks - army pay context",
+      "era_note": "Civil War era",
+      "risk_flag": "Generic soldiers; never caption as specific pay scene"
+    },
+    {
+      "id": "loc-civil-war-collection",
+      "title": "LOC Civil War Glass Negatives collection guide",
+      "source_page_url": "https://www.loc.gov/pictures/collection/cwp/access.html",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Discovery route for paymaster/camp finance images",
+      "era_note": "1861-65",
+      "risk_flag": "Collection guide, rights per item"
+    },
+    {
+      "id": "legal-tender-statute-govinfo",
+      "title": "Hepburn v. Griswold, 75 U.S. 603 (govinfo PDF) quoting 1862 act text",
+      "source_page_url": "https://www.govinfo.gov/content/pkg/USREPORTS-75/pdf/USREPORTS-75-603.pdf",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "On-screen legal-tender clause highlight",
+      "era_note": "1869 opinion, 1862 act quoted",
+      "risk_flag": "US gov publication PD; highlight exact clause only"
+    },
+    {
+      "id": "revised-statutes-legal-tender",
+      "title": "Revised Statutes Title XXXIX Legal Tender sec.3588 (govinfo, Statute 18 p.712)",
+      "source_page_url": "https://www.govinfo.gov/content/pkg/STATUTE-18/pdf/STATUTE-18-Pg712.pdf",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Law as codified, exceptions for duties/interest",
+      "era_note": "1873-74 codification",
+      "risk_flag": "Later codification - not the 1862 enrolled act"
+    },
+    {
+      "id": "chase-annual-report-1862-fraser",
+      "title": "Annual Report of Secretary of Treasury FY1862 (FRASER title 194 item 5506)",
+      "source_page_url": "https://fraser.stlouisfed.org/title/annual-report-secretary-treasury-state-finances-194/report-secretary-treasury-state-finances-year-ending-june-30-1862-5506/table-contents-59659",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Chase's own figures/tables document page",
+      "era_note": "1862 report",
+      "risk_flag": "FRASER scan of US gov report PD"
+    },
+    {
+      "id": "spaulding-speech-1862",
+      "title": "Spaulding speech Jan 28 1862 on legal tender (Huntington record)",
+      "source_page_url": "https://www.huntington.org/collections/lib-409823",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Father of greenback argument document",
+      "era_note": "1862 pamphlet",
+      "risk_flag": "Record page, image not available there - text lead only"
+    },
+    {
+      "id": "heath-counterfeit-detector",
+      "title": "Heath's Infallible Government Counterfeit Detector 1866-67 (archive.org full text)",
+      "source_page_url": "https://archive.org/stream/heathsgreatlyimp2b3aheat/heathsgreatlyimp2b3aheat_djvu.txt",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Counterfeit greenbacks passed at leading banks; detector plates",
+      "era_note": "1866-67",
+      "risk_flag": "Plates show genuine designs by authority - caption plate vs counterfeit carefully"
+    },
+    {
+      "id": "heath-1870-edition",
+      "title": "Heath's Counterfeit Detector 3rd ed 1870, plate list incl counterfeit $20/$100",
+      "source_page_url": "https://archive.org/stream/heathsgreatlyimp3bh6heat/heathsgreatlyimp3bh6heat_djvu.txt",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Counterfeit segment document",
+      "era_note": "1870",
+      "risk_flag": "Same caution"
+    },
+    {
+      "id": "jay-cooke-biography-1907",
+      "title": "Jay Cooke, Financier of the Civil War vol.1 (1907) full text, 5-20 ad plates listed",
+      "source_page_url": "https://archive.org/stream/jaycookefinancie01ober/jaycookefinancie01ober_djvu.txt",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Cooke bond-sale advertisements reproduced as plates",
+      "era_note": "1907 book reproducing 1863 ads",
+      "risk_flag": "Book PD (1907); ad plates are reproductions - caption as such"
+    },
+    {
+      "id": "greenback-machine-1864",
+      "title": "Running the Machine, 1864 cartoon: Fessenden cranks Chase's Patent Greenback Mill (Huntington priJLC_POL_002705)",
+      "source_page_url": "https://www.huntington.org/collections/lib-p16003coll4-4214",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Greenback mill satire, cabinet scene",
+      "era_note": "1864",
+      "risk_flag": "Verify Huntington image licence on record; underlying print PD"
+    },
+    {
+      "id": "greenback-factors-1880",
+      "title": "The Factors of the Greenback-Labor-Socialist-Woman-Suffrage Party, Frank Leslie's July 3 1880",
+      "source_page_url": "https://commons.wikimedia.org/wiki/File:Greenback_factors.jpg",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Greenback Party coalition ridiculed",
+      "era_note": "1880",
+      "risk_flag": "PD stated on Commons file page"
+    },
+    {
+      "id": "i-feed-you-all-1875",
+      "title": "I Feed You All! American Oleograph Co. c.1875 Grange lithograph (LOC exhibition)",
+      "source_page_url": "https://www.loc.gov/exhibitions/join-in-voluntary-associations-in-america/a-nation-of-joiners/fellowship/the-grange/",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Farmers vs banker 'I fleece you all' - debt/deflation scene",
+      "era_note": "c.1875 exact for Granger/Greenback ferment",
+      "risk_flag": "LOC item, no known restrictions per LOC record via search; bind item page at pool"
+    },
+    {
+      "id": "nast-resumption-1878",
+      "title": "Thomas Nast, Harper's Weekly Feb 23 1878 resumption cartoon (Can He?)",
+      "source_page_url": "https://thomasnast.com/cartoons/can-he-2/",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Hayes, greenback/silver inflationists, Weaver as ass",
+      "era_note": "1878, eve of resumption",
+      "risk_flag": "Site is secondary; source original Harper's Weekly scan archive.org/LOC at pool"
+    },
+    {
+      "id": "nast-stranger-1879",
+      "title": "Nast 'Stranger Things Have Happened' Harper's Weekly Dec 27 1879 (HarpWeek summary)",
+      "source_page_url": "http://www.harpweek.com/09Cartoon/BrowseByDateCartoon.asp?Month=December&Date=27",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Post-resumption money question, Sherman '83 cents resumption'",
+      "era_note": "1879",
+      "risk_flag": "HarpWeek summary only; get original scan"
+    },
+    {
+      "id": "puck-1880-issue",
+      "title": "Puck vol VII no.171 June 16 1880 full issue (archive.org)",
+      "source_page_url": "https://archive.org/download/Puck_v07n171_Keppler_and_Schwarzmann_1880-06-16_Oakmeadow/Puck%20v07n171%20Keppler%20and%20Schwarzmann%20%281880-06-16%29%20%28Oakmeadow%29.pdf",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Puck colour cartoon source, 1880 election money debate",
+      "era_note": "1880",
+      "risk_flag": "Whole-issue PDF; extract plate, verify caption/date"
+    },
+    {
+      "id": "harpers-1864-11-12",
+      "title": "Harper's Weekly Nov 12 1864 full issue (archive.org)",
+      "source_page_url": "https://archive.org/download/sim_harpers-weekly_1864-11-12_8_411/sim_harpers-weekly_1864-11-12_8_411.pdf",
+      "licence": "Public domain",
+      "direct_file_url": null,
+      "scene_use": "Wartime finance/gold ads context pages",
+      "era_note": "1864",
+      "risk_flag": "Whole issue; pinpoint page at pool"
+    }
+  ],
+  "gaps": [
+    "Legal Tender Act enrolled-act image: no licence-clear scan pinpointed; govinfo Statutes/Hepburn pages are substitutes, enrolled bill likely National Archives catalog - needs targeted search",
+    "Jay Cooke original 5-20 poster/broadside: only 1907 biography plate reproductions found, no original LOC item pinpointed",
+    "Gold Room / Black Friday 1869 engraving: Harper's Weekly Oct 1869 image known but original LOC/Commons file page not pinpointed in this pass",
+    "Puck resumption cartoon 1878-79 specific plate: whole issues found, no single plate pinpointed",
+    "Elbridge Spaulding portrait licence-clear: none found (Buffalo portrait/restoration leads only)",
+    "Farm mortgage/debt specific image: Grange lithograph found, no mortgage-foreclosure print pinpointed",
+    "Weaver/Butler campaign posters/ribbons: auction/Cornell leads only, licence unclear - portraits used instead",
+    "Resumption day Jan 1 1879 Treasury queue photograph: none found, likely does not exist as famous image",
+    "Counterfeit greenback labelled specimen (genuine counterfeit, not detector plate): Heath plates + flagged $1000 IBN counterfeit only"
+  ],
+  "counterfeit_modern_reproduction_risks": [
+    "Genuine NNC notes must never be captioned/shown as counterfeit; the one counterfeit file is flagged in id/title",
+    "SPECIMEN fractional note flagged - caption specimen",
+    "Proofs in NNC category (not scouted) must not be presented as circulated notes",
+    "Modern reproductions/souvenir greenbacks and auction photos excluded; only museum/LOC/Commons originals scouted",
+    "31 CFR 411 currency illustration limits noted on $1 file page - editorial one-sided use, no print-size facsimile"
+  ]
+}

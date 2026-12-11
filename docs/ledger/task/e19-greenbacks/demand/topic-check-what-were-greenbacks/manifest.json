@@ -1,0 +1,47 @@
+{
+  "review_status": "PENDING",
+  "tool": "yt-outlier topic-check",
+  "observed_at": "2026-12-11T10:17:30Z",
+  "oldest_source_observation_bound": "2026-12-08T10:17:30Z",
+  "expires_at": "2027-01-07T10:17:30Z",
+  "published_after": "2026-06-14T10:17:30Z",
+  "options": {
+    "days": 180,
+    "min_minutes": 8.0,
+    "small_subs": 100000,
+    "min_evidence": 5,
+    "min_channels": 3,
+    "demand_floor": 200000,
+    "small_win_views": 100000,
+    "small_win_days": 730,
+    "hit_vpd": 100.0,
+    "crowded_n": 10,
+    "retention_days": 30
+  },
+  "quota": {
+    "api_requests": 2,
+    "cache_hits": 3,
+    "quota": {
+      "usage_date": "2026-12-11",
+      "spent": [
+        {
+          "bucket": "search",
+          "endpoint": "search.list",
+          "units": 2,
+          "calls": 2
+        }
+      ],
+      "total_units": 2,
+      "total_calls": 2
+    }
+  },
+  "topics": [
+    {
+      "topic": "Greenbacks, 1862",
+      "query": "what were greenbacks",
+      "match": "greenback",
+      "exclude": ""
+    }
+  ],
+  "note": "Observed results in a capped sample (<=50 per search), not market totals. Verdict = heuristic for a human decision. Delete or refresh by expires_at (yt-outlier purge-expired)."
+}

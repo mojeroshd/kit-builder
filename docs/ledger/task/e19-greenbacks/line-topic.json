@@ -1,0 +1,16 @@
+{
+ "demand_evidence": {
+  "status": "done",
+  "evidence": {
+   "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
+   "sha256": "e19a46ff18a993009e11437cecd364220610221e03ab20da7b3ab7cd1e6f017f"
+  }
+ },
+ "catalogue_updated": {
+  "status": "done",
+  "evidence": {
+   "artifact": "series-catalogue-snapshot.json",
+   "sha256": "b663fee6b539345c723673276be5b4e6f8c10fa1a929bb1970ae42038dee7954"
+  }
+ }
+}

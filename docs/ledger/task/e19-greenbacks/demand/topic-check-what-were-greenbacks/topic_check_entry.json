@@ -1,0 +1,85 @@
+{
+  "schema": "timeledger.gate1-topic-check.v1",
+  "date": "2026-12-11",
+  "observed_at": "2026-12-11T10:17:32Z",
+  "topic": "Greenbacks, 1862",
+  "query": "what were greenbacks",
+  "match": "greenback",
+  "summary": [
+    {
+      "topic": "Greenbacks, 1862",
+      "verdict": "INSUFFICIENT",
+      "query": "what were greenbacks",
+      "alltime_on_topic": 0,
+      "alltime_channels": 0,
+      "top10_median_views": null,
+      "leader_views": null,
+      "leader_title": "",
+      "small_wins_24m": 0,
+      "small_win_channels": 0,
+      "recent_window_days": 180,
+      "recent_on_topic": 0,
+      "recent_channels": 0,
+      "recent_median_life_vpd": null,
+      "recent_small_channels": 0,
+      "recent_small_p75_life_vpd": null,
+      "recent_small_hit_channels": 0,
+      "recent_truncated": "",
+      "unknown_subscribers": 0,
+      "relevance_review": "PENDING"
+    }
+  ],
+  "quota": {
+    "usage_date": "2026-12-11",
+    "spent": [
+      {
+        "bucket": "search",
+        "endpoint": "search.list",
+        "units": 2,
+        "calls": 2
+      }
+    ],
+    "total_units": 2,
+    "total_calls": 2
+  },
+  "relevance_review": "PENDING",
+  "candidate_eligible": 11,
+  "top_candidates": [
+    {
+      "video_id": "yrw8hqQTTtA",
+      "title": "The Greenback Controversy and Panic of 1873 (HOM 27-A)",
+      "views": 15728,
+      "subscribers": 15400
+    },
+    {
+      "video_id": "aXYmBDHC1b8",
+      "title": "Financing the Civil War: Greenbacks and the National Bank Act | The Story of Money, Episode 8",
+      "views": 13416,
+      "subscribers": 3620
+    },
+    {
+      "video_id": "DAj5KiPOh2E",
+      "title": "How Lincoln Financed the Civil War—and Remade American Money",
+      "views": 3701,
+      "subscribers": 696
+    },
+    {
+      "video_id": "EPr09qdoj4s",
+      "title": "America Had No National Currency Until 1863 — So What Were People Really Paying With?",
+      "views": 640,
+      "subscribers": 48
+    },
+    {
+      "video_id": "mcnSl80y_Bk",
+      "title": "Greenbacks: How Lincoln Paid for the Civil War With Paper Money | How Americans Paid, Ep. 2",
+      "views": 89,
+      "subscribers": 19
+    }
+  ],
+  "note": "verdict stays INSUFFICIENT until every keyword candidate gets a relevance decision (yt_outlier topic-check-review); candidate counts above are the pre-review evidence",
+  "files": [
+    "docs/ledger/task/e19-greenbacks/demand/topic-check-what-were-greenbacks/topic_check.csv",
+    "docs/ledger/task/e19-greenbacks/demand/topic-check-what-were-greenbacks/topic_check_videos.csv",
+    "docs/ledger/task/e19-greenbacks/demand/topic-check-what-were-greenbacks/manifest.json"
+  ]
+}

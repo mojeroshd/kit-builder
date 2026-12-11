@@ -1,0 +1,21 @@
+{
+  "schema": "timeledger.gate1-autocomplete.v1",
+  "date": "2026-12-11",
+  "observed_at": "2026-12-11T10:17:00Z",
+  "query": "what were greenback",
+  "source": "suggestqueries.google.com client=youtube (no API key, no quota)",
+  "suggestions": [
+    "what were greenbacks",
+    "what were greenbacks in the civil war",
+    "what were greenback dollars",
+    "what were greenbacks apush",
+    "what are greenback speakers",
+    "what was greenback money",
+    "what are greenback fish",
+    "what are greenbacks lincoln",
+    "what was greenback party",
+    "what are greenback walleye",
+    "what are greenback speakers good for",
+    "what were abe lincoln's greenbacks"
+  ]
+}
