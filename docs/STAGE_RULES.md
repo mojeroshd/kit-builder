@@ -14,44 +14,27 @@ How enforcement works:
 - `[machine]` — the episode-state gate reads the value from the stage's own
   record entry and fails closed (`scripts/episode_state.py`, core
   `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`).
-- `[attestation]` — HISTORICAL form only (pre-E19 entries): not
-  machine-checkable; the stage record carried one attestation line
-  per rule (`done`, or `na` with a reason), declared, not checked.
-  From Episode 19 zero `[attestation]` rules block (Batch 3,
-  2026-12-11): every former attestation rule is `[line]`,
-  `[machine]`, or `[advisory]`, and an attestation line for a
-  line-covered or advisory rule at E19+ is refused if present.
-  Earlier entries keep the attestation form exactly as sealed.
-- `[line]` — covered by the production line from Episode 19:
-  the rule's fact is read from its producer/read-back artifact
+- `[attestation]` — DELETED form (era deletion, 2026-12-11):
+  zero attestation rules block in the one E19+ ruleset.
+  Every former attestation rule is `[line]`, `[machine]`,
+  or `[advisory]`, and an attestation line (`done`, `na`
+  or `waived`) is refused if present at every episode
+  number and date. Closed packets are hash-only and
+  never re-judged, so their sealed attestation form is
+  history, not a live form.
+- `[line]` — covered by the production line: the rule's
+  fact is read from its producer/read-back artifact
   bound as line evidence (docs/PRODUCTION-LINE.md); no
   agent-authored receipt exists.
 - `[advisory]` — judgement with no tool producer: recorded as
-  a note, never a tick, never blocking at E19+. Each advisory
+  a note, never a tick, never blocking. Each advisory
   rule is named with its recorded reason in
   `ADVISORY_ATTESTATION_REASONS` (episode_state.py) — no silent
   demotions.
   `[machine]` includes the converted rules (M1, M3, F1, P1, P2, P3,
   P7) whose attestation was deleted because a machine
-  check enforces them — from Episode 18, except M1 from Episode 19
-  (E18's comparison sealed with the M1 attestation before the
-  deletion existed; verification round-2 Batch 1, 2026-12-11). The tag sets are pinned against the code tables
+  check enforces them. The tag sets are pinned against the code tables
   by test; drift fails CI.
-- An `na` attestation is invalid for D6 and D12 — rules that state a
-  count, a duration or a measurement — on entries dated on or after
-  2026-11-23: such a rule can only be `done`, or `waived` on a register
-  row. The E1 (2026-11-21) and E6 (2026-11-22) scene_sample D12 `na`
-  entries are grandfathered as the documented old practice (audit
-  2026-11-22, item M).
-- From the post-E8 fix build (شورا decision, 2026-11-24;
-  docs/DECISIONS.md), `na` is additionally invalid for X1–X7 and
-  P1–P7 — rules whose subject cannot be inapplicable — on entries
-  dated on or after 2026-11-24: such a rule can only be `done`, or
-  `waived` on a register row. For every other rule, an `na` on an
-  entry dated on or after 2026-11-24 must name a row of the
-  exceptions register in its entry (the register row is the standing
-  justification; a bare reason no longer suffices). Entries dated
-  before 2026-11-24 keep the practice of their date.
 - Rule applicability (effective dates, cutoffs, evidence binding)
   keys to the stage entry's FIRST seal time — the moment the entry
   was first recorded, stored immutably; re-recording a stage never

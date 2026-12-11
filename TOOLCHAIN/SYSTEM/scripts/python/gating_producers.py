@@ -298,10 +298,7 @@ def _state_verdicts(state_path, episode):
         if not isinstance(entry, dict):
             continue
         errors.extend(E._attestation_coverage_errors(
-            record, stage, entry,
-            record_path=str(state_path), ep_num=ep_num,
-            d6_machine=(stage == 'scene_sample'
-                        and E._is_governed(entry))))
+            record, stage, entry))
     incomplete = vacuity('topic') if legacy or closed \
         else ('required stage(s) not recorded: '
               + ', '.join(missing) if missing else None)

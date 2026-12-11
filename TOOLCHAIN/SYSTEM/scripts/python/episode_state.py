@@ -44,46 +44,32 @@ is checked — but an absent artifact with a recorded byte source
 reports as ``in-release`` instead of a bare STALE, and gate
 errors name the source to fetch the bytes from.
 
-Stage rules (owner decision, 2026-11-20): a record created by this
-tooling carries the top-level marker ``stage_rules`` and is
-*rules-bound*. Sealing or verifying a stage of a rules-bound
-record fails closed on the stage's hard rules
-(``docs/STAGE_RULES.md``): the machine-checkable rules are read
-from the stage entry itself (voice: ``checks.synthesis_requests``
-— the planned main takes — must be present and within the era
-ceiling: at most ``MAX_SYNTHESIS_REQUESTS`` under the legacy
-ceiling, and exactly one from ``SINGLE_TAKE_FROM`` under the
-single-take rule; ``checks.repair_requests`` must
-be present; repairs of acoustically proven defects are counted
-separately from the cap, and when any occurred
-``checks.repair_log`` must reference the voice record file that
-logs each repair with its defect proof and post-repair
-verification — rule [K06] under the owner's counting ruling of
-2026-11-20, docs/DECISIONS.md); every other hard rule of the stage must carry an
-attestation line in the entry (``attestations``: one entry per
-rule id in ``ATTESTATION_RULES``, status ``done``, or ``na`` with
-a non-empty reason). Records without the marker predate the
-system (E2–E5) and are grandfathered: their entries are checked
-for existence and integrity only, exactly as before.
+Stage rules (owner decision, 2026-11-20; era deletion
+2026-12-11): a record created by this tooling carries the
+top-level marker ``stage_rules`` and is *rules-bound*.
+Sealing or verifying a stage of a rules-bound record fails
+closed on the stage's hard rules (``docs/STAGE_RULES.md``)
+under the one E19+ ruleset: machine-checkable rules are
+read from the stage entry itself, production-line items
+bind producer/read-back artifacts, and advisory judgement
+rules are notes, never ticks. Zero attestation rules
+block: an ``attestations`` line is refused if present
+(``_attestation_coverage_errors``); closed packets are
+hash-only and never re-judged, so no sealed record's
+historical attestation form is re-read. Records without
+the marker predate the system and are grandfathered:
+their entries are checked for existence and integrity
+only, exactly as before.
 
-Rule effective dates (owner decision, 2026-11-22): a hard rule
-adopted after a stage entry was sealed does not retroactively
-invalidate that entry. ``RULE_EFFECTIVE_DATES`` records the
-adoption date of such a rule; the rule binds a stage entry only
-when the entry's own date is on or after that date (an
-unparseable entry date fails closed and the rule binds). An
-entry recorded earlier may still carry the attestation — early
-compliance is not an error.
-
-Waivers (owner decision, 2026-11-22): an attestation may instead
-be answered ``waived``, naming a row of the exceptions register
-(``docs/exceptions-register.json``; the same rows are rendered
-for humans in docs/STAGE_RULES.md). The gate loads the register
-and fails closed unless the named row exists, covers the same
-rule, and is unexpired on the stage entry's own date; a
-structurally defective register (an empty field, an unparseable
-expiry, a duplicated id, or more than one renewal row for one
-rule+path) fails every waiver claim. Legacy is hard-defined by
+Waivers (owner decision, 2026-11-22): a check that names
+an exceptions-register row (``docs/exceptions-register.json``;
+the same rows are rendered for humans in
+docs/STAGE_RULES.md) stands only when the row exists,
+covers the same rule, and is unexpired on the entry's
+applicability date; a structurally defective register
+(an empty field, an unparseable expiry, a duplicated id,
+or more than one renewal row for one rule+path) fails
+every waiver claim. Legacy is hard-defined by
 ``LEGACY_CUTOFF``: a markerless record may present a waiver at
 all only when every stage entry predates the cutoff — a newer
 record cannot claim legacy to dodge the register. The register
@@ -300,18 +286,6 @@ MACHINE_RULE_EFFECTIVE_DATES = {('voice', 'V1'): '2026-11-21'}
 # V1 count check's first bound voice entry is E7's
 # (2026-11-23); E6's (2026-11-20) predates the date too.
 MACHINE_RULE_EFFECTIVE_FROM_EPISODE = {('voice', 'V1'): 7}
-# An 'na' attestation is invalid for rules whose subject is a
-# count, a duration or a measurement (audit 2026-11-22, item M):
-# D6 (text-hold seconds) and D12 (sample count, durations,
-# resolution). The ban binds entries dated on or after
-# NA_FORBIDDEN_FROM; the E1 (2026-11-21) and E6 (2026-11-22)
-# scene_sample D12 'na' entries are the documented grandfathered
-# examples of the old practice.
-NA_FORBIDDEN_RULES = frozenset({'D6', 'D12'})
-NA_FORBIDDEN_FROM = '2026-11-23'
-# Programme item (k): the episode key (E7's scene_sample
-# is the first entry the date binds; E6's predates it).
-NA_FORBIDDEN_FROM_EPISODE = 7
 # Date governance (شورا decision, 2026-11-24): applicability of
 # the post-E8 rules keys to an entry's FIRST seal. Entries first
 # sealed before this date (all of E1–E8) are grandfathered under
@@ -332,18 +306,6 @@ BACKFILL_TOLERANCE = timedelta(hours=24)
 # December 2026. A D6 waiver whose expiry lies beyond
 # today + this horizon is inert: it waives nothing.
 WAIVER_HORIZON = timedelta(days=90)
-# The na restriction (شورا decision, 2026-11-24; R5-#6): for
-# governed entries, 'na' is invalid for rules whose subject
-# cannot be inapplicable — X1–X6 and P1–P7, the non-exemptible
-# list whose source of truth is docs/STAGE_RULES.md (the
-# enforcement notes name exactly these ranges; the drift test in
-# scripts/test_episode_state.py parses that text and fails if
-# this inventory drifts from it). For every other attestation
-# rule, a governed 'na' must name an exceptions-register row in
-# the attestation's 'register' field, like a waiver.
-NA_NEVER_RULES = frozenset(
-    {'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7',
-     'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'})
 # D6 machine rule (شورا decision, 2026-11-24; R5-#8): from the
 # governance cutoff, D6 leaves the scene_sample attestation set
 # and is read from the preflight window-gate results bound into
@@ -794,20 +756,6 @@ ATTESTATION_RULES = {
 # checklist) and 24 mixed with a human residue; deleting
 # those on hope is refused (disposition record:
 # docs/audit/migration-ws5-dispositions-2026-12-10.md).
-CONVERTED_ATTESTATION_FROM_EPISODE = 18
-# Verification round-2 Batch 1 (2026-12-11): M1's
-# attestation deletion moves to episode 19. Batch C
-# applied it from E18, but E18's comparison stage was
-# already sealed WITH the M1 attestation (2026-12-10)
-# before that deletion existed — main code then
-# refused the open E18 record at comparison, retro-
-# blocking a sealed stage under a rule written after
-# it sealed. The per-competitor floor the deletion
-# rests on also binds only from E19. Every other
-# converted rule keeps the E18 deletion.
-CONVERTED_ATTESTATION_FROM_EPISODE_BY_RULE = {
-    ('comparison', 'M1'): 19,
-}
 CONVERTED_ATTESTATION_RULES = {
     # M1 joined 2026-12-10 (Batch C item 11); deletion
     # from episode 19 (see above).
@@ -816,12 +764,6 @@ CONVERTED_ATTESTATION_RULES = {
     'full_render': ('F1',),
     'final_package': ('P1', 'P2', 'P3', 'P7'),
 }
-def converted_attestation_from_episode(stage, rule):
-    """First episode whose attestation line for a
-    converted rule is deleted (per-rule era; M1 = 19,
-    the rest = CONVERTED_ATTESTATION_FROM_EPISODE)."""
-    return CONVERTED_ATTESTATION_FROM_EPISODE_BY_RULE.get(
-        (stage, rule), CONVERTED_ATTESTATION_FROM_EPISODE)
 
 
 # Batch C item 11 (2026-12-10) + verification
@@ -838,7 +780,6 @@ def converted_attestation_from_episode(stage, rule):
 # advisory) partition ATTESTATION_RULES exactly;
 # the docs tests pin STAGE_RULES
 # [machine]/[line]/[advisory] tags against them.
-LINE_COVERED_ATTESTATION_FROM_EPISODE = 19
 LINE_COVERED_ATTESTATION_RULES = {
     # T2 claim ledger -> X8 ledger binding; T5
     # catalogue -> catalogue_updated catalogue
@@ -869,7 +810,6 @@ LINE_COVERED_ATTESTATION_RULES = {
     # owner_viewing_approval.
     'final_package': ('P4', 'P5'),
 }
-ADVISORY_ATTESTATION_FROM_EPISODE = 19
 ADVISORY_ATTESTATION_RULES = {
     'topic': ('T1', 'T3', 'T4'),
     'comparison': ('M2',),
@@ -926,76 +866,8 @@ ADVISORY_ATTESTATION_REASONS = {
     'P6': 'packs/releases are conditional work with '
           'no per-episode producer',
 }
-# Rules adopted after the stage-rules system already held sealed
-# records: a rule listed here binds only stage entries recorded on
-# or after its adoption date (judged on the entry's own date, like
-# waivers). A rule absent here binds every rules-bound entry.
-RULE_EFFECTIVE_DATES = {('text_lock', 'X6'): '2026-11-22',
-                        # v2.11 (Class DATE): X7 was introduced
-                        # in library 2.10 (lab F-QUOTE-1); its
-                        # effective date DERIVES from that
-                        # release's date, replacing the hand-typed
-                        # '2026-11-26' that left the release day
-                        # itself unbound (item 15). (2.9 and 2.10
-                        # share a release date; the derivation
-                        # still names the release that shipped
-                        # the rule.)
-                        ('text_lock', 'X7'): release_date('2.10'),
-                        # D6-as-attestation binds only entries
-                        # dated on or after the stage-rules
-                        # checklist's own adoption (2026-11-20):
-                        # an entry dated earlier predates the
-                        # checklist entirely. (For governed
-                        # entries D6 is a machine rule instead —
-                        # see _d6_machine_errors.)
-                        ('scene_sample', 'D6'): '2026-11-20',
-                        # T5 (series-catalogue maintenance,
-                        # 2026-12-04 root fix) binds only topic
-                        # entries recorded on or after its
-                        # adoption — sealed topic entries of
-                        # E1-E14 predate the catalogue record
-                        # and are not retro-failed for lacking
-                        # the attestation.
-                        ('topic', 'T5'): '2026-12-04'}
-# Programme item (k): the episode keys for the same
-# adoptions — a record carrying an episode identity is
-# judged by this table, never the date table. Each value
-# is the first episode the date binds, read off the sealed
-# corpus: X6 — E7's text_lock (2026-11-23) is first, E6's
-# (2026-11-20) predates; D6-as-attestation — E5's
-# scene_sample (2026-11-20) is first, E4's (2026-11-19)
-# predates; T5 — E14's topic (2026-12-04) is first, E13's
-# (2026-12-02) predates. X7 is DELIBERATELY ABSENT: its
-# date derives from the library release that shipped it
-# (the Class DATE pattern, see the entry above), so it
-# stays release-keyed at every episode.
-RULE_EFFECTIVE_FROM_EPISODE = {('text_lock', 'X6'): 7,
-                               ('scene_sample', 'D6'): 5,
-                               ('topic', 'T5'): 14}
 
 
-def _rule_binds(stage, rule, entry_date, ep_num=None):
-    """Whether `rule` binds a stage entry recorded on `entry_date`.
-
-    Rules without an adoption date bind every entry. For a dated
-    rule, an unparseable entry date fails closed (the rule binds).
-    Programme item (k): when the record carries an episode
-    identity (`ep_num`) and the rule has an episode key, the
-    EPISODE decides; the date remains the fallback for
-    identity-less records, and for rules (X7) whose adoption
-    is release-keyed by design.
-    """
-    since = RULE_EFFECTIVE_DATES.get((stage, rule))
-    ep_since = RULE_EFFECTIVE_FROM_EPISODE.get((stage, rule))
-    if since is None and ep_since is None:
-        return True
-    if ep_num is not None and ep_since is not None:
-        return ep_num >= ep_since
-    if since is None:
-        return True
-    if entry_date is None:
-        return True
-    return entry_date >= _parse_date(since)
 
 
 def _episode_era_binds(ep_num, from_episode, entry):
@@ -5196,74 +5068,6 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
                                 'pack contains (docs/STAGE_RULES.md, '
                                 + rule + ')')
     return errors
-
-
-def _na_register_errors(stage, rule, item, entry, record_path=None):
-    """A governed 'na' stands only on a matching register row.
-
-    The attestation names the row in its 'register' field; the
-    row must exist, cover the same rule, and be unexpired on the
-    entry's applicability date — the waiver discipline, applied
-    to 'na' (شورا decision, 2026-11-24; R5-#6).
-    """
-    wid = item.get('register')
-    if not isinstance(wid, str) or not wid.strip():
-        return ["stage '" + stage + "' attestation " + rule +
-                " is 'na' without naming an exceptions register row" +
-                " ('register': <row id>) — from 2026-11-24 a bare "
-                'reason no longer suffices (docs/STAGE_RULES.md)']
-    # v2.11 Batch 17 (B17-2a): applicability is judged by the
-    # one authority, _applicable_rows — the 'na' check gains
-    # the record-path and stage scoping it previously skipped
-    # (red-team Opus F1/F2: one cross-record row excused any
-    # stage's 'na'). This consumer renders its own messages.
-    row, problems, errors = _applicable_rows(
-        wid, rule, record_path, stage, _applicability_date(entry))
-    if errors:
-        return ["stage '" + stage + "' attestation " + rule +
-                " is 'na' on register row " + wid +
-                ' but the exceptions register is defective: ' +
-                '; '.join(errors)]
-    if row is None:
-        return ["stage '" + stage + "' attestation " + rule +
-                " is 'na' on register row " + wid +
-                ', which has no row in the exceptions register']
-    out = []
-    if 'rule' in problems:
-        out.append("stage '" + stage + "' attestation " + rule +
-                   " is 'na' on register row " + wid +
-                   ', which covers rule ' + str(row.get('rule')) +
-                   ', not ' + rule)
-    if 'no_record_path' in problems:
-        out.append("stage '" + stage + "' attestation " + rule +
-                   " is 'na' on register row " + wid +
-                   ' but the check was invoked without the '
-                   "record's path, so the row's record and stage "
-                   'scoping cannot be established — an \'na\' '
-                   'claim without a record path fails closed '
-                   '(v2.11 Batch 17, B17-2)')
-    else:
-        relpath = _record_relpath(record_path)
-        row_path, row_stage = _row_path_stage(row.get('path'))
-        if 'stage' in problems:
-            out.append("stage '" + stage + "' attestation " + rule +
-                       " is 'na' on register row " + wid +
-                       ', which is scoped to the ' +
-                       str(row_stage) + ' stage only, not ' + stage +
-                       ' (v2.11 Batch 17, B17-2)')
-        if 'path' in problems:
-            out.append("stage '" + stage + "' attestation " + rule +
-                       " is 'na' on register row " + wid +
-                       ', whose register row names ' + row_path +
-                       ', not this record (' + str(relpath) +
-                       ') — a register row excuses only the '
-                       'record it names (v2.11 Batch 17, B17-2)')
-    if 'no_date' in problems or 'expiry' in problems:
-        out.append("stage '" + stage + "' attestation " + rule +
-                   " is 'na' on register row " + wid +
-                   ', which is expired or untestable on the '
-                   "entry's applicability date")
-    return out
 
 
 def _bound_preflight(entry, base, rule, no_binding_text):
@@ -10005,163 +9809,62 @@ def _entry_already_sealed(record, stage, entry):
         return False
 
 
-def _attestation_coverage_errors(record, stage, entry,
-                                 record_path=None,
-                                 ep_num=None,
-                                 d6_machine=False):
-    """Attestation exact-coverage/shape + na bans for
-    one stage entry — extracted verbatim from
-    stage_rule_errors (2026-12-10) so the gating
-    producer (stage.attestation_coverage) runs the
-    SAME computation the seal runs, not a copy of
-    its want-set logic. stage_rule_errors keeps the
-    legacy/absent-entry exits; a direct caller must
-    apply them itself (the producer reads a legacy
-    or incomplete record INCOMPLETE, never PASS)."""
-    errors = []
-    full = list(ATTESTATION_RULES[stage])
-    if stage == 'scene_sample' and not d6_machine:
-        # Grandfathered entries keep D6 in the attestation set,
-        # in its checklist position (after D5).
-        full.insert(5, 'D6')
-    if stage == 'scene_sample' \
-            and not _d12_is_machine(entry, ep_num=ep_num):
-        # Entries before the D12 measurement era keep D12
-        # in the attestation set, in its checklist
-        # position (last).
-        full.append('D12')
-    entry_date = _applicability_date(entry)
-    converted = tuple(
-        rule for rule in
-        CONVERTED_ATTESTATION_RULES.get(stage, ())
-        if ep_num is not None and ep_num >=
-        converted_attestation_from_episode(stage, rule))
-    # Batch 3: from E19 (identity-less: line-era
-    # declared date, the line's fail-closed era)
-    # line-covered AND advisory rules carry no
-    # attestation — zero [attestation] blocking.
-    declared = _parse_date(entry.get('date')) \
-        if isinstance(entry, dict) else None
-    batch3_era = (
-        ep_num is not None and ep_num >=
-        LINE_COVERED_ATTESTATION_FROM_EPISODE) or (
-        ep_num is None and not (
-            declared is not None and declared
-            < _parse_date(LINE_CHECKLIST_FROM_DATE)))
-    line_covered = LINE_COVERED_ATTESTATION_RULES.get(
-        stage, ()) if batch3_era else ()
-    advisory = ADVISORY_ATTESTATION_RULES.get(
-        stage, ()) if batch3_era else ()
-    want = [rule for rule in full
-            if rule not in converted
-            and rule not in line_covered
-            and rule not in advisory
-            and _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
-    got = entry.get('attestations')
-    if not isinstance(got, list):
-        if want or got is not None:
-            errors.append(
-                "stage '" + stage + "' must carry an attestations list covering " +
-                ', '.join(want) + ' (docs/STAGE_RULES.md)')
-    else:
-        seen = []
-        for item in got:
-            if not isinstance(item, dict) or not isinstance(item.get('rule'), str):
-                errors.append("stage '" + stage + "' has a malformed attestation entry: " +
-                              json.dumps(item, ensure_ascii=False, sort_keys=True))
-                continue
-            rule = item['rule']
-            seen.append(rule)
-            if item.get('status') not in ('done', 'na', 'waived'):
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule +
-                    " must have status 'done', 'na' or 'waived'")
-            elif item['status'] == 'na':
-                reason = item.get('reason')
-                if not isinstance(reason, str) or not reason.strip():
-                    errors.append(
-                        "stage '" + stage + "' attestation " + rule +
-                        " is 'na' without a reason")
-                if (rule in NA_FORBIDDEN_RULES
-                        and _era_reached(
-                            entry_date, NA_FORBIDDEN_FROM, ep_num,
-                            NA_FORBIDDEN_FROM_EPISODE, none=False)):
-                    errors.append(
-                        "stage '" + stage + "' attestation " + rule +
-                        " is 'na', but " + rule + ' states a count, a '
-                        'duration or a measurement — it can only be done '
-                        'or waived on a register row, never not-applicable '
-                        '(docs/STAGE_RULES.md enforcement notes; audit '
-                        '2026-11-22)')
-                if _is_governed(entry):
-                    # The na restriction (شورا decision, 2026-11-24).
-                    if rule in NA_NEVER_RULES:
-                        errors.append(
-                            "stage '" + stage + "' attestation " + rule +
-                            " is 'na', but " + rule + "'s subject cannot "
-                            'be inapplicable — it can only be done, or '
-                            'waived on a register row, never '
-                            'not-applicable (docs/STAGE_RULES.md '
-                            'enforcement notes; شورا decision, '
-                            '2026-11-24)')
-                    elif rule not in NA_FORBIDDEN_RULES:
-                        errors.extend(_na_register_errors(
-                            stage, rule, item, entry,
-                            record_path=record_path))
-            elif item['status'] == 'waived':
-                errors.extend(_waiver_errors(stage, rule, item, entry,
-                                             record_path=record_path))
-        if d6_machine and 'D6' in seen:
-            errors.append(
-                "stage 'scene_sample' attestation D6 is not accepted "
-                'on a governed entry: D6 is a machine rule from '
-                '2026-11-24, read from the bound preflight '
-                'window-gate results, not declared '
-                '(docs/STAGE_RULES.md, D6)')
-        for rule in converted:
-            if rule in seen:
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule
-                    + ' is not accepted from episode '
-                    + str(converted_attestation_from_episode(
-                        stage, rule))
-                    + ': ' + rule + ' is machine-enforced '
-                    '(WS5 conversion, 2026-12-10), read from '
-                    'the check, not declared '
-                    '(docs/STAGE_RULES.md, ' + rule + ')')
-        for rule in line_covered:
-            if rule in seen:
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule
-                    + ' is not accepted from episode '
-                    + str(LINE_COVERED_ATTESTATION_FROM_EPISODE)
-                    + ': ' + rule + ' is covered by the '
-                    'production line producer artifact '
-                    '(Batch 3), read from its evidence, '
-                    'not declared (docs/STAGE_RULES.md, '
-                    + rule + ')')
-        for rule in advisory:
-            if rule in seen:
-                errors.append(
-                    "stage '" + stage + "' attestation " + rule
-                    + ' is not accepted from episode '
-                    + str(ADVISORY_ATTESTATION_FROM_EPISODE)
-                    + ': ' + rule + ' is advisory from '
-                    'episode 19 (Batch 3) — judgement '
-                    'with no tool producer is an advisory '
-                    'note, never a blocking attestation '
-                    'tick (docs/STAGE_RULES.md, '
-                    + rule + ')')
-        unknown = [rule for rule in seen if rule not in full
-                   and not (d6_machine and rule == 'D6')]
-        if unknown or len(seen) != len(set(seen)) or \
-                any(rule not in seen for rule in want):
-            errors.append(
-                "stage '" + stage + "' attestations must cover exactly " +
-                ', '.join(want) + '; got ' +
-                (', '.join(sorted(seen)) if seen else 'none'))
-    return errors
+def _attestation_coverage_errors(record, stage, entry):
+    """Attestation-form refusal for one stage entry.
 
+    Era deletion (2026-12-11): zero attestation rules
+    block in the one E19+ ruleset — every former
+    attestation rule is machine-enforced
+    (CONVERTED_ATTESTATION_RULES), covered by a
+    production-line producer artifact
+    (LINE_COVERED_ATTESTATION_RULES), or advisory
+    judgement (ADVISORY_ATTESTATION_RULES, reasons in
+    ADVISORY_ATTESTATION_REASONS). An attestation line
+    is therefore refused if present, at every episode
+    number and date; closed packets never reach this
+    check (stage_check_errors' hash-only carve-out),
+    so no sealed record is re-judged. An absent or
+    empty ``attestations`` list is the only accepted
+    form. Extracted from stage_rule_errors so the
+    gating producer (stage.attestation_coverage) runs
+    the SAME computation the seal runs."""
+    got = entry.get('attestations') \
+        if isinstance(entry, dict) else None
+    if got is None or got == []:
+        return []
+    if not isinstance(got, list):
+        return ["stage '" + stage + "' attestations must be "
+                'an empty list: zero attestation rules block '
+                'in the E19+ ruleset (docs/STAGE_RULES.md)']
+    errors = []
+    for item in got:
+        if not isinstance(item, dict) \
+                or not isinstance(item.get('rule'), str):
+            errors.append(
+                "stage '" + stage + "' has a malformed "
+                'attestation entry: ' + json.dumps(
+                    item, ensure_ascii=False, sort_keys=True))
+            continue
+        rule = item['rule']
+        if rule in CONVERTED_ATTESTATION_RULES.get(stage, ()):
+            kind = ('machine-enforced, read from the check, '
+                    'not declared')
+        elif rule in LINE_COVERED_ATTESTATION_RULES.get(
+                stage, ()):
+            kind = ('covered by the production line '
+                    'producer artifact, read from its '
+                    'evidence, not declared')
+        elif rule in ADVISORY_ATTESTATION_RULES.get(stage, ()):
+            kind = ('advisory judgement with no tool '
+                    'producer, recorded as a note, never a '
+                    'blocking attestation tick')
+        else:
+            kind = 'not an attestation rule of this stage'
+        errors.append(
+            "stage '" + stage + "' attestation " + rule +
+            ' is not accepted: ' + rule + ' is ' + kind +
+            ' (docs/STAGE_RULES.md, ' + rule + ')')
+    return errors
 
 def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
@@ -10374,9 +10077,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
             errors.extend(_f9_determinism_errors(
                 entry, base, ep_num=ep_num))
     errors.extend(_attestation_coverage_errors(
-        record, stage, entry,
-        record_path=record_path, ep_num=ep_num,
-        d6_machine=d6_machine))
+        record, stage, entry))
     return errors
 
 
@@ -11441,8 +11142,9 @@ def _x7_binds(entry):
     corpus fixes."""
     if _is_governed(entry):
         return True
-    return _rule_binds('text_lock', 'X7',
-                       _applicability_date(entry))
+    day = _applicability_date(entry)
+    return day is None or day >= _parse_date(
+        release_date('2.10'))
 
 
 def _declared_quote_plan(base, entry):
@@ -12029,6 +11731,11 @@ def status(path):
                           else 'STALE')
         elif not stage_valid(record, base, stage):
             out[stage] = 'STALE'
+        elif _is_closed_packet(path):
+            # Closed packet: hash-only. The artifact hash
+            # above is the verdict; today's gate code never
+            # re-judges a closed stage (era deletion).
+            out[stage] = 'recorded'
         elif bound:
             # Rule-cleanliness (R5-#11): 'recorded' means the
             # entry is intact AND hard-rule clean; a rule-dirty
