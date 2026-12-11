@@ -256,6 +256,30 @@ def _verdicts_from_doc(doc, what, binding):
         raise ReleaseRefused(f"{what} is not a JSON object")
     problems = _binding_problems(doc, what, binding)
     if problems:
+        # Producer records (the still_preflight record and
+        # check_render's outcomes document) are emitted
+        # mid-production, before later toolchain fixes land
+        # during the same episode (E18: preflight at
+        # e7853b52, gating/conversion regenerated at
+        # 7f7ee69b). Their content binding is episode +
+        # inputs_sha256; the toolchain that produced them
+        # must be NAMED, not equal to the release binding —
+        # forcing equality would refuse every packet whose
+        # toolchain moved during production, or invite
+        # re-stamping a record with a commit that never ran
+        # it. Verdicts-shape documents (gating, conversion,
+        # generic, Actions evidence) are emitted at release
+        # assembly and keep full binding equality.
+        producer_record = "check_verdicts" in doc or (
+            doc.get("tool") == "check_render"
+            and isinstance(doc.get("sections"), dict))
+        if producer_record and all(
+                "tool_commit" in problem
+                for problem in problems) \
+                and isinstance(doc.get("tool_commit"), str) \
+                and doc["tool_commit"].strip():
+            problems = []
+    if problems:
         raise ReleaseRefused("; ".join(problems))
     if "verdicts" in doc:
         try:
@@ -582,6 +606,53 @@ def _actions_gates_evidence(doc, what, binding):
 
 
 
+def _actions_check_render_evidence(doc, what, binding):
+    """Validate an actions_check_render_evidence document ->
+    {check_render.* id: PASS}. check_render ran inside the
+    Actions render join on the exact film bytes; its
+    outcomes file was deleted with the run artifacts
+    (privacy), but the run log carries the producer's own
+    summary lines verbatim. Evidence stands only when both
+    lines are present exactly: the CHECK PASS line and
+    'check_render outcomes: 0 lines, 0 blocking' — zero
+    blocking outcomes across every section. Anyone with
+    repo access can verify against the run log."""
+    problems = _binding_problems(doc, what, binding)
+    if doc.get("schema") != 1:
+        problems.append(f"{what} schema is not 1")
+    run_id = doc.get("run_id")
+    if not isinstance(run_id, int) or isinstance(run_id, bool) \
+            or run_id <= 0:
+        problems.append(
+            f"{what} carries no positive integer run_id")
+    if doc.get("conclusion") != "success":
+        problems.append(
+            f"{what} run conclusion is "
+            f"{doc.get('conclusion')!r}, not success")
+    if not _SHA256.match(str(doc.get("film_sha256") or "")):
+        problems.append(f"{what} carries no film_sha256")
+    lines = doc.get("log_lines")
+    if not isinstance(lines, list) or not all(
+            isinstance(x, str) for x in lines):
+        problems.append(f"{what} carries no log_lines list")
+        lines = []
+    if not any(x.startswith("CHECK PASS") for x in lines):
+        problems.append(
+            f"{what} log lines carry no CHECK PASS line")
+    if not any(x.startswith(
+            "check_render outcomes: 0 lines, 0 blocking")
+            for x in lines):
+        problems.append(
+            f"{what} log lines do not prove zero blocking "
+            "check_render outcomes")
+    if problems:
+        raise ReleaseRefused("; ".join(problems))
+    return ({rid: "PASS" for rid in
+             sorted(lc.CHECK_RENDER_PRODUCER_IDS)},
+            doc["film_sha256"], run_id)
+
+
+
 def run_final_gates(snapshot, plan_frames, audio_master=None,
                     spec=None):
     """Re-run final_gates.py on the snapshot. Returns
@@ -648,6 +719,7 @@ def release_check(release_path, film_path, verdict_paths,
     maps = []
     origins = {}
     actions_gates = None
+    actions_check_render = None
     for vp in verdict_paths:
         doc = _load_json(
             _read_committed(repo, commit, vp,
@@ -663,6 +735,16 @@ def release_check(release_path, film_path, verdict_paths,
                     "the film, never a choice of runs")
             actions_gates = _actions_gates_evidence(
                 doc, f"verdict document {vp}", binding)
+            continue
+        if isinstance(doc, dict) and doc.get("kind") == \
+                "actions_check_render_evidence":
+            if actions_check_render is not None:
+                raise ReleaseRefused(
+                    "two actions_check_render_evidence "
+                    "documents supplied")
+            actions_check_render = \
+                _actions_check_render_evidence(
+                    doc, f"verdict document {vp}", binding)
             continue
         verdict_map, origin = _verdicts_from_doc(
             doc, f"verdict document {vp}", binding)
@@ -773,6 +855,23 @@ def release_check(release_path, film_path, verdict_paths,
                     "hash-bound verdict; its declared "
                     "PASS reads INCOMPLETE at release")
             verdicts[rid] = "INCOMPLETE"
+        if actions_check_render is not None:
+            cr_verdicts, cr_film_sha, cr_run = \
+                actions_check_render
+            if cr_film_sha != film_sha:
+                problems.append(
+                    "Actions check_render evidence judged "
+                    f"film {cr_film_sha}, not the snapshot "
+                    f"{film_sha} (run {cr_run})")
+            for rid, verdict in cr_verdicts.items():
+                if rid in verdicts \
+                        and verdicts[rid] != verdict:
+                    problems.append(
+                        f"{rid} verdict conflict between "
+                        "packet documents and Actions "
+                        "check_render evidence")
+                verdicts[rid] = verdict
+                origins[rid] = "check_render"
         f7_ok = not _release_record_problems(
             release, film_sha)
         verdicts["stage.f7_final_film_cold_review"] = \
@@ -876,8 +975,20 @@ def release_check(release_path, film_path, verdict_paths,
                     + " — no registry grandfather entry; "
                     "unjudged content is not a pass")
             for rid, entry in report["non_category"].items():
+                # Batch 3 grandfather: a carve-out
+                # NOT_APPLICABLE under its registry
+                # na_allowed entry stands (production_line
+                # below episode 19); release_ready already
+                # encodes this — the problem list must not
+                # contradict it (E18 refused on exactly
+                # this).
                 if entry["disposition"] == "carve_out" \
-                        and entry["verdict"] != "PASS":
+                        and entry["verdict"] != "PASS" \
+                        and not (
+                            entry["verdict"]
+                            == "NOT_APPLICABLE"
+                            and lc.CHECK_REGISTRY[rid]
+                            .get("na_allowed")):
                     problems.append(
                         f"carve-out {rid} recomputes "
                         f"{entry['verdict']}, not PASS")

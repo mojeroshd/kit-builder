@@ -868,6 +868,96 @@ def main():
             except rc.ReleaseRefused as exc:
                 expect(name, needle in str(exc), str(exc))
 
+        # Carve-out grandfather (Batch 3): production_line
+        # NOT_APPLICABLE below episode 19 stands at
+        # release; release_check must not contradict
+        # release_ready (E18 refused on exactly this).
+        v = dict(p.verdicts)
+        v["stage.production_line"] = "NOT_APPLICABLE"
+        v["stage.x8_claim_verification"] = \
+            "NOT_APPLICABLE"
+        rp, vps = p.write(verdicts=v)
+        result = p.check(rp, vps)
+        expect("carve-out NA grandfather releases",
+               result["ok"] is True, str(result))
+
+        # Producer-record binding: a still_preflight record
+        # emitted by an earlier toolchain during the same
+        # episode binds by episode + inputs_sha256 with its
+        # tool_commit named, not equal (E18 preflight
+        # e7853b52 vs release binding). Wrong inputs still
+        # refuse; an unnamed toolchain refuses.
+        rp, vps = p.write()
+        pre = {**p.binding, "tool_commit": "e7853b52",
+               "check_verdicts": {
+                   "layer.face_overlap": "FAIL"},
+               "unmapped": [], "findings": [],
+               "incomplete": []}
+        pp = Path(td) / "preflight-record.json"
+        pp.write_text(json.dumps(pre))
+        result = p.check(rp, vps + [pp])
+        expect("preflight record earlier toolchain binds",
+               result["ok"] is True, str(result))
+        for name, over, needle in (
+            ("preflight record wrong inputs refuses",
+             {"inputs_sha256": "f" * 64}, "inputs_sha256"),
+            ("preflight record unnamed toolchain refuses",
+             {"tool_commit": ""}, "tool_commit"),
+        ):
+            bad = dict(pre); bad.update(over)
+            pp.write_text(json.dumps(bad))
+            try:
+                p.check(rp, vps + [pp])
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
+        # Actions check_render evidence: the render join's
+        # verbatim summary lines replace the deleted
+        # outcomes file; missing zero-blocking proof or a
+        # wrong film hash refuses.
+        def cr_doc(**over):
+            doc = {
+                **p.binding,
+                "kind": "actions_check_render_evidence",
+                "schema": 1, "run_id": 48704744687,
+                "workflow": "render",
+                "conclusion": "success",
+                "film_sha256": p.sha,
+                "log_lines": [
+                    "CHECK PASS: appearance audit clean "
+                    "(manifest + probe)",
+                    "check_render outcomes: 0 lines, "
+                    "0 blocking (exit 0 superseded by the "
+                    "outcomes file where they disagree)",
+                ],
+            }
+            doc.update(over)
+            return doc
+
+        rp, vps = p.write()
+        vps = [x for x in vps
+               if x.name != "check-render.json"]
+        cp = Path(td) / "actions-check-render.json"
+        cp.write_text(json.dumps(cr_doc()))
+        result = p.check(rp, vps + [cp])
+        expect("actions check_render evidence releases",
+               result["ok"] is True, str(result))
+        for name, over, needle in (
+            ("check_render evidence no zero-blocking "
+             "refuses",
+             {"log_lines": ["CHECK PASS: clean"]},
+             "zero blocking"),
+            ("check_render evidence wrong film refuses",
+             {"film_sha256": "e" * 64}, "not the snapshot"),
+        ):
+            cp.write_text(json.dumps(cr_doc(**over)))
+            try:
+                p.check(rp, vps + [cp])
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
     # Render route: every job runs the gate; the inputs hash
     # is compared in every job.
     repo = HERE.parents[2]

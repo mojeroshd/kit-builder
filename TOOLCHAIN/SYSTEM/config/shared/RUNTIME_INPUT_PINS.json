@@ -2405,8 +2405,8 @@
         "bytes": 269
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check.py": {
-        "sha256": "1f8d17cf588f99766a7415c10c2ffe666170599573206e09976ab0d57626854c",
-        "bytes": 41007
+        "sha256": "b54da798779f7f689ca739b4aa4093bd7f3863bb50c88d38fae4b8fe56c95701",
+        "bytes": 46160
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py": {
         "sha256": "0107b7ba2f0ff1ae817e7915c6e8d8f21c3eecddd448fe8d831fc9ad210b4750",
