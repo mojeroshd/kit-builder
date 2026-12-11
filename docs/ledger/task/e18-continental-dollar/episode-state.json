@@ -58,7 +58,7 @@
       "prev_digest": "df2772a2feef32115d30ea88784a8ffbf2945b982e7877ae20b1378e1df66acc",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T05:30:50+00:00",
-      "sha256": "054d442e2e20e9e3b10c5f5a33d8f028cf93f993c4ad1924cff9981ed4adb13e"
+      "sha256": "ed1bba6fb09e0d0a3f5272ab8938420414f5d45a82346bdb03921fb5678c27a8"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -286,5 +286,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "01c10678bcb304b6f263246949d250a8a6283ed9d75f032e01529d1961de1f4f"
+  "state_sha256": "368c46a632af05df5cba0f69d9615c9d7e0b87dba6bc37d32469c3717055e0df"
 }
