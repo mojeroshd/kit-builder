@@ -1,11 +1,12 @@
 # E19 — The Greenbacks: scene design prep (DRAFT)
 
 Status: design prep only. Narration is a draft for text lock
-(Sol run 2026-12-11; Duck/Gemini/Hark pending), so shot
+(Sol + Duck + Gemini run 2026-12-11, synthesis adopted;
+Hark pending from owner), so shot
 boundaries follow its eight sections sentence by sentence and
 must be re-cut if text lock moves a sentence. Timings in
 `shotlist-draft.json` are placeholders from word counts
-(2.75 words/s, 2.4 s floor; 1,729 spoken words ≈ 640 s +
+(2.75 words/s, 2.4 s floor; 1,752 spoken words ≈ 637 s +
 6.5 s EndCard ≈ 646 s) — replaced wholesale by acoustic
 alignment at voice stage. Assets are scout ids from
 `images/scout.md` (58 scouted, Arkivism not yet searched);
@@ -14,8 +15,16 @@ credits are NOT done. No commit with this prep.
 
 Angle: incidence ledger — $100 paper in July 1864 through
 four hands (soldier, wage-earner, farmer/debtor, bondholder),
-two-doors statute beat inside it. EndCard: NEXT ·
-THE VOLCKER SHOCK.
+two-doors statute beat inside it (شورا confirmed 2026-12-11:
+Duck + Gemini + Sol; reconciled figures as method).
+Hook: "So who paid for the other sixty-five?" — "pocketed"
+deleted (Duck + Gemini both flagged it promises a culprit).
+Pacing (Gemini, adopted): the four hands play as two opposing
+pairs — pair one paid in paper and bearing the cost (soldier,
+wage-earner), pair two on the other side of the rules
+(farmer/debtor gaining, bondholder protected in coin). No
+invented spreads: no numeric gap card between hands beyond
+ledgered figures. EndCard: NEXT · THE VOLCKER SHOCK.
 
 ## Shot count by type (89 shots)
 
@@ -76,17 +85,19 @@ sentence 6 splits across a PhotoCard + QuoteCard).
    lands on "thirty-five". Reprise in Machine after the
    premium card, now explained. The missing **about $65**
    (derived 100 − 35, C11) counts up in Exhibit and counts
-   down/spreads at "never in one pocket" (Machine).
+   down/spreads at "never paid by one hand" (Machine).
 2. **Premium 285** (Machine, C11): $100 gold = $285
-   greenbacks, count 100 → 285, label 11 JULY 1864.
+   greenbacks, count 100 → 285, on-screen label
+   11 JULY 1864 · THE PEAK, NOT A TYPICAL DAY (شورا caveat).
 3. **$150M × 3 → $450M authorised** (Rules, C03/C06/C07):
    stepped count 150 → 300 → 450 on the three act beats.
    Screen word is AUTHORISED; outstanding is "nearly $450M"
    only (C08), exact peak never shown (W-1/B4).
-4. **Customs about $102M vs interest about $54M** (Machine,
-   C14/C15): paired counts, FY ending June 1864, followed
-   immediately by the on-screen caveat "an upper bound, not
-   a coin ledger" (C16/W-3).
+4. **Customs about $102M vs total interest about $54M**
+   (Machine, C14/C15): paired counts, FY ending June 1864,
+   screen text says TOTAL INTEREST, followed immediately by
+   the on-screen caveat "TOTAL INTEREST — NOT ALL COIN · AN
+   UPPER BOUND, NOT A COIN LEDGER" (C16/W-3, شورا caveat).
 5. **Wholesale 185 → 90** (Ledger, C12/C29): chart if G3
    verifies (below), else counting card down 185 → 90 plus
    "about double" fixed-debt card (C29).
@@ -98,8 +109,9 @@ sentence 6 splits across a PhotoCard + QuoteCard).
    value — D16 factual pass must confirm this pairing.
 
 Other counting cards, each with claim ID in the shotlist:
-wages about +55% and retail about +79% (C13, unlike bases
-stated on screen, wholesale given no %); debt about $65M
+wages about +55% and retail about +79% (C13, on-screen label
+WAGES LAGGED PRICES, NO SINGLE PERCENTAGE — unlike bases
+stated, wholesale given no %, شورا caveat); debt about $65M
 1860 → more than $2B + about $151M/yr Aug 1865 (C18, lands
 "more than", never exact $2B); contraction to $356M Feb
 1868 (C19) and back to $382M after 1873 (C20); resumption
@@ -188,8 +200,9 @@ greenbacks, fractional specimen excluded.
 
 ## Risks / open items
 
-1. **Text not locked** — Duck/Gemini/Hark consultations
-   pending; any sentence move re-cuts shots. Design is
+1. **Text not locked** — Hark consultation pending from
+   owner; if it conflicts materially, revisit before lock.
+   Any sentence move re-cuts shots. Design is
    sentence-mapped so re-cut is mechanical.
 2. **G3 wholesale series** pointer-grade: chart 2 is
    conditional (above). Also Mitchell wage/retail tables to

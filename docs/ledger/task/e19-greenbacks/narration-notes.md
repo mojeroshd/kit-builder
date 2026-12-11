@@ -16,17 +16,21 @@ figures as discipline. Hook figure corrected at research: the
 July 1864 low is about thirty-five gold cents (C11), not the
 thirty-nine cents in the competitor field, so the missing share
 is sixty-five, and the narration answers the hook honestly —
-nobody pocketed it in one handful. E18's EndCard promised this
+no one person paid it in one handful ("pocketed" deleted
+2026-12-11: Duck + Gemini both flagged it promises a culprit;
+hook now "So who paid for the other sixty-five?").
+E18's EndCard promised this
 episode; E19's EndCard names THE VOLCKER SHOCK.
-Status: DRAFT for text lock — Sol consultation run 2026-12-11;
-Duck, Gemini and Hark prompts pending (shora-angle-decision.md).
+Status: DRAFT for text lock — Sol, Duck and Gemini
+consultations run 2026-12-11, synthesis adopted; Hark pending
+from owner (shora-angle-decision.md).
 Source discipline: every figure, date and claim below traces to
 claim-ledger.csv / claims.md in confirmed or corrected form
 only; claim IDs are cited in the non-spoken footnotes. Banned
 claims B1-B10 (banned-claims.json) do not appear. Quotations are
 confined to preserved snapshots in research/sources/ and
 declared in quotes-plan.json. All spoken numbers are spelled
-out, including years. Spoken word count: 1,748 words across the
+out, including years. Spoken word count: 1,752 words across the
 eight sections (header, footnotes and trap list not spoken).
 Music rule: when a track ends, the next rotation track goes on
 the timeline — the bed never runs out before the film ends.

@@ -1,6 +1,6 @@
 # شورا angle decision — Episode 19, The Greenbacks (2026-12-11)
 
-## Decision (on the evidence available; two voices + Hark pending)
+## Decision (Sol + Duck + Gemini received 2026-12-11; Hark pending)
 
 Spine: **incidence ledger** (comparison.md angle 1) — one
 hundred paper dollars in July 1864 through four hands (soldier,
@@ -16,7 +16,9 @@ definitions always stated (C27/W-5).
 Hook (first two spoken lines, query-matching): "What were
 greenbacks? In July eighteen sixty-four, a hundred paper
 dollars bought about thirty-five dollars in gold. So who
-pocketed the other sixty-five?"
+paid for the other sixty-five?" (Duck wording, adopted
+2026-12-11 — see synthesis below; earlier "who pocketed"
+deleted.)
 
 **Figure correction recorded:** the brief's "$39 / other $61"
 came from the competitor field (comparison.md title concept 1,
@@ -27,11 +29,11 @@ therefore uses **thirty-five / sixty-five**. Using 39/61 would
 have put a competitor's unverified number on screen against our
 own ledger.
 
-**Honesty guard adopted from Sol (below):** "who pocketed" is
-asked, then answered in the Exhibit — nobody pocketed it in one
-handful; the gold price is distinguished from home prices in
-the Machine, and each hand is a separate payment-rules
-question, not a slice of one traceable transfer.
+**Honesty guard adopted from Sol (below):** the Exhibit
+answers at once — no one person paid it in one handful; the
+gold price is distinguished from home prices in the Machine,
+and each hand is a separate payment-rules question, not a
+slice of one traceable transfer.
 
 EndCard NEXT = THE VOLCKER SHOCK. Present-day stakes closing:
 the mechanism restated (who is paid in what, who may refuse,
@@ -71,80 +73,93 @@ answer:
 
 Adopted: incidence lead kept; risk fix adopted in full
 (Exhibit answer + gold-vs-prices distinction + per-hand rules).
-Not adopted: dropping "who pocketed" from the hook — kept as
-the question the episode then corrects, mirroring E18's "who
-lost the other hundred and ninety-five million?" / "no one
-pocketed it". If Duck/Gemini/Hark converge against it, the
-fallback hook is Sol's wording above.
+Initially not adopted: dropping "who pocketed" from the hook,
+pending Duck/Gemini/Hark. Duck and Gemini then both flagged
+it (below), so it was dropped 2026-12-11 for Duck's wording.
 
-### Duck (Opus 5.5, Duck.ai) — PENDING, browser-only
+### Duck (Opus 5.5, Duck.ai) — RECEIVED 2026-12-11
 
-Not run by this station (no live browser). Exact prompt for
-parent/owner to run:
+Run by parent/owner on the prompt recorded in the previous
+revision of this file (identical prompt to all voices, facts
+limited to the ledger). Answer as relayed to this station
+2026-12-11 (summary of record; no verbatim text in hand):
 
-```
-You are one consultation voice for a 10-minute investigative
-documentary episode, "What Were Greenbacks?" (Civil War United
-States Notes). Answer briefly and concretely: (1) Is the
-proposed angle the strongest, or should another lead? (2) Is
-the hook honest and gripping? (3) Name the single biggest risk
-and one fix. Do not invent facts; use only the facts below.
+- Angle confirmed: incidence ledger leads, two-doors beat
+  inside it, reconciled figures as method.
+- Hook flagged: "pocketed" promises a culprit the episode
+  then has to take back. Proposed wording: "What were
+  greenbacks? In July eighteen sixty-four, a hundred paper
+  dollars bought about thirty-five dollars in gold. So who
+  paid for the other sixty-five?"
+- On-screen caveats required: July 11 1864 labelled the
+  peak, not a typical day; customs about $102M vs interest
+  about $54M labelled total interest, not all coin; wages
+  lagged prices with no single percentage.
 
-Verified facts: Legal Tender Act Feb 25 1862 authorised $150M
-United States Notes, legal tender for all debts public and
-private EXCEPT duties on imports and interest on bonds/notes,
-which were paid in coin; customs coin was set apart first for
-coin interest. Two more $150M acts followed (July 1862, March
-1863), $450M authorised total, nearly $450M outstanding early
-1864. Gold premium peak July 11 1864: 285 paper dollars per
-100 in gold; the greenback was worth about 35 gold cents.
-Wartime wages rose materially less than prices (bases differ;
-no single real-wage percentage). Customs receipts FY1864
-about $102M against total interest expenditure about $54M (not
-all of it coin interest). Resumption Jan 1 1879 at par; only
-about $4M redeemed by May 1879; Congress had halted
-contraction in 1878 at about $347M and required redeemed
-notes to be paid out again.
+### Gemini (Gemini web, fast) — RECEIVED 2026-12-11
 
-Proposed angle (incidence ledger): follow one hundred paper
-dollars in July 1864 through four hands - soldier,
-wage-earner, farmer/debtor, bondholder - asking who pocketed
-the other sixty-five dollars of gold value, then answering
-honestly that nobody pocketed it in one handful; the two-doors
-statute beat inside it; reconciled figures as discipline.
-Alternatives: (2) two doors sized as amounts; (3) the numbers
-nobody reconciles.
+Run by parent/owner on the identical prompt. Answer as
+relayed to this station 2026-12-11 (summary of record):
 
-Proposed hook, first two lines: "What were greenbacks? In
-July 1864, a hundred paper dollars bought about thirty-five
-dollars in gold. So who pocketed the other sixty-five?"
+- Angle confirmed: incidence ledger lead, two-doors beat
+  inside, reconciled figures as method.
+- Hook flagged independently: "pocketed" promises a
+  culprit — same objection as Duck and Sol.
+- Same on-screen caveats: peak-not-typical July 11 1864;
+  total interest not all coin; wages lagged, no single
+  percentage.
+- Pacing fix: play the four hands as two opposing pairs
+  (paid-in-paper pair bearing the cost; debtor/bondholder
+  pair on the other side of the rules), and invent no
+  numeric spreads between hands.
 
-Competitor field: one breakout adjacent video (greenbacks
-only its final act), one strong 20-minute direct competitor
-covering two doors and qualitative incidence, tail near zero
-views. Our film about 10 minutes, documents on screen.
-```
+## Synthesis (adopted 2026-12-11)
 
-### Gemini (Gemini web) — PENDING, browser-only
+Three voices converge; no voice dissents on the angle.
+Adopted and applied to narration.md + build/design.md +
+build/shotlist-draft.json the same day:
 
-Not run by this station (no live browser). Exact prompt for
-parent/owner to run: identical to the Duck prompt above,
-word for word, so the answers are comparable.
+1. Angle stands: incidence ledger lead, two-doors statute
+   beat inside, reconciled figures as method.
+2. Hook: Duck's "So who paid for the other sixty-five?"
+   replaces "who pocketed"; Exhibit answer reworded "No
+   one person paid it in one handful"; Machine close
+   "never paid by one hand". No "pocketed" promise remains
+   on any spoken or on-screen surface.
+3. On-screen caveats bound into design + shotlist:
+   premium card labelled "11 JULY 1864 · THE PEAK, NOT A
+   TYPICAL DAY"; customs/interest cards read "TOTAL
+   INTEREST" with caveat "TOTAL INTEREST — NOT ALL COIN ·
+   AN UPPER BOUND, NOT A COIN LEDGER"; wages card labelled
+   "WAGES LAGGED PRICES, NO SINGLE PERCENTAGE" (unlike
+   bases, wholesale no %).
+4. Gemini pacing: four hands as two opposing pairs, no
+   invented spreads (design.md).
+5. X8 claim verification re-run after the hook edit;
+   figure accounting unchanged (same figures, new verb).
+   Result recorded in the commit and claim-verification
+   notes.
+6. Hark still pending from owner; if it conflicts
+   materially, revisit before text lock. Text is NOT
+   locked by this synthesis.
 
 ### Hark (owner-run) — PENDING
 
-Exact prompt for the owner to hand to Hark: identical to the
-Duck prompt above, word for word. Any new point folds in
-before text lock; no answer is assumed here.
+Prompt handed to owner: identical to the prompt the other
+voices ran (previous revision of this file). Any new point
+folds in before text lock; if Hark conflicts materially
+with the synthesis above, the angle/hook decision reopens
+before lock. No answer is assumed here.
 
 ## Dissent risks (recorded, not resolved)
 
-1. **Hook honesty (Sol, already dissenting in part):** "who
-   pocketed the other sixty-five" can be heard as asserting a
-   traceable transfer. Mitigation in draft: immediate Exhibit
-   correction + gold-vs-prices distinction. Residual risk: a
-   viewer who leaves in the first minute keeps the wrong model.
-   Fallback hook recorded above.
+1. **Hook honesty — RESOLVED 2026-12-11:** Sol, Duck and
+   Gemini all flagged "who pocketed" as promising a culprit /
+   traceable transfer. Hook changed to Duck's "who paid for
+   the other sixty-five", Exhibit correction kept. Residual
+   risk stands only in weaker form: a viewer leaving in the
+   first minute may still hear a single payer; the Exhibit
+   answer is the mitigation.
 2. **Soldier hand has no ledgered pay figure.** The hand is
    illustrative under C30 (fixed incomes lagged); no amount is
    stated. A dissenting voice may want the soldier cut or a
@@ -155,7 +170,7 @@ before text lock; no answer is assumed here.
    G3). The Ledger section's "about half / about double" rests
    on it. If re-verification moves the index values, those two
    spoken forms must move with it before lock.
-4. **Length:** 1,729 spoken words is at the long end of the
+4. **Length:** 1,752 spoken words is at the long end of the
    brief's range; Rules and Machine run above their STORY_FORMAT
    shares (within the ±5-point flex). A voice favouring angle 2
    or 3 would cut the court beat first; it is kept because the

@@ -97,7 +97,7 @@
     "sentences": [
      "Exhibit:3"
     ],
-    "text": "So who pocketed the other sixty-five?",
+    "text": "So who paid for the other sixty-five?",
     "words": 6,
     "timing": "PLACEHOLDER word-count 2.75wps, min 2.4s \u2014 replace with acoustic alignment"
    },
@@ -146,7 +146,7 @@
      "Exhibit:4",
      "Exhibit:5"
     ],
-    "text": "Nobody pocketed it in one handful, and that is exactly why the story matters. The missing sixty-five was not stolen from a vault.",
+    "text": "No one person paid it in one handful, and that is exactly why the story matters. The missing sixty-five was not stolen from a vault.",
     "words": 23,
     "timing": "PLACEHOLDER word-count 2.75wps, min 2.4s \u2014 replace with acoustic alignment"
    },
@@ -156,12 +156,12 @@
     "file": "treasury-cash-room.jpg",
     "source": "images/scout.md provisional \u2014 pool/licence/Arkivism pending"
    },
-   "screen_text": "NOBODY POCKETED IT IN ONE HANDFUL",
+   "screen_text": "NO ONE PERSON PAID IT IN ONE HANDFUL",
    "claim_ids": [],
    "design_note": "Treasury cash room backing; no vault imagery implying theft",
    "props": {
     "statement": {
-     "text": "NOBODY POCKETED IT IN ONE HANDFUL",
+     "text": "NO ONE PERSON PAID IT IN ONE HANDFUL",
      "zone": "center",
      "out": 8.36,
      "reveal": "word-by-word at acoustic onsets (alignment later)"
@@ -977,7 +977,7 @@
    "claim_ids": [
     "C11"
    ],
-   "design_note": "HERO count 100\u2192285 on \"two hundred and eighty-five\"; label 11 JULY 1864",
+   "design_note": "HERO count 100\u2192285 on \"two hundred and eighty-five\"; on-screen label 11 JULY 1864 \u00b7 THE PEAK, NOT A TYPICAL DAY (\u0634\u0648\u0631\u0627 caveat adopted 2026-12-11)",
    "props": {
     "value": {
      "text": "PREMIUM 285: $100 GOLD = $285 GREENBACKS",
@@ -1231,7 +1231,7 @@
    "claim_ids": [
     "C13"
    ],
-   "design_note": "Count 0\u219255; label ABOVE PRE-WAR \u00b7 JULY 1865; \"about\" mandatory",
+   "design_note": "Count 0\u219255; on-screen label ABOVE PRE-WAR \u00b7 JULY 1865 \u00b7 WAGES LAGGED PRICES, NO SINGLE PERCENTAGE (unlike bases; \u0634\u0648\u0631\u0627 caveat adopted 2026-12-11); \"about\" mandatory",
    "props": {
     "value": {
      "text": "WAGES about +55%",
@@ -1592,7 +1592,7 @@
     "file": "note-1000-1863.jpg",
     "source": "images/scout.md provisional \u2014 pool/licence/Arkivism pending"
    },
-   "screen_text": "CUSTOMS about $102M vs INTEREST about $54M",
+   "screen_text": "CUSTOMS about $102M vs TOTAL INTEREST about $54M",
    "claim_ids": [
     "C14",
     "C15"
@@ -1600,7 +1600,7 @@
    "design_note": "HERO paired count: customs 0\u2192102, interest 0\u219254; label FY ENDING JUNE 1864; NOT a bar chart of near-equals \u2014 values differ ~2x, counting cards carry it",
    "props": {
     "value": {
-     "text": "CUSTOMS about $102M vs INTEREST about $54M",
+     "text": "CUSTOMS about $102M vs TOTAL INTEREST about $54M",
      "count": true,
      "anchors": [
       {
@@ -1641,14 +1641,14 @@
     "file": "chase-annual-report-1862-fraser.jpg",
     "source": "images/scout.md provisional \u2014 pool/licence/Arkivism pending"
    },
-   "screen_text": "AN UPPER BOUND, NOT A COIN LEDGER",
+   "screen_text": "TOTAL INTEREST \u2014 NOT ALL COIN \u00b7 AN UPPER BOUND, NOT A COIN LEDGER",
    "claim_ids": [
     "C16"
    ],
    "design_note": "Caveat on screen in words (W-3); document backing, no DocPage claim",
    "props": {
     "statement": {
-     "text": "AN UPPER BOUND, NOT A COIN LEDGER",
+     "text": "TOTAL INTEREST \u2014 NOT ALL COIN \u00b7 AN UPPER BOUND, NOT A COIN LEDGER",
      "zone": "center",
      "out": 7.27,
      "reveal": "word-by-word at acoustic onsets (alignment later)"
@@ -1785,7 +1785,7 @@
     "sentences": [
      "Machine:31"
     ],
-    "text": "The sixty-five was never in one pocket.",
+    "text": "The sixty-five was never paid by one hand.",
     "words": 7,
     "timing": "PLACEHOLDER word-count 2.75wps, min 2.4s \u2014 replace with acoustic alignment"
    },
@@ -1795,14 +1795,14 @@
     "file": "note-100-1863.jpg",
     "source": "images/scout.md provisional \u2014 pool/licence/Arkivism pending"
    },
-   "screen_text": "about $65 \u2014 NEVER IN ONE POCKET",
+   "screen_text": "about $65 \u2014 NEVER PAID BY ONE HAND",
    "claim_ids": [
     "C11"
    ],
    "design_note": "Count-down reprise 65\u21920 spread visual; derived figure labelled about",
    "props": {
     "value": {
-     "text": "about $65 \u2014 NEVER IN ONE POCKET",
+     "text": "about $65 \u2014 NEVER PAID BY ONE HAND",
      "count": true,
      "anchors": [
       {
