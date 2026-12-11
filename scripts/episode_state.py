@@ -204,6 +204,8 @@ def main(argv=None):
     r.add_argument('--stills-review')
     r.add_argument('--factual-review')
     r.add_argument('--demand-evidence')
+    r.add_argument('--comparison-evidence')
+    r.add_argument('--claim-verification')
     r.add_argument('--line-checklist')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
@@ -312,6 +314,32 @@ def main(argv=None):
                 demand_evidence = json.loads(
                     Path(a.demand_evidence).read_text(
                         encoding='utf-8'))
+            comparison_evidence = None
+            if a.comparison_evidence is not None:
+                comparison_evidence = json.loads(
+                    Path(a.comparison_evidence).read_text(
+                        encoding='utf-8'))
+            claim_verification = None
+            if a.claim_verification is not None:
+                # A bare artifact path binds {artifact, sha256}
+                # packet-relative; a JSON file holding that
+                # record is also accepted.
+                raw = Path(a.claim_verification).read_text(
+                    encoding='utf-8')
+                try:
+                    parsed = json.loads(raw)
+                except ValueError:
+                    parsed = None
+                if isinstance(parsed, dict) and parsed.get(
+                        'artifact'):
+                    claim_verification = parsed
+                else:
+                    import hashlib as _hl
+                    claim_verification = {
+                        'artifact': a.claim_verification,
+                        'sha256': _hl.sha256(
+                            Path(a.claim_verification)
+                            .read_bytes()).hexdigest()}
             line_checklist = None
             if a.line_checklist is not None:
                 line_checklist = json.loads(
@@ -352,6 +380,8 @@ def main(argv=None):
                                  stills_review=stills_review,
                                  factual_review=factual_review,
                                  demand_evidence=demand_evidence,
+                                 comparison_evidence=comparison_evidence,
+                                 claim_verification=claim_verification,
                                  line_checklist=line_checklist,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,

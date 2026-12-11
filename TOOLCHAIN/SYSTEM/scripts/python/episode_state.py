@@ -4426,6 +4426,14 @@ def _line_checklist_errors(stage, entry, base=None,
                     bad = True
                     continue
                 evidences.append((artifact, raw))
+            if not bad and not evidences:
+                # E19 defect: an empty evidence list ticked
+                # done with no producer artifact at all
+                # (thumbnails_3 sealed with zero thumbnails).
+                problems.append(
+                    'item ' + item + ' is ticked done but '
+                    'binds no evidence file — absence is '
+                    'never a pass')
             if not bad and evidences:
                 # One file / one hash may not tick two
                 # distinct items unless the sharing is
@@ -12116,7 +12124,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  backfill_register=None, preflight=None,
                  library_version=None, factual_review=None,
                  catalogue_topic=None, catalogue_path=None,
-                 demand_evidence=None, line_checklist=None):
+                 demand_evidence=None, line_checklist=None,
+                 comparison_evidence=None,
+                 claim_verification=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -12457,6 +12467,15 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['factual_review'] = factual_review
     if demand_evidence is not None:
         entry['demand_evidence'] = demand_evidence
+    # E19 defect fix: the comparison floor (M1) and X8 judges
+    # read entry['comparison_evidence'] /
+    # entry['claim_verification'], but the recorder had no
+    # way to bind either — the first episode under both
+    # rules could not seal comparison or text_lock at all.
+    if comparison_evidence is not None:
+        entry['comparison_evidence'] = comparison_evidence
+    if claim_verification is not None:
+        entry['claim_verification'] = claim_verification
     if line_checklist is not None:
         entry['line_checklist'] = line_checklist
     if byte_source is not None:
@@ -12494,6 +12513,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                              ('factual_review', factual_review),
                              ('demand_evidence',
                               demand_evidence),
+                             ('comparison_evidence',
+                              comparison_evidence),
+                             ('claim_verification',
+                              claim_verification),
                              ('line_checklist',
                               line_checklist)):
         absolute = _absolute_binding_paths(structure)
