@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.heritech.com/yamaguchy/library/root/root_07.html",
+  "final_url": "https://www.heritech.com/yamaguchy/library/root/root_07.html",
+  "http_status": 200,
+  "response_sha256": "11a53797f446ec600cdc1d68535bf2b1b5bf96ac8a0469e394722429b465ad0b",
+  "response_bytes": 101027,
+  "snapshot_sha256": "1d60c17c4ba7f18879e73a37e2a06f232f39b8372975069021b14223f7e6bb2a",
+  "fetched_at": "2026-12-11T19:22:30.038605+00:00"
+}

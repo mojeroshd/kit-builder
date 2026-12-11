@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://ia801805.us.archive.org/16/items/sim_bankers-magazine_1874-12_9_6/sim_bankers-magazine_1874-12_9_6.pdf",
+  "final_url": "https://ia801805.us.archive.org/16/items/sim_bankers-magazine_1874-12_9_6/sim_bankers-magazine_1874-12_9_6.pdf",
+  "http_status": 200,
+  "response_sha256": "5e5d864c998478be3c39b310d37f7b5d50ebcb03e83fdb8880ea946eb31a7880",
+  "response_bytes": 16878205,
+  "snapshot_sha256": "d9d4d0fcf079f111408dcab3943172038f65d1b231eee57f7bed0287c3942149",
+  "fetched_at": "2026-12-11T19:22:33.133411+00:00"
+}

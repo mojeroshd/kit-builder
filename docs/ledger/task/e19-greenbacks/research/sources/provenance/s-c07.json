@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.govinfo.gov/content/pkg/STATUTE-12/pdf/STATUTE-12-Pg709.pdf",
+  "final_url": "https://www.govinfo.gov/content/pkg/STATUTE-12/pdf/STATUTE-12-Pg709.pdf",
+  "http_status": 200,
+  "response_sha256": "4834eb19760e9f4d94451217ed71d320ce10f2f7c8b28b54db3680f2fb32679a",
+  "response_bytes": 385864,
+  "snapshot_sha256": "00443b5747cf7d5c1b229ad83cbebaf23804c5a272d9f4e100aa8514ace2c6c5",
+  "fetched_at": "2026-12-11T19:23:44.545758+00:00"
+}

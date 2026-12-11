@@ -5,21 +5,20 @@
   "stages": {
     "topic": {
       "artifact": "research-brief.md",
-      "attestations": [],
       "date": "2026-12-11",
       "demand_evidence": {
         "autocomplete": {
           "artifact": "demand/autocomplete-what-were-greenback-2026-12-11.json",
-          "sha256": "1bbfe86b0f40db0af7d1dd9a1122c3f5c736e16edbd4d1fd91b177ddf6808881"
+          "sha256": "500aec991d422e5b1e7c3620b805b99f7cd28eeb09afe81c37c2ac54e111ceb0"
         },
         "outlier": {
           "artifact": "demand/outlier-what-were-greenbacks/outlier-2026-12-11.json",
-          "sha256": "6147e6aa8520ac2a64e8ccf04ecfaa857903486128d72bb4dd517eeb052fc643"
+          "sha256": "4b0641b396e68f2c7ca9ea1c158d6949d700e8fb66fc8561744c1fdf3da339dd"
         },
         "query": "what were greenbacks",
         "trends": {
           "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-          "sha256": "e19a46ff18a993009e11437cecd364220610221e03ab20da7b3ab7cd1e6f017f"
+          "sha256": "f8dedc97af03024daf56aa520b7f41fd84fe282309b4964c916f35a1eb29de1f"
         }
       },
       "line_checklist": {
@@ -33,7 +32,7 @@
         "demand_evidence": {
           "evidence": {
             "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-            "sha256": "e19a46ff18a993009e11437cecd364220610221e03ab20da7b3ab7cd1e6f017f"
+            "sha256": "f8dedc97af03024daf56aa520b7f41fd84fe282309b4964c916f35a1eb29de1f"
           },
           "status": "done"
         }
@@ -44,5 +43,5 @@
       "sha256": "9f063824373d9c2073d73d664ed41c3352e548f7fb9aa491b2c4c93adacbf062"
     }
   },
-  "state_sha256": "88bb210dc3221019efa3f53d8b926be26b21c216708b18e500725cd50b4db90c"
+  "state_sha256": "f5773b47646395eb271e19b7b567cd3c73e7ecdb9f7013db7913ba519b9c5d02"
 }
