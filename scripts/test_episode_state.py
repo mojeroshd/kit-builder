@@ -4952,6 +4952,16 @@ class EnforcementDrift(unittest.TestCase):
                 entry('topic', 'topic.md', '2026-12-10',
                       '2026-12-10T09:00:00+00:00'),
                 base=base))
+        # X8: text_lock entry of episode 19 with no claim
+        # verification bound (E18 B-3).
+        fired[('text_lock', 'X8')] = any(
+            'X8 claim verification' in x for x in
+            E.stage_rule_errors(
+                record19, 'text_lock',
+                entry('text_lock', 'narration.txt',
+                      '2026-12-10',
+                      '2026-12-10T09:00:00+00:00'),
+                base=base))
         # V1: voice entry with no counts at all.
         fired[('voice', 'V1')] = any(
             'synthesis_requests' in x for x in errs(
@@ -8328,6 +8338,119 @@ class DemandEvidenceGate(EpisodeStateFixture):
             self.assertTrue(any('autocomplete artifact' in e
                                 and 'date' in e
                                 for e in errs), (day, errs))
+
+
+
+class ClaimVerificationGate(EpisodeStateFixture):
+    """E18 B-3 (2026-12-10): from episode 19 the
+    text_lock seal refuses without a completed
+    claim-verification artifact bound to the locked
+    narration bytes (rule X8), or an X8 register
+    waiver. E18 and earlier are exempt."""
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e19-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'narration.txt').write_text(
+            'Sixty-three million in 1778.\n',
+            encoding='utf-8')
+
+    def _doc(self, **over):
+        raw = (self.packet / 'narration.txt').read_bytes()
+        doc = {
+            'schema': 'timeledger.claim-verification.v1',
+            'date': '2026-12-10',
+            'narration_sha256':
+                hashlib.sha256(raw).hexdigest(),
+            'claims': [
+                {'id': 'C01', 'verdict': 'supported',
+                 'source': 'ledger C01, source p.1'},
+                {'id': 'C02', 'verdict': 'corrected',
+                 'source': 'ledger C02, source p.2'}],
+            'unresolved': []}
+        doc.update(over)
+        return doc
+
+    def _binding(self, doc):
+        raw = (json.dumps(doc) + '\n').encode()
+        (self.packet / 'claim-verification.json') \
+            .write_bytes(raw)
+        return {'artifact': 'claim-verification.json',
+                'sha256': hashlib.sha256(raw).hexdigest()}
+
+    def _errors(self, entry, episode='e19-fixture'):
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return [e for e in E.stage_rule_errors(
+            record, 'text_lock', entry, base=self.packet,
+            record_path=self.state) if 'X8' in e]
+
+    def _entry(self, binding=None):
+        raw = (self.packet / 'narration.txt').read_bytes()
+        entry = {'artifact': 'narration.txt',
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': '2026-12-10', 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': attest('text_lock')}
+        if binding is not None:
+            entry['claim_verification'] = binding
+        return entry
+
+    def test_no_claim_verification_refuses(self):
+        errs = self._errors(self._entry())
+        self.assertTrue(any(
+            'no claim_verification' in e for e in errs),
+            errs)
+
+    def test_complete_verification_passes(self):
+        self.assertEqual(self._errors(self._entry(
+            self._binding(self._doc()))), [])
+
+    def test_unsupported_claim_refuses(self):
+        doc = self._doc(claims=[
+            {'id': 'C01', 'verdict': 'unsupported',
+             'source': 'ledger C01'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('blocks the text lock' in e
+                            for e in errs), errs)
+
+    def test_wrong_narration_hash_refuses(self):
+        doc = self._doc(narration_sha256='0' * 64)
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('different text' in e
+                            for e in errs), errs)
+
+    def test_postdated_and_unresolved_refuse(self):
+        for over in ({'date': '2026-12-11'},
+                     {'unresolved': ['C09']},
+                     {'claims': []}):
+            errs = self._errors(self._entry(
+                self._binding(self._doc(**over))))
+            self.assertTrue(errs, over)
+
+    def test_register_waiver_passes(self):
+        doc = json.loads(
+            self.register_path.read_text(encoding='utf-8'))
+        rel = self.state.resolve().relative_to(
+            self.register_path.resolve().parents[1]) \
+            .as_posix()
+        doc['exceptions'].append(register_row(
+            'W-X8', rule='X8',
+            path=rel + ' (text_lock stage only)'))
+        self.register_path.write_text(json.dumps(doc),
+                                      encoding='utf-8')
+        self.assertEqual(self._errors(self._entry()), [])
+
+    def test_pre_e19_and_identityless_exempt(self):
+        for episode in ('e18-fixture', 'e17-fixture',
+                        'fixture'):
+            self.assertEqual(
+                self._errors(self._entry(),
+                             episode=episode), [], episode)
 
 
 if __name__ == '__main__':

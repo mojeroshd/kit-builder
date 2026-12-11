@@ -586,6 +586,21 @@ COMPARISON_FLOOR_FROM_EPISODE = 19
 # in this era (the AUDIT_SEAL_FROM_EPISODE pattern).
 DEMAND_EVIDENCE_FROM_EPISODE = 19
 DEMAND_EVIDENCE_RULE = 'T6'
+# Claim verification before text lock (owner rebuke,
+# 2026-12-10; E18 B-3): the factual pass ran AFTER
+# narration + scenes, so a wrong 1779 figure (narration
+# "nearly as much again" vs ~$99M) forced re-lock,
+# re-narration and re-render. X3 was attestation only.
+# From this episode the text_lock seal machine-checks a
+# completed claim-verification artifact bound to the
+# locked narration bytes (rule X8, see
+# _claim_verification_errors), or an exceptions-register
+# row waiving X8 for this record's text_lock stage.
+# Episode-keyed only: E18 and every earlier entry are
+# exempt and never re-judged; an identity-less record
+# cannot prove it stands in this era.
+CLAIM_VERIFICATION_FROM_EPISODE = 19
+CLAIM_VERIFICATION_RULE = 'X8'
 # The stills-review gate (owner decision, 2026-11-23) applies to
 # scene_sample / full_render entries dated on or after this date;
 # earlier entries verify exactly as before. The cutoff is the day
@@ -644,6 +659,7 @@ STILLS_PROBE_VERDICTS = ('match', 'mismatch')
 # entries keep D12 as an attestation (see
 # _d12_machine_errors and the attestation assembly).
 MACHINE_RULES = {'topic': ('T6',),
+                 'text_lock': ('X8',),
                  'voice': ('V1',),
                  'scene_sample': ('D6', 'D12', 'D13', 'D14',
                                   'D15', 'D16'),
@@ -2299,6 +2315,161 @@ def _comparison_evidence_errors(entry, base=None,
             'waiving M1 for this record (docs/STAGE_RULES.md, '
             'M1; audit finding 1, owner order 2026-12-10)'
             for p in problems]
+
+
+# ------------------------------------------------------------------
+# Claim verification before text lock (E18 B-3; rule X8).
+# The factual/claim pass must COMPLETE before the text
+# locks: from CLAIM_VERIFICATION_FROM_EPISODE the
+# text_lock entry binds entry['claim_verification']
+# {artifact, sha256} to a typed artifact
+# (timeledger.claim-verification.v1) recording, per
+# claim, a verdict against its source, bound by hash to
+# the exact narration bytes being locked and dated on or
+# before the lock. Any unsupported/unresolved claim
+# refuses the seal — a wrong figure fails here, before
+# narration, scenes and render spend anything.
+# ------------------------------------------------------------------
+
+_CLAIM_VERDICTS = ('supported', 'corrected', 'removed')
+
+
+def _claim_verification_errors(entry, base=None,
+                               record_path=None,
+                               ep_num=None):
+    """The text_lock seal's claim-verification check (X8).
+
+    Era: CLAIM_VERIFICATION_FROM_EPISODE and later only,
+    judged on the record's episode identity; E18 and
+    every earlier entry are exempt, as is an
+    identity-less record. An applicable register row
+    waiving X8 for this record's text_lock stage stands
+    in place of the artifact.
+    """
+    if ep_num is None \
+            or ep_num < CLAIM_VERIFICATION_FROM_EPISODE:
+        return []
+    by_id, register_errors = _load_register()
+    if register_errors:
+        return ["stage 'text_lock' X8 claim verification "
+                'cannot be judged: the exceptions '
+                'register is defective: '
+                + '; '.join(register_errors)
+                + ' (docs/STAGE_RULES.md, X8)']
+    for row_id in sorted(by_id or {}):
+        if (by_id[row_id] or {}).get('rule') \
+                != CLAIM_VERIFICATION_RULE:
+            continue
+        _row, problems, _errs = _applicable_rows(
+            row_id, CLAIM_VERIFICATION_RULE, record_path,
+            'text_lock', _applicability_date(entry))
+        if not problems:
+            return []
+    prefix = "stage 'text_lock' X8 claim verification: "
+    suffix = (' — from episode '
+              + str(CLAIM_VERIFICATION_FROM_EPISODE)
+              + ' the text_lock seal requires a completed '
+              'claim-verification artifact bound to the '
+              'locked narration bytes, every claim '
+              'supported/corrected/removed against its '
+              'source, or an exceptions-register row '
+              'waiving X8 for this record '
+              '(docs/STAGE_RULES.md, X8; '
+              'docs/DECISIONS.md, 2026-12-10 claim '
+              'verification before text lock)')
+    binding = entry.get('claim_verification') \
+        if isinstance(entry, dict) else None
+    if not isinstance(binding, dict):
+        return [prefix + 'the text_lock entry carries no '
+                'claim_verification record {artifact, '
+                'sha256} — factual verification completes '
+                'before the text locks, not after '
+                'narration and scenes' + suffix]
+    problems = []
+    artifact = binding.get('artifact')
+    path = _packet_file(base, artifact) \
+        if isinstance(artifact, str) else None
+    if path is None:
+        return [prefix + 'claim_verification artifact '
+                + repr(artifact) + ' is not a preserved '
+                'packet file' + suffix]
+    raw = path.read_bytes()
+    if binding.get('sha256') != _digest(raw):
+        return [prefix + 'claim_verification artifact '
+                'SHA-256 does not match the preserved '
+                'bytes' + suffix]
+    try:
+        doc = json.loads(raw.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError) as exc:
+        return [prefix + 'claim_verification artifact is '
+                'unreadable: ' + str(exc) + suffix]
+    if not isinstance(doc, dict) or doc.get('schema') \
+            != 'timeledger.claim-verification.v1':
+        problems.append('artifact is not typed '
+                        'timeledger.claim-verification.v1')
+        doc = doc if isinstance(doc, dict) else {}
+    entry_date = _applicability_date(entry)
+    day = _parse_date(doc.get('date'))
+    if day is None:
+        problems.append('artifact records no parseable '
+                        'date')
+    elif entry_date is not None and day > entry_date:
+        problems.append(
+            'artifact is dated ' + str(day) + ', after '
+            'the text_lock entry — verification completes '
+            'before the lock, not after')
+    # Bound to the exact narration being locked: a
+    # verification of an earlier draft proves nothing
+    # about this text (the E18 B-3 shape).
+    narration_rel = entry.get('artifact')
+    narration_path = _packet_file(base, narration_rel) \
+        if isinstance(narration_rel, str) else None
+    if narration_path is not None:
+        actual = _digest(narration_path.read_bytes())
+        if doc.get('narration_sha256') != actual:
+            problems.append(
+                'artifact narration_sha256 does not match '
+                'the locked narration bytes — the '
+                'verification was run on a different text')
+    claims = doc.get('claims')
+    if not isinstance(claims, list) or not claims:
+        problems.append('artifact carries no claims list '
+                        '— an empty verification verifies '
+                        'nothing')
+        claims = []
+    seen = set()
+    for claim in claims:
+        if not isinstance(claim, dict):
+            problems.append('a claim row is not a record')
+            continue
+        cid = claim.get('id')
+        if not isinstance(cid, str) or not cid.strip():
+            problems.append('a claim row records no id')
+            continue
+        if cid in seen:
+            problems.append('claim ' + cid + ' is '
+                            'verified twice')
+        seen.add(cid)
+        verdict = claim.get('verdict')
+        if verdict not in _CLAIM_VERDICTS:
+            problems.append(
+                'claim ' + cid + ' verdict is '
+                + repr(verdict) + ' — only '
+                'supported/corrected/removed may lock; '
+                'an unsupported or unresolved claim '
+                'blocks the text lock')
+        source = claim.get('source')
+        if verdict != 'removed' and not (
+                isinstance(source, str)
+                and source.strip()):
+            problems.append('claim ' + cid + ' records '
+                            'no source it was verified '
+                            'against')
+    unresolved = doc.get('unresolved')
+    if unresolved:
+        problems.append('artifact records unresolved '
+                        'claims: ' + repr(unresolved))
+    return [prefix + p + suffix for p in problems]
 
 
 # ------------------------------------------------------------------
@@ -8168,6 +8339,12 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # the era predicate.
         errors.extend(_d12_machine_errors(entry, base=base,
                                           ep_num=ep_num))
+    if stage == 'text_lock':
+        # X8: claim verification completes BEFORE the
+        # lock (E18 B-3); era-gated inside.
+        errors.extend(_claim_verification_errors(
+            entry, base=base, record_path=record_path,
+            ep_num=ep_num))
     if stage == 'text_lock' and base is not None:
         # X5's mechanical half runs here (Batch 15: it used
         # to run only via a separate transition-path adapter

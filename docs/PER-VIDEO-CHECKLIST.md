@@ -8,6 +8,12 @@ over an unexplained item. Authority: `docs/DECISIONS.md`,
 2026-12-10 entries (search-first + demand evidence, December
 orders, per-video checklist).
 
+- [ ] **Claim verification complete (X8, from E19).** Every claim
+      and number in the narration checked against its source
+      BEFORE lock; the typed claim-verification artifact
+      (`timeledger.claim-verification.v1`, bound to the locked
+      narration hash, verdicts supported/corrected/removed, no
+      unresolved) named. The text_lock seal refuses without it.
 - [ ] **Topic + exact query + demand evidence.** The topic, the
       exact target query a viewer types, and the Gate-1 demand
       evidence recorded before lock: YouTube autocomplete
