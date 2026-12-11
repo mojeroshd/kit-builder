@@ -775,10 +775,96 @@ ATTESTATION_RULES = {
 # docs/audit/migration-ws5-dispositions-2026-12-10.md).
 CONVERTED_ATTESTATION_FROM_EPISODE = 18
 CONVERTED_ATTESTATION_RULES = {
-    'comparison': ('M3',),
+    # M1 joined 2026-12-10 (Batch C item 11): the
+    # comparison seal machine-checks the typed
+    # transcript/comments floor from episode 18
+    # (audit seal) / 19 (per-competitor floor), so its
+    # attestation line is deleted from episode 18 like
+    # the other converted rules — it was the one
+    # machine-enforced rule still tagged attestation.
+    'comparison': ('M1', 'M3'),
     'text_lock': (),
     'full_render': ('F1',),
     'final_package': ('P1', 'P2', 'P3', 'P7'),
+}
+# Batch C item 11 (2026-12-10): attestation deletion
+# from episode 19 where the typed production line now
+# covers the rule. Each deleted rule names the line
+# item / producer that carries its fact; the attestation
+# line is not demanded from E19 and refused if present
+# (the converted-rule pattern). Rules with no line or
+# producer coverage stay attested, named one by one in
+# ATTESTATION_KEPT_REASONS — no silent keeps. The three
+# sets (converted / line-covered / kept) partition
+# ATTESTATION_RULES exactly; the docs tests pin
+# STAGE_RULES [machine]/[line]/[attestation] tags
+# against them so drift fails CI.
+LINE_COVERED_ATTESTATION_FROM_EPISODE = 19
+LINE_COVERED_ATTESTATION_RULES = {
+    # T2 claim ledger opened -> X8 ledger binding +
+    # claims_verified; T5 catalogue -> catalogue_updated
+    # typed receipt.
+    'topic': ('T2', 'T5'),
+    # M2 comparison as content -> content_gap receipt.
+    'comparison': ('M2',),
+    # X1/X2 story review + FAILs fixed -> story_review
+    # receipt (unresolved empty); X3 claim mapping ->
+    # X8; X5/X7 quotes -> quotes_verified receipt
+    # (quote substring of narration + source locator
+    # machine-checked) + the quotes_plan gate.
+    'text_lock': ('X1', 'X2', 'X3', 'X5', 'X7'),
+    # V2/V3 voice/style/route + V4 plan caps ->
+    # single_take receipt (model/voice/style exact,
+    # one request, narration hash); V5 listening ->
+    # listening_check; V7 ASR exclusions ->
+    # alignment_checked (counted list).
+    'voice': ('V2', 'V3', 'V4', 'V5', 'V7'),
+    # D1 hero moments + D9 next question + D10 music
+    # covers film -> scenes_built receipt fields;
+    # D4 licences/Arkivism -> images_licences receipt.
+    'scene_sample': ('D1', 'D4', 'D9', 'D10'),
+    # F2 guarded route + F3 chunks -> render_complete
+    # receipt; F6 moving-video review -> cold_review
+    # derived tick (F7 triage).
+    'full_render': ('F2', 'F3', 'F6'),
+    # P4 titles/thumbnails/Studio order -> titles_3 +
+    # thumbnails_3 + studio_order receipts; P5 final
+    # checks + cold pass -> final_checks + cold_review
+    # + owner_viewing_approval ticks.
+    'final_package': ('P4', 'P5'),
+}
+ATTESTATION_KEPT_REASONS = {
+    'T1': 'topic quality/US-connection centrality is a '
+          'human judgement no line item records',
+    'T3': 'input-origin labelling across all inputs; '
+          'only competitor transcripts bind origin today',
+    'T4': 'entity-name fidelity/conflict gaps are '
+          'research judgement, not a line receipt field',
+    'X4': 'duration plan binding has no line item',
+    'X6': 'story-format section shares have no line '
+          'item or producer',
+    'V6': 'whole-take repair judgement (defect proof) '
+          'is human; the take receipt counts repairs '
+          'but does not judge the proof',
+    'D2': 'series motif craft judgement, no receipt '
+          'field proves it',
+    'D3': 'map-flow treatment is a design judgement',
+    'D5': 'on-screen credit/AI-image rules are '
+          'per-shot judgements the licence receipt '
+          'does not carry',
+    'D7': 'highlight/typography placement is judged '
+          'on frames, no line producer records it',
+    'D8': 'one-job-per-scene is a design judgement',
+    'D11': 'cold-open/motion quality is a design '
+           'judgement',
+    'F4': 'no-re-encode/determinism of delivered bytes '
+          'is only partly receipted (deterministic flag); '
+          'F9 is advisory, so the attestation stays',
+    'F5': 'check-list governance under the lean '
+          'contract has no per-episode producer',
+    'P6': 'packs/releases are conditional work with no '
+          'per-episode producer (packs_in_github was '
+          'removed from the line for this reason)',
 }
 # Rules adopted after the stage-rules system already held sealed
 # records: a rule listed here binds only stage entries recorded on
@@ -9064,8 +9150,12 @@ def _attestation_coverage_errors(record, stage, entry,
         if ep_num is not None \
         and ep_num >= CONVERTED_ATTESTATION_FROM_EPISODE \
         else ()
+    line_covered = LINE_COVERED_ATTESTATION_RULES.get(
+        stage, ()) if ep_num is not None and ep_num >= \
+        LINE_COVERED_ATTESTATION_FROM_EPISODE else ()
     want = [rule for rule in full
             if rule not in converted
+            and rule not in line_covered
             and _rule_binds(stage, rule, entry_date, ep_num=ep_num)]
     got = entry.get('attestations')
     if not isinstance(got, list):
@@ -9136,6 +9226,16 @@ def _attestation_coverage_errors(record, stage, entry,
                     + ': ' + rule + ' is machine-enforced '
                     '(WS5 conversion, 2026-12-10), read from '
                     'the check, not declared '
+                    '(docs/STAGE_RULES.md, ' + rule + ')')
+        for rule in line_covered:
+            if rule in seen:
+                errors.append(
+                    "stage '" + stage + "' attestation " + rule
+                    + ' is not accepted from episode '
+                    + str(LINE_COVERED_ATTESTATION_FROM_EPISODE)
+                    + ': ' + rule + ' is covered by the typed '
+                    'production line (Batch C item 11), read '
+                    'from its line evidence, not declared '
                     '(docs/STAGE_RULES.md, ' + rule + ')')
         unknown = [rule for rule in seen if rule not in full
                    and not (d6_machine and rule == 'D6')]

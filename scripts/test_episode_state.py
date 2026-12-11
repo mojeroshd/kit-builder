@@ -53,10 +53,25 @@ def pinned_clock(iso='2026-12-04T23:59:59+00:00'):
         E._set_clock_for_tests(prev)
 
 
-def attest(stage, **overrides):
-    """A complete attestation block for `stage` from the code table."""
+def attest(stage, episode=None, **overrides):
+    """A complete attestation block for `stage` from the code table.
+
+    With `episode`, converted rules (deleted from E18)
+    and line-covered rules (deleted from E19, Batch C
+    item 11) are stripped exactly as the seal demands."""
+    skip = set()
+    if episode is not None and episode >= \
+            E.CONVERTED_ATTESTATION_FROM_EPISODE:
+        skip.update(E.CONVERTED_ATTESTATION_RULES.get(
+            stage, ()))
+    if episode is not None and episode >= \
+            E.LINE_COVERED_ATTESTATION_FROM_EPISODE:
+        skip.update(E.LINE_COVERED_ATTESTATION_RULES.get(
+            stage, ()))
     out = []
     for rule in E.ATTESTATION_RULES[stage]:
+        if rule in skip:
+            continue
         item = {'rule': rule, 'status': 'done'}
         item.update(overrides.get(rule, {}))
         out.append(item)
@@ -1302,18 +1317,50 @@ class StageRules(EpisodeStateFixture):
             head = re.match(r'^## .*\(state stage: (\w+)\)', line)
             if head:
                 stage = head.group(1)
-                doc[stage] = {'machine': [], 'attestation': []}
+                doc[stage] = {'machine': [], 'attestation': [],
+                              'line': []}
                 continue
-            rule = re.match(r'^- ([A-Z]\d+) — .*\[(machine|attestation)\]', line)
+            rule = re.match(r'^- ([A-Z]\d+) — .*\[(machine|attestation|line)\]', line)
             if rule and stage:
                 doc[stage][rule.group(2)].append(rule.group(1))
         self.assertEqual(sorted(doc), sorted(E.STAGES))
         for stage in E.STAGES:
             with self.subTest(stage=stage):
-                self.assertEqual(doc[stage]['machine'],
-                                 list(E.MACHINE_RULES.get(stage, ())))
-                self.assertEqual(doc[stage]['attestation'],
-                                 list(E.ATTESTATION_RULES[stage]))
+                converted = set(
+                    E.CONVERTED_ATTESTATION_RULES.get(
+                        stage, ()))
+                line_covered = set(
+                    E.LINE_COVERED_ATTESTATION_RULES.get(
+                        stage, ()))
+                self.assertEqual(
+                    set(doc[stage]['machine']),
+                    set(E.MACHINE_RULES.get(stage, ()))
+                    | converted)
+                self.assertEqual(set(doc[stage]['line']),
+                                 line_covered)
+                self.assertEqual(
+                    set(doc[stage]['attestation']),
+                    set(E.ATTESTATION_RULES[stage])
+                    - converted - line_covered)
+        # Batch C item 11: converted / line-covered /
+        # kept partition the attestation table exactly,
+        # every kept rule named with its reason.
+        att = {r for v in E.ATTESTATION_RULES.values()
+               for r in v}
+        conv = {r for v in
+                E.CONVERTED_ATTESTATION_RULES.values()
+                for r in v}
+        line_cov = {r for v in
+                    E.LINE_COVERED_ATTESTATION_RULES.values()
+                    for r in v}
+        kept = set(E.ATTESTATION_KEPT_REASONS)
+        self.assertEqual(att, conv | line_cov | kept)
+        self.assertFalse(conv & line_cov)
+        self.assertFalse(conv & kept)
+        self.assertFalse(line_cov & kept)
+        self.assertTrue(all(
+            reason.strip() for reason in
+            E.ATTESTATION_KEPT_REASONS.values()))
 
     def test_cli_record_and_check(self):
         import json
@@ -5234,18 +5281,30 @@ class EnforcementDrift(unittest.TestCase):
             head = re.match(r'^## .*\(state stage: (\w+)\)', line)
             if head:
                 stage = head.group(1)
-                doc[stage] = {'machine': [], 'attestation': []}
+                doc[stage] = {'machine': [], 'attestation': [],
+                              'line': []}
                 continue
             rule = re.match(
-                r'^- ([A-Z]\d+) — .*\[(machine|attestation)\]', line)
+                r'^- ([A-Z]\d+) — .*\[(machine|attestation|line)\]', line)
             if rule and stage:
                 doc[stage][rule.group(2)].append(rule.group(1))
         for st in E.STAGES:
             with self.subTest(stage=st):
-                self.assertEqual(doc[st]['machine'],
-                                 list(E.MACHINE_RULES.get(st, ())))
-                self.assertEqual(doc[st]['attestation'],
-                                 list(E.ATTESTATION_RULES[st]))
+                converted = set(
+                    E.CONVERTED_ATTESTATION_RULES.get(st, ()))
+                line_covered = set(
+                    E.LINE_COVERED_ATTESTATION_RULES.get(
+                        st, ()))
+                self.assertEqual(
+                    set(doc[st]['machine']),
+                    set(E.MACHINE_RULES.get(st, ()))
+                    | converted)
+                self.assertEqual(set(doc[st]['line']),
+                                 line_covered)
+                self.assertEqual(
+                    set(doc[st]['attestation']),
+                    set(E.ATTESTATION_RULES[st])
+                    - converted - line_covered)
 
     def test_na_inventories_match_stage_rules_text(self):
         import re
@@ -8375,15 +8434,12 @@ class ComparisonFloorGate(EpisodeStateFixture):
 
     def _entry(self, evidence=None):
         raw = (self.packet / 'comparison.md').read_bytes()
-        converted = E.CONVERTED_ATTESTATION_RULES.get(
-            'comparison', ())
         entry = {'artifact': 'comparison.md',
                  'sha256': hashlib.sha256(raw).hexdigest(),
                  'date': '2026-12-10', 'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
-                 'attestations': [
-                     a for a in attest('comparison')
-                     if a['rule'] not in converted]}
+                 'attestations': attest('comparison',
+                                        episode=19)}
         if evidence is not None:
             entry['comparison_evidence'] = evidence
         entry['line_checklist'] = typed_line_checklist(
@@ -8548,9 +8604,11 @@ class ComparisonFloorGate(EpisodeStateFixture):
             json.dumps({'comments': [
                 {'text': 'c' + str(i)} for i in range(6)]}),
             encoding='utf-8')
+        e18 = self._entry()
+        e18['attestations'] = attest('comparison',
+                                     episode=18)
         self.assertEqual(
-            self._errors(self._entry(),
-                         episode='e18-fixture'), [])
+            self._errors(e18, episode='e18-fixture'), [])
         errs = self._errors(self._entry(),
                             episode='e19-fixture')
         self.assertTrue(any('M1 evidence' in e
@@ -8618,7 +8676,7 @@ class DemandEvidenceGate(EpisodeStateFixture):
                  'sha256': hashlib.sha256(raw).hexdigest(),
                  'date': '2026-12-10', 'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
-                 'attestations': attest('topic')}
+                 'attestations': attest('topic', episode=19)}
         if evidence is not None:
             entry['demand_evidence'] = evidence
         entry['line_checklist'] = typed_line_checklist(
@@ -9084,6 +9142,45 @@ class ProductionLineChecklist(EpisodeStateFixture):
             'status': 'waived', 'register': 'W-LINE'}
         self.assertEqual(self._errors('topic', checklist),
                          [])
+
+    def test_line_covered_attestation_deleted_e19(self):
+        # Batch C item 11: at E19 a line-covered rule's
+        # attestation is refused, kept rules still
+        # demanded; at E18 the attestation form stands.
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': attest('topic', episode=19)}
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e19-fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        errs = E._attestation_coverage_errors(
+            record, 'topic', entry, ep_num=19)
+        self.assertEqual(errs, [])
+        entry['attestations'] = attest('topic')
+        errs = E._attestation_coverage_errors(
+            record, 'topic', entry, ep_num=19)
+        self.assertTrue(any('T2 is not accepted' in e
+                            for e in errs), errs)
+        self.assertTrue(any('T5 is not accepted' in e
+                            for e in errs), errs)
+        # Kept rule T1 missing still refuses at E19.
+        entry['attestations'] = [
+            a for a in attest('topic', episode=19)
+            if a['rule'] != 'T1']
+        errs = E._attestation_coverage_errors(
+            record, 'topic', entry, ep_num=19)
+        self.assertTrue(any('cover exactly' in e
+                            for e in errs), errs)
+        # E18: full attestation form (minus converted)
+        # stands, line-covered rules included.
+        entry['attestations'] = attest('topic', episode=18)
+        errs = E._attestation_coverage_errors(
+            record, 'topic', entry, ep_num=18)
+        self.assertEqual(errs, [])
 
     def test_era_exempts_e18_numbered(self):
         self.assertEqual(
