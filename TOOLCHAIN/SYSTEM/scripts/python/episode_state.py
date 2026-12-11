@@ -779,6 +779,62 @@ def _parse_date(value):
         return None
 
 
+# Red-team round 2026-12-11: shared shape helpers.
+_VIDEO_ID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
+
+# Explicit cross-domain redirect allowances for source
+# provenance: registrable domain -> allowed final
+# registrable domains. Empty today: a fetch that lands
+# on another registrable domain refuses until the pair
+# is named here with its reason (docs/DECISIONS.md).
+_SOURCE_REDIRECT_ALLOWLIST = {}
+
+_MULTI_LABEL_SUFFIXES = frozenset({
+    'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'co.jp',
+    'com.au', 'net.au', 'org.au', 'co.nz', 'com.br',
+    'co.in', 'com.mx', 'co.za'})
+
+
+def _registrable_domain(url):
+    """Registrable domain of an http(s) URL, or None."""
+    if not isinstance(url, str):
+        return None
+    m = re.match(r'https?://([^/?#]+)', url.strip(),
+                 re.IGNORECASE)
+    if not m:
+        return None
+    host = m.group(1).rsplit('@', 1)[-1]
+    host = host.split(':', 1)[0].strip('.').lower()
+    labels = [p for p in host.split('.') if p]
+    if len(labels) < 2:
+        return None
+    if '.'.join(labels[-2:]) in _MULTI_LABEL_SUFFIXES \
+            and len(labels) >= 3:
+        return '.'.join(labels[-3:])
+    return '.'.join(labels[-2:])
+
+
+def _parse_moment(value):
+    """Aware datetime from an ISO string, or None. A bare
+    date reads as midnight UTC."""
+    if isinstance(value, datetime):
+        moment = value
+    elif isinstance(value, date):
+        moment = datetime(value.year, value.month,
+                          value.day)
+    elif isinstance(value, str) and value.strip():
+        try:
+            moment = datetime.fromisoformat(
+                value.strip().replace('Z', '+00:00'))
+        except ValueError:
+            return None
+    else:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment
+
+
 def _first_seal(entry):
     """An entry's first-seal moment, or None.
 
@@ -1107,7 +1163,8 @@ _CLOSED_PACKET_RE = re.compile(
 _CLOSED_PROOF_CACHE = {}
 
 
-def closed_packet_proof_errors(rows, root=None, catalogue=None):
+def closed_packet_proof_errors(rows, root=None, catalogue=None,
+                               today=None):
     """Proof errors for a proposed closed-packet list.
 
     Every row must name an episode packet record
@@ -1146,6 +1203,84 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                 and entry.get('publish_at'):
             scheduled[entry.get('n')] = entry
     errors = []
+    # Red-team 2026-12-11: closure trusted catalogue
+    # strings — another episode's video_id, a Shorts URL
+    # as the id, a past/mismatched publish_at all closed.
+    # The publication record must now be well-formed and
+    # unique across published AND scheduled, and a
+    # scheduled publish_at must parse, agree with
+    # publish_date, and not already be past (a scheduled
+    # entry whose moment passed is stale; publication
+    # verification moves it to published the same day).
+    today_day = _parse_date(today) if today is not None \
+        else _today()
+    if today_day is None:
+        errors.append('closed-packet proof today parameter '
+                      + repr(today) + ' is not a parseable '
+                      'date')
+        today_day = _today()
+    seen_video_ids = {}
+    for kind, entries in (
+            ('published', catalogue.get('published') or []),
+            ('scheduled', catalogue.get('scheduled') or [])):
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            vid = entry.get('video_id')
+            if vid is None or vid == '':
+                continue
+            label = (kind + ' entry '
+                     + repr(entry.get('n')))
+            if not isinstance(vid, str) \
+                    or not _VIDEO_ID_RE.match(vid):
+                errors.append(
+                    'catalogue ' + label + ' video_id '
+                    + repr(vid) + ' is not an 11-character '
+                    'YouTube video id — a URL or invented '
+                    'string proves no publication')
+                continue
+            if vid in seen_video_ids:
+                errors.append(
+                    'catalogue video_id ' + vid
+                    + ' is claimed by both '
+                    + seen_video_ids[vid] + ' and ' + label
+                    + ' — one video cannot close two '
+                    'episodes')
+            else:
+                seen_video_ids[vid] = label
+            if kind == 'scheduled':
+                moment = _parse_moment(
+                    entry.get('publish_at'))
+                if entry.get('publish_at') is not None \
+                        and moment is None:
+                    errors.append(
+                        'catalogue ' + label
+                        + ' publish_at '
+                        + repr(entry.get('publish_at'))
+                        + ' does not parse as a timestamp')
+                elif moment is not None:
+                    publish_day = _parse_date(
+                        entry.get('publish_date'))
+                    if publish_day is not None and abs(
+                            (moment.date()
+                             - publish_day).days) > 1:
+                        errors.append(
+                            'catalogue ' + label
+                            + ' publish_at '
+                            + repr(entry.get('publish_at'))
+                            + ' disagrees with publish_date '
+                            + repr(entry.get(
+                                'publish_date')))
+                    if moment.date() < today_day:
+                        errors.append(
+                            'catalogue ' + label
+                            + ' publish_at '
+                            + repr(entry.get('publish_at'))
+                            + ' is already past (today '
+                            + str(today_day) + ') while '
+                            'still scheduled — a stale '
+                            'scheduled entry proves no '
+                            'closure')
     for row in rows:
         m = _CLOSED_PACKET_RE.match(row)
         if not m:
@@ -1211,17 +1346,87 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                     'stage(s) ' + ', '.join(missing)
                     + ' — from episode 19 closure requires '
                     'every stage sealed')
+            # Red-team 2026-12-11 (second report): only
+            # final_package's checklist was judged; the
+            # other six stages were presence-only, so
+            # dummy JSON stages closed. Closure from
+            # episode 19 runs the full current stage
+            # rules on EVERY stage.
+            for stage in STAGES:
+                entry = stages.get(stage)
+                if not isinstance(entry, dict):
+                    continue
+                for err in stage_rule_errors(
+                        record, stage, entry,
+                        base=record_path.parent,
+                        record_path=record_path):
+                    errors.append(
+                        'closed packet ' + row + ' stage '
+                        + stage + ' does not pass current '
+                        'rules: ' + err)
             final = stages.get('final_package')
             if isinstance(final, dict):
-                for err in _line_checklist_errors(
-                        'final_package', final,
-                        base=record_path.parent,
-                        record_path=record_path, ep_num=n,
-                        record=record):
-                    errors.append(
-                        'closed packet ' + row
-                        + ' final_package does not pass '
-                        'current rules: ' + err)
+                # Red-team 2026-12-11: a waived
+                # final_package line closed E19+ with zero
+                # production evidence. Waivers may let a
+                # stage seal; they never close a packet —
+                # closure requires every final_package
+                # item done with its evidence.
+                checklist = final.get('line_checklist')
+                if isinstance(checklist, dict):
+                    for item, tick in sorted(
+                            checklist.items()):
+                        if isinstance(tick, dict) and \
+                                tick.get('status') == \
+                                'waived':
+                            errors.append(
+                                'closed packet ' + row
+                                + ' final_package item '
+                                + item + ' is waived — '
+                                'from episode 19 closure '
+                                'requires every '
+                                'final_package item done, '
+                                'never waived')
+                # (final_package's line checklist is
+                # judged by the full stage-rule pass
+                # below, with every other stage.)
+                # The catalogue video must be THIS packet's
+                # upload: bind it to the publish_scheduled
+                # evidence's own video_id when that
+                # evidence is a readable record.
+                cat_entry = published.get(n) \
+                    or scheduled.get(n) or {}
+                tick = (checklist or {}).get(
+                    'publish_scheduled') \
+                    if isinstance(checklist, dict) else None
+                evidence = tick.get('evidence') \
+                    if isinstance(tick, dict) else None
+                if isinstance(evidence, dict) and \
+                        cat_entry.get('video_id'):
+                    path = _packet_file(
+                        record_path.parent,
+                        evidence.get('artifact'))
+                    if path is not None:
+                        try:
+                            doc = json.loads(
+                                path.read_bytes().decode(
+                                    'utf-8'))
+                        except (UnicodeDecodeError,
+                                ValueError):
+                            doc = None
+                        if isinstance(doc, dict) and \
+                                doc.get('video_id') and \
+                                doc['video_id'] != \
+                                cat_entry['video_id']:
+                            errors.append(
+                                'closed packet ' + row
+                                + ' catalogue video_id '
+                                + repr(cat_entry[
+                                    'video_id'])
+                                + ' is not this packet\'s '
+                                'publish_scheduled '
+                                'video_id '
+                                + repr(doc['video_id']))
     return errors
 
 
@@ -2186,7 +2391,8 @@ def _bound_packet_bytes(base, binding, label, problems):
     return raw
 
 
-def _source_evidence_problems(doc, claims, base):
+def _source_evidence_problems(doc, claims, base,
+                              entry_date=None):
     """Source authenticity (Batch 2 item 5): shape-only
     locator acceptance ends. The artifact carries
     `sources`: one source-evidence record per source
@@ -2210,6 +2416,8 @@ def _source_evidence_problems(doc, claims, base):
         sources = []
     seen_artifacts = {}
     seen_shas = {}
+    seen_provenance_artifacts = {}
+    seen_responses = {}
     for source in sources or []:
         if not isinstance(source, dict):
             problems.append('a source-evidence row is not '
@@ -2336,6 +2544,139 @@ def _source_evidence_problems(doc, claims, base):
                     problems.append(
                         'source ' + sid + ' provenance '
                         'records no fetched_at date')
+                # Red-team 2026-12-11: final_url was never
+                # read (cross-domain redirect passed),
+                # fetched_at was unbounded (2099/1700
+                # passed), snapshot+provenance rewritten
+                # together passed, and one fetch replayed
+                # as another source passed.
+                final_url = prov.get('final_url')
+                url_domain = _registrable_domain(purl)
+                final_domain = _registrable_domain(
+                    final_url)
+                if final_domain is None:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'final_url ' + repr(final_url)
+                        + ' is not a fetched http(s) URL')
+                elif url_domain is not None and \
+                        final_domain != url_domain and \
+                        final_domain not in \
+                        _SOURCE_REDIRECT_ALLOWLIST.get(
+                            url_domain, ()):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'final_url ' + repr(final_url)
+                        + ' lands on ' + final_domain
+                        + ', a different registrable '
+                        'domain than its url '
+                        + repr(purl) + ' — a cross-domain '
+                        'redirect is not this source '
+                        'unless the pair is allowlisted')
+                fetched = _parse_moment(
+                    prov.get('fetched_at'))
+                if fetched is not None:
+                    fetched_day = fetched.date()
+                    if fetched_day < date(2020, 1, 1):
+                        problems.append(
+                            'source ' + sid + ' provenance '
+                            'fetched_at '
+                            + repr(prov.get('fetched_at'))
+                            + ' predates this production '
+                            '(before 2020-01-01) — not a '
+                            'fetch made for this episode')
+                    if entry_date is not None and \
+                            fetched_day > entry_date + \
+                            timedelta(days=1):
+                        problems.append(
+                            'source ' + sid + ' provenance '
+                            'fetched_at '
+                            + repr(prov.get('fetched_at'))
+                            + ' is after the verification '
+                            'entry date '
+                            + str(entry_date)
+                            + ' — a source cannot be '
+                            'fetched after it verifies')
+                excerpt = prov.get('excerpt')
+                if not isinstance(excerpt, bool):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'records no excerpt flag — '
+                        're-fetch with '
+                        'scripts/source_fetch.py so the '
+                        'record states whether the '
+                        'snapshot is the full response '
+                        'or an excerpt of it')
+                elif excerpt and not (
+                        isinstance(prov.get(
+                            'excerpt_offset'), int)
+                        and not isinstance(prov.get(
+                            'excerpt_offset'), bool)
+                        and prov['excerpt_offset'] >= 0):
+                    # Red-team 2026-12-11 (second
+                    # report): --excerpt bound an invented
+                    # excerpt to a real fetch. The tool
+                    # now verifies the excerpt occurs
+                    # verbatim in the response and records
+                    # its byte offset; no offset, no
+                    # excerpt claim. (Offline validator
+                    # cannot re-fetch; re-fetch comparing
+                    # response_sha256 + offset audits it —
+                    # residual in docs/DECISIONS.md.)
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'claims an excerpt but records '
+                        'no excerpt_offset — the excerpt '
+                        'was never proven to occur in '
+                        'the fetched response')
+                elif not excerpt and prov.get(
+                        'snapshot_sha256') != prov.get(
+                        'response_sha256'):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'is not an excerpt, so its '
+                        'snapshot must be the fetched '
+                        'response itself '
+                        '(snapshot_sha256 != '
+                        'response_sha256) — a rewritten '
+                        'snapshot under a real fetch '
+                        'record verifies nothing')
+                prov_artifact = provenance.get('artifact')
+                other = seen_provenance_artifacts.get(
+                    prov_artifact)
+                if other is not None and other != sid:
+                    problems.append(
+                        'sources ' + other + ' and ' + sid
+                        + ' bind the same provenance '
+                        'artifact — one fetch record per '
+                        'source-evidence row')
+                seen_provenance_artifacts.setdefault(
+                    prov_artifact, sid)
+                response_sha = prov.get('response_sha256')
+                if _is_sha256(response_sha):
+                    # One document cited for several
+                    # claims is legitimate (E19: one
+                    # statute PDF, several excerpt rows,
+                    # same url + response). The replay
+                    # attack is the same response claimed
+                    # under a DIFFERENT url.
+                    prior = seen_responses.get(
+                        response_sha)
+                    if prior is not None and \
+                            prior[0] != sid and \
+                            prior[1] != purl:
+                        problems.append(
+                            'sources ' + prior[0]
+                            + ' and ' + sid + ' claim '
+                            'the same fetched response '
+                            'under different urls '
+                            + repr(prior[1]) + ' and '
+                            + repr(purl)
+                            + ' — one fetch replayed as '
+                            'another source verifies '
+                            'nothing')
+                    seen_responses.setdefault(
+                        response_sha, (sid, purl))
         pinpoint = source.get('pinpoint')
         if not isinstance(pinpoint, str) \
                 or len(pinpoint.split()) < 4 \
@@ -2803,7 +3144,13 @@ def _claim_verification_errors(entry, base=None,
         problems.append('artifact records unresolved '
                         'claims: ' + repr(unresolved))
     source_problems, _sources, claim_source = \
-        _source_evidence_problems(doc, claims, base)
+        _source_evidence_problems(
+            doc, claims, base,
+            # fetched_at bounds to the verification
+            # artifact's own date; a future-dated
+            # artifact is refused above against the
+            # entry date.
+            entry_date=day or entry_date)
     problems.extend(source_problems)
     problems.extend(_claim_ledger_problems(
         doc, claims, entry, base,
@@ -2952,6 +3299,24 @@ def _demand_evidence_errors(entry, base=None,
                 problems.append(
                     kind + ' artifact producer records no '
                     'produced_at date')
+            # Red-team 2026-12-11: a copied producer
+            # block over invented items passed — only
+            # the inputs were hashed. The producer must
+            # bind the payload itself (whole artifact
+            # minus the producer block), so swapping
+            # the recorded result under a real producer
+            # record refuses.
+            payload = {k: v for k, v in doc.items()
+                       if k != 'producer'}
+            if producer.get('payload_sha256') != _digest(
+                    json.dumps(payload, sort_keys=True)
+                    .encode()):
+                problems.append(
+                    kind + ' artifact producer '
+                    'payload_sha256 does not match its '
+                    'recorded result — the payload was '
+                    'swapped or hand-written under this '
+                    'producer record')
         day = _parse_date(doc.get('date'))
         if day is None:
             problems.append(
@@ -2979,6 +3344,22 @@ def _demand_evidence_errors(entry, base=None,
                         'autocomplete stem ' + repr(doc_query)
                         + ' does not prefix the exact target '
                         'query ' + repr(query))
+                # Red-team 2026-12-11: one stem artifact
+                # replayed for a different exact query
+                # sharing the stem. The recorded
+                # suggestions must contain the exact
+                # target query itself.
+                suggestions = doc.get('suggestions')
+                if not isinstance(suggestions, list) or \
+                        exact not in [
+                            str(s).strip().casefold()
+                            for s in suggestions]:
+                    problems.append(
+                        'autocomplete suggestions do not '
+                        'contain the exact target query '
+                        + repr(query) + ' — a stem '
+                        'artifact recorded for another '
+                        'query verifies nothing here')
             elif stem != exact:
                 problems.append(
                     kind + ' artifact was recorded for '
@@ -4078,6 +4459,12 @@ def catalogue_consistency_errors(catalogue,
             errors.append('published entry ' + str(index)
                           + ' (' + str(entry.get('topic'))
                           + ') carries no video_id')
+        elif not _VIDEO_ID_RE.match(vid):
+            errors.append(
+                'published entry ' + str(index)
+                + ' video_id ' + repr(vid)
+                + ' is not an 11-character YouTube '
+                'video id')
         elif vid in seen_ids:
             errors.append('video_id ' + vid + ' is claimed by '
                           'published entries '
@@ -4199,13 +4586,61 @@ def catalogue_consistency_errors(catalogue,
                           + ' appears twice as scheduled')
         seen_scheduled[topic] = offset
         vid = entry.get('video_id')
-        if isinstance(vid, str) and vid.strip() \
-                and vid in seen_ids:
-            errors.append(
-                'video_id ' + vid + ' is claimed by '
-                'published entry ' + str(seen_ids[vid])
-                + ' and scheduled entry '
-                + repr(entry.get('topic')))
+        # Red-team 2026-12-11: seen_ids recorded only
+        # published entries, so two scheduled episodes
+        # could share one video_id, any string counted
+        # as an id, and publish_at was never parsed or
+        # compared to publish_date/today.
+        if isinstance(vid, str) and vid.strip():
+            if not _VIDEO_ID_RE.match(vid):
+                errors.append(
+                    'scheduled entry '
+                    + repr(entry.get('topic'))
+                    + ' video_id ' + repr(vid)
+                    + ' is not an 11-character YouTube '
+                    'video id')
+            elif vid in seen_ids:
+                errors.append(
+                    'video_id ' + vid + ' is claimed by '
+                    + str(seen_ids[vid])
+                    + ' and scheduled entry '
+                    + repr(entry.get('topic'))
+                    + ' — one video cannot be two '
+                    'episodes')
+            else:
+                seen_ids[vid] = ('scheduled entry '
+                                 + repr(entry.get('topic')))
+        if entry.get('publish_at') is not None:
+            moment = _parse_moment(entry.get('publish_at'))
+            if moment is None:
+                errors.append(
+                    'scheduled entry '
+                    + repr(entry.get('topic'))
+                    + ' publish_at '
+                    + repr(entry.get('publish_at'))
+                    + ' does not parse as a timestamp')
+            else:
+                if publish_day is not None and abs(
+                        (moment.date()
+                         - publish_day).days) > 1:
+                    errors.append(
+                        'scheduled entry '
+                        + repr(entry.get('topic'))
+                        + ' publish_at '
+                        + repr(entry.get('publish_at'))
+                        + ' disagrees with publish_date '
+                        + repr(entry.get('publish_date')))
+                if today_day is not None and \
+                        moment.date() < today_day:
+                    errors.append(
+                        'scheduled entry '
+                        + repr(entry.get('topic'))
+                        + ' publish_at '
+                        + repr(entry.get('publish_at'))
+                        + ' is before today '
+                        + str(today_day)
+                        + ' — a scheduled moment already '
+                        'past is a stale catalogue')
     if isinstance(current, dict) \
             and current.get('n') is not None \
             and current.get('n') != len(published) \

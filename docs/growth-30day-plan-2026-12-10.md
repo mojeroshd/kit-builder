@@ -290,17 +290,11 @@ the short end — an advantage only if density holds.
 
 ### Re-ranking from this evidence
 
-Greenbacks stays next (EndCard chain). Changes from the demand-score
-table's ranking: **Volcker 4→2**
-(only query with a small-channel mega-outlier and a live present-day
-hook; comment demand proven), **FDR gold price 8→6** (gold
-who-got-rich demand proven at 268k views; chains "gold
-revaluation"), **Panic of 1873 2→4** (weakest evidence in the set:
-top video 139 views, 1 comment — no demonstrated audience yet).
-That 2026-12-10 ordering is superseded by the 2026-12-11
-proven-feedback re-ranking above (owner ruling: topic first,
-proven large audience or no production). EndCard names follow
-the catalogue queue, which carries that order.
+The 2026-12-10 ordering from this evidence was replaced the
+next day by the proven-feedback re-ranking above (owner ruling
+2026-12-11: topic first, proven large audience or no
+production). EndCard names follow the catalogue queue, which
+carries that order; the replaced ranking is not restated here.
 
 ### Transcript upgrade (2026-12-10, owner rebuke)
 

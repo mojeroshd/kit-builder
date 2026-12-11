@@ -4237,3 +4237,97 @@ every successful attack is now a standing test.
   PRODUCTION-LINE header, lean_contract T6/X8/line/
   M1-floor/catalogue notes, youtube_upload and
   episode_state headers/help, CLI help.
+
+## 2026-12-11 — Red-team round: five executed hole classes closed
+
+Owner-commissioned red-team against main 2d8a1a6 (five
+reports, executed evidence; second report added excerpt
+binding, closure stage rules, guard 11/11, extra
+comparisons). Every attack is a standing test in
+scripts/test_redteam_20261211.py (CI unit suites) or
+scripts/test_analytics_checkpoint.py (guard).
+
+- X8 provenance: final_url must land on the same
+  registrable domain as url (explicit allowlist
+  _SOURCE_REDIRECT_ALLOWLIST, empty today);
+  fetched_at must be in [2020-01-01, verification date + 1d];
+  provenance records excerpt + excerpt_offset —
+  non-excerpt snapshot must equal the response hash,
+  excerpt must carry the offset source_fetch.py verified
+  at fetch time (excerpt bytes occur verbatim in the
+  response, else the tool refuses and writes nothing;
+  derived OCR/PDF text binds as transcription over a
+  full-response snapshot, never as excerpt). One fetch
+  replayed under a different url, or one provenance
+  artifact bound to two sources, refuses. One document
+  cited for several claims (same url + response,
+  distinct excerpt rows) stays legitimate — E19's
+  statute-PDF rows are that shape.
+- Closure (episode 19+): full stage_rule_errors on
+  EVERY stage (dummy stages refuse), no waived
+  final_package item ever closes, catalogue video_id
+  must be 11-char format and unique across published
+  AND scheduled, scheduled publish_at must parse,
+  agree with publish_date (±1d) and not be past, and
+  the catalogue id must match the packet's own
+  publish_scheduled evidence id. Catalogue consistency
+  judges the same format/uniqueness/publish_at rules.
+- Stale-order guard: aliases (1873 panic, Long
+  Depression, 1st Bank, Bank of the United States,
+  1819 credit contraction, free silver, bare S&L,
+  savings and loan, Cross-of-Gold), triggers (lineup,
+  up next, production schedule, closing card/slate,
+  final screen, slate, sequence), context across
+  blocks (trigger heading governs the following
+  list/table; bare short-line ranked lists and
+  rank/slot tables are orders), exemption only from a
+  dropped/superseded marker in the same sentence
+  before the topic ("historical" exempts nothing).
+  Scan widened from 3 docs to every top-level live
+  doc; history/log files exempt by name. The growth
+  plan's replaced 2026-12-10 ranking paragraph was
+  deleted, not exempted.
+- Demand producer: producer block carries
+  payload_sha256 over the whole artifact minus the
+  producer block (yt_revival.seal_producer); copied
+  producer over invented items refuses. Autocomplete
+  suggestions must contain the exact target query —
+  stem replay for another query refuses.
+- Comparisons: half again as much, a third/quarter
+  more, rose by X, X million dollars more, more than
+  X, quadrupled, N times larger, one-third larger,
+  fifty percent higher, another/an extra X, N-fold,
+  X on top of that — all recognized, all fail X3
+  unaccounted.
+- Residuals, stated plainly (no pretending signature):
+  provenance and producer hashes are UNKEYED. A forger
+  who fabricates a whole internally-consistent record
+  (invented URL, snapshot, provenance with matching
+  hashes, excerpt_offset, payload rehash) still passes
+  the offline validator. What changed: partial
+  forgeries, swaps, replays, cross-domain redirects,
+  impossible dates and copied-producer payload swaps
+  refuse; a full forgery must now be consistent across
+  every bound field, and a re-fetch comparing
+  response_sha256 + excerpt_offset (source_fetch.py)
+  audits any record against the live source — that
+  re-fetch is the authenticity check, run where
+  feasible, not the offline seal. Likewise a
+  format-valid 11-char id of a Short or another
+  channel's video is indistinguishable offline;
+  catalogue uniqueness + format + publish-evidence
+  binding close the executed shapes, and identity
+  against YouTube is the publication read-back's job
+  (channel_read_back), not the closure validator's.
+- E19 migration (branch not touched here): demand
+  artifacts need payload_sha256 (re-run the three
+  gate1 scripts), provenance records need excerpt +
+  excerpt_offset (re-fetch; PDF-derived text snapshots
+  become full-response snapshot + transcription), and
+  narration re-checked 2026-12-11 against the widened
+  recognizer: three phrases recognized, all three
+  already declared in its claim verification.
+- active wording replaced: STAGE_RULES T6 producer
+  record and X8 provenance record; growth plan
+  replaced-ranking paragraph deleted; ci.yml unit
+  suites add scripts.test_redteam_20261211.

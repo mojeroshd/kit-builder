@@ -84,16 +84,38 @@ def write_json(path: Path, doc: dict) -> Path:
     return path
 
 
-def producer(tool: str, inputs: dict) -> dict:
+def producer(tool: str, inputs: dict,
+             payload: dict | None = None) -> dict:
     """Producer provenance (audit 2026-12-11): a hand-written
     JSON with the right schema passed demand-evidence checks.
     Gate-1 artifacts now carry who produced them, from what
     inputs, and when; episode_state requires the record and
-    binds inputs.query to the artifact query."""
-    return {"tool": tool, "version": "1",
-            "inputs": inputs, "produced_at": stamp(),
-            "inputs_sha256": hashlib.sha256(json.dumps(
-                inputs, sort_keys=True).encode()).hexdigest()}
+    binds inputs.query to the artifact query.
+
+    Red-team 2026-12-11: a copied producer block over
+    invented items passed, because only the inputs were
+    hashed. The block now also carries payload_sha256 over
+    the whole artifact minus the producer block itself, so
+    swapping the recorded result under a real producer
+    record refuses. (Residual, docs/DECISIONS.md: the hash
+    is unkeyed — a forger who recomputes it still passes;
+    it proves the payload was not swapped after production,
+    not that the tool ran.)"""
+    record = {"tool": tool, "version": "1",
+              "inputs": inputs, "produced_at": stamp(),
+              "inputs_sha256": hashlib.sha256(json.dumps(
+                  inputs, sort_keys=True).encode()).hexdigest()}
+    if payload is not None:
+        record["payload_sha256"] = hashlib.sha256(json.dumps(
+            payload, sort_keys=True).encode()).hexdigest()
+    return record
+
+
+def seal_producer(doc: dict, tool: str, inputs: dict) -> dict:
+    """Attach the producer record binding this exact payload."""
+    payload = {k: v for k, v in doc.items() if k != "producer"}
+    doc["producer"] = producer(tool, inputs, payload=payload)
+    return doc
 
 
 # ---------------------------------------------------------------- transport
@@ -171,9 +193,6 @@ def topic_check_entry(topic: str, query: str, match: str, out: Path,
     cands = [r for r in result["videos"] if r.get("candidate_eligible")]
     doc = {"schema": "timeledger.gate1-topic-check.v1", "date": today(),
            "observed_at": stamp(),
-           "producer": producer("scripts/gate1_topic_check.py",
-                                {"topic": topic, "query": query,
-                                 "match": match}),
            "topic": topic, "query": query, "match": match,
            "summary": result["summary"], "quota": quota,
            "relevance_review": result.get("review_status"),
@@ -185,6 +204,9 @@ def topic_check_entry(topic: str, query: str, match: str, out: Path,
                     "relevance decision (yt_outlier topic-check-review); candidate "
                     "counts above are the pre-review evidence"),
            "files": [str(p) for p in paths]}
+    seal_producer(doc, "scripts/gate1_topic_check.py",
+                  {"topic": topic, "query": query,
+                   "match": match})
     write_json(out / "topic_check_entry.json", doc)
     return doc
 
@@ -230,12 +252,11 @@ def outlier_entry(query: str, out: Path, max_results: int = 25, state_dir=None) 
     rows.sort(key=lambda r: (r["views_per_subscriber"] is not None,
                              r["views_per_subscriber"] or 0), reverse=True)
     doc = {"schema": "timeledger.gate1-outlier.v1", "date": today(), "observed_at": stamp(),
-           "producer": producer("scripts/gate1_outlier.py",
-                                {"query": query,
-                                 "max_results": max_results}),
            "query": query, "quota": quota, "videos": rows,
            "small_channel_outliers": [r for r in rows if r["small_channel"]
                                       and (r["views_per_subscriber"] or 0) >= 3]}
+    seal_producer(doc, "scripts/gate1_outlier.py",
+                  {"query": query, "max_results": max_results})
     write_json(Path(out) / f"outlier-{today()}.json", doc)
     return doc
 
@@ -301,11 +322,11 @@ def autocomplete_entry(query: str, out: Path) -> dict:
         raise RuntimeError(f"autocomplete fetch failed after 3 attempts: {last}")
     doc = {"schema": "timeledger.gate1-autocomplete.v1", "date": today(),
            "observed_at": stamp(),
-           "producer": producer("scripts/gate1_autocomplete.py",
-                                {"query": query}),
            "query": query,
            "source": "suggestqueries.google.com client=youtube (no API key, no quota)",
            "suggestions": suggestions}
+    seal_producer(doc, "scripts/gate1_autocomplete.py",
+                  {"query": query})
     write_json(Path(out) / f"autocomplete-{today()}.json", doc)
     return doc
 
@@ -360,14 +381,13 @@ def trends_entry(query: str, out: Path, geo: str = "US", timeframe: str = "today
             values = [int(p["value"][0]) for p in timeline]
             doc = {"schema": "timeledger.gate1-trends.v1", "date": today(),
                    "observed_at": stamp(),
-                   "producer": producer(
-                       "scripts/gate1_trends.py",
-                       {"query": query, "geo": geo,
-                        "timeframe": timeframe}),
                    "query": query, "geo": geo,
                    "timeframe": timeframe, "property": prop or "web",
                    "source": "trends.google.com direct explore/multiline endpoints (no key)",
                    **trends_direction(values), "values": values}
+            seal_producer(doc, "scripts/gate1_trends.py",
+                          {"query": query, "geo": geo,
+                           "timeframe": timeframe})
             write_json(Path(out) / f"trends-{today()}.json", doc)
             return doc
         except Exception as exc:

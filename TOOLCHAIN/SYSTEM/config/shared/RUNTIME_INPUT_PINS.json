@@ -1405,8 +1405,8 @@
         "bytes": 10130
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks.py": {
-        "sha256": "00988a86b208bebb76f67b006c6b42dd149cf89f45a834725471f1e50efc60d9",
-        "bytes": 46754
+        "sha256": "85b15c24c139feefe8988538eb7b8627761e81cdb22163862721954571554a12",
+        "bytes": 48852
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/council_roster.json": {
         "sha256": "aebc0839e04856fae3f0bd1fdbacab7ed223a3e8290c1f3b7b0a56dc73bb18ea",
@@ -3001,8 +3001,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "d9e2a2079c1afd1bd3bb00e06f4222e5946ea6d157b98fadc4afb3eb0222d948",
-        "bytes": 512838
+        "sha256": "3e4ca911e640be0d4a739020d29021bd7a7399c462e000205b6a4532e2fed3f7",
+        "bytes": 533185
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",

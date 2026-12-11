@@ -633,7 +633,53 @@ _COMPARISON = re.compile(
     # meaning was not.
     r"|\b(?:hundred|thousand|million|billion|trillion)"
     r"\s+more\b"
-    r"|\b\d[\d,.]*\s+more\b")
+    r"|\b\d[\d,.]*\s+more\b"
+    # Red-team 2026-12-11: relative phrasings that crossed
+    # the recognizer unaccounted — "half again as much",
+    # "a third/quarter more", "rose by ninety-nine
+    # million", "sixty-three million dollars more",
+    # "more than sixty-three million", "quadrupled",
+    # "three times larger", "one-third larger", "fifty
+    # percent higher". Each is a claim about two figures.
+    r"|\bhalf again as (?:much|many)\b"
+    r"|\b(?:a|one)[-\s](?:half|third|quarter|fifth|sixth|"
+    r"seventh|eighth|ninth|tenth)\s+"
+    r"(?:more|larger|greater|higher|bigger|smaller|"
+    r"lower|less)\b"
+    r"|\b(?:rose|fell|grew|increased|decreased|dropped|"
+    r"climbed|jumped|shrank|declined|gained|lost|"
+    r"risen|fallen|grown)\s+by\s+"
+    r"(?:[\w-]+\s+)?(?:hundred|thousand|million|"
+    r"billion|trillion|percent)\b"
+    r"|\b(?:rose|fell|grew|increased|decreased|dropped|"
+    r"climbed|jumped|shrank|declined|gained|lost)\s+by\s+"
+    r"\d[\d,.]*\s*(?:%|percent)?\b"
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+(?:dollars\s+)?(?:more|less|fewer)\b"
+    r"|\bmore than\s+(?:[\w-]+\s+)?"
+    r"(?:hundred|thousand|million|billion|trillion)\b"
+    r"|\bmore than\s+\d[\d,.]*\b"
+    r"|\b(?:quadrupled|quintupled|sextupled)\b"
+    r"|\b\w+\s+times\s+(?:larger|greater|higher|bigger|"
+    r"more|smaller|lower|less)\b"
+    r"|\b(?:[\w-]+\s+)?percent\s+"
+    r"(?:higher|larger|greater|bigger|lower|smaller|"
+    r"more|less)\b"
+    r"|\b\d[\d,.]*\s*%\s+"
+    r"(?:higher|larger|greater|bigger|lower|smaller|"
+    r"more|less)\b"
+    # Red-team 2026-12-11 (second report): "another
+    # ninety-nine million", "an extra ninety-nine
+    # million", "grew fivefold", "ninety-nine million
+    # on top of that".
+    r"|\b(?:another|an extra|extra)\s+(?:[\w-]+\s+)?"
+    r"(?:hundred|thousand|million|billion|trillion)\b"
+    r"|\b(?:another|an extra|extra)\s+\d[\d,.]*\b"
+    r"|\b(?:two|three|four|five|six|seven|eight|nine|"
+    r"ten|hundred)fold\b"
+    r"|\b(?:hundred|thousand|million|billion|trillion)"
+    r"\s+on top of that\b"
+    r"|\b\d[\d,.]*\s+on top of that\b")
 
 
 def comparisons_in(text):
