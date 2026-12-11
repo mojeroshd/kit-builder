@@ -3017,7 +3017,7 @@
         "bytes": 3990
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_acceptance.py": {
-        "sha256": "af2e7e6b561ed591b71be19bd5fc952456b4461a9e362214470d15595a7e9f5f",
+        "sha256": "cbc2cdcd401ccd4f70f2bfb4d9d8d43c90a69c50aedf6939dbfa9cac688bed24",
         "bytes": 4461
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py": {
