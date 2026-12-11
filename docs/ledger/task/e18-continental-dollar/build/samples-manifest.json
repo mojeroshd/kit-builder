@@ -1,12 +1,12 @@
 {
  "schema": "timeledger.samples-completion-manifest.v1",
  "builder": "build_samples.py",
- "input_identity": "eb967b352a0366b9541efc624668fc33cba6ed52da83b2021c004baff6a97e77",
+ "input_identity": "11295dd673b61e0322c2c6da83489eded9ee4bcf8a198477282ba60dc0d7890a",
  "episode_duration_s": 621.48,
  "inputs": {
   "mix": {
    "file": "mix-mastered.wav",
-   "sha256": "3f1a775e7211e6e192340980d81052ec024815835d788de5d5c3907e7f143145"
+   "sha256": "2629fc5e042753fae52dac1b7e3159526d7c4894946fcd075bc3d426cb0fa5fc"
   },
   "narration": {
    "file": "P1-r49.wav",
@@ -845,23 +845,23 @@
   "window_videos": [
    {
     "label": "beginning",
-    "sha256": "7bfc6ba922029dba77ab70e1135c2ea16f4ca923fbf9cb4af4a7aea325d486e2",
-    "provenance": "rendered-fresh"
+    "sha256": "0019e061a2f692f35755cfb2b8f9fa2d848b13890c5d9ada129e54d6ed9d1cbd",
+    "provenance": "supplied"
    },
    {
     "label": "middle",
-    "sha256": "5c78f75ff16dbae10e6c8b9c37f84c2e832c63f53c9bc95b765e7a38aeef36fc",
-    "provenance": "rendered-fresh"
+    "sha256": "a668b1d4cfd5f4329b69af916d6159ea27cff4cac0a40a11290a49089ab8df57",
+    "provenance": "supplied"
    },
    {
     "label": "end",
-    "sha256": "31212d932e2bb92dd15d9c6dbb2b709b78208db3d583a5e3a88370324e80d96b",
-    "provenance": "rendered-fresh"
+    "sha256": "346450870c0af6c28bbf42dbd25d95a91b26b50e9abcb5838ecfb22089cbcd34",
+    "provenance": "supplied"
    }
   ]
  },
  "full_mix_measurement": {
-  "bed_dbfs_over_narration_inactive": -29.59,
+  "bed_dbfs_over_narration_inactive": -29.93,
   "floor_dbfs": -45.0
  },
  "windows": [
@@ -894,8 +894,8 @@
  "outputs": {
   "samples": {
    "file": "samples.mp4",
-   "sha256": "e95f7556447f8d75b68d540e7385044cd47bddd5d2032e0b7d98810d608d4521",
-   "size_bytes": 14437000,
+   "sha256": "4e302a02759df2e044dd6e545e0a24161dde613684046cfcf9845662e531f0af",
+   "size_bytes": 14010421,
    "probe": {
     "width": 960,
     "height": 540,
@@ -906,25 +906,25 @@
   },
   "excerpt_map": {
    "file": "excerpt-map.md",
-   "sha256": "1233abbdf97d1068c938c6c5d050166177bf460862e301ee1ee5bbdbaaa63f9e"
+   "sha256": "f7de084ad0d9b524cacf4986cf6363759d906991ec3880d6032f1aa35676c665"
   }
  },
  "verification": {
   "window_rms_master_vs_decoded": [
    {
     "window": "beginning",
-    "master_rms_db": -14.36,
-    "decoded_rms_db": -14.38
+    "master_rms_db": -14.39,
+    "decoded_rms_db": -14.41
    },
    {
     "window": "middle",
-    "master_rms_db": -14.38,
-    "decoded_rms_db": -14.39
+    "master_rms_db": -14.41,
+    "decoded_rms_db": -14.42
    },
    {
     "window": "end",
-    "master_rms_db": -15.7,
-    "decoded_rms_db": -15.71
+    "master_rms_db": -15.42,
+    "decoded_rms_db": -15.42
    }
   ]
  }

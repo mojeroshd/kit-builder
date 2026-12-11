@@ -158,7 +158,7 @@ def build_spec(H):
                   "C15",
                   [("E18_003", "200,000,000", "at", 200000000),
                    ("E18_003", "5,000,000", "end", 5000000)],
-                  prefix="$")  # label at count start: plate-lead gate (render run 48647188602),
+                  prefix="$"),  # label at count start (E18_04 plate-lead, run 48647188602)
         "S5": NC2("photo-continental-coin", 97.5, 1,
                   "THE LOSS IN EVERY DOLLAR", "C15",
                   [("E18_004", "at", "at", 0),

@@ -103,3 +103,25 @@ six-category release contract.
 - A-1 to A-12 advisories: ACCEPTED as non-blocking under the
   six-category contract, recorded above for owner viewing.
 - New blocking findings this pass: none. REJECTED: none.
+
+## Spot re-check after render-join gate fixes (2026-12-10)
+
+Scope: only the shots changed by the join-gate fixes
+(build/render-gate-fixes-2026-12-10.md); narration, claims
+and all other shots unchanged since the PASS above.
+
+- E18_04: label "200,000,000 IN CIRCULATION · THE REAL
+  DEBT" now reveals at count start (0.2 s) instead of
+  count landing (4.82 s). The label names the starting
+  figure the count descends from ($200,000,000 →
+  $5,000,000, C15); mid still verified. No new figure,
+  no claim change.
+- E18_27: same Teniers money-changer asset, brightened
+  exposure only; identity, credit and licence unchanged.
+  Mid still verified: figures readable, $13,000,000 /
+  "1776 · THEN 1777" unchanged (C03).
+- E18_03: Madison portrait darkened slightly; identity,
+  label "JAMES MADISON / MARCH 20, 1780" and credit
+  unchanged. Mid still verified, portrait unharmed.
+
+Verdict: PASS — no factual change reaches the screen.

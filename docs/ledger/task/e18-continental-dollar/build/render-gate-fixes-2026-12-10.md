@@ -1,0 +1,94 @@
+# E18 render-join gate fixes — run 48647188602 (2026-12-10)
+
+Run 48647188602 (episode/e18 @ a0c9feaa): 21 chunks rendered OK,
+join failed gates. Five findings, five root causes. The film
+artifact and the e18-inputs prerelease were deleted under the
+owner's public-render-files order the same night; no final.mp4
+is held locally and no public render inputs are recreated
+without a parent route decision (private repo / box / other).
+
+## 1. Determinism E18_17 (37.0%) + E18_71 (33.9%) edge disagreement
+
+Not font/asset drift. Content identical: block means
+0.80/0.00% and 0.82/0.00%, thumbnail 1.36/0.00% and
+1.40/0.00%, shift (0,0), visually the same frames. The grade
+bakes film grain into photo assets (limits.json grade, photo
+grain_sigma 5.0); the preflight still preserves the grain
+pixel-for-pixel, the H.264 encode (plus the SegA/SegC HRD
+re-encode at the join) smooths it away. On soft content
+(E18_17 Gilbert Stuart portrait, E18_71 Federal Hall
+engraving) grain pixels were most of the edge union, so
+identical content measured 33–37% edge disagreement at
+single-pixel scale (cap 20%). After one separable [1,2,1]/4
+blur pass (sigma ~0.7 px) the same pairs measure 1.0% /
+2.5%. Fix (09bdb305 + b00df6e2): determinism_check judges
+edge structure after that blur on both images; PLANT-NUMBER
+and PLANT-CROP still fail, new GRAIN fixture reproduces the
+class. determinism_negative_tests: PASS (14/14).
+
+## 2. E18_04 plate-lead 4.60 s
+
+Two layers. (a) Design: label_at_final put the label reveal
+at 4.82 s (count landing) while value+plate land at frame
+2/6. Removed in spec.py (09bdb305; syntax repaired
+b00df6e2-era rebuild): label now reveals at count start
+(0.2 s), reading "200,000,000 IN CIRCULATION · THE REAL
+DEBT" while the count descends from $200,000,000 — the
+label names the starting figure, coherent on screen.
+Manifest: value-plate/value-label-plate from frame 2,
+value/value-label from frame 6. (b) Gate drift:
+check_render's plate-lead pairing lacked window_gates'
+own-plate exclusion (v2.7 RT-07) — value-plate claimed
+value-label by id prefix although value-label-plate backed
+it on time; preflight (window_gates) passed the same
+manifest the join failed. Exclusion ported to check_render
+with gate fixtures (late label with own plate passes,
+without own plate still fires). gate_negative_tests: PASS.
+
+## 3. E18_27 photo probe std 7.3 < 8.0
+
+Real: the Teniers money-changer painting is a dark scan
+(original mean 32.8, std 8.4); baked + NumberCard dim 0.8
+gave frame mean 31.8, std 7.3 — figures barely readable,
+right half near-void. Asset brightened at source
+(scenes/assets) and re-baked: asset mean 59.8, std 12.5;
+expected probe std ~10 (verified on the new stills).
+Licence unchanged: public domain, Wikimedia Commons
+(Yale University Art Gallery scan), pool source_url
+unchanged. photo-madison (E18_03) darkened in the same
+round for flash; portrait unharmed on inspection, kept —
+no further flash iteration (see 5).
+
+## 4. True peak −0.89 dBTP > −1.0
+
+Mix wav measured TP −1.19; two AAC encodes (packager
+256k, bake) added +0.30 dB. build_mix_e18 loudnorm TP
+ceiling −1.2 → −1.6 (09bdb305). Rebuilt mix: LUFS −14.67,
+TP −1.59 wav, REL −13.47 (target −13.83 ± 1.0), AAC
+round-trip TP −1.43 (256k) / −1.41 (second encode) —
+margin 0.41 dB under the −1.0 ceiling.
+
+## 5. Flash — ADVISORY / WAIVED per owner ruling 2026-11-30
+
+Owner closed the flashing-light topic 2026-11-30
+(report-only). The gate still blocked the join (4
+non-exempt flashes, edges 11.667–11.967 s). No flash
+content work. final_gates.ADVISORY_CHECKS = {flash}: the
+measurement still runs and prints flash=ADVISORY-FAIL with
+detail, but it cannot enter the fail list or block a join;
+lean-contract registry final_gates.flash is now role
+advisory, blocks_today False, disposition advisory
+(b00df6e2). Every other final gate unchanged, fail-closed.
+Note: the flash measurement itself took 3671 s of the
+join; dropping the measurement entirely is a parent
+decision, not taken here.
+
+## Rebuild chain (2026-12-10, after fixes)
+
+shotlist (semantic diff: only E18_04 label reveal) →
+acoustic reassembly (60 statements, 43 reveals) → mix
+(above) → prep (re-bake, data.json, library sync
+b00df6e2) → manifest 1920+540p → stills 279 → samples →
+D16 spot → preflight → scene_sample re-seal → package +
+verify-inputs locally. Dispatch waits on the route
+decision; no public prerelease recreated.
