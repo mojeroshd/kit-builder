@@ -4023,3 +4023,9 @@ by live code was kept and is named as kept.
   closed. The fixture now carries its legacy identity
   (`e10-synthetic-fixture`) — the record it models was
   always a pre-line episode. No verdict code changed.
+- Completion, second half (CI 48835551583 still red):
+  with identity present the comparison entry then failed
+  the backfill check closed — it carried no declared
+  date or first seal. The fixture entry now carries
+  both (2026-11-20), the shape a sealed entry reads.
+
