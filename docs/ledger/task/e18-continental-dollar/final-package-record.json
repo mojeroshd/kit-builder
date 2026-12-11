@@ -1,0 +1,76 @@
+{
+ "episode": "E18",
+ "stage": "final_package",
+ "date": "2026-12-11",
+ "recorded_by": "main-agent",
+ "video": {
+  "video_id": "5BRcqyYRYes",
+  "title": "What Was the Continental Dollar? $200M to $5M, the Tax Nobody Voted For",
+  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+  "privacyStatus": "private",
+  "publish_at": "2026-12-17T21:00:00Z",
+  "slot": "Thu 2026-12-17 16:00 America/New_York",
+  "channel_verified": "Time And Ledger (UC60bHFNe0g4hlUEC1dyTdog)",
+  "release_recompute": "six categories + preconditions + carve-outs PASS at packet commit b05797fd; final_gates bound from GitHub Actions run 48704744687 (owner ruling 2026-12-11, no local whole-frame re-decode)"
+ },
+ "owner_view": {
+  "approved": true,
+  "by": "Saeed Shokouhi",
+  "date": "2026-12-11",
+  "message": "ویدیو قسمت ۱۸ رو دیدم. تاییده. میتونی اسکجول کنی",
+  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+  "advisories_ship_as_is": [
+   "face_overlap 204 + zoom_framing 30 advisory findings",
+   "$63M card holds while $99M spoken (no 1779 card)",
+   "substitute era photos",
+   "three cards missing 'about'"
+  ]
+ },
+ "cold_review": {
+  "routes": [
+   "gemini-api",
+   "qwen-web"
+  ],
+  "accepted_defects": 0,
+  "triage_ref": "build/cold-review-triage.json",
+  "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed"
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "5d0b07ece299cc3de44e1ac83c74264bf59fb255bef4290a7f3f29fe3359d423",
+  "cues": 103,
+  "read_back": "VERIFIED — en standard track serving, 103 cues match checked bytes; spoken bounds rebuilt from sealed alignment 2026-12-11"
+ },
+ "thumbnail": {
+  "file": "publication/T1.jpg",
+  "sha256": "d1b242a60b6016a242135061f019b8cac88ff0e55b899bff9541c928e84d5c5e",
+  "set_on_video": true,
+  "text": "$200M → $5M",
+  "source": "Google Flow Nano Banana 2.1 concept 1, image 1 of 4, typeset NotoSansDisplay-Black 1280x720"
+ },
+ "playlists": [
+  {
+   "id": "PLM0mXuLjdWnw",
+   "title": "Gold & Silver | Time And Ledger",
+   "read_back": true
+  },
+  {
+   "id": "PLHmbfiC1TpXQ",
+   "title": "Panics & Crashes | Time And Ledger",
+   "read_back": true
+  }
+ ],
+ "studio_pending": [
+  "location United States (Studio-only, no API)",
+  "recording date 2026-12-17 on publication day",
+  "pinned guide comment on publication day",
+  "end screen on publication day"
+ ],
+ "assets": [
+  {
+   "file": "publication/T1.jpg",
+   "rights_status": "agent-generated via owner's Google Flow account; typeset by agent"
+  }
+ ],
+ "publication_record": "publication-record.md"
+}

@@ -21,6 +21,37 @@
       "sealed_on": "2026-12-10T16:22:50+00:00",
       "sha256": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629"
     },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "rule": "P5",
+          "status": "done"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+        "routes": [
+          "gemini-api",
+          "qwen-web"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed"
+      },
+      "date": "2026-12-11",
+      "prev_digest": "4ee3a24e51b689e57793cea45e0c09377c1489fb0b37ffe48cbda6a29d733558",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T16:08:44+00:00",
+      "sha256": "eabf275e5933bb09259aade07d85f46f46ea68017b70e3d892229e79c5370ded"
+    },
     "full_render": {
       "artifact": "build/full-render-record.json",
       "attestations": [
@@ -286,5 +317,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "368c46a632af05df5cba0f69d9615c9d7e0b87dba6bc37d32469c3717055e0df"
+  "state_sha256": "cb5414eba37f8c66efaaf6544a4709867ceba15caf288e5ffea2ddf2984a105e"
 }

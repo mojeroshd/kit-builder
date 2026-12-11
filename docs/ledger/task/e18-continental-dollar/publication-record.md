@@ -1,0 +1,3 @@
+# E18 publication record
+
+Scheduled 2026-12-11 via set-visibility (lean release recompute PASS, final_gates bound from GitHub Actions run 48704744687). Video 5BRcqyYRYes, private until 2026-12-17T21:00:00Z (Thu 2026-12-17 16:00 ET). Title: What Was the Continental Dollar? $200M to $5M, the Tax Nobody Voted For. Captions: en standard track serving, 103 cues, read-back verified. Thumbnail T1 set before publishAt. Playlists Gold & Silver + Panics & Crashes verified by read-back. Owner approved verbatim 2026-12-11; advisories ship as-is. Studio pending: location US, recording date + pinned guide comment + end screen on publication day (crons e18-publication-verify / e18-quora-seeding set).
