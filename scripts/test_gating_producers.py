@@ -84,14 +84,6 @@ class Packet:
         for i, stage in enumerate(G.REQUIRED_STAGES):
             name = f'{stage}.txt'
             (self.root / name).write_bytes(artifacts[stage])
-            want = [r for r in E.ATTESTATION_RULES[stage]
-                    if r not in tuple(
-                        rule for rule in
-                        E.CONVERTED_ATTESTATION_RULES.get(
-                            stage, ())
-                        if 18 >=
-                        E.converted_attestation_from_episode(
-                            stage, rule))]
             entry = {
                 'artifact': name,
                 'sha256': _sha(artifacts[stage]),
@@ -99,9 +91,7 @@ class Packet:
                 'recorded_by': 'agent',
                 'sealed_on': f'2026-12-10T0{i}:00:00+00:00',
                 'prev_digest': prev,
-                'attestations': [
-                    {'rule': r, 'status': 'done'}
-                    for r in want],
+                'attestations': [],
             }
             if stage == 'scene_sample':
                 entry['factual_review'] = {
@@ -265,11 +255,12 @@ class GatingProducers(unittest.TestCase):
                 doc['verdicts']['stage.record_integrity'],
                 'FAIL')
 
-    def test_missing_attestation_coverage_fails(self):
+    def test_attestation_line_coverage_fails(self):
         with tempfile.TemporaryDirectory() as td:
             p = Packet(td)
             record = json.loads(p.state.read_text())
-            record['stages']['topic']['attestations'] = []
+            record['stages']['topic']['attestations'] = [
+                {'rule': 'T1', 'status': 'done'}]
             # Re-chain + re-seal so ONLY coverage fails.
             prev = None
             for stage in G.REQUIRED_STAGES:

@@ -1641,8 +1641,8 @@
         "bytes": 5844
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/lean_contract.py": {
-        "sha256": "bad524727832f5c8b1bb5f8bbfa965de85f45936f034d1d1368e7c9d1e027cd2",
-        "bytes": 102308
+        "sha256": "8d9e84d0a9c2d55abbc6328582998dae50a6cc29262da105877061aa61643a39",
+        "bytes": 102201
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/measure_fonts.py": {
         "sha256": "d0ee3c3aaa69dd119bbc4addc2f4fe2c0404c59260e4de655edddc5d4b4cf7d9",
@@ -3001,8 +3001,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "9736daa4a53de13e8fb3414490595f17b42a53496cac33a4feaf50427fc41f2c",
-        "bytes": 586770
+        "sha256": "9cfc1b3ef1b7d564652cde5d1a73ee40ce220ab04c8b1167f13905b4acae4898",
+        "bytes": 571278
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",
@@ -3105,8 +3105,8 @@
         "bytes": 36076
       },
       "TOOLCHAIN/SYSTEM/scripts/python/gating_producers.py": {
-        "sha256": "13d3a40dae2435e9763917972dbd38951994c9fc4e306a7cec51a63223a2d404",
-        "bytes": 24532
+        "sha256": "e1af36860ede6b12e21b01ab19c4dbaf2bffd725aaf0806769c320250013b01d",
+        "bytes": 24376
       },
       "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py": {
         "sha256": "9667a1652a17b41b9d6cee6c1a0619c59cec3c100fa92891a2fdf73bb36d4265",

@@ -25,13 +25,10 @@ ceiling judges only pre-single-take entries — rule [K06] as
 amended 2026-11-22 and 2026-12-02) and
 --repair-requests (whole-take regenerations for
 proven defects, counted separately from the cap; when above 0,
---repair-log must reference the repair log), and every stage
-requires --attestations, a JSON file holding one
-{"rule", "status"} entry per checklist rule of the stage
-(status "done", or "na" with a "reason", or "waived" with a
-"waiver" naming a row of the exceptions register,
-docs/exceptions-register.json — owner and expiry mandatory
-there). --tts-journal takes the TTS adapter's machine-written
+--repair-log must reference the repair log). Zero
+attestation rules block (era deletion, 2026-12-11):
+--attestations accepts only an empty JSON list; any
+attestation line is refused. --tts-journal takes the TTS adapter's machine-written
 journal file: the voice entry binds it as checks.tts_journal
 {artifact, sha256} (the path is stored as given and resolved
 relative to the record, like --preflight's binding), and the

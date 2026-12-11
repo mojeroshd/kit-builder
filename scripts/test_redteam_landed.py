@@ -102,9 +102,9 @@ class S6SelfWaiver(unittest.TestCase):
 
 
 class X5Attestation(unittest.TestCase):
-    def test_x5_still_demanded_at_e18(self):
-        self.assertNotIn(
-            'X5', E.CONVERTED_ATTESTATION_RULES['text_lock'])
+    def test_x5_line_covered_not_attested(self):
+        self.assertIn(
+            'X5', E.LINE_COVERED_ATTESTATION_RULES['text_lock'])
 
 
 class F7StructuredTriage(unittest.TestCase):
@@ -392,10 +392,10 @@ class SixthSeventhVerdicts(unittest.TestCase):
         with self.assertRaises(Y.UploadError):
             Y._GateProof('upload', '0' * 64)
 
-    def test_x7_attestation_kept_e18(self):
-        self.assertNotIn(
+    def test_x7_line_covered_not_attested(self):
+        self.assertIn(
             'X7',
-            E.CONVERTED_ATTESTATION_RULES['text_lock'])
+            E.LINE_COVERED_ATTESTATION_RULES['text_lock'])
 
 
 if __name__ == '__main__':

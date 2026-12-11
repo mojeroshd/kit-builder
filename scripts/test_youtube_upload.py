@@ -548,15 +548,8 @@ class BoundaryTests(unittest.TestCase):
         import episode_state as E
 
         def attest(stage):
-            rows = [{"rule": r, "status": "done"}
-                    for r in E.ATTESTATION_RULES[stage]]
-            if stage == "scene_sample":
-                # D12 stays an attestation for entries
-                # dated before the 2026-12-04 measurement
-                # era (v2.12 item 6 remainder) — this
-                # fixture's entries are dated 2026-11-25.
-                rows.append({"rule": "D12", "status": "done"})
-            return rows
+            # Era deletion: zero attestation rules block.
+            return []
 
         base = Path(tmp)
         files = {"topic": "plan.md", "comparison": "comparison.md",

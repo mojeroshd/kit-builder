@@ -54,52 +54,14 @@ def pinned_clock(iso='2026-12-04T23:59:59+00:00'):
 
 
 def attest(stage, episode=None, **overrides):
-    """A complete attestation block for `stage` from the code table.
-
-    With `episode`, converted rules (deleted from E18)
-    and line-covered + advisory rules (deleted from
-    E19) are stripped exactly as the seal demands."""
-    skip = set()
-    if episode is not None:
-        skip.update(
-            rule for rule in
-            E.CONVERTED_ATTESTATION_RULES.get(stage, ())
-            if episode >=
-            E.converted_attestation_from_episode(
-                stage, rule))
-    if episode is not None and episode >= \
-            E.LINE_COVERED_ATTESTATION_FROM_EPISODE:
-        skip.update(E.LINE_COVERED_ATTESTATION_RULES.get(
-            stage, ()))
-        # Batch 3: advisory rules are notes, not
-        # attestation lines, from E19 — zero
-        # [attestation] blocking.
-        skip.update(E.ADVISORY_ATTESTATION_RULES.get(
-            stage, ()))
-    out = []
-    for rule in E.ATTESTATION_RULES[stage]:
-        if rule in skip:
-            continue
-        item = {'rule': rule, 'status': 'done'}
-        item.update(overrides.get(rule, {}))
-        out.append(item)
-    if stage == 'scene_sample':
-        # D6 is a machine rule for governed entries (post-E8 fix
-        # build) but stays an attestation for grandfathered ones;
-        # the helper carries the legacy line and governed-entry
-        # fixtures strip it explicitly.
-        item = {'rule': 'D6', 'status': 'done'}
-        item.update(overrides.get('D6', {}))
-        out.insert(5, item)
-        # D12 likewise (v2.12 item 6 remainder): a machine rule
-        # for entries dated on/after 2026-12-04, an attestation
-        # before; the helper carries the line and measurement-
-        # era fixtures strip it explicitly.
-        item = {'rule': 'D12', 'status': 'done'}
-        item.update(overrides.get('D12', {}))
-        out.append(item)
-    return out
-
+    """The attestation block for `stage` in the one
+    E19+ ruleset (era deletion, 2026-12-11): zero
+    attestation rules block, so the only accepted
+    form is the empty list. Overrides are accepted
+    for call-site compatibility and ignored — a test
+    that needs a refused attestation line builds it
+    explicitly."""
+    return []
 
 def typed_line_checklist(packet, stage, entry,
                          episode=19, create_derived=True):
@@ -1139,92 +1101,38 @@ class StageRules(EpisodeStateFixture):
         self.record_all()
         self.assertEqual(E.load(self.state)['stage_rules'], E.RULES_MARKER)
 
-    def test_record_without_attestations_blocks(self):
-        # Clock pinned (date-bomb repair, 2026-12-06): the
-        # call under test carries no date, so it seals at
-        # the module clock; unpinned, the catalogue-pair
-        # mandate (round 4, E-F) fires ahead of the
-        # attestation leg from 2026-12-06. The pin holds
-        # the pre-mandate era the assertion models (see
-        # pinned_clock).
-        with pinned_clock(), self.assertRaisesRegex(
-                ValueError, 'attestations list covering'):
-            E.record_stage(self.state, 'topic', 'plan.md', 'test')
-
-    def test_incomplete_attestations_block(self):
-        # Clock pinned (date-bomb repair, 2026-12-06): see
-        # test_record_without_attestations_blocks.
-        with pinned_clock(), self.assertRaisesRegex(
-                ValueError, 'must cover exactly'):
-            E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                           attestations=attest('topic')[:-1])
-
-    def test_rule_adopted_later_does_not_bind_earlier_entries(self):
-        # X6 (the locked story format, docs/STORY_FORMAT.md) was
-        # adopted 2026-11-22: a text_lock entry recorded before that
-        # date verifies without an X6 attestation, and one recorded
-        # earlier that carries it anyway (early compliance) is not
-        # an error either. Batch 15 migration (CE-B15-B1): a NEW
-        # record seals at the real clock and is governed, so the
-        # pre-adoption shape can only be exercised as a sealed
-        # entry of its era — hand-built with a pre-adoption,
-        # pre-governance seal, the corpus's own shape.
-        import hashlib
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER, 'stages': {}}
-        for atts in ([i for i in attest('text_lock')
-                      if i['rule'] != 'X6'],
-                     attest('text_lock')):
-            entry = {'artifact': 'lock.json',
-                     'sha256': hashlib.sha256(
-                         (self.dir / 'lock.json')
-                         .read_bytes()).hexdigest(),
-                     'date': '2026-11-21', 'recorded_by': 'test',
-                     'sealed_on': '2026-11-21T09:00:00+00:00',
-                     'attestations': atts}
-            self.assertEqual(
-                E.stage_rule_errors(record, 'text_lock', entry,
-                                    base=self.dir), [])
-
-    def test_rule_adopted_later_binds_entries_from_adoption(self):
-        self.record_all()
-        att = [i for i in attest('text_lock') if i['rule'] != 'X6']
-        with self.assertRaisesRegex(ValueError, 'must cover exactly'):
-            E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
-                           '2026-11-22', attestations=att,
-                           evidence=self.evidence_kit(),
-                       backfill_register='W-BF')
-        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
-                       '2026-11-22', attestations=attest('text_lock'),
-                       evidence=self.evidence_kit(),
-                       backfill_register='W-BF')
-        # v2.11 Batch 17 migration (B17-2): the verify call
-        # passes the record's path, as production does —
-        # register scoping fails closed without it.
+    def test_record_without_attestations_seals(self):
+        # Era deletion (2026-12-11): zero attestation
+        # rules block in the one E19+ ruleset, so a
+        # topic entry with no attestations field seals
+        # (the fixture's pre-line declared date keeps
+        # the line/demand legs out of this assertion).
+        E.record_stage(self.state, 'topic', 'plan.md', 'test',
+                       '2026-11-19', backfill_register='W-BF')
         self.assertEqual(
-            E.stage_rule_errors(E.load(self.state), 'text_lock',
-                                base=self.dir,
-                                record_path=self.state), [])
+            E.load(self.state)['stages']['topic']['artifact'],
+            'plan.md')
 
-    def test_na_attestation_needs_a_reason(self):
-        # An 'na' attestation must carry its justification.
-        # Batch 15 migration (CE-B15-B1): every new record is
-        # governed, and on a governed entry an 'na' ALSO needs
-        # a register row (the NaRestriction matrix below) — so
-        # both halves refuse here: without a reason, and with
-        # a reason but no row.
-        bad = attest('topic', T1={'status': 'na'})
-        with self.assertRaisesRegex(ValueError, "'na' without"):
-            E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                           '2026-11-19', attestations=bad,
-                       backfill_register='W-BF')
-        good = attest('topic', T1={'status': 'na', 'reason': 'no narration claim'})
-        with self.assertRaisesRegex(ValueError,
-                                    'without naming an exceptions '
-                                    'register row'):
-            E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                           '2026-11-19', attestations=good,
-                           backfill_register='W-BF')
+    def test_attestation_line_is_refused(self):
+        # Any attestation line — done, na or waived —
+        # is refused: the rule is machine-enforced,
+        # line-covered or advisory, never declared.
+        for item in ({'rule': 'T1', 'status': 'done'},
+                     {'rule': 'T2', 'status': 'done'},
+                     {'rule': 'T1', 'status': 'na',
+                      'reason': 'r'},
+                     {'rule': 'T1', 'status': 'waived',
+                      'waiver': 'W-OK'}):
+            with self.assertRaisesRegex(
+                    ValueError, 'attestation '
+                    + item['rule'] + ' is not accepted'):
+                E.record_stage(
+                    self.state, 'topic', 'plan.md', 'test',
+                    '2026-11-19', attestations=[item],
+                    backfill_register='W-BF')
+
+
+
 
     def test_voice_record_requires_synthesis_count(self):
         self.record_through_text_lock()
@@ -1741,48 +1649,25 @@ class Waivers(EpisodeStateFixture):
         self.record_all()
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
                        '2026-11-19',
-                       attestations=attest('text_lock', X2=x2),
+                       attestations=[dict(rule='X2', **x2)],
                        evidence=self.evidence_kit(),
                        backfill_register='W-BF')
 
-    def test_registered_waiver_seals_and_verifies(self):
-        self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
-        self.assertEqual(E.verify_stage(self.state, 'text_lock'), 'text_lock')
-        self.assertEqual(E.verify_previous(self.state, 'voice'), 'text_lock')
+    def test_waived_attestation_line_is_refused(self):
+        # Era deletion: a 'waived' attestation line is
+        # refused even when its register row stands —
+        # the attestation form itself is gone. Register
+        # rows still excuse the checks that name them
+        # (line items, T6/X8, D6/D15, backfill).
+        with self.assertRaisesRegex(
+                ValueError, 'attestation X2 is not accepted'):
+            self.record_text_lock(
+                {'status': 'waived', 'waiver': 'W-OK'})
 
-    def test_one_renewal_row_is_allowed(self):
-        self.write_register([
-            register_row('W-OK'),
-            # No explicit horizon (date-bomb repair,
-            # 2026-12-06): a governed entry's waiver is
-            # judged on its first seal — the run date — so
-            # the shipped-style 2027-05-01 horizon this row
-            # once carried expired under it on that date.
-            # The renewal row takes register_row's
-            # never-expiring default, like W-OK.
-            register_row('W-RENEW', reason='renewed reason'),
-            register_row('W-BF', rule='BACKFILL'),
-        ])
-        self.record_text_lock({'status': 'waived', 'waiver': 'W-RENEW'})
-        self.assertEqual(E.verify_stage(self.state, 'text_lock'), 'text_lock')
 
-    def test_waiver_without_row_id_blocks(self):
-        with self.assertRaisesRegex(ValueError,
-                                    'without naming an exceptions register row'):
-            self.record_text_lock({'status': 'waived'})
 
-    def test_unregistered_waiver_blocks(self):
-        with self.assertRaisesRegex(ValueError,
-                                    'no row in the exceptions register'):
-            self.record_text_lock({'status': 'waived', 'waiver': 'W-MISSING'})
 
-    def test_waiver_for_another_rule_blocks(self):
-        with self.assertRaisesRegex(ValueError, 'covers rule X3, not X2'):
-            self.record_text_lock({'status': 'waived', 'waiver': 'W-WRONGRULE'})
 
-    def test_expired_waiver_blocks(self):
-        with self.assertRaisesRegex(ValueError, 'expired 2026-11-01'):
-            self.record_text_lock({'status': 'waived', 'waiver': 'W-OLD'})
 
     def test_ownerless_register_row_blocks(self):
         self.write_register([register_row('W-OK'),
@@ -1804,9 +1689,10 @@ class Waivers(EpisodeStateFixture):
 
     def markerless_record(self, day):
         return {'schema': E.SCHEMA, 'episode': 'handmade', 'stages': {
-            'topic': {'date': day, 'attestations': attest('topic')},
-            'text_lock': {'date': day, 'attestations': attest(
-                'text_lock', X2={'status': 'waived', 'waiver': 'W-OK'})}}}
+            'topic': {'date': day, 'attestations': []},
+            'text_lock': {'date': day, 'attestations': [
+                {'rule': 'X2', 'status': 'waived',
+                 'waiver': 'W-OK'}]}}}
 
     def test_markerless_post_cutoff_record_cannot_claim_legacy(self):
         record = self.markerless_record('2026-11-21')
@@ -2055,51 +1941,39 @@ class RealRecordsUnchanged(EpisodeStateFixture):
         # the base fixture register would re-scope them.
         self._restore_register_env()
     def test_real_rules_bound_e1_record_unchanged(self):
+        # Era deletion: E1 is a closed packet — hash-only.
+        # The direct rule set is never re-derived against
+        # it; stage_check_errors is the closed carve-out.
         state = (ROOT / 'docs/ledger/task/e1-1929/episode-state.json')
         record = E.load(state)
         self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
-        # v2.6 fixture adjustment (red-team C4): waiver claims
-        # fail closed without a record path, so the baseline is
-        # read through the production-shaped call — the record's
-        # own path passed, as every verify flow passes it. E1's
-        # W1 citation stands on its own row exactly as before.
+        self.assertTrue(E._is_closed_packet(state))
         self.assertEqual(
-            E.stage_rule_errors(record, 'text_lock',
-                                record_path=state), [])
+            E.stage_check_errors(
+                record, 'text_lock',
+                record['stages']['text_lock'],
+                base=state.parent, record_path=state), [])
         for transition in ('text_lock', 'voice', 'full_render'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
 
     def test_real_e6_record_current_baseline(self):
-        # Re-pinned 2026-11-22 (audit-fix build): the old test's
-        # premise — E6's record is markerless — was falsified when
-        # the E6 pilot/file closure sealed scene_sample and
-        # full_render under the stage-rules system. The record's
-        # current baseline: rules-bound, every stage rule-clean,
-        # the early transitions open, and the two media-bound
-        # stages carrying byte_source prereleases (their gitignored
-        # MP4s are absent on a fresh checkout by design).
+        # Era deletion: E6 is a closed packet — every
+        # stage verifies hash-only, never re-judged.
         state = (ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json')
         record = E.load(state)
         self.assertEqual(record.get('stage_rules'), E.RULES_MARKER)
-        # v2.6 fixture adjustment (red-team C4): as in the E1
-        # baseline above — the record's own path is passed, and
-        # E6's W3 citation stands on its own row as before.
-        for stage in E.STAGES:
+        self.assertTrue(E._is_closed_packet(state))
+        for stage in record['stages']:
             self.assertEqual(
-                E.stage_rule_errors(record, stage,
-                                    record_path=state), [],
+                E.stage_check_errors(
+                    record, stage, record['stages'][stage],
+                    base=state.parent, record_path=state), [],
                 stage)
+            self.assertEqual(E.verify_stage(state, stage), stage)
         for transition in ('text_lock', 'voice', 'scene_sample'):
             self.assertEqual(E.verify_previous(state, transition),
                              E.PREVIOUS[transition])
-        if not (state.parent / 'e6-full.mp4').is_file():
-            self.assertEqual(E.status(state)['scene_sample'],
-                             'in-release')
-            self.assertEqual(E.status(state)['full_render'],
-                             'in-release')
-            with self.assertRaisesRegex(ValueError, 'byte_source'):
-                E.verify_previous(state, 'final_package')
 
 
 class ColdReviewGate(EpisodeStateFixture):
@@ -2680,7 +2554,8 @@ class AuditFixes(EpisodeStateFixture):
         # must block the next record exactly as it blocks the gate.
         self.record_through_voice()
         record = E.load(self.state)
-        record['stages']['text_lock']['attestations'] = []
+        record['stages']['text_lock']['attestations'] = [
+            {'rule': 'X1', 'status': 'done'}]
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
         with self.assertRaisesRegex(ValueError, "previous stage 'text_lock'"):
@@ -2693,30 +2568,29 @@ class AuditFixes(EpisodeStateFixture):
 
     def test_waiver_path_must_match_the_record(self):
         # Judged against the REAL register (W1 is E1's own
-        # path-scoped row), like its sibling below.
+        # path-scoped row), like its sibling below. The
+        # attestation form is deleted (era deletion);
+        # the register-waiver authority itself is judged
+        # directly, as its remaining consumers call it.
         old = os.environ.get(E.REGISTER_ENV)
         os.environ[E.REGISTER_ENV] = str(
             ROOT / 'docs/exceptions-register.json')
         self.addCleanup(lambda: os.environ.__setitem__(
             E.REGISTER_ENV, old) if old is not None
             else os.environ.pop(E.REGISTER_ENV, None))
-        entry = {'artifact': 'narration.md', 'sha256': 'x' * 64,
-                 'date': '2026-11-20', 'recorded_by': 'test',
-                 'attestations': attest(
-                     'text_lock',
-                     X2={'status': 'waived', 'waiver': 'W1'})}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER,
-                  'stages': {'text_lock': entry}}
         e6 = ROOT / 'docs/ledger/task/e6-wildcat/episode-state.json'
         e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
-        errors = E.stage_rule_errors(record, 'text_lock',
-                                     record_path=e6)
+        entry = {'date': '2026-11-20'}
+        errors = E._waiver_errors(
+            'text_lock', 'X2', {'waiver': 'W1'}, entry,
+            record_path=e6)
         self.assertTrue(any('not this record' in e for e in errors),
                         errors)
         # W1 is E1's own row: on E1's path the waiver stands.
         self.assertEqual(
-            E.stage_rule_errors(record, 'text_lock', record_path=e1), [])
+            E._waiver_errors('text_lock', 'X2',
+                             {'waiver': 'W1'}, entry,
+                             record_path=e1), [])
 
     def test_waiver_scoping_survives_the_register_env_override(self):
         # v2.6 (red-team C4): with EPISODE_STATE_EXCEPTIONS_REGISTER
@@ -2724,14 +2598,7 @@ class AuditFixes(EpisodeStateFixture):
         # scoping used to vanish entirely: W1 (E1's row, text_lock
         # stage only) validated for any record at any stage.
         # Scoping must be identical with and without the override.
-        entry = {'artifact': 'narration.md', 'sha256': 'x' * 64,
-                 'date': '2026-11-20', 'recorded_by': 'test',
-                 'attestations': attest(
-                     'text_lock',
-                     X2={'status': 'waived', 'waiver': 'W1'})}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER,
-                  'stages': {'text_lock': entry}}
+        entry = {'date': '2026-11-20'}
         e1 = ROOT / 'docs/ledger/task/e1-1929/episode-state.json'
         e9 = (ROOT / 'docs/ledger/task/e9-1971-gold-window'
               / 'episode-state.json')
@@ -2740,8 +2607,9 @@ class AuditFixes(EpisodeStateFixture):
         os.environ[E.REGISTER_ENV] = str(real_register)
         try:
             # (1) e9 citing W1 at text_lock -> BLOCKED (wrong record)
-            errors = E.stage_rule_errors(record, 'text_lock',
-                                         record_path=e9)
+            errors = E._waiver_errors(
+                'text_lock', 'X2', {'waiver': 'W1'}, entry,
+                record_path=e9)
             self.assertTrue(any('not this record' in e
                                 for e in errors), errors)
             # (2) W1 claimed at final_package -> BLOCKED (stage
@@ -2754,8 +2622,9 @@ class AuditFixes(EpisodeStateFixture):
             # (3) the legitimate citation is unchanged: E1's own
             # record, text_lock, W1 stands — override or not.
             self.assertEqual(
-                E.stage_rule_errors(record, 'text_lock',
-                                    record_path=e1), [])
+                E._waiver_errors('text_lock', 'X2',
+                                 {'waiver': 'W1'}, entry,
+                                 record_path=e1), [])
             # (4) no record path -> the claim fails closed.
             errs = E._waiver_errors(
                 'text_lock', 'X2', {'waiver': 'W1'},
@@ -2768,28 +2637,6 @@ class AuditFixes(EpisodeStateFixture):
             else:
                 os.environ[E.REGISTER_ENV] = old
 
-    def test_na_forbidden_for_numeric_rules_from_binding_date(self):
-        base_entry = {'artifact': 'sample.mp4', 'sha256': 'x' * 64,
-                      'recorded_by': 'test',
-                      'cold_review': {
-                          'file_sha256': 'x' * 64,
-                          'routes': ['gemini-web'],
-                          'triage_ref': 'cold-review-triage.md'},
-                      'attestations': attest(
-                          'scene_sample',
-                          D12={'status': 'na', 'reason': 'fixture'})}
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER, 'stages': {}}
-        entry = dict(base_entry, date='2026-11-23')
-        errors = E.stage_rule_errors(record, 'scene_sample', entry)
-        self.assertTrue(any('not-applicable' in e for e in errors),
-                        errors)
-        # The documented old practice (E1/E6, 2026-11-21/22) is
-        # grandfathered: the same entry a day earlier is clean.
-        entry = dict(base_entry, date='2026-11-22')
-        errors = E.stage_rule_errors(record, 'scene_sample', entry)
-        self.assertFalse(any('not-applicable' in e for e in errors),
-                         errors)
 
     def test_status_names_legacy_and_release_states(self):
         import hashlib
@@ -3062,96 +2909,6 @@ class DateGovernance(EpisodeStateFixture):
                          '2026-11-26')
 
 
-class NaRestriction(EpisodeStateFixture):
-    """The na restriction (شورا decision, 2026-11-24; R5-#6):
-    governed entries — na invalid for X1–X6/P1–P7; every other
-    na must name an exceptions-register row."""
-
-    def setUp(self):
-        super().setUp()
-        self.register = self.dir / 'exceptions-register.json'
-        self._old_env = os.environ.get(E.REGISTER_ENV)
-        os.environ[E.REGISTER_ENV] = str(self.register)
-        self.addCleanup(self._restore_env)
-        import json
-        # v2.11 Batch 17 migration (B17-2): register rows are
-        # record-scoped for the 'na' check now too — the rows
-        # name this fixture record by its true path.
-        record_rel = self.state.resolve().relative_to(
-            self.register.resolve().parents[1]).as_posix()
-        self.register.write_text(json.dumps({'version': 1, 'exceptions': [
-            register_row('W-NA-T', rule='T1', path=record_rel),
-            register_row('W-NA-X', rule='X1', path=record_rel)]}),
-            encoding='utf-8')
-
-    def _restore_env(self):
-        if self._old_env is None:
-            os.environ.pop(E.REGISTER_ENV, None)
-        else:
-            os.environ[E.REGISTER_ENV] = self._old_env
-
-    def entry(self, stage, atts, day='2026-11-25',
-              seal='2026-11-25T09:00:00+00:00'):
-        import hashlib
-        name = {'topic': 'plan.md', 'text_lock': 'lock.json',
-                'final_package': 'package.zip'}[stage]
-        return {'artifact': name,
-                'sha256': hashlib.sha256(
-                    (name + '-bytes').encode()).hexdigest(),
-                'date': day, 'recorded_by': 'test', 'sealed_on': seal,
-                'attestations': atts}
-
-    def errors(self, stage, entry):
-        record = {'schema': E.SCHEMA, 'episode': 'fixture',
-                  'stage_rules': E.RULES_MARKER, 'stages': {}}
-        # v2.11 Batch 17 migration (B17-2): pass the record's
-        # path, as production callers do.
-        return E.stage_rule_errors(record, stage, entry,
-                                   base=self.dir,
-                                   record_path=self.state)
-
-    def test_na_for_x_rule_invalid_even_with_register_row(self):
-        e = self.entry('text_lock', attest(
-            'text_lock', X1={'status': 'na', 'reason': 'r',
-                             'register': 'W-NA-X'}))
-        errs = self.errors('text_lock', e)
-        self.assertTrue(any("cannot be inapplicable" in x for x in errs),
-                        errs)
-
-    def test_na_for_p_rule_invalid(self):
-        e = self.entry('final_package', attest(
-            'final_package', P3={'status': 'na', 'reason': 'r'}))
-        errs = self.errors('final_package', e)
-        self.assertTrue(any("cannot be inapplicable" in x for x in errs),
-                        errs)
-
-    def test_na_other_rule_without_register_row_blocks(self):
-        e = self.entry('topic', attest(
-            'topic', T1={'status': 'na', 'reason': 'r'}))
-        errs = self.errors('topic', e)
-        self.assertTrue(any('without naming an exceptions register row'
-                            in x for x in errs), errs)
-
-    def test_na_other_rule_with_register_row_passes(self):
-        e = self.entry('topic', attest(
-            'topic', T1={'status': 'na', 'reason': 'r',
-                         'register': 'W-NA-T'}))
-        self.assertEqual(self.errors('topic', e), [])
-
-    def test_na_register_row_for_wrong_rule_blocks(self):
-        e = self.entry('topic', attest(
-            'topic', T1={'status': 'na', 'reason': 'r',
-                         'register': 'W-NA-X'}))
-        errs = self.errors('topic', e)
-        self.assertTrue(any('covers rule X1, not T1' in x for x in errs),
-                        errs)
-
-    def test_pre_cutoff_na_with_bare_reason_still_passes(self):
-        e = self.entry('text_lock', attest(
-            'text_lock', X1={'status': 'na', 'reason': 'r'}),
-            day='2026-11-23', seal='2026-11-23')
-        self.assertFalse(any('inapplicable' in x or 'register row' in x
-                             for x in self.errors('text_lock', e)))
 
 
 class D6Machine(EpisodeStateFixture):
@@ -3317,11 +3074,16 @@ class D6Machine(EpisodeStateFixture):
         self.assertTrue(any('changed since it was bound' in x
                             for x in errs), errs)
 
-    def test_grandfathered_entry_keeps_d6_attestation(self):
+    def test_d6_attestation_line_is_refused(self):
+        # Era deletion: D6 is a machine rule; its
+        # attestation line is refused at every date,
+        # grandfathered shapes included (closed packets
+        # are hash-only and never reach this check).
         e = self.entry(day='2026-11-23', seal='2026-11-23',
                        with_d6_line=True)
-        self.assertFalse(any('D6' in x for x in self.errors(e)),
-                         self.errors(e))
+        self.assertTrue(any('attestation D6 is not accepted'
+                            in x for x in self.errors(e)),
+                        self.errors(e))
 
     def test_pre_checklist_entry_needs_no_d6_line(self):
         # Dated 2026-11-19 — before the stage-rules checklist
@@ -3639,6 +3401,7 @@ class X5Repair(EpisodeStateFixture):
         # Proof obligation of the repair: E8's sealed record
         # (read-only) must come back with the known false errors
         # gone.
+        self._restore_register_env()
         state = (ROOT / 'docs/ledger/task/e8-panic-1792'
                  / 'episode-state.json')
         record = E.load(state)
@@ -3839,41 +3602,7 @@ class QuotePlanWiring(EpisodeStateFixture):
                 'date': date, 'attestations': atts,
                 'recorded_by': 'test'}
 
-    def test_x7_binds_from_its_adoption_date(self):
-        # Unit level (stage_rule_errors on a synthetic entry):
-        # record_stage rightly refuses future dates, and X7's
-        # adoption is one — the X6 pattern, judged on the
-        # entry's own date. v2.11 (Class DATE, CE-B2-2): the
-        # adoption date DERIVES from the v2.10 release date,
-        # 2026-11-25 (the hand-typed '2026-11-26' left the
-        # release day unbound), so the boundary pair is now
-        # 2026-11-24 (unbound) / 2026-11-25 (bound).
-        self.record_all()
-        record = E.load(self.state)
-        att = [i for i in attest('text_lock')
-               if i['rule'] != 'X7']
-        errs = E.stage_rule_errors(
-            record, 'text_lock', self._entry(att, '2026-11-24'),
-            base=self.dir)
-        self.assertFalse(
-            any('must cover exactly' in e for e in errs), errs)
-        errs = E.stage_rule_errors(
-            record, 'text_lock', self._entry(att, '2026-11-25'),
-            base=self.dir)
-        self.assertTrue(
-            any('must cover exactly' in e and 'X7' in e
-                for e in errs), errs)
 
-    def test_x7_na_is_never_valid(self):
-        self.record_all()
-        record = E.load(self.state)
-        att = attest('text_lock', X7={'status': 'na',
-                                      'reason': 'no quotes'})
-        errs = E.stage_rule_errors(
-            record, 'text_lock', self._entry(att, '2026-11-26'),
-            base=self.dir)
-        self.assertTrue(
-            any('X7' in e and "'na'" in e for e in errs), errs)
 
 
 class TtsJournalBinding(EpisodeStateFixture):
@@ -4780,10 +4509,8 @@ class RepairLogBinding(EpisodeStateFixture):
         state = (ROOT / 'docs/ledger/task/e11-morgan-belmont'
                  / 'episode-state.json')
         record = E.load(state)
-        self.assertEqual(
-            E.stage_rule_errors(record, 'voice',
-                                base=state.parent,
-                                record_path=state), [])
+        self.assertTrue(E._is_closed_packet(state))
+        self.assertEqual(E.verify_stage(state, 'voice'), 'voice')
 
     def test_e12_real_record_passes_on_count_only(self):
         # Migrated 2026-12-03 (architecture-audit synthesis,
@@ -4999,13 +4726,14 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
     def test_status_names_blocked_stage_and_rules(self):
         self.record_all()
         record = E.load(self.state)
-        record['stages']['comparison']['attestations'] = []
+        record['stages']['comparison']['attestations'] = [
+            {'rule': 'M2', 'status': 'done'}]
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
         st = E.status(self.state)
         self.assertTrue(st['comparison'].startswith('blocked'),
                         st)
-        self.assertIn('M1', st['comparison'])
+        self.assertIn('M2', st['comparison'])
         self.assertEqual(st['topic'], 'recorded')
 
     def legacy_package_record(self, source_bytes):
@@ -5423,15 +5151,26 @@ class RealRecordFixtures(unittest.TestCase):
                              json.loads(real.read_text()), packet)
 
     def test_fixture_records_verify_clean(self):
+        # Era deletion: E7/E8 are closed packets; the
+        # verdict is hash-only (verify_stage), and the
+        # shared check set is empty for them by the
+        # closed carve-out — never re-judged.
+        old = os.environ.pop(E.REGISTER_ENV, None)
+        self.addCleanup(
+            lambda: os.environ.__setitem__(E.REGISTER_ENV, old)
+            if old is not None else None)
         for packet in self.FIXTURES:
             state = (ROOT / 'docs/ledger/task' / packet
                      / 'episode-state.json')
             record = E.load(state)
             with self.subTest(packet=packet):
-                for stage in E.STAGES:
+                self.assertTrue(E._is_closed_packet(state))
+                for stage in record['stages']:
                     self.assertEqual(
-                        E.stage_rule_errors(
-                            record, stage, base=state.parent,
+                        E.stage_check_errors(
+                            record, stage,
+                            record['stages'][stage],
+                            base=state.parent,
                             record_path=state), [], stage)
                     self.assertEqual(
                         E.verify_stage(state, stage), stage)
@@ -5483,26 +5222,6 @@ class EnforcementDrift(unittest.TestCase):
                     set(E.ATTESTATION_RULES[st])
                     - converted - line_covered)
 
-    def test_na_inventories_match_stage_rules_text(self):
-        import re
-        text = re.sub(r'\s+', ' ', (ROOT / 'docs/STAGE_RULES.md')
-                      .read_text(encoding='utf-8'))
-        never = set()
-        for m in re.finditer(
-                r'invalid for ([A-Z])(\d+)–([A-Z])(\d+) and '
-                r'([A-Z])(\d+)–([A-Z])(\d+)', text):
-            for prefix, lo, hi in ((m.group(1), m.group(2),
-                                    m.group(4)),
-                                   (m.group(5), m.group(6),
-                                    m.group(8))):
-                never.update(prefix + str(n)
-                             for n in range(int(lo), int(hi) + 1))
-        self.assertEqual(never, set(E.NA_NEVER_RULES))
-        m = re.search(r"An `na` attestation is invalid for "
-                      r'([A-Z]\d+) and ([A-Z]\d+)', text)
-        self.assertIsNotNone(m)
-        self.assertEqual({m.group(1), m.group(2)},
-                         set(E.NA_FORBIDDEN_RULES))
 
     def test_every_machine_rule_actually_fires(self):
         # Behavioural half: for each machine rule, a minimal
@@ -8356,18 +8075,11 @@ class AuditSeals(EpisodeStateFixture):
 
     def _entry(self, stage, artifact, **kw):
         raw = (self.packet / artifact).read_bytes()
-        converted = tuple(
-            rule for rule in
-            E.CONVERTED_ATTESTATION_RULES.get(stage, ())
-            if 18 >= E.converted_attestation_from_episode(
-                stage, rule))
         entry = {'artifact': artifact,
                  'sha256': hashlib.sha256(raw).hexdigest(),
                  'date': '2026-12-10', 'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
-                 'attestations': [
-                     a for a in attest(stage)
-                     if a['rule'] not in converted]}
+                 'attestations': []}
         entry.update(kw)
         return entry
 
@@ -9641,27 +9353,29 @@ class ProductionLineChecklist(EpisodeStateFixture):
         self.assertEqual(self._errors('topic', checklist),
                          [])
 
-    def test_line_covered_attestation_deleted_e19(self):
-        # Batch 3: at E19 zero attestation rules block —
-        # line-covered and advisory attestations are
-        # refused if present, absence passes; at E18
-        # the attestation form stands.
+    def test_attestation_lines_refused_one_ruleset(self):
+        # Era deletion: zero attestation rules block —
+        # line-covered, advisory and machine-converted
+        # attestation lines are refused if present at
+        # every episode number; absence/empty passes.
         entry = {'artifact': 'evidence.md',
                  'sha256': self.ev_sha,
                  'date': '2026-12-10',
                  'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
-                 'attestations': attest('topic', episode=19)}
+                 'attestations': []}
         record = {'schema': E.SCHEMA,
                   'episode': 'e19-fixture',
                   'stage_rules': E.RULES_MARKER,
                   'stages': {}}
+        self.assertEqual(
+            E._attestation_coverage_errors(
+                record, 'topic', entry), [])
+        entry['attestations'] = [
+            {'rule': r, 'status': 'done'}
+            for r in ('T1', 'T2', 'T5')]
         errs = E._attestation_coverage_errors(
-            record, 'topic', entry, ep_num=19)
-        self.assertEqual(errs, [])
-        entry['attestations'] = attest('topic')
-        errs = E._attestation_coverage_errors(
-            record, 'topic', entry, ep_num=19)
+            record, 'topic', entry)
         self.assertTrue(any('T2 is not accepted' in e
                             for e in errs), errs)
         self.assertTrue(any('T5 is not accepted' in e
@@ -9669,17 +9383,10 @@ class ProductionLineChecklist(EpisodeStateFixture):
         self.assertTrue(any('T1' in e
                             and 'advisory' in e
                             for e in errs), errs)
-        # Absent attestations pass at E19 (want empty).
         entry.pop('attestations')
-        errs = E._attestation_coverage_errors(
-            record, 'topic', entry, ep_num=19)
-        self.assertEqual(errs, [])
-        # E18: full attestation form (minus converted)
-        # stands, line-covered rules included.
-        entry['attestations'] = attest('topic', episode=18)
-        errs = E._attestation_coverage_errors(
-            record, 'topic', entry, ep_num=18)
-        self.assertEqual(errs, [])
+        self.assertEqual(
+            E._attestation_coverage_errors(
+                record, 'topic', entry), [])
 
     def test_era_exempts_e18_numbered(self):
         self.assertEqual(
