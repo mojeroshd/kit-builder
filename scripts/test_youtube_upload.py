@@ -380,6 +380,57 @@ class CaptionTests(unittest.TestCase):
         self.assertIn(b"Hi", body)
         self.assertTrue(body.endswith(f"--{boundary}--\r\n".encode()))
 
+    def test_alignment_spoken_stream_header_and_headings(self):
+        # E18 (2026-12-11): narration.md carries header
+        # notes + markdown headings; alignment token spans
+        # overlap. The reader must return exactly the
+        # spoken stream with one time per spoken word.
+        na_spec = importlib.util.spec_from_file_location(
+            "narration_alignment",
+            Path(__file__).resolve().parents[1]
+            / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
+            / "narration_alignment.py")
+        na = importlib.util.module_from_spec(na_spec)
+        na_spec.loader.exec_module(na)
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            narration = ("# Episode 99 — Fixture\n\n"
+                         "Header notes nobody speaks.\n\n"
+                         "## Exhibit\n\n"
+                         "Congress's changed terms hurt holders.\n")
+            (d / "narration.md").write_text(narration)
+            spoken = "Congress's changed terms hurt holders."
+            atoms = [{"word": w, "start": i * 0.5,
+                      "end": i * 0.5 + 0.5}
+                     for i, w in enumerate(spoken.split())]
+            artifact = na.seal(na.build_alignment(
+                narration.encode(),
+                json.dumps({"words": atoms}).encode()))
+            align = d / "alignment.json"
+            align.write_text(json.dumps(artifact))
+            sys.path.insert(0, str(
+                Path(__file__).resolve().parents[1]
+                / "TOOLCHAIN" / "SYSTEM" / "scripts"
+                / "python"))
+            import episode_state as E
+            state = {"schema": E.SCHEMA,
+                     "episode": "e99-fixture",
+                     "stages": {
+                "text_lock": {"artifact": "narration.md"},
+                "voice": {"checks": {
+                    "narration_alignment": {
+                        "sha256": hashlib.sha256(
+                            align.read_bytes()
+                        ).hexdigest()}}}}}
+            state["state_sha256"] = E._seal(state)
+            (d / "episode-state.json").write_text(
+                json.dumps(state))
+            text, word_times, _ = up._load_alignment(
+                align, d / "episode-state.json")
+            self.assertEqual(text, spoken)
+            self.assertEqual(len(word_times),
+                             len(spoken.split()))
+
 
 def _srt_bytes(cues):
     out = []
