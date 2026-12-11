@@ -2617,8 +2617,8 @@
         "bytes": 385
       },
       "TOOLCHAIN/SYSTEM/config/shared/front-test-boundary.json": {
-        "sha256": "02b1c2396b8f28a3483fee4b882922fee47e4f62b5d41497652e5b111558fe86",
-        "bytes": 1360272
+        "sha256": "157315e96fab84174a408e8f9f0eaa5812c0f617361d2308557970288d16a9f0",
+        "bytes": 1360261
       },
       "TOOLCHAIN/SYSTEM/config/shared/skills/explanatory-motion-examples/filetype-sort/package.json": {
         "sha256": "cb258ac84f3f30775a2337baf269aaef345e88faeb730ad4c5be0022d29081bc",
@@ -3017,7 +3017,7 @@
         "bytes": 3990
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_acceptance.py": {
-        "sha256": "cbc2cdcd401ccd4f70f2bfb4d9d8d43c90a69c50aedf6939dbfa9cac688bed24",
+        "sha256": "c8462f120612f0032fb6efbb81b11780e06c09ee0aae80e606aa85409b4b7c6c",
         "bytes": 4461
       },
       "TOOLCHAIN/SYSTEM/scripts/python/front_audio.py": {

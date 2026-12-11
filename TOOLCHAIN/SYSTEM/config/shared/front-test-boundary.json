@@ -22735,7 +22735,7 @@
       "profile_reason": "Negative controls for a test-only verifier exception, added after the pinned default baseline; run in the extended profile."
     },
     {
-      "id": "test_auto_audio_route.AutomaticRoute.test_synthesis_ceiling_eras",
+      "id": "test_auto_audio_route.AutomaticRoute.test_synthesis_ceiling_always_one",
       "path": "tests/test_auto_audio_route.py",
       "status": "active",
       "reason": "Automatic and owner-supplied audio route offline regression",
@@ -22751,7 +22751,7 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
-      "id": "test_auto_audio_route.AutomaticRoute.test_long_narration_legacy_plan_then_current_era_refusal",
+      "id": "test_auto_audio_route.AutomaticRoute.test_long_narration_refused_single_take",
       "path": "tests/test_auto_audio_route.py",
       "status": "active",
       "reason": "Automatic and owner-supplied audio route offline regression",

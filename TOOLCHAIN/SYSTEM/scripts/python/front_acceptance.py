@@ -19,7 +19,7 @@ ACCEPTED = {
     'tests/test_handoff_v3_export.py': (15, 'd2e4620d58aa47079874f81ee5ae1304504801b879782fee9ffbc271932ce1c3'),
     'tests/test_handoff_v3.py': (14, '886c411e9091c5f82dce3afdc825981db403b0ac69c42f016b8ef7b590775672'),
     'tests/test_owner_transcript_intake.py': (18, '11bf7573a4551bac34814ac5e44bfabb909424e6170049d369f163d817cbfbaf'),
-    'tests/test_auto_audio_route.py': (12, 'ec2e91ec4b8754738c4685e077b915327e61bf53bb333dda85fa1881cf38da31'),
+    'tests/test_auto_audio_route.py': (12, '0b7fc49c3e866fed1cf77779bb80deefb050f9ea589403d2527e158a654f6e3e'),
     'tests/test_audioflow_existing_audio.py': (92, '146b40a3640bbb78d64fecb2eea76244e55b1922c5da777bda3d6d6a936d40a3'),
     'tests/test_demand_first.py': (50, '42b27a8f32193a7dc05ba1eaa6dd422edcad652382010817b5703b70f4783994'),
     'tests/test_evidence_tools.py': (39, '344eb63ff2069989d802a86dc9b89ef773f066c36c5bc497f6ab50b06805fd06'),
