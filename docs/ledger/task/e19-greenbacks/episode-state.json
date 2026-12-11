@@ -175,6 +175,81 @@
       "sealed_on": "2026-12-11T19:47:24+00:00",
       "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
     },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [],
+      "date": "2026-12-11",
+      "factual_review": {
+        "file_sha256": "744b4688b05eae7d418da40da38a73f92d81a3070acd63f5261883a8daf75589",
+        "routes": [
+          "fresh-eyes-agent"
+        ],
+        "triage_ref": "gate4-factual-pass.md",
+        "triage_sha256": "10bc4f6016359c56551db5e4d575334e9e8f9b4b56e2792dd1e8bd8c8932d2ff"
+      },
+      "line_checklist": {
+        "factual_pass": {
+          "evidence": {
+            "artifact": "gate4-factual-pass.md",
+            "sha256": "10bc4f6016359c56551db5e4d575334e9e8f9b4b56e2792dd1e8bd8c8932d2ff"
+          },
+          "status": "done"
+        },
+        "images_licences": {
+          "evidence": {
+            "artifact": "pool.json",
+            "sha256": "2ac2727d9be09460eee33d9a4e47ca122491111dc9ae672dba4c43373249dc65"
+          },
+          "status": "done"
+        },
+        "sample_built": {
+          "evidence": {
+            "artifact": "build/samples-manifest.json",
+            "sha256": "dbf36b08ca47e8374f6772136b7939e0b166b99d55ed09d50e0e2ac7b084c932"
+          },
+          "status": "done"
+        },
+        "scenes_built": {
+          "evidence": {
+            "artifact": "build/preflight-record.json",
+            "sha256": "951e406ca14c454418e4bf628614733a978a6a409b5eda307b1696da378eac7a"
+          },
+          "status": "done"
+        }
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "951e406ca14c454418e4bf628614733a978a6a409b5eda307b1696da378eac7a"
+      },
+      "prev_digest": "841ef33755104d77ecbe56b5ed85b26c22ea6367957d54a5a444e65651647b08",
+      "recorded_by": "main-agent",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e19/docs/exceptions-register.json",
+          "sha256": "4c57858dd069e3e176c89c57244bf7779c4cfc2aff04ad5d769dedc839dc20ff"
+        },
+        "face_status": "FAIL",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-11T22:37:31+00:00",
+      "sha256": "fb6cddb5b33d20c0b14d5733bba946597d8e757af22e76471953d0d0b61d82cc"
+    },
     "text_lock": {
       "artifact": "narration.md",
       "attestations": [],
@@ -299,5 +374,5 @@
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "cbaa49e964d402c88c1831d9b8dde803e9ec4c82c0f207e822a7e961d4dd310b"
+  "state_sha256": "f5971522d62b4c38b45cf56006ecf2276ac65ef3e6d329d902a87538defae658"
 }
