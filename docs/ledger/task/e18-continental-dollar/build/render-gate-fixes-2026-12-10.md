@@ -92,3 +92,29 @@ b00df6e2) → manifest 1920+540p → stills 279 → samples →
 D16 spot → preflight → scene_sample re-seal → package +
 verify-inputs locally. Dispatch waits on the route
 decision; no public prerelease recreated.
+
+## Render outcome (2026-12-11)
+
+Merged origin/main into episode/e18 (e7853b52; final_gates
+flash advisory + main advisory shadow checks both kept,
+blocking_fails excludes flash; registry 87/92). Preflight
+rerun on merged catalogue, scene_sample re-sealed (e0c409ec).
+Inputs packaged (sha256 25697292…), verify-inputs PASS,
+prerelease e18-inputs, render run 48684498104 chunk_frames
+900: SUCCESS. Join gates: determinism 93/93 PASS,
+check_render PASS, final_gates PASS (18644 frames, 621.47 s,
+LUFS -14.68, TP -1.36, flash=ADVISORY-FAIL edges
+75.267-75.567 non-blocking; advisory shadow checks NOT_RUN,
+inputs not supplied). Film sha256
+735f9790efb0dd4210624bc63311ddd7376472a6f10d8ef23eb03f1ea5f77bce.
+Inputs prerelease deleted by workflow cleanup.
+
+DEFECT (mine): I deleted all run artifacts after pulling
+final.mp4, including rendered-segments which carried
+out/run-record.json — the unsigned record the local
+verify-and-sign bridge needs to seal full_render. Privacy
+delete-after-render applies after the bridge pull, not
+before. Re-render dispatched (run 48704744687, inputs
+sha256 21ef0fca…, final stills regenerated) to recover a
+signable run record; artifacts deleted only after
+run-record + film are pulled and verified.
