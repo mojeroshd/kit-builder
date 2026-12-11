@@ -4,8 +4,10 @@
   "url": "https://en.wikisource.org/wiki/Page:The_American_Cyclop%C3%A6dia_(1879)_Volume_XVI.djvu/166",
   "final_url": "https://en.wikisource.org/wiki/Page:The_American_Cyclop%C3%A6dia_(1879)_Volume_XVI.djvu/166",
   "http_status": 200,
-  "response_sha256": "ba400656bbe16f3b50fd06c2cd67e3b6b18b3116c1591e9322d2ca6fa59f07a7",
+  "response_sha256": "19b11250f9d1a08e751e12a56b4e0b4b81ddc57ac9846ec28012c543a3b1b707",
   "response_bytes": 117634,
-  "snapshot_sha256": "6083a5dfc3fe43f18ff25fd3a3eb65fafb6f4427e4ec95ec3fa59fa8f60f219c",
-  "fetched_at": "2026-12-11T19:22:15.575149+00:00"
+  "snapshot_sha256": "19b11250f9d1a08e751e12a56b4e0b4b81ddc57ac9846ec28012c543a3b1b707",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:05:44.473143+00:00"
 }

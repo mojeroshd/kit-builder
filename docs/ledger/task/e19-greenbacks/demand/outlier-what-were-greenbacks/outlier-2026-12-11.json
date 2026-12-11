@@ -1,42 +1,13 @@
 {
   "schema": "timeledger.gate1-outlier.v1",
   "date": "2026-12-11",
-  "observed_at": "2026-12-11T19:12:45Z",
-  "producer": {
-    "tool": "scripts/gate1_outlier.py",
-    "version": "1",
-    "inputs": {
-      "query": "what were greenbacks",
-      "max_results": 25
-    },
-    "produced_at": "2026-12-11T19:12:45Z",
-    "inputs_sha256": "34899a07eef04942cbc3320f3d1fc35b319946ae4731afb2ea2c174688a2b632"
-  },
+  "observed_at": "2026-12-11T21:52:26Z",
   "query": "what were greenbacks",
   "quota": {
     "usage_date": "2026-12-11",
-    "spent": [
-      {
-        "bucket": "general",
-        "endpoint": "channels.list",
-        "units": 1,
-        "calls": 1
-      },
-      {
-        "bucket": "general",
-        "endpoint": "videos.list",
-        "units": 1,
-        "calls": 1
-      },
-      {
-        "bucket": "search",
-        "endpoint": "search.list",
-        "units": 1,
-        "calls": 1
-      }
-    ],
-    "total_units": 3,
-    "total_calls": 3
+    "spent": [],
+    "total_units": 0,
+    "total_calls": 0
   },
   "videos": [
     {
@@ -49,7 +20,7 @@
       "views": 645,
       "subscribers": 6,
       "views_per_subscriber": 107.5,
-      "views_per_day": 134.2,
+      "views_per_day": 131.2,
       "small_channel": true
     },
     {
@@ -62,7 +33,7 @@
       "views": 387920,
       "subscribers": 6720,
       "views_per_subscriber": 57.73,
-      "views_per_day": 6387.2,
+      "views_per_day": 6375.6,
       "small_channel": true
     },
     {
@@ -114,7 +85,7 @@
       "views": 146,
       "subscribers": 51,
       "views_per_subscriber": 2.86,
-      "views_per_day": 9.1,
+      "views_per_day": 9.0,
       "small_channel": true
     },
     {
@@ -311,7 +282,7 @@
       "views": 645,
       "subscribers": 6,
       "views_per_subscriber": 107.5,
-      "views_per_day": 134.2,
+      "views_per_day": 131.2,
       "small_channel": true
     },
     {
@@ -324,7 +295,7 @@
       "views": 387920,
       "subscribers": 6720,
       "views_per_subscriber": 57.73,
-      "views_per_day": 6387.2,
+      "views_per_day": 6375.6,
       "small_channel": true
     },
     {
@@ -366,5 +337,16 @@
       "views_per_day": 2.4,
       "small_channel": true
     }
-  ]
+  ],
+  "producer": {
+    "tool": "scripts/gate1_outlier.py",
+    "version": "1",
+    "inputs": {
+      "query": "what were greenbacks",
+      "max_results": 25
+    },
+    "produced_at": "2026-12-11T21:52:26Z",
+    "inputs_sha256": "34899a07eef04942cbc3320f3d1fc35b319946ae4731afb2ea2c174688a2b632",
+    "payload_sha256": "b9931b043c4110664ae25e7558c2e847630d32e25ff84e328730bd21a2963086"
+  }
 }

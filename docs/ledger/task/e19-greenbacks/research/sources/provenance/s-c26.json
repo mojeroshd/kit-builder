@@ -4,8 +4,10 @@
   "url": "https://archive.org/stream/issueofonehundre00mcla/issueofonehundre00mcla_djvu.txt",
   "final_url": "https://archive.org/stream/issueofonehundre00mcla/issueofonehundre00mcla_djvu.txt",
   "http_status": 200,
-  "response_sha256": "f783257b48b68fbf42e3f772eb98ce3c1527fabc49866d8362329ed8f43ed65a",
-  "response_bytes": 233535,
-  "snapshot_sha256": "bc29f48f8d3b401797a19ee2583590b208e9b1cbc321d76395dfffb8330e18cf",
-  "fetched_at": "2026-12-11T19:22:19.445509+00:00"
+  "response_sha256": "b96c6126ac3c558187cb0ba80a62679a5e65d51563c30abbc4bd7d87f0896467",
+  "response_bytes": 227207,
+  "snapshot_sha256": "b96c6126ac3c558187cb0ba80a62679a5e65d51563c30abbc4bd7d87f0896467",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:07:19.694368+00:00"
 }

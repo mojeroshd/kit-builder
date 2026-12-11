@@ -180,7 +180,7 @@
       "attestations": [],
       "claim_verification": {
         "artifact": "claim-verification.json",
-        "sha256": "94130fd8918da6d8851f3c551ee2cd4029d3e5014bf3a3dab41c75cc13183da7"
+        "sha256": "0ebe941a1a431731a602cafe70f4d5ebf42b6618ceb2694241e7617bfd55f91a"
       },
       "date": "2026-12-11",
       "evidence": {
@@ -204,7 +204,7 @@
         "claims_verified": {
           "evidence": {
             "artifact": "claim-verification.json",
-            "sha256": "94130fd8918da6d8851f3c551ee2cd4029d3e5014bf3a3dab41c75cc13183da7"
+            "sha256": "0ebe941a1a431731a602cafe70f4d5ebf42b6618ceb2694241e7617bfd55f91a"
           },
           "status": "done"
         },
@@ -223,20 +223,21 @@
     },
     "topic": {
       "artifact": "research-brief.md",
+      "attestations": [],
       "date": "2026-12-11",
       "demand_evidence": {
         "autocomplete": {
           "artifact": "demand/autocomplete-what-were-greenback-2026-12-11.json",
-          "sha256": "500aec991d422e5b1e7c3620b805b99f7cd28eeb09afe81c37c2ac54e111ceb0"
+          "sha256": "f9162ab78f08fa5358f37edeeaf0f1b33361c881c792d0b1b0f07d6170acfcbe"
         },
         "outlier": {
           "artifact": "demand/outlier-what-were-greenbacks/outlier-2026-12-11.json",
-          "sha256": "4b0641b396e68f2c7ca9ea1c158d6949d700e8fb66fc8561744c1fdf3da339dd"
+          "sha256": "61bd9506f20854b5bd32b6e8674e89214b44666145e444f0fc4130922f97c1cd"
         },
         "query": "what were greenbacks",
         "trends": {
           "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-          "sha256": "f8dedc97af03024daf56aa520b7f41fd84fe282309b4964c916f35a1eb29de1f"
+          "sha256": "bf017155a92d0e26629938cf7f9fb935b33edc140e1fe37625ac2f0732b7c277"
         }
       },
       "line_checklist": {
@@ -250,7 +251,7 @@
         "demand_evidence": {
           "evidence": {
             "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-            "sha256": "f8dedc97af03024daf56aa520b7f41fd84fe282309b4964c916f35a1eb29de1f"
+            "sha256": "bf017155a92d0e26629938cf7f9fb935b33edc140e1fe37625ac2f0732b7c277"
           },
           "status": "done"
         }
@@ -272,7 +273,7 @@
         "synthesis_requests": 1,
         "tts_journal": {
           "artifact": "build/voice/tts-journal.jsonl",
-          "sha256": "88b336a0e03da0182e6048366b9bdcc529ff0ba89e20a7b909af28e0f0e55239"
+          "sha256": "9b0200f49770ccea917b198d64717c56e9f61df6b52f8fbfb322154dde65f27d"
         }
       },
       "date": "2026-12-11",
@@ -287,16 +288,16 @@
         "single_take": {
           "evidence": {
             "artifact": "build/voice/tts-journal.jsonl",
-            "sha256": "88b336a0e03da0182e6048366b9bdcc529ff0ba89e20a7b909af28e0f0e55239"
+            "sha256": "9b0200f49770ccea917b198d64717c56e9f61df6b52f8fbfb322154dde65f27d"
           },
           "status": "done"
         }
       },
-      "prev_digest": "6a3981baa03bd439061c40ddd85f3f6baf59b7ad18c2211f3c9aa0d71e99d808",
+      "prev_digest": "61f4c415b7e2ca3e87008b66ea1bd619b14af5539e88a22de095c5f441ae8b67",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T19:55:22+00:00",
       "sha256": "35e78f3789f57a1b2a05538724829f59beef4c7ca51a20bbd3086b61704f499d"
     }
   },
-  "state_sha256": "4ee98c61b92463c7f67840ab73c27c3f0c710a281dfa1b8f43c8f7813e3641b7"
+  "state_sha256": "cbaa49e964d402c88c1831d9b8dde803e9ec4c82c0f207e822a7e961d4dd310b"
 }

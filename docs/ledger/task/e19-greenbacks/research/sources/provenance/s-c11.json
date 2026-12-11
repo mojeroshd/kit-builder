@@ -4,8 +4,10 @@
   "url": "https://archive.org/stream/goldpriceswages0000unse/goldpriceswages0000unse_djvu.txt",
   "final_url": "https://archive.org/stream/goldpriceswages0000unse/goldpriceswages0000unse_djvu.txt",
   "http_status": 200,
-  "response_sha256": "3e4646027096f99d487808af4bdc6dc73a11d7118ebb0cd003ea3699ae9386c5",
-  "response_bytes": 1710972,
-  "snapshot_sha256": "80affabda3bb86b81b53048550e8587611be945eb06cfd903d6c937a42f4c25e",
-  "fetched_at": "2026-12-11T19:22:15.963217+00:00"
+  "response_sha256": "7ad55e37d1a100f1351d69eb445de69518b0e1615893cc13141dc2073b2a3dc2",
+  "response_bytes": 1710973,
+  "snapshot_sha256": "7ad55e37d1a100f1351d69eb445de69518b0e1615893cc13141dc2073b2a3dc2",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:02:23.815132+00:00"
 }

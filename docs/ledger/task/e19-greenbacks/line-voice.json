@@ -3,7 +3,7 @@
   "status": "done",
   "evidence": {
    "artifact": "build/voice/tts-journal.jsonl",
-   "sha256": "88b336a0e03da0182e6048366b9bdcc529ff0ba89e20a7b909af28e0f0e55239"
+   "sha256": "9b0200f49770ccea917b198d64717c56e9f61df6b52f8fbfb322154dde65f27d"
   }
  },
  "alignment_checked": {

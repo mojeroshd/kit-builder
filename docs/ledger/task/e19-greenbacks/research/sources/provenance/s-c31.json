@@ -4,8 +4,10 @@
   "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FGreenbacks",
   "final_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FGreenbacks",
   "http_status": 200,
-  "response_sha256": "914bb3eee5ba7c2049338e99f2445dfeba1688a6df9daabbe6ff1d9ad74ac1b8",
-  "response_bytes": 63336,
-  "snapshot_sha256": "7fffe499c166215831e417c58028b7340210b5da374d91d70f35177af185c2a8",
-  "fetched_at": "2026-12-11T19:22:15.328119+00:00"
+  "response_sha256": "700a6d4619928b45c05a3268c8003c67e0ad00ab4622e341aef1e455e4ebc0fd",
+  "response_bytes": 63337,
+  "snapshot_sha256": "700a6d4619928b45c05a3268c8003c67e0ad00ab4622e341aef1e455e4ebc0fd",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:12:28.058116+00:00"
 }

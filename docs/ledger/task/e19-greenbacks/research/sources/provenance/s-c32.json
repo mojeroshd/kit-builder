@@ -6,6 +6,8 @@
   "http_status": 200,
   "response_sha256": "49253772b2faeecdad22c0ad8572b2a39d1a0b4128f8afd6a58a05c5ac9b1369",
   "response_bytes": 1160042,
-  "snapshot_sha256": "faa06ffd2046a3e75370e25a78f9a2716cc79499878adb80325e761e2e279ccd",
-  "fetched_at": "2026-12-11T19:22:20.520873+00:00"
+  "snapshot_sha256": "49253772b2faeecdad22c0ad8572b2a39d1a0b4128f8afd6a58a05c5ac9b1369",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:12:30.489174+00:00"
 }

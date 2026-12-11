@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+<head>
+  <meta charset="utf-8" />
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><meta name="Generator" content="Drupal 11 (https://www.drupal.org); Commerce 3" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/themes/custom/aadl/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="canonical" href="https://aadl.org/node/310062" />
+<link rel="shortlink" href="https://aadl.org/node/310062" />
+
+  <title>Congress | Ann Arbor District Library</title>
+  <link rel="stylesheet" media="all" href="/sites/default/files/css/css_uyU8ch7VsgPdkLTNAWYltK3TqlP88qgbGFk5JY9cOr0.css?delta=0&amp;language=en&amp;theme=aadl&amp;include=eJx1jUsOwjAMRC-UKkeK3NREBjsudioRTo8FQmXDap7mowHYODfWFXjxMZl6SxBeqdoH9lEEOjSUwFwZTJcLPf42SIIikB2MXHuKifvMKzh-WdA9Wp6qGuauJsD0xHS9H2izHFQ2GLhTvaHlE39zAtaWP5J8-kB5X7wAVTpQjw" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css__cXk-CAo0o82N5aRjGcciQngXEqYiRu3E0JmlvZPPng.css?delta=1&amp;language=en&amp;theme=aadl&amp;include=eJx1jUsOwjAMRC-UKkeK3NREBjsudioRTo8FQmXDap7mowHYODfWFXjxMZl6SxBeqdoH9lEEOjSUwFwZTJcLPf42SIIikB2MXHuKifvMKzh-WdA9Wp6qGuauJsD0xHS9H2izHFQ2GLhTvaHlE39zAtaWP5J8-kB5X7wAVTpQjw" />
+
+  <script src="/sites/default/files/js/js_mYaGVRZ5h5KcyB5azVqIcE55wt1zFzki5yW8nE1Kp3M.js?scope=header&amp;delta=0&amp;language=en&amp;theme=aadl&amp;include=eJwlyUkKwCAQRNELRTySVFSkiT3gQK6fTrIpHvWB0iN8AnYhPV7G1vVEDzMPsjX_z-im62PKKqvKSgxBq-yMxC4PbBg0VR6g4SGX"></script>
+
+</head>
+<body class="no-sidebars path-node page-node-type-article">
+  <a href="#main-content" class="visually-hidden focusable skip-link">
+    Skip to main content
+  </a>
+      
+  
+        <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div role="document" class="page outer-wrapper">
+  <header role="banner" class="l-overflow-clear no-margin">
+            <div>
+  <span class="contact-links contact-links-1">
+    <ul>
+              <li>
+          <a href="/contactus">CALL</a>
+        </li>
+        <li>
+          <a href="/contactus">TEXT</a>
+        </li>
+        <li>
+          <a href="/contactus">EMAIL</a>
+        </li>
+      
+      
+    </ul>
+  </span>
+  <span class="contact-links contact-links-2">
+    <ul>
+              <li>
+          <a href="/cards">GET A CARD</a>
+        </li>
+        <li>
+          <a href="/user/login">SIGN IN</a>
+        </li>
+          </ul>
+  </span>
+</div>
+
+
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li>
+          <a id="aadl-logo-text" href="/">
+            <img src="/themes/custom/aadl/images/aadl-logo.jpg" alt="AADL Logo"><span>&nbsp;&nbsp;Ann Arbor District Library</span>
+          </a>
+        </li>
+        <li class="main-nav-item"><a href="/about">About Us</a></li>
+        <li class="main-nav-item"><a href="/collections">Collections</a></li>
+        <li class="main-nav-item"><a href="/events">Events</a></li>
+        <li class="main-nav-item"><a href="/services">Services</a></li>
+      </ul>
+    </nav>
+    <div id="search-container" role="search">
+      <form id="search-form">
+        <div class="search-select-container">
+          <div class="search-select" data-style="display: flex;">
+            <label for="search-by">Search:</label><select name="search-by" id="search-by">
+              <option value="catalog-formats-all">Catalog</option>
+              <optgroup label="Catalog by">
+                <option value="catalog-formats-author" data-search-by="author" >Author</option>
+                <option value="catalog-formats-title" data-search-by="title" >Title</option>
+                <option value="catalog-formats-subjects" data-search-by="subjects" >Subject</option>
+                <option value="catalog-formats-callnum" data-search-by="callnums" >Call Number</option>
+              </optgroup>
+              <option value="communitycollections-formats" >Local History</option>
+              <option value="website-formats" >Website</option>
+                                        </select>
+          </div>
+        </div><div class="search-select-container">
+          <div class="search-select search-select-2" data-style="display: flex;">
+            <label for="search-format">for:</label><select name="search-format" id="search-format">
+              <option value="all">All Formats</option>
+                                                <option class="catalog-formats" value="a,x,l,c,zb,oe" >Books</option>
+                                  <option class="catalog-formats" value="u,g,zm" >Video</option>
+                                  <option class="catalog-formats" value="j,z,h" >Music</option>
+                                  <option class="catalog-formats" value="i,oa" >Audiobooks</option>
+                                  <option class="catalog-formats" value="s" >Magazines</option>
+                                  <option class="catalog-formats" value="z,za,zb,zp" >Downloads</option>
+                                  <option class="catalog-formats" value="zm" >Streaming Video</option>
+                                  <option class="catalog-formats" value="r" >Tools</option>
+                                  <option class="catalog-formats" value="p" >Art Prints</option>
+                                  <option class="catalog-formats" value="q" >Puzzles</option>
+                                  <option class="catalog-formats" value="d" >Board Games</option>
+                                                                <option class="communitycollections-formats" value="photo" >Photos</option>
+                                  <option class="communitycollections-formats" value="article" >Articles</option>
+                                  <option class="communitycollections-formats" value="issue" >Issues</option>
+                                  <option class="communitycollections-formats" value="doc" >Documents</option>
+                                  <option class="communitycollections-formats" value="media" >Media</option>
+                                  <option class="communitycollections-formats" value="advertisements" >Advertisements</option>
+                                                                <option class="website-formats" value="pub_event" >Events</option>
+                                  <option class="website-formats" value="story" >Staff Posts</option>
+                                  <option class="website-formats" value="page" >Pages</option>
+                                  <option class="website-formats" value="media" >Media</option>
+                                          </select>
+          </div>
+        </div><div id="search-term-container">
+          <input type="text" name="search-term" id="search-term" title="Search text" autocomplete="off" autocorrect="off" spellcheck="false" value="" maxlength="300">
+          <button type="submit" id="search-submit" aria-label="Search submit"><i class="fa fa-search"></i></button>
+        </div>
+      </form>
+    </div>
+    <ul id="search-suggestions"></ul>
+  </header>
+      <div data-drupal-messages-fallback class="hidden"></div>
+
+    <main role="main" id="main-content" class="outer-wrapper l-overflow-clear">
+    <span id="aria-live" class="aria-hidden" aria-live="polite"></span>
+    <span id="aria-selects" class="aria-hidden">Press enter after choosing selection</span>
+    <div id="dialog"></div>
+            <div class="">
+    
+
+<div id="block-aadl-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="node-container ">
+  <article class="node">
+    <div id="record">
+      <div id="record-info" class="node-body">
+        <div class="no-tab-display">
+                  </div>
+        <h1 class="no-margin"><a href="/node/310062">Congress</a></h1>
+                              <a href="/sites/default/files/michigan_argus/michigan_argus_18790523-p04-05.jpg" target="_blank">
+              <img src="/sites/default/files/michigan_argus/michigan_argus_18790523-p04-05.jpg" alt="Scanned page of an old document with columns of small, faded text.">
+            </a>
+                          
+  <div class="field field--name-field-article-parent field--type-entity-reference field--label-above">
+    <div class="field__label">Parent Issue</div>
+              <div class="field__item"><a href="/michigan_argus_18790523" hreflang="und">Michigan Argus, May 23, 1879</a></div>
+          </div>
+
+  <div class="field field--name-field-article-day field--type-list-integer field--label-above">
+    <div class="field__label">Day</div>
+              <div class="field__item">23</div>
+          </div>
+
+  <div class="field field--name-field-article-month field--type-list-integer field--label-above">
+    <div class="field__label">Month</div>
+              <div class="field__item">May</div>
+          </div>
+
+  <div class="field field--name-field-article-year field--type-integer field--label-above">
+    <div class="field__label">Year</div>
+              <div class="field__item">1879</div>
+          </div>
+
+  <div class="field field--name-field-article-copyright field--type-list-integer field--label-above">
+    <div class="field__label">Copyright</div>
+              <div class="field__item">Public Domain</div>
+          </div>
+
+  <div class="clearfix text-formatted field field--name-field-article-ocr-text field--type-text-long field--label-above">
+    <div class="field__label">OCR Text</div>
+              <div class="field__item"><p>May i4.- In the Senate Mr. Vest (Dem., Mo.) gave notice of his ntion to introduce a bilí proposing to organize the ludían Territory into a State, and providing for its admission into the Union. His resolution making inquiry as to whether any part of the Indian Territory had been purchased by the United States with a view of locating Indians or freedmen thereon was agreed to. Mr. Lamar called up the bill reported from the committee on judiciary to amend the Revised Statutes o as to provide that if two or more persona conspire either to oommit an offence against the United States or to defraud the revenae, and one or more of such persons once actually commit such crime, all parties to the conspiracy shall, on conyiction, be nned $10,000 and imprisonment not more than two years or both, at discretion of the conrt. The bill was nassed. All parts of the bill were passed upon with the exception of what is known as the judicial portion, which appropriates $2,800,000 for defraying the expenses of the judiciary and fixing the pay of jurors, providing how the}' shall be selected, repealing the test oath, and also of section 2081, Revised Statute, except so much thereof as relates to the pay of supervisors of elections, and all other sections authorizing the appointment of chief supervisors of elections, special deputy marshals of elections, or general deputy marshals having any duties to perform in respect to any election, and prescribing their dnties and powers and allowing them compensation. The House spent the day discussing the sil ver bill, and adjonrned without reaching a vote. May 15. - In the Senate t onsideration was resumed of the legislativo, xecntive and judicial appropriation bill. Mr. Beek, (Dem., Ky.) explained the provisioES of the bill, as it had been amended, stating that the increase by the Senate was $94,500, making the entire sum $18,ñ41,000. Among the amendments were $18,000 for mints and $27,000 for the Interior Department, additional to the appropriations in the bill for these purposes. In the House consideration was resumed of the Warner silyer bill, the pending question being on the motion of Mr. Killinger (Rep., Pa.) to lay the bill and amendments on the table, on which the yeas and nays had been ordcred. The question waB taken and it was decided in the negative, veas, 109, nays 126. The question then recurred on seconding the previous qiiostion, and it was seoonded, yeas, 119, Nays 107. The rcsult of the last two votes was greeted with applause on the Democratie side. Finally it was agreed that the previons question should only apply to the first section of the bill, which provides that gold coins shall be a one dollar piece (the unit) of 25.08 grains, a quarter eagle (or $2.50), a $3 piece, ;in eagle and a doublé eagle. The section was agreed to, 105 to 94. The question then recurred on the section which provides that silver coins shall be one dollar (the unit), a half dollar, a quarter dollar and a dime; that the weight of the dollar nhallbe41i grains troy, the weight of the half dollar 12% grammes, and the weight of the quarter and dime one-half and one-tifth respectively of that of the half-dollar; also that the silver dollars in the Treasury, when reiuced in weight by natnral abrasión, more thau 1 per cent., shall be recoined. The second section was then agreed to and the t .ird section was taken np. It provides that any owner of silver bulhon may deposit the same at any mint, to be formed into bars or into Standard dollars of 412 grains for his benefit. May 16.- In the Senate Mr. Maxey (Dem., Tex.) introduced a bilí anthorizing the öecretary of War to purchane sights for fort and posts in Texas. The president pro tem laid before the Senate a message from the President of the United States in reply of the resolution of the 7th nst.. requesting information relative to the alleged unlawful occnpation of a portion of the Indian Territory. He transmita a copy of his proclamation, and copies of correspendence and papers on file in the War Department toucbing this subject. Consideration was resumed of the legislative appropriation bilí, bnt no conclusión was reached. In the House a resolution was reported from the committee on rules by Mr. Frye (Rep., Me.) for the appointment of a standing committee to which shall be referred all bilis, resolutions and petitions, ete., affecting the trame in alcjholic liquors. An argument in opposition was made by Fernando Wood on the ground that, under the proposed authority, this committee might arrógate to itself powers wbich did not I elong either to it or to Congress, and might, under the plea of morality, undertake to interfere with the revenue of the Government derived from the tax on spirit. Mr. Oarfield (Rep., O.) advocated the resolution and disposed of the constitutional objection by saying that Congrpss had exclusive jurisdiction over the District of Columbia, where there were 1.000 rum-holes under the shadow of the Capítol, and over territories with an area as large as Europe. Congress had also constitutional control of the question in relation to the dnty on imported liquors and to the internal tax 'on distilled spiritB. A motion to lay the resolution on the table was made by Mr. Blount, and was rejected, yeas 99, nays 128. All of thn amrmative votes canie from the Democratie side, all the líe publicans, all the Greenbackers and many Democrats voting no. The resolution was then agreed to. May 17. - In the Senate consideration was resumed of the legislative, executive and judicial appropriation bill. Among the amendments agreed to was one offered by Mr. Voorhees (Dem., Ind.), from the joint committee on library, appropriating $5,000 for the purchase of works of art. The amendment recommended by the committee on nnance, appropriating $20,000 for diplomatic and consular service, to be expended at the diseretion of the President of the United States, was agreed to. In tbe House the silver bill was discussed by Messrs. Garüeld, Ewing, Newberry and others, but was not disposed of. May 19.- In the Senate, consideration was resumed of tbe legislative, executive, and judicial appropriation bill, and speeches thereon were made by Senators Blaine and Vanee. A commnnication was received from the Secretaiy of the Trpasury in responce to the resolution of the lCth inst., by which he was directed to report what amount of United States legal tender notes have been redeemed in coin smee the first day of January last, and also wbat amount of coin he considera himself authorized to retain in the Treasury for the purpose of maintaining the resumption of specie paymenta nnder the provisión of the act of Jaauary i, 1875. Secretary Sherman writea : There has been redeemed in coin since Januars 1, 1879. of legal tender notes thn amouut of $4,133,513. As to the amouut of coin ized to be retained in the Treasury for the pnrpoae of maintaing the resnmption o f specie payments, I have to state that nnder the provisions of the resumption act authorizing the Secretary of the Treasury, in order ti prepare and próvido for the redemption of United States note, to use any surplus revenue in the Treasury not otherwise appropriated, and to issue certain honda of the United States, the coin revenue of the Treasury has úeen increased to $188,000,000, that being about forty per cent. of the notes ontstanding to be redecmed, and believed to be the smallest reserve upon which resumption could be prudently commenced and successfully maintained. as f ully set forth in my last annnal report. This reserve aróse from the sale of $95,500.000 in bonds and from surplus revenues. as authorized by law, and it must, under existing law, he inaintained unimpared for the pnrpose for which it was created. May 20.- In the Senate, Mr. McDonald (Dem., lnd.) asked leave to introduce a bilí to authorize the President of the United States to employ the militia and land and naval forces of the United States to enforce the laws whenever their execution is obstruct ed by combinations too powerful to be Bippressed by judicial authorities, etc, and preventing the military from being used as a pos8e comitatus except in cases as authorized by the Constitution and laws. The consideration fo the Legislative, judicial and executive Appropriation biil was then resumed. The debate continued in a colloquial form bet ween Messrs. Whyte, Hoar (Rep., Mass.) Dawes (Kep., MaRS.) Windom (Rep., Minn.), Conkling (Rep., N. Y.), and Kdmundn (Rep., Vt.). Mr. Edmund's motion to strike out the clause repealing the statute relativa to the oath was lost; vean 26, nays 37. The bill was then read a third time and passed, 37 yeas, 27 nays, a strict party vote. Messrs. Hill (Ga.), Farley, Butler and Vest, who would have voted aye, were pa:red respectively with Dawes, Jones (Nev.), Hamlin, Plumb and Carpenter, who would have voted no. In the House consideration was resumed of the Warner silver bill, the question being on the third section, allowing a deposit of bullion at any mint and its being coined for the benefit of the owner. Mr Conger moved to lay the section on the table; defeated, yeas 112, nays 116. The effect of the adoption of. the motion would have been to kill the bill. Mr. Marsh, (Rep., 111.; subiaitted an amendment that the charges shall be the difference between the market value of bullion and the legal tender value of coin. Agreed to, yeas 117, naya 105.</p></div>
+          </div>
+<section class="field field--name-comment-no-subject field--type-comment field--label-above comment-wrapper">
+  
+  
+
+  
+</section>
+
+      </div>
+      <div id="record-image-metadata">
+        <div>
+          <p>Article</p>
+        </div>
+                          <p>
+            <b>Subjects</b><br>
+                          <a href="/taxonomy/term/949">Old News</a>
+                              <br>
+                                        <a href="/taxonomy/term/58536">Michigan Argus</a>
+                                    </p>
+              </div>  
+    </div>
+  </article>
+</div>
+  </div>
+  </div>
+
+      </main>
+  <footer class="l-overflow-clear">
+    <div class="connect-links l-overflow-clear">
+      <p class="t-center">LET'S CONNECT!</p>
+      <div class="connect-links-1">
+        <a href="/newsandreviews">
+          <img src="/themes/custom/aadl/images/aadl-logo-blue.png" alt="Ann Arbor District Library Logo">
+          News &amp; Reviews
+        </a>
+        <a href="https://bsky.app/profile/aadl.org" style="margin-top:5px;">
+          <img src="/themes/custom/aadl/images/bluesky.png" alt="Bluesky logo">
+          Bluesky
+        </a>
+        <a href="https://youtube.com/user/aadldotorg">
+          <i class="fa fa-youtube-square" aria-hidden="true"></i>
+          YouTube
+        </a>
+      </div>
+      <div class="connect-links-2">
+        <a href="https://instagram.com/aadlgram">
+          <i class="fa fa-instagram" aria-hidden="true"></i>
+          Instagram
+        </a>
+        <a href="https://facebook.com/aadlorg">
+          <i class="fa fa-facebook-square"></i>
+          Facebook
+        </a>
+      </div>
+    </div>
+    <div id="footer-links" class="l-overflow-clear">
+      <ul class="collapse-nav-links" id="footer-links-about">
+        <li class="collapse-nav-section"><span class="collapse-link-icon"><span class="collapse-link-symbol">+</span></span><a href="/about">About Us</a></li>
+        <li class="collapse-nav-section-links">
+          <ul>
+                        <li class="about-column"><a href="/aboutus/locations">Locations &amp; Hours</a>
+                            <ul class="collapse-nav-indent">
+                <li><a href="/aboutus/downtown">Downtown</a></li>
+                <li><a href="/aboutus/mallettscreek">Malletts Creek</a></li>
+                <li><a href="/aboutus/pittsfield">Pittsfield</a></li>
+                <li><a href="/aboutus/traverwood">Traverwood</a></li>
+                <li><a href="/aboutus/westgate">Westgate</a></li>
+              </ul>
+            </li>
+            <li class="about-column"><a href="/contactus">Contact Us</a>
+              <ul class="collapse-nav-indent font-light">
+                <li><a href="tel:+1-734-327-4200">(734) 327-4200</a></li>
+                <li>343 South Fifth Ave.</li>
+                <li>Ann Arbor, MI 48104</li>
+              </ul>
+              <ul>
+                <li><a href="/contactus">Library Director</a></li>
+                <li><a href="/aboutus/employment">Employment</a></li>
+                <li><a href="/aboutus/board">Library Board</a></li>
+                <li><a href="/services#partnerships">Partnerships</a></li>
+                <li><a href="https://faadl.membershiptoolkit.com/friendsonlinebookshop">Friends Bookshop</a></li>
+                <li><a href="/donations">Support AADL</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="collapse-nav-links">
+        <li class="collapse-nav-section"><span class="collapse-link-icon"><span class="collapse-link-symbol">+</span></span><a href="/collections">Collections</a></li>
+        <li class="collapse-nav-section-links">
+          <ul>
+            <li><a href="/catalog">Catalog</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=a&gridview=true">Books</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=i&gridview=true">Audiobooks</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=g,u,zm&gridview=true">Movies &amp; TV</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=h,j,z&gridview=true">Music &amp; Sound</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=r,p&gridview=true">Tools</a></li>
+            <li class="collapse-nav-indent"><a href="/search/catalog/*?mat_code=zb,za,ovda,z&gridview=true">Downloads</a></li>
+            <li><a href="/collections/databases">Databases</a></li>
+            <li><a href="/collections">Community</a></li>
+            <li class="collapse-nav-indent"><a href="/archives">Archives</a></li>
+            <li class="collapse-nav-indent"><a href="https://pulp.aadl.org">Pulp</a></li>
+            <li class="collapse-nav-indent"><a href="/podcasts">Podcasts</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="collapse-nav-links" id="footer-links-events">
+        <li class="collapse-nav-section"><span class="collapse-link-icon"><span class="collapse-link-symbol">+</span></span><a href="/events">Events</a></li>
+        <li class="collapse-nav-section-links">
+          <ul>
+            <li><a href="/events-feed/upcoming">Upcoming Events</a></li>
+            <li><a href="/events-feed/33759">Author Events</a></li>
+            <li><a href="/contests">Contests</a></li>
+            <li><a href="/events-feed/33746">Baby Playgroups</a></li>
+            <li><a href="/events-feed/33754">Preschool Storytimes</a></li>
+            <li><a href="/events-feed/exhibits">Exhibits</a></li>
+            <li><a href="/events-feed/upcoming" class="font-light view-all-link">VIEW ALL</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="collapse-nav-links">
+        <li class="collapse-nav-section"><span class="collapse-link-icon"><span class="collapse-link-symbol">+</span></span><a href="/services">Services</a></li>
+        <li class="collapse-nav-section-links">
+          <ul>
+            <li><a href="/contactus/askus">Ask Us</a></li>
+            <li><a href="/computers">Public Computers</a></li>
+            <li><a href="/digitization">Digitization</a></li>
+            <li><a href="/homework">Homework Help</a></li>
+            <li><a href="/services/jobs">Job Search</a></li>
+            <li><a href="/cards">Library Cards</a></li>
+            <li><a href="/zoomrooms">Zoom Meeting Rooms</a></li>
+            <li><a href="/wlbpd">WLBPD</a></li>
+            <li><a href="/fifthavenuepress">Fifth Avenue Press</a></li>
+            <li><a href="/services" class="font-light view-all-link">VIEW ALL</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="collapse-nav-links">
+        <li class="collapse-nav-section"><span class="collapse-link-icon"><span class="collapse-link-symbol">+</span></span><a href="/user">My Account</a></li>
+        <li class="collapse-nav-section-links">
+                      <ul>
+              <li><a href="/user">Sign In</a></li>
+              <li><a href="/cards">Get a Card</a></li>
+            </ul>
+                  </li>
+      </ul>
+    </div>
+    <p class="t-center dark-text"><a href="/">Ann Arbor District Library</a>, 2026. All content <a href="http://creativecommons.org/licenses/by-nc/2.0/">CC-by-NC</a> unless otherwise specified.<br><a href="/aboutus/policies/website">Terms of Use</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="/aboutus/policies/privacy">Privacy Policy</a></p>
+  </footer>
+</div>
+
+  </div>
+
+  
+  
+  <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/310062","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"arborcat":{"max_locker_items_check":"6"},"mat_codes":{"a":"Book","b":"Book On Tape","c":"Music Score","d":"Board Games","e":"Map","f":"AV Language Study","g":"DVD","h":"LP Record","i":"Book on CD","j":"CD","k":"Kit","l":"Large Type","m":"CD-ROM","n":"Newspaper","o":"MeLCat Book","p":"Art Print","q":"Puzzles","r":"Tools","s":"Magazine","t":"Cassette","u":"Blu-Ray","w":"Microfilm","x":"Graphic Novel","y":"ILL","z":"Music Download","za":"Audiobook Download","zb":"Book Download","zd":"Database","zm":"Streaming Video","zp":"Pattern Download","zy":"Website"},"api_url":"https:\/\/api.aadl.org","user":{"uid":0,"permissionsHash":"90cb67bb43329ac017a7558b1e7783654b945c8fecb135d9428cdad786d4a2f8"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_J3h8MQiu99AzirUB46MTRzrraSXw6TqRdoDD0vmnbnw.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=aadl&amp;include=eJwlyUkKwCAQRNELRTySVFSkiT3gQK6fTrIpHvWB0iN8AnYhPV7G1vVEDzMPsjX_z-im62PKKqvKSgxBq-yMxC4PbBg0VR6g4SGX"></script>
+
+</body>
+</html>

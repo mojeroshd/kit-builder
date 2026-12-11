@@ -1,7 +1,15 @@
 {
   "schema": "timeledger.gate1-trends.v1",
   "date": "2026-12-11",
-  "observed_at": "2026-12-11T19:12:38Z",
+  "observed_at": "2026-12-11T21:52:25Z",
+  "query": "what were greenbacks",
+  "geo": "US",
+  "timeframe": "today 5-y",
+  "property": "youtube",
+  "source": "trends.google.com direct explore/multiline endpoints (no key)",
+  "direction": "insufficient_data",
+  "points": 0,
+  "values": [],
   "producer": {
     "tool": "scripts/gate1_trends.py",
     "version": "1",
@@ -10,15 +18,8 @@
       "geo": "US",
       "timeframe": "today 5-y"
     },
-    "produced_at": "2026-12-11T19:12:38Z",
-    "inputs_sha256": "8e6f91b680e2493571b7ea8047e0777e5c42c753e109a9011a97736f9848c95f"
-  },
-  "query": "what were greenbacks",
-  "geo": "US",
-  "timeframe": "today 5-y",
-  "property": "youtube",
-  "source": "trends.google.com direct explore/multiline endpoints (no key)",
-  "direction": "insufficient_data",
-  "points": 0,
-  "values": []
+    "produced_at": "2026-12-11T21:52:25Z",
+    "inputs_sha256": "8e6f91b680e2493571b7ea8047e0777e5c42c753e109a9011a97736f9848c95f",
+    "payload_sha256": "2f1566a3132b851ae9ce17e65a7dffc3798ef161a538012c8291625ff179293b"
+  }
 }

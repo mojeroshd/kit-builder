@@ -4,8 +4,10 @@
   "url": "https://www.Encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/legal-tender-cases",
   "final_url": "https://www.Encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/legal-tender-cases",
   "http_status": 200,
-  "response_sha256": "f8133454ce22be5dc09d4ff658eab524f1594f58051cba9241a63504b483d075",
+  "response_sha256": "6a1259bf2d5cbda8e9f0cbffa1b0c5c5362af121fd695db543829772b3e5dfab",
   "response_bytes": 52316,
-  "snapshot_sha256": "722ad6777972ab832faee362d0fc6287197b0ef53cfc4ae2cd106d2824e98a66",
-  "fetched_at": "2026-12-11T19:23:05.521517+00:00"
+  "snapshot_sha256": "6a1259bf2d5cbda8e9f0cbffa1b0c5c5362af121fd695db543829772b3e5dfab",
+  "excerpt": false,
+  "excerpt_offset": null,
+  "fetched_at": "2026-12-11T22:07:15.220261+00:00"
 }

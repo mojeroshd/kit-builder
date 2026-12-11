@@ -2,14 +2,14 @@
  "query": "what were greenbacks",
  "autocomplete": {
   "artifact": "demand/autocomplete-what-were-greenback-2026-12-11.json",
-  "sha256": "500aec991d422e5b1e7c3620b805b99f7cd28eeb09afe81c37c2ac54e111ceb0"
+  "sha256": "f9162ab78f08fa5358f37edeeaf0f1b33361c881c792d0b1b0f07d6170acfcbe"
  },
  "trends": {
   "artifact": "demand/trends-what-were-greenbacks/trends-2026-12-11.json",
-  "sha256": "f8dedc97af03024daf56aa520b7f41fd84fe282309b4964c916f35a1eb29de1f"
+  "sha256": "bf017155a92d0e26629938cf7f9fb935b33edc140e1fe37625ac2f0732b7c277"
  },
  "outlier": {
   "artifact": "demand/outlier-what-were-greenbacks/outlier-2026-12-11.json",
-  "sha256": "4b0641b396e68f2c7ca9ea1c158d6949d700e8fb66fc8561744c1fdf3da339dd"
+  "sha256": "61bd9506f20854b5bd32b6e8674e89214b44666145e444f0fc4130922f97c1cd"
  }
 }

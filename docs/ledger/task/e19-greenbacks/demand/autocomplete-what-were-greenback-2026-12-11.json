@@ -1,16 +1,7 @@
 {
   "schema": "timeledger.gate1-autocomplete.v1",
   "date": "2026-12-11",
-  "observed_at": "2026-12-11T19:12:31Z",
-  "producer": {
-    "tool": "scripts/gate1_autocomplete.py",
-    "version": "1",
-    "inputs": {
-      "query": "what were greenback"
-    },
-    "produced_at": "2026-12-11T19:12:31Z",
-    "inputs_sha256": "e38c845ab2979555bcb7bb23d5beb703906b69e5e2f1595f63240a53c262daf2"
-  },
+  "observed_at": "2026-12-11T21:52:21Z",
   "query": "what were greenback",
   "source": "suggestqueries.google.com client=youtube (no API key, no quota)",
   "suggestions": [
@@ -26,5 +17,15 @@
     "what are greenback walleye",
     "what are greenback speakers good for",
     "what were abe lincoln's greenbacks"
-  ]
+  ],
+  "producer": {
+    "tool": "scripts/gate1_autocomplete.py",
+    "version": "1",
+    "inputs": {
+      "query": "what were greenback"
+    },
+    "produced_at": "2026-12-11T21:52:21Z",
+    "inputs_sha256": "e38c845ab2979555bcb7bb23d5beb703906b69e5e2f1595f63240a53c262daf2",
+    "payload_sha256": "27e18aa5c71ba02324b9b342a2849cff5f3da78022a3bfc8eb7f1de4f385e9aa"
+  }
 }

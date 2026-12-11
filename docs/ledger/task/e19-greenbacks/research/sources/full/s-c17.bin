@@ -1,0 +1,683 @@
+
+
+
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+<link href="/-/media/Feature/Experience-Accelerator/Bootstrap-5/Bootstrap-5/Styles/optimized-min.css?t=20250407T154631Z" rel="stylesheet"><link href="/-/media/Base-Themes/Core-Libraries/styles/optimized-min.css?t=20250407T154633Z" rel="stylesheet"><link href="/-/media/Base-Themes/Main-Theme/styles/optimized-min.css?t=20250407T154634Z" rel="stylesheet"><link href="/-/media/Themes/FedHistory/FedHistory/History-2024/styles/optimized-min.css?t=20260526T175609Z" rel="stylesheet">
+
+    
+    
+
+
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KM2SJ6L');</script>
+    <!-- End Google Tag Manager -->
+ 
+
+    <title>National Banking Acts of 1863 and 1864 | Federal Reserve History</title>
+
+
+<link rel="canonical" href="https://www.federalreservehistory.org/essays/national-banking-acts">
+
+
+
+    <link href="/-/media/Project/FedHistory/FedHistory/newfaviconFRH.ico" rel="shortcut icon" />
+
+
+
+
+<meta property="og:title"  content="National Banking Acts of 1863 and 1864"><meta property="og:url"  content="https://www.federalreservehistory.org/essays/national-banking-acts">
+
+
+
+<meta  name="description" content="The National Banking Acts of 1863 and 1864 marked an important moment in the development of the U.S. banking system. These laws established many federal banking regulations that would last until the founding of the Federal Reserve System.">
+
+
+
+<meta property="twitter:site"  content="@Fedhistory"><meta property="twitter:image"  content="https://www.federalreservehistory.org/-/media/Project/FedHistory/FedHistory/Images/national-bank-acts_720x450.jpg"><meta property="twitter:description"  content="The National Banking Acts of 1863 and 1864 marked an important moment in the development of the U.S. banking system. These laws established many federal banking regulations that would last until the founding of the Federal Reserve System."><meta property="twitter:title"  content="National Banking Acts of 1863 and 1864"><meta property="twitter:card"  content="summary">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+<div class="component content">
+    <div class="component-content">
+
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+<meta name="title" content="National Banking Acts of 1863 and 1864" />
+
+
+<meta name="type" content="Essay" />
+
+
+
+
+
+  
+  
+    <meta name="topic" content="The Road to the Fed" />
+  
+    <meta name="topic" content="Time Period: Before the Fed" />
+  
+
+
+
+
+
+  
+  
+
+  
+  
+    <meta name="essay" content="Banking Panics of the Gilded Age" />
+  
+    <meta name="essay" content="Before the Fed" />
+  
+
+    </div>
+</div>
+
+</head>
+<body class="default-device bodyclass">
+    
+
+
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KM2SJ6L"
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+<!-- #wrapper -->
+<div id="wrapper">
+    <!-- #header -->
+    <header>
+        <div id="header" class="container">
+            <div class="row">
+
+
+
+<div class="component content">
+    <div class="component-content">
+
+
+
+
+
+
+
+
+<div class="row">
+    <div class="col-6">
+        <a href="/" class="d-inline-flex" title="Federal Reserve History logo" tabindex="10">
+            <img src="/-/media/Project/FedHistory/FedHistory/FedHistory2024.png?h=105&amp;iar=0&amp;w=201&amp;hash=AEAF022673B4F9A91DEA66FEBEF2BF2D" vspace="10" class="img-fluid d-block mx-auto mx-md-0" alt="Logo" width="201" height="105" style="margin: 10px 0px" />
+        </a>
+    </div>
+    <div class="d-none d-md-block col-md-6">
+        <form class="form-inline float-end mt-5" id="siteSearch">
+            <div class="input-group">
+                <input class="form-control" type="text" name="search" id="globalHeaderSearchbox" placeholder="Search" title="Search" alt="Submit search">
+                <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </form>
+    </div>
+    <div class="col-4 d-md-none mt-3">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </nav>
+    </div>
+</div>
+
+<div class="row navbar-row">
+    <div class="col-12">
+        <nav class="navbar navbar-expand-md navbar-fed-history px-2 pb-0 mb-2">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <form class="d-md-none form-inline" id="siteSearchMobile">
+                    <div class="input-group">
+                        <input class="form-control" type="text" name="search" id="globalHeaderSearchboxMobile" placeholder="Search" title="Search">
+                        <div class="input-group-append">
+                            <button class="btn" type="button"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                </form>
+
+                
+                <ul class="navbar-nav me-auto">
+                    
+                    
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown{3D832227-7D6B-43DF-9C8A-62AB26A23557}" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Time Periods
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown{3D832227-7D6B-43DF-9C8A-62AB26A23557}">
+                            
+                            
+                            
+                            <a class="dropdown-item" title="Overview" href="/time-period/federal-reserve-history">Overview</a>
+                            
+
+                            
+
+                            
+                            
+                            
+
+                            
+                            <div class="dropdown-divider"></div>
+                            
+
+                            
+                            
+                            
+
+                            
+
+                            
+                            
+                            <a href="/time-period/great-recession-and-its-aftermath" class='dropdown-item'>Great Recession and After (2007-)</a>
+                            
+                            <a href="/time-period/great-moderation" class='dropdown-item'>Great Moderation (1982-2007)</a>
+                            
+                            <a href="/time-period/great-inflation" class='dropdown-item'>Great Inflation (1965-1982)</a>
+                            
+                            <a href="/time-period/treas-fed-accord-to-mid1960s" class='dropdown-item'>After the Accord (1951-1965)</a>
+                            
+                            <a href="/time-period/wwii-and-its-aftermath" class='dropdown-item'>WWII and After (1941-1951)</a>
+                            
+                            <a href="/time-period/great-depression" class='dropdown-item'>Great Depression (1929-1941)</a>
+                            
+                            <a href="/time-period/feds-formative-years" class='dropdown-item'>Fed's Formative Years (1913-1929)</a>
+                            
+                            <a href="/time-period/before-the-fed" class='dropdown-item'>Before the Fed (1791-1913)</a>
+                            
+                            
+                            
+                            
+
+                            
+                            <div class="dropdown-divider"></div>
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/all-essays">List all essays</a>
+                            
+
+                            
+
+                            
+                            
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown{2A52F9A0-4C23-4718-A335-40957A5D48DB}" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            People
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown{2A52F9A0-4C23-4718-A335-40957A5D48DB}">
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/people/current-fed-leaders">Current Fed Leaders</a>
+                            
+
+                            
+
+                            
+                            
+                            
+
+                            
+                            <div class="dropdown-divider"></div>
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/people/time-period">People by time period</a>
+                            
+
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/people/affiliation">People by affiliation</a>
+                            
+
+                            
+
+                            
+                            
+                            
+
+                            
+                            <div class="dropdown-divider"></div>
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/people">List All People</a>
+                            
+
+                            
+
+                            
+                            
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown{0D5431AA-088E-4AE6-BAAB-315FC4CA819E}" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Topics
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown{0D5431AA-088E-4AE6-BAAB-315FC4CA819E}">
+                            
+                            
+                            
+                            <a class="dropdown-item" title="Introduction" href="/topics">Browse by Topic</a>
+                            
+
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/topics/fed-structure">Structure of the Fed</a>
+                            
+
+                            
+
+                            
+                            
+                            
+                            <a class="dropdown-item" href="/topics/fed-functions">Purposes and Functions</a>
+                            
+
+                            
+
+                            
+                            
+                        </div>
+                    </li>
+                    
+                    
+                    
+                    
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" href="/historians-corner">Historian&#39;s Corner</a>
+                    </li>
+                    
+                    
+                </ul>
+                
+
+                
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownRight" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            About
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdownRight">
+                            
+                            <a class="dropdown-item" href="/about">About This Site</a>
+                            
+                            <a class="dropdown-item" href="/historian">Federal Reserve Historian</a>
+                            
+                            <a class="dropdown-item" href="/authors">Our Authors</a>
+                            
+                            <a class="dropdown-item" href="/related-resources">Related Resources</a>
+                            
+                        </div>
+                    </li>
+                </ul>
+                
+
+            </div>
+        </nav>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const searchBarRedirectResults = (terms) => {
+        if (terms) {
+            window.location.href ="/search#results_q=" + terms;
+        }
+    };
+
+    const onClick = (evt) => {
+            evt.stopPropagation();
+            evt.preventDefault();
+            searchBarRedirectResults(searchbox.value);
+        };
+
+    const onKeyUp = (evt) => {
+            if (evt.keyCode === 13) {
+                searchBarRedirectResults(searchbox.value);
+            }
+        };
+
+    const onClickMobile = (evt) => {
+            evt.stopPropagation();
+            evt.preventDefault();
+            searchBarRedirectResults(searchboxMobile.value);
+        };
+
+    const onKeyUpMobile = (evt) => {
+            if (evt.keyCode === 13) {
+                searchBarRedirectResults(searchboxMobile.value);
+            }
+        };
+
+    const searchbox = document.getElementById('globalHeaderSearchbox');
+    const searchboxMobile = document.getElementById('globalHeaderSearchboxMobile');
+    const searchsubmit = document.querySelector('#siteSearch .input-group .btn');
+    const searchsubmitMobile = document.querySelector('#siteSearchMobile .input-group .btn');
+
+    searchbox.addEventListener('keyup', onKeyUp);
+    searchsubmit.addEventListener('click', onClick);
+    searchboxMobile.addEventListener('keyup', onKeyUpMobile);
+    searchsubmitMobile.addEventListener('click', onClickMobile);
+
+});
+</script>
+
+    </div>
+</div>
+
+
+<div class="component content col-12">
+    <div class="component-content">
+
+<div class='row'>
+    <div aria-label="Breadcrumb" class="col-12 breadcrumbs">
+        
+    
+      
+        
+            <a href="/">Home</a> &gt;
+        
+            <a href="/time-period/federal-reserve-history">Federal Reserve History</a> &gt;
+        
+            <a href="/time-period/before-the-fed">Time Period: Before the Fed</a> &gt;
+        
+        
+            <span aria-current="page"> National Banking Acts of 1863 and 1864 </span>
+         
+           
+    
+    </div>
+</div>    </div>
+</div>
+</div>
+        </div>
+    </header>
+    <!-- /#header -->
+    <!-- #content -->
+    <main>
+        <div id="content" class="container">
+            <div class="row">
+
+
+
+<div class="component content col-12">
+    <div class="component-content">
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel"></h5>
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="imageModalBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  const imageModalEle = document.getElementById('imageModal')
+  imageModalEle.addEventListener('shown.bs.modal', event => {
+    const button = event.relatedTarget;
+    var imageUrl = button.dataset.modalImage;
+    var modalTitle = button.dataset.modalImageTitle;
+
+    const imgContainer = document.getElementById('imageModalBody');
+    imgContainer.innerHTML = "";
+    const img = document.createElement('img');
+    img.src = imageUrl;
+    img.className = 'img-fluid'
+    imgContainer.appendChild(img);
+
+    const titleContainer = document.getElementById('imageModalLabel')
+    titleContainer.innerText = modalTitle;
+
+  })
+</script>    </div>
+</div>
+
+
+<div class="component content">
+    <div class="component-content">
+<div class="row mt-3">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-12 col-md-8 col-lg-9">
+              <h1>National Banking Acts of 1863 and 1864</h1>
+              <p style="font-size: 1rem; font-weight: bold">1862-1864</p>
+              <div style="font-size: 1.125rem; margin-bottom: 1rem;">The National Banking Acts of 1863 and 1864 marked an important moment in the development of the U.S. banking system. These laws established many federal banking regulations that would last until the founding of the Federal Reserve System.</div>
+              <img src="/-/media/Project/FedHistory/FedHistory/Images/national-bank-acts_720x450.jpg?h=453&amp;iar=0&amp;w=720&amp;hash=D9169B225BB4A6D9830BDD1C7948206D" class="no-print img-fluid" alt="U.S. &quot;greenback&quot; bill from the Civil War" width="720" height="453" />
+              <div class="caption mt-3">
+                  U.S. "greenback" bill from the Civil War &nbsp;(public domain image via Tennessee Virtual Archive, id #hamb052_02)
+              </div>
+              <hr aria-hidden="true">                
+              Published July 31, 2022.                
+              <div id="essayContent" class="mt-4">
+                
+                <p>The National Banking Acts of 1863 and 1864 marked an important moment in the development of the U.S. banking system. Congress passed these bills as a wartime expedient to (i) help finance the war effort by increasing the demand for federal government debt and (ii) promote a stable uniform currency. The National Banking Acts also established many federal banking regulations that would remain until (and in many cases after) the Federal Reserve System was established in 1914.</p>
+<p>In 1863, the United States was entering its third year of violent and costly fighting. Originally expected to be a short skirmish, the Civil War quickly developed into a full-blown military and industrial endeavor. The conflict required significant government spending, and despite large tax increases, the federal budget went from a surplus of $5.6 million before the war to a deficit of $423 million by 1862.<sup><a href="#footnote1">1</a></sup></p>
+<p>The growth in federal spending required the Treasury to issue large amounts of debt. As provisionary war measures, Congress authorized sales of $250 million in government bonds in 1861 and an additional $500 million in 1862. The <a href="https://fraser.stlouisfed.org/title/legal-tender-act-1107">Legal Tender Act of 1862</a> also authorized $150 million in non-interest-bearing notes in denominations as small as $5 that later became known as "greenbacks." Although not convertible into gold or silver, greenbacks could be used to pay taxes and purchase the bonds authorized by the act. They therefore represented the "first real paper money ever issued by the United States government."<a href="#footnote2"><sup>2</sup></a></p>
+<p>Greenbacks added to the multitude of notes already in circulation. Before the Civil War, the nation's currency consisted of coins and notes issued by state-chartered banks. Banking laws and regulations varied by state, and notes issued by banks in one state were often accepted only at a discount, if at all, in other states. The cacophony of circulating notes made conducting business difficult, especially across state lines.<a href="#footnote3"><sup>3</sup></a></p>
+<p>On February 25, 1863, Congress passed the <a href="https://fraser.stlouisfed.org/title/national-bank-act-1863-1111">National Currency Act</a> (also known later as the National Bank Act) in an effort to boost the demand for greenbacks. The act applied a 2% annual tax to bank notes issued by state banks. Although intended to discourage state bank note issuance, the measure proved to be only somewhat effective, as state bank notes in circulation declined by just $60 million, from $239 million in 1863 to $179 million a year later.<a href="#footnote4"><sup>4</sup></a> Perhaps more importantly, the act also established the <a href="https://www.occ.treas.gov/about/who-we-are/history/index-history.html">Office of the Comptroller of the Currency</a>, a federal government agency with the power to issue national bank charters and regulations.</p>
+<p>Prior to the Civil War, two banks (now known as the <a href="/essays/first-bank-of-the-us">First</a> and <a href="/essays/second-bank-of-the-us">Second</a> Banks of the United States) had been chartered by the federal government, but their authority and influence were substantially different from the new nationally chartered banks. These new national banks were entirely privately owned and operated and subject to supervision and regulation by the Office of the Comptroller of the Currency. Unlike the First and Second Banks of the United States, which operated branch offices in multiple states, each new national bank was restricted by law to a single office location.</p>
+<p>The National Banking Act of June 3, 1864, specified the requirements for establishing a "national banking association." These included minimum capital levels and reserve requirements based on the population and designation of the city where a bank was located. Banks located in central reserve cities (initially just New York City but later also Chicago and St. Louis<sup><a href="#footnote4">4</a></sup>) were required to hold gold in their vaults equal to at least 25% of their note and deposit liabilities. Banks in other reserve cities also had a minimum reserve requirement of 25% but were allowed to hold a portion of the required amount as deposits with central reserve city national banks. Finally, all other national banks, known as "country banks," had a 15% reserve requirement of which a portion could be held as deposits with national banks in reserve cities or central reserve cities.<a href="#footnote5"><sup>5</sup></a> The 1864 act allowed each national bank to issue up to $500,000 of notes backed by U.S. Treasury bonds the bank deposited with the Treasury department. The act also specified annual taxes on national bank notes, deposits, and capital stock and limited each national bank to a single office location.<a href="#footnote6"><sup>6</sup></a></p>
+<p>By the close of 1864, 683 banks had been granted federal banking charters. State bank notes still made up a considerable portion of circulating currency in the United States, so an additional measure was enacted in 1865 that increased the tax on state bank notes to 10%. This effectively eliminated state bank notes, and their circulation fell from $143 million in 1865 to $4 million by 1867.<a href="#footnote4"><sup>4</sup></a></p>
+<p>The enactment of the National Banking Acts of 1863 and 1864 marked the beginning of the national banking era and established the general framework and structure of the banking system that would persist into the 20th century. Although the legislation created new demand for federal government debt and largely eliminated the non-uniform-currency problem, <a href="/essays/banking-panics-of-the-gilded-age">banking panics</a> and <a href="/essays/panic-of-1907">crises</a> remained a recurring feature of the American banking system. Congress sought to fix this instability when it <a href="/essays/feds-formative-years">established the Federal Reserve System</a> in 1913.<a href="#footnote7"><sup>7</sup></a></p>
+<div class="row footnotes-component">
+<h5>Endnotes</h5>
+<ul>
+    <li id="footnote1" class="footnote"><sup>1</sup> Susan B. Carter et al. , eds. <em>Historical Statistics of the United States: Millennial Edition</em>. Vol. 5. Cambridge University Press, 2006: Table Ea584-587 ["<a href="https://hsus.cambridge.org/HSUSWeb/search/searchessaypdf.do?id=Ea584-587">Federal Government Finances&mdash;Revenue, Expenditure, and Debt: 1789-1939</a>"].</li>
+    <li id="footnote2" class="footnote"><sup>2</sup> Paul Studenski and Herman E. Krooss. <em>Financial History of the United States: Fiscal, Monetary, Banking, and Tariff, including State and Local Finance</em>. McGraw-Hill, 1952: 144.</li>
+    <li id="footnote3" class="footnote"><sup>3</sup> For more about state bank notes, see Hugh Rockoff. "<a href="https://doi.org/10.2307/1991023">The Free Banking Era: A Reexamination</a>." <em>Journal of Money, Credit and Banking,</em> 1974, 6, no. 2: 141-167.</li>
+    <li id="footnote4" class="footnote"><sup>4</sup> Bruce A. Champ. "<a href="https://www.clevelandfed.org/publications/working-paper/2011/wp-0723r2-the-national-banking-system-a-brief-history">The National Banking System: A Brief History</a>." Federal Reserve Bank of Cleveland Working Paper 07-23R2, May 2011.</li>
+    <li id="footnote5" class="footnote"><sup>5</sup> Reserve requirements were applied to both notes and deposits until 1874, when requirements for notes were eliminated. See Cara S. Lown and John H. Wood. "<a href="https://www.sciencedirect.com/science/article/pii/S1058330003000089">The Determination of Commercial Bank Reserve Requirements</a>." <em>Review of Financial Economics</em>, 12, 2003: 83-98. For additional information, see Joshua N. Feinman. "<a href="https://fraser.stlouisfed.org/title/federal-reserve-bulletin-62/june-1993-20853/reserve-requirements-history-current-practice-potential-reform-250636">Reserve Requirements: History, Current Practice, and Potential Reform</a>." <em>Federal Reserve Bulletin</em>, June 1993: 569-589; or Mark A. Carlson. "<a href="https://www.ijcb.org/journal/ijcb15q1a6.pdf">Lessons from the Historical Use of Reserve Requirements in the United States to Promote Bank Liquidity</a>." <em>International Journal of Central Banking</em>, January 2015.</li>
+    <li id="footnote6" class="footnote"><sup>6</sup> Studenski and Kroos: 154-155.</li>
+    <li id="footnote7" class="footnote"><sup>7</sup> For more information on the development and impact of the National Banking Acts, see Milton Friedman and Anna Jacobson Schwartz. <em>A Monetary History of the United States, 1867-1960</em>. Princeton University Press, 2008; or Roger Lowenstein. <em>America's Bank: The Epic Struggle to Create the Federal Reserve</em>. Penguin Random House, 2015.</li>
+</ul>
+</div>
+<hr />
+<p><em>Written as of July 2022. Jason Dunn and David C. Wheelock contributed to this article. Please cite as </em>Federal Reserve History. "National Banking Acts of 1863 and 1864." July 31, 2022.<em> </em><em> See </em><em><a href="/terms_of_use">disclaimer</a></em><em> and </em><em><a href="/update-policy">update policy</a></em><em>.</em></p>
+<br class="t-last-br" />
+              </div>
+            </div>
+
+          <div class="col-12 col-md-4 col-lg-3 related-people-stuff">
+
+            
+
+            <div class="row">
+
+<div class="component content col-12">
+    <div class="component-content">
+
+
+  <div class="row related-box mb-3">
+    <div class="col-12 mt-3">
+      <!-- display heading -->                  
+      <h2>Related Essays</h2>                  
+      <hr>
+      <ul style="list-style: outside">
+        
+          <li><a href="/essays/banking-panics-of-the-gilded-age" title="Banking Panics of the Gilded Age">Banking Panics of the Gilded Age</a></li>
+        
+          <li><a href="/essays/before-the-fed" title="Before the Fed: The Historical Precedents of the Federal Reserve System">Before the Fed: The Historical Precedents of the Federal Reserve System</a></li>
+        
+      </ul>
+    </div>
+  </div>
+	
+
+
+
+
+
+     </div>
+</div>
+</div>
+          </div>
+
+        </div>
+        <div class="row">    
+            <div class="col-12 mt-4">
+                <p><a class="btn btn-primary" target="_blank" title="Essay PDF" rel="noopener noreferrer" style="min-width:8.75rem; font-weight: 700;" href="/-/media/Project/FedHistory/FedHistory/Documents/essaysPDFs/National-Banking-Acts-of-1863-and-1864-_-Federal-Reserve-History.pdf">Download PDF</a> </p>
+
+                
+                <div style="position: relative; display: inline-block; margin-bottom: 0.875rem;">
+                  <button id="pageShareDropDown" title="Share this page" class="btn btn-primary dropdown-toggle" id="shareMenuButton" data-bs-toggle="dropdown" aria-expanded="false">Share +</button> 
+                  <div id="share-drop-down" tabindex="0" class="dropdown-menu share-drop-down" aria-labelledby="shareMenuButton">
+                    <ul>
+                      <li style="border-top: medium none;"><a href="https://twitter.com/share?url=https://federalreservehistorycm.ws.frb.org/essays/national-banking-acts&text=National Banking Acts of 1863 and 1864&via=FedHistory" target="_blank" title="Go to Twitter" class="no_link_image"><div class="twitter-x-black-bg"><img src="/-/media/Project/FedHistory/FedHistory/x-logo-white.png" alt="twitter" class="x-logo-white"> X </div></a></li> 
+                      <li><a href="http://www.facebook.com/sharer.php?u=https://federalreservehistorycm.ws.frb.org/essays/national-banking-acts" target="_blank" title="Go to Facebook" class="no_link_image"><img src="/-/media/Project/FedHistory/FedHistory/facebook.gif" alt="facebook">facebook
+                </a></li> 
+                      <li><a href="mailto:?body=https://federalreservehistorycm.ws.frb.org/essays/national-banking-acts&subject=National Banking Acts of 1863 and 1864" title="Go to Email" class="no_link_image"><img src="/-/media/Project/FedHistory/FedHistory/email.gif" alt="email">email
+                </a></li>
+                    </ul>
+                  </div>
+                </div>
+                
+
+                <!--
+                <share-dropdown slug='/essays/national-banking-acts' title='National Banking Acts of 1863 and 1864'></share-dropdown>
+                -->
+            </div>
+        </div>
+    </div>
+</div>    </div>
+</div>
+</div>
+        </div>
+    </main>
+    <!-- /#content -->
+    <!-- #footer -->
+    <footer>
+        <div id="footer" class="container">
+            <div class="row">
+
+
+
+<div class="component content">
+    <div class="component-content">
+
+<div class="row border-top mt-3 mb-2 pt-2">
+    <div class="col-12">
+        <h5><a href="/">Federal Reserve History</a></h5>
+    </div>
+    <div class="col-12 col-md-8">
+       
+         
+             <a href="/about">About</a><br />
+         
+             <a href="/authors">Our Authors</a><br />
+         
+             <a href="/terms-of-use">Terms of Use</a><br />
+         
+             <a href="/privacy-policy">Privacy Policy</a><br />
+         
+             <a href="/sitemap">Sitemap</a><br />
+         
+       
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="text-md-end">
+            
+               
+
+            <div class="footer-logo"><a href="/contact-us">
+                    Contact Us <i class="fas fa-envelope"></i> 
+                    
+                </a>
+            </div>
+
+               
+
+            <div class="footer-logo"><a href="http://twitter.com/FedHistory">
+                    @FedHistory  
+                    
+                      <img src="/-/media/Project/FedHistory/FedHistory/x-logo-black.png" class="x-logo-black" />
+                    
+                </a>
+            </div>
+
+               
+            
+            
+        </div>
+    </div>
+</div>    </div>
+</div>
+</div>
+        </div>
+    </footer>
+    <!-- /#footer -->
+</div>
+<!-- /#wrapper -->
+
+    
+
+
+
+<script>
+</script>
+
+
+<script src="/-/media/project/fedhistory/shared/bootstrapbundlemin.js"></script>
+<script src="/-/media/Base-Themes/Core-Libraries/scripts/optimized-min.js?t=20250407T154633Z"></script><script src="/-/media/Base-Themes/XA-API/Scripts/optimized-min.js?t=20250407T154633Z"></script><script src="/-/media/Base-Themes/Main-Theme/scripts/optimized-min.js?t=20250407T154633Z"></script><script src="/-/media/Base-Themes/Google-Maps-JS-Connector/Scripts/optimized-min.js?t=20250407T154634Z"></script><script src="/-/media/Base-Themes/Maps/Scripts/optimized-min.js?t=20250407T154634Z"></script><script src="/-/media/Base-Themes/SearchTheme/Scripts/optimized-min.js?t=20250407T154634Z"></script><script src="/-/media/Base-Themes/Components-Theme/Scripts/optimized-min.js?t=20250407T154635Z"></script><script src="/-/media/Base-Themes/Resolve-Conflicts/Scripts/optimized-min.js?t=20250407T154635Z"></script><script src="/-/media/Themes/FedHistory/FedHistory/History-2024/Scripts/optimized-min.js?t=20260526T175548Z"></script>    <!-- /#wrapper -->
+<script type="text/javascript"  src="/uq3VWHnSLJi9xbq2oYzU45VK/aSODw84JXzJrNDaa/FwcsSHIcHw0/XElta/Qc1FQgB"></script></body>
+</html>
