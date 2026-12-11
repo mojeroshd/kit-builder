@@ -1,5 +1,5 @@
 # Episode 19 — The Greenbacks: shot spec (scene stage, fix round
-# 2026-12-11). 87 shots, 82 asset shots, every asset used once
+# 2026-12-11). 86 shots, 81 asset shots, every asset used once
 # (29 existing pool + 54 new licence-bound assets, E18 structure).
 # Hold fixes are structural: card shots merged with the following
 # cue where the final value needs reading time (S3, S29, S43,
@@ -61,9 +61,11 @@ def build_spec(H):
             return r
         return f
 
-    def PC(asset, title, subline):
+    def PC(asset, title, subline, out_trim=0.0):
         def f(s, e):
             r = H.pc(asset, title, subline, s, e, title_at=0.05)
+            if out_trim:
+                r["props"]["card"]["out"] = round(e - s - out_trim, 3)
             r["props"]["focal"] = focal_for(asset)
             return r
         return f
@@ -104,16 +106,16 @@ def build_spec(H):
             "reveal": [0.4, round(max(dur - 2.2, 1.0), 3)],
             "out": round(dur, 3), "unit": "gold ¢",
             "points": [
-                {"x": 1862.0, "label": "1862 AVG", "value": 88.3,
+                {"x": 1862.0, "label": "1862", "value": 88.3,
                  "valueText": "88.3", "claim": "C10"},
-                {"x": 1864.0, "label": "1864 AVG", "value": 49.2,
+                {"x": 1864.0, "label": "1864", "value": 49.2,
                  "valueText": "49.2", "claim": "C10"},
-                {"x": 1864.52, "label": "11 JUL LOW",
+                {"x": 1864.52, "label": "11 JUL",
                  "value": 35, "valueText": "about 35",
                  "claim": "C11"},
-                {"x": 1865.0, "label": "1865 AVG", "value": 63.6,
+                {"x": 1865.0, "label": "1865", "value": 63.6,
                  "valueText": "63.6", "claim": "C10"},
-                {"x": 1878.0, "label": "1878 AVG", "value": 99.2,
+                {"x": 1878.0, "label": "1878", "value": 99.2,
                  "valueText": "99.2", "claim": "C10"}]}}
         return H.chart("AnimatedLineChart", "coin-1860", props,
                        "THE GREENBACK IN GOLD CENTS",
@@ -184,7 +186,6 @@ def build_spec(H):
         "S47": KSW("wall-street-1867", ['E19_062']),
         "S48": CHART_GOLD,
         "S49": DP("doc-revised-statutes-legal-tender", 'REVISED STATUTES · LEGAL TENDER'),
-        "S50": KSW("vault-door", ['E19_068']),
         "S51": QC("E19_069", 'no', '"no special fund has ever been actually set apart"', 'TREASURY LETTER · DECEMBER 1867'),
         "S52": KSW("treasury-1870", ['E19_070', 'E19_071']),
         "S53": NC2("compound-20-1864", 65, 0, '1860 · ABOUT', "C18", [('E19_072', 'Interest-bearing', 'at', 0), ('E19_072', 'million', 'end', 65)], prefix='$', unit='M'),
@@ -195,7 +196,7 @@ def build_spec(H):
         "S58": KSW("note-1-1869", ['E19_077', 'E19_078']),
         "S59": PC("strong-justice", 'WILLIAM STRONG', 'MAY 1871 · FIVE TO FOUR'),
         "S60": PC("chase-chief-justice", 'SALMON P. CHASE', 'CHIEF JUSTICE · DISSENTING'),
-        "S61": QC("E19_080", 'this', '"this opinion was erroneous"', 'SALMON P. CHASE · DISSENTING, 1871'),
+        "S61": QC("E19_080", 'this', '"this opinion was erroneous"', 'CHASE · DISSENTING, 1871'),
         "S62": QC("E19_081", 'at', '"at the earliest practicable period"', 'PUBLIC CREDIT ACT · MARCH 1869'),
         "S63": NC2("bank-counter", 356000000, 0, 'OUTSTANDING · FEBRUARY 1868 · DOWN FROM $450M AUTHORISED', "C19", [('E19_082', 'From', 'at', 450000000), ('E19_082', 'million', 'end', 356000000)], prefix='$'),
         "S64": NC2("greenback-factors-1880", 382000000, 0, 'BACK OUT AFTER THE PANIC OF 1873', "C20", [('E19_083', 'After', 'at', 356000000), ('E19_083', 'million', 'end', 382000000)], prefix='$'),
@@ -222,7 +223,7 @@ def build_spec(H):
         "S84": KSW("counting-money", ['E19_116']),
         "S85": KSW("money-press", ['E19_117', 'E19_118']),
         "S86": KSW("federal-reserve", ['E19_119']),
-        "S87": PC("volcker-portrait", 'THE VOLCKER SHOCK', 'NEXT · TIME AND LEDGER'),
+        "S87": PC("volcker-portrait", 'THE VOLCKER SHOCK', 'NEXT EPISODE', out_trim=0.36),
         "S88": lambda s, e: {"template": "EndCard", "props": {
             "card": {"kicker": "NEXT", "title": "THE VOLCKER SHOCK",
                      "subline": "Another American fight over the value of money.",
@@ -285,8 +286,7 @@ DESIGN = [
     ("S46", [_c(61)]),
     ("S47", [_c(62)]),
     ("S48", [_c(63), _c(64), _c(65)]),
-    ("S49", [_c(66), _c(67)]),
-    ("S50", [_c(68)]),
+    ("S49", [_c(66), _c(67), _c(68)]),
     ("S51", [_c(69)]),
     ("S52", [_c(70), _c(71)]),
     ("S53", [_c(72)]),

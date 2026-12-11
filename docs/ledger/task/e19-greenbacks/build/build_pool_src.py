@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build runtime pool-src.json for E19 scene build (fix round
-2026-12-11): 82 assets, each used once — 29 existing pool assets
+2026-12-11): 81 assets, each used once — 29 existing pool assets
 (metadata from the previous pool-src) + 54 new licence-bound
 assets (images/new-assets.json, licence from the original
 Commons/govinfo page, identity from the viewed image).
@@ -37,8 +37,7 @@ ASSIGN = {
  "harbor-ships": [56, 57, 58, 59], "street-crowd": [60],
  "fractional-25-1863": [61], "wall-street-1867": [62],
  "coin-1860": [63, 64, 65],
- "doc-revised-statutes-legal-tender": [66, 67], "vault-door": [68],
- "treasury-1870": [70, 71], "compound-20-1864": [72],
+ "doc-revised-statutes-legal-tender": [66, 67, 68], "treasury-1870": [70, 71], "compound-20-1864": [72],
  "note-50-1880": [73], "exchange-interior": [74],
  "court-chamber": [75], "doc-hepburn-1870": [76],
  "note-1-1869": [77, 78], "strong-justice": [79],
@@ -60,6 +59,25 @@ FACES_NEW = {
  "volcker-portrait": {"x0": 0.456, "y0": 0.033, "x1": 0.694, "y1": 0.258},
  "writing-desk": {"x0": 0.260, "y0": 0.210, "x1": 0.585, "y1": 0.465},
  "counting-money": {"x0": 0.266, "y0": 0.298, "x1": 0.520, "y1": 0.498},
+}
+
+
+CREDIT_FIX = {
+ "lincoln-1863": "Alexander Gardner · Library of Congress",
+ "fractional-25-1863": "Harvard Baker Library",
+ "greenback-factors-1880": "Library of Congress",
+ "wall-street-1867": "Wikimedia Commons",
+ "doc-legal-tender-act-1862": "U.S. Government Publishing Office",
+ "doc-revised-statutes-legal-tender": "U.S. Government Publishing Office",
+ "doc-hepburn-1870": "U.S. Government Publishing Office",
+ "compound-20-1864": "National Museum of American History",
+ "treasury-ca1860": "Library of Congress",
+ "treasury-cash-room": "Library of Congress",
+ "federal-soldiers": "Library of Congress",
+ "strong-justice": "Brady-Handy · Library of Congress",
+ "chase-brady": "Mathew Brady · Library of Congress",
+ "i-feed-you-all-1875": "Library of Congress",
+ "volcker-portrait": "Roure · CC BY-SA 3.0",
 }
 
 cues = {c["id"]: c["text"] for c in
@@ -90,6 +108,8 @@ for aid, cue_nums in ASSIGN.items():
             e["face"] = FACES_NEW[aid]
         else:
             e["face_none"] = True
+    if aid in CREDIT_FIX:
+        e["credit"] = CREDIT_FIX[aid]
     e["narration_line"] = line
     f = SCENES / e["src"]
     assert f.exists(), f"missing asset file {f}"

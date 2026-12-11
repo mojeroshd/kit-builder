@@ -976,7 +976,7 @@
    "asset": {
     "file": "treasury-ca1860.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E19_13",
@@ -1006,7 +1006,7 @@
    "asset": {
     "file": "chase-brady.jpg"
    },
-   "credit": "Mathew Benjamin Brady"
+   "credit": "Mathew Brady · Library of Congress"
   },
   {
    "shot_id": "E19_14",
@@ -1036,7 +1036,7 @@
    "asset": {
     "file": "lincoln-1863.jpg"
    },
-   "credit": "Gardner, Alexander, 1821-1882, photographer / Library of Congress Catalog: https://lccn.loc.gov/96522529 Image download: https://cdn.loc.gov/service/pnp/ppmsca/19300/19301v.jpg Original url: https://w"
+   "credit": "Alexander Gardner · Library of Congress"
   },
   {
    "shot_id": "E19_15",
@@ -1428,7 +1428,7 @@
    "asset": {
     "file": "doc-legal-tender-act-1862.jpg"
    },
-   "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
+   "credit": "U.S. Government Publishing Office"
   },
   {
    "shot_id": "E19_21",
@@ -2345,7 +2345,7 @@
    "asset": {
     "file": "federal-soldiers.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E19_31",
@@ -2771,7 +2771,7 @@
    "asset": {
     "file": "i-feed-you-all-1875.jpg"
    },
-   "credit": "Popular Graphic Arts"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E19_36",
@@ -3192,7 +3192,7 @@
    "asset": {
     "file": "treasury-cash-room.jpg"
    },
-   "credit": "Library of Congress, Prints & Photographs Division"
+   "credit": "Library of Congress"
   },
   {
    "shot_id": "E19_41",
@@ -3500,7 +3500,7 @@
    "asset": {
     "file": "fractional-25-1863.jpg"
    },
-   "credit": "United States. Dept. of the Treasury, producer ; American Bank Note, Co., producer ; National Bank Note Company, producer ; Washington, George (1732-1799, American) associated name / CURIOSity - Ameri"
+   "credit": "Harvard Baker Library"
   },
   {
    "shot_id": "E19_45",
@@ -3572,7 +3572,7 @@
    "asset": {
     "file": "wall-street-1867.jpg"
    },
-   "credit": "This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing ."
+   "credit": "Wikimedia Commons"
   },
   {
    "shot_id": "E19_46",
@@ -3598,35 +3598,35 @@
      "points": [
       {
        "x": 1862.0,
-       "label": "1862 AVG",
+       "label": "1862",
        "value": 88.3,
        "valueText": "88.3",
        "claim": "C10"
       },
       {
        "x": 1864.0,
-       "label": "1864 AVG",
+       "label": "1864",
        "value": 49.2,
        "valueText": "49.2",
        "claim": "C10"
       },
       {
        "x": 1864.52,
-       "label": "11 JUL LOW",
+       "label": "11 JUL",
        "value": 35,
        "valueText": "about 35",
        "claim": "C11"
       },
       {
        "x": 1865.0,
-       "label": "1865 AVG",
+       "label": "1865",
        "value": 63.6,
        "valueText": "63.6",
        "claim": "C10"
       },
       {
        "x": 1878.0,
-       "label": "1878 AVG",
+       "label": "1878",
        "value": 99.2,
        "valueText": "99.2",
        "claim": "C10"
@@ -3651,12 +3651,13 @@
   {
    "shot_id": "E19_47",
    "start": 320.1988,
-   "end": 329.8588,
-   "duration_s": 9.66,
+   "end": 331.2788,
+   "duration_s": 11.08,
    "narration": {
     "cue_ids": [
      "E19_066",
-     "E19_067"
+     "E19_067",
+     "E19_068"
     ]
    },
    "template": "DocPage",
@@ -3665,10 +3666,10 @@
     "caption": {
      "text": "REVISED STATUTES · LEGAL TENDER",
      "reveal": [
-      6.16,
-      6.96
+      7.58,
+      8.38
      ],
-     "out": 9.66
+     "out": 11.08
     },
     "focus": {
      "x0": 0.2059,
@@ -3683,50 +3684,10 @@
    "asset": {
     "file": "doc-revised-statutes-legal-tender.jpg"
    },
-   "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
+   "credit": "U.S. Government Publishing Office"
   },
   {
    "shot_id": "E19_48",
-   "start": 329.8588,
-   "end": 331.2788,
-   "duration_s": 1.42,
-   "narration": {
-    "cue_id": "E19_068"
-   },
-   "template": "KineticStatement",
-   "props": {
-    "statement": {
-     "text": "It never happened.",
-     "words": [
-      {
-       "text": "It",
-       "at": 0.0
-      },
-      {
-       "text": "never",
-       "at": 0.12
-      },
-      {
-       "text": "happened.",
-       "at": 0.3
-      }
-     ],
-     "zone": "center",
-     "out": 1.42
-    },
-    "focal": {
-     "x": 0.5,
-     "y": 0.4
-    }
-   },
-   "asset_id": "vault-door",
-   "asset": {
-    "file": "vault-door.jpg"
-   },
-   "credit": "Hallsafe · CC BY-SA 4.0"
-  },
-  {
-   "shot_id": "E19_49",
    "start": 331.2788,
    "end": 339.6588,
    "duration_s": 8.38,
@@ -3754,7 +3715,7 @@
    }
   },
   {
-   "shot_id": "E19_50",
+   "shot_id": "E19_49",
    "start": 339.6588,
    "end": 345.3588,
    "duration_s": 5.7,
@@ -3845,7 +3806,7 @@
    "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_51",
+   "shot_id": "E19_50",
    "start": 345.3588,
    "end": 348.6988,
    "duration_s": 3.34,
@@ -3888,10 +3849,10 @@
    "asset": {
     "file": "compound-20-1864.jpg"
    },
-   "credit": "National Museum of American History / Image by Godot13"
+   "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_52",
+   "shot_id": "E19_51",
    "start": 348.6988,
    "end": 356.1988,
    "duration_s": 7.5,
@@ -3937,7 +3898,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_53",
+   "shot_id": "E19_52",
    "start": 356.1988,
    "end": 361.7388,
    "duration_s": 5.54,
@@ -4029,7 +3990,7 @@
    "credit": "British Museum"
   },
   {
-   "shot_id": "E19_54",
+   "shot_id": "E19_53",
    "start": 361.7388,
    "end": 366.1988,
    "duration_s": 4.46,
@@ -4117,7 +4078,7 @@
    "credit": "Packer1028 · CC0"
   },
   {
-   "shot_id": "E19_55",
+   "shot_id": "E19_54",
    "start": 366.1988,
    "end": 376.7077,
    "duration_s": 10.509,
@@ -4148,10 +4109,10 @@
    "asset": {
     "file": "doc-hepburn-1870.jpg"
    },
-   "credit": "U.S. Government Publishing Office (govinfo); U.S. government publication"
+   "credit": "U.S. Government Publishing Office"
   },
   {
-   "shot_id": "E19_56",
+   "shot_id": "E19_55",
    "start": 376.7077,
    "end": 386.2477,
    "duration_s": 9.54,
@@ -4295,7 +4256,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_57",
+   "shot_id": "E19_56",
    "start": 386.2477,
    "end": 394.5277,
    "duration_s": 8.28,
@@ -4322,10 +4283,10 @@
    "asset": {
     "file": "strong-justice.jpg"
    },
-   "credit": "Mathew Benjamin Brady / Levin Corbin Handy"
+   "credit": "Brady-Handy · Library of Congress"
   },
   {
-   "shot_id": "E19_58",
+   "shot_id": "E19_57",
    "start": 394.5277,
    "end": 397.6477,
    "duration_s": 3.12,
@@ -4355,7 +4316,7 @@
    "credit": "Mathew Brady"
   },
   {
-   "shot_id": "E19_59",
+   "shot_id": "E19_58",
    "start": 397.6477,
    "end": 405.7677,
    "duration_s": 8.12,
@@ -4373,7 +4334,7 @@
      "out": 8.12
     },
     "attribution": {
-     "text": "SALMON P. CHASE · DISSENTING, 1871",
+     "text": "CHASE · DISSENTING, 1871",
      "reveal": [
       0.2,
       0.4
@@ -4383,7 +4344,7 @@
    }
   },
   {
-   "shot_id": "E19_60",
+   "shot_id": "E19_59",
    "start": 405.7677,
    "end": 419.2677,
    "duration_s": 13.5,
@@ -4411,7 +4372,7 @@
    }
   },
   {
-   "shot_id": "E19_61",
+   "shot_id": "E19_60",
    "start": 419.2677,
    "end": 429.6277,
    "duration_s": 10.36,
@@ -4456,7 +4417,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E19_62",
+   "shot_id": "E19_61",
    "start": 429.6277,
    "end": 443.1077,
    "duration_s": 13.48,
@@ -4501,10 +4462,10 @@
    "asset": {
     "file": "greenback-factors-1880.jpg"
    },
-   "credit": "Miscellaneous Items in High Demand, PPOC, Library of Congress / Library of Congress Catalog: https://lccn.loc.gov/2001696529 Image download: https://cdn.loc.gov/service/pnp/cph/3b40000/3b48000/3b48600"
+   "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_63",
+   "shot_id": "E19_62",
    "start": 443.1077,
    "end": 452.6965,
    "duration_s": 9.589,
@@ -4550,7 +4511,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_64",
+   "shot_id": "E19_63",
    "start": 452.6965,
    "end": 459.2565,
    "duration_s": 6.56,
@@ -4642,7 +4603,7 @@
    "credit": "U.S. Fish and Wildlife Service"
   },
   {
-   "shot_id": "E19_65",
+   "shot_id": "E19_64",
    "start": 459.2565,
    "end": 468.0165,
    "duration_s": 8.76,
@@ -4672,7 +4633,7 @@
    "credit": "Cornelius Tiebout"
   },
   {
-   "shot_id": "E19_66",
+   "shot_id": "E19_65",
    "start": 468.0165,
    "end": 472.2765,
    "duration_s": 4.26,
@@ -4749,7 +4710,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_67",
+   "shot_id": "E19_66",
    "start": 472.2765,
    "end": 476.6965,
    "duration_s": 4.42,
@@ -4794,7 +4755,7 @@
    "credit": "U.S. National Archives"
   },
   {
-   "shot_id": "E19_68",
+   "shot_id": "E19_67",
    "start": 476.6965,
    "end": 480.5965,
    "duration_s": 3.9,
@@ -4839,7 +4800,7 @@
    "credit": "Slowking4 · CC BY-SA 2.5"
   },
   {
-   "shot_id": "E19_69",
+   "shot_id": "E19_68",
    "start": 480.5965,
    "end": 487.7565,
    "duration_s": 7.16,
@@ -4884,7 +4845,7 @@
    "credit": "Powerhouse Museum"
   },
   {
-   "shot_id": "E19_70",
+   "shot_id": "E19_69",
    "start": 487.7565,
    "end": 496.857,
    "duration_s": 9.101,
@@ -4933,7 +4894,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_71",
+   "shot_id": "E19_70",
    "start": 496.857,
    "end": 503.9365,
    "duration_s": 7.079,
@@ -5041,7 +5002,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_72",
+   "shot_id": "E19_71",
    "start": 503.9365,
    "end": 515.2565,
    "duration_s": 11.32,
@@ -5097,7 +5058,7 @@
    }
   },
   {
-   "shot_id": "E19_73",
+   "shot_id": "E19_72",
    "start": 515.2565,
    "end": 522.125,
    "duration_s": 6.869,
@@ -5143,7 +5104,7 @@
    "credit": "National Archives · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_74",
+   "shot_id": "E19_73",
    "start": 522.125,
    "end": 528.605,
    "duration_s": 6.48,
@@ -5247,7 +5208,7 @@
    "credit": "Vincent van Gogh"
   },
   {
-   "shot_id": "E19_75",
+   "shot_id": "E19_74",
    "start": 528.605,
    "end": 539.905,
    "duration_s": 11.3,
@@ -5398,7 +5359,7 @@
    "credit": "USC Libraries"
   },
   {
-   "shot_id": "E19_76",
+   "shot_id": "E19_75",
    "start": 539.905,
    "end": 551.545,
    "duration_s": 11.64,
@@ -5537,7 +5498,7 @@
    "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_77",
+   "shot_id": "E19_76",
    "start": 551.545,
    "end": 564.125,
    "duration_s": 12.58,
@@ -5713,7 +5674,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_78",
+   "shot_id": "E19_77",
    "start": 564.125,
    "end": 571.205,
    "duration_s": 7.08,
@@ -5816,7 +5777,7 @@
    "credit": "Anemonemma · CC BY-SA 4.0"
   },
   {
-   "shot_id": "E19_79",
+   "shot_id": "E19_78",
    "start": 571.205,
    "end": 582.985,
    "duration_s": 11.78,
@@ -5988,7 +5949,7 @@
    "credit": "National Museum of American History"
   },
   {
-   "shot_id": "E19_80",
+   "shot_id": "E19_79",
    "start": 582.985,
    "end": 587.145,
    "duration_s": 4.16,
@@ -6048,7 +6009,7 @@
    "credit": "Louvre · CC BY 2.0"
   },
   {
-   "shot_id": "E19_81",
+   "shot_id": "E19_80",
    "start": 587.145,
    "end": 595.434,
    "duration_s": 8.289,
@@ -6172,7 +6133,7 @@
    "credit": "Wikimedia Commons"
   },
   {
-   "shot_id": "E19_82",
+   "shot_id": "E19_81",
    "start": 595.434,
    "end": 606.294,
    "duration_s": 10.86,
@@ -6319,7 +6280,7 @@
    "credit": "Library of Congress"
   },
   {
-   "shot_id": "E19_83",
+   "shot_id": "E19_82",
    "start": 606.294,
    "end": 613.034,
    "duration_s": 6.74,
@@ -6439,7 +6400,7 @@
    "credit": "Johann Georg Meyer"
   },
   {
-   "shot_id": "E19_84",
+   "shot_id": "E19_83",
    "start": 613.034,
    "end": 623.854,
    "duration_s": 10.82,
@@ -6598,7 +6559,7 @@
    "credit": "U.S. National Archives"
   },
   {
-   "shot_id": "E19_85",
+   "shot_id": "E19_84",
    "start": 623.854,
    "end": 633.134,
    "duration_s": 9.28,
@@ -6734,7 +6695,7 @@
    "credit": "Federal Reserve"
   },
   {
-   "shot_id": "E19_86",
+   "shot_id": "E19_85",
    "start": 633.134,
    "end": 635.66,
    "duration_s": 2.526,
@@ -6749,8 +6710,8 @@
       0.05,
       0.75
      ],
-     "out": 2.526,
-     "subline": "NEXT · TIME AND LEDGER"
+     "out": 2.166,
+     "subline": "NEXT EPISODE"
     },
     "focal": {
      "x": 0.575,
@@ -6761,10 +6722,10 @@
    "asset": {
     "file": "volcker-portrait.jpg"
    },
-   "credit": "Luis Alvarez Roure · CC BY-SA 3.0"
+   "credit": "Roure · CC BY-SA 3.0"
   },
   {
-   "shot_id": "E19_87",
+   "shot_id": "E19_86",
    "start": 635.66,
    "end": 642.16,
    "duration_s": 6.5,
