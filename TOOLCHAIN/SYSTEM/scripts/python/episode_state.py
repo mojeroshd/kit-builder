@@ -774,19 +774,35 @@ ATTESTATION_RULES = {
 # those on hope is refused (disposition record:
 # docs/audit/migration-ws5-dispositions-2026-12-10.md).
 CONVERTED_ATTESTATION_FROM_EPISODE = 18
+# Verification round-2 Batch 1 (2026-12-11): M1's
+# attestation deletion moves to episode 19. Batch C
+# applied it from E18, but E18's comparison stage was
+# already sealed WITH the M1 attestation (2026-12-10)
+# before that deletion existed — main code then
+# refused the open E18 record at comparison, retro-
+# blocking a sealed stage under a rule written after
+# it sealed. The per-competitor floor the deletion
+# rests on also binds only from E19. Every other
+# converted rule keeps the E18 deletion.
+CONVERTED_ATTESTATION_FROM_EPISODE_BY_RULE = {
+    ('comparison', 'M1'): 19,
+}
 CONVERTED_ATTESTATION_RULES = {
-    # M1 joined 2026-12-10 (Batch C item 11): the
-    # comparison seal machine-checks the typed
-    # transcript/comments floor from episode 18
-    # (audit seal) / 19 (per-competitor floor), so its
-    # attestation line is deleted from episode 18 like
-    # the other converted rules — it was the one
-    # machine-enforced rule still tagged attestation.
+    # M1 joined 2026-12-10 (Batch C item 11); deletion
+    # from episode 19 (see above).
     'comparison': ('M1', 'M3'),
     'text_lock': (),
     'full_render': ('F1',),
     'final_package': ('P1', 'P2', 'P3', 'P7'),
 }
+def converted_attestation_from_episode(stage, rule):
+    """First episode whose attestation line for a
+    converted rule is deleted (per-rule era; M1 = 19,
+    the rest = CONVERTED_ATTESTATION_FROM_EPISODE)."""
+    return CONVERTED_ATTESTATION_FROM_EPISODE_BY_RULE.get(
+        (stage, rule), CONVERTED_ATTESTATION_FROM_EPISODE)
+
+
 # Batch C item 11 (2026-12-10): attestation deletion
 # from episode 19 where the typed production line now
 # covers the rule. Each deleted rule names the line
@@ -2931,10 +2947,24 @@ def _demand_evidence_errors(entry, base=None,
 #     (timeledger.line-<item>.v1: episode, date,
 #     recorded_by, item fields, bound hashes);
 #   * the same artifact file or the same sha256 bound to
-#     two distinct items refuses the seal. No producer
-#     is genuinely the evidence for two items today, so
-#     LINE_SHARED_EVIDENCE is empty; a future sharing
-#     must be declared there with its reason.
+#     two distinct items refuses the seal — PACKET-WIDE
+#     across all stages (verification round-2 Batch 1,
+#     2026-12-11): seen artifacts/shas seed from every
+#     other stage's line checklist in the record, so
+#     e.g. one triage file cannot tick both
+#     scene_sample:factual_pass (D16) and
+#     full_render:cold_review (F7) — different passes,
+#     different evidence. No producer is genuinely the
+#     evidence for two items today (considered and
+#     refused: factual_pass/cold_review triages,
+#     titles_3/studio_order, images_licences/
+#     scenes_built, final_checks/cold_review,
+#     owner_viewing_approval/publish_scheduled — each
+#     pair is two distinct judgements/records), so
+#     LINE_SHARED_EVIDENCE is empty: there are NO
+#     shared-evidence exceptions. A future legitimate
+#     sharing must be declared there, named as a
+#     frozenset of 'stage:item' keys with its reason.
 # docs/PRODUCTION-LINE.md states this contract; the
 # rules-docs/episode-state tests pin doc against code.
 # ------------------------------------------------------------------
@@ -3612,6 +3642,43 @@ def _line_checklist_errors(stage, entry, base=None,
     problems = []
     seen_artifacts = {}
     seen_shas = {}
+    # Packet-wide duplicate evidence (verification
+    # round-2 Batch 1): seed the seen sets from every
+    # OTHER stage's done line ticks already in the
+    # record, so the same artifact/sha cannot tick an
+    # item in this stage and an item in another stage.
+    # At record time the earlier stages are in the
+    # record; at verify time all stages are, so a
+    # cross-stage duplicate refuses from either side.
+    if isinstance(record, dict):
+        stages_map = record.get('stages')
+        if isinstance(stages_map, dict):
+            for other_stage, other_entry in \
+                    stages_map.items():
+                if other_stage == stage \
+                        or not isinstance(other_entry, dict):
+                    continue
+                other_list = other_entry.get(
+                    'line_checklist')
+                if not isinstance(other_list, dict):
+                    continue
+                for other_item, other_tick in \
+                        other_list.items():
+                    if not isinstance(other_tick, dict) \
+                            or other_tick.get(
+                                'status') != 'done':
+                        continue
+                    ev = other_tick.get('evidence')
+                    if not isinstance(ev, dict):
+                        continue
+                    qualified = (other_stage + ':'
+                                 + str(other_item))
+                    if isinstance(ev.get('artifact'), str):
+                        seen_artifacts.setdefault(
+                            ev['artifact'], qualified)
+                    if isinstance(ev.get('sha256'), str):
+                        seen_shas.setdefault(
+                            ev['sha256'], qualified)
     receipt_docs = {}
     for item in items:
         tick = checklist.get(item)
@@ -3644,22 +3711,30 @@ def _line_checklist_errors(stage, entry, base=None,
                 # LINE_SHARED_EVIDENCE with its reason
                 # (empty today — no producer is genuinely
                 # two items' evidence).
+                qualified = stage + ':' + item
                 for seen, key, label in (
                         (seen_artifacts, artifact,
                          'artifact'),
                         (seen_shas, sha, 'sha256')):
                     other = seen.get(key)
-                    if other is not None and other != item \
-                            and frozenset((other, item)) \
+                    if other is not None \
+                            and other != qualified \
+                            and frozenset(
+                                (other, qualified)) \
+                            not in LINE_SHARED_EVIDENCE \
+                            and frozenset(
+                                (other.rsplit(':', 1)[-1],
+                                 item)) \
                             not in LINE_SHARED_EVIDENCE:
                         problems.append(
                             'items ' + other + ' and '
-                            + item + ' bind the same '
+                            + qualified + ' bind the same '
                             'evidence ' + label + ' ('
                             + str(key)[:64] + ') — each '
                             'item validates its own typed '
-                            'producer artifact')
-                    seen.setdefault(key, item)
+                            'producer artifact, packet-wide '
+                            'across all stages')
+                    seen.setdefault(key, qualified)
                 problems.extend(_line_typed_problems(
                     stage, item, entry, base, artifact,
                     raw, ep_num, record))
@@ -4611,7 +4686,8 @@ def public_override_notes(record, base=None):
 
 
 def _d6_machine_errors(entry, base=None, narration_sha256=None,
-                       record_path=None, episode=None):
+                       record_path=None, episode=None,
+                       already_sealed=False):
     """D6 as a machine rule (شورا decision, 2026-11-24; R5-#8).
 
     For governed scene_sample entries the text-hold verdict is
@@ -4707,7 +4783,8 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
     # right shape satisfies none of this.
     blocked, fails, _notes = _d6_trust_errors(
         entry, base, preflight, narration_sha256=narration_sha256,
-        record_path=record_path, episode=episode)
+        record_path=record_path, episode=episode,
+        already_sealed=already_sealed)
     errors.extend(blocked)
     errors.extend(fails)
     return errors
@@ -6293,7 +6370,7 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
 
 def _d6_trust_errors(entry, base, preflight,
                      narration_sha256=None, record_path=None,
-                     episode=None):
+                     episode=None, already_sealed=False):
     """C-RT04 + Group H checks over a resolved preflight record.
 
     Returns (blocked, fails, overridden_notes): missing or
@@ -7051,6 +7128,34 @@ def _d6_trust_errors(entry, base, preflight,
             blocked, entry, preflight, record_path, episode)
         if _waiver_note:
             notes.append(_waiver_note)
+    if already_sealed and blocked:
+        # Verification round-2 Batch 1: gate-code /
+        # config / spec staleness alone never
+        # invalidates an already-sealed scene_sample
+        # (see _entry_already_sealed). The receipt was
+        # fresh when the stage sealed; a later edit to
+        # a gate tool is not a defect in the sealed
+        # stage and demands no re-run and no waiver.
+        # Every other BLOCKED key (missing substance,
+        # root-fix bindings, dirty tree, stripped
+        # receipt) and every FAIL stands exactly as
+        # before, and a new/re-recorded entry faces
+        # staleness in full.
+        stale = [(k, m) for k, m in blocked
+                 if k in ('stale_tool', 'stale_config',
+                          'stale_spec')]
+        if stale:
+            blocked = [(k, m) for k, m in blocked
+                       if k not in ('stale_tool',
+                                    'stale_config',
+                                    'stale_spec')]
+            notes.append(
+                'D6 receipt staleness (' + ', '.join(
+                    sorted({k for k, _m in stale}))
+                + ') does not invalidate the already-'
+                'sealed scene_sample entry: gate code '
+                'changed after the seal (verification '
+                'round-2 Batch 1)')
     return [msg for _key, msg in blocked], fails, notes
 
 
@@ -8764,7 +8869,8 @@ def _released_outcome_errors(run_doc, base, want, entry,
     return errors
 
 
-def _final_gates_binding_errors(entry, base, record_path=None):
+def _final_gates_binding_errors(entry, base, record_path=None,
+                               already_sealed=False):
     """The final_gates verdict binding for full_render
     entries (Batch 15, item A; Batch 16, Class S:
     verify-a A3, verify-c C10, verify-d D1).
@@ -8992,8 +9098,20 @@ def _final_gates_binding_errors(entry, base, record_path=None):
     # Batch 16 presence check let any non-empty string
     # (and a deleted field beside an edited spec) pass.
     in_force_spec = _in_force_spec_sha256()
-    if in_force_spec is None \
-            or fg.get('spec_sha256') != in_force_spec:
+    if already_sealed:
+        # Already-sealed entry (verification round-2
+        # Batch 1): the spec identity bound at seal
+        # time stands; a later spec edit does not
+        # retro-block the sealed full_render. The
+        # binding must still be a real hash — absence
+        # is not excused.
+        spec_ok = isinstance(fg.get('spec_sha256'), str) \
+            and re.fullmatch(r'[0-9a-f]{64}',
+                             fg['spec_sha256']) is not None
+    else:
+        spec_ok = in_force_spec is not None \
+            and fg.get('spec_sha256') == in_force_spec
+    if not spec_ok:
         return [P + ': the run record\'s final_gates '
                 'entry names spec_sha256 '
                 + str(fg.get('spec_sha256'))[:12] + '…, '
@@ -9033,9 +9151,21 @@ def _final_gates_binding_errors(entry, base, record_path=None):
              / 'check_render.py').read_bytes())
     except OSError:
         canon_checker_sha = None
-    if canon_checker_sha is None \
-            or identity[0].get('checker_sha256') \
-            != canon_checker_sha:
+    if already_sealed:
+        # Same already-sealed boundary for the checker
+        # identity: bound at seal time, still required
+        # to be a real hash, not re-judged against
+        # check_render.py as edited since.
+        checker_ok = isinstance(
+            identity[0].get('checker_sha256'), str) \
+            and re.fullmatch(
+                r'[0-9a-f]{64}',
+                identity[0]['checker_sha256']) is not None
+    else:
+        checker_ok = canon_checker_sha is not None \
+            and identity[0].get('checker_sha256') \
+            == canon_checker_sha
+    if not checker_ok:
         return [P + ': the run record\'s checker-identity '
                 'entry does not bind the canonical '
                 'check_render.py as it stands now '
@@ -9120,6 +9250,38 @@ def _final_gates_binding_errors(entry, base, record_path=None):
         run_sha256=binding['sha256'])
 
 
+def _entry_already_sealed(record, stage, entry):
+    """True when `entry` is exactly the entry already
+    sealed inside `record` for `stage` and the record's
+    own seal hash verifies (verification round-2
+    Batch 1, 2026-12-11).
+
+    This is the already-sealed boundary: a stage entry
+    sealed under the gate code of its day must not be
+    retro-blocked because gate code was edited after
+    the seal (E18 scene_sample: word_sync_audit.py
+    edited after sealing; E18 full_render:
+    check_render.py likewise). Staleness of gate code /
+    config / spec therefore does not invalidate an
+    already-sealed entry. A NEW entry (record time, or
+    any re-record whose entry differs from the sealed
+    one) is not already sealed and faces the full
+    current-code staleness checks; substance checks
+    (verdicts, re-derivation, bindings, hashes) run
+    either way."""
+    if not isinstance(record, dict) \
+            or not isinstance(entry, dict):
+        return False
+    stages = record.get('stages')
+    if not isinstance(stages, dict) \
+            or stages.get(stage) != entry:
+        return False
+    try:
+        return record.get('state_sha256') == _seal(record)
+    except (TypeError, ValueError):
+        return False
+
+
 def _attestation_coverage_errors(record, stage, entry,
                                  record_path=None,
                                  ep_num=None,
@@ -9146,10 +9308,11 @@ def _attestation_coverage_errors(record, stage, entry,
         # position (last).
         full.append('D12')
     entry_date = _applicability_date(entry)
-    converted = CONVERTED_ATTESTATION_RULES.get(stage, ()) \
-        if ep_num is not None \
-        and ep_num >= CONVERTED_ATTESTATION_FROM_EPISODE \
-        else ()
+    converted = tuple(
+        rule for rule in
+        CONVERTED_ATTESTATION_RULES.get(stage, ())
+        if ep_num is not None and ep_num >=
+        converted_attestation_from_episode(stage, rule))
     line_covered = LINE_COVERED_ATTESTATION_RULES.get(
         stage, ()) if ep_num is not None and ep_num >= \
         LINE_COVERED_ATTESTATION_FROM_EPISODE else ()
@@ -9222,7 +9385,8 @@ def _attestation_coverage_errors(record, stage, entry,
                 errors.append(
                     "stage '" + stage + "' attestation " + rule
                     + ' is not accepted from episode '
-                    + str(CONVERTED_ATTESTATION_FROM_EPISODE)
+                    + str(converted_attestation_from_episode(
+                        stage, rule))
                     + ': ' + rule + ' is machine-enforced '
                     '(WS5 conversion, 2026-12-10), read from '
                     'the check, not declared '
@@ -9406,7 +9570,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         errors.extend(_d6_machine_errors(
             entry, base=base,
             narration_sha256=_locked_narration_sha(record, base),
-            record_path=record_path, episode=record.get('episode')))
+            record_path=record_path, episode=record.get('episode'),
+            already_sealed=_entry_already_sealed(
+                record, stage, entry)))
         # D15 machine enforcement runs on the same path, so an
         # over-cap mix blocks the full_render transition too.
         if not flip_era:
@@ -9446,7 +9612,9 @@ def stage_rule_errors(record, stage, entry=None, base=None,
         # as full_render (and so cannot be made visible:
         # set-visibility verifies this same entry).
         errors.extend(_final_gates_binding_errors(
-            entry, base, record_path=record_path))
+            entry, base, record_path=record_path,
+            already_sealed=_entry_already_sealed(
+                record, stage, entry)))
         # Programme item (g), lib-2.17: the determinism
         # gate (F9) — the join's normalised spot-check must
         # be recorded PASS in the render record for entries

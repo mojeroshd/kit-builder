@@ -225,10 +225,8 @@ docs/PRODUCTION-LINE.md (station 1).
 - **Proven:** in continuous use through E15–E17 final reviews
   (2026-12-07 → 2026-12-10); E17 cold review found no factual error
   in the narration.
-- **Limits:** the Gemini **API** QC route is dead — repeated 503s
-  since Episode 9; do not plan a review around it. Web routes can
-  fail provider-side (E12 published under a sealed waiver after four
-  failures) — a failed review is recorded as incomplete, never
+- **Limits:** web routes can
+  fail provider-side — a failed review is recorded as incomplete, never
   reported as a pass, and the same compressed copy is reused for
   every reviewer so verdicts stay comparable.
 

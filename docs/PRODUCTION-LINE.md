@@ -28,9 +28,13 @@ Each item is exactly one of:
   item's typed producer artifact (Batch C item 9): schema +
   identity + binding to what it checked. One generic file
   ticks nothing; the same artifact file or the same sha256
-  bound to two distinct items refuses the seal (no producer
-  is two items' evidence; a future sharing must be declared
-  in `LINE_SHARED_EVIDENCE` in code with its reason).
+  bound to two distinct items refuses the seal, packet-wide
+  across all stages (e.g. one triage file cannot tick both
+  `factual_pass` and `cold_review`). No producer
+  is two items' evidence and there are no shared-evidence
+  exceptions today; a future sharing must be declared
+  in `LINE_SHARED_EVIDENCE` in code, named by `stage:item`
+  keys with its reason.
   Derived items bind the specialised validator's own record:
   `demand_evidence` a T6 Gate-1 artifact
   (`timeledger.gate1-autocomplete/trends/outlier.v1`) bound

@@ -85,9 +85,13 @@ class Packet:
             name = f'{stage}.txt'
             (self.root / name).write_bytes(artifacts[stage])
             want = [r for r in E.ATTESTATION_RULES[stage]
-                    if r not in
-                    E.CONVERTED_ATTESTATION_RULES.get(
-                        stage, ())]
+                    if r not in tuple(
+                        rule for rule in
+                        E.CONVERTED_ATTESTATION_RULES.get(
+                            stage, ())
+                        if 18 >=
+                        E.converted_attestation_from_episode(
+                            stage, rule))]
             entry = {
                 'artifact': name,
                 'sha256': _sha(artifacts[stage]),

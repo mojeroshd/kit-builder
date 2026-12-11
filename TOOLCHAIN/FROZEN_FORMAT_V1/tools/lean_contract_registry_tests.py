@@ -192,7 +192,7 @@ EXPECTED_IDS = [
     'stage.voice_alignment_binding', 'stage.voice_repair_log',
     'stage.seal_trust_bindings', 'stage.adjudication_release',
     'upload.package_metadata', 'upload.publish_slot',
-    'upload.qc_block', 'upload.rights_status',
+    'upload.rights_status',
     'upload.repair_note', 'upload.caption_binding',
     'upload.release_record', 'render.preflight_binding',
     'render.chunk_evidence', 'render.encode_floor',
@@ -218,11 +218,11 @@ def expect(label, ok, detail=''):
 
 
 def test_coverage():
-    expect('(a) the expected id list itself names 131 ids',
-           len(EXPECTED_IDS) == 131
-           and len(set(EXPECTED_IDS)) == 131)
-    expect('(a) the registry has exactly 131 entries',
-           len(REG) == 131, f'got {len(REG)}')
+    expect('(a) the expected id list itself names 130 ids',
+           len(EXPECTED_IDS) == 130
+           and len(set(EXPECTED_IDS)) == 130)
+    expect('(a) the registry has exactly 130 entries',
+           len(REG) == 130, f'got {len(REG)}')
     expect('(a) every inventory id resolves in the registry',
            set(REG) == set(EXPECTED_IDS),
            'missing: %s extra: %s' % (
@@ -285,8 +285,8 @@ def test_registry_ast_and_producers():
                 and t.id == 'CHECK_REGISTRY'
                 for t in node.targets):
             keys = [k.value for k in node.value.keys]
-    expect('(f9) registry literal has 131 unique keys',
-           len(keys) == 131 and len(set(keys)) == 131,
+    expect('(f9) registry literal has 130 unique keys',
+           len(keys) == 130 and len(set(keys)) == 130,
            f'{len(keys)} keys')
     # A (seventh verdict): producer-less gating ids are
     # pinned and named, never silently declarable. The
@@ -327,8 +327,6 @@ def test_registry_ast_and_producers():
             ('operational', None, 'bookkeeping'),
         'stage.voice_alignment_binding':
             ('shadow', 'word_sync', 'advisory'),
-        'upload.qc_block':
-            ('shadow', 'final_viewing', 'advisory'),
         'upload.repair_note':
             ('operational', None, 'bookkeeping'),
         'upload.release_record':
@@ -336,7 +334,7 @@ def test_registry_ast_and_producers():
         'render.preflight_binding':
             ('precondition', None, None),
     }
-    expect('(duck) dispositions six agree with registry',
+    expect('(duck) dispositions five agree with registry',
            all((REG[k]['role'], REG[k]['category'],
                 REG[k].get('disposition')) == v
                for k, v in six.items()))
@@ -653,7 +651,7 @@ def test_category_report():
            lean_contract.category_report(
                _all('PASS'), stage='final_package')
                ['blocking_today_members'] == [])
-    for rid in ('upload.rights_status', 'upload.qc_block',
+    for rid in ('upload.rights_status',
                 'render.encode_floor',
                 'stage.f8_stills_pack_review'):
         v = _all('PASS')

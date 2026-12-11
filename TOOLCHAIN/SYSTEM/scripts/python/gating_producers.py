@@ -374,7 +374,9 @@ def _state_verdicts(state_path, episode):
             narration_sha256=E._locked_narration_sha(
                 record, base),
             record_path=str(state_path),
-            episode=record.get('episode')))
+            episode=record.get('episode'),
+            already_sealed=E._entry_already_sealed(
+                record, 'scene_sample', scene)))
         # The registry note names D6/D15 resolution as
         # one trust complex; D15 also keeps its own
         # advisory registry id.
@@ -387,7 +389,9 @@ def _state_verdicts(state_path, episode):
             E._full_render_preflight_errors(
                 record, full, base))
         binding_errors = E._final_gates_binding_errors(
-            full, base, record_path=str(state_path))
+            full, base, record_path=str(state_path),
+            already_sealed=E._entry_already_sealed(
+                record, 'full_render', full))
         trust_errors.extend(binding_errors)
     trust_incomplete = vacuity('scene_sample') \
         or vacuity('full_render')

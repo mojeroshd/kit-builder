@@ -35,25 +35,50 @@ def attestation_errors(episode, stage, attestations):
         if 'attestation' in e]
 
 
+def converted_at(stage, episode):
+    return tuple(
+        rule for rule in
+        E.CONVERTED_ATTESTATION_RULES.get(stage, ())
+        if episode >=
+        E.converted_attestation_from_episode(stage, rule))
+
+
 class ConvertedAttestations(unittest.TestCase):
     def test_e18_missing_converted_lines_pass(self):
-        for stage, rules in \
-                E.CONVERTED_ATTESTATION_RULES.items():
+        for stage in E.CONVERTED_ATTESTATION_RULES:
             with self.subTest(stage=stage):
                 errs = attestation_errors(
                     'e18-fixture', stage,
-                    attest(stage, drop=rules))
+                    attest(stage,
+                           drop=converted_at(stage, 18)))
                 self.assertEqual(errs, [], errs)
 
     def test_e18_converted_line_refused(self):
-        for stage, rules in \
-                E.CONVERTED_ATTESTATION_RULES.items():
+        for stage in E.CONVERTED_ATTESTATION_RULES:
             with self.subTest(stage=stage):
                 errs = attestation_errors(
                     'e18-fixture', stage, attest(stage))
-                for rule in rules:
+                for rule in converted_at(stage, 18):
                     self.assertTrue(
                         any(rule in e
+                            and 'not accepted' in e
+                            for e in errs), errs)
+
+    def test_m1_attestation_kept_at_e18_deleted_e19(self):
+        # Verification round-2 Batch 1: E18 comparison
+        # sealed WITH M1 before the deletion existed;
+        # the deletion binds from E19 only.
+        self.assertEqual(
+            E.converted_attestation_from_episode(
+                'comparison', 'M1'), 19)
+        errs = attestation_errors(
+            'e18-fixture', 'comparison',
+            attest('comparison', drop=('M3',)))
+        self.assertEqual(errs, [], errs)
+        errs = attestation_errors(
+            'e19-fixture', 'comparison',
+            attest('comparison', drop=('M3',)))
+        self.assertTrue(any('M1' in e
                             and 'not accepted' in e
                             for e in errs), errs)
 

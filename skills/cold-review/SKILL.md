@@ -159,7 +159,7 @@ repeatedly; the 17 MB copy worked for all three.
 ### What leaves the house
 
 - Only **ARTIFACT + CONTRACT** leave the house: the sample file under review and
-  the cold prompt (web routes) or the tool's fixed prompt (API route).
+  the cold prompt.
 - **No keys, accounts, or internal data in any prompt** — no credentials, no
   session context, no stage records, no complaint list.
 

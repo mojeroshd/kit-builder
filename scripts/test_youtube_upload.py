@@ -675,9 +675,9 @@ class BoundaryTests(unittest.TestCase):
     VIDEO_SHA256 = hashlib.sha256(b"full.mp4-bytes").hexdigest()
 
     def valid_package(self, **overrides):
-        """A final-package record satisfying the R4-D semantics:
-        qc_status AND a content-valid QC accounting block AND a
-        deliverable hash bound to the fixture video."""
+        """A final-package record: deliverable hash bound
+        to the fixture video (qc_status / QC block are
+        legacy history, no longer demanded)."""
         package = {
             "qc_status": "QC complete on the delivered bytes (fixture).",
             "gemini_qc_video_pass": {
@@ -699,97 +699,43 @@ class BoundaryTests(unittest.TestCase):
             report = up.verify_state_record(state, video)
             self.assertEqual(report["repair_requests"], 3)
 
-    def test_state_record_qc_block_shape_rejected(self):
-        # {"attempts": 4} encoded the OLD semantics (any dict passes);
-        # under R4-D the block's contents are validated and it refuses.
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"] = {"attempts": 4}
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "attempts"):
-                up.verify_state_record(state, video)
-
-    def test_qc_block_empty_dict_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"] = {}
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "attempts"):
-                up.verify_state_record(state, video)
-
-    def test_qc_block_missing_budget_accounting_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"] = {
-                "attempts": ["Full-render attempt 1: HTTP 503"]}
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError,
-                                        "budget_accounting"):
-                up.verify_state_record(state, video)
-
-    def test_qc_status_without_block_refused(self):
+    def test_package_without_qc_block_passes(self):
+        # Verification round-2 Batch 1: the Gemini QC
+        # accounting requirement is deleted, legacy
+        # route included — no block, no qc_status.
         with tempfile.TemporaryDirectory() as tmp:
             package = self.valid_package()
             del package["gemini_qc_video_pass"]
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError,
-                                        "no gemini_qc_video_pass"):
-                up.verify_state_record(state, video)
-
-    def test_qc_block_without_qc_status_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
             del package["qc_status"]
             state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "no QC outcome"):
-                up.verify_state_record(state, video)
+            report = up.verify_state_record(state, video)
+            self.assertIn("deleted", report["qc_status"])
 
-    def test_qc_block_garbage_verdict_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"]["verdict"] = "ALL GOOD"
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "verdict"):
-                up.verify_state_record(state, video)
+    def test_e19_shaped_package_without_qc_block_passes_verifier(self):
+        # Standing test (round-2 Batch 1): an E19-shaped
+        # package with no QC block passes the package
+        # verifier directly (the auditor's executed case).
+        package = {
+            "deliverable": {"sha256": "a" * 64},
+            "assets": [{"name": "x", "rights_status": "PD"}],
+        }
+        qc_status, _repairs = up._verify_package_contents(
+            package, "a" * 64, {},
+            doc_label="final-package record", episode_num=19)
+        self.assertIsNone(qc_status)
 
-    def test_qc_block_garbage_status_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"]["status"] = "ALL GOOD"
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "status"):
+    def test_stale_qc_block_is_inert_history(self):
+        # A leftover block in an old package is not read:
+        # garbage shape / FAIL verdict / missing
+        # accounting refuse nothing any more.
+        for block in ({"attempts": 4}, {},
+                      {"verdict": "FAIL", "status": "ALL GOOD"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                package = self.valid_package()
+                package["gemini_qc_video_pass"] = block
+                state, video = self.build_record(
+                    tmp, package=package)
                 up.verify_state_record(state, video)
-
-    def test_qc_block_fail_verdict_refused(self):
-        # A FAIL verdict means the QC pass RAN and judged the video
-        # defective — uploading over it makes the QC decorative.
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"]["verdict"] = "FAIL"
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "verdict is FAIL"):
-                up.verify_state_record(state, video)
-
-    def test_qc_block_annotated_fail_verdict_refused(self):
-        # The leading-token match: an annotated FAIL is still FAIL.
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"]["verdict"] = \
-                "FAIL — audio defect at 03:12"
-            state, video = self.build_record(tmp, package=package)
-            with self.assertRaisesRegex(up.UploadError, "verdict is FAIL"):
-                up.verify_state_record(state, video)
-
-    def test_qc_block_incomplete_verdict_accepted(self):
-        # E5's real disclosed state: status "error" + an annotated
-        # INCOMPLETE verdict is legitimate, not a hard reject.
-        with tempfile.TemporaryDirectory() as tmp:
-            package = self.valid_package()
-            package["gemini_qc_video_pass"]["status"] = "error"
-            package["gemini_qc_video_pass"]["verdict"] = \
-                "INCOMPLETE — provider-blocked (HTTP 503)"
-            state, video = self.build_record(tmp, package=package)
-            up.verify_state_record(state, video)
 
     def test_e1_real_record_shape_passes(self):
         # Fixture built on E1's REAL final-package record: its actual
@@ -852,10 +798,14 @@ class BoundaryTests(unittest.TestCase):
             with self.assertRaisesRegex(up.UploadError, "does not match"):
                 up.verify_state_record(state, other)
 
-    def test_missing_qc_statement_refused(self):
+    def test_missing_deliverable_binding_refused(self):
+        # No QC statement is demanded any more
+        # (round-2 Batch 1); the deliverable binding
+        # still refuses an unbound package.
         with tempfile.TemporaryDirectory() as tmp:
             state, video = self.build_record(tmp, package={"title": "x"})
-            with self.assertRaisesRegex(up.UploadError, "no QC outcome"):
+            with self.assertRaisesRegex(up.UploadError,
+                                        "no deliverable"):
                 up.verify_state_record(state, video)
 
     def test_rights_case_review_blocks(self):
@@ -1941,24 +1891,18 @@ class RulingRouteTests(unittest.TestCase):
                 self.state, self.video,
                 ruling_path=self.ruling)
 
-    def test_ruling_without_qc_accounting_refuses(self):
+    def test_ruling_without_qc_accounting_passes(self):
+        # Round-2 Batch 1: QC accounting deleted on
+        # the ruling route too; the ruling block +
+        # deliverable binding carry the route.
         doc = dict(self.ruling_doc)
         del doc["gemini_qc_video_pass"]
+        del doc["qc_status"]
         self._write_ruling(doc)
-        with self.assertRaisesRegex(up.UploadError,
-                                    "Gate-5 ruling record"):
-            up.verify_state_record(
-                self.state, self.video,
-                ruling_path=self.ruling)
-
-    def test_ruling_qc_fail_verdict_refuses(self):
-        doc = json.loads(json.dumps(self.ruling_doc))
-        doc["gemini_qc_video_pass"]["verdict"] = "FAIL"
-        self._write_ruling(doc)
-        with self.assertRaisesRegex(up.UploadError, "FAIL"):
-            up.verify_state_record(
-                self.state, self.video,
-                ruling_path=self.ruling)
+        report = up.verify_state_record(
+            self.state, self.video,
+            ruling_path=self.ruling)
+        self.assertEqual(report["approval_route"], "ruling")
 
     def test_ruling_caption_binding(self):
         binding = up.verify_caption_binding(

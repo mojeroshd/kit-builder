@@ -1469,12 +1469,6 @@ CHECK_REGISTRY = {
         'role': 'operational', 'blocks_today': True,
         'disposition': 'bookkeeping',
         'note': '16:00 America/New_York daily slot, one per day (youtube_upload.py:316). Scheduling bookkeeping, not a release fact (P1 machine half).'},
-    'upload.qc_block': {
-        'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
-        'category': 'final_viewing',
-        'role': 'shadow', 'blocks_today': False,
-        'disposition': 'advisory',
-        'note': 'Gemini QC block: status, pass record, budget accounting, verdict FAIL, deliverable hash (youtube_upload.py:460-565). Shadow until verdict producer.'},
     'upload.rights_status': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py',
         'category': 'licence_record',

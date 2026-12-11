@@ -60,10 +60,13 @@ def attest(stage, episode=None, **overrides):
     and line-covered rules (deleted from E19, Batch C
     item 11) are stripped exactly as the seal demands."""
     skip = set()
-    if episode is not None and episode >= \
-            E.CONVERTED_ATTESTATION_FROM_EPISODE:
-        skip.update(E.CONVERTED_ATTESTATION_RULES.get(
-            stage, ()))
+    if episode is not None:
+        skip.update(
+            rule for rule in
+            E.CONVERTED_ATTESTATION_RULES.get(stage, ())
+            if episode >=
+            E.converted_attestation_from_episode(
+                stage, rule))
     if episode is not None and episode >= \
             E.LINE_COVERED_ATTESTATION_FROM_EPISODE:
         skip.update(E.LINE_COVERED_ATTESTATION_RULES.get(
@@ -7027,7 +7030,8 @@ class D6OverrideBindingRound6(unittest.TestCase):
         self.canon_hash = hashlib.sha256(
             canon.read_bytes()).hexdigest()
 
-    def _run(self, rows, stale=(), config='ok'):
+    def _run(self, rows, stale=(), config='ok',
+             already_sealed=False):
         tools = dict(self.real_tools)
         for name in stale:
             tools[name] = '0' * 64
@@ -7065,7 +7069,8 @@ class D6OverrideBindingRound6(unittest.TestCase):
             entry['overrides_sha256'] = hashlib.sha256(
                 ov).hexdigest()
         blocked, _fails, notes = E._d6_trust_errors(
-            entry, self.base, pf, episode=self.EP)
+            entry, self.base, pf, episode=self.EP,
+            already_sealed=already_sealed)
         return blocked, notes
 
     def _row(self, excuses, **kw):
@@ -7086,6 +7091,49 @@ class D6OverrideBindingRound6(unittest.TestCase):
                             for m in blocked), blocked)
         self.assertTrue(any('still_preflight.py' in m
                             for m in blocked), blocked)
+
+    def test_sealed_entry_staleness_does_not_invalidate(self):
+        # Verification round-2 Batch 1: receipt
+        # staleness (gate code edited after the seal)
+        # does not invalidate an already-sealed
+        # scene_sample; root-fix staleness still stands,
+        # and an unsealed entry still blocks.
+        blocked, notes = self._run(
+            None, stale=('still_preflight.py',),
+            config='bad', already_sealed=True)
+        self.assertFalse(
+            any('receipt is stale' in m
+                or 'gate config' in m for m in blocked),
+            blocked)
+        self.assertTrue(
+            any('already-sealed' in n for n in notes),
+            notes)
+        blocked, _ = self._run(
+            None, stale=self.STALE3, already_sealed=True)
+        self.assertTrue(
+            any('zoom_framing_check.py' in m
+                for m in blocked), blocked)
+        blocked, _ = self._run(
+            None, stale=('still_preflight.py',))
+        self.assertTrue(
+            any('still_preflight.py' in m
+                for m in blocked), blocked)
+
+    def test_entry_already_sealed_boundary(self):
+        entry = {'artifact': 'a.md', 'sha256': '0' * 64}
+        record = {'schema': E.SCHEMA, 'episode': 'e18-x',
+                  'stages': {'scene_sample': entry}}
+        record['state_sha256'] = E._seal(record)
+        self.assertTrue(E._entry_already_sealed(
+            record, 'scene_sample', entry))
+        # A changed entry (re-record) is not sealed.
+        self.assertFalse(E._entry_already_sealed(
+            record, 'scene_sample',
+            dict(entry, sha256='1' * 64)))
+        # A tampered record seal is not sealed.
+        record['episode'] = 'e19-x'
+        self.assertFalse(E._entry_already_sealed(
+            record, 'scene_sample', entry))
 
     def test_binding_row_cannot_excuse_rootfix_stale(self):
         row = self._row(['stale_tool', 'rootfix_stale_tool'])
@@ -8185,7 +8233,11 @@ class AuditSeals(EpisodeStateFixture):
 
     def _entry(self, stage, artifact, **kw):
         raw = (self.packet / artifact).read_bytes()
-        converted = E.CONVERTED_ATTESTATION_RULES.get(stage, ())
+        converted = tuple(
+            rule for rule in
+            E.CONVERTED_ATTESTATION_RULES.get(stage, ())
+            if 18 >= E.converted_attestation_from_episode(
+                stage, rule))
         entry = {'artifact': artifact,
                  'sha256': hashlib.sha256(raw).hexdigest(),
                  'date': '2026-12-10', 'recorded_by': 'test',
@@ -9099,6 +9151,50 @@ class ProductionLineChecklist(EpisodeStateFixture):
         errs = self._errors('comparison', checklist)
         self.assertTrue(any('same evidence' in e
                             for e in errs), errs)
+
+    def test_same_triage_cross_stage_refuses(self):
+        # Verification round-2 Batch 1: duplicate
+        # evidence is packet-wide across stages — the
+        # same triage file cannot tick both
+        # scene_sample:factual_pass and
+        # full_render:cold_review.
+        scene_checklist = self._full('scene_sample')
+        triage_tick = scene_checklist['factual_pass']
+        full_checklist = self._full('full_render')
+        full_checklist['cold_review'] = triage_tick
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'line_checklist': full_checklist}
+        derived = getattr(self, '_derived_entry', {})
+        for key in ('cold_review',):
+            if key in derived:
+                entry[key] = derived[key]
+        # The cold_review binding must name the same
+        # triage hash, so only the duplicate-evidence
+        # rule can refuse.
+        if isinstance(entry.get('cold_review'), dict):
+            entry['cold_review'] = dict(
+                entry['cold_review'],
+                triage_sha256=triage_tick['evidence']
+                ['sha256'])
+        record = {'schema': E.SCHEMA,
+                  'episode': 'e19-fixture',
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {'scene_sample': {
+                      'line_checklist': scene_checklist}}}
+        errs = [e for e in E.stage_rule_errors(
+            record, 'full_render', entry,
+            base=self.packet, record_path=self.state)
+            if 'production line' in e]
+        self.assertTrue(
+            any('scene_sample:factual_pass' in e
+                and 'full_render:cold_review' in e
+                and 'same evidence' in e for e in errs),
+            errs)
+        self.assertEqual(E.LINE_SHARED_EVIDENCE, {})
 
     def test_wrong_schema_and_wrong_binding_refuse(self):
         checklist = self._full('text_lock')
