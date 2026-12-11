@@ -1641,8 +1641,8 @@
         "bytes": 5844
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/lean_contract.py": {
-        "sha256": "d3fa2c184158431da7743c54dec4e1265e41eef2d62b7d6e57451392468596be",
-        "bytes": 102183
+        "sha256": "bad524727832f5c8b1bb5f8bbfa965de85f45936f034d1d1368e7c9d1e027cd2",
+        "bytes": 102308
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/measure_fonts.py": {
         "sha256": "d0ee3c3aaa69dd119bbc4addc2f4fe2c0404c59260e4de655edddc5d4b4cf7d9",
