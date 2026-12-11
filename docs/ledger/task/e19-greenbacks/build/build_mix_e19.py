@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """E19 full-mix build — the episode's mastered mix (narration +
-the rotated bed: music_bed.pick_track("E19") = AETHER -
-Density & Time; owner rule from E19: when it ends (527.0 s)
-the NEXT rotation track (CAVERNS - Density & Time, next in
+the rotated bed: music_bed.pick_track("E19") = EBB -
+Density & Time; owner rule: when a track ends the NEXT
+rotation track (Hostile Planet - Quincas Moreira, next in
 the verified bank order) is placed on the timeline with a
-2 s crossfade, so the bed never runs out), the Gate 5
-recipe exactly as E15's build ran it: bed laid at episode
-time + 0.80 s, bed self-leveling from the bed alone over the
-whole episode (15 s windows, correction clamped to +/-4 dB),
-ONE constant gain solved in a closed loop on the full-episode
-mix so the mastered episode measures REL -13.83 dB, one-bus
-loudnorm to -14.5 LUFS, TP <= -1 dBTP (internal TP parameter
--1.2, the E15 A31 calibration: this master peaks at -0.8 dBFS,
-the same case). The timeline is the full 621.48 s (614.98 s
-narration r49 + the 6.5 s silent EndCard hold, bed alone under
-the card). Output: mix-mastered.wav + mix-record.json (with
-the music_pick record) in this directory. The toolchain
+2 s crossfade, so the bed never runs out before the film
+ends), the Gate 5 recipe exactly as E15's build ran it: bed
+laid at episode time + 0.80 s, bed self-leveling from the
+bed alone over the whole episode (15 s windows, correction
+clamped to +/-4 dB), ONE constant gain solved in a closed
+loop on the full-episode mix so the mastered episode
+measures REL -13.83 dB, one-bus loudnorm to -14.5 LUFS,
+TP <= -1 dBTP. The timeline is narration main (635.66 s)
++ the 6.5 s silent EndCard hold = 642.16 s, bed alone under
+the card. Output: runtime/e19/samples/mix-mastered.wav +
+mix-record.json (with the music_pick record). The toolchain
 sample builder consumes the mix as a hash-bound input and
 measures its full-mix-ness itself."""
 import hashlib
@@ -141,14 +140,14 @@ def loudnorm_two_pass_wav(src, dst):
 
 def main():
     digest = hashlib.sha256(NARRATION.read_bytes()).hexdigest()
-    if digest != ("a504ad59840d576e2d9d3c42f2a1ec74cfe171ecb4078323bd24bd46b8fcd76e"):
+    if digest != ("caade96210f3165b1547d9b9ac4c0048c5e1802e29d15f3b95bb51cb96fa7149"):
         raise SystemExit(f"narration master sha mismatch: {digest}")
     tracks = music_bed.verified_tracks(Path(MUSIC_PICK["path"]).parent)
     idx = [t["file"] for t in tracks].index(MUSIC_PICK["track_file"])
     NEXT_PICK = tracks[(idx + 1) % len(tracks)]
     if not BED_WAV.exists():
-        # AETHER from +0.80 s, then CAVERNS crossfaded in over
-        # the last 2 s of AETHER; total bed >= episode length.
+        # Picked track from +0.80 s, then next rotation track
+        # crossfaded in over its last 2 s; bed >= episode length.
         run(["ffmpeg", "-y", "-v", "error",
              "-ss", str(EBB_OFFSET_S), "-i", str(BED_MP3),
              "-i", NEXT_PICK["path"],
@@ -204,9 +203,8 @@ def main():
     _pooled = lambda w, m: float(  # noqa: E731
         10 * np.log10(np.mean(10 ** (w[m] / 10.0))))
     gain_db = (_pooled(nw_, act_) + REL_V3_DB) - _pooled(bw_, ~act_)
-    # Measured on r49 iter1 (2026-12-10): initial gain -16.67 gave
-    # REL -8.42 on the mastered wav, 5.41 dB hot; seed the solve
-    # there so it converges in one iteration (disk/memory tight).
+    # Seed from the E18 r49 measurement (initial gain 5.41 dB hot
+    # on the mastered wav); the closed loop below corrects it.
     gain_db -= 5.41
     print(f"initial gain {gain_db:+.2f} dB", flush=True)
     iterations = []
@@ -237,7 +235,7 @@ def main():
                   f"({MUSIC_PICK['track_file']}, frozen bank), "
                   "offset +0.80 s, then next rotation track "
                   f"{NEXT_PICK['name']} ({NEXT_PICK['file']}) "
-                  "crossfaded in over AETHER's last 2 s "
+                  "crossfaded in over the picked track last 2 s "
                   "(owner full-coverage rule from E19)",
            "next_track": NEXT_PICK,
            "music_pick": MUSIC_PICK,

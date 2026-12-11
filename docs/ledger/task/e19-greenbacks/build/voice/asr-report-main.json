@@ -1,0 +1,1284 @@
+{
+ "take": "main",
+ "audio_duration": 635.66,
+ "locked_tokens": 1751,
+ "heard_tokens": 1635,
+ "strict_matched": 1536,
+ "k26_exclusions": [],
+ "deviations": [
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfour",
+    "a",
+    "hundred"
+   ],
+   "heard": [
+    "1864",
+    "100"
+   ],
+   "t": 2.5,
+   "ctx": "What were greenbacks? In July 1864, 100 paper dollars bought about $35 in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "thirtyfive",
+    "dollars"
+   ],
+   "heard": [
+    "about$35"
+   ],
+   "t": 5.1,
+   "ctx": "1864, 100 paper dollars bought about $35 in gold. So who paid"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixtyfive"
+   ],
+   "heard": [
+    "65"
+   ],
+   "t": 8.56,
+   "ctx": "who paid for the other 65? No one person paid it"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixtyfive"
+   ],
+   "heard": [
+    "65"
+   ],
+   "t": 15.58,
+   "ctx": "the story matters. The missing 65 was not stolen from a"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "hundred"
+   ],
+   "heard": [
+    "100"
+   ],
+   "t": 26.12,
+   "ctx": "still paid in coin. Follow 100 paper dollars through four hands,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyone"
+   ],
+   "heard": [
+    "1861"
+   ],
+   "t": 64.2,
+   "ctx": "At the end of December 1861, the New York banks suspended"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "preferred"
+   ],
+   "t": 74.53,
+   "ctx": "for. Secretary Salmon Chase would preferred have national banks and bonds."
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "preferred"
+   ],
+   "heard": [],
+   "t": 75.33,
+   "ctx": "Salmon Chase would preferred have national banks and bonds. Elbridge"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "spaulding"
+   ],
+   "heard": [
+    "spalding"
+   ],
+   "t": 77.45,
+   "ctx": "national banks and bonds. Elbridge Spalding drafted the legal tender bill,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "legaltender"
+   ],
+   "heard": [
+    "legal",
+    "tender"
+   ],
+   "t": 78.41,
+   "ctx": "bonds. Elbridge Spalding drafted the legal tender bill, and President Lincoln signed"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "twentyfifth"
+   ],
+   "heard": [
+    "25th"
+   ],
+   "t": 81.13,
+   "ctx": "Lincoln signed it on the 25th of February, 1862. It authorized $150"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtytwo"
+   ],
+   "heard": [
+    "1862"
+   ],
+   "t": 82.39,
+   "ctx": "on the 25th of February, 1862. It authorized $150 million in United"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "authorized",
+    "one",
+    "hundred",
+    "and",
+    "fifty"
+   ],
+   "heard": [
+    "authorized$150"
+   ],
+   "t": 84.05,
+   "ctx": "25th of February, 1862. It authorized $150 million in United States notes,"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 85.81,
+   "ctx": "February, 1862. It authorized $150 million in United States notes, bearing"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "of",
+    "five",
+    "dollars"
+   ],
+   "heard": [
+    "of$5"
+   ],
+   "t": 89.47,
+   "ctx": "bearing no interest in denominations of $5 and up, 50 million replacing"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fifty"
+   ],
+   "heard": [
+    "50"
+   ],
+   "t": 91.13,
+   "ctx": "in denominations of $5 and up, 50 million replacing of them the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "replacing"
+   ],
+   "t": 91.55,
+   "ctx": "of $5 and up, 50 million replacing of them the previous year's"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "replacing"
+   ],
+   "heard": [],
+   "t": 92.47,
+   "ctx": "50 million replacing of them the previous year's demand notes."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtytwo"
+   ],
+   "heard": [
+    "1862"
+   ],
+   "t": 98.33,
+   "ctx": "more acts followed in July 1862 and March 1863, 150 million"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtythree",
+    "one",
+    "hundred",
+    "and",
+    "fifty"
+   ],
+   "heard": [
+    "1863",
+    "150"
+   ],
+   "t": 99.91,
+   "ctx": "in July 1862 and March 1863, 150 million each, 450 million authorized"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "four",
+    "hundred",
+    "and",
+    "fifty"
+   ],
+   "heard": [
+    "450"
+   ],
+   "t": 103.37,
+   "ctx": "March 1863, 150 million each, 450 million authorized in all. The"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "was",
+    "four",
+    "hundred",
+    "and",
+    "fortyseven",
+    "million",
+    "three",
+    "hundred",
+    "thousand",
+    "two",
+    "hundred",
+    "and",
+    "three",
+    "dollars",
+    "and",
+    "ten",
+    "cents"
+   ],
+   "heard": [
+    "was$447,300,203.10"
+   ],
+   "t": 108.21,
+   "ctx": "amount outstanding at any period was $447,300,203.10, excluding reissues and exchanges. Now"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "except"
+   ],
+   "heard": [
+    "accept"
+   ],
+   "t": 129.83,
+   "ctx": "And then come the exceptions. Accept duties on imports and interest"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "hundred"
+   ],
+   "heard": [
+    "100"
+   ],
+   "t": 155.09,
+   "ctx": "design. Now put the same 100 paper dollars in four in"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "in"
+   ],
+   "t": 156.57,
+   "ctx": "100 paper dollars in four in hands July 1864, the month"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "in"
+   ],
+   "heard": [],
+   "t": 157.43,
+   "ctx": "dollars in four in hands July 1864, the month the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfour"
+   ],
+   "heard": [
+    "1864"
+   ],
+   "t": 157.67,
+   "ctx": "in four in hands July 1864, the month the paper touched"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eleventh"
+   ],
+   "heard": [
+    "11th"
+   ],
+   "t": 161.55,
+   "ctx": "paper touched bottom. On the 11th of July, $100 in gold cost $285"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "july",
+    "one",
+    "hundred",
+    "dollars"
+   ],
+   "heard": [
+    "july$100"
+   ],
+   "t": 161.99,
+   "ctx": "bottom. On the 11th of July, $100 in gold cost $285 in greenbacks."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "cost",
+    "two",
+    "hundred",
+    "and",
+    "eightyfive",
+    "dollars"
+   ],
+   "heard": [
+    "cost$285"
+   ],
+   "t": 163.75,
+   "ctx": "11th of July, $100 in gold cost $285 in greenbacks. Turn it around,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "hundred"
+   ],
+   "heard": [
+    "100"
+   ],
+   "t": 168.07,
+   "ctx": "greenbacks. Turn it around, and 100 paper dollars bought about $35 in"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "thirtyfive",
+    "dollars"
+   ],
+   "heard": [
+    "about$35"
+   ],
+   "t": 169.33,
+   "ctx": "and 100 paper dollars bought about $35 in gold. But hold on"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "loss"
+   ],
+   "heard": [
+    "law"
+   ],
+   "t": 196.81,
+   "ctx": "settled at face value. The law sat with the man who"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "wageearner"
+   ],
+   "heard": [
+    "wage",
+    "earner"
+   ],
+   "t": 200.27,
+   "ctx": "took the note. Second, the wage earner. By July 1865, wages stood"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfive"
+   ],
+   "heard": [
+    "1865"
+   ],
+   "t": 201.99,
+   "ctx": "the wage earner. By July 1865, wages stood about 55% above"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fiftyfive",
+    "percent"
+   ],
+   "heard": [
+    "55%"
+   ],
+   "t": 204.13,
+   "ctx": "July 1865, wages stood about 55% above their pre-war level. Retail"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "seventynine",
+    "percent"
+   ],
+   "heard": [
+    "79%"
+   ],
+   "t": 208.07,
+   "ctx": "level. Retail prices stood about 79% above 1860, and wholesale prices"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixty"
+   ],
+   "heard": [
+    "1860"
+   ],
+   "t": 209.19,
+   "ctx": "prices stood about 79% above 1860, and wholesale prices higher still."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "first"
+   ],
+   "t": 250.86,
+   "ctx": "the second door. Notes could first at be exchanged at par"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "first"
+   ],
+   "heard": [],
+   "t": 251.64,
+   "ctx": "door. Notes could first at be exchanged at par for"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "six",
+    "percent"
+   ],
+   "heard": [
+    "6%"
+   ],
+   "t": 253.14,
+   "ctx": "be exchanged at par for 6% bonds, and for loans they"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "that"
+   ],
+   "t": 264.66,
+   "ctx": "in gold, and the gold that for interest came through the"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "that"
+   ],
+   "heard": [],
+   "t": 265.24,
+   "ctx": "and the gold that for interest came through the first"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfour"
+   ],
+   "heard": [
+    "1864"
+   ],
+   "t": 269.76,
+   "ctx": "fiscal year ending in June 1864, customs receipts came to about $102"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "one",
+    "hundred",
+    "and",
+    "two"
+   ],
+   "heard": [
+    "about$102"
+   ],
+   "t": 272.26,
+   "ctx": "1864, customs receipts came to about $102 million, against total interest expenditure"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 274.3,
+   "ctx": "receipts came to about $102 million, against total interest expenditure of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "fiftyfour"
+   ],
+   "heard": [
+    "about$54"
+   ],
+   "t": 276.36,
+   "ctx": "against total interest expenditure of about $54 million. Not every dollar of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "is",
+    "an",
+    "upper",
+    "bound"
+   ],
+   "heard": [
+    "isnt",
+    "upperbound"
+   ],
+   "t": 281.78,
+   "ctx": "coin interest, so that comparison isn't upper-bound, not a coin ledger. Still,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "wageearners"
+   ],
+   "heard": [
+    "wage",
+    "earners"
+   ],
+   "t": 291.46,
+   "ctx": "were paid gold out. Soldiers, wage earners, and creditors settled in paper."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "sixtyfive"
+   ],
+   "heard": [
+    "65"
+   ],
+   "t": 295.14,
+   "ctx": "creditors settled in paper. The 65 was never paid by one"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtytwo"
+   ],
+   "heard": [
+    "1862"
+   ],
+   "t": 307.12,
+   "ctx": "price, year by year. Across 1862, the greenback averaged about 88"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eightyeight"
+   ],
+   "heard": [
+    "88"
+   ],
+   "t": 309.44,
+   "ctx": "1862, the greenback averaged about 88 gold cents. Across 1864, it"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfour"
+   ],
+   "heard": [
+    "1864"
+   ],
+   "t": 311.38,
+   "ctx": "about 88 gold cents. Across 1864, it averaged about 49. The"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fortynine"
+   ],
+   "heard": [
+    "49"
+   ],
+   "t": 313.12,
+   "ctx": "Across 1864, it averaged about 49. The July low, about 35"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "thirtyfive"
+   ],
+   "heard": [
+    "35"
+   ],
+   "t": 315.68,
+   "ctx": "49. The July low, about 35 cents, was the extreme of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "percent"
+   ],
+   "heard": [
+    "1%"
+   ],
+   "t": 325.7,
+   "ctx": "was supposed to set apart 1% of the entire debt each"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyseven"
+   ],
+   "heard": [
+    "1867"
+   ],
+   "t": 332.64,
+   "ctx": "A treasury letter of December 1867 admits that no special fund"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "sixtyfive"
+   ],
+   "heard": [
+    "about$65"
+   ],
+   "t": 346.3,
+   "ctx": "warning. Interest-bearing debt had been about $65 million in 1860. By August"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 347.5,
+   "ctx": "debt had been about $65 million in 1860. By August 1865,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixty"
+   ],
+   "heard": [
+    "1860"
+   ],
+   "t": 348.04,
+   "ctx": "had been about $65 million in 1860. By August 1865, it stood"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfive"
+   ],
+   "heard": [
+    "1865"
+   ],
+   "t": 349.74,
+   "ctx": "million in 1860. By August 1865, it stood at more than $2"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "than",
+    "two"
+   ],
+   "heard": [
+    "than$2"
+   ],
+   "t": 351.44,
+   "ctx": "1865, it stood at more than $2 billion, with an annual interest"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "one",
+    "hundred",
+    "and",
+    "fiftyone"
+   ],
+   "heard": [
+    "about$151"
+   ],
+   "t": 354.06,
+   "ctx": "an annual interest charge of about $151 million. The coin doors were"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventy"
+   ],
+   "heard": [
+    "1870"
+   ],
+   "t": 367.24,
+   "ctx": "back to par. In February 1870, the Supreme Court held by"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "legaltender"
+   ],
+   "heard": [
+    "legal",
+    "tender"
+   ],
+   "t": 370.78,
+   "ctx": "by one vote that the legal tender provision was unconstitutional as applied"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventyone"
+   ],
+   "heard": [
+    "1871"
+   ],
+   "t": 387.33,
+   "ctx": "A year later, in May 1871, a 5-4 court reversed it"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fivetofour"
+   ],
+   "heard": [
+    "5-4"
+   ],
+   "t": 388.85,
+   "ctx": "later, in May 1871, a 5-4 court reversed it and upheld"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtynine"
+   ],
+   "heard": [
+    "1869"
+   ],
+   "t": 406.13,
+   "ctx": "promised the ending. In March 1869, the Public Credit Act pledged"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "to"
+   ],
+   "t": 409.49,
+   "ctx": "the faith of the United to States pay the notes in"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "to"
+   ],
+   "heard": [],
+   "t": 410.19,
+   "ctx": "of the United to States pay the notes in coin"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtysix"
+   ],
+   "heard": [
+    "1866"
+   ],
+   "t": 419.43,
+   "ctx": "was contraction, then retreat. From 1866, the Treasury retired notes, bringing"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "to",
+    "three",
+    "hundred",
+    "and",
+    "fiftysix"
+   ],
+   "heard": [
+    "to$356"
+   ],
+   "t": 423.23,
+   "ctx": "notes, bringing the total down to $356 million by February 1868, when"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 424.83,
+   "ctx": "the total down to $356 million by February 1868, when Congress"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyeight"
+   ],
+   "heard": [
+    "1868"
+   ],
+   "t": 425.83,
+   "ctx": "down to $356 million by February 1868, when Congress suspended the reduction."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventythree"
+   ],
+   "heard": [
+    "1873"
+   ],
+   "t": 430.33,
+   "ctx": "reduction. After the panic of 1873, notes went back out to $382"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "to",
+    "three",
+    "hundred",
+    "and",
+    "eightytwo"
+   ],
+   "heard": [
+    "to$382"
+   ],
+   "t": 432.65,
+   "ctx": "1873, notes went back out to $382 million. The politics of paper"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 435.27,
+   "ctx": "went back out to $382 million. The politics of paper would"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventyeight"
+   ],
+   "heard": [
+    "1878"
+   ],
+   "t": 438.21,
+   "ctx": "would not die quietly. In 1878, the Greenback Party took more"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "fourteen"
+   ],
+   "heard": [
+    "14"
+   ],
+   "t": 441.85,
+   "ctx": "a million votes and sent 14 men to Congress. That year,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "at"
+   ],
+   "t": 445.56,
+   "ctx": "year, Congress halted the contraction at for good about $347 million outstanding"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "at",
+    "about",
+    "three",
+    "hundred",
+    "and",
+    "fortyseven"
+   ],
+   "heard": [
+    "about$347"
+   ],
+   "t": 446.5,
+   "ctx": "the contraction at for good about $347 million outstanding and required redeemed"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 448.08,
+   "ctx": "at for good about $347 million outstanding and required redeemed notes"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "first"
+   ],
+   "heard": [
+    "1st"
+   ],
+   "t": 459.48,
+   "ctx": "settle the account. On the 1st of January, 1879, the Treasury"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1879"
+   ],
+   "t": 460.4,
+   "ctx": "On the 1st of January, 1879, the Treasury began redeeming the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "than",
+    "fifty",
+    "dollars"
+   ],
+   "heard": [
+    "than$50"
+   ],
+   "t": 466.52,
+   "ctx": "in sums of not less than $50. The fund behind that promise"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "ninetytwo"
+   ],
+   "heard": [
+    "about$92"
+   ],
+   "t": 472.28,
+   "ctx": "parts, and the parts matter. About $92 million was the net proceeds"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 473.32,
+   "ctx": "the parts matter. About $92 million was the net proceeds of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "fortyone"
+   ],
+   "heard": [
+    "about$41"
+   ],
+   "t": 476.7,
+   "ctx": "of bonds sold for gold. About $41 million more was accumulated surplus."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "one",
+    "hundred",
+    "and",
+    "thirtythree"
+   ],
+   "heard": [
+    "about$133"
+   ],
+   "t": 481.36,
+   "ctx": "more was accumulated surplus. Together, about $133 million stood earmarked, roughly 40%"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 482.84,
+   "ctx": "accumulated surplus. Together, about $133 million stood earmarked, roughly 40% of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "forty",
+    "percent"
+   ],
+   "heard": [
+    "40%"
+   ],
+   "t": 485.14,
+   "ctx": "about $133 million stood earmarked, roughly 40% of the notes outstanding. And"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1879"
+   ],
+   "t": 491.52,
+   "ctx": "almost nobody came. By May 1879, only about $4 million had been"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "about",
+    "four"
+   ],
+   "heard": [
+    "about$4"
+   ],
+   "t": 493.06,
+   "ctx": "came. By May 1879, only about $4 million had been redeemed in"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "dollars"
+   ],
+   "heard": [],
+   "t": 493.96,
+   "ctx": "May 1879, only about $4 million had been redeemed in coin."
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "par"
+   ],
+   "heard": [
+    "parr"
+   ],
+   "t": 496.52,
+   "ctx": "had been redeemed in coin. Parr restored the note, instead of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "one",
+    "hundred",
+    "and",
+    "eightyfive"
+   ],
+   "heard": [
+    "185"
+   ],
+   "t": 506.2,
+   "ctx": "prices averaged an index of 185 across 1865 and averaged 90"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "sixtyfive"
+   ],
+   "heard": [
+    "1865"
+   ],
+   "t": 507.64,
+   "ctx": "an index of 185 across 1865 and averaged 90 across 1879,"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "ninety"
+   ],
+   "heard": [
+    "90"
+   ],
+   "t": 509.72,
+   "ctx": "185 across 1865 and averaged 90 across 1879, a fall of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventynine"
+   ],
+   "heard": [
+    "1879"
+   ],
+   "t": 510.64,
+   "ctx": "1865 and averaged 90 across 1879, a fall of about half."
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "the"
+   ],
+   "t": 520.65,
+   "ctx": "end of the road as the at start. The farmer with"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "the"
+   ],
+   "heard": [],
+   "t": 521.03,
+   "ctx": "the road as the at start. The farmer with a"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "collected"
+   ],
+   "t": 526.37,
+   "ctx": "kept growing heavier, and his collected creditor the gain. Not all"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "collected"
+   ],
+   "heard": [],
+   "t": 527.35,
+   "ctx": "heavier, and his collected creditor the gain. Not all of"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "eighteen",
+    "seventyfive"
+   ],
+   "heard": [
+    "1875"
+   ],
+   "t": 534.91,
+   "ctx": "prices had been falling before 1875, but the direction of the"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "wageearner"
+   ],
+   "heard": [
+    "wage",
+    "earner"
+   ],
+   "t": 544.31,
+   "ctx": "war years, the soldier, the wage earner, the salary earner, and the"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "in"
+   ],
+   "t": 557.43,
+   "ctx": "paid par in paper for in interest coin, and the government"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "in"
+   ],
+   "heard": [],
+   "t": 558.11,
+   "ctx": "in paper for in interest coin, and the government itself,"
+  },
+  {
+   "op": "insert",
+   "locked": [],
+   "heard": [
+    "customs"
+   ],
+   "t": 561.99,
+   "ctx": "war and kept its credit customs at the house. Who walked"
+  },
+  {
+   "op": "delete",
+   "locked": [
+    "customs"
+   ],
+   "heard": [],
+   "t": 562.81,
+   "ctx": "its credit customs at the house. Who walked away clean?"
+  },
+  {
+   "op": "replace",
+   "locked": [
+    "volcker"
+   ],
+   "heard": [
+    "volker"
+   ],
+   "t": 635.03,
+   "ctx": "on Time and Ledger, the Volker Shock."
+  }
+ ]
+}

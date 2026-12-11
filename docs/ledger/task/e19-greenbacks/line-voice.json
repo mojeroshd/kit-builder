@@ -1,0 +1,16 @@
+{
+ "single_take": {
+  "status": "done",
+  "evidence": {
+   "artifact": "build/voice/tts-journal.jsonl",
+   "sha256": "88b336a0e03da0182e6048366b9bdcc529ff0ba89e20a7b909af28e0f0e55239"
+  }
+ },
+ "alignment_checked": {
+  "status": "done",
+  "evidence": {
+   "artifact": "narration-alignment.json",
+   "sha256": "1ba9ad9447eced0055646830bd88a87850578e7166153f0944e97ef17061d27a"
+  }
+ }
+}
