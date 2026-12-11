@@ -375,17 +375,23 @@ def b14_a11_d(td):
            and "media=FAIL" in r.stdout
            and "field_order" in r.stdout,
            r.stdout[-400:])
-    # A11: a 1080p counter-phase master is refused by
-    # the flash check — and only by it.
+    # A11: a 1080p counter-phase master is flagged by
+    # the flash check — and only by it. Flash is
+    # ADVISORY/report-only (owner ruling 2026-11-30):
+    # the verdict and detail print, the gate PASSes.
     cp = Path(td) / "counterphase1080.mp4"
     encode_master_1080(cp, "counterphase", gain)
     r = final_gates(cp, 90)
     checks_line = next((l for l in r.stdout.splitlines()
                         if l.startswith("checks:")), "")
-    expect("B14-A11 final_gates refuses the counter-phase "
-           "master on flash only", r.returncode == 1
-           and "flash=FAIL" in checks_line
-           and "media=PASS" in checks_line,
+    expect("B14-A11 final_gates reports the counter-phase "
+           "master flash=ADVISORY-FAIL and does not block",
+           r.returncode == 0
+           and "flash=ADVISORY-FAIL" in checks_line
+           and "media=PASS" in checks_line
+           and "ADVISORY (owner ruling 2026-11-30"
+           in r.stdout
+           and "FINAL GATES PASS" in r.stdout,
            r.stdout[-400:])
     # D4 (Hark H8): a spec with media.faststart
     # DELETED must fail the load closed, naming the

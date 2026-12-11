@@ -1999,6 +1999,45 @@ class FlipRouteTests(unittest.TestCase):
                                     "does not match"):
             up.verify_state_record(self.state, other)
 
+    def test_release_recompute_forwards_audio_master(self):
+        # set-visibility --audio-master must reach
+        # release_check (which forwards it to
+        # final_gates' sync_offset leg): the E18 refusal
+        # read as a dropped flag, so pin the wiring.
+        import types
+        seen = {}
+
+        class FakeReleaseCheck:
+            class ReleaseRefused(ValueError):
+                pass
+
+            @staticmethod
+            def release_check(release, video, verdicts,
+                              plan_frames, audio_master=None,
+                              repo=None, commit=None):
+                seen.update(
+                    release=release, video=video,
+                    verdicts=verdicts,
+                    plan_frames=plan_frames,
+                    audio_master=audio_master, repo=repo,
+                    commit=commit)
+                return {"film_sha256": "f" * 64}
+
+        args = types.SimpleNamespace(
+            release="release.json", video="film.mp4",
+            verdicts=["verdicts.json"], plan_frames=100,
+            audio_master="master.m4a", repo="repo",
+            commit="abc123")
+        report = {"episode": "e18-continental-dollar",
+                  "video_sha256": "f" * 64}
+        with mock.patch.object(
+                up, "_release_check_module",
+                return_value=FakeReleaseCheck):
+            result = up._release_recompute_step(args, report)
+        self.assertEqual(result["film_sha256"], "f" * 64)
+        self.assertEqual(seen["audio_master"], "master.m4a")
+        self.assertEqual(seen["plan_frames"], 100)
+
     def _state(self, episode, stages):
         state = {"schema": self.E.SCHEMA,
                  "episode": episode, "stages": stages}

@@ -547,14 +547,18 @@ def excused_layers(record):
 # blockers; 93 with stage.m1_comparison_evidence; 96
 # after Batch C item 12 — X8 deciding, T6 + line
 # bookkeeping stage-seal blockers, comparison floor
-# counted at M1). The ONE published blocking number is
-# release_blocking_ids(): 89 checks block release
-# (73 six-category members + 11 preconditions + 5
+# counted at M1; 95 after final_gates.flash became
+# advisory on main, owner ruling 2026-11-30). The ONE
+# published blocking number is
+# release_blocking_ids(): 88 checks block release
+# (72 six-category members + 11 preconditions + 5
 # carve-outs — the production line joined the
 # carve-outs in Batch 3, when set-visibility began
-# refusing E19+ publication over an unticked stage),
+# refusing E19+ publication over an unticked stage;
+# flash left the deciding set under the 2026-11-30
+# report-only ruling),
 # stated in docs/RULES.md C03 alongside the honest
-# all-blocks_today number (96: every registry row
+# all-blocks_today number (95: every registry row
 # whose failure blocks something today — release,
 # a stage seal, or a channel operation), both pinned
 # against the code by the registry tests. Every
@@ -999,13 +1003,26 @@ CHECK_REGISTRY = {
     'final_gates.flash': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
-        'role': 'core', 'blocks_today': True,
-        'note': 'Default CHECK_IDS member: a flash failure '
-                'fails the final_gates run today (exit 1). '
-                'The owner closed the flashing-light topic '
-                'on 2026-11-30 (report-only in owner terms); '
-                'blocks_today records the code, not the '
-                'ruling.'},
+        'role': 'advisory', 'blocks_today': False,
+        'disposition': 'advisory',
+        'note': 'Default CHECK_IDS member, ADVISORY: the '
+                'owner closed the flashing-light topic '
+                'on 2026-11-30 (report-only, never '
+                'blocks), but a flash failure still '
+                'failed final_gates on main and blocked '
+                'the E18 render join (run 48647188602) '
+                'until the producer demotion landed on '
+                'the episode branch 2026-12-10 — and '
+                'release_check then refused the '
+                'flash=ADVISORY-FAIL token as malformed. '
+                'final_gates.ADVISORY_CHECKS now records '
+                'the verdict (flash=ADVISORY-FAIL + '
+                'detail) without entering the fail list, '
+                'release_check maps it to a FAIL verdict '
+                'this advisory role reports in '
+                'advisory_findings/non_category without '
+                'deciding, and the measurement still '
+                'runs. No other gate changed.'},
     'final_gates.sync_offset': {
         'home': _TOOLS + 'final_gates.py',
         'category': 'render_integrity',
