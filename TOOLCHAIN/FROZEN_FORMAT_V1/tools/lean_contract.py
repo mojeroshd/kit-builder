@@ -1213,20 +1213,18 @@ CHECK_REGISTRY = {
         'disposition': 'advisory',
         'stages': ('full_render', 'final_package'),
         'note': 'F9 [machine]: join determinism spot-check '
-                '(render_chunks.py; era-keyed from '
-                '2026-12-06 / episode 15, '
-                'DETERMINISM_BLOCKING_FROM_EPISODE = 15). '
+                '(render_chunks.py; blocking for every '
+                'open record since era deletion family 4). '
                 'Missing from the register\u2019s 91; '
                 'settled into the 93 by Step 0. Disposition '
                 'at the migration round (2026-12-10): '
                 'SHADOW + recalibrate, never retired on '
                 'its current record (49/76 probes over '
                 'threshold on E14 with no wrong content; '
-                'E11\u2013E13 NOT_APPLICABLE). The era-keyed '
-                'consumer in render_chunks is unchanged '
-                'until the authority flip; the constant is '
-                'NOT deleted before this disposition '
-                'lands in the consumer.'},
+                'E11\u2013E13 NOT_APPLICABLE). Era deletion '
+                'family 4 deleted the era keying in '
+                'render_chunks; the spot-check blocks '
+                'every open join.'},
     'stage.a4_proof_narration': {
         'home': _TOOLS + 'proof_narration.py',
         'category': None,
@@ -1238,9 +1236,8 @@ CHECK_REGISTRY = {
                 'episode_state.py (_proof_errors, via '
                 '_stage_check_proof) on the bound narration '
                 'at text_lock record AND verify; violations '
-                'block. Era-gated by PROOF_FROM (the '
-                'library 2.9 release date): earlier entries '
-                'verify exactly as before. In NO prior '
+                'block (era deletion family 4: every open '
+                'entry). In NO prior '
                 'count (fix round 2): no STAGE_RULES.md '
                 'line and not in ATTESTATION_RULES \u2014 '
                 'episode_state calls it rule A4\u2019s '

@@ -32,28 +32,6 @@
    "path": "docs/ledger/task/e11-morgan-belmont/episode-state.json (scene_sample stage only)",
    "reason": "E11 (the Morgan-Belmont gold syndicate) scene_sample: text-page flat backing measures 66.036% of runtime against the 40% cap. The episode's primary evidence is documents — the syndicate contract, the syndicate's own account book, U.S. Treasury annual reports — and every backing is bound to its spoken line by the validator's evidence check. Council (shora) decision 2026-11-29, 4 voices to 1 for the waiver (Xingchi Sol, Gemini Neon, Duck Opus 5.5, ML.ai Opus 5.5R for; ML.ai GPT 6.1R Sol against, after a classifier audit the coordinator ran: the frozen classifier re-derives 66.036% and buckets by register exactly as D15 defines), under the owner's standing delegated approval of 2026-11-23; full record in docs/ledger/task/e11-morgan-belmont/shora-d15-decision.md. Cold-review evidence: stills rounds found 7 defects, all fixed, no slideshow finding; two video cold-review routes on the samples returned zero accepted defects. Longest consecutive flat run measured at 96.5 s (E11_50-E11_59, the Ledger accounting sequence; templates and pages alternate inside it). Episode-scoped only; a future waiver needs the same independent-viewer evidence.",
    "rule": "D15"
-  },
-  {
-   "bindings": [
-    {
-     "artifact": "docs/ledger/task/e12-jekyll-island/tts-journal.jsonl",
-     "field": "tts_journal",
-     "path": "tts-journal.jsonl",
-     "sha256": "7d9d2e1c7ffc9a97594fb7a57adccb933de687fb2a58bd6ec01574a728a951c2"
-    },
-    {
-     "artifact": "docs/ledger/task/e12-jekyll-island/narration-alignment.json",
-     "field": "narration_alignment",
-     "path": "narration-alignment.json",
-     "sha256": "21d80189b8ff6a4caa5d9b758e2628d9acf9e3ae13164724a5d27c5d45b61930"
-    }
-   ],
-   "expires": "2027-03-02",
-   "id": "W5",
-   "owner": "Nikita",
-   "path": "docs/ledger/task/e12-jekyll-island/episode-state.json (voice stage only)",
-   "reason": "E12 (Jekyll Island 1910) voice stage, closed episode: the entry was sealed on 2026-11-30 with its tts_journal and narration_alignment bindings written as absolute paths from the sealing machine (worktree kit-wt-e12), so the bindings resolve on no other machine — a checker defect (an absolute path discarded the record directory in resolution), fixed at the root in v2.12 item 6. The sealed record is never rewritten. This row lets the checker relocate exactly those two bindings, and no others: each is named here by its repository-relative artifact path and resolved inside the packet by its recorded SHA-256 (tts_journal 7d9d2e1c7ffc9a97594fb7a57adccb933de687fb2a58bd6ec01574a728a951c2, replacement path tts-journal.jsonl; narration_alignment 21d80189b8ff6a4caa5d9b758e2628d9acf9e3ae13164724a5d27c5d45b61930, replacement path narration-alignment.json) and then passes every normal check; a missing or altered file stays blocked. Council (shora) decision 2026-12-02, v2.12 item 6 Decision 1 (Xingchi, Duck, Gemini, Hark, Notion), under the owner's standing delegated approval of 2026-11-23. The coded path covers only entries first sealed before the root fix (2026-12-03). Bounded honestly (verifier item 6): this row is scoped to this one closed episode's voice stage only and expires 2027-03-02 (90 days from the council decision, the register default) — expiry is judged against the entry's own date, so historical verification of the sealed entry stands; any need beyond the review date is a NEW renewal row with a new reason, never an edited expiry. It authorizes no other record, stage or binding.",
-   "rule": "RELOCATION"
   }
  ],
  "version": 1

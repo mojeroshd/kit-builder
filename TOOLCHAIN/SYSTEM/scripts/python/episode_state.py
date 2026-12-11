@@ -73,8 +73,8 @@ every waiver claim. The register
 path may be overridden with the ``EPISODE_STATE_EXCEPTIONS_REGISTER``
 environment variable (the test suite uses fixture registers).
 
-Cold review (owner decision, 2026-11-22): a scene_sample or
-full_render entry must carry a structured ``cold_review`` record — {file_sha256, routes,
+Cold review (owner decision, 2026-11-22): a full_render
+entry must carry a structured ``cold_review`` record — {file_sha256, routes,
 triage_ref} — proving a cold first-viewer review of the exact
 delivered file ran before delivery to the owner: file_sha256 must
 equal the entry's own recorded artifact hash (a re-render
@@ -96,8 +96,7 @@ file_sha256 must equal that media hash, not the manifest's own
 (audit finding 6).
 
 Stills review (owner decision, 2026-11-23; early-detection
-layer): a scene_sample or full_render entry must ALSO carry
-a structured
+layer): a full_render entry must ALSO carry a structured
 ``stills_review`` record — {pack_ref, pack_sha256, routes,
 triage_ref, muted_probe} — proving the stills pack (contact
 sheets of every shot's probe stills, assembled by
@@ -111,19 +110,18 @@ verdict, note?}]}), every mismatch carrying its triage note.
 The stills review never replaces the cold review of the
 rendered file (D13/F7); it moves discovery before the render.
 
-Sample path (programme items (e)+(m), 2026-12-05): for
-scene_sample entries dated on or after
-``SAMPLE_WEB_REVIEW_REMOVED_FROM`` both web reviews above
-stop binding at this stage — across E13+E14 the sample-stage
+Sample path (programme items (e)+(m), 2026-12-05): the
+sample-stage web reviews above do not bind scene_sample
+entries (era deletion family 4: no sample-path era) — across E13+E14 the sample-stage
 web reviews produced zero accepted defects; everything
 frame-changing came from the owner, the deterministic checks
 or the factual sweeps. The sample stage's review is the
 deterministic pre-cut checks, the D16 factual pass and the
 owner's viewing of the finished film; web review is kept for
 the final film only (F7/F8 bind at full_render at every
-date), and record_stage refuses a review kit for a new-era
+date), and record_stage refuses a review kit for a
 scene_sample entry outright — the step is gone, not
-optional. In the same era the D12 measurement consumes the
+optional. The D12 measurement consumes the
 sample build's completion manifest (sample_windows.py is
 the one window implementation the builder cuts by and this
 seal recomputes from; build_samples.py publishes the set
@@ -136,22 +134,15 @@ against the intent records (locked text, claim ledger, series
 catalogue, production queue) and verifies every on-screen
 date, figure, name and the EndCard promise — existed only as
 skill prose, so nothing bound it to the stage record (the
-prose-only sweep's row 3). A scene_sample entry of an episode
-whose TOPIC entry is dated on or after
-``FACTUAL_REVIEW_FROM`` must now carry a structured
+prose-only sweep's row 3). A scene_sample entry must
+carry a structured
 ``factual_review`` record — {file_sha256, routes, triage_ref}
 — with the triage-resolution hash-binding mechanism: the
 file hash must equal the delivered file's recorded hash, the
 triage reference must resolve to the real structured triage
 file, and entries sealed by the current tooling pin its
-SHA-256 as ``triage_sha256``. The era keys to the TOPIC
-entry's date, not the sample's: the obligation is a property
-of the episode, so an episode begun before the rule exists
-(E14 and earlier) is never retro-blocked, and one begun after
-cannot shed the obligation by sealing its sample late or
-early. A topic entry whose date cannot be parsed cannot
-prove it predates the rule, so the gate applies (fail
-closed).
+SHA-256 as ``triage_sha256``. (Era deletion family 4:
+no factual-review era; closed packets hash-only.)
 
 Text-lock evidence (audit 2026-11-22, findings 7/14): a
 text_lock entry must bind
@@ -304,93 +295,6 @@ D12_SAMPLE_FPS = _sample_windows().SAMPLE_FPS
 # excerpts do not parse.
 D12_SAMPLE_TOTAL_S = 60.0
 D12_EXCERPT_S = _sample_windows().EXCERPT_S
-# The sample path (programme items (e)+(m), 2026-12-05):
-# from this date the scene_sample stage runs on the one
-# sample path — the windows computed by sample_windows
-# from the rule + the cue boundaries, the samples cut from
-# the full mix, and the build publishing ONE completion
-# manifest that review and seal consume. Two era lines
-# hang on the date, both keyed like D12's (the declared
-# production date, falling back to the first seal — when
-# the samples were MADE, see _sample_era_date):
-# - SAMPLE_WEB_REVIEW_REMOVED_FROM: the sample-stage web
-#   review (D13's cold review of the samples file, D14's
-#   stills-pack web review at this stage) no longer binds
-#   scene_sample entries. Across E13+E14 the sample-stage
-#   web reviews produced zero accepted defects; everything
-#   frame-changing came from the owner, the deterministic
-#   checks or the factual sweeps (synthesis §2m). Web
-#   review is kept for the final film only (F7/F8 bind
-#   exactly as before, at every date). The sample stage's
-#   review is the deterministic pre-cut checks, the D16
-#   factual pass and the owner's viewing of the finished
-#   film.
-# - SAMPLE_MANIFEST_FROM: the D12 measurement additionally
-#   consumes the build's completion manifest (the
-#   deliverable block names it by hash; the gate
-#   recomputes the windows from the cue spans the manifest
-#   records and binds the samples file to the manifest's
-#   measured output).
-# The date is the day after this build's landing day
-# (2026-12-05), the day-after-landing pattern: E14's
-# scene_sample was sealed 2026-12-04 under the old path
-# and no sealed record is retro-failed or re-judged.
-SAMPLE_WEB_REVIEW_REMOVED_FROM = '2026-12-06'
-SAMPLE_MANIFEST_FROM = '2026-12-06'
-# Programme item (k): the episode key for both sample-path
-# eras — E15 is the first episode produced on the one
-# sample path; every earlier episode's samples were made
-# under the old path (the latest, E14's, era date
-# 2026-12-04, predates the date key too).
-SAMPLE_WEB_REVIEW_REMOVED_FROM_EPISODE = 15
-SAMPLE_MANIFEST_FROM_EPISODE = 15
-# Library release dates (v2.11, Class DATE): the facts about
-# the library that era derivation keys on, recorded here in the
-# seal tool — each date is the day that version's version-bump /
-# release-record commit landed in this repository's history
-# (2.4: 36ff31d; 2.5: 74e1b06; 2.6: 6627553; 2.7: 2148128;
-# 2.8: 6ce6714; 2.9: 01c29d2; 2.10: a8f0e47). A check's era is
-# the release that INTRODUCED it (its entry in the per-check
-# wiring below), never a hand-typed date beside the check: the
-# hand-typed proofing/X7 date '2026-11-26' sat one day after
-# the v2.9 release that shipped both, and every lock sealed on
-# the release day fell through the gap (harvest-9 item 15).
-# The شورا DECISION cutoffs elsewhere in this file
-# policy cutoffs are not release dates and deliberately
-# stay out of this table.
-LIBRARY_RELEASES = {
-    '2.4': '2026-11-24',
-    '2.5': '2026-11-25',
-    '2.6': '2026-11-25',
-    '2.7': '2026-11-25',
-    '2.8': '2026-11-25',
-    '2.9': '2026-11-25',
-    '2.10': '2026-11-25',
-    '2.11': '2026-11-28',
-}
-
-
-def release_date(version):
-    """The recorded release date of a library version."""
-    return LIBRARY_RELEASES[version]
-
-
-# Text-lock entries dated on or after this date are machine-
-# proofed at record/verify (v2.9, item 17): the A4 proof
-# (tools/proof_narration.py) runs on the bound narration.
-# Earlier entries verify exactly as before — sealed
-# narrations were never proofed and are not retro-failed.
-# v2.11 (Class DATE): the proof was introduced in library
-# 2.9, so the cutoff DERIVES from that release's date — a
-# lock sealed on the release day binds the proof.
-PROOF_FROM = release_date('2.9')
-# Full_render entries first sealed on/after the v2.11
-# release bind a final_gates PASS verdict for the exact
-# deliverable hash (Batch 15, item A / R-B13-1): the
-# deliverable gate's verdict travels with the seal, the
-# same PROOF_FROM pattern — the cutoff derives from the
-# release that shipped the rule, never a hand-typed date.
-FINAL_GATES_FROM = release_date('2.11')
 COLD_REVIEW_STAGES = ('scene_sample', 'full_render')
 COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7',
                      'final_package': 'F7'}
@@ -529,38 +433,13 @@ LINE_ADVISORY_REASONS = {
 }
 
 # The zoom-framing / EndCard root-fix bindings (gate repair
-# E6, 2026-12-04): _d6_rootfix_errors compares the two layer
-# verdicts and their receipt-tool hashes only when present,
-# so a record with both halves stripped passed the seal
-# untouched. For scene_sample entries whose applicability
-# date falls on/after this date the bindings are MANDATORY:
-# both layer verdicts present and PASS, both tool hashes
-# present and current, and the endcard section's
-# catalogue_sha256 equal to the canonical catalogue's
-# (E3). Earlier entries keep the present-only behaviour —
-# nothing retro-blocks a sealed record.
-ROOTFIX_BINDING_FROM = '2026-12-05'
-# Programme item (k): the episode key — E15 is the first
-# episode whose scene_sample the bindings bind mandatorily
-# (E14's, applicability 2026-12-04, predates the date too).
-ROOTFIX_BINDING_FROM_EPISODE = 15
+# E6, 2026-12-04) are MANDATORY for every open scene_sample
+# entry (era deletion family 4): both layer verdicts present
+# and PASS, both receipt-tool hashes present and current,
+# and the endcard section's catalogue_sha256 equal to the
+# canonical catalogue's (E3).
 STILLS_REVIEW_STAGES = ('scene_sample', 'full_render')
 STILLS_REVIEW_RULES = {'scene_sample': 'D14', 'full_render': 'F8'}
-# The factual-review gate (root-fix batch 2, 2026-12-04; rule
-# D16) applies to the scene_sample entry of an episode whose
-# TOPIC entry is dated on or after this date. The fresh-eyes
-# factual viewer pass became a required sub-step of the
-# cold-review skill on 2026-12-04 (batch 1 of the root fix),
-# and E14 — the episode in flight that day, its topic entry
-# dated 2026-12-04 — is the episode the era protects, so the
-# cutoff is the day after (the E7 in-flight precedent).
-# E15's topic, dated later, binds.
-FACTUAL_REVIEW_FROM = '2026-12-05'
-# Programme item (k): the episode key — E15's topic is
-# the first the gate binds (E14's topic, 2026-12-04,
-# predates the date too; it is the protected in-flight
-# episode the comment above names).
-FACTUAL_REVIEW_FROM_EPISODE = 15
 FACTUAL_REVIEW_RULE = 'D16'
 STILLS_REVIEW_ROUTE = 'gemini-web'
 STILLS_PROBE_VERDICTS = ('match', 'mismatch')
@@ -577,18 +456,11 @@ MACHINE_RULES = {'topic': ('T6',),
                                   'D15', 'D16'),
                  'full_render': ('F7', 'F8', 'F9')}
 # The determinism gate (programme item (g), lib-2.17; rule
-# F9) applies to full_render entries dated on or after this
-# date: the join's normalised determinism spot-check must be
+# F9): the join's normalised determinism spot-check must be
 # recorded PASS in the render record's gate_outcomes with at
-# least one probe compared. Earlier entries (E12–E14 sealed
-# under the advisory R4-C accounting) verify exactly as
-# before — the era keying mirrors render_chunks'
-# DETERMINISM_BLOCKING_FROM.
-DETERMINISM_GATE_FROM = '2026-12-06'
-# Programme item (k): the episode key — E15 is the first
-# episode whose full_render the gate binds (every earlier
-# full_render entry predates the date too).
-DETERMINISM_GATE_FROM_EPISODE = 15
+# least one probe compared, for every open full_render entry
+# (era deletion family 4; the flip-era advisory form is
+# family 5's business).
 # Attested hard rules per stage: every other hard rule of the stage.
 # This table mirrors docs/STAGE_RULES.md exactly; the episode-state
 # tests parse the document and fail if the two drift apart.
@@ -1728,14 +1600,20 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
     if stage == 'final_package':
         if ep_num is None or ep_num < AUDIT_SEAL_FROM_EPISODE:
             return []
-    if stage == 'scene_sample' \
-            and _sample_web_review_removed(entry, ep_num=ep_num):
+    if stage == 'scene_sample':
         # Programme item (m): the sample-stage web review
-        # is removed for entries made under the new sample
-        # path — the deterministic pre-cut checks, the D16
-        # factual pass and the owner's viewing are the
-        # sample stage's review. The full_render gate (F7)
-        # is untouched at every date.
+        # is removed — the deterministic pre-cut checks,
+        # the D16 factual pass and the owner's viewing are
+        # the sample stage's review. The full_render gate
+        # (F7) binds every open entry. A cold_review bound
+        # at this stage is refused, not ignored (era
+        # deletion family 4: the removal binds at verify
+        # as at record).
+        if entry.get('cold_review') is not None:
+            return ["stage 'scene_sample' carries a "
+                    'cold_review record — the sample-stage '
+                    'web review was removed, not made '
+                    'optional (docs/STAGE_RULES.md, D13)']
         return []
     review = entry.get('cold_review')
     if not isinstance(review, dict):
@@ -4454,41 +4332,11 @@ def catalogue_consistency_errors(catalogue,
 
 def _factual_review_errors(record, entry, base=None):
     """The factual-review gate (root-fix batch 2, 2026-12-04;
-    rule D16).
-
-    A scene_sample entry of an episode whose TOPIC entry is
-    dated on or after FACTUAL_REVIEW_FROM stands only with a
-    structured factual_review record of the exact delivered
-    file — the fresh-eyes factual viewer pass, hash-bound
-    with the cold review's mechanism. The era keys to the
-    topic entry: an episode begun before the rule (E14 and
-    earlier) is never retro-blocked; a topic entry whose
-    date cannot be parsed cannot prove it predates the
-    rule, so the gate applies (fail closed).
-    """
-    topic = (record.get('stages') or {}).get('topic')
-    # The era keys to the topic entry's DECLARED date — the
-    # day the episode's topic work was recorded. (Other
-    # gates key to their own entry's seal; this obligation
-    # is a property of when the episode began, and a topic
-    # entry always carries its declared date. The seal-based
-    # applicability date is the fallback for a topic entry
-    # whose declared date does not parse.) A record fragment
-    # carrying no topic entry at all is judged by the sample
-    # entry's own date — a production record always carries
-    # its topic (stage order), so the fragment path is the
-    # minimal-entry case only.
-    topic_date = None
-    if isinstance(topic, dict):
-        topic_date = _parse_date(topic.get('date'))
-        if topic_date is None:
-            topic_date = _applicability_date(topic)
-    if topic_date is None:
-        topic_date = _applicability_date(entry)
-    if not _era_reached(topic_date, FACTUAL_REVIEW_FROM,
-                        _record_episode_number(record),
-                        FACTUAL_REVIEW_FROM_EPISODE, none=True):
-        return []
+    rule D16): every open scene_sample entry stands only
+    with a structured factual_review record of the exact
+    delivered file — the fresh-eyes factual viewer pass,
+    hash-bound with the cold review's mechanism (era
+    deletion family 4: no topic-date era)."""
     rule = FACTUAL_REVIEW_RULE
     review = entry.get('factual_review')
     if not isinstance(review, dict):
@@ -4497,10 +4345,8 @@ def _factual_review_errors(record, entry, base=None):
                 'triage_ref}: the fresh-eyes factual viewer '
                 'pass — a non-builder reading the delivered '
                 'file against the locked text, claim ledger, '
-                'series catalogue and queue — is required for '
-                'episodes whose topic stage is dated on or '
-                'after ' + FACTUAL_REVIEW_FROM +
-                ' (docs/STAGE_RULES.md, ' + rule + ')']
+                'series catalogue and queue — is required '
+                '(docs/STAGE_RULES.md, ' + rule + ')']
     errors = []
     media_sha = None
     if base is not None:
@@ -4574,14 +4420,19 @@ def _stills_review_errors(stage, entry, base=None, ep_num=None):
     structured stills_review record of the assembled stills
     pack (era deletion family 3: no cutoff)."""
     rule = STILLS_REVIEW_RULES[stage]
-    if stage == 'scene_sample' \
-            and _sample_web_review_removed(entry, ep_num=ep_num):
+    if stage == 'scene_sample':
         # Programme item (m): the stills pack's web review
         # at the sample stage is removed with the samples
         # review (the pack is still assembled and measured
         # by the deterministic stills/preflight machinery
         # before the cut). Its web review binds at the
-        # full_render stage (F8), untouched at every date.
+        # full_render stage (F8). A stills_review bound
+        # here is refused, not ignored.
+        if entry.get('stills_review') is not None:
+            return ["stage 'scene_sample' carries a "
+                    'stills_review record — the sample-stage '
+                    'web review was removed, not made '
+                    'optional (docs/STAGE_RULES.md, D14)']
         return []
     review = entry.get('stills_review')
     if not isinstance(review, dict):
@@ -5257,33 +5108,14 @@ def _catalogue_check():
     return _CATALOGUE_CHECK
 
 
-#: Round 4, E-F: topic stages recorded on/after this
-#: date must mark their episode in production in the
-#: series catalogue as part of the record (the
-#: catalogue_topic / catalogue_path arguments are
-#: mandatory, not optional). The date is the day after
-#: this round landed; every earlier episode's topic
-#: stage stands as recorded.
-PRODUCTION_CATALOGUE_FROM = '2026-12-06'
-#: Programme item (k): the episode key — E15 is the
-#: first episode whose topic stage must carry the
-#: production marking (every earlier topic stage
-#: predates the date too).
-PRODUCTION_CATALOGUE_FROM_EPISODE = 15
 
 
-#: Verification round 2, item 10: from this episode the
-#: full_render seal requires the audio-denylist scan's
-#: PASS verdict in the bound preflight record (absence
-#: is INCOMPLETE). E14's record reports NO_AUDIO and is
-#: grandfathered by this key. Round 6: the date half of
-#: the pair (the day the rule landed) — the identity-
-#: less fallback every sibling episode-15 mechanism
-#: carries; without it an unparseable slug skipped the
-#: requirement at any date.
-AUDIO_SEAL_FROM = '2026-12-05'
-AUDIO_SEAL_FROM_EPISODE = 15
-
+# Round 4, E-F + verification round 2 item 10 (era deletion
+# family 4): recording a topic stage always marks the
+# episode in production in the canonical series catalogue,
+# and the full_render seal always requires the
+# audio-denylist scan's PASS verdict in the bound preflight
+# record (absence is INCOMPLETE).
 
 def _episode_number_of_slug(slug):
     """Shared parser (episode_slug.py): the seal and the
@@ -5297,29 +5129,6 @@ def _record_episode_number(record):
     return _episode_number_of_slug((record or {}).get('episode'))
 
 
-def _era_reached(day, from_date, ep_num, from_episode, none):
-    """Whether an entry stands in an era's territory
-    (programme item (k): era re-keying).
-
-    Era activations key to the EPISODE NUMBER whenever
-    the record carries an episode identity (its own
-    ``episode`` slug): `ep_num` is that number and the
-    verdict is ``ep_num >= from_episode``. The calendar
-    date remains only as the fallback for records that
-    carry no episode identity (the pre-system records
-    and fragment records): the verdict is then the date
-    comparison the mechanism has always made, and an
-    undatable entry yields `none` — the polarity that
-    mechanism's date form fails closed with today, which
-    each caller passes explicitly so an identity-less
-    record is judged exactly as before. New era rules
-    are added with an episode threshold only; no new
-    date constants (synthesis §2k, settled form)."""
-    if ep_num is not None:
-        return ep_num >= from_episode
-    if day is None:
-        return none
-    return day >= _parse_date(from_date)
 
 
 _SEAL_KEY = None
@@ -6350,39 +6159,24 @@ def _canonical_catalogue_path():
         'series-catalogue.json'
 
 
-def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
-                           tools_dir, catalogue_path=None,
-                           ep_num=None):
+def _d6_rootfix_mandatory_errors(entry, preflight,
+                                 recorded_tools, tools_dir,
+                                 catalogue_path=None,
+                                 ep_num=None):
     """Gate repair E6/E3 (2026-12-04): the MANDATORY form
-    of the root-fix bindings for scene_sample entries
-    whose applicability date is on/after
-    ROOTFIX_BINDING_FROM. _d6_rootfix_errors above is
-    present-only, so a record with BOTH layer verdicts
-    and BOTH receipt-tool hashes stripped passed the
-    seal untouched — neither gate was ever mandatory at
-    seal time. For post-effective entries both halves
-    are required present: the layer verdicts (present,
-    and PASS — a recorded FAIL still fails), the
-    receipt-tool hashes (present, and equal to the files
-    on disk NOW), and the endcard section's
-    catalogue_sha256, equal to the canonical catalogue's
-    hash (E3: a stale or substituted catalogue read at
-    preflight time cannot stand in for the record).
-    Pre-effective entries return nothing here — the
-    present-only behaviour stands for them and nothing
-    retro-blocks a sealed record. An entry whose date
-    cannot be parsed is treated as post-effective (fail
-    closed). Returns (blocked, fails).
-
-    Programme item (k): from ROOTFIX_BINDING_FROM_EPISODE
-    the episode key decides whenever the record carries
-    an episode identity (`ep_num`, threaded from the
-    record's slug through _d6_trust_errors)."""
-    entry_date = _applicability_date(entry)
-    if not _era_reached(entry_date, ROOTFIX_BINDING_FROM,
-                        ep_num, ROOTFIX_BINDING_FROM_EPISODE,
-                        none=True):
-        return [], []
+    of the root-fix bindings, for every open scene_sample
+    entry (era deletion family 4: no binding era).
+    _d6_rootfix_errors above is present-only, so a record
+    with BOTH layer verdicts and BOTH receipt-tool hashes
+    stripped passed the seal untouched — neither gate was
+    ever mandatory at seal time. Both halves are required
+    present: the layer verdicts (present, and PASS — a
+    recorded FAIL still fails), the receipt-tool hashes
+    (present, and equal to the files on disk NOW), and
+    the endcard section's catalogue_sha256, equal to the
+    canonical catalogue's hash (E3: a stale or substituted
+    catalogue read at preflight time cannot stand in for
+    the record). Returns (blocked, fails)."""
     blocked, fails = [], []
     P = "stage 'scene_sample' D6"
     layers = preflight.get('layers')
@@ -6392,13 +6186,8 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
             blocked.append(
                 ('rootfix_binding', P + ' is BLOCKED: the '
                  'preflight record carries no ' + layer_name
-                 + ' layer verdict — for scene_sample '
-                 'entries of episode '
-                 + str(ROOTFIX_BINDING_FROM_EPISODE)
-                 + '+ (dated on/after '
-                 + ROOTFIX_BINDING_FROM + ' in a record '
-                 'carrying no episode identity) the '
-                 'zoom-framing / EndCard bindings are '
+                 + ' layer verdict — the zoom-framing / '
+                 'EndCard bindings are '
                  'mandatory, not present-only (gate repair '
                  'E6); re-run the preflight with the '
                  'current toolchain'))
@@ -6425,12 +6214,7 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
             blocked.append(
                 ('rootfix_binding', P + ' is BLOCKED: the '
                  'preflight receipt does not bind '
-                 + tool_name + ' — for scene_sample entries '
-                 'of episode '
-                 + str(ROOTFIX_BINDING_FROM_EPISODE)
-                 + '+ (dated on/after '
-                 + ROOTFIX_BINDING_FROM + ' in a record '
-                 'carrying no episode identity) the binding '
+                 + tool_name + ' — the binding '
                  'is mandatory (gate repair E6); re-run '
                  'the preflight with the current '
                  'toolchain'))
@@ -6618,9 +6402,7 @@ def _d6_rootfix_era_errors(entry, preflight, recorded_tools,
         blocked.append(
             ('rootfix_binding', P + ' is BLOCKED: the '
              'preflight record\'s endcard section carries '
-             'no catalogue_sha256 — for scene_sample '
-             'entries dated on/after '
-             + ROOTFIX_BINDING_FROM + ' the catalogue '
+             'no catalogue_sha256 — the catalogue '
              'binding is mandatory (gate repair E3); '
              're-run the preflight with the current '
              'toolchain'))
@@ -6984,17 +6766,16 @@ def _d6_trust_errors(entry, base, preflight,
     # Gate repair E6/E3 (2026-12-04): the MANDATORY form
     # of the root-fix bindings runs OUTSIDE the receipt
     # branch, like the C3 re-derivation below — a record
-    # stripped of its whole receipt must still face it.
-    # Era-gated on the entry's applicability date
-    # (ROOTFIX_BINDING_FROM); pre-effective entries are
-    # untouched. recorded_tools is re-derived here so a
-    # missing receipt reads as an empty binding, which
-    # the era check refuses for post-effective entries.
+    # stripped of its whole receipt must still face it
+    # (era deletion family 4: every open entry).
+    # recorded_tools is re-derived here so a missing
+    # receipt reads as an empty binding, which the
+    # mandatory check refuses.
     era_tools = receipt.get('tools') \
         if isinstance(receipt, dict) else None
     era_tools = era_tools if isinstance(era_tools, dict) \
         else {}
-    re_blocked, re_fails = _d6_rootfix_era_errors(
+    re_blocked, re_fails = _d6_rootfix_mandatory_errors(
         entry, preflight, era_tools, _frozen_tools_dir(),
         ep_num=_episode_number_of_slug(episode))
     blocked.extend(re_blocked)
@@ -7894,50 +7675,6 @@ def _d15_waiver_errors(entry, record_path=None):
     return reasons
 
 
-def _sample_era_date(entry):
-    """The date the sample-path eras key to for `entry`:
-    the declared production date, falling back to the
-    first seal — the sample-era keying (when the
-    samples were MADE, not when a later chain happened
-    to record them). None when neither parses."""
-    day = _parse_date(entry.get('date'))
-    if day is None:
-        moment, _ts = _first_seal(entry)
-        day = moment.date() if moment is not None else None
-    return day
-
-
-def _sample_web_review_removed(entry, ep_num=None):
-    """Whether the sample-stage web review no longer
-    binds `entry` (programme item (m)): its era date is
-    on/after SAMPLE_WEB_REVIEW_REMOVED_FROM. An entry
-    whose date cannot be determined cannot prove it was
-    made under the new path, so the review still binds
-    (fail closed). Programme item (k): from
-    SAMPLE_WEB_REVIEW_REMOVED_FROM_EPISODE the episode
-    key decides whenever the record carries an episode
-    identity."""
-    day = _sample_era_date(entry)
-    return _era_reached(day, SAMPLE_WEB_REVIEW_REMOVED_FROM,
-                        ep_num,
-                        SAMPLE_WEB_REVIEW_REMOVED_FROM_EPISODE,
-                        none=False)
-
-
-def _sample_manifest_binds(entry, ep_num=None):
-    """Whether the D12 completion-manifest consumption
-    binds `entry` (programme item (e)): its era date is
-    on/after SAMPLE_MANIFEST_FROM. An entry whose date
-    cannot be determined binds (fail closed — the
-    fail-closed posture). Programme item (k): from
-    SAMPLE_MANIFEST_FROM_EPISODE the episode key
-    decides whenever the record carries an episode
-    identity."""
-    day = _sample_era_date(entry)
-    return _era_reached(day, SAMPLE_MANIFEST_FROM, ep_num,
-                        SAMPLE_MANIFEST_FROM_EPISODE, none=True)
-
-
 def _d12_probe(path):
     """ffprobe the samples file: (width, height, fps,
     duration_s) or None when the probe cannot run.
@@ -8097,26 +7834,13 @@ def _d12_machine_errors(entry, base=None, ep_num=None):
             fail('an excerpt window carries no numeric '
                  'start_s/end_s')
         else:
-            # On the manifest path the excerpt lengths are
-            # judged against compute_windows by
-            # _d12_manifest_errors (the declared excerpts
-            # must equal the manifest's windows, and those
-            # must recompute from the recorded cues); the
-            # flat 20-second demand here would refuse the
-            # builder's cue-snapped middle window a second
-            # time (E15: 28.71 s — 2026-12-06). Off the
-            # manifest path the record's excerpts are a
-            # hand declaration and the 20-second rule
-            # stands as written.
-            manifest_binds = _sample_manifest_binds(
-                entry, ep_num=ep_num)
-            for i, (start, end) in enumerate(windows):
-                if not manifest_binds \
-                        and abs((end - start)
-                                - D12_EXCERPT_S) > 0.6:
-                    fail(f'excerpt {i + 1} spans '
-                         f'{end - start:.2f}s, not a '
-                         f'20-second sample')
+            # The excerpt lengths are judged against
+            # compute_windows by _d12_manifest_errors (the
+            # declared excerpts must equal the manifest's
+            # windows, and those must recompute from the
+            # recorded cues); a flat 20-second demand here
+            # would refuse the builder's cue-snapped middle
+            # window a second time (E15: 28.71 s).
             if abs(windows[0][0]) > 0.6:
                 fail('the first excerpt does not start '
                      'at the beginning of the episode')
@@ -8128,15 +7852,15 @@ def _d12_machine_errors(entry, base=None, ep_num=None):
                     <= windows[1][1] + 0.6):
                 fail('the middle excerpt does not cover '
                      'the middle of the episode')
-    if _sample_manifest_binds(entry, ep_num=ep_num):
-        errors.extend(_d12_manifest_errors(entry, base, d))
+    errors.extend(_d12_manifest_errors(entry, base, d))
     return errors
 
 
 def _d12_manifest_errors(entry, base, deliverable):
     """D12 completion-manifest consumption (programme
-    item (e)): for entries in the manifest era the seal
-    consumes the sample build's ONE completion manifest —
+    item (e)): the seal consumes the sample build's ONE
+    completion manifest (era deletion family 4: no
+    manifest era) —
     the same published set the review consumed — instead
     of trusting the record's declaration alone. The
     deliverable block names the manifest by SHA-256; the
@@ -8156,11 +7880,9 @@ def _d12_manifest_errors(entry, base, deliverable):
                 'record\'s deliverable block does not name '
                 'the sample build\'s completion manifest '
                 '(completion_manifest {file, sha256}) — '
-                'entries dated on or after '
-                + SAMPLE_MANIFEST_FROM + ' seal against '
-                'the manifest the build published, not a '
-                'hand declaration (docs/STAGE_RULES.md, '
-                'D12)']
+                'the seal stands against the manifest '
+                'the build published, not a hand '
+                'declaration (docs/STAGE_RULES.md, D12)']
     path = _find_packet_file_by_hash(base, cm['sha256'])
     if path is None:
         return [P + ' is BLOCKED: the completion manifest '
@@ -8397,27 +8119,16 @@ def _packet_file_by_self_hash(base, want):
 
 def _f9_determinism_errors(entry, base, ep_num=None):
     """The determinism gate (programme item (g), lib-2.17;
-    rule F9).
-
-    A full_render entry dated on or after
-    DETERMINISM_GATE_FROM stands only when the render record
-    it binds (the entry's artifact) carries a
-    determinism_check / spot-check gate outcome of PASS with
-    at least one probe compared — the join ran the normalised
-    spot-check against the preflight key stills and every
-    probe matched. An entry whose date cannot be parsed
-    cannot prove it predates the gate, so the gate applies
-    (fail closed); an unreadable artifact or a missing
-    outcome is BLOCKED, never a silent pass (absence is
-    never a pass). Programme item (k): from
-    DETERMINISM_GATE_FROM_EPISODE the episode key decides
-    whenever the record carries an episode identity."""
+    rule F9): every open full_render entry stands only
+    when the render record it binds (the entry's artifact)
+    carries a determinism_check / spot-check gate outcome
+    of PASS with at least one probe compared — the join
+    ran the normalised spot-check against the preflight
+    key stills and every probe matched. An unreadable
+    artifact or a missing outcome is BLOCKED, never a
+    silent pass (absence is never a pass). Era deletion
+    family 4: no determinism era."""
     if base is None:
-        return []
-    entry_date = _applicability_date(entry)
-    if not _era_reached(entry_date, DETERMINISM_GATE_FROM,
-                        ep_num, DETERMINISM_GATE_FROM_EPISODE,
-                        none=True):
         return []
     P = "stage 'full_render'"
     data = None
@@ -8445,8 +8156,7 @@ def _f9_determinism_errors(entry, base, ep_num=None):
     if det is None:
         return [P + ' is BLOCKED: the render record carries '
                 'no determinism_check spot-check outcome — '
-                'for entries from ' + DETERMINISM_GATE_FROM +
-                ' the normalised spot-check must run at the '
+                'the normalised spot-check must run at the '
                 'join and be recorded (docs/STAGE_RULES.md, F9)']
     if det.get('outcome') != 'PASS':
         return [P + ': the determinism spot-check outcome is '
@@ -8571,63 +8281,30 @@ def _full_render_preflight_errors(record, entry, base):
                 'narration_sha256 does not match the locked '
                 'narration recomputed at seal time '
                 '(v2.11, Class A1, item 11)']
-    # Verification round 2, item 10: from episode 15 the
-    # seal requires the audio-denylist scan's verdict
-    # over the packet's audio, read from the bound
-    # preflight record's layers. Until this round nothing
-    # at the seal read that layer at all — E14's record
-    # reports NO_AUDIO and sealed clean. A FAIL refuses
-    # outright; NO_AUDIO or a missing layer is
-    # INCOMPLETE (absence is never a pass), never a
-    # silent skip. E14 and earlier are grandfathered by
-    # the era key.
-    ep_num = _record_episode_number(record)
-    # Round 6 (re-attack A classes 3+4): the requirement
-    # keys on the era helper, not on the slug alone.
-    # The (k) re-keying left this site reading
-    # `ep_num is not None and ep_num >= 15` — a record
-    # named 'ep15-bank-holiday' or 'e15_bank_holiday'
-    # (no e(\d+) match) skipped the audio requirement
-    # entirely while a proper 'e15-' record was held to
-    # it. Through _era_reached the episode number
-    # decides whenever the record carries one; an
-    # identity-less record falls back to its entry
-    # date (a current-era production is dated in the
-    # era whatever its directory is named), and an
-    # undatable one takes the strict polarity. Every
-    # real E11–E14 record parses and predates the era,
-    # so no sealed verdict changes.
-    # Round 8 (re-attack 4, D-NEW2): the identity-less
-    # fallback keys on the entry's APPLICABILITY date,
-    # not its declared date. A governed entry's
-    # applicability is its first seal, so a declared
-    # date backdated one day inside BACKFILL_TOLERANCE
-    # no longer switches the mandate off; an
-    # ungoverned (grandfathered) entry's applicability
-    # IS its declared date, so legacy practice is
-    # unchanged.
-    if _era_reached(_applicability_date(entry),
-                    AUDIO_SEAL_FROM, ep_num,
-                    AUDIO_SEAL_FROM_EPISODE, none=True):
-        layers = preflight.get('layers')
-        audio_state = layers.get('audio_denylist') \
-            if isinstance(layers, dict) else None
-        if audio_state == 'FAIL':
-            return [P + ': the bound preflight record\'s '
-                    'audio-denylist layer reports FAIL — '
-                    'a banned audio form is among the '
-                    'episode\'s audio assets (verification '
-                    'round 2, item 10)']
-        if audio_state != 'PASS':
-            return [_check_runner().incomplete_marker(
-                P + ': from episode '
-                + str(AUDIO_SEAL_FROM_EPISODE) + ' the '
-                'full_render seal requires the '
-                'audio-denylist scan\'s PASS verdict over '
-                'the packet\'s audio — the bound '
-                'preflight record\'s audio layer reports '
-                + repr(audio_state) + ', not PASS '
-                '(verification round 2, item 10)')]
+    # Verification round 2, item 10: the full_render seal
+    # requires the audio-denylist scan's PASS verdict over
+    # the packet's audio, read from the bound preflight
+    # record's layers, for every open entry (era deletion
+    # family 4: no audio-seal era). A FAIL refuses
+    # outright; NO_AUDIO or a missing layer is INCOMPLETE
+    # (absence is never a pass), never a silent skip.
+    layers = preflight.get('layers')
+    audio_state = layers.get('audio_denylist') \
+        if isinstance(layers, dict) else None
+    if audio_state == 'FAIL':
+        return [P + ': the bound preflight record\'s '
+                'audio-denylist layer reports FAIL — '
+                'a banned audio form is among the '
+                'episode\'s audio assets (verification '
+                'round 2, item 10)']
+    if audio_state != 'PASS':
+        return [_check_runner().incomplete_marker(
+            P + ': the full_render seal requires the '
+            'audio-denylist scan\'s PASS verdict over '
+            'the packet\'s audio — the bound '
+            'preflight record\'s audio layer reports '
+            + repr(audio_state) + ', not PASS '
+            '(verification round 2, item 10)')]
     return []
 
 
@@ -9114,18 +8791,10 @@ def _final_gates_binding_errors(entry, base, record_path=None,
       and the spec hash — the seal compares fields,
       never prose. A typed final_gates section in the
       record binds NOTHING by itself.
-    * Applicability is the seal date on/after
-      FINAL_GATES_FROM OR the record's own era
-      content (a STRUCTURED final_gates section, a
-      run_record binding, or a format_library
-      naming v2.11+): a backdated seal cannot shed
-      a binding its own content claims. Earlier
-      entries with no era content (E10's shape,
-      sealed 2026-11-26, format_library v2.10) are
-      untouched, and so is a PROSE final_gates
-      string — the v2.3-era record form (E8's
-      shipped doc), from before any run record
-      existed to bind.
+    * Applicability is unconditional (era deletion
+      family 4): every open full_render entry binds
+      the machine run record; a typed/prose final_gates
+      section binds nothing.
 
     Batch 17 (B17-1) adds, in order: the run record's
     HMAC signature is verified FIRST (شورا Q1: the
@@ -9149,16 +8818,6 @@ def _final_gates_binding_errors(entry, base, record_path=None,
     refuse the seal."""
     if not isinstance(entry, dict) or base is None:
         return []
-    sealed = entry.get('sealed_on')
-    seal_date = None
-    if isinstance(sealed, str) and sealed.strip():
-        try:
-            seal_date = datetime.fromisoformat(
-                sealed.replace('Z', '+00:00')).date()
-        except ValueError:
-            seal_date = _parse_date(sealed[:10])
-    if seal_date is None:
-        seal_date = _parse_date(entry.get('date'))
     P = "stage 'full_render'"
     rel = entry.get('artifact')
     doc = None
@@ -9169,42 +8828,10 @@ def _final_gates_binding_errors(entry, base, record_path=None,
         except (OSError, ValueError):
             doc = None
     if not isinstance(doc, dict):
-        if seal_date is not None and seal_date >= \
-                _parse_date(FINAL_GATES_FROM):
-            return [P + ': the bound full-render record '
-                    'is not readable, so no final_gates '
-                    'verdict can bind to it (v2.11 '
-                    'Batch 15, item A)']
-        return []
-    # Era content means content of the era that HAS
-    # the machine run record: a run_record key, a
-    # format_library naming v2.11+, or a STRUCTURED
-    # final_gates section (the Batch 13-15 typed
-    # form). A final_gates PROSE STRING is the
-    # v2.3-era record form (E8's shipped doc carries
-    # one) — that era had no run record to bind, and
-    # its records are judged under their own era's
-    # practice like every pre-machine record.
-    era_content = (isinstance(doc.get('final_gates'),
-                              dict)
-                   or 'run_record' in doc)
-    if not era_content:
-        lib = doc.get('format_library')
-        if isinstance(lib, str):
-            # Batch 17 (B17-11; Hark S-F4): the version
-            # claim is read case-insensitively and with
-            # the 'v' optional — "V2.11" and a bare
-            # "2.11" claim the same era "v2.11" does, and
-            # the old lowercase-v-only pattern let both
-            # spellings shed the binding.
-            m = re.search(r'[vV]?(\d+)\.(\d+)', lib)
-            if m and (int(m.group(1)), int(m.group(2))) \
-                    >= (2, 11):
-                era_content = True
-    if not era_content and (seal_date is None
-                            or seal_date < _parse_date(
-                                FINAL_GATES_FROM)):
-        return []
+        return [P + ': the bound full-render record '
+                'is not readable, so no final_gates '
+                'verdict can bind to it (v2.11 '
+                'Batch 15, item A)']
     deliverable = doc.get('deliverable')
     want = deliverable.get('sha256') \
         if isinstance(deliverable, dict) else None
@@ -9586,7 +9213,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # Programme item (k): the one episode identity every
     # era decision below keys to when the record carries
     # it (None for the pre-system and fragment records,
-    # whose eras keep the date key — see _era_reached).
+    # whose checks bind by episode number).
     ep_num = _record_episode_number(record)
     # FLIP (owner ruling 2026-12-10): from episode 18
     # D15/F8/V1/F9 are advisory — measured and reported
@@ -9863,129 +9490,11 @@ def _evidence_content_errors(name, path):
     return []
 
 
-# v2.12 item 6 (Decision 1; شورا 2026-12-02): the coded
-# relocation exception for voice bindings sealed with absolute
-# paths. The register rule the exception stands on, and the
-# first-seal boundary of its coverage: the _artifact_path root
-# fix landed 2026-12-02, so 2026-12-03 is the first day a seal
-# could only have been made by tooling that refuses absolute
-# bindings — an entry first sealed on or after it gets no
-# exception, ever.
-RELOCATION_RULE = 'RELOCATION'
-RELOCATION_SEALED_BEFORE = '2026-12-03'
-
-
-def _relocation_artifact_matches(named, sealed):
-    """Whether a register binding names the sealed artifact.
-
-    Exact string equality, or the repository-relative form: a
-    non-absolute `named` that is a whole path-component suffix
-    of the sealed absolute string (verifier item 6 — the
-    register carries repo-relative paths, never one machine's
-    absolute paths). A bare filename suffix with a partial
-    component never matches."""
-    if not isinstance(named, str) or not named:
-        return False
-    if named == sealed:
-        return True
-    if Path(named).is_absolute() or '..' in Path(named).parts:
-        return False
-    return sealed.endswith('/' + named)
-
-
-def _relocation_binding(record, entry, base, record_path,
-                        field, binding):
-    """The coded relocation exception for one voice binding
-    (v2.12 item 6, Decision 1; the D15 pattern).
-
-    Returns (row, path) when the binding may be resolved
-    inside the packet despite its sealed absolute path, else
-    None — the caller then reports the ordinary path error
-    (fail closed). ALL of these must hold:
-
-    - the sealed binding's artifact really is absolute, and
-      the entry was first sealed before
-      RELOCATION_SEALED_BEFORE (the root fix's landing);
-    - the exceptions register holds a row with rule
-      RELOCATION that _applicable_rows — the one applicability
-      authority — judges applicable to THIS record at the
-      voice stage on the entry's applicability date;
-    - that row's `bindings` list names THIS field with the
-      binding's sealed artifact — either the exact sealed
-      string, or its repository-relative form (the register
-      carries no machine absolute paths; a relative artifact
-      matches only as a whole path-component suffix of the
-      sealed absolute string) — and recorded SHA-256, and
-      names a packet-relative replacement path;
-    - the replacement resolves inside the packet (containment
-      via _artifact_path), its bytes hash to the recorded
-      SHA-256, and it is the very file _find_packet_file_by_hash
-      locates by that hash — a filename alone is never trusted
-      (C-RT04), and a symlink out of the packet never counts.
-
-    The exception removes ONLY the path-escape error: the
-    caller runs every normal check on the resolved file
-    (hash, contents, self-consistency, linkage). A missing or
-    altered file stays blocked, waiver in place or not.
-    """
-    if not isinstance(binding, dict) \
-            or not isinstance(binding.get('artifact'), str) \
-            or not Path(binding['artifact']).is_absolute() \
-            or not isinstance(binding.get('sha256'), str):
-        return None
-    moment, _precise = _first_seal(entry)
-    if moment is None \
-            or moment.date() >= _parse_date(
-                RELOCATION_SEALED_BEFORE):
-        return None
-    by_id, reg_errors = _load_register()
-    if reg_errors or not by_id:
-        return None
-    on_date = _applicability_date(entry)
-    for rid in sorted(by_id):
-        row = by_id[rid]
-        if row.get('rule') != RELOCATION_RULE:
-            continue
-        _row, problems, errors = _applicable_rows(
-            rid, RELOCATION_RULE, record_path, 'voice', on_date)
-        if errors or problems:
-            continue
-        bindings = row.get('bindings')
-        if not isinstance(bindings, list):
-            continue
-        named = [item.get('field') for item in bindings
-                 if isinstance(item, dict)
-                 and isinstance(item.get('field'), str)]
-        if len(set(named)) != len(named):
-            # H1 (migration step 4): one field, one binding —
-            # a row naming the same field twice is malformed
-            # and confers no exception; the list is never
-            # collapsed first-match-wins over contradictory
-            # entries.
-            continue
-        for item in bindings:
-            if not isinstance(item, dict) \
-                    or item.get('field') != field \
-                    or not _relocation_artifact_matches(
-                        item.get('artifact'), binding['artifact']) \
-                    or item.get('sha256') != binding['sha256'] \
-                    or not isinstance(item.get('path'), str):
-                continue
-            try:
-                path = _artifact_path(base, item['path'])
-            except ValueError:
-                continue
-            if not path.is_file():
-                continue
-            if _digest(path.read_bytes()) != binding['sha256']:
-                continue
-            found = _find_packet_file_by_hash(base,
-                                              binding['sha256'])
-            if found is None \
-                    or found.resolve() != path.resolve():
-                continue
-            return row, path
-    return None
+# Era deletion family 4: the coded relocation exception
+# for voice bindings sealed with absolute paths is
+# deleted — an absolute binding path is the ordinary
+# path-escape error for every open entry (closed packets
+# verify hash-only and are never re-judged).
 
 
 def public_waiver_notes(record, stage, base=None,
@@ -9997,7 +9506,7 @@ def public_waiver_notes(record, stage, base=None,
     self-check counts them separately. Re-derived from the
     register and the packet on every call — the same
     derivation the binding checks themselves run."""
-    if stage not in ('voice', 'scene_sample') or base is None \
+    if stage != 'scene_sample' or base is None \
             or not isinstance(record, dict):
         return []
     entry = record.get('stages', {}).get(stage)
@@ -10043,28 +9552,7 @@ def public_waiver_notes(record, stage, base=None,
             'receipt is stale; the gate config (limits.json) '
             'changed since the preflight ran — the receipt '
             'is stale (شورا ruling 2026-12-03, W7)']
-    checks = entry.get('checks')
-    if not isinstance(checks, dict):
-        return []
-    notes = []
-    for field in ('tts_journal', 'narration_alignment'):
-        binding = checks.get(field)
-        found = _relocation_binding(record, entry, base,
-                                    record_path, field, binding)
-        if found is None:
-            continue
-        row, path = found
-        notes.append(
-            'WAIVED ' + str(row.get('id')) + ": stage 'voice' " +
-            field + ' binding was sealed with an absolute path '
-            'and is verified via exceptions register row ' +
-            str(row.get('id')) + ' (rule ' + RELOCATION_RULE +
-            '): relocated to ' +
-            path.relative_to(Path(base).resolve()).as_posix() +
-            ' inside the packet, matched by its recorded '
-            'SHA-256, with all normal checks applied (v2.12 '
-            'item 6, Decision 1)')
-    return notes
+    return []
 
 
 def _tts_journal_errors(entry, base, record=None,
@@ -10122,17 +9610,8 @@ def _tts_journal_errors(entry, base, record=None,
     try:
         path = _artifact_path(base, binding['artifact'])
     except ValueError:
-        # v2.12 item 6 (Decision 1): the coded relocation
-        # exception — a pre-fix seal whose register row covers
-        # this exact binding resolves inside the packet by
-        # hash; anything else keeps the ordinary escape error.
-        relocated = _relocation_binding(
-            record, entry, base, record_path, 'tts_journal',
-            binding)
-        if relocated is None:
-            return ["stage 'voice' tts_journal path escapes the "
-                    'record directory: ' + binding['artifact']]
-        path = relocated[1]
+        return ["stage 'voice' tts_journal path escapes the "
+                'record directory: ' + binding['artifact']]
     if not path.is_file():
         return ["stage 'voice' tts_journal is missing: " + str(path)]
     if _digest(path.read_bytes()) != binding['sha256']:
@@ -10358,16 +9837,9 @@ def _alignment_binding_errors(record, entry, base,
     try:
         path = _artifact_path(base, binding['artifact'])
     except ValueError:
-        # v2.12 item 6 (Decision 1): the coded relocation
-        # exception, exactly as in _tts_journal_errors.
-        relocated = _relocation_binding(
-            record, entry, base, record_path,
-            'narration_alignment', binding)
-        if relocated is None:
-            return ["stage 'voice' narration_alignment path "
-                    'escapes the record directory: '
-                    + binding['artifact']]
-        path = relocated[1]
+        return ["stage 'voice' narration_alignment path "
+                'escapes the record directory: '
+                + binding['artifact']]
     if not path.is_file():
         return ["stage 'voice' narration_alignment is "
                 'missing: ' + str(path)]
@@ -10420,16 +9892,9 @@ def _repair_log_reference(log):
     return False
 
 
-# v2.12 item 6 (Decision 3): entries first sealed on or after
-# this date must HASH-BIND their repair log. The date is the
-# landing of the change itself (2026-12-02 commits; 2026-12-03
-# is the first day a seal could only have been made under it)
-# — the same boundary discipline as RELOCATION_SEALED_BEFORE.
-# Entries sealed before it keep their sealed shape and are
-# verified by the compatible narrative path instead; no sealed
-# record is rewritten.
-REPAIR_LOG_BINDING_FROM = '2026-12-03'
-
+# v2.12 item 6 (Decision 3): the repair log is HASH-BOUND
+# (era deletion family 4: always; a bare reference string
+# fails closed).
 
 _REPAIR_SECTION_RE = re.compile(r'^(#{1,6})\s*Repair\s+(\d+)\b',
                                 re.M)
@@ -10487,12 +9952,7 @@ def _journal_rows(entry, base, record, record_path):
     try:
         path = _artifact_path(base, binding['artifact'])
     except ValueError:
-        relocated = _relocation_binding(
-            record, entry, base, record_path, 'tts_journal',
-            binding)
-        if relocated is None:
-            return None
-        path = relocated[1]
+        return None
     if not path.is_file() \
             or _digest(path.read_bytes()) != binding['sha256']:
         return None
@@ -10517,15 +9977,10 @@ def _repair_log_errors(entry, base, record, record_path):
     Scope: every open voice entry (era deletion family 3:
     the single-take era gate is gone).
 
-    For entries first sealed on or after
-    REPAIR_LOG_BINDING_FROM the log must be a HASH-BOUND
-    binding — checks.repair_log {artifact, sha256}, resolved
-    through _artifact_path; a bare reference string fails
-    closed. Entries sealed before it (E11 is the specimen)
-    keep their bare reference and are verified by a narrowly
-    scoped compatible read of the narrative form the pipeline
-    actually wrote ('Repair N' sections carrying 'Defect
-    proof.' and 'Post-repair verification.' blocks).
+    The log must be a HASH-BOUND binding —
+    checks.repair_log {artifact, sha256}, resolved
+    through _artifact_path; a bare reference string
+    fails closed.
 
     Verification is structural, never a truth judgement: the
     checker verifies the proof is PRESENT AND BOUND — each
@@ -10589,61 +10044,40 @@ def _repair_log_errors(entry, base, record, record_path):
                     'not only in prose (v2.12 item 6, '
                     'Decision 3)')
     log = checks.get('repair_log')
-    moment, _precise = _first_seal(entry)
-    hash_bound = moment is not None and moment.date() >= \
-        _parse_date(REPAIR_LOG_BINDING_FROM)
     text = None
-    if hash_bound:
-        if log is None:
-            pass  # repairs > 0 without a log: the V1 presence
-            # check already reports it.
-        elif not isinstance(log, dict) \
-                or not isinstance(log.get('artifact'), str) \
-                or not isinstance(log.get('sha256'), str):
-            errors.append(
-                "stage 'voice' checks.repair_log must be a "
-                'hash-bound binding ({artifact, sha256}) for '
-                'entries first sealed on or after ' +
-                REPAIR_LOG_BINDING_FROM + ' — a bare reference '
-                'is editable after sealing without detection '
-                'and fails closed (v2.12 item 6, Decision 3)')
-        else:
-            try:
-                path = _artifact_path(base, log['artifact'])
-            except ValueError:
-                errors.append(
-                    "stage 'voice' repair_log path escapes the "
-                    'record directory: ' + log['artifact'])
-                path = None
-            if path is not None:
-                if not path.is_file():
-                    errors.append(
-                        "stage 'voice' repair_log is missing: "
-                        + str(path))
-                elif _digest(path.read_bytes()) != log['sha256']:
-                    errors.append(
-                        "stage 'voice' repair_log has changed "
-                        'since it was bound (SHA-256 mismatch): '
-                        + str(path))
-                else:
-                    text = path.read_text(encoding='utf-8',
-                                          errors='replace')
-    elif isinstance(log, str) and log.strip():
+    if log is None:
+        pass  # repairs > 0 without a log: the V1 presence
+        # check already reports it.
+    elif not isinstance(log, dict) \
+            or not isinstance(log.get('artifact'), str) \
+            or not isinstance(log.get('sha256'), str):
+        errors.append(
+            "stage 'voice' checks.repair_log must be a "
+            'hash-bound binding ({artifact, sha256}) — a '
+            'bare reference is editable after sealing '
+            'without detection and fails closed (v2.12 '
+            'item 6, Decision 3)')
+    else:
         try:
-            path = _artifact_path(base, log)
+            path = _artifact_path(base, log['artifact'])
         except ValueError:
-            path = None
-            if repairs > 0:
-                errors.append(
-                    "stage 'voice' repair_log path escapes the "
-                    'record directory: ' + log)
-        if path is not None and path.is_file():
-            text = path.read_text(encoding='utf-8',
-                                  errors='replace')
-        elif path is not None and repairs > 0:
             errors.append(
-                "stage 'voice' repair_log is missing: "
-                + str(path))
+                "stage 'voice' repair_log path escapes the "
+                'record directory: ' + log['artifact'])
+            path = None
+        if path is not None:
+            if not path.is_file():
+                errors.append(
+                    "stage 'voice' repair_log is missing: "
+                    + str(path))
+            elif _digest(path.read_bytes()) != log['sha256']:
+                errors.append(
+                    "stage 'voice' repair_log has changed "
+                    'since it was bound (SHA-256 mismatch): '
+                    + str(path))
+            else:
+                text = path.read_text(encoding='utf-8',
+                                      errors='replace')
     if text is not None:
         sections = _repair_sections(text)
         if sorted(sections) != list(range(1, repairs + 1)):
@@ -10912,8 +10346,8 @@ def _proof_errors(base, entry):
     The text_lock X-rules are attestations, and before v2.9
     NOTHING in the seal path ever ran the proofing tool —
     proof_narration.py existed but was invoked by no gate.
-    For entries dated on/after PROOF_FROM, the bound
-    narration is proofed here at record and verify time
+    The bound narration is proofed here at record and
+    verify time (era deletion family 4: always)
     (v2.11, Class M2: the claim became true when this check
     joined the ONE shared check set — before that,
     record_stage never called it): US
@@ -10924,10 +10358,6 @@ def _proof_errors(base, entry):
     in the entry's evidence binding (hash-bound like every
     evidence file), JSON list or one word per line.
     """
-    entry_date = _applicability_date(entry)
-    if entry_date is None \
-            or entry_date < _parse_date(PROOF_FROM):
-        return []
     rel = entry.get('artifact')
     if not isinstance(rel, str):
         return []
@@ -10940,7 +10370,7 @@ def _proof_errors(base, entry):
         narration = _artifact_path(base, rel).read_text(
             encoding='utf-8')
     except (OSError, ValueError):
-        # v2.11 (Class M1, F-29): inside the proofing era, an
+        # v2.11 (Class M1, F-29): an
         # unreadable narration means the proof could not run —
         # INCOMPLETE, not a silent pass.
         return [_check_runner().incomplete_marker(
@@ -11540,9 +10970,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry_date = entry_date.isoformat()
     parsed = _parse_date(entry_date)
     # Round 4, E-F: the production marking. A topic
-    # stage IS the start of production; from
-    # PRODUCTION_CATALOGUE_FROM the recording must carry
-    # the episode's catalogue topic + the catalogue path,
+    # stage IS the start of production; the recording
+    # must carry the episode's catalogue topic + the
+    # catalogue path (era deletion family 4: always),
     # and the marking (catalogue_check.start_production)
     # is applied below as part of this record — before
     # this round no tool wrote `in_production` at all,
@@ -11562,61 +10992,13 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 "Cannot record stage 'topic': "
                 '--catalogue-topic and --series-catalogue '
                 'come as a pair (round 4, E-F)')
-        # Round 7: the pair demand fails closed on an
-        # UNDETERMINABLE era (none=True) — a record
-        # with no episode identity and no parseable
-        # date cannot prove it predates the mandate,
-        # the same polarity as the marking checks
-        # below and round 6's publication/seal sites.
-        if catalogue_topic is None and _era_reached(
-                parsed, PRODUCTION_CATALOGUE_FROM,
-                _record_episode_number(record),
-                PRODUCTION_CATALOGUE_FROM_EPISODE, none=True):
+        if catalogue_topic is None:
             raise ValueError(
                 "Cannot record stage 'topic': a topic "
-                'stage of episode '
-                + str(PRODUCTION_CATALOGUE_FROM_EPISODE)
-                + '+ (dated on/after '
-                + PRODUCTION_CATALOGUE_FROM + ' in a '
-                'record carrying no episode identity) '
-                'must mark the episode in production in '
-                'the series catalogue — pass '
-                'catalogue_topic + catalogue_path '
+                'stage must mark the episode in '
+                'production in the series catalogue — '
+                'pass catalogue_topic + catalogue_path '
                 '(round 4, E-F)')
-        # Round 8 (re-attack 4, D-NEW2, catalogue-state
-        # form): an identity-less record whose declared
-        # date predates the mandate still records into
-        # the CURRENT production era when the catalogue
-        # itself shows a production underway — the
-        # catalogue's own state conflicts with the
-        # declared identity, and the strictest treatment
-        # applies. A topic stage recorded while an
-        # episode stands in production must mark (and
-        # start_production will refuse a second marking,
-        # which is the correct verdict for a record that
-        # is not that episode).
-        if catalogue_topic is None \
-                and _record_episode_number(record) is None:
-            try:
-                _cat_doc = json.loads(
-                    _canonical_catalogue_path().read_text(
-                        encoding='utf-8'))
-            except (OSError, ValueError):
-                _cat_doc = None
-            if isinstance(_cat_doc, dict) \
-                    and isinstance(
-                        _cat_doc.get('in_production'), dict):
-                raise ValueError(
-                    "Cannot record stage 'topic': the "
-                    'series catalogue already marks an '
-                    'episode in production ('
-                    + repr(_cat_doc['in_production'].get(
-                        'topic'))
-                    + '), so a topic stage recorded now '
-                    'belongs to the current production '
-                    'era whatever its declared date says '
-                    '— pass catalogue_topic + '
-                    'catalogue_path (gate fix round 8)')
     if parsed is not None:
         if parsed > _today():
             raise ValueError(
@@ -11792,17 +11174,11 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 'recorded packet-relative (v2.12 item 6)')
     if stage == 'scene_sample' \
             and (cold_review is not None
-                 or stills_review is not None) \
-            and _sample_web_review_removed(
-                entry, ep_num=_record_episode_number(record)):
+                 or stills_review is not None):
         raise ValueError(
-            "Cannot record stage 'scene_sample': entries "
-            "of episode "
-            + str(SAMPLE_WEB_REVIEW_REMOVED_FROM_EPISODE)
-            + "+ (dated on or after "
-            + SAMPLE_WEB_REVIEW_REMOVED_FROM + " in a "
-            "record carrying no episode identity) run on "
-            "the one sample path, whose review is the "
+            "Cannot record stage 'scene_sample': the "
+            "scene_sample stage runs on the one sample "
+            "path, whose review is the "
             "deterministic pre-cut checks, the D16 factual "
             "pass and the owner's viewing of the finished "
             "film — the sample-stage web review (D13/D14) "
@@ -11856,38 +11232,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         cat_path = Path(catalogue_path)
         if not cat_path.is_absolute():
             cat_path = base / cat_path
-        # Round 6 (re-attack A item 5 remainders): in
-        # the production-marking era the marking binds
-        # the CANONICAL catalogue and a topic that
-        # belongs to THIS record. Before this round the
-        # pair was written into whatever file the caller
-        # named (a scratch copy marked cleanly, leaving
-        # the canonical catalogue untouched) and any
-        # queued topic was accepted for any record (an
-        # e15 record marked 'Black Friday, 1869'). The
-        # era test is the pair gate's own, so pre-era
-        # records and identity-less fixtures keep the
-        # old behaviour exactly.
-        # Round 7 (re-attack NV-1/NV-2): the era test
-        # read `_parse_date(date)` — the bare name
-        # `date`, this module's imported datetime.date
-        # CLASS, not this entry's declared date — so it
-        # parsed to None on every record, and for a
-        # record whose slug yields no episode number
-        # (e15_bank_holiday, ep15-bank-holiday, '') the
-        # era was never detected: the canonical-path
-        # and slug/topic checks below were skipped and
-        # the marking landed in a scratch catalogue.
-        # The test now judges THIS entry's date (the
-        # `parsed` the pair gate above already
-        # computed), and an era that cannot be
-        # determined at all takes the strictest
-        # treatment (none=True) — the polarity round 6
-        # applied at the publication and seal sites.
-        _marking_era = _era_reached(
-            parsed, PRODUCTION_CATALOGUE_FROM,
-            _record_episode_number(record),
-            PRODUCTION_CATALOGUE_FROM_EPISODE, none=True)
+        # The marking binds the CANONICAL
+        # catalogue and a topic that belongs
+        # to THIS record (gate fix rounds 6-8;
+        # era deletion family 4: always).
         try:
             cat_doc = json.loads(
                 cat_path.read_text(encoding='utf-8'))
@@ -11897,123 +11245,122 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 'catalogue at ' + str(cat_path) + ' cannot '
                 'be read for the production marking: '
                 + str(exc)) from exc
-        if _marking_era:
-            if cat_path.resolve() \
-                    != _canonical_catalogue_path().resolve():
-                raise ValueError(
-                    "Cannot record stage 'topic': the "
-                    'production marking binds the canonical '
-                    'series catalogue ('
-                    + str(_canonical_catalogue_path())
-                    + '), not ' + str(cat_path)
-                    + ' — a marking written anywhere else '
-                    'marks nothing the seal or the '
-                    'publication route will read (gate fix '
-                    'round 6)')
-            _slug = str(record.get('episode') or '')
-            _slug_tokens = {
-                t for t in re.split(r'[^a-z0-9]+',
-                                    _slug.lower())
-                if t and not re.fullmatch(r'e\d+', t)}
-            _topic_tokens = {
+        if cat_path.resolve() \
+                != _canonical_catalogue_path().resolve():
+            raise ValueError(
+                "Cannot record stage 'topic': the "
+                'production marking binds the canonical '
+                'series catalogue ('
+                + str(_canonical_catalogue_path())
+                + '), not ' + str(cat_path)
+                + ' — a marking written anywhere else '
+                'marks nothing the seal or the '
+                'publication route will read (gate fix '
+                'round 6)')
+        _slug = str(record.get('episode') or '')
+        _slug_tokens = {
+            t for t in re.split(r'[^a-z0-9]+',
+                                _slug.lower())
+            if t and not re.fullmatch(r'e\d+', t)}
+        _topic_tokens = {
+            t for t in re.split(
+                r'[^a-z0-9]+',
+                str(catalogue_topic).lower())
+            if t and t not in ('the', 'of', 'a', 'an')}
+        # Round 8 (re-attack 3, H3/H7): two round-6
+        # shapes closed. (H7) The tripwire ran only
+        # when the slug yielded an episode number, so
+        # an eNN-less slug ('bank-holiday-1933') was
+        # permanently exempt from the binding it most
+        # needed; the binding now runs for every slug
+        # carrying an INTERPRETABLE identity — a year
+        # token, or a token the catalogue's own topics
+        # use. A slug with no such token (a bare temp
+        # name) is identity-less in the round-6 sense:
+        # it has nothing for a topic to contradict,
+        # and the canonical-path binding above plus
+        # the era's pair demand still hold it. (H3)
+        # Any one shared token used to bind, so
+        # 'First Bank of the United States, 1791'
+        # marked e15-bank-holiday on the word 'bank'
+        # alone. The shared token must now be
+        # DISTINGUISHING: a year both sides carry, or
+        # a word few of the catalogue's own topics
+        # carry (document frequency <= 2 over the
+        # published + queue + in-production topics —
+        # the catalogue is the authority on which of
+        # its words are generic: 'bank' and 'panic'
+        # recur across the series, 'holiday' names
+        # one episode). And when the slug carries a
+        # year, the topic must carry the same year —
+        # a 1933 slug cannot mark an 1869 topic on a
+        # shared word.
+        def _tokset(text):
+            return {
                 t for t in re.split(
-                    r'[^a-z0-9]+',
-                    str(catalogue_topic).lower())
-                if t and t not in ('the', 'of', 'a', 'an')}
-            # Round 8 (re-attack 3, H3/H7): two round-6
-            # shapes closed. (H7) The tripwire ran only
-            # when the slug yielded an episode number, so
-            # an eNN-less slug ('bank-holiday-1933') was
-            # permanently exempt from the binding it most
-            # needed; the binding now runs for every slug
-            # carrying an INTERPRETABLE identity — a year
-            # token, or a token the catalogue's own topics
-            # use. A slug with no such token (a bare temp
-            # name) is identity-less in the round-6 sense:
-            # it has nothing for a topic to contradict,
-            # and the canonical-path binding above plus
-            # the era's pair demand still hold it. (H3)
-            # Any one shared token used to bind, so
-            # 'First Bank of the United States, 1791'
-            # marked e15-bank-holiday on the word 'bank'
-            # alone. The shared token must now be
-            # DISTINGUISHING: a year both sides carry, or
-            # a word few of the catalogue's own topics
-            # carry (document frequency <= 2 over the
-            # published + queue + in-production topics —
-            # the catalogue is the authority on which of
-            # its words are generic: 'bank' and 'panic'
-            # recur across the series, 'holiday' names
-            # one episode). And when the slug carries a
-            # year, the topic must carry the same year —
-            # a 1933 slug cannot mark an 1869 topic on a
-            # shared word.
-            def _tokset(text):
-                return {
-                    t for t in re.split(
-                        r'[^a-z0-9]+', str(text).lower())
-                    if t and t not in ('the', 'of', 'a',
-                                       'an')}
-            _df = {}
-            for _sec in ('published', 'queue'):
-                for _e in cat_doc.get(_sec) or []:
-                    if isinstance(_e, dict) \
-                            and isinstance(
-                                _e.get('topic'), str):
-                        for _t in _tokset(_e['topic']):
-                            _df[_t] = _df.get(_t, 0) + 1
-            _ip = cat_doc.get('in_production')
-            if isinstance(_ip, dict) \
-                    and isinstance(_ip.get('topic'), str):
-                for _t in _tokset(_ip['topic']):
-                    _df[_t] = _df.get(_t, 0) + 1
+                    r'[^a-z0-9]+', str(text).lower())
+                if t and t not in ('the', 'of', 'a',
+                                   'an')}
+        _df = {}
+        for _sec in ('published', 'queue'):
+            for _e in cat_doc.get(_sec) or []:
+                if isinstance(_e, dict) \
+                        and isinstance(
+                            _e.get('topic'), str):
+                    for _t in _tokset(_e['topic']):
+                        _df[_t] = _df.get(_t, 0) + 1
+        _ip = cat_doc.get('in_production')
+        if isinstance(_ip, dict) \
+                and isinstance(_ip.get('topic'), str):
+            for _t in _tokset(_ip['topic']):
+                _df[_t] = _df.get(_t, 0) + 1
 
-            def _is_year(tok):
-                return len(tok) == 4 and tok.isdigit() \
-                    and 1500 <= int(tok) <= 2099
-            _slug_years = {t for t in _slug_tokens
-                           if _is_year(t)}
-            _topic_years = {t for t in _topic_tokens
-                            if _is_year(t)}
-            _interpretable = bool(_slug_years) or any(
-                t in _df for t in _slug_tokens)
-            if _interpretable and _slug_years \
-                    and _topic_years \
-                    and not (_slug_years & _topic_years):
+        def _is_year(tok):
+            return len(tok) == 4 and tok.isdigit() \
+                and 1500 <= int(tok) <= 2099
+        _slug_years = {t for t in _slug_tokens
+                       if _is_year(t)}
+        _topic_years = {t for t in _topic_tokens
+                        if _is_year(t)}
+        _interpretable = bool(_slug_years) or any(
+            t in _df for t in _slug_tokens)
+        if _interpretable and _slug_years \
+                and _topic_years \
+                and not (_slug_years & _topic_years):
+            raise ValueError(
+                "Cannot record stage 'topic': the "
+                'catalogue topic '
+                + repr(catalogue_topic)
+                + ' carries year '
+                + repr(sorted(_topic_years))
+                + ' but this record\'s episode '
+                'identity ' + repr(_slug)
+                + ' carries '
+                + repr(sorted(_slug_years))
+                + ' — a marking names the episode it '
+                'belongs to, year included (gate fix '
+                'round 8)')
+        if _interpretable:
+            _shared = _slug_tokens & _topic_tokens
+            _distinguishing = {
+                t for t in _shared
+                if t in _slug_years
+                or _df.get(t, 0) <= 2}
+            if not _distinguishing:
                 raise ValueError(
                     "Cannot record stage 'topic': the "
                     'catalogue topic '
                     + repr(catalogue_topic)
-                    + ' carries year '
-                    + repr(sorted(_topic_years))
-                    + ' but this record\'s episode '
-                    'identity ' + repr(_slug)
-                    + ' carries '
-                    + repr(sorted(_slug_years))
-                    + ' — a marking names the episode it '
-                    'belongs to, year included (gate fix '
-                    'round 8)')
-            if _interpretable:
-                _shared = _slug_tokens & _topic_tokens
-                _distinguishing = {
-                    t for t in _shared
-                    if t in _slug_years
-                    or _df.get(t, 0) <= 2}
-                if not _distinguishing:
-                    raise ValueError(
-                        "Cannot record stage 'topic': the "
-                        'catalogue topic '
-                        + repr(catalogue_topic)
-                        + ' shares no distinguishing token '
-                        'with this record\'s episode identity '
-                        + repr(_slug)
-                        + ' — the token(s) it shares ('
-                        + repr(sorted(_shared))
-                        + ') are generic across the series '
-                        'catalogue, and a generic word cannot '
-                        'bind a marking to an episode (gate '
-                        'fix round 8; round 6 required any '
-                        'shared token)')
+                    + ' shares no distinguishing token '
+                    'with this record\'s episode identity '
+                    + repr(_slug)
+                    + ' — the token(s) it shares ('
+                    + repr(sorted(_shared))
+                    + ') are generic across the series '
+                    'catalogue, and a generic word cannot '
+                    'bind a marking to an episode (gate '
+                    'fix round 8; round 6 required any '
+                    'shared token)')
         try:
             cat_doc = _catalogue_check().start_production(
                 cat_doc, catalogue_topic)

@@ -494,10 +494,12 @@ class EpisodeStateFixture(unittest.TestCase):
         # production broke 12 tests). Classes modelling a marked
         # production override _canonical_catalogue_path themselves.
         self._fixture_catalogue = self.dir / 'series-catalogue.json'
-        self._fixture_catalogue.write_text(json.dumps(
-            {'published': [], 'queue': [
-                {'topic': 'Fixture Topic',
-                 'card_title': 'FIXTURE'}]}), encoding='utf-8')
+        # Era deletion family 4: every topic recording marks
+        # production, and the rootfix binding hashes the
+        # canonical catalogue — the fixture catalogue stands
+        # in its marked form (record_topic resets + re-marks
+        # to the identical bytes).
+        self._write_catalogue(marked=True)
         self._orig_canon_fixture = E._canonical_catalogue_path
         E._canonical_catalogue_path = \
             lambda: self._fixture_catalogue
@@ -528,13 +530,48 @@ class EpisodeStateFixture(unittest.TestCase):
             json.dumps({'part': 1, 'take': 'main',
                         'status': 'OK'}) + '\n')
         self._write_alignment()
-        sl = json.dumps({'shots': []}).encode()
-        mf = json.dumps({'shots': []}).encode()
+        # Era deletion family 4: the fixture preflight is a
+        # current-writer (receipt + face era) record, so its
+        # bound inputs are a real one-shot pair whose window
+        # gates re-derive clean (the test_trust_model tiny
+        # inputs shape).
+        shotlist = {'fps': 30, 'shots': [{
+            'shot_id': 'T_01', 'template': 'KineticStatement',
+            'start_s': 0.0, 'end_s': 8.0,
+            'start': 0.0, 'end': 8.0,
+            'props': {'mode': 'words', 'cues': ['c1']},
+            'words': [{'text': 'Gold', 'at': 0.5},
+                      {'text': 'held', 'at': 1.0},
+                      {'text': 'fast', 'at': 1.5}]}]}
+        manifest = {'shots': [{
+            'shot_id': 'T_01', 'template': 'KineticStatement',
+            'frames': {'from': 0, 'to': 240},
+            'elements': [{
+                'kind': 'text', 'role': 'statement',
+                'id': 't1', 'text': 'Gold held fast',
+                'wordTimes': [{'w': 'Gold', 'at': 0.5},
+                              {'w': 'held', 'at': 1.0},
+                              {'w': 'fast', 'at': 1.5}],
+                'frames': {'from': 15, 'to': 240},
+                'revealStart': 15, 'revealEnd': 45,
+                'holdTo': 240, 'wordCount': 3,
+                'geometry': {'x': 100, 'y': 100, 'w': 800,
+                             'h': 60, 'fontSize': 40},
+                'window': {'reveal': [0.5, 1.5],
+                           'out': 8.0}}]}]}
+        sl = json.dumps(shotlist).encode()
+        mf = json.dumps(manifest).encode()
         pool = json.dumps({}).encode()
         (self.dir / 'shotlist.json').write_bytes(sl)
         (self.dir / 'manifest.json').write_bytes(mf)
         (self.dir / 'pool.json').write_bytes(pool)
-        sec = {'status': 'pass', 'violations': []}
+        sys.path.insert(0, str(E._frozen_tools_dir()))
+        import window_gates as _wg
+        _limits = json.loads(
+            (E._frozen_src_dir() / 'limits.json')
+            .read_text(encoding='utf-8'))
+        _gates = _wg.compute(shotlist, manifest,
+                             _limits)['window_gates']
         # Batch 16 era evidence: _pre_receipt_evidenced
         # requires the v2.2 writer's FULL characteristic
         # shape (every key, correctly typed) — the bare
@@ -553,17 +590,48 @@ class EpisodeStateFixture(unittest.TestCase):
               'cues_sha256': '0' * 64,
               'pack_sha256': '0' * 64,
               'probes': [], 'stills': {},
-              'layers': {name: dict(sec) for name in (
-                  'geometry', 'layout', 'stills_pack', 'validator',
-                  'window_gates', 'word_sync')},
-              'window_gates': {
-                  'text_hold': {'status': 'pass',
-                                'min_margin_s': 0.42,
-                                'violations': []},
-                  'plate_lead': dict(sec),
-                  'first_reveal': dict(sec),
-                  'count_window': dict(sec),
-                  'band_draw': dict(sec)},
+              # Era deletion family 4: rootfix + audio
+              # bindings mandatory for every open entry —
+              # the fixture preflight carries the current
+              # writer's layers/sections/receipt.
+              'layers': {name: 'PASS' for name in (
+                  'geometry', 'layout', 'stills_pack',
+                  'validator', 'window_gates', 'word_sync',
+                  'assembly', 'band_fit', 'zoom_framing',
+                  'endcard', 'audio_denylist',
+                  'face_overlap')},
+              'face_check': {'status': 'PASS', 'shots': []},
+              'manifest_540p_sha256': hashlib.sha256(
+                  mf).hexdigest(),
+              'narration_sha256': hashlib.sha256(
+                  (self.dir / 'lock.json')
+                  .read_bytes()).hexdigest(),
+              'zoom_framing': {'status': 'PASS',
+                               'shots': [{'state': 'PASS'}]},
+              'endcard': {'status': 'PASS',
+                          'cards': [{'state': 'PASS'}],
+                          'catalogue_sha256': hashlib.sha256(
+                              self._fixture_catalogue
+                              .read_bytes()).hexdigest()},
+              'receipt': {
+                  'exit_status': 'complete',
+                  'git': {'dirty': False},
+                  'config_sha256': hashlib.sha256(
+                      (ROOT / 'TOOLCHAIN/FROZEN_FORMAT_V1'
+                       / 'src/limits.json')
+                      .read_bytes()).hexdigest(),
+                  'tools': {
+                      name: hashlib.sha256(
+                          E._resolve_receipt_tool(
+                              E._frozen_tools_dir(),
+                              E._frozen_src_dir(), name)
+                          .read_bytes()).hexdigest()
+                      for name in
+                      E.D6_GATE_MANIFEST['receipt_tools']
+                      + ('face_overlap.py',)
+                      + tuple(t for _, t in
+                              E.ROOTFIX_LAYER_TOOLS)}},
+              'window_gates': _gates,
               'asset_mix': {'text_flat_pct': 0.0}}
         canon = (json.dumps(pf, sort_keys=True,
                             ensure_ascii=False, indent=2,
@@ -718,6 +786,14 @@ class EpisodeStateFixture(unittest.TestCase):
                     {'qid': 'Q-G4', 'verdict': 'mismatch',
                      'note': 'triage note'}]}}
 
+    def factual_kit(self):
+        # Era deletion family 4: D16 binds every open
+        # scene_sample entry.
+        return {'file_sha256': self.samples_sha(),
+                'routes': ['fresh-eyes-agent'],
+                'triage_ref': 'triage.md',
+                'triage_sha256': self._sha('triage.md')}
+
     _D12_SAMPLES_BYTES = None
 
     def d12_artifact(self):
@@ -810,10 +886,33 @@ class EpisodeStateFixture(unittest.TestCase):
         else:
             os.environ[E.CATALOGUE_ENV] = self._old_catalogue_env
 
+    def _write_catalogue(self, marked=False):
+        doc = {'published': [], 'queue': [
+            {'topic': 'Fixture Topic',
+             'card_title': 'FIXTURE'}]}
+        if marked:
+            doc = E._catalogue_check().start_production(
+                doc, 'Fixture Topic')
+        self._fixture_catalogue.write_text(
+            json.dumps(doc, indent=1, ensure_ascii=False)
+            + '\n', encoding='utf-8')
+
+    def record_topic(self, date='2026-11-19', **kw):
+        # Era deletion family 4: the catalogue pair is
+        # mandatory; reset the fixture catalogue to its
+        # queue form so the marking lands on the identical
+        # marked bytes the preflight hash binds.
+        self._write_catalogue(marked=False)
+        kw.setdefault('attestations', attest('topic'))
+        kw.setdefault('backfill_register', 'W-BF')
+        return E.record_stage(
+            self.state, 'topic', 'plan.md', 'test', date,
+            catalogue_topic='Fixture Topic',
+            catalogue_path=str(self._fixture_catalogue),
+            **kw)
+
     def record_all(self):
-        E.record_stage(self.state, 'topic', 'plan.md', 'test', '2026-11-19',
-                       attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic()
         E.record_stage(self.state, 'comparison', 'comparison.md', 'test', '2026-11-19',
                        attestations=attest('comparison'),
                        backfill_register='W-BF')
@@ -835,9 +934,7 @@ class RecordAndVerify(EpisodeStateFixture):
         # 4, E-F) fires on it before the leg under test.
         # The fixture models a pre-mandate record, so it
         # carries its date explicitly, like record_all.
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic('2026-11-19')
         with self.assertRaisesRegex(ValueError, "'comparison' is not recorded"):
             E.verify_previous(self.state, 'text_lock')
 
@@ -898,10 +995,7 @@ class LibraryPin(EpisodeStateFixture):
     re-pinning mid-episode is refused."""
 
     def test_pin_recorded_preserved_and_checkable(self):
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF',
-                       library_version='lib-2.12')
+        self.record_topic('2026-11-19', library_version='lib-2.12')
         rec = E.load(self.state)
         self.assertEqual(rec['library_version'], 'lib-2.12')
         E.record_stage(self.state, 'comparison', 'comparison.md',
@@ -913,10 +1007,7 @@ class LibraryPin(EpisodeStateFixture):
         E.verify_stage(self.state, 'comparison')
 
     def test_pin_immutable_mid_episode(self):
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF',
-                       library_version='lib-2.12')
+        self.record_topic('2026-11-19', library_version='lib-2.12')
         with self.assertRaisesRegex(ValueError, 'pinned to library'):
             E.record_stage(self.state, 'comparison',
                            'comparison.md', 'test', '2026-11-19',
@@ -925,10 +1016,7 @@ class LibraryPin(EpisodeStateFixture):
                            library_version='lib-2.13')
 
     def test_pin_tamper_breaks_the_seal(self):
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF',
-                       library_version='lib-2.12')
+        self.record_topic('2026-11-19', library_version='lib-2.12')
         text = self.state.read_text()
         self.state.write_text(text.replace('lib-2.12', 'lib-9.99'))
         with self.assertRaisesRegex(ValueError, 'altered since it was sealed'):
@@ -938,9 +1026,7 @@ class LibraryPin(EpisodeStateFixture):
         # Date pinned (date-bomb repair, 2026-12-06): see
         # test_verify_missing_stage_blocks — a pre-mandate
         # fixture carries its date explicitly.
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic('2026-11-19')
         rec = E.load(self.state)
         self.assertNotIn('library_version', rec)
 
@@ -952,9 +1038,7 @@ class TextLockWiring(EpisodeStateFixture):
         script.write_text('Narration words here.\n')
         # Date pinned (date-bomb repair, 2026-12-06): see
         # test_verify_missing_stage_blocks.
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic('2026-11-19')
         with self.assertRaisesRegex(ValueError, "'comparison' is not recorded"):
             text_lock(script, 'a' * 64)
 
@@ -1180,8 +1264,7 @@ class StageRules(EpisodeStateFixture):
         # topic entry with no attestations field seals
         # (the fixture's pre-line declared date keeps
         # the line/demand legs out of this assertion).
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-19', backfill_register='W-BF')
+        self.record_topic('2026-11-19', attestations=None)
         self.assertEqual(
             E.load(self.state)['stages']['topic']['artifact'],
             'plan.md')
@@ -1199,10 +1282,8 @@ class StageRules(EpisodeStateFixture):
             with self.assertRaisesRegex(
                     ValueError, 'attestation '
                     + item['rule'] + ' is not accepted'):
-                E.record_stage(
-                    self.state, 'topic', 'plan.md', 'test',
-                    '2026-11-19', attestations=[item],
-                    backfill_register='W-BF')
+                self.record_topic('2026-11-19',
+                                  attestations=[item])
 
 
 
@@ -1448,9 +1529,14 @@ class StageRules(EpisodeStateFixture):
         ev_file = self.dir / 'evidence.json'
         ev_file.write_text(json.dumps(self.evidence_kit()),
                            encoding='utf-8')
+        self._write_catalogue(marked=False)
         for stage in ('topic', 'comparison', 'text_lock'):
             extra = ('--evidence', str(ev_file)) \
-                if stage == 'text_lock' else ()
+                if stage == 'text_lock' else (
+                    '--catalogue-topic', 'Fixture Topic',
+                    '--series-catalogue',
+                    str(self._fixture_catalogue)) \
+                if stage == 'topic' else ()
             result = run('record', str(self.state), stage, art[stage],
                          '--by', 'test', '--date', '2026-11-22',
                          '--backfill-register', 'W-BF', *extra,
@@ -1997,9 +2083,10 @@ class RealRecordsUnchanged(EpisodeStateFixture):
 
 
 class ColdReviewGate(EpisodeStateFixture):
-    """Cold-review gate (owner decision, 2026-11-22; rules D13/F7):
-    a scene_sample / full_render entry dated on or after the cutoff
-    must carry a cold_review record of the exact delivered file."""
+    """Cold-review gate (owner decision, 2026-11-22; rule F7):
+    a full_render entry must carry a cold_review record of
+    the exact delivered file; the scene_sample web review
+    is removed (era deletion family 4)."""
 
     TRIAGE_TEXT = ('# Cold-review triage (fixture)\n\n'
                    '- 00:01 caption clipped — ACCEPTED: fixed in the '
@@ -2042,7 +2129,7 @@ class ColdReviewGate(EpisodeStateFixture):
                     self.TRIAGE_TEXT.encode()).hexdigest()}
 
     def record_sample(self, day='2026-11-22', **kw):
-        kw.setdefault('stills_review', self.stills_kit())
+        kw.setdefault('factual_review', self.factual_kit())
         kw.setdefault('preflight', 'preflight-record.json')
         # Governed entries cannot attest the D6 machine
         # rule (the attest() helper carries the legacy
@@ -2053,39 +2140,52 @@ class ColdReviewGate(EpisodeStateFixture):
                        self.d12_artifact(), 'test',
                        day, attestations=atts, backfill_register='W-BF', **kw)
 
-    def test_sample_without_cold_review_blocks(self):
+    def test_sample_needs_no_cold_review(self):
         self.record_through_voice()
-        with self.assertRaisesRegex(ValueError, 'cold_review record'):
-            self.record_sample()
-
-    def test_sample_with_cold_review_passes_and_verifies(self):
-        self.record_through_voice()
-        self.record_sample(cold_review=self.review('sample.mp4'))
+        self.record_sample()
         self.assertEqual(E.verify_stage(self.state, 'scene_sample'),
                          'scene_sample')
         self.assertEqual(E.verify_previous(self.state, 'full_render'),
                          'scene_sample')
 
-    def test_cold_review_hash_mismatch_blocks(self):
+    def test_sample_with_cold_review_refused(self):
         self.record_through_voice()
-        bad = self.review('sample.mp4')
+        with self.assertRaisesRegex(ValueError,
+                                    'removed, not made optional'):
+            self.record_sample(cold_review=self.review('sample.mp4'))
+
+    def _full_entry(self, review):
+        import hashlib
+        return {'artifact': 'full.mp4',
+                'sha256': hashlib.sha256(
+                    b'full.mp4-bytes').hexdigest(),
+                'cold_review': review}
+
+    def test_cold_review_hash_mismatch_blocks(self):
+        bad = self.review('full.mp4')
         bad['file_sha256'] = '0' * 64
-        with self.assertRaisesRegex(ValueError, 'does not match'):
-            self.record_sample(cold_review=bad)
+        errs = E._cold_review_errors(
+            'full_render', self._full_entry(bad), base=self.dir)
+        self.assertTrue(any('does not match' in e for e in errs),
+                        errs)
 
     def test_cold_review_without_gemini_web_blocks(self):
-        self.record_through_voice()
-        with self.assertRaisesRegex(ValueError, 'gemini-web'):
-            self.record_sample(
-                cold_review=self.review('sample.mp4',
-                                        routes=('chatgpt-web',)))
+        # Flip-era routes: any independent route counts
+        # from episode 18 (F5 rekeys to 19); a pre-flip
+        # identity still owes gemini-web.
+        errs = E._cold_review_errors(
+            'full_render',
+            self._full_entry(self.review(
+                'full.mp4', routes=('chatgpt-web',))),
+            base=self.dir, ep_num=17)
+        self.assertTrue(any('gemini-web' in e for e in errs), errs)
 
     def test_cold_review_without_triage_ref_blocks(self):
-        self.record_through_voice()
-        bad = self.review('sample.mp4')
+        bad = self.review('full.mp4')
         del bad['triage_ref']
-        with self.assertRaisesRegex(ValueError, 'triage_ref'):
-            self.record_sample(cold_review=bad)
+        errs = E._cold_review_errors(
+            'full_render', self._full_entry(bad), base=self.dir)
+        self.assertTrue(any('triage_ref' in e for e in errs), errs)
 
     def write_render_chain(self):
         """The Batch 15–17 full-render chain, minted the
@@ -2128,6 +2228,11 @@ class ColdReviewGate(EpisodeStateFixture):
         (self.dir / 'full-render-record.json').write_text(
             json.dumps({'deliverable': {'file': 'full.mp4',
                                          'sha256': film_sha},
+                        'gate_outcomes': [{
+                            'gate': 'determinism_check',
+                            'check_id': 'spot-check',
+                            'outcome': 'PASS',
+                            'probes_compared': 3}],
                         'run_record': {
                             'artifact': 'run-record.json',
                             'sha256': hashlib.sha256(
@@ -2143,7 +2248,7 @@ class ColdReviewGate(EpisodeStateFixture):
 
     def test_full_render_without_cold_review_blocks(self):
         self.record_through_voice()
-        self.record_sample(cold_review=self.review('sample.mp4'))
+        self.record_sample()
         self.write_render_chain()
         with self.assertRaisesRegex(ValueError, 'cold_review record'):
             E.record_stage(self.state, 'full_render',
@@ -2163,10 +2268,10 @@ class ColdReviewGate(EpisodeStateFixture):
         self.assertEqual(E.verify_previous(self.state, 'final_package'),
                          'full_render')
 
-    def test_sample_cold_review_binds_at_every_date(self):
-        # Era deletion family 3: no cold-review cutoff —
-        # a 2026-11-21 sample entry owes the review like
-        # any open entry (closed packets stay hash-only).
+    def test_sample_cold_review_exempt_at_every_date(self):
+        # Era deletion family 4: the sample-stage web
+        # review is removed at every date; the gate owes
+        # no cold_review at scene_sample.
         import hashlib
         entry = {'artifact': 'sample.mp4',
                  'sha256': hashlib.sha256(
@@ -2178,8 +2283,8 @@ class ColdReviewGate(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         errs = E.stage_rule_errors(record, 'scene_sample', entry,
                                    base=self.dir)
-        self.assertTrue(any('cold_review record' in e
-                            for e in errs), errs)
+        self.assertFalse(any('cold_review record' in e
+                             for e in errs), errs)
 
     def test_markerless_record_faces_machine_rules(self):
         # Era deletion: markerless is not an exemption;
@@ -2258,14 +2363,6 @@ class FactualReviewGate(EpisodeStateFixture):
                     self.TRIAGE_TEXT.encode()).hexdigest()}
 
     def record_sample(self, **kw):
-        import hashlib
-        kw.setdefault('cold_review', {
-            'file_sha256': self.samples_sha(),
-            'routes': ['gemini-web'],
-            'triage_ref': 'cold-triage.md',
-            'triage_sha256': hashlib.sha256(
-                self.TRIAGE_TEXT.encode()).hexdigest()})
-        kw.setdefault('stills_review', self.stills_kit())
         kw.setdefault('preflight', 'preflight-record.json')
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
@@ -2283,34 +2380,28 @@ class FactualReviewGate(EpisodeStateFixture):
             record_path=self.state)
         return [e for e in errors if 'factual' in e]
 
-    def test_post_effective_topic_without_factual_review_blocks(self):
+    def test_without_factual_review_blocks(self):
+        # Era deletion family 4: D16 binds every open
+        # entry, whatever the topic date.
         self.record_chain()
-        self.record_sample()
-        errors = self.post_effective_errors()
-        self.assertTrue(
-            any('factual_review record' in e for e in errors),
-            errors)
+        with self.assertRaisesRegex(ValueError,
+                                    'factual_review record'):
+            self.record_sample()
 
-    def test_post_effective_topic_with_factual_review_passes(self):
+    def test_with_factual_review_passes(self):
         self.record_chain()
         self.record_sample(factual_review=self.factual())
         self.assertEqual(self.post_effective_errors(), [])
-
-    def test_factual_review_hash_mismatch_blocks(self):
-        self.record_chain()
-        self.record_sample(
-            factual_review=self.factual(sha='0' * 64))
-        errors = self.post_effective_errors()
-        self.assertTrue(
-            any('factual_review.file_sha256' in e
-                for e in errors), errors)
-
-    def test_pre_effective_topic_needs_no_factual_review(self):
-        self.record_chain()
-        self.record_sample()
         self.assertEqual(E.verify_stage(self.state,
                                         'scene_sample'),
                          'scene_sample')
+
+    def test_factual_review_hash_mismatch_blocks(self):
+        self.record_chain()
+        with self.assertRaisesRegex(
+                ValueError, 'factual_review.file_sha256'):
+            self.record_sample(
+                factual_review=self.factual(sha='0' * 64))
 
 
 class StillsReviewGate(EpisodeStateFixture):
@@ -2377,16 +2468,20 @@ class StillsReviewGate(EpisodeStateFixture):
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
         return E.stage_rule_errors(record, stage, entry, base=self.dir)
 
-    def test_sample_without_stills_blocks(self):
+    def test_sample_needs_no_stills(self):
+        # Era deletion family 4: sample-stage stills web
+        # review removed; F8 binds full_render only.
         errs = self.errors('scene_sample', self.entry('scene_sample'))
-        self.assertTrue(any('stills_review record' in e for e in errs),
-                        errs)
+        self.assertFalse(any('stills_review record' in e
+                             for e in errs), errs)
 
-    def test_sample_with_valid_stills_passes(self):
+    def test_sample_with_stills_refused(self):
         e = self.entry('scene_sample',
                        stills_review=self.stills())
+        # entry() also carries a cold_review; both
+        # removals fire.
         errs = self.errors('scene_sample', e)
-        self.assertFalse(any('stills' in x for x in errs), errs)
+        self.assertTrue(any('D14' in x for x in errs), errs)
 
     def test_full_render_without_stills_blocks(self):
         errs = self.errors('full_render', self.entry('full_render'))
@@ -2399,38 +2494,38 @@ class StillsReviewGate(EpisodeStateFixture):
         self.assertFalse(any('stills' in x for x in errs), errs)
 
     def test_pack_hash_mismatch_blocks(self):
-        e = self.entry('scene_sample',
+        e = self.entry('full_render',
                        stills_review=self.stills(pack_sha256='0' * 64))
-        errs = self.errors('scene_sample', e)
+        errs = self.errors('full_render', e)
         self.assertTrue(any('pack_sha256' in e for e in errs), errs)
 
     def test_pack_ref_unresolvable_blocks(self):
-        e = self.entry('scene_sample',
+        e = self.entry('full_render',
                        stills_review=self.stills(
                            pack_ref='no-such-pack.json'))
-        errs = self.errors('scene_sample', e)
+        errs = self.errors('full_render', e)
         self.assertTrue(any('pack_ref' in e for e in errs), errs)
 
     def test_routes_without_gemini_web_blocks(self):
-        e = self.entry('scene_sample',
+        e = self.entry('full_render',
                        stills_review=self.stills(routes=['chatgpt-web']))
-        errs = self.errors('scene_sample', e)
+        errs = self.errors('full_render', e)
         self.assertTrue(any('gemini-web' in e for e in errs), errs)
 
     def test_probe_reading_count_mismatch_blocks(self):
         probe = {'questions': 2,
                  'results': [{'qid': 'Q-G5', 'verdict': 'match'}]}
-        e = self.entry('scene_sample',
+        e = self.entry('full_render',
                        stills_review=self.stills(muted_probe=probe))
-        errs = self.errors('scene_sample', e)
+        errs = self.errors('full_render', e)
         self.assertTrue(any('muted_probe' in e for e in errs), errs)
 
     def test_probe_mismatch_without_note_blocks(self):
         probe = {'questions': 1,
                  'results': [{'qid': 'Q-G4', 'verdict': 'mismatch'}]}
-        e = self.entry('scene_sample',
+        e = self.entry('full_render',
                        stills_review=self.stills(muted_probe=probe))
-        errs = self.errors('scene_sample', e)
+        errs = self.errors('full_render', e)
         self.assertTrue(any('triage note' in e for e in errs), errs)
 
     def test_stills_binds_at_every_date(self):
@@ -2442,43 +2537,33 @@ class StillsReviewGate(EpisodeStateFixture):
         self.assertTrue(any('D6 is BLOCKED' in x for x in errs),
                         errs)
 
-    def test_record_with_stills_roundtrips(self):
-        # A 2026-11-23 sample carrying the stills record
-        # is stored and verifies clean (family 3: the
-        # stills gate binds at every date).
-        # Pinned seals: the chain is authored in the
-        # pre-rootfix-binding era — see pinned_clock's
-        # fixture-repair note.
+    def test_record_with_stills_refused_at_sample(self):
+        # Era deletion family 4: the recorder refuses a
+        # stills_review at scene_sample at every date.
         with pinned_clock():
-            self._record_with_stills()
-
-    def _record_with_stills(self):
-        self.record_all()
-        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
-                       '2026-11-19', attestations=attest('text_lock'),
-                       evidence=self.evidence_kit(),
-                       backfill_register='W-BF')
-        E.record_stage(self.state, 'voice', 'voice.mp3', 'test',
-                       '2026-11-19',
-                       checks=self.voice_checks(),
-                       attestations=attest('voice'),
-                       backfill_register='W-BF')
-        import hashlib
-        cold = {'file_sha256': self.samples_sha(),
-                'routes': ['gemini-web'],
-                'triage_ref': 'stills-triage.md',
-                'triage_sha256': hashlib.sha256(
-                    self.TRIAGE_TEXT.encode()).hexdigest()}
-        atts = [a for a in attest('scene_sample')
-                if a['rule'] != 'D6']
-        E.record_stage(self.state, 'scene_sample',
-                       self.d12_artifact(), 'test',
-                       '2026-11-23', attestations=atts,
-                       cold_review=cold, stills_review=self.stills(),
-                       preflight='preflight-record.json',
-                       backfill_register='W-BF')
-        self.assertEqual(E.verify_stage(self.state, 'scene_sample'),
-                         'scene_sample')
+            self.record_all()
+            E.record_stage(self.state, 'text_lock', 'lock.json',
+                           'test', '2026-11-19',
+                           attestations=attest('text_lock'),
+                           evidence=self.evidence_kit(),
+                           backfill_register='W-BF')
+            E.record_stage(self.state, 'voice', 'voice.mp3',
+                           'test', '2026-11-19',
+                           checks=self.voice_checks(),
+                           attestations=attest('voice'),
+                           backfill_register='W-BF')
+            atts = [a for a in attest('scene_sample')
+                    if a['rule'] != 'D6']
+            with self.assertRaisesRegex(
+                    ValueError, 'removed, not made optional'):
+                E.record_stage(
+                    self.state, 'scene_sample',
+                    self.d12_artifact(), 'test', '2026-11-23',
+                    attestations=atts,
+                    factual_review=self.factual_kit(),
+                    stills_review=self.stills(),
+                    preflight='preflight-record.json',
+                    backfill_register='W-BF')
 
 
 class AuditFixes(EpisodeStateFixture):
@@ -2753,8 +2838,7 @@ class AuditFixes(EpisodeStateFixture):
                        self.d12_artifact(),
                        'test', '2026-11-22',
                        attestations=atts,
-                       cold_review=good,
-                       stills_review=self.stills_kit(),
+                       factual_review=good,
                        preflight='preflight-record.json',
                        backfill_register='W-BF')
         bad = dict(good, triage_sha256='0' * 64)
@@ -2763,8 +2847,7 @@ class AuditFixes(EpisodeStateFixture):
                            self.d12_artifact(),
                            'test', '2026-11-22',
                            attestations=atts,
-                           cold_review=bad,
-                           stills_review=self.stills_kit(),
+                           factual_review=bad,
                            preflight='preflight-record.json',
                        backfill_register='W-BF')
         missing = dict(good, triage_ref='no-such-triage.md')
@@ -2773,8 +2856,7 @@ class AuditFixes(EpisodeStateFixture):
                            self.d12_artifact(),
                            'test', '2026-11-22',
                            attestations=atts,
-                           cold_review=missing,
-                           stills_review=self.stills_kit(),
+                           factual_review=missing,
                            preflight='preflight-record.json',
                        backfill_register='W-BF')
 
@@ -2856,14 +2938,10 @@ class DateGovernance(EpisodeStateFixture):
                                    record_path=self.state)
 
     def test_rerecord_preserves_first_seal(self):
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-24', attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic('2026-11-24')
         first = E.load(self.state)['stages']['topic']['sealed_on']
         self.assertIn('T', first)
-        E.record_stage(self.state, 'topic', 'plan.md', 'test',
-                       '2026-11-24', attestations=attest('topic'),
-                       backfill_register='W-BF')
+        self.record_topic('2026-11-24')
         self.assertEqual(
             E.load(self.state)['stages']['topic']['sealed_on'], first)
 
@@ -2944,66 +3022,14 @@ class D6Machine(EpisodeStateFixture):
     def write_preflight(self, gates_marker='pass'):
         import hashlib, json
         if gates_marker == 'pass':
-            # v2.7 (C-RT04 + Group H): a passing record must be
-            # verifiable — declared inputs present in the
-            # packet by hash, the full required-gate manifest,
-            # and an intact self-hash. A hand-written record
-            # with only the right shape is refused by design.
-            sl = json.dumps({'shots': []}).encode()
-            mf = json.dumps({'shots': []}).encode()
-            (self.dir / 'shotlist.json').write_bytes(sl)
-            (self.dir / 'manifest.json').write_bytes(mf)
-            section = {'status': 'pass', 'violations': []}
-            data = {
-                # Batch 15 migration (CE-B15-B2), hardened by
-                # Batch 16: a governed entry's bound record
-                # must prove an era in one direction or the
-                # other. This record models the pre-receipt
-                # writer (E9's shape): since Batch 16 the
-                # positive pre-receipt evidence is the FULL
-                # v2.2 characteristic shape (every key of
-                # _V22_CHARACTERISTIC_KEYS, correctly typed)
-                # at a version below the receipt floor — a
-                # bare stamp no longer proves anything — and
-                # the stored window-gate verdicts are read
-                # exactly as the binding-level path reads
-                # them. asset_mix rides along because the
-                # errors() path also runs the D15 check.
-                'version': '2.2',
-                'tool': 'still_preflight.py',
-                'created': '2026-11-25T00:00:00+00:00',
-                'fps': 30,
-                'pack_dir': 'stills-pack',
-                'stills_dir': 'stills',
-                'shotlist_sha256':
-                    hashlib.sha256(sl).hexdigest(),
-                'manifest_sha256':
-                    hashlib.sha256(mf).hexdigest(),
-                'pool_sha256': '0' * 64,
-                'adjudications_sha256': '0' * 64,
-                'asr_words_sha256': '0' * 64,
-                'cues_sha256': '0' * 64,
-                'pack_sha256': '0' * 64,
-                'probes': [], 'stills': {},
-                'layers': {name: dict(section) for name in (
-                    'geometry', 'layout', 'stills_pack',
-                    'validator', 'window_gates', 'word_sync')},
-                'asset_mix': {'text_flat_pct': 0.0},
-                'window_gates': {
-                    'text_hold': {'status': 'pass',
-                                  'min_margin_s': 0.42,
-                                  'violations': []},
-                    'plate_lead': dict(section),
-                    'first_reveal': dict(section),
-                    'count_window': dict(section),
-                    'band_draw': dict(section)}}
-            body = {k: v for k, v in data.items()
-                    if k != 'record_sha256'}
-            canon = (json.dumps(body, sort_keys=True,
-                                ensure_ascii=False, indent=2,
-                                allow_nan=False) + '\n').encode()
-            data['record_sha256'] = hashlib.sha256(
-                canon).hexdigest()
+            # Era deletion family 4: a passing record is
+            # the fixture's current-writer preflight
+            # (receipt + face + rootfix + audio), already
+            # written by setUp.
+            raw = (self.dir / 'preflight-record.json') \
+                .read_bytes()
+            return {'artifact': 'preflight-record.json',
+                    'sha256': hashlib.sha256(raw).hexdigest()}
         elif gates_marker == 'fail':
             data = {'window_gates': {'text_hold': {
                 'status': 'fail', 'min_margin_s': -0.3,
@@ -3514,15 +3540,12 @@ class A4ProofWiring(EpisodeStateFixture):
                             allow=['duer'])
         self.assertEqual(E._proof_errors(self.dir, entry), [])
 
-    def test_pre_cutoff_entry_is_not_retro_proofed(self):
-        # v2.11 (Class DATE, CE-B2-2): PROOF_FROM derives from
-        # the v2.9 release date, 2026-11-25 — a pre-release
-        # entry is now 2026-11-24 (the fixture previously used
-        # the release day itself, which the hand-typed
-        # '2026-11-26' cutoff had left unbound).
+    def test_pre_cutoff_entry_is_proofed_too(self):
+        # Era deletion family 4: no proof era.
         entry = self.packet('The bank recieved the gold.\n',
                             date='2026-11-24')
-        self.assertEqual(E._proof_errors(self.dir, entry), [])
+        errs = E._proof_errors(self.dir, entry)
+        self.assertTrue(any('recieved' in e for e in errs), errs)
 
     def _record_with_allowlist(self, allowlist_text):
         """A governed text_lock recording whose evidence binds
@@ -3974,16 +3997,22 @@ class VoiceRelocation(EpisodeStateFixture):
                                    base=self.dir,
                                    record_path=self.state)
 
-    def test_relocation_passes_and_is_visible(self):
+    def test_relocation_row_confers_nothing(self):
+        # Era deletion family 4: the relocation exception
+        # is deleted — a register row naming the bindings
+        # confers nothing; absolute paths escape, and no
+        # WAIVED notes stand for voice.
         entry = self.entry()
-        self.assertEqual(self.errors(entry), [])
+        errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+        self.assertTrue(any('narration_alignment' in x
+                            and 'escapes' in x for x in errs), errs)
         record = E.load(self.state)
         record['stages']['voice'] = entry
-        notes = E.public_waiver_notes(record, 'voice', self.dir,
-                                      self.state)
-        self.assertEqual(len(notes), 2)
-        self.assertTrue(all(n.startswith('WAIVED W-REL')
-                            for n in notes), notes)
+        self.assertEqual(
+            E.public_waiver_notes(record, 'voice', self.dir,
+                                  self.state), [])
 
     def test_no_row_stays_blocked(self):
         self.write_register([self.bf_row()])
@@ -4006,8 +4035,8 @@ class VoiceRelocation(EpisodeStateFixture):
         row['bindings'] = row['bindings'][:1]
         self.write_register([self.bf_row(), row])
         errs = self.errors(self.entry())
-        self.assertFalse(any('tts_journal' in x for x in errs),
-                         errs)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
         self.assertTrue(any('narration_alignment' in x
                             and 'escapes' in x for x in errs), errs)
 
@@ -4662,15 +4691,15 @@ class StillsPackContainment(EpisodeStateFixture):
         if probe_results is None:
             probe_results = [{'qid': 'Q-A', 'verdict': 'match'},
                              {'qid': 'Q-B', 'verdict': 'match'}]
-        return {'artifact': 'sample.mp4',
+        return {'artifact': 'full.mp4',
                 'sha256': hashlib.sha256(
-                    b'sample.mp4-bytes').hexdigest(),
+                    b'full.mp4-bytes').hexdigest(),
                 'date': '2026-11-23', 'recorded_by': 'test',
                 'sealed_on': '2026-11-23',
-                'attestations': attest('scene_sample'),
+                'attestations': attest('full_render'),
                 'cold_review': {
                     'file_sha256': hashlib.sha256(
-                        b'sample.mp4-bytes').hexdigest(),
+                        b'full.mp4-bytes').hexdigest(),
                     'routes': ['gemini-web'],
                     'triage_ref': 'stills-triage.md',
                     'triage_sha256': hashlib.sha256(
@@ -4691,7 +4720,7 @@ class StillsPackContainment(EpisodeStateFixture):
     def errors(self, entry):
         record = {'schema': E.SCHEMA, 'episode': 'fixture',
                   'stage_rules': E.RULES_MARKER, 'stages': {}}
-        return E.stage_rule_errors(record, 'scene_sample', entry,
+        return E.stage_rule_errors(record, 'full_render', entry,
                                    base=self.dir)
 
     def test_valid_pack_and_probe_pass(self):
@@ -4942,7 +4971,7 @@ class RootFixBindings(unittest.TestCase):
 
 class RootFixEraBindings(unittest.TestCase):
     """Gate repair E6/E3 + supplement S1 (2026-12-04):
-    _d6_rootfix_era_errors makes the root-fix bindings
+    _d6_rootfix_mandatory_errors makes the root-fix bindings
     MANDATORY for scene_sample entries dated on/after
     ROOTFIX_BINDING_FROM — the present-only check passed
     a record with both halves stripped, so neither gate
@@ -4984,7 +5013,7 @@ class RootFixEraBindings(unittest.TestCase):
                             'cards': [{'state': verdict}]}}
 
     def _era(self, entry, pf, tools):
-        return E._d6_rootfix_era_errors(
+        return E._d6_rootfix_mandatory_errors(
             entry, pf, tools, self.tools,
             catalogue_path=self.catalogue)
 
@@ -4998,11 +5027,15 @@ class RootFixEraBindings(unittest.TestCase):
         keys = [k for k, _ in blocked]
         self.assertEqual(keys.count('rootfix_binding'), 5)
 
-    def test_pre_effective_stripped_record_untouched(self):
+    def test_pre_effective_stripped_record_refused_too(self):
+        # Era deletion family 4: no binding era — a
+        # pre-2026-12-05-dated open entry is refused too.
         blocked, fails = self._era(
             self._entry('2026-12-04'),
             {'layers': {}}, {})
-        self.assertEqual((blocked, fails), ([], []))
+        self.assertEqual(fails, [])
+        self.assertEqual(
+            [k for k, _ in blocked].count('rootfix_binding'), 5)
 
     def test_post_effective_full_binding_clean(self):
         blocked, fails = self._era(
@@ -5146,7 +5179,7 @@ class OverrideCannotExcuseRootfixBindings(unittest.TestCase):
             entry, self.base, preflight,
             episode='e15-bank-holiday')
         era_blocked = [m for m in blocked
-                       if 'dated on/after' in m]
+                       if 'mandatory' in m]
         self.assertEqual(len(era_blocked), 5, str(blocked))
 
 
@@ -5214,16 +5247,19 @@ class ProductionCatalogueMarking(unittest.TestCase):
         record = E.load(self.state)
         self.assertIn('topic', record['stages'])
 
-    def test_pre_cutoff_topic_records_as_before(self):
+    def test_pre_cutoff_topic_refused_without_pair(self):
+        # Era deletion family 4: no catalogue era.
         with pinned_clock('2026-12-05T10:00:00+00:00'):
-            self._record('2026-12-05')
-        doc = json.loads(self.catalogue.read_text())
-        self.assertIsNone(doc['in_production'])
-        self.assertEqual(len(doc['queue']), 2)
+            with self.assertRaises(ValueError) as cm:
+                self._record('2026-12-05')
+        self.assertIn('in production', str(cm.exception))
 
     def test_catalogue_args_on_another_stage_refused(self):
         with pinned_clock('2026-12-05T10:00:00+00:00'):
-            self._record('2026-12-05')
+            self._record(
+                '2026-12-05',
+                catalogue_topic='The Bank Holiday, 1933',
+                catalogue_path=str(self.catalogue))
         with pinned_clock('2026-12-06T10:00:00+00:00'):
             with self.assertRaises(ValueError) as cm:
                 E.record_stage(
@@ -5401,21 +5437,21 @@ class EnforcementDrift(unittest.TestCase):
                 'scene_sample',
                 entry('scene_sample', 'sample.mp4', '2026-12-04',
                       '2026-12-04T09:00:00+00:00')))
-        # D13: scene_sample after the cold-review cutoff, none.
+        # D13: a cold_review bound at scene_sample is
+        # refused (removal, era deletion family 4).
         e = entry('scene_sample', 'sample.mp4', '2026-11-22',
-                  '2026-11-22')
+                  '2026-11-22', cold_review={'routes': []})
         fired[('scene_sample', 'D13')] = any(
-            'cold_review record' in x for x in errs('scene_sample', e))
+            'D13' in x for x in errs('scene_sample', e))
         # D14: stills-bound entry with a valid cold review, none.
         cold = {'file_sha256': hashlib.sha256(
                     b'sample.mp4-bytes').hexdigest(),
                 'routes': ['gemini-web'], 'triage_ref': 'triage.md',
                 'triage_sha256': triage_sha}
         e = entry('scene_sample', 'sample.mp4', '2026-11-24',
-                  '2026-11-24', cold_review=cold)
+                  '2026-11-24', stills_review={'routes': []})
         fired[('scene_sample', 'D14')] = any(
-            'stills_review record' in x
-            for x in errs('scene_sample', e))
+            'D14' in x for x in errs('scene_sample', e))
         # D16: a scene_sample entry of an episode whose
         # topic is dated in the factual-review era, with no
         # factual_review block.
@@ -5488,14 +5524,45 @@ class D12Measurement(unittest.TestCase):
             check=True)
 
     def _deliverable(self, **overrides):
+        # Era deletion family 4: the completion manifest
+        # binds every open entry.
+        windows = [{'label': 'beginning', 'start_s': 0.0,
+                    'end_s': 20.0},
+                   {'label': 'middle', 'start_s': 288.81,
+                    'end_s': 308.81},
+                   {'label': 'end', 'start_s': 577.62,
+                    'end_s': 597.62}]
+        manifest = {
+            'schema': 'timeledger.samples-completion-'
+                      'manifest.v1',
+            'episode_duration_s': self.episode_s,
+            'inputs': {'cues': {
+                'sha256': '0' * 64,
+                'spans': [
+                    {'span_start': 0.0, 'span_end': 100.0},
+                    {'span_start': 100.0,
+                     'span_end': 288.81},
+                    {'span_start': 288.81,
+                     'span_end': 308.81},
+                    {'span_start': 308.81,
+                     'span_end': 597.62}]}},
+            'windows': windows,
+            'outputs': {'samples': {
+                'sha256': overrides.get(
+                    'sha256', self.samples_sha)}}}
+        mraw = json.dumps(manifest).encode()
+        (self.base / 'samples-manifest.json').write_bytes(mraw)
         d = {'file': 'samples.mp4', 'sha256': self.samples_sha,
              'resolution': '960x540', 'fps': 30, 'frames': 1800,
              'duration_s': 60.0,
              'episode_duration_s': self.episode_s,
              'excerpts': [
-                 {'start_s': 0.0, 'end_s': 20.0},
-                 {'start_s': 288.81, 'end_s': 308.81},
-                 {'start_s': 577.62, 'end_s': 597.62}]}
+                 {'start_s': w['start_s'],
+                  'end_s': w['end_s']} for w in windows],
+             'completion_manifest': {
+                 'file': 'samples-manifest.json',
+                 'sha256': hashlib.sha256(
+                     mraw).hexdigest()}}
         d.update(overrides)
         return d
 
@@ -5572,12 +5639,19 @@ class D12Measurement(unittest.TestCase):
         self.assertTrue(any('middle' in e for e in errors),
                         errors)
 
-    def test_pre_era_entry_keeps_the_attestation_form(self):
+    def test_pre_era_entry_measured_too(self):
         entry = self._entry(sealed='2026-12-03',
                             attestations=attest('scene_sample'))
         self.assertEqual(E._d12_machine_errors(
             entry, base=self.base), [])
         self.assertEqual(self._d12_errors(entry), [])
+        # Without the manifest it blocks at that date too.
+        bare = self._deliverable()
+        del bare['completion_manifest']
+        entry = self._entry(bare, sealed='2026-12-03')
+        self.assertTrue(any(
+            'completion manifest' in e
+            for e in self._d12_errors(entry)))
 
 
 class SampleWebReviewRemoval(EpisodeStateFixture):
@@ -5621,6 +5695,7 @@ class SampleWebReviewRemoval(EpisodeStateFixture):
                     self.TRIAGE_TEXT.encode()).hexdigest()}
 
     def record_sample(self, day, **kw):
+        kw.setdefault('factual_review', self.factual_kit())
         kw.setdefault('preflight', 'preflight-record.json')
         atts = [a for a in attest('scene_sample')
                 if a['rule'] != 'D6']
@@ -5636,20 +5711,21 @@ class SampleWebReviewRemoval(EpisodeStateFixture):
         self.assertEqual(
             E._stills_review_errors('scene_sample', entry), [])
 
-    def test_gate_pre_era_scene_sample_still_blocks(self):
+    def test_gate_pre_era_scene_sample_also_exempt(self):
+        # Era deletion family 4: no sample-path era — a
+        # pre-removal-dated open entry owes no web review
+        # either (closed packets hash-only).
         entry = {'date': '2026-12-05'}
-        cold = E._cold_review_errors('scene_sample', entry)
-        stills = E._stills_review_errors('scene_sample', entry)
-        self.assertTrue(any('D13' in e for e in cold), cold)
-        self.assertTrue(any('D14' in e for e in stills), stills)
+        self.assertEqual(
+            E._cold_review_errors('scene_sample', entry), [])
+        self.assertEqual(
+            E._stills_review_errors('scene_sample', entry), [])
 
-    def test_gate_undated_scene_sample_still_blocks(self):
-        # Fail closed: an entry that cannot prove it was
-        # made under the new path still owes the review.
-        self.assertTrue(
-            E._cold_review_errors('scene_sample', {}))
-        self.assertTrue(
-            E._stills_review_errors('scene_sample', {}))
+    def test_gate_undated_scene_sample_also_exempt(self):
+        self.assertEqual(
+            E._cold_review_errors('scene_sample', {}), [])
+        self.assertEqual(
+            E._stills_review_errors('scene_sample', {}), [])
 
     def test_gate_full_render_untouched_in_the_new_era(self):
         entry = {'date': '2026-12-06'}
@@ -5675,17 +5751,17 @@ class SampleWebReviewRemoval(EpisodeStateFixture):
                 '2026-12-06',
                 stills_review=self.stills_kit())
 
-    def test_recorder_accepts_reviews_before_the_era(self):
-        # The pre-era control runs under the pre-rootfix
-        # clock, the ColdReviewGate shape: a chain sealed
-        # in the new era would owe the 2026-12-05 root-fix
-        # bindings this test is not about.
+    def test_recorder_refuses_reviews_at_every_date(self):
         self.pin_clock('2026-12-04T23:59:59+00:00')
         self.record_through_voice()
-        self.record_sample(
-            '2026-11-22',
-            cold_review=self.review('sample.mp4'),
-            stills_review=self.stills_kit())
+        with self.assertRaisesRegex(
+                ValueError, 'removed, not made optional'):
+            self.record_sample(
+                '2026-11-22',
+                cold_review=self.review('sample.mp4'),
+                stills_review=self.stills_kit())
+        # And the one sample path records clean.
+        self.record_sample('2026-11-22')
         self.assertEqual(
             E.verify_stage(self.state, 'scene_sample'),
             'scene_sample')
@@ -5844,10 +5920,12 @@ class D12CompletionManifest(unittest.TestCase):
         self.assertTrue(any('cues SHA-256' in e
                             for e in errors), errors)
 
-    def test_pre_manifest_era_entry_needs_no_manifest(self):
+    def test_pre_manifest_era_entry_needs_manifest_too(self):
         entry = self._entry(self._deliverable(),
                             sealed='2026-12-05')
-        self.assertEqual(self._d12_errors(entry), [])
+        errors = self._d12_errors(entry)
+        self.assertTrue(any('completion manifest' in e
+                            for e in errors), errors)
 
     def test_e15_long_middle_window_measures_clean(self):
         # The E15 shape (2026-12-06): one unbroken cue of
@@ -6662,9 +6740,13 @@ class AudioSealEraTests(unittest.TestCase):
             E._check_runner().is_incomplete_marker(errs[0]),
             errs)
 
-    def test_e14_no_audio_is_grandfathered(self):
-        self.assertEqual(
-            self._errors('e14-panic-1893', 'NO_AUDIO'), [])
+    def test_e14_no_audio_is_incomplete_too(self):
+        # Era deletion family 4: no audio-seal era.
+        errs = self._errors('e14-panic-1893', 'NO_AUDIO')
+        self.assertEqual(len(errs), 1)
+        self.assertTrue(
+            E._check_runner().is_incomplete_marker(errs[0]),
+            errs)
 
 
 class DeterminismGateF9(unittest.TestCase):
@@ -6719,11 +6801,12 @@ class DeterminismGateF9(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn('F9', errors[0])
 
-    def test_pre_era_entry_is_not_judged(self):
+    def test_pre_era_entry_is_judged_too(self):
         entry = self._entry([self._det('FAIL', 76)],
                             date='2026-12-05')
-        self.assertEqual(
-            E._f9_determinism_errors(entry, self.base), [])
+        errors = E._f9_determinism_errors(entry, self.base)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('F9', errors[0])
 
     def test_unreadable_artifact_blocks(self):
         entry = {'artifact': 'no-such-record.json',
@@ -6754,41 +6837,7 @@ class EraRekeyDualKey(unittest.TestCase):
         entry.update(overrides)
         return entry
 
-    def test_helper_episode_key_decides_both_ways(self):
-        from datetime import date
-        pre = date(2026, 11, 20)
-        # Episode at/after the threshold fires on a
-        # pre-threshold date; before it does not.
-        self.assertTrue(E._era_reached(
-            pre, '2026-12-04', 15, 14, False))
-        self.assertFalse(E._era_reached(
-            pre, '2026-12-04', 13, 14, False))
-        # The episode key also overrides a post-threshold
-        # date: episode 13 stays out of a from-14 rule even
-        # when the record's date is past the old date key.
-        self.assertFalse(E._era_reached(
-            date(2026, 12, 5), '2026-12-04', 13, 14, False))
-        # Identity-less records keep the date verdict, with
-        # the caller's fail-closed polarity on a missing
-        # date.
-        self.assertFalse(E._era_reached(
-            pre, '2026-12-04', None, 14, False))
-        self.assertTrue(E._era_reached(
-            date(2026, 12, 5), '2026-12-04', None, 14, False))
-        self.assertTrue(E._era_reached(
-            None, '2026-12-04', None, 14, True))
-        self.assertFalse(E._era_reached(
-            None, '2026-12-04', None, 14, False))
-
-    def test_sample_manifest_binds_by_episode_not_date(self):
-        entry = self._entry()
-        self.assertTrue(E._sample_manifest_binds(
-            entry, ep_num=15))
-        self.assertFalse(E._sample_manifest_binds(
-            entry, ep_num=14))
-        self.assertFalse(E._sample_manifest_binds(entry))
-
-    def test_f9_fires_by_episode_not_date(self):
+    def test_f9_fires_at_every_episode_and_date(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             (base / 'render-record.json').write_text(
@@ -6801,14 +6850,11 @@ class EraRekeyDualKey(unittest.TestCase):
             # (2026-12-06), inside the episode key (15).
             entry = {'artifact': 'render-record.json',
                      'date': '2026-12-05'}
-            errors = E._f9_determinism_errors(
-                entry, base, ep_num=15)
-            self.assertEqual(len(errors), 1)
-            self.assertIn('F9', errors[0])
-            self.assertEqual(E._f9_determinism_errors(
-                entry, base, ep_num=14), [])
-            self.assertEqual(E._f9_determinism_errors(
-                entry, base), [])
+            for ep in (15, 14, None):
+                errors = E._f9_determinism_errors(
+                    entry, base, ep_num=ep)
+                self.assertEqual(len(errors), 1, ep)
+                self.assertIn('F9', errors[0])
 
     def test_stage_level_d12_measured_at_every_episode(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -6837,31 +6883,6 @@ class EraRekeyDualKey(unittest.TestCase):
             # closed E13/E15 packets stay hash-only.
             self.assertTrue(d12_lines('e15-bank-holiday'))
             self.assertTrue(d12_lines('e13-eo-6102'))
-
-    def test_render_chunks_determinism_governed_by_episode(self):
-        tools = ROOT / 'TOOLCHAIN/FROZEN_FORMAT_V1/tools'
-        sys.path.insert(0, str(tools))
-        try:
-            import render_chunks
-        finally:
-            sys.path.remove(str(tools))
-        governed = render_chunks._determinism_governed
-        # The episode key decides when the record carries
-        # one — in both directions against the date.
-        self.assertTrue(governed(
-            {'episode': 15,
-             'created': '2026-12-01T00:00:00+00:00'}))
-        self.assertFalse(governed(
-            {'episode': 14,
-             'created': '2026-12-07T00:00:00+00:00'}))
-        # Pre-existing records carry no episode field: the
-        # created date decides, and an undated record
-        # fails closed (governed).
-        self.assertTrue(governed(
-            {'created': '2026-12-07T00:00:00+00:00'}))
-        self.assertFalse(governed(
-            {'created': '2026-12-01T00:00:00+00:00'}))
-        self.assertTrue(governed({}))
 
 
 class AudioSealAbsentIdentityRound6(unittest.TestCase):
@@ -6909,17 +6930,13 @@ class AudioSealAbsentIdentityRound6(unittest.TestCase):
         self.assertEqual(
             self._errors('ep15-bank-holiday', 'PASS'), [])
 
-    def test_e14_slug_stays_grandfathered(self):
-        self.assertEqual(
-            self._errors('e14-panic-1893', None), [])
+    def test_e14_slug_not_grandfathered(self):
+        errs = self._errors('e14-panic-1893', None)
+        self.assertEqual(len(errs), 1, errs)
 
-    def test_pre_era_identity_less_record_untouched(self):
-        # The date fallback's other side: an identity-
-        # less record dated before the era (the legacy
-        # fixture shape) is judged exactly as before.
-        self.assertEqual(
-            self._errors(None, None, date='2026-11-22'),
-            [])
+    def test_pre_era_identity_less_record_judged_too(self):
+        errs = self._errors(None, None, date='2026-11-22')
+        self.assertEqual(len(errs), 1, errs)
 
 
 class D6OverrideBindingRound6(unittest.TestCase):
@@ -7146,7 +7163,7 @@ class RootfixSectionAgreementRound6(unittest.TestCase):
               'zoom_framing': {'status': 'PASS',
                                'shots': [{'state': 'PASS'}]},
               'endcard': endcard_section}
-        return E._d6_rootfix_era_errors(
+        return E._d6_rootfix_mandatory_errors(
             {'date': '2026-12-06'}, pf, dict(self.hashes),
             self.tools, catalogue_path=self.catalogue)
 
@@ -7214,7 +7231,7 @@ class RootfixSectionAgreementRound6(unittest.TestCase):
                          'endcard': 'PASS'},
               'zoom_framing': {'status': 'PASS',
                                'shots': [{'state': 'PASS'}]}}
-        _b, fails = E._d6_rootfix_era_errors(
+        _b, fails = E._d6_rootfix_mandatory_errors(
             {'date': '2026-12-06'}, pf, dict(self.hashes),
             self.tools, catalogue_path=self.catalogue)
         self.assertTrue(fails)
@@ -7414,24 +7431,21 @@ class RecordStageMarkingEraRound7(unittest.TestCase):
         self.assertIn('canonical', str(cm.exception))
         self.assertIsNone(self._scratch_marked())
 
-    def test_identity_less_pre_era_date_keeps_fallback(self):
-        # The (k) fallback judges an identity-less
-        # record by its date: a pre-mandate date keeps
-        # the old behaviour exactly.
+    def test_identity_less_pre_era_date_scratch_refused(self):
+        # Era deletion family 4: no marking era/fallback.
         state = self._packet('bank-holiday')
-        self._record(state, '2026-12-05',
-                     clock='2026-12-05T10:00:00+00:00')
-        self.assertEqual(self._scratch_marked()['topic'],
-                         'The Bank Holiday, 1933')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, '2026-12-05',
+                         clock='2026-12-05T10:00:00+00:00')
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
 
-    def test_episode_key_governs_over_post_era_date(self):
-        # An e14 record declared on a post-mandate
-        # date is still judged by its episode number:
-        # not the marking era, old behaviour kept.
+    def test_episode_key_no_longer_governs(self):
         state = self._packet('e14-panic-1893')
-        self._record(state, '2026-12-06')
-        self.assertEqual(self._scratch_marked()['topic'],
-                         'The Bank Holiday, 1933')
+        with self.assertRaises(ValueError) as cm:
+            self._record(state, '2026-12-06')
+        self.assertIn('canonical', str(cm.exception))
+        self.assertIsNone(self._scratch_marked())
 
 
 class RecordStageBindingRound8(unittest.TestCase):
@@ -7640,18 +7654,21 @@ class EraIdentityRound8(unittest.TestCase):
                     state, 'topic', 'plan.md', 'test',
                     '2026-12-05',
                     attestations=attest('topic'))
-        self.assertIn('already marks an episode in '
+        self.assertIn('must mark the episode in '
                       'production', str(cm.exception))
 
     def test_identity_less_pre_era_no_production_marked(
             self):
-        # Control: no production marked and a pre-era
-        # declared date — the old fallback stands.
+        # Era deletion family 4: the pair is demanded
+        # whatever the date/production state.
         state = self._packet('bank-holiday')
         with pinned_clock('2026-12-05T10:00:00+00:00'):
-            E.record_stage(
-                state, 'topic', 'plan.md', 'test',
-                '2026-12-05', attestations=attest('topic'))
+            with self.assertRaises(ValueError) as cm:
+                E.record_stage(
+                    state, 'topic', 'plan.md', 'test',
+                    '2026-12-05', attestations=attest('topic'))
+        self.assertIn('must mark the episode in '
+                      'production', str(cm.exception))
 
     def test_audio_era_keys_on_first_seal_not_declared(
             self):

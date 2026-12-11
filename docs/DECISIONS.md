@@ -4068,3 +4068,39 @@ by live code was kept and is named as kept.
   34 of 36 entries byte-identical to K25, size unchanged;
   only the manifest producer fingerprint moved with the
   deliberate front_text/front_audio edit).
+
+
+## 2026-12-11 — Era deletion family 4: E15-era gates and date-boundary bindings deleted
+
+- Deleted, collapsing each check to bind every open entry
+  (closed packets hash-only, E19 topic verdict verified
+  unchanged under the new code): the sample-path era
+  (sample-stage web review removed at every date, recorder
+  and verifier both refuse a bound cold/stills review at
+  scene_sample; completion manifest mandatory), the
+  rootfix binding era (zoom/EndCard layer verdicts,
+  receipt-tool hashes and the catalogue hash mandatory),
+  the factual-review topic-date era (D16 always), the
+  determinism era (F9 in episode_state and the
+  render_chunks spot-check blocking for every record),
+  the production-catalogue marking era (topic recording
+  always carries the catalogue pair, binds the canonical
+  catalogue and a distinguishing topic token), the
+  audio-seal era (audio-denylist PASS required at every
+  full_render), the proof era (A4 always; the library
+  release-date table is gone), the final-gates era
+  (machine run record bound at every full_render), the
+  repair-log binding date (hash-bound always, bare
+  reference fails closed), and the coded relocation
+  exception for absolute voice bindings (register row W5
+  deleted with it; an absolute binding path is the
+  ordinary escape error). `_era_reached` is deleted —
+  no date/episode era helper remains for these families.
+- Era-pinned tests retired/rewritten case by case;
+  fixtures now carry the current writer's shape
+  (catalogue marking, receipt/face/rootfix/audio
+  preflight, factual pass, signed final-gates run
+  record) instead of pinning seals into a dead era.
+- active wording replaced: episode_state header,
+  STAGE_RULES T5/D16/F9 applicability, CLI help,
+  lean_contract F9/A4 notes, endcard_check header.

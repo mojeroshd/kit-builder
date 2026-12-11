@@ -668,36 +668,9 @@ def record_self_hash(record):
     return hashlib.sha256(enc).hexdigest()
 
 
-# Programme item (g), lib-2.17: the determinism spot-check is
-# BLOCKING for preflight records created on/after this date —
-# the same era-keying the sibling machinery uses, so sealed
-# E12–E14 records (created before it) keep the R4-C
-# non-blocking accounting and are never re-judged.
-DETERMINISM_BLOCKING_FROM = "2026-12-06"
-# Programme item (k): the episode key — the first episode
-# whose joins the blocking gate governs. still_preflight
-# records the shotlist's episode number in the preflight
-# record; records carrying it are judged by it, and the
-# date above remains only for records written before the
-# field existed (every sealed E12–E14 record among them).
-DETERMINISM_BLOCKING_FROM_EPISODE = 15
-
-
-def _determinism_governed(record):
-    """True when this preflight record's join is governed by
-    the blocking determinism gate. Era is keyed on the
-    record's episode number when it carries one (programme
-    item (k)); otherwise on the record's own `created`
-    timestamp, where a missing or unreadable date FAILS
-    CLOSED (governed) — an undated record cannot claim the
-    pre-era exemption."""
-    ep = record.get("episode")
-    if isinstance(ep, int) and not isinstance(ep, bool):
-        return ep >= DETERMINISM_BLOCKING_FROM_EPISODE
-    created = record.get("created")
-    if not isinstance(created, str) or len(created) < 10:
-        return True
-    return created[:10] >= DETERMINISM_BLOCKING_FROM
+# Era deletion family 4: the determinism spot-check is
+# BLOCKING for every preflight record (closed packets are
+# hash-only and never re-judged).
 
 
 def preflight_verdict_problems(record):
@@ -4543,18 +4516,14 @@ def main() -> int:
                           "preflight probes; the spot-check "
                           "did not run"})
         else:
-            # Programme item (g), lib-2.17: the spot-check is
-            # a GATE for governed records — a preflight record
-            # created on/after DETERMINISM_BLOCKING_FROM, or
-            # one whose creation date cannot be read (fail
-            # closed). The tool resolves the stills itself
-            # (its relocatable chain: --stills-dir, the
-            # recorded stills_dir when it exists here, beside
-            # the record) and verifies each still against the
-            # hash the record binds, so a join on any machine
-            # runs it. Pre-era records keep the R4-C
-            # spot-check accounting below.
-            governed = _determinism_governed(det_record)
+            # Era deletion family 4: the spot-check is a
+            # GATE for every record. The tool resolves the
+            # stills itself (its relocatable chain:
+            # --stills-dir, the recorded stills_dir when it
+            # exists here, beside the record) and verifies
+            # each still against the hash the record binds,
+            # so a join on any machine runs it.
+            governed = True
             t0 = time.perf_counter()
             det_cmd = [sys.executable,
                        str(TOOLS / "determinism_check.py"),

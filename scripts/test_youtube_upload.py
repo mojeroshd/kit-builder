@@ -637,7 +637,8 @@ class BoundaryTests(unittest.TestCase):
             na.build_alignment(lock_bytes, asr))))
         voice_checks = {
             "synthesis_requests": 1, "repair_requests": repairs,
-            "repair_log": "voice.md",
+            "repair_log": {"artifact": "voice.md",
+                           "sha256": _sha(base / "voice.md")},
             "tts_journal": {"artifact": "tts-journal.jsonl",
                             "sha256": _sha(base
                                            / "tts-journal.jsonl")},
@@ -704,24 +705,57 @@ class BoundaryTests(unittest.TestCase):
                     "sha256": hashlib.sha256(
                         _mraw).hexdigest()}}}),
             encoding="utf-8")
-        (base / "shotlist.json").write_text('{"shots": []}\n')
-        (base / "manifest.json").write_text("{}\n")
+        # Era deletion family 4: catalogue marking +
+        # current-writer preflight (receipt/face/rootfix/
+        # audio), factual pass, final-gates run record.
+        catalogue = base / "series-catalogue.json"
+        _cat_doc = {"published": [], "queue": [
+            {"topic": "Fixture Topic",
+             "card_title": "FIXTURE"}]}
+        _marked = E._catalogue_check().start_production(
+            json.loads(json.dumps(_cat_doc)), "Fixture Topic")
+        catalogue.write_text(
+            json.dumps(_marked, indent=1, ensure_ascii=False)
+            + "\n")
+        os.environ[E.TEST_SENTINEL_ENV] = "1"
+        os.environ[E.CATALOGUE_ENV] = str(catalogue)
+        shotlist = {"fps": 30, "shots": [{
+            "shot_id": "T_01", "template": "KineticStatement",
+            "start_s": 0.0, "end_s": 8.0,
+            "start": 0.0, "end": 8.0,
+            "props": {"mode": "words", "cues": ["c1"]},
+            "words": [{"text": "Gold", "at": 0.5},
+                      {"text": "held", "at": 1.0},
+                      {"text": "fast", "at": 1.5}]}]}
+        manifest = {"shots": [{
+            "shot_id": "T_01", "template": "KineticStatement",
+            "frames": {"from": 0, "to": 240},
+            "elements": [{
+                "kind": "text", "role": "statement",
+                "id": "t1", "text": "Gold held fast",
+                "wordTimes": [{"w": "Gold", "at": 0.5},
+                              {"w": "held", "at": 1.0},
+                              {"w": "fast", "at": 1.5}],
+                "frames": {"from": 15, "to": 240},
+                "revealStart": 15, "revealEnd": 45,
+                "holdTo": 240, "wordCount": 3,
+                "geometry": {"x": 100, "y": 100, "w": 800,
+                             "h": 60, "fontSize": 40},
+                "window": {"reveal": [0.5, 1.5],
+                           "out": 8.0}}]}]}
+        (base / "shotlist.json").write_text(json.dumps(shotlist))
+        (base / "manifest.json").write_text(json.dumps(manifest))
         (base / "pool.json").write_text("{}\n")
-        _sec = {"status": "pass", "violations": []}
-        # v2.12 item 2: the preflight record carries the
-        # v2.2 writer's FULL characteristic shape — since
-        # Batch 16 a bare '2.2' stamp is a claim, not era
-        # evidence; _pre_receipt_evidenced requires the
-        # complete key inventory, the exact six-layer set
-        # and the tool name (measured on E9's genuine
-        # record), and D15 reads asset_mix.text_flat_pct.
+        sys.path.insert(0, str(E._frozen_tools_dir()))
+        import window_gates as _wg
+        _limits = json.loads(
+            (E._frozen_src_dir() / "limits.json").read_text())
+        _gates = _wg.compute(shotlist, manifest,
+                             _limits)["window_gates"]
         preflight = {
-            "version": "2.2",
             "tool": "still_preflight.py",
-            "created": "2026-11-25T12:00:00+00:00",
-            "fps": 30,
-            "pack_dir": "stills-pack",
-            "stills_dir": "stills",
+            "created": "2026-11-25T12:00:00+00:00", "fps": 30,
+            "pack_dir": "stills-pack", "stills_dir": "stills",
             "shotlist_sha256": _sha(base / "shotlist.json"),
             "manifest_sha256": _sha(base / "manifest.json"),
             "pool_sha256": _sha(base / "pool.json"),
@@ -729,28 +763,78 @@ class BoundaryTests(unittest.TestCase):
             "asr_words_sha256": "0" * 64,
             "cues_sha256": "0" * 64,
             "pack_sha256": "0" * 64,
-            "probes": [],
-            "stills": {},
-            "layers": {"geometry": dict(_sec),
-                       "layout": dict(_sec),
-                       "stills_pack": dict(_sec),
-                       "validator": dict(_sec),
-                       "window_gates": dict(_sec),
-                       "word_sync": dict(_sec)},
-            "window_gates": {
-                "text_hold": {"status": "pass",
-                              "min_margin_s": 0.42,
-                              "violations": []},
-                "plate_lead": dict(_sec),
-                "first_reveal": dict(_sec),
-                "count_window": dict(_sec),
-                "band_draw": dict(_sec)},
+            "probes": [], "stills": {},
+            "layers": {name: "PASS" for name in (
+                "geometry", "layout", "stills_pack",
+                "validator", "window_gates", "word_sync",
+                "assembly", "band_fit", "zoom_framing",
+                "endcard", "audio_denylist", "face_overlap")},
+            "face_check": {"status": "PASS", "shots": []},
+            "manifest_540p_sha256": _sha(base / "manifest.json"),
+            "narration_sha256": _sha(base / "lock.json"),
+            "zoom_framing": {"status": "PASS",
+                             "shots": [{"state": "PASS"}]},
+            "endcard": {"status": "PASS",
+                        "cards": [{"state": "PASS"}],
+                        "catalogue_sha256": _sha(catalogue)},
+            "receipt": {
+                "exit_status": "complete",
+                "git": {"dirty": False},
+                "config_sha256": hashlib.sha256(
+                    (E._frozen_src_dir() / "limits.json")
+                    .read_bytes()).hexdigest(),
+                "tools": {
+                    name: hashlib.sha256(
+                        E._resolve_receipt_tool(
+                            E._frozen_tools_dir(),
+                            E._frozen_src_dir(), name)
+                        .read_bytes()).hexdigest()
+                    for name in
+                    E.D6_GATE_MANIFEST["receipt_tools"]
+                    + ("face_overlap.py",)
+                    + tuple(t for _, t in
+                            E.ROOTFIX_LAYER_TOOLS)}},
+            "window_gates": _gates,
             "asset_mix": {"text_flat_pct": 0.0}}
         preflight["record_sha256"] = hashlib.sha256(
             (json.dumps(preflight, sort_keys=True, indent=2)
              + "\n").encode()).hexdigest()
         (base / "preflight-record.json").write_text(
             json.dumps(preflight, indent=2) + "\n")
+        # Final-gates run record, signed by the real
+        # recorder with a throwaway key.
+        _key = base / "throwaway-seal-key.txt"
+        _key.write_text("youtube-fixture-key\n")
+        os.environ["TAL_SEAL_HMAC_KEY_FILE"] = str(_key)
+        _tools = E._frozen_tools_dir()
+        _rc_spec = importlib.util.spec_from_file_location(
+            "render_chunks", _tools / "render_chunks.py")
+        _rc = importlib.util.module_from_spec(_rc_spec)
+        _rc_spec.loader.exec_module(_rc)
+        _checker_sha = hashlib.sha256(
+            (_tools / "check_render.py").read_bytes()).hexdigest()
+        _rc.record_gate_outcomes(base / "run-record.json", [{
+            "gate": "final_gates",
+            "check_id": "final_gates:final", "section": "",
+            "outcome": "PASS",
+            "file_sha256": self.VIDEO_SHA256,
+            "spec_sha256": E._in_force_spec_sha256()}, {
+            "gate": "check_render",
+            "check_id": "check_render:checker", "section": "",
+            "outcome": "PASS", "checker_sha256": _checker_sha,
+            "film_sha256": self.VIDEO_SHA256,
+            "detail": "checker identity bound (fixture)"}])
+        (base / "full-render-record.json").write_text(
+            json.dumps({
+                "deliverable": {"file": "full.mp4",
+                                "sha256": self.VIDEO_SHA256},
+                "gate_outcomes": [{
+                    "gate": "determinism_check",
+                    "check_id": "spot-check",
+                    "outcome": "PASS", "probes_compared": 3}],
+                "run_record": {
+                    "artifact": "run-record.json",
+                    "sha256": _sha(base / "run-record.json")}}))
         (base / "triage.md").write_text(
             "Triage\n\n- Finding one — ACCEPTED: fixed in "
             "the stills.\n")
@@ -775,18 +859,23 @@ class BoundaryTests(unittest.TestCase):
         state = base / "episode-state.json"
         for stage in E.STAGES:
             kw = {"attestations": attest(stage)}
+            if stage == "topic":
+                catalogue.write_text(json.dumps(_cat_doc))
+                kw["catalogue_topic"] = "Fixture Topic"
+                kw["catalogue_path"] = str(catalogue)
             if stage == "text_lock":
                 kw["evidence"] = evidence
             if stage == "voice":
                 kw["checks"] = voice_checks
-            if stage in ("scene_sample", "full_render"):
-                # The cold review binds the delivered FILM
-                # (for full_render: the deliverable the
-                # render record names — E8's sealed shape),
-                # not the stage's artifact document.
-                kw["cold_review"] = review(
-                    "full.mp4" if stage == "full_render"
-                    else "samples.mp4")
+            if stage == "scene_sample":
+                kw["factual_review"] = {
+                    "file_sha256": _ssha,
+                    "routes": ["fresh-eyes-agent"],
+                    "triage_ref": "triage.md",
+                    "triage_sha256": _sha(base / "triage.md")}
+                kw["preflight"] = "preflight-record.json"
+            if stage == "full_render":
+                kw["cold_review"] = review("full.mp4")
                 kw["stills_review"] = stills()
                 kw["preflight"] = "preflight-record.json"
             E.record_stage(state, stage, files[stage], "test",

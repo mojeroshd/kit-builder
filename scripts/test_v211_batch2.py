@@ -308,7 +308,9 @@ class DateFixtures(Fixture):
         tl['sealed_on'] = '2026-11-24T12:00:00+00:00'
         self.build_record(self.base_entries(tl))
         errs = self.verrors('text_lock')
-        self.assertNotIn('A4 proof', errs)
+        # Era deletion family 4: the proof binds every
+        # open entry, pre-release dates included.
+        self.assertIn('A4 proof', errs)
         self.assertIn('X7', errs)
 
     def test_d5_release_day_lock_binds_the_releases_checks(self):
@@ -329,12 +331,13 @@ class DateFixtures(Fixture):
         self.assertNotIn('A4 proof', errs)
         self.assertNotIn('must cover exactly', errs)
 
-    def test_d5b_release_dates_derive_from_the_table(self):
-        self.assertEqual(E.PROOF_FROM, '2026-11-25')
-        self.assertEqual(
-            E.RULE_EFFECTIVE_DATES[('text_lock', 'X7')],
-            '2026-11-25')
-        self.assertEqual(E.LIBRARY_RELEASES['2.9'], '2026-11-25')
+    def test_d5b_no_release_date_table_remains(self):
+        # Era deletion family 4: PROOF_FROM /
+        # LIBRARY_RELEASES / RULE_EFFECTIVE_DATES are
+        # deleted; the proof binds unconditionally.
+        self.assertFalse(hasattr(E, 'PROOF_FROM'))
+        self.assertFalse(hasattr(E, 'LIBRARY_RELEASES'))
+        self.assertFalse(hasattr(E, 'RULE_EFFECTIVE_DATES'))
 
     def test_d6_receipt_chain_order_refuses(self):
         # First seals out of order along the chain (text_lock
@@ -609,6 +612,10 @@ class A1FullRenderBinding(Fixture):
         (self.dir / 'triage.md').write_text(self.triage,
                                             encoding='utf-8')
         rec = tm.build_current_record(self.dir)
+        # Era deletion family 4: the audio-denylist PASS
+        # binds every full_render seal; the current
+        # writer's preflight record carries the layer.
+        rec.setdefault('layers', {})['audio_denylist'] = 'PASS'
         tm.seal(rec)
         self.pf = rec
         raw = (json.dumps(rec, indent=1) + '\n').encode()
