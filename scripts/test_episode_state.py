@@ -1985,6 +1985,55 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         with self.assertRaisesRegex(ValueError, 'violates hard rules'):
             E.verify_stage(state, 'text_lock')
 
+    def test_closed_list_requires_proof_not_hand_edit(self):
+        # Batch 4: appending a path to closed-packets.json
+        # closes nothing by itself — the real list must prove
+        # seal chain + publication record on every read.
+        import json as _json
+        rows = _json.loads(
+            (ROOT / 'docs/ledger/closed-packets.json')
+            .read_text(encoding='utf-8'))['closed']
+        self.assertEqual(
+            E.closed_packet_proof_errors(rows, root=ROOT), [])
+        # In-production E18 cannot be closed by hand-edit.
+        errs = E.closed_packet_proof_errors(
+            rows + ['docs/ledger/task/e18-continental-dollar/'
+                    'episode-state.json'], root=ROOT)
+        self.assertTrue(any('no publication record' in e
+                            for e in errs), errs)
+        # A foreign path and a fabricated episode refuse.
+        for bad in ('scripts/episode_state.py',
+                    'docs/ledger/task/e99-fake/episode-state.json'):
+            self.assertTrue(
+                E.closed_packet_proof_errors([bad], root=ROOT),
+                bad)
+
+    def test_closed_proof_rejects_tampered_seal(self):
+        # Same packet bytes, one stage entry altered after
+        # sealing: the record seal no longer verifies, so
+        # the packet cannot be listed closed.
+        import json as _json, shutil
+        src = ROOT / 'docs/ledger/task/e17-panic-1837'
+        root = self.dir / 'proofroot'
+        dst = root / 'docs/ledger/task/e17-panic-1837'
+        dst.parent.mkdir(parents=True)
+        shutil.copytree(src, dst)
+        (root / 'docs/series-catalogue.json').write_text(
+            _json.dumps({'published': [], 'scheduled': [
+                {'n': 17, 'publish_date': '2026-12-15'}]}),
+            encoding='utf-8')
+        row = ('docs/ledger/task/e17-panic-1837/'
+               'episode-state.json')
+        self.assertEqual(
+            E.closed_packet_proof_errors([row], root=root), [])
+        state = dst / 'episode-state.json'
+        record = _json.loads(state.read_text(encoding='utf-8'))
+        record['stages']['topic']['date'] = '2026-01-01'
+        state.write_text(_json.dumps(record), encoding='utf-8')
+        errs = E.closed_packet_proof_errors([row], root=root)
+        self.assertTrue(any('seal does not verify' in e
+                            for e in errs), errs)
+
     def test_fixture_records_are_never_closed(self):
         # The carve-out is keyed to the listed repository
         # paths only: an unlisted record (every fixture, every

@@ -781,20 +781,13 @@ ATTESTATION_RULES = {
 # construction). From episode 18 their attestation line is
 # deleted: not demanded, and refused if present (the D6
 # pattern) — never keep both declaration and check.
-# X5 and X7 are NOT deleted (red-team landed 1,
-# seventh verdict C): the x5 conversion is shadow and
-# does not decide until the flip, _quote_errors never
-# consults the cited source, and an empty/omitting
-# plan seals a made-up quotation — deleting either
-# attestation at E18 loses coverage before the
-# replacement decides. Both stay demanded until
-# stage.x5_exact_quote decides. (Superseded text
-# follows for the record:) X5 is NOT deleted: its conversion
-# (stage.x5_exact_quote) is shadow and does not decide
-# until the flip, and the old _quote_errors half never
-# consults the cited source — deleting the attestation
-# at E18 would lose coverage before the replacement
-# decides. It stays demanded until x5 decides.
+# X5 and X7 era truth (Batch 4, 2026-12-11): their
+# attestation stayed demanded at E18 (red-team landed 1 —
+# the x5 conversion was shadow and did not decide until
+# the flip, so deleting at E18 would have lost coverage);
+# the flip has happened and from episode 19 both are
+# line-covered (LINE_COVERED_ATTESTATION_RULES below),
+# attestation refused if present. E18 keeps its form.
 # Earlier entries keep the attestation form exactly as
 # sealed. The other 37 stay: 12 pure-human (T1, T3, T4,
 # M2, X6, V7, D1, D2, D3, D8, D10, F5 — the named human
@@ -1616,6 +1609,21 @@ def _record_relpath(record_path):
 # closed (the pre-migration behaviour); a malformed list is a
 # structural error that fails every check loudly rather than
 # silently changing any verdict.
+#
+# Batch 4 (2026-12-11): listing a packet is not proof. The
+# real list is validated on every read
+# (closed_packet_proof_errors): each entry must be an
+# episode packet record whose seal chain verifies (record
+# seal hash, predecessor chain, receipt-chain order) AND
+# whose episode carries a publication record in
+# docs/series-catalogue.json (published with a video_id, or
+# scheduled with a publish_date — E16/E17 closed while
+# scheduled). An in-production or unrecorded episode, a
+# missing/tampered record, or a path outside the packet
+# shape fails every check loudly; hand-editing the list
+# alone closes nothing. The test-sentinel override list is
+# exempt from proof (fixture copies are not episodes); it
+# is honoured only with the sentinel, never in production.
 # ------------------------------------------------------------------
 
 CLOSED_PACKETS_ENV = 'EPISODE_STATE_CLOSED_PACKETS'
@@ -1633,10 +1641,100 @@ def _closed_packets_path():
             / 'ledger' / 'closed-packets.json')
 
 
+_CLOSED_PACKET_RE = re.compile(
+    r'^docs/ledger/task/e(\d+)-[^/]+/episode-state\.json$')
+
+_CLOSED_PROOF_CACHE = {}
+
+
+def closed_packet_proof_errors(rows, root=None, catalogue=None):
+    """Proof errors for a proposed closed-packet list.
+
+    Every row must name an episode packet record
+    (docs/ledger/task/e<N>-.../episode-state.json) that
+    exists under `root`, whose seal chain verifies (load()
+    record seal, _chain_errors, _receipt_chain_errors), and
+    whose episode N carries a publication record in the
+    series catalogue: published with a video_id, or
+    scheduled with a publish_date. Anything else — an
+    in-production episode, a missing or tampered record, a
+    foreign path — is an error, so appending a path to
+    closed-packets.json by hand closes nothing (Batch 4).
+    """
+    root = (Path(root) if root is not None else
+            Path(__file__).resolve().parents[4])
+    if catalogue is None:
+        cat_path = root / 'docs' / 'series-catalogue.json'
+        try:
+            catalogue = json.loads(
+                cat_path.read_text(encoding='utf-8'))
+        except (OSError, ValueError) as exc:
+            return ['the series catalogue is unreadable, so no '
+                    'closed packet can prove publication: ' +
+                    str(cat_path) + ': ' + str(exc)]
+    published = {}
+    for entry in catalogue.get('published') or []:
+        if isinstance(entry, dict) and entry.get('video_id'):
+            published[entry.get('n')] = entry
+    scheduled = {}
+    for entry in catalogue.get('scheduled') or []:
+        if isinstance(entry, dict) and entry.get('publish_date'):
+            scheduled[entry.get('n')] = entry
+    errors = []
+    for row in rows:
+        m = _CLOSED_PACKET_RE.match(row)
+        if not m:
+            errors.append(
+                'closed packet ' + row + ' is not an episode '
+                'packet record path '
+                '(docs/ledger/task/e<N>-.../episode-state.json)')
+            continue
+        n = int(m.group(1))
+        if n not in published and n not in scheduled:
+            errors.append(
+                'closed packet ' + row + ' has no publication '
+                'record: episode ' + str(n) + ' is neither '
+                'published (with video_id) nor scheduled '
+                '(with publish_date) in '
+                'docs/series-catalogue.json')
+            continue
+        record_path = root / row
+        try:
+            record = load(record_path)
+        except ValueError as exc:
+            errors.append(
+                'closed packet ' + row + ' seal does not '
+                'verify: ' + str(exc))
+            continue
+        stages = record.get('stages')
+        if not isinstance(stages, dict) or not stages:
+            errors.append(
+                'closed packet ' + row + ' carries no sealed '
+                'stages')
+            continue
+        episode = record.get('episode')
+        if isinstance(episode, str) and episode.strip():
+            em = re.match(r'^e(\d+)(?:-|$)', episode.strip())
+            if not em or int(em.group(1)) != n:
+                errors.append(
+                    'closed packet ' + row + ' episode identity '
+                    + repr(episode) + ' does not match episode '
+                    + str(n))
+                continue
+        for err in (_chain_errors(record) +
+                    _receipt_chain_errors(record)):
+            errors.append(
+                'closed packet ' + row + ' seal chain: ' + err)
+    return errors
+
+
 def _closed_packet_paths():
     """The closed-packet set: (frozenset of repository-relative
     record paths, errors). A missing list is the empty set with
-    no error — nothing is closed until a packet is listed."""
+    no error — nothing is closed until a packet is listed.
+    The real list must also prove itself
+    (closed_packet_proof_errors); the test-sentinel override
+    list is exempt (fixture copies are not episodes)."""
     path = _closed_packets_path()
     if not path.is_file():
         return frozenset(), []
@@ -1654,6 +1752,30 @@ def _closed_packet_paths():
     if len(set(rows)) != len(rows):
         return None, ['the closed-packets list names a record '
                       'path twice: ' + str(path)]
+    override = os.environ.get(CLOSED_PACKETS_ENV)
+    if not (override and os.environ.get(TEST_SENTINEL_ENV)):
+        # Real list: proof, cached on the list + catalogue +
+        # record file stamps so the ledger sweep does not
+        # re-verify fourteen seals per stage check.
+        root = Path(__file__).resolve().parents[4]
+        stamps = []
+        for cand in [path, root / 'docs' /
+                     'series-catalogue.json'] + \
+                [root / r for r in rows]:
+            try:
+                st = cand.stat()
+                stamps.append((str(cand), st.st_mtime_ns,
+                               st.st_size))
+            except OSError:
+                stamps.append((str(cand), None, None))
+        key = tuple(stamps)
+        if key not in _CLOSED_PROOF_CACHE:
+            _CLOSED_PROOF_CACHE.clear()
+            _CLOSED_PROOF_CACHE[key] = \
+                closed_packet_proof_errors(rows, root=root)
+        proof = _CLOSED_PROOF_CACHE[key]
+        if proof:
+            return None, list(proof)
     return frozenset(rows), []
 
 

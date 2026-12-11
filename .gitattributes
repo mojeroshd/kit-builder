@@ -61,3 +61,18 @@ docs/ledger/**/*.zip binary
 docs/ledger/**/*.mp4 binary
 docs/ledger/**/*.wav binary
 docs/ledger/**/*.mp3 binary
+# Closed-packet CSVs whose sealed blobs carry CRLF (Batch 4,
+# 2026-12-11): the ledger text rule above (eol=lf) made a
+# fresh clone show these five frozen files as modified —
+# checkout rewrote CRLF to LF, then the clean filter hashed
+# different bytes than the blob. They are hash-bound closed
+# packet content and must never be rewritten in either
+# direction, so they are exempt from text conversion
+# entirely (-text). Their blob bytes and recorded hashes
+# are unchanged; open-packet CSVs keep eol=lf (written
+# LF-only, RUNBOOK working conventions).
+docs/ledger/task/e1-1929/Episode_Claim_Ledger_1929-crash_E1.csv -text
+docs/ledger/task/e3-1907/Episode_Claim_Ledger_1907-panic_E3.csv -text
+docs/ledger/task/e4-1832/Episode_Claim_Ledger_1832-bank-war_E4.csv -text
+docs/ledger/task/e5-1873/Episode_Claim_Ledger_1873-crime-of-73_E5.csv -text
+docs/ledger/task/e6-wildcat/Episode_Claim_Ledger_1837-wildcat_E6.csv -text
