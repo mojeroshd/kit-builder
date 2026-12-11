@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate-1 topic-check for ONE candidate on the yt_outlier quota transport (3 searches + stats). Evidence: docs/PER-VIDEO-CHECKLIST.md."""
+"""Gate-1 topic-check for ONE candidate on the yt_outlier quota transport (3 searches + stats). Evidence: docs/PRODUCTION-LINE.md."""
 import argparse
 import json
 import sys

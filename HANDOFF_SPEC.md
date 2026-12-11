@@ -1,6 +1,6 @@
 > Scope: contract. Active rules: docs/RULES.md.
 
-> **Latest release: 1987-black-monday-e1-handoff-v31 (v3.1)**. Consumer verification below describes this private release. The remaining v2 material is historical.
+> **Latest release: 1987-black-monday-e1-handoff-v31 (v3.1)**. Consumer verification below describes this release (the repo is public while the GitHub Actions quota requires it, private again when the quota resets — docs/RULES.md K09; release assets on a public repo are public). The remaining v2 material is historical.
 
 # Phase 1 → video builder handoff: v3.1, with historical v2 reference
 
@@ -18,7 +18,7 @@ modules. Never copy individual verifier files: a partial copy failed because a
 schema was missing. Do not use a shallow, sparse or partial clone.
 
 The commands below are self-contained. Start in a new empty directory on Linux
-with Git and Python 3.13, network access to this private repository, and a
+with Git and Python 3.13, network access to this repository (public while the Actions quota requires it; authenticate for pushes and whenever prompted), and a
 repository-scoped token already supplied in the `KIT_GITHUB_TOKEN` environment
 variable, read from the owner-only 0600 setup-token file outside the repository
 as required by C13. Do not put the token in a remote URL, command output or this

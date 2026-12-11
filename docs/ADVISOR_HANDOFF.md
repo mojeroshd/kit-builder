@@ -13,7 +13,7 @@ This page is a pointer page, not a record: it carries no head, count or verdict 
 
 ## Where things live
 
-Rules: [docs/RULES.md](RULES.md) (the only active rule source). Stage checklists: [docs/STAGE_RULES.md](STAGE_RULES.md). Owner decisions: [docs/DECISIONS.md](DECISIONS.md) (append-only; this page links to the register and never restates a decision). Operations: [docs/RUNBOOK.md](RUNBOOK.md). Roadmap: [PROJECT.md](../PROJECT.md). Entry order: [AGENTS.md](../AGENTS.md) (Step 0), then the reads above.
+Rules: [docs/RULES.md](RULES.md) (the only active rule source). Stage checklists: [docs/STAGE_RULES.md](STAGE_RULES.md). Episode status: [docs/series-catalogue.json](series-catalogue.json) (single live status). Owner-decision history: [docs/DECISIONS.md](DECISIONS.md) (append-only log; not required reading, not instructions; this page links to the register and never restates a decision). Operations: [docs/RUNBOOK.md](RUNBOOK.md). Roadmap: [PROJECT.md](../PROJECT.md). Entry order: [AGENTS.md](../AGENTS.md) (Step 0), then the reads above.
 
 ## Standing duties
 

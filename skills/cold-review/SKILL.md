@@ -3,7 +3,7 @@ name: cold-review
 description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Gemini API defect pass) is invoked, fails, or returns findings.
 ---
 
-# Cold Review — the cold first-viewer review of rendered video samples
+# Cold Review — the cold first-viewer review of the final film (F7/F8)
 
 > Written for this toolchain, 2026-11-22, from the owner's settled rulings and the recorded production practice; no upstream.
 

@@ -573,7 +573,7 @@ AUDIT_SEAL_FROM_EPISODE = 18
 COMPARISON_FLOOR_FROM_EPISODE = 19
 # Gate-1 demand evidence (external verifier verdict,
 # 2026-12-10, item 4; policy docs/DECISIONS.md 2026-12-10
-# demand-evidence strengthening + docs/PER-VIDEO-CHECKLIST.md):
+# demand-evidence strengthening + docs/PRODUCTION-LINE.md):
 # the demand policy was prose only — a topic could seal with
 # no autocomplete / Trends / outlier artifact recorded. From
 # this episode the topic seal machine-checks the three typed,
@@ -605,7 +605,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # step-by-step line, docs/PRODUCTION-LINE.md; no stage
 # advances until its checklist is ticked complete. Before
 # this, ticking was attestation presence (declared, not
-# evidenced) plus prose checklists (PER-VIDEO-CHECKLIST)
+# evidenced) plus prose checklists (the former per-video checklist)
 # no seal read — every episode found a new defect class
 # downstream (E18: a wrong figure caught only after
 # narration + scenes + render). From this episode every

@@ -1354,10 +1354,11 @@ class Waivers(EpisodeStateFixture):
 
 
 class ExceptionsRegisterDocs(unittest.TestCase):
-    """The register's two renderings — docs/exceptions-register.json
-    (machine) and the STAGE_RULES.md table (human) — must not drift."""
+    """docs/exceptions-register.json is the single source
+    (Batch A, 2026-12-10): STAGE_RULES.md carries a pointer,
+    not a markdown copy of the rows."""
 
-    def test_stage_rules_table_matches_register_file(self):
+    def test_register_json_is_single_source(self):
         old = os.environ.pop(E.REGISTER_ENV, None)
         try:
             by_id, errors = E._load_register()
@@ -1365,20 +1366,14 @@ class ExceptionsRegisterDocs(unittest.TestCase):
             if old is not None:
                 os.environ[E.REGISTER_ENV] = old
         self.assertEqual(errors, [])
+        self.assertTrue(by_id)
         text = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
         section = text.split('## Exceptions register', 1)[1]
-        rows = []
-        for line in section.splitlines():
-            if not line.startswith('|'):
-                continue
-            cells = [c.strip() for c in line.strip().strip('|').split('|')]
-            if cells[0] == 'ID' or cells[0].startswith('---'):
-                continue
-            rows.append(tuple(cells))
-        from_json = [(r['id'], r['rule'], r['path'], r['reason'],
-                      r['owner'], r['expires'])
-                     for r in by_id.values()]
-        self.assertEqual(sorted(rows), sorted(from_json))
+        self.assertIn('docs/exceptions-register.json', section)
+        self.assertIn('single source', section)
+        rows = [line for line in section.splitlines()
+                if line.startswith('| W')]
+        self.assertEqual([], rows)
 
 
 class ClosedPacketsHashOnly(EpisodeStateFixture):

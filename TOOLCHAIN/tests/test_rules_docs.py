@@ -56,7 +56,6 @@ CLASSIFICATION = {
     'docs/DECISIONS.md': ('active', 'owner decisions'),
     'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
-    'docs/PER-VIDEO-CHECKLIST.md': ('rules', 'per-video checklist'),
     'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
     'docs/CONTROL-PLAN.md': ('contract', 'failure-mode control plan'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
@@ -374,7 +373,8 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
 ACTIVE_PROSE_DOCS = ('docs/RULES.md', 'docs/STAGE_RULES.md', 'docs/RUNBOOK.md',
                      'docs/CHANNEL.md', 'docs/AGENT-DOCTRINE.md', 'PROJECT.md',
                      'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md',
-                     'docs/CAPABILITIES.md')
+                     'docs/CAPABILITIES.md', 'docs/PRODUCTION-LINE.md',
+                     'HANDOFF_SPEC.md')
 SUPERSEDED_PHRASES = (
     'one video per day', 'within the daily cap', 'next free daily slot',
     'repository must be private', 'Both repos stay private',
@@ -398,6 +398,12 @@ SUPERSEDED_PHRASES = (
     'Analytics API BLOCKED on scope',
     'today every Analytics row is 403-blocked',
     '403-blocked and Studio-filled',
+    # Batch A scatter-audit (2026-12-10): one home per rule.
+    'never run one flat bed under the whole episode',
+    'owner stop: yes',
+    'the owner reviews every rendered test video directly',
+    'network access to this private repository',
+    'docs/PER-VIDEO-CHECKLIST.md',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -560,23 +566,26 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('[PROJECT.md](../PROJECT.md)', handoff)
         self.assertNotRegex(handoff, r'(?m)^## (?:Ordered open work|Backlog)$')
         advisor = (ROOT / 'docs/ADVISOR_START.md').read_text(encoding='utf-8')
-        self.assertLess(advisor.index('Studio docs/CATALOG.md'), advisor.index('PROJECT.md'))
-        self.assertLess(advisor.index('PROJECT.md'), advisor.index('TOOLCHAIN/RULES/experience-journal.jsonl'))
+        self.assertLess(advisor.index('docs/RULES.md'),
+                        advisor.index('docs/PRODUCTION-LINE.md'))
+        self.assertLess(advisor.index('docs/PRODUCTION-LINE.md'),
+                        advisor.index('docs/STAGE_RULES.md'))
+        self.assertLess(advisor.index('docs/STAGE_RULES.md'),
+                        advisor.index('TOOLCHAIN/RULES/experience-journal.jsonl'))
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
         self.assertIn('Each repository merges independently once its own active tests pass.', rules)
         self.assertIn('Never run `--extended` legacy comparisons.', rules)
-        s50 = re.findall(r'(?m)^- \[S50\] .+$', rules)
-        self.assertEqual(1, len(s50))
-        for clause in (
-            'captions (delivered as synced captions.srt, with burned-in video captions omitted when burnInCaptions is false) match the handoff word for word',
-            'caption legibility and safe frame on every frame when burned-in captions are enabled (or verified absence of burned-in caption boxes when burnInCaptions is false)',
-            'text, numbers and foreground SVG shapes/boxes/bars/axes in graphics do not jitter, shimmer or drift relative to each other unless the motion is intended (all foreground graphic shapes and their text share the same stationary screen layer outside scaling/drifting camera layers, whole-pixel positions, tabular digits for changing numbers)',
-        ):
-            with self.subTest(clause=clause):
-                self.assertIn(clause, s50[0])
-        self.assertIn('in any graphic, map, chart, timeline or caption, no content value, year, name or label that the narration states becomes visible before its word is spoken (one-frame lead allowed); neutral scaffolding that the narration does not state (axis ticks, units, scale marks, unlabelled date gridlines) and printed text on archival document excerpts may be visible sharp from the shot start, while the document highlight band sweeps on its spoken trigger cue (one-frame lead allowed);', rules)
+        # S50 retired (Batch A, 2026-12-10): the lean-path rule is
+        # deleted from active rules; its live residues point at
+        # C03 (check-list closure, A15/F5) and the RUNBOOK caption
+        # rule (P3). No active doc may cite S50 as authority.
+        self.assertEqual([], re.findall(r'(?m)^- \[S50\] .+$', rules))
+        self.assertNotIn('within S50', rules)
+        stage = (ROOT / 'docs/STAGE_RULES.md').read_text(encoding='utf-8')
+        self.assertNotIn('[S50]', stage)
+        self.assertIn('docs/RULES.md [C03]', stage)
         self.maxDiff = None
         self.assertEqual([], review_markdown(ROOT, CLASSIFICATION), 'Markdown review failed')
 
@@ -632,7 +641,13 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual([], cap_parity_errors(readme, rules, audio.replace('<= 5', '< 5'), comments, cli))
 
     def test_comment_collection_order_and_stop_safeguards(self):
-        runbook = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        # Legacy v3.1 body archived (Batch A); the safeguards are
+        # asserted on the archive, and the active RUNBOOK must not
+        # carry the legacy owner-stop route.
+        runbook = (ROOT / 'docs/archive/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8')
+        active = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
+        self.assertNotIn('owner stop: yes', active)
+        self.assertIn('only owner act is the final viewing', active)
         self.assertEqual(1, runbook.count('legacy, EP2 reproduction only; not an approved route for new projects'))
         self.assertIn('planning-only packets never authorize execution', runbook)
         self.assertIn('topic receipt and code caps', runbook)
@@ -650,14 +665,15 @@ class RulesDocumentation(unittest.TestCase):
         self.assertNotIn('only if that route fails for any reason', paragraph)
 
     def test_runbook_front_commands_match_cli_parser(self):
-        resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## New-project', 1)[0]
-        self.assertIn('newest full checkpoint of the latest stage', resume)
-        self.assertIn('newer task ledgers and release assets', resume)
-        self.assertIn('all required owner attachments through the next owner stop', resume)
+        resume = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## New chat resume', 1)[1].split('## Studio', 1)[0]
+        self.assertIn('docs/PRODUCTION-LINE.md', resume)
+        self.assertNotIn('next owner stop', resume)
+        self.assertIn('exact recorded checkpoint', resume)
+        self.assertIn('only owner act is the final viewing', resume)
         sys.path.insert(0, str(ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'))
         try:
             import front_cli
-            lines = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').splitlines()
+            lines = (ROOT / 'docs/archive/RUNBOOK-legacy-v31.md').read_text(encoding='utf-8').splitlines()
             commands = [line.strip() for line in lines
                         if line.strip().startswith('python3 -B TOOLCHAIN/run.py front ')]
             self.assertGreaterEqual(len(commands), 15, 'Expected the operational front commands')
@@ -695,15 +711,17 @@ class RulesDocumentation(unittest.TestCase):
         # legacy three-video cap) and the publication
         # read-back duty; Arkivism sits in the image-stage
         # checklist proper, licence from the original page.
+        legacy = ' '.join((ROOT / 'docs/archive/RUNBOOK-legacy-v31.md')
+                          .read_text(encoding='utf-8').split())
+        self.assertIn('uncapped competitor audit', legacy)
+        self.assertIn('no three-video cap', legacy)
         runbook = ' '.join((ROOT / 'docs/RUNBOOK.md')
                            .read_text(encoding='utf-8').split())
-        self.assertIn('uncapped competitor audit', runbook)
-        self.assertIn('no three-video cap', runbook)
         self.assertIn('Publication verification supplies the '
                       'channel read-back', runbook)
         self.assertIn('channel_read_back=', runbook)
         checklist = ' '.join(
-            (ROOT / 'docs/PER-VIDEO-CHECKLIST.md')
+            (ROOT / 'docs/PRODUCTION-LINE.md')
             .read_text(encoding='utf-8').split())
         self.assertIn('arkivism_searched: Y/N', checklist)
         self.assertIn('licence binds from the ORIGINAL '
@@ -727,7 +745,7 @@ class RulesDocumentation(unittest.TestCase):
                            'docs/audit/<pack-name>/',
                            'never as chat attachments'
                            if name != 'CHECKLIST' else
-                           'never sent to the owner'):
+                           'never sent to the owner as chat attachments'):
                 self.assertIn(phrase, text, f'{name}: {phrase}')
         taste = ' '.join((ROOT / 'skills/channel-taste/'
                           'SKILL.md').read_text(
@@ -742,34 +760,34 @@ class RulesDocumentation(unittest.TestCase):
 
     def test_agent_entry_points_to_both_sources(self):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
-        section = entry.split('## Read before each step', 1)[1].split('\n\nFor repository-specific', 1)[0]
-        for label in ('Gate 1 — Topic & Research', 'Gate 2 — Script & Text Lock (~1,500 words)',
-                      'Gate 3 — Voice (audio & ASR)', 'Gate 4 — Scene design, samples & full render',
-                      'Gate 5 — Publication (final package)'):
-            self.assertEqual(1, section.count(label), label)
-        for term in ('L221, L290', 'L206, L291', 'L292–L294, L301–L303', 'L295–L300',
-                     'TOOLCHAIN/RULES/thumbnail-policy.md', 'scripts/youtube_upload.py'):
-            self.assertIn(term, section)
-        # Each named lesson must be actively routed at its gate in both entry and runbook.
+        # Reading order (Batch A): RULES -> PRODUCTION-LINE ->
+        # that station's STAGE_RULES section; no gate table into
+        # legacy TOOLCHAIN/RULES, DECISIONS not required reading.
+        self.assertLess(entry.index('docs/RULES.md'),
+                        entry.index('docs/PRODUCTION-LINE.md'))
+        self.assertLess(entry.index('docs/PRODUCTION-LINE.md'),
+                        entry.index("station's section of `docs/STAGE_RULES.md`"))
+        self.assertNotIn('| Gate ', entry)
+        self.assertNotIn('TOOLCHAIN/RULES/audience-selection.md', entry)
+        self.assertNotIn('TOOLCHAIN/RULES/thumbnail-policy.md', entry)
+        self.assertIn('not required reading and not instructions', entry)
+        for term in ('scripts/stage_preflight.py', '--gate', '--project',
+                     '--review-ready', '--packet', '--confirm-plan',
+                     '--release-target', 'scripts/append_lesson.py',
+                     'only owner act is the final viewing'):
+            self.assertIn(term, entry)
+        # Lesson routing has one home: stage_preflight LESSONS.
         sys.path.insert(0, str(ROOT / 'scripts'))
         try:
             from stage_preflight import LESSONS
-            quick_routing = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## Friction quick reference', 1)[1]
-            for gate, ids in LESSONS.items():
-                row = next(line for line in section.splitlines() if f'| Gate {gate} —' in line)
-                qrow = next(line for line in quick_routing.splitlines() if line.startswith(f'**Gate {gate} —'))
-                for number in ids:
-                    self.assertIn(f'L{number}', row)
-                    self.assertIn(f'L{number}', qrow)
-            self.assertEqual(set(range(304, 327)) | {364, 365, 366}, set().union(*(set(ids) for ids in LESSONS.values())))
-            for term in ('scripts/stage_preflight.py', '--gate', '--project', '--confirm-plan', '--release-target', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
-                self.assertIn(term, section)
-            for term in ('consent_sha256', 'DownSub.com', 'Sweet-Spot', 'scripts/append_lesson.py'):
-                self.assertIn(term, quick_routing)
+            self.assertEqual(set(range(304, 327)) | {364, 365, 366},
+                             set().union(*(set(ids)
+                                           for ids in LESSONS.values())))
         finally:
             sys.path.pop(0)
         self.assertFalse((ROOT / 'docs/ADVISOR_SKILL.md').exists())
         self.assertNotIn('docs/ADVISOR_SKILL.md', CLASSIFICATION)
+        self.assertFalse((ROOT / 'docs/PER-VIDEO-CHECKLIST.md').exists())
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         for phrase in ('credit external archival evidence on screen (never display an on-screen Source credit for owner-supplied atmosphere art)',
                        'distribute cleared archival photographs across the episode rather than relying on repetitive background plates',
@@ -780,12 +798,7 @@ class RulesDocumentation(unittest.TestCase):
                        'three 20-second samples (beginning, middle and end)',
                        'Distribute cleared archival photographs across the episode', 'decorative two-word text slides'):
             self.assertIn(phrase, channel)
-        quick = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8').split('## Friction quick reference', 1)[1]
-        for number in range(290, 304):
-            self.assertIn(f'L{number}', quick)
-
-        text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
-        self.assertIn('docs/RULES.md', text)
+        text = entry
         self.assertIn('TOOLCHAIN/RULES/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
@@ -925,7 +938,7 @@ class RulesDocumentation(unittest.TestCase):
         personal = re.compile(
             r'[A-Za-z0-9._%+-]+@(gmail|atomicmail)\.[A-Za-z]{2,}')
         for name in ('docs/DECISIONS.md', 'docs/RUNBOOK.md',
-                     'docs/PER-VIDEO-CHECKLIST.md'):
+                     'docs/PRODUCTION-LINE.md'):
             self.assertEqual([], personal.findall(
                 (ROOT / name).read_text(encoding='utf-8')), name)
 

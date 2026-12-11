@@ -69,7 +69,7 @@ through which route, and where it stops working. Last updated 2026-12-10.
 Project-free entries in `scripts/` on the existing yt_outlier quota
 transport (state/quota ledger in `runtime/yt-revival/`, retries forced
 to 0, every spend recorded in the dated output file). Wired into
-docs/PER-VIDEO-CHECKLIST.md.
+docs/PRODUCTION-LINE.md (station 1).
 
 - **Topic check per candidate:** `scripts/gate1_topic_check.py
   --topic T --query Q --match TERMS --out DIR` — 3 searches + stats.

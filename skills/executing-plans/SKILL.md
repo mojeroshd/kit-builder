@@ -11,8 +11,9 @@ description: Use when executing an implementation plan in the current session as
 > final whole-branch review are upstream, verbatim in substance. What changed is
 > listed in `ADAPTATION.md`: the superpowers script paths are stripped (extractions
 > are done in our tooling or by hand), the plan/ledger home is the kit task ledger,
-> the final review routes through our doubt/cold-review machinery, and our standing
-> stops override upstream's "rulings, not stalls."
+> the final review routes through our doubt/cold-review machinery, and production
+> stages are scoped out of this skill entirely (docs/RULES.md C16:
+> no owner stops; the only owner act is the final viewing).
 
 ## Overview
 
@@ -30,7 +31,12 @@ Execute the plan yourself, task by task, in this session: no implementer subagen
 
 **Rulings, not stalls — inside already-approved work only.** Conflicts, ambiguities, plan defects — decide them. The spec is the binding authority, the plan is its argument, and your judgment settles what neither answers. Record every decision in the ledger as `Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep going. Deviating from the plan without a ledgered ruling is a decision made in secret.
 
-**Our standing stops OVERRIDE "rulings, not stalls."** No ruling — however well-reasoned, however small the apparent cost if wrong — carries work past: the **samples checkpoint** (production stops at the test-sample stage and waits for the owner's and the cold reviewers' flaws), the **five owner gates (kit C16)**, **full-render permission** (a full render runs only with the owner's explicit permission), or the **autonomy suspension** in force since 2026-11-20 (no full render, upload, or automatic continuation until the owner declares a stable method). At any of those, work stops regardless of any ruling. See Stops.
+**Production is scoped out.** This skill never runs a production
+stage: no samples checkpoint, no owner gates, no full-render
+permission and no autonomy suspension exist to stop at (full
+autonomy, docs/RULES.md C16–C17; the only owner act is the final
+viewing). Episode work follows docs/PRODUCTION-LINE.md, not a
+plan executed under this skill. See Stops.
 
 ## When to Use
 
@@ -137,18 +143,25 @@ A finding you decide not to fix is a ruling — `Final: Ruling: <finding> — <w
 
 Before you delete anything, collect every ledger line containing `Ruling:` into your final message under "Rulings I made", in the order you made them, each with what it costs if wrong, and every `minor (deferred)` line under "Deferred minors". Both lists are exhaustive. Your final message is the only place the decisions you took on the owner's behalf — and the findings you chose not to act on — reach them.
 
-**Finishing is owner-gated where our standing stops say so.** Upstream deleted the plan workspace when the final review was clean and handed off to a branch-finishing skill; here there is no per-plan workspace to delete (the ledger stays as the record), and no merge, publish, full render, or passage of the samples checkpoint happens on this skill's authority. When the final review is clean and its fixes are committed, report — rulings and deferred minors included — and stop at the gate that applies. The kit house route (task branch → temporary worktree from `origin/main` → merge-and-delete) runs only when the owner-gated step is cleared.
+**Finishing follows the house route.** Upstream deleted the plan
+workspace when the final review was clean and handed off to a
+branch-finishing skill; here there is no per-plan workspace to
+delete (the ledger stays as the record). When the final review is
+clean and its fixes are committed, report — rulings and deferred
+minors included — and land via the kit house route (task branch →
+temporary worktree from `origin/main` → merge-and-delete) under
+the standing merge authority (docs/RULES.md C40).
 
 ## Stops
 
-These stop you — and, for items 5–6, **no ruling overrides them**:
+These stop you — **no ruling overrides them**:
 
 1. An irreversible or destructive operation.
 2. A security-sensitive action.
 3. A side effect outside this worktree that norms say you ask about first (a merge, a push to a shared branch, a publish).
 4. A plan so broken that every path forward is a guess.
-5. **The samples checkpoint** — production stops at the test-sample stage and waits for the owner's and the cold reviewers' flaws.
-6. **The five owner gates (kit C16), full-render permission, and the autonomy suspension** — a full render, an upload, or any automatic continuation past a gated stage runs only on the owner's explicit word, regardless of any ruling recorded in the ledger.
+5. **A production stage** — episode production is scoped out of this skill (docs/PRODUCTION-LINE.md governs it; no owner stops exist there, docs/RULES.md C16). Hand it back to the production line instead of executing it as a plan.
+6. **The C16 sensitive list** — deleting a video, the channel or a GitHub repository, or a blocker unsolvable after genuine search.
 
 For those, stop and ask.
 
@@ -168,7 +181,7 @@ For those, stop and ask.
 | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
-| "My ruling covers this gate — it's low-risk" | Standing stops are not ruling material. The samples checkpoint, the five owner gates (C16), full-render permission and the autonomy suspension stop work regardless of any ruling. |
+| "My ruling covers this gate — it's low-risk" | Stops are not ruling material. A production stage and the C16 sensitive list stop this skill regardless of any ruling. |
 | "This is basically low-risk, inline is fine" | The scope is well-specified, low-risk kit work. If you have to argue the work into the scope, it belongs in `subagent-driven-development`. |
 
 ## Verification
@@ -183,4 +196,4 @@ Before claiming a run complete:
 - [ ] Exactly one fresh whole-branch review ran, routed through `doubt-driven-development` / the cold-review routes — not a new review seat, and not the author's own read (or, without a subagent tool, a ledgered self-review declared as such)
 - [ ] Critical/Important findings got one TDD-verified fix pass with a green suite; minors are ledgered as deferred, not fixed
 - [ ] The final message lists every ruling and every deferred minor, exhaustively
-- [ ] No standing stop was crossed on a ruling: samples checkpoint, five owner gates (C16), full-render permission, autonomy suspension
+- [ ] No stop was crossed on a ruling: no production stage executed under this skill, no C16 sensitive-list action

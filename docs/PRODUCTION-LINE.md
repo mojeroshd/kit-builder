@@ -37,31 +37,55 @@ Record with `scripts/episode_state.py record ... --line-checklist FILE`
 ## The line
 
 Stations in order; the state stage that seals each station in
-parentheses. Detail rules stay in `docs/STAGE_RULES.md` and
-`docs/PER-VIDEO-CHECKLIST.md`; this file is the one ordered
-line and names the evidence each tick must bind.
+parentheses. Detail rules stay in `docs/STAGE_RULES.md`; this
+file is the one ordered line and names the evidence each tick
+must bind. (It absorbed the former per-video checklist,
+2026-12-10: before text lock, the station 1–3 items are
+presented as one checklist — every item either done with its
+evidence named, or explicitly not done with the reason; a
+silent gap fails the checklist and text does not lock over an
+unexplained item. Missing or negative demand evidence is
+stated, not dressed up.)
 
 ### 1. Topic + demand (`topic`)
 - [ ] `demand_evidence` — exact target query + dated, typed,
       hash-bound autocomplete / Trends / outlier artifacts
       (rule T6; evidence: the demand-evidence record file).
+      Routes: `scripts/gate1_autocomplete.py`,
+      `scripts/gate1_trends.py`, `scripts/gate1_outlier.py`
+      (small-channel videos far above their subscriber base)
+      and the per-candidate `scripts/gate1_topic_check.py`;
+      routes and limits in docs/CAPABILITIES.md.
 - [ ] `catalogue_updated` — series catalogue updated: topic
       committed, queue head is the next episode (evidence:
       catalogue snapshot or the marking record).
 
 ### 2. Competitor audit (`comparison`)
-- [ ] `competitor_transcripts_comments` — every selected
-      competitor's transcript (or recorded no-captions) +
-      commentThreads comments, per-competitor floor (M1;
-      evidence: comparison_evidence record).
+- [ ] `competitor_transcripts_comments` — top competitor
+      videos for the exact query (no three-video cap); every
+      selected competitor's transcript (or recorded
+      no-captions; `scripts/transcript_fetch.py` into the
+      packet, typed SHA-256 manifest) + top comments read
+      (`scripts/comment_mining.py` per competitor, 1 quota
+      unit per video), audience wants/requests/corrections
+      noted; a competitor set with no comment evidence is
+      recorded as such. Per-competitor floor (M1; evidence:
+      comparison_evidence record).
 - [ ] `content_gap` — gap table: covered / missed / our
       primary-source angle (evidence: gap table file).
 - [ ] `angle_hook` — angle in one line + opening hook
       (evidence: angle record).
 - [ ] `titles_3` — 3 query-first titles (evidence: titles file).
-- [ ] `thumbnails_3` — 3 thumbnails, or the 3 prompts/angles
-      recorded where images follow text lock; Test & Compare
-      only at ≥3,000 expected impressions (evidence:
+- [ ] `thumbnails_3` — 3 thumbnails made by the agent in
+      Google Flow (Nano Banana 2.1, 16:9, x4; every prompt
+      contains "YouTube Thumbnail"; 3 prompts = 12 images;
+      best image per thumbnail picked; text typeset by the
+      agent at exactly 1280×720), or the 3 prompts/angles
+      recorded where images follow text lock and the images
+      checked against this list when made. Three concepts are
+      always prepared; Test & Compare only at ≥3,000 expected
+      impressions, else the single best query-first
+      title+thumbnail pair ships (evidence:
       thumbnails/prompts record).
 
 ### 3. Research verified → text lock (`text_lock`)
@@ -88,10 +112,13 @@ line and names the evidence each tick must bind.
       (V5; evidence: listening-check record).
 
 ### 5. Images + scenes + sample (`scene_sample`)
-- [ ] `images_licences` — Arkivism searched
-      (`arkivism_searched: Y/N` in the pool record); every
-      image's licence bound from the ORIGINAL source page
-      (D4; evidence: pool record).
+- [ ] `images_licences` — Arkivism (arkivism.com) searched
+      as the discovery front-end before archive-by-archive
+      hunting (`arkivism_searched: Y/N` in the pool record, N
+      only with the reason); Arkivism's public-domain label
+      is a pre-filter, never proof — every image's licence
+      binds from the ORIGINAL source page only, never from
+      Arkivism's label (D4; evidence: pool record).
 - [ ] `scenes_built` — full scene set built: counting number
       cards, eye-aimed zooms, readable labels, music bed
       covering the whole film (evidence: shot list /
@@ -110,8 +137,10 @@ line and names the evidence each tick must bind.
       film integrity, word-sync, framing (evidence: gates
       record).
 - [ ] `cold_review` — independent cold pass over the exact
-      film (one 480p ~17 MB copy for all reviewers), every
-      finding triaged (F7; evidence: cold-review triage).
+      film, run by the agent itself (one 480p ~17 MB copy
+      for all reviewers; the owner is never handed a link or
+      prompt to run), every finding triaged (F7; evidence:
+      cold-review triage).
 
 ### 7. Owner viewing → publish → seeding/Shorts (`final_package`)
 - [ ] `owner_viewing_approval` — private film delivered with
@@ -121,10 +150,22 @@ line and names the evidence each tick must bind.
       Tue/Thu/Sat 16:00 ET, captions verified by read-back,
       single query-first title unless Test & Compare clears
       3,000 expected impressions (evidence: upload record).
-- [ ] `studio_order` — base thumbnail FIRST, then Test &
-      compare, location United States, recording date on
-      publication day, guide comment posted + pinned,
-      verified by reopening (evidence: Studio read-back).
+- [ ] `studio_order` — base custom thumbnail FIRST, then
+      Test & compare (only at ≥3,000 expected impressions),
+      location United States, recording date on publication
+      day only (Studio rejects a future recording date),
+      guide comment posted and pinned, verified by reopening
+      the edit page; all Studio work is the agent's, the
+      owner is never asked to click these (evidence: Studio
+      read-back).
 - [ ] `seeding_shorts_plan` — Quora/Reddit seeding scheduled
-      (browse-wait-post) + Shorts in the daily 16:20 ET
+      (browse-wait-post) + Shorts planned from this episode
+      (standalone moment, hook in the first 2 seconds, span
+      on a caption-cue boundary) in the daily 16:20 ET
       rotation (evidence: seeding/Shorts schedule record).
+- [ ] `packs_in_github` — any evidence/design pack for
+      external agents committed into the repo
+      (`docs/audit/<pack-name>/`); the prompt names the repo
+      path and commit and tells the agents to fetch the files
+      themselves; pack files/zips are never sent to the owner
+      as chat attachments (evidence: pack commit).

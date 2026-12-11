@@ -5,7 +5,7 @@
 Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload (docs/RUNBOOK.md, "Current route"). The Phase 1 front pipeline — research to a checked handoff — is one part of that route.
 After the ordered [advisor entry](docs/ADVISOR_START.md), read the [episode runbook](docs/RUNBOOK.md) first for operations.
 Active rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
-Current status: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in [the consolidated history](docs/archive/ROOT_HISTORY.md), with originals in [the archive](docs/archive/README.md).
+Episode status: `docs/series-catalogue.json` (single live status); pointers: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in [the consolidated history](docs/archive/ROOT_HISTORY.md), with originals in [the archive](docs/archive/README.md).
 
 ## Clone and acceptance
 
@@ -91,7 +91,7 @@ copies. Old packages remain historical references, not live projects.
 
 After the required reading in [Advisor entry](docs/ADVISOR_START.md), use the
 [episode runbook](docs/RUNBOOK.md) as the first operational read and follow its
-state-specific commands, owner stops and checkpoint instructions. Select the top competitor videos for the target query (no three-video cap, owner order 2026-12-10);
+state-specific commands and checkpoint instructions (no owner stops; the only owner act is the final viewing, docs/RULES.md C16). Select the top competitor videos for the target query (no three-video cap, owner order 2026-12-10);
 the agent fetches their transcripts directly (origin `agent_fetched`, K25 as
 amended 2026-11-19); only when agent retrieval fails does the owner supply
 them (origin `owner_supplied`). The

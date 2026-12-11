@@ -145,7 +145,7 @@ files; this is the index and the commitment.
   lesson) and either executed or explicitly parked with its reason — an
   idea that lives only in a chat message is a broken promise.
 - **Read the recorded experience first.** Before designing any method,
-  read the lessons, decisions and rules for that stage. Never summarise
+  read the lessons and rules for that stage (DECISIONS.md is history/log, consulted only to trace why a rule exists). Never summarise
   or label a file from its header — read the whole file.
 - **Pool descriptions from the viewed page:** a sourcing entry's
   description is written only after viewing that page's image, never
@@ -158,9 +158,9 @@ files; this is the index and the commitment.
   piecemeal progress pings. He has no credit card: never propose
   card-requiring sign-ups or billing. Repo visibility follows the owner ruling of 2026-12-10: public only while the GitHub Actions quota requires it, private again when the quota resets; the K09 never-list (credentials, owner personal data, unreleased episode film/audio/script packages) never enters a public release. Never
   remind him to be logged into GitHub. Deliverable links go in code
-  blocks. His own manual steps are only YouTube Studio's A/B Test &
-  compare and the video location — flagged once per episode at
-  publication, never gating the schedule.
+  blocks. His only act is the final viewing of the finished film;
+  all Studio work (Test & compare, location, recording date,
+  comment pinning) is the agent's — never ask him to click it.
 - His quality bar is world-class and commercial, judged by watching and
   listening himself. The pre-delivery visual checklist is the
   channel-taste skill (composition included: face zooms land on the

@@ -11,7 +11,7 @@ class RouteView(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
   self.repo=Path(self.tmp.name)/'kit-builder';self.kit=self.repo/'TOOLCHAIN'
-  (self.repo/'docs').mkdir(parents=True);shutil.copy(ROOT.parent/'docs/RUNBOOK.md',self.repo/'docs/RUNBOOK.md')
+  (self.repo/'docs/archive').mkdir(parents=True);shutil.copy(ROOT.parent/'docs/RUNBOOK.md',self.repo/'docs/RUNBOOK.md');shutil.copy(ROOT.parent/'docs/archive/RUNBOOK-legacy-v31.md',self.repo/'docs/archive/RUNBOOK-legacy-v31.md')
   def put(p):p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# fixture only\n')
   put(self.kit/'run.py');put(self.kit/'SYSTEM/scripts/python/front_cli.py')
   for _,_,_,names in R.STEPS:
@@ -63,7 +63,7 @@ class RouteView(unittest.TestCase):
   out=self.view();self.assertEqual(next(x['status'] for x in out['steps'] if x['step']=='Text Lock'),'NEXT')
   self.assertTrue(any('OUT-OF-ORDER' in w and 'Narration' in w and 'Text Lock' in w for w in out['warnings']))
  def test_missing_runbook_section_is_visible(self):
-  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
+  p=self.repo/'docs/archive/RUNBOOK-legacy-v31.md';p.write_text(p.read_text().replace('### Pre-Text Lock: asset availability','### Removed section'))
   self.assertEqual(next(x['status'] for x in self.view()['steps'] if x['step']=='Visual-coverage check'),'MISSING-TOOL')
  def test_default_and_route_exit_match_without_route_writes(self):
   p=Path(self.tmp.name)/'ep2';copy_project('ep2',p)
@@ -136,7 +136,7 @@ class RouteView(unittest.TestCase):
   (self.kit/'SYSTEM/scripts/python/front_research.py').unlink()
   self.assertTrue(any('front_research.py' in x for x in R.resolve_command(cmd,self.kit)))
  def test_embedded_documented_script_is_checked(self):
-  p=self.repo/'docs/RUNBOOK.md';text=p.read_text().replace('### Exact v3.1 export and release','### Exact v3.1 export and release\n\nVALUE=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/missing_example.py inspect)')
+  p=self.repo/'docs/archive/RUNBOOK-legacy-v31.md';text=p.read_text().replace('### Exact v3.1 export and release','### Exact v3.1 export and release\n\nVALUE=$(python3 -B TOOLCHAIN/SYSTEM/scripts/python/missing_example.py inspect)')
   p.write_text(text);step=next(x for x in self.view()['steps'] if x['step']=='Private handoff export')
   self.assertEqual(step['status'],'MISSING-TOOL');self.assertTrue(any('missing_example.py' in x for x in step['missing_tools']))
  def test_exception_route_does_not_write_and_keeps_error_exit(self):
@@ -182,7 +182,7 @@ class RouteView(unittest.TestCase):
   cmd='python3 -B TOOLCHAIN/run.py front nonexistent "$PROJECT"'
   self.assertTrue(any('invalid front command' in x for x in R.resolve_command(cmd,self.kit)))
  def test_new_runbook_section_cannot_disappear_from_route(self):
-  p=self.repo/'docs/RUNBOOK.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
+  p=self.repo/'docs/archive/RUNBOOK-legacy-v31.md';p.write_text(p.read_text().replace('### 3. **Script review','### New unrecognized stage\n\nManual work.\n\n### 3. **Script review'))
   rows=self.view()['steps'];i=next(i for i,x in enumerate(rows) if x['step']=='Unmapped RUNBOOK section: New unrecognized stage')
   self.assertEqual(rows[i]['status'],'MISSING-TOOL');self.assertEqual(rows[i+1]['step'],'Owner script review')
  def test_escaping_project_host_is_not_followed(self):
