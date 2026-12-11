@@ -13,7 +13,7 @@ ends at 614.98 s, followed by the EndCard.
 
 ## 1. Title
 
-**"What Was the Continental Dollar? $200M to $5M, the Tax Nobody Voted For"**
+1. ★ Recommended — "What Was the Continental Dollar? $200M to $5M, the Tax Nobody Voted For"
 
 Alternates (recorded only): "Continental Currency Explained: How
 $200 Million Became $5 Million"; "What Was the Continental Dollar?
