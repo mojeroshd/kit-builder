@@ -206,6 +206,8 @@ checks (the na restriction, the D6 machine rule, the V1 journal
 binding, the backfill refusal) bind only entries governed by a
 first seal on or after the cutoff under the current tooling.
 """
+import csv
+import io
 import re
 import hashlib
 import json
@@ -2383,7 +2385,141 @@ def _comparison_evidence_errors(entry, base=None,
 # narration, scenes and render spend anything.
 # ------------------------------------------------------------------
 
-_CLAIM_VERDICTS = ('supported', 'corrected', 'removed')
+_CLAIM_VERDICTS = ('supported', 'confirmed',
+                   'corrected', 'removed')
+
+
+_CONVERSION_CHECKS = None
+
+
+def _conversion_checks():
+    """The frozen conversion-checks module (X3 narration
+    numbers), loaded lazily like lean_contract — the
+    figure/ledger machinery has one home and X8 reuses
+    it instead of re-implementing number binding."""
+    global _CONVERSION_CHECKS
+    if _CONVERSION_CHECKS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'conversion_checks',
+            _frozen_tools_dir() / 'conversion_checks.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CONVERSION_CHECKS = mod
+    return _CONVERSION_CHECKS
+
+
+def _claim_ledger_problems(doc, claims, entry, base):
+    """Batch C item 10: the verification must cover the
+    narration against the claim ledger, not merely list
+    hand-written rows. The artifact binds the packet's
+    claim-ledger.csv {artifact, sha256}; every verified
+    claim id stands in the ledger, every ledger claim is
+    verified or explicitly exempted/removed in the
+    ledger's own status, ledger sources are real
+    locators, and every digit figure in the locked
+    narration binds a ledger value (the X3 machinery)
+    or carries a figure exemption with its reason. The
+    E18 wrong-1779 shape — a narration figure with no
+    ledger backing — fails here, before the lock."""
+    problems = []
+    binding = doc.get('claim_ledger')
+    if not isinstance(binding, dict):
+        return ['artifact binds no claim_ledger '
+                '{artifact, sha256} — verification '
+                'without the ledger verifies nothing']
+    artifact = binding.get('artifact')
+    path = _packet_file(base, artifact) \
+        if isinstance(artifact, str) else None
+    if path is None:
+        return ['claim_ledger artifact ' + repr(artifact)
+                + ' is not a preserved packet file']
+    raw = path.read_bytes()
+    if binding.get('sha256') != _digest(raw):
+        return ['claim_ledger SHA-256 does not match the '
+                'preserved bytes']
+    text = raw.decode('utf-8', errors='replace')
+    reader = csv.DictReader(io.StringIO(text))
+    fields = reader.fieldnames or []
+    if 'claim_id' not in fields or 'claim' not in fields:
+        return ['claim ledger carries no '
+                'claim_id,claim header']
+    ledger = {}
+    for row in reader:
+        cid = (row.get('claim_id') or '').strip()
+        if not cid:
+            continue
+        if cid in ledger:
+            problems.append(
+                'claim ledger lists ' + cid + ' twice')
+        ledger[cid] = row
+    if not ledger:
+        problems.append('claim ledger lists no claims')
+    verified = {c.get('id') for c in claims
+                if isinstance(c, dict)}
+    for cid in sorted(verified - set(ledger)):
+        problems.append(
+            'claim ' + str(cid) + ' is verified but '
+            'stands in no claim-ledger row')
+    exempted = {}
+    for row in doc.get('exempted') or []:
+        if isinstance(row, dict) \
+                and isinstance(row.get('id'), str) \
+                and isinstance(row.get('reason'), str) \
+                and row['reason'].strip():
+            exempted[row['id']] = row['reason']
+    for cid, row in sorted(ledger.items()):
+        status = (row.get('status') or '').strip().casefold()
+        if cid not in verified and cid not in exempted \
+                and status not in ('removed', 'banned',
+                                   'rejected'):
+            problems.append(
+                'ledger claim ' + cid + ' is not '
+                'verified and not exempted with a reason '
+                '— every ledger claim is accounted for '
+                'before the lock')
+        if status not in ('removed', 'banned', 'rejected') \
+                and 'source' in fields \
+                and not _is_source_locator(
+                    row.get('source')):
+            problems.append(
+                'ledger claim ' + cid + ' source '
+                + repr(row.get('source')) + ' is not a '
+                'real locator')
+    # Narration figures bind the ledger (X3 machinery).
+    narration_rel = entry.get('artifact')
+    narration_path = _packet_file(base, narration_rel) \
+        if isinstance(narration_rel, str) else None
+    if narration_path is not None:
+        narration = narration_path.read_text(
+            encoding='utf-8', errors='replace')
+        cc = _conversion_checks()
+        figures = cc.figures_in(narration)
+        if figures:
+            values = cc.ledger_values_from_csv(text)
+            verdict, findings = cc.x3_narration_numbers(
+                narration, values,
+                spoken_figures=doc.get('spoken_figures'))
+            exemptions = [
+                row for row in
+                doc.get('figure_exemptions') or []
+                if isinstance(row, dict)
+                and isinstance(row.get('figure'), str)
+                and isinstance(row.get('reason'), str)
+                and row['reason'].strip()]
+            if verdict != 'PASS':
+                for finding in findings:
+                    if any(repr(row['figure']) in finding
+                           for row in exemptions):
+                        continue
+                    problems.append(
+                        'narration figure unaccounted: '
+                        + finding)
+                if verdict == 'INCOMPLETE' and not findings:
+                    problems.append(
+                        'narration figures cannot bind: '
+                        'the claim ledger states no values')
+    return problems
 
 
 def _claim_verification_errors(entry, base=None,
@@ -2511,16 +2647,20 @@ def _claim_verification_errors(entry, base=None,
                 'an unsupported or unresolved claim '
                 'blocks the text lock')
         source = claim.get('source')
-        if verdict != 'removed' and not (
-                isinstance(source, str)
-                and source.strip()):
-            problems.append('claim ' + cid + ' records '
-                            'no source it was verified '
-                            'against')
+        if verdict != 'removed' \
+                and not _is_source_locator(source):
+            problems.append(
+                'claim ' + cid + ' source '
+                + repr(source) + ' is not a real '
+                'locator (URL or named document/archive '
+                'pinpoint) — a placeholder string '
+                'verifies nothing')
     unresolved = doc.get('unresolved')
     if unresolved:
         problems.append('artifact records unresolved '
                         'claims: ' + repr(unresolved))
+    problems.extend(_claim_ledger_problems(
+        doc, claims, entry, base))
     return [prefix + p + suffix for p in problems]
 
 
@@ -2688,8 +2828,653 @@ def _demand_evidence_errors(entry, base=None,
     return [prefix + p + suffix for p in problems]
 
 
+# ------------------------------------------------------------------
+# Typed line evidence (scatter-audit Batch C, item 9;
+# owner order 2026-12-10). A hash-bound file is not
+# evidence of WHAT was checked: before this, one generic
+# evidence.md ticked all 24 line items. Now every item
+# validates its typed producer artifact — schema +
+# identity + binding to what it checked:
+#   * derived items (demand_evidence, competitor floor,
+#     claims_verified, sample_built, factual_pass,
+#     cold_review) must bind the SAME artifact the
+#     specialised validator already gates (T6 / M1 / X8 /
+#     D12 / D16 / F7) — the tick is derived from that
+#     record, never a second generic tick;
+#   * human-judgement items carry a typed receipt
+#     (timeledger.line-<item>.v1: episode, date,
+#     recorded_by, item fields, bound hashes);
+#   * the same artifact file or the same sha256 bound to
+#     two distinct items refuses the seal. No producer
+#     is genuinely the evidence for two items today, so
+#     LINE_SHARED_EVIDENCE is empty; a future sharing
+#     must be declared there with its reason.
+# docs/PRODUCTION-LINE.md states this contract; the
+# rules-docs/episode-state tests pin doc against code.
+# ------------------------------------------------------------------
+
+LINE_SHARED_EVIDENCE = {}
+# item -> schema(s) its evidence artifact must carry.
+# Derived items name the producer's own schema; receipt
+# items name their line receipt schema. competitor and
+# triage evidence are typed by their binding record
+# (M1 comparison_evidence / D16+F7 triage hash), so
+# their schema entry names that binding instead.
+LINE_EVIDENCE_SCHEMAS = {
+    'demand_evidence': (
+        'timeledger.gate1-autocomplete.v1',
+        'timeledger.gate1-trends.v1',
+        'timeledger.gate1-outlier.v1'),
+    'catalogue_updated':
+        ('timeledger.line-catalogue-update.v1',),
+    'competitor_transcripts_comments':
+        ('comparison_evidence binding (M1)',),
+    'content_gap': ('timeledger.line-content-gap.v1',),
+    'angle_hook': ('timeledger.line-angle-hook.v1',),
+    'titles_3': ('timeledger.line-titles.v1',),
+    'thumbnails_3': ('timeledger.line-thumbnails.v1',),
+    'claims_verified':
+        ('timeledger.claim-verification.v1',),
+    'story_review': ('timeledger.line-story-review.v1',),
+    'quotes_verified':
+        ('timeledger.line-quotes-verification.v1',),
+    'single_take': ('timeledger.line-voice-take.v1',),
+    'alignment_checked':
+        ('timeledger.line-alignment-check.v1',),
+    'listening_check':
+        ('timeledger.line-listening-check.v1',),
+    'images_licences':
+        ('timeledger.line-images-licences.v1',),
+    'scenes_built': ('timeledger.line-scenes-built.v1',),
+    'sample_built':
+        ('timeledger.samples-completion-manifest.v1',),
+    'factual_pass': ('factual_review triage (D16)',),
+    'render_complete':
+        ('timeledger.line-render-record.v1',),
+    'final_checks': ('timeledger.line-final-checks.v1',),
+    'cold_review': ('cold_review triage (F7)',),
+    'owner_viewing_approval':
+        ('timeledger.line-owner-viewing.v1',),
+    'publish_scheduled':
+        ('timeledger.line-publish-record.v1',),
+    'studio_order': ('timeledger.line-studio-readback.v1',),
+    'seeding_shorts_plan':
+        ('timeledger.line-seeding-shorts-plan.v1',),
+}
+_LINE_RECEIPT_ITEMS = frozenset(
+    item for item, schemas in LINE_EVIDENCE_SCHEMAS.items()
+    if schemas[0].startswith('timeledger.line-'))
+
+
+def _is_sha256(value):
+    return isinstance(value, str) and re.fullmatch(
+        r'[0-9a-f]{64}', value) is not None
+
+
+_SOURCE_PLACEHOLDERS = frozenset({
+    'not a source', 'source', 'sources', 'tbd', 'unknown',
+    'n/a', 'na', 'none', 'ledger', 'see ledger',
+    'claim ledger', 'the ledger', 'placeholder', 'todo',
+    'x', '-', '—'})
+
+
+def _is_source_locator(value):
+    """A real source locator, not a placeholder string.
+
+    Accepts a URL, or a named document/archive locator
+    carrying a pinpoint (digit or section mark): e.g.
+    'Act §§17-18, FRASER', 'NARA RG 56, box 12',
+    'Annual Report 1895, p. LXIII'. Rejects placeholder
+    strings ('not a source') and pointers back at our
+    own ledger ('ledger C01, source p.1' — the ledger is
+    the claim, not its source)."""
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if text.casefold() in _SOURCE_PLACEHOLDERS:
+        return False
+    if re.match(r'https?://[^\s/]+\.[^\s/]+', text):
+        return True
+    if re.match(r'(?i)(ledger|source|see)\b', text):
+        return False
+    words = re.findall(r'[A-Za-z]{2,}', text)
+    return (len(text) >= 10 and len(words) >= 2
+            and re.search(r'\d|§', text) is not None)
+
+
+def _line_json(raw):
+    try:
+        doc = json.loads(raw.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return doc if isinstance(doc, dict) else None
+
+
+def _film_shas(entry, base, record=None):
+    """Hashes a film-bound receipt may name: the stage
+    entry's artifact/media, or (final_package) the
+    full_render film it packages."""
+    shas = set()
+    for candidate in (entry,):
+        if isinstance(candidate, dict):
+            if _is_sha256(candidate.get('sha256')):
+                shas.add(candidate['sha256'])
+            if base is not None:
+                media, _f = _json_media(base, candidate)
+                if _is_sha256(media):
+                    shas.add(media)
+    if isinstance(record, dict):
+        full = (record.get('stages') or {}).get(
+            'full_render')
+        if isinstance(full, dict):
+            if _is_sha256(full.get('sha256')):
+                shas.add(full['sha256'])
+            if base is not None:
+                media, _f = _json_media(base, full)
+                if _is_sha256(media):
+                    shas.add(media)
+    return shas
+
+
+def _receipt_problems(item, doc, entry, base, ep_num,
+                      record):
+    """Item-field validation for a typed line receipt.
+    Common identity (schema/episode/date/recorded_by) is
+    checked by the caller; this checks what the receipt
+    claims was done, bound to the hashes it names."""
+    problems = []
+
+    def need(cond, msg):
+        if not cond:
+            problems.append(msg)
+
+    def text(field):
+        value = doc.get(field)
+        return value.strip() if isinstance(value, str) \
+            and value.strip() else None
+
+    def rows(field, minimum=1):
+        value = doc.get(field)
+        if not isinstance(value, list) \
+                or len(value) < minimum:
+            problems.append(
+                'receipt records no ' + field + ' list of '
+                'at least ' + str(minimum))
+            return []
+        return value
+
+    film = _film_shas(entry, base, record)
+    if item == 'catalogue_updated':
+        need(text('topic'), 'receipt records no topic')
+        need(text('queue_head'),
+             'receipt records no queue_head (the next '
+             'episode after this topic commits)')
+        need(_is_sha256(doc.get('catalogue_sha256')),
+             'receipt catalogue_sha256 is not a SHA-256 '
+             'of the updated catalogue')
+        if text('topic') and text('queue_head'):
+            need(text('topic') != text('queue_head'),
+                 'queue_head still names this episode\'s '
+                 'topic — the catalogue was not updated')
+    elif item == 'content_gap':
+        for row in rows('rows'):
+            if not isinstance(row, dict) or not all(
+                    isinstance(row.get(k), str)
+                    and row[k].strip()
+                    for k in ('competitor', 'covered',
+                              'missed')):
+                problems.append(
+                    'a content-gap row records no '
+                    'competitor/covered/missed')
+        need(text('angle'),
+             'receipt records no primary-source angle')
+    elif item == 'angle_hook':
+        need(text('angle'), 'receipt records no angle')
+        need(text('hook'),
+             'receipt records no opening hook')
+    elif item == 'titles_3':
+        titles = rows('titles', 3)
+        need(all(isinstance(t, str) and t.strip()
+                 for t in titles)
+             and len({t.strip() for t in titles
+                      if isinstance(t, str)}) >= 3,
+             'receipt does not record 3 distinct titles')
+    elif item == 'thumbnails_3':
+        for row in rows('concepts', 3):
+            if not isinstance(row, dict):
+                problems.append(
+                    'a thumbnail concept is not a record')
+                continue
+            prompt = row.get('prompt')
+            if not isinstance(prompt, str) \
+                    or 'YouTube Thumbnail' not in prompt:
+                problems.append(
+                    'a thumbnail concept prompt does not '
+                    'contain "YouTube Thumbnail"')
+            if not (_is_sha256(row.get('image_sha256'))
+                    or row.get('prompt_only') is True):
+                problems.append(
+                    'a thumbnail concept binds no image '
+                    'SHA-256 and is not declared '
+                    'prompt_only')
+            for dim, want in (('width', 1280),
+                              ('height', 720)):
+                if dim in row and row[dim] != want:
+                    problems.append(
+                        'a thumbnail concept records '
+                        + dim + '=' + repr(row[dim])
+                        + ', not ' + str(want))
+    elif item == 'story_review':
+        need(text('reviewer'),
+             'receipt records no reviewer')
+        need(doc.get('script_sha256')
+             == entry.get('sha256'),
+             'receipt script_sha256 does not match the '
+             'locked narration — the review was of a '
+             'different text')
+        need(doc.get('verdict') in (
+            'pass', 'fixed', 'pass_with_waivers'),
+            'receipt verdict is not '
+            'pass/fixed/pass_with_waivers')
+        rows('findings', 0)
+        need(not doc.get('unresolved'),
+             'receipt records unresolved story-review '
+             'findings')
+    elif item == 'quotes_verified':
+        need(doc.get('script_sha256')
+             == entry.get('sha256'),
+             'receipt script_sha256 does not match the '
+             'locked narration')
+        quotes = rows('quotes', 0)
+        if not quotes:
+            need(doc.get('no_quotes') is True,
+                 'receipt records no quotes and does not '
+                 'declare no_quotes')
+        narration = ''
+        path = _packet_file(base, entry.get('artifact')) \
+            if isinstance(entry.get('artifact'), str) \
+            else None
+        if path is not None:
+            narration = path.read_text(
+                encoding='utf-8', errors='replace')
+        for row in quotes:
+            if not isinstance(row, dict) \
+                    or not isinstance(row.get('text'), str) \
+                    or not row['text'].strip():
+                problems.append(
+                    'a quote row records no text')
+                continue
+            if narration and row['text'] not in narration:
+                problems.append(
+                    'quote ' + repr(row['text'][:40])
+                    + ' is not a substring of the locked '
+                    'narration')
+            if not _is_source_locator(row.get('source')):
+                problems.append(
+                    'quote ' + repr(row['text'][:40])
+                    + ' source is not a real locator')
+    elif item == 'single_take':
+        need(doc.get('model') == 'gemini-3.8-flash-tts',
+             'receipt model is not gemini-3.8-flash-tts')
+        need(doc.get('voice') == 'Charon',
+             'receipt voice is not Charon')
+        need(doc.get('style')
+             == 'Investigative, conversational',
+             'receipt style is not exactly '
+             '"Investigative, conversational"')
+        need(doc.get('synthesis_requests') == 1,
+             'receipt synthesis_requests is not 1 — '
+             'not one whole take')
+        need(isinstance(doc.get('repair_requests'), int)
+             and not isinstance(
+                 doc.get('repair_requests'), bool)
+             and doc['repair_requests'] >= 0,
+             'receipt records no repair_requests count')
+        need(doc.get('audio_sha256')
+             == entry.get('sha256'),
+             'receipt audio_sha256 does not match the '
+             'voice entry artifact')
+        locked = None
+        if isinstance(record, dict):
+            lock = (record.get('stages') or {}).get(
+                'text_lock')
+            if isinstance(lock, dict):
+                locked = lock.get('sha256')
+        if locked is not None:
+            need(doc.get('narration_sha256') == locked,
+                 'receipt narration_sha256 does not '
+                 'match the locked narration')
+        else:
+            need(_is_sha256(doc.get('narration_sha256')),
+                 'receipt records no narration_sha256')
+    elif item == 'alignment_checked':
+        need(doc.get('audio_sha256')
+             == entry.get('sha256'),
+             'receipt audio_sha256 does not match the '
+             'voice entry artifact')
+        need(text('route'),
+             'receipt records no alignment route')
+        excluded = rows('excluded', 0)
+        need(doc.get('excluded_count') == len(excluded),
+             'receipt excluded_count does not equal the '
+             'excluded list — impossible ASR words are '
+             'counted, not waved at')
+        for row in excluded:
+            if not isinstance(row, dict) or not (
+                    isinstance(row.get('word'), str)
+                    and row['word'].strip()
+                    and isinstance(row.get('reason'), str)
+                    and row['reason'].strip()):
+                problems.append(
+                    'an excluded ASR word records no '
+                    'word/reason')
+    elif item == 'listening_check':
+        need(text('listener'),
+             'receipt records no listener')
+        need(doc.get('audio_sha256')
+             == entry.get('sha256'),
+             'receipt audio_sha256 does not match the '
+             'voice entry artifact')
+        need(doc.get('verdict') == 'pass',
+             'receipt verdict is not pass')
+        rows('findings', 0)
+        need(not doc.get('unresolved'),
+             'receipt records unresolved listening '
+             'findings')
+    elif item == 'images_licences':
+        searched = doc.get('arkivism_searched')
+        need(searched in ('Y', 'N'),
+             'receipt arkivism_searched is not Y/N')
+        if searched == 'N':
+            need(text('arkivism_reason'),
+                 'arkivism_searched is N with no reason')
+        for row in rows('images'):
+            if not isinstance(row, dict):
+                problems.append(
+                    'an image row is not a record')
+                continue
+            if row.get('licence') not in (
+                    'PD', 'CC0', 'CC BY', 'CC BY-SA'):
+                problems.append(
+                    'an image row licence is not '
+                    'PD/CC0/CC BY/CC BY-SA')
+            if not _is_source_locator(
+                    row.get('source_url')):
+                problems.append(
+                    'an image row source_url is not a '
+                    'real locator — the licence binds '
+                    'from the original source page')
+    elif item == 'scenes_built':
+        need(_is_sha256(doc.get('shotlist_sha256')),
+             'receipt records no shotlist_sha256')
+        need(isinstance(doc.get('shot_count'), int)
+             and doc['shot_count'] > 0,
+             'receipt shot_count is not positive')
+        hero = rows('hero_moments', 2)
+        need(len(hero) <= 3,
+             'receipt hero_moments names more than 3')
+        rows('music_tracks')
+        need(doc.get('music_covers_film') is True,
+             'receipt does not record the music bed '
+             'covering the whole film')
+        need(text('endcard_next_question'),
+             'receipt records no EndCard next-episode '
+             'question')
+    elif item == 'render_complete':
+        need(doc.get('film_sha256') in film,
+             'receipt film_sha256 does not match the '
+             'rendered film')
+        need(text('route'),
+             'receipt records no render route')
+        need(doc.get('deterministic') is True,
+             'receipt does not record a deterministic '
+             'encode')
+        need(isinstance(doc.get('chunk_count'), int)
+             and doc['chunk_count'] >= 1,
+             'receipt chunk_count is not positive')
+    elif item == 'final_checks':
+        need(doc.get('film_sha256') in film,
+             'receipt film_sha256 does not match the '
+             'exact film bytes checked')
+        need(doc.get('verdict') == 'PASS',
+             'receipt verdict is not PASS')
+        for row in rows('checks'):
+            if not isinstance(row, dict) \
+                    or not isinstance(row.get('name'), str) \
+                    or row.get('verdict') not in (
+                        'PASS', 'ADVISORY'):
+                problems.append(
+                    'a final-check row records no '
+                    'name/PASS-or-ADVISORY verdict')
+    elif item == 'owner_viewing_approval':
+        who = text('who') or ''
+        need('saeed' in who.casefold()
+             or 'owner' in who.casefold(),
+             'receipt who does not name the owner')
+        need(doc.get('verdict') == 'approved',
+             'receipt verdict is not approved')
+        need(doc.get('film_sha256') in film
+             if film else _is_sha256(
+                 doc.get('film_sha256')),
+             'receipt film_sha256 does not match the '
+             'exact film the owner viewed')
+        rows('defects', 0)
+    elif item == 'publish_scheduled':
+        need(text('video_id'),
+             'receipt records no video_id')
+        need(doc.get('film_sha256') in film
+             if film else _is_sha256(
+                 doc.get('film_sha256')),
+             'receipt film_sha256 does not match the '
+             'film packaged')
+        need(text('scheduled_at') is not None
+             and _parse_date(
+                 str(doc.get('scheduled_at'))[:10])
+             is not None,
+             'receipt records no parseable scheduled_at')
+        need(doc.get('privacy') in ('private',
+                                     'scheduled'),
+             'receipt privacy is not private/scheduled '
+             '— never upload directly as public')
+        need(doc.get('captions_verified') is True,
+             'receipt does not record captions verified '
+             'by read-back')
+        need(text('title'), 'receipt records no title')
+    elif item == 'studio_order':
+        need(text('video_id'),
+             'receipt records no video_id')
+        need(doc.get('thumbnail_first') is True,
+             'receipt does not record the base custom '
+             'thumbnail set FIRST')
+        need(doc.get('location') == 'United States',
+             'receipt location is not United States')
+        need(doc.get('guide_comment_pinned') is True,
+             'receipt does not record the guide comment '
+             'posted and pinned')
+        need(isinstance(doc.get('test_compare'), bool),
+             'receipt records no test_compare decision')
+        need(doc.get('verified_by_reopen') is True,
+             'receipt does not record verification by '
+             'reopening the edit page')
+    elif item == 'seeding_shorts_plan':
+        for row in rows('seeding'):
+            if not isinstance(row, dict) or not (
+                    isinstance(row.get('platform'), str)
+                    and row['platform'].strip()
+                    and _parse_date(
+                        str(row.get('scheduled'))[:10])
+                    is not None):
+                problems.append(
+                    'a seeding row records no '
+                    'platform/scheduled date')
+        for row in rows('shorts'):
+            if not isinstance(row, dict) or not (
+                    isinstance(row.get('hook'), str)
+                    and row['hook'].strip()
+                    and isinstance(row.get('span'), str)
+                    and row['span'].strip()):
+                problems.append(
+                    'a Shorts row records no hook/span')
+    return problems
+
+
+def _line_typed_problems(stage, item, entry, base,
+                         artifact, raw, ep_num, record):
+    """Typed-evidence problems for one done line tick."""
+    problems = []
+    schemas = LINE_EVIDENCE_SCHEMAS[item]
+    if item in _LINE_RECEIPT_ITEMS:
+        doc = _line_json(raw)
+        if doc is None or doc.get('schema') != schemas[0]:
+            return ['item ' + item + ' evidence is not '
+                    'typed ' + schemas[0]
+                    + ' — a generic file ticks nothing']
+        episode = doc.get('episode')
+        if not isinstance(episode, int) \
+                or isinstance(episode, bool):
+            problems.append(
+                'item ' + item + ' receipt records no '
+                'episode identity')
+        elif ep_num is not None and episode != ep_num:
+            problems.append(
+                'item ' + item + ' receipt is for '
+                'episode ' + str(episode) + ', not '
+                + str(ep_num))
+        day = _parse_date(doc.get('date'))
+        if day is None:
+            problems.append(
+                'item ' + item + ' receipt records no '
+                'parseable date')
+        else:
+            entry_date = _applicability_date(entry)
+            if entry_date is not None and day > entry_date:
+                problems.append(
+                    'item ' + item + ' receipt is dated '
+                    + str(day) + ', after the stage '
+                    'entry — evidence precedes the seal')
+        if not (isinstance(doc.get('recorded_by'), str)
+                and doc['recorded_by'].strip()):
+            problems.append(
+                'item ' + item + ' receipt records no '
+                'recorded_by')
+        problems.extend(
+            'item ' + item + ': ' + p
+            for p in _receipt_problems(
+                item, doc, entry, base, ep_num, record))
+        return problems
+    # Derived items: the tick binds the specialised
+    # validator's own artifact/record.
+    if item == 'demand_evidence':
+        bound = set()
+        evidence = entry.get('demand_evidence')
+        if isinstance(evidence, dict):
+            for kind in ('autocomplete', 'trends',
+                         'outlier'):
+                binding = evidence.get(kind)
+                if isinstance(binding, dict):
+                    bound.add((binding.get('artifact'),
+                               binding.get('sha256')))
+        if bound and (artifact, _digest(raw)) not in bound:
+            problems.append(
+                'item demand_evidence evidence is not '
+                'one of the T6 demand_evidence artifacts '
+                'bound in the topic entry — the tick '
+                'derives from the T6 record')
+        # No bound record: the T6 validator itself
+        # refuses (or stands waived/exempt); the tick
+        # still must bind a typed Gate-1 artifact.
+        doc = _line_json(raw)
+        if doc is None or doc.get('schema') not in schemas:
+            problems.append(
+                'item demand_evidence evidence is not '
+                'typed timeledger.gate1-*')
+    elif item == 'competitor_transcripts_comments':
+        bound = set()
+        evidence = entry.get('comparison_evidence')
+        if isinstance(evidence, dict):
+            for row in evidence.get('competitors') or []:
+                if not isinstance(row, dict):
+                    continue
+                for kind in ('transcript', 'comments'):
+                    binding = row.get(kind)
+                    if isinstance(binding, dict):
+                        bound.add((binding.get('artifact'),
+                                   binding.get('sha256')))
+        if bound and (artifact, _digest(raw)) not in bound:
+            problems.append(
+                'item competitor_transcripts_comments '
+                'evidence is not a transcript/comments '
+                'artifact bound in the M1 '
+                'comparison_evidence record — the tick '
+                'derives from the M1 floor')
+        elif not bound:
+            doc = _line_json(raw)
+            if doc is None or doc.get('schema') != \
+                    'timeledger.comments.v1' \
+                    or not doc.get('video_id') \
+                    or not isinstance(
+                        doc.get('comments'), list):
+                problems.append(
+                    'item competitor_transcripts_comments '
+                    'evidence is not a typed '
+                    'timeledger.comments.v1 artifact')
+    elif item == 'claims_verified':
+        binding = entry.get('claim_verification')
+        if isinstance(binding, dict) and (
+                artifact, _digest(raw)) != (
+                binding.get('artifact'),
+                binding.get('sha256')):
+            problems.append(
+                'item claims_verified evidence is not '
+                'the X8 claim_verification artifact bound '
+                'in the text_lock entry')
+        doc = _line_json(raw)
+        if doc is None or doc.get('schema') != schemas[0]:
+            problems.append(
+                'item claims_verified evidence is not '
+                'typed ' + schemas[0])
+    elif item == 'sample_built':
+        doc = _line_json(raw)
+        if doc is None or doc.get('schema') != schemas[0]:
+            problems.append(
+                'item sample_built evidence is not the '
+                'typed ' + schemas[0])
+        else:
+            deliverable = entry.get('deliverable')
+            cm = deliverable.get('completion_manifest') \
+                if isinstance(deliverable, dict) else None
+            if isinstance(cm, dict) and cm.get(
+                    'sha256') != _digest(raw):
+                problems.append(
+                    'item sample_built manifest does not '
+                    'match the deliverable '
+                    'completion_manifest the D12 gate '
+                    'consumes')
+            if not isinstance(doc.get('windows'), list) \
+                    or not doc['windows']:
+                problems.append(
+                    'item sample_built manifest records '
+                    'no windows')
+    elif item in ('factual_pass', 'cold_review'):
+        key = 'factual_review' if item == 'factual_pass' \
+            else 'cold_review'
+        review = entry.get(key)
+        if isinstance(review, dict) and \
+                review.get('triage_sha256') != _digest(raw):
+            problems.append(
+                'item ' + item + ' evidence does not '
+                'hash to the ' + key + ' triage_sha256 '
+                '— the tick derives from the triage '
+                'record')
+        if not re.search(rb'ACCEPTED|REJECTED', raw):
+            problems.append(
+                'item ' + item + ' triage holds no '
+                'ACCEPTED/REJECTED verdicts')
+    return problems
+
+
 def _line_checklist_errors(stage, entry, base=None,
-                           record_path=None, ep_num=None):
+                           record_path=None, ep_num=None, record=None):
     """The production-line checklist check (owner order,
     2026-12-10; docs/PRODUCTION-LINE.md).
 
@@ -2702,7 +3487,10 @@ def _line_checklist_errors(stage, entry, base=None,
     exactly LINE_CHECKLIST_ITEMS[stage]; a tick is either
     {'status': 'done', 'evidence': {'artifact', 'sha256'}}
     naming a preserved packet file whose bytes hash to
-    the bound value, or {'status': 'waived', 'register':
+    the bound value AND validate as that item's typed
+    producer artifact / receipt (Batch C item 9, see
+    LINE_EVIDENCE_SCHEMAS; one file or hash ticking two
+    items refuses), or {'status': 'waived', 'register':
     row_id} standing on an applicable exceptions-register
     row (rule 'LINE:<stage>:<item>'). Anything else —
     missing checklist, missing/extra item, unticked,
@@ -2736,6 +3524,9 @@ def _line_checklist_errors(stage, entry, base=None,
                 'line_checklist {' + ', '.join(items) + '}'
                 + suffix]
     problems = []
+    seen_artifacts = {}
+    seen_shas = {}
+    receipt_docs = {}
     for item in items:
         tick = checklist.get(item)
         if not isinstance(tick, dict):
@@ -2758,6 +3549,37 @@ def _line_checklist_errors(stage, entry, base=None,
                 problems.append(
                     'item ' + item + ' evidence SHA-256 '
                     'does not match the preserved bytes')
+            else:
+                raw = path.read_bytes()
+                sha = _digest(raw)
+                # Batch C item 9: one file / one hash may
+                # not tick two distinct items unless the
+                # sharing is declared in
+                # LINE_SHARED_EVIDENCE with its reason
+                # (empty today — no producer is genuinely
+                # two items' evidence).
+                for seen, key, label in (
+                        (seen_artifacts, artifact,
+                         'artifact'),
+                        (seen_shas, sha, 'sha256')):
+                    other = seen.get(key)
+                    if other is not None and other != item \
+                            and frozenset((other, item)) \
+                            not in LINE_SHARED_EVIDENCE:
+                        problems.append(
+                            'items ' + other + ' and '
+                            + item + ' bind the same '
+                            'evidence ' + label + ' ('
+                            + str(key)[:64] + ') — each '
+                            'item validates its own typed '
+                            'producer artifact')
+                    seen.setdefault(key, item)
+                problems.extend(_line_typed_problems(
+                    stage, item, entry, base, artifact,
+                    raw, ep_num, record))
+                doc = _line_json(raw)
+                if doc is not None:
+                    receipt_docs[item] = doc
         elif status == 'waived':
             rule = 'LINE:' + stage + ':' + item
             _row, probs, _errs = _applicable_rows(
@@ -2775,6 +3597,14 @@ def _line_checklist_errors(stage, entry, base=None,
                 + " is neither 'done' nor 'waived'")
     for item in sorted(set(checklist) - set(items)):
         problems.append('unknown checklist item ' + item)
+    publish = receipt_docs.get('publish_scheduled') or {}
+    studio = receipt_docs.get('studio_order') or {}
+    if publish.get('video_id') and studio.get('video_id') \
+            and publish['video_id'] != studio['video_id']:
+        problems.append(
+            'studio_order video_id does not match '
+            'publish_scheduled video_id — the Studio '
+            'read-back is of a different upload')
     return [prefix + p + suffix for p in problems]
 
 
@@ -8384,7 +9214,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # paths alike, so an unticked stage blocks the next.
     errors.extend(_line_checklist_errors(
         stage, entry, base=base, record_path=record_path,
-        ep_num=ep_num))
+        ep_num=ep_num, record=record))
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
     if stage == 'voice' and not flip_era and _machine_rule_binds(

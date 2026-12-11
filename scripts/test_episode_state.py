@@ -78,14 +78,313 @@ def attest(stage, **overrides):
     return out
 
 
-def full_line_checklist(stage, artifact, sha256):
-    """A fully ticked production-line checklist for `stage`
-    (owner order, 2026-12-10), every item evidenced by the
-    one preserved artifact."""
-    return {item: {'status': 'done',
-                   'evidence': {'artifact': artifact,
-                                'sha256': sha256}}
-            for item in E.LINE_CHECKLIST_ITEMS[stage]}
+def typed_line_checklist(packet, stage, entry,
+                         episode=19, create_derived=True):
+    """A fully ticked, TYPED production-line checklist
+    for `stage` (Batch C item 9): each item binds its
+    own producer artifact / typed receipt written into
+    `packet`, derived items bind the entry's own
+    T6/M1/X8/D12/D16/F7 record (created here when
+    create_derived and absent). One generic file for
+    every item no longer ticks anything."""
+    packet = Path(packet)
+    entry_sha = entry.get('sha256') or 'a' * 64
+    day = '2026-12-10'
+
+    def write(name, doc):
+        raw = doc if isinstance(doc, bytes) else (
+            json.dumps(doc) + '\n').encode()
+        path = packet / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        return {'status': 'done',
+                'evidence': {
+                    'artifact': name,
+                    'sha256': hashlib.sha256(
+                        raw).hexdigest()}}
+
+    def receipt(item, **fields):
+        doc = {'schema': E.LINE_EVIDENCE_SCHEMAS[item][0],
+               'episode': episode, 'date': day,
+               'recorded_by': 'test'}
+        doc.update(fields)
+        return write('line-' + item + '.json', doc)
+
+    def binding_tick(binding):
+        return {'status': 'done', 'evidence': binding}
+
+    ticks = {}
+    for item in E.LINE_CHECKLIST_ITEMS[stage]:
+        if item == 'demand_evidence':
+            evidence = entry.get('demand_evidence')
+            if not isinstance(evidence, dict) \
+                    and create_derived:
+                evidence = {'query': 'what were greenbacks'}
+                for kind, schema, field in (
+                        ('autocomplete',
+                         'timeledger.gate1-autocomplete.v1',
+                         'suggestions'),
+                        ('trends',
+                         'timeledger.gate1-trends.v1',
+                         'values'),
+                        ('outlier',
+                         'timeledger.gate1-outlier.v1',
+                         'videos')):
+                    doc = {'schema': schema, 'date': day,
+                           'query': 'what were'
+                           if kind == 'autocomplete'
+                           else 'what were greenbacks',
+                           field: []}
+                    if kind == 'trends':
+                        doc['direction'] = 'flat'
+                    if kind == 'outlier':
+                        doc['small_channel_outliers'] = []
+                    tick = write('line-demand-' + kind
+                                 + '.json', doc)
+                    evidence[kind] = tick['evidence']
+                entry['demand_evidence'] = evidence
+            bound = None
+            if isinstance(evidence, dict):
+                for kind in ('trends', 'autocomplete',
+                             'outlier'):
+                    if isinstance(evidence.get(kind), dict):
+                        bound = evidence[kind]
+                        break
+            ticks[item] = binding_tick(bound) if bound \
+                else write('line-demand-unbound.json',
+                           {'schema':
+                            'timeledger.gate1-trends.v1',
+                            'date': day, 'query': 'x',
+                            'direction': 'flat',
+                            'values': []})
+        elif item == 'competitor_transcripts_comments':
+            bound = None
+            evidence = entry.get('comparison_evidence')
+            if isinstance(evidence, dict):
+                for row in evidence.get('competitors') or []:
+                    if isinstance(row, dict):
+                        for kind in ('comments',
+                                     'transcript'):
+                            if isinstance(row.get(kind),
+                                          dict):
+                                bound = row[kind]
+                                break
+                    if bound:
+                        break
+            if bound is None and create_derived:
+                transcript = write(
+                    'line-transcripts/competitor1.txt',
+                    b'transcript of competitor1\n')
+                comments = write(
+                    'line-comments/competitor1.json',
+                    {'schema': 'timeledger.comments.v1',
+                     'date': day,
+                     'video_id': 'competitor1',
+                     'source': 'YouTube Data API v3 '
+                               'commentThreads.list '
+                               'order=relevance',
+                     'comments': [{'text': 'why?'}]})
+                entry['comparison_evidence'] = {
+                    'competitors': [{
+                        'video_id': 'competitor1',
+                        'transcript': dict(
+                            transcript['evidence'],
+                            origin='agent_fetched',
+                            method='yt-dlp captions',
+                            date=day),
+                        'comments': dict(
+                            comments['evidence'], count=1,
+                            route='commentThreads.list '
+                                  '(scripts/'
+                                  'comment_mining.py)')}]}
+                bound = comments['evidence']
+            ticks[item] = binding_tick(bound) if bound \
+                else write('line-comments-unbound.json',
+                           {'schema':
+                            'timeledger.comments.v1',
+                            'date': day,
+                            'video_id': 'competitor1',
+                            'comments': []})
+        elif item == 'claims_verified':
+            binding = entry.get('claim_verification')
+            if not isinstance(binding, dict) \
+                    and create_derived:
+                ledger_raw = (
+                    'claim_id,claim,source,status\n'
+                    'C01,"63 million in 1778",'
+                    '"https://www.loc.gov/item/123/",'
+                    'verified\n').encode()
+                ledger_tick = write('line-claim-ledger.csv',
+                                    ledger_raw)
+                tick = write('line-claim-verification.json', {
+                    'schema':
+                        'timeledger.claim-verification.v1',
+                    'date': day,
+                    'narration_sha256': entry_sha,
+                    'claim_ledger':
+                        ledger_tick['evidence'],
+                    'claims': [{
+                        'id': 'C01', 'verdict': 'supported',
+                        'source':
+                            'https://www.loc.gov/item/123/'}],
+                    'unresolved': []})
+                entry['claim_verification'] = \
+                    tick['evidence']
+                binding = tick['evidence']
+            ticks[item] = binding_tick(binding) if binding \
+                else write('line-claims-unbound.json',
+                           {'schema': 'timeledger.'
+                            'claim-verification.v1'})
+        elif item == 'sample_built':
+            tick = write('line-samples-manifest.json', {
+                'schema': 'timeledger.samples-completion-'
+                          'manifest.v1',
+                'windows': [{'label': 'beginning',
+                             'start_s': 0, 'end_s': 20}],
+                'outputs': {'samples': {
+                    'file': 'samples.mp4',
+                    'sha256': entry_sha}}})
+            if create_derived:
+                entry.setdefault('deliverable', {})[
+                    'completion_manifest'] = {
+                        'file': 'line-samples-manifest.json',
+                        'sha256':
+                            tick['evidence']['sha256']}
+            ticks[item] = tick
+        elif item in ('factual_pass', 'cold_review'):
+            key = 'factual_review' \
+                if item == 'factual_pass' else 'cold_review'
+            tick = write('line-' + item + '-triage.md',
+                         ('# triage\n- ACCEPTED: none\n'
+                          '- REJECTED: none\n').encode())
+            if create_derived:
+                entry[key] = {
+                    'file_sha256': entry_sha,
+                    'routes': ['test-route'],
+                    'triage_ref':
+                        tick['evidence']['artifact'],
+                    'triage_sha256':
+                        tick['evidence']['sha256']}
+            ticks[item] = tick
+        elif item == 'catalogue_updated':
+            ticks[item] = receipt(
+                item, topic='greenbacks',
+                queue_head='panic of 1873',
+                catalogue_sha256='b' * 64)
+        elif item == 'content_gap':
+            ticks[item] = receipt(
+                item,
+                rows=[{'competitor': 'competitor1',
+                       'covered': 'the act',
+                       'missed': 'the ledger'}],
+                angle='the ledger itself')
+        elif item == 'angle_hook':
+            ticks[item] = receipt(
+                item, angle='a tax nobody voted for',
+                hook='the money shrank in your pocket')
+        elif item == 'titles_3':
+            ticks[item] = receipt(
+                item, titles=['What Were Greenbacks?',
+                              'Greenbacks Explained',
+                              'The Greenback Story'])
+        elif item == 'thumbnails_3':
+            ticks[item] = receipt(item, concepts=[
+                {'prompt': 'YouTube Thumbnail, greenback '
+                           + str(i),
+                 'image_sha256': str(i) * 64,
+                 'width': 1280, 'height': 720}
+                for i in (1, 2, 3)])
+        elif item == 'story_review':
+            ticks[item] = receipt(
+                item, reviewer='independent-reviewer',
+                script_sha256=entry_sha, verdict='pass',
+                findings=[], unresolved=[])
+        elif item == 'quotes_verified':
+            ticks[item] = receipt(
+                item, script_sha256=entry_sha, quotes=[],
+                no_quotes=True)
+        elif item == 'single_take':
+            ticks[item] = receipt(
+                item, model='gemini-3.8-flash-tts',
+                voice='Charon',
+                style='Investigative, conversational',
+                synthesis_requests=1, repair_requests=0,
+                narration_sha256='c' * 64,
+                audio_sha256=entry_sha)
+        elif item == 'alignment_checked':
+            ticks[item] = receipt(
+                item, audio_sha256=entry_sha,
+                route='groq_whisper', excluded=[],
+                excluded_count=0)
+        elif item == 'listening_check':
+            ticks[item] = receipt(
+                item, listener='agent',
+                audio_sha256=entry_sha, verdict='pass',
+                findings=[], unresolved=[])
+        elif item == 'images_licences':
+            ticks[item] = receipt(
+                item, arkivism_searched='Y',
+                images=[{'file': 'doc.jpg',
+                         'licence': 'PD',
+                         'source_url':
+                             'https://www.loc.gov/'
+                             'item/456/'}])
+        elif item == 'scenes_built':
+            ticks[item] = receipt(
+                item, shotlist_sha256='d' * 64,
+                shot_count=60,
+                hero_moments=['opening', 'ledger'],
+                music_tracks=['track-1', 'track-2'],
+                music_covers_film=True,
+                endcard_next_question='what happened '
+                                      'in 1873?')
+        elif item == 'render_complete':
+            ticks[item] = receipt(
+                item, film_sha256=entry_sha,
+                route='github-actions', deterministic=True,
+                chunk_count=4)
+        elif item == 'final_checks':
+            ticks[item] = receipt(
+                item, film_sha256=entry_sha,
+                verdict='PASS',
+                checks=[{'name': 'film_integrity',
+                         'verdict': 'PASS'},
+                        {'name': 'word_sync',
+                         'verdict': 'PASS'}])
+        elif item == 'owner_viewing_approval':
+            ticks[item] = receipt(
+                item, who='Saeed (owner)',
+                verdict='approved',
+                film_sha256=entry_sha, defects=[])
+        elif item == 'publish_scheduled':
+            ticks[item] = receipt(
+                item, video_id='vid12345678',
+                film_sha256=entry_sha,
+                scheduled_at='2026-12-15T16:00:00-05:00',
+                privacy='scheduled',
+                captions_verified=True,
+                title='What Were Greenbacks?')
+        elif item == 'studio_order':
+            ticks[item] = receipt(
+                item, video_id='vid12345678',
+                thumbnail_first=True,
+                location='United States',
+                guide_comment_pinned=True,
+                test_compare=False,
+                verified_by_reopen=True)
+        elif item == 'seeding_shorts_plan':
+            ticks[item] = receipt(
+                item,
+                seeding=[{'platform': 'reddit',
+                          'scheduled': '2026-12-16'}],
+                shorts=[{'hook': 'the money shrank',
+                         'span': '00:10-00:40'}])
+        else:  # pragma: no cover - table drift guard
+            raise AssertionError('no typed fixture for '
+                                 + item)
+    return ticks
+
+
 
 
 def register_row(rid, rule='X2', path='fixture text_lock record',
@@ -8085,11 +8384,11 @@ class ComparisonFloorGate(EpisodeStateFixture):
                  'attestations': [
                      a for a in attest('comparison')
                      if a['rule'] not in converted]}
-        entry['line_checklist'] = full_line_checklist(
-            'comparison', 'comparison.md',
-            entry['sha256'])
         if evidence is not None:
             entry['comparison_evidence'] = evidence
+        entry['line_checklist'] = typed_line_checklist(
+            self.packet, 'comparison', entry,
+            create_derived=False)
         return entry
 
     def _errors(self, entry, episode='e19-fixture'):
@@ -8320,10 +8619,11 @@ class DemandEvidenceGate(EpisodeStateFixture):
                  'date': '2026-12-10', 'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
                  'attestations': attest('topic')}
-        entry['line_checklist'] = full_line_checklist(
-            'topic', 'topic.md', entry['sha256'])
         if evidence is not None:
             entry['demand_evidence'] = evidence
+        entry['line_checklist'] = typed_line_checklist(
+            self.packet, 'topic', entry,
+            create_derived=False)
         return entry
 
     def test_no_demand_evidence_refuses(self):
@@ -8418,6 +8718,18 @@ class ClaimVerificationGate(EpisodeStateFixture):
         (self.packet / 'narration.txt').write_text(
             'Sixty-three million in 1778.\n',
             encoding='utf-8')
+        ledger = (
+            'claim_id,claim,source,status\n'
+            'C01,"63 million in 1778",'
+            '"https://www.loc.gov/item/123/",verified\n'
+            'C02,"the corrected figure",'
+            '"Annual Report 1778, p. 12",corrected\n')
+        (self.packet / 'claim-ledger.csv').write_text(
+            ledger, encoding='utf-8')
+        self.ledger_binding = {
+            'artifact': 'claim-ledger.csv',
+            'sha256': hashlib.sha256(
+                ledger.encode()).hexdigest()}
 
     def _doc(self, **over):
         raw = (self.packet / 'narration.txt').read_bytes()
@@ -8426,11 +8738,12 @@ class ClaimVerificationGate(EpisodeStateFixture):
             'date': '2026-12-10',
             'narration_sha256':
                 hashlib.sha256(raw).hexdigest(),
+            'claim_ledger': self.ledger_binding,
             'claims': [
                 {'id': 'C01', 'verdict': 'supported',
-                 'source': 'ledger C01, source p.1'},
+                 'source': 'https://www.loc.gov/item/123/'},
                 {'id': 'C02', 'verdict': 'corrected',
-                 'source': 'ledger C02, source p.2'}],
+                 'source': 'Annual Report 1778, p. 12'}],
             'unresolved': []}
         doc.update(over)
         return doc
@@ -8494,6 +8807,50 @@ class ClaimVerificationGate(EpisodeStateFixture):
                 self._binding(self._doc(**over))))
             self.assertTrue(errs, over)
 
+    def test_placeholder_source_refuses(self):
+        # Batch C item 10: one hand-written row with
+        # source "not a source" used to pass X8.
+        doc = self._doc(claims=[
+            {'id': 'C01', 'verdict': 'supported',
+             'source': 'not a source'},
+            {'id': 'C02', 'verdict': 'corrected',
+             'source': 'Annual Report 1778, p. 12'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('not a real locator' in e
+                            for e in errs), errs)
+
+    def test_wrong_1779_figure_refuses(self):
+        # The E18 shape: narration figure with no ledger
+        # backing (177.9M claimed, ~99M sourced) must
+        # fail before the lock, and a ledger claim left
+        # unverified/unexempted fails too.
+        (self.packet / 'narration.txt').write_text(
+            'Emissions reached $177.9 million in 1779, '
+            'nearly as much again.\n', encoding='utf-8')
+        ledger = (
+            'claim_id,claim,source,status\n'
+            'C01,"99 million in 1779",'
+            '"https://www.loc.gov/item/123/",verified\n'
+            'C02,"the corrected figure",'
+            '"Annual Report 1778, p. 12",corrected\n')
+        (self.packet / 'claim-ledger.csv').write_text(
+            ledger, encoding='utf-8')
+        self.ledger_binding = {
+            'artifact': 'claim-ledger.csv',
+            'sha256': hashlib.sha256(
+                ledger.encode()).hexdigest()}
+        doc = self._doc(claims=[
+            {'id': 'C01', 'verdict': 'supported',
+             'source': 'https://www.loc.gov/item/123/'}])
+        errs = self._errors(self._entry(
+            self._binding(doc)))
+        self.assertTrue(any('unaccounted' in e
+                            for e in errs), errs)
+        self.assertTrue(any('C02' in e
+                            and 'not verified' in e
+                            for e in errs), errs)
+
     def test_register_waiver_passes(self):
         doc = json.loads(
             self.register_path.read_text(encoding='utf-8'))
@@ -8539,8 +8896,15 @@ class ProductionLineChecklist(EpisodeStateFixture):
                              'sha256': self.ev_sha}}
 
     def _full(self, stage):
-        return {item: self._tick()
-                for item in E.LINE_CHECKLIST_ITEMS[stage]}
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00'}
+        checklist = typed_line_checklist(
+            self.packet, stage, entry)
+        self._derived_entry = entry
+        return checklist
 
     def _errors(self, stage, checklist_marker,
                 episode='e19-fixture'):
@@ -8549,6 +8913,13 @@ class ProductionLineChecklist(EpisodeStateFixture):
                  'date': '2026-12-10',
                  'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00'}
+        derived = getattr(self, '_derived_entry', {})
+        for key in ('demand_evidence',
+                    'comparison_evidence',
+                    'claim_verification', 'deliverable',
+                    'factual_review', 'cold_review'):
+            if key in derived:
+                entry[key] = derived[key]
         if checklist_marker is not None:
             entry['line_checklist'] = checklist_marker
         record = {'schema': E.SCHEMA, 'episode': episode,
@@ -8558,6 +8929,31 @@ class ProductionLineChecklist(EpisodeStateFixture):
             record, stage, entry, base=self.packet,
             record_path=self.state)
             if 'production line' in e]
+
+    def test_production_line_doc_matches_code(self):
+        # Batch C item 9: docs/PRODUCTION-LINE.md items
+        # are exactly the code table (24), and every
+        # typed schema the code demands is named there
+        # or is a line receipt under the stated pattern.
+        import re
+        text = (ROOT / 'docs/PRODUCTION-LINE.md') \
+            .read_text(encoding='utf-8')
+        doc_items = re.findall(
+            r'^- \[ \] `(\w+)`', text, re.M)
+        code_items = [item for stage in E.STAGES
+                      for item in
+                      E.LINE_CHECKLIST_ITEMS[stage]]
+        self.assertEqual(doc_items, code_items)
+        self.assertEqual(len(code_items), 24)
+        self.assertEqual(
+            set(E.LINE_EVIDENCE_SCHEMAS), set(code_items))
+        for schema in ('timeledger.gate1-autocomplete',
+                       'timeledger.claim-verification.v1',
+                       'timeledger.samples-completion-'
+                       'manifest.v1',
+                       'timeledger.line-<item>.v1',
+                       'LINE_SHARED_EVIDENCE'):
+            self.assertIn(schema, text)
 
     def test_every_stage_refuses_without_checklist(self):
         for stage in E.STAGES:
@@ -8571,6 +8967,76 @@ class ProductionLineChecklist(EpisodeStateFixture):
             self.assertEqual(
                 self._errors(stage, self._full(stage)), [],
                 stage)
+
+    def test_generic_evidence_for_all_items_refuses(self):
+        # Batch C item 9: the old fixture shape — one
+        # generic evidence.md ticking every item — now
+        # refuses on typed schema AND same-file sharing.
+        for stage in E.STAGES:
+            checklist = {item: self._tick()
+                         for item in
+                         E.LINE_CHECKLIST_ITEMS[stage]}
+            errs = self._errors(stage, checklist)
+            self.assertTrue(
+                any('not typed' in e
+                    or 'derives from' in e
+                    or 'same evidence' in e
+                    for e in errs), (stage, errs))
+
+    def test_same_file_two_items_refuses(self):
+        checklist = self._full('comparison')
+        checklist['angle_hook'] = dict(
+            checklist['content_gap'])
+        errs = self._errors('comparison', checklist)
+        self.assertTrue(any('same evidence' in e
+                            for e in errs), errs)
+
+    def test_wrong_schema_and_wrong_binding_refuse(self):
+        checklist = self._full('text_lock')
+        raw = (json.dumps({
+            'schema': 'timeledger.line-titles.v1',
+            'episode': 19, 'date': '2026-12-10',
+            'recorded_by': 'test',
+            'titles': ['a', 'b', 'c']}) + '\n').encode()
+        (self.packet / 'wrong-schema.json').write_bytes(raw)
+        checklist['story_review'] = {
+            'status': 'done',
+            'evidence': {
+                'artifact': 'wrong-schema.json',
+                'sha256': hashlib.sha256(
+                    raw).hexdigest()}}
+        errs = self._errors('text_lock', checklist)
+        self.assertTrue(any('story_review' in e
+                            and 'not typed' in e
+                            for e in errs), errs)
+        # Right schema, bound to the wrong script hash.
+        checklist = self._full('text_lock')
+        doc = json.loads((self.packet
+                          / 'line-story_review.json')
+                         .read_text(encoding='utf-8'))
+        doc['script_sha256'] = '0' * 64
+        raw = (json.dumps(doc) + '\n').encode()
+        (self.packet / 'line-story_review.json') \
+            .write_bytes(raw)
+        checklist['story_review']['evidence']['sha256'] = \
+            hashlib.sha256(raw).hexdigest()
+        errs = self._errors('text_lock', checklist)
+        self.assertTrue(any('different text' in e
+                            for e in errs), errs)
+        # Owner receipt bound to the wrong film hash.
+        checklist = self._full('final_package')
+        doc = json.loads((self.packet
+                          / 'line-owner_viewing_approval.json')
+                         .read_text(encoding='utf-8'))
+        doc['film_sha256'] = '0' * 64
+        raw = (json.dumps(doc) + '\n').encode()
+        (self.packet / 'line-owner_viewing_approval.json') \
+            .write_bytes(raw)
+        checklist['owner_viewing_approval']['evidence'][
+            'sha256'] = hashlib.sha256(raw).hexdigest()
+        errs = self._errors('final_package', checklist)
+        self.assertTrue(any('exact film' in e
+                            for e in errs), errs)
 
     def test_unticked_and_unknown_items_refuse(self):
         checklist = self._full('text_lock')

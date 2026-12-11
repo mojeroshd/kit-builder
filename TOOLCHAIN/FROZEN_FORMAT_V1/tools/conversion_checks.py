@@ -296,6 +296,11 @@ def _figures_in(text):
     return out
 
 
+# Public name for X8's reuse (Batch C item 10): the
+# narration-figure scan has one home.
+figures_in = _figures_in
+
+
 def _matches(value, dec, scale, candidates):
     """Value binds a candidate at its own displayed
     precision: tolerance is half a unit of the last

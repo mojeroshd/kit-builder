@@ -23,9 +23,36 @@ before the next station starts.
 Each item is exactly one of:
 
 - `{"status": "done", "evidence": {"artifact": "<packet-relative path>", "sha256": "<hex>"}}`
-  — the evidence file is preserved in the episode packet and
-  its bytes hash to the bound value. A tick without evidence,
-  or evidence that is absent or hash-false, refuses the seal.
+  — the evidence file is preserved in the episode packet, its
+  bytes hash to the bound value, AND it validates as that
+  item's typed producer artifact (Batch C item 9): schema +
+  identity + binding to what it checked. One generic file
+  ticks nothing; the same artifact file or the same sha256
+  bound to two distinct items refuses the seal (no producer
+  is two items' evidence; a future sharing must be declared
+  in `LINE_SHARED_EVIDENCE` in code with its reason).
+  Derived items bind the specialised validator's own record:
+  `demand_evidence` a T6 Gate-1 artifact
+  (`timeledger.gate1-autocomplete/trends/outlier.v1`) bound
+  in the topic entry's `demand_evidence`;
+  `competitor_transcripts_comments` a transcript/comments
+  artifact bound in the M1 `comparison_evidence`;
+  `claims_verified` the X8 `timeledger.claim-verification.v1`
+  artifact bound in the text_lock entry (which itself binds
+  the claim ledger and accounts for every narration figure);
+  `sample_built` the D12
+  `timeledger.samples-completion-manifest.v1`;
+  `factual_pass` / `cold_review` the D16 / F7 triage file
+  whose hash the entry's review record binds. Every other
+  item is a human judgement or record and carries a typed
+  receipt `timeledger.line-<item>.v1` (episode, date on or
+  before the stage entry, `recorded_by`, the item's fields,
+  and the hashes it is bound to — script, audio or exact
+  film sha256 as applicable; owner viewing binds the exact
+  film sha256 and names the owner). The schema per item is
+  `LINE_EVIDENCE_SCHEMAS` in
+  `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`; this
+  file and the code are pinned together by test.
 - `{"status": "waived", "register": "<row id>"}` — standing
   only on an applicable exceptions-register row whose rule is
   `LINE:<stage>:<item>` (owner + expiry mandatory, as every
@@ -163,9 +190,11 @@ stated, not dressed up.)
       (standalone moment, hook in the first 2 seconds, span
       on a caption-cue boundary) in the daily 16:20 ET
       rotation (evidence: seeding/Shorts schedule record).
-- [ ] `packs_in_github` — any evidence/design pack for
-      external agents committed into the repo
-      (`docs/audit/<pack-name>/`); the prompt names the repo
-      path and commit and tells the agents to fetch the files
-      themselves; pack files/zips are never sent to the owner
-      as chat attachments (evidence: pack commit).
+
+Evidence/design packs for external agents are not a line
+item (conditional work, no per-episode producer): the rule
+stands as STAGE_RULES P6 — every pack is committed into the
+repo (`docs/audit/<pack-name>/`), the prompt names the repo
+path and commit and tells the agents to fetch the files
+themselves, and pack files/zips are never sent to the owner
+as chat attachments.
