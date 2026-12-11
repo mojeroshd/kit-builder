@@ -39,9 +39,16 @@
  },
  "cold_review": {
   "routes": [
-   "gemini-api"
+   "gemini-api",
+   "qwen-web"
   ],
-  "triage_ref": "build/cold-review-triage.md",
+  "triage_ref": "build/cold-review-triage.json",
+  "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed",
   "accepted_defects": 0
+ },
+ "captions": {
+  "file": "build/captions.srt",
+  "file_sha256": "31d331c60a2d8045079d2403fcfd076d81823ca327319e497dbb31366ef81d3f",
+  "language": "en"
  }
 }

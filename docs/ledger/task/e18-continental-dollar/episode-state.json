@@ -48,20 +48,17 @@
       "cold_review": {
         "file_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
         "routes": [
-          "gemini-api"
+          "gemini-api",
+          "qwen-web"
         ],
         "triage_ref": "build/cold-review-triage.json",
-        "triage_sha256": "727a43e8e2c7d53dceae9bbab9449d2b058777b82ac7d74f72279560d62036c1"
+        "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed"
       },
       "date": "2026-12-11",
-      "preflight": {
-        "artifact": "build/preflight-record.json",
-        "sha256": "9e3d5bee83aebbd6e33c19aa23b0dc158ca331d84c69aff13147e474970b4eb3"
-      },
       "prev_digest": "df2772a2feef32115d30ea88784a8ffbf2945b982e7877ae20b1378e1df66acc",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-11T05:30:50+00:00",
-      "sha256": "008674a1266285025c4fec771036daaf552e7ca13a5d2771abd022d5c8a51bb4"
+      "sha256": "054d442e2e20e9e3b10c5f5a33d8f028cf93f993c4ad1924cff9981ed4adb13e"
     },
     "scene_sample": {
       "artifact": "build/scene-sample-record.json",
@@ -289,5 +286,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "d829ec5b45b60ded904df3d0e72d89f015a70f96c05dd811669348298416f58f"
+  "state_sha256": "01c10678bcb304b6f263246949d250a8a6283ed9d75f032e01529d1961de1f4f"
 }
