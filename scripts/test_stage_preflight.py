@@ -19,6 +19,18 @@ class Preflight(unittest.TestCase):
   for gate in range(1,6):
    r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--gate',str(gate)],capture_output=True,text=True,timeout=1)
    self.assertEqual(r.returncode,0,r.stderr);self.assertIn('nor intercepts',r.stdout)
+ def test_stations_are_the_primary_spelling(self):
+  # Batch 4: --station names the production-line stations;
+  # --gate remains a legacy alias for old records only.
+  for station in P.STATIONS:
+   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),'--station',station],capture_output=True,text=True,timeout=5)
+   self.assertEqual(r.returncode,0,r.stderr)
+   self.assertIn('Station '+station,r.stdout)
+  self.assertEqual(P.resolve_station(type('A',(),{'station':'render'})()),'render')
+  self.assertEqual(P.resolve_station(type('A',(),{'gate':4})()),'scene')
+  for flags in (['--station','text','--gate','2'],['--station','bogus'],[]):
+   r=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/stage_preflight.py'),*flags],capture_output=True,text=True)
+   self.assertEqual(r.returncode,2,(flags,r.stdout,r.stderr))
  def test_future_lessons_route_to_relevant_or_all_gates(self):
   self.assertEqual(P.future_routes({'stage':'main-agent'}),set(range(1,6)))
   self.assertEqual(P.future_routes({'stage':'main-agent,script'}),set(range(1,6)))
@@ -127,8 +139,8 @@ class Preflight(unittest.TestCase):
    with contextlib.redirect_stdout(out):P.run(self.packet_args(packet=str(bare),gate=gate,review_ready=False))
    self.assertIn('competitor-comparison guard NOT',out.getvalue())
    self.assertIn('no episode-state.json',out.getvalue())
- def test_packet_review_ready_outside_gate2_still_refused(self):
-  with self.assertRaisesRegex(ValueError,'--packet with --review-ready requires Gate 2'):
+ def test_packet_review_ready_outside_text_station_still_refused(self):
+  with self.assertRaisesRegex(ValueError,'--packet with --review-ready requires the text station'):
    with contextlib.redirect_stdout(io.StringIO()):P.run(self.packet_args(packet=str(self.make_packet('packet-gate')),gate=4,review_ready=True))
 
 class AuthoredPlan(unittest.TestCase):

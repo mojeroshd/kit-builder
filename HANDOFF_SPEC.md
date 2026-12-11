@@ -140,7 +140,7 @@ The first real v3.1 export was the private Rehearsal 03 release; the current rel
 
 For v3.1, each shot’s `visual_intent` is a non-`none` lowercase underscore marker bound through the sidecar to that shot’s exact narration sentence: `stock_exchange` is a valid marker; the prose sentence `Show stock exchange` is not accepted by this field. This field contract does not turn a marker into a sourced asset or a rights clearance. Studio pre-lock availability input may separately use prose intent; do not confuse that input with the v3.1 field.
 
-The versioned `front handoff-v31` route uses the isolated `front_handoff_v31_export.py` by default; the existing v2 `front handoff` route remains unchanged. Its first real gated export passed with the owner-approved six quotation gaps. New exports require current scoped consent and the applicable v3.1 exact-input or listening-receipt-bound approval, as described in RUNBOOK. A restored checkpoint does not carry consent. No media render or release is authorized by handoff verification.
+The versioned `front handoff-v31` route uses the isolated `front_handoff_v31_export.py` by default; the existing v2 `front handoff` route remains unchanged. Its first real gated export passed with the owner-approved six quotation gaps. This v3.1 export route is legacy, not the Frozen Format production route: its historical consent/approval receipts are record fields of that era and create no owner stop for current production (docs/RULES.md C16 — the only owner act is the final viewing). No media render or release is authorized by handoff verification.
 
 ## Core interchange and evidence
 

@@ -74,7 +74,7 @@ must bind.
 ### 1. Topic + demand (`topic`)
 - [ ] `demand_evidence` — exact target query + dated, typed,
       hash-bound autocomplete / Trends / outlier artifacts
-      (rule T6; evidence: one of the Gate-1 script outputs
+      (rule T6; evidence: one of the station-1 script outputs
       `timeledger.gate1-autocomplete.v1` /
       `timeledger.gate1-trends.v1` /
       `timeledger.gate1-outlier.v1` bound in the topic
@@ -251,9 +251,5 @@ scheduled browse-wait-post + Shorts planned from this
 episode in the daily 16:20 ET rotation).
 
 Evidence/design packs for external agents are not a line
-item (conditional work, no per-episode producer): the rule
-stands as STAGE_RULES P6 — every pack is committed into the
-repo (`docs/audit/<pack-name>/`), the prompt names the repo
-path and commit and tells the agents to fetch the files
-themselves, and pack files/zips are never sent to the owner
-as chat attachments.
+item (conditional work, no per-episode producer); the rule's
+single home is STAGE_RULES P6.

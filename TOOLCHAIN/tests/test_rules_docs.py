@@ -404,6 +404,15 @@ SUPERSEDED_PHRASES = (
     'the owner reviews every rendered test video directly',
     'network access to this private repository',
     'docs/PER-VIDEO-CHECKLIST.md',
+    # Batch 4 (2026-12-11) docs contradictions sweep: station
+    # names replace the five-gates wording, the witness-token
+    # stop and the K25 owner-wait are deleted, comment fallback
+    # needs no owner approval, and the nanoMuse box URL never
+    # sits in the public repo.
+    'five gates', 'owner witness token',
+    'send the owner one message', 'and wait; files the owner',
+    'fresh owner approval for that exact run',
+    'onboxes.dev', 'Gate-5 ruling', 'internal gate-4',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -648,6 +657,11 @@ class RulesDocumentation(unittest.TestCase):
         active = (ROOT / 'docs/RUNBOOK.md').read_text(encoding='utf-8')
         self.assertNotIn('owner stop: yes', active)
         self.assertIn('only owner act is the final viewing', active)
+        # Batch 4: comment fallback reconciled with autonomy —
+        # the active runbook seeks no owner approval for it.
+        self.assertNotIn('fresh owner approval', active)
+        self.assertIn("fallback route is the agent's own decision",
+                      ' '.join(active.split()))
         self.assertEqual(1, runbook.count('legacy, EP2 reproduction only; not an approved route for new projects'))
         self.assertIn('planning-only packets never authorize execution', runbook)
         self.assertIn('topic receipt and code caps', runbook)
@@ -732,21 +746,24 @@ class RulesDocumentation(unittest.TestCase):
         self.assertIn('arkivism_searched: Y/N', stage_rules)
         self.assertIn("never from Arkivism's label",
                       stage_rules)
-        # Studio post-upload order + packs-in-GitHub in
-        # all three homes (verifier verdict 2026-12-10).
-        for name, text in (('RUNBOOK', runbook),
-                           ('STAGE_RULES', stage_rules),
-                           ('CHECKLIST', checklist)):
-            for phrase in ('base custom thumbnail FIRST',
-                           'location United States',
-                           'recording date on publication '
-                           'day only',
-                           'guide comment posted and pinned',
-                           'docs/audit/<pack-name>/',
-                           'never as chat attachments'
-                           if name != 'CHECKLIST' else
-                           'never sent to the owner as chat attachments'):
-                self.assertIn(phrase, text, f'{name}: {phrase}')
+        # Batch 4 single homes: studio order lives only in
+        # PRODUCTION-LINE station 7; packs-in-GitHub only in
+        # STAGE_RULES P6. Other docs point, never restate.
+        for phrase in ('base custom thumbnail FIRST',
+                       'location United States',
+                       'recording date on publication '
+                       'day only',
+                       'guide comment posted and pinned'):
+            self.assertIn(phrase, checklist, phrase)
+            self.assertNotIn(phrase, runbook, phrase)
+            self.assertNotIn(phrase, stage_rules, phrase)
+        self.assertIn('studio_order', runbook)
+        self.assertIn('studio_order', stage_rules)
+        for phrase in ('docs/audit/<pack-name>/',
+                       'never attached to the owner'):
+            self.assertIn(phrase, stage_rules, phrase)
+            self.assertNotIn(phrase, runbook, phrase)
+            self.assertNotIn(phrase, checklist, phrase)
         taste = ' '.join((ROOT / 'skills/channel-taste/'
                           'SKILL.md').read_text(
                               encoding='utf-8').split())
@@ -771,7 +788,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertNotIn('TOOLCHAIN/RULES/audience-selection.md', entry)
         self.assertNotIn('TOOLCHAIN/RULES/thumbnail-policy.md', entry)
         self.assertIn('not required reading and not instructions', entry)
-        for term in ('scripts/stage_preflight.py', '--gate', '--project',
+        for term in ('scripts/stage_preflight.py', '--station', '--project',
                      '--review-ready', '--packet', '--confirm-plan',
                      '--release-target', 'scripts/append_lesson.py',
                      'only owner act is the final viewing'):

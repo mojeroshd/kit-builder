@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the Gate 4 sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Qwen web) is invoked, fails, or returns findings.
+description: Use when the finished film is ready for its cold first-viewer review before delivery to the owner (full_render, F7/F8 — since 2026-12-05 the scene station's sample stage is NOT web-reviewed; its review is the deterministic checks plus the fresh-eyes factual pass in this skill), when a cold review needs to be run or triaged, or when any of the cold-review routes (Gemini web, ChatGPT web, Qwen web) is invoked, fails, or returns findings.
 ---
 
 # Cold Review — the cold first-viewer review of the final film (F7/F8)
@@ -8,7 +8,7 @@ description: Use when the finished film is ready for its cold first-viewer revie
 > Written for this toolchain, 2026-11-22, from the owner's settled rulings and the recorded production practice; no upstream.
 
 > **SCOPE CHANGE (2026-12-05, programme items (e)+(m) — read first):**
-> the Gate 4 SAMPLE stage no longer routes samples or the stills pack
+> the scene station's SAMPLE stage no longer routes samples or the stills pack
 > to external web reviewers. Across E13+E14 the sample-stage web
 > reviews produced zero accepted defects; everything frame-changing
 > came from the owner, the deterministic checks or the factual
@@ -27,8 +27,8 @@ description: Use when the finished film is ready for its cold first-viewer revie
 
 ## What "cold" means
 
-A cold review is a first viewing by someone who knows nothing about how the sample
-was made. The reviewer gets the sample and the cold prompt below — and nothing else.
+A cold review is a first viewing by someone who knows nothing about how the film
+was made. The reviewer gets the finished film and the cold prompt below — and nothing else.
 
 - **No complaint list.** Never tell the reviewer what to look for, what went wrong
   last time, or what the producer is worried about. A reviewer told what to find
@@ -103,7 +103,7 @@ it catches cost stills, not a render.
 
 ## The three routes
 
-Run the routes that apply to the sample. Each route is a different viewer with
+Run an independent route on the finished film. Each route is a different viewer with
 different limits; none substitutes for another. No named route is
 mandatory: any independent reviewer route actually run counts,
 recorded by name in `routes` (STAGE_RULES F7/F8). The routes below
@@ -112,7 +112,7 @@ are the known options, not a required set.
 ### 1. Gemini web — sound + vision
 
 - Route: gemini.google.com, via the saved Secure Vault login.
-- This is the only web route that judges **sound + vision** together: the mix,
+- A known route that judges **sound + vision** together (not mandatory, and not the only one — Qwen also hears): the mix,
   the music audibility, the pacing, and the picture.
 - Sign-in goes through the Secure Vault, never chat or files. Web sessions expire
   within ~a day; an expired session is a route failure to report (see Triage
@@ -130,8 +130,7 @@ are the known options, not a required set.
 
 ### 3. Qwen web — sound + vision, short clips only
 
-- Route: chat.qwen.ai, account QwenUser8466 (the ML.ai login account, email-code
-  sign-up, 2026-11-25). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
+- Route: chat.qwen.ai, via the saved Secure Vault login (account identifiers never enter this public repo). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
   the fallback).
 - Verified 2026-11-25 on a 90-second clip of E9: it genuinely processes BOTH
   the picture and the soundtrack — it read on-screen texts exactly and
@@ -163,7 +162,7 @@ repeatedly; the 17 MB copy worked for all three.
 - **No keys, accounts, or internal data in any prompt** — no credentials, no
   session context, no stage records, no complaint list.
 
-## The fresh-eyes factual viewer pass (Gate 4 sub-step, required)
+## The fresh-eyes factual viewer pass (scene-station sub-step, required)
 
 Born 2026-12-04, from the owner's two E14 catches. The cold review judges
 how the sample *feels*; nothing in it verifies what the sample *says*. This
@@ -193,7 +192,7 @@ reviewer is fresh, not blind — facts can only be checked against records.
   pass can misread too (E14: a reviewer's "May 1803" was a storyboard
   misread; the production frame read 1893). A mismatch the frames do not
   confirm is not a defect.
-- **Placement:** runs on the finished Gate 4 sample, before the owner
+- **Placement:** runs on the finished scene-station sample, before the owner
   sees it; the report is recorded as the scene_sample entry's
   `factual_review` record (D16) — since 2026-12-05 this pass, with
   the deterministic pre-cut checks, IS the sample stage's review.
@@ -265,13 +264,12 @@ acting on it:
   the owner. The owner must never be the first viewer — a defect the owner finds
   first is a failure of this process, not of the owner's eyes.
 
-## Closing note — gate status
+## Closing note — status
 
-**Gate status (2026-11-22): this review IS a stage gate** — the owner approved
-the F5 item explicitly («اجازه میدم», 2026-11-22): rules D13/F7 (`[machine]`)
-in `docs/STAGE_RULES.md`, enforced by `scripts/episode_state.py` on
-scene_sample and full_render records dated on or after 2026-11-22.
-
-Before that approval this skill was a mandatory working procedure only, and
-its closing note stated plainly that it did not claim gate status; that
-position is superseded by the line above.
+This review's force today: the final-film cold pass is part of
+the six-category release decision from Episode 18
+(docs/RULES.md C03/A15, STAGE_RULES F7; the stills review F8
+is advisory from Episode 18, and the sample-stage web review
+D13/D14 was removed 2026-12-05). No named route is mandatory.
+The 2026-11-22 owner approval that first made it a stage gate
+is history, recorded in docs/DECISIONS.md.

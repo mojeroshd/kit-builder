@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Fast, offline gate-specific friction checks. Not consent, a gate, or a sandbox."""
+"""Fast, offline station-specific friction checks. Not consent, a gate, or a sandbox.
+
+Stations are the production-line stations (docs/PRODUCTION-LINE.md):
+topic, comparison, text, voice, scene, render, publish. The legacy
+--gate <1-5> spelling parses as an alias for old records only;
+new work uses --station. Lesson routing keeps its five historical
+route sets, mapped from stations by STATION_ROUTE.
+"""
 import argparse
 import hashlib
 import importlib.util
@@ -14,6 +21,16 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
 NATIVE = ROOT / 'TOOLCHAIN/SYSTEM/scripts/python'
+STATIONS = ('topic', 'comparison', 'text', 'voice', 'scene',
+            'render', 'publish')
+# Station -> historical lesson-route set. Comparison shares the
+# topic/research route; render shares the scene/visual route.
+STATION_ROUTE = {'topic': 1, 'comparison': 1, 'text': 2,
+                 'voice': 3, 'scene': 4, 'render': 4,
+                 'publish': 5}
+# Legacy --gate numbers -> station (old records only).
+LEGACY_GATE_STATION = {1: 'topic', 2: 'text', 3: 'voice',
+                       4: 'scene', 5: 'publish'}
 LESSONS = {
     1: (307, 310, 312, 319, 320, 321, 322, 323),
     2: (310, 312, 318, 320, 321, 324, 325, 326),
@@ -27,7 +44,7 @@ from authored_draft_policy import PLACEHOLDERS, validate_authored_policy
 from front_test_environment import child_test_environment, probe_python_dependencies
 
 # New lessons beyond the explicit reviewed routing are always surfaced by their
-# stage tags. Unknown/ambiguous tags go to every gate rather than being lost.
+# stage tags. Unknown/ambiguous tags go to every route rather than being lost.
 GATE_TAGS = {
     1: {'topic','research','comments','transcript','provenance','claims','quantities','discovery'},
     2: {'script','text','text-lock','gate2','editorial','duration','spoken-numbers','writing'},
@@ -323,8 +340,8 @@ def check_draft(root, c, review_ready=False):
         print('DIAGNOSTIC-ONLY — draft checks SKIPPED (draft '
               'bindings, authored-plan structure, spoken-number '
               'forms): no draft yet; rerun this preflight '
-              'before owner review. This output is not a gate '
-              'result.')
+              'before the text station seals. This output is '
+              'not a station result.')
         return
     folder = root / ref['directory']
     if not folder.resolve().is_relative_to(root.resolve()): fail('Draft escapes project')
@@ -438,20 +455,19 @@ def check_packet_review(packet):
     check_packet_state(root)
 
 def check_packet_state_only(packet):
-    # --packet without --review-ready (2026-12-05): packet mode used
-    # to refuse at every gate except Gate 2 --review-ready, which
-    # made the Gate 1/3/4 briefs' --packet step a ritual refusal
-    # (logged at E5 G1, E14 G3, E14 G4). The honest split: the
-    # competitor-comparison guard is a Gate 2 presentation check
-    # and still runs only there; the episode-state staleness
-    # report is gate-independent and runs at any gate. This mode
-    # says loudly that the comparison guard did NOT run, in the
-    # same diagnostic-only vocabulary as the draft checks.
+    # --packet without --review-ready (2026-12-05): the honest
+    # split — the competitor-comparison guard is a text-station
+    # presentation check and runs only there; the episode-state
+    # staleness report is station-independent and runs at any
+    # station. This mode says loudly that the comparison guard
+    # did NOT run, in the same diagnostic-only vocabulary as
+    # the draft checks.
     root = packet_root(packet)
     print('DIAGNOSTIC-ONLY — competitor-comparison guard NOT '
-          'RUN: it is a Gate 2 presentation check and runs only '
-          'with --packet --review-ready at Gate 2. This run '
-          'reports the packet episode state only.')
+          'RUN: it is a text-station presentation check and runs '
+          'only with --packet --review-ready at the text '
+          'station. This run reports the packet episode state '
+          'only.')
     check_packet_state(root)
 
 def check_test_environment(check_tests):
@@ -473,19 +489,35 @@ def check_test_environment(check_tests):
     if r.returncode: fail('Test dependencies missing in default test runner environment; restore test-deps or install required packages and pytest in the active interpreter before tests: '+r.stderr.strip().split('\n')[-1])
     print(r.stdout.strip())
 
+def resolve_station(a):
+    station = getattr(a, 'station', None)
+    if station:
+        if station not in STATION_ROUTE:
+            fail('Unknown station: ' + str(station))
+        return station
+    gate = getattr(a, 'gate', None)
+    if gate in LEGACY_GATE_STATION:
+        return LEGACY_GATE_STATION[gate]
+    fail('A station is required (--station ' +
+         '|'.join(STATIONS) + ')')
+
+
 def run(a):
+    station = resolve_station(a)
+    a.station = station
+    a.gate = STATION_ROUTE[station]
     check_test_environment(a.check_tests)
-    print('Gate', a.gate, '| repository:', ROOT, '| cwd:', Path.cwd().resolve())
+    print('Station', station, '| repository:', ROOT, '| cwd:', Path.cwd().resolve())
     print('Workspace /data resolves to:', Path('/data').resolve())
     base = os.environ.get('PYTHONUSERBASE')
     if base and not Path(base).is_dir(): fail('PYTHONUSERBASE directory missing: '+base)
     print('PYTHONUSERBASE:',base or '(unset; use /data/journal-python if already installed and applicable)')
     print('Current interpreter: typer='+str(bool(importlib.util.find_spec('typer')))+', langdetect='+str(bool(importlib.util.find_spec('langdetect'))))
-    if a.confirm_plan and (a.gate != 1 or not a.project): fail('--confirm-plan requires Gate 1 and --project')
+    if a.confirm_plan and (station not in ('topic', 'comparison') or not a.project): fail('--confirm-plan requires the topic/comparison station and --project')
     if (a.run_key or a.project_id) and not a.project: fail('Expected project identity requires --project')
     packet = getattr(a, 'packet', None)
-    if packet and a.review_ready and a.gate != 2: fail('--packet with --review-ready requires Gate 2 (the competitor-comparison guard is a Gate 2 presentation check); drop --review-ready for the gate-independent packet state report')
-    if a.review_ready and (a.gate != 2 or not (a.project or packet)): fail('--review-ready requires Gate 2 and --project (or --packet for a ledger packet)')
+    if packet and a.review_ready and station != 'text': fail('--packet with --review-ready requires the text station (the competitor-comparison guard is a text-station presentation check); drop --review-ready for the station-independent packet state report')
+    if a.review_ready and (station != 'text' or not (a.project or packet)): fail('--review-ready requires the text station and --project (or --packet for a ledger packet)')
     if a.release_target:
         if not re.fullmatch('[0-9a-f]{40}', a.release_target): fail('Release target must be a full lowercase 40-character commit SHA')
         v = subprocess.run(['git','cat-file','-e',a.release_target+'^{commit}'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -499,9 +531,9 @@ def run(a):
         if a.run_key and c.get('run_key') != a.run_key: fail('Project run key does not match expected identity')
         if a.project_id and c.get('authorization_origin',{}).get('project_id') != a.project_id: fail('Project ID does not match expected identity')
         print('Run key:',c.get('run_key','UNKNOWN'),'| project ID:',c.get('authorization_origin',{}).get('project_id','UNKNOWN'))
-        if a.gate==1 and (root/'FRONT/COMMENTS_PLAN.json').is_file(): check_comment(root,a.confirm_plan)
+        if station in ('topic', 'comparison') and (root/'FRONT/COMMENTS_PLAN.json').is_file(): check_comment(root,a.confirm_plan)
         elif a.confirm_plan: fail('Active comment plan is missing')
-        if a.gate==2: check_draft(root,c,a.review_ready)
+        if station == 'text': check_draft(root,c,a.review_ready)
     else: print('Project-specific checks NOT RUN; supply --project before project operations.')
     if packet:
         if a.review_ready: check_packet_review(packet)
@@ -515,14 +547,14 @@ def run(a):
                 if number in ids: found.add(number)
                 print(d['id']+': '+d['symptom']+' Remedy: '+d['tested_remedy'])
     if found != ids: fail('Required journal lessons missing: '+str(sorted(ids-found)))
-    print('Standing: Sweet-Spot gates and recorded real consent apply; no retries or fabricated approvals.')
-    if a.gate==1: print('Competitor transcripts: the agent fetches them directly (K25, owner decision 2026-11-19) and records origin agent_fetched with method, date and SHA-256. Owner supply is the fallback only when retrieval fails; then use --retrieval-method "DownSub.com (owner-declared)" --original-download-date "unknown (owner-stated)" with the actual UTC supply date per file; a more specific owner-stated date wins.')
-    if a.gate==2: print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent B review remains required.')
-    if a.gate in (3,4,5): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights, owner gates and hash-bound receipts still apply.')
+    print('Standing: production-line stations are internal checks (docs/RULES.md C16); the only owner act is the final viewing; no fabricated approvals.')
+    if station in ('topic', 'comparison'): print('Competitor transcripts: the agent fetches them directly (K25) and records origin agent_fetched with method, date and SHA-256. A retrieval failure is recorded and work continues — never an owner wait; files the owner volunteers are origin owner_supplied.')
+    if station == 'text': print('For spoken converter use month-day-year dates when ISO produces unresolved forms; retain and review date-style advisories. Author and bind plan; independent story review remains required.')
+    if station in ('voice', 'scene', 'render', 'publish'): print('Private releases: --target needs the full 40-character SHA; verify remote target and downloads. Existing rights and hash-bound receipts still apply; render privacy is docs/RULES.md K09.')
     print('Preflight is diagnostic only: it neither authorizes nor intercepts later commands.')
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--gate',type=int,choices=range(1,6),required=True);p.add_argument('--project');p.add_argument('--packet');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
+    p=argparse.ArgumentParser(description=__doc__);g=p.add_mutually_exclusive_group(required=True);g.add_argument('--station',choices=STATIONS);g.add_argument('--gate',type=int,choices=range(1,6),help='legacy alias for old records; new work uses --station');p.add_argument('--project');p.add_argument('--packet');p.add_argument('--run-key');p.add_argument('--project-id');p.add_argument('--confirm-plan');p.add_argument('--release-target');p.add_argument('--check-tests',action='store_true');p.add_argument('--review-ready',action='store_true');a=p.parse_args(argv)
     try: run(a);return 0
     except (ValueError,OSError,KeyError,TypeError,json.JSONDecodeError) as e: print('BLOCKED:',str(e),file=sys.stderr);return 2
 if __name__=='__main__': sys.exit(main())

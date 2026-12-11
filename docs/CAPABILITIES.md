@@ -64,7 +64,7 @@ through which route, and where it stops working. Last updated 2026-12-10.
   not a fetch failure. Quota cost is per call, so batch statistics
   and cap `maxResults` before widening the video set.
 
-### Gate-1 demand evidence entries (standalone revival, 2026-12-10)
+### Station-1 demand evidence entries (standalone revival, 2026-12-10)
 
 Project-free entries in `scripts/` on the existing yt_outlier quota
 transport (state/quota ledger in `runtime/yt-revival/`, retries forced
@@ -94,7 +94,7 @@ docs/PRODUCTION-LINE.md (station 1).
   JSON with direction. Proven 2026-12-10: `greenbacks` US 5-y
   YouTube property = falling (recent mean 10.33 vs prior 16.92,
   262 weekly points). Session warmup is required or explore returns
-  HTML; bounded retries are built in. Trends stays a Gate-1 step —
+  HTML; bounded retries are built in. Trends stays a station-1 step —
   it is scripted now, not a fiction step.
 
 ### Analytics checkpoint pull — full metric set; Analytics API resolved 2026-12-10 (live pull verified)
@@ -213,15 +213,17 @@ docs/PRODUCTION-LINE.md (station 1).
   Flow output is the base image only — text is never trusted to the
   image model.
 
-### Final-film QC review (Gemini ladder)
+### Final-film QC review (independent cold pass)
 
 - **Capability:** cold first-viewer review of the finished film
   (factual, visual and audio defects) before the owner watches.
-- **Route:** the ladder as actually used — Gemini web and AI Studio
-  routes plus Qwen as the audio+video reviewer, on one compressed
-  review copy (480p, ~17 MB for a ten-minute film) shared by all
-  reviewers. Gemini Neon is reserved for consultations and
-  bottlenecks, not routine QC.
+- **Route:** no named route is mandatory (docs/RULES.md A15;
+  STAGE_RULES F7) — any independent reviewer route actually run
+  counts, recorded by name. Known routes as actually used:
+  Gemini web / AI Studio and Qwen (audio+video), on one
+  compressed review copy (480p, ~17 MB for a ten-minute film)
+  shared by all reviewers. Gemini Neon is reserved for
+  consultations and bottlenecks, not routine QC.
 - **Proven:** in continuous use through E15–E17 final reviews
   (2026-12-07 → 2026-12-10); E17 cold review found no factual error
   in the narration.
@@ -252,8 +254,8 @@ docs/PRODUCTION-LINE.md (station 1).
   `UPDATE_TITLE_NOT_ALLOWED_DURING_TEST_AND_COMPARE`. Title changes
   during a test are applied in Studio by editing the Test & Compare
   pairs. Studio also rejects a future recording date — set it on
-  publication day. Set the base custom thumbnail before configuring
-  Test & Compare; uploading it afterwards wipes options 2 and 3.
+  recording date. Studio post-upload order: docs/PRODUCTION-LINE.md
+  station 7 (`studio_order`), its single home.
 
 ### Daily Shorts upload (youtube_upload `shorts` subcommand)
 
@@ -340,12 +342,12 @@ docs/PRODUCTION-LINE.md (station 1).
   (self-restarting). While running it needs the keeper hook +
   keep-alive cron (boxes pause when idle); both are disabled
   while paused.
-- **Owner access:** stable project URL
-  https://user-dev-easm6mhar6pivs6yohnn2iahp4.onboxes.dev
-  (Boxes.dev project URL `nanomuse`, claimed by the box, routed
-  to port 8787); sign-in token is `NANOMUSE_SERVER_TOKEN` in the
-  box `.env` — never commit it. Verified from outside
-  2026-12-10: `/api/health` → `{"ok":true,"auth":true}`.
+- **Owner access:** the project URL is recorded in agent
+  memory/vault, never in this public repo (removed
+  2026-12-11, Batch 4); sign-in token is
+  `NANOMUSE_SERVER_TOKEN` in the box `.env` — never commit it.
+  Verified from outside 2026-12-10: `/api/health` answered ok
+  with auth required.
 - **Limits:** very slow (free model). Never put it on a
   deadline path, never give it credentials beyond its own key,
   and re-verify it answers before relying on a result.
