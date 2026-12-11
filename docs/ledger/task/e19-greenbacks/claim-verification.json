@@ -1,1202 +1,1334 @@
 {
- "schema": "timeledger.claim-verification.v1",
- "date": "2026-12-11",
- "episode": "E19 Greenbacks",
- "narration_sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42",
- "claim_ledger": {
-  "artifact": "claim-ledger.csv",
-  "sha256": "a5d5e2990fea4f90ad44ee6d4548f6901416aea65da8ab716ff737c7a34005a4"
- },
- "sources": [
-  {
-   "id": "S-C01",
-   "locator": "Mitchell Gold Prices and Wages 1908 p1 (archive.org)",
-   "snapshot": {
-    "artifact": "research/sources/mitchell-gold-prices-wages--c01.md",
-    "sha256": "48118a80a1b9cb2933567da86ec5c958d6dd9831c9d3a9f73f2b4261d625ed2f"
-   },
-   "pinpoint": "When the New York banks suspended specie payments on Monday, December 30th, 1861, gold coin at once commanded a premium in paper money"
-  },
-  {
-   "id": "S-C02",
-   "locator": "Spaulding History of Legal Tender Paper Money 1869 p29 via secondary synthesis",
-   "snapshot": {
-    "artifact": "research/sources/myths-and-origin--c02.md",
-    "sha256": "b9882010b54638db8281a187325f7403bb37abb77f4caa72620097e5b1a1ba09"
-   },
-   "pinpoint": "had recommended a system of national banks with note issues based upon the public stocks, and Mr. Spaulding had been asked to draw a bill"
-  },
-  {
-   "id": "S-C03",
-   "locator": "12 Stat 345 FRASER fulltext",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-act-1862--c03.md",
-    "sha256": "a96a9f94379a7881c4977597b59c7343086b579525a9beeead21b95c555dd765"
-   },
-   "pinpoint": "one hundred and fifty millions of dollars of United States notes, not bearing interest"
-  },
-  {
-   "id": "S-C04",
-   "locator": "12 Stat 345-346 secs 1 and 5 FRASER",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-act-1862--c04.md",
-    "sha256": "88272a48f4f7fc7b3b9028b00fab04de0bd7bb01d70e6a4f05522ab19627cd5b"
-   },
-   "pinpoint": "lawful money and a legal tender in payment of all debts, public and private, within the United States, except duties on imports and interest as aforesaid"
-  },
-  {
-   "id": "S-C05",
-   "locator": "12 Stat 345-346 FRASER",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-act-1862--c05.md",
-    "sha256": "f72ad6a2d8f5908258f3991a4c2d13e42f18c2ec97c00fbd0de19d713c0e8199"
-   },
-   "pinpoint": "received the same as coin, at their par value, in payment for any loans"
-  },
-  {
-   "id": "S-C06",
-   "locator": "12 Stat 532 FRASER fulltext",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-acts-1862-63--c06.md",
-    "sha256": "346fd7d245eb30929c80765645ad4b01eb8825b05a7f29e8d8fca2c4238ac108"
-   },
-   "pinpoint": "not more than thirty-five millions shall be of lower denominations than five dollars"
-  },
-  {
-   "id": "S-C07",
-   "locator": "12 Stat 709-711 FRASER fulltext",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-acts-1862-63--c07.md",
-    "sha256": "00443b5747cf7d5c1b229ad83cbebaf23804c5a272d9f4e100aa8514ace2c6c5"
-   },
-   "pinpoint": "the whole amount of fractional currency issued, including postage and revenue stamps issued as currency, shall not exceed fifty millions of dollars"
-  },
-  {
-   "id": "S-C08",
-   "locator": "Treasury-derived tables via chestofbooks and archive.org; 1932 Treasury via pointer",
-   "snapshot": {
-    "artifact": "research/sources/gap-g1-peak-outstanding--c08.md",
-    "sha256": "abd6eee4201d3082dfa4a3603a7c69a691b231e29f907f14e44a06b83254f50d"
-   },
-   "pinpoint": "These are the greatest amounts outstanding at any period, and do not include reissues or exchanges of old for new notes"
-  },
-  {
-   "id": "S-C09",
-   "locator": "13 Stat. 218-220 sec. 2 proviso; Great Epochs resumption chapter quoting act",
-   "snapshot": {
-    "artifact": "research/sources/gap-g2-statute-texts--c09.md",
-    "sha256": "eb707da8c6e16ae142120c565ce24a948c8d341341ef38f3a3f628d52b40b408"
-   },
-   "pinpoint": "issued, ever exceed four hundred millions of dollars, and such"
-  },
-  {
-   "id": "S-C10",
-   "locator": "Mitchell 1908 Table 1 p4",
-   "snapshot": {
-    "artifact": "research/sources/mitchell-gold-prices-wages--c10.md",
-    "sha256": "76ad8dc813da7e611c21de7c5baa67c80a24238231d7f346b09bc02607bda271"
-   },
-   "pinpoint": "1864 gold low 151.5 avg 203.3 high 285; greenback high 66.01 avg 49.2 low 35.09"
-  },
-  {
-   "id": "S-C11",
-   "locator": "Mitchell 1908 Tables 1-2; Spaulding History",
-   "snapshot": {
-    "artifact": "research/sources/mitchell-gold-prices-wages--c11.md",
-    "sha256": "80affabda3bb86b81b53048550e8587611be945eb06cfd903d6c937a42f4c25e"
-   },
-   "pinpoint": "gold to advance until July 11, 1864, when it reached its highest quotation, 2.85½"
-  },
-  {
-   "id": "S-C12",
-   "locator": "Warren-Pearson 1910-14 index via NBER summary; FRED M0448AUSM323NNBR",
-   "snapshot": {
-    "artifact": "research/sources/gap-g3-warren-pearson-mitchell--c12.md",
-    "sha256": "bf9a370b26a5e59ce39ade108e5fd604c5323dab2364bfab8f82087e7684655e"
-   },
-   "pinpoint": "Claim: 1910–14 = 100; 1860 = 93, 1865 = 185, 1879 = 90"
-  },
-  {
-   "id": "S-C13",
-   "locator": "Mitchell-based JSTOR 1928610; Olmstead citing Mitchell",
-   "snapshot": {
-    "artifact": "research/sources/prices-wages-incidence--c13.md",
-    "sha256": "50a44b2cea5503e4af18dc3d7f4acf03e07cf7fa222eb5fc01e0774fb4c67555"
-   },
-   "pinpoint": "In July 1865 the average wages of about five thousand employees in various industries stood at 55 per cent above the pre-war level"
-  },
-  {
-   "id": "S-C14",
-   "locator": "American Cyclopaedia 1879 Treasury table",
-   "snapshot": {
-    "artifact": "research/sources/receipts-expenditures-1862-66--c14.md",
-    "sha256": "aae225e82bd6cec7cedf1ef98c578280ac38b7a62465859617c659f3e3c778e0"
-   },
-   "pinpoint": "Customs receipts: 1862 $49,056,397; 1863 $69,059,642; 1864 $102,316,152; 1865 $84,928,260; 1866 $179,046,651"
-  },
-  {
-   "id": "S-C15",
-   "locator": "American Cyclopaedia 1879 table; 12 Stat 710 sec2",
-   "snapshot": {
-    "artifact": "research/sources/receipts-expenditures-1862-66--c15.md",
-    "sha256": "53e4f5ccda504c9f21dd4f85a7e6e501119073d3ec9a35184c20acd279df6f32"
-   },
-   "pinpoint": "Interest expenditures: 1862 $13,190,344; 1863 $24,729,700; 1864 $53,685,421; 1865 $77,395,090; 1866 $133,067,624"
-  },
-  {
-   "id": "S-C16",
-   "locator": "Derived from C14 C15 arithmetic",
-   "snapshot": {
-    "artifact": "research/sources/receipts-expenditures-1862-66--c16.md",
-    "sha256": "6083a5dfc3fe43f18ff25fd3a3eb65fafb6f4427e4ec95ec3fa59fa8f60f219c"
-   },
-   "pinpoint": "FY1864 customs/interest = 102.316/53.685 = 1.91x"
-  },
-  {
-   "id": "S-C17",
-   "locator": "Federal Reserve History; History of Banking ch17",
-   "snapshot": {
-    "artifact": "research/sources/national-banking-and-party--c17.md",
-    "sha256": "fc3ae867b186c1e06e1c12a3679f6512f35266ba17c42d710f9a5cc8d2efd56b"
-   },
-   "pinpoint": "this effectively eliminated state bank notes, and their circulation fell from $143 million in 1865 to $4 million by 1867"
-  },
-  {
-   "id": "S-C18",
-   "locator": "Statistical Abstract 1881 govinfo SERIALSET-02030",
-   "snapshot": {
-    "artifact": "research/sources/prices-wages-incidence--c18.md",
-    "sha256": "f564dbe58b1af7ed6ea21edc29a2584529ca417f0ff25fe9ff78808746bd6fd5"
-   },
-   "pinpoint": "July 1 1860 $64,640,838.11, annual interest charge $3,443,687.29; Aug 31 1865 $2,381,530,294.96, annual interest charge $150,977,697.87"
-  },
-  {
-   "id": "S-C19",
-   "locator": "Bankers Magazine Dec 1874 quoting acts",
-   "snapshot": {
-    "artifact": "research/sources/outstanding-and-contraction--c19.md",
-    "sha256": "d9d4d0fcf079f111408dcab3943172038f65d1b231eee57f7bed0287c3942149"
-   },
-   "pinpoint": "not more than ten millions of dollars may be retired and canceled within six months from the passage of this act, and thereafter, not more than four millions of dollars in any one month"
-  },
-  {
-   "id": "S-C20",
-   "locator": "18 Stat. 123-125 sec. 6 cap; secondary synthesis of Treasury record for reissue path",
-   "snapshot": {
-    "artifact": "research/sources/outstanding-and-contraction--c20.md",
-    "sha256": "17e9a166631cc3508f56a73e1af02b822d33c7604b91c978a4b581647c0be779"
-   },
-   "pinpoint": "Reserve reissue after Panic of 1873 expanded circulation to $382,000,000; June 1874 Congress capped it at $382,000,000"
-  },
-  {
-   "id": "S-C21",
-   "locator": "16 Stat 1 via Revised Statutes sec3693 govinfo",
-   "snapshot": {
-    "artifact": "research/sources/court-and-credit-acts--c21.md",
-    "sha256": "9f990576c946965c4d7afd071a7c7c6bda10a339dea3b37e758b24495dc1f6b5"
-   },
-   "pinpoint": "The faith of the United States is solemnly pledged to the payment in coin or its equivalent of all the obligations of the United States"
-  },
-  {
-   "id": "S-C22",
-   "locator": "75 U.S. 603 via EBSCO Encyclopedia.com",
-   "snapshot": {
-    "artifact": "research/sources/court-and-credit-acts--c22.md",
-    "sha256": "294ca8fbba7f586ee4ee8939f97e751a2a1b0134de61bdeede18ed5a96fdd2cb"
-   },
-   "pinpoint": "majority (Chase, C.J.) held Congress had no power to make notes legal tender for debts contracted BEFORE the act"
-  },
-  {
-   "id": "S-C23",
-   "locator": "79 U.S. 457 via Britannica EBSCO",
-   "snapshot": {
-    "artifact": "research/sources/court-and-credit-acts--c23.md",
-    "sha256": "722ad6777972ab832faee362d0fc6287197b0ef53cfc4ae2cd106d2824e98a66"
-   },
-   "pinpoint": "Knox/Parker, May 1 1871, 5-4: reversed Hepburn; acts constitutional"
-  },
-  {
-   "id": "S-C24",
-   "locator": "110 U.S. 421 via Encyclopedia.com",
-   "snapshot": {
-    "artifact": "research/sources/court-and-credit-acts--c24.md",
-    "sha256": "db12dfce55ec48d33997230ade4c2946654bb9abf22ee843f646fae657525a0f"
-   },
-   "pinpoint": "Juilliard v. Greenman, Mar 3 1884 (110 U.S. 421): upheld peacetime legal-tender issue"
-  },
-  {
-   "id": "S-C25",
-   "locator": "18 Stat 296 text via Root Catechism 1876; Grant message govinfo",
-   "snapshot": {
-    "artifact": "research/sources/resumption-1875-79--c25.md",
-    "sha256": "1d60c17c4ba7f18879e73a37e2a06f232f39b8372975069021b14223f7e6bb2a"
-   },
-   "pinpoint": "redeem, in coin, the United States legal-tender notes then outstanding, on their presentation for redemption at the office of the assistant treasurer of the United States in the city of New York, in sums of not less than fifty dollars"
-  },
-  {
-   "id": "S-C26",
-   "locator": "20 Stat. 87 reissue rule; Treasury-derived United States Notes stock figure",
-   "snapshot": {
-    "artifact": "research/sources/outstanding-and-contraction--c26.md",
-    "sha256": "bc29f48f8d3b401797a19ee2583590b208e9b1cbc321d76395dfffb8330e18cf"
-   },
-   "pinpoint": "On May 31, 1878, the contraction in the circulation was halted at $346,681,016"
-  },
-  {
-   "id": "S-C27",
-   "locator": "Treasury letters 1892 1896 govinfo; Sherman May 1879",
-   "snapshot": {
-    "artifact": "research/sources/resumption-1875-79--c27.md",
-    "sha256": "6b36a4a9b127b97051f0fa303321c04daa9bf13eed985f2e29c592e8195fa9dd"
-   },
-   "pinpoint": "Amount of proceeds of bonds in Treasury January 1, 1879. 92,000,000 In addition to this amount there had been accumulated surplus revenues to the amount of about forty-one millions"
-  },
-  {
-   "id": "S-C28",
-   "locator": "Sherman letter May 1879; Treasury letter 1892 govinfo",
-   "snapshot": {
-    "artifact": "research/sources/resumption-1875-79--c28.md",
-    "sha256": "67d7bbdf6ca53076b29ed97aab375519ef322d8e613b8b0f4c22c6a9bb0e91f9"
-   },
-   "pinpoint": "There has been redeemed in coin since January 1, 1879, of legal tender notes the amount of $4,133,513"
-  },
-  {
-   "id": "S-C29",
-   "locator": "Derived from C12 Warren-Pearson",
-   "snapshot": {
-    "artifact": "research/sources/gap-g3-warren-pearson-mitchell--c29.md",
-    "sha256": "4146b4c1ef4b940a4059504868a2ea9c336e80c5e9db061bf67caadbfb4b5e21"
-   },
-   "pinpoint": "Derived figures: rounded 185 → 90 is a 51.4% fall, burden 2.06×"
-  },
-  {
-   "id": "S-C30",
-   "locator": "12 Stat 345; 16 Stat 1; C13",
-   "snapshot": {
-    "artifact": "research/sources/legal-tender-act-1862--c30.md",
-    "sha256": "9595f49d860207920914e48061ba3e18694a2ec3d55436a333320f90be50ccd1"
-   },
-   "pinpoint": "except for interest upon bonds and notes, which shall be paid in coin"
-  },
-  {
-   "id": "S-C31",
-   "locator": "1911 Britannica Greenbacks; Harper's Encyclopedia",
-   "snapshot": {
-    "artifact": "research/sources/national-banking-and-party--c31.md",
-    "sha256": "7fffe499c166215831e417c58028b7340210b5da374d91d70f35177af185c2a8"
-   },
-   "pinpoint": "In 1878 the party, by various fusions, cast over 1,000,000 votes and elected 14 Congressmen"
-  },
-  {
-   "id": "S-C32",
-   "locator": "Treasury letter Dec 2 1867 govinfo SERIALSET-01330",
-   "snapshot": {
-    "artifact": "research/sources/court-and-credit-acts--c32.md",
-    "sha256": "faa06ffd2046a3e75370e25a78f9a2716cc79499878adb80325e761e2e279ccd"
-   },
-   "pinpoint": "no special fund has ever been actually set apart in pursuance of said act"
-  }
- ],
- "claims": [
-  {
-   "id": "C01",
-   "verdict": "confirmed",
-   "source": "Mitchell Gold Prices and Wages 1908 p1 (archive.org)",
-   "source_evidence": "S-C01",
-   "note": "Mitchell p.1 pinpoint."
-  },
-  {
-   "id": "C02",
-   "verdict": "corrected",
-   "source": "Spaulding History of Legal Tender Paper Money 1869 p29 via secondary synthesis",
-   "source_evidence": "S-C02",
-   "note": "Corrected origin: Chase preference + Spaulding drafting; not Lincoln against bankers."
-  },
-  {
-   "id": "C03",
-   "verdict": "confirmed",
-   "source": "12 Stat 345 FRASER fulltext",
-   "source_evidence": "S-C03",
-   "note": "12 Stat. 345 text."
-  },
-  {
-   "id": "C04",
-   "verdict": "confirmed",
-   "source": "12 Stat 345-346 secs 1 and 5 FRASER",
-   "source_evidence": "S-C04",
-   "note": "Two coin doors in statute text."
-  },
-  {
-   "id": "C05",
-   "verdict": "confirmed",
-   "source": "12 Stat 345-346 FRASER",
-   "source_evidence": "S-C05",
-   "note": "Bond exchange / par-for-loans text."
-  },
-  {
-   "id": "C06",
-   "verdict": "confirmed",
-   "source": "12 Stat 532 FRASER fulltext",
-   "source_evidence": "S-C06",
-   "note": "12 Stat. 532 text."
-  },
-  {
-   "id": "C07",
-   "verdict": "confirmed",
-   "source": "12 Stat 709-711 FRASER fulltext",
-   "source_evidence": "S-C07",
-   "note": "12 Stat. 709 text."
-  },
-  {
-   "id": "C08",
-   "verdict": "corrected",
-   "source": "Treasury-derived tables via chestofbooks and archive.org; 1932 Treasury via pointer",
-   "source_evidence": "S-C08",
-   "note": "G1 MERGED + narration fixed 2026-12-11: $447,300,203.10 = greatest outstanding at any period excl. reissues/exchanges (1878 Treasury statement), spoken spelled out; $449,338,902 = total original issue, not simultaneous outstanding; peak DATE unproven and no peak date asserted in narration."
-  },
-  {
-   "id": "C09",
-   "verdict": "corrected",
-   "source": "13 Stat. 218-220 sec. 2 proviso; Great Epochs resumption chapter quoting act",
-   "source_evidence": "S-C09",
-   "note": "G2 MERGED: 13 Stat. 218-220 s.2 proviso opened; cap + <=$50M 'temporarily required for the redemption of temporary loan' (singular). Locator now cites 13 Stat. 218."
-  },
-  {
-   "id": "C10",
-   "verdict": "confirmed",
-   "source": "Mitchell 1908 Table 1 p4",
-   "source_evidence": "S-C10",
-   "note": "Mitchell Table 1 annual averages; G3 spot-check confirms 1862/1864/1878 rows."
-  },
-  {
-   "id": "C11",
-   "verdict": "corrected",
-   "source": "Mitchell 1908 Tables 1-2; Spaulding History",
-   "source_evidence": "S-C11",
-   "note": "285 / 35.09; Spaulding 285.5 variant; derived remainder 65 (100-35, spoken 'sixty-five') added to claim_value 2026-12-11; G3: appendix daily row illegible in OCR, exact day secondary-sourced."
-  },
-  {
-   "id": "C12",
-   "verdict": "corrected",
-   "source": "Warren-Pearson 1910-14 index via NBER summary; FRED M0448AUSM323NNBR",
-   "source_evidence": "S-C12",
-   "note": "G3 MERGED: 93/185/90 are ROUNDED ANNUAL AVERAGES of monthly Warren-Pearson (computed 92.67/185.33/89.58, FRED M0448AUSM323NNBR); monthly peak Aug-Sep 1864 = 225. Narration fixed 2026-12-11 to annual-average wording; locator cites Warren-Pearson 1910-14 / FRED M0448AUSM323NNBR."
-  },
-  {
-   "id": "C13",
-   "verdict": "corrected",
-   "source": "Mitchell-based JSTOR 1928610; Olmstead citing Mitchell",
-   "source_evidence": "S-C13",
-   "note": "Bases differ (pre-war vs 1860); ordering only, no single real-wage %."
-  },
-  {
-   "id": "C14",
-   "verdict": "confirmed",
-   "source": "American Cyclopaedia 1879 Treasury table",
-   "source_evidence": "S-C14",
-   "note": "G4 cross-check: Statistical Abstract 1881 Table 2 matches FY1864-66; 'Customs' includes tonnage tax, hospital dues etc."
-  },
-  {
-   "id": "C15",
-   "verdict": "corrected",
-   "source": "American Cyclopaedia 1879 table; 12 Stat 710 sec2",
-   "source_evidence": "S-C15",
-   "note": "G4 Table 3 matches; some Treasury-note interest payable in lawful money (12 Stat. 710 s.2)."
-  },
-  {
-   "id": "C16",
-   "verdict": "corrected",
-   "source": "Derived from C14 C15 arithmetic",
-   "source_evidence": "S-C16",
-   "note": "Derived upper-bound ratios 1.91/1.10/1.35; G4 leaves unchanged."
-  },
-  {
-   "id": "C17",
-   "verdict": "confirmed",
-   "source": "Federal Reserve History; History of Banking ch17",
-   "source_evidence": "S-C17",
-   "note": "Fed History + History of Banking ch.17 snapshot."
-  },
-  {
-   "id": "C18",
-   "verdict": "confirmed",
-   "source": "Statistical Abstract 1881 govinfo SERIALSET-02030",
-   "source_evidence": "S-C18",
-   "note": "Statistical Abstract 1881 pinpoint in snapshot."
-  },
-  {
-   "id": "C19",
-   "verdict": "confirmed",
-   "source": "Bankers Magazine Dec 1874 quoting acts",
-   "source_evidence": "S-C19",
-   "note": "G2: 14 Stat. 31-32 is a rate LIMIT, ledger 'allowed' is correct; 15 Stat. 34 suspension became law without presidential approval."
-  },
-  {
-   "id": "C20",
-   "verdict": "corrected",
-   "source": "18 Stat. 123-125 sec. 6 cap; secondary synthesis of Treasury record for reissue path",
-   "source_evidence": "S-C20",
-   "note": "G2 MERGED: 18 Stat. 123-125 s.6 cap $382,000,000 statute-confirmed (not $383M), no reserve use; reissue path remains secondary synthesis. Locator now cites 18 Stat. 123."
-  },
-  {
-   "id": "C21",
-   "verdict": "confirmed",
-   "source": "16 Stat 1 via Revised Statutes sec3693 govinfo",
-   "source_evidence": "S-C21",
-   "note": "16 Stat. 1 via Rev. Stat. s.3693."
-  },
-  {
-   "id": "C22",
-   "verdict": "corrected",
-   "source": "75 U.S. 603 via EBSCO Encyclopedia.com",
-   "source_evidence": "S-C22",
-   "note": "Pre-act debts only; vote 4-3 / 5-3 counting resigned Grier; spoken 'by one vote'."
-  },
-  {
-   "id": "C23",
-   "verdict": "confirmed",
-   "source": "79 U.S. 457 via Britannica EBSCO",
-   "source_evidence": "S-C23",
-   "note": "79 U.S. 457; Chase dissent quote in same snapshot."
-  },
-  {
-   "id": "C24",
-   "verdict": "confirmed",
-   "source": "110 U.S. 421 via Encyclopedia.com",
-   "source_evidence": "S-C24",
-   "note": "Not spoken; footnote only."
-  },
-  {
-   "id": "C25",
-   "verdict": "confirmed",
-   "source": "18 Stat 296 text via Root Catechism 1876; Grant message govinfo",
-   "source_evidence": "S-C25",
-   "note": "18 Stat. 296 text via Root reprint."
-  },
-  {
-   "id": "C26",
-   "verdict": "confirmed",
-   "source": "20 Stat. 87 reissue rule; Treasury-derived United States Notes stock figure",
-   "source_evidence": "S-C26",
-   "note": "G2: 20 Stat. 87 reissue rule statute-confirmed; statute does not print $346,681,016 - stock figure is Treasury-derived, kept split in locator, which now cites 20 Stat. 87."
-  },
-  {
-   "id": "C27",
-   "verdict": "corrected",
-   "source": "Treasury letters 1892 1896 govinfo; Sherman May 1879",
-   "source_evidence": "S-C27",
-   "note": "Definitions: $92M net bond proceeds + ~$41M surplus = ~$133M, ~40%."
-  },
-  {
-   "id": "C28",
-   "verdict": "confirmed",
-   "source": "Sherman letter May 1879; Treasury letter 1892 govinfo",
-   "source_evidence": "S-C28",
-   "note": "Sherman May 1879; $38,195,991 by Apr 1892 in same snapshot."
-  },
-  {
-   "id": "C29",
-   "verdict": "corrected",
-   "source": "Derived from C12 Warren-Pearson",
-   "source_evidence": "S-C29",
-   "note": "G3: derived from ROUNDED annual averages; unrounded 51.7% / 2.07x. Narration 'about half / about double' with annual-average basis stated (fixed 2026-12-11)."
-  },
-  {
-   "id": "C30",
-   "verdict": "confirmed",
-   "source": "12 Stat 345; 16 Stat 1; C13",
-   "source_evidence": "S-C30",
-   "note": "Composite incidence claim (C04+C05+C13+C21); single pinpoint covers coin-door leg only - see x8-notes."
-  },
-  {
-   "id": "C31",
-   "verdict": "corrected",
-   "source": "1911 Britannica Greenbacks; Harper's Encyclopedia",
-   "source_evidence": "S-C31",
-   "note": "Exact totals vary by compilation; spoken 'more than a million / fourteen'."
-  },
-  {
-   "id": "C32",
-   "verdict": "confirmed",
-   "source": "Treasury letter Dec 2 1867 govinfo SERIALSET-01330",
-   "source_evidence": "S-C32",
-   "note": "Treasury letter Dec 2 1867."
-  },
-  {
-   "id": "C33",
-   "verdict": "removed",
-   "note": "Removed/banned; no source-evidence required or claimed. No documentary support; Lincoln signed National Currency Act 1863."
-  },
-  {
-   "id": "C34",
-   "verdict": "removed",
-   "note": "Removed/banned; no source-evidence required or claimed. No primary Treasury document located; notes pledged coin payment 1869."
-  }
- ],
- "unresolved": [],
- "spoken_figures": [
-  {
-   "exact": 2381530295,
-   "spoken": 2000000000,
-   "claim_id": "C18",
-   "note": "\"more than two billion\" floor, not a rounding to nearest"
-  }
- ],
- "figure_exemptions": [
-  {
-   "figure": "19",
-   "reason_code": "episode-number"
-  }
- ],
- "comparisons": [
-  {
-   "phrase": "about half",
-   "claim_id": "C29"
-  },
-  {
-   "phrase": "about double",
-   "claim_id": "C29"
-  },
-  {
-   "phrase": "more than a million",
-   "claim_id": "C31"
-  },
-  {
-   "phrase": "more than two billion",
-   "claim_id": "C18"
-  }
- ],
- "figures": [
-  {
-   "written": "19",
-   "value": 19.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "figure_exemption",
-   "reason_code": "episode-number",
-   "note": "Episode 19 in narration title (non-spoken heading)."
-  },
-  {
-   "written": "eighteen sixty-four",
-   "value": 1864.0,
-   "occurrences": 4,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C09",
-    "C10",
-    "C11",
-    "C14"
-   ]
-  },
-  {
-   "written": "eighteen sixty",
-   "value": 1860.0,
-   "occurrences": 2,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C12",
-    "C13",
-    "C18"
-   ]
-  },
-  {
-   "written": "a hundred",
-   "value": 100.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C11"
-   ]
-  },
-  {
-   "written": "thirty-five",
-   "value": 35.0,
-   "occurrences": 4,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C11"
-   ]
-  },
-  {
-   "written": "five",
-   "value": 5.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C03"
-   ],
-   "note": "Denominations of five dollars and up (C03); \"five-to-four\" vote count is below figure threshold."
-  },
-  {
-   "written": "sixty-five",
-   "value": 65.0,
-   "occurrences": 3,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C11"
-   ],
-   "note": "Derived remainder 100-35 (C11 claim_value 65, added 2026-12-11)."
-  },
-  {
-   "written": "one",
-   "value": 1.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C22"
-   ],
-   "note": "\"by one vote\" (C22); checker binds value 1 in ledger."
-  },
-  {
-   "written": "one hundred",
-   "value": 100.0,
-   "occurrences": 4,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C11"
-   ]
-  },
-  {
-   "written": "ten",
-   "value": 10.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C08"
-   ],
-   "note": "Cents part of spoken peak figure $447,300,203.10 (C08); checker binds value 10 in ledger."
-  },
-  {
-   "written": "eighteen sixty-one",
-   "value": 1861.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C01",
-    "C03"
-   ]
-  },
-  {
-   "written": "twenty",
-   "value": 20.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C05"
-   ],
-   "note": "Ordinal \"twenty-fifth of February\" (C03 date) parsed as figure 20; binds C05 value coincidentally - not a spoken quantity."
-  },
-  {
-   "written": "eighteen sixty-two",
-   "value": 1862.0,
-   "occurrences": 3,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C02",
-    "C03",
-    "C06",
-    "C08",
-    "C10",
-    "C14",
-    "C22",
-    "C32"
-   ]
-  },
-  {
-   "written": "one hundred and fifty million",
-   "value": 150000000.0,
-   "occurrences": 2,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C03",
-    "C06",
-    "C07"
-   ]
-  },
-  {
-   "written": "fifty million",
-   "value": 50000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C03"
-   ],
-   "note": "Demand-note replacement portion (C03)."
-  },
-  {
-   "written": "fifty",
-   "value": 50.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C25"
-   ]
-  },
-  {
-   "written": "eighteen sixty-three",
-   "value": 1863.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C07",
-    "C14",
-    "C17"
-   ]
-  },
-  {
-   "written": "four hundred and fifty million",
-   "value": 450000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C07",
-    "C08"
-   ]
-  },
-  {
-   "written": "four hundred and forty-seven million, three hundred thousand, two hundred and three",
-   "value": 447300203.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C08"
-   ],
-   "note": "Spoken exact peak figure $447,300,203.10 (C08), spelled out; cents in following 'ten'."
-  },
-  {
-   "written": "two hundred and eighty-five",
-   "value": 285.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C11"
-   ]
-  },
-  {
-   "written": "eighteen sixty-five",
-   "value": 1865.0,
-   "occurrences": 3,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C10",
-    "C12",
-    "C13",
-    "C14",
-    "C17",
-    "C18",
-    "C29"
-   ]
-  },
-  {
-   "written": "fifty-five percent",
-   "value": 55.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C13"
-   ]
-  },
-  {
-   "written": "seventy-nine percent",
-   "value": 79.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C13"
-   ]
-  },
-  {
-   "written": "six percent",
-   "value": 6.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C05"
-   ]
-  },
-  {
-   "written": "one hundred and two million",
-   "value": 102000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C14"
-   ],
-   "note": "Spoken rounding of $102,316,152 (C14)."
-  },
-  {
-   "written": "fifty-four million",
-   "value": 54000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C15"
-   ],
-   "note": "Spoken rounding of $53,685,421 (C15)."
-  },
-  {
-   "written": "four million",
-   "value": 4000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C28"
-   ],
-   "note": "Spoken rounding of $4,133,513 redeemed (C28); checker binds exact $4,000,000 in C17/C27."
-  },
-  {
-   "written": "eighty-eight",
-   "value": 88.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C10"
-   ],
-   "note": "Spoken rounding of 88.3 annual average (C10)."
-  },
-  {
-   "written": "forty-nine",
-   "value": 49.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C10"
-   ],
-   "note": "Spoken rounding of 49.2 annual average (C10)."
-  },
-  {
-   "written": "one percent",
-   "value": 1.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C04"
-   ],
-   "note": "Sinking-fund one percent (C04)."
-  },
-  {
-   "written": "eighteen sixty-seven",
-   "value": 1867.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C17"
-   ]
-  },
-  {
-   "written": "sixty-five million",
-   "value": 65000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C18"
-   ],
-   "note": "Spoken rounding of $64,640,838 (C18)."
-  },
-  {
-   "written": "more than two billion",
-   "kind": "comparison",
-   "occurrences": 1,
-   "accounting": "declared_comparison",
-   "claim_ids": [
-    "C18"
-   ]
-  },
-  {
-   "written": "two billion",
-   "value": 2000000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "spoken_figure",
-   "claim_ids": [
-    "C18"
-   ],
-   "note": "\"more than two billion\" floor for $2,381,530,295; declared in spoken_figures."
-  },
-  {
-   "written": "one hundred and fifty-one million",
-   "value": 151000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C18"
-   ],
-   "note": "Spoken rounding of $150,977,698 (C18)."
-  },
-  {
-   "written": "eighteen seventy",
-   "value": 1870.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C22"
-   ]
-  },
-  {
-   "written": "eighteen seventy-one",
-   "value": 1871.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C23"
-   ]
-  },
-  {
-   "written": "eighteen sixty-nine",
-   "value": 1869.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C21",
-    "C30"
-   ]
-  },
-  {
-   "written": "eighteen sixty-six",
-   "value": 1866.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C14",
-    "C17",
-    "C19"
-   ]
-  },
-  {
-   "written": "three hundred and fifty-six million",
-   "value": 356000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C19"
-   ]
-  },
-  {
-   "written": "eighteen sixty-eight",
-   "value": 1868.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C19"
-   ]
-  },
-  {
-   "written": "eighteen seventy-three",
-   "value": 1873.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C20"
-   ]
-  },
-  {
-   "written": "three hundred and eighty-two million",
-   "value": 382000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C20"
-   ]
-  },
-  {
-   "written": "eighteen seventy-eight",
-   "value": 1878.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C08",
-    "C10",
-    "C26",
-    "C31"
-   ]
-  },
-  {
-   "written": "more than a million",
-   "kind": "comparison",
-   "occurrences": 1,
-   "accounting": "declared_comparison",
-   "claim_ids": [
-    "C31"
-   ]
-  },
-  {
-   "written": "a million",
-   "value": 1000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C31"
-   ]
-  },
-  {
-   "written": "fourteen",
-   "value": 14.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C31"
-   ]
-  },
-  {
-   "written": "three hundred and forty-seven million",
-   "value": 347000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C26"
-   ],
-   "note": "Spoken rounding of $346,681,016 (C26)."
-  },
-  {
-   "written": "eighteen seventy-nine",
-   "value": 1879.0,
-   "occurrences": 3,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C12",
-    "C25",
-    "C28",
-    "C29"
-   ]
-  },
-  {
-   "written": "ninety-two million",
-   "value": 92000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C27"
-   ]
-  },
-  {
-   "written": "ninety",
-   "value": 90.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C12",
-    "C29"
-   ],
-   "note": "Warren-Pearson annual average 1879 (C12/C29)."
-  },
-  {
-   "written": "forty-one million",
-   "value": 41000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C27"
-   ]
-  },
-  {
-   "written": "one hundred and thirty-three million",
-   "value": 133000000.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C27"
-   ],
-   "note": "Earmarked fund total (C27)."
-  },
-  {
-   "written": "forty percent",
-   "value": 40.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C27"
-   ]
-  },
-  {
-   "written": "one hundred and eighty-five",
-   "value": 185.0,
-   "occurrences": 1,
-   "kind": "figure",
-   "accounting": "ledger_value",
-   "claim_ids": [
-    "C12",
-    "C29"
-   ],
-   "note": "Warren-Pearson annual average 1865 (C12/C29)."
-  },
-  {
-   "written": "about half",
-   "kind": "comparison",
-   "occurrences": 1,
-   "accounting": "declared_comparison",
-   "claim_ids": [
-    "C29"
-   ]
-  },
-  {
-   "written": "about double",
-   "kind": "comparison",
-   "occurrences": 1,
-   "accounting": "declared_comparison",
-   "claim_ids": [
-    "C29"
-   ]
-  },
-  {
-   "written": "eighteen seventy-five",
-   "value": 1875.0,
-   "occurrences": 1,
-   "kind": "year",
-   "accounting": "ledger_year",
-   "claim_ids": [
-    "C25"
-   ]
-  }
- ],
- "notes": "Rebuilt 2026-12-11 (X8 blocker fix): grouped snapshots split into per-locator excerpt files in research/sources/ (one per source record, pinpoint preserved; grouped originals retained); digit-bearing locators for C09 (13 Stat. 218), C12 (Warren-Pearson 1910-14 / FRED M0448AUSM323NNBR), C20 (18 Stat. 123), C26 (20 Stat. 87); derived 65 added to C11 claim_value; non-spoken header/footnotes/TTS trap list moved to narration-notes.md; C08 peak figure $447,300,203.10 greatest outstanding with no peak date asserted; C12/C29 annual-average wording. Spoken word count 1748. Hash bindings rebuilt from final bytes. Shora synthesis 2026-12-11: hook \"who pocketed\" -> Duck wording \"who paid for the other sixty-five\" (Duck+Gemini flagged culprit promise); Exhibit/Machine pocket wording removed; same figures, hash re-bound, X8 re-run 0 errors."
+  "schema": "timeledger.claim-verification.v1",
+  "date": "2026-12-11",
+  "episode": "E19 Greenbacks",
+  "narration_sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42",
+  "claim_ledger": {
+    "artifact": "claim-ledger.csv",
+    "sha256": "a5d5e2990fea4f90ad44ee6d4548f6901416aea65da8ab716ff737c7a34005a4"
+  },
+  "sources": [
+    {
+      "id": "S-C01",
+      "locator": "Mitchell Gold Prices and Wages 1908 p1 (archive.org)",
+      "snapshot": {
+        "artifact": "research/sources/mitchell-gold-prices-wages--c01.md",
+        "sha256": "48118a80a1b9cb2933567da86ec5c958d6dd9831c9d3a9f73f2b4261d625ed2f"
+      },
+      "pinpoint": "When the New York banks suspended specie payments on Monday, December 30th, 1861, gold coin at once commanded a premium in paper money",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c01.json",
+        "sha256": "67dedca0cc8e713245407fea5ae58a620e6f24f9ffb9003d33b89d8307576a21"
+      }
+    },
+    {
+      "id": "S-C02",
+      "locator": "Spaulding History of Legal Tender Paper Money 1869 p29 via secondary synthesis",
+      "snapshot": {
+        "artifact": "research/sources/myths-and-origin--c02.md",
+        "sha256": "b9882010b54638db8281a187325f7403bb37abb77f4caa72620097e5b1a1ba09"
+      },
+      "pinpoint": "had recommended a system of national banks with note issues based upon the public stocks, and Mr. Spaulding had been asked to draw a bill",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c02.json",
+        "sha256": "b59570529e9f325d194a6a9563ab1f02068b93f5eb573de8d317ac8aff266c50"
+      }
+    },
+    {
+      "id": "S-C03",
+      "locator": "12 Stat 345 FRASER fulltext",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-act-1862--c03.md",
+        "sha256": "a96a9f94379a7881c4977597b59c7343086b579525a9beeead21b95c555dd765"
+      },
+      "pinpoint": "one hundred and fifty millions of dollars of United States notes, not bearing interest",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c03.json",
+        "sha256": "73931a1a9abad69b8461e5e7c584233ff826c8783bf35207b2c94998c8c4b1fd"
+      }
+    },
+    {
+      "id": "S-C04",
+      "locator": "12 Stat 345-346 secs 1 and 5 FRASER",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-act-1862--c04.md",
+        "sha256": "88272a48f4f7fc7b3b9028b00fab04de0bd7bb01d70e6a4f05522ab19627cd5b"
+      },
+      "pinpoint": "lawful money and a legal tender in payment of all debts, public and private, within the United States, except duties on imports and interest as aforesaid",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c04.json",
+        "sha256": "559ce8a79f9a69e0d3d2fde81b3822af8606a7c1f411a003ae3c8d87ef258fb3"
+      }
+    },
+    {
+      "id": "S-C05",
+      "locator": "12 Stat 345-346 FRASER",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-act-1862--c05.md",
+        "sha256": "f72ad6a2d8f5908258f3991a4c2d13e42f18c2ec97c00fbd0de19d713c0e8199"
+      },
+      "pinpoint": "received the same as coin, at their par value, in payment for any loans",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c05.json",
+        "sha256": "50f8585840040c4427b2f4f57a4e21c11f16f8d4424d2e907e181de0bf2d5d74"
+      }
+    },
+    {
+      "id": "S-C06",
+      "locator": "12 Stat 532 FRASER fulltext",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-acts-1862-63--c06.md",
+        "sha256": "346fd7d245eb30929c80765645ad4b01eb8825b05a7f29e8d8fca2c4238ac108"
+      },
+      "pinpoint": "not more than thirty-five millions shall be of lower denominations than five dollars",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c06.json",
+        "sha256": "86de6febb0253ae8680ae1efe899a68277b9dd2268445b34c9d136257102c866"
+      }
+    },
+    {
+      "id": "S-C07",
+      "locator": "12 Stat 709-711 FRASER fulltext",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-acts-1862-63--c07.md",
+        "sha256": "00443b5747cf7d5c1b229ad83cbebaf23804c5a272d9f4e100aa8514ace2c6c5"
+      },
+      "pinpoint": "the whole amount of fractional currency issued, including postage and revenue stamps issued as currency, shall not exceed fifty millions of dollars",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c07.json",
+        "sha256": "19927177ccac00160f1b28524ab3d2c38c8434d19e2f631a2adecdc9ba74fa79"
+      }
+    },
+    {
+      "id": "S-C08",
+      "locator": "Treasury-derived tables via chestofbooks and archive.org; 1932 Treasury via pointer",
+      "snapshot": {
+        "artifact": "research/sources/gap-g1-peak-outstanding--c08.md",
+        "sha256": "abd6eee4201d3082dfa4a3603a7c69a691b231e29f907f14e44a06b83254f50d"
+      },
+      "pinpoint": "These are the greatest amounts outstanding at any period, and do not include reissues or exchanges of old for new notes",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c08.json",
+        "sha256": "5e29514552596b05a4bfafab787e59f36b99a42264304c284acc10455c3f9681"
+      }
+    },
+    {
+      "id": "S-C09",
+      "locator": "13 Stat. 218-220 sec. 2 proviso; Great Epochs resumption chapter quoting act",
+      "snapshot": {
+        "artifact": "research/sources/gap-g2-statute-texts--c09.md",
+        "sha256": "eb707da8c6e16ae142120c565ce24a948c8d341341ef38f3a3f628d52b40b408"
+      },
+      "pinpoint": "issued, ever exceed four hundred millions of dollars, and such",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c09.json",
+        "sha256": "e258bfe9f2aedd39d06a6208542bfe352ef820afc6d787a9ce11aa70fa772330"
+      }
+    },
+    {
+      "id": "S-C10",
+      "locator": "Mitchell 1908 Table 1 p4",
+      "snapshot": {
+        "artifact": "research/sources/mitchell-gold-prices-wages--c10.md",
+        "sha256": "76ad8dc813da7e611c21de7c5baa67c80a24238231d7f346b09bc02607bda271"
+      },
+      "pinpoint": "1864 gold low 151.5 avg 203.3 high 285; greenback high 66.01 avg 49.2 low 35.09",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c10.json",
+        "sha256": "652cd7b968820449faa5b4c330ba27a6bc6e0618ad1fb7c3ab94137749a71637"
+      }
+    },
+    {
+      "id": "S-C11",
+      "locator": "Mitchell 1908 Tables 1-2; Spaulding History",
+      "snapshot": {
+        "artifact": "research/sources/mitchell-gold-prices-wages--c11.md",
+        "sha256": "80affabda3bb86b81b53048550e8587611be945eb06cfd903d6c937a42f4c25e"
+      },
+      "pinpoint": "gold to advance until July 11, 1864, when it reached its highest quotation, 2.85½",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c11.json",
+        "sha256": "d8a3b9315494a2bbb7e1afa8f0ad5fea38149af5b4df541eda77c7bf1c91e608"
+      }
+    },
+    {
+      "id": "S-C12",
+      "locator": "Warren-Pearson 1910-14 index via NBER summary; FRED M0448AUSM323NNBR",
+      "snapshot": {
+        "artifact": "research/sources/gap-g3-warren-pearson-mitchell--c12.md",
+        "sha256": "bf9a370b26a5e59ce39ade108e5fd604c5323dab2364bfab8f82087e7684655e"
+      },
+      "pinpoint": "Claim: 1910–14 = 100; 1860 = 93, 1865 = 185, 1879 = 90",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c12.json",
+        "sha256": "60c5e8b6c19d5ee1035ca7682993423ac165bad58f39a69e7ba0f0b068bc701d"
+      }
+    },
+    {
+      "id": "S-C13",
+      "locator": "Mitchell-based JSTOR 1928610; Olmstead citing Mitchell",
+      "snapshot": {
+        "artifact": "research/sources/prices-wages-incidence--c13.md",
+        "sha256": "50a44b2cea5503e4af18dc3d7f4acf03e07cf7fa222eb5fc01e0774fb4c67555"
+      },
+      "pinpoint": "In July 1865 the average wages of about five thousand employees in various industries stood at 55 per cent above the pre-war level",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c13.json",
+        "sha256": "8e012f0823464b07dfe5961e92e5216bab36885637c7c6d8c3e25f40e9e5e986"
+      }
+    },
+    {
+      "id": "S-C14",
+      "locator": "American Cyclopaedia 1879 Treasury table",
+      "snapshot": {
+        "artifact": "research/sources/receipts-expenditures-1862-66--c14.md",
+        "sha256": "aae225e82bd6cec7cedf1ef98c578280ac38b7a62465859617c659f3e3c778e0"
+      },
+      "pinpoint": "Customs receipts: 1862 $49,056,397; 1863 $69,059,642; 1864 $102,316,152; 1865 $84,928,260; 1866 $179,046,651",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c14.json",
+        "sha256": "25147800422a7051f1b8cc0dd052fbbe025a36b831c5d63d1c9087c40869a2fa"
+      }
+    },
+    {
+      "id": "S-C15",
+      "locator": "American Cyclopaedia 1879 table; 12 Stat 710 sec2",
+      "snapshot": {
+        "artifact": "research/sources/receipts-expenditures-1862-66--c15.md",
+        "sha256": "53e4f5ccda504c9f21dd4f85a7e6e501119073d3ec9a35184c20acd279df6f32"
+      },
+      "pinpoint": "Interest expenditures: 1862 $13,190,344; 1863 $24,729,700; 1864 $53,685,421; 1865 $77,395,090; 1866 $133,067,624",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c15.json",
+        "sha256": "36d570003172019df62ac324665bfacc629e69b02cf647a772b24422d9307839"
+      }
+    },
+    {
+      "id": "S-C16",
+      "locator": "Derived from C14 C15 arithmetic",
+      "snapshot": {
+        "artifact": "research/sources/receipts-expenditures-1862-66--c16.md",
+        "sha256": "6083a5dfc3fe43f18ff25fd3a3eb65fafb6f4427e4ec95ec3fa59fa8f60f219c"
+      },
+      "pinpoint": "FY1864 customs/interest = 102.316/53.685 = 1.91x",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c16.json",
+        "sha256": "8bc6805efac7879ee856df1ea6f313907315a56cca9da6c50323efcf0d7ead23"
+      }
+    },
+    {
+      "id": "S-C17",
+      "locator": "Federal Reserve History; History of Banking ch17",
+      "snapshot": {
+        "artifact": "research/sources/national-banking-and-party--c17.md",
+        "sha256": "fc3ae867b186c1e06e1c12a3679f6512f35266ba17c42d710f9a5cc8d2efd56b"
+      },
+      "pinpoint": "this effectively eliminated state bank notes, and their circulation fell from $143 million in 1865 to $4 million by 1867",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c17.json",
+        "sha256": "0f42b9a82030cdeae03d677e697ccafcdf824498c6d384068df6913b80c14e78"
+      }
+    },
+    {
+      "id": "S-C18",
+      "locator": "Statistical Abstract 1881 govinfo SERIALSET-02030",
+      "snapshot": {
+        "artifact": "research/sources/prices-wages-incidence--c18.md",
+        "sha256": "f564dbe58b1af7ed6ea21edc29a2584529ca417f0ff25fe9ff78808746bd6fd5"
+      },
+      "pinpoint": "July 1 1860 $64,640,838.11, annual interest charge $3,443,687.29; Aug 31 1865 $2,381,530,294.96, annual interest charge $150,977,697.87",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c18.json",
+        "sha256": "cba997cbbeadb474b32c998fe6bc7a011722f55768beb02f68b72464781716ac"
+      }
+    },
+    {
+      "id": "S-C19",
+      "locator": "Bankers Magazine Dec 1874 quoting acts",
+      "snapshot": {
+        "artifact": "research/sources/outstanding-and-contraction--c19.md",
+        "sha256": "d9d4d0fcf079f111408dcab3943172038f65d1b231eee57f7bed0287c3942149"
+      },
+      "pinpoint": "not more than ten millions of dollars may be retired and canceled within six months from the passage of this act, and thereafter, not more than four millions of dollars in any one month",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c19.json",
+        "sha256": "b394ae05414df743cb09d609572ad6770caa0e495d91beb437c50de2daad172a"
+      }
+    },
+    {
+      "id": "S-C20",
+      "locator": "18 Stat. 123-125 sec. 6 cap; secondary synthesis of Treasury record for reissue path",
+      "snapshot": {
+        "artifact": "research/sources/outstanding-and-contraction--c20.md",
+        "sha256": "17e9a166631cc3508f56a73e1af02b822d33c7604b91c978a4b581647c0be779"
+      },
+      "pinpoint": "Reserve reissue after Panic of 1873 expanded circulation to $382,000,000; June 1874 Congress capped it at $382,000,000",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c20.json",
+        "sha256": "20e6bffe2876058387ea2da1c21e05edd75ed5531f18e13cbc835f466a46e07e"
+      }
+    },
+    {
+      "id": "S-C21",
+      "locator": "16 Stat 1 via Revised Statutes sec3693 govinfo",
+      "snapshot": {
+        "artifact": "research/sources/court-and-credit-acts--c21.md",
+        "sha256": "9f990576c946965c4d7afd071a7c7c6bda10a339dea3b37e758b24495dc1f6b5"
+      },
+      "pinpoint": "The faith of the United States is solemnly pledged to the payment in coin or its equivalent of all the obligations of the United States",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c21.json",
+        "sha256": "18c7405d3e8b48eb1d270c8984d5679ed09703f64cfb63844001d0764b19668b"
+      }
+    },
+    {
+      "id": "S-C22",
+      "locator": "75 U.S. 603 via EBSCO Encyclopedia.com",
+      "snapshot": {
+        "artifact": "research/sources/court-and-credit-acts--c22.md",
+        "sha256": "294ca8fbba7f586ee4ee8939f97e751a2a1b0134de61bdeede18ed5a96fdd2cb"
+      },
+      "pinpoint": "majority (Chase, C.J.) held Congress had no power to make notes legal tender for debts contracted BEFORE the act",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c22.json",
+        "sha256": "5a88c1d42ed0b577d67f018f3c57adfc2f09a8ce92841e17411218069259b56e"
+      }
+    },
+    {
+      "id": "S-C23",
+      "locator": "79 U.S. 457 via Britannica EBSCO",
+      "snapshot": {
+        "artifact": "research/sources/court-and-credit-acts--c23.md",
+        "sha256": "722ad6777972ab832faee362d0fc6287197b0ef53cfc4ae2cd106d2824e98a66"
+      },
+      "pinpoint": "Knox/Parker, May 1 1871, 5-4: reversed Hepburn; acts constitutional",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c23.json",
+        "sha256": "1dff4cd2bf8724d0b2f5e8cab3c99673a6f5ec90607f70032c380df027f71e69"
+      }
+    },
+    {
+      "id": "S-C24",
+      "locator": "110 U.S. 421 via Encyclopedia.com",
+      "snapshot": {
+        "artifact": "research/sources/court-and-credit-acts--c24.md",
+        "sha256": "db12dfce55ec48d33997230ade4c2946654bb9abf22ee843f646fae657525a0f"
+      },
+      "pinpoint": "Juilliard v. Greenman, Mar 3 1884 (110 U.S. 421): upheld peacetime legal-tender issue",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c24.json",
+        "sha256": "18356967d18c48a3de0fb678bb196db237be8fb809e7dffa02a0c5ce85207b9f"
+      }
+    },
+    {
+      "id": "S-C25",
+      "locator": "18 Stat 296 text via Root Catechism 1876; Grant message govinfo",
+      "snapshot": {
+        "artifact": "research/sources/resumption-1875-79--c25.md",
+        "sha256": "1d60c17c4ba7f18879e73a37e2a06f232f39b8372975069021b14223f7e6bb2a"
+      },
+      "pinpoint": "redeem, in coin, the United States legal-tender notes then outstanding, on their presentation for redemption at the office of the assistant treasurer of the United States in the city of New York, in sums of not less than fifty dollars",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c25.json",
+        "sha256": "566088afe4b41c490015cd4e0f714d83357cbb158d0da24b64b289b72c841e4b"
+      }
+    },
+    {
+      "id": "S-C26",
+      "locator": "20 Stat. 87 reissue rule; Treasury-derived United States Notes stock figure",
+      "snapshot": {
+        "artifact": "research/sources/outstanding-and-contraction--c26.md",
+        "sha256": "bc29f48f8d3b401797a19ee2583590b208e9b1cbc321d76395dfffb8330e18cf"
+      },
+      "pinpoint": "On May 31, 1878, the contraction in the circulation was halted at $346,681,016",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c26.json",
+        "sha256": "f9eec2eab35e55fe819db98162b2c3b0d39b58d52105bfb8ccb773d4755e840e"
+      }
+    },
+    {
+      "id": "S-C27",
+      "locator": "Treasury letters 1892 1896 govinfo; Sherman May 1879",
+      "snapshot": {
+        "artifact": "research/sources/resumption-1875-79--c27.md",
+        "sha256": "6b36a4a9b127b97051f0fa303321c04daa9bf13eed985f2e29c592e8195fa9dd"
+      },
+      "pinpoint": "Amount of proceeds of bonds in Treasury January 1, 1879. 92,000,000 In addition to this amount there had been accumulated surplus revenues to the amount of about forty-one millions",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c27.json",
+        "sha256": "d34cdc39a0106d1036489b3a51e72a5bbb4069a26ec3f90cda4d7ae27e81537d"
+      }
+    },
+    {
+      "id": "S-C28",
+      "locator": "Sherman letter May 1879; Treasury letter 1892 govinfo",
+      "snapshot": {
+        "artifact": "research/sources/resumption-1875-79--c28.md",
+        "sha256": "67d7bbdf6ca53076b29ed97aab375519ef322d8e613b8b0f4c22c6a9bb0e91f9"
+      },
+      "pinpoint": "There has been redeemed in coin since January 1, 1879, of legal tender notes the amount of $4,133,513",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c28.json",
+        "sha256": "2d0b56530aab250fe60338151711a7f4be03c04ce62cd5578111b3002f8d048e"
+      }
+    },
+    {
+      "id": "S-C29",
+      "locator": "Derived from C12 Warren-Pearson",
+      "snapshot": {
+        "artifact": "research/sources/gap-g3-warren-pearson-mitchell--c29.md",
+        "sha256": "4146b4c1ef4b940a4059504868a2ea9c336e80c5e9db061bf67caadbfb4b5e21"
+      },
+      "pinpoint": "Derived figures: rounded 185 → 90 is a 51.4% fall, burden 2.06×",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c29.json",
+        "sha256": "dc067a4ac23c5f1f32f5c57f2a16a630a02db444bd01ecd9e838f55a8a339719"
+      }
+    },
+    {
+      "id": "S-C30",
+      "locator": "12 Stat 345; 16 Stat 1; C13",
+      "snapshot": {
+        "artifact": "research/sources/legal-tender-act-1862--c30.md",
+        "sha256": "9595f49d860207920914e48061ba3e18694a2ec3d55436a333320f90be50ccd1"
+      },
+      "pinpoint": "except for interest upon bonds and notes, which shall be paid in coin",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c30.json",
+        "sha256": "8f1a56bb4012c15ef3a455e74c6f775a3d57749715e951a5e4d029980e65abfb"
+      }
+    },
+    {
+      "id": "S-C31",
+      "locator": "1911 Britannica Greenbacks; Harper's Encyclopedia",
+      "snapshot": {
+        "artifact": "research/sources/national-banking-and-party--c31.md",
+        "sha256": "7fffe499c166215831e417c58028b7340210b5da374d91d70f35177af185c2a8"
+      },
+      "pinpoint": "In 1878 the party, by various fusions, cast over 1,000,000 votes and elected 14 Congressmen",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c31.json",
+        "sha256": "24a94eb702a86de251a61abad49e9bf8b6fa4adb862f02c3e3691a9e9d5c142e"
+      }
+    },
+    {
+      "id": "S-C32",
+      "locator": "Treasury letter Dec 2 1867 govinfo SERIALSET-01330",
+      "snapshot": {
+        "artifact": "research/sources/court-and-credit-acts--c32.md",
+        "sha256": "faa06ffd2046a3e75370e25a78f9a2716cc79499878adb80325e761e2e279ccd"
+      },
+      "pinpoint": "no special fund has ever been actually set apart in pursuance of said act",
+      "provenance": {
+        "artifact": "research/sources/provenance/s-c32.json",
+        "sha256": "82edf4ee1b4e6209016bdf73814f2308983de1f4028e7fd0503c46d299454c62"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "verdict": "confirmed",
+      "source": "Mitchell Gold Prices and Wages 1908 p1 (archive.org)",
+      "source_evidence": "S-C01",
+      "note": "Mitchell p.1 pinpoint."
+    },
+    {
+      "id": "C02",
+      "verdict": "corrected",
+      "source": "Spaulding History of Legal Tender Paper Money 1869 p29 via secondary synthesis",
+      "source_evidence": "S-C02",
+      "note": "Corrected origin: Chase preference + Spaulding drafting; not Lincoln against bankers."
+    },
+    {
+      "id": "C03",
+      "verdict": "confirmed",
+      "source": "12 Stat 345 FRASER fulltext",
+      "source_evidence": "S-C03",
+      "note": "12 Stat. 345 text."
+    },
+    {
+      "id": "C04",
+      "verdict": "confirmed",
+      "source": "12 Stat 345-346 secs 1 and 5 FRASER",
+      "source_evidence": "S-C04",
+      "note": "Two coin doors in statute text."
+    },
+    {
+      "id": "C05",
+      "verdict": "confirmed",
+      "source": "12 Stat 345-346 FRASER",
+      "source_evidence": "S-C05",
+      "note": "Bond exchange / par-for-loans text."
+    },
+    {
+      "id": "C06",
+      "verdict": "confirmed",
+      "source": "12 Stat 532 FRASER fulltext",
+      "source_evidence": "S-C06",
+      "note": "12 Stat. 532 text."
+    },
+    {
+      "id": "C07",
+      "verdict": "confirmed",
+      "source": "12 Stat 709-711 FRASER fulltext",
+      "source_evidence": "S-C07",
+      "note": "12 Stat. 709 text."
+    },
+    {
+      "id": "C08",
+      "verdict": "corrected",
+      "source": "Treasury-derived tables via chestofbooks and archive.org; 1932 Treasury via pointer",
+      "source_evidence": "S-C08",
+      "note": "G1 MERGED + narration fixed 2026-12-11: $447,300,203.10 = greatest outstanding at any period excl. reissues/exchanges (1878 Treasury statement), spoken spelled out; $449,338,902 = total original issue, not simultaneous outstanding; peak DATE unproven and no peak date asserted in narration."
+    },
+    {
+      "id": "C09",
+      "verdict": "corrected",
+      "source": "13 Stat. 218-220 sec. 2 proviso; Great Epochs resumption chapter quoting act",
+      "source_evidence": "S-C09",
+      "note": "G2 MERGED: 13 Stat. 218-220 s.2 proviso opened; cap + <=$50M 'temporarily required for the redemption of temporary loan' (singular). Locator now cites 13 Stat. 218."
+    },
+    {
+      "id": "C10",
+      "verdict": "confirmed",
+      "source": "Mitchell 1908 Table 1 p4",
+      "source_evidence": "S-C10",
+      "note": "Mitchell Table 1 annual averages; G3 spot-check confirms 1862/1864/1878 rows."
+    },
+    {
+      "id": "C11",
+      "verdict": "corrected",
+      "source": "Mitchell 1908 Tables 1-2; Spaulding History",
+      "source_evidence": "S-C11",
+      "note": "285 / 35.09; Spaulding 285.5 variant; derived remainder 65 (100-35, spoken 'sixty-five') added to claim_value 2026-12-11; G3: appendix daily row illegible in OCR, exact day secondary-sourced."
+    },
+    {
+      "id": "C12",
+      "verdict": "corrected",
+      "source": "Warren-Pearson 1910-14 index via NBER summary; FRED M0448AUSM323NNBR",
+      "source_evidence": "S-C12",
+      "note": "G3 MERGED: 93/185/90 are ROUNDED ANNUAL AVERAGES of monthly Warren-Pearson (computed 92.67/185.33/89.58, FRED M0448AUSM323NNBR); monthly peak Aug-Sep 1864 = 225. Narration fixed 2026-12-11 to annual-average wording; locator cites Warren-Pearson 1910-14 / FRED M0448AUSM323NNBR."
+    },
+    {
+      "id": "C13",
+      "verdict": "corrected",
+      "source": "Mitchell-based JSTOR 1928610; Olmstead citing Mitchell",
+      "source_evidence": "S-C13",
+      "note": "Bases differ (pre-war vs 1860); ordering only, no single real-wage %."
+    },
+    {
+      "id": "C14",
+      "verdict": "confirmed",
+      "source": "American Cyclopaedia 1879 Treasury table",
+      "source_evidence": "S-C14",
+      "note": "G4 cross-check: Statistical Abstract 1881 Table 2 matches FY1864-66; 'Customs' includes tonnage tax, hospital dues etc."
+    },
+    {
+      "id": "C15",
+      "verdict": "corrected",
+      "source": "American Cyclopaedia 1879 table; 12 Stat 710 sec2",
+      "source_evidence": "S-C15",
+      "note": "G4 Table 3 matches; some Treasury-note interest payable in lawful money (12 Stat. 710 s.2)."
+    },
+    {
+      "id": "C16",
+      "verdict": "corrected",
+      "source": "Derived from C14 C15 arithmetic",
+      "source_evidence": "S-C16",
+      "note": "Derived upper-bound ratios 1.91/1.10/1.35; G4 leaves unchanged."
+    },
+    {
+      "id": "C17",
+      "verdict": "confirmed",
+      "source": "Federal Reserve History; History of Banking ch17",
+      "source_evidence": "S-C17",
+      "note": "Fed History + History of Banking ch.17 snapshot."
+    },
+    {
+      "id": "C18",
+      "verdict": "confirmed",
+      "source": "Statistical Abstract 1881 govinfo SERIALSET-02030",
+      "source_evidence": "S-C18",
+      "note": "Statistical Abstract 1881 pinpoint in snapshot."
+    },
+    {
+      "id": "C19",
+      "verdict": "confirmed",
+      "source": "Bankers Magazine Dec 1874 quoting acts",
+      "source_evidence": "S-C19",
+      "note": "G2: 14 Stat. 31-32 is a rate LIMIT, ledger 'allowed' is correct; 15 Stat. 34 suspension became law without presidential approval."
+    },
+    {
+      "id": "C20",
+      "verdict": "corrected",
+      "source": "18 Stat. 123-125 sec. 6 cap; secondary synthesis of Treasury record for reissue path",
+      "source_evidence": "S-C20",
+      "note": "G2 MERGED: 18 Stat. 123-125 s.6 cap $382,000,000 statute-confirmed (not $383M), no reserve use; reissue path remains secondary synthesis. Locator now cites 18 Stat. 123."
+    },
+    {
+      "id": "C21",
+      "verdict": "confirmed",
+      "source": "16 Stat 1 via Revised Statutes sec3693 govinfo",
+      "source_evidence": "S-C21",
+      "note": "16 Stat. 1 via Rev. Stat. s.3693."
+    },
+    {
+      "id": "C22",
+      "verdict": "corrected",
+      "source": "75 U.S. 603 via EBSCO Encyclopedia.com",
+      "source_evidence": "S-C22",
+      "note": "Pre-act debts only; vote 4-3 / 5-3 counting resigned Grier; spoken 'by one vote'."
+    },
+    {
+      "id": "C23",
+      "verdict": "confirmed",
+      "source": "79 U.S. 457 via Britannica EBSCO",
+      "source_evidence": "S-C23",
+      "note": "79 U.S. 457; Chase dissent quote in same snapshot."
+    },
+    {
+      "id": "C24",
+      "verdict": "confirmed",
+      "source": "110 U.S. 421 via Encyclopedia.com",
+      "source_evidence": "S-C24",
+      "note": "Not spoken; footnote only."
+    },
+    {
+      "id": "C25",
+      "verdict": "confirmed",
+      "source": "18 Stat 296 text via Root Catechism 1876; Grant message govinfo",
+      "source_evidence": "S-C25",
+      "note": "18 Stat. 296 text via Root reprint."
+    },
+    {
+      "id": "C26",
+      "verdict": "confirmed",
+      "source": "20 Stat. 87 reissue rule; Treasury-derived United States Notes stock figure",
+      "source_evidence": "S-C26",
+      "note": "G2: 20 Stat. 87 reissue rule statute-confirmed; statute does not print $346,681,016 - stock figure is Treasury-derived, kept split in locator, which now cites 20 Stat. 87."
+    },
+    {
+      "id": "C27",
+      "verdict": "corrected",
+      "source": "Treasury letters 1892 1896 govinfo; Sherman May 1879",
+      "source_evidence": "S-C27",
+      "note": "Definitions: $92M net bond proceeds + ~$41M surplus = ~$133M, ~40%."
+    },
+    {
+      "id": "C28",
+      "verdict": "confirmed",
+      "source": "Sherman letter May 1879; Treasury letter 1892 govinfo",
+      "source_evidence": "S-C28",
+      "note": "Sherman May 1879; $38,195,991 by Apr 1892 in same snapshot."
+    },
+    {
+      "id": "C29",
+      "verdict": "corrected",
+      "source": "Derived from C12 Warren-Pearson",
+      "source_evidence": "S-C29",
+      "note": "G3: derived from ROUNDED annual averages; unrounded 51.7% / 2.07x. Narration 'about half / about double' with annual-average basis stated (fixed 2026-12-11)."
+    },
+    {
+      "id": "C30",
+      "verdict": "confirmed",
+      "source": "12 Stat 345; 16 Stat 1; C13",
+      "source_evidence": "S-C30",
+      "note": "Composite incidence claim (C04+C05+C13+C21); single pinpoint covers coin-door leg only - see x8-notes."
+    },
+    {
+      "id": "C31",
+      "verdict": "corrected",
+      "source": "1911 Britannica Greenbacks; Harper's Encyclopedia",
+      "source_evidence": "S-C31",
+      "note": "Exact totals vary by compilation; spoken 'more than a million / fourteen'."
+    },
+    {
+      "id": "C32",
+      "verdict": "confirmed",
+      "source": "Treasury letter Dec 2 1867 govinfo SERIALSET-01330",
+      "source_evidence": "S-C32",
+      "note": "Treasury letter Dec 2 1867."
+    },
+    {
+      "id": "C33",
+      "verdict": "removed",
+      "note": "Removed/banned; no source-evidence required or claimed. No documentary support; Lincoln signed National Currency Act 1863."
+    },
+    {
+      "id": "C34",
+      "verdict": "removed",
+      "note": "Removed/banned; no source-evidence required or claimed. No primary Treasury document located; notes pledged coin payment 1869."
+    }
+  ],
+  "unresolved": [],
+  "spoken_figures": [
+    {
+      "exact": 2381530295,
+      "spoken": 2000000000,
+      "claim_id": "C18",
+      "note": "\"more than two billion\" floor, not a rounding to nearest"
+    }
+  ],
+  "figure_exemptions": [
+    {
+      "figure": "19",
+      "reason_code": "episode-number"
+    }
+  ],
+  "comparisons": [
+    {
+      "phrase": "about half",
+      "claim_id": "C29"
+    },
+    {
+      "phrase": "about double",
+      "claim_id": "C29"
+    },
+    {
+      "phrase": "more than a million",
+      "claim_id": "C31"
+    },
+    {
+      "phrase": "more than two billion",
+      "claim_id": "C18"
+    },
+    {
+      "phrase": "million more",
+      "claim_id": "C27"
+    }
+  ],
+  "figures": [
+    {
+      "written": "19",
+      "value": 19.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "figure_exemption",
+      "reason_code": "episode-number",
+      "note": "Episode 19 in narration title (non-spoken heading)."
+    },
+    {
+      "written": "eighteen sixty-four",
+      "value": 1864.0,
+      "occurrences": 4,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C09",
+        "C10",
+        "C11",
+        "C14"
+      ]
+    },
+    {
+      "written": "eighteen sixty",
+      "value": 1860.0,
+      "occurrences": 2,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C12",
+        "C13",
+        "C18"
+      ]
+    },
+    {
+      "written": "a hundred",
+      "value": 100.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C11"
+      ]
+    },
+    {
+      "written": "thirty-five",
+      "value": 35.0,
+      "occurrences": 4,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C11"
+      ]
+    },
+    {
+      "written": "five",
+      "value": 5.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C03"
+      ],
+      "note": "Denominations of five dollars and up (C03); \"five-to-four\" vote count is below figure threshold."
+    },
+    {
+      "written": "sixty-five",
+      "value": 65.0,
+      "occurrences": 3,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C11"
+      ],
+      "note": "Derived remainder 100-35 (C11 claim_value 65, added 2026-12-11)."
+    },
+    {
+      "written": "one",
+      "value": 1.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C22"
+      ],
+      "note": "\"by one vote\" (C22); checker binds value 1 in ledger."
+    },
+    {
+      "written": "one hundred",
+      "value": 100.0,
+      "occurrences": 4,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C11"
+      ]
+    },
+    {
+      "written": "ten",
+      "value": 10.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C08"
+      ],
+      "note": "Cents part of spoken peak figure $447,300,203.10 (C08); checker binds value 10 in ledger."
+    },
+    {
+      "written": "eighteen sixty-one",
+      "value": 1861.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C01",
+        "C03"
+      ]
+    },
+    {
+      "written": "twenty",
+      "value": 20.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C05"
+      ],
+      "note": "Ordinal \"twenty-fifth of February\" (C03 date) parsed as figure 20; binds C05 value coincidentally - not a spoken quantity."
+    },
+    {
+      "written": "eighteen sixty-two",
+      "value": 1862.0,
+      "occurrences": 3,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C02",
+        "C03",
+        "C06",
+        "C08",
+        "C10",
+        "C14",
+        "C22",
+        "C32"
+      ]
+    },
+    {
+      "written": "one hundred and fifty million",
+      "value": 150000000.0,
+      "occurrences": 2,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C03",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "written": "fifty million",
+      "value": 50000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C03"
+      ],
+      "note": "Demand-note replacement portion (C03)."
+    },
+    {
+      "written": "fifty",
+      "value": 50.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C25"
+      ]
+    },
+    {
+      "written": "eighteen sixty-three",
+      "value": 1863.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C07",
+        "C14",
+        "C17"
+      ]
+    },
+    {
+      "written": "four hundred and fifty million",
+      "value": 450000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C07",
+        "C08"
+      ]
+    },
+    {
+      "written": "four hundred and forty-seven million, three hundred thousand, two hundred and three",
+      "value": 447300203.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C08"
+      ],
+      "note": "Spoken exact peak figure $447,300,203.10 (C08), spelled out; cents in following 'ten'."
+    },
+    {
+      "written": "two hundred and eighty-five",
+      "value": 285.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C11"
+      ]
+    },
+    {
+      "written": "eighteen sixty-five",
+      "value": 1865.0,
+      "occurrences": 3,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C10",
+        "C12",
+        "C13",
+        "C14",
+        "C17",
+        "C18",
+        "C29"
+      ]
+    },
+    {
+      "written": "fifty-five percent",
+      "value": 55.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C13"
+      ]
+    },
+    {
+      "written": "seventy-nine percent",
+      "value": 79.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C13"
+      ]
+    },
+    {
+      "written": "six percent",
+      "value": 6.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C05"
+      ]
+    },
+    {
+      "written": "one hundred and two million",
+      "value": 102000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C14"
+      ],
+      "note": "Spoken rounding of $102,316,152 (C14)."
+    },
+    {
+      "written": "fifty-four million",
+      "value": 54000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C15"
+      ],
+      "note": "Spoken rounding of $53,685,421 (C15)."
+    },
+    {
+      "written": "four million",
+      "value": 4000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C28"
+      ],
+      "note": "Spoken rounding of $4,133,513 redeemed (C28); checker binds exact $4,000,000 in C17/C27."
+    },
+    {
+      "written": "eighty-eight",
+      "value": 88.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C10"
+      ],
+      "note": "Spoken rounding of 88.3 annual average (C10)."
+    },
+    {
+      "written": "forty-nine",
+      "value": 49.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C10"
+      ],
+      "note": "Spoken rounding of 49.2 annual average (C10)."
+    },
+    {
+      "written": "one percent",
+      "value": 1.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C04"
+      ],
+      "note": "Sinking-fund one percent (C04)."
+    },
+    {
+      "written": "eighteen sixty-seven",
+      "value": 1867.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C17"
+      ]
+    },
+    {
+      "written": "sixty-five million",
+      "value": 65000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C18"
+      ],
+      "note": "Spoken rounding of $64,640,838 (C18)."
+    },
+    {
+      "written": "more than two billion",
+      "kind": "comparison",
+      "occurrences": 1,
+      "accounting": "declared_comparison",
+      "claim_ids": [
+        "C18"
+      ]
+    },
+    {
+      "written": "two billion",
+      "value": 2000000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "spoken_figure",
+      "claim_ids": [
+        "C18"
+      ],
+      "note": "\"more than two billion\" floor for $2,381,530,295; declared in spoken_figures."
+    },
+    {
+      "written": "one hundred and fifty-one million",
+      "value": 151000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C18"
+      ],
+      "note": "Spoken rounding of $150,977,698 (C18)."
+    },
+    {
+      "written": "eighteen seventy",
+      "value": 1870.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C22"
+      ]
+    },
+    {
+      "written": "eighteen seventy-one",
+      "value": 1871.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C23"
+      ]
+    },
+    {
+      "written": "eighteen sixty-nine",
+      "value": 1869.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C21",
+        "C30"
+      ]
+    },
+    {
+      "written": "eighteen sixty-six",
+      "value": 1866.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C14",
+        "C17",
+        "C19"
+      ]
+    },
+    {
+      "written": "three hundred and fifty-six million",
+      "value": 356000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C19"
+      ]
+    },
+    {
+      "written": "eighteen sixty-eight",
+      "value": 1868.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C19"
+      ]
+    },
+    {
+      "written": "eighteen seventy-three",
+      "value": 1873.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C20"
+      ]
+    },
+    {
+      "written": "three hundred and eighty-two million",
+      "value": 382000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C20"
+      ]
+    },
+    {
+      "written": "eighteen seventy-eight",
+      "value": 1878.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C08",
+        "C10",
+        "C26",
+        "C31"
+      ]
+    },
+    {
+      "written": "more than a million",
+      "kind": "comparison",
+      "occurrences": 1,
+      "accounting": "declared_comparison",
+      "claim_ids": [
+        "C31"
+      ]
+    },
+    {
+      "written": "a million",
+      "value": 1000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C31"
+      ]
+    },
+    {
+      "written": "fourteen",
+      "value": 14.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C31"
+      ]
+    },
+    {
+      "written": "three hundred and forty-seven million",
+      "value": 347000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C26"
+      ],
+      "note": "Spoken rounding of $346,681,016 (C26)."
+    },
+    {
+      "written": "eighteen seventy-nine",
+      "value": 1879.0,
+      "occurrences": 3,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C12",
+        "C25",
+        "C28",
+        "C29"
+      ]
+    },
+    {
+      "written": "ninety-two million",
+      "value": 92000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C27"
+      ]
+    },
+    {
+      "written": "ninety",
+      "value": 90.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C12",
+        "C29"
+      ],
+      "note": "Warren-Pearson annual average 1879 (C12/C29)."
+    },
+    {
+      "written": "forty-one million",
+      "value": 41000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C27"
+      ]
+    },
+    {
+      "written": "one hundred and thirty-three million",
+      "value": 133000000.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C27"
+      ],
+      "note": "Earmarked fund total (C27)."
+    },
+    {
+      "written": "forty percent",
+      "value": 40.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C27"
+      ]
+    },
+    {
+      "written": "one hundred and eighty-five",
+      "value": 185.0,
+      "occurrences": 1,
+      "kind": "figure",
+      "accounting": "ledger_value",
+      "claim_ids": [
+        "C12",
+        "C29"
+      ],
+      "note": "Warren-Pearson annual average 1865 (C12/C29)."
+    },
+    {
+      "written": "about half",
+      "kind": "comparison",
+      "occurrences": 1,
+      "accounting": "declared_comparison",
+      "claim_ids": [
+        "C29"
+      ]
+    },
+    {
+      "written": "about double",
+      "kind": "comparison",
+      "occurrences": 1,
+      "accounting": "declared_comparison",
+      "claim_ids": [
+        "C29"
+      ]
+    },
+    {
+      "written": "eighteen seventy-five",
+      "value": 1875.0,
+      "occurrences": 1,
+      "kind": "year",
+      "accounting": "ledger_year",
+      "claim_ids": [
+        "C25"
+      ]
+    }
+  ],
+  "notes": "Rebuilt 2026-12-11 (X8 blocker fix): grouped snapshots split into per-locator excerpt files in research/sources/ (one per source record, pinpoint preserved; grouped originals retained); digit-bearing locators for C09 (13 Stat. 218), C12 (Warren-Pearson 1910-14 / FRED M0448AUSM323NNBR), C20 (18 Stat. 123), C26 (20 Stat. 87); derived 65 added to C11 claim_value; non-spoken header/footnotes/TTS trap list moved to narration-notes.md; C08 peak figure $447,300,203.10 greatest outstanding with no peak date asserted; C12/C29 annual-average wording. Spoken word count 1748. Hash bindings rebuilt from final bytes. Shora synthesis 2026-12-11: hook \"who pocketed\" -> Duck wording \"who paid for the other sixty-five\" (Duck+Gemini flagged culprit promise); Exhibit/Machine pocket wording removed; same figures, hash re-bound, X8 re-run 0 errors."
 }

@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://archive.org/download/jstor-1928610/1928610.pdf",
+  "final_url": "https://dn710609.ca.archive.org/0/items/jstor-1928610/1928610.pdf",
+  "http_status": 200,
+  "response_sha256": "235c8d9812a54d77085e9d70efffe4ef92dd05321ab9db6ddc268d8553a69b4d",
+  "response_bytes": 3878778,
+  "snapshot_sha256": "50a44b2cea5503e4af18dc3d7f4acf03e07cf7fa222eb5fc01e0774fb4c67555",
+  "fetched_at": "2026-12-11T19:22:27.017173+00:00"
+}

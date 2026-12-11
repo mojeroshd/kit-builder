@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.govinfo.gov/content/pkg/SERIALSET-01330_00_00-007-0011-0000/pdf/SERIALSET-01330_00_00-007-0011-0000.pdf",
+  "final_url": "https://www.govinfo.gov/content/pkg/SERIALSET-01330_00_00-007-0011-0000/pdf/SERIALSET-01330_00_00-007-0011-0000.pdf",
+  "http_status": 200,
+  "response_sha256": "49253772b2faeecdad22c0ad8572b2a39d1a0b4128f8afd6a58a05c5ac9b1369",
+  "response_bytes": 1160042,
+  "snapshot_sha256": "faa06ffd2046a3e75370e25a78f9a2716cc79499878adb80325e761e2e279ccd",
+  "fetched_at": "2026-12-11T19:22:20.520873+00:00"
+}

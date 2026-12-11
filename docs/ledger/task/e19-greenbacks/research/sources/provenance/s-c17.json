@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://www.federalreservehistory.org/essays/national-banking-acts",
+  "final_url": "https://www.federalreservehistory.org/essays/national-banking-acts",
+  "http_status": 200,
+  "response_sha256": "17e31393e0500f61f858b2b6c82358b9831c4a32fc6f0211b0c354a832f1dc53",
+  "response_bytes": 34876,
+  "snapshot_sha256": "fc3ae867b186c1e06e1c12a3679f6512f35266ba17c42d710f9a5cc8d2efd56b",
+  "fetched_at": "2026-12-11T19:22:18.628122+00:00"
+}

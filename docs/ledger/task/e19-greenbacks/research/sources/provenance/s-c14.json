@@ -1,0 +1,11 @@
+{
+  "schema": "timeledger.source-provenance.v1",
+  "tool": "scripts/source_fetch.py",
+  "url": "https://en.wikisource.org/wiki/Page:The_American_Cyclop%C3%A6dia_(1879)_Volume_XVI.djvu/166",
+  "final_url": "https://en.wikisource.org/wiki/Page:The_American_Cyclop%C3%A6dia_(1879)_Volume_XVI.djvu/166",
+  "http_status": 200,
+  "response_sha256": "ba400656bbe16f3b50fd06c2cd67e3b6b18b3116c1591e9322d2ca6fa59f07a7",
+  "response_bytes": 117634,
+  "snapshot_sha256": "aae225e82bd6cec7cedf1ef98c578280ac38b7a62465859617c659f3e3c778e0",
+  "fetched_at": "2026-12-11T19:22:15.575149+00:00"
+}
