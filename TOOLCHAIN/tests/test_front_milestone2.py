@@ -270,11 +270,12 @@ class FrontM2(unittest.TestCase):
   with self.assertRaises(ValueError):T.mechanical_carry(self.root,outside)
  def test_tts_one_request(self):self.assertEqual(T.tts_parts([('B1_C1','test')])['requests'],1)
  def test_tts_two_only_at_beat_boundary_byte_exact(self):
-  # The 2-part split is the legacy-era allowance only: it now
-  # requires an explicit max_requests>=2 bound (v2.12 item 6,
-  # Decision 4); the current-era default refuses it (covered
-  # by the front-route ceiling tests in test_auto_audio_route).
-  rows=[('B1_C1','x'*20),('B2_C1','y'*20)];r=T.tts_parts(rows,25,max_requests=2);self.assertEqual(r['requests'],2);self.assertEqual(''.join(r['parts']),'x'*20+'\n\n'+'y'*20+'\n')
+  # Era deletion family 3: the legacy 2-part split is deleted.
+  # An over-length narration refuses at every bound, beat
+  # boundary or not — one request, or an owner decision.
+  rows=[('B1_C1','x'*20),('B2_C1','y'*20)]
+  with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25)
+  with self.assertRaisesRegex(ValueError,'single-take'):T.tts_parts(rows,25,max_requests=2)
  def test_tts_no_third_request_or_chunk_split(self):
   with self.assertRaises(ValueError):T.tts_parts([('B1_C1','x'*20),('B1_C2','y'*20)],25,max_requests=2)
  def test_fresh_consent_after_restore(self):

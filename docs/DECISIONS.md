@@ -4060,3 +4060,11 @@ by live code was kept and is named as kept.
 - active wording replaced: episode_state header
   (cold/stills/evidence paragraphs), STAGE_RULES D12
   applicability + rule-applicability bullet.
+- Completion (CI 48846526942 red on 3c79d0a8): the
+  acceptance suite still pinned the legacy two-part TTS
+  split (test_tts_two_only_at_beat_boundary_byte_exact now
+  asserts the single-take refusal) and the EP2 handoff
+  baseline hash (re-pinned after entry-by-entry verification:
+  34 of 36 entries byte-identical to K25, size unchanged;
+  only the manifest producer fingerprint moved with the
+  deliberate front_text/front_audio edit).
