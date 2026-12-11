@@ -1861,6 +1861,57 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
                            'test', '2026-12-03')
         self.assertEqual(state.read_bytes(), before)
 
+    def _copied_e17_packet(self, closed):
+        # Batch D2 lifecycle proof on a byte-copy of the real
+        # frozen E17 packet: the SAME bytes judged closed
+        # (listed in the closed-packets override) vs open
+        # (not listed). The fixture register anchors the
+        # record's repository-relative path inside the tmp
+        # tree; the closed override is honoured only with
+        # the test sentinel the fixture already sets.
+        import shutil
+        src = ROOT / 'docs/ledger/task/e17-panic-1837'
+        dst = self.dir / 'e17copy'
+        shutil.copytree(src, dst)
+        closed_list = self.dir / 'closed-packets.json'
+        rel = (dst / 'episode-state.json').resolve().relative_to(
+            self.register_path.resolve().parents[1]).as_posix()
+        closed_list.write_text(json.dumps({'version': 1, 'closed': (
+            [rel] if closed else [])}), encoding='utf-8')
+        for env, value in (
+                (E.REGISTER_ENV, str(self.register_path)),
+                (E.CLOSED_PACKETS_ENV, str(closed_list))):
+            old = os.environ.get(env)
+            os.environ[env] = value
+            self.addCleanup(
+                lambda env=env, old=old: os.environ.pop(env, None)
+                if old is None else os.environ.__setitem__(env, old))
+        return dst / 'episode-state.json'
+
+    def test_closed_copy_verifies_then_corruption_fails(self):
+        # Hash-only is still a check, end to end through
+        # verify_stage: the listed copy passes every stage,
+        # one corrupted artifact byte fails it.
+        state = self._copied_e17_packet(closed=True)
+        self.assertTrue(E._is_closed_packet(state))
+        for stage in E.load(state)['stages']:
+            self.assertEqual(E.verify_stage(state, stage), stage)
+        artifact = state.parent / 'narration.md'
+        artifact.write_bytes(artifact.read_bytes() + b'tampered')
+        with self.assertRaisesRegex(ValueError, 'changed|missing'):
+            E.verify_stage(state, 'text_lock')
+
+    def test_same_packet_open_is_judged_by_current_rules(self):
+        # The lifecycle boundary itself: unlisted, the same
+        # frozen bytes are an OPEN record and today's rules
+        # judge them — E17's text_lock evidence files live
+        # outside the frozen packet, so it blocks. Closed
+        # membership, and only that, selects hash-only.
+        state = self._copied_e17_packet(closed=False)
+        self.assertFalse(E._is_closed_packet(state))
+        with self.assertRaisesRegex(ValueError, 'violates hard rules'):
+            E.verify_stage(state, 'text_lock')
+
     def test_fixture_records_are_never_closed(self):
         # The carve-out is keyed to the listed repository
         # paths only: an unlisted record (every fixture, every
