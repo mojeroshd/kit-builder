@@ -1481,8 +1481,8 @@
         "bytes": 42097
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/flash_check.py": {
-        "sha256": "5958976d43fe578422958202d13535fedb3273aeaa99ee618ed50b1fe58fe6b8",
-        "bytes": 25522
+        "sha256": "3f7e088dafdf3e218676628965d405a72e1f6b7679ec6e5db41634c677821e69",
+        "bytes": 26581
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/fuzz_fixtures/bad_counter_text.cues.json": {
         "sha256": "cec87d43da600b94a9bdea3f4a769d34db3e98101e5b024fab3323e14d87977b",
