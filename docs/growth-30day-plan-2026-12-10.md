@@ -67,29 +67,53 @@ result: 9 views / 34 subs. Great Depression: dominated by
 | 24 | Why Fed created (again) | why was the federal reserve created | 2 | 0 | 0 | 2 — covered E3/E12 |
 | 25 | Nixon gold window (again) | why did nixon end the gold standard | 2 | 0 | 0 | 2 — covered E9 |
 
-### Next 10 topics (in production order after E18 Continental)
+### Next topics (re-ranked 2026-12-11, proven feedback only)
 
-E18 Continental Dollar is in production; its EndCard already names
-THE GREENBACKS, so Greenbacks is next regardless of score ties.
-This is the ONE production order (reconciled 2026-12-10 after the
-comment-mining re-ranking below): it matches the `queue` in
-`docs/series-catalogue.json` entry for entry, and EndCard NEXT
-titles follow it. The scored table above is the demand ranking the
-re-ranking moved topics from, not a production order.
+Owner ruling 2026-12-11: topic is the most important thing. A topic
+enters production only with a PROVEN large audience — real views and
+comments on comparable videos, present-day stakes. Exact-query
+cleanliness, EndCard promises and score ties rank below proven
+feedback. Trigger: Greenbacks ranked first on a thin field (leader
+387,876 views, tail under 16k) while present-day-hook topics carried
+far larger feedback. E19 Greenbacks stays (production advanced); the
+queue from E20 is re-ranked below. Evidence: fresh outlier checks
+2026-12-11 (`scripts/gate1_outlier.py`, 17 queries) plus the
+2026-12-10 competitor intel, all leader stats re-read fresh via
+videos.list the same day.
 
-1. **Greenbacks 1862** — `what were greenbacks`
-2. **Volcker shock 1979** — `volcker shock explained` (news-hook
-   title variant if rates are in the news at publish time)
-3. **Bretton Woods 1944** — `bretton woods explained`
-4. **Panic of 1873** — `panic of 1873 explained`
-5. **First Bank 1791** — `first bank of the united states explained`
-6. **FDR gold price 1934** — `why did fdr raise the price of gold`
-   (chains the only recorded search term, "gold revaluation")
-7. **Panic of 1819** — `panic of 1819 explained`
-8. **Cross of Gold 1896** — `cross of gold speech explained`
-9. **Petrodollar 1974** — `petrodollar explained` (myth-flagging
-   required: no 50-year pact claim)
-10. **Savings & loan crisis** — `savings and loan crisis explained`
+1. **Greenbacks 1862** — `what were greenbacks` (E19, in production)
+2. **Volcker shock 1979** — present-day hook framing required
+   ("the Fed is about to repeat 1980"): Mr.Marble 420,816 views /
+   151 comments on 873 subscribers. Exact-query small-channel field
+   is thin (2,618 views), so the hook is the topic. E19's EndCard
+   already names THE VOLCKER SHOCK — kept, no change before render.
+3. **Petrodollar 1974** — strongest proven field: Sound & Sovereign
+   678,831 / 1,687 comments on 6,020 subscribers; Lock Stock Finance
+   3,032,348 / 3,049. Myth-flagging required: no 50-year pact claim.
+4. **Gold revaluation** — present-day: Heresy Financial 531,665 /
+   1,332; Sound as a Dollar 272,453 / 280 on 2,500 subscribers
+   (1933 who-got-rich framing). Angle: who gains if America reprices
+   its gold today, 1934 as precedent — distinct from E13 (EO 6102).
+   Absorbs the dropped FDR gold price topic.
+5. **Bretton Woods 1944** — The Declassified Past 47,412 / 81 on
+   836 subscribers; Wall Street Education 96,576 / 50 on 3,820.
+6. **Fort Knox gold audit** — ClearValue Tax 1,723,333 / 7,171;
+   IT'S HISTORY 3,431,766 / 2,822. Present-day audit hook, document
+   ledger angle.
+7. **Who owns America's debt** — New Money 5,814,399 / 18,625;
+   The Invisible Hand 3,076,908 / 6,111. Interest-and-holders ledger,
+   then-vs-now.
+
+Dropped from the queue for no proven audience (best comparable,
+2026-12-11): Panic of 1873 — 41,639 / 21 (podcast, thin); First
+Bank — 65,143 / 0 comments (2017 institutional, no recent breakout);
+FDR gold price exact query — 1,711 / 15 (absent; absorbed above);
+Panic of 1819 — 22,238 / 15 from 2014, recent uploads under 1,200
+(absent); Cross of Gold — 23,203 / 14 school video from 2019
+(thin); S&L crisis — 27,301, comments off, next 8,837 (thin; folded
+into the Volcker episode). Nixon shock feedback is proven
+(166,067 / 232) but already covered by E9; its unmade sequel is the
+petrodollar, now third.
 
 ## Repackaging executed 2026-12-10 (API, read-back verified)
 

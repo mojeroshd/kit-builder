@@ -219,33 +219,26 @@ class AnalyticsCheckpoint(unittest.TestCase):
         self.assertEqual(doc["metrics"]["views_28d"]["studio_value"], 1)
 
 
-EXPECTED_ORDER = ["Greenbacks", "Volcker shock", "Bretton Woods",
-                  "Panic of 1873", "First Bank", "FDR gold price",
-                  "Panic of 1819", "Cross of Gold", "Petrodollar",
-                  "S&L crisis"]
+EXPECTED_ORDER = ["Greenbacks", "Volcker shock", "Petrodollar",
+                  "Gold revaluation", "Bretton Woods", "Fort Knox",
+                  "Who owns America's debt"]
 CARD_TITLES = {
     "Greenbacks, 1862": "THE GREENBACKS",
     "Volcker Shock, 1979": "THE VOLCKER SHOCK",
-    "Bretton Woods, 1944": "BRETTON WOODS",
-    "Panic of 1873": "THE PANIC OF 1873",
-    "First Bank of the United States, 1791": "THE FIRST BANK",
-    "FDR Gold Price, 1934": "THE GOLD PRICE",
-    "Panic of 1819": "THE PANIC OF 1819",
-    "Cross of Gold, 1896": "CROSS OF GOLD",
     "Petrodollar, 1974": "THE PETRODOLLAR",
-    "Savings and Loan Crisis": "THE S&L CRISIS",
+    "Gold Revaluation": "GOLD REVALUATION",
+    "Bretton Woods, 1944": "BRETTON WOODS",
+    "Fort Knox Gold Audit": "FORT KNOX",
+    "Who Owns America's Debt": "AMERICA'S DEBT",
 }
 GROWTH_TO_TOPIC = {
     "Greenbacks 1862": "Greenbacks, 1862",
     "Volcker shock 1979": "Volcker Shock, 1979",
-    "Bretton Woods 1944": "Bretton Woods, 1944",
-    "Panic of 1873": "Panic of 1873",
-    "First Bank 1791": "First Bank of the United States, 1791",
-    "FDR gold price 1934": "FDR Gold Price, 1934",
-    "Panic of 1819": "Panic of 1819",
-    "Cross of Gold 1896": "Cross of Gold, 1896",
     "Petrodollar 1974": "Petrodollar, 1974",
-    "Savings & loan crisis": "Savings and Loan Crisis",
+    "Gold revaluation": "Gold Revaluation",
+    "Bretton Woods 1944": "Bretton Woods, 1944",
+    "Fort Knox gold audit": "Fort Knox Gold Audit",
+    "Who owns America's debt": "Who Owns America's Debt",
 }
 
 
@@ -260,7 +253,7 @@ class OneProductionOrder(unittest.TestCase):
                                  CARD_TITLES[entry["topic"]], entry)
         growth = (ROOT / "docs/growth-30day-plan-2026-12-10.md").read_text(
             encoding="utf-8")
-        section = growth.split("### Next 10 topics", 1)[1].split(
+        section = growth.split("### Next topics", 1)[1].split(
             "## Repackaging", 1)[0]
         listed = re.findall(r"^\d+\. \*\*(.+?)\*\*", section, re.M)
         self.assertEqual([GROWTH_TO_TOPIC[name] for name in listed],

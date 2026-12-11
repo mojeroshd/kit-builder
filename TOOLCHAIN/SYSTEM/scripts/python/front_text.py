@@ -337,21 +337,11 @@ def owner_export(root,host,script,lock_state):
 def tts_parts(rows,max_chars=16000,max_requests=1):
  texts=[t for _,t in rows];joined='\n\n'.join(texts)+'\n'
  if len(joined)<=max_chars:return {'requests':1,'parts':[joined],'basis':'Kit planning char cap, not a provider maximum; no calls/retries executed'}
- # v2.12 item 6 (Decision 4): the default is the current-era
- # rule — one request must hold the whole script. An
- # over-length narration is an owner decision, never a
- # silent split. Only a caller carrying a legacy-era bound
- # (max_requests >= 2, from front_audio.synthesis_ceiling)
- # reaches the historical 2-part split below.
- require(max_requests>=2,'The locked narration is '+str(len(joined))+' characters, over the '+str(max_chars)+'-character single-request cap; the single-take rule allows exactly one synthesis request for a current-era episode, so the narration is not split — shorten it or take the over-length case to the owner as a decision (v2.12 item 6, Decision 4)')
- choices=[]
- for i in range(1,len(rows)):
-  if rows[i][0].split('_')[0]==rows[i-1][0].split('_')[0]:continue
-  a='\n\n'.join(texts[:i])+'\n\n';b='\n\n'.join(texts[i:])+'\n'
-  if max(len(a),len(b))<=max_chars:choices.append((abs(len(a)-len(b)),i,a,b))
- require(choices,'One-request budget exceeded and no 2-part section-boundary plan fits; revise text, never add a third request')
- _,i,a,b=min(choices);return {'requests':2,'boundary_before':rows[i][0],'parts':[a,b],'basis':'Only 2 planned parts; no retries/third call; direction belongs to speech_metadata'}
-
+ # Era deletion family 3 (2026-12-11): one request must
+ # hold the whole script, always — the legacy two-part
+ # split is deleted. An over-length narration is an owner
+ # decision, never a silent split.
+ require(False,'The locked narration is '+str(len(joined))+' characters, over the '+str(max_chars)+'-character single-request cap; the single-take rule allows exactly one synthesis request, so the narration is not split — shorten it or take the over-length case to the owner as a decision (v2.12 item 6, Decision 4)')
 def mechanical_carry(root,old_review):
  from front_safety import finish_stage
  c,folder,spec,raw,rows=current(root);old=receipt(root,old_review);oldfolder=old['bindings']['directory'];oldspec=load(safe(root,oldfolder+'/spec.json'));oldraw,oldrows,_=render(oldspec,c['run_key'])

@@ -14,56 +14,36 @@ How enforcement works:
 - `[machine]` — the episode-state gate reads the value from the stage's own
   record entry and fails closed (`scripts/episode_state.py`, core
   `TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`).
-- `[attestation]` — HISTORICAL form only (pre-E19 entries): not
-  machine-checkable; the stage record carried one attestation line
-  per rule (`done`, or `na` with a reason), declared, not checked.
-  From Episode 19 zero `[attestation]` rules block (Batch 3,
-  2026-12-11): every former attestation rule is `[line]`,
-  `[machine]`, or `[advisory]`, and an attestation line for a
-  line-covered or advisory rule at E19+ is refused if present.
-  Earlier entries keep the attestation form exactly as sealed.
-- `[line]` — covered by the production line from Episode 19:
-  the rule's fact is read from its producer/read-back artifact
+- `[attestation]` — DELETED form (era deletion, 2026-12-11):
+  zero attestation rules block in the one E19+ ruleset.
+  Every former attestation rule is `[line]`, `[machine]`,
+  or `[advisory]`, and an attestation line (`done`, `na`
+  or `waived`) is refused if present at every episode
+  number and date. Closed packets are hash-only and
+  never re-judged, so their sealed attestation form is
+  history, not a live form.
+- `[line]` — covered by the production line: the rule's
+  fact is read from its producer/read-back artifact
   bound as line evidence (docs/PRODUCTION-LINE.md); no
   agent-authored receipt exists.
 - `[advisory]` — judgement with no tool producer: recorded as
-  a note, never a tick, never blocking at E19+. Each advisory
+  a note, never a tick, never blocking. Each advisory
   rule is named with its recorded reason in
   `ADVISORY_ATTESTATION_REASONS` (episode_state.py) — no silent
   demotions.
   `[machine]` includes the converted rules (M1, M3, F1, P1, P2, P3,
   P7) whose attestation was deleted because a machine
-  check enforces them — from Episode 18, except M1 from Episode 19
-  (E18's comparison sealed with the M1 attestation before the
-  deletion existed; verification round-2 Batch 1, 2026-12-11). The tag sets are pinned against the code tables
+  check enforces them. The tag sets are pinned against the code tables
   by test; drift fails CI.
-- An `na` attestation is invalid for D6 and D12 — rules that state a
-  count, a duration or a measurement — on entries dated on or after
-  2026-11-23: such a rule can only be `done`, or `waived` on a register
-  row. The E1 (2026-11-21) and E6 (2026-11-22) scene_sample D12 `na`
-  entries are grandfathered as the documented old practice (audit
-  2026-11-22, item M).
-- From the post-E8 fix build (شورا decision, 2026-11-24;
-  docs/DECISIONS.md), `na` is additionally invalid for X1–X7 and
-  P1–P7 — rules whose subject cannot be inapplicable — on entries
-  dated on or after 2026-11-24: such a rule can only be `done`, or
-  `waived` on a register row. For every other rule, an `na` on an
-  entry dated on or after 2026-11-24 must name a row of the
-  exceptions register in its entry (the register row is the standing
-  justification; a bare reason no longer suffices). Entries dated
-  before 2026-11-24 keep the practice of their date.
-- Rule applicability (effective dates, cutoffs, evidence binding)
-  keys to the stage entry's FIRST seal time — the moment the entry
+- Rule applicability keys to the stage entry's FIRST seal time — the moment the entry
   was first recorded, stored immutably; re-recording a stage never
   moves it. The entry's declared `date` is a data field, checked
   against the seal: a declared date more than 24 hours earlier than
   the first seal is refused unless a row of the exceptions register
-  records the backfill. The seal's git commit time cross-checks the
-  claimed seal time. Entries first sealed before 2026-11-24 are
-  grandfathered under the practice of their date (شورا decision,
-  2026-11-24; docs/DECISIONS.md).
-- Records created before 2026-11-20 carry no stage-rules marker and are
-  grandfathered: their stages verify on existence and integrity only.
+  records the backfill. Era deletion (2026-12-11): the
+  governance/grandfather split is deleted — every open entry
+  faces the same checks whenever sealed, marker or no marker;
+  closed packets verify hash-only and are never re-judged.
 - Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
   gate and the record can name a rule in one token.
 
@@ -153,7 +133,7 @@ it unblocks.
 - D9 — Plant the next episode's question in the final ~20 seconds. [line] Batch C item 11: attestation deleted from episode 19 — the typed production line covers this rule (docs/PRODUCTION-LINE.md); earlier entries keep the attestation form. Source: docs/DECISIONS.md, 2026-11-20 (lever 12).
 - D10 — The music bed covers the whole film: when a track ends, the next rotation track is placed on the timeline; the bed never runs out before the film ends (docs/RULES.md [S27]). [advisory] Batch 3: advisory from episode 19 (reason in `ADVISORY_ATTESTATION_REASONS`); earlier entries keep the attestation form. Source: docs/RULES.md [S27].
 - D11 — Open cold on the strongest moment or question inside the first 30 seconds, and keep every frame moving: animate data and concepts instead of showing static tables or stills where motion can carry them. [advisory] Source: docs/DECISIONS.md, 2026-11-20 (levers 1–9). Batch 3: advisory from episode 19 (reason in `ADVISORY_ATTESTATION_REASONS`); earlier entries keep the attestation form.
-- D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. The samples half is MEASURED, not attested (v2.12 item 6): the scene-sample record's `deliverable` block names the samples file by SHA-256 with its declared resolution, fps, frames, duration, episode duration and the three excerpt windows (beginning, middle, end), and the gate probes the file itself — 960x540, 30 fps, and a total duration equal to the sum of the three excerpt windows (60 s unless the middle window's cue snap lengthens it — E15's middle is 28.71 s over one unbroken cue, total 68.71 s; the seal judges the windows against the one implementation's recomputation from the recorded cues, never against a flat 20 s per excerpt) — and fails on any disagreement between the declaration and the measurement (E12's record declared 1920x1080 and was marked done; a declaration is not a measurement). The 1080p-stills half is measured by the stills/preflight machinery. Applies to stage entries dated on or after 2026-12-04; earlier entries keep the attestation form. From stage entries dated on or after 2026-12-06 the samples are built by the ONE sample path (programme items (e)+(m)): the windows come from the single implementation (`sample_windows.py`) computed from the rule and the narration's cue boundaries — the builder cuts exactly its output and the seal recomputes from it — the samples are cut from the episode's FULL MIX (the builder measures the bed and fails closed on a narration-only file; owner rule, 2026-12-04), the build publishes the set atomically with ONE completion manifest last, and the deliverable block — generated from the manifest, never declared beside it — names the manifest as `completion_manifest` {file, sha256}; the gate consumes the manifest: it recomputes the windows from the cue spans the manifest records, binds the manifest's measured output hash to the deliverable, and cross-checks the manifest's cues hash against the bound preflight record's. [machine] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations); v2.12 item 6 remainder (D12 measurement); whole-system synthesis §2e/§2m (2026-12-05).
+- D12 — Stage the complete episode set once at sample time and run the full stage test set before the samples are reviewed; render three 20-second samples (beginning, middle, end) at 960x540 plus 1080p stills for text readability. The samples half is MEASURED, not attested (v2.12 item 6): the scene-sample record's `deliverable` block names the samples file by SHA-256 with its declared resolution, fps, frames, duration, episode duration and the three excerpt windows (beginning, middle, end), and the gate probes the file itself — 960x540, 30 fps, and a total duration equal to the sum of the three excerpt windows (60 s unless the middle window's cue snap lengthens it — E15's middle is 28.71 s over one unbroken cue, total 68.71 s; the seal judges the windows against the one implementation's recomputation from the recorded cues, never against a flat 20 s per excerpt) — and fails on any disagreement between the declaration and the measurement (E12's record declared 1920x1080 and was marked done; a declaration is not a measurement). The 1080p-stills half is measured by the stills/preflight machinery. Measured for every open entry (era deletion family 3, 2026-12-11: no measurement-era gate; closed packets hash-only). The samples are built by the ONE sample path (programme items (e)+(m)): the windows come from the single implementation (`sample_windows.py`) computed from the rule and the narration's cue boundaries — the builder cuts exactly its output and the seal recomputes from it — the samples are cut from the episode's FULL MIX (the builder measures the bed and fails closed on a narration-only file; owner rule, 2026-12-04), the build publishes the set atomically with ONE completion manifest last, and the deliverable block — generated from the manifest, never declared beside it — names the manifest as `completion_manifest` {file, sha256}; the gate consumes the manifest: it recomputes the windows from the cue spans the manifest records, binds the manifest's measured output hash to the deliverable, and cross-checks the manifest's cues hash against the bound preflight record's. [machine] Source: docs/RUNBOOK.md (sample-time full-set staging); docs/CHANNEL.md (operations); v2.12 item 6 remainder (D12 measurement); whole-system synthesis §2e/§2m (2026-12-05).
 - D13 — REMOVED (2026-12-06): sample-stage web cold review deleted; do not record `cold_review` for a scene_sample entry. [machine] Source: docs/DECISIONS.md, 2026-12-05 (removal).
 - D14 — REMOVED (2026-12-06): sample-stage stills web review deleted; do not record `stills_review` for a scene_sample entry. [machine] Source: docs/DECISIONS.md, 2026-12-05 (removal).
 - D15 — Keep text-page flat backing at or under 40% of runtime: a pool text page (document) used as backing under any template other than DocPage counts as flat backing, a DocPage subject treatment does not, and the mix is read from the `asset_mix` section of the preflight record bound into the stage record the same way as D6 (a missing binding or mix is BLOCKED); the only exception is a row of the exceptions register waiving D15 for this episode's scene_sample stage. Applies to stage entries first sealed on or after 2026-11-24; from Episode 18 D15 is advisory, not stage-blocking (flip, 2026-12-10) — the mix still measures and reports. [machine] Source: owner ruling, 2026-11-24 (asset-mix gate); docs/DECISIONS.md, 2026-11-24 (asset-mix gate D15).

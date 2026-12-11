@@ -18,20 +18,16 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
 stage requires --synthesis-requests (the planned main takes:
-exactly 1 whole take under the single-take rule from
-2026-11-29 — up to 10 whole-take attempts per episode, then
-rotate to the next Gemini key; the legacy multi-piece
-ceiling judges only pre-single-take entries — rule [K06] as
-amended 2026-11-22 and 2026-12-02) and
+exactly 1 whole take under the single-take rule — up to
+10 whole-take attempts per episode, then rotate to the
+next Gemini key; era deletion family 3 deleted the legacy
+multi-piece ceiling — rule [K06]) and
 --repair-requests (whole-take regenerations for
 proven defects, counted separately from the cap; when above 0,
---repair-log must reference the repair log), and every stage
-requires --attestations, a JSON file holding one
-{"rule", "status"} entry per checklist rule of the stage
-(status "done", or "na" with a "reason", or "waived" with a
-"waiver" naming a row of the exceptions register,
-docs/exceptions-register.json — owner and expiry mandatory
-there). --tts-journal takes the TTS adapter's machine-written
+--repair-log must reference the repair log). Zero
+attestation rules block (era deletion, 2026-12-11):
+--attestations accepts only an empty JSON list; any
+attestation line is refused. --tts-journal takes the TTS adapter's machine-written
 journal file: the voice entry binds it as checks.tts_journal
 {artifact, sha256} (the path is stored as given and resolved
 relative to the record, like --preflight's binding), and the
@@ -45,18 +41,14 @@ ASR stream): the voice entry binds it as
 checks.narration_alignment {artifact, sha256}, and the gate
 verifies the artifact's internal consistency and its
 narration linkage against the record's text_lock binding
-(v2.11, Class F; required for governed voice entries dated
-on or after 2026-11-26).
-A full_render stage dated on or after 2026-11-22 — and a
-scene_sample stage dated before 2026-12-06 — additionally
-requires --cold-review, a JSON file holding the entry's
+(v2.11, Class F; required for every open voice entry).
+A full_render stage — and a scene_sample stage dated
+before 2026-12-06 — additionally requires --cold-review, a JSON file holding the entry's
 cold_review record {file_sha256, routes, triage_ref} (owner
 decision, 2026-11-22; rules D13/F7); the triage_ref must
 resolve to a real structured triage file and the record also
-stores its SHA-256 as triage_sha256. A full_render stage
-dated on or after 2026-11-24 — and a scene_sample stage in
-[2026-11-24, 2026-12-06) — additionally requires
---stills-review, a JSON file holding the entry's
+stores its SHA-256 as triage_sha256. A full_render stage — and a scene_sample stage dated
+before 2026-12-06 — additionally requires --stills-review, a JSON file holding the entry's
 stills_review record {pack_ref, pack_sha256, routes,
 triage_ref, muted_probe} (owner decision, 2026-11-23; rules
 D14/F8): the cold review of the assembled stills pack that

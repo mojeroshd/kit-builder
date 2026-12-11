@@ -111,32 +111,13 @@ def asr_run(root,package,config,confirm):
 
 
 def synthesis_ceiling(root):
- """The planned-main synthesis ceiling for this project
- (v2.12 item 6, Decision 4): exactly 1, unless the project's
- episode record already holds a voice entry first sealed
- before the single-take era, in which case the legacy bound
- of 5 applies. The era is read with the episode-state
- checker's own helpers (discover, _first_seal,
- SINGLE_TAKE_FROM) — never a second date literal here.
- Programme item (k): when the record carries an episode
- identity, the EPISODE decides (SINGLE_TAKE_FROM_EPISODE);
- the seal date remains the fallback for identity-less
- records; no
- sealed record, an unreadable record, or no voice entry in
- it means the current rule: 1, never 5 (fail closed)."""
- import episode_state as ES
- try:
-  state=ES.discover(root)
-  if state is None:return 1
-  record=ES.load(state)
- except (ValueError,OSError):
-  return 1
- voice=(record.get('stages') or {}).get('voice')
- if not isinstance(voice,dict):return 1
- ep_num=ES._record_episode_number(record)
- if ep_num is not None:return 5 if ep_num<ES.SINGLE_TAKE_FROM_EPISODE else 1
- moment,_precise=ES._first_seal(voice)
- if moment is not None and moment.date().isoformat()<ES.SINGLE_TAKE_FROM:return 5
+ """The planned-main synthesis ceiling for this project:
+ exactly 1, always (era deletion family 3, 2026-12-11).
+ The legacy five-request tier for voice entries sealed
+ before the single-take era is deleted — closed packets
+ are hash-only and never re-planned, and every open
+ episode plans one main take. `root` is kept for call-site
+ compatibility."""
  return 1
 
 

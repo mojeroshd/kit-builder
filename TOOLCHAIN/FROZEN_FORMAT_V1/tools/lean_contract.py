@@ -1433,7 +1433,7 @@ CHECK_REGISTRY = {
         'category': None,
         'role': 'operational', 'blocks_today': True,
         'disposition': 'carve_out',
-        'note': 'Attestation set exact-coverage/shape + na bans (episode_state.py:6920-7031). The 44 rules themselves: 6 machine deleted from ep18 (WS5); X5+X7 restored by red-team landed 1 until stage.x5_exact_quote decides, 25 mixed/kept, 12 pure-human checklist (docs/audit/migration-ws5-dispositions-2026-12-10.md). Carve-out: gates release_ready until flip replaces it.'},
+        'note': 'Attestation-form refusal (era deletion, 2026-12-11): zero attestation rules block in the one E19+ ruleset; every former rule is machine-enforced, line-covered or advisory, and an attestation line is refused if present. Carve-out: gates release_ready.'},
     'stage.exceptions_register': {
         'home': 'TOOLCHAIN/SYSTEM/scripts/python/episode_state.py',
         'category': None,

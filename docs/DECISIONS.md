@@ -3980,3 +3980,91 @@ by live code was kept and is named as kept.
 - **Fixes at the source.** The reader recomputes spans with the producer's own canonical_spans, verifies the artifact token stream/spans against the sealed narration exactly, assigns each narration word the first timed token covering it, and returns the spoken stream (from the first timed word, heading lines excluded — E18 exactly the 1732 cue words). validate_srt's end lower bound follows the overlap clamp (next start + 333 ms). E18 captions.srt rebuilt with spoken bounds from the sealed alignment (same 103 cue texts, merge/extend floor logic); the served track is updated to the same bytes before scheduling.
 - Standing tests: test_youtube_upload CaptionTests spoken-stream fixture (header + heading + overlapping span), test_publication_step overlapping-spoken-spans clamp.
 - active wording replaced: none (behaviour + comments only).
+
+## 2026-12-11 — Era deletion program opened; E2/E9/E10 disposition; family 1: attestation era deleted
+
+- **Gate conditions now met.** E18 is scheduled (2026-12-17) and closed/frozen hash-only (15 closed packets: E1, E3–E8, E11–E18), so the Batch D3 stop conditions are discharged. The program deletes pre-E19 era branches family by family, one commit per mechanism family, CI green after each before the next; end state is one E19+ ruleset plus the hash-only closed verifier. E19 (in production on episode/e19) is not touched and its sealed verdicts are preserved: every collapse keeps the E19-side semantics exactly, and identity-less open records fail closed under the one ruleset (the Batch D3 boundary map's deliberate decision).
+- **E2/E9/E10 disposition (ruling recorded).** E2 (The Debt Payoff of 1835), E9 (Closing the Gold Window, 1971) and E10 (Silver Thursday) are published (series catalogue, video_id present) with no episode-state record anywhere — they predate the state system. Nothing re-judges them: there is no record to hash-freeze, no seal to re-derive, and no record is minted for them retroactively. They do not block era deletion. If a record-less episode directory is ever gated, the legacy-marker / fail-closed absence route is the only surface, exactly as today.
+- **Family 1 — attestation era deleted.** Zero attestation rules block in the one ruleset, so the era machinery that decided WHEN an attestation line was demanded, deleted or excused is gone: `CONVERTED_ATTESTATION_FROM_EPISODE` (+ per-rule M1 table + `converted_attestation_from_episode`), `LINE_COVERED_ATTESTATION_FROM_EPISODE`, `ADVISORY_ATTESTATION_FROM_EPISODE`, `RULE_EFFECTIVE_DATES`/`RULE_EFFECTIVE_FROM_EPISODE`/`_rule_binds`, `NA_FORBIDDEN_*`, `NA_NEVER_RULES`, and the attestation-only `_na_register_errors`. `_attestation_coverage_errors` is now the refusal itself: absent/empty `attestations` passes, any line (done/na/waived, machine/line/advisory/unknown) is refused at every episode number and date. The classification tables (converted/line-covered/advisory + reasons) stay — they name WHY each former rule needs no tick and pin STAGE_RULES tags. The exceptions-register waiver authority (`_waiver_errors`/`_applicable_rows`) stays for the checks that still name rows (line items, T6/X8, D6/D15, backfill). `status()` no longer re-derives rules against a closed packet (hash-only, like verify). Era-pinned tests retired/rewritten case by case; real closed records (E1/E6/E7/E8/E11) now assert the hash-only route instead of direct rule re-derivation. Registry counts unchanged: 88 block release, 95 block something (`stage.attestation_coverage` still blocks — it now blocks an attestation line's presence).
+- active wording replaced: STAGE_RULES enforcement header ([attestation]/[line]/[advisory] + na paragraphs); episode_state header stage-rules/waiver paragraphs; scripts/episode_state.py --attestations help; lean_contract attestation_coverage note.
+
+## 2026-12-11 — Era deletion family 2: governance + markerless grandfathering deleted
+
+- Deleted: `LEGACY_CUTOFF`, `GOVERNANCE_CUTOFF` and its aliases
+  (`D6_MACHINE_FROM`, `D15_MACHINE_FROM`, `TTS_JOURNAL_FROM`),
+  `_is_governed`, `_markerless_governed`, `_uses_waiver`, the
+  markerless grandfather exit in `stage_rule_errors`, the
+  `legacy-recorded` status, and the gating producers' legacy
+  vacuity. Applicability keys to the first seal at every date;
+  the backfill refusal, D6/D15 machine rules, TTS journal
+  binding, alignment/repair bindings, D6 trust era floors and
+  the X7 quote-plan regime bind every open entry.
+- Markerless open records are judged by the one ruleset and
+  recording into one stamps the marker; the shipped markerless
+  packets (E3/E4/E5) are closed and hash-only, so no sealed
+  record is re-judged. E19 (identity-bound, marker present,
+  seals current) is unchanged in every verdict.
+- Era-pinned tests retired/rewritten case by case: pre-cutoff
+  D6/D15/journal/quote-plan exemptions now assert the rule
+  binds at every date; the E7/E8/E9 voice-shape grandfather
+  tests are deleted (E7/E8 closed hash-only; E9 has no record
+  and nothing re-judges it, per the family-1 disposition).
+- active wording replaced: episode_state header (markerless +
+  waiver + date-governance paragraphs), `stage_rule_errors`
+  docstring, gating-producers header, docs/STAGE_RULES.md
+  applicability bullets. The legacy-no-record marker mechanism
+  (`LEGACY_MARKER`) is retained for now: it is the fail-closed
+  surface for a record-less episode directory, named in the
+  E2/E9/E10 disposition.
+- Completion (CI 48832136554 red on a9c1e522): the
+  acceptance fixture `test_auto_audio_route.gate_record`
+  modelled a legacy-era record with no episode identity;
+  under the one ruleset it failed the production line
+  closed. The fixture now carries its legacy identity
+  (`e17-synthetic-fixture`) — the record it models was
+  always a pre-line episode. No verdict code changed.
+- Completion, second half (CI 48835551583 still red):
+  with identity present the comparison entry then failed
+  the backfill check closed — it carried no declared
+  date or first seal. The fixture entry now carries
+  both (2026-11-20), the shape a sealed entry reads.
+- Completion, third half (CI 48837210121 still red):
+  identity `e10` also made the synthesis ceiling read
+  the legacy tier (episode key below single-take), so
+  the current-era flip never fired. The fixture identity
+  is `e17`: pre-line and pre-audit-seal, post-single-take.
+- Completion, fourth half (CI 48838448799 still red):
+  `e17` also made the ceiling single-take at the legacy
+  stage, so the legacy two-part plan never formed. The
+  fixture identity now follows the voice seal's era:
+  `e10` for a pre-single-take seal, `e17` after it.
+
+
+## 2026-12-11 — Era deletion family 3: pre-E15 era gates deleted
+
+- Deleted, collapsing each check to bind every open entry
+  (closed packets hash-only, E19 verdicts unchanged):
+  cold-review cutoff (E6), stills-review cutoff,
+  text-lock evidence era (E7), the V1 machine-rule
+  binding table (E7), the single-take era and the legacy
+  five-request ceiling (E11; `MAX_SYNTHESIS_REQUESTS`,
+  `front_audio.synthesis_ceiling` is now always 1 and
+  the legacy two-part TTS split in `front_text.tts_parts`
+  is gone), the alignment-binding adoption date (E11),
+  and the D12 measurement era (E14; samples are measured
+  for every open scene_sample entry).
+- Era-pinned tests retired/rewritten case by case: legacy
+  multi-main voice shapes now block, cutoff tests assert
+  the gate binds at every date, and scene_sample fixtures
+  bind a real D12 samples kit (encoded once per process).
+- active wording replaced: episode_state header
+  (cold/stills/evidence paragraphs), STAGE_RULES D12
+  applicability + rule-applicability bullet.
+- Completion (CI 48846526942 red on 3c79d0a8): the
+  acceptance suite still pinned the legacy two-part TTS
+  split (test_tts_two_only_at_beat_boundary_byte_exact now
+  asserts the single-take refusal) and the EP2 handoff
+  baseline hash (re-pinned after entry-by-entry verification:
+  34 of 36 entries byte-identical to K25, size unchanged;
+  only the manifest producer fingerprint moved with the
+  deliberate front_text/front_audio edit).

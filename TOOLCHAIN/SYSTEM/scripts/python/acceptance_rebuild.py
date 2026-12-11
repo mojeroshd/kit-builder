@@ -23,7 +23,13 @@ import front_handoff_v2 as handoff
 # other 35 entries are byte-identical and the size is
 # unchanged. The drift is the deliberate source change, so
 # the pin moves to the verified current output.
-EXPECTED_SHA256 = '70c27fcb26ff1127d62f33f23486297bbcf03d8154239de897ad8e349dd2cd34'
+# Re-pinned 2026-12-11 (era deletion family 3): deleting the
+# legacy two-part TTS split deliberately edited producer
+# sources (front_text.py, front_audio.py), which the manifest
+# fingerprints. Verified entry-by-entry against K25: 34 of 36
+# entries byte-identical (README.md + manifest.json differ,
+# as at the item-2 pin), size unchanged, fingerprint matches.
+EXPECTED_SHA256 = '68c5b00c24d9b15cd55e1058a0da6c69871545409b0cac2e9beaa82d3ae12775'
 EXPECTED_SIZE = 19633404
 OWNER_MESSAGE = 'Accept Phase 1 on evidence: the byte-identical offline handoff rebuild plus the 13 passing suites.'
 OWNER_INTENT = 'https://app.notion.com/chat?t=40e1da1f5d7b80d9966200a9a9766fef'
