@@ -1,0 +1,302 @@
+{
+  "episode": "e14-panic-1893",
+  "library_version": "lib-2.12",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "prev_digest": "c0a7cb06b1cb600eba3d43ac1b8f80cf2b543ca7aee003492a874d2f21e899e8",
+      "recorded_by": "Agent (E14 comparison record: preserved competitor descriptions bound, 2026-12-04)",
+      "sealed_on": "2026-12-04T09:51:47+00:00",
+      "sha256": "bbb01512460c582ebb610640b8186c7109ee0243253983cc59e65c87d581932d"
+    },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "a760c350bdcb32ad7cb3200d73ae0a05c00bb9f0aa79fe2c626ea6bd2aad50bb",
+        "routes": [
+          "gemini-web",
+          "chatgpt-web"
+        ],
+        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/video-triage4.md",
+        "triage_sha256": "6015b70dc3395eabd36b4dc2e2100dd6eb197ecb19e40fae5e67a5d5e9fc3b1e"
+      },
+      "date": "2026-12-04",
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/scenes/preflight-record.json",
+        "sha256": "f3fa55204f74ca9b80e6175fa0c42ad6c4d7282f9382b5e1439674ed9259e1c2"
+      },
+      "prev_digest": "e7f87269679a02156d8a4194619128f80913dc162dfbb5448b9b97c11e7c002e",
+      "recorded_by": "Agent (E14 Gate 4 second scene_sample seal amendment — fix-rounds preflight rebind, 2026-12-04)",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "bebd53798aba724bb519048a791bf85af598502e2f0471893df11f0ede710e24",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e14/docs/exceptions-register.json",
+          "sha256": "8d6654fc2526e6b7c5e602d4f46a8255030559a51a371e4f2d932872d9ec87a2"
+        },
+        "face_status": "ADJUDICATED",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-04T14:19:23+00:00",
+      "sha256": "67924d338b0b0681cedfc1035aa5d87613346d13c181e324f19f3ba584aed0c2",
+      "stills_review": {
+        "muted_probe": {
+          "questions": 7,
+          "results": [
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_02",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_04",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_31",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_33",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — the amount's digits were read correctly and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_54",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "The map question was not answered as posed (the reviewer reported 'no subtitles'); the absence the probe encodes — no route drawn, no added title on the bare period map — is the design (stills-triage.md class 5; carried per stills-triage2.md section 7 and the round-3 seal). The natural-framing round changed nothing on this shot, so the frame the probe read is the frame this pack carries.",
+              "qid": "Q-E14_55",
+              "verdict": "mismatch"
+            },
+            {
+              "note": "Muted-probe reading carried from the round-1 Gemini-web probe: the natural-framing round changed no probed shot's authored content or camera (its spec changes cover only the eight face shots' focal/camera and a camera-table refactor), so the frame the probe read is the frame this pack carries; the round-4 triage re-read the current finals at full resolution and the dispositions stand (stills-review4.md S4-b/S4-i and the referred kicker section; factual-pass-record.md for Q-E14_02). Muted-probe reading at contact-sheet resolution; triage disposition: sheet artefact — digits read correctly, comma separators misread as periods at sheet scale (the cards render commas) and the caption line is legible at production resolution (stills-triage.md classes 2/3; carried per stills-triage2.md section 7 and the round-3 seal; re-confirmed in stills-review4.md).",
+              "qid": "Q-E14_70",
+              "verdict": "mismatch"
+            }
+          ]
+        },
+        "pack_ref": "docs/ledger/task/e14-panic-1893/stills-pack.json",
+        "pack_sha256": "bab7461f5733f6ff438199224f003a5f1be782296fbab6aa07da83badaf59c16",
+        "routes": [
+          "gemini-web"
+        ],
+        "triage_ref": "docs/ledger/task/e14-panic-1893/build/scenes/stills-review4.md",
+        "triage_sha256": "e220f01fa8ea43c1e7d89ed19fb81b16bae228b62a7e743f1e0f357f8d6fa095"
+      }
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "66112d044282304308d49c549bc71e54fc7607e8933c2786e9306d26e335a423"
+          },
+          "independent_review": {
+            "artifact": "x1-review.md",
+            "sha256": "ce423c07e3c584696f44fda505fdd3a55d58cb284921aa4696ca6872cdc86f84"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "cd1d30337392d3b014be1f1e64fd21a3d8521f60502c3e36d8a8ac6a7d15b171"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "091fafecfbfc68864a08e0d466f6f3d30a9eef0aa87eea34cf670308b46d4d17"
+          }
+        },
+        "reviewer": "Independent X1 story-craft sheet (x1-review.md) built from two parallel pre-lock red-team rounds — Xingchi Sol via Codex (25 findings) and a fresh-context independent reader (19 findings), both FIX-THEN-LOCK; adjudication against claim-ledger.csv and gate1-verification.md in build/redteam-adjudication.md (two material errors caught by both rounds: the contract quantity first drafted as 3,570,000 oz against the record's 3,500,000, and Cleveland's $147M issuance total first drafted as a gold-redemption total); the rewritten text was delta-rechecked by Xingchi Sol (banned list B1-B9 CLEAN, numerical claim trace clean, five wording items closed by adopting the reviewer's prescribed remedies), 2026-12-04"
+      },
+      "prev_digest": "338d91760da268d339dd18b984eeaecdd54d1b953064547043f330f4dcbb0aee",
+      "recorded_by": "Agent (E14 text lock, 2026-12-04)",
+      "sealed_on": "2026-12-04T10:08:46+00:00",
+      "sha256": "a9e6ceae44befbd67d789bff8672e89eae4179373df641a7b2c9ed3cfcd1d192"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-04",
+      "prev_digest": null,
+      "recorded_by": "Agent (E14 Gate 1 record, 2026-12-04)",
+      "sealed_on": "2026-12-04T09:51:47+00:00",
+      "sha256": "d1df59280a4e10c45f56682f29d512562a1518b492e5ab29506dda3d00f71c17"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "c61b0f2a19d21498b25a3cf90cc010a9cc579e4149e5ede5094ee39794b73fac"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "00e4184179a5d065b0f8970da507ce9c8d9cca383d2e726de427ae9b4dfaa4bb"
+        },
+        "repair_requests": 12,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "35b264c95b6744711749771ca2f268ba1dce524136280f1e57eb6f841ca3be81"
+        }
+      },
+      "date": "2026-12-04",
+      "prev_digest": "eee1978f275feb9ba027e2e198cfdf10d716ca9f67d6b1ae6f0d3a524ca430a7",
+      "recorded_by": "Agent (E14 voice)",
+      "sealed_on": "2026-12-04T10:48:56+00:00",
+      "sha256": "00e4184179a5d065b0f8970da507ce9c8d9cca383d2e726de427ae9b4dfaa4bb"
+    }
+  },
+  "state_sha256": "6414089d01c9e602fb6c782baff388d902ac031ece7ddd433b2cf0e272a01f3d"
+}

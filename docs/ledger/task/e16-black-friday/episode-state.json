@@ -1,0 +1,289 @@
+{
+  "episode": "",
+  "library_version": "lib-2.22",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        },
+        {
+          "rule": "M3",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-08",
+      "evidence": {
+        "files": {
+          "competitor_c1": {
+            "artifact": "transcripts/c1-archivum-description.txt",
+            "sha256": "97f43adafc098c8dec3d7f06ed94c2252dbe641ccf0cf84a326758d5d32bfc36"
+          },
+          "competitor_c2": {
+            "artifact": "transcripts/c2-wax-and-ink-description.txt",
+            "sha256": "1c13b5598bfa9acb492dd553a7d918b12e6aff3f869c99e3af596583be2eb65b"
+          },
+          "competitor_c3": {
+            "artifact": "transcripts/c3-ducats-and-dynasties-description.txt",
+            "sha256": "5355ad605852e6d4237f00c38e066bc00777106d678711c4b2d31aaf361a0a29"
+          },
+          "competitor_c4": {
+            "artifact": "transcripts/c4-ripplomics-description.txt",
+            "sha256": "2c5a1aae11da632dd620a03db9205013737e569795d5cd202427695b1d3fb474"
+          },
+          "competitor_c5": {
+            "artifact": "transcripts/c5-daily-dose-description.txt",
+            "sha256": "18cfb4f9f4975ecba996be6935691b9299a1f9135087a235b42701202fe22066"
+          },
+          "competitor_scan": {
+            "artifact": "competitors.md",
+            "sha256": "5c98b4ab7e1f4d252ba1c34dbf496d6c737a58c489dc4dfbcf40f64af7af908e"
+          },
+          "raw_videos": {
+            "artifact": "competitors/raw/videos.json",
+            "sha256": "ea12053e8b9171db00bd8300277b18b6126878f0d31851ca9521da81b32e6310"
+          }
+        },
+        "reviewer": "Gate 1 comparison (M1-M3): field scanned 2026-12-08 by two routes (web search; YouTube's own search results page); the five strongest competitors' full public descriptions preserved verbatim in transcripts/ (retrieved 2026-12-08 via YouTube Data API v3, before this record was written), raw API response preserved in competitors/raw/. No transcripts were retrievable through the routes used. Angle decided by شورا 2026-12-08: 'The Corner and the Vault'."
+      },
+      "prev_digest": "7ea27d0990ffde00408daf5005bee585845763f733f6b8e9f8364bd61f43ab34",
+      "recorded_by": "Agent (E16 comparison record: preserved competitor descriptions bound, 2026-12-08)",
+      "sealed_on": "2026-12-09T00:35:50+00:00",
+      "sha256": "6b1649c0a99d7e37cbaa405896edd6b72adedaf15ca129051f2dddb01f6b61db"
+    },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-09",
+      "factual_review": {
+        "file_sha256": "4b2860a86baf0222929635280da941d15ce8e8beba28fe7ce314088839c51312",
+        "routes": [
+          "independent fresh-eyes agent pass (D16) over the delivered sample windows and the rendered stills, against the locked narration, the claim ledger, the series catalogue and the pool; credit-hold triage verified on re-rendered stills and a frame of the rebuilt sample file"
+        ],
+        "triage_ref": "gate4-factual-pass.md",
+        "triage_sha256": "13467783dc37a5b94f7e46d4a6ebbdec29cf34e6f1eb49114acc9868752cba99"
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "b46857349d9d4fbdf7b19ac0d8ae12e5168f001047fc40afd6c2d55c3f302e32"
+      },
+      "prev_digest": "c34be040ea0c7e7ec4fbfd87ac1b6dd69ab7af9ea816dd15a94cb3abc46f830a",
+      "recorded_by": "Agent (E16 scene_sample amendment — Gate 5 cold-review check fix: doc-check-1869 cropped, full preflight PASS, 2026-12-09)",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e16/docs/exceptions-register.json",
+          "sha256": "8d6654fc2526e6b7c5e602d4f46a8255030559a51a371e4f2d932872d9ec87a2"
+        },
+        "face_status": "FAIL",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-09T04:16:23+00:00",
+      "sha256": "0c7af41a859f758fe6525e304a1915472c5bdbf482841ab46884107e06c6ad74"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-08",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "00acb9c295cf530218f06a7f241b56e9417320de7ea26b35f52103f4dfc84b0c"
+          },
+          "independent_review": {
+            "artifact": "gate2-review-sheet.md",
+            "sha256": "5735dafa34905705c9ce9d592701e456b965191a944fa9afcf4bdbe16a3414b4"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "a4bcd9f5af3ae1466e98fc3b498a4512119471c1b8fb7e1108ea5a00a2c41948"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "0f598a7bd59859ce4d3ca0e28a49ef408f6d053f2ffa20bce6c02aa227cc6bc8"
+          }
+        },
+        "reviewer": "Independent Gate 2 review: lock review sheet gate2-review-sheet.md, built from the Gate 2 close-out (lock-checklist.md, 2026-12-08; the narration checked line by line against claims.md C01-C34 and narration-claims.md's usage map, spoken-figures plan and banned-claim log B1-B12). The close-out's two findings were resolved at this lock by binding C33 (Chicago wheat, used in the Ledger) and C34 (Butterfield's resignation, bound but deliberately unused). Banned-claims sweep over the locked text: clean (B1, B3, B6, B7 met head-on in non-assertion form). A4 proof over the locked narration: PASS with proof-allowlist.txt (proper nouns only; no text change)."
+      },
+      "prev_digest": "bd6639955df01186192201e13a977d7a348c356d94dd0b2fc538744b400b72e3",
+      "recorded_by": "Agent (E16 text lock, LF claim-ledger, 2026-12-08)",
+      "sealed_on": "2026-12-09T00:35:54+00:00",
+      "sha256": "e6d9abead5f3f859a7d3a36b6cc541208b01e6df3855b909c5f6acf5485a3eec"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        },
+        {
+          "rule": "T5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-08",
+      "prev_digest": null,
+      "recorded_by": "Agent (E16 Gate 1 record, 2026-12-08)",
+      "sealed_on": "2026-12-09T00:35:47+00:00",
+      "sha256": "2ffd98a432d4d9229a01450fa76c16f2c63350088f8f6e88f7c1a58f7e44dcfb"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "1088d46bce238aa4db60fe7ecf3e208567156d894feba3e8e3669e31c09466d2"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "07bc2f3ff80390bf3f9bba966e668239033771116cf9bc5c7b13292a13b16122"
+        },
+        "repair_requests": 2,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "tts-journal.jsonl",
+          "sha256": "cef3222398cb16393f0cf8c0e050f425049f12711215aa09c9a9fcfd04afde4d"
+        }
+      },
+      "date": "2026-12-08",
+      "prev_digest": "8573b426201cab7d22ecdd3f845d58c8d5c6cab1844c545c19affb3b429d69e1",
+      "recorded_by": "Agent (E16 voice)",
+      "sealed_on": "2026-12-09T00:52:42+00:00",
+      "sha256": "07bc2f3ff80390bf3f9bba966e668239033771116cf9bc5c7b13292a13b16122"
+    }
+  },
+  "state_sha256": "bf1561da98f77d24594f7a4246c5c027c63553ca9f31d0bb21556a152cc01e1f"
+}
