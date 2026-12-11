@@ -4331,3 +4331,80 @@ scripts/test_analytics_checkpoint.py (guard).
   record and X8 provenance record; growth plan
   replaced-ranking paragraph deleted; ci.yml unit
   suites add scripts.test_redteam_20261211.
+
+## 2026-12-11 — Red-team round 2 fixes (against e9405fd1)
+
+Owner commissioned («ادامه بده» after the fetch-output
+security notice stopped two agents; that notice was
+external content, not an instruction). Every executed
+round-2 attack is a standing test in
+scripts/test_redteam2_20261211.py (CI unit suites):
+
+- Empty stages: seven empty-dict stages closed E19
+  (`if not entry: return []`). A present empty stage
+  entry now refuses in stage_rule_errors and at
+  closure; absent remains the caller's existence check.
+- Cross-stage identity: titles/query rewritten to
+  another topic passed while topic said Greenbacks.
+  Closure now judges one identity across topic query,
+  comparison titles file (stated query + title subject)
+  and final_package studio read-back title.
+- Timestamps: fetched_at/publish_at judged by UTC
+  instant with explicit timezone required; naive
+  refuses; same-day past publish_at refuses (closure
+  and catalogue, `now` injectable).
+- Domains: shared-hosting suffixes (github.io,
+  amazonaws.com, ...) and generic ccTLD second-level
+  suffixes (gov.au, com.cn, ...) no longer collapse
+  tenants; non-ASCII hosts refuse (Cyrillic lookalike
+  in both fields passed before).
+- Foreign channel: studio_order producer requires
+  channel_id UC60bHFNe0g4hlUEC1dyTdog and
+  duration_seconds > 180; studio_readback now records
+  contentDetails duration. A Short or another
+  channel's video refuses offline.
+- Stale-order guard: scan widened to root docs, docs
+  recursively (archive/ledger history exempt by
+  location) and non-test script comments; aliases add
+  1873 crash, Hamilton's bank, 1819 crash, Bryan's
+  1896 speech, thrift crisis, Jay Cooke; trigger
+  context survives a short prose buffer before a
+  list/table; exemption only when negation governs
+  the topic clause and no live marker reinstates it.
+- Comparisons delta frame: nearly/almost/close to
+  double-twice, up by half, fell short by, shy of,
+  two-thirds of, for every dollar, less than/over/
+  above X, cut in half, surged/swelled/ballooned by,
+  X higher/greater/beyond/added (incl. had been
+  added), rose by roughly/some X, unhyphenated
+  ninety nine, 1.5x — recognized; plain-prose
+  controls unflagged. E19 narration re-checked:
+  same three phrases, all already declared.
+- Residual, honest: unkeyed hashes still cannot prove
+  authenticity offline — a fully consistent
+  fabrication of provenance or demand payload passes
+  the offline validator. The authenticity check is
+  now a runnable tool step:
+  `scripts/source_fetch.py --verify PROVENANCE
+  --snapshot SNAPSHOT` re-fetches and compares
+  response_sha256, final_url, and excerpt at its
+  recorded offset (exit 1 on mismatch). A changed
+  live page proves change, not original fabrication;
+  demand payloads likewise need a live gate1 re-run
+  to audit. Run --verify on claim sources before
+  text lock / at closure where feasible.
+- E19 migration (branch untouched): studio read-back
+  must be re-taken with duration_seconds + channel_id
+  (new studio_readback producer); provenance
+  fetched_at must be timezone-aware (source_fetch
+  already writes UTC ISO); titles file stated query
+  must equal topic query (it does); narration
+  unchanged.
+- active wording replaced: none beyond code/docstrings
+  above (stage_rule_errors empty-entry refusal,
+  cross-stage identity at closure, UTC-instant
+  timestamp judging, domain suffix/non-ASCII rules,
+  studio_order channel/duration, guard scan/aliases/
+  exemption, delta-frame comparisons, source_fetch
+  --verify); ci.yml unit suites add
+  scripts.test_redteam2_20261211.

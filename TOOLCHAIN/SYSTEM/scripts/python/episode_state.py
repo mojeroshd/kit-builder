@@ -791,8 +791,23 @@ _SOURCE_REDIRECT_ALLOWLIST = {}
 
 _MULTI_LABEL_SUFFIXES = frozenset({
     'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'co.jp',
-    'com.au', 'net.au', 'org.au', 'co.nz', 'com.br',
-    'co.in', 'com.mx', 'co.za'})
+    'com.au', 'net.au', 'org.au', 'gov.au', 'edu.au',
+    'co.nz', 'com.br', 'co.in', 'com.mx', 'co.za',
+    # Red-team round 2: shared-hosting / private suffixes
+    # collapsed distinct tenants into one registrable
+    # domain (loc-gov.github.io -> attacker.github.io).
+    'github.io', 'gitlab.io', 'amazonaws.com',
+    's3.amazonaws.com', 'appspot.com', 'herokuapp.com',
+    'netlify.app', 'vercel.app', 'pages.dev',
+    'workers.dev', 'firebaseapp.com', 'web.app',
+    'azurewebsites.net', 'cloudfront.net',
+    'blogspot.com', 'wordpress.com'})
+# Generic ccTLD second-level suffixes (com.cn, gov.au,
+# co.kr, ...): a two-letter final label preceded by one
+# of these is a public suffix, offline, no PSL fetch.
+_CCTLD_SECOND_LEVEL = frozenset({
+    'com', 'net', 'org', 'gov', 'edu', 'ac', 'co',
+    'or', 'ne', 'go', 'ed', 'mil', 'sch', 'k12'})
 
 
 def _registrable_domain(url):
@@ -805,11 +820,23 @@ def _registrable_domain(url):
         return None
     host = m.group(1).rsplit('@', 1)[-1]
     host = host.split(':', 1)[0].strip('.').lower()
-    labels = [p for p in host.split('.') if p]
-    if len(labels) < 2:
+    # Red-team round 2: a Cyrillic lookalike in BOTH url
+    # and final_url agreed with itself and passed. Hosts
+    # must be plain ASCII LDH labels (punycode xn-- is
+    # ASCII and judged as its own domain).
+    if not host.isascii():
         return None
-    if '.'.join(labels[-2:]) in _MULTI_LABEL_SUFFIXES \
-            and len(labels) >= 3:
+    labels = [p for p in host.split('.') if p]
+    if len(labels) < 2 or not all(
+            re.fullmatch(r'[a-z0-9](?:[a-z0-9-]*[a-z0-9])?',
+                         p) for p in labels):
+        return None
+    for width in (3, 2):
+        if len(labels) > width and '.'.join(
+                labels[-width:]) in _MULTI_LABEL_SUFFIXES:
+            return '.'.join(labels[-(width + 1):])
+    if len(labels) >= 3 and len(labels[-1]) == 2 \
+            and labels[-2] in _CCTLD_SECOND_LEVEL:
         return '.'.join(labels[-3:])
     return '.'.join(labels[-2:])
 
@@ -833,6 +860,25 @@ def _parse_moment(value):
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=timezone.utc)
     return moment
+
+
+def _parse_moment_strict(value):
+    """Aware datetime from an ISO timestamp string with an
+    explicit timezone, or None. Red-team round 2: naive
+    timestamps and local-calendar-date comparison let
+    timezone-shifted fetched_at/publish_at cross bounds
+    they were outside in UTC. Callers compare the UTC
+    instant, never .date() in the written offset."""
+    if not isinstance(value, str) or 'T' not in value:
+        return None
+    try:
+        moment = datetime.fromisoformat(
+            value.strip().replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        return None
+    return moment.astimezone(timezone.utc)
 
 
 def _first_seal(entry):
@@ -1163,8 +1209,101 @@ _CLOSED_PACKET_RE = re.compile(
 _CLOSED_PROOF_CACHE = {}
 
 
+
+def _cross_stage_identity_errors(record, base):
+    """One episode, one identity (red-team round 2).
+
+    Stage rules judged each stage alone: E19's titles
+    file rewritten to "What Were the Panic of 1873?"
+    (query rebound, chain re-sealed) passed while the
+    topic stage still said Greenbacks. The exact target
+    query from the topic stage must appear in the
+    comparison stage's titles file (its stated query and
+    every numbered title is query-first), and the
+    final_package studio read-back title, when present,
+    must be one of those titles or carry the query's
+    subject words. Absent artifacts are other checks'
+    errors; a present-but-contradicting one is this
+    check's."""
+    errors = []
+    stages = record.get('stages') or {}
+    topic = stages.get('topic') or {}
+    query = ((topic.get('demand_evidence') or {})
+             .get('query') or '')
+    query = query.strip().lower() if isinstance(
+        query, str) else ''
+    if not query:
+        return errors
+    titles = []
+    comparison = stages.get('comparison') or {}
+    tick = ((comparison.get('line_checklist') or {})
+            .get('titles_3') or {})
+    evidence = tick.get('evidence') or {}
+    path = _packet_file(base, evidence.get('artifact')) \
+        if isinstance(evidence, dict) \
+        and evidence.get('artifact') else None
+    if path is not None:
+        text = path.read_text(
+            encoding='utf-8', errors='replace')
+        stated = re.search(
+            r'exact target query:\s*`([^`]+)`',
+            text, re.IGNORECASE)
+        if stated and stated.group(1).strip().lower() \
+                != query:
+            errors.append(
+                'cross-stage identity: titles file states '
+                'query ' + repr(stated.group(1))
+                + ' but the topic stage sealed query '
+                + repr(query) + ' — one episode, one '
+                'query across stages')
+        for line in text.splitlines():
+            m = re.match(
+                r'^(\d+)\.\s+(?:\*\*)?'
+                r'(?:★\s*Recommended\s*—\s*)?'
+                r'"(.+?)"(?:\*\*)?\s*$', line.strip())
+            if m:
+                titles.append(m.group(2).strip())
+        subject = [w for w in re.findall(
+            r'[a-z0-9]+', query)
+            if w not in ('what', 'were', 'was', 'the',
+                         'a', 'an', 'is', 'did', 'how',
+                         'why', 'who')]
+        for title in titles:
+            low = title.lower()
+            if subject and not any(
+                    w in low for w in subject):
+                errors.append(
+                    'cross-stage identity: title '
+                    + repr(title) + ' carries none of '
+                    'the sealed query subject '
+                    + repr(subject) + ' (query '
+                    + repr(query) + ') — titles belong '
+                    'to another episode')
+    final = stages.get('final_package') or {}
+    tick = ((final.get('line_checklist') or {})
+            .get('studio_order') or {})
+    evidence = tick.get('evidence') or {}
+    path = _packet_file(base, evidence.get('artifact')) \
+        if isinstance(evidence, dict) \
+        and evidence.get('artifact') else None
+    if path is not None and titles:
+        try:
+            doc = json.loads(path.read_bytes().decode(
+                'utf-8'))
+        except (UnicodeDecodeError, ValueError):
+            doc = None
+        if isinstance(doc, dict) and doc.get('title') \
+                and doc['title'] not in titles:
+            errors.append(
+                'cross-stage identity: studio read-back '
+                'title ' + repr(doc['title'])
+                + ' is none of the comparison stage '
+                'titles ' + repr(titles))
+    return errors
+
+
 def closed_packet_proof_errors(rows, root=None, catalogue=None,
-                               today=None):
+                               today=None, now=None):
     """Proof errors for a proposed closed-packet list.
 
     Every row must name an episode packet record
@@ -1249,7 +1388,7 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
             else:
                 seen_video_ids[vid] = label
             if kind == 'scheduled':
-                moment = _parse_moment(
+                moment = _parse_moment_strict(
                     entry.get('publish_at'))
                 if entry.get('publish_at') is not None \
                         and moment is None:
@@ -1271,16 +1410,24 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                             + ' disagrees with publish_date '
                             + repr(entry.get(
                                 'publish_date')))
-                    if moment.date() < today_day:
+                    # Round 2: same-day past publish_at
+                    # passed a date-only comparison.
+                    # Judge the UTC instant.
+                    now_moment = _parse_moment_strict(now) \
+                        if isinstance(now, str) else now
+                    if now_moment is None:
+                        now_moment = datetime.now(
+                            timezone.utc)
+                    if moment <= now_moment:
                         errors.append(
                             'catalogue ' + label
                             + ' publish_at '
                             + repr(entry.get('publish_at'))
-                            + ' is already past (today '
-                            + str(today_day) + ') while '
-                            'still scheduled — a stale '
-                            'scheduled entry proves no '
-                            'closure')
+                            + ' is already past (now '
+                            + now_moment.isoformat() + ') '
+                            'while still scheduled — a '
+                            'stale scheduled entry proves '
+                            'no closure')
     for row in rows:
         m = _CLOSED_PACKET_RE.match(row)
         if not m:
@@ -1354,7 +1501,17 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
             # rules on EVERY stage.
             for stage in STAGES:
                 entry = stages.get(stage)
-                if not isinstance(entry, dict):
+                if not isinstance(entry, dict) or not entry:
+                    # Round 2 CRITICAL: seven empty-dict
+                    # stages closed E19 — presence of the
+                    # key was judged, content was not.
+                    if stage not in missing:
+                        errors.append(
+                            'closed packet ' + row
+                            + ' stage ' + stage
+                            + ' is an empty entry — an '
+                            'empty stage seals nothing '
+                            'and closes nothing')
                     continue
                 for err in stage_rule_errors(
                         record, stage, entry,
@@ -1364,6 +1521,10 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None,
                         'closed packet ' + row + ' stage '
                         + stage + ' does not pass current '
                         'rules: ' + err)
+            for err in _cross_stage_identity_errors(
+                    record, record_path.parent):
+                errors.append(
+                    'closed packet ' + row + ' ' + err)
             final = stages.get('final_package')
             if isinstance(final, dict):
                 # Red-team 2026-12-11: a waived
@@ -2573,11 +2734,21 @@ def _source_evidence_problems(doc, claims, base,
                         + repr(purl) + ' — a cross-domain '
                         'redirect is not this source '
                         'unless the pair is allowlisted')
-                fetched = _parse_moment(
+                fetched = _parse_moment_strict(
                     prov.get('fetched_at'))
+                if fetched is None:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'fetched_at '
+                        + repr(prov.get('fetched_at'))
+                        + ' is not a timezone-aware '
+                        'timestamp — a naive or date-only '
+                        'fetch time proves no fetch moment')
                 if fetched is not None:
                     fetched_day = fetched.date()
-                    if fetched_day < date(2020, 1, 1):
+                    if fetched < datetime(
+                            2020, 1, 1,
+                            tzinfo=timezone.utc):
                         problems.append(
                             'source ' + sid + ' provenance '
                             'fetched_at '
@@ -2586,8 +2757,12 @@ def _source_evidence_problems(doc, claims, base,
                             '(before 2020-01-01) — not a '
                             'fetch made for this episode')
                     if entry_date is not None and \
-                            fetched_day > entry_date + \
-                            timedelta(days=1):
+                            fetched >= datetime(
+                                entry_date.year,
+                                entry_date.month,
+                                entry_date.day,
+                                tzinfo=timezone.utc) \
+                            + timedelta(days=2):
                         problems.append(
                             'source ' + sid + ' provenance '
                             'fetched_at '
@@ -4016,6 +4191,24 @@ def _producer_problems(item, evidences, entry, base,
             need(isinstance(doc.get('title'), str)
                  and bool(doc['title'].strip()),
                  'studio read-back carries no title')
+            # Round 2: a foreign channel's video (or a
+            # Short) read back cleanly — channel_id was
+            # recorded, never judged.
+            need(doc.get('channel_id') ==
+                 'UC60bHFNe0g4hlUEC1dyTdog',
+                 'studio read-back channel_id '
+                 + repr(doc.get('channel_id'))
+                 + ' is not Time And Ledger '
+                 '(UC60bHFNe0g4hlUEC1dyTdog) — another '
+                 'channel\'s video is not this episode')
+            duration = doc.get('duration_seconds')
+            need(isinstance(duration, (int, float))
+                 and not isinstance(duration, bool)
+                 and duration > 180,
+                 'studio read-back duration_seconds '
+                 + repr(duration) + ' does not prove a '
+                 'long-form episode (>180s; a Short '
+                 'closes nothing)')
             need(doc.get('privacyStatus') in (
                 'private', 'public'),
                  'studio read-back privacyStatus is '
@@ -4358,7 +4551,7 @@ def _line_checklist_errors(stage, entry, base=None,
 
 def catalogue_consistency_errors(catalogue,
                                  channel_read_back=None,
-                                 today=None):
+                                 today=None, now=None):
     """Consistency verdicts for the series catalogue
     (audit finding 8b; owner order, 2026-12-10;
     freshness extension, external verifier verdict
@@ -4611,7 +4804,8 @@ def catalogue_consistency_errors(catalogue,
                 seen_ids[vid] = ('scheduled entry '
                                  + repr(entry.get('topic')))
         if entry.get('publish_at') is not None:
-            moment = _parse_moment(entry.get('publish_at'))
+            moment = _parse_moment_strict(
+                entry.get('publish_at'))
             if moment is None:
                 errors.append(
                     'scheduled entry '
@@ -4630,16 +4824,19 @@ def catalogue_consistency_errors(catalogue,
                         + repr(entry.get('publish_at'))
                         + ' disagrees with publish_date '
                         + repr(entry.get('publish_date')))
-                if today_day is not None and \
-                        moment.date() < today_day:
+                now_moment = _parse_moment_strict(now) \
+                    if isinstance(now, str) else now
+                if now_moment is None:
+                    now_moment = datetime.now(timezone.utc)
+                if moment <= now_moment:
                     errors.append(
                         'scheduled entry '
                         + repr(entry.get('topic'))
                         + ' publish_at '
                         + repr(entry.get('publish_at'))
-                        + ' is before today '
-                        + str(today_day)
-                        + ' — a scheduled moment already '
+                        + ' is already past (now '
+                        + now_moment.isoformat() + ')'
+                        ' — a scheduled moment already '
                         'past is a stale catalogue')
     if isinstance(current, dict) \
             and current.get('n') is not None \
@@ -9538,8 +9735,16 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     """
     if entry is None:
         entry = record.get('stages', {}).get(stage)
-    if not entry:
+    if entry is None:
         return []
+    if not isinstance(entry, dict) or not entry:
+        # Round 2 CRITICAL: `if not entry: return []`
+        # treated an empty-dict stage as absent, so
+        # seven empty stages closed E19. An absent entry
+        # is the caller's existence check; a present
+        # empty entry is a violation.
+        return ['stage ' + stage + ' entry is empty — '
+                'an empty stage seals nothing']
     # Programme item (k): the one episode identity every
     # era decision below keys to when the record carries
     # it (None for the pre-system and fragment records,

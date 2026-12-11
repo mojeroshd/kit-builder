@@ -86,15 +86,86 @@ def fetch(url, snapshot_out=None, excerpt=None):
     }
 
 
+def verify(record, snapshot_raw=None, fetch_raw=None):
+    """Re-fetch audit (red-team round 2 residual).
+
+    Offline hashes are unkeyed: a fully internally
+    consistent fabrication passes every offline check.
+    The authenticity check is this re-fetch: the live
+    response must hash to response_sha256, and an
+    excerpt snapshot must occur at excerpt_offset in
+    that response. Returns a list of problems ([] =
+    the record audits against the live source today;
+    a changed page proves change, not original
+    fabrication — recorded honestly in DECISIONS)."""
+    problems = []
+    if fetch_raw is None:
+        req = urllib.request.Request(
+            record['url'],
+            headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(
+                req, timeout=60) as resp:
+            fetch_raw = resp.read()
+            final_url = resp.geturl()
+        if final_url != record.get('final_url'):
+            problems.append(
+                'final_url moved: record '
+                + repr(record.get('final_url'))
+                + ' live ' + repr(final_url))
+    live_sha = hashlib.sha256(fetch_raw).hexdigest()
+    if live_sha != record.get('response_sha256'):
+        problems.append(
+            'response_sha256 mismatch: record '
+            + str(record.get('response_sha256'))
+            + ' live ' + live_sha
+            + ' — the claimed response is not what '
+            'the URL serves')
+    if record.get('excerpt') and snapshot_raw is not None:
+        offset = record.get('excerpt_offset')
+        if not isinstance(offset, int) or fetch_raw[
+                offset:offset + len(snapshot_raw)] \
+                != snapshot_raw:
+            problems.append(
+                'excerpt does not occur at recorded '
+                'excerpt_offset ' + repr(offset)
+                + ' in the live response')
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--url', required=True)
-    ap.add_argument('--provenance-out', required=True)
+    ap.add_argument('--url')
+    ap.add_argument('--provenance-out')
     ap.add_argument('--snapshot-out')
     ap.add_argument('--excerpt',
                     help='existing excerpt snapshot derived '
                          'from this source; bind its sha256')
+    ap.add_argument('--verify',
+                    help='provenance record JSON to audit '
+                         'by live re-fetch (round 2 '
+                         'residual); --snapshot names the '
+                         'bound snapshot for excerpt checks')
+    ap.add_argument('--snapshot')
     a = ap.parse_args()
+    if a.verify:
+        record = json.loads(
+            Path(a.verify).read_text(encoding='utf-8'))
+        snapshot_raw = Path(a.snapshot).read_bytes() \
+            if a.snapshot else None
+        try:
+            problems = verify(record, snapshot_raw)
+        except Exception as exc:
+            print(f'FAILED: verify {a.verify}: {exc}',
+                  file=sys.stderr)
+            return 1
+        for problem in problems:
+            print('VERIFY FAIL: ' + problem)
+        if problems:
+            return 1
+        print('VERIFY OK: ' + str(record.get('url'))
+              + ' response_sha256 and excerpt audit '
+              'against the live source')
+        return 0
     try:
         record = fetch(a.url, a.snapshot_out, a.excerpt)
     except Exception as exc:

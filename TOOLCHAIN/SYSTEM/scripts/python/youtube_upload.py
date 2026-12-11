@@ -1987,6 +1987,23 @@ def _release_recompute_step(args, report):
     return result
 
 
+
+def _iso8601_duration_seconds(value):
+    """Seconds from an ISO-8601 duration (PT10M5S), or
+    None when unparseable."""
+    if not isinstance(value, str):
+        return None
+    m = re.fullmatch(
+        r"P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?"
+        r"(?:(\d+(?:\.\d+)?)S)?", value.strip())
+    if not m or not any(m.groups()):
+        return None
+    days, hours, minutes, seconds = (
+        float(g) if g else 0 for g in m.groups())
+    return days * 86400 + hours * 3600 + minutes * 60 \
+        + seconds
+
+
 def studio_readback(token, video_id, http=None):
     """The Studio/API read-back record (Batch 3):
     what YouTube itself serves for this video —
@@ -1999,7 +2016,8 @@ def studio_readback(token, video_id, http=None):
     http = http or http_request
     data = _api_get(
         token,
-        "/videos?part=snippet,status,recordingDetails"
+        "/videos?part=snippet,status,recordingDetails,"
+        "contentDetails"
         f"&id={video_id}", http)
     items = data.get("items", [])
     if len(items) != 1 or items[0].get("id") != video_id:
@@ -2032,6 +2050,12 @@ def studio_readback(token, video_id, http=None):
                           or {}).get("recordingDate"),
         "thumbnails": snippet.get("thumbnails") or {},
         "captions": captions,
+        # Round 2: duration proves long-form vs Short;
+        # the offline producer validator requires >180s
+        # and this channel's own channel_id.
+        "duration_seconds": _iso8601_duration_seconds(
+            (item.get("contentDetails") or {})
+            .get("duration")),
     }
 
 

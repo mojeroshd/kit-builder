@@ -2292,7 +2292,9 @@ class FlipRouteTests(unittest.TestCase):
                     "status": {"privacyStatus": "private",
                                "publishAt": None},
                     "recordingDetails": {
-                        "recordingDate": None}}]}).encode()
+                        "recordingDate": None},
+                    "contentDetails": {
+                        "duration": "PT10M5S"}}]}).encode()
             return 200, {}, json.dumps({"items": [{
                 "id": "cap1",
                 "snippet": {"language": "en",
@@ -2304,6 +2306,7 @@ class FlipRouteTests(unittest.TestCase):
         self.assertEqual(record["video_id"], "VID")
         self.assertEqual(record["captions"][0]
                          ["trackKind"], "standard")
+        self.assertEqual(record["duration_seconds"], 605)
         with self.assertRaisesRegex(
                 up.UploadError, "does not return exactly"):
             up.studio_readback("tok", "OTHER", http=http)

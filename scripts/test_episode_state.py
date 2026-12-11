@@ -458,6 +458,9 @@ def typed_line_checklist(packet, stage, entry,
                     'kind': 'youtube_studio_readback',
                     'video_id': 'vid12345678',
                     'title': 'What Were Greenbacks?',
+                    'channel_id':
+                        'UC60bHFNe0g4hlUEC1dyTdog',
+                    'duration_seconds': 600,
                     'privacyStatus': 'private',
                     'thumbnails': {
                         'default': {'url': 'https://'
