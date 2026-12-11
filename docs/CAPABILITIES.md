@@ -313,12 +313,24 @@ docs/PER-VIDEO-CHECKLIST.md.
   roster (HTTP 403 paid-plans-only, 2026-12-06; DECISIONS roster
   entry 2026-12-10) — do not route consultations to it.
 
-### nanoMuse box agent (slow, non-urgent work only)
+### nanoMuse box agent (PAUSED by owner 2026-12-10)
 
-- **Capability:** an extra always-on agent (nanoMuse 1.0.11,
+- **State: paused.** Owner order 2026-12-10: turn it off for
+  now. Service stopped on the box, the 1-minute keeper hook
+  (`nanomuse-keepalive`) and the 5-minute keep-alive cron
+  (`nanomuse-box-keepalive`) are disabled, and the project URL
+  returns 503. Install and `~/nanomuse/.env` stay intact on
+  `boxes-render-proj3`; the box may sleep.
+- **Restart:** dvb exec to the box, then
+  `cd ~/nanomuse && setsid nohup ./run-serve.sh >/dev/null 2>&1 < /dev/null &`
+  then `dvb-onbox url claim nanomuse --take --json` on the box,
+  verify `/api/health` from outside, and re-enable the keeper
+  hook + keep-alive cron.
+- **Capability:** an extra agent (nanoMuse 1.0.11,
   open-source) on the never-used box `boxes-render-proj3`, for
   background tasks that do not need a fast answer. Owner ruling
-  2026-12-10: use it anytime for non-urgent work.
+  2026-12-10: use it anytime for non-urgent work (superseded
+  the same day by the pause above until he re-enables it).
 - **Model:** free DeepSeek via the owner's Numes key
   (`deepseek/deepseek-v4.1-flash:free`, base
   `https://api.numes.ai/api/v1`); key lives only in the box
@@ -327,8 +339,9 @@ docs/PER-VIDEO-CHECKLIST.md.
 - **Invoke (agent):** dvb exec to the box, then
   `cd ~/nanomuse && .venv/bin/nanomuse run "<task>"`.
   Service: `nanomuse serve` on port 8787 via `run-serve.sh`
-  (self-restarting); a 15-minute keep-alive touches the box and
-  restarts the service if down (boxes pause when idle).
+  (self-restarting). While running it needs the keeper hook +
+  keep-alive cron (boxes pause when idle); both are disabled
+  while paused.
 - **Owner access:** stable project URL
   https://user-dev-easm6mhar6pivs6yohnn2iahp4.onboxes.dev
   (Boxes.dev project URL `nanomuse`, claimed by the box, routed
