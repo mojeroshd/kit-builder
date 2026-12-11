@@ -68,10 +68,10 @@ def journal_rows(raw):
     return result
 
 
-def index_bytes(raw):
+def index_bytes(raw, journal_path=JOURNAL):
     rows = journal_rows(raw)
     head = ('# Lessons index\n\nGenerated, not a source. Rules: `docs/RULES.md`; lessons: '
-            '`docs/experience-journal.jsonl`.\n\n'
+            '`' + journal_path + '`.\n\n'
             'Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`\n\n')
     return (head + ''.join(f"- {r['id']} ({r['stage']}): {' '.join(r['symptom'].split())}\n" for r in rows)).encode()
 
@@ -91,7 +91,10 @@ def validate_new(entry):
 
 def new_metadata(old, new_journal):
     previous = old[JOURNAL]; old_hash = digest(previous); new_hash = digest(new_journal)
-    require(old[INDEX] == index_bytes(previous), 'Existing generated index is out of sync')
+    # Historical append commits carry the pre-archive journal path in the
+    # index head; preserve whichever form the existing index uses.
+    journal_path = JOURNAL if old[INDEX] == index_bytes(previous) else OLD_JOURNAL
+    require(old[INDEX] == index_bytes(previous, journal_path), 'Existing generated index is out of sync')
     pins = load_json(old[PINS]); matches = [group[k] for group in pins['domains'].values() for k in (JOURNAL, OLD_JOURNAL) if k in group]
     require(len(matches) == 1 and matches[0] == {'sha256': old_hash, 'bytes': len(previous)}, 'Existing runtime journal pin is stale')
     matches[0].update(sha256=new_hash, bytes=len(new_journal))
@@ -103,7 +106,7 @@ def new_metadata(old, new_journal):
         key = role + '/EXPERIENCE_JOURNAL.jsonl'
         require(mapping[key] == old_hash, 'Existing role journal hash is stale: ' + role)
         mapping[key] = new_hash
-    return {JOURNAL: new_journal, INDEX: index_bytes(new_journal), PINS: encode_json(pins),
+    return {JOURNAL: new_journal, INDEX: index_bytes(new_journal, journal_path), PINS: encode_json(pins),
             MODULES: encode_json(modules), LOCKS: encode_json(locks)}
 
 
