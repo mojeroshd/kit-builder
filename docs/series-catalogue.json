@@ -144,18 +144,24 @@
  "scheduled": [
   {
    "n": 16,
+   "publish_at": "2026-12-12T21:00:00Z",
    "publish_date": "2026-12-12",
-   "topic": "Black Friday, 1869"
+   "topic": "Black Friday, 1869",
+   "video_id": "RkHlOVcKutA"
   },
   {
    "n": 17,
+   "publish_at": "2026-12-15T21:00:00Z",
    "publish_date": "2026-12-15",
-   "topic": "Panic of 1837"
+   "topic": "Panic of 1837",
+   "video_id": "jcZus1fYLZM"
   },
   {
    "n": 18,
+   "publish_at": "2026-12-17T21:00:00Z",
    "publish_date": "2026-12-17",
-   "topic": "The Continental Dollar"
+   "topic": "The Continental Dollar",
+   "video_id": "5BRcqyYRYes"
   }
  ],
  "updated": "2026-12-11",

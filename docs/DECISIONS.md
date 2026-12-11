@@ -4105,46 +4105,29 @@ by live code was kept and is named as kept.
   STAGE_RULES T5/D16/F9 applicability, CLI help,
   lean_contract F9/A4 notes, endcard_check header.
 
+## 2026-12-11 — audit-proven escapes fixed (owner forwards)
 
-## 2026-12-11 — Era deletion family 5: flip/audit era deleted
+External audits executed against 9a792696 proved escapes;
+every successful attack is now a standing test.
 
-- Deleted, collapsing each check to the E18 flip/audit
-  form for every open entry (closed packets hash-only;
-  E19 line semantics unchanged): V1 take count, D15
-  asset-mix, F8 stills review and F9 determinism are
-  advisory at the seal for every open entry (producer
-  checks still measure/report; F9 still blocks at the
-  render join; D14 scene_sample stills refusal stands).
-  No named cold/stills review route is mandatory — any
-  independent route counts. Audit seals bind every open
-  entry: comparison typed transcript+comments evidence
-  (any-artifact form; the per-competitor floor remains
-  family 6), final_package F7 cold-review evidence,
-  structured JSON triage and triage_sha256 always;
-  free-text triage issues no verdict.
-- YouTube publication: the legacy sealed route and the
-  Gate-5 ruling route are deleted (`_verify_package_
-  contents` gone; package QC/rights/repair-note fields
-  are inert at the upload boundary — rights and repair
-  proof live in their deciding checks). Below the line
-  era every packet gets hash-only identity; the release
-  recompute, catalogue step, bound captions with
-  read-back and the publish-at slot are mandatory for
-  every packet; catalogue disagreement below the line
-  era is advisory bookkeeping bound into the record.
-  The gating producer's M1 vacuity below the audit era
-  is deleted.
-- Preserved exactly: journal/count agreement and repair
-  adjudication still bind at the voice seal. The V1
-  block's repair-log presence check went with the count
-  block (the flip/E19-side form); a hash-bound log's
-  structure still binds when present, and the
-  production-line single_take item is the deciding form.
-- Era-pinned tests retired/rewritten case by case;
-  fixtures carry comparison evidence and structured
-  triage.
-- active wording replaced: STAGE_RULES
-  M1/V1/D15/F7/F8/F9, lean_contract D15/F8/V1/F9/M1/
-  catalogue notes, episode_state and youtube_upload
-  headers/help. Registry counts unchanged (the four
-  advisory rows already carried blocks_today=False).
+- Stale topic order deleted from the growth plan (the
+  2026-12-10 ordering directive and the order/angle verdict
+  naming dropped topics); the guard test now judges
+  directive paragraphs, not two exact fragments, and the
+  audited text is its fixture.
+- Hand-closed bypass closed: scheduled closure proof
+  requires video_id + publish_at read-back in the
+  catalogue (publish_date alone proves nothing; E16/E17/E18
+  catalogue entries now carry both). From episode 19
+  closure requires every stage sealed and final_package's
+  production-line checklist ticked with preserved evidence.
+- E18 record note, plainly: its cold_review triage_ref
+  (build/cold-review-triage.json) and gate4-factual-pass.md
+  do not resolve to files in the main packet copy; the
+  closure hash covers stage artifacts, not those triage
+  references. E18 is closed and hash-only; the gap is
+  recorded here, not repaired by rewriting a closed packet.
+- Dead era references repaired (_is_governed callers),
+  _artifact_path refuses a missing artifact name instead
+  of crashing, and the positive one-renewal-row register
+  test is restored.

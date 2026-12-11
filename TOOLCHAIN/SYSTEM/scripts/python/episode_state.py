@@ -763,7 +763,13 @@ def load(path):
 
 
 def _artifact_path(base, rel):
-    if isinstance(rel, str) and Path(rel).is_absolute():
+    if not isinstance(rel, str) or not rel.strip():
+        # Audit 2026-12-11: a missing artifact name crashed
+        # with TypeError instead of refusing.
+        raise ValueError(
+            'Stage artifact path is missing or not a '
+            'packet-relative name: ' + repr(rel))
+    if Path(rel).is_absolute():
         # v2.12 item 6 (root fix; شورا Decision 1, 2026-12-02):
         # an absolute rel discards the base in (Path(base) /
         # rel), so a binding written on the sealing machine
@@ -1138,8 +1144,15 @@ def _record_relpath(record_path):
 # seal hash, predecessor chain, receipt-chain order) AND
 # whose episode carries a publication record in
 # docs/series-catalogue.json (published with a video_id, or
-# scheduled with a publish_date — E16/E17 closed while
-# scheduled). An in-production or unrecorded episode, a
+# scheduled with a video_id AND a publish_at read-back —
+# audit 2026-12-11: scheduled+publish_date alone let a
+# hand-written fake packet close hash-only, so a bare date
+# is no longer proof; E16/E17/E18 closed while scheduled
+# and carry their video_id/publish_at in the catalogue).
+# From episode 19 closure additionally requires every
+# stage sealed and the final_package production-line
+# checklist ticked complete with its evidence preserved.
+# An in-production or unrecorded episode, a
 # missing/tampered record, or a path outside the packet
 # shape fails every check loudly; hand-editing the list
 # alone closes nothing. The test-sentinel override list is
@@ -1177,7 +1190,11 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
     record seal, _chain_errors, _receipt_chain_errors), and
     whose episode N carries a publication record in the
     series catalogue: published with a video_id, or
-    scheduled with a publish_date. Anything else — an
+    scheduled with a video_id and a publish_at read-back
+    (audit 2026-12-11: publish_date alone is hand-writable
+    and proved nothing). From episode 19 every stage must
+    be sealed and final_package's production-line
+    checklist ticked complete. Anything else — an
     in-production episode, a missing or tampered record, a
     foreign path — is an error, so appending a path to
     closed-packets.json by hand closes nothing (Batch 4).
@@ -1199,7 +1216,8 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
             published[entry.get('n')] = entry
     scheduled = {}
     for entry in catalogue.get('scheduled') or []:
-        if isinstance(entry, dict) and entry.get('publish_date'):
+        if isinstance(entry, dict) and entry.get('video_id') \
+                and entry.get('publish_at'):
             scheduled[entry.get('n')] = entry
     errors = []
     for row in rows:
@@ -1216,7 +1234,7 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                 'closed packet ' + row + ' has no publication '
                 'record: episode ' + str(n) + ' is neither '
                 'published (with video_id) nor scheduled '
-                '(with publish_date) in '
+                '(with video_id and publish_at read-back) in '
                 'docs/series-catalogue.json')
             continue
         record_path = root / row
@@ -1246,6 +1264,34 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                     _receipt_chain_errors(record)):
             errors.append(
                 'closed packet ' + row + ' seal chain: ' + err)
+        if n >= LINE_CHECKLIST_FROM_EPISODE:
+            # Audit 2026-12-11 hand-closed bypass: a fake
+            # E19/E20 with dummy stages and a hand-added
+            # scheduled entry closed hash-only. Closure from
+            # episode 19 requires the complete sealed line:
+            # every stage present and final_package's
+            # checklist ticked with preserved evidence (the
+            # durable residue of final_package passing
+            # current rules at closure time).
+            missing = [s for s in STAGES if s not in stages]
+            if missing:
+                errors.append(
+                    'closed packet ' + row + ' episode '
+                    + str(n) + ' closes without sealed '
+                    'stage(s) ' + ', '.join(missing)
+                    + ' — from episode 19 closure requires '
+                    'every stage sealed')
+            final = stages.get('final_package')
+            if isinstance(final, dict):
+                for err in _line_checklist_errors(
+                        'final_package', final,
+                        base=record_path.parent,
+                        record_path=record_path, ep_num=n,
+                        record=record):
+                    errors.append(
+                        'closed packet ' + row
+                        + ' final_package does not pass '
+                        'current rules: ' + err)
     return errors
 
 

@@ -1822,6 +1822,16 @@ class Waivers(EpisodeStateFixture):
         with self.assertRaisesRegex(ValueError, 'empty owner'):
             self.record_text_lock({'status': 'waived', 'waiver': 'W-OK'})
 
+    def test_one_renewal_row_is_allowed(self):
+        # Restored 2026-12-11 (audit minor): era deletion
+        # removed this positive guard; two rows for the same
+        # rule+path (original + one renewal) load clean,
+        # a third blocks (next test).
+        self.write_register([register_row('W-A'),
+                             register_row('W-B')])
+        _by_id, errors = E._load_register()
+        self.assertEqual(errors, [])
+
     def test_third_row_for_same_rule_and_path_blocks(self):
         self.write_register([register_row('W-A'), register_row('W-B'),
                              register_row('W-C')])
@@ -2035,6 +2045,48 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
                 E.closed_packet_proof_errors([bad], root=ROOT),
                 bad)
 
+    def test_hand_closed_fake_episode_refuses(self):
+        # Audit 2026-12-11 (2 voices): adding
+        # {"n":20,"publish_date":...} to scheduled plus the
+        # path to closed-packets.json made a fake E19/E20
+        # hash-only with dummy stages and no line ticks.
+        # Both audited shapes must refuse now: publish_date
+        # alone, and video_id+publish_at with dummy stages.
+        import json as _json, shutil
+        for n, scheduled in (
+                (19, {'n': 19, 'publish_date': '2026-12-19'}),
+                (20, {'n': 20, 'publish_date': '2026-12-22'}),
+                (20, {'n': 20, 'publish_date': '2026-12-22',
+                      'video_id': 'dQw4w9WgXcQ',
+                      'publish_at': '2026-12-22T21:00:00Z'})):
+            root = self.dir / f'fakeroot{n}-{len(scheduled)}'
+            dst = (root / 'docs/ledger/task'
+                   / f'e{n}-fake')
+            dst.mkdir(parents=True)
+            (dst / 'dummy.json').write_text('{}', encoding='utf-8')
+            import hashlib as _h
+            sha = _h.sha256(b'{}').hexdigest()
+            record = {'schema': E.SCHEMA,
+                      'episode': f'e{n}-fake', 'stages': {
+                stage: {'artifact': 'dummy.json',
+                        'sha256': sha, 'date': '2026-12-11'}
+                for stage in E.STAGES}}
+            record['state_sha256'] = E._seal(record)
+            (dst / 'episode-state.json').write_text(
+                _json.dumps(record), encoding='utf-8')
+            (root / 'docs/series-catalogue.json').write_text(
+                _json.dumps({'published': [],
+                             'scheduled': [scheduled]}),
+                encoding='utf-8')
+            row = (f'docs/ledger/task/e{n}-fake/'
+                   'episode-state.json')
+            errs = E.closed_packet_proof_errors([row], root=root)
+            self.assertTrue(errs, (n, scheduled))
+            self.assertTrue(
+                any('no publication record' in e
+                    or 'final_package' in e for e in errs),
+                (n, scheduled, errs))
+
     def test_closed_proof_rejects_tampered_seal(self):
         # Same packet bytes, one stage entry altered after
         # sealing: the record seal no longer verifies, so
@@ -2047,7 +2099,9 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
         shutil.copytree(src, dst)
         (root / 'docs/series-catalogue.json').write_text(
             _json.dumps({'published': [], 'scheduled': [
-                {'n': 17, 'publish_date': '2026-12-15'}]}),
+                {'n': 17, 'publish_date': '2026-12-15',
+                 'video_id': 'jcZus1fYLZM',
+                 'publish_at': '2026-12-15T21:00:00Z'}]}),
             encoding='utf-8')
         row = ('docs/ledger/task/e17-panic-1837/'
                'episode-state.json')

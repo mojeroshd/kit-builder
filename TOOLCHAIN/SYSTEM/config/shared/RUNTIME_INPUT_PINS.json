@@ -2137,7 +2137,7 @@
         "bytes": 721
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/redteam_fixtures/harvest6/rt/d6reader/d6_check.py": {
-        "sha256": "7ffec2d3a8975e9af58542925374f1eeb6981b1d533f5f4d4e2fb205a0b93f98",
+        "sha256": "6fa9311ac256c9a23f30f603716be436cf04a9e1cca3907d0f9ba29ac42fdf5d",
         "bytes": 627
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/redteam_fixtures/harvest6/rt/d6reader/pf_allskipped.json": {
@@ -3001,8 +3001,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "5ff9bffcedf23ba18f95b731d71aaf5e88c13988eda6bd13dcef7d94c6b7342c",
-        "bytes": 511520
+        "sha256": "4943ce6c2a0960704c9e85bab301020aec6a3bb27377fe3e27210acb6cebfd2f",
+        "bytes": 513857
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",
