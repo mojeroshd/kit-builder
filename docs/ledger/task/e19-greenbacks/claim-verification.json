@@ -2,7 +2,7 @@
  "schema": "timeledger.claim-verification.v1",
  "date": "2026-12-11",
  "episode": "E19 Greenbacks",
- "narration_sha256": "4714724ad62ebbe970e6b47cb045453ec095a9730d5abeb7b64c31a61def6dbe",
+ "narration_sha256": "4fb925cdb4135f98d690cf575b28e8921545ab3e2c42edc6fea4e65416e42e42",
  "claim_ledger": {
   "artifact": "claim-ledger.csv",
   "sha256": "a5d5e2990fea4f90ad44ee6d4548f6901416aea65da8ab716ff737c7a34005a4"
