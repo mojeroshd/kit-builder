@@ -1433,8 +1433,8 @@
         "bytes": 31875
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/endcard_check.py": {
-        "sha256": "153fef34083460bbaf1e1c588e9b0d1bc3a94d4f7153a5fd2b1c9bc303a90677",
-        "bytes": 52330
+        "sha256": "687257e79a10d634c733917735750995db312d530ee46f7ac7f216953fa3691b",
+        "bytes": 52311
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/face_overlap.py": {
         "sha256": "83791c9cbc4c40c32eac1ebfdbff22bde9338f199d8ac1653c5c63bcc30452a2",
@@ -1641,8 +1641,8 @@
         "bytes": 5844
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/lean_contract.py": {
-        "sha256": "8d9e84d0a9c2d55abbc6328582998dae50a6cc29262da105877061aa61643a39",
-        "bytes": 102201
+        "sha256": "b49b4d15b4027662d34c28d2e1452134a19d7294ef2a55f81b450ebe6c129fca",
+        "bytes": 102016
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/measure_fonts.py": {
         "sha256": "d0ee3c3aaa69dd119bbc4addc2f4fe2c0404c59260e4de655edddc5d4b4cf7d9",
@@ -2409,8 +2409,8 @@
         "bytes": 46160
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py": {
-        "sha256": "0107b7ba2f0ff1ae817e7915c6e8d8f21c3eecddd448fe8d831fc9ad210b4750",
-        "bytes": 242740
+        "sha256": "1a979fc63babcef9f8b85ba72f16b27fe6d723d1bc28552b260d63c979b94db8",
+        "bytes": 241171
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_gate_ruling.py": {
         "sha256": "6d559aac42f573f928bf73727d26643589b9f6c5016842a65f5369d7c05135e7",
@@ -3001,8 +3001,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "c8ea703f4248b88867c97bcb9dfa7736b29b110138f0e20bb19aebc61cc0c77e",
-        "bytes": 548954
+        "sha256": "36f0b4682a9bbe25f9d4230b520ca6ea5f53d620f9f1dc5cd0e3d3092adcc021",
+        "bytes": 517934
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",

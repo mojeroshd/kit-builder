@@ -106,10 +106,10 @@ comes from the series catalogue, which the episode's
 topic stage maintains (see the catalogue's own
 "maintenance" field and docs/STAGE_RULES.md, topic
 stage). The preflight layer binds the catalogue's SHA-256
-into its record, and for scene_sample entries dated on or
-after 2026-12-05 the seal verifies that hash against the
-canonical catalogue on main (episode_state,
-ROOTFIX_BINDING_FROM) — a stale or substituted catalogue
+into its record, and the seal verifies that hash against
+the canonical catalogue on main (episode_state rootfix
+binding, era deletion family 4: every open entry) — a
+stale or substituted catalogue
 file cannot silently stand in for the record (gate
 repair E3).
 

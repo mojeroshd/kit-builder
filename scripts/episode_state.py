@@ -42,32 +42,29 @@ checks.narration_alignment {artifact, sha256}, and the gate
 verifies the artifact's internal consistency and its
 narration linkage against the record's text_lock binding
 (v2.11, Class F; required for every open voice entry).
-A full_render stage — and a scene_sample stage dated
-before 2026-12-06 — additionally requires --cold-review, a JSON file holding the entry's
+A full_render stage additionally requires --cold-review, a JSON file holding the entry's
 cold_review record {file_sha256, routes, triage_ref} (owner
 decision, 2026-11-22; rules D13/F7); the triage_ref must
 resolve to a real structured triage file and the record also
-stores its SHA-256 as triage_sha256. A full_render stage — and a scene_sample stage dated
-before 2026-12-06 — additionally requires --stills-review, a JSON file holding the entry's
+stores its SHA-256 as triage_sha256. A full_render stage additionally requires --stills-review, a JSON file holding the entry's
 stills_review record {pack_ref, pack_sha256, routes,
 triage_ref, muted_probe} (owner decision, 2026-11-23; rules
 D14/F8): the cold review of the assembled stills pack that
 ran before the video render, its pack hash bound to the pack
 file and its muted-viewer probe carrying one reading per
-key-frame question. From 2026-12-06 the sample-stage web
-review is REMOVED (programme item (m)): a scene_sample entry
-dated on or after that day refuses --cold-review and
---stills-review outright — its review is the deterministic
+key-frame question. The sample-stage web review is
+REMOVED (programme item (m)): a scene_sample entry
+refuses --cold-review and --stills-review outright — its
+review is the deterministic
 pre-cut checks, the D16 factual pass and the owner's viewing
 of the finished film; web review is kept for the final film
 only (F7/F8).
-A scene_sample stage of an episode whose TOPIC stage is dated
-on or after 2026-12-05 additionally requires --factual-review,
+A scene_sample stage additionally requires --factual-review,
 a JSON file holding the entry's factual_review record
 {file_sha256, routes, triage_ref} (root-fix batch 2, 2026-12-04;
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
-the triage-resolution mechanism; episodes begun before the date
-(E14 and earlier) are never retro-blocked.
+the triage-resolution mechanism (era deletion family 4:
+every open entry).
 A topic stage of episode 19 or later additionally requires
 --demand-evidence, a JSON file holding the entry's
 demand_evidence record {query, autocomplete, trends, outlier}
@@ -208,7 +205,7 @@ def main(argv=None):
                         "names it — recording the topic stage "
                         "marks the episode in production in the "
                         "catalogue (round 4, E-F); required for "
-                        "topic stages dated on/after 2026-12-06")
+                        "every topic stage")
     r.add_argument('--series-catalogue',
                    help='the series catalogue JSON to mark '
                         '(default: docs/series-catalogue.json at '
