@@ -151,6 +151,13 @@ class AutomaticRoute(unittest.TestCase):
   # it models.
   import episode_state as ES
   comp_bytes=b'{"synthetic":"TEST ONLY comparison"}\n';voice_bytes=b'SYNTHETIC TEST ONLY voice record\n'
+  # M1 evidence (audit fix round 2026-12-11): the comparison
+  # seal requires a typed transcript + comments artifact in
+  # the packet at every era — bind synthetic ones.
+  tdir=self.root/'transcripts';tdir.mkdir(exist_ok=True)
+  tbody=b'SYNTHETIC TEST ONLY transcript\n';(tdir/'synthetic.txt').write_bytes(tbody)
+  (tdir/'manifest.json').write_text(json.dumps({'items':[{'type':'transcript','file':'synthetic.txt','origin':'synthetic fixture','method':'synthetic','date':'2026-11-20','sha256':C.sha(tbody)}]}))
+  (self.root/'comments.json').write_text(json.dumps({'comments':[{'text':'SYNTHETIC TEST ONLY comment'}]}))
   (self.root/'comparison.json').write_bytes(comp_bytes);(self.root/'voice.md').write_bytes(voice_bytes)
   comp={'artifact':'comparison.json','sha256':C.sha(comp_bytes),'sealed':True,'date':'2026-11-20','sealed_on':'2026-11-20T09:00:00+00:00'}
   rec=json.loads((self.root/'episode-state.json').read_text());rec['episode']='e10-synthetic-fixture' if rec['stages']['voice'].get('sealed_on','')<'2026-11-29' else 'e17-synthetic-fixture';rec['stages']['comparison']=comp
