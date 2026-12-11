@@ -67,17 +67,17 @@
       ],
       "date": "2026-12-10",
       "factual_review": {
-        "file_sha256": "e95f7556447f8d75b68d540e7385044cd47bddd5d2032e0b7d98810d608d4521",
+        "file_sha256": "4e302a02759df2e044dd6e545e0a24161dde613684046cfcf9845662e531f0af",
         "routes": [
           "fresh-eyes-agent"
         ],
         "triage_ref": "gate4-factual-pass.md",
-        "triage_sha256": "779622d1ad90c1dbb0ac87d5bc9095d4cd417cd2e30f2455aec2d2d064af7d79"
+        "triage_sha256": "f13ece22ce380921b05bf2225a1ce6621e2532b3a61d841f857fc9367c3fbb09"
       },
       "overrides_sha256": null,
       "preflight": {
         "artifact": "build/preflight-record.json",
-        "sha256": "009ff01f0d2edbf097d01b160c113231b9c6b2e8ae3bf14e148e72f7bb1231a4"
+        "sha256": "3e32a6b1e9ba114f11ffe77ec8b485a2568a081bf93708d5e0e1886d28af13a9"
       },
       "prev_digest": "b73165903a85515127f53da46e094f9a3fc33a0f24a6ab264cf3da88e2b92cf6",
       "recorded_by": "main-agent",
@@ -105,7 +105,7 @@
         ]
       },
       "sealed_on": "2026-12-10T21:01:25+00:00",
-      "sha256": "a9ce52155fd1682f649f321eabd01df32ca190ac8c14ea5f3b6f6672a4405242"
+      "sha256": "2f11f132a37cfd3b93b923fe393333268d3068d0f92bedf95d3f6d99fad2689a"
     },
     "text_lock": {
       "artifact": "narration.md",
@@ -247,5 +247,5 @@
       "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
     }
   },
-  "state_sha256": "1433ea32f94bb110a658b6c61dacbcfdcca46a9faa32360e420ce3545c5e518b"
+  "state_sha256": "015c3608a9c53e208a45ef06f8e46d21a52a1c1f02f9e5730b793e3235314f56"
 }
