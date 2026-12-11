@@ -1,0 +1,16 @@
+{
+ "kind": "actions_final_gates_evidence",
+ "schema": 1,
+ "episode": 18,
+ "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
+ "tool_commit": "7f7ee69bcda3d86826cad988515a1e38ade45c29",
+ "run_id": 48704744687,
+ "workflow": "render",
+ "conclusion": "success",
+ "head_branch": "episode/e18",
+ "head_sha": "e0c409ece2be7783d4ef3df40ae23a347d59351d",
+ "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+ "plan_frames": 18644,
+ "checks_line": "checks: frame_count=PASS av_parity=PASS silence=PASS black=PASS loudness=PASS media=PASS flash=ADVISORY-FAIL sync_offset=PASS",
+ "source": "gh run view 48704744687 --log, join job: file_sha256=1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f; frames=18644/18644 LUFS=-14.68 TP=-1.36; FINAL GATES PASS (flash ADVISORY-FAIL report-only, owner ruling 2026-11-30). Bound per owner ruling 2026-12-11: Actions evidence, no local whole-frame re-decode."
+}

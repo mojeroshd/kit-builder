@@ -32,17 +32,17 @@
    "id": "Q1",
    "route": "qwen-web",
    "model": "Qwen3.7-Plus",
-   "disposition": "ACCEPTED-ADVISORY",
+   "disposition": "REJECTED",
    "claim": "Counting animations intermediate numbers flash fast",
-   "evidence": "Design choice; hero counts land on exact figures. Non-blocking."
+   "evidence": "Design choice; hero counts land on exact figures. Non-blocking. Advisory note only; owner approved film as-is 2026-12-11, ships unchanged."
   },
   {
    "id": "Q2",
    "route": "qwen-web",
    "model": "Qwen3.7-Plus",
-   "disposition": "ACCEPTED-ADVISORY",
+   "disposition": "REJECTED",
    "claim": "07:12 background document illegible texture",
-   "evidence": "Atmosphere backing, not evidence document. Acceptable, non-blocking."
+   "evidence": "Atmosphere backing, not evidence document. Acceptable, non-blocking. Advisory note only; owner approved film as-is 2026-12-11, ships unchanged."
   },
   {
    "id": "Q3",
