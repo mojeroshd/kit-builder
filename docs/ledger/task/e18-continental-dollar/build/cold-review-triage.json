@@ -2,7 +2,8 @@
  "schema": 1,
  "film_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
  "routes": [
-  "gemini-api"
+  "gemini-api",
+  "qwen-web"
  ],
  "review_copy": "one 480p encode, 17374247 bytes",
  "findings": [
@@ -26,8 +27,32 @@
    "disposition": "REJECTED",
    "claim": "none",
    "evidence": "Text pass: all claims fully supported by provided sources, zero findings."
+  },
+  {
+   "id": "Q1",
+   "route": "qwen-web",
+   "model": "Qwen3.7-Plus",
+   "disposition": "ACCEPTED-ADVISORY",
+   "claim": "Counting animations intermediate numbers flash fast",
+   "evidence": "Design choice; hero counts land on exact figures. Non-blocking."
+  },
+  {
+   "id": "Q2",
+   "route": "qwen-web",
+   "model": "Qwen3.7-Plus",
+   "disposition": "ACCEPTED-ADVISORY",
+   "claim": "07:12 background document illegible texture",
+   "evidence": "Atmosphere backing, not evidence document. Acceptable, non-blocking."
+  },
+  {
+   "id": "Q3",
+   "route": "qwen-web",
+   "model": "Qwen3.7-Plus",
+   "disposition": "REJECTED",
+   "claim": "none",
+   "evidence": "No factual errors, no audio defects, no text overlap/framing issues on same 480p copy (17,374,247 B). Zero blocking."
   }
  ],
  "accepted_defects": 0,
- "note": "Qwen web route not run (no API route recorded); flagged for parent browser step. Full prose triage: build/cold-review-triage.md"
+ "note": "Gemini API + Qwen web (Qwen3.7-Plus) both run on same 480p copy 17,374,247 B; zero blocking findings. Full prose: build/cold-review-triage.md"
 }

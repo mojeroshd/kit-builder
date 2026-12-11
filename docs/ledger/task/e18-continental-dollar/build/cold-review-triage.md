@@ -37,12 +37,14 @@ audio re-run). Verdict FAIL on the audio transcript diff only.
 
 Accepted defects: none. Fixes required: none.
 
-## Route not run: Qwen
+## Route run: Qwen web (Qwen3.7-Plus, 2026-12-11)
 
-No Qwen API route or key is recorded; Qwen is a web route
-(chat.qwen.ai, signed-in browser upload of the same 480p
-copy). Flagged for the parent agent's browser step. No named
-route is mandatory from Episode 18 (flip, 2026-12-10).
+Same 480p copy (17,374,247 bytes) uploaded via chat.qwen.ai.
+Verdict: NO factual errors, NO audio defects, no text
+overlap/framing issues. Notes only, both ACCEPTED as
+advisories, zero blocking: counting animations' intermediate
+numbers flash fast (design choice); 07:12 background document
+is illegible texture (atmosphere backing, acceptable).
 
 ## Advisory findings carried (not cold-review defects)
 
