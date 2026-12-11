@@ -316,43 +316,26 @@ COLD_REVIEW_RULES = {'scene_sample': 'D13', 'full_render': 'F7',
 # every competitor the comparison entry names carries a
 # typed, hash-bound transcript artifact or a recorded
 # no-captions record, AND a comments artifact from the
-# standing commentThreads route with its recorded count
-# (zero recorded honestly as zero). E18 stands as sealed
-# under the pre-floor check — its 1/5 + 6 recorded in
-# docs/DECISIONS.md 2026-12-10, never re-judged; every
-# earlier entry and an identity-less record are likewise
-# exempt from the floor until family 6.
-COMPARISON_FLOOR_FROM_EPISODE = 19
+# Era deletion family 6: the per-competitor floor binds
+# every open entry; closed packets are hash-only.
 # Gate-1 demand evidence (external verifier verdict,
 # 2026-12-10, item 4; policy docs/DECISIONS.md 2026-12-10
 # demand-evidence strengthening + docs/PRODUCTION-LINE.md):
 # the demand policy was prose only — a topic could seal with
 # no autocomplete / Trends / outlier artifact recorded. From
-# this episode the topic seal machine-checks the three typed,
-# dated, hash-bound artifacts (rule T6, see
-# _demand_evidence_errors), or an exceptions-register row
-# waiving T6 for this record's topic stage. Episode-keyed:
-# E18 is in production under the prose policy and is
-# exempt; every earlier entry is never re-judged. An
-# identity-less record fails closed like the production
-# line (Batch 2 item 6, _episode_era_binds).
-DEMAND_EVIDENCE_FROM_EPISODE = 19
+# the topic seal machine-checks the three typed,
+# Era deletion family 6: T6 binds every open entry.
 DEMAND_EVIDENCE_RULE = 'T6'
 # Claim verification before text lock (owner rebuke,
 # 2026-12-10; E18 B-3): the factual pass ran AFTER
 # narration + scenes, so a wrong 1779 figure (narration
 # "nearly as much again" vs ~$99M) forced re-lock,
 # re-narration and re-render. X3 was attestation only.
-# From this episode the text_lock seal machine-checks a
+# The text_lock seal machine-checks a
 # completed claim-verification artifact bound to the
 # locked narration bytes (rule X8, see
 # _claim_verification_errors), or an exceptions-register
-# row waiving X8 for this record's text_lock stage.
-# Episode-keyed: E18 and every earlier entry are exempt
-# and never re-judged. An identity-less record fails
-# closed like the production line (Batch 2 item 6,
-# _episode_era_binds).
-CLAIM_VERIFICATION_FROM_EPISODE = 19
+# Era deletion family 6: X8 binds every open entry.
 CLAIM_VERIFICATION_RULE = 'X8'
 # Production line (owner order, 2026-12-10): ONE explicit
 # step-by-step line, docs/PRODUCTION-LINE.md; no stage
@@ -361,7 +344,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # evidenced) plus prose checklists (the former per-video checklist)
 # no seal read — every episode found a new defect class
 # downstream (E18: a wrong figure caught only after
-# narration + scenes + render). From this episode every
+# narration + scenes + render). Every
 # stage entry carries line_checklist: exactly the items
 # below for its stage, each either done with a hash-bound
 # evidence artifact preserved in the packet, or waived on
@@ -369,20 +352,7 @@ CLAIM_VERIFICATION_RULE = 'X8'
 # A missing, extra, unticked or unevidenced item refuses
 # the seal — and because record/verify/previous-stage all
 # run stage_rule_errors, an unticked stage also blocks
-# recording the NEXT stage. E18 and earlier (numbered) are
-# exempt and never re-judged. An identity-less record
-# cannot prove it stands in the exempt era, so it FAILS
-# closed (scatter-audit Batch B) — judged by its declared
-# date: an entry declared before the line's adoption date
-# is a pre-line legacy record (the closed E1/E3 ledger
-# records, identity-less and dated 2026-11; the fixture
-# chains likewise) and stays exempt — a backdated declared
-# date already needs a BACKFILL register row at record
-# time, so the exemption cannot be minted silently. A
-# line-era or undatable identity-less entry is subject to
-# the line and refuses without ticks.
-LINE_CHECKLIST_FROM_EPISODE = 19
-LINE_CHECKLIST_FROM_DATE = '2026-12-10'
+# Era deletion family 6: the line binds every open entry.
 # Verification round-2 Batch 3 (2026-12-11): the
 # enforced line carries ONLY items with a tool
 # producer or read-back artifact. Judgement items
@@ -467,31 +437,11 @@ ATTESTATION_RULES = {
     'full_render': ('F1', 'F2', 'F3', 'F4', 'F5', 'F6'),
     'final_package': ('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7'),
 }
-# WS5 attestation deletions (2026-12-10): the rules
-# whose fact a machine check already enforces — M3
-# (previous-stage chain), X7 (_quote_plan_errors), F1
-# (previous-stage + preflight binding), P1 (private-only
-# insert + 16:00 slot), P2 (verify_channel), P3 (caption
-# binding + read-back), P7 (English defaults by
-# construction). From episode 18 their attestation line is
-# deleted: not demanded, and refused if present (the D6
-# pattern) — never keep both declaration and check.
-# X5 and X7 era truth (Batch 4, 2026-12-11): their
-# attestation stayed demanded at E18 (red-team landed 1 —
-# the x5 conversion was shadow and did not decide until
-# the flip, so deleting at E18 would have lost coverage);
-# the flip has happened and from episode 19 both are
-# line-covered (LINE_COVERED_ATTESTATION_RULES below),
-# attestation refused if present. E18 keeps its form.
-# Earlier entries keep the attestation form exactly as
-# sealed. The other 37 stay: 12 pure-human (T1, T3, T4,
-# M2, X6, V7, D1, D2, D3, D8, D10, F5 — the named human
-# checklist) and 24 mixed with a human residue; deleting
-# those on hope is refused (disposition record:
-# docs/audit/migration-ws5-dispositions-2026-12-10.md).
+# Attestation deletions: rules whose fact a machine
+# check or producer artifact enforces carry no
+# attestation line for any open entry — not demanded,
+# refused if present. Closed packets are hash-only.
 CONVERTED_ATTESTATION_RULES = {
-    # M1 joined 2026-12-10 (Batch C item 11); deletion
-    # from episode 19 (see above).
     'comparison': ('M1', 'M3'),
     'text_lock': (),
     'full_render': ('F1',),
@@ -499,20 +449,18 @@ CONVERTED_ATTESTATION_RULES = {
 }
 
 
-# Batch C item 11 (2026-12-10) + verification
-# round-2 Batch 3 (2026-12-11): attestation deletion
-# from episode 19. A rule whose fact a producer /
-# line artifact carries is line-covered; every other
-# former attestation rule is ADVISORY from E19 —
-# judgement with no tool producer, recorded as a
-# note, never a blocking tick. Zero [attestation]
-# rules block at E19+: the attestation line is not
-# demanded and is refused if present (the converted
-# pattern), for line-covered and advisory rules
-# alike. The three sets (converted / line-covered /
-# advisory) partition ATTESTATION_RULES exactly;
-# the docs tests pin STAGE_RULES
-# [machine]/[line]/[advisory] tags against them.
+# Attestation deletion for every open entry: a rule
+# whose fact a producer / line artifact carries is
+# line-covered; every other former attestation rule
+# is ADVISORY — judgement with no tool producer,
+# recorded as a note, never a blocking tick. Zero
+# [attestation] rules block: the attestation line is
+# not demanded and is refused if present, for
+# line-covered and advisory rules alike. The three
+# sets (converted / line-covered / advisory)
+# partition ATTESTATION_RULES exactly; the docs tests
+# pin STAGE_RULES [machine]/[line]/[advisory] tags
+# against them.
 LINE_COVERED_ATTESTATION_RULES = {
     # T2 claim ledger -> X8 ledger binding; T5
     # catalogue -> catalogue_updated catalogue
@@ -601,28 +549,6 @@ ADVISORY_ATTESTATION_REASONS = {
 }
 
 
-
-
-def _episode_era_binds(ep_num, from_episode, entry):
-    """Whether an episode-keyed check binds this entry.
-
-    Numbered records: the episode decides (E18 and
-    earlier exempt from the E19 checks, never
-    re-judged). Identity-less records fail closed the
-    same way the production line does (verification
-    round-2 Batch 2, item 6 — X8/T6 used to exempt them
-    outright, so stripping the episode identity minted
-    an exemption): judged by declared date against the
-    checks' adoption date, exempt only when provably
-    pre-adoption (the closed identity-less legacy
-    records); a line-era or undatable identity-less
-    entry is subject to the check."""
-    if ep_num is not None:
-        return ep_num >= from_episode
-    declared = _parse_date(entry.get('date')) \
-        if isinstance(entry, dict) else None
-    return declared is None or declared >= _parse_date(
-        LINE_CHECKLIST_FROM_DATE)
 
 
 def _digest(b):
@@ -1264,8 +1190,12 @@ def closed_packet_proof_errors(rows, root=None, catalogue=None):
                     _receipt_chain_errors(record)):
             errors.append(
                 'closed packet ' + row + ' seal chain: ' + err)
-        if n >= LINE_CHECKLIST_FROM_EPISODE:
-            # Audit 2026-12-11 hand-closed bypass: a fake
+        if n >= 19:
+            # Closure proof, not an open-entry era gate:
+            # packets closed before the line existed stay
+            # hash-only; a packet closing now must prove
+            # the complete sealed line. Audit 2026-12-11
+            # hand-closed bypass: a fake
             # E19/E20 with dummy stages and a hand-added
             # scheduled entry closed hash-only. Closure from
             # episode 19 requires the complete sealed line:
@@ -1747,11 +1677,9 @@ def _cold_review_errors(stage, entry, base=None, ep_num=None,
 # ledger.agent/owner-transcript-provenance.v1).
 # Verifier item 2 (2026-12-10): that floor was too thin
 # — E18 sealed with 1 of 5 selected transcripts + 6
-# comments. From COMPARISON_FLOOR_FROM_EPISODE the
-# entry-bound per-competitor floor
-# (_comparison_floor_problems) supersedes the
-# any-artifact check; E18 stands as sealed, recorded
-# honestly in docs/DECISIONS.md, never re-judged.
+# comments. The entry-bound per-competitor floor
+# (_comparison_floor_problems) binds every open entry
+# (era deletion family 6); closed packets hash-only.
 # ------------------------------------------------------------------
 
 _COMPARISON_PROVENANCE_PATHS = (
@@ -1888,47 +1816,9 @@ def _typed_transcript_problems(base):
             'provenance document)']
 
 
-def _comments_artifact_problems(base):
-    """Problems with the packet's comments artifact (K05:
-    competitor comments are part of the gap analysis);
-    [] when a comments artifact stands in the packet."""
-    for rel in _COMPARISON_COMMENTS_PATHS:
-        path = _packet_file(base, rel)
-        if path is None:
-            continue
-        if path.suffix == '.json':
-            try:
-                doc = json.loads(path.read_text(encoding='utf-8'))
-            except (OSError, ValueError) as exc:
-                return [rel + ' is unreadable: ' + str(exc)]
-            rows = doc.get('comments') \
-                if isinstance(doc, dict) else doc
-            if not isinstance(rows, list) or not rows:
-                return [rel + ' holds no comments list']
-            def _text(row):
-                if isinstance(row, str):
-                    return row.strip()
-                if isinstance(row, dict):
-                    for key in ('text', 'comment', 'body',
-                                'content'):
-                        if isinstance(row.get(key), str) \
-                                and row[key].strip():
-                            return row[key].strip()
-                return ''
-            if not any(_text(r) for r in rows):
-                return [rel + ' holds no comment text']
-            return []
-        if path.read_text(encoding='utf-8',
-                          errors='replace').strip():
-            return []
-        return [rel + ' is empty']
-    return ['no comments artifact in the packet ('
-            + ', '.join(_COMPARISON_COMMENTS_PATHS) + ')']
-
-
 def _comparison_floor_problems(entry, base=None):
     """Problems with the per-competitor evidence floor
-    (verifier item 2; COMPARISON_FLOOR_FROM_EPISODE).
+    (verifier item 2; era deletion family 6).
 
     The comparison entry names the selected competitor
     set and binds each competitor's evidence (the T6
@@ -2140,16 +2030,13 @@ def _comparison_evidence_errors(entry, base=None,
                                 record_path=None, ep_num=None):
     """The comparison seal's evidence check (finding 1).
 
-    Every open entry (era deletion family 5); closed
-    packets are hash-only and never reach it. An
-    applicable register row waiving M1 for this record's
-    comparison stage stands in place of both artifacts.
-    From COMPARISON_FLOOR_FROM_EPISODE the per-competitor
-    floor (_comparison_floor_problems) supersedes the
-    any-transcript/any-comments check: E18 sealed under
-    that thinner check and is never re-judged under the
-    floor. The gating producer recomputes this same
-    function for release, so the floor binds there too.
+    Every open entry (era deletion families 5+6); closed
+    packets are hash-only and never reach it. The
+    per-competitor floor (_comparison_floor_problems)
+    binds every open entry. An applicable register row
+    waiving M1 for this record's comparison stage stands
+    in place of the floor. The gating producer recomputes
+    this same function for release.
     """
     by_id, register_errors = _load_register()
     if register_errors:
@@ -2165,40 +2052,25 @@ def _comparison_evidence_errors(entry, base=None,
             _applicability_date(entry))
         if not problems:
             return []
-    if ep_num is not None and \
-            ep_num >= COMPARISON_FLOOR_FROM_EPISODE:
-        return ["stage 'comparison' M1 evidence: " + p
-                + ' — from episode '
-                + str(COMPARISON_FLOOR_FROM_EPISODE)
-                + ' the comparison seal requires, per '
-                'selected competitor, a typed hash-bound '
-                'transcript artifact or a recorded '
-                'no-captions record AND a comments '
-                'artifact from the standing commentThreads '
-                'route with its recorded count (zero '
-                'recorded honestly as zero), bound in the '
-                "entry's comparison_evidence, or an "
-                'exceptions-register row waiving M1 for '
-                'this record (docs/STAGE_RULES.md, M1; '
-                'verifier item 2, 2026-12-10)'
-                for p in _comparison_floor_problems(
-                    entry, base)]
-    problems = _typed_transcript_problems(base) \
-        + _comments_artifact_problems(base)
     return ["stage 'comparison' M1 evidence: " + p
-            + ' — the comparison seal requires a typed '
-            'transcript artifact (origin/method/date/'
-            'SHA-256 recorded) and a comments artifact in '
-            'the packet, or an exceptions-register row '
-            'waiving M1 for this record (docs/STAGE_RULES.md, '
-            'M1; audit finding 1, owner order 2026-12-10)'
-            for p in problems]
-
+            + ' — the comparison seal requires, per '
+            'selected competitor, a typed hash-bound '
+            'transcript artifact or a recorded '
+            'no-captions record AND a comments '
+            'artifact from the standing commentThreads '
+            'route with its recorded count (zero '
+            'recorded honestly as zero), bound in the '
+            "entry's comparison_evidence, or an "
+            'exceptions-register row waiving M1 for '
+            'this record (docs/STAGE_RULES.md, M1; '
+            'verifier item 2, 2026-12-10; era deletion '
+            'family 6)'
+            for p in _comparison_floor_problems(entry, base)]
 
 # ------------------------------------------------------------------
 # Claim verification before text lock (E18 B-3; rule X8).
 # The factual/claim pass must COMPLETE before the text
-# locks: from CLAIM_VERIFICATION_FROM_EPISODE the
+# locks: for every open entry the
 # text_lock entry binds entry['claim_verification']
 # {artifact, sha256} to a typed artifact
 # (timeledger.claim-verification.v1) recording, per
@@ -2784,21 +2656,14 @@ def _claim_verification_errors(entry, base=None,
                                ep_num=None):
     """The text_lock seal's claim-verification check (X8).
 
-    Era: CLAIM_VERIFICATION_FROM_EPISODE and later,
-    judged on the record's episode identity; E18 and
-    every earlier entry are exempt and never re-judged.
-    An identity-less record fails closed like the
-    production line (_episode_era_binds). A register row
+    Every open entry (era deletion family 6); closed
+    packets are hash-only. A register row
     waiving X8 stands in place of the artifact only
     narrowed (Batch 2 item 6): stage-scoped to this
     record's text_lock, carrying a parseable `approved`
     date, and named in docs/DECISIONS.md — the whole
     check cannot be waived silently.
     """
-    if not _episode_era_binds(
-            ep_num, CLAIM_VERIFICATION_FROM_EPISODE,
-            entry):
-        return []
     by_id, register_errors = _load_register()
     if register_errors:
         return ["stage 'text_lock' X8 claim verification "
@@ -2833,9 +2698,7 @@ def _claim_verification_errors(entry, base=None,
         if named:
             return []
     prefix = "stage 'text_lock' X8 claim verification: "
-    suffix = (' — from episode '
-              + str(CLAIM_VERIFICATION_FROM_EPISODE)
-              + ' the text_lock seal requires a completed '
+    suffix = (' — the text_lock seal requires a completed '
               'claim-verification artifact bound to the '
               'locked narration bytes, every claim '
               'supported/corrected/removed against its '
@@ -2955,7 +2818,7 @@ def _claim_verification_errors(entry, base=None,
 # autocomplete + Trends + outlier evidence before a topic
 # locks, but nothing machine-checked it: the topic seal
 # attested T1-T5 and the evidence lived in prose. From
-# DEMAND_EVIDENCE_FROM_EPISODE the topic entry must bind the
+# every open entry the topic entry must bind the
 # three artifacts the Gate-1 scripts already write
 # (scripts/gate1_autocomplete.py / gate1_trends.py /
 # gate1_outlier.py, typed schemas below) by path + SHA-256
@@ -2980,18 +2843,12 @@ def _demand_evidence_errors(entry, base=None,
                             record_path=None, ep_num=None):
     """The topic seal's demand-evidence check (rule T6).
 
-    Era: DEMAND_EVIDENCE_FROM_EPISODE and later, judged
-    on the record's episode identity; E18 (in
-    production) and every earlier entry are exempt. An
-    identity-less record fails closed like the
-    production line (_episode_era_binds, Batch 2 item
-    6). An applicable register row waiving T6 for this
+    Every open entry (era deletion family 6); closed
+    packets are hash-only. An applicable register row
+    waiving T6 for this
     record's topic stage stands in place of all three
     artifacts.
     """
-    if not _episode_era_binds(
-            ep_num, DEMAND_EVIDENCE_FROM_EPISODE, entry):
-        return []
     by_id, register_errors = _load_register()
     if register_errors:
         return ["stage 'topic' T6 demand evidence cannot be "
@@ -3008,9 +2865,7 @@ def _demand_evidence_errors(entry, base=None,
         if not problems:
             return []
     prefix = "stage 'topic' T6 demand evidence: "
-    suffix = (' — from episode '
-              + str(DEMAND_EVIDENCE_FROM_EPISODE)
-              + ' the topic seal requires dated, typed, '
+    suffix = (' — the topic seal requires dated, typed, '
               'hash-bound autocomplete + Trends + outlier '
               'artifacts for the exact target query, or an '
               'exceptions-register row waiving T6 for this '
@@ -3937,11 +3792,8 @@ def _line_checklist_errors(stage, entry, base=None,
     """The production-line checklist check (owner order,
     2026-12-10; docs/PRODUCTION-LINE.md).
 
-    Era: LINE_CHECKLIST_FROM_EPISODE and later, judged on
-    the record's episode identity; an identity-less entry
-    is judged by its declared date against
-    LINE_CHECKLIST_FROM_DATE and fails closed when it
-    cannot prove a pre-line date. The stage
+    Every open entry (era deletion family 6); closed
+    packets are hash-only. The stage
     entry carries line_checklist {item: tick} with
     exactly LINE_CHECKLIST_ITEMS[stage]; a tick is either
     {'status': 'done', 'evidence': {'artifact', 'sha256'}}
@@ -3958,23 +3810,9 @@ def _line_checklist_errors(stage, entry, base=None,
     done without evidence, evidence absent or hash-false,
     waiver without an applicable row — refuses the seal.
     """
-    if ep_num is not None:
-        if ep_num < LINE_CHECKLIST_FROM_EPISODE:
-            return []
-    else:
-        declared = _parse_date(entry.get('date')) \
-            if isinstance(entry, dict) else None
-        if declared is not None and declared < _parse_date(
-                LINE_CHECKLIST_FROM_DATE):
-            return []
     items = LINE_CHECKLIST_ITEMS.get(stage, ())
     prefix = "stage '" + stage + "' production line: "
-    suffix = ((' — the record carries no parseable episode '
-               'identity, so it cannot prove the pre-line '
-               'exemption and fails closed;'
-               if ep_num is None else ' — from episode '
-               + str(LINE_CHECKLIST_FROM_EPISODE))
-              + ' no stage seals until every checklist item '
+    suffix = (' — no stage seals until every checklist item '
               'is ticked done with hash-bound evidence or '
               'waived on a register row '
               '(docs/PRODUCTION-LINE.md)')
@@ -9294,7 +9132,7 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage == 'topic':
         # Verifier item 4: dated autocomplete + Trends +
         # outlier artifacts (or a T6 register waiver) from
-        # DEMAND_EVIDENCE_FROM_EPISODE; era-gated inside.
+        # T6 binds every open entry (family 6).
         errors.extend(_demand_evidence_errors(
             entry, base=base, record_path=record_path,
             ep_num=ep_num))
@@ -10831,7 +10669,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  backfill_register=None, preflight=None,
                  library_version=None, factual_review=None,
                  catalogue_topic=None, catalogue_path=None,
-                 demand_evidence=None, line_checklist=None):
+                 demand_evidence=None, line_checklist=None,
+                 comparison_evidence=None,
+                 claim_verification=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -11122,6 +10962,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['factual_review'] = factual_review
     if demand_evidence is not None:
         entry['demand_evidence'] = demand_evidence
+    if comparison_evidence is not None:
+        entry['comparison_evidence'] = comparison_evidence
+    if claim_verification is not None:
+        entry['claim_verification'] = claim_verification
     if line_checklist is not None:
         entry['line_checklist'] = line_checklist
     if byte_source is not None:
@@ -11159,6 +11003,10 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                              ('factual_review', factual_review),
                              ('demand_evidence',
                               demand_evidence),
+                             ('comparison_evidence',
+                              comparison_evidence),
+                             ('claim_verification',
+                              claim_verification),
                              ('line_checklist',
                               line_checklist)):
         absolute = _absolute_binding_paths(structure)

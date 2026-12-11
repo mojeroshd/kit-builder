@@ -460,59 +460,40 @@ def _release_record_problems(release, film_sha):
             problems.append(
                 "owner_view does not bind the snapshot film "
                 "hash — the owner approved other bytes")
-        ep = _episode_key(release.get("episode"))
-        if ep is None or ep >= 19:
-            # Batch 3 item 8: verbatim owner message +
-            # date + film hash; no who-string. An
-            # agent-typed approval with no quoted owner
-            # message fails. Identity-less takes the
-            # strict (current) form.
-            message = owner.get("owner_message")
-            if not (isinstance(message, str)
-                    and message.strip()):
-                problems.append(
-                    "owner_view quotes no verbatim owner "
-                    "approval message "
-                    "(owner_view.owner_message) — from "
-                    "episode 19 an agent-typed approval "
-                    "without the owner's own words is "
-                    "not approval evidence")
-            day = owner.get("date")
-            if not (isinstance(day, str)
-                    and re.fullmatch(
-                        r"\d{4}-\d{2}-\d{2}", day[:10] or "")):
-                problems.append(
-                    "owner_view carries no parseable "
-                    "date (owner_view.date, the date of "
-                    "the owner message)")
-        else:
-            owner_by = _identity(owner.get("by"))
-            packet_owner = _identity(
+        # Era deletion family 6: verbatim owner message +
+        # date + film hash for every packet; no who-string.
+        # An agent-typed approval with no quoted owner
+        # message fails.
+        message = owner.get("owner_message")
+        if not (isinstance(message, str)
+                and message.strip()):
+            problems.append(
+                "owner_view quotes no verbatim owner "
+                "approval message "
+                "(owner_view.owner_message) — an "
+                "agent-typed approval without the "
+                "owner's own words is not approval "
+                "evidence")
+        day = owner.get("date")
+        if not (isinstance(day, str)
+                and re.fullmatch(
+                    r"\d{4}-\d{2}-\d{2}", day[:10] or "")):
+            problems.append(
+                "owner_view carries no parseable "
+                "date (owner_view.date, the date of "
+                "the owner message)")
+        # Cold pass must be independent of approver too.
+        if isinstance(cold, dict):
+            reviewer = _identity(cold.get("by"))
+            owner_by = _identity(owner.get("by")) or _identity(
                 (release.get("owner") or {}).get("by")
                 if isinstance(release.get("owner"), dict)
                 else release.get("owner_identity"))
-            if not owner_by:
+            if reviewer and owner_by and reviewer == owner_by:
                 problems.append(
-                    "owner_view names no approver "
-                    "(owner_view.by) — an anonymous approval "
-                    "is not the owner's")
-            if not packet_owner:
-                problems.append(
-                    "release record records no owner identity "
-                    "(owner.by) — owner_view.by cannot be "
-                    "bound to the packet's owner")
-            elif owner_by and owner_by != packet_owner:
-                problems.append(
-                    "owner_view.by does not equal the owner "
-                    "identity the packet records — the "
-                    "approval is not the owner's")
-            if isinstance(cold, dict):
-                reviewer = _identity(cold.get("by"))
-                if reviewer and owner_by and reviewer == owner_by:
-                    problems.append(
-                        "cold_pass was recorded by the owner — "
-                        "the cold pass must be independent of "
-                        "the approver as well as the cutter")
+                    "cold_pass was recorded by the owner — "
+                    "the cold pass must be independent of "
+                    "the approver as well as the cutter")
     return problems
 
 
@@ -975,13 +956,10 @@ def release_check(release_path, film_path, verdict_paths,
                     + " — no registry grandfather entry; "
                     "unjudged content is not a pass")
             for rid, entry in report["non_category"].items():
-                # Batch 3 grandfather: a carve-out
-                # NOT_APPLICABLE under its registry
-                # na_allowed entry stands (production_line
-                # below episode 19); release_ready already
-                # encodes this — the problem list must not
-                # contradict it (E18 refused on exactly
-                # this).
+                # A carve-out NOT_APPLICABLE stands only
+                # under a registry na_allowed entry;
+                # production_line has none after era
+                # deletion family 6.
                 if entry["disposition"] == "carve_out" \
                         and entry["verdict"] != "PASS" \
                         and not (

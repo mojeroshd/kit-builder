@@ -476,39 +476,12 @@ def sealed_deliverable_sha256(state_path, record):
     return values.pop()
 
 
-# Batch 3 item 9: from episode 19 the publish path
-# enforces the production line — set-visibility
-# refuses unless episode_state check passes EVERY
-# stage under current rules. Below that era the
-# hash-only identity route stands (era deletion
-# family 5: the legacy sealed/ruling routes and the
-# flip keying are deleted; the lean recompute
-# decides every publication).
-LINE_ENFORCED_FROM_EPISODE = 19
-LINE_ENFORCED_FROM_DATE = "2026-12-10"
-
-
-def _line_era(record):
-    """True when the publish path must enforce the
-    production line: episode >= 19, or identity
-    unknown and dated in/after the line era
-    (undatable takes the strict polarity, the
-    strict-polarity pattern). E18 and earlier keep their
-    route exactly."""
-    ep = _episode_number_from_slug(
-        (record or {}).get("episode"))
-    if ep is not None:
-        return ep >= LINE_ENFORCED_FROM_EPISODE
-    stages = (record or {}).get("stages", {})
-    for stage in ("final_package", "full_render",
-                  "scene_sample", "voice", "text_lock",
-                  "comparison", "topic"):
-        date = stages.get(stage, {}).get("date") \
-            if isinstance(stages.get(stage), dict) \
-            else None
-        if isinstance(date, str) and date[:10]:
-            return date[:10] >= LINE_ENFORCED_FROM_DATE
-    return True
+# Batch 3 item 9 + era deletion family 6: the publish
+# path enforces the production line for every packet —
+# set-visibility refuses unless episode_state check
+# passes EVERY stage under current rules. Hash-only
+# identity remains the report form after stage checks;
+# the lean recompute decides every publication.
 
 
 def _load_state_record(state_path):
@@ -523,7 +496,7 @@ def _load_state_record(state_path):
 
 
 def _hash_only_report(state_path, video_path, record):
-    """Flip-era identity report: the record's seal hash
+    """Identity report: the record's seal hash
     verifies (episode_state.load), the video bytes hash
     to the deliverable the full_render entry binds, and
     nothing else is judged here — the six-category
@@ -545,7 +518,7 @@ def _hash_only_report(state_path, video_path, record):
             "episode": record.get("episode"),
             "final_package_date":
                 stages.get("final_package", {}).get("date"),
-            "approval_route": "lean_release_recompute",
+            "approval_route": "production_line_all_stages",
             "ruling_sha256": None,
             "final_package_sha256":
                 stages.get("final_package", {}).get("sha256"),
@@ -584,9 +557,10 @@ def verify_state_record(state_path, video_path, ruling_path=None,
                         publish=True):
     """Bind the upload to the episode's state record.
 
-    Batch 3 item 9 (2026-12-11): from episode 19
-    the PUBLISH path (publish=True, cmd_set_visibility)
-    enforces the production line — every stage must
+    Batch 3 item 9 + era deletion family 6: the
+    PUBLISH path (publish=True, cmd_set_visibility)
+    enforces the production line for every packet —
+    every stage must
     pass episode_state check under current rules, so
     an unticked/unevidenced stage refuses publication.
     publish=False is the pre-final caption-binding
@@ -596,13 +570,12 @@ def verify_state_record(state_path, video_path, ruling_path=None,
     final_package seal whose line ticks bind that
     upload's own record.
 
-    Era deletion family 5: below the line era every
-    packet gets the hash-only identity report — seal
-    hash + deliverable hash — and the lean
-    six-category recompute decides in
-    cmd_set_visibility. The legacy sealed and Gate-5
-    ruling approval routes are deleted; a ruling
-    record approves nothing.
+    Era deletion families 5+6: after the stage checks
+    the report is hash-only identity — seal hash +
+    deliverable hash — and the lean six-category
+    recompute decides in cmd_set_visibility. The
+    legacy sealed and Gate-5 ruling approval routes
+    are deleted; a ruling record approves nothing.
 
     Returns a report dict including the approval route,
     the repair count and the QC status for the upload
@@ -616,37 +589,34 @@ def verify_state_record(state_path, video_path, ruling_path=None,
             "is deleted (era deletion family 5); the "
             "lean six-category recompute decides")
     state_mod, record = _load_state_record(state_path)
-    if _line_era(record):
-        stages = record.get("stages", {})
-        required = list(state_mod.STAGES) if publish \
-            else [st for st in state_mod.STAGES
-                  if st != "final_package"]
-        for stage in required:
-            if stage not in stages:
-                raise UploadError(
-                    "refusing: the episode state record "
-                    "carries no " + stage + " stage — "
-                    "from episode 19 publication "
-                    "requires every stage sealed and "
-                    "passing under current rules "
-                    "(production line, Batch 3)")
-            try:
-                state_mod.verify_stage(state_path, stage)
-            except ValueError as exc:
-                raise UploadError(
-                    "refusing: stage " + stage + " does "
-                    "not pass episode_state check under "
-                    "current rules, so the production "
-                    "line refuses publication: "
-                    f"{exc}") from exc
-        report = _hash_only_report(state_path, video_path,
-                                   record)
-        report["approval_route"] = \
-            "production_line_all_stages" if publish \
-            else "production_line_through_full_render"
-        return report
-    return _hash_only_report(state_path, video_path,
-                             record)
+    stages = record.get("stages", {})
+    required = list(state_mod.STAGES) if publish \
+        else [st for st in state_mod.STAGES
+              if st != "final_package"]
+    for stage in required:
+        if stage not in stages:
+            raise UploadError(
+                "refusing: the episode state record "
+                "carries no " + stage + " stage — "
+                "publication requires every stage sealed "
+                "and passing under current rules "
+                "(production line, Batch 3; era deletion "
+                "family 6)")
+        try:
+            state_mod.verify_stage(state_path, stage)
+        except ValueError as exc:
+            raise UploadError(
+                "refusing: stage " + stage + " does "
+                "not pass episode_state check under "
+                "current rules, so the production "
+                "line refuses publication: "
+                f"{exc}") from exc
+    report = _hash_only_report(state_path, video_path,
+                               record)
+    report["approval_route"] = \
+        "production_line_all_stages" if publish \
+        else "production_line_through_full_render"
+    return report
 
 def build_video_body(metadata, category_id=DEFAULT_CATEGORY_ID):
     """The exact JSON body for videos.insert. Privacy is not a parameter,
@@ -2088,12 +2058,12 @@ def cmd_studio_readback(args):
 def cmd_set_visibility(args):
     """The visibility change — the only one the tool can make.
     Approval is not a flag: --state names the episode's state record
-    and verify_state_record binds hash-only identity below the
-    line era (seal hash + full_render deliverable hash), or
-    every stage under current rules on the line route; the
+    and verify_state_record checks every stage under
+    current rules, then binds identity by seal hash +
+    full_render deliverable hash; the
     lean six-category recompute, catalogue step, bound
     captions with read-back and the publish-at slot are
-    mandatory for every packet (era deletion family 5). ORDER (v2.11 Batch 17, B17-3): the
+    mandatory for every packet (era deletion families 5+6). ORDER (v2.11 Batch 17, B17-3): the
     seal, the upload record's identity (its video_id must be
     --video-id and its video hash the sealed deliverable) and —
     whenever captions are bound — the full caption binding all
@@ -2153,15 +2123,9 @@ def cmd_set_visibility(args):
                 "production_line_all_stages":
             print("production line verified: every "
                   "stage passes episode_state check "
-                  "under current rules (episode 19+); "
-                  "the lean six-category recompute "
-                  "also decides below")
-        elif report.get("approval_route") == \
-                "lean_release_recompute":
-            print("identity verified hash-only: "
-                  "seal hash and deliverable hash bind "
-                  "this file; the lean six-category "
-                  "recompute decides below")
+                  "under current rules; the lean "
+                  "six-category recompute also decides "
+                  "below")
     # The catalogue step is mandatory on this route
     # for every packet (era deletion family 5): a
     # set/confirm of a publishAt without --catalogue +
@@ -2306,22 +2270,13 @@ def cmd_set_visibility(args):
         # visibility record below.
         catalogue_verdict = _catalogue_step(args, token)
         if not catalogue_verdict.get("ok"):
-            if report.get("approval_route") == \
-                    "lean_release_recompute":
-                # FLIP: catalogue is bookkeeping — the
-                # append ran, the disagreement is
-                # reported and bound into the record,
-                # it does not decide the release.
-                print("catalogue advisory (bookkeeping, "
-                      "bookkeeping): "
-                      + json.dumps(catalogue_verdict,
-                                   ensure_ascii=False))
-            else:
-                raise UploadError(
-                    "refusing: the series catalogue does not "
-                    "verify against the channel — publication "
-                    "is blocked before any visibility change "
-                    f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
+            # Family 6: catalogue disagreement blocks
+            # every packet before any visibility change.
+            raise UploadError(
+                "refusing: the series catalogue does not "
+                "verify against the channel — publication "
+                "is blocked before any visibility change "
+                f"(round 4, W3): {json.dumps(catalogue_verdict, ensure_ascii=False)}")
         else:
             print(f"catalogue verified: "
                   f"{catalogue_verdict['topic']!r} appended as "
@@ -2535,7 +2490,7 @@ def cmd_shorts(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility (set-visibility: hash-only identity below the line era, every stage on the line route, lean recompute decides).")
+    parser = argparse.ArgumentParser(description="Upload an episode to YouTube as a PRIVATE viewing draft (no approval — viewing comes first), and change a video's visibility (set-visibility: every stage under current rules, lean recompute decides).")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("parse", help="parse a publication package and print metadata (offline)")
@@ -2611,9 +2566,8 @@ def main(argv=None):
                    help="the youtube_upload_record JSON written at upload — always required: "
                         "its video_id and video hash must match this publication (B17-3) and it "
                         "must carry the checked-file hash the upload was bound to (step 5)")
-    p.add_argument("--state", required=True, help="the episode's episode-state.json — hash-only "
-                                                  "identity below the line era, every stage on "
-                                                  "the line route")
+    p.add_argument("--state", required=True, help="the episode's episode-state.json — every stage "
+                                                  "checked under current rules")
     p.add_argument("--ruling", help="deleted route (era deletion family 5): a Gate-5 ruling record approves nothing and is refused")
     p.add_argument("--catalogue", help="the series catalogue JSON "
                                        "(docs/series-catalogue.json): at publication, append "

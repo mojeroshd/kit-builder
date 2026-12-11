@@ -4145,3 +4145,95 @@ every successful attack is now a standing test.
   closed-packet proof wording in episode_state header;
   EndCard raw-title character rule (& and ' legitimate);
   comparison recognizer gains bare scaled-figure "more".
+
+
+## 2026-12-11 — Era deletion family 5: flip/audit era deleted (record restored)
+
+- This section was deleted by the audit-fixes landing
+  (b9ae7582, based on family 4) and is restored here
+  verbatim in substance; the family 5 commit is a813748b.
+- Deleted, collapsing each check to the E18 flip/audit
+  form for every open entry (closed packets hash-only;
+  E19 line semantics unchanged): V1 take count, D15
+  asset-mix, F8 stills review and F9 determinism are
+  advisory at the seal for every open entry (producer
+  checks still measure/report; F9 still blocks at the
+  render join; D14 scene_sample stills refusal stands).
+  No named cold/stills review route is mandatory — any
+  independent route counts. Audit seals bind every open
+  entry: comparison typed transcript+comments evidence
+  (any-artifact form at family 5; the per-competitor
+  floor is family 6), final_package F7 cold-review
+  evidence, structured JSON triage and triage_sha256
+  always; free-text triage issues no verdict.
+- YouTube publication: the legacy sealed route and the
+  Gate-5 ruling route are deleted; package QC/rights/
+  repair-note fields are inert at the upload boundary.
+  The release recompute, catalogue step, bound captions
+  with read-back and the publish-at slot are mandatory
+  for every packet. The gating producer's M1 vacuity
+  below the audit era is deleted.
+- Preserved exactly: journal/count agreement and repair
+  adjudication still bind at the voice seal. The V1
+  block's repair-log presence check went with the count
+  block; a hash-bound log's structure still binds when
+  present, and the production-line single_take item is
+  the deciding form.
+- CI 48854552050 on a813748b was red in acceptance only:
+  one test (test_long_narration_refused_single_take)
+  whose comparison fixture carried no M1 evidence. The
+  completion landed as audit fixes 4 (3bcd1aa6,
+  synthetic M1 evidence) and family 6 carries the
+  fixture to the per-competitor floor + line form;
+  no pin was chased on red main.
+- active wording replaced: STAGE_RULES
+  M1/V1/D15/F7/F8/F9, lean_contract D15/F8/V1/F9/M1/
+  catalogue notes, episode_state and youtube_upload
+  headers/help.
+
+## 2026-12-11 — Era deletion family 6: E19 line era deleted
+
+- Deleted, collapsing each check to bind every open
+  entry (closed packets hash-only; E19 semantics
+  preserved exactly): the production-line checklist,
+  T6 demand evidence, X8 claim verification and the M1
+  per-competitor floor bind every open entry; the
+  episode/date era keys and `_episode_era_binds` are
+  gone. The gating producers' below-19
+  NOT_APPLICABLE forms are deleted, and the registry
+  `na_allowed` grandfather entries for X8 and
+  production_line are removed — NOT_APPLICABLE there
+  now refuses release.
+- YouTube publication: the line-enforced publish path
+  binds every packet (every stage checked under current
+  rules; pre-final caption binding through full_render);
+  the hash-only-only publish branch and the line-era
+  keys are deleted. Catalogue disagreement blocks every
+  packet before any visibility change.
+- Release check: typed owner approval (verbatim owner
+  message + parseable date, cold pass independent of
+  the approver) binds every packet; the below-19
+  who-string identity form is deleted.
+- Recorder completion: `record_stage` and the CLI now
+  accept `comparison_evidence` / `claim_verification`
+  (core kwargs, `--comparison-evidence` /
+  `--claim-verification` JSON files) — the seal demanded
+  entry fields no writer could set.
+- Closure proof is not an open-entry era gate: packets
+  closed before the line existed stay hash-only, while
+  a packet closing from episode 19 must prove every
+  stage sealed and final_package's line checklist
+  ticked (hand-closed bypass, audit 2026-12-11).
+- Remaining era-shaped branches, named honestly and
+  NOT deleted by this family: validate_shotlist
+  designated/coverage/banned (15), licence completeness
+  (14) and licence locator (18); spec-parity (15);
+  lean_contract structured-shape episode>=18;
+  episode_state face/receipt content-shape regimes.
+  They are producer/content-shape regimes, not stage
+  seal eras; deleting them is a separate family.
+- active wording replaced: STAGE_RULES production
+  line/T6/M1/X8 and attestation applicability,
+  PRODUCTION-LINE header, lean_contract T6/X8/line/
+  M1-floor/catalogue notes, youtube_upload and
+  episode_state headers/help, CLI help.

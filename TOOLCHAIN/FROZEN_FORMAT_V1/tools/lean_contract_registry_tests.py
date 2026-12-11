@@ -530,19 +530,17 @@ def test_blocking_set():
     sv_lo = yu_text.index('def cmd_set_visibility')
     sv_hi = yu_text.index('\ndef ', sv_lo + 1)
     sv_seg = yu_text[sv_lo:sv_hi]
-    # Family 5: catalogue is bookkeeping below the
-    # line era (advisory print, bound into the record);
-    # the line route still raises before visibility.
+    # Family 6: catalogue disagreement raises before
+    # visibility for every packet.
     gate = re.search(
         r'if not catalogue_verdict\.get\("ok"\):', sv_seg)
     expect('(b) [mech] catalogue step runs BEFORE the '
-           'update_video_status visibility change; line '
-           'route raises on not-ok, below-line reports '
-           'advisory (bookkeeping)',
+           'update_video_status visibility change and '
+           'raises on not-ok for every packet',
            'catalogue_verdict = _catalogue_step(args, '
            'token)' in sv_seg
            and gate is not None
-           and 'catalogue advisory (bookkeeping' in sv_seg
+           and 'catalogue advisory' not in sv_seg
            and 'raise UploadError' in sv_seg[gate.start():]
            and sv_seg.index('update_video_status(')
            > gate.start())
@@ -672,7 +670,7 @@ def test_category_report():
     v['preflight.audio_denylist'] = 'NOT_APPLICABLE'
     rep = lean_contract.category_report(
         v, stage='final_package')
-    expect('(c) grandfathered NOT_APPLICABLE (era / '
+    expect('(c) allowed NOT_APPLICABLE (vacuous-scope / '
            'NO_AUDIO) satisfies and is named in '
            'na_members, never in na_refused',
            lean_contract.release_ready(rep)
@@ -680,16 +678,12 @@ def test_category_report():
            == ['preflight.audio_denylist']
            and rep['na_refused'] == [], str(rep))
     expect('(c) the na_allowed set is exactly the '
-           'era/vacuous-scope checks the producers emit',
+           'vacuous-scope checks the producers emit',
            {rid for rid, e in REG.items()
             if e.get('na_allowed')} == {
                'preflight.audio_denylist',
                'stage.x5_exact_quote',
                'stage.v3_tts_route',
-               # Batch C item 12: X8 era grandfather
-               'stage.x8_claim_verification',
-               # Batch 3: line binds from E19 only
-               'stage.production_line',
                'validator.mapshot_path_points'})
     # FLIP (owner ruling 2026-12-10): no advisory/shadow
     # entry blocks release any more.

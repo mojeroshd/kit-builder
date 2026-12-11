@@ -16,6 +16,10 @@ spec = importlib.util.spec_from_file_location(
 )
 up = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(up)
+try:
+    from scripts.test_episode_state import typed_line_checklist
+except ImportError:  # direct-file invocation
+    from test_episode_state import typed_line_checklist
 
 PACKAGE = """# Episode — Publication Package
 
@@ -603,7 +607,12 @@ class BoundaryTests(unittest.TestCase):
         # replaces, the final repair ACCEPTED.
         takes = [(1, "main")] + [
             (1, f"r{i + 1}") for i in range(repairs)]
-        rows = [{"seq": i, "status": "OK", "part": part,
+        rows = [{"part": 1, "take": "main",
+                 "status": "DISPATCH",
+                 "model": "gemini-3.8-flash-tts",
+                 "voice": "Charon",
+                 "style": "Investigative, conversational"}]
+        rows += [{"seq": i, "status": "OK", "part": part,
                  "take": take, "text_sha256": "x"}
                 for i, (part, take) in enumerate(takes, start=1)]
         replaced = ["main"] + [f"r{i + 1}"
@@ -745,7 +754,12 @@ class BoundaryTests(unittest.TestCase):
                            "out": 8.0}}]}]}
         (base / "shotlist.json").write_text(json.dumps(shotlist))
         (base / "manifest.json").write_text(json.dumps(manifest))
-        (base / "pool.json").write_text("{}\n")
+        (base / "pool.json").write_text(json.dumps(
+            {"assets": {"doc1": {
+                "license": "PD",
+                "license_provenance":
+                    "https://www.loc.gov/item/456/"}},
+             "arkivism_searched": "Y"}))
         sys.path.insert(0, str(E._frozen_tools_dir()))
         import window_gates as _wg
         _limits = json.loads(
@@ -885,6 +899,46 @@ class BoundaryTests(unittest.TestCase):
         state = base / "episode-state.json"
         for stage in E.STAGES:
             kw = {"attestations": attest(stage)}
+            stub = {"artifact": files[stage],
+                    "sha256": _sha(base / files[stage]),
+                    "date": "2026-11-25"}
+            ticks = typed_line_checklist(
+                base, stage, stub, day="2026-11-25")
+            def bind(name):
+                return {"status": "done", "evidence": {
+                    "artifact": name,
+                    "sha256": _sha(base / name)}}
+            if stage == "topic":
+                kw["demand_evidence"] = stub[
+                    "demand_evidence"]
+            if stage == "comparison":
+                kw["comparison_evidence"] = stub[
+                    "comparison_evidence"]
+            if stage == "text_lock":
+                kw["claim_verification"] = stub[
+                    "claim_verification"]
+                ticks["quotes_verified"] = bind(
+                    "quotes-plan.json")
+            if stage == "voice":
+                ticks["single_take"] = bind(
+                    "tts-journal.jsonl")
+                ticks["alignment_checked"] = bind(
+                    "alignment.json")
+            if stage == "scene_sample":
+                ticks["images_licences"] = bind("pool.json")
+                ticks["scenes_built"] = bind(
+                    "preflight-record.json")
+                ticks["sample_built"] = bind(
+                    "samples-manifest.json")
+                ticks["factual_pass"] = bind("triage.md")
+            if stage == "full_render":
+                ticks["render_complete"] = bind(
+                    "full-render-record.json")
+                ticks["final_checks"] = bind(
+                    "run-record.json")
+                ticks["cold_review"] = bind(
+                    "cold-review-triage.json")
+            kw["line_checklist"] = ticks
             if stage == "topic":
                 catalogue.write_text(json.dumps(_cat_doc))
                 kw["catalogue_topic"] = "Fixture Topic"
@@ -961,7 +1015,7 @@ class BoundaryTests(unittest.TestCase):
                                           "rights_status": "PD"}]})
             report = up.verify_state_record(state, video)
             self.assertEqual(report["approval_route"],
-                             "lean_release_recompute")
+                             "production_line_all_stages")
 
     def test_stale_qc_block_is_inert_history(self):
         # A leftover block in an old package is not read:
@@ -1230,7 +1284,7 @@ class VisibilityOrderingTests(unittest.TestCase):
             report = {"repair_requests": 3, "video_sha256": "a" * 64,
                       "checked_sha256": "a" * 64,
                       "episode": "e14-panic-1893",
-                      "approval_route": "lean_release_recompute",
+                      "approval_route": "production_line_all_stages",
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
@@ -1369,7 +1423,7 @@ class VisibilityOrderingTests(unittest.TestCase):
             report = {"repair_requests": 0, "video_sha256": "a" * 64,
                       "checked_sha256": "a" * 64,
                       "episode": "e14-panic-1893",
-                      "approval_route": "lean_release_recompute",
+                      "approval_route": "production_line_all_stages",
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
@@ -1476,7 +1530,7 @@ class CatalogueBlockingTests(unittest.TestCase):
             report = {"repair_requests": 0, "episode": episode,
                       "video_sha256": "a" * 64,
                       "checked_sha256": "a" * 64,
-                      "approval_route": "lean_release_recompute",
+                      "approval_route": "production_line_all_stages",
                       "ruling_sha256": None, "qc_status": "advisory",
                       "final_package_date": "2026-12-10",
                       "final_package_sha256": "b" * 64}
@@ -1504,14 +1558,14 @@ class CatalogueBlockingTests(unittest.TestCase):
             doc = json.loads(catalogue.read_text())
         return calls, error, out.getvalue(), doc
 
-    def test_unclaimed_upload_is_catalogue_advisory(self):
+    def test_unclaimed_upload_blocks_catalogue(self):
+        # Family 6: disagreement blocks every packet.
         calls, error, out, _doc = self.run_visibility(
             ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
-        self.assertIsNone(error)
-        self.assertIn("SIMULATED_NEW_PUBLICATION", out)
-        self.assertIn("catalogue advisory", out)
+        self.assertIsNotNone(error)
+        self.assertIn("SIMULATED_NEW_PUBLICATION", str(error))
         self.assertIn("catalogue_step", calls)
-        self.assertIn("update_video_status", calls)
+        self.assertNotIn("update_video_status", calls)
 
     def test_append_precedes_compare_and_visibility(self):
         calls, error, out, doc = self.run_visibility(
@@ -1539,7 +1593,7 @@ class CatalogueBlockingTests(unittest.TestCase):
             record["catalogue_verification"]["comparison"]
             ["unclaimed_uploads"], [])
 
-    def test_fabricated_label_is_catalogue_advisory(self):
+    def test_fabricated_label_blocks_catalogue(self):
         # Verification round 2 (2026-12-05): the
         # entry's video_id is real and claimed, but its
         # topic label is fabricated — the title half of
@@ -1554,11 +1608,11 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
-            self.assertIsNone(error)
-            self.assertIn("title_mismatches", out)
-            self.assertIn("update_video_status", calls)
+            self.assertIsNotNone(error)
+            self.assertIn("title_mismatches", str(error))
+            self.assertNotIn("update_video_status", calls)
 
-    def test_bare_year_label_is_catalogue_advisory(self):
+    def test_bare_year_label_blocks_catalogue(self):
         # Round 7 (re-attack A3): the entry's topic
         # replaced by the bare year '1929' — its digits
         # match the channel title 'The Crash of 1929'
@@ -1575,11 +1629,11 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls, error, out, _doc = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
-            self.assertIsNone(error)
-            self.assertIn("title_mismatches", out)
-            self.assertIn("update_video_status", calls)
+            self.assertIsNotNone(error)
+            self.assertIn("title_mismatches", str(error))
+            self.assertNotIn("update_video_status", calls)
 
-    def test_rerun_after_advisory_is_not_wedged(self):
+    def test_rerun_after_block_is_not_wedged(self):
         # A blocked publication appended the episode;
         # once the channel disagreement is resolved the
         # re-run must not refuse on its own append.
@@ -1589,8 +1643,8 @@ class CatalogueBlockingTests(unittest.TestCase):
             calls1, error1, _o1, _d1 = self.run_visibility_on(
                 catalogue,
                 ["OLD1", "VID", "SIMULATED_NEW_PUBLICATION"])
-            self.assertIsNone(error1)
-            self.assertIn("update_video_status", calls1)
+            self.assertIsNotNone(error1)
+            self.assertNotIn("update_video_status", calls1)
             calls2, error2, _o2, doc2 = \
                 self.run_visibility_on(catalogue,
                                        ["OLD1", "VID"])
@@ -1951,6 +2005,12 @@ class RulingRouteTests(unittest.TestCase):
         self.ruling = d / "gate5-ruling.json"
         self._write_ruling(self.ruling_doc)
         self.stages = {
+            stage: {"artifact": "full-render-record.json",
+                    "sha256": hashlib.sha256(
+                        json.dumps(render_doc).encode()
+                    ).hexdigest()}
+            for stage in E.STAGES}
+        self.stages.update({
             "text_lock": {
                 "artifact": "narration.txt",
                 "sha256": hashlib.sha256(
@@ -1961,7 +2021,7 @@ class RulingRouteTests(unittest.TestCase):
                 "artifact": "full-render-record.json",
                 "sha256": hashlib.sha256(
                     json.dumps(render_doc).encode()
-                ).hexdigest()}}
+                ).hexdigest()}})
         self.state = d / "episode-state.json"
         self._write_state(self.stages)
         self.verified_stages = []
@@ -2017,7 +2077,7 @@ class RulingRouteTests(unittest.TestCase):
         self.assertIsNone(binding["ruling_sha256"])
         self.assertEqual(binding["final_package_sha256"], stages["final_package"]["sha256"])
 
-    def test_hash_only_route_unchanged_identity(self):
+    def test_production_line_route_identity(self):
         package = dict(self.contract)
         (self.dir / "final-package-record.json").write_text(json.dumps(package))
         stages = dict(self.stages)
@@ -2025,19 +2085,18 @@ class RulingRouteTests(unittest.TestCase):
             "sha256": hashlib.sha256(json.dumps(package).encode()).hexdigest()}
         self._write_state(stages)
         report = up.verify_state_record(self.state, self.video)
-        self.assertEqual(report["approval_route"], "lean_release_recompute")
+        self.assertEqual(report["approval_route"], "production_line_all_stages")
         self.assertIsNone(report["ruling_sha256"])
         self.assertEqual(report["final_package_sha256"], stages["final_package"]["sha256"])
-        self.assertEqual(self.verified_stages, [])
+        self.assertEqual(self.verified_stages,
+                         list(self.E.STAGES))
 
 
 class FlipRouteTests(unittest.TestCase):
-    """FLIP (owner ruling 2026-12-10): episode 18 is
-    decided by the lean six-category recompute; the
-    state record contributes hash-only identity. From
-    episode 19 (Batch 3) the publish path enforces
-    the production line: every stage must pass
-    episode_state check under current rules."""
+    """Era deletion families 5+6: the publish path
+    enforces the production line for every packet:
+    every stage must pass episode_state check under
+    current rules; identity is hash-bound after."""
 
     def setUp(self):
         system_py = (Path(__file__).resolve().parents[1]
@@ -2077,23 +2136,34 @@ class FlipRouteTests(unittest.TestCase):
         E.verify_stage = lambda path, stage: \
             self.verified.append(stage)
 
-    def test_flip_era_hash_only_identity(self):
-        report = up.verify_state_record(self.state, self.video)
-        self.assertEqual(report["approval_route"],
-                         "lean_release_recompute")
-        self.assertEqual(report["video_sha256"], self.video_sha)
+    def test_missing_stages_refuse_identity_still_hash(self):
+        with self.assertRaisesRegex(up.UploadError,
+                                    "no topic stage"):
+            up.verify_state_record(self.state, self.video)
         self.assertEqual(self.verified, [])
+        # Upload identity (checked deliverable) is
+        # hash-only and asks no stage rules.
         self.assertEqual(
             up.checked_deliverable_sha256(self.state),
             self.video_sha)
         self.assertEqual(self.verified, [])
 
-    def test_flip_era_wrong_film_refuses(self):
+    def test_wrong_film_refuses_after_stage_checks(self):
+        render_sha = hashlib.sha256(
+            (self.dir / "full-render-record.json")
+            .read_bytes()).hexdigest()
+        stages = {stage: {
+            "artifact": "full-render-record.json",
+            "sha256": render_sha, "date": "2026-12-20"}
+            for stage in self.E.STAGES}
+        path = self._state("e18-continental-dollar", stages)
         other = self.dir / "other.mp4"
         other.write_bytes(b"other bytes")
         with self.assertRaisesRegex(up.UploadError,
                                     "does not match"):
-            up.verify_state_record(self.state, other)
+            up.verify_state_record(path, other)
+        self.assertEqual(self.verified,
+                         list(self.E.STAGES))
 
     def test_release_recompute_forwards_audio_master(self):
         # set-visibility --audio-master must reach
@@ -2142,19 +2212,18 @@ class FlipRouteTests(unittest.TestCase):
         path.write_text(json.dumps(state))
         return path
 
-    def test_e19_publish_refuses_missing_stage(self):
-        # Batch 3 item 9: hash-only identity is deleted
-        # for E19+ — a record with only full_render
-        # cannot publish.
+    def test_publish_refuses_missing_stage(self):
+        # Family 6: a record with only full_render
+        # cannot publish, whatever its episode.
         stages = {"full_render": {
             "artifact": "full-render-record.json",
             "sha256": "a" * 64, "date": "2026-12-20"}}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         with self.assertRaisesRegex(
                 up.UploadError, "no topic stage"):
             up.verify_state_record(path, self.video)
 
-    def test_e19_publish_verifies_every_stage(self):
+    def test_publish_verifies_every_stage(self):
         render_sha = hashlib.sha256(
             (self.dir / "full-render-record.json")
             .read_bytes()).hexdigest()
@@ -2162,7 +2231,7 @@ class FlipRouteTests(unittest.TestCase):
             "artifact": "full-render-record.json",
             "sha256": render_sha, "date": "2026-12-20"}
             for stage in self.E.STAGES}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         report = up.verify_state_record(path, self.video)
         self.assertEqual(report["approval_route"],
                          "production_line_all_stages")
@@ -2181,14 +2250,14 @@ class FlipRouteTests(unittest.TestCase):
             [st for st in self.E.STAGES
              if st != "final_package"])
 
-    def test_e19_unticked_stage_refuses_publish(self):
+    def test_unticked_stage_refuses_publish(self):
         # Real verify_stage: an unticked topic stage
         # refuses publication by name.
         stages = {stage: {
             "artifact": "full-render-record.json",
             "sha256": "a" * 64, "date": "2026-12-20"}
             for stage in self.E.STAGES}
-        path = self._state("e19-greenbacks", stages)
+        path = self._state("e18-continental-dollar", stages)
         # Real stage-rule computation.
         def real_verify(pth, stage):
             record = self.E.load(pth)
@@ -2203,13 +2272,12 @@ class FlipRouteTests(unittest.TestCase):
                 "production line refuses publication"):
             up.verify_state_record(path, self.video)
 
-    def test_flip_era_keys_deleted_line_era_remains(self):
-        self.assertFalse(hasattr(up, "FLIP_FROM_DATE"))
-        self.assertFalse(hasattr(up, "_flip_era"))
-        self.assertTrue(up._line_era({"episode": "fixture",
-            "stages": {"full_render": {"date": "2026-12-10"}}}))
-        self.assertFalse(up._line_era(
-            {"episode": "e18-continental-dollar", "stages": {}}))
+    def test_era_keys_deleted(self):
+        for name in ("FLIP_FROM_DATE", "FLIP_FROM_EPISODE",
+                     "_flip_era", "LINE_ENFORCED_FROM_DATE",
+                     "LINE_ENFORCED_FROM_EPISODE",
+                     "_line_era"):
+            self.assertFalse(hasattr(up, name), name)
 
     def test_studio_readback_producer(self):
         def http(method, url, headers):

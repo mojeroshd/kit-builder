@@ -7,6 +7,7 @@ Usage:
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--factual-review FILE] [--demand-evidence FILE]
+      [--comparison-evidence FILE] [--claim-verification FILE]
       [--line-checklist FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
@@ -65,18 +66,21 @@ a JSON file holding the entry's factual_review record
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
 the triage-resolution mechanism (era deletion family 4:
 every open entry).
-A topic stage of episode 19 or later additionally requires
+Every open topic stage additionally requires
 --demand-evidence, a JSON file holding the entry's
 demand_evidence record {query, autocomplete, trends, outlier}
 — each artifact {artifact, sha256} binding the dated, typed
 Gate-1 script output for the exact target query (rule T6;
-E18 and earlier are exempt), or an exceptions-register row
-waiving T6 for the record.
-Every stage of episode 19 or later additionally requires
+era deletion family 6), or an exceptions-register row
+waiving T6 for the record. Every open comparison stage
+requires --comparison-evidence {competitors: [...]} (M1
+per-competitor floor) and every open text_lock stage
+--claim-verification {artifact, sha256} (X8).
+Every open stage additionally requires
 --line-checklist, a JSON file holding the stage's ticked
 production-line checklist {item: {status: done, evidence:
 {artifact, sha256}} or {status: waived, register: ROW}}
-(docs/PRODUCTION-LINE.md; E18 and earlier are exempt).
+(docs/PRODUCTION-LINE.md; era deletion family 6).
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -92,8 +96,8 @@ more than 24 hours before the first seal; شورا decision,
 library tag (e.g. lib-2.12; architecture migration step 6): it is
 written at the record's top level at creation, is covered by the
 state seal, and cannot change mid-episode — a later record
-naming a different version is refused. Legacy records without
-the stage-rules marker are grandfathered and record as before.
+naming a different version is refused. Markerless open records are judged by the same
+one ruleset; closed packets are hash-only.
 """
 import argparse
 import hashlib
@@ -193,6 +197,8 @@ def main(argv=None):
     r.add_argument('--stills-review')
     r.add_argument('--factual-review')
     r.add_argument('--demand-evidence')
+    r.add_argument('--comparison-evidence')
+    r.add_argument('--claim-verification')
     r.add_argument('--line-checklist')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
@@ -301,6 +307,16 @@ def main(argv=None):
                 demand_evidence = json.loads(
                     Path(a.demand_evidence).read_text(
                         encoding='utf-8'))
+            comparison_evidence = None
+            if a.comparison_evidence is not None:
+                comparison_evidence = json.loads(
+                    Path(a.comparison_evidence).read_text(
+                        encoding='utf-8'))
+            claim_verification = None
+            if a.claim_verification is not None:
+                claim_verification = json.loads(
+                    Path(a.claim_verification).read_text(
+                        encoding='utf-8'))
             line_checklist = None
             if a.line_checklist is not None:
                 line_checklist = json.loads(
@@ -341,6 +357,8 @@ def main(argv=None):
                                  stills_review=stills_review,
                                  factual_review=factual_review,
                                  demand_evidence=demand_evidence,
+                                 comparison_evidence=comparison_evidence,
+                                 claim_verification=claim_verification,
                                  line_checklist=line_checklist,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,

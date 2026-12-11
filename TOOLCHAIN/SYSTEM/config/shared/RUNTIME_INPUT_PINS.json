@@ -1641,8 +1641,8 @@
         "bytes": 5844
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/lean_contract.py": {
-        "sha256": "4de6e001786b10cf1eb4ce20bc3e4b91077a99a2fe5de859805e7afe514cb999",
-        "bytes": 102330
+        "sha256": "c83b4ad6ec1c84d4e2a773b0163f24888af7c90fc2f87a722b6eadc236c8f799",
+        "bytes": 102074
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/measure_fonts.py": {
         "sha256": "d0ee3c3aaa69dd119bbc4addc2f4fe2c0404c59260e4de655edddc5d4b4cf7d9",
@@ -2405,8 +2405,8 @@
         "bytes": 269
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/release_check.py": {
-        "sha256": "b54da798779f7f689ca739b4aa4093bd7f3863bb50c88d38fae4b8fe56c95701",
-        "bytes": 46160
+        "sha256": "89b3e0742cfdd4ca1e6eebb02b47ac3d0b58f91f76e679a46181afe705cd2ec8",
+        "bytes": 45037
       },
       "TOOLCHAIN/FROZEN_FORMAT_V1/tools/render_chunks.py": {
         "sha256": "1a979fc63babcef9f8b85ba72f16b27fe6d723d1bc28552b260d63c979b94db8",
@@ -3001,8 +3001,8 @@
         "bytes": 1071
       },
       "TOOLCHAIN/SYSTEM/scripts/python/episode_state.py": {
-        "sha256": "43e4bb942176ecb6d5ec5d046592587283c0d29470fc4e6c83c67e20508002da",
-        "bytes": 519328
+        "sha256": "b74ba2e0d2f8083b2ad14bda94cb0cd6461da826bacbc60fda31c37543d6872f",
+        "bytes": 512148
       },
       "TOOLCHAIN/SYSTEM/scripts/python/evidence_tools.py": {
         "sha256": "ef742e93a412b08875a81f06c9d6e93ac375aaa8b6752f8ccaa5878663c8d974",
@@ -3105,8 +3105,8 @@
         "bytes": 35351
       },
       "TOOLCHAIN/SYSTEM/scripts/python/gating_producers.py": {
-        "sha256": "fc3f84eae3610834f3b1157edec09fd5b90505d19f55b1f7fef1a4d79b3447dc",
-        "bytes": 23337
+        "sha256": "f0a2f6945b15f422f33c31653243224e846271402a9ae0b7e3913b0997dbd407",
+        "bytes": 21947
       },
       "TOOLCHAIN/SYSTEM/scripts/python/handoff_contract.py": {
         "sha256": "9667a1652a17b41b9d6cee6c1a0619c59cec3c100fa92891a2fdf73bb36d4265",
@@ -3305,8 +3305,8 @@
         "bytes": 13002
       },
       "TOOLCHAIN/SYSTEM/scripts/python/youtube_upload.py": {
-        "sha256": "4b2822dfcdc2997095a748777d03b74367b96623ba96d98649076d80bee7b7b1",
-        "bytes": 121375
+        "sha256": "7c83d36cec724d3f670738239f65560b5f0b3ced7d0566a76ba2fe820689706b",
+        "bytes": 119246
       },
       "TOOLCHAIN/SYSTEM/unified_workflow.py": {
         "sha256": "570c65cd914cde0066df80595e2071a89a17ab7a94c4dbc28d0a42bb0336b8c5",
