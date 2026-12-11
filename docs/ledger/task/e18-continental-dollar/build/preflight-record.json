@@ -1,14 +1,14 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-10T21:00:28.603751+00:00",
+ "created": "2026-12-11T00:29:05.821975+00:00",
  "episode": 18,
- "shotlist_sha256": "10d26d95252f5279c2b4cee0f852973f782ca653b34f1c532c6ede51bb0fbdd7",
- "data_sha256": "66b5db6eb22d5bef045fec5bad3d212bc3ae73ecb7b689f1f22040efaa7689b8",
+ "shotlist_sha256": "448611ee91bdaf27271670a07e2e1874317e0261da29e288652c640f73a075fd",
+ "data_sha256": "1b103a0f6f82d23f0111af9ef11777165470c6cd426e2dfa75e5f1937220e5e2",
  "pool_sha256": "acf5dac44381566a0039fd08916af3057a86a1562f9c277847997e040f75e3c7",
  "cues_sha256": "d67caca00d59d03cccbaea8620105c6dda1e23cb33ee561f83feb0e80549291c",
- "manifest_sha256": "72ad894cb0d871a9827b24d9c58872c500027a5b62b3eeb8445d2f611dab9a0d",
- "manifest_540p_sha256": "cd2e3eb9a5e9c9a34e0310f6b93bedb230ddb93cc32702af4b6d1e6ba2c06491",
- "pack_sha256": "29399f93475239823c0ff3b565be11e6997c9e67c2a3ac030494ba10008a7d53",
+ "manifest_sha256": "643e74f74046ff456c613b0516f12263c798263352868a85a15170c86ed3a5a2",
+ "manifest_540p_sha256": "5610784058d5737f639f185a272b4e2b6a64d668ed7ebba780ad2f1f48b9bd84",
+ "pack_sha256": "461be5f9db80a180e5e0c1fbfb5861598b747f157e9d0fdd60f577b2f8774cbe",
  "pack_dir": "/home/hatch/workspace/studio-work/runtime/e18/preflight-work/stills-pack",
  "stills_dir": "/home/hatch/workspace/studio-work/runtime/e18/scenes/stills",
  "fps": 30,
@@ -69,16 +69,16 @@
     "faces": [
      {
       "box": [
-       791.771484375,
-       648.2431793212891,
-       382.6109161376953,
-       450.44737243652344
+       787.341552734375,
+       636.6387176513672,
+       404.97862243652344,
+       463.49122619628906
       ],
       "source": "detector",
-      "dy": 0.0669267214441589,
-      "end_h_frac": 0.5004633689228329,
-      "start_h_frac": 0.43376413642035594,
-      "asset_share": 0.20145231325425914,
+      "dy": 0.11489731420805177,
+      "end_h_frac": 0.5149555635626606,
+      "start_h_frac": 0.44632488448531543,
+      "asset_share": 0.20728587933644413,
       "start_shows": [
        "top",
        "bottom"
@@ -2875,16 +2875,16 @@
     "faces": [
      {
       "box": [
-       465.5107727050781,
-       379.6503601074219,
-       108.88957977294922,
-       140.9504852294922
+       463.3249816894531,
+       382.9027099609375,
+       109.26648712158203,
+       138.9705352783203
       ],
       "source": "detector",
       "dy": null,
-      "end_h_frac": 0.15660676932411116,
-      "start_h_frac": 0.13573009688765914,
-      "asset_share": 0.09926090509119168,
+      "end_h_frac": 0.15440689349699638,
+      "start_h_frac": 0.1338234784161603,
+      "asset_share": 0.0978665741396622,
       "start_shows": [],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
@@ -2895,16 +2895,16 @@
      },
      {
       "box": [
-       760.3802490234375,
-       371.98162841796875,
-       107.1842041015625,
-       139.01930236816406
+       1042.9140625,
+       290.5836181640625,
+       104.92866516113281,
+       145.13784790039062
       ],
       "source": "detector",
       "dy": null,
-      "end_h_frac": 0.15446107746363782,
-      "start_h_frac": 0.13387043931749132,
-      "asset_share": 0.09790091716067892,
+      "end_h_frac": 0.16125924951110787,
+      "start_h_frac": 0.13976237205222802,
+      "asset_share": 0.1022097520425286,
       "start_shows": [],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
@@ -2915,16 +2915,16 @@
      },
      {
       "box": [
-       1043.1258544921875,
-       293.3820495605469,
-       98.97795867919922,
-       139.26180267333984
+       759.452392578125,
+       371.1725158691406,
+       108.06421661376953,
+       138.40870666503906
       ],
       "source": "detector",
       "dy": null,
-      "end_h_frac": 0.15473051384969821,
-      "start_h_frac": 0.13410395812988282,
-      "asset_share": 0.09807169202347876,
+      "end_h_frac": 0.15378265893762919,
+      "start_h_frac": 0.13328245827003762,
+      "asset_share": 0.09747092018664723,
       "start_shows": [],
       "overflow_start_px": 0.0,
       "overflow_end_px": 0.0,
@@ -2934,7 +2934,7 @@
       "incidental_findings": []
      }
     ],
-    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.157 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
+    "scope_reason": "faces measured on the backing, none material \u2014 the largest is 0.161 of the frame height at either state and none is the focal's aim; the framing neither targets nor can lose a face (round 9)",
     "scope_proven": true
    },
    {
@@ -9248,11 +9248,11 @@
   "scanned": [
    {
     "file": "/home/hatch/workspace/studio-work/kit-wt-e18/docs/ledger/task/e18-continental-dollar/build/samples.mp4",
-    "sha256": "e95f7556447f8d75b68d540e7385044cd47bddd5d2032e0b7d98810d608d4521"
+    "sha256": "4e302a02759df2e044dd6e545e0a24161dde613684046cfcf9845662e531f0af"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e18/samples/mix-mastered.wav",
-    "sha256": "3f1a775e7211e6e192340980d81052ec024815835d788de5d5c3907e7f143145"
+    "sha256": "2629fc5e042753fae52dac1b7e3159526d7c4894946fcd075bc3d426cb0fa5fc"
    },
    {
     "file": "/home/hatch/workspace/studio-work/runtime/e18/voice/candidates/P1-r49.wav",
@@ -9264,7 +9264,7 @@
   "tool": "audio_denylist"
  },
  "face_stage": {
-  "records_sha256": "398e2939d7de7aa61baae3e09645c4e0540519567a844142146e0258964b0657",
+  "records_sha256": "7caa5ae803818d37081aeadd47e66205c91e760b9e3a38e7c06acb3f0e8233ff",
   "assets": [
    "doc-constitution.jpg",
    "doc-continental-bill.jpg",
@@ -9457,7 +9457,7 @@
   {
    "shot_id": "E18_03",
    "key_still": "E18_03__final.png",
-   "key_still_sha256": "0cb0e26c59f0c1007d9f1fe96be8bc2b945e5f316caa8ad34c9b650752da901a",
+   "key_still_sha256": "6f0e84d644ab0d249e8122124fc00ede170e2588817d2a901399589c896bbd4c",
    "frame_in_shot": 145,
    "fps": 30
   },
@@ -9625,7 +9625,7 @@
   {
    "shot_id": "E18_27",
    "key_still": "E18_27__final.png",
-   "key_still_sha256": "3e32b9a0f14a20533d5bca52d154764fc38701c12c646af8e81965f67a2c3438",
+   "key_still_sha256": "4d8269f3a78bc8a230af94d2abc122edbf8c6e18029ed1dbd957537a30add8db",
    "frame_in_shot": 234,
    "fps": 30
   },
@@ -10223,14 +10223,14 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 791.77,
-       "y": 648.24,
-       "w": 382.61,
-       "h": 450.45,
-       "score": 0.8732
+       "x": 787.34,
+       "y": 636.64,
+       "w": 404.98,
+       "h": 463.49,
+       "score": 0.8605
       },
       "review": false,
-      "eye_path": "landmarks",
+      "eye_path": "band",
       "derivation": {
        "chain": "photo",
        "cover_scale": 1.0,
@@ -10243,72 +10243,51 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 762.0,
-        "y": 325.56,
-        "w": 397.92,
-        "h": 468.47
+        "x": 757.4,
+        "y": 313.49,
+        "w": 421.18,
+        "h": 482.03
        },
        "30": {
-        "x": 768.82,
-        "y": 313.82,
-        "w": 419.71,
-        "h": 494.12
+        "x": 763.97,
+        "y": 301.09,
+        "w": 444.25,
+        "h": 508.43
        },
        "60": {
-        "x": 775.78,
-        "y": 301.85,
-        "w": 441.92,
-        "h": 520.27
+        "x": 770.66,
+        "y": 288.45,
+        "w": 467.75,
+        "h": 535.33
        },
        "90": {
-        "x": 779.24,
-        "y": 295.88,
-        "w": 453.0,
-        "h": 533.31
+        "x": 774.0,
+        "y": 282.14,
+        "w": 479.48,
+        "h": 548.76
        },
        "120": {
-        "x": 780.67,
-        "y": 293.42,
-        "w": 457.56,
-        "h": 538.69
+        "x": 775.38,
+        "y": 279.54,
+        "w": 484.31,
+        "h": 554.29
        },
        "146": {
-        "x": 781.17,
-        "y": 292.57,
-        "w": 459.13,
-        "h": 540.54
+        "x": 775.85,
+        "y": 278.65,
+        "w": 485.97,
+        "h": 556.19
        }
       },
-      "max_width_px": 459.13,
-      "max_width_frac": 0.23913,
+      "max_width_px": 485.97,
+      "max_width_frac": 0.25311,
       "max_width_frame": 146,
       "max_coverage": 0.0
      }
     ],
     "violations": [],
     "adjudicated": [],
-    "review_band": [
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 1217.95,
-       "y": 1479.45,
-       "w": 203.07,
-       "h": 250.27,
-       "score": 0.3234
-      }
-     },
-     {
-      "carrier": 0,
-      "raw": {
-       "x": 717.8,
-       "y": 685.91,
-       "w": 207.94,
-       "h": 304.0,
-       "score": 0.3102
-      }
-     }
-    ],
+    "review_band": [],
     "glance": [],
     "cross_check_review": [],
     "incomplete_reasons": []
@@ -23240,11 +23219,11 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 465.51,
-       "y": 379.65,
-       "w": 108.89,
-       "h": 140.95,
-       "score": 0.8481
+       "x": 463.32,
+       "y": 382.9,
+       "w": 109.27,
+       "h": 138.97,
+       "score": 0.8622
       },
       "review": false,
       "eye_path": "landmarks",
@@ -23260,74 +23239,74 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 422.69,
-        "y": 231.8,
-        "w": 113.25,
-        "h": 146.59
+        "x": 420.42,
+        "y": 235.18,
+        "w": 113.64,
+        "h": 144.53
        },
        "30": {
-        "x": 416.66,
-        "y": 223.14,
-        "w": 116.43,
-        "h": 150.71
+        "x": 414.32,
+        "y": 226.61,
+        "w": 116.83,
+        "h": 148.59
        },
        "60": {
-        "x": 407.44,
-        "y": 209.91,
-        "w": 121.29,
-        "h": 157.0
+        "x": 405.0,
+        "y": 213.53,
+        "w": 121.71,
+        "h": 154.79
        },
        "90": {
-        "x": 400.18,
-        "y": 199.49,
-        "w": 125.12,
-        "h": 161.96
+        "x": 397.67,
+        "y": 203.23,
+        "w": 125.55,
+        "h": 159.68
        },
        "120": {
-        "x": 395.43,
-        "y": 192.67,
-        "w": 127.62,
-        "h": 165.2
+        "x": 392.86,
+        "y": 196.48,
+        "w": 128.06,
+        "h": 162.88
        },
        "150": {
-        "x": 392.58,
-        "y": 188.58,
-        "w": 129.13,
-        "h": 167.14
+        "x": 389.99,
+        "y": 192.43,
+        "w": 129.57,
+        "h": 164.8
        },
        "180": {
-        "x": 390.96,
-        "y": 186.25,
-        "w": 129.98,
-        "h": 168.25
+        "x": 388.35,
+        "y": 190.13,
+        "w": 130.43,
+        "h": 165.89
        },
        "210": {
-        "x": 390.07,
-        "y": 184.97,
-        "w": 130.45,
-        "h": 168.86
+        "x": 387.45,
+        "y": 188.87,
+        "w": 130.9,
+        "h": 166.49
        },
        "235": {
-        "x": 389.65,
-        "y": 184.38,
-        "w": 130.67,
-        "h": 169.14
+        "x": 387.03,
+        "y": 188.28,
+        "w": 131.12,
+        "h": 166.76
        }
       },
-      "max_width_px": 130.67,
-      "max_width_frac": 0.06806,
+      "max_width_px": 131.12,
+      "max_width_frac": 0.06829,
       "max_width_frame": 235,
-      "max_coverage": 0.0128
+      "max_coverage": 0.0141
      },
      {
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 760.38,
-       "y": 371.98,
-       "w": 107.18,
-       "h": 139.02,
-       "score": 0.7919
+       "x": 1042.91,
+       "y": 290.58,
+       "w": 104.93,
+       "h": 145.14,
+       "score": 0.7908
       },
       "review": false,
       "eye_path": "landmarks",
@@ -23343,62 +23322,62 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 729.36,
-        "y": 223.82,
-        "w": 111.47,
-        "h": 144.58
+        "x": 1023.19,
+        "y": 139.17,
+        "w": 109.13,
+        "h": 150.94
        },
        "30": {
-        "x": 731.94,
-        "y": 214.94,
-        "w": 114.6,
-        "h": 148.64
+        "x": 1034.03,
+        "y": 127.9,
+        "w": 112.19,
+        "h": 155.19
        },
        "60": {
-        "x": 735.88,
-        "y": 201.36,
-        "w": 119.39,
-        "h": 154.85
+        "x": 1050.59,
+        "y": 110.7,
+        "w": 116.88,
+        "h": 161.66
        },
        "90": {
-        "x": 738.99,
-        "y": 190.68,
-        "w": 123.16,
-        "h": 159.74
+        "x": 1063.63,
+        "y": 97.15,
+        "w": 120.57,
+        "h": 166.77
        },
        "120": {
-        "x": 741.03,
-        "y": 183.68,
-        "w": 125.62,
-        "h": 162.94
+        "x": 1072.17,
+        "y": 88.28,
+        "w": 122.98,
+        "h": 170.11
        },
        "150": {
-        "x": 742.24,
-        "y": 179.48,
-        "w": 127.1,
-        "h": 164.85
+        "x": 1077.28,
+        "y": 82.96,
+        "w": 124.43,
+        "h": 172.11
        },
        "180": {
-        "x": 742.94,
-        "y": 177.1,
-        "w": 127.94,
-        "h": 165.95
+        "x": 1080.2,
+        "y": 79.93,
+        "w": 125.25,
+        "h": 173.25
        },
        "210": {
-        "x": 743.32,
-        "y": 175.79,
-        "w": 128.41,
-        "h": 166.55
+        "x": 1081.8,
+        "y": 78.27,
+        "w": 125.7,
+        "h": 173.88
        },
        "235": {
-        "x": 743.5,
-        "y": 175.18,
-        "w": 128.62,
-        "h": 166.82
+        "x": 1082.54,
+        "y": 77.5,
+        "w": 125.91,
+        "h": 174.17
        }
       },
-      "max_width_px": 128.62,
-      "max_width_frac": 0.06699,
+      "max_width_px": 125.91,
+      "max_width_frac": 0.06558,
       "max_width_frame": 235,
       "max_coverage": 0.0
      },
@@ -23406,14 +23385,14 @@
       "carrier": 0,
       "source": "detector",
       "raw": {
-       "x": 1043.13,
-       "y": 293.38,
-       "w": 98.98,
-       "h": 139.26,
-       "score": 0.5056
+       "x": 759.45,
+       "y": 371.17,
+       "w": 108.06,
+       "h": 138.41,
+       "score": 0.7856
       },
-      "review": true,
-      "eye_path": "landmarks",
+      "review": false,
+      "eye_path": "band",
       "derivation": {
        "chain": "photo",
        "cover_scale": 1.0,
@@ -23426,62 +23405,62 @@
       "violations": [],
       "derived_at": {
        "0": {
-        "x": 1023.41,
-        "y": 142.08,
-        "w": 102.94,
-        "h": 144.83
+        "x": 728.39,
+        "y": 222.98,
+        "w": 112.39,
+        "h": 143.95
        },
        "30": {
-        "x": 1034.26,
-        "y": 130.9,
-        "w": 105.83,
-        "h": 148.9
+        "x": 730.95,
+        "y": 214.07,
+        "w": 115.55,
+        "h": 147.99
        },
        "60": {
-        "x": 1050.83,
-        "y": 113.81,
-        "w": 110.25,
-        "h": 155.12
+        "x": 734.85,
+        "y": 200.46,
+        "w": 120.37,
+        "h": 154.17
        },
        "90": {
-        "x": 1063.87,
-        "y": 100.36,
-        "w": 113.73,
-        "h": 160.01
+        "x": 737.92,
+        "y": 189.75,
+        "w": 124.17,
+        "h": 159.03
        },
        "120": {
-        "x": 1072.41,
-        "y": 91.56,
-        "w": 116.01,
-        "h": 163.22
+        "x": 739.94,
+        "y": 182.73,
+        "w": 126.66,
+        "h": 162.22
        },
        "150": {
-        "x": 1077.53,
-        "y": 86.28,
-        "w": 117.37,
-        "h": 165.14
+        "x": 741.14,
+        "y": 178.52,
+        "w": 128.15,
+        "h": 164.13
        },
        "180": {
-        "x": 1080.45,
-        "y": 83.27,
-        "w": 118.15,
-        "h": 166.23
+        "x": 741.83,
+        "y": 176.13,
+        "w": 128.99,
+        "h": 165.22
        },
        "210": {
-        "x": 1082.05,
-        "y": 81.62,
-        "w": 118.58,
-        "h": 166.84
+        "x": 742.21,
+        "y": 174.82,
+        "w": 129.46,
+        "h": 165.81
        },
        "235": {
-        "x": 1082.79,
-        "y": 80.86,
-        "w": 118.77,
-        "h": 167.11
+        "x": 742.38,
+        "y": 174.21,
+        "w": 129.68,
+        "h": 166.09
        }
       },
-      "max_width_px": 118.77,
-      "max_width_frac": 0.06186,
+      "max_width_px": 129.68,
+      "max_width_frac": 0.06754,
       "max_width_frame": 235,
       "max_coverage": 0.0
      }
@@ -50828,28 +50807,6 @@
     }
    },
    {
-    "shot_id": "E18_03",
-    "kind": "review_band",
-    "face": {
-     "x": 1217.95,
-     "y": 1479.45,
-     "w": 203.07,
-     "h": 250.27,
-     "score": 0.3234
-    }
-   },
-   {
-    "shot_id": "E18_03",
-    "kind": "review_band",
-    "face": {
-     "x": 717.8,
-     "y": 685.91,
-     "w": 207.94,
-     "h": 304.0,
-     "score": 0.3102
-    }
-   },
-   {
     "shot_id": "E18_04",
     "kind": "marginal",
     "face": {
@@ -52530,17 +52487,6 @@
      "w": 11.57,
      "h": 14.14,
      "score": 0.3783
-    }
-   },
-   {
-    "shot_id": "E18_27",
-    "kind": "marginal",
-    "face": {
-     "x": 1043.13,
-     "y": 293.38,
-     "w": 98.98,
-     "h": 139.26,
-     "score": 0.5056
     }
    },
    {
@@ -56423,9 +56369,9 @@
    "limit_s": 0.3,
    "checked_pairs": 181,
    "worst": {
-    "shot_id": "E18_04",
-    "plate": "E18_04:value-label-plate",
-    "backed": "E18_04:value-label",
+    "shot_id": "E18_15",
+    "plate": "E18_15:caption-plate",
+    "backed": "E18_15:caption",
     "lead_s": 0.0,
     "raw_lead_s": 0.167,
     "limit_s": 0.3
@@ -56561,7 +56507,7 @@
   "dir": "/home/hatch/workspace/studio-work/runtime/e18/scenes/stills",
   "render_step": "host-render: stills rendered by the host project between the geometry and pack layers, from the manifest this record binds (manifest_sha256)",
   "count": 279,
-  "fingerprint": "bac4a2a286c1e000418d50a421dd089bbf7b632bd8a2e291f7665c4dd46c376e",
+  "fingerprint": "f9f35e5f0341400f8ad8a1bb50b65f83fcc48d50ced631ea52ea2440da367173",
   "files": [
    {
     "name": "E18_01__final.png",
@@ -56589,15 +56535,15 @@
    },
    {
     "name": "E18_03__final.png",
-    "sha256": "0cb0e26c59f0c1007d9f1fe96be8bc2b945e5f316caa8ad34c9b650752da901a"
+    "sha256": "6f0e84d644ab0d249e8122124fc00ede170e2588817d2a901399589c896bbd4c"
    },
    {
     "name": "E18_03__mid.png",
-    "sha256": "5caf4fde237e536ed96be8f90f213cb9e4ca8ec9fef4c10d4afa718a95c72784"
+    "sha256": "c9067e7413813b444aed0e122b972d41ebfd1c3595532f58ff8268a03d3757ff"
    },
    {
     "name": "E18_03__start.png",
-    "sha256": "f764c67cc32fdae3298689bffb316db6f41aff943a455c09092df77b54200b0d"
+    "sha256": "d97e74b961e04ab39fd91d0e040783bc27baec0ed2e90c805fc5f71ca082e32b"
    },
    {
     "name": "E18_04__final.png",
@@ -56605,11 +56551,11 @@
    },
    {
     "name": "E18_04__mid.png",
-    "sha256": "81d84015881ff7a54630990cec20a99d3215f9cf8c3ee46809d4a8452bdf9cff"
+    "sha256": "f93cc43792b1472beeb948a2a15207fe423e6a3ab38ac7e00e5183fac692e113"
    },
    {
     "name": "E18_04__start.png",
-    "sha256": "3dd2eabe4d85da8d48afa3fca4dd61b8d66595d91b01993c8ac5343469a4b461"
+    "sha256": "cdbf2bd8fa7c8a37fb076c04b089ab46151a33919647cfc02c1f4b96623aa9e2"
    },
    {
     "name": "E18_05__final.png",
@@ -56877,15 +56823,15 @@
    },
    {
     "name": "E18_27__final.png",
-    "sha256": "3e32b9a0f14a20533d5bca52d154764fc38701c12c646af8e81965f67a2c3438"
+    "sha256": "4d8269f3a78bc8a230af94d2abc122edbf8c6e18029ed1dbd957537a30add8db"
    },
    {
     "name": "E18_27__mid.png",
-    "sha256": "4534d04be469edf8cea375269a58109c44ff8efcaf3eb757655bde7288b35dd4"
+    "sha256": "43eebfe459fe76a425099f03d0ddd9eaff8a735db89431313fba453c5177282e"
    },
    {
     "name": "E18_27__start.png",
-    "sha256": "66ac5c3e9e86f0cce7bc5c14295b326630c05a947f180c7c298b2c0827fdc448"
+    "sha256": "5a216bf8e20a19df185ad85e5236f8e2efa0a50ed2862d9af7eca3674db3967c"
    },
    {
     "name": "E18_28__final.png",
@@ -57682,7 +57628,7 @@
   ]
  },
  "receipt": {
-  "run_id": "7d92b1c4d0d703bd",
+  "run_id": "38fda67f9ca18309",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -57706,8 +57652,8 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "ed0cdcbbf491265b46dd9fe7e1fb22c1190c0ba5",
-   "dirty": false
+   "commit": "1b341b51526bccc942f8f4ee2bcd74812b2a004c",
+   "dirty": true
   },
   "exit_status": "complete"
  },
@@ -57962,8 +57908,8 @@
   }
  },
  "record_shape": "ws3-structured/1",
- "inputs_sha256": "310d11575152431e4541689c1b126af000e370030e9e1143c600c7a77cda3111",
- "tool_commit": "ed0cdcbbf491265b46dd9fe7e1fb22c1190c0ba5",
+ "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
+ "tool_commit": "1b341b51526bccc942f8f4ee2bcd74812b2a004c",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -58028,5 +57974,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "69dc96a2b58bfba8ec64b2ee48cbd54abc2c28bc13f8dc398ab81197c75a434b"
+ "record_sha256": "eeff37bf420e4747bd5b929ac098b1abf499bee079f541c1b2cb88a17afe5c12"
 }
