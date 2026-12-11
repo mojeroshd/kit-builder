@@ -3,15 +3,50 @@
  "schema": 1,
  "episode": 18,
  "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
- "tool_commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
+ "tool_commit": "7f7ee69bcda3d86826cad988515a1e38ade45c29",
  "verdicts": {
   "stage.p2_channel_identity": "PASS",
   "stage.t5_catalogue_maintenance": "PASS",
   "stage.v3_tts_route": "PASS",
-  "stage.x3_narration_numbers": "PASS",
+  "stage.x3_narration_numbers": "FAIL",
   "stage.x5_exact_quote": "FAIL"
  },
  "findings": [
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'ninety-five million' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'ninety-five million' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'twenty' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'twelve' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'twenty' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration figure 'ninety-five million' binds no claim ledger value and no declared rounding of one"
+  },
+  {
+   "check_id": "stage.x3_narration_numbers",
+   "kind": "failure",
+   "text": "narration year '2026' is accounted by no claim-ledger claim and no date exemption"
+  },
   {
    "check_id": "stage.x5_exact_quote",
    "kind": "failure",
