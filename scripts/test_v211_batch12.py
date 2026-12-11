@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.11 Batch 12 (W2 + W3-lite) fixtures.
+"""v2.11 Batch 12 (W2) fixtures.
 
 W2 — dependency-aware invalidation on the full-render
 path (render_chunks.py): a chunk whose inputs are
@@ -11,14 +11,7 @@ evidence is caught. The clean-vs-incremental comparison
 runs on its trimmed schedule and detects a planted
 1-frame defect.
 
-W3-lite — the synchronous dispatch runner
-(dispatch_runner.py): registered steps run sequentially
-against a hash-bound artifact; a superseded artifact
-hash discards the run's results; a step overrunning its
-timeout is killed (INCOMPLETE, no leaked child); steps
-carrying a dispatch estimate consume Singleton 42's
-quota guard (quota_guard.py) — boxes by default,
-refusal when no pool fits, refusal when unguarded.
+Removed 2026-12-10 (verifier item 7): the dispatch_runner / run_rollup fixtures — both tools were deleted in the dead-cluster round (deac89f3, no live code imports or invokes them), so fixtures driving them can only fail on a missing file. The remaining fixtures are unchanged.
 
 Every fixture drives the real CLIs end-to-end (the
 Batch 8 acceptance rule) against the Batch 11
@@ -38,14 +31,6 @@ invocation log — the checker does not grade itself.
          evidence / altered chunk bytes)
   B12-7  clean-vs-incremental comparison (due + honest;
          1-frame plant; not-due)
-  B12-8  runner: sequential order, committed results,
-         valid tal-run-record
-  B12-9  runner: superseded artifact hash discards
-  B12-10 runner: timeout kills the step's whole process
-         group (INCOMPLETE, no leaked child)
-  B12-11 runner: quota guard consumption (refusal,
-         boxes default + settle, unguarded refusal)
-
 Usage: python3 scripts/test_v211_batch12.py
 Exit 0 when every expectation holds.
 """
@@ -62,7 +47,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TOOLS = ROOT / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools"
 DRIVER = TOOLS / "render_chunks.py"
-RUNNER = TOOLS / "dispatch_runner.py"
 
 FAKE_REMOTION = """#!/bin/sh
 echo "$1" >> "$TAL_RENDER_FAKE_LOG"
@@ -505,179 +489,6 @@ def main() -> int:
                f"{outcomes.get(('clean_compare', 'schedule'))} "
                f"log {log_before}->{len(h4.log_lines())}")
 
-        # ---------- W3-lite: the dispatch runner ----------
-        rdir = td / "runner"
-        rdir.mkdir()
-
-        def write_steps(name, steps):
-            p = rdir / name
-            p.write_text(json.dumps(steps))
-            return p
-
-        def appender(log, text):
-            return [sys.executable, "-c",
-                    "import sys; open(sys.argv[1], 'a')"
-                    ".write(sys.argv[2] + '\\n')",
-                    str(log), text]
-
-        # B12-8: sequential order + committed results
-        artifact = rdir / "artifact.bin"
-        artifact.write_bytes(b"artifact-v1")
-        order_log = rdir / "order.log"
-        steps = write_steps("steps-order.json", [
-            {"name": n, "command": appender(order_log, n),
-             "timeout_s": 10}
-            for n in ("step1", "step2", "step3")])
-        rec_path = rdir / "record-order.json"
-        r = run([str(RUNNER), "--artifact", str(artifact),
-                 "--steps", str(steps), "--record",
-                 str(rec_path)])
-        rec = json.loads(rec_path.read_text()) \
-            if rec_path.exists() else {}
-        expect("B12-8 steps run sequentially in registered "
-               "order; results committed in a valid "
-               "tal-run-record bound to the artifact hash",
-               r.returncode == 0
-               and order_log.exists()
-               and order_log.read_text().splitlines()
-               == ["step1", "step2", "step3"]
-               and rec.get("schema") == "tal-run-record"
-               and rec.get("record_sha256") == self_hash(rec)
-               and rec.get("artifact_sha256")
-               == sha256_file(artifact)
-               and rec.get("outcome") == "PASS"
-               and [p.get("name") for p in rec.get("phases", [])]
-               == ["step1", "step2", "step3"]
-               and all(p.get("outcome") == "PASS"
-                       and not p.get("discarded")
-                       for p in rec.get("phases", [])),
-               f"rc={r.returncode} rec={rec} "
-               f"{r.stdout[-300:]} {r.stderr[-300:]}")
-
-        # B12-9: superseded artifact hash discards
-        artifact2 = rdir / "artifact2.bin"
-        artifact2.write_bytes(b"artifact-v1")
-        order2 = rdir / "order2.log"
-        steps2 = write_steps("steps-supersede.json", [
-            {"name": "mutate",
-             "command": [sys.executable, "-c",
-                         "import sys; open(sys.argv[1], 'w')"
-                         ".write('v2')", str(artifact2)],
-             "timeout_s": 10},
-            {"name": "after", "command": appender(order2, "after"),
-             "timeout_s": 10}])
-        rec2_path = rdir / "record-supersede.json"
-        r = run([str(RUNNER), "--artifact", str(artifact2),
-                 "--steps", str(steps2), "--record",
-                 str(rec2_path)])
-        rec2 = json.loads(rec2_path.read_text()) \
-            if rec2_path.exists() else {}
-        phases2 = rec2.get("phases", [])
-        expect("B12-9 artifact superseded mid-run: the step's "
-               "result is DISCARDED, later steps do not run, "
-               "the job records BLOCKED",
-               r.returncode == 2
-               and rec2.get("outcome") == "BLOCKED"
-               and len(phases2) == 1
-               and phases2[0].get("discarded") is True
-               and not order2.exists(),
-               f"rc={r.returncode} rec={rec2} "
-               f"{r.stdout[-300:]} {r.stderr[-300:]}")
-
-        # B12-10: timeout plant (no leaked child)
-        hb = rdir / "heartbeat.txt"
-        hb_code = ("import sys, time; p = sys.argv[1]; "
-                   "t = time.time() + 30\n"
-                   "while time.time() < t:\n"
-                   "    open(p, 'a').write('x')\n"
-                   "    time.sleep(0.2)\n")
-        step_code = ("import subprocess, sys, time; "
-                     "subprocess.Popen([sys.executable, '-c', "
-                     "sys.argv[1], sys.argv[2]]); time.sleep(30)")
-        steps3 = write_steps("steps-timeout.json", [
-            {"name": "sleeper",
-             "command": [sys.executable, "-c", step_code,
-                         hb_code, str(hb)],
-             "timeout_s": 1}])
-        rec3_path = rdir / "record-timeout.json"
-        t0 = time.monotonic()
-        r = run([str(RUNNER), "--artifact", str(artifact),
-                 "--steps", str(steps3), "--record",
-                 str(rec3_path)])
-        wall = time.monotonic() - t0
-        rec3 = json.loads(rec3_path.read_text()) \
-            if rec3_path.exists() else {}
-        hb_mtime = hb.stat().st_mtime_ns if hb.exists() else None
-        time.sleep(1.6)
-        hb_mtime2 = hb.stat().st_mtime_ns if hb.exists() else None
-        expect("B12-10 step overrunning its timeout is killed "
-               "with its whole process group: INCOMPLETE, "
-               "exit 3, no leaked child",
-               r.returncode == 3 and wall < 10
-               and rec3.get("outcome") == "INCOMPLETE"
-               and rec3.get("phases", [{}])[0].get("outcome")
-               == "INCOMPLETE"
-               and hb_mtime is not None
-               and hb_mtime == hb_mtime2,
-               f"rc={r.returncode} wall={wall:.1f} rec={rec3} "
-               f"hb {hb_mtime} -> {hb_mtime2}")
-
-        # B12-11: quota guard consumption
-        store = rdir / "quota.json"
-        store.write_text(json.dumps({"pools": {
-            "actions": {"capacity": 10, "used": 0, "reserved": 0},
-            "boxes": {"capacity": 20, "used": 0, "reserved": 0}}}))
-        side = rdir / "side-effect.log"
-        steps4 = write_steps("steps-quota-big.json", [
-            {"name": "big", "command": appender(side, "big"),
-             "timeout_s": 10, "estimate_minutes": 999}])
-        rec4_path = rdir / "record-quota-big.json"
-        r = run([str(RUNNER), "--artifact", str(artifact),
-                 "--steps", str(steps4), "--record",
-                 str(rec4_path), "--quota-store", str(store)])
-        rec4 = json.loads(rec4_path.read_text()) \
-            if rec4_path.exists() else {}
-        expect("B12-11 estimate exceeding every pool: the "
-               "dispatch is refused (BLOCKED) and the step "
-               "never runs",
-               r.returncode == 2 and not side.exists()
-               and rec4.get("outcome") == "BLOCKED",
-               f"rc={r.returncode} rec={rec4} "
-               f"{r.stdout[-300:]} {r.stderr[-300:]}")
-
-        steps5 = write_steps("steps-quota-fit.json", [
-            {"name": "fit", "command": appender(side, "fit"),
-             "timeout_s": 10, "estimate_minutes": 5}])
-        rec5_path = rdir / "record-quota-fit.json"
-        r = run([str(RUNNER), "--artifact", str(artifact),
-                 "--steps", str(steps5), "--record",
-                 str(rec5_path), "--quota-store", str(store)])
-        rec5 = json.loads(rec5_path.read_text()) \
-            if rec5_path.exists() else {}
-        store_after = json.loads(store.read_text())
-        expect("B12-11 fitting dispatch runs on the default "
-               "route (boxes) and the reservation settles "
-               "into used minutes",
-               r.returncode == 0 and side.exists()
-               and rec5.get("phases", [{}])[0].get("pool")
-               == "boxes"
-               and store_after["pools"]["boxes"]["used"] == 1
-               and store_after["pools"]["boxes"]["reserved"] == 0,
-               f"rc={r.returncode} rec={rec5} "
-               f"store={store_after} {r.stderr[-300:]}")
-
-        rec6_path = rdir / "record-unguarded.json"
-        r = run([str(RUNNER), "--artifact", str(artifact),
-                 "--steps", str(steps5), "--record",
-                 str(rec6_path)])
-        expect("B12-11 a dispatch estimate without the quota "
-               "store is refused at registration (dispatch "
-               "without the guard re-opens 42)",
-               r.returncode != 0 and not rec6_path.exists()
-               and side.exists()
-               and side.read_text().count("fit") == 1,
-               f"rc={r.returncode} rec_exists="
-               f"{rec6_path.exists()} {r.stderr[-300:]}")
 
     print(f"\n{'ALL PASS' if not fails else 'FAILURES: ' + str(len(fails))}")
     for f in fails:

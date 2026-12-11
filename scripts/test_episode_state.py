@@ -3512,17 +3512,23 @@ class VoiceRelocation(EpisodeStateFixture):
                             path=self.record_rel)
 
     def relocation_row(self, **overrides):
+        # Verifier item 6: the register names bindings by
+        # repository-relative artifact path (a whole-component
+        # suffix of the sealed absolute string), never by one
+        # machine's absolute path, and carries a real expiry.
         row = {'id': 'W-REL', 'rule': 'RELOCATION',
                'path': self.record_rel + ' (voice stage only)',
                'reason': 'fixture relocation reason',
-               'owner': 'Nikita', 'expires': '2999-01-01',
+               'owner': 'Nikita', 'expires': '2027-03-02',
                'bindings': [
                    {'field': 'tts_journal',
-                    'artifact': self.journal_abs,
+                    'artifact': '/'.join(
+                        Path(self.journal_abs).parts[-2:]),
                     'sha256': self._sha('tts-journal.jsonl'),
                     'path': 'tts-journal.jsonl'},
                    {'field': 'narration_alignment',
-                    'artifact': self.alignment_abs,
+                    'artifact': '/'.join(
+                        Path(self.alignment_abs).parts[-2:]),
                     'sha256': self._sha('alignment.json'),
                     'path': 'alignment.json'}]}
         row.update(overrides)
@@ -3638,6 +3644,18 @@ class VoiceRelocation(EpisodeStateFixture):
         entry = self.entry()
         entry['sealed_on'] = '2026-12-05T10:00:00+00:00'
         errs = self.errors(entry)
+        self.assertTrue(any('tts_journal' in x and 'escapes' in x
+                            for x in errs), errs)
+
+    def test_wrong_relative_artifact_stays_blocked(self):
+        # A relative artifact that is not a whole-component
+        # suffix of the sealed absolute string names a
+        # different file and confers no exception.
+        row = self.relocation_row()
+        row['bindings'][0]['artifact'] = (
+            'other-episode/tts-journal.jsonl')
+        self.write_register([self.bf_row(), row])
+        errs = self.errors(self.entry())
         self.assertTrue(any('tts_journal' in x and 'escapes' in x
                             for x in errs), errs)
 
@@ -4922,6 +4940,18 @@ class EnforcementDrift(unittest.TestCase):
             return E.stage_rule_errors(record, stage, e, base=base)
 
         fired = {}
+        # T6: topic entry of episode 19 with no demand
+        # evidence bound (verifier item 4).
+        record19 = {'schema': E.SCHEMA,
+                    'episode': 'e19-fixture',
+                    'stage_rules': E.RULES_MARKER, 'stages': {}}
+        fired[('topic', 'T6')] = any(
+            'T6 demand evidence' in x for x in
+            E.stage_rule_errors(
+                record19, 'topic',
+                entry('topic', 'topic.md', '2026-12-10',
+                      '2026-12-10T09:00:00+00:00'),
+                base=base))
         # V1: voice entry with no counts at all.
         fired[('voice', 'V1')] = any(
             'synthesis_requests' in x for x in errs(
@@ -7827,24 +7857,477 @@ class AuditSeals(EpisodeStateFixture):
         real = json.loads(
             (ROOT / 'docs/series-catalogue.json').read_text(
                 encoding='utf-8'))
-        self.assertEqual(E.catalogue_consistency_errors(real),
+        # Pin today (verifier item 5): scheduled
+        # publish_dates are judged against the day this
+        # fixture describes, not the wall clock — the
+        # past-dated check has its own test below.
+        def errors(cat, **kw):
+            return E.catalogue_consistency_errors(
+                cat, today='2026-12-10', **kw)
+        self.assertEqual(errors(real),
                          [])
         stale = json.loads(json.dumps(real))
         stale['queue'].insert(0, {
             'topic': real['published'][-1]['topic'],
             'card_title': 'STALE'})
         self.assertTrue(any('already published' in e for e in
-                            E.catalogue_consistency_errors(
+                            errors(
                                 stale)))
         gap = json.loads(json.dumps(real))
         gap['published'][-1]['n'] += 1
         self.assertTrue(any('numbered 1..N' in e for e in
-                            E.catalogue_consistency_errors(gap)))
+                            errors(gap)))
         both = json.loads(json.dumps(real))
         both['in_production'] = dict(real['queue'][0])
         self.assertTrue(any('still stands in the queue' in e
                             for e in
-                            E.catalogue_consistency_errors(both)))
+                            errors(both)))
+        # Freshness (verifier verdict 2026-12-10): the
+        # internal check alone passed E15 standing as
+        # scheduled after it published. With a channel
+        # read-back mapping supplied, that shape flags.
+        read_back = {e['video_id']: 'published'
+                     for e in real['published']}
+        self.assertEqual(
+            errors(
+                real, channel_read_back=read_back), [])
+        stale = json.loads(json.dumps(real))
+        last = stale['published'].pop()
+        stale['scheduled'].insert(0, {
+            'n': last['n'], 'topic': last['topic'],
+            'publish_date': '2026-12-10'})
+        # Internal consistency alone cannot see it...
+        self.assertEqual(
+            errors(stale), [])
+        # ...the read-back can: the channel shows the
+        # video published, no published entry claims it.
+        errs = errors(
+            stale, channel_read_back=read_back)
+        self.assertTrue(any(last['video_id'] in e
+                            and 'stale catalogue' in e
+                            for e in errs), errs)
+        # A published entry the channel does not show as
+        # published flags; an empty read-back is not a
+        # pass; a non-mapping read-back fails closed.
+        missing = dict(read_back)
+        missing[last['video_id']] = 'private'
+        errs = errors(
+            real, channel_read_back=missing)
+        self.assertTrue(any('not shown as published' in e
+                            for e in errs), errs)
+        self.assertTrue(errors(
+            real, channel_read_back={}))
+        self.assertTrue(any('not a mapping' in e for e in
+                            errors(
+                                real,
+                                channel_read_back=['x'])))
+        # A scheduled entry carrying a video_id the
+        # channel already shows published flags by name.
+        sched_live = json.loads(json.dumps(real))
+        sched_live['scheduled'][0]['video_id'] = 'VIDX'
+        errs = errors(
+            sched_live,
+            channel_read_back=dict(read_back, VIDX={
+                'status': 'public'}))
+        self.assertTrue(any('already published on the '
+                            'channel read-back' in e
+                            for e in errs), errs)
+        # Scheduled numbering / duplication is internal.
+        bad_sched = json.loads(json.dumps(real))
+        bad_sched['scheduled'][0]['n'] += 5
+        self.assertTrue(any('scheduled entries must be '
+                            'numbered' in e for e in
+                            errors(
+                                bad_sched)))
+
+    def test_catalogue_past_dated_scheduled_flags(self):
+        # Verifier item 5 (2026-12-10): a scheduled entry
+        # whose publish_date has passed is stale by the
+        # calendar alone — no channel read-back needed.
+        # `today` is injectable; default is the real today.
+        real = json.loads(
+            (ROOT / 'docs/series-catalogue.json').read_text(
+                encoding='utf-8'))
+        first = real['scheduled'][0]
+        # The day before its publish date: clean. On the
+        # publish date itself: not past-dated. The day
+        # after: flagged, naming the entry and both dates.
+        self.assertEqual(
+            E.catalogue_consistency_errors(
+                real, today='2026-12-11'), [])
+        self.assertFalse(any(
+            'past' in e or 'before today' in e for e in
+            E.catalogue_consistency_errors(
+                real, today=first['publish_date'])))
+        errs = E.catalogue_consistency_errors(
+            real, today='2026-12-13')
+        self.assertTrue(any(
+            first['topic'] in e
+            and first['publish_date'] in e
+            and 'before today 2026-12-13' in e
+            for e in errs), errs)
+        # A date object works as today too.
+        from datetime import date as _date
+        self.assertTrue(any(
+            'before today' in e for e in
+            E.catalogue_consistency_errors(
+                real, today=_date(2026, 12, 13))))
+        # No parseable publish_date cannot prove it is
+        # not past-dated; an unparseable today fails
+        # closed instead of silently judging nothing.
+        undated = json.loads(json.dumps(real))
+        del undated['scheduled'][0]['publish_date']
+        self.assertTrue(any(
+            'no parseable publish_date' in e for e in
+            E.catalogue_consistency_errors(
+                undated, today='2026-12-10')))
+        self.assertTrue(any(
+            'today parameter' in e for e in
+            E.catalogue_consistency_errors(
+                real, today='not-a-date')))
+
+
+class ComparisonFloorGate(EpisodeStateFixture):
+    """Verifier item 2 (2026-12-10): from episode 19 the
+    comparison seal refuses unless every selected
+    competitor carries a typed hash-bound transcript or
+    a recorded no-captions record AND a commentThreads
+    comments artifact with its recorded count (zero
+    honest). E18 — sealed at 1/5 transcripts + 6
+    comments under the thinner audit-seal check — is
+    exempt from the floor and never re-judged."""
+
+    VIDS = ('competitor1', 'competitor2', 'competitor3')
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e19-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'comparison.md').write_text(
+            'comparison\n', encoding='utf-8')
+
+    def _entry(self, evidence=None):
+        raw = (self.packet / 'comparison.md').read_bytes()
+        converted = E.CONVERTED_ATTESTATION_RULES.get(
+            'comparison', ())
+        entry = {'artifact': 'comparison.md',
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': '2026-12-10', 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': [
+                     a for a in attest('comparison')
+                     if a['rule'] not in converted]}
+        if evidence is not None:
+            entry['comparison_evidence'] = evidence
+        return entry
+
+    def _errors(self, entry, episode='e19-fixture'):
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(
+            record, 'comparison', entry,
+            base=self.packet, record_path=self.state)
+
+    def _transcript(self, vid):
+        rel = 'transcripts/' + vid + '.txt'
+        path = self.packet / rel
+        path.parent.mkdir(exist_ok=True)
+        raw = ('transcript of ' + vid + '\n').encode()
+        path.write_bytes(raw)
+        return {'artifact': rel,
+                'sha256': hashlib.sha256(raw).hexdigest(),
+                'origin': 'agent_fetched',
+                'method': 'yt-dlp captions',
+                'date': '2026-12-10'}
+
+    def _comments(self, vid, texts, **over):
+        rel = 'comments/' + vid + '/comments.json'
+        path = self.packet / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        doc = {'schema': 'timeledger.comments.v1',
+               'date': '2026-12-10', 'video_id': vid,
+               'source': 'YouTube Data API v3 '
+                         'commentThreads.list '
+                         'order=relevance',
+               'comments': [{'text': t} for t in texts]}
+        doc.update(over.pop('doc', {}))
+        raw = (json.dumps(doc) + '\n').encode()
+        path.write_bytes(raw)
+        binding = {'artifact': rel,
+                   'sha256': hashlib.sha256(raw).hexdigest(),
+                   'count': len(texts),
+                   'route': 'commentThreads.list '
+                            '(scripts/comment_mining.py)'}
+        binding.update(over)
+        return binding
+
+    def _evidence(self, rows=None):
+        if rows is None:
+            rows = [{'video_id': vid,
+                     'transcript': self._transcript(vid),
+                     'comments': self._comments(
+                         vid, ['why?', 'source?'])}
+                    for vid in self.VIDS]
+        return {'competitors': rows}
+
+    def test_floor_complete_evidence_passes(self):
+        self.assertEqual(
+            self._errors(self._entry(self._evidence())), [])
+
+    def test_floor_missing_one_transcript_refuses(self):
+        # The E18 shape at E19: 2 of 3 transcripts bound,
+        # the third competitor named with comments only.
+        rows = self._evidence()['competitors']
+        del rows[2]['transcript']
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any(
+            self.VIDS[2] in e and 'no-captions' in e
+            for e in errs), errs)
+        # No comparison_evidence at all refuses too.
+        errs = self._errors(self._entry())
+        self.assertTrue(any('comparison_evidence' in e
+                            for e in errs), errs)
+
+    def test_floor_no_captions_record_passes(self):
+        rows = self._evidence()['competitors']
+        rows[1] = {
+            'video_id': self.VIDS[1],
+            'no_captions': {
+                'method': 'yt-dlp captions + Innertube '
+                          'timedtext',
+                'date': '2026-12-10',
+                'detail': 'no caption tracks exist for '
+                          'this video'},
+            'comments': self._comments(self.VIDS[1], [])}
+        # Zero comments, recorded honestly as count 0
+        # over an empty list, passes beside it.
+        self.assertEqual(
+            self._errors(self._entry(
+                {'competitors': rows})), [])
+
+    def test_floor_comments_below_floor_refuses(self):
+        # Recorded count the artifact does not carry.
+        rows = self._evidence()['competitors']
+        rows[0]['comments']['count'] = 50
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any(
+            self.VIDS[0] in e and 'count is recorded as 50'
+            in e for e in errs), errs)
+        # No comments binding for one competitor.
+        rows = self._evidence()['competitors']
+        del rows[1]['comments']
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any(
+            self.VIDS[1] in e and 'comments artifact' in e
+            for e in errs), errs)
+        # Empty-text rows do not inflate the count.
+        rows = self._evidence()['competitors']
+        rows[2]['comments'] = self._comments(
+            self.VIDS[2], ['real', ''])
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any('no text' in e for e in errs),
+                        errs)
+
+    def test_floor_comments_wrong_route_refuses(self):
+        rows = self._evidence()['competitors']
+        rows[0]['comments']['route'] = 'innertube collector'
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any(
+            'does not name the standing commentThreads '
+            'route' in e for e in errs), errs)
+        # The artifact's own source must name it too, and
+        # the artifact must be this competitor's.
+        rows = self._evidence()['competitors']
+        rows[1]['comments'] = self._comments(
+            self.VIDS[1], ['x'],
+            doc={'source': 'scraped page',
+                 'video_id': self.VIDS[0]})
+        errs = self._errors(self._entry(
+            {'competitors': rows}))
+        self.assertTrue(any(
+            'comments artifact source' in e
+            for e in errs), errs)
+        self.assertTrue(any(
+            'not this competitor' in e for e in errs),
+            errs)
+
+    def test_floor_e18_exempt(self):
+        # E18's sealed shape (1 typed transcript + a
+        # comments artifact, no comparison_evidence)
+        # still passes at E18 — pre-floor era, never
+        # re-judged — and the same packet refuses at E19.
+        tdir = self.packet / 'transcripts'
+        tdir.mkdir(exist_ok=True)
+        raw = b'only one transcript\n'
+        (tdir / 'c1.txt').write_bytes(raw)
+        (tdir / 'manifest.json').write_text(json.dumps({
+            'items': [{'file': 'c1.txt',
+                       'type': 'transcript',
+                       'origin': 'agent_fetched',
+                       'method': 'yt-dlp captions',
+                       'date': '2026-12-10',
+                       'sha256': hashlib.sha256(
+                           raw).hexdigest()}]}),
+            encoding='utf-8')
+        (self.packet / 'comments.json').write_text(
+            json.dumps({'comments': [
+                {'text': 'c' + str(i)} for i in range(6)]}),
+            encoding='utf-8')
+        self.assertEqual(
+            self._errors(self._entry(),
+                         episode='e18-fixture'), [])
+        errs = self._errors(self._entry(),
+                            episode='e19-fixture')
+        self.assertTrue(any('M1 evidence' in e
+                            for e in errs), errs)
+
+
+class DemandEvidenceGate(EpisodeStateFixture):
+    """Verifier item 4 (2026-12-10): from episode 19 the
+    topic seal refuses without dated, typed, hash-bound
+    autocomplete + Trends + outlier artifacts for the
+    exact target query (rule T6), or a T6 register waiver.
+    E18 (in production) and earlier are exempt."""
+
+    QUERY = 'what were greenbacks'
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e19-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'topic.md').write_text(
+            'topic brief\n', encoding='utf-8')
+
+    def _artifact(self, name, doc):
+        raw = (json.dumps(doc) + '\n').encode()
+        (self.packet / name).write_bytes(raw)
+        return {'artifact': name,
+                'sha256': hashlib.sha256(raw).hexdigest()}
+
+    def _evidence(self, **over):
+        docs = {
+            'autocomplete': {
+                'schema': 'timeledger.gate1-autocomplete.v1',
+                'date': '2026-12-10', 'query': 'what were',
+                'source': 'suggestqueries.google.com',
+                'suggestions': [self.QUERY]},
+            'trends': {
+                'schema': 'timeledger.gate1-trends.v1',
+                'date': '2026-12-10', 'query': self.QUERY,
+                'direction': 'flat', 'values': [10, 12]},
+            'outlier': {
+                'schema': 'timeledger.gate1-outlier.v1',
+                'date': '2026-12-10', 'query': self.QUERY,
+                'videos': [{'video_id': 'x'}],
+                'small_channel_outliers': []},
+        }
+        docs.update(over)
+        evidence = {'query': self.QUERY}
+        for kind, doc in docs.items():
+            if doc is not None:
+                evidence[kind] = self._artifact(
+                    kind + '-2026-12-10.json', doc)
+        return evidence
+
+    def _errors(self, entry, episode='e19-fixture'):
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER, 'stages': {}}
+        return E.stage_rule_errors(
+            record, 'topic', entry, base=self.packet,
+            record_path=self.state)
+
+    def _entry(self, evidence=None):
+        raw = (self.packet / 'topic.md').read_bytes()
+        entry = {'artifact': 'topic.md',
+                 'sha256': hashlib.sha256(raw).hexdigest(),
+                 'date': '2026-12-10', 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00',
+                 'attestations': attest('topic')}
+        if evidence is not None:
+            entry['demand_evidence'] = evidence
+        return entry
+
+    def test_no_demand_evidence_refuses(self):
+        errs = self._errors(self._entry())
+        self.assertTrue(any('T6 demand evidence' in e
+                            and 'no demand_evidence' in e
+                            for e in errs), errs)
+
+    def test_missing_each_artifact_refuses(self):
+        for kind in ('autocomplete', 'trends', 'outlier'):
+            with self.subTest(kind=kind):
+                errs = self._errors(self._entry(
+                    self._evidence(**{kind: None})))
+                self.assertTrue(any(
+                    'no ' + kind + ' artifact' in e
+                    for e in errs), errs)
+
+    def test_complete_demand_evidence_passes(self):
+        self.assertEqual(
+            self._errors(self._entry(self._evidence())), [])
+
+    def test_register_waiver_passes(self):
+        doc = json.loads(
+            self.register_path.read_text(encoding='utf-8'))
+        rel = self.state.resolve().relative_to(
+            self.register_path.resolve().parents[1]).as_posix()
+        doc['exceptions'].append(register_row(
+            'W-T6', rule='T6',
+            path=rel + ' (topic stage only)'))
+        self.register_path.write_text(json.dumps(doc),
+                                      encoding='utf-8')
+        self.assertEqual(self._errors(self._entry()), [])
+
+    def test_pre_e19_and_identityless_exempt(self):
+        for episode in ('e18-fixture', 'e17-fixture',
+                        'fixture'):
+            errs = self._errors(self._entry(),
+                                episode=episode)
+            self.assertFalse(any('T6' in e for e in errs),
+                             (episode, errs))
+
+    def test_attack_shapes_refuse(self):
+        # Hash drift after binding.
+        evidence = self._evidence()
+        (self.packet / 'trends-2026-12-10.json').write_text(
+            '{}', encoding='utf-8')
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('trends artifact SHA-256' in e
+                            for e in errs), errs)
+        # Untyped artifact (right hash, wrong schema).
+        evidence = self._evidence(trends={
+            'schema': 'notes', 'date': '2026-12-10',
+            'query': self.QUERY, 'direction': 'flat',
+            'values': [1]})
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('not typed' in e for e in errs),
+                        errs)
+        # Evidence for a different query.
+        evidence = self._evidence(outlier={
+            'schema': 'timeledger.gate1-outlier.v1',
+            'date': '2026-12-10', 'query': 'panic of 1873',
+            'videos': [], 'small_channel_outliers': []})
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any('not the exact target query'
+                            in e for e in errs), errs)
+        # Undated / postdated evidence.
+        for day in ('not-a-date', '2026-12-11'):
+            evidence = self._evidence(autocomplete={
+                'schema':
+                    'timeledger.gate1-autocomplete.v1',
+                'date': day, 'query': 'what were',
+                'suggestions': []})
+            errs = self._errors(self._entry(evidence))
+            self.assertTrue(any('autocomplete artifact' in e
+                                and 'date' in e
+                                for e in errs), (day, errs))
 
 
 if __name__ == '__main__':

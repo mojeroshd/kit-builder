@@ -26,6 +26,29 @@ carries no verdict literals:
 
 Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--spec deliverable-spec.json]
+       [--narration-stem NARR.wav --bed-stem BED.wav]
+       [--text-scan-manifest M.json --text-scan-shotlist S.json
+        --text-scan-pool P.json --text-scan-stills-dir DIR
+        [--text-scan-max-stills N]]
+
+Advisory shadow checks (lean contract, RUNBOOK "final_gates
+advisory additions", wired 2026-12-10 after the external
+verifier found the RUNBOOK claim ahead of the code):
+small_speaker_check and unexpected_text_scan run INSIDE this
+gate when their inputs are supplied, and their verdicts are
+recorded in the gate output on `advisory:` /
+`advisory_detail:` lines. They are ADVISORY: a FAIL,
+INCOMPLETE or NOT_RUN advisory verdict never changes the
+blocking verdict or the exit code — promotion to blocking
+needs two shadow episodes with calibration (RUNBOOK). When
+inputs are absent the check records NOT_RUN with the reason;
+absence is reported, never silently skipped. The text scan
+is bounded: at most --text-scan-max-stills stills (default
+12), evenly sampled across the stills dir, because OCR cost
+was measured at 26 s for one contact sheet (2026-12-10) and
+each still takes several tesseract passes — an unbounded
+scan would put minutes-to-hours on the render path for a
+shadow check.
 """
 import argparse
 import hashlib
@@ -60,6 +83,193 @@ CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
 # E18 render run 48647188602, flash edges at 11.667-11.967 s
 # blocked the join against the ruling.
 ADVISORY_CHECKS = frozenset({"flash"})
+# Advisory shadow checks (see module docstring): recorded
+# in the output, never part of the blocking verdict.
+ADVISORY_CHECK_IDS = ("small_speaker_check",
+                      "unexpected_text_scan")
+# OCR bound: stills sampled for the text scan when the
+# caller does not say otherwise (26 s/sheet measured).
+TEXT_SCAN_DEFAULT_MAX_STILLS = 12
+ADVISORY_TIMEOUT_S = 900
+
+
+def blocking_fails(checks, check_ids):
+    """The blocking verdict's fail list: ONLY the blocking
+    check ids count. Advisory results live outside `checks`
+    entirely, so no advisory verdict can reach this list —
+    the separation is structural, not a flag a caller can
+    forget."""
+    return [x for cid in check_ids
+            if cid not in ADVISORY_CHECKS
+            for x in checks[cid]]
+
+
+def _advisory_run(cmd, timeout=ADVISORY_TIMEOUT_S):
+    """One advisory subprocess: (returncode, stdout+stderr).
+    A timeout or spawn failure is (-1, reason) — the caller
+    records INCOMPLETE, never a crash of the blocking gate."""
+    try:
+        r = subprocess.run(cmd, capture_output=True,
+                           text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return -1, f"{type(e).__name__}: {e}"
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def _sample_stills_map(manifest_path, stills_dir, max_stills):
+    """{shot_id: [still, ...]} bounded to max_stills stills,
+    evenly sampled over the deterministically sorted still
+    list, so the bound covers the whole episode instead of
+    its first shots. Raises ValueError/OSError on broken
+    inputs; the caller records INCOMPLETE."""
+    manifest = json.loads(
+        Path(manifest_path).read_text(encoding="utf-8"))
+    ids = sorted((s["shot_id"] for s in manifest["shots"]),
+                 key=len, reverse=True)
+    pairs = []
+    for f in sorted(Path(stills_dir).iterdir()):
+        if f.suffix.lower() not in (".png", ".jpg", ".jpeg"):
+            continue
+        for sid in ids:
+            if f.name == f"{sid}{f.suffix}" or (
+                    f.name.startswith(sid)
+                    and not f.name[len(sid)].isalnum()):
+                pairs.append((sid, f))
+                break
+    if max_stills and len(pairs) > max_stills:
+        step = len(pairs) / max_stills
+        pairs = [pairs[int(i * step)]
+                 for i in range(max_stills)]
+    out = {}
+    for sid, f in pairs:
+        out.setdefault(sid, []).append(str(f))
+    return out
+
+
+def run_advisory_checks(args, spec_path, runner=None):
+    """Run the advisory shadow checks; returns a list of
+    {id, verdict, detail} in ADVISORY_CHECK_IDS order.
+    Verdicts: PASS / FAIL / INCOMPLETE / NOT_RUN. This
+    function never raises: a broken advisory input is an
+    INCOMPLETE advisory result, not a gate crash."""
+    runner = runner or _advisory_run
+    results = []
+
+    narration = getattr(args, "narration_stem", None)
+    bed = getattr(args, "bed_stem", None)
+    if narration and bed:
+        rc, out = runner(
+            [sys.executable,
+             str(HERE / "small_speaker_check.py"),
+             "--narration", str(narration),
+             "--bed", str(bed),
+             "--spec", str(spec_path),
+             "--label", "final_gates-advisory"])
+        verdict = {0: "PASS", 1: "FAIL"}.get(rc, "INCOMPLETE")
+        tail = [ln for ln in out.splitlines() if ln.strip()]
+        results.append({
+            "id": "small_speaker_check", "verdict": verdict,
+            "detail": (tail[-1][:300] if tail
+                       else f"exit {rc}, no output")})
+    else:
+        missing = [n for n, v in (("--narration-stem", narration),
+                                  ("--bed-stem", bed)) if not v]
+        results.append({
+            "id": "small_speaker_check", "verdict": "NOT_RUN",
+            "detail": "inputs not supplied: "
+                      + ", ".join(missing)})
+
+    manifest = getattr(args, "text_scan_manifest", None)
+    shotlist = getattr(args, "text_scan_shotlist", None)
+    pool = getattr(args, "text_scan_pool", None)
+    stills_dir = getattr(args, "text_scan_stills_dir", None)
+    if manifest and shotlist and pool and stills_dir:
+        max_stills = getattr(args, "text_scan_max_stills", None) \
+            or TEXT_SCAN_DEFAULT_MAX_STILLS
+        try:
+            stills_map = _sample_stills_map(
+                manifest, stills_dir, max_stills)
+        except Exception as e:
+            results.append({
+                "id": "unexpected_text_scan",
+                "verdict": "INCOMPLETE",
+                "detail": f"stills sampling failed: {e}"})
+            return results
+        n_stills = sum(len(v) for v in stills_map.values())
+        if not stills_map:
+            results.append({
+                "id": "unexpected_text_scan",
+                "verdict": "INCOMPLETE",
+                "detail": "no stills in "
+                          f"{stills_dir} map to manifest shots; "
+                          "an empty scan is not a clean scan"})
+            return results
+        import tempfile
+        with tempfile.TemporaryDirectory(
+                prefix="final-gates-text-scan-") as td:
+            map_path = Path(td) / "stills-map.json"
+            map_path.write_bytes(json.dumps(
+                stills_map, indent=1).encode("utf-8"))
+            rc, out = runner(
+                [sys.executable,
+                 str(HERE / "unexpected_text_scan.py"),
+                 "--manifest", str(manifest),
+                 "--shotlist", str(shotlist),
+                 "--pool", str(pool),
+                 "--stills-map", str(map_path)])
+        bound = (f"sampled {n_stills} still(s), bound "
+                 f"{max_stills}")
+        if rc == 0:
+            m = re.search(r"(\d+) undeclared words flagged", out)
+            flags = int(m.group(1)) if m else None
+            if flags is None:
+                verdict, detail = "INCOMPLETE", (
+                    "scan exited 0 but printed no flag count")
+            elif flags:
+                verdict = "FAIL"
+                detail = (f"{flags} undeclared word(s) flagged "
+                          f"for triage; {bound}")
+            else:
+                verdict = "PASS"
+                detail = f"no undeclared words flagged; {bound}"
+        elif rc == 3:
+            verdict, detail = "INCOMPLETE", (
+                f"OCR could not run for some shots; {bound}")
+        elif rc == 1:
+            verdict, detail = "INCOMPLETE", (
+                f"scan inspected nothing or input broken; "
+                f"{bound}")
+        else:
+            verdict, detail = "INCOMPLETE", (
+                f"scan exited {rc}; {bound}")
+        tail = [ln.strip() for ln in out.splitlines()
+                if "FLAG " in ln][:5]
+        if tail:
+            detail += "; " + "; ".join(tail)[:300]
+        results.append({"id": "unexpected_text_scan",
+                        "verdict": verdict, "detail": detail})
+    else:
+        missing = [n for n, v in (
+            ("--text-scan-manifest", manifest),
+            ("--text-scan-shotlist", shotlist),
+            ("--text-scan-pool", pool),
+            ("--text-scan-stills-dir", stills_dir)) if not v]
+        results.append({
+            "id": "unexpected_text_scan", "verdict": "NOT_RUN",
+            "detail": "inputs not supplied: "
+                      + ", ".join(missing)})
+    return results
+
+
+def print_advisory(results):
+    """The advisory record in gate output. Printed on every
+    run — PASS, FAIL, INCOMPLETE and NOT_RUN alike — so the
+    shadow evidence (and its absence) is never silent."""
+    print("advisory: " + " ".join(
+        f"{r['id']}={r['verdict']}" for r in results)
+        + " (non-blocking shadow checks; lean contract)")
+    for r in results:
+        print(f"advisory_detail: {r['id']}: {r['detail']}")
 
 # v2.11 Batch 17 (B17-4): the A/V parity bound and the
 # loudness band are CODE CONSTANTS at the settled
@@ -1041,6 +1251,30 @@ def main() -> int:
                          "sync_offset leg (the post-join "
                          "timeline-placement proof, Batch "
                          "14 §7.6)")
+    ap.add_argument("--narration-stem",
+                    help="narration stem for the advisory "
+                         "small_speaker_check (with "
+                         "--bed-stem); advisory only, never "
+                         "blocks")
+    ap.add_argument("--bed-stem",
+                    help="music bed stem for the advisory "
+                         "small_speaker_check")
+    ap.add_argument("--text-scan-manifest",
+                    help="manifest for the advisory "
+                         "unexpected_text_scan (with "
+                         "--text-scan-shotlist/-pool/"
+                         "-stills-dir); advisory only")
+    ap.add_argument("--text-scan-shotlist")
+    ap.add_argument("--text-scan-pool")
+    ap.add_argument("--text-scan-stills-dir",
+                    help="stills dir for the advisory text "
+                         "scan; sampled, never scanned whole")
+    ap.add_argument("--text-scan-max-stills", type=int,
+                    default=TEXT_SCAN_DEFAULT_MAX_STILLS,
+                    help="OCR bound for the advisory text "
+                         "scan (default %(default)s stills, "
+                         "evenly sampled; 26 s/sheet "
+                         "measured 2026-12-10)")
     args = ap.parse_args()
     f = args.file
     try:
@@ -1136,6 +1370,10 @@ def main() -> int:
         for cid in check_ids:
             for x in checks[cid]:
                 print(f"  - {x}")
+        # Advisory shadow checks record even on this early
+        # blocking failure — the shadow evidence is the
+        # point, and it never changes the verdict above.
+        print_advisory(run_advisory_checks(args, args.spec))
         phase("probe")
         print(timing_line())
         return 1
@@ -1284,15 +1522,19 @@ def main() -> int:
         and c in ADVISORY_CHECKS
         else f"{c}=FAIL" if checks[c] else f"{c}=PASS"
         for c in check_ids))
+    # Advisory shadow checks (small_speaker_check,
+    # unexpected_text_scan): invoked and recorded here,
+    # structurally outside the blocking verdict below.
+    advisory = run_advisory_checks(args, args.spec)
+    phase("advisory")
+    print_advisory(advisory)
     print(timing_line())
     for cid in check_ids:
         if cid in ADVISORY_CHECKS:
             for x in checks[cid]:
                 print(f"ADVISORY (owner ruling 2026-11-30, "
                       f"report-only, does not block): {x}")
-    fails = [x for cid in check_ids
-             if cid not in ADVISORY_CHECKS
-             for x in checks[cid]]
+    fails = blocking_fails(checks, check_ids)
     if fails:
         print(f"FINAL GATES FAIL ({len(fails)}):")
         for x in fails:

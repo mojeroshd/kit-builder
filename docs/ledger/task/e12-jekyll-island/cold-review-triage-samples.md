@@ -72,7 +72,7 @@ Gate 4 proceeds to record `scene_sample` on the current preflight PASS
 # Gemini web route — video cold review + triage (added 2026-12-01)
 
 Route: gemini.google.com, cloud browser Environment 1, account
-kokojamboooai@gmail.com (Pro) — the session was already signed in; no
+the agent Google account (Pro) — the session was already signed in; no
 2-Step step arose. File: e12-samples-review.mp4 (14,310,831 bytes),
 verbatim video cold prompt. Raw reply: `gemini-video.md` in this folder.
 Chat: https://gemini.google.com/app/6cfd653f157013ce

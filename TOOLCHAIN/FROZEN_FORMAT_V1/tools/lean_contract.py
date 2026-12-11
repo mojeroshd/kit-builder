@@ -471,7 +471,8 @@ def excused_layers(record):
 # (red-team landed 1, sixth verdict) brought it to 127
 # entries; tool.quota_guard was deleted with the dead
 # dispatch cluster 2026-12-10 (no production consumer),
-# leaving 126 entries. The counts are
+# leaving 126 entries; stage.m1_comparison_evidence
+# (verifier item 8, 2026-12-10) brought it to 127. The counts are
 # pinned by lean_contract_registry_tests.py (AST
 # duplicate-key test: a duplicated dict key would
 # silently drop an entry).
@@ -537,7 +538,7 @@ def excused_layers(record):
 # validator entry, not per family entry. Per-entry
 # blocks_today=True totals 85 (111 after WS2-WS6; 92
 # after the flip demoted the nineteen advisory/shadow
-# blockers).
+# blockers; 93 with stage.m1_comparison_evidence).
 #
 # Consumers today (flip, 2026-12-10): release_check
 # recomputes category_report/release_ready and DECIDES
@@ -1043,6 +1044,30 @@ CHECK_REGISTRY = {
                 'uncontradicted: what it judges is whether '
                 'the film\u2019s claims bind to their '
                 'sources).'},
+    'stage.m1_comparison_evidence': {
+        'home': 'docs/STAGE_RULES.md',
+        'category': 'claim_binding',
+        'role': 'subordinate', 'blocks_today': True,
+        'stages': ('comparison', 'final_package'),
+        'note': 'M1 comparison evidence (verifier item 8, '
+                '2026-12-10): the typed transcript artifact '
+                '(origin/method/date/SHA-256, hash-true) + '
+                'comments artifact, or an M1 register '
+                'waiver, from episode 18. The comparison '
+                'seal machine-checked it (audit finding 1) '
+                'but the flipped release recompute never '
+                're-derived it — attestation coverage read '
+                'only the M1 attestation line, so a packet '
+                'whose transcripts/comments were missing or '
+                'deleted after sealing could release. The '
+                'gating producer now emits this verdict '
+                'from _comparison_evidence_errors and '
+                'release_check accepts it only from that '
+                'document, so missing comparison evidence '
+                'blocks release independently of the seal. '
+                'Categorised claim_binding: the competitor '
+                'evidence is what the gap/claim treatment '
+                'binds to (the D16 placement pattern).'},
     'stage.f7_final_film_cold_review': {
         'home': 'docs/STAGE_RULES.md',
         'category': 'final_viewing',
@@ -1877,9 +1902,12 @@ PRODUCER_CHECK_IDS = tuple(sorted(
 # were producer-less and underived after red-team
 # landed 1 (seventh verdict A pinned 21 producer-less
 # gating ids; check_render.* and stage.f7 were the
-# derivable ones, these nine were not). The producer
+# derivable ones, these nine were not), plus
+# stage.m1_comparison_evidence (verifier item 8: the
+# comparison evidence the release recompute never
+# re-derived). The producer
 # runs the existing computations — episode_state's
-# seal/D12/D16/A4/attestation/trust/adjudication error
+# seal/D12/D16/A4/attestation/trust/adjudication/M1 error
 # functions, youtube_upload.parse_publication_package,
 # package_render_inputs.verify_inputs — and emits ONE
 # bound verdict document (kind 'gating_verdicts')
@@ -1896,6 +1924,7 @@ GATING_PRODUCER_IDS = frozenset({
     'stage.attestation_coverage',
     'stage.seal_trust_bindings',
     'stage.adjudication_release',
+    'stage.m1_comparison_evidence',
     'upload.package_metadata',
     'render.preflight_binding',
 })

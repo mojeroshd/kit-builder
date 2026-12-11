@@ -71,17 +71,22 @@ result: 9 views / 34 subs. Great Depression: dominated by
 
 E18 Continental Dollar is in production; its EndCard already names
 THE GREENBACKS, so Greenbacks is next regardless of score ties.
+This is the ONE production order (reconciled 2026-12-10 after the
+comment-mining re-ranking below): it matches the `queue` in
+`docs/series-catalogue.json` entry for entry, and EndCard NEXT
+titles follow it. The scored table above is the demand ranking the
+re-ranking moved topics from, not a production order.
 
 1. **Greenbacks 1862** — `what were greenbacks`
-2. **Panic of 1873** — `panic of 1873 explained`
-3. **Bretton Woods 1944** — `bretton woods explained`
-4. **Volcker shock 1979** — `volcker shock explained` (news-hook
+2. **Volcker shock 1979** — `volcker shock explained` (news-hook
    title variant if rates are in the news at publish time)
+3. **Bretton Woods 1944** — `bretton woods explained`
+4. **Panic of 1873** — `panic of 1873 explained`
 5. **First Bank 1791** — `first bank of the united states explained`
-6. **Panic of 1819** — `panic of 1819 explained`
-7. **Cross of Gold 1896** — `cross of gold speech explained`
-8. **FDR gold price 1934** — `why did fdr raise the price of gold`
+6. **FDR gold price 1934** — `why did fdr raise the price of gold`
    (chains the only recorded search term, "gold revaluation")
+7. **Panic of 1819** — `panic of 1819 explained`
+8. **Cross of Gold 1896** — `cross of gold speech explained`
 9. **Petrodollar 1974** — `petrodollar explained` (myth-flagging
    required: no 50-year pact claim)
 10. **Savings & loan crisis** — `savings and loan crisis explained`
@@ -126,14 +131,32 @@ E15 2026-12-10T21:00Z, E16 12-12, E17 12-15).
 
 ## Checkpoints (from 2026-12-10 baseline)
 
+Analytics access was unblocked 2026-12-10 (owner re-consented
+with `yt-analytics.readonly` and enabled the YouTube Analytics
+API; live pull verified the same day — 30 days: 41 views, 180
+watch minutes, 0 subscribers gained). The checkpoint crons pull
+the API metrics automatically via
+`scripts/analytics_checkpoint.py`; Studio is read only for the
+studio-only metrics: impressions, CTR, search impressions, and
+Shorts viewed-vs-swiped.
+
 - **Day 7 (2026-12-17):** search impressions ≥2× baseline week;
-  ≥5 distinct search terms recorded in Studio.
+  ≥5 distinct search terms recorded (Analytics API).
 - **Day 14 (2026-12-24):** ≥1,500 impressions / 14 days; search
   views ≥15/week; Shorts median viewed-vs-swiped ≥55%.
 - **Day 30 (2027-01-09):** ≥5,000 impressions / 28 days; CTR ≥4%;
   ≥25 new subscribers; ≥1 video >150 views.
 Miss at day 14 → change topic method before packaging. Thresholds
 are working targets from the four answers, not YouTube benchmarks.
+Evaluation is mechanised in `scripts/analytics_checkpoint.py`
+(metric set, studio-only fields and per-target verdicts:
+docs/CAPABILITIES.md, "Analytics checkpoint pull"). One baseline
+gap is recorded plainly: the 2026-12-10 baseline above holds total
+impressions (489/28 d) but no search-impressions figure for the
+baseline week, so the day-7 "search impressions ≥2×" target is
+not evaluable unless that baseline-week number is read in Studio
+(custom range) and supplied with the checkpoint's Studio fields —
+the script reports it `not_evaluable`, never a guessed pass.
 
 ## Stop-list (recorded 2026-12-10)
 
@@ -243,7 +266,8 @@ the short end — an advantage only if density holds.
 
 ### Re-ranking from this evidence
 
-Greenbacks stays next (EndCard chain). Changes: **Volcker 4→2**
+Greenbacks stays next (EndCard chain). Changes from the demand-score
+table's ranking: **Volcker 4→2**
 (only query with a small-channel mega-outlier and a live present-day
 hook; comment demand proven), **FDR gold price 8→6** (gold
 who-got-rich demand proven at 268k views; chains "gold

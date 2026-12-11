@@ -3727,6 +3727,17 @@ def main() -> int:
                     "this master) by stream copy into "
                     "out/final.mp4 and prove the master's "
                     "identity in it (v2.11, W1)")
+    ap.add_argument("--narration-stem", help="narration stem "
+                    "forwarded to final_gates' advisory "
+                    "small_speaker_check (with --bed-stem); "
+                    "advisory only, never blocks the join")
+    ap.add_argument("--bed-stem", help="music bed stem "
+                    "forwarded to final_gates' advisory "
+                    "small_speaker_check")
+    ap.add_argument("--pool", help="pool JSON forwarded to "
+                    "final_gates' advisory "
+                    "unexpected_text_scan (with --shotlist/"
+                    "--manifest/--stills-dir); advisory only")
     ap.add_argument("--spec", help="deliverable spec for the "
                     "chunk media contract (default: the shipped "
                     "src/deliverable-spec.json); chunk evidence "
@@ -4763,6 +4774,27 @@ def main() -> int:
                    str(Path(args.audio_master).expanduser()),
                    "--spec", args.spec
                    or str(DEFAULT_SPEC_PATH)]
+        # Advisory shadow inputs (2026-12-10 verifier item):
+        # forwarded when supplied; final_gates records
+        # NOT_RUN with the reason when they are absent, and
+        # an advisory FAIL never blocks the join.
+        if args.narration_stem and args.bed_stem:
+            _fg_cmd += ["--narration-stem",
+                        str(Path(args.narration_stem)
+                            .expanduser()),
+                        "--bed-stem",
+                        str(Path(args.bed_stem).expanduser())]
+        if args.pool and args.shotlist and args.manifest \
+                and args.stills_dir:
+            _fg_cmd += ["--text-scan-manifest",
+                        str(Path(args.manifest).expanduser()),
+                        "--text-scan-shotlist",
+                        str(Path(args.shotlist).expanduser()),
+                        "--text-scan-pool",
+                        str(Path(args.pool).expanduser()),
+                        "--text-scan-stills-dir",
+                        str(Path(args.stills_dir)
+                            .expanduser())]
         if (args.plan_frames is None
                 or args.plan_frames == _fg_full_total) \
                 and not _fg_subset \
@@ -5210,6 +5242,14 @@ def main() -> int:
                               "by the gate run")
             if problems:
                 fg_detail += "; " + "; ".join(problems)
+            # Advisory shadow verdicts ride the recorded
+            # detail (never the outcome): the run record
+            # shows small_speaker_check /
+            # unexpected_text_scan ran or honestly did not.
+            _adv = [ln.strip() for ln in _fg_out.splitlines()
+                    if ln.startswith("advisory:")]
+            fg_detail += ("; " + _adv[-1]) if _adv else \
+                "; advisory: NOT REPORTED by the gate run"
             fg_entry.update(
                 outcome=fg_outcome, detail=fg_detail,
                 file_sha256=own_hash,

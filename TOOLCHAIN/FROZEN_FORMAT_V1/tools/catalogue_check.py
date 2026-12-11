@@ -468,6 +468,15 @@ def append_published(catalogue, topic, video_id, aliases=()):
                       "video_id": video_id})
     doc["queue"] = [q for q in doc.get("queue") or []
                     if q.get("topic") != topic]
+    # A scheduled episode that publishes leaves
+    # `scheduled` in the same append (verifier verdict
+    # 2026-12-10: E15 stayed scheduled after publishing
+    # because no writer removed it).
+    if isinstance(doc.get("scheduled"), list):
+        doc["scheduled"] = [
+            s for s in doc["scheduled"]
+            if not (isinstance(s, dict)
+                    and s.get("topic") == topic)]
     # Round 4, E-F lifecycle: publishing the in-production
     # episode clears its marking — the next episode's
     # start_production must find the slot empty.

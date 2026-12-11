@@ -158,6 +158,16 @@ viewer's eye, not a proofreader's:
   or belongs to another era, issuer, or subject — is rejected before use, not
   explained after delivery.
 
+## Image sourcing — Arkivism first, licence from the original page
+
+- [ ] Was **Arkivism (arkivism.com) searched** as the discovery
+      front-end before archive-by-archive hunting, with
+      `arkivism_searched: Y/N` recorded in the pool record
+      (N only with the reason)?
+- [ ] Does every image's licence bind from the **ORIGINAL source
+      page only** — never from Arkivism's public-domain label,
+      which is a pre-filter, not proof?
+
 ## Thumbnails — dramatic scenes, agent-made in Google Flow, exact size
 
 Owner rule changed 2026-12-02: the **agent builds the thumbnail images
@@ -167,7 +177,7 @@ owner's-own-creation-first rule is superseded — do not apply it.)
 - [ ] Is the thumbnail a **dramatic AI-generated scene** (faces, story moment,
       motion) rather than a plain document / photo composite?
 - [ ] Was it made by the agent in **Google Flow** (flow.google.com,
-      jungelmangels@gmail.com): New Project, model **Nano Banana 2.1**,
+      the Flow/Gemini Pro account): New Project, model **Nano Banana 2.1**,
       aspect **16:9**, outputs **x4** (change the x2 default)?
 - [ ] Does every prompt contain the phrase **"YouTube Thumbnail"** (at its
       start or within its text)?

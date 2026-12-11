@@ -6,7 +6,7 @@ Usage:
       [--synthesis-requests N] [--repair-requests N] [--repair-log REF]
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
-      [--factual-review FILE]
+      [--factual-review FILE] [--demand-evidence FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
@@ -17,10 +17,12 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
 stage requires --synthesis-requests (the planned main takes:
-exactly 1 under the single-take rule from 2026-11-29, at most 5
-pieces split at real breath points under the legacy ceiling,
-rule [K06] as amended 2026-11-22 and 2026-12-02) and
---repair-requests (whole-piece regenerations for
+exactly 1 whole take under the single-take rule from
+2026-11-29 — up to 10 whole-take attempts per episode, then
+rotate to the next Gemini key; the legacy multi-piece
+ceiling judges only pre-single-take entries — rule [K06] as
+amended 2026-11-22 and 2026-12-02) and
+--repair-requests (whole-take regenerations for
 proven defects, counted separately from the cap; when above 0,
 --repair-log must reference the repair log), and every stage
 requires --attestations, a JSON file holding one
@@ -73,6 +75,13 @@ a JSON file holding the entry's factual_review record
 rule D16): the fresh-eyes factual viewer pass, hash-bound with
 the triage-resolution mechanism; episodes begun before the date
 (E14 and earlier) are never retro-blocked.
+A topic stage of episode 19 or later additionally requires
+--demand-evidence, a JSON file holding the entry's
+demand_evidence record {query, autocomplete, trends, outlier}
+— each artifact {artifact, sha256} binding the dated, typed
+Gate-1 script output for the exact target query (rule T6;
+E18 and earlier are exempt), or an exceptions-register row
+waiving T6 for the record.
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -94,6 +103,7 @@ the stage-rules marker are grandfathered and record as before.
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -101,6 +111,72 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
                        / 'TOOLCHAIN/SYSTEM/scripts/python'))
 import episode_state as E
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def yield_ledger_due(state_path, stage, repo_root=REPO_ROOT):
+    """Whether recording this stage is an EPISODE CLOSE that
+    must rebuild the yield ledger first (verifier item 7,
+    2026-12-10): the final_package record of a packet that
+    lives in the repo's docs/ledger/task/ tree. Test
+    packets in temp dirs are not episode closes and never
+    rewrite the committed ledger."""
+    if stage != 'final_package':
+        return False
+    try:
+        Path(state_path).resolve().relative_to(
+            (Path(repo_root) / 'docs' / 'ledger' / 'task')
+            .resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def rebuild_yield_ledger(packet_dir, repo_root=REPO_ROOT,
+                         records=None, confirmations=None,
+                         out=None, runner=None):
+    """Rebuild docs/ledger/yield-ledger.md from the run
+    records (the committed packets tree plus this packet,
+    identical duplicates deduped by the builder) with the
+    committed confirmations + historical-catches files.
+    Raises ValueError on any failure — at episode close a
+    ledger that cannot rebuild BLOCKS the final_package
+    record, so the close cannot skip it."""
+    repo_root = Path(repo_root)
+    builder = (repo_root / 'TOOLCHAIN' / 'FROZEN_FORMAT_V1'
+               / 'tools' / 'build_yield_ledger.py')
+    record_paths = [str(p) for p in (records or [])]
+    if not record_paths:
+        record_paths = [str(repo_root / 'docs' / 'ledger'
+                            / 'task'), str(packet_dir)]
+    conf = Path(confirmations) if confirmations else (
+        repo_root / 'docs' / 'ledger'
+        / 'yield-confirmations.json')
+    if not conf.is_file():
+        raise ValueError(
+            'yield ledger: confirmations file missing: '
+            f'{conf} — episode close refuses to rebuild '
+            'the ledger without the human-judgement file '
+            '(an empty JSON list is a valid, honest one)')
+    cmd = [sys.executable, '-B', str(builder),
+           '--records', *record_paths,
+           '--confirmations', str(conf),
+           '--out', str(out or (repo_root / 'docs' / 'ledger'
+                                / 'yield-ledger.md'))]
+    hist = (repo_root / 'docs' / 'ledger'
+            / 'historical-catches.json')
+    if hist.is_file():
+        cmd += ['--historical-catches', str(hist)]
+    run = runner or (lambda c: subprocess.run(
+        c, capture_output=True, text=True))
+    r = run(cmd)
+    if r.returncode != 0:
+        raise ValueError(
+            'yield ledger rebuild failed at episode close '
+            f'(exit {r.returncode}): '
+            + ((r.stdout or '') + (r.stderr or ''))[-500:])
+    return (r.stdout or '').strip()
 
 
 def main(argv=None):
@@ -121,6 +197,7 @@ def main(argv=None):
     r.add_argument('--cold-review')
     r.add_argument('--stills-review')
     r.add_argument('--factual-review')
+    r.add_argument('--demand-evidence')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
     r.add_argument('--preflight')
@@ -137,6 +214,22 @@ def main(argv=None):
                    help='the series catalogue JSON to mark '
                         '(default: docs/series-catalogue.json at '
                         'the repository root)')
+    r.add_argument('--yield-records', nargs='+',
+                   help='final_package only: run-record files/'
+                        'dirs for the episode-close yield-'
+                        'ledger rebuild (default: docs/ledger/'
+                        'task plus this packet); supplying it '
+                        'forces the rebuild even for a packet '
+                        'outside the repo tree')
+    r.add_argument('--yield-confirmations',
+                   help='final_package only: confirmations '
+                        'JSON for the yield-ledger rebuild '
+                        '(default: docs/ledger/'
+                        'yield-confirmations.json)')
+    r.add_argument('--yield-ledger-out',
+                   help='final_package only: ledger output '
+                        'path (default: docs/ledger/'
+                        'yield-ledger.md)')
     v = sub.add_parser('verify')
     v.add_argument('state')
     v.add_argument('transition', choices=E.TRANSITIONS)
@@ -207,6 +300,11 @@ def main(argv=None):
             if a.factual_review is not None:
                 factual_review = json.loads(
                     Path(a.factual_review).read_text(encoding='utf-8'))
+            demand_evidence = None
+            if a.demand_evidence is not None:
+                demand_evidence = json.loads(
+                    Path(a.demand_evidence).read_text(
+                        encoding='utf-8'))
             byte_source = None
             if a.byte_source is not None:
                 byte_source = json.loads(
@@ -221,11 +319,27 @@ def main(argv=None):
                 catalogue_path = str(
                     Path(__file__).resolve().parents[1]
                     / 'docs' / 'series-catalogue.json')
+            # Episode close (verifier item 7): the yield
+            # ledger rebuilds BEFORE the final_package
+            # record is written, and a failed rebuild
+            # blocks the record — the close cannot skip it.
+            # (Rebuilding first is safe even if the record
+            # then refuses on other grounds: the ledger is
+            # an evidence aggregate, not a seal.)
+            if a.stage == 'final_package' and (
+                    a.yield_records
+                    or yield_ledger_due(a.state, a.stage)):
+                print(rebuild_yield_ledger(
+                    Path(a.state).resolve().parent,
+                    records=a.yield_records,
+                    confirmations=a.yield_confirmations,
+                    out=a.yield_ledger_out))
             rec = E.record_stage(a.state, a.stage, a.artifact, a.by, a.date,
                                  checks=checks, attestations=attestations,
                                  cold_review=cold_review,
                                  stills_review=stills_review,
                                  factual_review=factual_review,
+                                 demand_evidence=demand_evidence,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
                                  backfill_register=a.backfill_register,

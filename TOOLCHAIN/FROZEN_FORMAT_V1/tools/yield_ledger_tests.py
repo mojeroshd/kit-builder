@@ -195,9 +195,19 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
 
 
     def test_face_stage_incomplete_records_mid_pipeline(self):
-        # A run that dies mid-pipeline (here: the face stage,
-        # whose detector cannot run in this environment)
-        # still records every layer that ran before it.
+        # A run that dies mid-pipeline (here: the face stage)
+        # still records every layer that ran before it. The
+        # backing asset is deliberately ABSENT from the assets
+        # dir: run_face_stage refuses before the detector is
+        # consulted, in every environment. (The previous
+        # fixture wrote a real blank PNG and assumed the
+        # detector could not run; where cv2 + the YuNet model
+        # ARE present the face stage enumerated it fine, the
+        # run proceeded to the validator, and the span-less
+        # cues fixture failed there with KeyError 'spans' —
+        # green in pinned CI, red on a deps-complete machine,
+        # 2026-12-10. Environment-dependent fixtures are the
+        # defect; the recording behaviour is what is proven.)
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             self._fixture(tmp)
@@ -206,8 +216,7 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
                 "asset": {"file": "a.png"}}]}
             (tmp / "shotlist.json").write_text(
                 json.dumps(shotlist))
-            from PIL import Image
-            Image.new("RGB", (8, 8)).save(tmp / "assets" / "a.png")
+            # NOTE: assets/a.png is NOT created — see above.
             (tmp / "narration.txt").write_text("locked text")
             (tmp / "alignment.json").write_text("{}")
             r = self._run(
@@ -216,6 +225,7 @@ class FailingPreflightSubprocessTests(unittest.TestCase):
             self.assertEqual(r.returncode,
                              sp.cr.EXIT_INCOMPLETE, r.stdout)
             self.assertIn("face stage", r.stdout)
+            self.assertIn("not in the assets dir", r.stdout)
             (row,) = _read_log(tmp / "preflight-runs.jsonl")
             self.assertEqual(row["exit_status"], "INCOMPLETE")
             self.assertEqual(row["failed_layer"], "face_stage")
@@ -435,6 +445,86 @@ class EligibilityHardeningTests(unittest.TestCase):
         line = self._eligibility_line(
             records, check="preflight.word_sync")
         self.assertIn("| eligible |", line)
+
+
+class PendingAndEpisodeCloseTests(unittest.TestCase):
+    """Verifier item 7 (2026-12-10): pending state is honest
+    in the ledger, and the episode-close rebuild is wired
+    into the final_package record so it cannot be skipped."""
+
+    def test_pending_episode_claims_no_evidence(self):
+        text = byl.render({}, {}, 0, 0, pending=[18])
+        self.assertIn("Episode 18: PENDING", text)
+        self.assertIn("Run records reconciled: 0", text)
+
+    def _wrapper(self):
+        import importlib.util
+        root = HERE.parents[2]
+        spec = importlib.util.spec_from_file_location(
+            "episode_state_wrapper",
+            root / "scripts" / "episode_state.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_close_due_only_for_repo_packet_final_package(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            packet = (root / "docs" / "ledger" / "task"
+                      / "e18-x")
+            packet.mkdir(parents=True)
+            state = packet / "episode-state.json"
+            self.assertTrue(w.yield_ledger_due(
+                state, "final_package", repo_root=root))
+            self.assertFalse(w.yield_ledger_due(
+                state, "full_render", repo_root=root))
+            self.assertFalse(w.yield_ledger_due(
+                root / "elsewhere.json", "final_package",
+                repo_root=root))
+
+    def test_rebuild_invokes_builder_and_failure_blocks(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs" / "ledger" / "task").mkdir(
+                parents=True)
+            (root / "docs" / "ledger"
+             / "yield-confirmations.json").write_text("[]")
+            packet = root / "docs" / "ledger" / "task" / "e18-x"
+            packet.mkdir()
+            seen = {}
+
+            def ok_runner(cmd):
+                seen["cmd"] = cmd
+                return SimpleNamespace(
+                    returncode=0, stdout="yield ledger -> x",
+                    stderr="")
+            out = w.rebuild_yield_ledger(
+                packet, repo_root=root, runner=ok_runner)
+            self.assertIn("yield ledger", out)
+            self.assertIn("build_yield_ledger.py",
+                          seen["cmd"][2])
+            self.assertIn(str(packet), seen["cmd"])
+
+            def bad_runner(cmd):
+                return SimpleNamespace(
+                    returncode=1, stdout="", stderr="boom")
+            with self.assertRaises(ValueError):
+                w.rebuild_yield_ledger(
+                    packet, repo_root=root, runner=bad_runner)
+
+    def test_missing_confirmations_blocks_close(self):
+        w = self._wrapper()
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs" / "ledger" / "task").mkdir(
+                parents=True)
+            with self.assertRaises(ValueError):
+                w.rebuild_yield_ledger(
+                    root, repo_root=root,
+                    runner=lambda cmd: SimpleNamespace(
+                        returncode=0, stdout="", stderr=""))
 
 
 if __name__ == "__main__":

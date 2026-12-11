@@ -33,7 +33,6 @@ CLASSIFICATION = {
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/spacegrotesk-OFL.txt': ('data', 'license text'),
     'TOOLCHAIN/requirements-publication.txt': ('data', 'dependency list'),
-    'docs/TEST_RUN.txt': ('data', 'historical test output'),
     'docs/audit/cleanup-regressions.txt': ('data', 'historical test output'),
     'docs/audit/migration-redteam-pack-2026-12-10/answer-6-migration-design.md': ('history', 'historical audit evidence'),
     'docs/audit/migration-redteam-pack-2026-12-10/placement-audit-synthesis-2026-12-09.md': ('history', 'historical audit evidence'),
@@ -373,7 +372,8 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
 # the register quotes the replaced wording as history.
 ACTIVE_PROSE_DOCS = ('docs/RULES.md', 'docs/STAGE_RULES.md', 'docs/RUNBOOK.md',
                      'docs/CHANNEL.md', 'docs/AGENT-DOCTRINE.md', 'PROJECT.md',
-                     'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md')
+                     'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md',
+                     'docs/CAPABILITIES.md')
 SUPERSEDED_PHRASES = (
     'one video per day', 'within the daily cap', 'next free daily slot',
     'repository must be private', 'Both repos stay private',
@@ -383,6 +383,30 @@ SUPERSEDED_PHRASES = (
     'tie sparse varied sound effects', 'SFX varied, sparse',
     'do not render or publish video', 'Do not deliver an image or asset list',
     'DONE_WITH_CONCERNS', 'The owner approves the locked script',
+    # Verifier verdict 2026-12-10: the RUNBOOK's legacy
+    # three-competitor cap, and the seeding stop-list item
+    # the owner reversed the same day (DECISIONS entry
+    # carries the 'active wording replaced:' line).
+    'Select at most three competitor videos',
+    'at most three competitor videos',
+    'No routine Reddit/Quora link posting',
+    # Analytics unblocked 2026-12-10 (owner re-consented with
+    # yt-analytics.readonly, YouTube Analytics API enabled, live
+    # pull verified): the CAPABILITIES blocker wording is history,
+    # never present tense again.
+    'Analytics API BLOCKED on scope',
+    'today every Analytics row is 403-blocked',
+    '403-blocked and Studio-filled',
+)
+
+# Named-route mandates banned from the skills archive too
+# (verifier verdict 2026-12-10: cold-review mandated
+# Gemini web for the F8 stills review; F7/F8 say any
+# independent reviewer route actually run counts).
+SKILL_BANNED_PHRASES = (
+    'Gemini web (mandatory',
+    'the Gemini web route is mandatory',
+    'the ChatGPT web route is required',
 )
 
 
@@ -390,6 +414,55 @@ def superseded_phrase_errors(documents):
     return [f'Superseded phrase in {name}: {phrase}'
             for name, text in documents.items() for phrase in SUPERSEDED_PHRASES
             if phrase.lower() in text.lower()]
+
+
+# Reversal template, per entry (verifier item 5, 2026-12-10).
+# The DECISIONS header template (mandatory from 2026-12-10)
+# requires every entry that reverses/replaces standing wording
+# to carry an 'active wording replaced:' line; the old test only
+# proved the phrase exists SOMEWHERE in the file, so a reversal
+# entry could omit it and pass. Scope, deliberately: entries
+# whose entry date is AFTER 2026-12-10 bind — the
+# template arrived that day and 13 of its 14 entries legitimately
+# lack the line, and the append-only register is not retro-failed
+# (the era pattern used across the seals). The entry date is the
+# heading's FIRST date (a schedule range later in the heading is
+# not the entry date); a backfill heading naming a later
+# recorded/strengthened date binds by that date, so backdating
+# the decision date does not dodge the line. Undated entries bind
+# too, except the one standing entry that predates the template.
+# Within scope EVERY entry carries the line — a reversal names
+# each file/rule changed and the phrases removed (added above as
+# banned fixtures), a non-reversal writes 'none' — because a
+# marker-word scope ('reversal'/'superseded' in the text) is
+# dodged by simply not using the marker word.
+REVERSAL_TEMPLATE_FROM = '2026-12-10'
+REVERSAL_TEMPLATE_EXEMPT_HEADINGS = {'## Project goal (standing)'}
+
+
+def reversal_template_errors(decisions):
+    errors = []
+    parts = re.split(r'(?m)^(## .*)$', decisions)
+    for i in range(1, len(parts), 2):
+        heading = parts[i].strip()
+        body = parts[i + 1] if i + 1 < len(parts) else ''
+        if heading in REVERSAL_TEMPLATE_EXEMPT_HEADINGS:
+            continue
+        dates = re.findall(r'20\d\d-\d\d-\d\d', heading)
+        recorded = re.findall(
+            r'(?:recorded|strengthened) (20\d\d-\d\d-\d\d)',
+            heading)
+        entry_dates = dates[:1] + recorded
+        if entry_dates and max(entry_dates) \
+                <= REVERSAL_TEMPLATE_FROM:
+            continue
+        if not re.search(r'(?m)^- active wording replaced: \S',
+                         body):
+            errors.append(
+                'DECISIONS entry lacks the mandatory '
+                "'active wording replaced:' line (name each "
+                "file/rule changed, or 'none'): " + heading)
+    return errors
 
 
 def index_text():
@@ -616,6 +689,55 @@ class RulesDocumentation(unittest.TestCase):
         for guidance in ('supply the requested full English competitor transcripts',
                          'when transcripts are missing, ask the owner'):
             self.assertEqual([], obsolete_guidance_regressions('example.md', 'active', 'status', guidance))
+        # Verifier verdict 2026-12-10: the RUNBOOK carries
+        # the uncapped competitor audit order (not the
+        # legacy three-video cap) and the publication
+        # read-back duty; Arkivism sits in the image-stage
+        # checklist proper, licence from the original page.
+        runbook = ' '.join((ROOT / 'docs/RUNBOOK.md')
+                           .read_text(encoding='utf-8').split())
+        self.assertIn('uncapped competitor audit', runbook)
+        self.assertIn('no three-video cap', runbook)
+        self.assertIn('Publication verification supplies the '
+                      'channel read-back', runbook)
+        self.assertIn('channel_read_back=', runbook)
+        checklist = ' '.join(
+            (ROOT / 'docs/PER-VIDEO-CHECKLIST.md')
+            .read_text(encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', checklist)
+        self.assertIn('licence binds from the ORIGINAL '
+                      'source page only', checklist)
+        stage_rules = ' '.join(
+            (ROOT / 'docs/STAGE_RULES.md')
+            .read_text(encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', stage_rules)
+        self.assertIn("never from Arkivism's label",
+                      stage_rules)
+        # Studio post-upload order + packs-in-GitHub in
+        # all three homes (verifier verdict 2026-12-10).
+        for name, text in (('RUNBOOK', runbook),
+                           ('STAGE_RULES', stage_rules),
+                           ('CHECKLIST', checklist)):
+            for phrase in ('base custom thumbnail FIRST',
+                           'location United States',
+                           'recording date on publication '
+                           'day only',
+                           'guide comment posted and pinned',
+                           'docs/audit/<pack-name>/',
+                           'never as chat attachments'
+                           if name != 'CHECKLIST' else
+                           'never sent to the owner'):
+                self.assertIn(phrase, text, f'{name}: {phrase}')
+        taste = ' '.join((ROOT / 'skills/channel-taste/'
+                          'SKILL.md').read_text(
+                              encoding='utf-8').split())
+        self.assertIn('arkivism_searched: Y/N', taste)
+        self.assertIn('ORIGINAL source page only', taste)
+        cold = ' '.join((ROOT / 'skills/cold-review/'
+                         'SKILL.md').read_text(
+                             encoding='utf-8').split())
+        self.assertIn('no named route is mandatory', cold)
+        self.assertIn('480p', cold)
 
     def test_agent_entry_points_to_both_sources(self):
         entry = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
@@ -788,6 +910,24 @@ class RulesDocumentation(unittest.TestCase):
             self.assertEqual(before, journal.read_bytes())
 
 
+
+    def test_public_repo_render_privacy_bounds(self):
+        # Owner 2026-12-10 delete-now + delete-after-render: while
+        # public, render exposure is the render window only.
+        render = (ROOT / '.github/workflows/render.yml').read_text(
+            encoding='utf-8')
+        retentions = re.findall(r'retention-days:\s*(\d+)', render)
+        self.assertTrue(retentions)
+        self.assertEqual(['1'] * len(retentions), retentions)
+        self.assertIn('cleanup:', render)
+        self.assertIn('gh release delete "$INPUTS_TAG"', render)
+        personal = re.compile(
+            r'[A-Za-z0-9._%+-]+@(gmail|atomicmail)\.[A-Za-z]{2,}')
+        for name in ('docs/DECISIONS.md', 'docs/RUNBOOK.md',
+                     'docs/PER-VIDEO-CHECKLIST.md'):
+            self.assertEqual([], personal.findall(
+                (ROOT / name).read_text(encoding='utf-8')), name)
+
     def test_superseded_phrases_absent_from_active_prose(self):
         documents = {name: (ROOT / name).read_text(encoding='utf-8')
                      for name in ACTIVE_PROSE_DOCS}
@@ -796,10 +936,50 @@ class RulesDocumentation(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertTrue(superseded_phrase_errors(
                     {'docs/RULES.md': 'prefix ' + phrase + ' suffix'}))
+        for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+            text = skill.read_text(encoding='utf-8')
+            for phrase in SKILL_BANNED_PHRASES:
+                self.assertNotIn(
+                    phrase.lower(), text.lower(),
+                    f'{phrase!r} in {skill}')
         decisions = (ROOT / 'docs/DECISIONS.md').read_text(encoding='utf-8')
         self.assertIn('`active wording replaced:`', decisions)
         self.assertIn('banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py`',
                       decisions)
+
+    def test_reversal_template_line_per_entry(self):
+        # The real register passes under the documented scope
+        # (entries after the 2026-12-10 template day; that
+        # day's entries are not retro-failed).
+        decisions = (ROOT / 'docs/DECISIONS.md').read_text(encoding='utf-8')
+        self.assertEqual([], reversal_template_errors(decisions))
+        # Fixture: a post-template reversal entry omitting the
+        # line fails — the omission the old somewhere-in-file
+        # check accepted.
+        omission = ('## 2026-12-11 — Cadence reversed\n\n'
+                    'The old cadence wording is superseded.\n')
+        self.assertTrue(reversal_template_errors(omission))
+        # The same entry carrying the line passes, as does a
+        # non-reversal entry writing 'none'.
+        self.assertEqual([], reversal_template_errors(
+            omission + '- active wording replaced: '
+            'docs/RULES.md C16.\n'))
+        self.assertEqual([], reversal_template_errors(
+            '## 2026-12-11 — A new topic chosen\n\n'
+            '- active wording replaced: none.\n'))
+        # A backfill heading recorded after the template day
+        # binds by its recording date, not its decision date.
+        self.assertTrue(reversal_template_errors(
+            '## 2026-11-30 — Old decision (backfill, '
+            'recorded 2026-12-11); wording superseded\n\n'
+            'Body.\n'))
+        # Template-day and earlier entries stay exempt, and
+        # an undated new entry cannot dodge by omitting its
+        # date.
+        self.assertEqual([], reversal_template_errors(
+            '## 2026-12-10 — THE FLIP\n\nSuperseded.\n'))
+        self.assertTrue(reversal_template_errors(
+            '## A reversal with no date\n\nSuperseded.\n'))
 
 
 if __name__ == '__main__':

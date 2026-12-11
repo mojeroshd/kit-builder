@@ -61,6 +61,11 @@ jobs:
           python-version: "3.13"
       - name: Skills archive hash check
         run: sha256sum -c skills/SHA256SUMS
+      - name: Skills archive coverage suite (verifier item 3)
+        # The manifest once pinned only 2 of 19 skill folders,
+        # so sha256sum -c read as full coverage while verifying
+        # a fraction; this suite fails on partial coverage.
+        run: python3 -B scripts/test_skills_archive.py
       - name: Provision front dependencies (test-deps)
         run: python3 -B TOOLCHAIN/run.py front setup --fetch
       - name: Install ffmpeg (acceptance prerequisite)
@@ -68,12 +73,14 @@ jobs:
         # closed without it ("Missing prerequisite: ffmpeg"); a clean
         # runner image does not preinstall it (run 46876391947).
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Install Pillow (corpus/yield suite prerequisite)
+      - name: Install Pillow/PyYAML/requests (suite prerequisites)
         # still_preflight imports build_stills_pack, which imports
         # PIL at module level; the corpus and yield-ledger suites
         # import still_preflight, so they need Pillow present
-        # (run 48528896177: ModuleNotFoundError: PIL).
-        run: pip install --quiet Pillow
+        # (run 48528896177: ModuleNotFoundError: PIL). The revival
+        # entries suite imports yt_outlier.config (yaml) and
+        # yt_outlier.api (requests) at module level.
+        run: pip install --quiet Pillow PyYAML requests
       - name: Pre-push gate suites (hook command list)
         run: sh scripts/hooks/pre-push
       - name: Rules-docs suite
@@ -88,6 +95,11 @@ jobs:
         # Migration WS6 (2026-12-10): the fixed corpus must run
         # in CI or it rots — same lesson as the registry suite.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/adversarial_corpus_negative_tests.py
+      - name: Final-gates advisory suite (verifier item 2)
+        # small_speaker_check + unexpected_text_scan run
+        # advisory inside final_gates; explicit step, same
+        # lesson as the registry suite.
+        run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/final_gates_advisory_tests.py
       - name: Yield-ledger suite (WS2)
         # WS2 (2026-12-10): the run-record writer in
         # still_preflight.py and the yield-ledger builder get
@@ -107,8 +119,8 @@ jobs:
         # WS5 (2026-12-10): X5/X3/T5/V3/P2 mechanical
         # halves, shadow probation — explicit step.
         run: python3 -B TOOLCHAIN/FROZEN_FORMAT_V1/tools/conversion_checks_negative_tests.py
-      - name: Unit suites (REQUIRED — episode_state, youtube_upload)
-        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers
+      - name: Unit suites (REQUIRED — episode_state, youtube_upload, revival entries)
+        run: python3 -B -m unittest scripts.test_episode_state scripts.test_youtube_upload scripts.test_ws5_conversions scripts.test_redteam_landed scripts.test_gating_producers scripts.test_revival_entries scripts.test_analytics_checkpoint
       - name: Provide offline Zod 4 (acceptance prerequisite)
         # test_owner_transcripts requires an offline Zod 4 package
         # directory via LEDGER_TEST_ZOD and attempts no installation

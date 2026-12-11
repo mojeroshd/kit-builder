@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gating producers (lean-contract migration, 2026-12-10).
 
-The nine gating registry ids that had no producer after
+The ten gating registry ids: the nine that had no producer after
 red-team landed 1 (seventh verdict A) — their verdicts
 could only be declared, so release_check read them
 INCOMPLETE and no complete packet could release:
@@ -22,6 +22,12 @@ INCOMPLETE and no complete packet could release:
                                   (its tail IS
                                   _released_outcome_
                                   errors; see below)
+  stage.m1_comparison_evidence    _comparison_evidence_
+                                  errors (verifier item 8:
+                                  the flipped release
+                                  recompute re-derives the
+                                  comparison evidence, not
+                                  only the comparison seal)
   upload.package_metadata         youtube_upload.
                                   parse_publication_package
   render.preflight_binding        package_render_inputs.
@@ -49,7 +55,7 @@ reached adjudication validation => INCOMPLETE, never
 a guessed PASS or FAIL.
 
 Output: ONE verdict document, kind 'gating_verdicts',
-schema 1, carrying exactly the nine ids, the packet
+schema 1, carrying exactly the ten ids, the packet
 binding {episode, inputs_sha256, tool_commit} and the
 evidence hashes of the bytes judged {state_sha256,
 package_sha256, render_inputs_sha256} (null where the
@@ -95,6 +101,7 @@ GATING_IDS = (
     'stage.attestation_coverage',
     'stage.seal_trust_bindings',
     'stage.adjudication_release',
+    'stage.m1_comparison_evidence',
     'upload.package_metadata',
     'render.preflight_binding',
 )
@@ -168,7 +175,7 @@ def _render_inputs_digest(inputs):
 
 
 def _state_verdicts(state_path, episode):
-    """The seven stage.* verdicts + state evidence hash.
+    """The eight stage.* verdicts + state evidence hash.
     Returns ({rid: (verdict, findings)}, sha|None).
     Raises ValueError when the record's episode identity
     contradicts the binding episode — no document may
@@ -289,6 +296,33 @@ def _state_verdicts(state_path, episode):
     out['stage.attestation_coverage'] = _verdict(
         errors if not (legacy or closed) else [],
         incomplete)
+    # m1_comparison_evidence (verifier item 8): the
+    # comparison evidence recomputed for release, the
+    # same computation the comparison seal runs. The seal
+    # check is era-gated (episode 18+); below that era —
+    # or with no episode identity — its [] is vacuity,
+    # never a PASS this producer may emit.
+    entry = entries.get('comparison')
+    m1_vacuity = vacuity('comparison')
+    if m1_vacuity is None and (
+            ep_num is None
+            or ep_num < E.AUDIT_SEAL_FROM_EPISODE):
+        m1_vacuity = (
+            'episode identity '
+            + (str(ep_num) if ep_num is not None
+               else 'absent')
+            + ' stands below the audit-seal era (episode '
+            + str(E.AUDIT_SEAL_FROM_EPISODE)
+            + '+) — the comparison-evidence check does '
+            'not judge it, so no current verdict exists '
+            'to emit')
+    out['stage.m1_comparison_evidence'] = _verdict(
+        E._comparison_evidence_errors(
+            entry, base=base,
+            record_path=str(state_path), ep_num=ep_num)
+        if isinstance(entry, dict) and not m1_vacuity
+        else [],
+        m1_vacuity)
     # seal_trust_bindings + adjudication_release share
     # the full_render binding run; see module docstring
     # for the exact adjudication derivation.
@@ -384,7 +418,7 @@ def _render_verdict(inputs_path):
 def gating_verdicts(state=None, package=None,
                     render_inputs=None, episode=None):
     """({rid: (verdict, findings)}, evidence dict) for
-    exactly the nine gating ids."""
+    exactly the ten gating ids."""
     verdicts, state_sha = _state_verdicts(state, episode)
     verdicts['upload.package_metadata'], package_sha = \
         _package_verdict(package)

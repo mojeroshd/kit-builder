@@ -85,8 +85,13 @@ held final frame), MapShot (its completed route) and chart (its
 completed frame). The coordinator compares each answer with the
 expected reading recorded in questions.json; every mismatch is a
 triage item in the stills_review record, with a note. The route is
-Gemini web (mandatory, as for the video cold review); ChatGPT web
-may add a visual second opinion. The stills review never replaces
+any independent reviewer route actually run, recorded by name —
+no named route is mandatory. For the final film the agent makes
+ONE low-size review copy (480p small, about 17 MB for a
+ten-minute film), uploads that same copy to every reviewer
+itself, and brings back the results — never handing the owner a
+link or a prompt to run himself (owner order 2026-12-08). The
+stills review never replaces
 the video cold review — it runs BEFORE the render so the defects
 it catches cost stills, not a render.
 
@@ -99,7 +104,10 @@ it catches cost stills, not a render.
 ## The three routes
 
 Run the routes that apply to the sample. Each route is a different viewer with
-different limits; none substitutes for another.
+different limits; none substitutes for another. No named route is
+mandatory: any independent reviewer route actually run counts,
+recorded by name in `routes` (STAGE_RULES F7/F8). The routes below
+are the known options, not a required set.
 
 ### 1. Gemini web — sound + vision
 
@@ -143,7 +151,7 @@ different limits; none substitutes for another.
 
 ### 4. Qwen web — sound + vision, short clips only
 
-- Route: chat.qwen.ai, account QwenUser8466 (job14s@atomicmail.io, email-code
+- Route: chat.qwen.ai, account QwenUser8466 (the ML.ai login account, email-code
   sign-up, 2026-11-25). Model: **Qwen3.5-Omni-Plus** (Qwen3.8-Omni-Flash is
   the fallback).
 - Verified 2026-11-25 on a 90-second clip of E9: it genuinely processes BOTH
@@ -158,16 +166,6 @@ different limits; none substitutes for another.
   samples are no longer web-reviewed; see the scope note at the top),
   not whole episodes. An age-confirmation dialog (birth year) gates
   the first send.
-
-### The one review copy (owner order 2026-12-08)
-
-For cold review of a finished film, make **ONE low-size copy — 480p
-small, about 17 MB for a ten-minute film — and use that same copy for
-every AI reviewer** (Gemini, ChatGPT, Qwen). The agent itself makes
-the copy, uploads it to the reviewers, and brings back their results;
-never hand the owner a link or a prompt to run himself. Basis: E15's
-47 MB copy worked for Gemini and ChatGPT but Qwen refused it
-repeatedly; the 17 MB copy worked for all three.
 
 ### The one review copy (owner order 2026-12-08)
 

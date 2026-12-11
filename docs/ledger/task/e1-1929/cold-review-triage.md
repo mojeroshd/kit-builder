@@ -1,6 +1,6 @@
 # E1 full render — cold-review triage (coordinator)
 
-Review route: Gemini web (gemini.google.com, account kokojamboooai@gmail.com),
+Review route: Gemini web (gemini.google.com, account the agent Google account),
 chat https://gemini.google.com/app/cce34baa041b3607 — the verbatim cold prompt
 from the cold-review skill, on review-540p.mp4 (960x540 encode of the
 B7_C6-fixed file, SHA 0ebfd35b…). Review completed 2026-11-22 ~20:15 CST.
@@ -269,7 +269,7 @@ values; the seven fixed statement shots probe healthy.
 
 ## Cold review round 3 (2026-11-23) — Gemini web, fixed3
 
-Route: Gemini web (kokojamboooai@gmail.com), chat
+Route: Gemini web (the agent Google account), chat
 https://gemini.google.com/app/32fc766c5ca4d3ac, on review-540p.mp4
 regenerated from fixed3 (SHA bfdd0202…). Verbatim cold prompt.
 Praise, consistent with rounds 1–2: the three-piles framework, the

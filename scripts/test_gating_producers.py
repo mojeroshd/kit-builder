@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Gating producers — standing tests (2026-12-10).
 
-The nine formerly producer-less gating ids emit bound
+The ten gating ids (nine formerly producer-less + M1
+comparison evidence, verifier item 8) emit bound
 verdicts from the existing computations. These tests
 judge the producer layer: complete packet -> PASS
 document release_check accepts; missing input ->
@@ -108,6 +109,22 @@ class Packet:
                     b'ACCEPTED\n')
             stages[stage] = entry
             prev = E._entry_digest(entry)
+        # Typed comparison evidence (M1, verifier item 8):
+        # the honest packet preserves it in the packet.
+        tdir = self.root / 'transcripts'
+        tdir.mkdir()
+        transcript = b'1\n00:00:00,000 --> 00:00:01,000\nhello\n'
+        (tdir / 'c1.en.srt').write_bytes(transcript)
+        (tdir / 'manifest.json').write_text(json.dumps({
+            'schema': 'timeledger.preserved-material.v1',
+            'items': [{'file': 'c1.en.srt',
+                       'type': 'transcript',
+                       'origin': 'agent_fetched',
+                       'method': 'yt-dlp subtitle download',
+                       'date': '2026-12-10',
+                       'sha256': _sha(transcript)}]}))
+        (self.root / 'comments.json').write_text(json.dumps(
+            {'comments': [{'text': 'why did nobody vote?'}]}))
         record = {'schema': E.SCHEMA,
                   'episode': 'e18-continental-dollar',
                   'stages': stages,
@@ -198,7 +215,7 @@ class GatingProducers(unittest.TestCase):
             doc['evidence'],
             {'state_sha256': None, 'package_sha256': None,
              'render_inputs_sha256': None})
-        self.assertEqual(len(doc['incomplete']), 9)
+        self.assertEqual(len(doc['incomplete']), 10)
 
     def test_missing_package_only_its_id_incomplete(self):
         with tempfile.TemporaryDirectory() as td:
@@ -252,6 +269,30 @@ class GatingProducers(unittest.TestCase):
             self.assertEqual(
                 doc['verdicts']['stage.record_integrity'],
                 'PASS')
+
+    def test_missing_comparison_evidence_fails(self):
+        # Verifier item 8: the release producer re-derives
+        # M1 from the packet — artifacts deleted after the
+        # comparison seal FAIL, never PASS on the seal.
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            (Path(td) / 'comments.json').unlink()
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']
+                ['stage.m1_comparison_evidence'], 'FAIL')
+            self.assertTrue(any(
+                f['check_id']
+                == 'stage.m1_comparison_evidence'
+                for f in doc['findings']))
+        with tempfile.TemporaryDirectory() as td:
+            p = Packet(td)
+            (Path(td) / 'transcripts'
+             / 'manifest.json').unlink()
+            doc = p.document()
+            self.assertEqual(
+                doc['verdicts']
+                ['stage.m1_comparison_evidence'], 'FAIL')
 
     def test_wrong_binding_refuses_no_document(self):
         for bad in (None, {}, {**BINDING, 'episode': 0},

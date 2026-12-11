@@ -8,7 +8,14 @@ entry that reverses or replaces standing wording carries a line
 and the superseded phrases removed, and the same change adds those phrases
 as banned-string fixtures in `TOOLCHAIN/tests/test_rules_docs.py` so the old
 wording cannot silently return to an active document. An entry without that
-line has not finished replacing the old wording.
+line has not finished replacing the old wording. Machine scope
+(`reversal_template_errors` in that test file, verifier item 5): every entry
+whose entry date (the heading's first date, or a recorded/strengthened date
+a backfill heading names) is after 2026-12-10, and every undated entry
+except the standing project-goal
+entry carries the line, naming each file/rule changed or writing
+`active wording replaced: none` when nothing was replaced; entries dated
+2026-12-10 or earlier are not retro-failed.
 
 # Owner decisions
 
@@ -747,7 +754,7 @@ Source: live Google OAuth consents and console attempts in the main Muse on 2026
 
 Scope and effect:
 
-- **Picker structure (never get this wrong again).** Google's account chooser lists the owner's Google Accounts by channel-style names, not by email. The entry for pedramabdollahica@gmail.com is **"What's going on?"**; select it FIRST, and only then does the brand-account list offer **"Your Money Your Life"** — the brand account of **Time And Ledger** (`UC60bHFNe0g4hlUEC1dyTdog`). Picking a different account entry binds the token to that account's channel: the first consent of 2026-11-19 bound "Sir Papion" (`UCxLUSU0MscxJirp2z3-7a_w`); that token was set aside (protected directory, backup filename) and is never used. The second consent, in the recorded order, verified by `channels.list` as `UC60bHFNe0g4hlUEC1dyTdog`.
+- **Picker structure (never get this wrong again).** Google's account chooser lists the owner's Google Accounts by channel-style names, not by email. The entry for the owner Google account is **"What's going on?"**; select it FIRST, and only then does the brand-account list offer **"Your Money Your Life"** — the brand account of **Time And Ledger** (`UC60bHFNe0g4hlUEC1dyTdog`). Picking a different account entry binds the token to that account's channel: the first consent of 2026-11-19 bound "Sir Papion" (`UCxLUSU0MscxJirp2z3-7a_w`); that token was set aside (protected directory, backup filename) and is never used. The second consent, in the recorded order, verified by `channels.list` as `UC60bHFNe0g4hlUEC1dyTdog`.
 - **Tooling fix.** `build_auth_url` in the YouTube uploader now uses `prompt="consent select_account"` (was `prompt="consent"`, which can skip the chooser), with its unit test updated; the `auth-url` command prints the picker order. After every `auth-exchange`, the token's channel is verified via `channels.list` before any upload.
 - **Personal mode is permanently closed for this channel.** A dedicated Personal-mode OAuth client was created and probe-verified as valid, and consent still failed with `client_user_mismatch` in every variant — picking either chooser name, with a login hint, and in a clean incognito session signed in as the creator. A Personal-mode client can only ever represent the creator's personal identity, never a brand-account channel, and Time And Ledger lives on a brand account. Never retry Personal mode for this channel.
 - **Publish app / Production is a dead end without an owned domain.** The Publish button is disabled: Branding is incomplete because the App Domain (homepage/privacy) fields require an owned domain, full verification also requires an owned domain, and github.io is explicitly rejected by Google's verification team. No permanent-free route exists for a brand channel.
@@ -760,7 +767,7 @@ Source: owner instructions in the main Muse on 2026-11-19 (20:10 CST), restating
 Scope and effect:
 
 - **GitHub-first recording.** Every hard-won experience is recorded in the GitHub repos — kit lessons via `scripts/append_lesson.py`, owner decisions in this file, procedures in `docs/RUNBOOK.md`, evidence in task ledgers — not only in agent memory. The agent may be lost permanently; memory-only records die with it. Gap admitted 2026-11-19: the day's three big lessons (the Wikimedia 429 recipe, the OAuth picker structure, the Personal-mode closure) existed only in agent memory and local research notes, not in GitHub; this entry and its companion changes close that gap.
-- **Search before blocker.** When a blocker appears, research the service's official documentation and credible sources BEFORE reporting it as blocked — including checking whether our own request shape (identity headers, pacing, parameters, account selection) violates the service's published rules. A limitation may be reported only after the search is genuinely exhausted, together with what was tried. Third instance the same day: the Wikimedia HTTP 429 was carried as a blocker for hours; its root cause was our own generic User-Agent (unidentified class, 10 req/min, progressive CDN-edge block) and the official recipe — descriptive User-Agent `TimeAndLedgerStudio/1.0 (https://www.youtube.com/@TimeAndLedger; pedramabdollahica@gmail.com)`, standard thumbnail widths only, concurrency 1, batched `imageinfo`, SHA-1 verification — is now in `docs/RUNBOOK.md`. The two earlier instances the same day (Publish-app wall, OAuth channel-binding wall) likewise had official solutions that surfaced only after searching.
+- **Search before blocker.** When a blocker appears, research the service's official documentation and credible sources BEFORE reporting it as blocked — including checking whether our own request shape (identity headers, pacing, parameters, account selection) violates the service's published rules. A limitation may be reported only after the search is genuinely exhausted, together with what was tried. Third instance the same day: the Wikimedia HTTP 429 was carried as a blocker for hours; its root cause was our own generic User-Agent (unidentified class, 10 req/min, progressive CDN-edge block) and the official recipe — descriptive User-Agent `TimeAndLedgerStudio/1.0 (https://www.youtube.com/@TimeAndLedger; the owner Google account)`, standard thumbnail widths only, concurrency 1, batched `imageinfo`, SHA-1 verification — is now in `docs/RUNBOOK.md`. The two earlier instances the same day (Publish-app wall, OAuth channel-binding wall) likewise had official solutions that surfaced only after searching.
 
 ## 2026-11-19 — Full autonomy: one video per day, produced and published without per-stage owner approvals
 
@@ -2017,8 +2024,8 @@ step — happens locally with the preflight record).
 ## 2026-11-24 — boxes.dev render capacity: manual checkpoint bypass adopted
 
 The channel holds three paid boxes.dev Pro accounts
-(aisoltankhanan@gmail.com, malemanedonya@gmail.com,
-baharkhan88880@gmail.com; 300 box-hours/month each). The
+(boxes.dev account 1, boxes.dev account 2,
+boxes.dev account 3; 300 box-hours/month each). The
 vendor's automated project setup (`dvb agent-init run`)
 stalls platform-wide at phase `remote_setup_running`, and
 `devboxes create` then fails with `restore_failed` —
@@ -2564,7 +2571,7 @@ additions section. Decisions worth naming here:
 ## 2026-11-25 — Cold-review routes: AI Studio fallback authorized; Qwen added for short clips; Kimi dropped (owner)
 
 - **Gemini routes (owner, 2026-11-25):** «مسیر جمینای رو هم از طریق وب و هم از طریق api میتونی انجام بدی. اگر نشد میتونیم از مسیر aistudio اقدام کنیم.» — when the Gemini API route fails on the provider's side (as it has since E9's scene stage: HTTP 503 on all four keys, zero requests consumed), the same Gemini review runs through **Google AI Studio** (aistudio.google.com, same Google account as the web route), recorded in stage records as `gemini-aistudio`, distinct from `gemini-api`. The web route remains the primary hear+see route.
-- **Qwen added as route 4** after live qualification (lesson L401): chat.qwen.ai, model Qwen3.5-Omni-Plus, sound + vision on short clips only — the product's upload path rejects a full episode file (~31 MB failed five times; a 90-second 1.8 MB clip passed). Owner authorized the account on job14s@atomicmail.io and an audio-only submission where video upload fails («اگر فقط فایل صوتی کارمون رو راه میندازه میتونی فقط صدا رو براشون ارسال کنی»).
+- **Qwen added as route 4** after live qualification (lesson L401): chat.qwen.ai, model Qwen3.5-Omni-Plus, sound + vision on short clips only — the product's upload path rejects a full episode file (~31 MB failed five times; a 90-second 1.8 MB clip passed). Owner authorized the account on the ML.ai login account and an audio-only submission where video upload fails («اگر فقط فایل صوتی کارمون رو راه میندازه میتونی فقط صدا رو براشون ارسال کنی»).
 - **Kimi dropped (owner, 2026-11-25):** «کیمی رو بی خیال شو» — no email sign-up exists (WeChat QR / phone / SSO only); the owner withdrew the route after an SMS code had been sent to his number but before it was used. No Kimi account was created.
 - **File slicing adopted for focused re-reviews** (lesson L402): Google's 2026-11-23 file-slicing controls (time offsets + content layers in the API and AI Studio) are the standard shape for changed-window re-reviews once wired into `scripts/gemini_qc.py`; first full reviews stay whole-file and cold.
 
@@ -3454,7 +3461,7 @@ Owner order 2026-12-10 10:31 EST, verbatim: «هر روز شورت منتشر ک
 
 Four external answers converged (owner-forwarded ×2, Duck Opus 5.5, Gemini Neon) on the 2026-12-10 analytics baseline (50 views / 489 impressions / 2.3% CTR in 28 days; search 18 views the only working source; browse+suggested 6). Full record: `docs/growth-30day-plan-2026-12-10.md`; raw evidence in `runtime/growth/audit-2026-12-10/`.
 
-- **Demand audit.** 25 candidates scored (demand/competition/fit) from web search + YouTube API competitor statistics. The niche is flooded with new AI-documentary channels at 2–27 views/video; small-channel outliers are news-hooked (Volcker 414,599 views/862 subs) or non-English (Bretton Woods 21,784/209). Next 10 after E18: Greenbacks (`what were greenbacks`), Panic of 1873, Bretton Woods, Volcker shock, First Bank 1791, Panic of 1819, Cross of Gold, FDR gold price 1934, Petrodollar, Savings & loan crisis — each with its exact target query in the record. Autocomplete/Trends remain Gate-1 steps (no browser in this run).
+- **Demand audit.** 25 candidates scored (demand/competition/fit) from web search + YouTube API competitor statistics. The niche is flooded with new AI-documentary channels at 2–27 views/video; small-channel outliers are news-hooked (Volcker 414,599 views/862 subs) or non-English (Bretton Woods 21,784/209). Next 10 after E18, in the one production order the same day's comment-mining re-ranking settled (below) and `docs/series-catalogue.json`'s queue carries: Greenbacks (`what were greenbacks`), Volcker shock, Bretton Woods, Panic of 1873, First Bank 1791, FDR gold price 1934, Panic of 1819, Cross of Gold, Petrodollar, Savings & loan crisis — each with its exact target query in the record. Autocomplete/Trends remain Gate-1 steps (no browser in this run).
 - **Repackaging (API, read-back verified).** Query sentence prepended to all E1–E17 descriptions; chapters added to E1/E7/E10/E12 from their caption files; new playlist "Central Banks & the Fed" (PLcqanZenIgSA: E8/E4/E3/E12); playlist gaps fixed (E2/E4/E6 → Gold & Silver, E6 → Panics & Crashes). Titles: every episode has Test & Compare running and the API refuses title updates during a test (executed error `UPDATE_TITLE_NOT_ALLOWED_DURING_TEST_AND_COMPARE`); the 16 query-first titles in the record must be applied in Studio by editing the T&C pairs. Schedules untouched.
 - **Shorts.** Cron `daily-short-verify` body updated: batch 2+ cuts are 25–40 s, hook in first 2 seconds, no CTA ending.
 - **Checkpoints.** Day 7: search impressions ≥2×, ≥5 search terms. Day 14: ≥1,500 impressions/14 d, search ≥15 views/week, Shorts median viewed ≥55%. Day 30: ≥5,000 impressions/28 d, CTR ≥4%, ≥25 new subs, ≥1 video >150 views.
@@ -3601,8 +3608,8 @@ date; this entry lands them, it does not re-decide them.
   rule changed 2026-12-02, superseding the 2026-11-30 owner-made
   rule and the 2026-11-10/2026-11-19 arrangements recorded
   above).** Route: flow.google.com, signed in as
-  jungelmangels@gmail.com (Pro; account changed 2026-12-04 after
-  kokojamboooai's Pro was deactivated). New Project; model Nano
+  the Flow/Gemini Pro account (Pro; account changed 2026-12-04 after
+  the agent account's Pro was deactivated). New Project; model Nano
   Banana 2.1; aspect 16:9; outputs x4 (the x2 default must be
   changed). Every thumbnail prompt contains the phrase "YouTube
   Thumbnail" at its start or within its text (owner rule
@@ -3620,7 +3627,7 @@ date; this entry lands them, it does not re-decide them.
   JPG/PNG, 16:9, at least 1280×720, at most 2,000,000 bytes) is
   unchanged.
 - **(b) Studio steps are the agent's (owner grant 2026-12-03).**
-  The agent's Google account kokojamboooai@gmail.com holds EDITOR
+  The agent Google account holds EDITOR
   access to the channel; all YouTube Studio work is the agent's,
   never a click asked of the owner. Standing order of operations
   per video: set the **base custom thumbnail FIRST, then**
@@ -3689,6 +3696,12 @@ account during the test; no daily title churn; no topics outside
 the scored list until day-14 evidence) is untouched by this
 amendment. `docs/growth-30day-plan-2026-12-10.md` stop-list is
 amended in the same change.
+- active wording replaced: docs/growth-30day-plan-2026-12-10.md
+  stop-list item "No routine Reddit/Quora link posting" (struck
+  through and marked reversed by this entry; the daily human
+  browse wording stands unchanged). The superseded phrase is
+  banned by fixture in TOOLCHAIN/tests/test_rules_docs.py so it
+  cannot return to an active document as standing guidance.
 
 ## 2026-12-10 — Per-video checklist before text lock (owner order)
 
@@ -3778,3 +3791,18 @@ by live code was kept and is named as kept.
 
 - **Rule.** The ML.ai unlimited window ends ~2026-12-24. Its standing job until then is verification audits of the fix program — one run per landed fix branch or merged round — and the owner is informed of every use (what was run, what came back). ML.ai runs in the browser by the main agent/owner; no token or API key is ever pasted there.
 - **Pack.** `docs/audit/mlai-fixprogram-verification-2026-12-10/` (PROMPT.md + MANIFEST.md + calibration evidence), file list at main 5c6eaf89, import closure machine-checked (23 modules, sizes verified). The prompt tells the agent to fetch from GitHub itself; nothing is attached or sent as a file.
+
+## 2026-12-10 — Public-repo privacy sweep: delete now + delete after render (owner decision)
+
+- **Finding.** While the repo is public for Actions quota, the render route's inputs prereleases (unreleased narration audio + script) and film artifacts were publicly downloadable — E17/E18 inputs and full films before publication, ~7 GB of older packs, plus personal account addresses in docs. This broke the K09 never-list in practice.
+- **Owner decision.** Delete now + delete-after-render (not box render, not immediate privatisation). Executed 2026-12-10: 30 releases deleted (e17/e18 inputs, parity/smoke inputs, sample packs, lab-v29, E1/E6/E7/E8/E9 inputs, segments); E17 run 48454769531 and E18 run 48647188602 artifacts deleted (48 artifacts); API read-back verified — only the three audit packs remain (final-redteam, recheck, audit-pack-v210, exempt by design), artifact counts 0.
+- **Standing rule.** Artifact retention 1 day; render.yml cleanup job deletes the inputs prerelease at join end (any outcome); agent deletes run artifacts right after the local film pull and verifies 0. Personal addresses scrubbed from HEAD docs to role names; git history still contains them until privatisation/history rewrite — recorded plainly, not claimed erased.
+- `active wording replaced:` RUNBOOK repo-visibility line extended with the render-privacy rule; render.yml header/retention/cleanup; personal addresses in DECISIONS/RUNBOOK/PER-VIDEO-CHECKLIST/skills/journal/ledger replaced by role names. Standing test: `test_public_repo_render_privacy_bounds` in `TOOLCHAIN/tests/test_rules_docs.py`.
+
+## 2026-12-10 — Comparison floor raised per selected competitor from E19; E18 recorded honestly (verifier items 2 + 5)
+
+- **Finding (item 2).** The audit-seal comparison check (from E18) demanded *a* typed transcript artifact and *a* comments artifact in the packet, not coverage of the selected competitor set. E18 sealed under it with **1 of 5 selected competitors' transcripts and 6 comments in total**. That is the honest E18 record: pre-floor era, sealed as-is, **not re-judged** under the raised floor and not dressed up as full competitor coverage. The gap analysis for E18 rests on that thin evidence; nothing in this entry rewrites it.
+- **Floor (from episode 19, era-gated in `episode_state._comparison_evidence_errors`; the release recompute calls the same function, so the floor binds there too).** The comparison entry names every selected competitor in `comparison_evidence.competitors` (non-empty, none twice; exact 11-char video_id). Per selected competitor: a typed (origin/method/date), SHA-256-bound transcript artifact preserved in the packet, **or** a recorded no-captions record {method, date, detail} — captions sought, none exist; a description is never a transcript; **and** a comments artifact from the standing commentThreads route (`scripts/comment_mining.py`, `timeledger.comments.v1`, 1 quota unit per competitor) bound by SHA-256, the binding's `route` and the artifact's own source both naming commentThreads, the artifact's `video_id` matching the competitor, and the recorded `count` equal to the comments actually preserved. Zero comments recorded honestly as count 0 over an empty list passes — the floor is evidence per competitor, not a comment quota; a count the artifact does not carry, or empty-text rows inflating it, refuses. An exceptions-register row waiving M1 still stands in place of the evidence. E18 and every earlier/identity-less record are exempt from the floor.
+- **Catalogue (item 5).** `catalogue_consistency_errors` now flags a scheduled entry whose `publish_date` is before today by the calendar alone, with or without a channel read-back (`today=` injectable for testability, default the real today; publishing today is not past-dated; a scheduled entry with no parseable `publish_date` flags too — it cannot prove it is not past-dated).
+- **Standing tests.** `ComparisonFloorGate` + `test_catalogue_past_dated_scheduled_flags` in `scripts/test_episode_state.py`: E19 missing one transcript refuses; no-captions record (with honest zero comments) passes; comments count below the preserved evidence / missing binding / empty-text rows refuse; wrong route (binding or artifact source) refuses; E18's 1-transcript + 6-comments shape still passes at E18 and refuses at E19; past-dated scheduled entry flags the day after its publish date, not on it.
+- `active wording replaced:` STAGE_RULES M1 extended with the E19 floor; PER-VIDEO-CHECKLIST competitor item names the per-competitor floor; RUNBOOK publication-verification paragraph extended with the past-dated flag.

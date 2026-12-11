@@ -158,6 +158,10 @@ def verify_commit(commit):
 # (L375-L378 verified). Recorded in docs/DECISIONS.md, 2026-11-22.
 GRANDFATHERED_APPEND_COMMITS = frozenset({
     '2502dae639ec69d168baac2ce17ce9d47a626d16',
+    # Privacy scrub (owner order 2026-12-10): personal emails
+    # removed from HEAD, including journal rows; not a lesson
+    # append, bundled by necessity with the other scrubbed files.
+    'a58c00e442447e0e4301a9c493ed9c12eed82dde',
 })
 
 

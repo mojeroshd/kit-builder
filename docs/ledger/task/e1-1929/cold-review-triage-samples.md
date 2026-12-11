@@ -1,6 +1,6 @@
 # E1 scene samples -03 — cold-review triage (coordinator)
 
-Review route: Gemini web (gemini.google.com, account kokojamboooai@gmail.com),
+Review route: Gemini web (gemini.google.com, account the agent Google account),
 chat https://gemini.google.com/app/d256be83d1b7e9b3 — the verbatim cold
 prompt from the cold-review skill, on the delivered samples file itself:
 `e1-samples.mp4`, SHA-256
