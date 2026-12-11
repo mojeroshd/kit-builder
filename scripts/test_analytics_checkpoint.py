@@ -310,6 +310,25 @@ class OneProductionOrder(unittest.TestCase):
         runbook = (ROOT / "docs/RUNBOOK.md").read_text(encoding="utf-8")
         self.assertIn(", ".join(EXPECTED_ORDER), runbook)
 
+    def test_dropped_topic_cards_fail_cleanly(self):
+        # Audit 2026-12-11: "THE S&L CRISIS" returned
+        # INCOMPLETE (ampersand) while other dropped topics
+        # FAILed. Every dropped-topic card FAILs cleanly.
+        import sys as _sys
+        _sys.path.insert(0, str(
+            ROOT / "TOOLCHAIN/FROZEN_FORMAT_V1/tools"))
+        import endcard_check
+        catalogue = json.loads(
+            (ROOT / "docs/series-catalogue.json")
+            .read_text(encoding="utf-8"))
+        for card in ("THE PANIC OF 1873", "THE FIRST BANK",
+                     "THE PANIC OF 1819", "CROSS OF GOLD",
+                     "THE S&L CRISIS"):
+            result = endcard_check.assess_card(
+                {"title": card}, catalogue)
+            self.assertEqual(result["state"], "FAIL",
+                             (card, result))
+
     def test_old_order_guard_catches_audited_text(self):
         # The exact audited directives (line-wrapped, numbered)
         # must fail the guard — standing test, audit 2026-12-11.

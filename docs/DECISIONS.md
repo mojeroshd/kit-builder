@@ -4140,3 +4140,8 @@ every successful attack is now a standing test.
   refuses. Standing tests carry the audited fixtures
   (invented loc.gov item, made-up archive domain,
   hand-written demand item).
+- active wording replaced: growth-plan ordering directive
+  and verdict deleted; STAGE_RULES T6/X8 provenance wording;
+  closed-packet proof wording in episode_state header;
+  EndCard raw-title character rule (& and ' legitimate);
+  comparison recognizer gains bare scaled-figure "more".
