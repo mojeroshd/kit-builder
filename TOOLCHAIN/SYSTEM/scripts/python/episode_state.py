@@ -56,10 +56,10 @@ rules are notes, never ticks. Zero attestation rules
 block: an ``attestations`` line is refused if present
 (``_attestation_coverage_errors``); closed packets are
 hash-only and never re-judged, so no sealed record's
-historical attestation form is re-read. Records without
-the marker predate the system and are grandfathered:
-their entries are checked for existence and integrity
-only, exactly as before.
+historical attestation form is re-read. A record without
+the marker is judged by the same one ruleset when open
+(era deletion, 2026-12-11); the shipped markerless
+packets (E3/E4/E5) are closed and hash-only.
 
 Waivers (owner decision, 2026-11-22): a check that names
 an exceptions-register row (``docs/exceptions-register.json``;
@@ -69,10 +69,7 @@ covers the same rule, and is unexpired on the entry's
 applicability date; a structurally defective register
 (an empty field, an unparseable expiry, a duplicated id,
 or more than one renewal row for one rule+path) fails
-every waiver claim. Legacy is hard-defined by
-``LEGACY_CUTOFF``: a markerless record may present a waiver at
-all only when every stage entry predates the cutoff — a newer
-record cannot claim legacy to dodge the register. The register
+every waiver claim. The register
 path may be overridden with the ``EPISODE_STATE_EXCEPTIONS_REGISTER``
 environment variable (the test suite uses fixture registers).
 
@@ -183,14 +180,11 @@ and hash-linkage. Git commit dates are NOT a verdict input
 (v2.11, Class DATE — the C-F5 git cross-check is deleted): a
 packet's verdict is the same in a fresh import, an
 epoch-timestamp clone and a .git-removed export.
-Grandfathering: entries first sealed before the governance
-cutoff (every E1–E8 entry; their seals are date-only, written by
-the pre-governance tooling) keep the practice of their declared
-date — applicability for them is keyed to ``date`` exactly as
-before, so no sealed record changes meaning. The new-governance
-checks (the na restriction, the D6 machine rule, the V1 journal
-binding, the backfill refusal) bind only entries governed by a
-first seal on or after the cutoff under the current tooling.
+Era deletion (2026-12-11): the governance/grandfather
+split is gone — every open entry keys applicability to
+its first seal and faces the same checks (D6/D15 machine
+rules, V1 journal binding, backfill refusal); closed
+packets are hash-only and never re-judged.
 """
 import csv
 import io
@@ -253,10 +247,6 @@ TRANSITIONS = tuple(s for s in STAGES if s in PREVIOUS)
 MAX_WALK = 6
 
 RULES_MARKER = 'stage-rules.v1'
-# Records created before this date are legacy (see the header);
-# the date also hard-defines which markerless records may present
-# a waiver at all (owner decision, 2026-11-22).
-LEGACY_CUTOFF = '2026-11-20'
 REGISTER_ENV = 'EPISODE_STATE_EXCEPTIONS_REGISTER'
 # The marker file that alone keeps a record-less episode's gates
 # inactive (audit 2026-11-22, finding 2): a JSON object with the
@@ -286,14 +276,6 @@ MACHINE_RULE_EFFECTIVE_DATES = {('voice', 'V1'): '2026-11-21'}
 # V1 count check's first bound voice entry is E7's
 # (2026-11-23); E6's (2026-11-20) predates the date too.
 MACHINE_RULE_EFFECTIVE_FROM_EPISODE = {('voice', 'V1'): 7}
-# Date governance (شورا decision, 2026-11-24): applicability of
-# the post-E8 rules keys to an entry's FIRST seal. Entries first
-# sealed before this date (all of E1–E8) are grandfathered under
-# the practice of their declared date. A date-only sealed_on at
-# exactly the cutoff is a legacy seal (written by the
-# pre-governance tooling on its last day) and is grandfathered
-# too; a full-timestamp seal at the cutoff is governed.
-GOVERNANCE_CUTOFF = '2026-11-24'
 # A declared date more than this far before the first seal is a
 # backfill and needs a register row (شورا decision, 2026-11-24).
 BACKFILL_TOLERANCE = timedelta(hours=24)
@@ -306,19 +288,6 @@ BACKFILL_TOLERANCE = timedelta(hours=24)
 # December 2026. A D6 waiver whose expiry lies beyond
 # today + this horizon is inert: it waives nothing.
 WAIVER_HORIZON = timedelta(days=90)
-# D6 machine rule (شورا decision, 2026-11-24; R5-#8): from the
-# governance cutoff, D6 leaves the scene_sample attestation set
-# and is read from the preflight window-gate results bound into
-# the stage record's artifact chain. Pre-cutoff entries keep D6
-# as an attestation (the D12-na grandfather pattern).
-D6_MACHINE_FROM = GOVERNANCE_CUTOFF
-# D15 machine rule (owner ruling, 2026-11-24; post-E8 fix build
-# W2): from the same governance cutoff, the asset-mix cap —
-# text-page flat backing at or under 40% of runtime — is read
-# from the asset_mix section of the same bound preflight record
-# D6 reads. Pre-cutoff entries are grandfathered: D15 does not
-# apply to them at all (E8's seal is never re-opened by it).
-D15_MACHINE_FROM = GOVERNANCE_CUTOFF
 D15_FLAT_CAP_PCT = 40.0
 # D12 measurement (v2.12 item 6 remainder; شورا synthesis
 # item 6 + the synthesis rule that measurable attestations
@@ -422,12 +391,6 @@ SAMPLE_MANIFEST_FROM = '2026-12-06'
 # 2026-12-04, predates the date key too).
 SAMPLE_WEB_REVIEW_REMOVED_FROM_EPISODE = 15
 SAMPLE_MANIFEST_FROM_EPISODE = 15
-# V1 journal binding (شورا decision, 2026-11-24; R3-(c)/R4-G/
-# R5-#1+#2): governed voice entries bind checks.tts_journal
-# {artifact, sha256} to the TTS adapter's machine-written
-# journal (tts-journal.jsonl) and the gate validates the
-# journal's contents against the recorded counts.
-TTS_JOURNAL_FROM = GOVERNANCE_CUTOFF
 # Single-take ceiling (era-rule شورا decision, 2026-12-02): a
 # voice entry whose applicability date (_applicability_date) is
 # on/after this date must carry exactly one planned main
@@ -1160,69 +1123,25 @@ def _first_seal(entry):
 
 
 def _applicability_date(entry):
-    """The date rule applicability keys to for `entry`.
-
-    Governed entries (first seal on/after GOVERNANCE_CUTOFF
-    under the current tooling) key to their first seal;
-    grandfathered entries keep the practice of their declared
-    date, falling back to the seal date when no declared date
-    parses (شورا decision, 2026-11-24).
-    """
-    moment, is_timestamp = _first_seal(entry)
-    if moment is not None and _is_governed(entry):
-        return moment.date()
-    declared = _parse_date(entry.get('date'))
-    if declared is not None:
-        return declared
-    return moment.date() if moment is not None else None
-
-
-def _is_governed(entry):
-    """Whether the post-E8 governance rules bind `entry`.
-
-    True when the entry's first seal is on/after
-    GOVERNANCE_CUTOFF under the current tooling (a full
-    timestamp), or the seal/declared date is after the cutoff.
-    A date-only seal exactly at the cutoff is a legacy seal and
-    is grandfathered; an entry with no parseable seal and no
-    declared date cannot prove it predates governance, so it is
-    governed (fail closed).
-
-    v2.11 Batch 17 (B17-11b; red-team S-6/DuckA-F6): a FULL
-    TIMESTAMP seal dated BEFORE the cutoff is governed too.
-    The timestamp seal format postdates the cutoff — every
-    shipped pre-cutoff seal (E1–E8) is date-only — so a
-    timestamp predating the cutoff is self-contradictory: it
-    can only have been minted by the current tooling on a
-    backdated clock, and a clock-minted "legacy" episode sheds
-    the whole governed regime under the old reading. Era from
-    content and format, never from the stamp's date alone.
-    Date-only pre-cutoff seals stay grandfathered (the honest
-    shipped shape), and the date-only at-cutoff carve-out is
-    unchanged.
-    """
-    moment, is_timestamp = _first_seal(entry)
-    cutoff = _parse_date(GOVERNANCE_CUTOFF)
+    """The date rule applicability keys to for `entry`:
+    its first seal, falling back to the declared date
+    when no seal parses (era deletion, 2026-12-11 —
+    the governance/grandfather split is gone; every
+    open entry is judged by the one ruleset, closed
+    packets hash-only)."""
+    moment, _is_timestamp = _first_seal(entry)
     if moment is not None:
-        if moment.date() > cutoff:
-            return True
-        if moment.date() == cutoff:
-            return is_timestamp
-        return is_timestamp
-    declared = _parse_date(entry.get('date'))
-    if declared is not None:
-        return declared > cutoff
-    return True
-
+        return moment.date()
+    return _parse_date(entry.get('date'))
 
 def _backfill_errors(stage, entry, record_path=None):
-    """The declared-date-vs-first-seal check (governed entries).
+    """The declared-date-vs-first-seal check.
 
     A declared date more than 24 hours earlier than the first
     seal is a backfill: refused unless the entry names an
     exceptions-register row recording it in
     ``backfill_register`` (the row must exist and be unexpired
-    on the seal date). Grandfathered entries are untouched.
+    on the seal date).
 
     v2.11 Batch 17 (B17-2a): the row's applicability — rule,
     record path, stage scope, expiry — is judged by the one
@@ -1231,23 +1150,6 @@ def _backfill_errors(stage, entry, record_path=None):
     cross-episode row excused any backfill (red-team Opus
     F1/F2, executed).
     """
-    if not _is_governed(entry):
-        # Batch 16 (Class S, verify-d D3): _is_governed
-        # grandfathers a DATE-ONLY first seal exactly at
-        # the cutoff because E7/E8's honest seals carry
-        # that shape — but the same shape with a declared
-        # date years earlier is a backfill the cutoff-day
-        # grandfathering was never meant to cover. The
-        # comparison costs the honest entries nothing
-        # (their declared dates match their seals), so it
-        # runs for the date-only at-cutoff shape too. (The
-        # governance flag itself is NOT flipped: E7/E8's
-        # entries must not re-open.)
-        moment0, is_ts0 = _first_seal(entry)
-        cutoff = _parse_date(GOVERNANCE_CUTOFF)
-        if not (moment0 is not None and not is_ts0
-                and moment0.date() == cutoff):
-            return []
     moment, _ts = _first_seal(entry)
     declared = _parse_date(entry.get('date'))
     if moment is None or declared is None:
@@ -1818,15 +1720,6 @@ def _waiver_errors(stage, rule, item, entry, record_path=None):
                    ", before the stage entry's date " + str(entry.get('date')) +
                    ' — an expired waiver is a red check, not a historical note')
     return out
-
-
-def _uses_waiver(entry):
-    got = entry.get('attestations') if isinstance(entry, dict) else None
-    if isinstance(got, list):
-        for item in got:
-            if isinstance(item, dict) and item.get('status') == 'waived':
-                return True
-    return False
 
 
 def _resolve_triage(base, triage):
@@ -5229,8 +5122,6 @@ def _d6_machine_errors(entry, base=None, narration_sha256=None,
     Grandfathered entries return [] here and carry D6 as an
     attestation instead.
     """
-    if not _is_governed(entry):
-        return []
     preflight, errors = _bound_preflight(
         entry, base, 'D6',
         'the stage entry binds no preflight '
@@ -7396,41 +7287,40 @@ def _d6_trust_errors(entry, base, preflight,
     # claim the bound record makes about itself. Both
     # floors land in `fails` — structurally outside the
     # override's reach.
-    if _is_governed(entry):
-        if not _is_receipt_era(preflight) \
-                and not _pre_receipt_evidenced(preflight):
-            fails.append(
-                P + ': the bound preflight record proves '
-                'no era in either direction — no receipt-era '
-                'content, and no positive pre-receipt '
-                'evidence (a writer version stamp below '
-                '2.7) either. On a governed entry an '
-                'era-less record is a FAIL, never a silent '
-                'binding-level pass (v2.11 Batch 15, C3)')
-        if _is_receipt_era(preflight) \
-                and not _is_face_era(preflight):
-            # v2.11 Batch 17 (B17-11a; red-team DuckA-F13):
-            # the floor used to fire only when the record's
-            # own version stamp was absent or >= 2.10 — the
-            # record's self-declared stamp selected the
-            # regime, so stamping "2.7"/"2.9" silenced it.
-            # The floor is UNCONDITIONAL now: a governed
-            # entry binding a receipt-era record binds a
-            # record the current writer produced, and the
-            # current writer always emits face-era content.
-            # The stamp is reported, never consulted.
-            fails.append(
-                P + ': the bound preflight record is '
-                'receipt-era but carries no face-era '
-                'content — under the current regime the '
-                'writer always emits face-era content, '
-                'whatever version stamp the record carries '
-                '(stamp ' + repr(preflight.get('version'))
-                + ' is not consulted) — the face fields '
-                'were stripped or the writer was bypassed; '
-                'a face FAIL cannot be edited into silence '
-                '(v2.11 Batch 15, H13; v2.11 Batch 17, '
-                'B17-11)')
+    if not _is_receipt_era(preflight) \
+            and not _pre_receipt_evidenced(preflight):
+        fails.append(
+            P + ': the bound preflight record proves '
+            'no era in either direction — no receipt-era '
+            'content, and no positive pre-receipt '
+            'evidence (a writer version stamp below '
+            '2.7) either. On a governed entry an '
+            'era-less record is a FAIL, never a silent '
+            'binding-level pass (v2.11 Batch 15, C3)')
+    if _is_receipt_era(preflight) \
+            and not _is_face_era(preflight):
+        # v2.11 Batch 17 (B17-11a; red-team DuckA-F13):
+        # the floor used to fire only when the record's
+        # own version stamp was absent or >= 2.10 — the
+        # record's self-declared stamp selected the
+        # regime, so stamping "2.7"/"2.9" silenced it.
+        # The floor is UNCONDITIONAL now: a governed
+        # entry binding a receipt-era record binds a
+        # record the current writer produced, and the
+        # current writer always emits face-era content.
+        # The stamp is reported, never consulted.
+        fails.append(
+            P + ': the bound preflight record is '
+            'receipt-era but carries no face-era '
+            'content — under the current regime the '
+            'writer always emits face-era content, '
+            'whatever version stamp the record carries '
+            '(stamp ' + repr(preflight.get('version'))
+            + ' is not consulted) — the face fields '
+            'were stripped or the writer was bypassed; '
+            'a face FAIL cannot be edited into silence '
+            '(v2.11 Batch 15, H13; v2.11 Batch 17, '
+            'B17-11)')
     # v2.11 (Class A1, control row A1b): the narration the
     # samples were gated on is re-derived at seal time — the
     # preflight record's narration_sha256 is recomputed from
@@ -8161,8 +8051,6 @@ def _d12_is_machine(entry, ep_num=None):
     fact, read off the episode instead of the calendar
     (E14's samples, made 2026-12-04, are the first
     measured set under both keys)."""
-    if not _is_governed(entry):
-        return False
     day = _parse_date(entry.get('date'))
     if day is None:
         moment, _ts = _first_seal(entry)
@@ -8537,8 +8425,6 @@ def _d15_machine_errors(entry, base=None, record_path=None):
     story path. Grandfathered entries return [] here: D15
     does not apply to them at all.
     """
-    if not _is_governed(entry):
-        return []
     preflight, errors = _bound_preflight(
         entry, base, 'D15',
         'the stage entry binds no preflight '
@@ -8761,7 +8647,7 @@ def _full_render_preflight_errors(record, entry, base):
     refuse; a bound record whose DERIVED kind is samples →
     refuse; the narration re-derivation (A1b) runs on the
     resolved record exactly as at scene_sample."""
-    if not _is_governed(entry) or base is None:
+    if base is None:
         return []
     P = "stage 'full_render'"
     artifact_data = None
@@ -8909,30 +8795,6 @@ def _full_render_preflight_errors(record, entry, base):
                 + repr(audio_state) + ', not PASS '
                 '(verification round 2, item 10)')]
     return []
-
-
-def _markerless_governed(record, entry=None):
-    """H10: a record without the stage-rules marker is
-    governed-era when any of its stage entries is dated
-    on/after GOVERNANCE_CUTOFF — the record's own date
-    evidence, not the marker, decides. The shipped
-    markerless records (E3/E4/E5) all predate the cutoff
-    and keep their recorded behaviour."""
-    entries = record.get('stages', {})
-    if not isinstance(entries, dict):
-        return False
-    cutoff = _parse_date(GOVERNANCE_CUTOFF)
-    values = list(entries.values())
-    if isinstance(entry, dict):
-        values.append(entry)
-    for e in values:
-        if not isinstance(e, dict):
-            continue
-        d = _parse_date(e.get('date'))
-        if d is not None and cutoff is not None \
-                and d >= cutoff:
-            return True
-    return False
 
 
 def _record_commit(repo_root, record_path):
@@ -9870,9 +9732,10 @@ def stage_rule_errors(record, stage, entry=None, base=None,
                       record_path=None):
     """Hard-rule violations of one stage entry (docs/STAGE_RULES.md).
 
-    Returns a list of human-readable violations. Legacy records
-    (no ``stage_rules`` marker) are grandfathered and always
-    return []. An absent entry is the caller's existence check,
+    Returns a list of human-readable violations under the
+    one ruleset (closed packets never reach here — the
+    hash-only carve-out is stage_check_errors'). An absent
+    entry is the caller's existence check,
     not a rule violation, and also returns []. ``base`` (the
     record's directory) and ``record_path`` let the cold-review
     receipt and the waiver path match run against the real
@@ -9882,35 +9745,6 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     is part of the claim, not an optional extra (v2.6,
     red-team C4).
     """
-    if not rules_bound(record) \
-            and not _markerless_governed(record, entry):
-        # Hard legacy definition (owner decision, 2026-11-22):
-        # grandfathering covers records created before LEGACY_CUTOFF.
-        # A markerless record may present a waiver at all only when
-        # every stage entry predates the cutoff; a newer record
-        # cannot claim legacy to dodge the exceptions register.
-        # Records that present no waiver verify exactly as before.
-        # H10 (Batch 15): marker ABSENCE is not itself the
-        # exemption — a markerless record whose own entry
-        # dates reach the governance era (GOVERNANCE_CUTOFF)
-        # was created under the current library and is
-        # judged by current rules below; only genuinely
-        # pre-governance markerless records take this exit.
-        entries = record.get('stages', {})
-        if isinstance(entries, dict) and any(
-                _uses_waiver(e) for e in entries.values()):
-            dates = [_parse_date(e.get('date')) for e in entries.values()
-                     if isinstance(e, dict)]
-            cutoff = _parse_date(LEGACY_CUTOFF)
-            if (not dates or any(d is None for d in dates)
-                    or any(d >= cutoff for d in dates)):
-                return [
-                    'the record presents a waived attestation without the '
-                    'stage-rules marker and its entries do not all predate ' +
-                    LEGACY_CUTOFF + '; a newer record cannot claim legacy — ' +
-                    'the waiver must stand on a row of the exceptions ' +
-                    'register (docs/STAGE_RULES.md)']
-        return []
     if entry is None:
         entry = record.get('stages', {}).get(stage)
     if not entry:
@@ -10015,7 +9849,6 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     if stage == 'scene_sample':
         errors.extend(_factual_review_errors(
             record, entry, base=base))
-    d6_machine = stage == 'scene_sample' and _is_governed(entry)
     if stage == 'scene_sample':
         # D6 machine enforcement also runs on the transition
         # path: _previous_stage_errors calls stage_rule_errors,
@@ -10438,8 +10271,6 @@ def _tts_journal_errors(entry, base, record=None,
     row without OK is an attempt, not a synthesis, and counts
     as neither a main nor a repair.
     """
-    if not _is_governed(entry):
-        return []
     if base is None:
         # v2.11 (Class M1, F-21): a governed voice entry's
         # journal binding cannot be resolved without the
@@ -10688,8 +10519,6 @@ def _alignment_binding_errors(record, entry, base,
     IS present is verified at any date. Non-governed
     entries are untouched.
     """
-    if not _is_governed(entry):
-        return []
     checks = entry.get('checks')
     if not isinstance(checks, dict):
         checks = {}
@@ -10907,7 +10736,7 @@ def _repair_log_errors(entry, base, record, record_path):
     repair_requests == 0 fails. Whether a defect was real
     stays a reviewer judgement.
     """
-    if not _is_governed(entry) or base is None:
+    if base is None:
         return []
     checks = entry.get('checks')
     if not isinstance(checks, dict):
@@ -11115,37 +10944,10 @@ def _fold_quote_marks(s):
 
 
 def _x7_binds(entry):
-    """Whether the X7 quote-plan regime binds `entry`
-    (v2.11, Class C, item 13).
-
-    Until this batch the machine half of X7 keyed on
-    PROOF_FROM — the PROOFING era, a different rule's
-    release — and a dateless entry escaped entirely. The
-    attestation-date trigger is deleted: applicability is
-    X7's OWN rule binding under the DATE machinery
-    (`_rule_binds` on the applicability date), so the
-    adoption day binds, a governed entry's forged declared
-    date does not escape (applicability follows the first
-    seal), an absent or unparseable date binds (fail
-    closed), and a pre-adoption entry — which carries no
-    X7 attestation — keeps its era exactly as the sealed
-    corpus does.
-
-    v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a GOVERNED
-    entry binds unconditionally. The date machinery keys X7
-    to its rule-release date (2.10 -> 2026-11-25), one day
-    after the governance cutoff, so a governed text_lock
-    first-sealed on the cutoff day itself escaped the plan
-    check while every other governed check bound it.
-    Governance is the regime; the release-date path remains
-    only for grandfathered entries, whose era the sealed
-    corpus fixes."""
-    if _is_governed(entry):
-        return True
-    day = _applicability_date(entry)
-    return day is None or day >= _parse_date(
-        release_date('2.10'))
-
+    """Whether the X7 quote-plan regime binds `entry`:
+    always (era deletion, 2026-12-11). Closed packets
+    are hash-only and never reach the quote checks."""
+    return True
 
 def _declared_quote_plan(base, entry):
     """The entry's declared quote plan: (plan, errors).
@@ -11515,45 +11317,14 @@ def _stage_check_evidence(record, stage, entry, base,
 
 def _stage_check_proof(record, stage, entry, base,
                        record_path=None):
-    if stage != 'text_lock' or not (rules_bound(record)
-                                    or _markerless_governed(
-                                        record, entry)):
-        # Legacy records (no stage_rules marker) are
-        # rules-vacuous by the system's own doctrine — the
-        # trio never adjudicated them, and the shared set
-        # must not start doing so on the transition path
-        # (the shipped e3/e4/e5 packets are the standing
-        # proof: their quotations predate the corpus rule).
-        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): a
-        # MARKERLESS GOVERNED record is not legacy —
-        # stage_rule_errors already judges it by the full
-        # current set (H10), and the transition-path adapters
-        # now apply the same predicate, so the A4 proof runs
-        # there too. The marker is not a regime selector.
+    if stage != 'text_lock':
         return []
     return _proof_errors(base, entry)
-
-
 def _stage_check_quote_plan(record, stage, entry, base,
-                            record_path=None):
-    if stage != 'text_lock' or not (rules_bound(record)
-                                    or _markerless_governed(
-                                        record, entry)):
-        # Legacy records (no stage_rules marker) are
-        # rules-vacuous by the system's own doctrine — the
-        # trio never adjudicated them, and the shared set
-        # must not start doing so on the transition path
-        # (the shipped e3/e4/e5 packets are the standing
-        # proof: their quotations predate the corpus rule).
-        # v2.11 Batch 17 (B17-11c; CONTROL-PLAN CP-1): the
-        # markerless-governed carve-out of _stage_check_proof
-        # applies here identically — the X7 plan check runs
-        # on the transition path for governed records, with
-        # or without the marker.
+                       record_path=None):
+    if stage != 'text_lock':
         return []
     return _quote_plan_errors(base, entry)
-
-
 STAGE_CHECKS = (
     _stage_check_rules,
     _stage_check_evidence,
@@ -11713,7 +11484,6 @@ def verify_stage(path, stage):
 def status(path):
     record = load(path)
     base = Path(path).parent
-    bound = rules_bound(record)
     out = {}
     for stage in STAGES:
         entry = record.get('stages', {}).get(stage)
@@ -11736,7 +11506,7 @@ def status(path):
             # above is the verdict; today's gate code never
             # re-judges a closed stage (era deletion).
             out[stage] = 'recorded'
-        elif bound:
+        else:
             # Rule-cleanliness (R5-#11): 'recorded' means the
             # entry is intact AND hard-rule clean; a rule-dirty
             # entry reports a distinct blocked state naming the
@@ -11750,8 +11520,6 @@ def status(path):
                     r'\b([A-Z]\d{1,2})\b', ' '.join(errs))))
                 out[stage] = ('blocked: ' + ', '.join(named)
                               if named else 'blocked')
-        else:
-            out[stage] = 'legacy-recorded'
     return out
 
 
@@ -12062,13 +11830,11 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                 prev_entry['date'] + ' — stage dates are monotone; a '
                 're-sealed historical entry keeps its date visible next '
                 'to its sealed_on (audit 2026-11-22, finding 5)')
-    if not rules_bound(record) and (checks is not None
-                                    or attestations is not None
-                                    or cold_review is not None
-                                    or stills_review is not None):
-        # New-format data on a legacy record opts that record into the
-        # stage-rules system from this stage on (explicit, recorded here).
-        record['stage_rules'] = RULES_MARKER
+    # Era deletion: recording into any open record
+    # stamps the stage-rules marker — there is no
+    # legacy form to keep (closed packets refuse
+    # recording outright, below).
+    record['stage_rules'] = RULES_MARKER
     # First-seal governance (شورا decision, 2026-11-24): the
     # first seal is a full UTC timestamp, stored immutably at
     # first recording; re-recording a stage preserves the
@@ -12237,14 +12003,13 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
             '— a closed packet is verified by its recorded artifact '
             'hashes only and is never rewritten (architecture-audit '
             'synthesis, 2026-12-03, migration step 2)')
-    if rules_bound(record):
-        errors = stage_check_errors(record, stage, entry,
-                                    base=base, record_path=path)
-        if errors:
-            raise ValueError(
-                "Cannot record stage '" + stage + "': hard-rule violations "
-                '(docs/STAGE_RULES.md): ' + '; '.join(errors))
-    if stage == 'scene_sample' and _is_governed(entry):
+    errors = stage_check_errors(record, stage, entry,
+                                base=base, record_path=path)
+    if errors:
+        raise ValueError(
+            "Cannot record stage '" + stage + "': hard-rule violations "
+            '(docs/STAGE_RULES.md): ' + '; '.join(errors))
+    if stage == 'scene_sample':
         # H4: the seal carries its human-readable diff — what
         # was verified and how, the config hash, the overrides
         # bound to this preflight record, the na answers.

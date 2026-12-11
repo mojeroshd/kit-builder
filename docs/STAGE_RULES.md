@@ -41,12 +41,10 @@ How enforcement works:
   moves it. The entry's declared `date` is a data field, checked
   against the seal: a declared date more than 24 hours earlier than
   the first seal is refused unless a row of the exceptions register
-  records the backfill. The seal's git commit time cross-checks the
-  claimed seal time. Entries first sealed before 2026-11-24 are
-  grandfathered under the practice of their date (شورا decision,
-  2026-11-24; docs/DECISIONS.md).
-- Records created before 2026-11-20 carry no stage-rules marker and are
-  grandfathered: their stages verify on existence and integrity only.
+  records the backfill. Era deletion (2026-12-11): the
+  governance/grandfather split is deleted — every open entry
+  faces the same checks whenever sealed, marker or no marker;
+  closed packets verify hash-only and are never re-judged.
 - Rule ids (T, M, X, V, D, F, P) are local to this file and exist so the
   gate and the record can name a rule in one token.
 

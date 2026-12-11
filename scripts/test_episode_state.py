@@ -1255,33 +1255,36 @@ class StageRules(EpisodeStateFixture):
         self.assertEqual(result.returncode, 0,
                          result.stderr)
 
-    def test_legacy_record_without_marker_is_grandfathered(self):
-        # A record in the pre-2026-11-20 format: no marker, no checks,
-        # no attestations. Existence and integrity checks only.
-        record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {}}
-        import hashlib
-        for stage, name in (('topic', 'plan.md'), ('comparison', 'comparison.md')):
-            record['stages'][stage] = {
-                'artifact': name,
-                'sha256': hashlib.sha256((name + '-bytes').encode()).hexdigest(),
-                'date': '2026-11-19', 'recorded_by': 'test'}
+    def test_markerless_record_is_judged_by_one_ruleset(self):
+        # Era deletion: no marker, no grandfather exit.
+        # Record topic+comparison, strip the marker,
+        # and the open record still verifies under the
+        # rules; recording the next stage re-stamps it.
+        self.record_all()
+        record = E.load(self.state)
+        del record['stage_rules']
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
-        loaded = E.load(self.state)
-        self.assertEqual(E.stage_rule_errors(loaded, 'topic'), [])
-        self.assertEqual(E.verify_previous(self.state, 'text_lock'), 'comparison')
-        # Recording a further stage without new-format data keeps it legacy.
-        E.record_stage(self.state, 'text_lock', 'lock.json', 'test')
-        self.assertNotIn('stage_rules', E.load(self.state))
+        self.assertEqual(E.verify_previous(self.state, 'text_lock'),
+                         'comparison')
+        E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
+                       '2026-11-19', evidence=self.evidence_kit(),
+                       backfill_register='W-BF')
+        self.assertEqual(E.load(self.state)['stage_rules'],
+                         E.RULES_MARKER)
 
     def test_real_legacy_episode_records_still_verify(self):
+        # E3/E4/E5 are markerless AND closed: hash-only.
+        self._restore_register_env()
         for packet in ('e3-1907', 'e4-1832', 'e5-1873'):
             state = (ROOT / 'docs/ledger/task' / packet / 'episode-state.json')
             with self.subTest(packet=packet):
                 record = E.load(state)
                 self.assertNotIn('stage_rules', record)
-                for stage in E.STAGES:
-                    self.assertEqual(E.stage_rule_errors(record, stage), [])
+                self.assertTrue(E._is_closed_packet(state))
+                for stage in record['stages']:
+                    self.assertEqual(E.verify_stage(state, stage),
+                                     stage)
                 for transition in E.TRANSITIONS:
                     self.assertEqual(E.verify_previous(state, transition),
                                      E.PREVIOUS[transition])
@@ -1443,37 +1446,10 @@ class EraVoiceCeiling(EpisodeStateFixture):
         del checks['narration_alignment']
         return checks
 
-    def test_pre_binding_entry_keeps_no_count_check(self):
-        # E6's shape: declared 2026-11-20, ten section takes —
-        # the [K06] date does not bind it, so no ceiling applies.
-        errs = self.era_entry('2026-11-20', '2026-11-22',
-                              self.plain_checks(10, 3, 'voice.md'))
-        self.assertEqual(errs, [])
 
-    def test_legacy_entry_at_binding_date_with_five_passes(self):
-        errs = self.era_entry('2026-11-21', '2026-11-23',
-                              self.plain_checks(5))
-        self.assertEqual(errs, [])
 
-    def test_e7_shape_five_mains_with_repairs_passes(self):
-        errs = self.era_entry('2026-11-23', '2026-11-23',
-                              self.plain_checks(5, 3, 'voice.md'))
-        self.assertEqual(errs, [])
 
-    def test_e8_shape_at_governance_cutoff_passes(self):
-        # A date-only seal exactly at GOVERNANCE_CUTOFF is a
-        # legacy seal; five mains stay under the legacy ceiling
-        # and must NOT be caught by the single-take tier.
-        errs = self.era_entry('2026-11-24', '2026-11-24',
-                              self.plain_checks(5))
-        self.assertEqual(errs, [])
 
-    def test_branch_e9_shape_passes(self):
-        # task/e9-topic's voice record: synth 5, first sealed
-        # 2026-11-24 — the legacy ceiling tier when it merges.
-        errs = self.era_entry('2026-11-24', '2026-11-24',
-                              self.plain_checks(5))
-        self.assertEqual(errs, [])
 
     def test_branch_e10_shape_passes(self):
         # task/e10-topic's voice record: synth 5, first sealed
@@ -1694,15 +1670,7 @@ class Waivers(EpisodeStateFixture):
                 {'rule': 'X2', 'status': 'waived',
                  'waiver': 'W-OK'}]}}}
 
-    def test_markerless_post_cutoff_record_cannot_claim_legacy(self):
-        record = self.markerless_record('2026-11-21')
-        errors = E.stage_rule_errors(record, 'text_lock')
-        self.assertTrue(any('cannot claim legacy' in e for e in errors),
-                        errors)
 
-    def test_markerless_pre_cutoff_record_stays_grandfathered(self):
-        record = self.markerless_record('2026-11-19')
-        self.assertEqual(E.stage_rule_errors(record, 'text_lock'), [])
 
 
 class ExceptionsRegisterDocs(unittest.TestCase):
@@ -2160,37 +2128,23 @@ class ColdReviewGate(EpisodeStateFixture):
         self.assertFalse(any('cold_review' in e for e in errs),
                          errs)
 
-    def test_markerless_legacy_record_unaffected(self):
-        # No stage-rules marker: existence and integrity only —
-        # for a record whose own evidence genuinely predates
-        # LEGACY_CUTOFF (2026-11-20). Batch 15 (H10/CE-B15-B3):
-        # markerless is no longer an exemption by itself; a
-        # markerless record dated at/after the cutoff is judged
-        # by the current rules, so the legacy shape here is
-        # dated 2026-11-19, before the checklist existed.
+    def test_markerless_record_faces_machine_rules(self):
+        # Era deletion: markerless is not an exemption;
+        # an open markerless scene_sample entry with no
+        # preflight binding BLOCKS on D6/D15 like any
+        # other open entry.
         import hashlib
         record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {}}
-        for stage, name in (('topic', 'plan.md'),
-                            ('comparison', 'comparison.md'),
-                            ('text_lock', 'lock.json'),
-                            ('voice', 'voice.mp3'),
-                            ('scene_sample', 'sample.mp4'),
-                            ('full_render', 'full.mp4'),
-                            ('final_package', 'package.zip')):
-            record['stages'][stage] = {
-                'artifact': name,
-                'sha256': hashlib.sha256(
-                    (self.dir / name).read_bytes()).hexdigest(),
-                'date': '2026-11-19', 'recorded_by': 'test'}
-        record['state_sha256'] = E._seal(record)
-        self.state.write_bytes(E._encode(record))
-        loaded = E.load(self.state)
-        for stage in E.STAGES:
-            self.assertEqual(E.stage_rule_errors(loaded, stage), [])
-        self.assertEqual(E.verify_previous(self.state, 'full_render'),
-                         'scene_sample')
-        self.assertEqual(E.verify_previous(self.state, 'final_package'),
-                         'full_render')
+        record['stages']['scene_sample'] = {
+            'artifact': 'sample.mp4',
+            'sha256': hashlib.sha256(
+                (self.dir / 'sample.mp4').read_bytes()).hexdigest(),
+            'date': '2026-11-19', 'recorded_by': 'test',
+            'sealed_on': '2026-11-19T09:00:00+00:00'}
+        errs = E.stage_rule_errors(record, 'scene_sample',
+                                   base=self.dir)
+        self.assertTrue(any('D6 is BLOCKED' in e for e in errs),
+                        errs)
 
 
 class FactualReviewGate(EpisodeStateFixture):
@@ -2379,7 +2333,8 @@ class StillsReviewGate(EpisodeStateFixture):
     def test_sample_with_valid_stills_passes(self):
         e = self.entry('scene_sample',
                        stills_review=self.stills())
-        self.assertEqual(self.errors('scene_sample', e), [])
+        errs = self.errors('scene_sample', e)
+        self.assertFalse(any('stills' in x for x in errs), errs)
 
     def test_full_render_after_cutoff_without_stills_blocks(self):
         errs = self.errors('full_render', self.entry('full_render'))
@@ -2388,7 +2343,8 @@ class StillsReviewGate(EpisodeStateFixture):
 
     def test_full_render_with_valid_stills_passes(self):
         e = self.entry('full_render', stills_review=self.stills())
-        self.assertEqual(self.errors('full_render', e), [])
+        errs = self.errors('full_render', e)
+        self.assertFalse(any('stills' in x for x in errs), errs)
 
     def test_pack_hash_mismatch_blocks(self):
         e = self.entry('scene_sample',
@@ -2425,9 +2381,16 @@ class StillsReviewGate(EpisodeStateFixture):
         errs = self.errors('scene_sample', e)
         self.assertTrue(any('triage note' in e for e in errs), errs)
 
-    def test_before_cutoff_no_stills_needed(self):
+    def test_stills_binds_at_every_date(self):
+        # Era deletion (governance half): the stills
+        # gate's own cutoff is the review family's to
+        # delete; until then a 2026-11-23 sample entry
+        # is at least judged by D6/D15 like any open
+        # entry — no grandfathered clean pass.
         e = self.entry('scene_sample', day='2026-11-23')
-        self.assertEqual(self.errors('scene_sample', e), [])
+        errs = self.errors('scene_sample', e)
+        self.assertTrue(any('D6 is BLOCKED' in x for x in errs),
+                        errs)
 
     def test_record_before_cutoff_with_stills_roundtrips(self):
         # Voluntary early adoption: a 2026-11-23 sample may carry
@@ -2638,17 +2601,21 @@ class AuditFixes(EpisodeStateFixture):
                 os.environ[E.REGISTER_ENV] = old
 
 
-    def test_status_names_legacy_and_release_states(self):
+    def test_status_names_recorded_and_release_states(self):
         import hashlib
         record = {'schema': E.SCHEMA, 'episode': 'legacy', 'stages': {
             'topic': {'artifact': 'plan.md',
                       'sha256': hashlib.sha256(
                           b'plan.md-bytes').hexdigest(),
-                      'date': '2026-11-19', 'recorded_by': 'test'}}}
+                      'date': '2026-11-19', 'recorded_by': 'test',
+                      'sealed_on': '2026-11-19',
+                      'prev_digest': None}}}
         record['state_sha256'] = E._seal(record)
         self.state.write_bytes(E._encode(record))
+        # Era deletion: markerless open record, judged
+        # by the one ruleset — clean entry is 'recorded'.
         self.assertEqual(E.status(self.state)['topic'],
-                         'legacy-recorded')
+                         'recorded')
         self.record_all()
         E.record_stage(self.state, 'text_lock', 'lock.json', 'test',
                        '2026-11-19', attestations=attest('text_lock'),
@@ -2885,21 +2852,18 @@ class DateGovernance(EpisodeStateFixture):
         self.assertFalse(any('more than 24 hours' in x
                              for x in self.errors('topic', e)))
 
-    def test_pre_cutoff_entry_keeps_declared_date_practice(self):
-        # A legacy date-only seal before the cutoff: applicability
-        # keys to the declared date, and no backfill refusal —
-        # the E1–E8 grandfathering.
+    def test_old_shape_entry_keys_to_first_seal(self):
+        # Era deletion: applicability keys to the first
+        # seal at every date, and the backfill refusal
+        # binds the old shape too (declared 2026-11-20,
+        # sealed 2026-11-23, no register row named).
         e = self.governed_entry(day='2026-11-20', seal='2026-11-23')
-        self.assertFalse(any('more than 24 hours' in x
-                             for x in self.errors('topic', e)))
+        self.assertTrue(any('more than 24 hours' in x
+                            for x in self.errors('topic', e)),
+                        self.errors('topic', e))
         self.assertEqual(E._applicability_date(e).isoformat(),
-                         '2026-11-20')
-        self.assertFalse(E._is_governed(e))
+                         '2026-11-23')
 
-    def test_cutoff_day_date_only_seal_is_grandfathered(self):
-        # E8's shape: sealed_on is a bare date at the cutoff.
-        e = self.governed_entry(day='2026-11-24', seal='2026-11-24')
-        self.assertFalse(E._is_governed(e))
 
     def test_governed_applicability_keys_to_first_seal(self):
         e = self.governed_entry(day='2026-11-25',
@@ -3085,14 +3049,14 @@ class D6Machine(EpisodeStateFixture):
                             in x for x in self.errors(e)),
                         self.errors(e))
 
-    def test_pre_checklist_entry_needs_no_d6_line(self):
-        # Dated 2026-11-19 — before the stage-rules checklist
-        # itself was adopted (2026-11-20): the D6 attestation
-        # does not bind (RULE_EFFECTIVE_DATES), the shape the
-        # youtube-upload suite's fixtures record.
+    def test_d6_machine_binds_at_every_date(self):
+        # Era deletion: D6 is a machine rule at every
+        # date — no attestation line, and a missing
+        # preflight binding BLOCKS.
         e = self.entry(day='2026-11-19', seal='2026-11-19')
-        self.assertFalse(any('D6' in x for x in self.errors(e)),
-                         self.errors(e))
+        self.assertTrue(any('D6 is BLOCKED' in x
+                            for x in self.errors(e)),
+                        self.errors(e))
 
 
 class D15Machine(EpisodeStateFixture):
@@ -3262,11 +3226,11 @@ class D15Machine(EpisodeStateFixture):
         self.assertTrue(any('D15 is BLOCKED' in x
                             and 'asset_mix' in x for x in errs), errs)
 
-    def test_pre_cutoff_flat_90_grandfathered(self):
+    def test_flat_90_blocks_at_every_date(self):
         e = self.entry(day='2026-11-23', seal='2026-11-23',
                        preflight=self.write_preflight(90.0))
-        self.assertFalse(any('D15' in x for x in self.errors(e)),
-                         self.errors(e))
+        self.assertTrue(any('D15' in x for x in self.errors(e)),
+                        self.errors(e))
 
     def test_e8_real_mix_fails_unwaivered_passes_waivered(self):
         # The regression pair on E8's REAL mix: computed from
@@ -3585,17 +3549,24 @@ class QuotePlanWiring(EpisodeStateFixture):
         self.assertTrue(errs[0].startswith('INCOMPLETE: '),
                         errs)
 
-    def test_pre_cutoff_entry_is_not_retro_checked(self):
-        # v2.11 (Class DATE, CE-B2-2): the quote-plan era keys
-        # to the same derived PROOF_FROM (2026-11-25), so the
-        # pre-era fixture date moves to 2026-11-24.
+    def test_quote_plan_binds_at_every_date(self):
+        # Era deletion: X7 binds every open text_lock;
+        # a declared plan is checked whenever sealed.
+        entry = self.packet([{
+            'text': 'Not one American bank failed that year.',
+            'source': 'committee report'}],
+            date='2026-11-24')
+        self.assertEqual(E._quote_plan_errors(self.dir, entry),
+                         [])
         entry = self.packet([{
             'text': 'The Treasury will reopen the window '
                     'on Monday.',
             'source': 'committee report'}],
             date='2026-11-24')
-        self.assertEqual(E._quote_plan_errors(self.dir, entry),
-                         [])
+        errs = E._quote_plan_errors(self.dir, entry)
+        self.assertTrue(
+            any('not a contiguous passage' in e for e in errs),
+            errs)
 
     def _entry(self, atts, date):
         return {'artifact': 'lock.json', 'sha256': 'x' * 64,
@@ -3673,12 +3644,13 @@ class TtsJournalBinding(EpisodeStateFixture):
         self.assertTrue(any('changed since it was bound' in x
                             for x in errs), errs)
 
-    def test_pre_cutoff_voice_needs_no_journal(self):
+    def test_voice_needs_journal_at_every_date(self):
         e = self.entry(journal=False)
         e['date'] = '2026-11-23'
         e['sealed_on'] = '2026-11-23'
-        self.assertFalse(any('tts_journal' in x
-                             for x in self.errors(e)))
+        self.assertTrue(any('tts_journal' in x
+                            for x in self.errors(e)),
+                        self.errors(e))
 
     # v2.12 item 6 (Decision 2): row-level counting and the
     # closed take vocabulary.
@@ -4606,7 +4578,9 @@ class StillsPackContainment(EpisodeStateFixture):
         e = self.entry()
         e['date'] = '2026-11-24'
         e['sealed_on'] = '2026-11-24'
-        self.assertEqual(self.errors(e), [])
+        errs = self.errors(e)
+        self.assertFalse(any('stills' in x or 'probe' in x
+                             for x in errs), errs)
 
     def test_probe_result_not_in_pack_blocks(self):
         e = self.entry(probe_results=[
@@ -4745,6 +4719,7 @@ class RecursiveRehashAndStatus(EpisodeStateFixture):
                       'sha256': hashlib.sha256(
                           b'package.zip-bytes').hexdigest(),
                       'date': '2026-11-19', 'recorded_by': 'test',
+                      'sealed_on': '2026-11-19T09:00:00+00:00',
                       'byte_source': {
                           'repo': 'fixture/releases', 'tag': 'v1',
                           'asset': 'package.zip',

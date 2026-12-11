@@ -46,11 +46,8 @@ INCOMPLETE and no complete packet could release:
 This module invents no check: every verdict is the
 existing computation's error list, mapped honestly —
 errors present = FAIL, computation ran clean = PASS,
-input missing / entry absent / legacy-vacuous /
-closed-packet hash-only = INCOMPLETE. Absence is never
-a pass, and a legacy record's vacuous [] is never
-reported PASS: the seal never judged it under current
-rules, so this producer cannot either.
+input missing / entry absent / closed-packet
+hash-only = INCOMPLETE. Absence is never a pass.
 
 Adjudication derivation (exact, recorded in
 lean_contract.GATING_PRODUCER_IDS): _final_gates_
@@ -228,25 +225,18 @@ def _state_verdicts(state_path, episode):
     entries = {s: stages.get(s) for s in E.STAGES}
     missing = [s for s in REQUIRED_STAGES
                if not isinstance(entries.get(s), dict)]
-    legacy = not E.rules_bound(record) and not any(
-        E._markerless_governed(record, e)
-        for e in entries.values() if isinstance(e, dict))
     closed_list, closed_errors = E._closed_packet_paths()
     closed = bool(closed_list) and E._is_closed_packet(
         str(state_path))
     # Why a stage computation may not read PASS even
     # when its error list is empty: the [] would be
-    # vacuous (legacy / closed / entry absent), and
-    # vacuity is not a judgement.
+    # vacuous (closed / entry absent), and vacuity is
+    # not a judgement.
     def vacuity(stage):
         if closed:
             return ('closed packet: hash-only, the stage '
                     'rules are not re-derived — no current '
                     'verdict exists to emit')
-        if legacy:
-            return ('legacy record: the seal never judged '
-                    'it under current rules, so its empty '
-                    'error list is vacuity, not a pass')
         if not isinstance(entries.get(stage), dict):
             return (f"stage '{stage}' is not recorded — "
                     'the computation has nothing to judge')
@@ -254,7 +244,7 @@ def _state_verdicts(state_path, episode):
 
     out = {}
     # record_integrity: the hash family judges every
-    # record, legacy and closed included — that is its
+    # record, closed included — that is its
     # doctrine. A packet missing required stages is
     # incomplete, not intact-for-release.
     errors = []
@@ -299,11 +289,11 @@ def _state_verdicts(state_path, episode):
             continue
         errors.extend(E._attestation_coverage_errors(
             record, stage, entry))
-    incomplete = vacuity('topic') if legacy or closed \
+    incomplete = vacuity('topic') if closed \
         else ('required stage(s) not recorded: '
               + ', '.join(missing) if missing else None)
     out['stage.attestation_coverage'] = _verdict(
-        errors if not (legacy or closed) else [],
+        errors if not closed else [],
         incomplete)
     # m1_comparison_evidence (verifier item 8): the
     # comparison evidence recomputed for release, the
@@ -378,7 +368,7 @@ def _state_verdicts(state_path, episode):
              'the production-line era (episode '
              + str(E.LINE_CHECKLIST_FROM_EPISODE)
              + '+) — never re-judged'])
-    elif legacy or closed:
+    elif closed:
         out['stage.production_line'] = _verdict(
             [], vacuity('topic'))
     else:
