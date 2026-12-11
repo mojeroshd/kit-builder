@@ -76,6 +76,8 @@ blocker unsolvable after genuine search (docs/RULES.md, C16); stop on an
 HTTP 401/403/429 provider error and report the verbatim message
 (docs/RULES.md, C18).
 
+Production line (owner order, 2026-12-10): docs/PRODUCTION-LINE.md is the one ordered line; from Episode 19 every stage entry carries its ticked `line_checklist` (done with hash-bound evidence, or waived on a register row) and the seal refuses an unticked stage, which also blocks recording the next stage.
+
 Gate-file integrity (owner decision, 2026-11-22; docs/DECISIONS.md):
 any change to this file, to `scripts/episode_state.py` or its core
 module (`TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`), or to the

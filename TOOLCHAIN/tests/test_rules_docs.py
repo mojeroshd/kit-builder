@@ -57,6 +57,7 @@ CLASSIFICATION = {
     'docs/growth-30day-plan-2026-12-10.md': ('history', 'historical growth-plan execution record'),
     'docs/CAPABILITIES.md': ('rules', 'capability registry'),
     'docs/PER-VIDEO-CHECKLIST.md': ('rules', 'per-video checklist'),
+    'docs/PRODUCTION-LINE.md': ('rules', 'production line checklist'),
     'docs/CONTROL-PLAN.md': ('contract', 'failure-mode control plan'),
     'docs/DELIVERABLE-SPEC.md': ('contract', 'deliverable specification'),
     'docs/STYLE-AND-NICHE-CHANGE.md': ('rules', 'style and niche change playbook'),

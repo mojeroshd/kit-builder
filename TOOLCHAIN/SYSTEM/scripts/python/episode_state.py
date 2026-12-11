@@ -601,6 +601,41 @@ DEMAND_EVIDENCE_RULE = 'T6'
 # cannot prove it stands in this era.
 CLAIM_VERIFICATION_FROM_EPISODE = 19
 CLAIM_VERIFICATION_RULE = 'X8'
+# Production line (owner order, 2026-12-10): ONE explicit
+# step-by-step line, docs/PRODUCTION-LINE.md; no stage
+# advances until its checklist is ticked complete. Before
+# this, ticking was attestation presence (declared, not
+# evidenced) plus prose checklists (PER-VIDEO-CHECKLIST)
+# no seal read — every episode found a new defect class
+# downstream (E18: a wrong figure caught only after
+# narration + scenes + render). From this episode every
+# stage entry carries line_checklist: exactly the items
+# below for its stage, each either done with a hash-bound
+# evidence artifact preserved in the packet, or waived on
+# an exceptions-register row (rule 'LINE:<stage>:<item>').
+# A missing, extra, unticked or unevidenced item refuses
+# the seal — and because record/verify/previous-stage all
+# run stage_rule_errors, an unticked stage also blocks
+# recording the NEXT stage. E18 and earlier are exempt
+# and never re-judged; identity-less records likewise.
+LINE_CHECKLIST_FROM_EPISODE = 19
+LINE_CHECKLIST_ITEMS = {
+    'topic': ('demand_evidence', 'catalogue_updated'),
+    'comparison': ('competitor_transcripts_comments',
+                   'content_gap', 'angle_hook',
+                   'titles_3', 'thumbnails_3'),
+    'text_lock': ('claims_verified', 'story_review',
+                  'quotes_verified'),
+    'voice': ('single_take', 'alignment_checked',
+              'listening_check'),
+    'scene_sample': ('images_licences', 'scenes_built',
+                     'sample_built', 'factual_pass'),
+    'full_render': ('render_complete', 'final_checks',
+                    'cold_review'),
+    'final_package': ('owner_viewing_approval',
+                      'publish_scheduled', 'studio_order',
+                      'seeding_shorts_plan'),
+}
 # The stills-review gate (owner decision, 2026-11-23) applies to
 # scene_sample / full_render entries dated on or after this date;
 # earlier entries verify exactly as before. The cutoff is the day
@@ -2633,6 +2668,83 @@ def _demand_evidence_errors(entry, base=None,
             problems.append(
                 'outlier artifact carries no '
                 'small_channel_outliers list')
+    return [prefix + p + suffix for p in problems]
+
+
+def _line_checklist_errors(stage, entry, base=None,
+                           record_path=None, ep_num=None):
+    """The production-line checklist check (owner order,
+    2026-12-10; docs/PRODUCTION-LINE.md).
+
+    Era: LINE_CHECKLIST_FROM_EPISODE and later only,
+    judged on the record's episode identity. The stage
+    entry carries line_checklist {item: tick} with
+    exactly LINE_CHECKLIST_ITEMS[stage]; a tick is either
+    {'status': 'done', 'evidence': {'artifact', 'sha256'}}
+    naming a preserved packet file whose bytes hash to
+    the bound value, or {'status': 'waived', 'register':
+    row_id} standing on an applicable exceptions-register
+    row (rule 'LINE:<stage>:<item>'). Anything else —
+    missing checklist, missing/extra item, unticked,
+    done without evidence, evidence absent or hash-false,
+    waiver without an applicable row — refuses the seal.
+    """
+    if ep_num is None or ep_num < LINE_CHECKLIST_FROM_EPISODE:
+        return []
+    items = LINE_CHECKLIST_ITEMS.get(stage, ())
+    prefix = "stage '" + stage + "' production line: "
+    suffix = (' — from episode '
+              + str(LINE_CHECKLIST_FROM_EPISODE)
+              + ' no stage seals until every checklist item '
+              'is ticked done with hash-bound evidence or '
+              'waived on a register row '
+              '(docs/PRODUCTION-LINE.md)')
+    checklist = entry.get('line_checklist') \
+        if isinstance(entry, dict) else None
+    if not isinstance(checklist, dict):
+        return [prefix + 'the entry carries no '
+                'line_checklist {' + ', '.join(items) + '}'
+                + suffix]
+    problems = []
+    for item in items:
+        tick = checklist.get(item)
+        if not isinstance(tick, dict):
+            problems.append('item ' + item + ' is unticked')
+            continue
+        status = tick.get('status')
+        if status == 'done':
+            evidence = tick.get('evidence')
+            artifact = evidence.get('artifact') \
+                if isinstance(evidence, dict) else None
+            path = _packet_file(base, artifact) \
+                if isinstance(artifact, str) else None
+            if path is None:
+                problems.append(
+                    'item ' + item + ' is ticked done but '
+                    'its evidence ' + repr(artifact)
+                    + ' is not a preserved packet file')
+            elif evidence.get('sha256') != _digest(
+                    path.read_bytes()):
+                problems.append(
+                    'item ' + item + ' evidence SHA-256 '
+                    'does not match the preserved bytes')
+        elif status == 'waived':
+            rule = 'LINE:' + stage + ':' + item
+            _row, probs, _errs = _applicable_rows(
+                tick.get('register'), rule, record_path,
+                stage, _applicability_date(entry))
+            if probs:
+                problems.append(
+                    'item ' + item + ' claims a waiver '
+                    'without an applicable register row '
+                    '(rule ' + rule + ': '
+                    + ', '.join(probs) + ')')
+        else:
+            problems.append(
+                'item ' + item + ' status ' + repr(status)
+                + " is neither 'done' nor 'waived'")
+    for item in sorted(set(checklist) - set(items)):
+        problems.append('unknown checklist item ' + item)
     return [prefix + p + suffix for p in problems]
 
 
@@ -8236,6 +8348,13 @@ def stage_rule_errors(record, stage, entry=None, base=None,
     # D12/D16/F7 stay deciding inside the six categories.
     flip_era = ep_num is not None and ep_num >= 18
     errors = []
+    # Production line (owner order, 2026-12-10): every
+    # stage's checklist ticked with evidence, era-gated
+    # inside; runs on record, verify and previous-stage
+    # paths alike, so an unticked stage blocks the next.
+    errors.extend(_line_checklist_errors(
+        stage, entry, base=base, record_path=record_path,
+        ep_num=ep_num))
     errors.extend(_backfill_errors(stage, entry, record_path=record_path))
     app_date = _applicability_date(entry)
     if stage == 'voice' and not flip_era and _machine_rule_binds(
@@ -10118,7 +10237,7 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                  backfill_register=None, preflight=None,
                  library_version=None, factual_review=None,
                  catalogue_topic=None, catalogue_path=None,
-                 demand_evidence=None):
+                 demand_evidence=None, line_checklist=None):
     if stage not in STAGES:
         raise ValueError('Unknown episode stage: ' + str(stage))
     path = Path(path)
@@ -10459,6 +10578,8 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
         entry['factual_review'] = factual_review
     if demand_evidence is not None:
         entry['demand_evidence'] = demand_evidence
+    if line_checklist is not None:
+        entry['line_checklist'] = line_checklist
     if byte_source is not None:
         if not isinstance(byte_source, dict) \
                 or not byte_source.get('repo') \
@@ -10493,7 +10614,9 @@ def record_stage(path, stage, artifact, recorded_by, on=None,
                              ('stills_review', stills_review),
                              ('factual_review', factual_review),
                              ('demand_evidence',
-                              demand_evidence)):
+                              demand_evidence),
+                             ('line_checklist',
+                              line_checklist)):
         absolute = _absolute_binding_paths(structure)
         if absolute:
             raise ValueError(

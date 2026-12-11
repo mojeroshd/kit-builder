@@ -1,0 +1,130 @@
+# Production line — one line, ticked stage by stage (owner order 2026-12-10)
+
+One explicit step-by-step line. **No stage advances until its
+checklist is ticked complete.** From Episode 19 this is
+machine-enforced, not prose: every stage entry in
+`episode-state.json` carries `line_checklist`, and the seal
+refuses a missing, extra, unticked or unevidenced item
+(`_line_checklist_errors` in
+`TOOLCHAIN/SYSTEM/scripts/python/episode_state.py`). Because
+record, verify and the previous-stage gate all run the same
+check set, an unticked stage also blocks recording the next
+stage. E18 and earlier are exempt and never re-judged.
+
+Why: ticking used to be attestation presence (declared, not
+evidenced) plus prose checklists no seal read. Every episode
+found a new defect downstream — E18's wrong 1779 figure was
+caught only after narration, scenes and a full render. The
+line puts each check at its own station, with evidence,
+before the next station starts.
+
+## How a tick works
+
+Each item is exactly one of:
+
+- `{"status": "done", "evidence": {"artifact": "<packet-relative path>", "sha256": "<hex>"}}`
+  — the evidence file is preserved in the episode packet and
+  its bytes hash to the bound value. A tick without evidence,
+  or evidence that is absent or hash-false, refuses the seal.
+- `{"status": "waived", "register": "<row id>"}` — standing
+  only on an applicable exceptions-register row whose rule is
+  `LINE:<stage>:<item>` (owner + expiry mandatory, as every
+  waiver). There is no bare `na`.
+
+Record with `scripts/episode_state.py record ... --line-checklist FILE`
+(JSON holding the stage's ticked items).
+
+## The line
+
+Stations in order; the state stage that seals each station in
+parentheses. Detail rules stay in `docs/STAGE_RULES.md` and
+`docs/PER-VIDEO-CHECKLIST.md`; this file is the one ordered
+line and names the evidence each tick must bind.
+
+### 1. Topic + demand (`topic`)
+- [ ] `demand_evidence` — exact target query + dated, typed,
+      hash-bound autocomplete / Trends / outlier artifacts
+      (rule T6; evidence: the demand-evidence record file).
+- [ ] `catalogue_updated` — series catalogue updated: topic
+      committed, queue head is the next episode (evidence:
+      catalogue snapshot or the marking record).
+
+### 2. Competitor audit (`comparison`)
+- [ ] `competitor_transcripts_comments` — every selected
+      competitor's transcript (or recorded no-captions) +
+      commentThreads comments, per-competitor floor (M1;
+      evidence: comparison_evidence record).
+- [ ] `content_gap` — gap table: covered / missed / our
+      primary-source angle (evidence: gap table file).
+- [ ] `angle_hook` — angle in one line + opening hook
+      (evidence: angle record).
+- [ ] `titles_3` — 3 query-first titles (evidence: titles file).
+- [ ] `thumbnails_3` — 3 thumbnails, or the 3 prompts/angles
+      recorded where images follow text lock; Test & Compare
+      only at ≥3,000 expected impressions (evidence:
+      thumbnails/prompts record).
+
+### 3. Research verified → text lock (`text_lock`)
+- [ ] `claims_verified` — every claim and number in the text
+      verified against its primary source BEFORE the lock;
+      unresolved claims are zero or explicitly removed
+      (evidence: claim-verification artifact). This station
+      exists so a wrong figure dies here, not after render.
+- [ ] `story_review` — independent story-craft review sheet,
+      every FAIL fixed/re-reviewed or waived (X1/X2;
+      evidence: review sheet).
+- [ ] `quotes_verified` — every verbatim quotation an exact
+      substring of its cited source; quotes_plan declared
+      (X5/X7; evidence: quotes plan / verification record).
+
+### 4. Narration (`voice`)
+- [ ] `single_take` — one whole take, Charon, style exactly
+      "Investigative, conversational" (V1–V3; evidence:
+      voice record / TTS journal).
+- [ ] `alignment_checked` — alignment verified, impossible
+      ASR words excluded and counted (V7; evidence:
+      alignment record).
+- [ ] `listening_check` — internal listening check recorded
+      (V5; evidence: listening-check record).
+
+### 5. Images + scenes + sample (`scene_sample`)
+- [ ] `images_licences` — Arkivism searched
+      (`arkivism_searched: Y/N` in the pool record); every
+      image's licence bound from the ORIGINAL source page
+      (D4; evidence: pool record).
+- [ ] `scenes_built` — full scene set built: counting number
+      cards, eye-aimed zooms, readable labels, music bed
+      covering the whole film (evidence: shot list /
+      preflight record).
+- [ ] `sample_built` — one-path full-mix samples + stills
+      measured by the deterministic machinery (D12;
+      evidence: completion manifest).
+- [ ] `factual_pass` — fresh-eyes factual pass over the
+      samples: every on-screen date, figure, name, EndCard
+      promise (D16; evidence: factual-review triage).
+
+### 6. Render + final checks + cold review (`full_render`)
+- [ ] `render_complete` — full render via GitHub Actions,
+      deterministic encode (evidence: render record).
+- [ ] `final_checks` — final gates on the exact film bytes:
+      film integrity, word-sync, framing (evidence: gates
+      record).
+- [ ] `cold_review` — independent cold pass over the exact
+      film (one 480p ~17 MB copy for all reviewers), every
+      finding triaged (F7; evidence: cold-review triage).
+
+### 7. Owner viewing → publish → seeding/Shorts (`final_package`)
+- [ ] `owner_viewing_approval` — private film delivered with
+      the defects list in the same message; owner approval
+      bound to the film hash (evidence: approval record).
+- [ ] `publish_scheduled` — private upload, scheduled
+      Tue/Thu/Sat 16:00 ET, captions verified by read-back,
+      single query-first title unless Test & Compare clears
+      3,000 expected impressions (evidence: upload record).
+- [ ] `studio_order` — base thumbnail FIRST, then Test &
+      compare, location United States, recording date on
+      publication day, guide comment posted + pinned,
+      verified by reopening (evidence: Studio read-back).
+- [ ] `seeding_shorts_plan` — Quora/Reddit seeding scheduled
+      (browse-wait-post) + Shorts in the daily 16:20 ET
+      rotation (evidence: seeding/Shorts schedule record).

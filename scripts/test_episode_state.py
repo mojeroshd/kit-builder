@@ -78,6 +78,16 @@ def attest(stage, **overrides):
     return out
 
 
+def full_line_checklist(stage, artifact, sha256):
+    """A fully ticked production-line checklist for `stage`
+    (owner order, 2026-12-10), every item evidenced by the
+    one preserved artifact."""
+    return {item: {'status': 'done',
+                   'evidence': {'artifact': artifact,
+                                'sha256': sha256}}
+            for item in E.LINE_CHECKLIST_ITEMS[stage]}
+
+
 def register_row(rid, rule='X2', path='fixture text_lock record',
                  reason='fixture reason', owner='Nikita',
                  expires='2999-01-01'):
@@ -8028,6 +8038,9 @@ class ComparisonFloorGate(EpisodeStateFixture):
                  'attestations': [
                      a for a in attest('comparison')
                      if a['rule'] not in converted]}
+        entry['line_checklist'] = full_line_checklist(
+            'comparison', 'comparison.md',
+            entry['sha256'])
         if evidence is not None:
             entry['comparison_evidence'] = evidence
         return entry
@@ -8260,6 +8273,8 @@ class DemandEvidenceGate(EpisodeStateFixture):
                  'date': '2026-12-10', 'recorded_by': 'test',
                  'sealed_on': '2026-12-10T09:00:00+00:00',
                  'attestations': attest('topic')}
+        entry['line_checklist'] = full_line_checklist(
+            'topic', 'topic.md', entry['sha256'])
         if evidence is not None:
             entry['demand_evidence'] = evidence
         return entry
@@ -8451,6 +8466,118 @@ class ClaimVerificationGate(EpisodeStateFixture):
             self.assertEqual(
                 self._errors(self._entry(),
                              episode=episode), [], episode)
+
+
+class ProductionLineChecklist(EpisodeStateFixture):
+    """Production line (owner order, 2026-12-10): from
+    episode 19 every stage seal refuses until its
+    line_checklist items are ticked done with hash-bound
+    evidence or waived on an applicable register row;
+    E18 and earlier exempt. One refusal test per stage,
+    plus the tick shapes."""
+
+    def setUp(self):
+        super().setUp()
+        self.packet = self.dir / 'e19-fixture'
+        self.packet.mkdir()
+        self.state = self.packet / 'episode-state.json'
+        (self.packet / 'evidence.md').write_text(
+            'evidence\n', encoding='utf-8')
+        self.ev_sha = hashlib.sha256(
+            b'evidence\n').hexdigest()
+
+    def _tick(self):
+        return {'status': 'done',
+                'evidence': {'artifact': 'evidence.md',
+                             'sha256': self.ev_sha}}
+
+    def _full(self, stage):
+        return {item: self._tick()
+                for item in E.LINE_CHECKLIST_ITEMS[stage]}
+
+    def _errors(self, stage, checklist_marker,
+                episode='e19-fixture'):
+        entry = {'artifact': 'evidence.md',
+                 'sha256': self.ev_sha,
+                 'date': '2026-12-10',
+                 'recorded_by': 'test',
+                 'sealed_on': '2026-12-10T09:00:00+00:00'}
+        if checklist_marker is not None:
+            entry['line_checklist'] = checklist_marker
+        record = {'schema': E.SCHEMA, 'episode': episode,
+                  'stage_rules': E.RULES_MARKER,
+                  'stages': {}}
+        return [e for e in E.stage_rule_errors(
+            record, stage, entry, base=self.packet,
+            record_path=self.state)
+            if 'production line' in e]
+
+    def test_every_stage_refuses_without_checklist(self):
+        for stage in E.STAGES:
+            errs = self._errors(stage, None)
+            self.assertTrue(
+                any('no line_checklist' in e for e in errs),
+                (stage, errs))
+
+    def test_every_stage_passes_fully_ticked(self):
+        for stage in E.STAGES:
+            self.assertEqual(
+                self._errors(stage, self._full(stage)), [],
+                stage)
+
+    def test_unticked_and_unknown_items_refuse(self):
+        checklist = self._full('text_lock')
+        del checklist['claims_verified']
+        checklist['bogus'] = self._tick()
+        errs = self._errors('text_lock', checklist)
+        self.assertTrue(any('claims_verified is unticked'
+                            in e for e in errs), errs)
+        self.assertTrue(any('unknown checklist item bogus'
+                            in e for e in errs), errs)
+
+    def test_done_without_true_evidence_refuses(self):
+        for evidence in (None,
+                         {'artifact': 'missing.md',
+                          'sha256': self.ev_sha},
+                         {'artifact': 'evidence.md',
+                          'sha256': '0' * 64}):
+            checklist = self._full('voice')
+            checklist['single_take'] = {
+                'status': 'done', 'evidence': evidence}
+            errs = self._errors('voice', checklist)
+            self.assertTrue(
+                any('single_take' in e for e in errs),
+                (evidence, errs))
+
+    def test_waiver_needs_applicable_register_row(self):
+        checklist = self._full('topic')
+        checklist['catalogue_updated'] = {
+            'status': 'waived', 'register': 'W-NOPE'}
+        errs = self._errors('topic', checklist)
+        self.assertTrue(any('catalogue_updated' in e
+                            and 'waiver' in e for e in errs),
+                        errs)
+        doc = json.loads(
+            self.register_path.read_text(encoding='utf-8'))
+        rel = self.state.resolve().relative_to(
+            self.register_path.resolve().parents[1]
+        ).as_posix()
+        doc['exceptions'].append(register_row(
+            'W-LINE', rule='LINE:topic:catalogue_updated',
+            path=rel + ' (topic stage only)'))
+        self.register_path.write_text(json.dumps(doc),
+                                      encoding='utf-8')
+        checklist['catalogue_updated'] = {
+            'status': 'waived', 'register': 'W-LINE'}
+        self.assertEqual(self._errors('topic', checklist),
+                         [])
+
+    def test_era_exempts_e18_and_identityless(self):
+        for episode in ('e18-fixture', 'fixture'):
+            self.assertEqual(
+                self._errors('text_lock', None,
+                             episode=episode), [], episode)
+
 
 
 if __name__ == '__main__':

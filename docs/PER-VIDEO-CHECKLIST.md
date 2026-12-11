@@ -4,7 +4,7 @@ Before text lock on every episode, present this checklist to the
 owner. Every item is either **done, with its evidence named**
 (file, record, or link), or **explicitly not done, with the
 reason**. A silent gap fails the checklist; text does not lock
-over an unexplained item. Authority: `docs/DECISIONS.md`,
+over an unexplained item. The ordered line this checklist sits inside is `docs/PRODUCTION-LINE.md` (machine-enforced from Episode 19). Authority: `docs/DECISIONS.md`,
 2026-12-10 entries (search-first + demand evidence, December
 orders, per-video checklist).
 

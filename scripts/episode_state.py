@@ -7,6 +7,7 @@ Usage:
       [--tts-journal FILE] [--narration-alignment FILE]
       [--attestations FILE] [--cold-review FILE] [--stills-review FILE]
       [--factual-review FILE] [--demand-evidence FILE]
+      [--line-checklist FILE]
       [--byte-source FILE] [--evidence FILE] [--preflight FILE]
       [--backfill-register ROW] [--library-version TAG]
   episode_state.py verify STATE TRANSITION   (text_lock|voice|full_render|final_package)
@@ -82,6 +83,11 @@ demand_evidence record {query, autocomplete, trends, outlier}
 Gate-1 script output for the exact target query (rule T6;
 E18 and earlier are exempt), or an exceptions-register row
 waiving T6 for the record.
+Every stage of episode 19 or later additionally requires
+--line-checklist, a JSON file holding the stage's ticked
+production-line checklist {item: {status: done, evidence:
+{artifact, sha256}} or {status: waived, register: ROW}}
+(docs/PRODUCTION-LINE.md; E18 and earlier are exempt).
 --byte-source
 takes a JSON file {repo, tag, asset} naming where the sealed
 bytes of a git-external artifact live; --evidence takes a JSON
@@ -198,6 +204,7 @@ def main(argv=None):
     r.add_argument('--stills-review')
     r.add_argument('--factual-review')
     r.add_argument('--demand-evidence')
+    r.add_argument('--line-checklist')
     r.add_argument('--byte-source')
     r.add_argument('--evidence')
     r.add_argument('--preflight')
@@ -305,6 +312,11 @@ def main(argv=None):
                 demand_evidence = json.loads(
                     Path(a.demand_evidence).read_text(
                         encoding='utf-8'))
+            line_checklist = None
+            if a.line_checklist is not None:
+                line_checklist = json.loads(
+                    Path(a.line_checklist).read_text(
+                        encoding='utf-8'))
             byte_source = None
             if a.byte_source is not None:
                 byte_source = json.loads(
@@ -340,6 +352,7 @@ def main(argv=None):
                                  stills_review=stills_review,
                                  factual_review=factual_review,
                                  demand_evidence=demand_evidence,
+                                 line_checklist=line_checklist,
                                  byte_source=byte_source, evidence=evidence,
                                  preflight=a.preflight,
                                  backfill_register=a.backfill_register,
