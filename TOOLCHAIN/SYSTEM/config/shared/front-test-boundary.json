@@ -539,6 +539,14 @@
       "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
     },
     {
+      "id": "test_rules_docs.RulesDocumentation.test_packaging_inventory_and_locks_match_tree",
+      "path": "tests/test_rules_docs.py",
+      "status": "active",
+      "reason": "Packaging inventory, membership, pins and module locks match the tree (2026-12-11)",
+      "profile": "default_acceptance",
+      "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
+    },
+    {
       "id": "test_rules_docs.RulesDocumentation.test_lessons_index_matches_journal",
       "path": "tests/test_rules_docs.py",
       "status": "active",
