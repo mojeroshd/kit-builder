@@ -15,7 +15,7 @@ import shutil
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-JOURNAL = ROOT / 'TOOLCHAIN/RULES/experience-journal.jsonl'
+JOURNAL = ROOT / 'docs/experience-journal.jsonl'
 INDEX = ROOT / 'docs/LESSONS.md'
 
 # Exact paths are deliberate: every newly introduced guidance file requires review.
@@ -26,8 +26,8 @@ CLASSIFICATION = {
     'docs/LESSONS.md': ('generated', 'generated journal index'),
     'README.md': ('active', 'setup and commands'),
     'TOOLCHAIN/SYSTEM/contracts/VERSIONS.md': ('active', 'contract version status'),
-    'TOOLCHAIN/RULES/experience-journal.jsonl': ('journal', 'active lesson journal'),
-    'TOOLCHAIN/RULES/agent-practice-license.txt': ('data', 'license text'),
+    'docs/experience-journal.jsonl': ('journal', 'active lesson journal'),
+    'docs/archive/TOOLCHAIN-RULES/agent-practice-license.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/research/TOOLS/youtube-outlier-research-v1.10.1/requirements.txt': ('data', 'dependency list'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/explanatory-motion-examples/filetype-sort/LICENSE-LUCIDE.txt': ('data', 'license text'),
     'TOOLCHAIN/SYSTEM/assets/shared/skills/typography-kit/public/fonts/manrope-OFL.txt': ('data', 'license text'),
@@ -74,6 +74,8 @@ CLASSIFICATION = {
     'docs/STAGE_RULES.md': ('rules', 'stage hard-rules checklists'),
     'docs/FROZEN_FORMAT_V1.md': ('rules', 'frozen format method'),
     'docs/STORY_FORMAT.md': ('rules', 'locked story format'),
+    'docs/story_craft.md': ('rules', 'story craft reference'),
+    'docs/thumbnail-policy.md': ('rules', 'thumbnail contract'),
     'docs/RUNBOOK.md': ('active', 'episode operations'),
     'docs/STUDIO_TEST_DEPENDENCIES.md': ('history', 'historical investigation'),
     'docs/agent-skills/kit-builder-agent-SKILL.md': ('pointer', 'Kit Builder skill'),
@@ -93,7 +95,7 @@ CLASSIFICATION = {
 
 
 ENTRY_PATHS = {'AGENTS.md', 'docs/ADVISOR_START.md'}
-SOURCES = ('docs/RULES.md', 'TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
+SOURCES = ('docs/RULES.md', 'docs/experience-journal.jsonl', 'docs/ADVISOR_HANDOFF.md')
 ACTIVE_ROLE_PATHS = {'setup and commands': 'README.md', 'creative direction': 'docs/CHANNEL.md',
                      'contract': 'HANDOFF_SPEC.md', 'status': 'docs/ADVISOR_HANDOFF.md',
                      'pins': 'docs/BASELINES.md', 'roadmap': 'PROJECT.md',
@@ -161,7 +163,7 @@ def document_errors(name, category, role, text):
         positions = [text.find(source) for source in SOURCES]
         if any(pos < 0 for pos in positions) or positions != sorted(positions):
             errors.append('Entry must list all sources in order: ' + name)
-        if not re.search(r'search[^\n]*TOOLCHAIN/RULES/experience-journal\.jsonl', text, re.I) or not re.search(r'never read[^\n]*(?:in full|entire)', text, re.I):
+        if not re.search(r'search[^\n]*docs/experience-journal\.jsonl', text, re.I) or not re.search(r'never read[^\n]*(?:in full|entire)', text, re.I):
             errors.append('Entry must search, never read the journal in full: ' + name)
         if 'LESSONS.md' not in text or not re.search(r'\bindex\b', text, re.I):
             errors.append('Entry must identify the journal index: ' + name)
@@ -413,6 +415,10 @@ SUPERSEDED_PHRASES = (
     'send the owner one message', 'and wait; files the owner',
     'fresh owner approval for that exact run',
     'onboxes.dev', 'Gate-5 ruling', 'internal gate-4',
+    # Actions final_gates evidence (2026-12-11): local
+    # re-run is no longer the only route.
+    'final_gates re-runs on the exact bytes',
+    'final_gates re-runs on the exact film bytes',
 )
 
 # Named-route mandates banned from the skills archive too
@@ -487,7 +493,7 @@ def index_text():
     if len(ids) != len(set(ids)):
         raise ValueError('Duplicate lesson IDs')
     head = ('# Lessons index\n\nGenerated, not a source. Rules: `docs/RULES.md`; lessons: '
-            '`TOOLCHAIN/RULES/experience-journal.jsonl`.\n\n'
+            '`docs/experience-journal.jsonl`.\n\n'
             'Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`\n\n')
     return head + ''.join(f"- {row['id']} ({row['stage']}): {' '.join(row['symptom'].split())}\n" for row in rows)
 
@@ -539,9 +545,9 @@ class RulesDocumentation(unittest.TestCase):
         self.assertEqual('fixture', classify('tests/fixtures/any.md', {})[0])
         self.assertEqual('fixture', classify('TOOLCHAIN/tests/fixtures/any.md', {})[0])
         self.assertEqual('generated', classify('TOOLCHAIN/.front-work/new.md', {})[0])
-        self.assertEqual('history', classify('TOOLCHAIN/RULES/unknown.txt', {})[0])
+        self.assertEqual('history', classify('docs/archive/TOOLCHAIN-RULES/unknown.txt', {})[0])
         self.assertEqual('fixture', classify('tests/fixtures/new.txt', {})[0])
-        self.assertEqual('journal', classify('TOOLCHAIN/RULES/experience-journal.jsonl', CLASSIFICATION)[0])
+        self.assertEqual('journal', classify('docs/experience-journal.jsonl', CLASSIFICATION)[0])
         self.assertFalse(location_covers('CHANNEL_CONCEPT_EN.txt.backup', 'CHANNEL_CONCEPT_EN.txt'))
         self.assertIsNone(classify('unexpected/new.md', {}))
         self.assertEqual([], obsolete_guidance_regressions('tests/fixtures/any.md', 'fixture', 'fixture', 'Never write it to a file'))
@@ -550,7 +556,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertTrue(document_errors('example.md', 'entry', 'entry',
                                        'docs/ADVISOR_HANDOFF.md docs/RULES.md'))
         self.assertEqual([], document_errors('example.md', 'entry', 'entry',
-            'docs/RULES.md\nSearch TOOLCHAIN/RULES/experience-journal.jsonl (LESSONS.md index); never read it in full\ndocs/ADVISOR_HANDOFF.md'))
+            'docs/RULES.md\nSearch docs/experience-journal.jsonl (LESSONS.md index); never read it in full\ndocs/ADVISOR_HANDOFF.md'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'No target'))
         self.assertTrue(document_errors('example.md', 'pointer', 'pointer', 'AGENTS.md' + 'x' * 1000))
         self.assertTrue(document_errors('example.md', 'history', 'history', 'Undated prose'))
@@ -580,7 +586,7 @@ class RulesDocumentation(unittest.TestCase):
         self.assertLess(advisor.index('docs/PRODUCTION-LINE.md'),
                         advisor.index('docs/STAGE_RULES.md'))
         self.assertLess(advisor.index('docs/STAGE_RULES.md'),
-                        advisor.index('TOOLCHAIN/RULES/experience-journal.jsonl'))
+                        advisor.index('docs/experience-journal.jsonl'))
         rules = (ROOT / 'docs/RULES.md').read_text(encoding='utf-8')
         self.assertIn('a Step line (C42), a Reuse line (C41)', rules)
         self.assertIn('[C42] PROJECT.md is the single roadmap.', rules)
@@ -785,8 +791,8 @@ class RulesDocumentation(unittest.TestCase):
         self.assertLess(entry.index('docs/PRODUCTION-LINE.md'),
                         entry.index("station's section of `docs/STAGE_RULES.md`"))
         self.assertNotIn('| Gate ', entry)
-        self.assertNotIn('TOOLCHAIN/RULES/audience-selection.md', entry)
-        self.assertNotIn('TOOLCHAIN/RULES/thumbnail-policy.md', entry)
+        self.assertNotIn('docs/archive/TOOLCHAIN-RULES/audience-selection.md', entry)
+        self.assertNotIn('docs/thumbnail-policy.md', entry)
         self.assertIn('not required reading and not instructions', entry)
         for term in ('scripts/stage_preflight.py', '--station', '--project',
                      '--review-ready', '--packet', '--confirm-plan',
@@ -816,7 +822,7 @@ class RulesDocumentation(unittest.TestCase):
                        'Distribute cleared archival photographs across the episode', 'decorative two-word text slides'):
             self.assertIn(phrase, channel)
         text = entry
-        self.assertIn('TOOLCHAIN/RULES/experience-journal.jsonl', text)
+        self.assertIn('docs/experience-journal.jsonl', text)
         root_files = {p.name for p in ROOT.iterdir() if p.is_file() and not p.is_symlink()}
         tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0'))
         self.assertEqual({'.gitignore', '.gitattributes', 'DISTRIBUTION.json', 'AGENTS.md', 'README.md', 'PROJECT.md', 'HANDOFF_SPEC.md'}, root_files & tracked)
@@ -853,6 +859,68 @@ class RulesDocumentation(unittest.TestCase):
         finally:
             sys.path.pop(0)
 
+    def test_archived_toolchain_rules_not_live(self):
+        # 2026-12-11 archive move: TOOLCHAIN/RULES is gone; live files moved
+        # to docs/, the rest to docs/archive/TOOLCHAIN-RULES (history only).
+        self.assertFalse((ROOT / 'TOOLCHAIN/RULES').exists())
+        for name in ('docs/experience-journal.jsonl', 'docs/thumbnail-policy.md',
+                     'docs/story_craft.md', 'docs/archive/TOOLCHAIN-RULES/README.md'):
+            self.assertTrue((ROOT / name).is_file(), name)
+        readme = (ROOT / 'docs/archive/TOOLCHAIN-RULES/README.md').read_text(encoding='utf-8')
+        self.assertIn('ARCHIVED', readme)
+        for name in ('AGENTS.md', 'docs/RULES.md', 'docs/STAGE_RULES.md',
+                     'docs/PRODUCTION-LINE.md', 'docs/RUNBOOK.md', 'docs/CAPABILITIES.md'):
+            text = (ROOT / name).read_text(encoding='utf-8')
+            self.assertNotIn('TOOLCHAIN/RULES/', text, name)
+            self.assertNotIn('docs/archive/TOOLCHAIN-RULES/', text, name)
+
+    def test_packaging_inventory_and_locks_match_tree(self):
+        # 2026-12-11: legacy packaging had rotted (682 absent inventory
+        # paths, 180 absent + 76 stale runtime pins, 216 dead module
+        # sources incl. Banner.jpg) because nothing in CI checked it.
+        # Inventory, membership, pins and module locks must match the tree.
+        import hashlib
+        archived = {'CHANNEL_CONCEPT_EN.txt': 'docs/archive/CHANNEL_CONCEPT_EN.txt',
+                    'START.md': 'docs/archive/START.md',
+                    'START_HERE_FA.md': 'docs/archive/START_HERE_FA.md'}
+        def resolve(name):
+            path = ROOT / name
+            return path if path.is_file() else ROOT / archived.get(name, name)
+        inventory = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/source-inventory.json').read_text())
+        membership = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/package-membership.json').read_text())
+        self.assertEqual(len(inventory), len(set(inventory)))
+        self.assertEqual(set(inventory), set(membership))
+        for name in inventory:
+            self.assertTrue(resolve(name).is_file(), 'absent inventory path: ' + name)
+        excluded = {'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
+                    'TOOLCHAIN/SYSTEM/source-inventory.json',
+                    'TOOLCHAIN/SYSTEM/package-membership.json',
+                    'TOOLCHAIN/SYSTEM/modules.json', 'DISTRIBUTION.json',
+                    'TOOLCHAIN/BUILD_IDENTITY.json', 'TOOLCHAIN/REFERENCE_CLOSURE.json',
+                    'PACK_MANIFEST.json'}
+        pins = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json').read_text())
+        pinned = {}
+        for rows in pins['domains'].values():
+            pinned.update(rows)
+        expected = {n for n in inventory
+                    if membership[n] == 'runtime' and n not in excluded}
+        self.assertEqual(expected, set(pinned))
+        for name, lock in pinned.items():
+            raw = resolve(name).read_bytes()
+            self.assertEqual(lock['bytes'], len(raw), name)
+            self.assertEqual(lock['sha256'], hashlib.sha256(raw).hexdigest(), name)
+        modules = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/modules.json').read_text())
+        for row in modules['files']:
+            source = row['source']
+            path = ROOT / (source[3:] if source.startswith('../') else 'TOOLCHAIN/' + source)
+            self.assertTrue(path.is_file(), 'absent module source: ' + source)
+            self.assertEqual(row['release_sha256'],
+                             hashlib.sha256(path.read_bytes()).hexdigest(), source)
+        brand = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json').read_text())
+        for name in brand.get('brand_assets', {}):
+            self.assertTrue((ROOT / 'TOOLCHAIN/SYSTEM/assets/shared/BRAND' / name).is_file(),
+                            'absent brand asset: ' + name)
+
     def test_lessons_index_matches_journal(self):
         self.assertEqual(index_text(), INDEX.read_text(encoding='utf-8'))
 
@@ -866,7 +934,7 @@ class RulesDocumentation(unittest.TestCase):
     def test_lesson_append_transaction_and_proof(self):
         script = ROOT / 'scripts/append_lesson.py'
         self.assertTrue(script.is_file(), 'Standalone lesson append/proof script is missing')
-        paths = ['TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/LESSONS.md',
+        paths = ['docs/experience-journal.jsonl', 'docs/LESSONS.md',
                  'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
                  'TOOLCHAIN/SYSTEM/modules.json', 'TOOLCHAIN/tests/role-byte-locks.json']
         with tempfile.TemporaryDirectory(prefix='lesson-guard-test-') as td:

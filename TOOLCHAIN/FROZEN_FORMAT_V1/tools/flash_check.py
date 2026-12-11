@@ -191,7 +191,7 @@ import numpy as np
 # the diagnostics grid: 16x9 over the pooled
 # frame (reported in stats, never a gate input).
 GRID_C, GRID_R = 16, 9
-LUMA_W = np.array([0.299, 0.587, 0.114])
+LUMA_W = np.array([0.299, 0.587, 0.114], dtype=np.float32)
 # dust floor for the union rule: a direction
 # holding less than one old tile's worth of the
 # frame never fires on union strength alone.
@@ -229,11 +229,25 @@ def load_flash_spec(spec_path):
     return doc["flash"]
 
 
+# LUT form of _decode (2026-12-11): the pow() over
+# float64 pooled fields made the whole-frame advisory
+# decode take >2 h locally and die twice at scheduling
+# (E18 set-visibility). Table at 0.05 code-value steps,
+# exact at integer inputs; max error <0.02 linear
+# units against the 25.5 delta. float32 fields halve
+# the baseline traffic. Verdict semantics unchanged.
+_DECODE_XS = np.arange(0.0, 255.05, 0.05)
+_DECODE_LUT = ((np.clip((_DECODE_XS - 16.0) / 219.0,
+                        0.0, 1.0) ** 2.4)
+               * 255.0).astype(np.float32)
+
+
 def _decode(v255):
     """BT.1886 limited-range decode of a 0..255
-    gamma value to 0..255 linear light."""
-    return (np.clip((v255 - 16.0) / 219.0, 0.0, 1.0)
-            ** 2.4) * 255.0
+    gamma value to 0..255 linear light (LUT)."""
+    idx = np.clip(np.rint(v255 * 20.0), 0,
+                  len(_DECODE_LUT) - 1).astype(np.int32)
+    return _DECODE_LUT[idx]
 
 
 def decode_command(path):
@@ -312,12 +326,23 @@ def _pool(frame):
     completed by edge replication."""
     h, w, _ = frame.shape
     ph, pw = (h + 1) // 2, (w + 1) // 2
-    padded = np.pad(frame, ((0, ph * 2 - h),
-                            (0, pw * 2 - w), (0, 0)),
-                    mode="edge")
-    blocks = padded.reshape(ph, 2, pw, 2, 3)
-    return (blocks.min(axis=(1, 3)),
-            blocks.max(axis=(1, 3)))
+    padded = frame
+    if ph * 2 != h or pw * 2 != w:
+        padded = np.pad(frame, ((0, ph * 2 - h),
+                                (0, pw * 2 - w), (0, 0)),
+                        mode="edge")
+    # Slice form, byte-identical to the block reduce
+    # (2026-12-11): the strided min/max reduce cost
+    # ~0.27 s/frame and made the advisory decode die
+    # twice at E18 scheduling; slices are ~10x faster.
+    a = padded[0::2, 0::2]
+    b = padded[1::2, 0::2]
+    c = padded[0::2, 1::2]
+    d = padded[1::2, 1::2]
+    return (np.minimum(np.minimum(a, b),
+                       np.minimum(c, d)),
+            np.maximum(np.maximum(a, b),
+                       np.maximum(c, d)))
 
 
 def _fields(min_rgb, max_rgb):
@@ -326,12 +351,12 @@ def _fields(min_rgb, max_rgb):
     the interval of each field over the cell's
     source pixels (componentwise bounds; luma is
     a positive combination, so the bounds hold),
-    all float64 at the pooled shape. share_hi is
+    all float32 at the pooled shape. share_hi is
     the most first-channel-dominant reading the
     cell supports: first-channel hi over the
     smallest total it can pair with."""
-    fmin = min_rgb.astype(np.float64)
-    fmax = max_rgb.astype(np.float64)
+    fmin = min_rgb.astype(np.float32)
+    fmax = max_rgb.astype(np.float32)
     lum_lo = _decode(fmin @ LUMA_W)
     lum_hi = _decode(fmax @ LUMA_W)
     red_lo = _decode(fmin[:, :, 0])

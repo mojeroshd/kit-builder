@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('TOOLCHAIN/RULES/experience-journal.jsonl', 'docs/LESSONS.md',
+FILES = ('docs/experience-journal.jsonl', 'docs/LESSONS.md',
          'TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json',
          'TOOLCHAIN/SYSTEM/modules.json', 'TOOLCHAIN/tests/role-byte-locks.json',
          'scripts/append_lesson.py')

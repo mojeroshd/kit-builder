@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thumbnail contract checker (TOOLCHAIN/RULES/thumbnail-policy.md).
+"""Thumbnail contract checker (docs/thumbnail-policy.md).
 
 Restored 2026-11-22 (audit item P): the policy file is the Gate-5
 authority for thumbnails but declared its own checker missing.

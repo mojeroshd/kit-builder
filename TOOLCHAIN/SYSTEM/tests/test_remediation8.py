@@ -330,9 +330,9 @@ class Task6and7(Temp):
   self.host();put(self.root,'render-policy.json',{'mode':Q.MODE,'record_file':'out/policy.json'});put(self.root,'src/index.ts',"import p from '../render-policy.json';export const x=p;")
   with self.assertRaises(ValueError):self.projection()
  def test_brief_sources_are_bounded_and_profile_scoped(self):
-  d=json.loads((R/'RULES/task-briefs.json').read_text());self.assertEqual(set(d),{'research','script','audio','render','review'})
+  d=json.loads((R/'../docs/archive/TOOLCHAIN-RULES/task-briefs.json').read_text());self.assertEqual(set(d),{'research','script','audio','render','review'})
   for b in d.values():self.assertLess(len(json.dumps(b)),6500);self.assertTrue(b['precedence'])
-  text=(R/'RULES/reference/shared/skills/cinematic-motion/SKILL.md').read_text();self.assertIn('legacy-cinema@1 ONLY',text)
+  text=(R/'../docs/archive/TOOLCHAIN-RULES/reference/shared/skills/cinematic-motion/SKILL.md').read_text();self.assertIn('legacy-cinema@1 ONLY',text)
  def test_module_acceptance_is_per_file_and_requires_signature(self):
   self.signing();p=put(self.root,'gate.py','x=1\n');entry={'source_files':{'SYSTEM/gate.py':digest(p)},'runtime_files':{'gate.py':digest(p)}};entry['sha256']=hashlib.sha256(A.canonical({'source_files':entry['source_files'],'runtime_files':entry['runtime_files']})).hexdigest();manifest={'modules':{'production':entry},'_runtime_root':str(self.root)}
   folder=self.base/'acceptance';folder.mkdir();env=patch.dict(os.environ,{'LEDGER_MODULE_ACCEPTANCE':str(folder)});env.start();self.addCleanup(env.stop)

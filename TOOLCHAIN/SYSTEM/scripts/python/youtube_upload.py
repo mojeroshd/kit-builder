@@ -1760,35 +1760,88 @@ def _load_alignment(path, state_path=None):
         raise UploadError(
             "refusing: the alignment artifact carries "
             "no tokens")
-    word_times = []
-    prev_end = None
-    for tok in tokens:
-        words = tok.get("words") \
-            if isinstance(tok, dict) else None
-        if not isinstance(words, list):
-            raise UploadError(
-                "refusing: an alignment token carries "
-                "no word list")
-        onset, end = tok.get("onset"), tok.get("end")
-        for _w in words:
-            if isinstance(onset, (int, float)) \
-                    and isinstance(end, (int, float)):
-                pair = (int(round(onset * 1000)),
-                        int(round(end * 1000)))
-                word_times.append(pair)
-                prev_end = pair[1]
-            else:
-                anchor = prev_end if prev_end \
-                    is not None else 0
-                word_times.append((anchor, anchor))
-    if len(word_times) != len(narration.split()):
+    # Token `words` are SPANS over the narration word
+    # stream, recovered by the producer's prefix replay —
+    # spans overlap where canonicalization rewrites earlier
+    # tokens ("Congress's changed terms" yields congress /
+    # has / changed / terms over the same three words), so
+    # expanding spans duplicates words (E18: 2070 expanded
+    # vs 2020 narration words, and scheduling refused).
+    # Recompute the spans with the producer's own
+    # canonical_spans (loaded from its one home, the
+    # publication_step pattern), verify the artifact's
+    # token stream and spans against the sealed narration
+    # exactly, then assign each narration word the first
+    # timed token covering it. The spoken stream captions
+    # describe starts at the first timed word — header
+    # notes before it and markdown heading lines are not
+    # spoken (E18: 274 header words + 7 headings; the cue
+    # stream is exactly the remaining 1732 words).
+    import importlib.util
+    na_path = Path(__file__).resolve().parents[4] \
+        / "TOOLCHAIN" / "FROZEN_FORMAT_V1" / "tools" \
+        / "narration_alignment.py"
+    if not na_path.is_file():
         raise UploadError(
-            f"refusing: the sealed alignment carries "
-            f"{len(word_times)} word times for "
-            f"{len(narration.split())} narration words "
-            f"— the timing record does not describe "
-            f"the sealed narration")
-    return narration, word_times, file_sha
+            "refusing: narration_alignment.py not found "
+            f"at {na_path} — caption validation has no "
+            "span producer; failing closed")
+    na_spec = importlib.util.spec_from_file_location(
+        "narration_alignment_for_upload", na_path)
+    na = importlib.util.module_from_spec(na_spec)
+    na_spec.loader.exec_module(na)
+    narration_words = narration.split()
+    spans = na.canonical_spans(narration_words)
+    if len(spans) != len(tokens) or any(
+            tok.get("token") != span_tok
+            or tok.get("words")
+            != narration_words[a:b + 1]
+            for tok, (span_tok, a, b)
+            in zip(tokens, spans)):
+        raise UploadError(
+            "refusing: the sealed alignment's token "
+            "stream does not reproduce from the sealed "
+            "narration — the timing record does not "
+            "describe this narration")
+    per_word = [None] * len(narration_words)
+    first_timed = None
+    for tok, (_t, a, b) in zip(tokens, spans):
+        onset, end = tok.get("onset"), tok.get("end")
+        if not (isinstance(onset, (int, float))
+                and isinstance(end, (int, float))):
+            continue
+        if first_timed is None:
+            first_timed = a
+        pair = (int(round(onset * 1000)),
+                int(round(end * 1000)))
+        for w in range(a, b + 1):
+            if per_word[w] is None:
+                per_word[w] = pair
+    if first_timed is None:
+        raise UploadError(
+            "refusing: the sealed alignment carries no "
+            "timed token — nothing was heard")
+    heading_words = set()
+    idx = 0
+    for line in narration.splitlines():
+        line_words = line.split()
+        if line.lstrip().startswith("#"):
+            heading_words.update(
+                range(idx, idx + len(line_words)))
+        idx += len(line_words)
+    spoken_words = []
+    word_times = []
+    prev_end = 0
+    for i in range(first_timed, len(narration_words)):
+        if per_word[i] is not None:
+            prev_end = per_word[i][1]
+        if i in heading_words:
+            continue
+        spoken_words.append(narration_words[i])
+        word_times.append(
+            per_word[i] if per_word[i] is not None
+            else (prev_end, prev_end))
+    return " ".join(spoken_words), word_times, file_sha
 
 
 def _validate_srt():
@@ -2192,7 +2245,8 @@ CATALOGUE_MANDATORY_FROM = "2026-12-05"
 #: WS4 (2026-12-10): from this episode the release
 #: recompute (release_check: categories recomputed from
 #: the packet's per-check verdicts at the committed
-#: commit, final_gates re-run on the exact film bytes,
+#: commit, final_gates bound from the Actions render run
+#: (or re-run locally) on the exact film bytes,
 #: independent cold pass + owner approval bound to the
 #: same hash) is MANDATORY on the set-visibility route.
 #: FLIP (owner ruling 2026-12-10): from E18 this
@@ -2272,7 +2326,8 @@ def _release_recompute_step(args, report):
     print("release recompute verified: six categories, "
           "preconditions and carve-outs PASS from the "
           "packet verdicts at the committed commit; "
-          "final_gates PASS on the exact film bytes; "
+          "final_gates PASS on the exact film bytes "
+          f"({result.get('final_gates_source')}); "
           "independent cold pass and owner approval bound "
           "to the same hash.")
     return result
@@ -2932,7 +2987,7 @@ def main(argv=None):
     p.add_argument("--verdicts", action="append",
                    help="a producer verdict document in the packet (repeatable; WS4)")
     p.add_argument("--plan-frames", type=int,
-                   help="the plan frame count final_gates re-runs against (WS4)")
+                   help="the plan frame count final_gates judged (WS4)")
     p.add_argument("--audio-master",
                    help="the audio master the film was assembled from (WS4 sync leg)")
     p.add_argument("--repo", help="repository holding the packet (WS4)")

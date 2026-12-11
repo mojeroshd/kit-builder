@@ -1,0 +1,321 @@
+{
+  "episode": "e18-continental-dollar",
+  "schema": "timeledger.episode-state.v1",
+  "stage_rules": "stage-rules.v1",
+  "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [
+        {
+          "rule": "M1",
+          "status": "done"
+        },
+        {
+          "rule": "M2",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "prev_digest": "ab99faa49e0988b8454a82207b2d6a08d020ed856ebc116fb6c36c5c15785b50",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:22:50+00:00",
+      "sha256": "4e569cccf183702f531619b2069daaab83aa23a52e2c66e817fec90f2a489629"
+    },
+    "final_package": {
+      "artifact": "final-package-record.json",
+      "attestations": [
+        {
+          "rule": "P4",
+          "status": "done"
+        },
+        {
+          "rule": "P5",
+          "status": "done"
+        },
+        {
+          "rule": "P6",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+        "routes": [
+          "gemini-api",
+          "qwen-web"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed"
+      },
+      "date": "2026-12-11",
+      "prev_digest": "4ee3a24e51b689e57793cea45e0c09377c1489fb0b37ffe48cbda6a29d733558",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T16:08:44+00:00",
+      "sha256": "eabf275e5933bb09259aade07d85f46f46ea68017b70e3d892229e79c5370ded"
+    },
+    "full_render": {
+      "artifact": "build/full-render-record.json",
+      "attestations": [
+        {
+          "rule": "F2",
+          "status": "done"
+        },
+        {
+          "rule": "F3",
+          "status": "done"
+        },
+        {
+          "rule": "F4",
+          "status": "done"
+        },
+        {
+          "rule": "F5",
+          "status": "done"
+        },
+        {
+          "rule": "F6",
+          "status": "done"
+        }
+      ],
+      "cold_review": {
+        "file_sha256": "1115b0af866d420deea5fc452fe6caabac3d00d829189b20cb980c2ee0db2f0f",
+        "routes": [
+          "gemini-api",
+          "qwen-web"
+        ],
+        "triage_ref": "build/cold-review-triage.json",
+        "triage_sha256": "21716bafda8517ba4ecc893de7b25d124c0761f4fca8371e44488dd0f1bf14ed"
+      },
+      "date": "2026-12-11",
+      "prev_digest": "df2772a2feef32115d30ea88784a8ffbf2945b982e7877ae20b1378e1df66acc",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T05:30:50+00:00",
+      "sha256": "ed1bba6fb09e0d0a3f5272ab8938420414f5d45a82346bdb03921fb5678c27a8"
+    },
+    "scene_sample": {
+      "artifact": "build/scene-sample-record.json",
+      "attestations": [
+        {
+          "rule": "D1",
+          "status": "done"
+        },
+        {
+          "rule": "D2",
+          "status": "done"
+        },
+        {
+          "rule": "D3",
+          "status": "done"
+        },
+        {
+          "rule": "D4",
+          "status": "done"
+        },
+        {
+          "rule": "D5",
+          "status": "done"
+        },
+        {
+          "rule": "D7",
+          "status": "done"
+        },
+        {
+          "rule": "D8",
+          "status": "done"
+        },
+        {
+          "rule": "D9",
+          "status": "done"
+        },
+        {
+          "rule": "D10",
+          "status": "done"
+        },
+        {
+          "rule": "D11",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "factual_review": {
+        "file_sha256": "4e302a02759df2e044dd6e545e0a24161dde613684046cfcf9845662e531f0af",
+        "routes": [
+          "fresh-eyes-agent"
+        ],
+        "triage_ref": "gate4-factual-pass.md",
+        "triage_sha256": "f13ece22ce380921b05bf2225a1ce6621e2532b3a61d841f857fc9367c3fbb09"
+      },
+      "overrides_sha256": null,
+      "preflight": {
+        "artifact": "build/preflight-record.json",
+        "sha256": "9e3d5bee83aebbd6e33c19aa23b0dc158ca331d84c69aff13147e474970b4eb3"
+      },
+      "prev_digest": "b73165903a85515127f53da46e094f9a3fc33a0f24a6ab264cf3da88e2b92cf6",
+      "recorded_by": "main-agent",
+      "seal_diff": {
+        "asset_overrides": [],
+        "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
+        "exceptions_register": {
+          "path": "/home/hatch/workspace/studio-work/kit-wt-e18/docs/exceptions-register.json",
+          "sha256": "344b82c1034e216dd592d44b6fbb24169836f6dc1b2cab53097cc96f55c91bda"
+        },
+        "face_status": "FAIL",
+        "gates_verified": [
+          "text_hold",
+          "plate_lead",
+          "first_reveal",
+          "count_window",
+          "band_draw"
+        ],
+        "incomplete": [],
+        "na_rules": [],
+        "overrides_applied": [],
+        "receipt": "verified",
+        "rederived": [
+          "window_gates"
+        ]
+      },
+      "sealed_on": "2026-12-10T21:01:25+00:00",
+      "sha256": "2f11f132a37cfd3b93b923fe393333268d3068d0f92bedf95d3f6d99fad2689a"
+    },
+    "text_lock": {
+      "artifact": "narration.md",
+      "attestations": [
+        {
+          "rule": "X1",
+          "status": "done"
+        },
+        {
+          "rule": "X2",
+          "status": "done"
+        },
+        {
+          "rule": "X3",
+          "status": "done"
+        },
+        {
+          "rule": "X4",
+          "status": "done"
+        },
+        {
+          "rule": "X5",
+          "status": "done"
+        },
+        {
+          "rule": "X6",
+          "status": "done"
+        },
+        {
+          "rule": "X7",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "evidence": {
+        "files": {
+          "claim_ledger": {
+            "artifact": "claim-ledger.csv",
+            "sha256": "43a7cbf64e916fd1a9ae67e68bfc9aa6ea4d2fbed412f49f1112a0c9befb95d9"
+          },
+          "independent_review": {
+            "artifact": "gate2-review-sheet.md",
+            "sha256": "82d85dd0bc857da4d7337bc0d4d82244fc18f75a87bd45fca2742d31cd679d91"
+          },
+          "proof_allowlist": {
+            "artifact": "proof-allowlist.txt",
+            "sha256": "4ffb291491d0b220118424895839ff27cadca24289f27f5cd3a20df654c9b74d"
+          },
+          "quotes_plan": {
+            "artifact": "quotes-plan.json",
+            "sha256": "9e2027f2e8680e6c06c20b5c5ea8cf554e80d3d5eb0a45b09ff46f54a285682e"
+          }
+        },
+        "reviewer": "Gate 2 review sheet + claim ledger bound by hash; x3/x5 PASS in lock-checklist.md"
+      },
+      "prev_digest": "021050eda6ef51cbeea6e55235cc6210d5ecac7345ed2598eb23fc88f4cd92f7",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:30:14+00:00",
+      "sha256": "9a53917dd0fc5632dcc1e17f3324317364cf0b8bcf5f3751f5ffe2d4b45a709d"
+    },
+    "topic": {
+      "artifact": "research-brief.md",
+      "attestations": [
+        {
+          "rule": "T1",
+          "status": "done"
+        },
+        {
+          "rule": "T2",
+          "status": "done"
+        },
+        {
+          "rule": "T3",
+          "status": "done"
+        },
+        {
+          "rule": "T4",
+          "status": "done"
+        },
+        {
+          "rule": "T5",
+          "status": "done"
+        }
+      ],
+      "date": "2026-12-10",
+      "prev_digest": null,
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:22:48+00:00",
+      "sha256": "0243ec03e94ccf14974570d451ac66bb2be7dc8756372a7ffd06f69b63490803"
+    },
+    "voice": {
+      "artifact": "voice.md",
+      "attestations": [
+        {
+          "rule": "V2",
+          "status": "done"
+        },
+        {
+          "rule": "V3",
+          "status": "done"
+        },
+        {
+          "rule": "V4",
+          "status": "done"
+        },
+        {
+          "rule": "V5",
+          "status": "done"
+        },
+        {
+          "rule": "V6",
+          "status": "done"
+        },
+        {
+          "rule": "V7",
+          "status": "done"
+        }
+      ],
+      "checks": {
+        "narration_alignment": {
+          "artifact": "narration-alignment.json",
+          "sha256": "ba112c094c78c3ce2c18860fd88e225ce90a843ec5a923a8063459e234626c3d"
+        },
+        "repair_log": {
+          "artifact": "voice.md",
+          "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
+        },
+        "repair_requests": 43,
+        "synthesis_requests": 1,
+        "tts_journal": {
+          "artifact": "build/voice/tts-journal.jsonl",
+          "sha256": "96e0c7eaa760bb1267353c0469d2a325af97e2c84785cbe2aefb75e50d25fb1b"
+        }
+      },
+      "date": "2026-12-10",
+      "prev_digest": "1d4ef941624e84a6d34d3bd9635ac22bddf50c10196c15ef68d9039060fee401",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-10T16:46:41+00:00",
+      "sha256": "ed6699ebf02a995f31d554d9cb670e33b466681f1c313fbabd57afba93607109"
+    }
+  },
+  "state_sha256": "cb5414eba37f8c66efaaf6544a4709867ceba15caf288e5ffea2ddf2984a105e"
+}

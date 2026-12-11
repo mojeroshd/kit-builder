@@ -4,7 +4,7 @@
 
 Kit Builder carries an episode from topic to publication: research, a sourced claim ledger, locked narration, voice, the Frozen Format render and the two-act upload (docs/RUNBOOK.md, "Current route"). The Phase 1 front pipeline — research to a checked handoff — is one part of that route.
 After the ordered [advisor entry](docs/ADVISOR_START.md), read the [episode runbook](docs/RUNBOOK.md) first for operations.
-Active rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
+Active rules: `docs/RULES.md`; lessons: `docs/experience-journal.jsonl`.
 Episode status: `docs/series-catalogue.json` (single live status); pointers: `docs/ADVISOR_HANDOFF.md`. The interface is `HANDOFF_SPEC.md`; setup is here, operations are in `docs/RUNBOOK.md`, and historical state and decisions are in [the consolidated history](docs/archive/ROOT_HISTORY.md), with originals in [the archive](docs/archive/README.md).
 
 ## Clone and acceptance

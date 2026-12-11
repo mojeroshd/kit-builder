@@ -318,6 +318,169 @@ def main():
             expect("final_gates hash mismatch refuses",
                    "not the snapshot" in str(exc), str(exc))
 
+        # Flash advisory (owner ruling 2026-11-30,
+        # report-only): final_gates prints
+        # flash=ADVISORY-FAIL; release_check must parse
+        # it (the E18 refusal: "duplicate or malformed
+        # check pairs (['flash=ADVISORY-FAIL'])" + "no
+        # verdict for final_gates.flash"), map it to a
+        # FAIL verdict the advisory registry role
+        # reports without deciding — never PASS, never
+        # blocking.
+        gate_names = [rid.split(".", 1)[1]
+                      for rid in rc.FINAL_GATES_IDS]
+
+        def synthetic_runner(flash_token, seen=None,
+                             drop=(), extra=""):
+            pairs = []
+            for name in gate_names:
+                if name in drop:
+                    continue
+                pairs.append(
+                    f"{name}={flash_token}"
+                    if name == "flash" else f"{name}=PASS")
+            out = ("checks: " + " ".join(pairs) + extra
+                   + f"\nfile_sha256={p.sha}\n")
+
+            def runner(snapshot, plan_frames,
+                       audio_master=None, spec=None):
+                if seen is not None:
+                    seen["audio_master"] = audio_master
+                verdicts, duplicates = \
+                    rc._parse_final_gates_output(out)
+                return {"verdicts": verdicts,
+                        "exit_code": 0,
+                        "file_sha256": p.sha,
+                        "duplicate_checks": duplicates,
+                        "output": out}
+            return runner
+
+        verdicts, duplicates = rc._parse_final_gates_output(
+            "checks: " + " ".join(
+                f"{n}=ADVISORY-FAIL" if n == "flash"
+                else f"{n}=PASS" for n in gate_names))
+        expect("flash=ADVISORY-FAIL parses, no malformed "
+               "pair, every gate judged",
+               duplicates == []
+               and set(verdicts) == set(rc.FINAL_GATES_IDS)
+               and verdicts["final_gates.flash"] == "FAIL"
+               and verdicts["final_gates.sync_offset"]
+               == "PASS",
+               f"{verdicts} {duplicates}")
+        seen = {}
+        rp, vps = p.write()
+        result = p.check(
+            rp, vps,
+            runner=synthetic_runner("ADVISORY-FAIL",
+                                    seen=seen))
+        expect("flash=ADVISORY-FAIL releases: reported "
+               "FAIL, advisory finding, does not block",
+               result["ok"] is True
+               and result["final_gates"]
+               ["final_gates.flash"] == "FAIL"
+               and "final_gates.flash"
+               in result["advisory_findings"]
+               and result["non_category"]
+               ["final_gates.flash"]
+               == {"disposition": "advisory",
+                   "verdict": "FAIL"},
+               str(result))
+        expect("release_check forwards --audio-master to "
+               "the final_gates runner",
+               seen.get("audio_master") == str(p.audio),
+               str(seen))
+        # A plain flash=FAIL (older producer spelling)
+        # is handled by the same registry role.
+        rp, vps = p.write()
+        result = p.check(
+            rp, vps, runner=synthetic_runner("FAIL"))
+        expect("plain flash=FAIL releases per registry "
+               "advisory role, still recorded FAIL",
+               result["ok"] is True
+               and result["final_gates"]
+               ["final_gates.flash"] == "FAIL",
+               str(result))
+        # Spelling cannot demote a deciding gate, and
+        # ADVISORY-PASS is not producer vocabulary.
+        for name, token, drop, extra in (
+                ("media=ADVISORY-FAIL refuses malformed",
+                 "PASS", ("media",),
+                 " media=ADVISORY-FAIL"),
+                ("flash=ADVISORY-PASS refuses malformed",
+                 "ADVISORY-PASS", (), ""),
+                ("duplicate flash pair refuses",
+                 "ADVISORY-FAIL", (),
+                 " flash=PASS")):
+            rp, vps = p.write()
+            try:
+                p.check(rp, vps, runner=synthetic_runner(
+                    token, drop=drop, extra=extra))
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name,
+                       "malformed check pairs" in str(exc),
+                       str(exc))
+        # The missing-gate hint names --audio-master
+        # only when sync_offset itself is missing (the
+        # E18 refusal blamed the audio master for a
+        # missing flash verdict although the command
+        # supplied it).
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=synthetic_runner(
+                "PASS", drop=("flash",)))
+            expect("missing flash verdict refuses", False,
+                   "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("missing flash verdict refuses without "
+                   "blaming --audio-master",
+                   "no verdict for final_gates.flash"
+                   in str(exc)
+                   and "sync_offset needs" not in str(exc),
+                   str(exc))
+        rp, vps = p.write()
+        try:
+            p.check(rp, vps, runner=synthetic_runner(
+                "PASS", drop=("sync_offset",)))
+            expect("missing sync_offset refuses", False,
+                   "accepted")
+        except rc.ReleaseRefused as exc:
+            expect("missing sync_offset refuses naming "
+                   "--audio-master",
+                   "sync_offset needs --audio-master"
+                   in str(exc), str(exc))
+        # run_final_gates itself forwards --audio-master
+        # to the final_gates command (set-visibility ->
+        # release_check -> final_gates wiring).
+        captured = {}
+        real_run = rc.subprocess.run
+
+        def fake_run(cmd, capture_output, text):
+            captured["cmd"] = cmd
+            out = ("checks: " + " ".join(
+                f"{n}=ADVISORY-FAIL" if n == "flash"
+                else f"{n}=PASS" for n in gate_names)
+                + f"\nfile_sha256={p.sha}\n")
+            return subprocess.CompletedProcess(
+                cmd, 0, stdout=out, stderr="")
+
+        rc.subprocess.run = fake_run
+        try:
+            gates = rc.run_final_gates(
+                p.film, 100, audio_master=str(p.audio))
+        finally:
+            rc.subprocess.run = real_run
+        expect("run_final_gates passes --audio-master "
+               "through to final_gates",
+               captured["cmd"][-2:] == ["--audio-master",
+                                        str(p.audio)]
+               and gates["duplicate_checks"] == []
+               and gates["verdicts"]["final_gates.flash"]
+               == "FAIL"
+               and gates["verdicts"]
+               ["final_gates.sync_offset"] == "PASS",
+               f"{captured} {gates}")
+
         def rel(**over):
             r = json.loads(json.dumps(p.release))
             for key, value in over.items():
@@ -631,6 +794,169 @@ def main():
             expect("uncommitted verdict edit refuses",
                    "differs from the bytes committed"
                    in str(exc), str(exc))
+
+        # Actions final_gates evidence (owner ruling
+        # 2026-12-11): the render run's verbatim checks
+        # line, bound to the film hash, releases WITHOUT
+        # the local whole-frame re-run — the runner here
+        # raises if touched. flash=ADVISORY-FAIL is the
+        # advisory leg and does not block.
+        def no_local_decode(snapshot, plan_frames,
+                            audio_master=None, spec=None):
+            raise AssertionError(
+                "local final_gates re-run must not run "
+                "when Actions evidence is bound")
+
+        def actions_doc(**over):
+            doc = {
+                **p.binding,
+                "kind": "actions_final_gates_evidence",
+                "schema": 1,
+                "run_id": 48704744687,
+                "workflow": "render",
+                "conclusion": "success",
+                "film_sha256": p.sha,
+                "plan_frames": 100,
+                "checks_line": (
+                    "checks: frame_count=PASS "
+                    "av_parity=PASS silence=PASS black=PASS "
+                    "loudness=PASS media=PASS "
+                    "flash=ADVISORY-FAIL sync_offset=PASS"),
+            }
+            doc.update(over)
+            return doc
+
+        def with_actions(doc):
+            rp, vps = p.write()
+            ap = Path(td) / "actions-evidence.json"
+            ap.write_text(json.dumps(doc))
+            return rp, vps + [ap]
+
+        rp, vps = with_actions(actions_doc())
+        result = p.check(rp, vps, runner=no_local_decode)
+        expect("actions evidence releases, no local decode",
+               result["ok"] is True
+               and result["final_gates_source"]
+               == "github-actions run 48704744687",
+               str(result))
+        for name, over, needle in (
+            ("actions evidence wrong film hash refuses",
+             {"film_sha256": "e" * 64},
+             "not the snapshot"),
+            ("actions evidence missing check refuses",
+             {"checks_line": "checks: frame_count=PASS"},
+             "produced no verdict"),
+            ("actions evidence without run id refuses",
+             {"run_id": None}, "run_id"),
+            ("actions evidence failed run refuses",
+             {"conclusion": "failure"}, "not success"),
+            ("actions evidence deciding FAIL refuses",
+             {"checks_line": (
+                 "checks: frame_count=PASS av_parity=PASS "
+                 "silence=FAIL black=PASS loudness=PASS "
+                 "media=PASS flash=PASS sync_offset=PASS")},
+             "final_gates FAIL"),
+            ("actions evidence wrong plan_frames refuses",
+             {"plan_frames": 99}, "plan_frames"),
+            ("actions evidence wrong binding refuses",
+             {"episode": 17}, "binds episode"),
+        ):
+            rp, vps = with_actions(actions_doc(**over))
+            try:
+                p.check(rp, vps, runner=no_local_decode)
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
+        # Carve-out grandfather (Batch 3): production_line
+        # NOT_APPLICABLE below episode 19 stands at
+        # release; release_check must not contradict
+        # release_ready (E18 refused on exactly this).
+        v = dict(p.verdicts)
+        v["stage.production_line"] = "NOT_APPLICABLE"
+        v["stage.x8_claim_verification"] = \
+            "NOT_APPLICABLE"
+        rp, vps = p.write(verdicts=v)
+        result = p.check(rp, vps)
+        expect("carve-out NA grandfather releases",
+               result["ok"] is True, str(result))
+
+        # Producer-record binding: a still_preflight record
+        # emitted by an earlier toolchain during the same
+        # episode binds by episode + inputs_sha256 with its
+        # tool_commit named, not equal (E18 preflight
+        # e7853b52 vs release binding). Wrong inputs still
+        # refuse; an unnamed toolchain refuses.
+        rp, vps = p.write()
+        pre = {**p.binding, "tool_commit": "e7853b52",
+               "check_verdicts": {
+                   "layer.face_overlap": "FAIL"},
+               "unmapped": [], "findings": [],
+               "incomplete": []}
+        pp = Path(td) / "preflight-record.json"
+        pp.write_text(json.dumps(pre))
+        result = p.check(rp, vps + [pp])
+        expect("preflight record earlier toolchain binds",
+               result["ok"] is True, str(result))
+        for name, over, needle in (
+            ("preflight record wrong inputs refuses",
+             {"inputs_sha256": "f" * 64}, "inputs_sha256"),
+            ("preflight record unnamed toolchain refuses",
+             {"tool_commit": ""}, "tool_commit"),
+        ):
+            bad = dict(pre); bad.update(over)
+            pp.write_text(json.dumps(bad))
+            try:
+                p.check(rp, vps + [pp])
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
+
+        # Actions check_render evidence: the render join's
+        # verbatim summary lines replace the deleted
+        # outcomes file; missing zero-blocking proof or a
+        # wrong film hash refuses.
+        def cr_doc(**over):
+            doc = {
+                **p.binding,
+                "kind": "actions_check_render_evidence",
+                "schema": 1, "run_id": 48704744687,
+                "workflow": "render",
+                "conclusion": "success",
+                "film_sha256": p.sha,
+                "log_lines": [
+                    "CHECK PASS: appearance audit clean "
+                    "(manifest + probe)",
+                    "check_render outcomes: 0 lines, "
+                    "0 blocking (exit 0 superseded by the "
+                    "outcomes file where they disagree)",
+                ],
+            }
+            doc.update(over)
+            return doc
+
+        rp, vps = p.write()
+        vps = [x for x in vps
+               if x.name != "check-render.json"]
+        cp = Path(td) / "actions-check-render.json"
+        cp.write_text(json.dumps(cr_doc()))
+        result = p.check(rp, vps + [cp])
+        expect("actions check_render evidence releases",
+               result["ok"] is True, str(result))
+        for name, over, needle in (
+            ("check_render evidence no zero-blocking "
+             "refuses",
+             {"log_lines": ["CHECK PASS: clean"]},
+             "zero blocking"),
+            ("check_render evidence wrong film refuses",
+             {"film_sha256": "e" * 64}, "not the snapshot"),
+        ):
+            cp.write_text(json.dumps(cr_doc(**over)))
+            try:
+                p.check(rp, vps + [cp])
+                expect(name, False, "accepted")
+            except rc.ReleaseRefused as exc:
+                expect(name, needle in str(exc), str(exc))
 
     # Render route: every job runs the gate; the inputs hash
     # is compared in every job.

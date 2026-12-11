@@ -51,7 +51,7 @@ def inspect(files):
    if token in {'TOOLCHAIN/PROJECT.json','TOOLCHAIN/OFFLINE_AUTHORING.json','TOOLCHAIN/OWNER_STATE.jsonl'} and n.endswith(('SYSTEM/profiles.py','SYSTEM/distribution.py','SYSTEM/reference_closure.py')):
     typed.append({'source':n,'reference':token,'kind':'FORBIDDEN_ACTIVE_PROJECT_INPUT_CHECK_NOT_RUNTIME_DEPENDENCY'});continue
    # A removed canonical tree is NEVER a project path or silent fallback.
-   if token.startswith(('TOOLCHAIN/','SYSTEM/','RULES/')):
+   if token.startswith(('TOOLCHAIN/','SYSTEM/','../docs/archive/TOOLCHAIN-RULES/')):
     if profile=='production' and n.endswith(('SYSTEM/manager.py','SYSTEM/distribution.py','SYSTEM/profiles.py','SYSTEM/reference_closure.py')) and ('tests/' in token or 'QUALITY/' in token or 'STYLE_REFERENCE/' in token or token=='SYSTEM/change-map.json'):typed.append({'source':n,'reference':token,'kind':'MAINTENANCE_OR_LEGACY_PROFILE_BRANCH_NOT_DISPATCHED_IN_PRODUCTION'});continue
     dangling.append({'source':n,'target':token,'reason':'unresolved canonical reference'});continue
    if profile=='production' and any(x in token for x in ['Twilio-CEP.mp4','actual-video-contact.png','Banner.previous.jpg','NEXT_CHAT_PROMPT_FA.txt']):

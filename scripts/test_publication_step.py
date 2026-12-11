@@ -82,6 +82,19 @@ class SubtitleTests(unittest.TestCase):
         self.assertEqual(1, len(notes))
         self.assertIn('reading-time floor', notes[0])
 
+    def test_overlapping_spoken_spans_clamp(self):
+        # E18 (2026-12-11): alignment token times overlap the
+        # next sentence by 500 ms — more than overlap
+        # tolerance + construction bound, so no cue end
+        # satisfied both. End clamped to next start + 333.
+        srt = ('1\n00:00:00,000 --> 00:00:01,833\nSilver rose\n\n'
+               '2\n00:00:01,500 --> 00:00:03,000\nthen fell.\n')
+        word_times = [(0, 1000), (1000, 2000),
+                      (1500, 2200), (2200, 3000)]
+        self.assertEqual(2, pub.validate_srt(
+            srt.encode(), 'Silver rose then fell.',
+            word_times=word_times))
+
 class ClaimTests(unittest.TestCase):
     def test_supported(self):
         pub.check_claims(['C1'], {'C1': {'evidence_status': 'SUPPORTED'}})

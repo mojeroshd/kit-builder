@@ -1995,9 +1995,11 @@ class ClosedPacketsHashOnly(EpisodeStateFixture):
             .read_text(encoding='utf-8'))['closed']
         self.assertEqual(
             E.closed_packet_proof_errors(rows, root=ROOT), [])
-        # In-production E18 cannot be closed by hand-edit.
+        # In-production E19 cannot be closed by hand-edit
+        # (E18 closed legitimately 2026-12-11, scheduled
+        # with publish_date — its proof passes above).
         errs = E.closed_packet_proof_errors(
-            rows + ['docs/ledger/task/e18-continental-dollar/'
+            rows + ['docs/ledger/task/e19-greenbacks/'
                     'episode-state.json'], root=ROOT)
         self.assertTrue(any('no publication record' in e
                             for e in errs), errs)

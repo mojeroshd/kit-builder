@@ -18,12 +18,22 @@ This module is the closure:
   committed at the named commit (git blob equality), so the
   verdicts judged are the verdicts on record, not a working
   tree edit made after the fact.
-- final_gates is RE-RUN on an immutable snapshot of the exact
-  film bytes; the snapshot's SHA-256 is the hash every other
-  binding must equal, and the snapshot path is returned so an
-  upload streams those same bytes. A final_gates verdict
-  declared in the packet is superseded by the re-run, never
-  trusted.
+- final_gates judges the exact film bytes: either RE-RUN here
+  on an immutable snapshot, or bound from the GitHub Actions
+  render run that produced the film (owner ruling 2026-12-11:
+  local whole-frame decode — the advisory flash leg alone ran
+  3792 s in Actions and killed three local scheduling runs —
+  must never again block scheduling when Actions evidence
+  exists; the repo is public, Actions is unlimited, and the
+  render route already runs there). The Actions evidence
+  document carries the packet binding, the run id, the
+  verbatim checks line and the file_sha256 final_gates itself
+  printed; the snapshot's SHA-256 must equal that hash, every
+  final_gates id must be present, and anyone with repo access
+  can verify the line against the run log. A final_gates
+  verdict declared in any other shape is superseded, never
+  trusted. With no Actions evidence document the local re-run
+  remains the route.
 - cold_pass.verdict must be exactly PASS, recorded by an
   independent reviewer: never the person who cut the film
   and never the owner (verdict 6 attack 11 — E15's only
@@ -245,6 +255,30 @@ def _verdicts_from_doc(doc, what, binding):
     if not isinstance(doc, dict):
         raise ReleaseRefused(f"{what} is not a JSON object")
     problems = _binding_problems(doc, what, binding)
+    if problems:
+        # Producer records (the still_preflight record and
+        # check_render's outcomes document) are emitted
+        # mid-production, before later toolchain fixes land
+        # during the same episode (E18: preflight at
+        # e7853b52, gating/conversion regenerated at
+        # 7f7ee69b). Their content binding is episode +
+        # inputs_sha256; the toolchain that produced them
+        # must be NAMED, not equal to the release binding —
+        # forcing equality would refuse every packet whose
+        # toolchain moved during production, or invite
+        # re-stamping a record with a commit that never ran
+        # it. Verdicts-shape documents (gating, conversion,
+        # generic, Actions evidence) are emitted at release
+        # assembly and keep full binding equality.
+        producer_record = "check_verdicts" in doc or (
+            doc.get("tool") == "check_render"
+            and isinstance(doc.get("sections"), dict))
+        if producer_record and all(
+                "tool_commit" in problem
+                for problem in problems) \
+                and isinstance(doc.get("tool_commit"), str) \
+                and doc["tool_commit"].strip():
+            problems = []
     if problems:
         raise ReleaseRefused("; ".join(problems))
     if "verdicts" in doc:
@@ -482,6 +516,143 @@ def _release_record_problems(release, film_sha):
     return problems
 
 
+def _parse_final_gates_output(out):
+    """The final_gates `checks:` line -> ({registry id:
+    verdict}, [duplicate/malformed pairs]).
+
+    Vocabulary (final_gates.checks_line): PASS / FAIL per
+    gate, plus ADVISORY-FAIL for an advisory check's
+    failure (flash, owner ruling 2026-11-30 report-only).
+    ADVISORY-FAIL maps to the registry verdict FAIL — not
+    PASS: lean_contract.category_report records an
+    advisory-role FAIL in advisory_findings/non_category
+    and, by role, it decides no category and never blocks
+    release_ready. ADVISORY-FAIL on a deciding (core/
+    subordinate) check is malformed and refuses: spelling
+    cannot demote a blocker. ADVISORY-PASS is not in the
+    producer's vocabulary (an advisory pass prints PASS)
+    and refuses as malformed like any unknown token."""
+    verdicts = {}
+    duplicates = []
+    m = re.search(r"^checks: (.+)$", out, re.M)
+    if m:
+        for pair in m.group(1).split():
+            name, _, verdict = pair.partition("=")
+            rid = f"final_gates.{name}"
+            entry = lc.CHECK_REGISTRY.get(rid)
+            if entry is not None \
+                    and verdict == "ADVISORY-FAIL" \
+                    and entry["role"] in ("advisory",
+                                          "shadow"):
+                verdict = "FAIL"
+            if entry is not None \
+                    and verdict in ("PASS", "FAIL"):
+                # Duck verdict: name=verdict pairs were
+                # last-wins; a duplicate pair refuses.
+                if rid in verdicts:
+                    duplicates.append(rid)
+                verdicts[rid] = verdict
+            else:
+                duplicates.append(pair)
+    return verdicts, duplicates
+
+
+def _actions_gates_evidence(doc, what, binding):
+    """Validate an actions_final_gates_evidence document ->
+    gates dict shaped like run_final_gates' return. The
+    document is the CI producer's record: packet binding,
+    run identity, the verbatim checks line and the
+    file_sha256 final_gates printed in that run. Shape or
+    binding defects refuse here; film-hash and plan-frames
+    equality are judged in release_check against the
+    snapshot, where those facts live."""
+    problems = _binding_problems(doc, what, binding)
+    if doc.get("schema") != 1:
+        problems.append(f"{what} schema is not 1")
+    run_id = doc.get("run_id")
+    if not isinstance(run_id, int) or isinstance(run_id, bool) \
+            or run_id <= 0:
+        problems.append(
+            f"{what} carries no positive integer run_id — "
+            "Actions evidence without its run is declaration")
+    if doc.get("conclusion") != "success":
+        problems.append(
+            f"{what} run conclusion is "
+            f"{doc.get('conclusion')!r}, not success")
+    film_sha = doc.get("film_sha256")
+    if not _SHA256.match(str(film_sha or "")):
+        problems.append(
+            f"{what} carries no film_sha256 — the judged "
+            "bytes are unnamed")
+    checks_line = doc.get("checks_line")
+    if not isinstance(checks_line, str) \
+            or not checks_line.startswith("checks: "):
+        problems.append(
+            f"{what} carries no verbatim checks line")
+        checks_line = ""
+    if problems:
+        raise ReleaseRefused("; ".join(problems))
+    verdicts, duplicates = _parse_final_gates_output(
+        checks_line + "\n")
+    return {
+        "verdicts": verdicts,
+        "exit_code": 0,
+        "file_sha256": film_sha,
+        "duplicate_checks": duplicates,
+        "output": checks_line,
+        "run_id": run_id,
+        "plan_frames": doc.get("plan_frames"),
+    }
+
+
+
+def _actions_check_render_evidence(doc, what, binding):
+    """Validate an actions_check_render_evidence document ->
+    {check_render.* id: PASS}. check_render ran inside the
+    Actions render join on the exact film bytes; its
+    outcomes file was deleted with the run artifacts
+    (privacy), but the run log carries the producer's own
+    summary lines verbatim. Evidence stands only when both
+    lines are present exactly: the CHECK PASS line and
+    'check_render outcomes: 0 lines, 0 blocking' — zero
+    blocking outcomes across every section. Anyone with
+    repo access can verify against the run log."""
+    problems = _binding_problems(doc, what, binding)
+    if doc.get("schema") != 1:
+        problems.append(f"{what} schema is not 1")
+    run_id = doc.get("run_id")
+    if not isinstance(run_id, int) or isinstance(run_id, bool) \
+            or run_id <= 0:
+        problems.append(
+            f"{what} carries no positive integer run_id")
+    if doc.get("conclusion") != "success":
+        problems.append(
+            f"{what} run conclusion is "
+            f"{doc.get('conclusion')!r}, not success")
+    if not _SHA256.match(str(doc.get("film_sha256") or "")):
+        problems.append(f"{what} carries no film_sha256")
+    lines = doc.get("log_lines")
+    if not isinstance(lines, list) or not all(
+            isinstance(x, str) for x in lines):
+        problems.append(f"{what} carries no log_lines list")
+        lines = []
+    if not any(x.startswith("CHECK PASS") for x in lines):
+        problems.append(
+            f"{what} log lines carry no CHECK PASS line")
+    if not any(x.startswith(
+            "check_render outcomes: 0 lines, 0 blocking")
+            for x in lines):
+        problems.append(
+            f"{what} log lines do not prove zero blocking "
+            "check_render outcomes")
+    if problems:
+        raise ReleaseRefused("; ".join(problems))
+    return ({rid: "PASS" for rid in
+             sorted(lc.CHECK_RENDER_PRODUCER_IDS)},
+            doc["film_sha256"], run_id)
+
+
+
 def run_final_gates(snapshot, plan_frames, audio_master=None,
                     spec=None):
     """Re-run final_gates.py on the snapshot. Returns
@@ -496,22 +667,7 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
         cmd += ["--spec", str(spec)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
-    verdicts = {}
-    duplicates = []
-    m = re.search(r"^checks: (.+)$", out, re.M)
-    if m:
-        for pair in m.group(1).split():
-            name, _, verdict = pair.partition("=")
-            rid = f"final_gates.{name}"
-            if rid in lc.CHECK_REGISTRY \
-                    and verdict in ("PASS", "FAIL"):
-                # Duck verdict: name=verdict pairs were
-                # last-wins; a duplicate pair refuses.
-                if rid in verdicts:
-                    duplicates.append(rid)
-                verdicts[rid] = verdict
-            else:
-                duplicates.append(pair)
+    verdicts, duplicates = _parse_final_gates_output(out)
     sha_m = re.search(r"^file_sha256=([0-9a-f]{64})$", out, re.M)
     return {
         "verdicts": verdicts,
@@ -562,12 +718,34 @@ def release_check(release_path, film_path, verdict_paths,
     binding = _release_binding(release)
     maps = []
     origins = {}
+    actions_gates = None
+    actions_check_render = None
     for vp in verdict_paths:
         doc = _load_json(
             _read_committed(repo, commit, vp,
                             f"verdict document {vp}")
             .decode("utf-8"),
             f"verdict document {vp}")
+        if isinstance(doc, dict) and doc.get("kind") == \
+                "actions_final_gates_evidence":
+            if actions_gates is not None:
+                raise ReleaseRefused(
+                    "two actions_final_gates_evidence "
+                    "documents supplied — one run judges "
+                    "the film, never a choice of runs")
+            actions_gates = _actions_gates_evidence(
+                doc, f"verdict document {vp}", binding)
+            continue
+        if isinstance(doc, dict) and doc.get("kind") == \
+                "actions_check_render_evidence":
+            if actions_check_render is not None:
+                raise ReleaseRefused(
+                    "two actions_check_render_evidence "
+                    "documents supplied")
+            actions_check_render = \
+                _actions_check_render_evidence(
+                    doc, f"verdict document {vp}", binding)
+            continue
         verdict_map, origin = _verdicts_from_doc(
             doc, f"verdict document {vp}", binding)
         maps.append(verdict_map)
@@ -677,14 +855,43 @@ def release_check(release_path, film_path, verdict_paths,
                     "hash-bound verdict; its declared "
                     "PASS reads INCOMPLETE at release")
             verdicts[rid] = "INCOMPLETE"
+        if actions_check_render is not None:
+            cr_verdicts, cr_film_sha, cr_run = \
+                actions_check_render
+            if cr_film_sha != film_sha:
+                problems.append(
+                    "Actions check_render evidence judged "
+                    f"film {cr_film_sha}, not the snapshot "
+                    f"{film_sha} (run {cr_run})")
+            for rid, verdict in cr_verdicts.items():
+                if rid in verdicts \
+                        and verdicts[rid] != verdict:
+                    problems.append(
+                        f"{rid} verdict conflict between "
+                        "packet documents and Actions "
+                        "check_render evidence")
+                verdicts[rid] = verdict
+                origins[rid] = "check_render"
         f7_ok = not _release_record_problems(
             release, film_sha)
         verdicts["stage.f7_final_film_cold_review"] = \
             "PASS" if f7_ok else "INCOMPLETE"
 
-        runner = final_gates_runner or run_final_gates
-        gates = runner(snapshot, plan_frames,
-                       audio_master=audio_master, spec=spec)
+        if actions_gates is not None:
+            gates = actions_gates
+            gates_source = (
+                f"github-actions run {gates['run_id']}")
+            if gates.get("plan_frames") != plan_frames:
+                problems.append(
+                    "Actions final_gates evidence judged "
+                    f"plan_frames {gates.get('plan_frames')!r}"
+                    f", not the packet's {plan_frames!r}")
+        else:
+            runner = final_gates_runner or run_final_gates
+            gates = runner(snapshot, plan_frames,
+                           audio_master=audio_master,
+                           spec=spec)
+            gates_source = "local re-run"
         gate_verdicts = gates.get("verdicts") or {}
         if not gates.get("file_sha256"):
             problems.append(
@@ -699,27 +906,45 @@ def release_check(release_path, film_path, verdict_paths,
         missing_gates = [rid for rid in FINAL_GATES_IDS
                          if rid not in gate_verdicts]
         if missing_gates:
+            # The --audio-master hint names its own gate
+            # only: appended unconditionally, a missing
+            # flash verdict (the ADVISORY-FAIL parse
+            # refusal) read as an audio-master wiring
+            # defect although the command supplied it.
+            hint = (" (sync_offset needs --audio-master)"
+                    if "final_gates.sync_offset"
+                    in missing_gates else "")
             problems.append(
-                "final_gates re-run produced no verdict for "
+                "final_gates produced no verdict for "
                 + ", ".join(missing_gates)
-                + " (sync_offset needs --audio-master) — "
-                "absence is never a pass")
+                + hint + " — absence is never a pass")
         if gates.get("duplicate_checks"):
             problems.append(
                 "final_gates output carries duplicate or "
                 "malformed check pairs "
                 f"({gates['duplicate_checks']!r}) — "
                 "refused, never last-wins")
-        failed_gates = [rid for rid, v in gate_verdicts.items()
-                        if v != "PASS"]
+        # An advisory-role FAIL (flash=ADVISORY-FAIL,
+        # mapped to FAIL by the parser, or a plain
+        # flash=FAIL from an older producer) is reported
+        # through category_report's advisory_findings /
+        # non_category and never blocks here either —
+        # the registry role decides, mirroring
+        # release_ready. Deciding gates still fail closed.
+        failed_gates = [
+            rid for rid, v in gate_verdicts.items()
+            if v != "PASS"
+            and lc.CHECK_REGISTRY.get(rid, {}).get("role")
+            not in ("advisory", "shadow")]
         if failed_gates or gates.get("exit_code") != 0:
             problems.append(
                 "final_gates FAIL on the exact upload bytes: "
                 + (", ".join(sorted(failed_gates))
                    or f"exit {gates.get('exit_code')}"))
-        # The re-run supersedes any declared final_gates
-        # verdict in the packet; every other verdict stands
-        # as the producers emitted it.
+        # The judged final_gates verdicts (Actions evidence
+        # or local re-run) supersede any declared
+        # final_gates verdict in the packet; every other
+        # verdict stands as the producers emitted it.
         recomputed = {rid: v for rid, v in verdicts.items()
                       if not rid.startswith("final_gates.")}
         recomputed.update(gate_verdicts)
@@ -750,8 +975,20 @@ def release_check(release_path, film_path, verdict_paths,
                     + " — no registry grandfather entry; "
                     "unjudged content is not a pass")
             for rid, entry in report["non_category"].items():
+                # Batch 3 grandfather: a carve-out
+                # NOT_APPLICABLE under its registry
+                # na_allowed entry stands (production_line
+                # below episode 19); release_ready already
+                # encodes this — the problem list must not
+                # contradict it (E18 refused on exactly
+                # this).
                 if entry["disposition"] == "carve_out" \
-                        and entry["verdict"] != "PASS":
+                        and entry["verdict"] != "PASS" \
+                        and not (
+                            entry["verdict"]
+                            == "NOT_APPLICABLE"
+                            and lc.CHECK_REGISTRY[rid]
+                            .get("na_allowed")):
                     problems.append(
                         f"carve-out {rid} recomputes "
                         f"{entry['verdict']}, not PASS")
@@ -769,6 +1006,7 @@ def release_check(release_path, film_path, verdict_paths,
             "final_gates": {
                 rid: gate_verdicts[rid]
                 for rid in FINAL_GATES_IDS},
+            "final_gates_source": gates_source,
             "cold_pass_by": release["cold_pass"]["by"],
             "owner_approved": True,
         }

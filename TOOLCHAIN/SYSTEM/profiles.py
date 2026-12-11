@@ -71,8 +71,8 @@ def project(files,profile):
  out={n:b for n,b in files.items() if profile=='maintenance' or membership[n]=='runtime'}
  if profile=='production':
   # Rendered runtime registry is projected at canonical packaging, never edited in delivered output.
-  m=json.loads(out['TOOLCHAIN/SYSTEM/modules.json']);removed={t for r in m['files'] if 'TOOLCHAIN/'+r['source'] not in out for t in r['targets']}
-  m['files']=[r for r in m['files'] if 'TOOLCHAIN/'+r['source'] in out];m['expected_targets']=[n for n in m['expected_targets'] if n not in removed];m['retired_exports']={};m['distribution_profile']=profile
+  m=json.loads(out['TOOLCHAIN/SYSTEM/modules.json']);removed={t for r in m['files'] if (r['source'][3:] if r['source'].startswith('../') else 'TOOLCHAIN/'+r['source']) not in out for t in r['targets']}
+  m['files']=[r for r in m['files'] if (r['source'][3:] if r['source'].startswith('../') else 'TOOLCHAIN/'+r['source']) in out];m['expected_targets']=[n for n in m['expected_targets'] if n not in removed];m['retired_exports']={};m['distribution_profile']=profile
   out['TOOLCHAIN/SYSTEM/modules.json']=js(m)
   w=json.loads(out['TOOLCHAIN/SYSTEM/config/shared/workflow.json'])
   for row in w.get('lesson_applications',[]):row.pop('maintenance_verification',None)
@@ -105,7 +105,7 @@ def project(files,profile):
   import sys
   sys.path.insert(0,str(Path(__file__).parent/'scripts/python'))
   from kit import render_workflow
-  out['TOOLCHAIN/RULES/workflow.md']=render_workflow(w).encode()
+  out['docs/archive/TOOLCHAIN-RULES/workflow.md']=render_workflow(w).encode()
   release=json.loads(out['TOOLCHAIN/RELEASE.json']);release={k:release[k] for k in ['release','status','display_name','acceptance','scope','independent_acceptance'] if k in release};release['verification']='python run.py self-check';release['distribution_profile']=profile;out['TOOLCHAIN/RELEASE.json']=js(release)
   # Historical brand asset is not a current runtime identity requirement.
   brand=json.loads(out['TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json']);brand.get('brand_assets',{}).pop('Banner.previous.jpg',None);out['TOOLCHAIN/SYSTEM/config/shared/BRAND_DIRECTION.json']=js(brand)
@@ -122,7 +122,7 @@ def project(files,profile):
  d=json.loads(out['DISTRIBUTION.json']);d.update(package_profile=profile,canonical_source_sha256=digest,profile=profile.upper()+'_STYLE_BRIEF');out['DISTRIBUTION.json']=js(d)
  # refresh hashes of deliberately projected sources; canonical commitment remains separately recorded.
  m=json.loads(out['TOOLCHAIN/SYSTEM/modules.json'])
- for row in m['files']:row['release_sha256']=sha(out['TOOLCHAIN/'+row['source']])
+ for row in m['files']:row['release_sha256']=sha(out[row['source'][3:] if row['source'].startswith('../') else 'TOOLCHAIN/'+row['source']])
  out['TOOLCHAIN/SYSTEM/modules.json']=js(m)
  membership_out=json.loads(out['TOOLCHAIN/SYSTEM/package-membership.json'])
  for n in sorted(GENERATED):membership_out[n]='runtime'

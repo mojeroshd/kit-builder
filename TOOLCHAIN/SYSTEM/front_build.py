@@ -21,7 +21,7 @@ def research_files(root):
         if 'section' in row:
             raise ValueError('Research source needs section expansion; update front build explicitly')
         source = row['source']
-        if source.split('/')[0] not in ('SYSTEM', 'RULES', 'tests'):
+        if source.split('/')[0] not in ('SYSTEM', 'RULES', 'tests', '..'):  # .. = archived RULES in repo docs/ (2026-12-11)
             raise ValueError('Invalid research source root')
         raw = safe(root, source).read_bytes()
         if b'{{shared:' in raw:

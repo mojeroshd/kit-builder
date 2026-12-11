@@ -276,6 +276,54 @@ class SixthSeventhVerdicts(unittest.TestCase):
         self.assertTrue(any('unmapped' in p
                             for p in problems))
 
+    def test_advisory_layer_fail_excused_only_marked(self):
+        # E18 specimen: layer.face_overlap/zoom_framing FAIL
+        # under a validated advisory marking is report-only
+        # (lean contract); producer_verdict_problems must not
+        # refuse it, and must refuse the same FAIL unmarked.
+        verdicts = {rid: 'PASS'
+                    for rid in lc.PRODUCER_CHECK_IDS}
+        verdicts['layer.face_overlap'] = 'FAIL'
+        verdicts['layer.zoom_framing'] = 'FAIL'
+        record = {
+            'episode': 18,
+            'record_shape': lc.RECORD_SHAPE_STRUCTURED,
+            'layers': {'face_overlap': 'FAIL',
+                       'zoom_framing': 'FAIL'},
+            'face_check': {
+                'status': 'FAIL',
+                'violations': [{'shot_id': 'E18_09',
+                                'rule': 'area', 'frame': 67,
+                                'detail': 'occluders'}],
+                'shots': []},
+            'zoom_framing': {
+                'status': 'FAIL',
+                'violations': [{'shot_id': 'E18_04',
+                                'rule': 'FACE_OUT_OF_FRAME',
+                                'dy': None,
+                                'end_h_frac': 0.15,
+                                'asset_share': 0.1}]},
+            'advisory': {
+                'contract': lc.LEAN_RELEASE_CONTRACT,
+                'layers': {
+                    'face_overlap': {'findings': [
+                        'E18_09: rule area at frame 67 '
+                        '\u2014 occluders']},
+                    'zoom_framing': {'findings': [
+                        'E18_04: rule FACE_OUT_OF_FRAME '
+                        '(dy=None, end_h_frac=0.15, '
+                        'asset_share=0.1)']}}},
+            'check_verdicts': verdicts}
+        self.assertEqual(
+            lc.producer_verdict_problems(record), [])
+        unmarked = dict(record)
+        unmarked.pop('advisory')
+        problems = lc.producer_verdict_problems(unmarked)
+        self.assertTrue(any('layer.face_overlap' in p
+                            for p in problems))
+        self.assertTrue(any('layer.zoom_framing' in p
+                            for p in problems))
+
     def test_face_box_mandate_not_advisory(self):
         self.assertNotIn(
             'focal_face.face_box_shape_mandate',

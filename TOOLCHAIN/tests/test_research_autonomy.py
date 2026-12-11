@@ -98,7 +98,7 @@ class ResearchAutonomyTests(unittest.TestCase):
                 manager.export_agent(role, archive, ROOT)
                 with zipfile.ZipFile(archive) as z:
                     self.assertEqual(z.read(prefix + "/AI1_AUTONOMY.md"),
-                                     (ROOT / "RULES/ai1-autonomy.md").read_bytes())
+                                     (ROOT / "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md").read_bytes())
 
 
 if __name__ == "__main__":

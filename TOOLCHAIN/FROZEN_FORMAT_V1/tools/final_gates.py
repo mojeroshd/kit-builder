@@ -20,7 +20,13 @@ carries no verdict literals:
                  whole-file average video bitrate floor, the
                  audio contract, faststart, no edit lists
   * flash:       the OQ-11 item 5 operational check
-                 (tools/flash_check.py, both legs)
+                 (tools/flash_check.py, both legs) —
+                 ADVISORY/report-only per owner ruling
+                 2026-11-30 (see ADVISORY_CHECKS): the
+                 measurement runs and prints
+                 flash=ADVISORY-FAIL with its detail,
+                 but never enters the fail list or the
+                 exit code
 
 Usage: python3 tools/final_gates.py <file.mp4> --plan-frames N
        [--spec deliverable-spec.json]
@@ -68,6 +74,23 @@ import deliverable_spec  # noqa: E402
 CHECK_IDS = ("frame_count", "av_parity", "silence", "black",
              "loudness", "media", "flash")
 
+# Owner ruling 2026-11-30: the flashing-light topic is
+# CLOSED — flash is report-only (advisory), never a release
+# blocker. The measurement still runs and its verdict is
+# printed (flash=ADVISORY-FAIL with the detail), but it does
+# not enter the fail list and cannot fail the join or the
+# release recompute — the lean-contract advisory marking
+# (registry: final_gates.flash, role advisory,
+# disposition advisory, blocks_today False). Applied at the
+# producer on the E18 join (2026-12-10, run 48647188602)
+# and carried to main with the release_check parser fix:
+# every consumer of the checks line learns the
+# ADVISORY-FAIL token in the same round. A flash PASS
+# prints plain PASS — ADVISORY-PASS is not in this tool's
+# output vocabulary. Every other gate is unchanged and
+# still fail-closed.
+ADVISORY_CHECKS = frozenset({"flash"})
+
 # Advisory shadow checks (see module docstring): recorded
 # in the output, never part of the blocking verdict.
 ADVISORY_CHECK_IDS = ("small_speaker_check",
@@ -80,11 +103,37 @@ ADVISORY_TIMEOUT_S = 900
 
 def blocking_fails(checks, check_ids):
     """The blocking verdict's fail list: ONLY the blocking
-    check ids count. Advisory results live outside `checks`
-    entirely, so no advisory verdict can reach this list —
-    the separation is structural, not a flag a caller can
-    forget."""
-    return [x for cid in check_ids for x in checks[cid]]
+    check ids count. The advisory shadow results live
+    outside `checks` entirely, and the ADVISORY_CHECKS
+    members of `checks` (flash, owner ruling 2026-11-30)
+    are excluded here by construction — no advisory
+    verdict can reach this list, and no caller flag can
+    forget the exclusion."""
+    return [x for cid in check_ids
+            if cid not in ADVISORY_CHECKS
+            for x in checks[cid]]
+
+
+def checks_line(checks, check_ids):
+    """The `checks:` line every consumer parses: PASS /
+    FAIL per gate, except an ADVISORY_CHECKS failure,
+    which prints ADVISORY-FAIL (report-only, owner ruling
+    2026-11-30). No ADVISORY-PASS token exists."""
+    return "checks: " + " ".join(
+        f"{c}=ADVISORY-FAIL" if checks[c]
+        and c in ADVISORY_CHECKS
+        else f"{c}=FAIL" if checks[c] else f"{c}=PASS"
+        for c in check_ids)
+
+
+def print_advisory_check_details(checks, check_ids):
+    """The ADVISORY_CHECKS failure details, printed beside
+    the verdict they do not change (report-only)."""
+    for cid in check_ids:
+        if cid in ADVISORY_CHECKS:
+            for x in checks[cid]:
+                print(f"ADVISORY (owner ruling 2026-11-30, "
+                      f"report-only, does not block): {x}")
 
 
 def _advisory_run(cmd, timeout=ADVISORY_TIMEOUT_S):
@@ -1345,14 +1394,12 @@ def main() -> int:
             f, spec["media"], AV_PARITY_MAX_ABS_S)
         checks["media"].extend(_mf)
         print(f"file={f} frames=?/{args.plan_frames}")
-        print("checks: " + " ".join(
-            f"{c}=FAIL" if checks[c] else f"{c}=PASS"
-            for c in check_ids))
-        print(f"FINAL GATES FAIL "
-              f"({sum(len(v) for v in checks.values())}):")
-        for cid in check_ids:
-            for x in checks[cid]:
-                print(f"  - {x}")
+        print(checks_line(checks, check_ids))
+        print_advisory_check_details(checks, check_ids)
+        _fails = blocking_fails(checks, check_ids)
+        print(f"FINAL GATES FAIL ({len(_fails)}):")
+        for x in _fails:
+            print(f"  - {x}")
         # Advisory shadow checks record even on this early
         # blocking failure — the shadow evidence is the
         # point, and it never changes the verdict above.
@@ -1500,9 +1547,8 @@ def main() -> int:
           f"TP={tp} "
           f"vbitrate={mmeas.get('video_bitrate_kbps')}kbps "
           f"flashes={fstats.get('flashes')}")
-    print("checks: " + " ".join(
-        f"{c}=FAIL" if checks[c] else f"{c}=PASS"
-        for c in check_ids))
+    print(checks_line(checks, check_ids))
+    print_advisory_check_details(checks, check_ids)
     # Advisory shadow checks (small_speaker_check,
     # unexpected_text_scan): invoked and recorded here,
     # structurally outside the blocking verdict below.

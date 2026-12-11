@@ -14,7 +14,7 @@ def registered_source_closure(files):
     if registry.get('format')!=2:return True # Generic non-production fixture; manager validates real releases.
     sources={row['source'] for row in registry.get('files',[])}
     sources.update(row['source'] for row in registry.get('fragments',{}).values())
-    missing=sorted('TOOLCHAIN/'+n for n in sources if 'TOOLCHAIN/'+n not in files)
+    missing=sorted(n for n in sources if (n[3:] if n.startswith('../') else 'TOOLCHAIN/'+n) not in files)
     if missing:raise ValueError('Registered executable/reference sources omitted from distribution inventory: '+', '.join(missing))
     return True
 
@@ -32,11 +32,11 @@ def inventory(kit):
     for name in approved:
         rel=PurePosixPath(name)
         if rel.is_absolute() or not rel.parts or '..' in rel.parts or '\\' in name or rel.as_posix()!=name or name=='PACK_MANIFEST.json':raise ValueError('Unsafe reviewed source member: '+name)
-        if not (name in ROOT_FILES or rel.parts[0]=='TOOLCHAIN' or name=='STYLE_REFERENCE/README.md') or any(x in SKIP for x in rel.parts):raise ValueError('Invalid reviewed source member: '+name)
+        if not (name in ROOT_FILES or rel.parts[0]=='TOOLCHAIN' or name.startswith('docs/') or name=='STYLE_REFERENCE/README.md') or any(x in SKIP for x in rel.parts):raise ValueError('Invalid reviewed source member: '+name)
     approved=set(approved)
     for p in sorted(kit.rglob('*')):
         rel=p.relative_to(kit);name=rel.as_posix()
-        allowed=(name in ROOT_FILES or rel.parts[0]=='TOOLCHAIN' or name == 'STYLE_REFERENCE/README.md')
+        allowed=(name in ROOT_FILES or rel.parts[0]=='TOOLCHAIN' or name.startswith('docs/archive/TOOLCHAIN-RULES/') or name in ('docs/experience-journal.jsonl','docs/thumbnail-policy.md','docs/story_craft.md') or name == 'STYLE_REFERENCE/README.md')
         if not allowed or any(x in SKIP for x in rel.parts):continue
         if p.is_symlink():raise ValueError('Symlink in source distribution: '+name)
         if not p.is_file():continue
@@ -63,7 +63,7 @@ def inventory(kit):
     member='TOOLCHAIN/SYSTEM/assets/shared/'+local
     videos=[n for n in result if n.startswith('TOOLCHAIN/SYSTEM/assets/shared/STYLE_REFERENCE/') and n.lower().endswith('.mp4')]
     if videos!=[member] or not result.get(member) or digest(result[member])!=reference.get('video_sha256'):raise ValueError('Actual single motion reference changed/missing')
-    if result['CHANNEL_CONCEPT_EN.txt']!=result['TOOLCHAIN/RULES/channel-concept-en.txt']:raise ValueError('Root concept drift')
+    if result['CHANNEL_CONCEPT_EN.txt']!=result['docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt']:raise ValueError('Root concept drift')
     for forbidden in ('ROLES/','RUNTIME_ARCHIVES/','HISTORY/','PROJECT_CONTINUATION/'):
         if any(n.startswith(forbidden) for n in result):raise ValueError('Derived/runtime/history/project in clean source kit')
     return result

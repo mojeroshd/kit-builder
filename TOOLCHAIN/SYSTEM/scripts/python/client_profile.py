@@ -27,7 +27,7 @@ def default():
  if not config.exists():config=here.parents[1]/'config/shared/CHANNEL_PROFILE.json'
  data=read(config)
  policy=here/'CHANNEL_VOICE_POLICY.json'
- if not policy.exists():policy=here.parents[2]/'RULES/reference/shared/CHANNEL_VOICE_POLICY.json'
+ if not policy.exists():policy=here.parents[2]/'../docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json'
  voice=read(policy)
  if data.pop('narration_source',None)!='CHANNEL_VOICE_POLICY.json':raise ValueError('Current channel must bind its canonical voice policy')
  data['narration']={k:voice[k] for k in ['voice','style']}

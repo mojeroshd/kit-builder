@@ -58,7 +58,7 @@ def _chunks(script):
 
 def _voice():
     here = Path(__file__).resolve().parents[1]
-    for c in (here / 'CHANNEL_VOICE_POLICY.json', here.parents[2] / 'RULES/reference/shared/CHANNEL_VOICE_POLICY.json'):
+    for c in (here / 'CHANNEL_VOICE_POLICY.json', here.parents[2] / '../docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json'):
         if c.is_file(): return json.loads(c.read_text())
     raise Blocked('CHANNEL_VOICE_POLICY.json not found')
 

@@ -1,8 +1,5 @@
 {
- "in_production": {
-  "n": 18,
-  "topic": "The Continental Dollar"
- },
+ "in_production": null,
  "maintenance": "Single writer on main: appended at publication verification only; episode-branch catalogues must not append pre-publication. At publication verification the episode moves from 'scheduled' to 'published' (with video_id) and the scheduled entry is removed. Queue order = the one 2026-12-10 production order (comment-mining re-ranking; mirrored in docs/growth-30day-plan-2026-12-10.md): Greenbacks, Volcker Shock, Bretton Woods, Panic of 1873, First Bank, FDR Gold Price, Panic of 1819, Cross of Gold, Petrodollar, S&L Crisis. The EndCard gate reads this record: a closing NEXT card must not name a published topic and must name the queue head's card_title.",
  "published": [
   {
@@ -166,8 +163,13 @@
    "n": 17,
    "publish_date": "2026-12-15",
    "topic": "Panic of 1837"
+  },
+  {
+   "n": 18,
+   "publish_date": "2026-12-17",
+   "topic": "The Continental Dollar"
   }
  ],
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "version": 1
 }

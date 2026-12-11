@@ -165,9 +165,22 @@ def validate_srt(data, narration, notes=None, *, duration_ms=None,
             else:
                 end_max = max(end_max,
                               start + _floor_ms)
+            # Overlapping spoken spans (2026-12-11, E18):
+            # alignment token times can overlap the next
+            # sentence's start by more than the overlap
+            # tolerance + construction bound combined, so
+            # NO cue end satisfied both bounds. The end may
+            # clamp to next-start + overlap tolerance; the
+            # lower bound follows the clamp.
+            end_min = exp_end - CONSTRUCTION_TOLERANCE_MS
+            if last + 1 < len(word_times):
+                end_min = min(end_min,
+                              word_times[last + 1][0]
+                              + TIMING_TOLERANCE_MS
+                              - CONSTRUCTION_TOLERANCE_MS)
             if start < exp_start - CONSTRUCTION_TOLERANCE_MS \
                     or start > exp_start + CONSTRUCTION_TOLERANCE_MS \
-                    or end < exp_end - CONSTRUCTION_TOLERANCE_MS \
+                    or end < end_min \
                     or end > end_max:
                 raise ValueError(
                     f'SRT cue {expected}: [{start / 1000:.2f}s, '

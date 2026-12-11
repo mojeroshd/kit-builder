@@ -1,12 +1,12 @@
 {
   "animation": {
     "edit": [
-      "RULES/animation.md"
+      "../docs/archive/TOOLCHAIN-RULES/animation.md"
     ],
     "read": [
-      "RULES/motion-routing.md",
-      "RULES/shots.md",
-      "RULES/audio-sync.md"
+      "../docs/archive/TOOLCHAIN-RULES/motion-routing.md",
+      "../docs/archive/TOOLCHAIN-RULES/shots.md",
+      "../docs/archive/TOOLCHAIN-RULES/audio-sync.md"
     ],
     "scope": "Finite semantic focus, attention coverage, reveal contract. Helpers are separate implementation, not semantic enforcement.",
     "verify": [
@@ -19,11 +19,11 @@
   },
   "shots": {
     "edit": [
-      "RULES/shots.md"
+      "../docs/archive/TOOLCHAIN-RULES/shots.md"
     ],
     "read": [
-      "RULES/animation.md",
-      "RULES/motion-routing.md"
+      "../docs/archive/TOOLCHAIN-RULES/animation.md",
+      "../docs/archive/TOOLCHAIN-RULES/motion-routing.md"
     ],
     "scope": "One explanatory job per shot; supported relationships can earn joint framing.",
     "verify": [
@@ -36,12 +36,12 @@
   },
   "fonts": {
     "edit": [
-      "RULES/typography.md"
+      "../docs/archive/TOOLCHAIN-RULES/typography.md"
     ],
     "find_implementation": "typography-kit",
     "read": [
-      "RULES/shared-routing.md",
-      "RULES/svg-layout.md"
+      "../docs/archive/TOOLCHAIN-RULES/shared-routing.md",
+      "../docs/archive/TOOLCHAIN-RULES/svg-layout.md"
     ],
     "scope": "Separate policy, executable typography-preset, loader, role wiring, font binary/license/provenance; no silent legacy migration.",
     "verify": [
@@ -54,12 +54,12 @@
   },
   "svg": {
     "edit": [
-      "RULES/svg-layout.md"
+      "../docs/archive/TOOLCHAIN-RULES/svg-layout.md"
     ],
     "find_implementation": "svg-flow-kit",
     "read": [
-      "RULES/animation.md",
-      "RULES/typography.md"
+      "../docs/archive/TOOLCHAIN-RULES/animation.md",
+      "../docs/archive/TOOLCHAIN-RULES/typography.md"
     ],
     "scope": "Native stable text and painted/swept clearance; new visuals still need actual-media review.",
     "verify": [
@@ -72,11 +72,11 @@
   },
   "audio": {
     "edit": [
-      "RULES/audio-sync.md"
+      "../docs/archive/TOOLCHAIN-RULES/audio-sync.md"
     ],
     "find_implementation": "align_timing.py",
     "read": [
-      "RULES/animation.md"
+      "../docs/archive/TOOLCHAIN-RULES/animation.md"
     ],
     "scope": "Approved audio and source anchors stay authoritative; no second clock.",
     "verify": [
@@ -104,10 +104,10 @@
   },
   "review": {
     "edit": [
-      "RULES/review/"
+      "../docs/archive/TOOLCHAIN-RULES/review/"
     ],
     "read": [
-      "RULES/delivery.md"
+      "../docs/archive/TOOLCHAIN-RULES/delivery.md"
     ],
     "scope": "Independent review and technical/publishing gates remain separate.",
     "verify": [
@@ -120,10 +120,10 @@
   },
   "routing": {
     "edit": [
-      "RULES/shared-routing.md"
+      "../docs/archive/TOOLCHAIN-RULES/shared-routing.md"
     ],
     "read": [
-      "RULES/motion-routing.md"
+      "../docs/archive/TOOLCHAIN-RULES/motion-routing.md"
     ],
     "scope": "Exact shared typography/shot declaration is expanded in 18 canonical documents. Different historical summaries are not automatically semantically rewritten.",
     "verify": [
@@ -136,11 +136,11 @@
   },
   "brand": {
     "edit": [
-      "RULES/brand.md"
+      "../docs/archive/TOOLCHAIN-RULES/brand.md"
     ],
     "read": [
-      "RULES/identity.md",
-      "RULES/typography.md"
+      "../docs/archive/TOOLCHAIN-RULES/identity.md",
+      "../docs/archive/TOOLCHAIN-RULES/typography.md"
     ],
     "scope": "Brand edits are behavioral changes requiring scoped authorization, not part of this refactor.",
     "verify": [
@@ -153,15 +153,15 @@
   },
   "readiness": {
     "edit": [
-      "RULES/production-readiness.md",
+      "../docs/archive/TOOLCHAIN-RULES/production-readiness.md",
       "SYSTEM/scripts/python/production/production_guard.py",
       "SYSTEM/runtime/production/ProductionCue.tsx",
       "SYSTEM/runtime/production/tools/production-scan.cjs"
     ],
     "read": [
-      "RULES/production.md",
-      "RULES/audio-sync.md",
-      "RULES/review/visual-review.md"
+      "../docs/archive/TOOLCHAIN-RULES/production.md",
+      "../docs/archive/TOOLCHAIN-RULES/audio-sync.md",
+      "../docs/archive/TOOLCHAIN-RULES/review/visual-review.md"
     ],
     "test": [
       "python run.py test",
@@ -170,11 +170,11 @@
   },
   "audioflow": {
     "edit": [
-      "RULES/audio-workflow.md"
+      "../docs/archive/TOOLCHAIN-RULES/audio-workflow.md"
     ],
     "read": [
-      "RULES/production-readiness.md",
-      "RULES/audio-sync.md"
+      "../docs/archive/TOOLCHAIN-RULES/production-readiness.md",
+      "../docs/archive/TOOLCHAIN-RULES/audio-sync.md"
     ],
     "find_implementation": "SYSTEM/scripts/python/audioflow",
     "scope": "Reusable opt-in project-configured acquisition/ASR; one bounded live Gemini/local-ASR/native-host reference is recorded in the canonical policy. No global preset, automatic promotion, full rollout or publication approval.",
@@ -188,15 +188,15 @@
   },
   "channel-execution": {
     "edit": [
-      "RULES/channel-execution.md",
+      "../docs/archive/TOOLCHAIN-RULES/channel-execution.md",
       "SYSTEM/scripts/python/channel_contract.py",
       "SYSTEM/scripts/python/project_workflow.py"
     ],
     "read": [
-      "RULES/identity.md",
-      "RULES/workflow.md",
-      "RULES/production-profiles.md",
-      "RULES/short-runtime-compatibility.md"
+      "../docs/archive/TOOLCHAIN-RULES/identity.md",
+      "../docs/archive/TOOLCHAIN-RULES/workflow.md",
+      "../docs/archive/TOOLCHAIN-RULES/production-profiles.md",
+      "../docs/archive/TOOLCHAIN-RULES/short-runtime-compatibility.md"
     ],
     "scope": "New-project US-first accessible YouTube brief, ordered review receipts and scoped disclosures; legacy hosts and hard final gates not migrated.",
     "verify": [
@@ -208,12 +208,12 @@
   },
   "agent-practice": {
     "edit": [
-      "RULES/policies.md",
-      "RULES/shared-routing.md"
+      "../docs/archive/TOOLCHAIN-RULES/policies.md",
+      "../docs/archive/TOOLCHAIN-RULES/shared-routing.md"
     ],
     "read": [
-      "RULES/channel-execution.md",
-      "RULES/workflow.md",
+      "../docs/archive/TOOLCHAIN-RULES/channel-execution.md",
+      "../docs/archive/TOOLCHAIN-RULES/workflow.md",
       "tests/test_manager.py"
     ],
     "scope": "Conditional craft and narrative concept progression; shared canonical pointers, no new brief/timing schema or authorization.",
@@ -229,10 +229,10 @@
     "edit": [
       "SYSTEM/scripts/python/production/publishing.py",
       "SYSTEM/scripts/python/production/thumbnail_contract.py",
-      "RULES/thumbnail-policy.md"
+      "../docs/thumbnail-policy.md"
     ],
     "read": [
-      "RULES/channel-execution.md"
+      "../docs/archive/TOOLCHAIN-RULES/channel-execution.md"
     ],
     "verify": [
       "python run.py test",
@@ -242,15 +242,15 @@
   },
   "research-story": {
     "edit": [
-      "RULES/research-story.md",
+      "../docs/archive/TOOLCHAIN-RULES/research-story.md",
       "SYSTEM/scripts/python/research_bridge.py",
       "SYSTEM/scripts/python/evidence_tools.py",
       "SYSTEM/scripts/python/project_workflow.py",
       "SYSTEM/scripts/python/channel_contract.py"
     ],
     "read": [
-      "RULES/reference/research/EPISODE_PACK_CONTRACT.md",
-      "RULES/ai1-autonomy.md",
+      "../docs/archive/TOOLCHAIN-RULES/reference/research/EPISODE_PACK_CONTRACT.md",
+      "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md",
       "SYSTEM/config/shared/BACKLOG_STATUS.json"
     ],
     "scope": "Reusable in-packet structured records and actual project input binding, not semantic authentication or another tracker",
@@ -264,14 +264,14 @@
   },
   "audience-selection": {
     "edit": [
-      "RULES/audience-selection.md",
+      "../docs/archive/TOOLCHAIN-RULES/audience-selection.md",
       "SYSTEM/scripts/python/research_bridge.py",
-      "RULES/reference/shared/evidence_templates.json"
+      "../docs/archive/TOOLCHAIN-RULES/reference/shared/evidence_templates.json"
     ],
     "read": [
-      "RULES/research-story.md",
-      "RULES/ai1-autonomy.md",
-      "RULES/reference/research/Deep_Research.md"
+      "../docs/archive/TOOLCHAIN-RULES/research-story.md",
+      "../docs/archive/TOOLCHAIN-RULES/ai1-autonomy.md",
+      "../docs/archive/TOOLCHAIN-RULES/reference/research/Deep_Research.md"
     ],
     "verify": [
       "python -B run.py build",
@@ -283,13 +283,13 @@
   },
   "client-profiles": {
     "edit": [
-      "RULES/client-profiles.md",
+      "../docs/archive/TOOLCHAIN-RULES/client-profiles.md",
       "SYSTEM/scripts/python/client_profile.py",
       "SYSTEM/config/shared/CHANNEL_PROFILE.json"
     ],
     "read": [
-      "RULES/reference/shared/CHANNEL_VOICE_POLICY.json",
-      "RULES/alignment-pilot.md"
+      "../docs/archive/TOOLCHAIN-RULES/reference/shared/CHANNEL_VOICE_POLICY.json",
+      "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md"
     ],
     "verify": [
       "python -B run.py build",

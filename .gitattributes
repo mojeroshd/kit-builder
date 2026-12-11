@@ -6,7 +6,7 @@
 # alone (reproduced 2026-11-22: an autocrlf checkout of the five
 # append outputs makes test_lesson_append_transaction_and_proof fail
 # with "Existing generated index is out of sync").
-TOOLCHAIN/RULES/experience-journal.jsonl text eol=lf
+docs/experience-journal.jsonl text eol=lf
 docs/LESSONS.md text eol=lf
 TOOLCHAIN/SYSTEM/config/shared/RUNTIME_INPUT_PINS.json text eol=lf
 TOOLCHAIN/SYSTEM/modules.json text eol=lf

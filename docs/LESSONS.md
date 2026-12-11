@@ -1,6 +1,6 @@
 # Lessons index
 
-Generated, not a source. Rules: `docs/RULES.md`; lessons: `TOOLCHAIN/RULES/experience-journal.jsonl`.
+Generated, not a source. Rules: `docs/RULES.md`; lessons: `docs/experience-journal.jsonl`.
 
 Regenerate: `python3 -B TOOLCHAIN/tests/test_rules_docs.py --write-index`
 

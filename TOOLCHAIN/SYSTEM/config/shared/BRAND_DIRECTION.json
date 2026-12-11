@@ -16,20 +16,7 @@
   "motion": "ambitious-explanatory-not-decorative",
   "core_meaning_without_narrator": true,
   "benchmark_scope": "motion-craft-only-not-palette-or-permission",
-  "brand_assets": {
-    "Logo.jpg": {
-      "sha256": "8bc8b640be2e588fe85bd198ae2bbe8aacbc7cd5e7802a8ec5485390911f567c",
-      "use": "identity-reference-not-factual-evidence-or-shot-template"
-    },
-    "Banner.jpg": {
-      "sha256": "02c6c5280c754b8779ccbb6a5767ba71851d4b6c16d8cd145c18aba5e6d80279",
-      "use": "identity-reference-not-factual-evidence-or-shot-template"
-    },
-    "Banner.previous.jpg": {
-      "sha256": "a1a3a3bf80048869f7276e2d1306d8c72880776314e228b3630ac3beaea82140",
-      "use": "historical-original-not-current-default"
-    }
-  },
+  "brand_assets": {},
   "motion_reference": {
     "path": "STYLE_REFERENCE/REFERENCE.json",
     "video_sha256": "1315e1af52bb116e28db18b5412c7ce30a78eb43e7d8c1d70a224eb4afa1f747",

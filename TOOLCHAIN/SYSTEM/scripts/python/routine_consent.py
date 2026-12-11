@@ -35,7 +35,7 @@ def kit_files():
  import build_identity
  root=build_identity.root_from()
  refs={'motion_tokens':kit_config('motion_tokens.json'),'brand':kit_config('BRAND_DIRECTION.json'),'audio_policy':kit_config('AUDIO_POLICY.json'),'routine_implementation':Path(__file__)}
- brief=root/'RULES/style-brief.md' if root else here/'STYLE_BRIEF.md'
+ brief=root/'../docs/archive/TOOLCHAIN-RULES/style-brief.md' if root else here/'STYLE_BRIEF.md'
  refs['style_brief']=brief
  hashes={n:sha(p) for n,p in refs.items()}
  if root:hashes['canonical_source_sha256']=build_identity.status(root)['canonical_source_sha256']

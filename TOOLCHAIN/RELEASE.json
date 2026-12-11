@@ -59,7 +59,7 @@
   },
   "operational_runbook_revision": {
     "id": "saved-ctc-local-triage.1",
-    "guide": "RULES/alignment-pilot.md",
+    "guide": "../docs/archive/TOOLCHAIN-RULES/alignment-pilot.md",
     "qa": "QUALITY/LOCAL_CTC_RUNBOOK_1/REPORT.json",
     "scope": "Documentation/experience only; executable kit version and all gates unchanged; no production acceptance"
   },

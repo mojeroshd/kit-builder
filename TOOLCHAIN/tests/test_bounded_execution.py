@@ -8,7 +8,7 @@ class BoundedExecution(unittest.TestCase):
  def setUpClass(cls):cls.out=m.render(R)
  def test_current_exports_validate(self):self.assertTrue(m.validate_bounded_execution(self.out,R))
  def test_same_policy_both_roles(self):
-  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):self.assertEqual(self.out[role+'/BOUNDED_EXECUTION.md'],(R/'RULES/bounded-execution.md').read_bytes())
+  for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):self.assertEqual(self.out[role+'/BOUNDED_EXECUTION.md'],(R/'../docs/archive/TOOLCHAIN-RULES/bounded-execution.md').read_bytes())
  def test_missing_policy_fails(self):
   for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
    x=copy.deepcopy(self.out);del x[role+'/BOUNDED_EXECUTION.md']
@@ -31,7 +31,7 @@ class BoundedExecution(unittest.TestCase):
   p=R.parent/'docs/archive/CHANNEL_CONCEPT_EN.txt'
   if not p.exists():p=R.parent/'CHANNEL_CONCEPT_EN.txt'
   if not p.exists():self.skipTest('Standalone toolchain has no kit root')
-  self.assertEqual(p.read_bytes(),(R/'RULES/channel-concept-en.txt').read_bytes())
+  self.assertEqual(p.read_bytes(),(R/'../docs/archive/TOOLCHAIN-RULES/channel-concept-en.txt').read_bytes())
  def test_owner_relay_disabled(self):
   for role in ('AI1_Research_Agent','AI2_Pipeline_Agent'):
    d=json.loads(self.out[role+'/OWNER_PREFERENCES.json'])['single_chat_operator'];self.assertFalse(d['decision_economy']['owner_is_routine_message_relay']);self.assertFalse(d['editorial_scope']['invalid_list_selection_waives_scope'])
