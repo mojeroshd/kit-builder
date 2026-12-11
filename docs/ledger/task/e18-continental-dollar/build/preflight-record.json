@@ -1,6 +1,6 @@
 {
  "tool": "still_preflight.py",
- "created": "2026-12-11T00:35:08.255955+00:00",
+ "created": "2026-12-11T00:41:22.598676+00:00",
  "episode": 18,
  "shotlist_sha256": "448611ee91bdaf27271670a07e2e1874317e0261da29e288652c640f73a075fd",
  "data_sha256": "1b103a0f6f82d23f0111af9ef11777165470c6cd426e2dfa75e5f1937220e5e2",
@@ -9223,7 +9223,7 @@
   ],
   "untitled_endcards": 0,
   "catalogue": "/home/hatch/workspace/studio-work/kit-wt-e18/docs/series-catalogue.json",
-  "catalogue_sha256": "8315aad397eab5bb09b12e3aa145b344eca5fc3abd56aa6607742ea9b97e3521"
+  "catalogue_sha256": "1d62107a7d904c749cc7aa207716d2220716795746f23351fdf3ad1aa9c6d836"
  },
  "chart_plate_margin": {
   "margin_px_at_1080": 40,
@@ -57628,7 +57628,7 @@
   ]
  },
  "receipt": {
-  "run_id": "f9bc204fdcca1398",
+  "run_id": "572214a4e1d62434",
   "tools": {
    "still_preflight.py": "11490d6346f5992ea0bad4a0ea8a086468e9427d40a39c86d8ffee7dae9b3c58",
    "window_gates.py": "184fcff9b921b62adf088dfa10f424d87fc2c68b35f3d6c75b6c0fb9baa37634",
@@ -57652,7 +57652,7 @@
   "config_sha256": "a3937527241c7ee29a89308d69e456ef437d119bd4809d6247e70b400ad85267",
   "spec_sha256": "27ddbd02ba95c5185cb9159631d1227e21c9d74d5eb3939beb75048a4563f68e",
   "git": {
-   "commit": "e4a0586bd6e82fbec7fb06e3c40c2903383a002f",
+   "commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
    "dirty": false
   },
   "exit_status": "complete"
@@ -57909,7 +57909,7 @@
  },
  "record_shape": "ws3-structured/1",
  "inputs_sha256": "daa2bd1e5b433910aa78eec2654a9566aa54d18d70795b741e63d70eea39b6ea",
- "tool_commit": "e4a0586bd6e82fbec7fb06e3c40c2903383a002f",
+ "tool_commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
  "check_verdicts": {
   "preflight.input_type": "PASS",
   "preflight.asr_binding": "PASS",
@@ -57974,5 +57974,5 @@
   "validator.value_valuetext_binding": "PASS"
  },
  "check_not_run": [],
- "record_sha256": "084c3ceee18c06196bb7c610c9fc3449f691f917f6ad744513066c524c27f497"
+ "record_sha256": "544b75c84295fb8f380bf9d0658eeee3c888ba9938f3a5180939d6ff5842d1c8"
 }
