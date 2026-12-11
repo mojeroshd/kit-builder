@@ -15,6 +15,19 @@
  },
  "thumbnails_3": {
   "status": "done",
-  "evidence": []
+  "evidence": [
+   {
+    "artifact": "publication/T1.jpg",
+    "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f"
+   },
+   {
+    "artifact": "publication/T2.jpg",
+    "sha256": "13068c017b6d89f53db7f88866f9323c4b1cf8e5c5c2e82ed417c157c089da5b"
+   },
+   {
+    "artifact": "publication/T3.jpg",
+    "sha256": "9118876a82cea73721f8cfbca5145e4ea35717258f434bb41143959f45bbe046"
+   }
+  ]
  }
 }

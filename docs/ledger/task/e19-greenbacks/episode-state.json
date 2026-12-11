@@ -3,6 +3,178 @@
   "schema": "timeledger.episode-state.v1",
   "stage_rules": "stage-rules.v1",
   "stages": {
+    "comparison": {
+      "artifact": "comparison.md",
+      "attestations": [],
+      "comparison_evidence": {
+        "competitors": [
+          {
+            "comments": {
+              "artifact": "comparison/comments/JdbHktGgztY/comments.json",
+              "count": 50,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "d8b8daf37c69025a02af1fafde861247f1615b3bfb37c2b456be8a44c6b8ffd4"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/JdbHktGgztY.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "67e2cc2556708c62f399ffb0e223125732e60dc457eaa9c7681d3d61043c8cbb"
+            },
+            "video_id": "JdbHktGgztY"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/yrw8hqQTTtA/comments.json",
+              "count": 21,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "7af2ed6854f04f7106d7034b819ebc414805ff3ed79be4c4c9ddd06025f725dc"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/yrw8hqQTTtA.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "c72ac8c0cf02e6ba237f6a78d5703a69868e1b61d383315194c1e3f6e8e45f49"
+            },
+            "video_id": "yrw8hqQTTtA"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/aXYmBDHC1b8/comments.json",
+              "count": 16,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "cb0dc71af39d4beb0990add020a5631fcf7f0349be7e63660a961ed4026db4c5"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/aXYmBDHC1b8.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "cbe13c4bc8b19f9e9cf2f4ffa598c5e39d06698fda741f971192477d10fbbe02"
+            },
+            "video_id": "aXYmBDHC1b8"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/DAj5KiPOh2E/comments.json",
+              "count": 7,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "9175bf683384387ccd280037fb668d2073e2d0ac511176968c162ee4ae4caa5c"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/DAj5KiPOh2E.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "98849f86aea0c5c6677c7a927e6e7e12bec821fbc7d9c2c02e478689417f7762"
+            },
+            "video_id": "DAj5KiPOh2E"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/EPr09qdoj4s/comments.json",
+              "count": 2,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "898ff54781afcfac8e7077216dbbe44c22662b8192885b39398c6743d2c68870"
+            },
+            "no_captions": {
+              "date": "2026-12-11",
+              "detail": "FAILED: no captions obtained for EPr09qdoj4s via yt-dlp or Innertube/timedtext; record the gap plainly or supply the transcript with --owner-file (never substitute the description). Spoken content unverified; only its stats and 2 comments are used. This is a title-clone of the leader JdbHktGgztY (640 views / 48 subscribers at fetch), included to document the clone field, not as a content source.",
+              "method": "yt-dlp captions -> Innertube/timedtext (scripts/transcript_fetch.py --video-id EPr09qdoj4s --packet docs/ledger/task/e19-greenbacks/comparison)"
+            },
+            "video_id": "EPr09qdoj4s"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/QWkVZDHq-64/comments.json",
+              "count": 1,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "5fa91dfd478ac4ab306ae8aef6d9afe1cfe37c66144aec740728eb7b31bc8c7a"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/QWkVZDHq-64.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "04be853548b15b937e01f3db6c09a8b8569ee10f930b6f7eb446ca1661ddf0cc"
+            },
+            "video_id": "QWkVZDHq-64"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/mcnSl80y_Bk/comments.json",
+              "count": 4,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "d442ed43e0f634f92bbb1a39e6cca4a9b96a2de6f98ea11c484111803610d976"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/mcnSl80y_Bk.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "68e66d8d2d173bbf062890b6a265aecd0bcd68a54a73e4377f047f03d1f5df42"
+            },
+            "video_id": "mcnSl80y_Bk"
+          },
+          {
+            "comments": {
+              "artifact": "comparison/comments/DawbL3gTHMA/comments.json",
+              "count": 0,
+              "route": "commentThreads.list order=relevance (scripts/comment_mining.py)",
+              "sha256": "179f4ad37d567f3159a0e9fee62862f0cafbd2d7cdbebb4bb762dd3a635c3130"
+            },
+            "transcript": {
+              "artifact": "comparison/transcripts/DawbL3gTHMA.txt",
+              "date": "2026-12-11",
+              "method": "yt-dlp captions",
+              "origin": "agent_fetched",
+              "sha256": "82609523dbffbe4f40d572be61c2f41b7485daa708f958845739bba56317595e"
+            },
+            "video_id": "DawbL3gTHMA"
+          }
+        ]
+      },
+      "date": "2026-12-11",
+      "line_checklist": {
+        "competitor_transcripts_comments": {
+          "evidence": {
+            "artifact": "comparison/comments/JdbHktGgztY/comments.json",
+            "sha256": "d8b8daf37c69025a02af1fafde861247f1615b3bfb37c2b456be8a44c6b8ffd4"
+          },
+          "status": "done"
+        },
+        "thumbnails_3": {
+          "evidence": [
+            {
+              "artifact": "publication/T1.jpg",
+              "sha256": "50fe1afde41cf16a9a3bd3e824fde7c77ef11787cb33fc0e90dcdd5b4b20663f"
+            },
+            {
+              "artifact": "publication/T2.jpg",
+              "sha256": "13068c017b6d89f53db7f88866f9323c4b1cf8e5c5c2e82ed417c157c089da5b"
+            },
+            {
+              "artifact": "publication/T3.jpg",
+              "sha256": "9118876a82cea73721f8cfbca5145e4ea35717258f434bb41143959f45bbe046"
+            }
+          ],
+          "status": "done"
+        },
+        "titles_3": {
+          "evidence": {
+            "artifact": "publication/titles.md",
+            "sha256": "7579200b0e0bd9450afedaacc9090264ad5da8ef5403be0e581acc373648f892"
+          },
+          "status": "done"
+        }
+      },
+      "prev_digest": "d69dff74136c56fb347d8024d20650a14e1935d4d35b3b39249dc7ae3d9e2dc1",
+      "recorded_by": "main-agent",
+      "sealed_on": "2026-12-11T19:47:24+00:00",
+      "sha256": "375ddfdc3f45677f8967bc49891ed37ac85fe19d4a50d836f61409a714599c1e"
+    },
     "topic": {
       "artifact": "research-brief.md",
       "date": "2026-12-11",
@@ -43,5 +215,5 @@
       "sha256": "9f063824373d9c2073d73d664ed41c3352e548f7fb9aa491b2c4c93adacbf062"
     }
   },
-  "state_sha256": "f5773b47646395eb271e19b7b567cd3c73e7ecdb9f7013db7913ba519b9c5d02"
+  "state_sha256": "79bf052514db177ec23cb42d6b966b08f417ee05ba943c8f8c1f84f02bfb99d8"
 }
