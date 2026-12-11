@@ -27,7 +27,7 @@ shotlist = json.loads((PKT / "shotlist.json").read_bytes())
 asr_doc = json.loads((RT / "scenes/asr-corrected.json").read_bytes())
 asr_words = asr_doc["words"] if isinstance(asr_doc, dict) else asr_doc
 cue_ends = wsa.cue_end_map(json.loads((RT / "scenes/cues.json").read_bytes()))
-silences = ao.silence_intervals_from_wav(RT / "voice/candidates/P1-r49.wav")
+silences = ao.silence_intervals_from_wav(RT / "voice/candidates/P1-main.wav")
 print(f"silences measured: {len(silences)}")
 
 assembled = {}
