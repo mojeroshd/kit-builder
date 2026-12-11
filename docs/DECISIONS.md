@@ -4131,3 +4131,12 @@ every successful attack is now a standing test.
   _artifact_path refuses a missing artifact name instead
   of crashing, and the positive one-renewal-row register
   test is restored.
+- Fabricated-source escape closed: every X8 source binds a
+  fetch-provenance record from scripts/source_fetch.py
+  (url, http_status, response_sha256, snapshot_sha256,
+  fetched_at); hand-placed snapshots refuse. Demand
+  artifacts carry producer provenance (tool, inputs,
+  inputs_sha256, produced_at); hand-written gate1 JSON
+  refuses. Standing tests carry the audited fixtures
+  (invented loc.gov item, made-up archive domain,
+  hand-written demand item).

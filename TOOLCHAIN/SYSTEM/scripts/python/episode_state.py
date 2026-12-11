@@ -2385,6 +2385,85 @@ def _source_evidence_problems(doc, claims, base):
                         + ' — one source-evidence file per '
                         'source')
                 seen.setdefault(key, sid)
+        # Audit 2026-12-11 (4 voices): a plausible invented
+        # URL plus a self-written snapshot containing the
+        # pinpoint passed. The snapshot must carry fetch
+        # provenance from scripts/source_fetch.py: a
+        # hash-bound provenance record {tool, url,
+        # http_status, response_sha256, snapshot_sha256,
+        # fetched_at} whose snapshot_sha256 matches the
+        # bound snapshot. A hand-placed snapshot with no
+        # provenance record refuses.
+        provenance = source.get('provenance')
+        praw = _bound_packet_bytes(
+            base, provenance,
+            'source ' + sid + ' provenance', problems) \
+            if isinstance(provenance, dict) else None
+        if not isinstance(provenance, dict):
+            problems.append(
+                'source ' + sid + ' binds no fetch provenance '
+                '{artifact, sha256} — a hand-placed snapshot '
+                'verifies nothing; fetch the source with '
+                'scripts/source_fetch.py')
+        elif praw is not None:
+            try:
+                prov = json.loads(praw.decode('utf-8'))
+            except (UnicodeDecodeError, ValueError):
+                prov = None
+            if not isinstance(prov, dict) or prov.get(
+                    'schema') != \
+                    'timeledger.source-provenance.v1':
+                problems.append(
+                    'source ' + sid + ' provenance is not a '
+                    'timeledger.source-provenance.v1 record '
+                    '(scripts/source_fetch.py output)')
+            else:
+                if prov.get('tool') != \
+                        'scripts/source_fetch.py':
+                    problems.append(
+                        'source ' + sid + ' provenance tool '
+                        + repr(prov.get('tool')) + ' is not '
+                        'scripts/source_fetch.py')
+                purl = prov.get('url')
+                if not isinstance(purl, str) \
+                        or not re.match(r'https?://', purl) \
+                        or _fabricated_locator(purl):
+                    problems.append(
+                        'source ' + sid + ' provenance url '
+                        + repr(purl) + ' is not a fetched '
+                        'source URL')
+                elif isinstance(locator, str) \
+                        and re.match(r'https?://',
+                                     locator.strip()) \
+                        and purl.strip() != locator.strip():
+                    problems.append(
+                        'source ' + sid + ' provenance url '
+                        + repr(purl) + ' does not match its '
+                        'locator ' + repr(locator))
+                status = prov.get('http_status')
+                if not isinstance(status, int) \
+                        or isinstance(status, bool) \
+                        or not 200 <= status < 300:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'http_status ' + repr(status)
+                        + ' is not a successful fetch')
+                if not _is_sha256(prov.get('response_sha256')):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'records no response_sha256')
+                if raw is not None and prov.get(
+                        'snapshot_sha256') != _digest(raw):
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'snapshot_sha256 does not match the '
+                        'bound snapshot — the fetched record '
+                        'is not this snapshot')
+                if _parse_date(str(prov.get(
+                        'fetched_at') or '')[:10]) is None:
+                    problems.append(
+                        'source ' + sid + ' provenance '
+                        'records no fetched_at date')
         pinpoint = source.get('pinpoint')
         if not isinstance(pinpoint, str) \
                 or len(pinpoint.split()) < 4 \
@@ -2987,6 +3066,37 @@ def _demand_evidence_errors(entry, base=None,
                 kind + ' artifact is not typed ' + schema
                 + ' (the Gate-1 script output shape)')
             continue
+        # Audit 2026-12-11: hand-written JSON with the right
+        # schema and a made-up item passed. The artifact must
+        # carry its producer record (scripts/gate1_*.py via
+        # yt_revival.producer): tool, inputs bound to the
+        # artifact query, inputs hash, produced_at.
+        producer = doc.get('producer')
+        want_tool = 'scripts/gate1_' + kind + '.py'
+        if not isinstance(producer, dict) \
+                or producer.get('tool') != want_tool:
+            problems.append(
+                kind + ' artifact carries no producer record '
+                'from ' + want_tool + ' — a hand-written '
+                'demand artifact verifies nothing')
+        else:
+            inputs = producer.get('inputs')
+            if not isinstance(inputs, dict) \
+                    or inputs.get('query') != doc.get('query'):
+                problems.append(
+                    kind + ' artifact producer inputs do not '
+                    'bind its query')
+            elif producer.get('inputs_sha256') != _digest(
+                    json.dumps(inputs, sort_keys=True)
+                    .encode()):
+                problems.append(
+                    kind + ' artifact producer inputs_sha256 '
+                    'does not match its inputs')
+            if _parse_date(str(producer.get(
+                    'produced_at') or '')[:10]) is None:
+                problems.append(
+                    kind + ' artifact producer records no '
+                    'produced_at date')
         day = _parse_date(doc.get('date'))
         if day is None:
             problems.append(

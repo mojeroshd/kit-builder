@@ -115,10 +115,23 @@ def typed_line_checklist(packet, stage, entry,
                         ('outlier',
                          'timeledger.gate1-outlier.v1',
                          'videos')):
+                    doc_query = ('what were'
+                                 if kind == 'autocomplete'
+                                 else 'what were greenbacks')
+                    inputs = {'query': doc_query}
                     doc = {'schema': schema, 'date': day,
-                           'query': 'what were'
-                           if kind == 'autocomplete'
-                           else 'what were greenbacks',
+                           'producer': {
+                               'tool': 'scripts/gate1_'
+                                       + kind + '.py',
+                               'version': '1',
+                               'inputs': inputs,
+                               'inputs_sha256':
+                                   hashlib.sha256(json.dumps(
+                                       inputs, sort_keys=True)
+                                       .encode()).hexdigest(),
+                               'produced_at':
+                                   day + 'T09:00:00Z'},
+                           'query': doc_query,
                            field: []}
                     if kind == 'trends':
                         doc['direction'] = 'flat'
@@ -206,6 +219,22 @@ def typed_line_checklist(packet, stage, entry,
                     b'The emissions reached sixty-three '
                     b'million dollars in the year 1778, '
                     b'as the account book records.\n')
+                prov_tick = write(
+                    'line-source-loc.provenance.json', {
+                        'schema':
+                            'timeledger.source-provenance.v1',
+                        'tool': 'scripts/source_fetch.py',
+                        'url':
+                            'https://www.loc.gov/item/123/',
+                        'final_url':
+                            'https://www.loc.gov/item/123/',
+                        'http_status': 200,
+                        'response_sha256':
+                            snapshot_tick['evidence']['sha256'],
+                        'snapshot_sha256':
+                            snapshot_tick['evidence']['sha256'],
+                        'fetched_at':
+                            '2026-12-10T09:00:00+00:00'})
                 tick = write('line-claim-verification.json', {
                     'schema':
                         'timeledger.claim-verification.v1',
@@ -219,6 +248,8 @@ def typed_line_checklist(packet, stage, entry,
                             'https://www.loc.gov/item/123/',
                         'snapshot':
                             snapshot_tick['evidence'],
+                        'provenance':
+                            prov_tick['evidence'],
                         'pinpoint':
                             'emissions reached sixty-three '
                             'million dollars in the year '
@@ -8831,6 +8862,15 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 'videos': [{'video_id': 'x'}],
                 'small_channel_outliers': []},
         }
+        for kind, doc in docs.items():
+            inputs = {'query': doc['query']}
+            doc['producer'] = {
+                'tool': 'scripts/gate1_' + kind + '.py',
+                'version': '1', 'inputs': inputs,
+                'inputs_sha256': hashlib.sha256(
+                    json.dumps(inputs, sort_keys=True)
+                    .encode()).hexdigest(),
+                'produced_at': '2026-12-10T09:00:00Z'}
         docs.update(over)
         evidence = {'query': self.QUERY}
         for kind, doc in docs.items():
@@ -8874,6 +8914,17 @@ class DemandEvidenceGate(EpisodeStateFixture):
                 self.assertTrue(any(
                     'no ' + kind + ' artifact' in e
                     for e in errs), errs)
+
+    def test_hand_written_demand_artifact_refuses(self):
+        # Audit 2026-12-11: right schema + made-up item,
+        # no producer record — refused.
+        evidence = self._evidence(autocomplete={
+            'schema': 'timeledger.gate1-autocomplete.v1',
+            'date': '2026-12-10', 'query': 'what were',
+            'suggestions': ['made up item']})
+        errs = self._errors(self._entry(evidence))
+        self.assertTrue(any(
+            'no producer record' in e for e in errs), errs)
 
     def test_complete_demand_evidence_passes(self):
         self.assertEqual(
@@ -8994,12 +9045,31 @@ class ClaimVerificationGate(EpisodeStateFixture):
                  'report table')):
             raw = text.encode()
             (self.packet / name).write_bytes(raw)
+            snap_sha = hashlib.sha256(raw).hexdigest()
+            prov = {
+                'schema': 'timeledger.source-provenance.v1',
+                'tool': 'scripts/source_fetch.py',
+                'url': locator if locator.startswith('http')
+                       else 'https://www.loc.gov/item/123/',
+                'final_url': locator
+                             if locator.startswith('http')
+                             else 'https://www.loc.gov/item/123/',
+                'http_status': 200,
+                'response_sha256': snap_sha,
+                'snapshot_sha256': snap_sha,
+                'fetched_at': '2026-12-10T09:00:00+00:00'}
+            prov_raw = (json.dumps(prov) + '\n').encode()
+            prov_name = name + '.provenance.json'
+            (self.packet / prov_name).write_bytes(prov_raw)
             self.sources.append({
                 'id': sid, 'locator': locator,
                 'snapshot': {
                     'artifact': name,
+                    'sha256': snap_sha},
+                'provenance': {
+                    'artifact': prov_name,
                     'sha256': hashlib.sha256(
-                        raw).hexdigest()},
+                        prov_raw).hexdigest()},
                 'pinpoint': pinpoint})
 
     def _doc(self, **over):
@@ -9221,6 +9291,30 @@ class ClaimVerificationGate(EpisodeStateFixture):
             self._binding(self._doc())))
         self.assertTrue(any('Seventy million' in e
                             for e in errs), errs)
+
+    def test_plausible_fabricated_url_hand_snapshot_refuses(self):
+        # Audit 2026-12-11 (4 voices): an invented loc.gov
+        # item URL / made-up domain plus a self-written
+        # snapshot containing the pinpoint passed X8 with
+        # 0 errors. Without fetch provenance both refuse.
+        for locator in (
+                'https://www.loc.gov/item/fabricated-000000/',
+                'https://totally-made-up-archive-999.org/doc-1779'):
+            sources = [dict(s) for s in self.sources]
+            sources[0] = {k: v for k, v in sources[0].items()
+                          if k != 'provenance'}
+            sources[0]['locator'] = locator
+            doc = self._doc(sources=sources, claims=[
+                {'id': 'C01', 'verdict': 'supported',
+                 'source': locator, 'source_evidence': 'S1'},
+                {'id': 'C02', 'verdict': 'corrected',
+                 'source': 'Annual Report 1778, p. 12',
+                 'source_evidence': 'S2'}])
+            errs = self._errors(self._entry(
+                self._binding(doc)))
+            self.assertTrue(any(
+                'fetch provenance' in e for e in errs),
+                (locator, errs))
 
     def test_fabricated_source_and_pinpoint_refuse(self):
         # Batch 2 item 5: example.invalid and an invented
