@@ -11,7 +11,7 @@
   "kind": "gating_verdicts",
   "producer": "gating_producers.py",
   "schema": 1,
-  "tool_commit": "e7853b52365f4794beaf898d39617a1df5b831c9",
+  "tool_commit": "7f7ee69bcda3d86826cad988515a1e38ade45c29",
   "unmapped": [],
   "verdicts": {
     "render.preflight_binding": "PASS",
@@ -21,8 +21,10 @@
     "stage.d12_samples_measurement": "PASS",
     "stage.d16_fresh_eyes_factual": "PASS",
     "stage.m1_comparison_evidence": "PASS",
+    "stage.production_line": "NOT_APPLICABLE",
     "stage.record_integrity": "PASS",
     "stage.seal_trust_bindings": "PASS",
+    "stage.x8_claim_verification": "NOT_APPLICABLE",
     "upload.package_metadata": "PASS"
   }
 }
