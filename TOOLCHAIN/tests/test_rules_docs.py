@@ -372,7 +372,8 @@ def cap_parity_errors(readme, rules, audio_source, comments_source, cli_source):
 # the register quotes the replaced wording as history.
 ACTIVE_PROSE_DOCS = ('docs/RULES.md', 'docs/STAGE_RULES.md', 'docs/RUNBOOK.md',
                      'docs/CHANNEL.md', 'docs/AGENT-DOCTRINE.md', 'PROJECT.md',
-                     'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md')
+                     'README.md', 'docs/ADVISOR_HANDOFF.md', 'AGENTS.md',
+                     'docs/CAPABILITIES.md')
 SUPERSEDED_PHRASES = (
     'one video per day', 'within the daily cap', 'next free daily slot',
     'repository must be private', 'Both repos stay private',
@@ -389,6 +390,13 @@ SUPERSEDED_PHRASES = (
     'Select at most three competitor videos',
     'at most three competitor videos',
     'No routine Reddit/Quora link posting',
+    # Analytics unblocked 2026-12-10 (owner re-consented with
+    # yt-analytics.readonly, YouTube Analytics API enabled, live
+    # pull verified): the CAPABILITIES blocker wording is history,
+    # never present tense again.
+    'Analytics API BLOCKED on scope',
+    'today every Analytics row is 403-blocked',
+    '403-blocked and Studio-filled',
 )
 
 # Named-route mandates banned from the skills archive too

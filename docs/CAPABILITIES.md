@@ -97,7 +97,7 @@ docs/PER-VIDEO-CHECKLIST.md.
   HTML; bounded retries are built in. Trends stays a Gate-1 step —
   it is scripted now, not a fiction step.
 
-### Analytics checkpoint pull — full metric set; Analytics API BLOCKED on scope (executed 2026-12-10)
+### Analytics checkpoint pull — full metric set; Analytics API resolved 2026-12-10 (live pull verified)
 
 - **Entry:** `scripts/analytics_checkpoint.py --video-id ID
   --checkpoint-day 7|14|30 --out DIR [--studio-json FILE]
@@ -112,23 +112,29 @@ docs/PER-VIDEO-CHECKLIST.md.
   whose input is missing verdicts `not_evaluable` — no proxy is
   substituted (search views ≠ search impressions;
   engagedViews/views ≠ Shorts viewed-vs-swiped).
-- **Blocker, executed:** 2026-12-10 the pull was refused HTTP 403
-  `insufficientPermissions` — the token's scopes are
-  `youtube.force-ssl` + `youtube.upload` only;
-  `yt-analytics.readonly` is missing. The dated blocker record is
-  committed at `docs/evidence/analytics-blocker-2026-12-10.json`
-  (no credentials). The script records this blocker in its dated
-  output and will work unchanged if a token with the analytics
-  scope is ever granted (owner consent needed; not obtainable
-  agent-side).
-- **Metric coverage** (API = YouTube Analytics API once scoped;
-  today every Analytics row is 403-blocked and Studio-filled):
+- **Blocker, resolved 2026-12-10:** earlier that day the pull was
+  refused HTTP 403 `insufficientPermissions` — the token's scopes
+  were `youtube.force-ssl` + `youtube.upload` only, without
+  `yt-analytics.readonly`. The owner then re-consented with
+  `yt-analytics.readonly` and enabled the YouTube Analytics API,
+  and a live pull verified the fix the same day (30 days: 41
+  views, 180 watch minutes, 0 subscribers gained). The dated
+  blocker record, annotated with this resolution, is committed at
+  `docs/evidence/analytics-blocker-2026-12-10.json` (no
+  credentials). The script needed no change; if access ever
+  regresses it still records a refusal per metric in its dated
+  output.
+- **Metric coverage** (API = YouTube Analytics API, pulled
+  automatically; Studio is read only for the `studio_only` rows —
+  impressions, CTR, search impressions, Shorts
+  viewed-vs-swiped — and as a fallback if an API query is ever
+  refused):
 
-  | Metric | Analytics API | Studio fallback (exact field) |
+  | Metric | Analytics API | Studio field (exact; studio-only or fallback) |
   |---|---|---|
   | views / watch minutes / avg view duration (7/14/28 d) | `views,estimatedMinutesWatched,averageViewDuration` | Analytics > Overview, range: Views / Watch time (hours) cards (`views_28d`, `watch_time_hours_28d`) |
   | subscribers gained/lost, new since baseline | `subscribersGained,subscribersLost` | Analytics > Audience, 2026-12-11..checkpoint: Subscribers net change (`new_subscribers_since_baseline`) |
-  | subscribers total | Data API `channels.list?part=statistics&mine=true` (answers under force-ssl today) | Analytics > Audience: Subscribers total (`subscribers_total`) |
+  | subscribers total | Data API `channels.list?part=statistics&mine=true` | Analytics > Audience: Subscribers total (`subscribers_total`) |
   | traffic sources, search views/week | `insightTrafficSourceType` × views | Analytics > Reach, 7 d, traffic-source table: YouTube search row, Views (`search_views_7d`) |
   | search terms + count | `insightTrafficSourceDetail` filtered `YT_SEARCH` | Analytics > Reach: YouTube search terms table, every term (`search_terms` list) |
   | top video views 28 d | `video` dimension × views, sort -views | Analytics > Content, 28 d: Top content top Views (`top_video_views_28d`) |
@@ -140,12 +146,15 @@ docs/PER-VIDEO-CHECKLIST.md.
 
 - **Checkpoint procedure:** the day-7/14/30 crons
   (`growth-checkpoint-day7` 2026-12-17, `-day14` 2026-12-24,
-  `-day30` 2027-01-09) read the Studio fields above (editor-access
-  account) into one JSON object, run the script with
-  `--studio-json`, and report its `evaluation` verdicts. Studio
-  values fill only missing/blocked/studio-only metrics; an API
-  value is never overwritten. Do not report Analytics API numbers
-  that were never pulled. Offline proof:
+  `-day30` 2027-01-09) pull the API metrics automatically by
+  running the script; the only Studio read (editor-access
+  account) is the studio-only metrics — impressions, CTR, search
+  impressions, Shorts viewed-vs-swiped — supplied as one JSON
+  object via `--studio-json`. The crons report the script's
+  `evaluation` verdicts. Studio values fill only
+  missing/blocked/studio-only metrics; an API value is never
+  overwritten. Do not report Analytics API numbers that were
+  never pulled. Offline proof:
   `scripts/test_analytics_checkpoint.py` (fixture responses,
   403-per-metric, Studio merge, target verdicts).
 

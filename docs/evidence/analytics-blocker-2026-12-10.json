@@ -5,7 +5,19 @@
  "fallback": "read the checkpoint numbers in YouTube Studio",
  "http_status": 403,
  "missing_scope": "yt-analytics.readonly",
- "provenance": "Dated blocker record of the executed 2026-12-10 pull, as recorded in docs/CAPABILITIES.md (Analytics checkpoint pull — BLOCKED on scope). Committed 2026-12-10 as the referenced evidence artifact (verifier item 9); the script's own dated output was not previously in the repo. No credentials, tokens, or video IDs are recorded here — none were in the CAPABILITIES record, and none are invented to fill this file.",
+ "provenance": "Dated blocker record of the executed 2026-12-10 pull, as recorded in docs/CAPABILITIES.md (Analytics checkpoint pull). Committed 2026-12-10 as the referenced evidence artifact (verifier item 9); the script's own dated output was not previously in the repo. No credentials, tokens, or video IDs are recorded here — none were in the CAPABILITIES record, and none are invented to fill this file. Resolution annotated 2026-12-10 below; the original blocker fields above are kept as history.",
+ "resolution": {
+  "date": "2026-12-10",
+  "how": "owner re-consented with yt-analytics.readonly and enabled the YouTube Analytics API",
+  "status": "resolved",
+  "verified_pull": {
+   "subscribers_gained": 0,
+   "views": 41,
+   "watch_minutes": 180,
+   "window_days": 30
+  }
+ },
+ "resolved_date": "2026-12-10",
  "schema": "timeledger.analytics-checkpoint.v1",
  "status": "blocked",
  "token_scopes": [

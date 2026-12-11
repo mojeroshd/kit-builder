@@ -131,8 +131,17 @@ E15 2026-12-10T21:00Z, E16 12-12, E17 12-15).
 
 ## Checkpoints (from 2026-12-10 baseline)
 
+Analytics access was unblocked 2026-12-10 (owner re-consented
+with `yt-analytics.readonly` and enabled the YouTube Analytics
+API; live pull verified the same day — 30 days: 41 views, 180
+watch minutes, 0 subscribers gained). The checkpoint crons pull
+the API metrics automatically via
+`scripts/analytics_checkpoint.py`; Studio is read only for the
+studio-only metrics: impressions, CTR, search impressions, and
+Shorts viewed-vs-swiped.
+
 - **Day 7 (2026-12-17):** search impressions ≥2× baseline week;
-  ≥5 distinct search terms recorded in Studio.
+  ≥5 distinct search terms recorded (Analytics API).
 - **Day 14 (2026-12-24):** ≥1,500 impressions / 14 days; search
   views ≥15/week; Shorts median viewed-vs-swiped ≥55%.
 - **Day 30 (2027-01-09):** ≥5,000 impressions / 28 days; CTR ≥4%;
@@ -140,7 +149,7 @@ E15 2026-12-10T21:00Z, E16 12-12, E17 12-15).
 Miss at day 14 → change topic method before packaging. Thresholds
 are working targets from the four answers, not YouTube benchmarks.
 Evaluation is mechanised in `scripts/analytics_checkpoint.py`
-(metric set, Studio fallback fields and per-target verdicts:
+(metric set, studio-only fields and per-target verdicts:
 docs/CAPABILITIES.md, "Analytics checkpoint pull"). One baseline
 gap is recorded plainly: the 2026-12-10 baseline above holds total
 impressions (489/28 d) but no search-impressions figure for the
