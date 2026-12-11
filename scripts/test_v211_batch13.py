@@ -527,10 +527,16 @@ def b13_4(td, gain):
 
 
 def b13_5(td, gain):
-    cases = [("strobe", False, "6 Hz full-frame strobe FAILs"),
+    # Flash is ADVISORY/report-only (owner ruling
+    # 2026-11-30): a strobe prints flash=ADVISORY-FAIL
+    # with its detail and the gate still PASSes; the
+    # measurement itself is unchanged.
+    cases = [("strobe", False,
+              "6 Hz full-frame strobe ADVISORY-FAILs"),
              ("twoflash", True, "two flashes in 1 s PASS"),
              ("redstrobe", False,
-              "saturated-red strobe FAILs (chroma leg)"),
+              "saturated-red strobe ADVISORY-FAILs "
+              "(chroma leg)"),
              ("slowflash", True,
               "400 ms-separated flashes PASS (exemption)"),
              ("areastrobe", True,
@@ -540,11 +546,13 @@ def b13_5(td, gain):
         encode_master(p, kind, gain_db=gain)
         r = final_gates(p, 90)
         if should_pass:
-            expect(f"B13-5 {name}", r.returncode == 0,
+            expect(f"B13-5 {name}", r.returncode == 0
+                   and "flash=PASS" in r.stdout,
                    r.stdout[-300:])
         else:
             expect(f"B13-5 {name}",
-                   r.returncode == 1 and "flash" in r.stdout,
+                   r.returncode == 0
+                   and "flash=ADVISORY-FAIL" in r.stdout,
                    r.stdout[-300:])
 
 

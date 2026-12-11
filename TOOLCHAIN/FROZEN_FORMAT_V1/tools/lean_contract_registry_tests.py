@@ -347,24 +347,37 @@ def test_blocking_set():
     counted = {rid for rid in blocking
                if not rid.startswith('focal_face.')}
     expect('(b) blocks_today=True outside the focal/face '
-           'family is exactly 91 after Batch C item 12 '
-           '(88 after the flip + M1, + X8 deciding, '
-           '+ T6/line bookkeeping)',
-           len(counted) == 91, f'got {len(counted)}')
-    expect('(b) total blocks_today=True is 96 after '
-           'Batch C item 12 (93 after the flip + M1, '
-           '+ 3 registered seals)',
-           len(blocking) == 96, f'got {len(blocking)}')
+           'family is exactly 90 after Batch C item 12 '
+           'and the flash advisory demotion (88 after '
+           'the flip + M1, + X8 deciding, + T6/line '
+           'bookkeeping, - final_gates.flash, owner '
+           'ruling 2026-11-30)',
+           len(counted) == 90, f'got {len(counted)}')
+    expect('(b) total blocks_today=True is 95 after '
+           'Batch C item 12 and the flash advisory '
+           'demotion (93 after the flip + M1, '
+           '+ 3 registered seals, - final_gates.flash)',
+           len(blocking) == 95, f'got {len(blocking)}')
+    expect('(b) final_gates.flash is advisory and does '
+           'not block (owner ruling 2026-11-30)',
+           'final_gates.flash' not in blocking
+           and 'final_gates.flash' not in
+           lean_contract.release_blocking_ids()
+           and REG['final_gates.flash']['role']
+           == 'advisory'
+           and REG['final_gates.flash'].get('disposition')
+           == 'advisory')
     # Batch C item 12 registry honesty: ONE published
     # blocking number, computed from code, pinned
     # against docs/RULES.md C03; every blocks_today row
     # outside the release set is bookkeeping, and no
     # advisory row blocks.
     release_ids = lean_contract.release_blocking_ids()
-    expect('(b) 89 checks block release (73 category '
+    expect('(b) 88 checks block release (72 category '
            'members + 11 preconditions + 5 carve-outs; '
-           'Batch 3 production line is a carve-out)',
-           len(release_ids) == 89
+           'Batch 3 production line is a carve-out, '
+           'flash advisory since the 2026-11-30 ruling)',
+           len(release_ids) == 88
            and 'stage.production_line' in release_ids,
            f'got {len(release_ids)}')
     rules_text = (ROOT / 'docs/RULES.md').read_text()
@@ -379,18 +392,18 @@ def test_blocking_set():
                    rules_text)
     expect('(b) Batch 3 honest numbers: C03 also '
            'publishes the all-blocks_today number '
-           '(96) the code computes',
+           '(95) the code computes',
            m2 is not None
            and int(m2.group(1))
            == len(lean_contract.blocking_today_ids())
-           == 96,
+           == 95,
            m2.group(0) if m2 else 'number not found')
-    expect('(b) eighteen advisory-disposition rows '
+    expect('(b) nineteen advisory-disposition rows '
            '(nineteen at the flip, minus deleted '
-           'upload.qc_block)',
+           'upload.qc_block, plus final_gates.flash)',
            sum(1 for e in REG.values()
                if e.get('disposition') == 'advisory')
-           == 18)
+           == 19)
     expect('(b) publish_slot note states the two '
            'lanes (long Tue/Thu/Sat 16:00, Shorts '
            'daily 16:20)',
@@ -477,9 +490,14 @@ def test_blocking_set():
                'loudness', 'media', 'flash'})
     fg = all(REG[f'final_gates.{cid}']['blocks_today']
              and REG[f'final_gates.{cid}']['role'] == 'core'
-             for cid in final_gates.CHECK_IDS)
-    expect('(b) [mech] every default final gate has a '
-           'blocking core registry entry', fg)
+             for cid in final_gates.CHECK_IDS
+             if cid not in final_gates.ADVISORY_CHECKS)
+    expect('(b) [mech] every default final gate except '
+           'the advisory flash gate has a blocking core '
+           'registry entry', fg)
+    expect('(b) [mech] final_gates.ADVISORY_CHECKS is '
+           'exactly the flash gate',
+           final_gates.ADVISORY_CHECKS == {'flash'})
     es_text = (ROOT / 'TOOLCHAIN/SYSTEM/scripts/python/'
                'episode_state.py').read_text()
     # Bounded between the two table markers: the

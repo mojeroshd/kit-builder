@@ -482,6 +482,47 @@ def _release_record_problems(release, film_sha):
     return problems
 
 
+def _parse_final_gates_output(out):
+    """The final_gates `checks:` line -> ({registry id:
+    verdict}, [duplicate/malformed pairs]).
+
+    Vocabulary (final_gates.checks_line): PASS / FAIL per
+    gate, plus ADVISORY-FAIL for an advisory check's
+    failure (flash, owner ruling 2026-11-30 report-only).
+    ADVISORY-FAIL maps to the registry verdict FAIL — not
+    PASS: lean_contract.category_report records an
+    advisory-role FAIL in advisory_findings/non_category
+    and, by role, it decides no category and never blocks
+    release_ready. ADVISORY-FAIL on a deciding (core/
+    subordinate) check is malformed and refuses: spelling
+    cannot demote a blocker. ADVISORY-PASS is not in the
+    producer's vocabulary (an advisory pass prints PASS)
+    and refuses as malformed like any unknown token."""
+    verdicts = {}
+    duplicates = []
+    m = re.search(r"^checks: (.+)$", out, re.M)
+    if m:
+        for pair in m.group(1).split():
+            name, _, verdict = pair.partition("=")
+            rid = f"final_gates.{name}"
+            entry = lc.CHECK_REGISTRY.get(rid)
+            if entry is not None \
+                    and verdict == "ADVISORY-FAIL" \
+                    and entry["role"] in ("advisory",
+                                          "shadow"):
+                verdict = "FAIL"
+            if entry is not None \
+                    and verdict in ("PASS", "FAIL"):
+                # Duck verdict: name=verdict pairs were
+                # last-wins; a duplicate pair refuses.
+                if rid in verdicts:
+                    duplicates.append(rid)
+                verdicts[rid] = verdict
+            else:
+                duplicates.append(pair)
+    return verdicts, duplicates
+
+
 def run_final_gates(snapshot, plan_frames, audio_master=None,
                     spec=None):
     """Re-run final_gates.py on the snapshot. Returns
@@ -496,22 +537,7 @@ def run_final_gates(snapshot, plan_frames, audio_master=None,
         cmd += ["--spec", str(spec)]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     out = proc.stdout + proc.stderr
-    verdicts = {}
-    duplicates = []
-    m = re.search(r"^checks: (.+)$", out, re.M)
-    if m:
-        for pair in m.group(1).split():
-            name, _, verdict = pair.partition("=")
-            rid = f"final_gates.{name}"
-            if rid in lc.CHECK_REGISTRY \
-                    and verdict in ("PASS", "FAIL"):
-                # Duck verdict: name=verdict pairs were
-                # last-wins; a duplicate pair refuses.
-                if rid in verdicts:
-                    duplicates.append(rid)
-                verdicts[rid] = verdict
-            else:
-                duplicates.append(pair)
+    verdicts, duplicates = _parse_final_gates_output(out)
     sha_m = re.search(r"^file_sha256=([0-9a-f]{64})$", out, re.M)
     return {
         "verdicts": verdicts,
@@ -699,19 +725,36 @@ def release_check(release_path, film_path, verdict_paths,
         missing_gates = [rid for rid in FINAL_GATES_IDS
                          if rid not in gate_verdicts]
         if missing_gates:
+            # The --audio-master hint names its own gate
+            # only: appended unconditionally, a missing
+            # flash verdict (the ADVISORY-FAIL parse
+            # refusal) read as an audio-master wiring
+            # defect although the command supplied it.
+            hint = (" (sync_offset needs --audio-master)"
+                    if "final_gates.sync_offset"
+                    in missing_gates else "")
             problems.append(
                 "final_gates re-run produced no verdict for "
                 + ", ".join(missing_gates)
-                + " (sync_offset needs --audio-master) — "
-                "absence is never a pass")
+                + hint + " — absence is never a pass")
         if gates.get("duplicate_checks"):
             problems.append(
                 "final_gates output carries duplicate or "
                 "malformed check pairs "
                 f"({gates['duplicate_checks']!r}) — "
                 "refused, never last-wins")
-        failed_gates = [rid for rid, v in gate_verdicts.items()
-                        if v != "PASS"]
+        # An advisory-role FAIL (flash=ADVISORY-FAIL,
+        # mapped to FAIL by the parser, or a plain
+        # flash=FAIL from an older producer) is reported
+        # through category_report's advisory_findings /
+        # non_category and never blocks here either —
+        # the registry role decides, mirroring
+        # release_ready. Deciding gates still fail closed.
+        failed_gates = [
+            rid for rid, v in gate_verdicts.items()
+            if v != "PASS"
+            and lc.CHECK_REGISTRY.get(rid, {}).get("role")
+            not in ("advisory", "shadow")]
         if failed_gates or gates.get("exit_code") != 0:
             problems.append(
                 "final_gates FAIL on the exact upload bytes: "
