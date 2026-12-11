@@ -40,7 +40,7 @@ class AuditScope(unittest.TestCase):
   self.assertEqual(help_result.returncode,0);self.assertNotIn('legacy check',help_result.stdout+help_result.stderr)
  def test_runbook_and_k08_explain_exact_boundaries(self):
   repo=ROOT.parent;runbook=(repo/'docs/RUNBOOK.md').read_text();rules=(repo/'docs/RULES.md').read_text();handoff=(repo/'HANDOFF_SPEC.md').read_text()
-  self.assertNotIn('only if that route fails for any reason',runbook);self.assertIn('fresh owner approval',runbook);self.assertIn('on any official API failure',runbook)
+  self.assertNotIn('only if that route fails for any reason',runbook);self.assertNotIn('fresh owner approval',runbook);self.assertIn("fallback route is the agent's own decision",runbook);self.assertIn('on any official API failure',runbook)
   k08=next(x for x in rules.splitlines() if '[K08]' in x);self.assertIn('marker',k08);self.assertIn('exact narration sentence',k08)
   self.assertIn('stock_exchange',handoff);self.assertIn('prose sentence',handoff);self.assertIn('not accepted by this field',handoff)
 

@@ -3929,3 +3929,8 @@ by live code was kept and is named as kept.
 - **CRLF exemption.** Five closed-packet claim-ledger CSVs (E1/E3/E4/E5/E6) carry CRLF in their sealed blobs; the ledger `text eol=lf` rule made a fresh autocrlf clone rewrite them and show phantom modifications. They are now `-text` in `.gitattributes` — no conversion in either direction, blob bytes and recorded hashes unchanged (executed: CRLF blob bytes hash to the blob via the exempt path, and do not via a non-exempt ledger CSV path). Open-packet CSVs keep `eol=lf`.
 - Counts unchanged (89/96/eighteen); E18 film/render/upload untouched, nothing scheduled or published.
 - active wording replaced: closed-packets.json comment (proof requirement); episode_state closed-set header and X5/X7 era comment.
+
+## 2026-12-11 — Batch 4 CI fix: acceptance pin follows the comment-fallback rule
+
+- Landing 1's CI failed in the acceptance command only: `TOOLCHAIN/tests/test_audit_scope.py` still pinned the deleted "fresh owner approval" comment-fallback wording in the RUNBOOK. The pin now asserts its absence and the agent-decision wording. Post-mortem: the docs sweep grepped active prose but not acceptance-suite pins of that prose; the grep now covers TOOLCHAIN/tests, scripts and tests.
+- active wording replaced: none (test pin only).
