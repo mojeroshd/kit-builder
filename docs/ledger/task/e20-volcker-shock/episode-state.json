@@ -200,7 +200,7 @@
         "render_complete": {
           "evidence": {
             "artifact": "build/full-render-record.json",
-            "sha256": "1634b115e77f87703f7bdd252844dbceab523afda87b7aca358a2f9c12df297b"
+            "sha256": "43f4b1c3be5f3eaadda5e84c2a300361331b12e50e38c502485be72bf8bb7bd9"
           },
           "status": "done"
         }
@@ -208,7 +208,7 @@
       "prev_digest": "13e61f4fe9122929f32295fae2df7c61ab1fe0b30384e41a1f9801394a2caa50",
       "recorded_by": "main-agent",
       "sealed_on": "2026-12-12T17:51:44+00:00",
-      "sha256": "1634b115e77f87703f7bdd252844dbceab523afda87b7aca358a2f9c12df297b",
+      "sha256": "43f4b1c3be5f3eaadda5e84c2a300361331b12e50e38c502485be72bf8bb7bd9",
       "stills_review": {
         "muted_probe": {
           "questions": 27,
@@ -526,5 +526,5 @@
       "sha256": "be66657d1b2c4f1ebe5f7f317f7e34936bdbfcafcc838068230ad2e0644a55ea"
     }
   },
-  "state_sha256": "2fd07c187f46445f01d40a5eb69c1a0056d50279e407fb26f187df53ff482b04"
+  "state_sha256": "f9c740aaac213b30a1f4169e33994364782114260d44447791d83ac7c32dda53"
 }
