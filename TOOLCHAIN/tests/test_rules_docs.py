@@ -785,11 +785,11 @@ class RulesDocumentation(unittest.TestCase):
             from SYSTEM import profiles
             with tempfile.TemporaryDirectory(prefix='archive-source-') as td:
                 kit=Path(td); system=kit/'TOOLCHAIN/SYSTEM'; system.mkdir(parents=True)
-                archive=kit/'docs/archive'; archive.mkdir(parents=True)
+                archive=kit/'TOOLCHAIN/SYSTEM/rules-live'; archive.mkdir(parents=True)
                 names=['CHANNEL_CONCEPT_EN.txt','START.md','START_HERE_FA.md']
                 for name in names: (archive/name).write_bytes(('archived '+name).encode())
                 (system/'modules.json').write_text('{"format":1}')
-                (system/'source-inventory.json').write_text(json.dumps(names+['TOOLCHAIN/SYSTEM/modules.json','TOOLCHAIN/SYSTEM/source-inventory.json']))
+                (system/'source-inventory.json').write_text(json.dumps(names+['TOOLCHAIN/SYSTEM/rules-live/'+n for n in names]+['TOOLCHAIN/SYSTEM/modules.json','TOOLCHAIN/SYSTEM/source-inventory.json']))
                 out=profiles.inventory(kit)
                 for name in names: self.assertEqual(out[name],(archive/name).read_bytes())
                 for name in names: (kit/name).write_bytes(('root '+name).encode())
@@ -820,7 +820,12 @@ class RulesDocumentation(unittest.TestCase):
         # Inventory, membership, pins and module locks must match the tree.
         import hashlib
         def resolve(name):
-            return ROOT / name
+            archived = {'CHANNEL_CONCEPT_EN.txt':
+                        'TOOLCHAIN/SYSTEM/rules-live/CHANNEL_CONCEPT_EN.txt',
+                        'START.md': 'TOOLCHAIN/SYSTEM/rules-live/START.md',
+                        'START_HERE_FA.md':
+                        'TOOLCHAIN/SYSTEM/rules-live/START_HERE_FA.md'}
+            return ROOT / archived.get(name, name)
         inventory = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/source-inventory.json').read_text())
         membership = json.loads((ROOT / 'TOOLCHAIN/SYSTEM/package-membership.json').read_text())
         self.assertEqual(len(inventory), len(set(inventory)))
