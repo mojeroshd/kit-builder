@@ -1770,7 +1770,7 @@
         "AI1_Research_Agent/client_profile.py",
         "AI2_Pipeline_Agent/client_profile.py"
       ],
-      "release_sha256": "05fecf90fc7d6bab988ad0374e999f1f9254f615d061d140e0706a78d0ceaa99"
+      "release_sha256": "914b907861d8efe33745021d5b51215db33763c0657fc7c09cb4a27185be3170"
     },
     {
       "source": "SYSTEM/config/shared/CHANNEL_PROFILE.json",
