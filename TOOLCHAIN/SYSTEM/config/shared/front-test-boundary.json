@@ -12086,7 +12086,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_two_part_plan_refused_with_zero_sends",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12094,7 +12094,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_single_part_dispatch_writes_journal_and_wav",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12102,7 +12102,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_second_main_dispatch_refused",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12110,7 +12110,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_repair_take_after_main_proceeds",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12118,7 +12118,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_dry_run_validates_and_writes_nothing",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12126,7 +12126,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_provider_429_logs_fail_row",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },
@@ -12134,7 +12134,7 @@
    "id": "test_voice_dispatch.VoiceDispatch.test_cli_dry_run_and_refusal_exit_codes",
    "path": "tests/test_voice_dispatch.py",
    "status": "active",
-   "reason": "Canonical voice dispatcher single-take ceiling (v2.12 item 6, Decision 4)",
+   "reason": "Canonical voice dispatcher part ceiling — two parts from E20, one legacy whole take before (docs/RULES.md K06)",
    "profile": "default_acceptance",
    "profile_reason": "Pinned owner-approved Phase 1 acceptance baseline."
   },

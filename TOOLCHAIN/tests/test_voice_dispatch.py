@@ -1,5 +1,5 @@
 """Canonical voice dispatcher (v2.12 item 6, Decision 4):
-the single-take ceiling at the dispatch door, exercised
+the part ceiling at the dispatch door (two parts from E20, one legacy whole take before), exercised
 with a fake sender — no provider is ever called."""
 import json, sys, tempfile, unittest
 from pathlib import Path

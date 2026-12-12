@@ -18,7 +18,7 @@ Typography: period engraved style. Playfair Display numerals (the face the rende
 
 Motion and sound: living camera with parallax and rack focus; continuity transitions (match cuts, morphs, camera travelling between plates, shape wipes), never plain fades with swapped text; no sound effects at all and the horn motif banned forever — narration plus music only, the music bed covering the whole film (the next rotation track follows when one ends); narration always clearly on top.
 
-Truth: every on-screen claim is proven by an exact source quote, checked automatically before rendering. Consistent visual meanings, truthful quantities and scales, explicit uncertainty, SCHEMATIC tag when a graphic is not data, object continuity, enough settled reading time (every label at least 2 s). Sync to the exact final audio; never present estimated timing as measured. Frame-deterministic, reproducible renders. Passing checks does not prove quality: review the moving video itself.
+Truth: every on-screen claim is proven by an exact source quote, checked automatically before rendering. Consistent visual meanings, truthful quantities and scales, explicit uncertainty, SCHEMATIC tag when a graphic is not data, object continuity, enough settled reading time (label hold floor 1.2 s, reading time at 2.5 words/second — limits.json `global.min_hold_s` is the one value). Sync to the exact final audio; never present estimated timing as measured. Frame-deterministic, reproducible renders. Passing checks does not prove quality: review the moving video itself.
 
 > Superseded by docs/RULES.md for operational guidance. Creative direction remains in this profile.
 

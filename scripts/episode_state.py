@@ -19,11 +19,10 @@ Core logic: TOOLCHAIN/SYSTEM/scripts/python/episode_state.py.
 On a rules-bound record (created by this tooling), `record` fails
 closed unless the stage's hard rules are satisfied: the voice
 stage requires --synthesis-requests (the planned main takes:
-exactly 1 whole take under the single-take rule — up to
-10 whole-take attempts per episode, then rotate to the
-next Gemini key; era deletion family 3 deleted the legacy
-multi-piece ceiling — rule [K06]) and
---repair-requests (whole-take regenerations for
+2 planned parts from Episode 20, 1 legacy whole take
+before E20 — up to 10 attempts per part, then rotate to
+the next Gemini key; rule [K06]) and
+--repair-requests (whole-part regenerations for
 proven defects, counted separately from the cap; when above 0,
 --repair-log must reference the repair log). Zero
 attestation rules block (era deletion, 2026-12-11):
