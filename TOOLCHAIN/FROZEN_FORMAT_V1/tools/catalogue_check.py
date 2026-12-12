@@ -383,6 +383,16 @@ def compare_catalogue(catalogue, uploaded_ids,
                      "video_id": vid,
                      "channel_title": title,
                      "failed_names": failures})
+    # Scheduled episodes and recorded Shorts are claimed
+    # uploads too: they are on the channel by design and
+    # must not read as unclaimed (E19 scheduling blocked
+    # on its own Shorts + E16-E18 scheduled films).
+    for entry in catalogue.get("scheduled") or []:
+        if isinstance(entry, dict) and entry.get("video_id"):
+            claimed.add(entry["video_id"])
+    for vid in catalogue.get("shorts") or []:
+        if isinstance(vid, str):
+            claimed.add(vid)
     unclaimed = [u for u in uploads if u not in claimed]
     ok = read_back and not missing and not unclaimed \
         and not without_id and not duplicates \
